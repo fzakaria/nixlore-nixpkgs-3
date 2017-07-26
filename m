@@ -1,15 +1,40 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple layers docker images don't work
-Date: Wed, 26 Jul 2017 07:08:35 +0000
-Message-ID: <27632.c317968037@nixpkgs.nixlore.dev>
-In-Reply-To: <27632@nixpkgs.nixlore.dev>
-References: <27632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libidn2: 2.0.2 -> 2.0.3
+Date: Wed, 26 Jul 2017 07:09:58 +0000
+Message-ID: <27654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27632#issuecomment-317968037
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27654
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this feature has been working with older images which did't have this configuration file (docker load works well without it). This file could be related to the registry v2, but I'm really not sure about this.
+See http://lists.gnu.org/archive/html/info-gnu/2017-07/msg00008.html
+for release information
+
+###### Motivation for this change
+
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27654
+base-commit: a3e6df6ee2510857a6826759a084b6d79c4f1349
