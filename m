@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libidn2: 2.0.2 -> 2.0.3
-Date: Wed, 26 Jul 2017 13:55:07 +0000
-Message-ID: <27654.merged.1501077307@nixpkgs.nixlore.dev>
-In-Reply-To: <27654@nixpkgs.nixlore.dev>
-References: <27654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
+Date: Wed, 26 Jul 2017 14:00:11 +0000
+Message-ID: <27657.c318061597@nixpkgs.nixlore.dev>
+In-Reply-To: <27657@nixpkgs.nixlore.dev>
+References: <27657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27654
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-318061597
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e420be7ab5febf16a6e5612b0ce31b37d9587b98.
+Relying on `nullglob` is even simpler.
