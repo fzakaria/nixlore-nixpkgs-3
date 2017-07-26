@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add libcurl to radarr + sonarr wrappers
-Date: Wed, 26 Jul 2017 19:04:05 +0000
-Message-ID: <27628.c318151440@nixpkgs.nixlore.dev>
-In-Reply-To: <27628@nixpkgs.nixlore.dev>
-References: <27628@nixpkgs.nixlore.dev>
+Subject: Re: error using ghc821 in nix shell
+Date: Wed, 26 Jul 2017 19:05:35 +0000
+Message-ID: <27652.c318151803@nixpkgs.nixlore.dev>
+In-Reply-To: <27652@nixpkgs.nixlore.dev>
+References: <27652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27628#issuecomment-318151440
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27652#issuecomment-318151803
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @edwtjo
+It worked for me! 😲
