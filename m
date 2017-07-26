@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bspwm: 0.9.2 -> 0.9.3
-Date: Wed, 26 Jul 2017 16:36:23 +0000
-Message-ID: <27663.merged.1501086983@nixpkgs.nixlore.dev>
-In-Reply-To: <27663@nixpkgs.nixlore.dev>
-References: <27663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/string: added parseDomain and parseEmail
+Date: Wed, 26 Jul 2017 16:40:58 +0000
+Message-ID: <27648.rc129628060@nixpkgs.nixlore.dev>
+In-Reply-To: <27648.rc129525907@nixpkgs.nixlore.dev>
+References: <27648@nixpkgs.nixlore.dev> <27648.rc129525907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27663
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27648#discussion_r129628060
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d79072ac2e63f5e5df089d2bfb873752ddf7a1ae.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -497,4 +497,108 @@ rec {
+> [...]
+> +       => null
+> +  */
+> +  parseEmail = email: (
+> +    with rec {
+> +      b = builtins;
+> +      regex   = "^([^.@][^@]*[^.@]|[^.@])@([^.@][^@]*[^.@]|[^.@])$";
+> +      matched = b.match regex email;
+> +      mayFail = b.tryEval (
+
+I'll remove it. Couldn't resist the Maybe monad style that it allows :smile:
