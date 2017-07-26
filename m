@@ -1,17 +1,32 @@
-From: "instantepiphany" <instantepiphany@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl warning: setting locale failed
-Date: Mon, 24 Jul 2017 13:33:05 +0000
-Message-ID: <8398.c317423578@nixpkgs.nixlore.dev>
-In-Reply-To: <8398@nixpkgs.nixlore.dev>
-References: <8398@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild should use nix.* options when building nixpkgs
+Date: Wed, 26 Jul 2017 12:38:37 +0000
+Message-ID: <8160.c318040529@nixpkgs.nixlore.dev>
+In-Reply-To: <8160@nixpkgs.nixlore.dev>
+References: <8160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8398#issuecomment-317423578
-X-GitHub-Login: instantepiphany
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8160#issuecomment-318040529
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To add visibility in search engines, I was experiencing this issue with non-perl programs - bash and python to be specific. The cause for me, I believe, is that I have my system (NixOS) following the stable channel, but my user environment following the unstable channel. My theory (I don't have any understanding of locale settings or `(nixos|nixpkgs).glibcLocales`) is that my user environment (unstable) derivations were not compatible with the system locales from the stable channel.
+Actually, would it be possible to map the nix.* options to equivalent build
+cli options, and have a --no-map-nix-options flag for when that is not
+desired?
 
-Following @joepie91's suggestion above fixed my problem.
+On Wed, Jun 14, 2017 at 6:22 PM Michael Bishop <notifications@github.com>
+wrote:
+
+> you can also nixos-rebuild --option build-cores 12 to temporarily
+> override any option at runtime
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/8160#issuecomment-308483791>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AADWlhY3jojaWrt-Q0iaCscT4qW8ihEjks5sEAipgaJpZM4E3MWz>
+> .
+>
