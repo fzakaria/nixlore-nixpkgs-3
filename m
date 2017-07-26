@@ -1,15 +1,18 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: make enabling SSL port-specific
-Date: Wed, 26 Jul 2017 15:35:24 +0000
-Message-ID: <27426.c318091416@nixpkgs.nixlore.dev>
-In-Reply-To: <27426@nixpkgs.nixlore.dev>
-References: <27426@nixpkgs.nixlore.dev>
+Subject: Re: frei0r: outdated
+Date: Wed, 26 Jul 2017 16:46:39 +0000
+Message-ID: <27554.c318113164@nixpkgs.nixlore.dev>
+In-Reply-To: <27554@nixpkgs.nixlore.dev>
+References: <27554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27426#issuecomment-318091416
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27554#issuecomment-318113164
+X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently `.enableSSL = true;` doesn't do anything besides triggering the warning. Is it ok?
+Haha! I did open an issue  and not a pull request exactly because I didn't know how to test it...
+So thanks for the opportunity to learn how to do this in NixOS.
+
+I managed to test it and your commit is working fine.
