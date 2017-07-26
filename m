@@ -1,34 +1,36 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "koral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sakura: 3.3.4 -> 3.4.0
-Date: Wed, 26 Jul 2017 21:48:17 +0000
-Message-ID: <27670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sakura: 3.3.4 -> 3.4.0
+Date: Wed, 26 Jul 2017 21:48:18 +0000
+Message-ID: <27670.patch.bfb7134db30c@nixpkgs.nixlore.dev>
+In-Reply-To: <27670@nixpkgs.nixlore.dev>
+References: <27670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27670/commits/bfb7134db30cac27006970eed9b228d0f0d05605
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/sakura/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27670
-base-commit: 7cd9779488cf1d374142cf030f742cae4e13ba18
+diff --git a/pkgs/applications/misc/sakura/default.nix b/pkgs/applications/misc/sakura/default.nix
+index 66e40befe7c0..17798bb01e2d 100644
+--- a/pkgs/applications/misc/sakura/default.nix
++++ b/pkgs/applications/misc/sakura/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sakura-${version}";
+-  version = "3.3.4";
++  version = "3.4.0";
+ 
+   src = fetchurl {
+     url = "http://launchpad.net/sakura/trunk/${version}/+download/${name}.tar.bz2";
+-    sha256 = "1fnkrkzf2ysav1ljgi4y4w8kvbwiwgmg1462xhizlla8jqa749r7";
++    sha256 = "1vj07xnkalb8q6ippf4bmv5cf4266p1j9m80sxb6hncx0h8paj04";
+   };
+ 
+   nativeBuildInputs = [ cmake perl pkgconfig ];
