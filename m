@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: make enabling SSL port-specific
-Date: Wed, 26 Jul 2017 20:19:42 +0000
-Message-ID: <27426.c318170390@nixpkgs.nixlore.dev>
-In-Reply-To: <27426@nixpkgs.nixlore.dev>
-References: <27426@nixpkgs.nixlore.dev>
+Subject: Re: docker tools layering with pullImage is broken
+Date: Wed, 26 Jul 2017 21:24:20 +0000
+Message-ID: <27294.c318187074@nixpkgs.nixlore.dev>
+In-Reply-To: <27294@nixpkgs.nixlore.dev>
+References: <27294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27426#issuecomment-318170390
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27294#issuecomment-318187074
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Duplicated by #27632
