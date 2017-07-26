@@ -1,17 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Unbreak stdenv
-Date: Wed, 26 Jul 2017 16:43:07 +0000
-Message-ID: <27650.r52422845@nixpkgs.nixlore.dev>
-In-Reply-To: <27650@nixpkgs.nixlore.dev>
-References: <27650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-auth: init at unstable-2017-07-24
+Date: Wed, 26 Jul 2017 16:45:42 +0000
+Message-ID: <27662.merged.1501087542@nixpkgs.nixlore.dev>
+In-Reply-To: <27662@nixpkgs.nixlore.dev>
+References: <27662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27650#pullrequestreview-52422845
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27662
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+Merged into master as 27800258e117249b40352acd1cc31af5c8374f61.
