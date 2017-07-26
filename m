@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsgi: 2.0.14 -> 2.0.15
-Date: Wed, 26 Jul 2017 02:00:26 +0000
-Message-ID: <25690.closed.1501034426@nixpkgs.nixlore.dev>
-In-Reply-To: <25690@nixpkgs.nixlore.dev>
-References: <25690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] swap: extend randomEncryption to plainOpen and ability to select cipher
+Date: Wed, 26 Jul 2017 06:47:24 +0000
+Message-ID: <25999.r52269862@nixpkgs.nixlore.dev>
+In-Reply-To: <25999@nixpkgs.nixlore.dev>
+References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25690
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999#pullrequestreview-52269862
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
