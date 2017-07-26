@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Darwin stdenv to work on 10.13 (backport to 17.03)
-Date: Wed, 26 Jul 2017 17:21:01 +0000
-Message-ID: <27630.c318122955@nixpkgs.nixlore.dev>
-In-Reply-To: <27630@nixpkgs.nixlore.dev>
-References: <27630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Unbreak stdenv
+Date: Wed, 26 Jul 2017 17:23:13 +0000
+Message-ID: <27650.merged.1501089793@nixpkgs.nixlore.dev>
+In-Reply-To: <27650@nixpkgs.nixlore.dev>
+References: <27650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27630#issuecomment-318122955
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27650
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might also have to backport the bootstrap fix.
+Merged into staging as 8ce4780eff33591ed54b2fb97ca96108e4e7a740.
