@@ -1,34 +1,31 @@
 From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jailbreak-cabal: specifically use ghc802 override in ghc821 config
-Date: Wed, 26 Jul 2017 17:48:05 +0000
-Message-ID: <27665.patch.d680c2352c7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: update my(jb55) email
+Date: Wed, 26 Jul 2017 17:48:06 +0000
+Message-ID: <27665.patch.77e9a04a2bc2@nixpkgs.nixlore.dev>
 In-Reply-To: <27665@nixpkgs.nixlore.dev>
 References: <27665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27665/commits/d680c2352c7d7b12ef7f5b9404df494c068dd1f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27665/commits/77e9a04a2bc2a898b7236ec8c3a8ac9679c9d8ae
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise this will infinite loop when:
-
-  pkgs.haskellPackages = pkgs.haskell.packages.ghc821
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix | 2 +-
+ lib/maintainers.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-index 8e18435c0c4f..b29a1820d490 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-@@ -40,7 +40,7 @@ self: super: {
-   cabal-install = super.cabal-install.override { Cabal = null; };
- 
-   # jailbreak-cabal doesn't seem to work right with the native Cabal version.
--  jailbreak-cabal = pkgs.haskellPackages.jailbreak-cabal;
-+  jailbreak-cabal = pkgs.haskell.packages.ghc802.jailbreak-cabal;
- 
-   # https://github.com/bmillwood/applicative-quoters/issues/6
-   applicative-quoters = appendPatch super.applicative-quoters (pkgs.fetchpatch {
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index e10136bf070e..a80b7c41a00d 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -248,7 +248,7 @@
+   jammerful = "jammerful <jammerful@gmail.com>";
+   jansol = "Jan Solanti <jan.solanti@paivola.fi>";
+   javaguirre = "Javier Aguirre <contacto@javaguirre.net>";
+-  jb55 = "William Casarin <bill@casarin.me>";
++  jb55 = "William Casarin <jb55@jb55.com>";
+   jbedo = "Justin Bedő <cu@cua0.org>";
+   jcumming = "Jack Cummings <jack@mudshark.org>";
+   jdagilliland = "Jason Gilliland <jdagilliland@gmail.com>";
