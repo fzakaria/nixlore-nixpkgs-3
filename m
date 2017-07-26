@@ -1,43 +1,29 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aws-auth: clean up
-Date: Wed, 26 Jul 2017 16:23:26 +0000
-Message-ID: <27662.patch.be00570ff5c1@nixpkgs.nixlore.dev>
-In-Reply-To: <27662@nixpkgs.nixlore.dev>
-References: <27662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bspwm: 0.9.2 -> 0.9.3
+Date: Wed, 26 Jul 2017 16:24:32 +0000
+Message-ID: <27663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27662/commits/be00570ff5c17d854664382368e3d898158fd14e
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27663
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/aws-auth/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Things done
 
-diff --git a/pkgs/tools/admin/aws-auth/default.nix b/pkgs/tools/admin/aws-auth/default.nix
-index 6d03a95d96a4..9f36a6403a17 100644
---- a/pkgs/tools/admin/aws-auth/default.nix
-+++ b/pkgs/tools/admin/aws-auth/default.nix
-@@ -11,15 +11,15 @@ stdenv.mkDerivation rec {
-     sha256 = "095j9zqxra8hi2iyz0y4azs9yigy5f6alqkfmv180pm75nbc031g";
-   };
- 
--  buildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
--  phases = [ "installPhase" ];
-+  dontBuild = true;
- 
-   # copy script and set $PATH
-   installPhase = ''
--    mkdir -p $out/bin
--    cp $src/aws-auth.sh $out/bin/aws-auth
--    wrapProgram $out/bin/aws-auth --prefix PATH : ${awscli}/bin:${jq}/bin
-+    install -D $src/aws-auth.sh $out/bin/aws-auth
-+    wrapProgram $out/bin/aws-auth \
-+      --prefix PATH : ${stdenv.lib.makeBinPath [ awscli jq ]}
-   '';
- 
-   meta = {
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) (none?)
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27663
+base-commit: ac4c567c3603c5106862f144c21037f6ad76c0ad
