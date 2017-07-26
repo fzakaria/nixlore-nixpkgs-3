@@ -1,15 +1,25 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Semi-automated Emacs package updates
-Date: Wed, 26 Jul 2017 19:37:25 +0000
-Message-ID: <27667.c318159468@nixpkgs.nixlore.dev>
-In-Reply-To: <27667@nixpkgs.nixlore.dev>
-References: <27667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
+Date: Wed, 26 Jul 2017 19:47:38 +0000
+Message-ID: <27657.c318161946@nixpkgs.nixlore.dev>
+In-Reply-To: <27657@nixpkgs.nixlore.dev>
+References: <27657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27667#issuecomment-318159468
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-318161946
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdorman, thanks for your PR! By analyzing the history of the files in this pull request, we identified @puffnfresh and @ttuegel to be potential reviewers.
+I have replaced
+```
+                addToRPath "$dir"
+                break
+```
+with
+```
+                addToRPath "$dir"
+                libs["$file"]=
+```
+because we do not want to add a directory for a library provided by a previous directory. `addToRPath` prevents duplicates. `libs["$file"]=` is instantaneous, whereas `unset libs["$file"]` takes noticeable time.
