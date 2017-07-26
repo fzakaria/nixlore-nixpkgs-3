@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
-Date: Wed, 26 Jul 2017 13:54:44 +0000
-Message-ID: <27536.c318059975@nixpkgs.nixlore.dev>
-In-Reply-To: <27536@nixpkgs.nixlore.dev>
-References: <27536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbd: 2.0.3 -> 2.0.4
+Date: Wed, 26 Jul 2017 13:58:54 +0000
+Message-ID: <27304.merged.1501077534@nixpkgs.nixlore.dev>
+In-Reply-To: <27304@nixpkgs.nixlore.dev>
+References: <27304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#issuecomment-318059975
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27304
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, yesterday got back to `__LINKEDIT` problems.
+Merged into staging as fd43b508775dd9490cc1314c4239ab48265d4529.
