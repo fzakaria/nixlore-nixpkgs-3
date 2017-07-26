@@ -1,17 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld-wrapper incurs 10 second overhead per link for large projects
-Date: Wed, 26 Jul 2017 09:16:13 +0000
-Message-ID: <27609.c317997494@nixpkgs.nixlore.dev>
-In-Reply-To: <27609@nixpkgs.nixlore.dev>
-References: <27609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baudline: use jack2 instead of jack1
+Date: Wed, 26 Jul 2017 09:25:16 +0000
+Message-ID: <27655.c317999802@nixpkgs.nixlore.dev>
+In-Reply-To: <27655@nixpkgs.nixlore.dev>
+References: <27655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27609#issuecomment-317997494
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27655#issuecomment-317999802
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej Looks good to me.
+So it really doesn't work? I thought jack1 and jack2 were compatible: https://github.com/jackaudio/jackaudio.github.com/wiki/Q_difference_jack1_jack2
 
-@nh2 If we're going the C++ rewrite route, we should rewrite the entire ld-wrapper in C++ (and incorporate expand-response-params), rather than have a shell script calling out into some disparate C++ programs.
+If jack1 can work under _some_ circumstances, I'd prefer to just change "jack = libjack2" in all-packages.nix instead, because that preserves the "API".
