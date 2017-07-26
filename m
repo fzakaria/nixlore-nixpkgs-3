@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] faker: 0.0.4 -> 0.7.17 (and related changes)
-Date: Wed, 26 Jul 2017 08:06:09 +0000
-Message-ID: <27106.c317980430@nixpkgs.nixlore.dev>
-In-Reply-To: <27106@nixpkgs.nixlore.dev>
-References: <27106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] KDE PIM Applications
+Date: Wed, 26 Jul 2017 08:28:46 +0000
+Message-ID: <27224.c317985746@nixpkgs.nixlore.dev>
+In-Reply-To: <27224@nixpkgs.nixlore.dev>
+References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106#issuecomment-317980430
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224#issuecomment-317985746
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good! I'll just wait till some of the rebuilding is finished and then merge this.
+I can get the GUI of kmail visible with this:
+```
+export QT_PLUGIN_PATH="/nix/store/4mr1rflvn9s25h9c6mykry7b422nxh0p-qtbase-5.9.0-bin/lib/qt-5.9/plugins"
+kmail
+```
+which then gives this error:
+```
+The Email program encountered a fatal error and will terminate now. The error was: Unable to obtain agent type ''.
+```
