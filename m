@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-generate-config: update default to use grub for UEFI as well
-Date: Wed, 26 Jul 2017 02:23:54 +0000
-Message-ID: <18731.closed.1501035834@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2017 13:12:17 +0000
+Message-ID: <18731.c318048813@nixpkgs.nixlore.dev>
 In-Reply-To: <18731@nixpkgs.nixlore.dev>
 References: <18731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18731
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18731#issuecomment-318048813
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@grahamc, fine by me 😊
