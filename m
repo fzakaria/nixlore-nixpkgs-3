@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 1.9.5 -> 1.9.7
-Date: Wed, 26 Jul 2017 01:31:22 +0000
-Message-ID: <27293.c317920357@nixpkgs.nixlore.dev>
-In-Reply-To: <27293@nixpkgs.nixlore.dev>
-References: <27293@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/=E2=80=A6/swap.nix:_don't_create_a_LUKS_h?= =?utf-8?q?eader_for_randomEncryption?=
+Date: Wed, 26 Jul 2017 01:35:34 +0000
+Message-ID: <27188.c317920960@nixpkgs.nixlore.dev>
+In-Reply-To: <27188@nixpkgs.nixlore.dev>
+References: <27188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27293#issuecomment-317920357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27188#issuecomment-317920960
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What if the version part is wildcarded too?
+I think we should merge this. @gentoofreak are you saying we shouldn't? IMO this is a serious bug.
