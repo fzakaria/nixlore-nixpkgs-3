@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyrus-sasl: Add saslauthd service and LDAP support
-Date: Thu, 20 Jul 2017 18:23:53 +0000
-Message-ID: <26419.merged.1500575033@nixpkgs.nixlore.dev>
-In-Reply-To: <26419@nixpkgs.nixlore.dev>
-References: <26419@nixpkgs.nixlore.dev>
+Subject: Re: OpenCV contrib python build fails
+Date: Wed, 26 Jul 2017 17:00:31 +0000
+Message-ID: <26304.c318117342@nixpkgs.nixlore.dev>
+In-Reply-To: <26304@nixpkgs.nixlore.dev>
+References: <26304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26419
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26304#issuecomment-318117342
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00b6ac7bd3f6909674a80b0c02ddf48afd415608.
+So those links should I think be
+
+- https://github.com/opencv/opencv/blob/3.2.0/modules/python/src2/gen2.py#L871
+
+because we have 3.2.0.
