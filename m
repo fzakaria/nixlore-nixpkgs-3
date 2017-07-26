@@ -1,15 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: kernel: nf_conntrack: table full, dropping packet
-Date: Tue, 25 Jul 2017 20:35:07 +0000
-Message-ID: <12987.c317864019@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2017 12:34:06 +0000
+Message-ID: <12987.c318039603@nixpkgs.nixlore.dev>
 In-Reply-To: <12987@nixpkgs.nixlore.dev>
 References: <12987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12987#issuecomment-317864019
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12987#issuecomment-318039603
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll have a look at what other distributions are doing. But I think kernel tuning like this should be up to the administrator of the machine.
+@fpletz That's a great idea, thanks :smile:.
+
+My personal opinion: I would leave it as it is but we could consider adding a note (e.g. to the description of `networking.firewall.enable`). But if most other distributions are doing something different we should do that as well.
+
+Reasons:
+- This should only be a problem during a (D)DoS-Attack, which would probably overload the server anyway (just an assumption tho).
+- For most use-cases (Desktop/Laptop, home server, "normal" server, etc.) this shouldn't become a problem.
+- An Administrator of a very high traffic server should be aware of this and check/change the defaults. At least he can't really blame a default firewall :)
