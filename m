@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/=E2=80=A6/swap.nix:_don't_create_a_LUKS_h?= =?utf-8?q?eader_for_randomEncryption?=
-Date: Wed, 26 Jul 2017 01:35:34 +0000
-Message-ID: <27188.c317920960@nixpkgs.nixlore.dev>
-In-Reply-To: <27188@nixpkgs.nixlore.dev>
-References: <27188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Terragrunt: 0.12.16 -> 0.12.24
+Date: Wed, 26 Jul 2017 02:46:01 +0000
+Message-ID: <27081.c317931472@nixpkgs.nixlore.dev>
+In-Reply-To: <27081@nixpkgs.nixlore.dev>
+References: <27081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27188#issuecomment-317920960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27081#issuecomment-317931472
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should merge this. @gentoofreak are you saying we shouldn't? IMO this is a serious bug.
+seems already applied in ef78ff84209162532c41c859693a9630dafab971
