@@ -1,19 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
-Date: Wed, 26 Jul 2017 17:15:52 +0000
-Message-ID: <27657.c318121610@nixpkgs.nixlore.dev>
-In-Reply-To: <27657@nixpkgs.nixlore.dev>
-References: <27657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Darwin stdenv to work on 10.13 (backport to 17.03)
+Date: Wed, 26 Jul 2017 17:19:37 +0000
+Message-ID: <27630.c318122591@nixpkgs.nixlore.dev>
+In-Reply-To: <27630@nixpkgs.nixlore.dev>
+References: <27630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-318121610
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27630#issuecomment-318122591
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestions!
-
-When `cd` is successful, it records the previous directory in `$OLDPWD`, and `cd -` is equivalent to `cd "$OLDPWD"`. But I guess that `pushd` is more obvious, so I changed `cd` to `pushd`/`popd`.
-
-Associative array `libs` may only contain entries that start with `lib` and end with `.so`, so `dotglob` which also matches files that start with `.` and `nullglob` that prevents expansion of `*` into `*` in an empty directory are not relevant.
+This is probably safe to merge now that most of trunk has built.
