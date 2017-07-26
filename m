@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 1.7.3 -> 1.7.8
-Date: Wed, 26 Jul 2017 01:27:52 +0000
-Message-ID: <27622.merged.1501032472@nixpkgs.nixlore.dev>
-In-Reply-To: <27622@nixpkgs.nixlore.dev>
-References: <27622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 2.6.0 -> 2.7.0
+Date: Wed, 26 Jul 2017 01:29:27 +0000
+Message-ID: <27571.merged.1501032567@nixpkgs.nixlore.dev>
+In-Reply-To: <27571@nixpkgs.nixlore.dev>
+References: <27571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27571
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a8c13f9df0fbc2f6bd5c30c7be5775884dc9909.
+Merged into master as c683f05a94444028a18078e0931ac461919e9978.
