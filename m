@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baudline: use jack2 instead of jack1
-Date: Wed, 26 Jul 2017 09:25:16 +0000
-Message-ID: <27655.c317999802@nixpkgs.nixlore.dev>
-In-Reply-To: <27655@nixpkgs.nixlore.dev>
-References: <27655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/string: added parseDomain and parseEmail
+Date: Wed, 26 Jul 2017 09:38:55 +0000
+Message-ID: <27648.rc129525907@nixpkgs.nixlore.dev>
+In-Reply-To: <27648.patch.eb9664fcd16f@nixpkgs.nixlore.dev>
+References: <27648@nixpkgs.nixlore.dev> <27648.patch.eb9664fcd16f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27655#issuecomment-317999802
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27648#discussion_r129525907
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it really doesn't work? I thought jack1 and jack2 were compatible: https://github.com/jackaudio/jackaudio.github.com/wiki/Q_difference_jack1_jack2
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -497,4 +497,108 @@ rec {
+> [...]
+> +       => null
+> +  */
+> +  parseEmail = email: (
+> +    with rec {
+> +      b = builtins;
+> +      regex   = "^([^.@][^@]*[^.@]|[^.@])@([^.@][^@]*[^.@]|[^.@])$";
+> +      matched = b.match regex email;
+> +      mayFail = b.tryEval (
 
-If jack1 can work under _some_ circumstances, I'd prefer to just change "jack = libjack2" in all-packages.nix instead, because that preserves the "API".
+Please don't use `tryEval`, it's a horrible function with poorly specified semantics that are not a good match for a purely functional language. It seems to me that an `if-then-else` would work just as well as a series of assertions.
