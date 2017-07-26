@@ -1,15 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshuttle won't build on Darwin
-Date: Wed, 26 Jul 2017 02:37:04 +0000
-Message-ID: <27643.c317930103@nixpkgs.nixlore.dev>
-In-Reply-To: <27643@nixpkgs.nixlore.dev>
-References: <27643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Darwin stdenv to work on 10.13 (backport to 17.03)
+Date: Wed, 26 Jul 2017 02:40:08 +0000
+Message-ID: <27630.r52246571@nixpkgs.nixlore.dev>
+In-Reply-To: <27630@nixpkgs.nixlore.dev>
+References: <27630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27643#issuecomment-317930103
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27630#pullrequestreview-52246571
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like tests shouldn't rely on the host's network configuration, especially since that'll break when we turn the Darwin sandbox back on. I'm surprised this works on Linux, come to think of it.
+Approved.
+
+lgtm but as I noted in chat, I don't feel very qualified to review it :D
+
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
