@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3: Add C++ compiler support for distutils (on non gcc systems)
-Date: Wed, 26 Jul 2017 10:54:44 +0000
-Message-ID: <27649.c318019849@nixpkgs.nixlore.dev>
-In-Reply-To: <27649@nixpkgs.nixlore.dev>
-References: <27649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mailutils: 2.2 -> 3.2
+Date: Wed, 26 Jul 2017 11:33:01 +0000
+Message-ID: <27595.merged.1501068781@nixpkgs.nixlore.dev>
+In-Reply-To: <27595@nixpkgs.nixlore.dev>
+References: <27595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27649#issuecomment-318019849
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27595
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: Thank you for the thorough look at this. This is something that I overlooked and I need to incorporate before we merge!
+Merged into master as 4a787b292abe90c02975849b98c308ebb9b87ad8.
