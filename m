@@ -1,404 +1,296 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cc-wrapper: Unconditionally use @infixSalt@ accross the board
-Date: Wed, 26 Jul 2017 23:15:37 +0000
-Message-ID: <27672.patch.9f1e009975dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] cc-wrapper: Make hygienic
+Date: Wed, 26 Jul 2017 23:15:38 +0000
+Message-ID: <27672.patch.42f35503b56e@nixpkgs.nixlore.dev>
 In-Reply-To: <27672@nixpkgs.nixlore.dev>
 References: <27672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672/commits/9f1e009975dc2d58541de435c74a26afe011542a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672/commits/42f35503b56e293759685e9fb2a66ba75a55c339
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is basically a sed job, in preparation of the next commit. The
-rules are more or less:
-
-  - s"NIX_(.._WRAPPER_)?([a-zA-Z0-9@]*)"NIX_\1@infixSalt@_\2"g
-
-  - except for non-cc-wrapper-specific vars like `NIX_DEBUG`
+See the added comments for what exactly has been done.
 ---
- pkgs/build-support/cc-wrapper/add-flags.sh    | 28 ++++++++---------
- pkgs/build-support/cc-wrapper/cc-wrapper.sh   | 30 +++++++++----------
- pkgs/build-support/cc-wrapper/gnat-wrapper.sh | 24 +++++++--------
- .../cc-wrapper/gnatlink-wrapper.sh            | 12 ++++----
- pkgs/build-support/cc-wrapper/ld-wrapper.sh   | 28 ++++++++---------
- pkgs/build-support/cc-wrapper/setup-hook.sh   |  4 +--
- 6 files changed, 63 insertions(+), 63 deletions(-)
+ pkgs/build-support/cc-wrapper/add-flags.sh  |  75 +++++++++++++
+ pkgs/build-support/cc-wrapper/setup-hook.sh | 116 +++++++++++++++++---
+ pkgs/stdenv/generic/setup.sh                |  13 +++
+ 3 files changed, 189 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
-index 1edfe8bfc753..37b3b4cae86d 100644
+index 37b3b4cae86d..b3a765d38e38 100644
 --- a/pkgs/build-support/cc-wrapper/add-flags.sh
 +++ b/pkgs/build-support/cc-wrapper/add-flags.sh
-@@ -1,37 +1,37 @@
+@@ -1,3 +1,77 @@
++# N.B. It may be a surprise that the derivation-specific variables are exported,
++# since this is just sourced by the wrapped binaries---the end consumers. This
++# is because one wrapper binary may invoke another (e.g. cc invoking ld). In
++# that case, it is cheaper/better to not repeat this step and let the forked
++# wrapped binary just inherit the work of the forker's wrapper script.
++
++# Accumulate prefixes for taking in the right input parameters. See setup-hook
++# for details.
++declare -a role_prefixes=()
++if [[ -n "${NIX_CC_WRAPPER_@infixSalt@_TARGET_BUILD:-}" ]]; then
++    role_prefixes+=(_BUILD)
++fi
++if [[ -n "${NIX_CC_WRAPPER_@infixSalt@_TARGET_HOST:-}" ]]; then
++    role_prefixes+=('')
++fi
++if [[ -n "${NIX_CC_WRAPPER_@infixSalt@_TARGET_TARGET:-}" ]]; then
++    role_prefixes+=(_TARGET)
++fi
++
++# For each role we serve, we accumulate the input parameters into our own
++# cc-wrapper-derivation-specific environment variables.
++for pre in "${role_prefixes[@]}"; do
++    # We need to mangle names for hygiene, but also take parameters/overrides
++    # from the environment.
++    slurpUnsalted () {
++        case "$1" in
++            CC_WRAPPER_*)
++                local firstPre=NIX_CC_WRAPPER_
++                local varname="${1#CC_WRAPPER_}"
++                ;;
++            LD_WRAPPER_*)
++                local firstPre=NIX_LD_WRAPPER_
++                local varname="${1#LD_WRAPPER_}"
++                ;;
++            *)
++                local firstPre=NIX_
++                local varname="$1"
++                ;;
++        esac
++        local inputVar="${firstPre}${pre}${varname}"
++        local outputVar="${firstPre}@infixSalt@_${varname}"
++        local delimiter=''
++        if [[ -n "${!outputVar:-}" && -n "${!inputVar:-}" ]]; then
++            delimiter=' '
++        fi
++        # Easiest to just do this to deal with either the input or (old) output.
++        set +u
++        export ${outputVar}+="${delimiter}${!inputVar}"
++        set -u
++    }
++
++    slurpUnsalted CC_WRAPPER_START_HOOK
++    slurpUnsalted CC_WRAPPER_EXEC_HOOK
++    slurpUnsalted LD_WRAPPER_START_HOOK
++    slurpUnsalted LD_WRAPPER_EXEC_HOOK
++
++    slurpUnsalted CFLAGS_COMPILE
++    slurpUnsalted CFLAGS_LINK
++    slurpUnsalted CXXSTDLIB_COMPILE
++    slurpUnsalted CXXSTDLIB_LINK
++    slurpUnsalted DONT_SET_RPATH
++    slurpUnsalted GNATFLAGS_COMPILE
++    slurpUnsalted IGNORE_LD_THROUGH_GCC
++    slurpUnsalted LDFLAGS
++    slurpUnsalted LDFLAGS_BEFORE
++    slurpUnsalted LDFLAGS_AFTER
++    slurpUnsalted LDFLAGS_HARDEN
++
++    slurpUnsalted SET_BUILD_ID
++    slurpUnsalted DONT_SET_RPATH
++    slurpUnsalted ENFORCE_NO_NATIVE
++done
++unset -f slurpUnsalted
++
  # `-B@out@/bin' forces cc to use ld-wrapper.sh when calling ld.
--export NIX_CFLAGS_COMPILE="-B@out@/bin/ $NIX_CFLAGS_COMPILE"
-+export NIX_@infixSalt@_CFLAGS_COMPILE="-B@out@/bin/ $NIX_@infixSalt@_CFLAGS_COMPILE"
+ export NIX_@infixSalt@_CFLAGS_COMPILE="-B@out@/bin/ $NIX_@infixSalt@_CFLAGS_COMPILE"
  
- # Export and assign separately in order that a failing $(..) will fail
- # the script.
- 
- if [ -e @out@/nix-support/libc-cflags ]; then
--    export NIX_CFLAGS_COMPILE
--    NIX_CFLAGS_COMPILE="$(< @out@/nix-support/libc-cflags) $NIX_CFLAGS_COMPILE"
-+    export NIX_@infixSalt@_CFLAGS_COMPILE
-+    NIX_@infixSalt@_CFLAGS_COMPILE="$(< @out@/nix-support/libc-cflags) $NIX_@infixSalt@_CFLAGS_COMPILE"
+@@ -34,4 +108,5 @@ if [ -e @out@/nix-support/libc-ldflags-before ]; then
+     NIX_@infixSalt@_LDFLAGS_BEFORE="$(< @out@/nix-support/libc-ldflags-before) $NIX_@infixSalt@_LDFLAGS_BEFORE"
  fi
  
- if [ -e @out@/nix-support/cc-cflags ]; then
--    export NIX_CFLAGS_COMPILE
--    NIX_CFLAGS_COMPILE="$(< @out@/nix-support/cc-cflags) $NIX_CFLAGS_COMPILE"
-+    export NIX_@infixSalt@_CFLAGS_COMPILE
-+    NIX_@infixSalt@_CFLAGS_COMPILE="$(< @out@/nix-support/cc-cflags) $NIX_@infixSalt@_CFLAGS_COMPILE"
- fi
- 
- if [ -e @out@/nix-support/gnat-cflags ]; then
--    export NIX_GNATFLAGS_COMPILE
--    NIX_GNATFLAGS_COMPILE="$(< @out@/nix-support/gnat-cflags) $NIX_GNATFLAGS_COMPILE"
-+    export NIX_@infixSalt@_GNATFLAGS_COMPILE
-+    NIX_@infixSalt@_GNATFLAGS_COMPILE="$(< @out@/nix-support/gnat-cflags) $NIX_@infixSalt@_GNATFLAGS_COMPILE"
- fi
- 
- if [ -e @out@/nix-support/libc-ldflags ]; then
--    export NIX_LDFLAGS
--    NIX_LDFLAGS+=" $(< @out@/nix-support/libc-ldflags)"
-+    export NIX_@infixSalt@_LDFLAGS
-+    NIX_@infixSalt@_LDFLAGS+=" $(< @out@/nix-support/libc-ldflags)"
- fi
- 
- if [ -e @out@/nix-support/cc-ldflags ]; then
--    export NIX_LDFLAGS
--    NIX_LDFLAGS+=" $(< @out@/nix-support/cc-ldflags)"
-+    export NIX_@infixSalt@_LDFLAGS
-+    NIX_@infixSalt@_LDFLAGS+=" $(< @out@/nix-support/cc-ldflags)"
- fi
- 
- if [ -e @out@/nix-support/libc-ldflags-before ]; then
--    export NIX_LDFLAGS_BEFORE
--    NIX_LDFLAGS_BEFORE="$(< @out@/nix-support/libc-ldflags-before) $NIX_LDFLAGS_BEFORE"
-+    export NIX_@infixSalt@_LDFLAGS_BEFORE
-+    NIX_@infixSalt@_LDFLAGS_BEFORE="$(< @out@/nix-support/libc-ldflags-before) $NIX_@infixSalt@_LDFLAGS_BEFORE"
- fi
- 
--export NIX_CC_WRAPPER_FLAGS_SET=1
-+export NIX_CC_WRAPPER_@infixSalt@_FLAGS_SET=1
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index 966556566077..ef9df4f968d2 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -11,11 +11,11 @@ if [[ -n "@coreutils_bin@" && -n "@gnugrep_bin@" ]]; then
-     PATH="@coreutils_bin@/bin:@gnugrep_bin@/bin"
- fi
- 
--if [ -n "$NIX_CC_WRAPPER_START_HOOK" ]; then
--    source "$NIX_CC_WRAPPER_START_HOOK"
-+if [ -n "$NIX_CC_WRAPPER_@infixSalt@_START_HOOK" ]; then
-+    source "$NIX_CC_WRAPPER_@infixSalt@_START_HOOK"
- fi
- 
--if [ -z "$NIX_CC_WRAPPER_FLAGS_SET" ]; then
-+if [ -z "$NIX_CC_WRAPPER_@infixSalt@_FLAGS_SET" ]; then
-     source @out@/nix-support/add-flags.sh
- fi
- 
-@@ -63,7 +63,7 @@ while [ "$n" -lt "$nParams" ]; do
-         nonFlagArgs=1
-     elif [ "$p" = -m32 ]; then
-         if [ -e @out@/nix-support/dynamic-linker-m32 ]; then
--            NIX_LDFLAGS+=" -dynamic-linker $(< @out@/nix-support/dynamic-linker-m32)"
-+            NIX_@infixSalt@_LDFLAGS+=" -dynamic-linker $(< @out@/nix-support/dynamic-linker-m32)"
-         fi
-     fi
-     n+=1
-@@ -106,7 +106,7 @@ fi
- 
- 
- # Clear march/mtune=native -- they bring impurity.
--if [ "$NIX_ENFORCE_NO_NATIVE" = 1 ]; then
-+if [ "$NIX_@infixSalt@_ENFORCE_NO_NATIVE" = 1 ]; then
-     rest=()
-     for p in "${params[@]}"; do
-         if [[ "$p" = -m*=native ]]; then
-@@ -120,36 +120,36 @@ fi
- 
- if [[ "$isCpp" = 1 ]]; then
-     if [[ "$cppInclude" = 1 ]]; then
--        NIX_CFLAGS_COMPILE+=" ${NIX_CXXSTDLIB_COMPILE-@default_cxx_stdlib_compile@}"
-+        NIX_@infixSalt@_CFLAGS_COMPILE+=" ${NIX_@infixSalt@_CXXSTDLIB_COMPILE-@default_cxx_stdlib_compile@}"
-     fi
--    NIX_CFLAGS_LINK+=" $NIX_CXXSTDLIB_LINK"
-+    NIX_@infixSalt@_CFLAGS_LINK+=" $NIX_@infixSalt@_CXXSTDLIB_LINK"
- fi
- 
- source @out@/nix-support/add-hardening.sh
- 
- # Add the flags for the C compiler proper.
--extraAfter=($NIX_CFLAGS_COMPILE "${hardeningCFlags[@]}")
-+extraAfter=($NIX_@infixSalt@_CFLAGS_COMPILE "${hardeningCFlags[@]}")
- extraBefore=()
- 
- if [ "$dontLink" != 1 ]; then
- 
-     # Add the flags that should only be passed to the compiler when
-     # linking.
--    extraAfter+=($NIX_CFLAGS_LINK "${hardeningLDFlags[@]}")
-+    extraAfter+=($NIX_@infixSalt@_CFLAGS_LINK "${hardeningLDFlags[@]}")
- 
-     # Add the flags that should be passed to the linker (and prevent
--    # `ld-wrapper' from adding NIX_LDFLAGS again).
--    for i in $NIX_LDFLAGS_BEFORE; do
-+    # `ld-wrapper' from adding NIX_@infixSalt@_LDFLAGS again).
-+    for i in $NIX_@infixSalt@_LDFLAGS_BEFORE; do
-         extraBefore+=("-Wl,$i")
-     done
--    for i in $NIX_LDFLAGS; do
-+    for i in $NIX_@infixSalt@_LDFLAGS; do
-         if [ "${i:0:3}" = -L/ ]; then
-             extraAfter+=("$i")
-         else
-             extraAfter+=("-Wl,$i")
-         fi
-     done
--    export NIX_LDFLAGS_SET=1
-+    export NIX_@infixSalt@_LDFLAGS_SET=1
- fi
- 
- # As a very special hack, if the arguments are just `-v', then don't
-@@ -171,8 +171,8 @@ if [ -n "$NIX_DEBUG" ]; then
-     printf "  %q\n" "${extraAfter[@]}" >&2
- fi
- 
--if [ -n "$NIX_CC_WRAPPER_EXEC_HOOK" ]; then
--    source "$NIX_CC_WRAPPER_EXEC_HOOK"
-+if [ -n "$NIX_CC_WRAPPER_@infixSalt@_EXEC_HOOK" ]; then
-+    source "$NIX_CC_WRAPPER_@infixSalt@_EXEC_HOOK"
- fi
- 
- PATH="$path_backup"
-diff --git a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
-index dd97a07bd19a..33272ba53456 100644
---- a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
-@@ -10,11 +10,11 @@ if [ -n "@coreutils_bin@" ]; then
-     PATH="@coreutils_bin@/bin"
- fi
- 
--if [ -n "$NIX_GNAT_WRAPPER_START_HOOK" ]; then
--    source "$NIX_GNAT_WRAPPER_START_HOOK"
-+if [ -n "$NIX_@infixSalt@_GNAT_WRAPPER_START_HOOK" ]; then
-+    source "$NIX_@infixSalt@_GNAT_WRAPPER_START_HOOK"
- fi
- 
--if [ -z "$NIX_GNAT_WRAPPER_FLAGS_SET" ]; then
-+if [ -z "$NIX_@infixSalt@_GNAT_WRAPPER_FLAGS_SET" ]; then
-     source @out@/nix-support/add-flags.sh
- fi
- 
-@@ -35,7 +35,7 @@ for i in "$@"; do
-         nonFlagArgs=1
-     elif [ "$i" = -m32 ]; then
-         if [ -e @out@/nix-support/dynamic-linker-m32 ]; then
--            NIX_LDFLAGS+=" -dynamic-linker $(< @out@/nix-support/dynamic-linker-m32)"
-+            NIX_@infixSalt@_LDFLAGS+=" -dynamic-linker $(< @out@/nix-support/dynamic-linker-m32)"
-         fi
-     fi
- done
-@@ -72,7 +72,7 @@ fi
- 
- 
- # Clear march/mtune=native -- they bring impurity.
--if [ "$NIX_ENFORCE_NO_NATIVE" = 1 ]; then
-+if [ "$NIX_@infixSalt@_ENFORCE_NO_NATIVE" = 1 ]; then
-     rest=()
-     for p in "${params[@]}"; do
-         if [[ "$p" = -m*=native ]]; then
-@@ -86,7 +86,7 @@ fi
- 
- 
- # Add the flags for the GNAT compiler proper.
--extraAfter=($NIX_GNATFLAGS_COMPILE)
-+extraAfter=($NIX_@infixSalt@_GNATFLAGS_COMPILE)
- extraBefore=()
- 
- if [ "$(basename "$0")x" = "gnatmakex" ]; then
-@@ -95,18 +95,18 @@ fi
- 
- #if [ "$dontLink" != 1 ]; then
- #    # Add the flags that should be passed to the linker (and prevent
--#    # `ld-wrapper' from adding NIX_LDFLAGS again).
--#    for i in $NIX_LDFLAGS_BEFORE; do
-+#    # `ld-wrapper' from adding NIX_@infixSalt@_LDFLAGS again).
-+#    for i in $NIX_@infixSalt@_LDFLAGS_BEFORE; do
- #        extraBefore+=("-largs" "$i")
- #    done
--#    for i in $NIX_LDFLAGS; do
-+#    for i in $NIX_@infixSalt@_LDFLAGS; do
- #        if [ "${i:0:3}" = -L/ ]; then
- #            extraAfter+=("$i")
- #        else
- #            extraAfter+=("-largs" "$i")
- #        fi
- #    done
--#    export NIX_LDFLAGS_SET=1
-+#    export NIX_@infixSalt@_LDFLAGS_SET=1
- #fi
- 
- # Optionally print debug info.
-@@ -119,8 +119,8 @@ if [ -n "$NIX_DEBUG" ]; then
-     printf "  %q\n" "${extraAfter[@]}" >&2
- fi
- 
--if [ -n "$NIX_GNAT_WRAPPER_EXEC_HOOK" ]; then
--    source "$NIX_GNAT_WRAPPER_EXEC_HOOK"
-+if [ -n "$NIX_@infixSalt@_GNAT_WRAPPER_EXEC_HOOK" ]; then
-+    source "$NIX_@infixSalt@_GNAT_WRAPPER_EXEC_HOOK"
- fi
- 
- PATH="$path_backup"
-diff --git a/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh b/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh
-index 3c1a805c3fa3..c84933028522 100644
---- a/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh
-@@ -7,18 +7,18 @@ extraAfter=("--GCC=@out@/bin/gcc")
- extraBefore=()
- 
- ## Add the flags that should be passed to the linker (and prevent
--## `ld-wrapper' from adding NIX_LDFLAGS again).
--#for i in $NIX_LDFLAGS_BEFORE; do
-+## `ld-wrapper' from adding NIX_@infixSalt@_LDFLAGS again).
-+#for i in $NIX_@infixSalt@_LDFLAGS_BEFORE; do
- #    extraBefore+=("-largs" "$i")
- #done
--#for i in $NIX_LDFLAGS; do
-+#for i in $NIX_@infixSalt@_LDFLAGS; do
- #    if [ "${i:0:3}" = -L/ ]; then
- #        extraAfter+=("$i")
- #    else
- #        extraAfter+=("-largs" "$i")
- #    fi
- #done
--#export NIX_LDFLAGS_SET=1
-+#export NIX_@infixSalt@_LDFLAGS_SET=1
- 
- # Optionally print debug info.
- if [ -n "$NIX_DEBUG" ]; then
-@@ -30,8 +30,8 @@ if [ -n "$NIX_DEBUG" ]; then
-     printf "  %q\n" "${extraAfter[@]}" >&2
- fi
- 
--if [ -n "$NIX_GNAT_WRAPPER_EXEC_HOOK" ]; then
--    source "$NIX_GNAT_WRAPPER_EXEC_HOOK"
-+if [ -n "$NIX_@infixSalt@_GNAT_WRAPPER_EXEC_HOOK" ]; then
-+    source "$NIX_@infixSalt@_GNAT_WRAPPER_EXEC_HOOK"
- fi
- 
- exec @prog@ "${extraBefore[@]}" "$@" "${extraAfter[@]}"
-diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-index 6ee66b0e3f2b..fa8875e00b60 100644
---- a/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-@@ -1,5 +1,5 @@
- #! @shell@
--set -e -o pipefail
-+set -eu -o pipefail
- shopt -s nullglob
- 
- path_backup="$PATH"
-@@ -10,11 +10,11 @@ if [ -n "@coreutils_bin@" ]; then
-     PATH="@coreutils_bin@/bin"
- fi
- 
--if [ -n "$NIX_LD_WRAPPER_START_HOOK" ]; then
--    source "$NIX_LD_WRAPPER_START_HOOK"
-+if [ -n "$NIX_LD_WRAPPER_@infixSalt@_START_HOOK" ]; then
-+    source "$NIX_LD_WRAPPER_@infixSalt@_START_HOOK"
- fi
- 
--if [ -z "$NIX_CC_WRAPPER_FLAGS_SET" ]; then
-+if [ -z "$NIX_CC_WRAPPER_@infixSalt@_FLAGS_SET" ]; then
-     source @out@/nix-support/add-flags.sh
- fi
- 
-@@ -24,7 +24,7 @@ source @out@/nix-support/utils.sh
- # Optionally filter out paths not refering to the store.
- expandResponseParams "$@"
- if [[ "$NIX_ENFORCE_PURITY" = 1 && -n "$NIX_STORE"
--        && ( -z "$NIX_IGNORE_LD_THROUGH_GCC" || -z "$NIX_LDFLAGS_SET" ) ]]; then
-+        && ( -z "$NIX_@infixSalt@_IGNORE_LD_THROUGH_GCC" || -z "$NIX_@infixSalt@_LDFLAGS_SET" ) ]]; then
-     rest=()
-     nParams=${#params[@]}
-     declare -i n=0
-@@ -59,19 +59,19 @@ source @out@/nix-support/add-hardening.sh
- extraAfter=("${hardeningLDFlags[@]}")
- extraBefore=()
- 
--if [ -z "$NIX_LDFLAGS_SET" ]; then
--    extraAfter+=($NIX_LDFLAGS)
--    extraBefore+=($NIX_LDFLAGS_BEFORE)
-+if [ -z "$NIX_@infixSalt@_LDFLAGS_SET" ]; then
-+    extraAfter+=($NIX_@infixSalt@_LDFLAGS)
-+    extraBefore+=($NIX_@infixSalt@_LDFLAGS_BEFORE)
- fi
- 
--extraAfter+=($NIX_LDFLAGS_AFTER $NIX_LDFLAGS_HARDEN)
-+extraAfter+=($NIX_@infixSalt@_LDFLAGS_AFTER $NIX_@infixSalt@_LDFLAGS_HARDEN)
- 
- declare -a libDirs
- declare -A libs
- relocatable=
- 
- # Find all -L... switches for rpath, and relocatable flags for build id.
--if [ "$NIX_DONT_SET_RPATH" != 1 ] || [ "$NIX_SET_BUILD_ID" = 1 ]; then
-+if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ] || [ "$NIX_@infixSalt@_SET_BUILD_ID" = 1 ]; then
-     prev=
-     for p in "${extraBefore[@]}" "${params[@]}" "${extraAfter[@]}"; do
-         case "$prev" in
-@@ -108,7 +108,7 @@ fi
- 
- 
- # Add all used dynamic libraries to the rpath.
--if [ "$NIX_DONT_SET_RPATH" != 1 ]; then
-+if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ]; then
-     # For each directory in the library search path (-L...),
-     # see if it contains a dynamic library used by a -l... flag.  If
-     # so, add the directory to the rpath.
-@@ -141,7 +141,7 @@ fi
- 
- # Only add --build-id if this is a final link. FIXME: should build gcc
- # with --enable-linker-build-id instead?
--if [ "$NIX_SET_BUILD_ID" = 1 ] && [ ! "$relocatable" ]; then
-+if [ "$NIX_@infixSalt@_SET_BUILD_ID" = 1 ] && [ ! "$relocatable" ]; then
-     extraAfter+=(--build-id)
- fi
- 
-@@ -156,8 +156,8 @@ if [ -n "$NIX_DEBUG" ]; then
-     printf "  %q\n" "${extraAfter[@]}" >&2
- fi
- 
--if [ -n "$NIX_LD_WRAPPER_EXEC_HOOK" ]; then
--    source "$NIX_LD_WRAPPER_EXEC_HOOK"
-+if [ -n "$NIX_LD_WRAPPER_@infixSalt@_EXEC_HOOK" ]; then
-+    source "$NIX_LD_WRAPPER_@infixSalt@_EXEC_HOOK"
- fi
- 
- PATH="$path_backup"
++# That way forked processes don't againt extend these environment variables
+ export NIX_CC_WRAPPER_@infixSalt@_FLAGS_SET=1
 diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
-index 2bf507ce8dff..360a667a3a5b 100644
+index 360a667a3a5b..c6abd6281d26 100644
 --- a/pkgs/build-support/cc-wrapper/setup-hook.sh
 +++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
-@@ -1,4 +1,4 @@
--addCVars () {
-+ccWrapper_addCVars () {
+@@ -1,21 +1,111 @@
++# CC Wrapper hygiene
++#
++# For at least cross compilation, we need to depend on multiple cc-wrappers at
++# once---specifically up to one per sort of dependency. This follows from having
++# different tools targeting different platforms, and different flags for those
++# tools. For example:
++#
++#   # Flags for compiling (whether or not linking) C code for the...
++#   NIX_BUILD_CFLAGS_COMPILE  # ...build platform
++#   NIX_CFLAGS_COMPILE        # ...host platform
++#   NIX_TARGET_CFLAGS_COMPILE # ...target platform
++#
++# Notice that these platforms are the 3 *relative* to the package using
++# cc-wrapper, not absolute like `x86_64-pc-linux-gnu`.
++#
++# The simplest solution would be to have separate cc-wrappers per (3 intended
++# use-cases * n absolute concrete platforms). For the use-case axis, we would
++# @-splice in 'BUILD_' '' 'TARGET_' to use the write environment variables when
++# building the cc-wrapper, and likewise prefix the binaries' names so they didn't
++# clobber each other on the PATH. But the need for 3x cc-wrappers, along with
++# non-standard name prefixes, is annoying and liable to break packages' build
++# systems.
++#
++# Instead, we opt to have just one cc-wrapper per absolute platform. Matching
++# convention, the binaries' names can just be prefixed with their target
++# platform. On the other hand, that means packages will depend on not just
++# multiple cc-wrappers, but the exact same cc-wrapper derivation multiple ways.
++# That means the exact same cc-wrapper derivation must be able to avoid
++# conflicting with itself, despite the fact that `setup-hook.sh`, the `addCvars`
++# function, and `add-flags.sh` are all communicating with each other with
++# environment variables. Yuck.
++#
++# The basic strategy is:
++#
++#  - Everyone exclusively *adds information* to relative-platform-specific
++#    environment variables, like `NIX_TARGET_CFLAGS_COMPILE`, to communicate
++#    with the wrapped binaries.
++#
++#  - The wrapped binaries will exclusively *read* cc-wrapper-derivation-specific
++#    environment variables distinguished with with `infixSalt`, like
++#    `NIX_@infixSalt@_CFLAGS_COMPILE`.
++#
++#  - `add-flags`, beyond its old task of reading extra flags stuck inside the
++#    cc-wrapper derivation, will convert the relative-platform-specific
++#    variables to cc-wrapper-derivation-specific variables. This conversion is
++#    the only time all but one of the cc-wrapper-derivation-specific variables
++#    are set.
++#
++# This ensures the flow of information is exclusive from
++# relative-platform-specific variables to cc-wrapper-derivation-specific
++# variables. This allows us to support the general case of a many--many relation
++# between relative platforms and cc-wrapper derivations.
++#
++# For more details, read the individual files where the mechanisms used to
++# accomplish this will be individually documented.
++
++
++# It's fine that any other cc-wrapper will redefine this. Bash functions close
++# over no state, and there's no @-substitutions within, so any redefined
++# function is guaranteed to be exactly the same.
+ ccWrapper_addCVars () {
++    # The `depOffset` describes how the platforms of the dependencies are slid
++    # relative to the depending package. It is brought into scope of the
++    # environment hook defined as the role of the dependency being applied.
++    case $depOffset in
++        -1) local role='BUILD_' ;;
++        0)  local role='' ;;
++        1)  local role='TARGET_' ;;
++        *)  echo "cc-wrapper: Error: Cannot be used with $depOffset-offset deps, " >2;
++            return 1 ;;
++    esac
++
      if [[ -d "$1/include" ]]; then
-         export NIX_CFLAGS_COMPILE+=" ${ccIncludeFlag:--isystem} $1/include"
+-        export NIX_CFLAGS_COMPILE+=" ${ccIncludeFlag:--isystem} $1/include"
++        export NIX_${role}CFLAGS_COMPILE+=" ${ccIncludeFlag:--isystem} $1/include"
      fi
-@@ -16,7 +16,7 @@ addCVars () {
+ 
+     if [[ -d "$1/lib64" && ! -L "$1/lib64" ]]; then
+-        export NIX_LDFLAGS+=" -L$1/lib64"
++        export NIX_${role}LDFLAGS+=" -L$1/lib64"
+     fi
+ 
+     if [[ -d "$1/lib" ]]; then
+-        export NIX_LDFLAGS+=" -L$1/lib"
++        export NIX_${role}LDFLAGS+=" -L$1/lib"
+     fi
+ 
+     if [[ -d "$1/Library/Frameworks" ]]; then
+-        export NIX_CFLAGS_COMPILE+=" -F$1/Library/Frameworks"
++        export NIX_${role}CFLAGS_COMPILE+=" -F$1/Library/Frameworks"
      fi
  }
  
--envHooks+=(addCVars)
-+envHooks+=(ccWrapper_addCVars)
++# Since the same cc-wrapper derivation can be depend on in multiple ways, we
++# need to accumulate *each* role (i.e. target platform relative the depending
++# derivation) in which the cc-wrapper derivation is used.
++# `NIX_CC_WRAPPER_@infixSalt@_TARGET_*` tracks this (needs to be an exported env
++# var so can't use fancier data structures).
++#
++# We also need to worry about what role is being added on *this* invocation of
++# setup-hook, which `role` tracks.
++if [ -n "${crossConfig:-}" ]; then
++    export NIX_CC_WRAPPER_@infixSalt@_TARGET_BUILD=1
++    role="BUILD_"
++else
++    export NIX_CC_WRAPPER_@infixSalt@_TARGET_HOST=1
++    role=""
++fi
++
++# Eventually the exact sort of env-hook we create will depend on the role. This
++# is because based on what relative platform we are targeting, we use different
++# dependencies.
+ envHooks+=(ccWrapper_addCVars)
  
  # Note 1: these come *after* $out in the PATH (see setup.sh).
- # Note 2: phase separation makes this look useless to shellcheck.
+@@ -41,16 +131,12 @@ if [ -n "@coreutils_bin@" ]; then
+     addToSearchPath _PATH @coreutils_bin@/bin
+ fi
+ 
+-if [ -z "${crossConfig:-}" ]; then
+-    ENV_PREFIX=""
+-else
+-    ENV_PREFIX="BUILD_"
+-fi
++# Export tool environment variables so various build systems use the right ones.
+ 
+-export NIX_${ENV_PREFIX}CC=@out@
++export NIX_${role}CC=@out@
+ 
+-export ${ENV_PREFIX}CC=@named_cc@
+-export ${ENV_PREFIX}CXX=@named_cxx@
++export ${role}CC=@named_cc@
++export ${role}CXX=@named_cxx@
+ 
+ for CMD in \
+     cpp \
+@@ -59,9 +145,9 @@ do
+     if
+         PATH=$_PATH type -p "@binPrefix@$CMD" > /dev/null
+     then
+-        export "${ENV_PREFIX}$(echo "$CMD" | tr "[:lower:]" "[:upper:]")=@binPrefix@${CMD}";
++        export "${role}$(echo "$CMD" | tr "[:lower:]" "[:upper:]")=@binPrefix@${CMD}";
+     fi
+ done
+ 
+-# No local scope available for sourced files
+-unset ENV_PREFIX
++# No local scope in sourced file
++unset role
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index dc3369f6611c..81ed1c635e17 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -336,8 +336,20 @@ fi
+ 
+ # Set the relevant environment variables to point to the build inputs
+ # found above.
++#
++# These `depOffset`s tell the env hook what sort of dependency
++# (ignoring propagatedness) is being passed to the env hook. In a real
++# language, we'd append a closure with this information to the
++# relevant env hook array, but bash doesn't have closures, so it's
++# easier to just pass this in.
++
+ _addToNativeEnv() {
+     local pkg="$1"
++    if [[ -n "${crossConfig:-}" ]]; then
++        local -i depOffset=-1
++    else
++        local -i depOffset=0
++    fi
+ 
+     # Run the package-specific hooks set by the setup-hook scripts.
+     runHook envHook "$pkg"
+@@ -349,6 +361,7 @@ done
+ 
+ _addToCrossEnv() {
+     local pkg="$1"
++    local -i depOffset=0
+ 
+     # Run the package-specific hooks set by the setup-hook scripts.
+     runHook crossEnvHook "$pkg"
