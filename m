@@ -1,15 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: support for aarch64 via binary bootstrap
-Date: Wed, 26 Jul 2017 11:34:57 +0000
-Message-ID: <27651.c318027578@nixpkgs.nixlore.dev>
-In-Reply-To: <27651@nixpkgs.nixlore.dev>
-References: <27651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: apply a patch to fix common gold linker problem
+Date: Wed, 26 Jul 2017 12:05:51 +0000
+Message-ID: <27584.c318033675@nixpkgs.nixlore.dev>
+In-Reply-To: <27584@nixpkgs.nixlore.dev>
+References: <27584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27651#issuecomment-318027578
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27584#issuecomment-318033675
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Darwin build keeps failing, despite my rebases. The log doesn't suggest it's caused by my changes. Is the CI buid for Darwin broken?
+@peti I don't want to hit "Delete branch" for you, in case you need the branch still. If not, could you? :D
