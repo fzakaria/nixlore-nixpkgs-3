@@ -1,20 +1,24 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Tue, 25 Jul 2017 18:25:04 +0000
-Message-ID: <24711.c317826234@nixpkgs.nixlore.dev>
-In-Reply-To: <24711@nixpkgs.nixlore.dev>
-References: <24711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: Fail loudly when misused
+Date: Wed, 26 Jul 2017 04:25:30 +0000
+Message-ID: <24944.rc129479438@nixpkgs.nixlore.dev>
+In-Reply-To: <24944.patch.e1d46c0c4d3b@nixpkgs.nixlore.dev>
+References: <24944@nixpkgs.nixlore.dev> <24944.patch.e1d46c0c4d3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-317826234
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#discussion_r129479438
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All I did was
+> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> @@ -24,6 +24,10 @@ makeWrapper() {
+>      local params varName value command separator n fileNames
+>      local argv0 flagsBefore flags
+>  
+> +    # We should only be wrapping executable files.
+> +    [[ -f "${original}" && -x "${original}" ]] || \
+> +        die "makeWrapper cannot be invoked on ${prog} because it is not an executable file"
 
-```
-nixpkgs.config.allowUnfreePredicate = p: (builtins.parseDrvName p.name).name == "nvidia-x11";
-hardware.bumblebee.enable = true;
-```
+Shouldn't that be ```${original}``` instead of ```${prog}``` ?
