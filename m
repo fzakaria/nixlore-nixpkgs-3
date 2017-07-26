@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
-Date: Wed, 26 Jul 2017 18:40:11 +0000
-Message-ID: <27657.rc129661038@nixpkgs.nixlore.dev>
-In-Reply-To: <27657.patch.4964b104b946@nixpkgs.nixlore.dev>
-References: <27657@nixpkgs.nixlore.dev> <27657.patch.4964b104b946@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox won't compile on current Nixos Unstable
+Date: Wed, 26 Jul 2017 18:41:29 +0000
+Message-ID: <27666.c318145113@nixpkgs.nixlore.dev>
+In-Reply-To: <27666@nixpkgs.nixlore.dev>
+References: <27666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#discussion_r129661038
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27666#issuecomment-318145113
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-> @@ -135,10 +141,10 @@ if [ "$NIX_DONT_SET_RPATH" != 1 ]; then
-> [...]
->      # the link time chosen objects will be those of runtime linking.
-> -    for i in ${libDirs[@]}; do
-> -        for j in ${libs[@]}; do
-> -            if [ -f "$i/lib$j.so" ]; then
-> -                addToRPath $i
-> +    for dir in "${libDirs[@]}"; do
-> +        for file in "$dir"/lib*.so; do
-> +            if [ "${libs[${file##*/}]}" ]; then
-
-Is it possible for `file` to bind a path with a trailing slash?
+Oh, boo, did Oracle re-release the extPack?! -.- I'll take a look when I have a moment
