@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME certificate generation fails with "The client sent an unacceptable anti-replay nonce :: JWS has invalid anti-replay nonce"
-Date: Tue, 25 Jul 2017 18:38:48 +0000
-Message-ID: <23947.closed.1501007928@nixpkgs.nixlore.dev>
-In-Reply-To: <23947@nixpkgs.nixlore.dev>
-References: <23947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cleanup maintainer script gnome.sh
+Date: Wed, 26 Jul 2017 02:18:28 +0000
+Message-ID: <23750.merged.1501035508@nixpkgs.nixlore.dev>
+In-Reply-To: <23750@nixpkgs.nixlore.dev>
+References: <23750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23947
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23750
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as de8b6ddc72e0f051568495e2e117c72357623a33.
