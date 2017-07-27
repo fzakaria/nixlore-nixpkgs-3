@@ -1,15 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaapiIntelG45H264: init at 1.8.2
-Date: Thu, 27 Jul 2017 10:14:30 +0000
-Message-ID: <26963.c318320791@nixpkgs.nixlore.dev>
-In-Reply-To: <26963@nixpkgs.nixlore.dev>
-References: <26963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Yade: init at 2017.01a
+Date: Thu, 27 Jul 2017 10:16:48 +0000
+Message-ID: <26873.rc129804323@nixpkgs.nixlore.dev>
+In-Reply-To: <26873.patch.488bc5ba36bc@nixpkgs.nixlore.dev>
+References: <26873@nixpkgs.nixlore.dev> <26873.patch.488bc5ba36bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26963#issuecomment-318320791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26873#discussion_r129804323
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Typically we only add stable releases to Nixpkgs. This is an experimental branch and I would think would also be used only by very few. Do you think it is worth adding it to the package set, considering it needs to be maintained (in this case by yourself) as well? Technically, this PR looks good to me.
+> diff --git a/pkgs/applications/science/physics/yade/default.nix b/pkgs/applications/science/physics/yade/default.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +boost, cgal, loki, pythonFull, eigen3_3, bzip2, zlib, openblas, vtk, gmp, gts, metis,
+> +mpfr, suitesparse, glib, pcre } :
+> +
+> +let 
+> +
+> +  pythonPackages = python27Packages;
+> +
+> +    minieigen = pythonPackages.buildPythonPackage rec {
+
+indentation
