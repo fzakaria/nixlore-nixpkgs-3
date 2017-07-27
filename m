@@ -1,17 +1,37 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add test for ACME
-Date: Thu, 27 Jul 2017 18:23:13 +0000
-Message-ID: <27683.r52743375@nixpkgs.nixlore.dev>
-In-Reply-To: <27683@nixpkgs.nixlore.dev>
-References: <27683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make gcc5 a nativeBuildInput for OpenCV.
+Date: Thu, 27 Jul 2017 18:36:15 +0000
+Message-ID: <27694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27683#pullrequestreview-52743375
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27694
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome work!
+###### Motivation for this change
+Previously `gcc5` was a runtime dependency of `opencv` if CUDA was enabled, this fixes that.
 
-Can't we factor Boulder into a proper package and a NixOS service? Maybe not very general purpose for now but still -- putting everything into one test seems painful to me.
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27694
+base-commit: 63d7b6ee291999b257018950b11d530ae43ead4b
