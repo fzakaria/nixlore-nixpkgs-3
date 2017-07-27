@@ -1,25 +1,38 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "konimex" <konimex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Maildir option not taken into account in postfix
-Date: Thu, 27 Jul 2017 14:44:21 +0000
-Message-ID: <27689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nawk: init at 20121220
+Date: Thu, 27 Jul 2017 14:47:21 +0000
+Message-ID: <27690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27689
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27690
+X-GitHub-Login: konimex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-After seeing the notice about the deprecation of `extraConfig` in `/nixos/modules/services/mail/postfix.nix`, I decided to change my configuration, and spent some time trying to get postfix to still deliver my mail into `~/Maildir`.
+This is the "one true" AWK implementation as described in the book "The AWK Programming Language".
 
-I was using `home_mailbox = Maildir/` before. I don't know what the direction is for the new postfix configuration, but not being able to configure that is a problem.
+###### Things done
 
-## Technical details
+Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
 
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-17.09pre111388.00512470ec
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27689
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27690
+base-commit: 732207f456fdf9b20771af01721abe7771ec2d60
