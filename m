@@ -1,15 +1,26 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Wed, 26 Jul 2017 23:17:25 +0000
-Message-ID: <26805.c318210476@nixpkgs.nixlore.dev>
-In-Reply-To: <26805@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdupes: init at 1.8
+Date: Thu, 27 Jul 2017 07:29:11 +0000
+Message-ID: <26920.c318282284@nixpkgs.nixlore.dev>
+In-Reply-To: <26920@nixpkgs.nixlore.dev>
+References: <26920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-318210476
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26920#issuecomment-318282284
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pulled out the bulk of the `cc-wrapper` changes in https://github.com/NixOS/nixpkgs/pull/27672 . There's still plenty to debate with just that :) so head on over!
+On Darwin
+```
+In file included from act_dedupefiles.c:4:
+
+./jdupes.h:23:10: fatal error: 'linux/btrfs.h' file not found
+
+#include <linux/btrfs.h>
+
+         ^~~~~~~~~~~~~~~
+
+1 error generated.
+```
