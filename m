@@ -1,69 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/doc: document networking.interfaces module changes
-Date: Thu, 27 Jul 2017 14:33:47 +0000
-Message-ID: <27688.patch.065175475197@nixpkgs.nixlore.dev>
-In-Reply-To: <27688@nixpkgs.nixlore.dev>
-References: <27688@nixpkgs.nixlore.dev>
+Subject: Maildir option not taken into account in postfix
+Date: Thu, 27 Jul 2017 14:44:21 +0000
+Message-ID: <27689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27688/commits/06517547519737cd4c719b0c8ef78d046816f57e
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27689
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1803.xml | 40 +++++++++++++++++++---
- 1 file changed, 36 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
-index 2494e487da15..09d34b6f0356 100644
---- a/nixos/doc/manual/release-notes/rl-1803.xml
-+++ b/nixos/doc/manual/release-notes/rl-1803.xml
-@@ -261,10 +261,42 @@ following incompatible changes:</para>
-   </listitem>
-   <listitem>
-     <para>
--      The option <option>services.xserver.desktopManager.default</option> is now <literal>none</literal> by default.
--      An assertion failure is thrown if WM's and DM's default are <literal>none</literal>.
--      To explicitly run a plain X session without and DM or WM, the newly introduced option <option>services.xserver.plainX</option>
--      must be set to true.
-+      In the module <option>networking.interfaces.&lt;name&gt;</option> the
-+      following options have been removed:
-+      <itemizedlist>
-+        <listitem>
-+          <para><option>ipAddress</option></para>
-+        </listitem>
-+        <listitem>
-+          <para><option>ipv6Address</option></para>
-+        </listitem>
-+        <listitem>
-+          <para><option>prefixLength</option></para>
-+        </listitem>
-+        <listitem>
-+          <para><option>ipv6PrefixLength</option></para>
-+        </listitem>
-+        <listitem>
-+          <para><option>subnetMask</option></para>
-+        </listitem>
-+      </itemizedlist>
-+      To assign static addresses to an interface the options
-+      <option>ipv4.addresses</option> and <option>ipv6.addresses</option>
-+      should be used instead.
-+      The options <option>ip4</option> and <option>ip6</option> have been
-+      renamed to <option>ipv4.addresses</option> <option>ipv6.addresses</option>
-+      respectively.
-+      The new options <option>ipv4.routes</option> and <option>ipv6.routes</option>
-+      have been added to set up static routing.
-+    </para>
-+  </listitem>
-+  <listitem>
-+    <para>
-+      The option <option>services.xserver.desktopManager.default</option> is now
-+      <literal>none</literal> by default. An assertion failure is thrown if WM's
-+      and DM's default are <literal>none</literal>.
-+      To explicitly run a plain X session without and DM or WM, the newly
-+      introduced option <option>services.xserver.plainX</option> must be set to true.
-     </para>
-   </listitem>
-   <listitem>
+After seeing the notice about the deprecation of `extraConfig` in `/nixos/modules/services/mail/postfix.nix`, I decided to change my configuration, and spent some time trying to get postfix to still deliver my mail into `~/Maildir`.
+
+I was using `home_mailbox = Maildir/` before. I don't know what the direction is for the new postfix configuration, but not being able to configure that is a problem.
+
+## Technical details
+
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+17.09pre111388.00512470ec
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27689
