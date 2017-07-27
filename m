@@ -1,15 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openmw-tes3mp: init at 0.6.0
-Date: Thu, 27 Jul 2017 10:55:26 +0000
-Message-ID: <27646.c318329181@nixpkgs.nixlore.dev>
-In-Reply-To: <27646@nixpkgs.nixlore.dev>
-References: <27646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add test for ACME
+Date: Thu, 27 Jul 2017 11:46:01 +0000
+Message-ID: <27683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27646#issuecomment-318329181
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27683
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar Got rid of that stuff, thank you! It was useful only for further possible invocations of tes3mp-deploy.sh by user. This overall doesn't fit nixpkgs way, instead user may just override this package.
+Currently this is only a very basic test which gets certificates via the `enableACME` option of the `nginx` module.
+
+However the main reason why I'm not directly merging and putting this up for review is that the complexity here lies in the support-modules needed for the test. The support modules are for running a [Boulder](https://github.com/letsencrypt/boulder) instance along with a DNS resolver (as a separate module).
+
+For details about the implementation, see the commit messages and the comments at the start of the respective support modules.
+
+Cc: @qknight
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27683
+base-commit: 107d931b4431927b569ba3281bab2aaa4516bc76
