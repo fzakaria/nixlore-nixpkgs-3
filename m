@@ -1,19 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baudline: use jack2 instead of jack1
-Date: Thu, 27 Jul 2017 22:24:37 +0000
-Message-ID: <27655.c318503578@nixpkgs.nixlore.dev>
-In-Reply-To: <27655@nixpkgs.nixlore.dev>
-References: <27655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
+Date: Thu, 27 Jul 2017 22:25:55 +0000
+Message-ID: <27657.c318503812@nixpkgs.nixlore.dev>
+In-Reply-To: <27657@nixpkgs.nixlore.dev>
+References: <27657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27655#issuecomment-318503578
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-318503812
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon: I haven't tested jack in years. I read https://github.com/NixOS/nixpkgs/issues/11079 yesterday, thanks. Sounds to me that, perhaps among other things, we have a jack1 packaging issue.
+> This shoud take care of the last 1/3 second you observed in #27609 (comment)
 
-How about changing this PR so that it only flips "jack = libjack2" in all-packages.nix (preserve expression signature). Assuming the two jack implementations _are_ interchangeable, that change feels more appropriate.
+@orivej I've tested it now with commit 2533ffe9f, but that time is still there (timestamps in seconds):
 
-What do you think?
+```
+1501193661.451 - beginning of ld-wrapper
+1501193661.479 - just before while [ $n -lt $nParams ]; do
+1501193661.832 - just after done of that loop
+1501193661.995 - just before call to actual ld.gold
+```
