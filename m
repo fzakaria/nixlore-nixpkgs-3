@@ -1,24 +1,24 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
-Date: Thu, 27 Jul 2017 22:25:55 +0000
-Message-ID: <27657.c318503812@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jul 2017 22:26:01 +0000
+Message-ID: <27657.c318503841@nixpkgs.nixlore.dev>
 In-Reply-To: <27657@nixpkgs.nixlore.dev>
 References: <27657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-318503812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-318503841
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This shoud take care of the last 1/3 second you observed in #27609 (comment)
+Also, could we remove the `exec`?
 
-@orivej I've tested it now with commit 2533ffe9f, but that time is still there (timestamps in seconds):
+```diff
+-exec @prog@ ${extraBefore[@]} "${params[@]}" ${extra[@]}
++@prog@ ${extraBefore[@]} "${params[@]}" ${extra[@]}
+```
 
-```
-1501193661.451 - beginning of ld-wrapper
-1501193661.479 - just before while [ $n -lt $nParams ]; do
-1501193661.832 - just after done of that loop
-1501193661.995 - just before call to actual ld.gold
-```
+Then the true `ld.gold` will appear as a child of the wrapper in ps and htop, which makes debugging and measuring much easier, and lets us trivially notice if we accidentally regress the time in the wrapper in the future.
+
+With the current `exec`, the extra time spent in the wrapper is indistinguishable from the time spent in the actual linker.
