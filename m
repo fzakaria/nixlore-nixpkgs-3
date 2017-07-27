@@ -1,461 +1,479 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/networking-interfaces: rename IP addresses/routes options
-Date: Thu, 27 Jul 2017 14:33:44 +0000
-Message-ID: <27688.patch.c1bed05e3417@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/tests: rename IP addresses/routes options
+Date: Thu, 27 Jul 2017 14:33:45 +0000
+Message-ID: <27688.patch.e239c1e5820b@nixpkgs.nixlore.dev>
 In-Reply-To: <27688@nixpkgs.nixlore.dev>
 References: <27688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27688/commits/c1bed05e341756f7fdfa73035c7f1e078e49be3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27688/commits/e239c1e5820bdbb3d94ccc46e2d6756b0d37057d
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../doc/manual/configuration/ipv4-config.xml  |  2 +-
- .../doc/manual/configuration/ipv6-config.xml  |  2 +-
- nixos/lib/build-vms.nix                       |  4 +-
- nixos/modules/services/networking/dhcpcd.nix  |  2 +-
- .../tasks/network-interfaces-scripted.nix     | 12 +--
- .../tasks/network-interfaces-systemd.nix      | 10 +-
- nixos/modules/tasks/network-interfaces.nix    | 95 +++++++------------
- nixos/tests/networking.nix                    | 56 ++++++-----
- 8 files changed, 72 insertions(+), 111 deletions(-)
+ .../virtualisation/virtualbox-host.nix        |  2 +-
+ nixos/tests/bittorrent.nix                    |  6 ++---
+ nixos/tests/cjdns.nix                         |  9 ++++---
+ nixos/tests/containers-bridge.nix             |  4 ++--
+ nixos/tests/containers-extra_veth.nix         |  6 ++---
+ nixos/tests/containers-hosts.nix              |  6 ++---
+ nixos/tests/containers-macvlans.nix           |  8 +++----
+ .../tests/containers-physical_interfaces.nix  | 24 +++++++++----------
+ nixos/tests/containers-reloadable.nix         |  2 +-
+ nixos/tests/containers-restart_networking.nix | 14 +++++------
+ nixos/tests/ferm.nix                          |  8 +++----
+ nixos/tests/initrd-network-ssh/default.nix    |  4 +---
+ nixos/tests/nat.nix                           |  2 +-
+ nixos/tests/networking.nix                    | 22 ++++++++---------
+ nixos/tests/nsd.nix                           | 22 ++++++++++-------
+ nixos/tests/quagga.nix                        |  2 +-
+ 16 files changed, 74 insertions(+), 67 deletions(-)
 
-diff --git a/nixos/doc/manual/configuration/ipv4-config.xml b/nixos/doc/manual/configuration/ipv4-config.xml
-index 053501b1736d..68238b547d60 100644
---- a/nixos/doc/manual/configuration/ipv4-config.xml
-+++ b/nixos/doc/manual/configuration/ipv4-config.xml
-@@ -12,7 +12,7 @@ interfaces.  However, you can configure an interface manually as
- follows:
+diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
+index bb0c38bd4eb8..91a46ac852b2 100644
+--- a/nixos/modules/virtualisation/virtualbox-host.nix
++++ b/nixos/modules/virtualisation/virtualbox-host.nix
+@@ -124,7 +124,7 @@ in
+           '';
+       };
  
- <programlisting>
--networking.interfaces.eth0.ip4 = [ { address = "192.168.1.2"; prefixLength = 24; } ];
-+networking.interfaces.eth0.ipv4.addresses = [ { address = "192.168.1.2"; prefixLength = 24; } ];
- </programlisting>
- 
- Typically you’ll also want to set a default gateway and set of name
-diff --git a/nixos/doc/manual/configuration/ipv6-config.xml b/nixos/doc/manual/configuration/ipv6-config.xml
-index 6d9e0a164e9e..74a21e18ec3f 100644
---- a/nixos/doc/manual/configuration/ipv6-config.xml
-+++ b/nixos/doc/manual/configuration/ipv6-config.xml
-@@ -26,7 +26,7 @@ boot.kernel.sysctl."net.ipv6.conf.eth0.disable_ipv6" = true;
- DHCPv6. You can configure an interface manually:
- 
- <programlisting>
--networking.interfaces.eth0.ip6 = [ { address = "fe00:aa:bb:cc::2"; prefixLength = 64; } ];
-+networking.interfaces.eth0.ipv6.addresses = [ { address = "fe00:aa:bb:cc::2"; prefixLength = 64; } ];
- </programlisting>
- </para>
- 
-diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
-index 4685fe6914a2..e14105f5f011 100644
---- a/nixos/lib/build-vms.nix
-+++ b/nixos/lib/build-vms.nix
-@@ -51,7 +51,7 @@ rec {
-             let
-               interfacesNumbered = zipLists config.virtualisation.vlans (range 1 255);
-               interfaces = flip map interfacesNumbered ({ fst, snd }:
--                nameValuePair "eth${toString snd}" { ip4 =
-+                nameValuePair "eth${toString snd}" { ipv4.addresses =
-                   [ { address = "192.168.${toString fst}.${toString m.snd}";
-                       prefixLength = 24;
-                   } ];
-@@ -64,7 +64,7 @@ rec {
-                   networking.interfaces = listToAttrs interfaces;
- 
-                   networking.primaryIPAddress =
--                    optionalString (interfaces != []) (head (head interfaces).value.ip4).address;
-+                    optionalString (interfaces != []) (head (head interfaces).value.ipv4.addresses).address;
- 
-                   # Put the IP addresses of all VMs in this machine's
-                   # /etc/hosts file.  If a machine has multiple
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index d283c7624335..d10b72ecf058 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
+-    networking.interfaces.vboxnet0.ip4 = [ { address = "192.168.56.1"; prefixLength = 24; } ];
++    networking.interfaces.vboxnet0.ipv4.addresses = { address = "192.168.56.1"; prefixLength = 24; };
+     # Make sure NetworkManager won't assume this interface being up
+     # means we have internet access.
+     networking.networkmanager.unmanaged = ["vboxnet0"];
+diff --git a/nixos/tests/bittorrent.nix b/nixos/tests/bittorrent.nix
+index 3a718a798315..50c98664660a 100644
+--- a/nixos/tests/bittorrent.nix
++++ b/nixos/tests/bittorrent.nix
 @@ -16,7 +16,7 @@ let
-   # Don't start dhcpcd on explicitly configured interfaces or on
-   # interfaces that are part of a bridge, bond or sit device.
-   ignoredInterfaces =
--    map (i: i.name) (filter (i: if i.useDHCP != null then !i.useDHCP else i.ip4 != [ ] || i.ipAddress != null) interfaces)
-+    map (i: i.name) (filter (i: if i.useDHCP != null then !i.useDHCP else i.ipv4.addresses != [ ]) interfaces)
-     ++ mapAttrsToList (i: _: i) config.networking.sits
-     ++ concatLists (attrValues (mapAttrs (n: v: v.interfaces) config.networking.bridges))
-     ++ concatLists (attrValues (mapAttrs (n: v: v.interfaces) config.networking.vswitches))
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index 28bbc27a2693..66732ce7732e 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -20,14 +20,8 @@ let
-     "sys-subsystem-net-devices-${escapeSystemdPath interface}.device";
+   miniupnpdConf = nodes: pkgs.writeText "miniupnpd.conf"
+     ''
+       ext_ifname=eth1
+-      listening_ip=${(pkgs.lib.head nodes.router.config.networking.interfaces.eth2.ip4).address}/24
++      listening_ip=${(pkgs.lib.head nodes.router.config.networking.interfaces.eth2.ipv4.addresses).address}/24
+       allow 1024-65535 192.168.2.0/24 1024-65535
+     '';
  
-   interfaceIps = i:
--    i.ip4 ++ optionals cfg.enableIPv6 i.ip6
--    ++ optional (i.ipAddress != null) {
--      address = i.ipAddress;
--      prefixLength = i.prefixLength;
--    } ++ optional (cfg.enableIPv6 && i.ipv6Address != null) {
--      address = i.ipv6Address;
--      prefixLength = i.ipv6PrefixLength;
--    };
-+    i.ipv4.addresses
-+    ++ optionals cfg.enableIPv6 i.ipv6.addresses;
+@@ -56,7 +56,7 @@ in
+         { environment.systemPackages = [ pkgs.transmission ];
+           virtualisation.vlans = [ 2 ];
+           networking.defaultGateway =
+-            (pkgs.lib.head nodes.router.config.networking.interfaces.eth2.ip4).address;
++            (pkgs.lib.head nodes.router.config.networking.interfaces.eth2.ipv4.addresses).address;
+           networking.firewall.enable = false;
+         };
  
-   destroyBond = i: ''
-     while true; do
-@@ -207,7 +201,7 @@ let
-                 state="/run/nixos/network/routes/${i.name}"
-                 mkdir -p $(dirname "$state")
+@@ -84,7 +84,7 @@ in
+       # Create the torrent.
+       $tracker->succeed("mkdir /tmp/data");
+       $tracker->succeed("cp ${file} /tmp/data/test.tar.bz2");
+-      $tracker->succeed("transmission-create /tmp/data/test.tar.bz2 -p -t http://${(pkgs.lib.head nodes.tracker.config.networking.interfaces.eth1.ip4).address}:6969/announce -o /tmp/test.torrent");
++      $tracker->succeed("transmission-create /tmp/data/test.tar.bz2 -p -t http://${(pkgs.lib.head nodes.tracker.config.networking.interfaces.eth1.ipv4.addresses).address}:6969/announce -o /tmp/test.torrent");
+       $tracker->succeed("chmod 644 /tmp/test.torrent");
  
--                ${flip concatMapStrings (i.ipv4Routes ++ i.ipv6Routes) (route:
-+                ${flip concatMapStrings (i.ipv4.routes ++ i.ipv6.routes) (route:
-                   let
-                     cidr = "${route.address}/${toString route.prefixLength}";
-                     via = optionalString (route.via != null) ''via "${route.via}"'';
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index be7f52a76def..c640e886fca8 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -9,14 +9,8 @@ let
-   interfaces = attrValues cfg.interfaces;
+       # Start the tracker.  !!! use a less crappy tracker
+diff --git a/nixos/tests/cjdns.nix b/nixos/tests/cjdns.nix
+index 466663799241..4d3b58abc6e5 100644
+--- a/nixos/tests/cjdns.nix
++++ b/nixos/tests/cjdns.nix
+@@ -12,7 +12,6 @@ let
+       # the sequence of address assignment less stochastic.
+       networking.useDHCP = false;
  
-   interfaceIps = i:
--    i.ip4 ++ optionals cfg.enableIPv6 i.ip6
--    ++ optional (i.ipAddress != null) {
--      address = i.ipAddress;
--      prefixLength = i.prefixLength;
--    } ++ optional (cfg.enableIPv6 && i.ipv6Address != null) {
--      address = i.ipv6Address;
--      prefixLength = i.ipv6PrefixLength;
--    };
-+    i.ipv4.addresses
-+    ++ optionals cfg.enableIPv6 i.ipv6.addresses;
+-      networking.interfaces.eth1.prefixLength = 24;
+       # CJDNS output is incompatible with the XML log.
+       systemd.services.cjdns.serviceConfig.StandardOutput = "null";
+       #networking.firewall.enable = true;
+@@ -49,7 +48,9 @@ import ./make-test.nix ({ pkgs, ...} : {
  
-   dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "both" else "none";
+           { imports = [ basicConfig ];
  
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 6f8ee147649d..5036b701bd86 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, utils, stdenv, ... }:
-+{ config, options, lib, pkgs, utils, stdenv, ... }:
+-          networking.interfaces.eth1.ipAddress = "192.168.0.2";
++          networking.interfaces.eth1.ipv4.addresses = [
++            { address = "192.168.0.2"; prefixLength = 24; }
++          ];
  
- with lib;
- with utils;
-@@ -182,7 +182,6 @@ let
-   interfaceOpts = { name, ... }: {
+           services.cjdns =
+             { UDPInterface =
+@@ -76,7 +77,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+             CJDNS_ADMIN_PASSWORD=FOOBAR
+           '';
  
-     options = {
--
-       name = mkOption {
-         example = "eth0";
-         type = types.str;
-@@ -209,7 +208,7 @@ let
-         '';
+-          networking.interfaces.eth1.ipAddress = "192.168.0.1";
++          networking.interfaces.eth1.ipv4.addresses = [
++            { address = "192.168.0.1"; prefixLength = 24; }
++          ];
+ 
+           services.cjdns =
+             { authorizedPasswords = [ carolPassword ];
+diff --git a/nixos/tests/containers-bridge.nix b/nixos/tests/containers-bridge.nix
+index b8d4759684cc..dfef46a2ada4 100644
+--- a/nixos/tests/containers-bridge.nix
++++ b/nixos/tests/containers-bridge.nix
+@@ -26,8 +26,8 @@ import ./make-test.nix ({ pkgs, ...} : {
+       };
+       networking.interfaces = {
+         br0 = {
+-          ip4 = [{ address = hostIp; prefixLength = 24; }];
+-          ip6 = [{ address = hostIp6; prefixLength = 7; }];
++          ipv4.addresses = [{ address = hostIp; prefixLength = 24; }];
++          ipv6.addresses = [{ address = hostIp6; prefixLength = 7; }];
+         };
        };
  
--      ip4 = mkOption {
-+      ipv4.addresses = mkOption {
-         default = [ ];
-         example = [
-           { address = "10.0.0.1"; prefixLength = 16; }
-@@ -221,7 +220,7 @@ let
-         '';
+diff --git a/nixos/tests/containers-extra_veth.nix b/nixos/tests/containers-extra_veth.nix
+index 6339c8c558b9..df3f3354b2d9 100644
+--- a/nixos/tests/containers-extra_veth.nix
++++ b/nixos/tests/containers-extra_veth.nix
+@@ -21,11 +21,11 @@ import ./make-test.nix ({ pkgs, ...} : {
+       };
+       networking.interfaces = {
+         br0 = {
+-          ip4 = [{ address = "192.168.0.1"; prefixLength = 24; }];
+-          ip6 = [{ address = "fc00::1"; prefixLength = 7; }];
++          ipv4.addresses = [{ address = "192.168.0.1"; prefixLength = 24; }];
++          ipv6.addresses = [{ address = "fc00::1"; prefixLength = 7; }];
+         };
+         br1 = {
+-          ip4 = [{ address = "192.168.1.1"; prefixLength = 24; }];
++          ipv4.addresses = [{ address = "192.168.1.1"; prefixLength = 24; }];
+         };
        };
  
--      ip6 = mkOption {
-+      ipv6.addresses = mkOption {
-         default = [ ];
-         example = [
-           { address = "fdfd:b3f0:482::1"; prefixLength = 48; }
-@@ -233,7 +232,7 @@ let
-         '';
-       };
+diff --git a/nixos/tests/containers-hosts.nix b/nixos/tests/containers-hosts.nix
+index c7a85f190a5d..df1ef6d14936 100644
+--- a/nixos/tests/containers-hosts.nix
++++ b/nixos/tests/containers-hosts.nix
+@@ -13,9 +13,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+       virtualisation.vlans = [];
  
--      ipv4Routes = mkOption {
-+      ipv4.routes = mkOption {
-         default = [];
-         example = [
-           { address = "10.0.0.0"; prefixLength = 16; }
-@@ -245,7 +244,7 @@ let
-         '';
-       };
- 
--      ipv6Routes = mkOption {
-+      ipv6.routes = mkOption {
-         default = [];
-         example = [
-           { address = "fdfd:b3f0::"; prefixLength = 48; }
-@@ -257,53 +256,6 @@ let
-         '';
-       };
- 
--      ipAddress = mkOption {
--        default = null;
--        example = "10.0.0.1";
--        type = types.nullOr types.str;
--        description = ''
--          IP address of the interface.  Leave empty to configure the
--          interface using DHCP.
--        '';
+       networking.bridges.br0.interfaces = [];
+-      networking.interfaces.br0 = {
+-        ip4 = [ { address = "10.11.0.254"; prefixLength = 24; } ];
 -      };
--
--      prefixLength = mkOption {
--        default = null;
--        example = 24;
--        type = types.nullOr types.int;
--        description = ''
--          Subnet mask of the interface, specified as the number of
--          bits in the prefix (<literal>24</literal>).
--        '';
--      };
--
--      subnetMask = mkOption {
--        default = null;
--        description = ''
--          Defunct, supply the prefix length instead.
--        '';
--      };
--
--      ipv6Address = mkOption {
--        default = null;
--        example = "2001:1470:fffd:2098::e006";
--        type = types.nullOr types.str;
--        description = ''
--          IPv6 address of the interface.  Leave empty to configure the
--          interface using NDP.
--        '';
--      };
--
--      ipv6PrefixLength = mkOption {
--        default = 64;
--        example = 64;
--        type = types.int;
--        description = ''
--          Subnet mask of the interface, specified as the number of
--          bits in the prefix (<literal>64</literal>).
--        '';
--      };
--
-       macAddress = mkOption {
-         default = null;
-         example = "00:11:22:33:44:55";
-@@ -375,6 +327,32 @@ let
-       name = mkDefault name;
-     };
- 
-+    # Renamed or removed options
-+    imports =
-+      let
-+        defined = x: x != "_mkMergedOptionModule";
-+      in [
-+        (mkRenamedOptionModule [ "ip4" ] [ "ipv4" "addresses"])
-+        (mkRenamedOptionModule [ "ip6" ] [ "ipv6" "addresses"])
-+        (mkRemovedOptionModule [ "subnetMask" ] ''
-+          Supply a prefix length instead; use option
-+          networking.interfaces.<name>.ipv{4,6}.addresses'')
-+        (mkMergedOptionModule
-+          [ [ "ipAddress" ] [ "prefixLength" ] ]
-+          [ "ipv4" "addresses" ]
-+          (cfg: with cfg;
-+            optional (defined ipAddress && defined prefixLength)
-+            { address = ipAddress; prefixLength = prefixLength; }))
-+        (mkMergedOptionModule
-+          [ [ "ipv6Address" ] [ "ipv6PrefixLength" ] ]
-+          [ "ipv6" "addresses" ]
-+          (cfg: with cfg;
-+            optional (defined ipv6Address && defined ipv6PrefixLength)
-+            { address = ipv6Address; prefixLength = ipv6PrefixLength; }))
-+
-+        ({ options.warnings = options.warnings; })
++      networking.interfaces.br0.ipv4.addresses = [
++        { address = "10.11.0.254"; prefixLength = 24; }
 +      ];
-+
+ 
+       # Force /etc/hosts to be the only source for host name resolution
+       environment.etc."nsswitch.conf".text = lib.mkForce ''
+diff --git a/nixos/tests/containers-macvlans.nix b/nixos/tests/containers-macvlans.nix
+index 721f98481497..390dc4ad2c29 100644
+--- a/nixos/tests/containers-macvlans.nix
++++ b/nixos/tests/containers-macvlans.nix
+@@ -26,9 +26,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+           interface = "eth1";
+           mode = "bridge";
+         };
+-        networking.interfaces.eth1.ip4 = lib.mkForce [];
++        networking.interfaces.eth1.ipv4.addresses = lib.mkForce [];
+         networking.interfaces.mv-eth1-host = {
+-          ip4 = [ { address = "192.168.1.1"; prefixLength = 24; } ];
++          ipv4.addresses = [ { address = "192.168.1.1"; prefixLength = 24; } ];
+         };
+ 
+         containers.test1 = {
+@@ -37,7 +37,7 @@ import ./make-test.nix ({ pkgs, ...} : {
+ 
+           config = {
+             networking.interfaces.mv-eth1 = {
+-              ip4 = [ { address = containerIp1; prefixLength = 24; } ];
++              ipv4.addresses = [ { address = containerIp1; prefixLength = 24; } ];
+             };
+           };
+         };
+@@ -48,7 +48,7 @@ import ./make-test.nix ({ pkgs, ...} : {
+ 
+           config = {
+             networking.interfaces.mv-eth1 = {
+-              ip4 = [ { address = containerIp2; prefixLength = 24; } ];
++              ipv4.addresses = [ { address = containerIp2; prefixLength = 24; } ];
+             };
+           };
+         };
+diff --git a/nixos/tests/containers-physical_interfaces.nix b/nixos/tests/containers-physical_interfaces.nix
+index a3b0b29951bf..bd1228b8e37d 100644
+--- a/nixos/tests/containers-physical_interfaces.nix
++++ b/nixos/tests/containers-physical_interfaces.nix
+@@ -16,9 +16,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+           interfaces = [ "eth1" ];
+ 
+           config = {
+-            networking.interfaces.eth1 = {
+-              ip4 = [ { address = "10.10.0.1"; prefixLength = 24; } ];
+-            };
++            networking.interfaces.eth1.ipv4.addresses = [
++              { address = "10.10.0.1"; prefixLength = 24; }
++            ];
+             networking.firewall.enable = false;
+           };
+         };
+@@ -33,9 +33,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+ 
+         config = {
+           networking.bridges.br0.interfaces = [ "eth1" ];
+-          networking.interfaces.br0 = {
+-            ip4 = [ { address = "10.10.0.2"; prefixLength = 24; } ];
+-          };
++          networking.interfaces.br0.ipv4.addresses = [
++            { address = "10.10.0.2"; prefixLength = 24; }
++          ];
+           networking.firewall.enable = false;
+         };
+       };
+@@ -54,9 +54,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+             interfaces = [ "eth1" ];
+             mode = "active-backup";
+           };
+-          networking.interfaces.bond0 = {
+-            ip4 = [ { address = "10.10.0.3"; prefixLength = 24; } ];
+-          };
++          networking.interfaces.bond0.ipv4.addresses = [
++            { address = "10.10.0.3"; prefixLength = 24; }
++          ];
+           networking.firewall.enable = false;
+         };
+       };
+@@ -76,9 +76,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+             mode = "active-backup";
+           };
+           networking.bridges.br0.interfaces = [ "bond0" ];
+-          networking.interfaces.br0 = {
+-            ip4 = [ { address = "10.10.0.4"; prefixLength = 24; } ];
+-          };
++          networking.interfaces.br0.ipv4.addresses = [
++            { address = "10.10.0.4"; prefixLength = 24; }
++          ];
+           networking.firewall.enable = false;
+         };
+       };
+diff --git a/nixos/tests/containers-reloadable.nix b/nixos/tests/containers-reloadable.nix
+index b5867c6f6ab1..5fb42f2272b3 100644
+--- a/nixos/tests/containers-reloadable.nix
++++ b/nixos/tests/containers-reloadable.nix
+@@ -11,7 +11,7 @@ let
+ 
+     # prevent make-test.nix to change IP
+     networking.interfaces = {
+-      eth1.ip4 = lib.mkOverride 0 [ ];
++      eth1.ipv4.addresses = lib.mkOverride 0 [ ];
+     };
    };
+ in {
+diff --git a/nixos/tests/containers-restart_networking.nix b/nixos/tests/containers-restart_networking.nix
+index 086d056c51cd..f68c9b07759b 100644
+--- a/nixos/tests/containers-restart_networking.nix
++++ b/nixos/tests/containers-restart_networking.nix
+@@ -11,7 +11,7 @@ let
+       config = {
+         networking.firewall.enable = false;
+         networking.firewall.allowPing = true;
+-        networking.interfaces.eth0.ip4 = [
++        networking.interfaces.eth0.ipv4.addresses = [
+           { address = "192.168.1.122"; prefixLength = 24; }
+         ];
+       };
+@@ -33,8 +33,8 @@ in import ./make-test.nix ({ pkgs, lib, ...} :
+         rstp = false;
+       };
+       networking.interfaces = {
+-        eth1.ip4 = lib.mkOverride 0 [ ];
+-        br0.ip4 = [{ address = "192.168.1.1"; prefixLength = 24; }];
++        eth1.ipv4.addresses = lib.mkOverride 0 [ ];
++        br0.ipv4.addresses = [ { address = "192.168.1.1"; prefixLength = 24; } ];
+       };
  
-   hexChars = stringToCharacters "0123456789abcdef";
-@@ -511,7 +489,7 @@ in
-     networking.interfaces = mkOption {
-       default = {};
-       example =
--        { eth0.ip4 = [ {
-+        { eth0.ipv4 = [ {
-             address = "131.211.84.78";
-             prefixLength = 25;
-           } ];
-@@ -990,13 +968,10 @@ in
+     };
+@@ -44,8 +44,8 @@ in import ./make-test.nix ({ pkgs, lib, ...} :
+         rstp = false;
+       };
+       networking.interfaces = {
+-        eth1.ip4 = lib.mkOverride 0 [ ];
+-        br0.ip4 = [{ address = "192.168.1.2"; prefixLength = 24; }];
++        eth1.ipv4.addresses = lib.mkOverride 0 [ ];
++        br0.ipv4.addresses = [ { address = "192.168.1.2"; prefixLength = 24; } ];
+       };
+     };
+     client_eth1_rstp = { lib, pkgs, ... }: client_base // {
+@@ -54,8 +54,8 @@ in import ./make-test.nix ({ pkgs, lib, ...} :
+         rstp = true;
+       };
+       networking.interfaces = {
+-        eth1.ip4 = lib.mkOverride 0 [ ];
+-        br0.ip4 = [{ address = "192.168.1.2"; prefixLength = 24; }];
++        eth1.ipv4.addresses = lib.mkOverride 0 [ ];
++        br0.ipv4.addresses =  [ { address = "192.168.1.2"; prefixLength = 24; } ];
+       };
+     };
+   };
+diff --git a/nixos/tests/ferm.nix b/nixos/tests/ferm.nix
+index 8f2a8c01eebc..bb7daae118c0 100644
+--- a/nixos/tests/ferm.nix
++++ b/nixos/tests/ferm.nix
+@@ -11,8 +11,8 @@ import ./make-test.nix ({ pkgs, ...} : {
+         with pkgs.lib;
+         {
+           networking = {
+-            interfaces.eth1.ip6 = mkOverride 0 [ { address = "fd00::2"; prefixLength = 64; } ];
+-            interfaces.eth1.ip4 = mkOverride 0 [ { address = "192.168.1.2"; prefixLength = 24; } ];
++            interfaces.eth1.ipv6.addresses = mkOverride 0 [ { address = "fd00::2"; prefixLength = 64; } ];
++            interfaces.eth1.ipv4.addresses = mkOverride 0 [ { address = "192.168.1.2"; prefixLength = 24; } ];
+           };
+       };
+       server =
+@@ -20,8 +20,8 @@ import ./make-test.nix ({ pkgs, ...} : {
+         with pkgs.lib;
+         {
+           networking = {
+-            interfaces.eth1.ip6 = mkOverride 0 [ { address = "fd00::1"; prefixLength = 64; } ];
+-            interfaces.eth1.ip4 = mkOverride 0 [ { address = "192.168.1.1"; prefixLength = 24; } ];
++            interfaces.eth1.ipv6.addresses = mkOverride 0 [ { address = "fd00::1"; prefixLength = 64; } ];
++            interfaces.eth1.ipv4.addresses = mkOverride 0 [ { address = "192.168.1.1"; prefixLength = 24; } ];
+           };
  
-   config = {
- 
-+    warnings = concatMap (i: i.warnings) interfaces;
-+
-     assertions =
-       (flip map interfaces (i: {
--        assertion = i.subnetMask == null;
--        message = ''
--          The networking.interfaces."${i.name}".subnetMask option is defunct. Use prefixLength instead.
--        '';
--      })) ++ (flip map interfaces (i: {
-         # With the linux kernel, interface name length is limited by IFNAMSIZ
-         # to 16 bytes, including the trailing null byte.
-         # See include/linux/if.h in the kernel sources
-@@ -1005,7 +980,7 @@ in
-           The name of networking.interfaces."${i.name}" is too long, it needs to be less than 16 characters.
-         '';
-       })) ++ (flip map slaveIfs (i: {
--        assertion = i.ip4 == [ ] && i.ipAddress == null && i.ip6 == [ ] && i.ipv6Address == null;
-+        assertion = i.ipv4.addresses == [ ] && i.ipv6.addresses == [ ];
-         message = ''
-           The networking.interfaces."${i.name}" must not have any defined ips when it is a slave.
-         '';
+           services = {
+diff --git a/nixos/tests/initrd-network-ssh/default.nix b/nixos/tests/initrd-network-ssh/default.nix
+index 9d476cb1a967..b1f3d147e862 100644
+--- a/nixos/tests/initrd-network-ssh/default.nix
++++ b/nixos/tests/initrd-network-ssh/default.nix
+@@ -11,9 +11,7 @@ import ../make-test.nix ({ pkgs, lib, ... }:
+       { config, pkgs, ... }:
+       {
+         boot.kernelParams = [
+-          "ip=${
+-            (head config.networking.interfaces.eth1.ip4).address
+-          }:::255.255.255.0::eth1:none"
++          "ip=${config.networking.primaryIPAddress}:::255.255.255.0::eth1:none"
+         ];
+         boot.initrd.network = {
+           enable = true;
+diff --git a/nixos/tests/nat.nix b/nixos/tests/nat.nix
+index a12b7645bc28..7057158a829b 100644
+--- a/nixos/tests/nat.nix
++++ b/nixos/tests/nat.nix
+@@ -35,7 +35,7 @@ import ./make-test.nix ({ pkgs, lib, withFirewall, withConntrackHelpers ? false,
+             { virtualisation.vlans = [ 1 ];
+               networking.firewall.allowPing = true;
+               networking.defaultGateway =
+-                (pkgs.lib.head nodes.router.config.networking.interfaces.eth2.ip4).address;
++                (pkgs.lib.head nodes.router.config.networking.interfaces.eth2.ipv4.addresses).address;
+             }
+             (lib.optionalAttrs withConntrackHelpers {
+               networking.firewall.connectionTrackingModules = [ "ftp" ];
 diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-index e401004ab322..72dbf38ea3a2 100644
+index 72dbf38ea3a2..18f3e1c548bf 100644
 --- a/nixos/tests/networking.nix
 +++ b/nixos/tests/networking.nix
-@@ -21,10 +21,8 @@ let
+@@ -21,8 +21,8 @@ let
          firewall.allowedUDPPorts = [ 547 ];
          interfaces = mkOverride 0 (listToAttrs (flip map vlanIfs (n:
            nameValuePair "eth${toString n}" {
--            ipAddress = "192.168.${toString n}.1";
--            prefixLength = 24;
--            ipv6Address = "fd00:1234:5678:${toString n}::1";
--            ipv6PrefixLength = 64;
-+            ipv4.addresses = [ { address = "192.168.${toString n}.1"; prefixLength = 24;} ];
-+            ipv6.addresses = [ { address = "fd00:1234:5678:${toString n}::1"; prefixLength = 64;} ];
+-            ipv4.addresses = [ { address = "192.168.${toString n}.1"; prefixLength = 24;} ];
+-            ipv6.addresses = [ { address = "fd00:1234:5678:${toString n}::1"; prefixLength = 64;} ];
++            ipv4.addresses = [ { address = "192.168.${toString n}.1"; prefixLength = 24; } ];
++            ipv6.addresses = [ { address = "fd00:1234:5678:${toString n}::1"; prefixLength = 64; } ];
            })));
        };
        services.dhcpd4 = {
-@@ -90,12 +88,12 @@ let
-           firewall.allowPing = true;
-           useDHCP = false;
-           defaultGateway = "192.168.1.1";
--          interfaces.eth1.ip4 = mkOverride 0 [
-+          interfaces.eth1.ipv4.addresses = mkOverride 0 [
-             { address = "192.168.1.2"; prefixLength = 24; }
-             { address = "192.168.1.3"; prefixLength = 32; }
-             { address = "192.168.1.10"; prefixLength = 32; }
-           ];
--          interfaces.eth2.ip4 = mkOverride 0 [
-+          interfaces.eth2.ipv4.addresses = mkOverride 0 [
-             { address = "192.168.2.2"; prefixLength = 24; }
-           ];
-         };
-@@ -143,12 +141,12 @@ let
-           firewall.allowPing = true;
-           useDHCP = true;
-           interfaces.eth1 = {
--            ip4 = mkOverride 0 [ ];
--            ip6 = mkOverride 0 [ ];
-+            ipv4.addresses = mkOverride 0 [ ];
-+            ipv6.addresses = mkOverride 0 [ ];
-           };
-           interfaces.eth2 = {
--            ip4 = mkOverride 0 [ ];
--            ip6 = mkOverride 0 [ ];
-+            ipv4.addresses = mkOverride 0 [ ];
-+            ipv6.addresses = mkOverride 0 [ ];
-           };
-         };
-       };
-@@ -198,10 +196,10 @@ let
-           firewall.allowPing = true;
-           useDHCP = false;
-           interfaces.eth1 = {
--            ip4 = mkOverride 0 [ ];
-+            ipv4.addresses = mkOverride 0 [ ];
-             useDHCP = true;
-           };
--          interfaces.eth2.ip4 = mkOverride 0 [ ];
-+          interfaces.eth2.ipv4.addresses = mkOverride 0 [ ];
-         };
-       };
-       testScript = { nodes, ... }:
-@@ -241,9 +239,9 @@ let
-             interfaces = [ "eth1" "eth2" ];
-             driverOptions.mode = "balance-rr";
-           };
--          interfaces.eth1.ip4 = mkOverride 0 [ ];
--          interfaces.eth2.ip4 = mkOverride 0 [ ];
--          interfaces.bond.ip4 = mkOverride 0
-+          interfaces.eth1.ipv4.addresses = mkOverride 0 [ ];
-+          interfaces.eth2.ipv4.addresses = mkOverride 0 [ ];
-+          interfaces.bond.ipv4.addresses = mkOverride 0
-             [ { inherit address; prefixLength = 30; } ];
-         };
-       };
-@@ -274,7 +272,7 @@ let
-           useNetworkd = networkd;
-           firewall.allowPing = true;
-           useDHCP = false;
--          interfaces.eth1.ip4 = mkOverride 0
-+          interfaces.eth1.ipv4.addresses = mkOverride 0
-             [ { inherit address; prefixLength = 24; } ];
-         };
-       };
-@@ -289,9 +287,9 @@ let
-           firewall.allowPing = true;
-           useDHCP = false;
-           bridges.bridge.interfaces = [ "eth1" "eth2" ];
--          interfaces.eth1.ip4 = mkOverride 0 [ ];
--          interfaces.eth2.ip4 = mkOverride 0 [ ];
--          interfaces.bridge.ip4 = mkOverride 0
-+          interfaces.eth1.ipv4.addresses = mkOverride 0 [ ];
-+          interfaces.eth2.ipv4.addresses = mkOverride 0 [ ];
-+          interfaces.bridge.ipv4.addresses = mkOverride 0
-             [ { address = "192.168.1.1"; prefixLength = 24; } ];
-         };
-       };
-@@ -328,7 +326,7 @@ let
-           firewall.allowPing = true;
-           useDHCP = true;
-           macvlans.macvlan.interface = "eth1";
--          interfaces.eth1.ip4 = mkOverride 0 [ ];
-+          interfaces.eth1.ipv4.addresses = mkOverride 0 [ ];
-         };
-       };
-       testScript = { nodes, ... }:
-@@ -369,9 +367,9 @@ let
-             local = address4;
-             dev = "eth1";
-           };
--          interfaces.eth1.ip4 = mkOverride 0
-+          interfaces.eth1.ipv4.addresses = mkOverride 0
-             [ { address = address4; prefixLength = 24; } ];
--          interfaces.sit.ip6 = mkOverride 0
-+          interfaces.sit.ipv6.addresses = mkOverride 0
-             [ { address = address6; prefixLength = 64; } ];
-         };
-       };
-@@ -410,9 +408,9 @@ let
-             id = 1;
-             interface = "eth0";
-           };
--          interfaces.eth0.ip4 = mkOverride 0 [ ];
--          interfaces.eth1.ip4 = mkOverride 0 [ ];
--          interfaces.vlan.ip4 = mkOverride 0
-+          interfaces.eth0.ipv4.addresses = mkOverride 0 [ ];
-+          interfaces.eth1.ipv4.addresses = mkOverride 0 [ ];
-+          interfaces.vlan.ipv4.addresses = mkOverride 0
-             [ { inherit address; prefixLength = 24; } ];
-         };
-       };
-@@ -538,13 +536,13 @@ let
+@@ -435,13 +435,13 @@ let
+       name = "Virtual";
        machine = {
-         networking.useDHCP = false;
-         networking.interfaces."eth0" = {
+         networking.interfaces."tap0" = {
+-          ip4 = [ { address = "192.168.1.1"; prefixLength = 24; } ];
+-          ip6 = [ { address = "2001:1470:fffd:2096::"; prefixLength = 64; } ];
++          ipv4.addresses = [ { address = "192.168.1.1"; prefixLength = 24; } ];
++          ipv6.addresses = [ { address = "2001:1470:fffd:2096::"; prefixLength = 64; } ];
+           virtual = true;
+         };
+         networking.interfaces."tun0" = {
 -          ip4 = [ { address = "192.168.1.2"; prefixLength = 24; } ];
 -          ip6 = [ { address = "2001:1470:fffd:2097::"; prefixLength = 64; } ];
--          ipv6Routes = [
 +          ipv4.addresses = [ { address = "192.168.1.2"; prefixLength = 24; } ];
 +          ipv6.addresses = [ { address = "2001:1470:fffd:2097::"; prefixLength = 64; } ];
-+          ipv6.routes = [
-             { address = "fdfd:b3f0::"; prefixLength = 48; }
-             { address = "2001:1470:fffd:2098::"; prefixLength = 64; via = "fdfd:b3f0::1"; }
-           ];
--          ipv4Routes = [
-+          ipv4.routes = [
-             { address = "10.0.0.0"; prefixLength = 16; options = { mtu = "1500"; }; }
-             { address = "192.168.2.0"; prefixLength = 24; via = "192.168.1.1"; }
-           ];
+           virtual = true;
+         };
+       };
+@@ -481,9 +481,9 @@ let
+         boot.kernel.sysctl."net.ipv6.conf.all.forwarding" = true;
+         networking = {
+           useNetworkd = networkd;
+-          interfaces.eth1 = {
+-            ipv6Address = "fd00:1234:5678:1::1";
+-            ipv6PrefixLength = 64;
++          interfaces.eth1.ipv6.addresses = singleton {
++            address = "fd00:1234:5678:1::1";
++            prefixLength = 64;
+           };
+         };
+         services.radvd = {
+@@ -509,8 +509,8 @@ let
+           useDHCP = true;
+           interfaces.eth1 = {
+             preferTempAddress = true;
+-            ip4 = mkOverride 0 [ ];
+-            ip6 = mkOverride 0 [ ];
++            ipv4.addresses = mkOverride 0 [ ];
++            ipv6.addresses = mkOverride 0 [ ];
+           };
+         };
+       };
+diff --git a/nixos/tests/nsd.nix b/nixos/tests/nsd.nix
+index 0b1082056f6f..ad4d4f822435 100644
+--- a/nixos/tests/nsd.nix
++++ b/nixos/tests/nsd.nix
+@@ -15,25 +15,31 @@ in import ./make-test.nix ({ pkgs, ...} : {
+     clientv4 = { lib, nodes, ... }: {
+       imports = [ common ];
+       networking.nameservers = lib.mkForce [
+-        nodes.server.config.networking.interfaces.eth1.ipAddress
++        (lib.head nodes.server.config.networking.interfaces.eth1.ipv4.addresses).address
++      ];
++      networking.interfaces.eth1.ipv4.addresses = [
++        { address = "192.168.0.2"; prefixLength = 24; }
+       ];
+-      networking.interfaces.eth1.ipAddress = "192.168.0.2";
+-      networking.interfaces.eth1.prefixLength = 24;
+     };
+ 
+     clientv6 = { lib, nodes, ... }: {
+       imports = [ common ];
+       networking.nameservers = lib.mkForce [
+-        nodes.server.config.networking.interfaces.eth1.ipv6Address
++        (lib.head nodes.server.config.networking.interfaces.eth1.ipv6.addresses).address
++      ];
++      networking.interfaces.eth1.ipv4.addresses = [
++        { address = "dead:beef::2"; prefixLength = 24; }
+       ];
+-      networking.interfaces.eth1.ipv6Address = "dead:beef::2";
+     };
+ 
+     server = { lib, ... }: {
+       imports = [ common ];
+-      networking.interfaces.eth1.ipAddress = "192.168.0.1";
+-      networking.interfaces.eth1.prefixLength = 24;
+-      networking.interfaces.eth1.ipv6Address = "dead:beef::1";
++      networking.interfaces.eth1.ipv4.addresses = [
++        { address = "192.168.0.1"; prefixLength = 24; }
++      ];
++      networking.interfaces.eth1.ipv6.addresses = [
++        { address = "dead:beef::1"; prefixLength = 64; }
++      ];
+       services.nsd.enable = true;
+       services.nsd.interfaces = lib.mkForce [];
+       services.nsd.zones."example.com.".data = ''
+diff --git a/nixos/tests/quagga.nix b/nixos/tests/quagga.nix
+index b9644b4768c0..613180942c41 100644
+--- a/nixos/tests/quagga.nix
++++ b/nixos/tests/quagga.nix
+@@ -8,7 +8,7 @@
+ import ./make-test.nix ({ pkgs, ... }:
+   let
+ 
+-    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ip4).address;
++    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
+ 
+     ospfConf = ''
+       interface eth2
