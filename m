@@ -1,17 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openmw-tes3mp: init at 0.6.0
-Date: Thu, 27 Jul 2017 09:02:46 +0000
-Message-ID: <27646.c318303415@nixpkgs.nixlore.dev>
-In-Reply-To: <27646@nixpkgs.nixlore.dev>
-References: <27646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-auth: init at unstable-2017-07-24
+Date: Thu, 27 Jul 2017 09:15:38 +0000
+Message-ID: <27662.c318306579@nixpkgs.nixlore.dev>
+In-Reply-To: <27662@nixpkgs.nixlore.dev>
+References: <27662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27646#issuecomment-318303415
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27662#issuecomment-318306579
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately `leaveDotGit` makes `fetchgit` nondeterministic now (I have hash mismatches, for example). Can we get by without using it? For example in `ejabberd` I provide `fakegit` which emulates required commands without using `.git`.
+@globin excellent thanks I didn't know about `makeBinPath`
 
-P.S.: Next time when you submit such a PR please prepend a warning about being potentially hazardous to people's free time :D
+@edolstra yeah so i don't know what to do about this...?
