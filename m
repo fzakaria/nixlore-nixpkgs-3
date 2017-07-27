@@ -1,15 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE plasma broken on master
-Date: Thu, 27 Jul 2017 10:03:24 +0000
-Message-ID: <27461.c318318245@nixpkgs.nixlore.dev>
-In-Reply-To: <27461@nixpkgs.nixlore.dev>
-References: <27461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] KDE PIM Applications
+Date: Thu, 27 Jul 2017 10:48:07 +0000
+Message-ID: <27224.c318327617@nixpkgs.nixlore.dev>
+In-Reply-To: <27224@nixpkgs.nixlore.dev>
+References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27461#issuecomment-318318245
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224#issuecomment-318327617
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KDE on latest unstable today is perfectly fine here.
+The situation with _Configure KMail_ is even weirder.
+
+it works when kmail is started from KRunner or `xterm`, but not if it is started from konsole.
+
+And sending mails does not work yet because the kio plugin for smtp is not found.
+```
+akonadi_maildispatcher_agent(589)/kf5.kio.core unknown: couldn't create slave: "klauncher said: Kon de plug-in 'kf5/kio/smtp' niet vinden.\n
+```
