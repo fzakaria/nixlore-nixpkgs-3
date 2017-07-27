@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE plasma broken on master
-Date: Thu, 27 Jul 2017 14:26:48 +0000
-Message-ID: <27461.closed.1501165608@nixpkgs.nixlore.dev>
-In-Reply-To: <27461@nixpkgs.nixlore.dev>
-References: <27461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enable split-output builds for all haskellPackages
+Date: Thu, 27 Jul 2017 14:32:37 +0000
+Message-ID: <27196.c318380140@nixpkgs.nixlore.dev>
+In-Reply-To: <27196@nixpkgs.nixlore.dev>
+References: <27196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27461
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196#issuecomment-318380140
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@peti I agree, but that means you won't be able to update cabal2nix there since it now passes the extra flag to packages.
