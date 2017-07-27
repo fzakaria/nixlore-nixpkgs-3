@@ -1,44 +1,40 @@
-From: "hectorj" <hectorj@users.noreply.github.com>
+From: "hectorj" <hector.jusforgues@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad: 0.5.6 -> 0.6.0
-Date: Thu, 27 Jul 2017 17:38:25 +0000
-Message-ID: <27693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad: 0.5.6 -> 0.6.0
+Date: Thu, 27 Jul 2017 17:38:26 +0000
+Message-ID: <27693.patch.9f408633edd7@nixpkgs.nixlore.dev>
+In-Reply-To: <27693@nixpkgs.nixlore.dev>
+References: <27693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27693/commits/9f408633edd74c04e39f2a27a70aac110fb14a8b
 X-GitHub-Login: hectorj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade to latest released version.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/nomad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Built on my machine, here is what I get:
-```
-$ ./result-bin/bin/nomad version
-Nomad v0.6.0
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27693
-base-commit: 2799a94963aaf37f059b5ed4c0d2b0cf98ba445e
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index ce33fca44759..f607bd9a614d 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "nomad-${version}";
+-  version = "0.5.6";
++  version = "0.6.0";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/hashicorp/nomad";
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     owner = "hashicorp";
+     repo = "nomad";
+     inherit rev;
+-    sha256 = "1ivxsrg8s5fcyhngf8wlrqw6j7s2iggbf9xkr8jnd80cxbcpnksl";
++    sha256 = "1qvpcf2hwrx280qk8gl7sfl23y44k8z7c2vwi0gnzx8vqh0l8ywm";
+   };
+ 
+   meta = with stdenv.lib; {
