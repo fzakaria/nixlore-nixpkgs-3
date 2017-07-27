@@ -1,21 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cheese will not close once a video is recorded, causes spiked CPU usage.
-Date: Mon, 10 Jul 2017 20:22:54 +0000
-Message-ID: <15790.c314224955@nixpkgs.nixlore.dev>
-In-Reply-To: <15790@nixpkgs.nixlore.dev>
-References: <15790@nixpkgs.nixlore.dev>
+Subject: Re: Reduce Elm closure
+Date: Thu, 27 Jul 2017 13:13:23 +0000
+Message-ID: <15800.c318357834@nixpkgs.nixlore.dev>
+In-Reply-To: <15800@nixpkgs.nixlore.dev>
+References: <15800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15790#issuecomment-314224955
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15800#issuecomment-318357834
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the problems with thumbnails and webm-related issues on 17.03 and master.
-
-It doesn't seem to crash on exit in my testing.
-
-Playing with `propagatedUserEnvPkgs` gets problems with missing `gnome-video-effects` to disappear, adding gstreamer bits (like is done in totem or sushi) doesn't seem to be sufficient (I'm no expert here).
-
-Related: #11634 (#247?).
+I'm going to close this, Elm 0.19 ships a single executable so it will be easy to use static haskell dependencies for compiling it with small closure-size.
