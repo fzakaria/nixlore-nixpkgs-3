@@ -1,26 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: make enabling SSL port-specific
-Date: Thu, 27 Jul 2017 02:03:26 +0000
-Message-ID: <27426.rc129739552@nixpkgs.nixlore.dev>
-In-Reply-To: <27426.rc129724328@nixpkgs.nixlore.dev>
-References: <27426@nixpkgs.nixlore.dev> <27426.rc129724328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enable split-output builds for all haskellPackages
+Date: Thu, 27 Jul 2017 03:23:05 +0000
+Message-ID: <27196.c318247930@nixpkgs.nixlore.dev>
+In-Reply-To: <27196@nixpkgs.nixlore.dev>
+References: <27196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27426#discussion_r129739552
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196#issuecomment-318247930
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-> @@ -70,12 +66,24 @@ with lib;
->        '';
->      };
->  
-> -    enableSSL = mkOption {
-> +    addSSL = mkOption {
->        type = types.bool;
->        default = false;
->        description = "Whether to enable SSL (https) support.";
-
-Thank you.
+ghcjs is failing inside a dep with `Setup: haddock-api.cabal: This package requires at least Cabal version 2.0`
