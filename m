@@ -1,32 +1,47 @@
 From: "svniemeijer" <svniemeijer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fix for running Django on Darwin/macOS
-Date: Thu, 27 Jul 2017 13:03:57 +0000
-Message-ID: <27685@nixpkgs.nixlore.dev>
+Subject: Re: Fix for running Django on Darwin/macOS
+Date: Thu, 27 Jul 2017 13:04:23 +0000
+Message-ID: <27685.c318355549@nixpkgs.nixlore.dev>
+In-Reply-To: <27685@nixpkgs.nixlore.dev>
+References: <27685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27685#issuecomment-318355549
 X-GitHub-Login: svniemeijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The latest python Django versions (1.10/1.11) are dependent on GEOS/GDAL.
-The existing patch script `1.10-gis-libs.template.patch` hardcodes a `.so` library as default path, but this should be `.dylib` libraries on Darwin.
-The attached 'patch to the patch' fixes this.
-
-
-### Steps to reproduce
-
-Install Django package on Darwin.
-
-## Technical details
-
-* System: (macOS Sierra 10.12.6)
-* Nix version: (nix-env (Nix) 1.11.13)
-* Nixpkgs version: ("17.09pre111304.5328102325")
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27685
+```diff --git a/django/contrib/gis/gdal/libgdal.py b/django/contrib/gis/gdal/libgdal.py
+--- a/django/contrib/gis/gdal/libgdal.py
++++ b/django/contrib/gis/gdal/libgdal.py
+@@ -17,7 +17,11 @@ try:
+     lib_path = settings.GDAL_LIBRARY_PATH
+ except (AttributeError, EnvironmentError,
+         ImportError, ImproperlyConfigured):
+-    lib_path = None
++    from platform import system as _system
++    if _system() == "Darwin":
++        lib_path = "@gdal@/lib/libgdal.dylib"
++    else:
++        lib_path = "@gdal@/lib/libgdal.so"
+ 
+ if lib_path:
+     lib_names = None
+diff --git a/django/contrib/gis/geos/libgeos.py b/django/contrib/gis/geos/libgeos.py
+--- a/django/contrib/gis/geos/libgeos.py
++++ b/django/contrib/gis/geos/libgeos.py
+@@ -26,7 +26,11 @@ try:
+         lib_path = settings.GEOS_LIBRARY_PATH
+     except (AttributeError, EnvironmentError,
+             ImportError, ImproperlyConfigured):
+-        lib_path = None
++        from platform import system as _system
++        if _system() == "Darwin":
++            lib_path = "@geos@/lib/libgeos_c.dylib"
++        else:
++            lib_path = "@geos@/lib/libgeos_c.so"
+ 
+     # Setting the appropriate names for the GEOS-C library.
+     if lib_path:
+```
