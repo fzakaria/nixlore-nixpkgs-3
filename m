@@ -1,15 +1,44 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "hectorj" <hectorj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/networking-interfaces: make static routes configurable
-Date: Thu, 27 Jul 2017 17:01:00 +0000
-Message-ID: <27688.c318423863@nixpkgs.nixlore.dev>
-In-Reply-To: <27688@nixpkgs.nixlore.dev>
-References: <27688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomad: 0.5.6 -> 0.6.0
+Date: Thu, 27 Jul 2017 17:38:25 +0000
+Message-ID: <27693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27688#issuecomment-318423863
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27693
+X-GitHub-Login: hectorj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`networking.localCommands`?
+###### Motivation for this change
+
+Upgrade to latest released version.
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Built on my machine, here is what I get:
+```
+$ ./result-bin/bin/nomad version
+Nomad v0.6.0
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27693
+base-commit: 2799a94963aaf37f059b5ed4c0d2b0cf98ba445e
