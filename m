@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "remche" <remche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdupes: init at 1.8
-Date: Thu, 27 Jul 2017 12:45:21 +0000
-Message-ID: <26920.c318351211@nixpkgs.nixlore.dev>
-In-Reply-To: <26920@nixpkgs.nixlore.dev>
-References: <26920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Yade: init at 2017.01a
+Date: Thu, 27 Jul 2017 13:41:16 +0000
+Message-ID: <26873.rc129843765@nixpkgs.nixlore.dev>
+In-Reply-To: <26873.rc129805261@nixpkgs.nixlore.dev>
+References: <26873@nixpkgs.nixlore.dev> <26873.rc129805261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26920#issuecomment-318351211
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26873#discussion_r129843765
+X-GitHub-Login: remche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How significant is this package? Using an alias can offer a smoother transition but how many people use this package and is it worth going through that extra effort (how little it is)
+> diff --git a/pkgs/applications/science/physics/yade/default.nix b/pkgs/applications/science/physics/yade/default.nix
+> @@ -0,0 +1,111 @@
+> +{ stdenv, fetchurl, fetchFromGitHub, pkgconfig, cmake, makeWrapper, python27Packages,
+
+yes.
