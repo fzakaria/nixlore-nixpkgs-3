@@ -1,15 +1,41 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "konimex" <konimex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
-Date: Fri, 28 Jul 2017 20:06:20 +0000
-Message-ID: <27657.c318749657@nixpkgs.nixlore.dev>
-In-Reply-To: <27657@nixpkgs.nixlore.dev>
-References: <27657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ostree: 2016.11 -> 2017.9
+Date: Fri, 28 Jul 2017 20:46:50 +0000
+Message-ID: <27728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-318749657
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27728
+X-GitHub-Login: konimex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This all looks great. Have you been testing this on macOS? We have a slightly different `ld` and although the options are mostly the same, I'd want to make sure that none of the changes break anything there.
+###### Motivation for this change
+
+Self-explanatory.
+
+Pinging @copumpkin, maintainer of this package. More testing may be needed.
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"
+`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27728
+base-commit: 8d8eae163ff7c837ed4a205ac5aeb13571283c5b
