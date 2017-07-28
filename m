@@ -1,15 +1,21 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make gcc5 a nativeBuildInput for OpenCV.
-Date: Fri, 28 Jul 2017 15:09:34 +0000
-Message-ID: <27694.c318678449@nixpkgs.nixlore.dev>
-In-Reply-To: <27694@nixpkgs.nixlore.dev>
-References: <27694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Improvements for Prosody
+Date: Fri, 28 Jul 2017 15:11:58 +0000
+Message-ID: <27716.r52958206@nixpkgs.nixlore.dev>
+In-Reply-To: <27716@nixpkgs.nixlore.dev>
+References: <27716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27694#issuecomment-318678449
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27716#pullrequestreview-52958206
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Absent enforcement, it makes no difference except for cross compilation. I agree with putting things in the correct variable, however, I was just elaborating on what I assumed @dezgeg was referring to.
+Approved.
+
+Code looks fine to me. Thanks especially for splitting the changes nicely into different commits!
+
+I'm going to test these changes why my current prosody installations.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
