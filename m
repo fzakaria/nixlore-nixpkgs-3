@@ -1,36 +1,23 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frei0r: 1.4 -> 1.6.1
-Date: Fri, 28 Jul 2017 19:26:10 +0000
-Message-ID: <27726.patch.5f2065cb0be4@nixpkgs.nixlore.dev>
-In-Reply-To: <27726@nixpkgs.nixlore.dev>
-References: <27726@nixpkgs.nixlore.dev>
+Subject: Re: aarch64 support on Jetson TX1
+Date: Fri, 28 Jul 2017 19:47:58 +0000
+Message-ID: <27602.c318745909@nixpkgs.nixlore.dev>
+In-Reply-To: <27602@nixpkgs.nixlore.dev>
+References: <27602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27726/commits/5f2065cb0be440501ef3349466222157b92a8edd
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27602#issuecomment-318745909
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/frei0r/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I pushed the XUSB patch which solved the problem as expected (with the image uploaded to the same URL).
 
-diff --git a/pkgs/development/libraries/frei0r/default.nix b/pkgs/development/libraries/frei0r/default.nix
-index f3c9b95d6b47..9614762ef2a3 100644
---- a/pkgs/development/libraries/frei0r/default.nix
-+++ b/pkgs/development/libraries/frei0r/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "frei0r-plugins-${version}";
--  version = "1.4";
-+  version = "1.6.1";
- 
-   src = fetchurl {
-     url = "https://files.dyne.org/frei0r/releases/${name}.tar.gz";
--    sha256 = "0mxyhdp1p1a3ga8170ijygb870zwbww1dgp3kdr1nd4zvsmzqw44";
-+    sha256 = "0pji26fpd0dqrx1akyhqi6729s394irl73dacnyxk58ijqq4dhp0";
-   };
- 
-   buildInputs = [ autoconf cairo opencv pkgconfig ];
+I can't reproduce the nouveau problem on the unit I managed to borrow. On the stock U-Boot (`U-Boot 2015.07-rc2-g78c8468 (Nov 09 2016 - 19:39:36 -0800)`) nouveau doesn't even attempt to probe and on a mainline one (`2017.07`) it probes fine and I do get a `/dev/dri/renderD128`. (I tried to run kmscube but didn't manage to get hardware acceleration).
+
+BTW the stock U-Boot boots fine with multiprocessor support when the following is done (from http://elinux.org/Jetson/TX1_Upstream_Kernel):
+````
+Tegra210 (P2371-2180) # setenv fdtfile "nvidia/tegra210-p2371-2180.dtb"
+Tegra210 (P2371-2180) # setenv fdt_copy_node_names /cpus:/psci        
+````
