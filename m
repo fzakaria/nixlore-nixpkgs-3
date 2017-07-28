@@ -1,62 +1,71 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.html5-parser: init at 0.4.3
-Date: Fri, 28 Jul 2017 09:27:52 +0000
-Message-ID: <27707.patch.adb9ede9f7d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] calibre: 3.3.0 -> 3.5.0
+Date: Fri, 28 Jul 2017 09:27:53 +0000
+Message-ID: <27707.patch.94ecad6055fe@nixpkgs.nixlore.dev>
 In-Reply-To: <27707@nixpkgs.nixlore.dev>
 References: <27707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27707/commits/adb9ede9f7d43e37700cb1174781baed32b48133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27707/commits/94ecad6055fe39be42b6cf4c8aeb69634c87eeb4
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/html5-parser/default.nix   | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/html5-parser/default.nix
+ pkgs/applications/misc/calibre/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/html5-parser/default.nix b/pkgs/development/python-modules/html5-parser/default.nix
-new file mode 100644
-index 000000000000..549dcb89bf7f
---- /dev/null
-+++ b/pkgs/development/python-modules/html5-parser/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pkgs, pkgconfig, chardet, lxml }:
-+
-+buildPythonPackage rec {
-+  pname = "html5-parser";
-+  version = "0.4.3";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "173vzg214x7qfq201m4b09wg5nszdgwjw5q02v23k54iqm3kcpnx";
-+  };
-+
-+  buildInputs = [ pkgconfig ];
-+  propagatedBuildInputs = [ chardet lxml pkgs.libxml2 ];
-+
-+  doCheck = false; # No such file or directory: 'run_tests.py'
-+
-+  meta = with stdenv.lib; {
-+    description = "Fast C based HTML 5 parsing for python";
-+    homepage = https://html5-parser.readthedocs.io;
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8dc1fe18cb28..c57e6d6e2d29 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2352,6 +2352,8 @@ in {
-     };
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index 8341898fa233..6ca457cc1d37 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.3.0";
++  version = "3.5.0";
+   name = "calibre-${version}";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${version}/${name}.tar.xz";
+-    sha256 = "1zq3aihnyxdczdz8b0w02xfw4b0l9i23f6ljpmsmm69jyh4j3m0c";
++    sha256 = "1al0vy11zvlxlrf03i631p6b419hy47pbzmgydswrii4prndj4xv";
    };
  
-+  html5-parser = callPackage ../development/python-modules/html5-parser {};
-+
-   httpserver = callPackage ../development/python-modules/httpserver {};
+   patches = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
  
-   bleach = buildPythonPackage rec {
+     # Remove unneeded files and libs
+     rm -rf resources/calibre-portable.* \
+-           src/{chardet,cherrypy,html5lib,odf,routes}
++           src/odf
+   '';
+ 
+   dontUseQmakeConfigure = true;
+@@ -49,12 +49,11 @@ stdenv.mkDerivation rec {
+     poppler_utils libpng imagemagick libjpeg
+     fontconfig podofo qtbase chmlib icu sqlite libusb1 libmtp xdg_utils wrapGAppsHook
+   ] ++ (with python2Packages; [
+-    html5lib_0_9999999 # needs to be before mechanize ?
+-    apsw cssselect cssutils dateutil lxml mechanize netifaces pillow
++    apsw cssselect cssutils dateutil html5-parser lxml mechanize netifaces pillow
+     python pyqt5 sip
+     regex msgpack
+     # the following are distributed with calibre, but we use upstream instead
+-    chardet cherrypy odfpy routes
++    odfpy
+   ]);
+ 
+   installPhase = ''
+@@ -91,6 +90,9 @@ stdenv.mkDerivation rec {
+       substituteAllInPlace $entry
+     done
+ 
++    mkdir -p $out/share
++    cp -a man-pages $out/share/man
++
+     runHook postInstall
+   '';
+ 
