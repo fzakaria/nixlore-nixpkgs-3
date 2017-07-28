@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: allow setting timezone via timedatectl
-Date: Thu, 27 Jul 2017 21:37:34 +0000
-Message-ID: <26608.c318493759@nixpkgs.nixlore.dev>
-In-Reply-To: <26608@nixpkgs.nixlore.dev>
-References: <26608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaapiIntelG45H264: init at 1.8.2
+Date: Fri, 28 Jul 2017 06:32:35 +0000
+Message-ID: <26963.c318572556@nixpkgs.nixlore.dev>
+In-Reply-To: <26963@nixpkgs.nixlore.dev>
+References: <26963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26608#issuecomment-318493759
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26963#issuecomment-318572556
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any further obstacles to merging, once ae26f291bcb6da0910fd3de47ff970e696f2c155 has made it from staging into master?
+If someone needs it they should indeed be able to find your code or at least this issue here now. Thanks!
