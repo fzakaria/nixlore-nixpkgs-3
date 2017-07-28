@@ -1,39 +1,39 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: 5.1.24 -> 5.1.26
-Date: Fri, 28 Jul 2017 02:15:21 +0000
-Message-ID: <27701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: 5.1.24 -> 5.1.26
+Date: Fri, 28 Jul 2017 02:15:22 +0000
+Message-ID: <27701.patch.147477b0480b@nixpkgs.nixlore.dev>
+In-Reply-To: <27701@nixpkgs.nixlore.dev>
+References: <27701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27701/commits/147477b0480be42e1909e13b121b8c736bd9091a
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix #27666
-
-###### Motivation for this change
-Update and fix for #27666 
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/virtualbox/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27701
-base-commit: 127b2624b75b34a2d0be4f29f17b6dfd8141d34a
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index a67663d56dfc..fbc0cc5ded0f 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -18,10 +18,11 @@ with stdenv.lib;
+ let
+   python = python2;
+   buildType = "release";
+-  extpack = "1952ikz4xsjgdd0pzdx1riwaingyhkxp0ind31yzqc4d0hp8l6b5";
+-  extpackRev = "117012";
+-  main = "0q5vjsih4ndn1b0s9l1ppxng6dljld5bin5nqfrhvgr2ldlv2bgf";
+-  version = "5.1.24";
++  # Manually sha256sum the extensionPack file, must be hex!
++  extpack = "14f152228495a715f526eb74134d43c960919cc534d2bc67cfe34a63e6cf7721";
++  extpackRev = "117224";
++  main = "1af8h3d3sdpcxcp5g75qfq10z81l7m8gk0sz8zqix8c1wqsm0wdm";
++  version = "5.1.26";
+ 
+   # See https://github.com/NixOS/nixpkgs/issues/672 for details
+   extensionPack = requireFile rec {
