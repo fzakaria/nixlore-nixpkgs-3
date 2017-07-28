@@ -1,39 +1,40 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbt: 0.13.15 -> 0.13.16
-Date: Fri, 28 Jul 2017 15:28:41 +0000
-Message-ID: <27717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbt: 0.13.15 -> 0.13.16
+Date: Fri, 28 Jul 2017 15:28:42 +0000
+Message-ID: <27717.patch.324197e60e02@nixpkgs.nixlore.dev>
+In-Reply-To: <27717@nixpkgs.nixlore.dev>
+References: <27717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27717/commits/324197e60e02f5a210042d8debf1cfdd44072dd3
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-Note that the current URL is a custom fallback, the standard URL schema will probably be valid once the announcement for 0.13.16 has been made (as per sbt/sbt#3384)
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/sbt/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27717
-base-commit: cc9bfd2cf8dd9aeb2f625ba2f4506e1e8c67d47c
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index cf9b42abefd2..8d121b28c956 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -2,11 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sbt-${version}";
+-  version = "0.13.15";
++  version = "0.13.16";
+ 
+   src = fetchurl {
+-    url = "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${name}.tgz";
+-    sha256 = "1vvsxpg1fwfzv3mcin69gnj44v6p7kfx3z9cm761sx01qbbp7q5n";
++    urls = [
++      "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${name}.tgz"
++      "https://cocl.us/sbt01316tgz"
++    ];
++    sha256 = "033nvklclvbirhpsiy28d3ccmbm26zcs9vb7j8jndsc1ln09awi2";
+   };
+ 
+   patchPhase = ''
