@@ -1,10 +1,10 @@
 From: "dalaing" <dalaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The piwik documentation for setting up the database don't work for any mysql packages in nixpkgs.
-Date: Fri, 28 Jul 2017 05:21:02 +0000
-Message-ID: <27703@nixpkgs.nixlore.dev>
+Subject: The piwik module has permission errors related to the unix socket it uses.
+Date: Fri, 28 Jul 2017 05:29:36 +0000
+Message-ID: <27704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27704
 X-GitHub-Login: dalaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,19 +12,20 @@ Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-The documentation mentions that we can use ALTER USER to set up the authentication for the piwik user.
+I've worked around #27703 with some manual setup, which I think is OK / not causing this issue.
 
-That can't be done with MySQL 5.7 because of #24400, and that command is not supported in MySQL 5.5 or any of the versions of mariadb in nixpkgs.
+After that, any attempt to access the piwik virtual host results in a bad gateway error.
+
+The logs for nginx show a permission error of some kind:
+```
+Jul 28 05:03:02 piwik nginx[1409]: 2017/07/28 05:03:02 [crit] 1434#0: *1 connect() to unix:/run/phpfpm-piwik.sock failed (13: Permission denied) while connecting to upstream, client: 192.168.56.1, server: servername.tld, request: "GET / HTTP/1.1", upstream: "fastcgi://unix:/run/phpfpm-piwik.sock:", host: "servername.tld"
+```
 
 ### Steps to reproduce
 
-Try to set up the database by following the documentation.
+Enable the piwik module and try to connect to the virtual host.
 
-I had more luck following this:
-https://github.com/NixOS/nixpkgs/issues/25266#issuecomment-302988959
-but I'm having other issues after that.
-
-I'm pretty keen to see this up and running, so let me know if there's other things I should be trying :)
+Let me know if I've mangled something / if you want me to try things - I'm keen to get this running.
 
 ## Technical details
 
@@ -34,4 +35,4 @@ I'm pretty keen to see this up and running, so let me know if there's other thin
 * Sandboxing enabled: build-use-sandbox = false
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27703
+GitHub: https://github.com/NixOS/nixpkgs/issues/27704
