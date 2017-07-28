@@ -1,31 +1,32 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make gcc5 a nativeBuildInput for OpenCV.
-Date: Fri, 28 Jul 2017 10:58:04 +0000
-Message-ID: <27694.c318623746@nixpkgs.nixlore.dev>
-In-Reply-To: <27694@nixpkgs.nixlore.dev>
-References: <27694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.locustio: use flask 0.10.1 instead of 0.12 which broke tests.
+Date: Fri, 28 Jul 2017 11:34:35 +0000
+Message-ID: <27712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27694#issuecomment-318623746
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27712
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's not the case, it's just badly named.
 
-See the manual: https://nixos.org/nixpkgs/manual/#ssec-stdenv-attributes
+###### Things done
 
-On Jul 28, 2017 12:08, "Tuomas Tynkkynen" <notifications@github.com> wrote:
 
-> Are you sure this has any effect? nativeBuildInputs should only have a
-> difference when cross compiling.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/27694#issuecomment-318614598>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAy0zx-48UuUZHTYCsSKy_RBG7MoXMk-ks5sSbMCgaJpZM4OlrPg>
-> .
->
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27712
+base-commit: 2940669e3f54d77e86c5c7b2443a621bed71d5cd
