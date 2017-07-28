@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python keyring library fails to build on Darwin
-Date: Fri, 28 Jul 2017 06:31:29 +0000
-Message-ID: <27681.c318572379@nixpkgs.nixlore.dev>
-In-Reply-To: <27681@nixpkgs.nixlore.dev>
-References: <27681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skype: remove deprecated
+Date: Fri, 28 Jul 2017 06:33:26 +0000
+Message-ID: <27696.merged.1501223606@nixpkgs.nixlore.dev>
+In-Reply-To: <27696@nixpkgs.nixlore.dev>
+References: <27696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27681#issuecomment-318572379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27696
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it creates a temporary keyring? I don't know how separated that can be done in Darwin. Otherwise, indeed, feel free to disable these tests.
+Merged into master as 265b007d7f93eeaf229594bc6f5c8a97eb4e8b6c.
