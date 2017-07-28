@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frei0r: 1.4 -> 1.6.1
-Date: Fri, 28 Jul 2017 20:53:28 +0000
-Message-ID: <27726.merged.1501275208@nixpkgs.nixlore.dev>
-In-Reply-To: <27726@nixpkgs.nixlore.dev>
-References: <27726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch-addrlookup: fix build with notmuch 0.25
+Date: Fri, 28 Jul 2017 20:56:38 +0000
+Message-ID: <27691.c318760004@nixpkgs.nixlore.dev>
+In-Reply-To: <27691@nixpkgs.nixlore.dev>
+References: <27691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27691#issuecomment-318760004
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5e1860e142cc2244ebb04fed988f440da092244.
+Acording to the travis logs building `notmuch-addrlookup` seems to fail due to this change.
