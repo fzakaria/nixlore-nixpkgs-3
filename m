@@ -1,78 +1,83 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python.pkgs.chainmap: move to separate expression
-Date: Fri, 28 Jul 2017 09:20:03 +0000
-Message-ID: <27706.patch.b01adce061a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python.pkgs.asn1ate: move to separate expression
+Date: Fri, 28 Jul 2017 09:20:04 +0000
+Message-ID: <27706.patch.f1ef53286d4e@nixpkgs.nixlore.dev>
 In-Reply-To: <27706@nixpkgs.nixlore.dev>
 References: <27706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27706/commits/b01adce061a5e446549bddecb1c75d2e422867e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27706/commits/f1ef53286d4e06ee3c53316ece702f9f5f0a3feb
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/chainmap/default.nix       | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +---------------
- 2 files changed, 23 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/chainmap/default.nix
+ .../python-modules/asn1ate/default.nix        | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +----------------
+ 2 files changed, 25 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/asn1ate/default.nix
 
-diff --git a/pkgs/development/python-modules/chainmap/default.nix b/pkgs/development/python-modules/chainmap/default.nix
+diff --git a/pkgs/development/python-modules/asn1ate/default.nix b/pkgs/development/python-modules/asn1ate/default.nix
 new file mode 100644
-index 000000000000..8eb18db08f90
+index 000000000000..ce07c2376245
 --- /dev/null
-+++ b/pkgs/development/python-modules/chainmap/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/asn1ate/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub
++, pyparsing }:
 +
 +buildPythonPackage rec {
-+  pname = "chainmap";
-+  version = "1.0.2";
-+  name = "${pname}-${version}";
++  pname = "asn1ate";
++  date = "20160810";
++  name = "${pname}-unstable-${date}";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "09h5gq43w516fqswlca0nhmd2q3v8hxq15z4wqrznfwix6ya6pa0";
++  src = fetchFromGitHub {
++    sha256 = "04pddr1mh2v9qq8fg60czwvjny5qwh4nyxszr3qc4bipiiv2xk9w";
++    rev = "c56104e8912400135509b584d84423ee05a5af6b";
++    owner = "kimgr";
++    repo = pname;
 +  };
 +
-+  # Requires tox
-+  doCheck = false;
++  propagatedBuildInputs = [ pyparsing ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Backport/clone of ChainMap";
-+    homepage = "https://bitbucket.org/jeunice/chainmap";
-+    license = licenses.psfl;
-+    maintainers = with maintainers; [ abbradar ];
++    description = "Python library for translating ASN.1 into other forms";
++    license = licenses.bsd3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ leenaars ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ab149f0f88e..d46838dddbf6 100644
+index d46838dddbf6..e87630212cef 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -621,24 +621,7 @@ in {
+@@ -650,27 +650,7 @@ in {
  
-   chai = callPackage ../development/python-modules/chai { };
+   async-timeout = callPackage ../development/python-modules/async_timeout { };
  
--  chainmap = buildPythonPackage rec {
--    name = "chainmap-1.0.2";
+- asn1ate = buildPythonPackage rec {
+-  pname = "asn1ate";
+-  date = "20160810";
+-  name = "${pname}-unstable-${date}";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/chainmap/${name}.tar.gz";
--      sha256 = "09h5gq43w516fqswlca0nhmd2q3v8hxq15z4wqrznfwix6ya6pa0";
--    };
--
--    # Requires tox
--    doCheck = false;
--
--    meta = {
--      description = "Backport/clone of ChainMap";
--      homepage = "https://bitbucket.org/jeunice/chainmap";
--      license = licenses.psfl;
--      maintainers = with maintainers; [ abbradar ];
--    };
+-  src = pkgs.fetchFromGitHub {
+-    sha256 = "04pddr1mh2v9qq8fg60czwvjny5qwh4nyxszr3qc4bipiiv2xk9w";
+-    rev = "c56104e8912400135509b584d84423ee05a5af6b";
+-    owner = "kimgr";
+-    repo = pname;
 -  };
-+  chainmap = callPackage ../development/python-modules/chainmap { };
+-
+-  propagatedBuildInputs = with self; [ pyparsing ];
+-
+-  meta = with stdenv.lib; {
+-    description = "Python library for translating ASN.1 into other forms";
+-    license = licenses.bsd3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ leenaars ];
+-  };
+-};
++  asn1ate = callPackage ../development/python-modules/asn1ate { };
  
-   arelle = callPackage ../development/python-modules/arelle {
-     gui = true;
+   atomiclong = buildPythonPackage rec {
+     version = "0.1.1";
