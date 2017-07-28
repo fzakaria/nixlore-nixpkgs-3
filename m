@@ -1,67 +1,78 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python.pkgs.chai: move to separate expression
-Date: Fri, 28 Jul 2017 09:20:02 +0000
-Message-ID: <27706.patch.3182658a4f3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python.pkgs.chainmap: move to separate expression
+Date: Fri, 28 Jul 2017 09:20:03 +0000
+Message-ID: <27706.patch.b01adce061a5@nixpkgs.nixlore.dev>
 In-Reply-To: <27706@nixpkgs.nixlore.dev>
 References: <27706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27706/commits/3182658a4f3a225ecfaaabf41b73e0a0a13e0ef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27706/commits/b01adce061a5e446549bddecb1c75d2e422867e7
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chai/default.nix | 16 ++++++++++++++++
- pkgs/top-level/python-packages.nix               | 14 +-------------
- 2 files changed, 17 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/python-modules/chai/default.nix
+ .../python-modules/chainmap/default.nix       | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +---------------
+ 2 files changed, 23 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/chainmap/default.nix
 
-diff --git a/pkgs/development/python-modules/chai/default.nix b/pkgs/development/python-modules/chai/default.nix
+diff --git a/pkgs/development/python-modules/chainmap/default.nix b/pkgs/development/python-modules/chainmap/default.nix
 new file mode 100644
-index 000000000000..f5440004ebdb
+index 000000000000..8eb18db08f90
 --- /dev/null
-+++ b/pkgs/development/python-modules/chai/default.nix
-@@ -0,0 +1,16 @@
++++ b/pkgs/development/python-modules/chainmap/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "chai";
-+  version = "1.1.1";
++  pname = "chainmap";
++  version = "1.0.2";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "016kf3irrclpkpvcm7q0gmkfibq7jgy30a9v73pp42bq9h9a32bl";
++    sha256 = "09h5gq43w516fqswlca0nhmd2q3v8hxq15z4wqrznfwix6ya6pa0";
 +  };
 +
++  # Requires tox
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "Mocking, stubbing and spying framework for python";
++    description = "Backport/clone of ChainMap";
++    homepage = "https://bitbucket.org/jeunice/chainmap";
++    license = licenses.psfl;
++    maintainers = with maintainers; [ abbradar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3d38ff7b2207..0ab149f0f88e 100644
+index 0ab149f0f88e..d46838dddbf6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -619,19 +619,7 @@ in {
+@@ -621,24 +621,7 @@ in {
  
-   area53 = callPackage ../development/python-modules/area53 { };
+   chai = callPackage ../development/python-modules/chai { };
  
--  chai = buildPythonPackage rec {
--    name = "chai-${version}";
--    version = "1.1.1";
+-  chainmap = buildPythonPackage rec {
+-    name = "chainmap-1.0.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/chai/${name}.tar.gz";
--      sha256 = "016kf3irrclpkpvcm7q0gmkfibq7jgy30a9v73pp42bq9h9a32bl";
+-      url = "mirror://pypi/c/chainmap/${name}.tar.gz";
+-      sha256 = "09h5gq43w516fqswlca0nhmd2q3v8hxq15z4wqrznfwix6ya6pa0";
 -    };
 -
+-    # Requires tox
+-    doCheck = false;
+-
 -    meta = {
--      description = "Mocking, stubbing and spying framework for python";
+-      description = "Backport/clone of ChainMap";
+-      homepage = "https://bitbucket.org/jeunice/chainmap";
+-      license = licenses.psfl;
+-      maintainers = with maintainers; [ abbradar ];
 -    };
 -  };
-+  chai = callPackage ../development/python-modules/chai { };
++  chainmap = callPackage ../development/python-modules/chainmap { };
  
-   chainmap = buildPythonPackage rec {
-     name = "chainmap-1.0.2";
+   arelle = callPackage ../development/python-modules/arelle {
+     gui = true;
