@@ -1,57 +1,59 @@
 From: "Satoshi Shishiku" <satoshi.shishiku@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] luaPackages.lpty: 1.1.1 -> 1.2.1
-Date: Fri, 28 Jul 2017 12:59:40 +0000
-Message-ID: <27716.patch.3eb97de0bd26@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] luaPackages.luazip: fetch from github
+Date: Fri, 28 Jul 2017 12:59:41 +0000
+Message-ID: <27716.patch.86e00cb5003c@nixpkgs.nixlore.dev>
 In-Reply-To: <27716@nixpkgs.nixlore.dev>
 References: <27716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27716/commits/3eb97de0bd2621ad2561c072e0553c612a34249e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27716/commits/86e00cb5003c3ece15ebdd6c2c6acb8bd11cfbf4
 X-GitHub-Login: sshisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/lua-packages.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/top-level/lua-packages.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 32231554603b..345c5a1ff91d 100644
+index 345c5a1ff91d..71a46f186f1a 100644
 --- a/pkgs/top-level/lua-packages.nix
 +++ b/pkgs/top-level/lua-packages.nix
-@@ -202,17 +202,13 @@ let
-   };
+@@ -256,9 +256,11 @@ let
+   luasocket = buildLuaPackage rec {
+     name = "socket-${version}";
+     version = "3.0-rc1";
+-    src = fetchurl {
+-      url = "https://github.com/diegonehab/luasocket/archive/v${version}.tar.gz";
+-      sha256 = "0j8jx8bjicvp9khs26xjya8c495wrpb7parxfnabdqa5nnsxjrwb";
++    src = fetchFromGitHub {
++      owner = "diegonehab";
++      repo = "luasocket";
++      rev = "v${version}";
++      sha256 = "1chs7z7a3i3lck4x7rz60ziwbf793gw169hpjdfca8y4yf1hzsxk";
+     };
  
-   lpty = buildLuaPackage rec {
-+    version = "1.2.1";
-     name = "lpty-${version}";
--    version = "1.1.1";
-     src = fetchurl {
--      url = "http://www.tset.de/downloads/lpty-1.1-1.tar.gz";
--      sha256 = "0d4ffda654dcf37dd8c99bcd100d0ee0dde7782cbd0ba9200ef8711c5cab02f1";
--    };
--    meta = {
--      homepage = "http://www.tset.de/lpty";
--      platforms = stdenv.lib.platforms.linux;
--      license = stdenv.lib.licenses.mit;
-+      url = "http://www.tset.de/downloads/lpty-${version}-1.tar.gz";
-+      sha256 = "0rgvbpymcgdkzdwfag607xfscs9xyqxg0dj0qr5fv906mi183gs6";
+     patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
+@@ -284,14 +286,18 @@ let
+   luazip = buildLuaPackage rec {
+     name = "zip-${version}";
+     version = "1.2.3";
+-    src = fetchzip {
+-      url = "https://github.com/luaforge/luazip/archive/0b8f5c958e170b1b49f05bc267bc0351ad4dfc44.zip";
+-      sha256 = "0zrrwhmzny5zbpx91bjbl77gzkvvdi3qhhviliggp0aj8w3faxsr";
++    src = fetchFromGitHub {
++      owner = "luaforge";
++      repo = "luazip";
++      rev = "v${stdenv.lib.replaceChars ["."] ["_"] version}";
++      sha256 = "07gqh514h6a27n68dckhr74j1drmkc1agnvs95dsbghl54v3v9q1";
      };
 +
-     preBuild = ''
-       makeFlagsArray=(
-         INST_LIBDIR="$out/lib/lua/${lua.luaversion}"
-@@ -222,6 +218,12 @@ let
-         LUA_LIBDIR="-L${lua}/lib"
-         );
-     '';
+     buildInputs = [ unzip zziplib ];
+     patches = [ ../development/lua-modules/zip.patch ];
+     # does not currently work under lua 5.2
+     disabled = isLua52;
 +
-+    meta = {
-+      homepage = "http://www.tset.de/lpty";
-+      hydraPlatforms = stdenv.lib.platforms.linux;
-+      license = stdenv.lib.licenses.mit;
-+    };
-   };
- 
-   luasec = buildLuaPackage rec {
+     meta = {
+       homepage = "https://github.com/luaforge/luazip";
+       platforms = stdenv.lib.platforms.linux;
