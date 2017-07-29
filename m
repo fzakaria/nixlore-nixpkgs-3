@@ -1,63 +1,47 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fgallery: 1.8 -> 1.8.2
-Date: Sat, 29 Jul 2017 14:28:26 +0000
-Message-ID: <27741.patch.f9cecd9282a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fgallery: add support for facedetect
+Date: Sat, 29 Jul 2017 14:28:27 +0000
+Message-ID: <27741.patch.0a2984f6b2de@nixpkgs.nixlore.dev>
 In-Reply-To: <27741@nixpkgs.nixlore.dev>
 References: <27741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27741/commits/f9cecd9282a581cea66fa71076c86f3ede554b16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27741/commits/0a2984f6b2deb2ba259888564a0ca4f3979f2e1d
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/fgallery/default.nix | 11 +++++------
- pkgs/top-level/all-packages.nix          |  2 +-
- 2 files changed, 6 insertions(+), 7 deletions(-)
+ pkgs/tools/graphics/fgallery/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/graphics/fgallery/default.nix b/pkgs/tools/graphics/fgallery/default.nix
-index 4b263b555d21..439a01584c32 100644
+index 439a01584c32..424cf5c1bdc6 100644
 --- a/pkgs/tools/graphics/fgallery/default.nix
 +++ b/pkgs/tools/graphics/fgallery/default.nix
-@@ -1,6 +1,5 @@
--{ stdenv, fetchurl, unzip, makeWrapper, perl, ImageExifTool, JSON
--, coreutils, zip, imagemagick, pngcrush, lcms2, fbida
--}:
-+{ stdenv, fetchurl, unzip, makeWrapper, perl, ImageExifTool
-+, CpanelJSONXS, coreutils, zip, imagemagick, pngcrush, lcms2, fbida }:
+@@ -1,13 +1,12 @@
+ { stdenv, fetchurl, unzip, makeWrapper, perl, ImageExifTool
+-, CpanelJSONXS, coreutils, zip, imagemagick, pngcrush, lcms2, fbida }:
++, CpanelJSONXS, coreutils, zip, imagemagick, pngcrush, lcms2
++, facedetect, fbida }:
  
  # TODO: add optional dependencies (snippet from fgallery source):
  #
-@@ -11,14 +10,14 @@
- #   fatal("cannot run \"facedetect\" (see http://www.thregr.org/~wavexx/hacks/facedetect/)");
+ # if(system("jpegoptim -V >/dev/null 2>&1")) {
+ #   $jpegoptim = 0;
+ # }
+-# if($facedet && system("facedetect -h >/dev/null 2>&1")) {
+-#   fatal("cannot run \"facedetect\" (see http://www.thregr.org/~wavexx/hacks/facedetect/)");
  
  stdenv.mkDerivation rec {
--  name = "fgallery-1.8";
-+  name = "fgallery-1.8.2";
+   name = "fgallery-1.8.2";
+@@ -34,7 +33,7 @@ stdenv.mkDerivation rec {
+     wrapProgram "$out/share/fgallery/fgallery" \
+         --set PERL5LIB "$PERL5LIB" \
+         --set PATH "${stdenv.lib.makeBinPath
+-                     [ coreutils zip imagemagick pngcrush lcms2 fbida ]}"
++                     [ coreutils zip imagemagick pngcrush lcms2 facedetect fbida ]}"
+   '';
  
-   src = fetchurl {
-     url = "http://www.thregr.org/~wavexx/software/fgallery/releases/${name}.zip";
--    sha256 = "1n237sk7fm4yrpn69qaz9fwbjl6i94y664q7d16bhngrcil3bq1d";
-+    sha256 = "18wlvqbxcng8pawimbc8f2422s8fnk840hfr6946lzsxr0ijakvf";
-   };
- 
--  buildInputs = [ unzip makeWrapper perl ImageExifTool JSON ];
-+  buildInputs = [ unzip makeWrapper perl ImageExifTool CpanelJSONXS ];
- 
-   installPhase = ''
-     mkdir -p "$out/bin"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d008c7276447..05ff56aef28d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1911,7 +1911,7 @@ with pkgs;
-   ferm = callPackage ../tools/networking/ferm { };
- 
-   fgallery = callPackage ../tools/graphics/fgallery {
--    inherit (perlPackages) ImageExifTool JSON;
-+    inherit (perlPackages) ImageExifTool CpanelJSONXS;
-   };
- 
-   flannel = callPackage ../tools/networking/flannel { };
+   meta = with stdenv.lib; {
