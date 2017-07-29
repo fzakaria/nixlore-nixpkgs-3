@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updating, fixing and improving dmd
-Date: Sat, 29 Jul 2017 16:00:00 +0000
-Message-ID: <27743.c318840249@nixpkgs.nixlore.dev>
-In-Reply-To: <27743@nixpkgs.nixlore.dev>
-References: <27743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alacritty: use patchelf instead of LD_LIBRARY_PATH
+Date: Sat, 29 Jul 2017 16:07:18 +0000
+Message-ID: <27737.r53078946@nixpkgs.nixlore.dev>
+In-Reply-To: <27737@nixpkgs.nixlore.dev>
+References: <27737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27743#issuecomment-318840249
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27737#pullrequestreview-53078946
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ThomasMader, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vlstill, @johbo and @BlackEdder to be potential reviewers.
+Approved.
+
+Tested and works fine. Thanks!
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
