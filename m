@@ -1,15 +1,40 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sshisk" <sshisk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/networking-interfaces: make static routes configurable
-Date: Sat, 29 Jul 2017 21:22:12 +0000
-Message-ID: <27688.c318860492@nixpkgs.nixlore.dev>
-In-Reply-To: <27688@nixpkgs.nixlore.dev>
-References: <27688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix service: fix extraMasterConf
+Date: Sat, 29 Jul 2017 22:08:22 +0000
+Message-ID: <27755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27688#issuecomment-318860492
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27755
+X-GitHub-Login: sshisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea, the messages just disappeared today. It was @volth
+###### Motivation for this change
+
+Fix broken configuration option.
+
+BTW, there should be a change in the changelog about new escaping of parameters. I had `destination = [ "$mydomain" ];` in my configuration before and it silently broke my server after update.
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27755
+base-commit: 0154d1b03fc19071b950d0fdaa1470211a03d333
