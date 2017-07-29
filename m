@@ -1,27 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exhibitor: Fix bug with automatic instance management
-Date: Sat, 29 Jul 2017 06:08:32 +0000
-Message-ID: <27700.rc130214518@nixpkgs.nixlore.dev>
-In-Reply-To: <27700.rc130144453@nixpkgs.nixlore.dev>
-References: <27700@nixpkgs.nixlore.dev> <27700.rc130144453@nixpkgs.nixlore.dev>
+Subject: Re: aarch64 support on Jetson TX1
+Date: Sat, 29 Jul 2017 07:08:07 +0000
+Message-ID: <27602.c318810061@nixpkgs.nixlore.dev>
+In-Reply-To: <27602@nixpkgs.nixlore.dev>
+References: <27602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27700#discussion_r130214518
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27602#issuecomment-318810061
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/exhibitor.nix b/nixos/modules/services/misc/exhibitor.nix
-> @@ -15,9 +15,11 @@ let
-> [...]
->      cleanup-period-ms=${toString cfg.zkCleanupPeriod}
->      servers-spec=${concatStringsSep "," cfg.zkServersSpec}
-> -    auto-manage-instances=${lib.boolToString cfg.autoManageInstances}
-> +    auto-manage-instances=${toString cfg.autoManageInstances}
->      ${cfg.extraConf}
->    '';
-> +  # NB: toString rather than lib.boolToString on cfg.autoManageInstances is intended.
-> +  # Exhibitor expects it to be a 0/1 integer rather than a truthy/falsey string
+Wow, I didn't think it would work, but flashing the same `u-boot` that you're using (`U-Boot 2015.07-rc2-g78c8468 (Nov 09 2016 - 19:39:36 -0800)`) and setting those `u-boot` environment variables **does** work for me as well; I can see all 4 CPUs using your new install image!
 
-@volth may have a point 😄
+That seems awfully fragile, though. I suspect that if you try a different NVIDIA `u-boot` that you will not see all 4 CPUs. I tried the L4T R23.1.1 release, and the L4T R28.1 release, and neither activates all 4 CPUs.
