@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] BundlerEnv, now with groups and paths
-Date: Sat, 29 Jul 2017 18:04:29 +0000
-Message-ID: <25980.c318847975@nixpkgs.nixlore.dev>
-In-Reply-To: <25980@nixpkgs.nixlore.dev>
-References: <25980@nixpkgs.nixlore.dev>
+Subject: Re: Python 3.6 depends on ld at run-time
+Date: Sat, 29 Jul 2017 18:44:24 +0000
+Message-ID: <25763.c318850426@nixpkgs.nixlore.dev>
+In-Reply-To: <25763@nixpkgs.nixlore.dev>
+References: <25763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25980#issuecomment-318847975
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25763#issuecomment-318850426
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there might be some problems still: https://travis-ci.org/NixOS/nixpkgs/jobs/258903666
+Closing this since this won't be changed. Do see https://github.com/NixOS/nixpkgs/pull/27751.
