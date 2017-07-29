@@ -1,53 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Perl i686 broken on staging
-Date: Sat, 29 Jul 2017 17:26:56 +0000
-Message-ID: <27745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] busybox: 1.27.0 -> 1.27.1
+Date: Sat, 29 Jul 2017 17:31:21 +0000
+Message-ID: <27746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27745
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27746
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update
 
-```
-Running pm_to_blib for cpan/parent directly
-LD_LIBRARY_PATH=/build/perl-5.24.1 ./miniperl -Ilib make_ext.pl cpan/perlfaq/pm_to_blib  MAKE="make" LIBPERL_A=libperl.so
+###### Things done
 
-Running pm_to_blib for cpan/perlfaq directly
-LD_LIBRARY_PATH=/build/perl-5.24.1 ./miniperl -Ilib make_ext.pl cpan/podlators/pm_to_blib  MAKE="make" LIBPERL_A=libperl.so
-Generating a Unix-style Makefile
-Writing Makefile for Pod
-make[1]: Entering directory '/build/perl-5.24.1/cpan/podlators'
-"../../miniperl" "-I../../lib" "-I../../lib" "-I../../lib" "-I../../lib" scripts/pod2man.PL scripts/pod2man
-Extracting pod2man (with variable substitutions)
-"../../miniperl" "-I../../lib" "-I../../lib" "-I../../lib" "-I../../lib" scripts/pod2text.PL scripts/pod2text
-Extracting pod2text (with variable substitutions)
-cp scripts/pod2man blib/script/pod2man
-/build/perl-5.24.1/cpan/podlators/../../miniperl "-I../../lib" "-I../../lib" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/pod2man
-cp scripts/pod2text blib/script/pod2text
-/build/perl-5.24.1/cpan/podlators/../../miniperl "-I../../lib" "-I../../lib" -MExtUtils::MY -e 'MY->fixin(shift)' -- blib/script/pod2text
-Can't locate Getopt/Long.pm in @INC (you may need to install the Getopt::Long module) (@INC contains: /build/perl-5.24.1/cpan/AutoLoader/lib /build/perl-5.24.1/dist/Carp/lib /build/perl-5.24.1/dist/PathTools /build/perl-5.24.1/dist/PathTools/lib /build/perl-5.24.1/cpan/ExtUtils-Install/lib /build/perl-5.24.1/cpan/ExtUtils-MakeMaker/lib /build/perl-5.24.1/cpan/ExtUtils-Manifest/lib /build/perl-5.24.1/cpan/File-Path/lib /build/perl-5.24.1/ext/re /build/perl-5.24.1/dist/Term-ReadLine/lib /build/perl-5.24.1/dist/Exporter/lib /build/perl-5.24.1/ext/File-Find/lib /build/perl-5.24.1/cpan/Text-Tabs/lib /build/perl-5.24.1/dist/constant/lib /build/perl-5.24.1/cpan/version/lib /build/perl-5.24.1/lib ../../lib .) at /build/perl-5.24.1/cpan/ExtUtils-MakeMaker/lib/ExtUtils/Command/MM.pm line 109.
-Makefile:445: recipe for target 'manifypods' failed
-make[1]: *** [manifypods] Error 2
-make[1]: Leaving directory '/build/perl-5.24.1/cpan/podlators'
-make[1]: Entering directory '/build/perl-5.24.1/cpan/podlators'
-Can't locate Getopt/Long.pm in @INC (you may need to install the Getopt::Long module) (@INC contains: /build/perl-5.24.1/cpan/AutoLoader/lib /build/perl-5.24.1/dist/Carp/lib /build/perl-5.24.1/dist/PathTools /build/perl-5.24.1/dist/PathTools/lib /build/perl-5.24.1/cpan/ExtUtils-Install/lib /build/perl-5.24.1/cpan/ExtUtils-MakeMaker/lib /build/perl-5.24.1/cpan/ExtUtils-Manifest/lib /build/perl-5.24.1/cpan/File-Path/lib /build/perl-5.24.1/ext/re /build/perl-5.24.1/dist/Term-ReadLine/lib /build/perl-5.24.1/dist/Exporter/lib /build/perl-5.24.1/ext/File-Find/lib /build/perl-5.24.1/cpan/Text-Tabs/lib /build/perl-5.24.1/dist/constant/lib /build/perl-5.24.1/cpan/version/lib /build/perl-5.24.1/lib ../../lib .) at /build/perl-5.24.1/cpan/ExtUtils-MakeMaker/lib/ExtUtils/Command/MM.pm line 109.
-Makefile:445: recipe for target 'manifypods' failed
-make[1]: *** [manifypods] Error 2
-make[1]: Leaving directory '/build/perl-5.24.1/cpan/podlators'
-Unsuccessful make(cpan/podlators): code=512 at make_ext.pl line 569.
-makefile:605: recipe for target 'cpan/podlators/pm_to_blib' failed
-make: *** [cpan/podlators/pm_to_blib] Error 25
-builder for ‘/nix/store/fqivvlghbdvafm6cysx1x3i0081gbldf-perl-5.24.1.drv’ failed with exit code 2
-```
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
 
-
-## Technical details
-
-- Nixpkgs staging at 9be40841ea4251a09ae7a1023abc1b6d191f61bb
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27745
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27746
+base-commit: 4d66de88fffada1f4970e5173be78c1ef30a8798
