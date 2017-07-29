@@ -1,15 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Channels i686: build nixos-unstable-small with tests but not nixpkgs-unstable-(small)
-Date: Sat, 29 Jul 2017 07:25:22 +0000
-Message-ID: <27731.c318810831@nixpkgs.nixlore.dev>
-In-Reply-To: <27731@nixpkgs.nixlore.dev>
-References: <27731@nixpkgs.nixlore.dev>
+Subject: Re: aarch64 support on Jetson TX1
+Date: Sat, 29 Jul 2017 07:58:23 +0000
+Message-ID: <27602.c318812266@nixpkgs.nixlore.dev>
+In-Reply-To: <27602@nixpkgs.nixlore.dev>
+References: <27602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27731#issuecomment-318810831
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27602#issuecomment-318812266
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related discussion on mailing list: https://groups.google.com/forum/#!topic/nix-devel/m7ikFjor24Y
+@dezgeg BTW, since you seem to have a working system, what happens when you try to `nixos-install` to the eMMC? 
+
+I'm getting some very strange behavior when I do that. During the copy stage, the copy is completed, but then this happens:
+
+```
+...
+  /nix/store/mvwl4g8qfplcypjqv16hqs8vmr4h90cl-acl-2.2.52... 
+  /nix/store/ndkhnl1v8ni2gg1gi5bdrhdzrqph0zp8-libatomic_ops-7.6.0... 
+  /nix/store/nhbd93khxhs1jvsl3cl6ib3s87ym24sy-zlib-1.2.11... 
+  /nix/store/ql68w5gna1d2v1vk8g745238q9wmzwa0-attr-2.4.47... 
+  /nix/store/s67ds1ak32p99q080wiqj5p9yzwyl7jg-gcc-5.4.0-lib... 
+  /nix/store/xzvcrw7iyg9cn30qnh0vmlhbf5akzicw-perl-WWW-Curl-4.17... 
+  /nix/store/y2k0iya6880yrp6ldb8ir9hzg5lzd659-nix-1.11.13... 
+  /nix/store/yvzr105f2g3yasaymmj3ssa18jb00vdl-xz-5.2.3-bin... 
+  /nix/store/yz3x5585pc1rrqcyk3x59ls7hy7z09hm-curl-7.54.1... 
+error: changing modification time of ‘/nix/store/0qpk3lf0nwbk2ixy33sw0pg9msfa7ywv-perl-DBD-SQLite-1.50’: Read-only file system
+```
+
+I have no idea why this is happening. Everything works fine when I `nixos-install` to the SD card.
