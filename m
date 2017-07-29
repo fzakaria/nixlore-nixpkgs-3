@@ -1,15 +1,15 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: use patchelf instead of LD_LIBRARY_PATH
-Date: Sat, 29 Jul 2017 15:48:36 +0000
-Message-ID: <27736.c318839458@nixpkgs.nixlore.dev>
-In-Reply-To: <27736@nixpkgs.nixlore.dev>
-References: <27736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pg_repack: 1.3.4 -> 1.4.0.1
+Date: Sat, 29 Jul 2017 15:58:51 +0000
+Message-ID: <27715.merged.1501343931@nixpkgs.nixlore.dev>
+In-Reply-To: <27715@nixpkgs.nixlore.dev>
+References: <27715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27736#issuecomment-318839458
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27715
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz https://github.com/NixOS/nixpkgs/pull/27737
+Merged into master as 311ee164e475c3ded1d526f53f33d6894bd11cf7.
