@@ -1,17 +1,37 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
-Date: Sat, 29 Jul 2017 18:45:04 +0000
-Message-ID: <27657.r53081557@nixpkgs.nixlore.dev>
-In-Reply-To: <27657@nixpkgs.nixlore.dev>
-References: <27657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: 10.1.21 -> 10.1.25
+Date: Sat, 29 Jul 2017 19:06:05 +0000
+Message-ID: <27752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#pullrequestreview-53081557
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27752
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27752
+base-commit: 4d66de88fffada1f4970e5173be78c1ef30a8798
