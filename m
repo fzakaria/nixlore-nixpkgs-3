@@ -1,39 +1,70 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add desktop entry files for FreeCAD and ddccontrol
-Date: Sat, 29 Jul 2017 09:39:47 +0000
-Message-ID: <27734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freecad: Add desktop entry file and mime xml
+Date: Sat, 29 Jul 2017 09:39:48 +0000
+Message-ID: <27734.patch.776de2556b15@nixpkgs.nixlore.dev>
+In-Reply-To: <27734@nixpkgs.nixlore.dev>
+References: <27734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27734/commits/776de2556b154484be5a506f756c343d6721d99d
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream does not provide FreeCAD and gddccontrol with desktop entry files.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-cc @viric @pakhfn
+ .../applications/graphics/freecad/default.nix | 34 ++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27734
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index c58d9e0bda13..94953e8f094f 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, cmake, coin3d, xercesc, ode, eigen, qt4, opencascade, gts
+-, boost, zlib, python27Packages, swig, gfortran, soqt, libf2c, makeWrapper }:
++, boost, zlib, python27Packages, swig, gfortran, soqt, libf2c, makeWrapper, makeDesktopItem }:
+ 
+ let
+   pythonPackages = python27Packages;
+@@ -32,8 +32,40 @@ in stdenv.mkDerivation rec {
+   postInstall = ''
+     wrapProgram $out/bin/FreeCAD --prefix PYTHONPATH : $PYTHONPATH \
+       --set COIN_GL_NO_CURRENT_CONTEXT_CHECK 1
++
++    mkdir -p $out/share/mime/packages
++    cat << EOF > $out/share/mime/packages/freecad.xml
++    <?xml version="1.0" encoding="UTF-8"?>
++    <mime-info xmlns='http://www.freedesktop.org/standards/shared-mime-info'>
++      <mime-type type="application/x-extension-fcstd">
++        <sub-class-of type="application/zip"/>
++        <comment>FreeCAD Document</comment>
++        <glob pattern="*.fcstd"/>
++      </mime-type>
++    </mime-info>
++    EOF
++
++    mkdir -p $out/share/applications
++    cp $desktopItem/share/applications/* $out/share/applications/
++    for entry in $out/share/applications/*.desktop; do
++      substituteAllInPlace $entry
++    done
+   '';
+ 
++  desktopItem = makeDesktopItem {
++    name = "freecad";
++    desktopName = "FreeCAD";
++    genericName = "CAD Application";
++    comment = meta.description;
++    exec = "@out@/bin/FreeCAD %F";
++    categories = "Science;Education;Engineering;";
++    startupNotify = "true";
++    mimeType = "application/x-extension-fcstd;";
++    extraEntries = ''
++      Path=@out@/share/freecad
++    '';
++  };
++
+   meta = with stdenv.lib; {
+     description = "General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler";
+     homepage = http://www.freecadweb.org/;
