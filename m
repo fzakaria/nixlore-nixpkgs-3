@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: Work around build failure with enableContrib & Python
-Date: Sat, 29 Jul 2017 12:05:28 +0000
-Message-ID: <27674.merged.1501329928@nixpkgs.nixlore.dev>
-In-Reply-To: <27674@nixpkgs.nixlore.dev>
-References: <27674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
+Date: Sat, 29 Jul 2017 12:26:47 +0000
+Message-ID: <27657.c318827924@nixpkgs.nixlore.dev>
+In-Reply-To: <27657@nixpkgs.nixlore.dev>
+References: <27657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27674
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-318827924
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a99c2556f437425256ca85c22ce4a1f987e12878.
+I can confirm the latest version (commit 4964b104) takes ~80 ms for me.
+
+That is pretty awesome. Very nice work.
