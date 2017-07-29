@@ -1,15 +1,16 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] binutils: 2.28 -> 2.29
-Date: Sat, 29 Jul 2017 17:49:39 +0000
-Message-ID: <27744.c318847044@nixpkgs.nixlore.dev>
-In-Reply-To: <27744@nixpkgs.nixlore.dev>
-References: <27744@nixpkgs.nixlore.dev>
+Subject: Re: Go 1.8.3 is broken on staging
+Date: Sat, 29 Jul 2017 17:53:14 +0000
+Message-ID: <27589.c318847289@nixpkgs.nixlore.dev>
+In-Reply-To: <27589@nixpkgs.nixlore.dev>
+References: <27589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27744#issuecomment-318847044
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27589#issuecomment-318847289
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might want to test this on a seperate jobset first, binutils updates have been quite problematic in the past sometimes..
+Seems to build again.
+b2608b8910 gave `/nix/store/g9q7496wbm8wvyz0kdm11p93a2jr07bj-go-1.8.3`
