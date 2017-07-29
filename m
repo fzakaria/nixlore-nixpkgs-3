@@ -1,15 +1,38 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vinymeuh" <vinymeuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Perl i686 broken on staging
-Date: Sat, 29 Jul 2017 17:41:06 +0000
-Message-ID: <27745.c318846559@nixpkgs.nixlore.dev>
-In-Reply-To: <27745@nixpkgs.nixlore.dev>
-References: <27745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libsass & sassc: 3.3.2 -> 3.4.5
+Date: Sat, 29 Jul 2017 17:46:40 +0000
+Message-ID: <27748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27745#issuecomment-318846559
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27748
+X-GitHub-Login: vinymeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It did build before 8ce4780eff33591ed54b2fb97ca96108e4e7a740.
+###### Motivation for this change
+
+Update
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27748
+base-commit: 9ac118a8a4a9636e006823107f982b954768732d
