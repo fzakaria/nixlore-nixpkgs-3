@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calibre: 3.3.0 -> 3.5.0
-Date: Sun, 30 Jul 2017 09:46:56 +0000
-Message-ID: <27707.c318890492@nixpkgs.nixlore.dev>
-In-Reply-To: <27707@nixpkgs.nixlore.dev>
-References: <27707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdirstat: init at 1.4
+Date: Sun, 30 Jul 2017 09:52:35 +0000
+Message-ID: <27720.rc130238134@nixpkgs.nixlore.dev>
+In-Reply-To: <27720.rc130218521@nixpkgs.nixlore.dev>
+References: <27720@nixpkgs.nixlore.dev> <27720.rc130218521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27707#issuecomment-318890492
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27720#discussion_r130238134
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the `lxml` bump necessary?
+> diff --git a/pkgs/applications/misc/qdirstat/default.nix b/pkgs/applications/misc/qdirstat/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    substituteInPlace src/StdCleanup.cpp \
+> +      --replace /bin/bash ${bash}/bin/bash
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Graphical disk usage analyzer";
+> +    homepage = src.meta.homepage;
+> +    license = licenses.gplv2;
+
+@Mic92 Done, thank you!
