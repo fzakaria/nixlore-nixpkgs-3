@@ -1,17 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix service: fix extraMasterConf
-Date: Sun, 30 Jul 2017 09:38:52 +0000
-Message-ID: <27755.c318890057@nixpkgs.nixlore.dev>
-In-Reply-To: <27755@nixpkgs.nixlore.dev>
-References: <27755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calibre: 3.3.0 -> 3.5.0
+Date: Sun, 30 Jul 2017 09:46:56 +0000
+Message-ID: <27707.c318890492@nixpkgs.nixlore.dev>
+In-Reply-To: <27707@nixpkgs.nixlore.dev>
+References: <27707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27755#issuecomment-318890057
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27707#issuecomment-318890492
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, just wanted to check the 'review ok' button but then merged it. 
-
-anyways, thanks for the PR ;-)
+Is the `lxml` bump necessary?
