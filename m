@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python wrapper: undo change package accumulators
-Date: Sun, 30 Jul 2017 06:44:00 +0000
-Message-ID: <27761.c318882526@nixpkgs.nixlore.dev>
-In-Reply-To: <27761@nixpkgs.nixlore.dev>
-References: <27761@nixpkgs.nixlore.dev>
+Subject: Re: Python wrappers broken on staging
+Date: Sun, 30 Jul 2017 06:46:50 +0000
+Message-ID: <27760.c318882639@nixpkgs.nixlore.dev>
+In-Reply-To: <27760@nixpkgs.nixlore.dev>
+References: <27760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27761#issuecomment-318882526
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27760#issuecomment-318882639
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @adnelson, @chaoflow and @FRidh to be potential reviewers.
+Proposed fix in https://github.com/NixOS/nixpkgs/pull/27761.
