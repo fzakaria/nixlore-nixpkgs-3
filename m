@@ -1,39 +1,36 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "Russell O'Connor" <roconnor@theorem.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tarsnap: 1.0.38 -> 1.0.39
-Date: Sun, 30 Jul 2017 15:16:51 +0000
-Message-ID: <27771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tarsnap: 1.0.38 -> 1.0.39
+Date: Sun, 30 Jul 2017 15:16:52 +0000
+Message-ID: <27771.patch.3428d907d7db@nixpkgs.nixlore.dev>
+In-Reply-To: <27771@nixpkgs.nixlore.dev>
+References: <27771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27771/commits/3428d907d7db7a2587d001b7a7966562515e25c3
 X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Tarsnap.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/tarsnap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Successfully ran the tarsnap service with the new version.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27771
-base-commit: 2b29c893c12386b36a9cf9116eb6263b64bd470a
+diff --git a/pkgs/tools/backup/tarsnap/default.nix b/pkgs/tools/backup/tarsnap/default.nix
+index 9fca48bde1bb..3767a377cfcf 100644
+--- a/pkgs/tools/backup/tarsnap/default.nix
++++ b/pkgs/tools/backup/tarsnap/default.nix
+@@ -8,11 +8,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "tarsnap-${version}";
+-  version = "1.0.38";
++  version = "1.0.39";
+ 
+   src = fetchurl {
+     url = "https://www.tarsnap.com/download/tarsnap-autoconf-${version}.tgz";
+-    sha256 = "0nyd722i7q8h81h5mvwxai0f3jmwd93r3ahjkmr12k55p8c0rvkn";
++    sha256 = "10i0whbmb345l2ggnf4vs66qjcyf6hmlr8f4nqqcfq0h5a5j24sn";
+   };
+ 
+   preConfigure = ''
