@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.thefuck: support shells that don't use `/etc/profile`
-Date: Sun, 30 Jul 2017 06:34:20 +0000
-Message-ID: <27578.c318882174@nixpkgs.nixlore.dev>
-In-Reply-To: <27578@nixpkgs.nixlore.dev>
-References: <27578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Python wrapper: undo change package accumulators
+Date: Sun, 30 Jul 2017 06:43:58 +0000
+Message-ID: <27761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27578#issuecomment-318882174
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27761
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems as rebasing onto the latest master has fixed the build, is there anything else TBD? :)
+because we would otherwise end up with broken wrappers because PATH and
+PTYHONPATH weren't set.
+
+Partially reverts 8d76effc178747f0c8f456fe619c1b014736a6af.
+
+cc @Ericson2314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27761
+base-commit: 20b8e4b4cfc8881fd00c400e7def97e71b800010
