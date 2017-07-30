@@ -1,15 +1,38 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vinymeuh" <vinymeuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update stable jbidwatcher: 2.5.2 -> 2.5.6
-Date: Sun, 30 Jul 2017 12:52:14 +0000
-Message-ID: <27767.c318899808@nixpkgs.nixlore.dev>
-In-Reply-To: <27767@nixpkgs.nixlore.dev>
-References: <27767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] srecord: runs on any flavor of Unix, not only Linux
+Date: Sun, 30 Jul 2017 13:12:18 +0000
+Message-ID: <27768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27767#issuecomment-318899808
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27768
+X-GitHub-Login: vinymeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GRBurst, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @globin and @edolstra to be potential reviewers.
+###### Motivation for this change
+
+Build srecord on macOS
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27768
+base-commit: d298873d5387fd99a6349c13b1b8e989edbd97f9
