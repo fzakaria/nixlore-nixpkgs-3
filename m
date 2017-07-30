@@ -1,38 +1,36 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parallel: 20170522 -> 20170722
-Date: Sun, 30 Jul 2017 15:50:43 +0000
-Message-ID: <27773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parallel: 20170522 -> 20170722
+Date: Sun, 30 Jul 2017 15:50:44 +0000
+Message-ID: <27773.patch.383b20d021ef@nixpkgs.nixlore.dev>
+In-Reply-To: <27773@nixpkgs.nixlore.dev>
+References: <27773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27773/commits/383b20d021efc66ee631454092316a9e8b9de100
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update parallel to the last version
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/parallel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27773
-base-commit: 2b29c893c12386b36a9cf9116eb6263b64bd470a
+diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
+index 07326e7a8ed6..648d09b42654 100644
+--- a/pkgs/tools/misc/parallel/default.nix
++++ b/pkgs/tools/misc/parallel/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, stdenv, perl, makeWrapper, procps }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "parallel-20170522";
++  name = "parallel-20170722";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/parallel/${name}.tar.bz2";
+-    sha256 = "1k5wlcc0dr2fxna0vi48s0l6pvbyl4pbclbih4103f1155im23ca";
++    sha256 = "117g50bx1kcbrqix0f1539z5rzhvgsni2wddjv939wcxkrdb1idx";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper perl ];
