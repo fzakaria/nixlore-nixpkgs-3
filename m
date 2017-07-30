@@ -1,15 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5: 5.10.3 -> 5.10.4
-Date: Sun, 30 Jul 2017 15:07:54 +0000
-Message-ID: <27491.merged.1501427274@nixpkgs.nixlore.dev>
-In-Reply-To: <27491@nixpkgs.nixlore.dev>
-References: <27491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-frameworks: 5.34 -> 5.36
+Date: Sun, 30 Jul 2017 15:07:55 +0000
+Message-ID: <27531.merged.1501427275@nixpkgs.nixlore.dev>
+In-Reply-To: <27531@nixpkgs.nixlore.dev>
+References: <27531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27531
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 176c15a06ed86b72f3652dc0cc3b7552fe11e200.
+Merged into master as 6292dc10a50f603eb07a32209a7760b34d2c0203.
