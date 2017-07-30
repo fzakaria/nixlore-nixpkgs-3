@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdirstat: init at 1.4
-Date: Sun, 30 Jul 2017 09:52:35 +0000
-Message-ID: <27720.rc130238134@nixpkgs.nixlore.dev>
-In-Reply-To: <27720.rc130218521@nixpkgs.nixlore.dev>
-References: <27720@nixpkgs.nixlore.dev> <27720.rc130218521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport] vim_configurable: add ".../after" plugin dirs to runtimepath
+Date: Sun, 30 Jul 2017 09:58:17 +0000
+Message-ID: <27738.r53093157@nixpkgs.nixlore.dev>
+In-Reply-To: <27738@nixpkgs.nixlore.dev>
+References: <27738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27720#discussion_r130238134
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27738#pullrequestreview-53093157
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qdirstat/default.nix b/pkgs/applications/misc/qdirstat/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    substituteInPlace src/StdCleanup.cpp \
-> +      --replace /bin/bash ${bash}/bin/bash
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Graphical disk usage analyzer";
-> +    homepage = src.meta.homepage;
-> +    license = licenses.gplv2;
+Approved.
 
-@Mic92 Done, thank you!
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
