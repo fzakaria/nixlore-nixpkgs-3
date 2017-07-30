@@ -1,36 +1,35 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg-full: fix path to frei0r filters
-Date: Sun, 30 Jul 2017 11:01:41 +0000
-Message-ID: <27765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg-full: fix path to frei0r filters
+Date: Sun, 30 Jul 2017 11:01:42 +0000
+Message-ID: <27765.patch.f36323c81f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <27765@nixpkgs.nixlore.dev>
+References: <27765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27765/commits/f36323c81f1a9f599983da79aec020a21421bfe9
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To make frei0r filters work, see #27555.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #27555.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/27765
-base-commit: bac6f599771de146a7473cd08a64eece888d9200
+ pkgs/development/libraries/ffmpeg-full/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index 6246026e9ea7..4a02c034cf38 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -241,6 +241,11 @@ stdenv.mkDerivation rec {
+   patchPhase = ''patchShebangs .
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     sed -i 's/#ifndef __MAC_10_11/#if 1/' ./libavcodec/audiotoolboxdec.c
++  '' + stdenv.lib.optionalString (frei0r != null) ''
++    substituteInPlace libavfilter/vf_frei0r.c \
++      --replace /usr/local/lib/frei0r-1 ${frei0r}/lib/frei0r-1
++    substituteInPlace doc/filters.texi \
++      --replace /usr/local/lib/frei0r-1 ${frei0r}/lib/frei0r-1
+   '';
+ 
+   configureFlags = [
