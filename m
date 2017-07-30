@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: containers with extraModules in host
-Date: Fri, 21 Jul 2017 14:26:00 +0000
-Message-ID: <13852.closed.1500647160@nixpkgs.nixlore.dev>
-In-Reply-To: <13852@nixpkgs.nixlore.dev>
-References: <13852@nixpkgs.nixlore.dev>
+Subject: Re: Add MAINTAINERS file + associated policy / tools
+Date: Sun, 30 Jul 2017 14:45:51 +0000
+Message-ID: <13602.c318906428@nixpkgs.nixlore.dev>
+In-Reply-To: <13602@nixpkgs.nixlore.dev>
+References: <13602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13852
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13602#issuecomment-318906428
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hm, what about running our own mention bot instead (we could even patch it to incorporate `maintainers` meta info), because `CODEOWNERS` looks a bit redundant to me.
