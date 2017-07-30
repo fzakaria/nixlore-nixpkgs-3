@@ -1,15 +1,40 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.15.0 -> 0.16.1
-Date: Sun, 30 Jul 2017 20:09:05 +0000
-Message-ID: <27779.merged.1501445345@nixpkgs.nixlore.dev>
-In-Reply-To: <27779@nixpkgs.nixlore.dev>
-References: <27779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make buildEnv overridable
+Date: Sun, 30 Jul 2017 20:16:55 +0000
+Message-ID: <27780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27779
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27780
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 549d5f57df278af284f561bd71ab2617332bb4a5.
+###### Motivation for this change
+
+callPackage already calls makeOverridable, but that just
+makes the function that evaluates to buildEnv overridable,
+not buildEnv itself.
+If no overridable version of buildEnv is used during construction,
+users can't override e.g. `paths` at all
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27780
+base-commit: 87b215d5f72cd51ea2b649e452c107c9e14f4abf
