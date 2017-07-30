@@ -1,38 +1,30 @@
-From: "vinymeuh" <vinymeuh@users.noreply.github.com>
+From: "vinymeuh" <vinymeuh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] srecord: runs on any flavor of Unix, not only Linux
-Date: Sun, 30 Jul 2017 13:12:18 +0000
-Message-ID: <27768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srecord: runs on any flavor of Unix, not only Linux
+Date: Sun, 30 Jul 2017 13:12:19 +0000
+Message-ID: <27768.patch.db5ea8556637@nixpkgs.nixlore.dev>
+In-Reply-To: <27768@nixpkgs.nixlore.dev>
+References: <27768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27768/commits/db5ea8556637bef9e721de1abe505908ca274028
 X-GitHub-Login: vinymeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Build srecord on macOS
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/srecord/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27768
-base-commit: d298873d5387fd99a6349c13b1b8e989edbd97f9
+diff --git a/pkgs/development/tools/misc/srecord/default.nix b/pkgs/development/tools/misc/srecord/default.nix
+index 9d0e2d7430e8..94a452ce0836 100644
+--- a/pkgs/development/tools/misc/srecord/default.nix
++++ b/pkgs/development/tools/misc/srecord/default.nix
+@@ -18,6 +18,6 @@ stdenv.mkDerivation rec {
+     homepage = http://srecord.sourceforge.net/;
+     license = licenses.gpl3Plus;
+     maintainers = [ maintainers.bjornfor ];
+-    platforms = platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+   };
+ }
