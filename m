@@ -1,15 +1,15 @@
-From: "binarin" <binarin@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: Expose interactive shell scripts
-Date: Fri, 28 Jul 2017 08:33:54 +0000
-Message-ID: <25080.closed.1501230834@nixpkgs.nixlore.dev>
-In-Reply-To: <25080@nixpkgs.nixlore.dev>
-References: <25080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
+Date: Sun, 30 Jul 2017 22:17:51 +0000
+Message-ID: <25426.c318933859@nixpkgs.nixlore.dev>
+In-Reply-To: <25426@nixpkgs.nixlore.dev>
+References: <25426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25080
-X-GitHub-Login: binarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#issuecomment-318933859
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+How is this looking?
