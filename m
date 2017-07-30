@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torbrowser: 7.0.2 -> 7.0.3
-Date: Sun, 30 Jul 2017 22:47:52 +0000
-Message-ID: <27781.c318935376@nixpkgs.nixlore.dev>
-In-Reply-To: <27781@nixpkgs.nixlore.dev>
-References: <27781@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin 7.0.2 tabs crash
+Date: Sun, 30 Jul 2017 22:48:37 +0000
+Message-ID: <27759.c318935415@nixpkgs.nixlore.dev>
+In-Reply-To: <27759@nixpkgs.nixlore.dev>
+References: <27759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27781#issuecomment-318935376
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27759#issuecomment-318935415
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @joachifm and @oxij to be potential reviewers.
+I think I found a workaround, as per SeleniumHQ/docker-selenium#388
