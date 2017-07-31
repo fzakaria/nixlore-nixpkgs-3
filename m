@@ -1,16 +1,19 @@
-From: "nunziotocci" <nunziotocci@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postage: init at 3.2.17 & add NixOS module
-Date: Mon, 31 Jul 2017 16:21:48 +0000
-Message-ID: <27796.c319122369@nixpkgs.nixlore.dev>
-In-Reply-To: <27796@nixpkgs.nixlore.dev>
-References: <27796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] NixOS /etc/hosts improvements
+Date: Mon, 31 Jul 2017 16:36:59 +0000
+Message-ID: <27804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27796#issuecomment-319122369
-X-GitHub-Login: nunziotocci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27804
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream dev here. The SSL issue should be fixed now.
-I haven't made a release yet, but you could try it with master.
+The goal is to improve `networking.hosts` so that we have more control over whether to set the canonical hostname or aliases of it.
+
+This was originally discussed in #27105 starting with [this comment](https://github.com/NixOS/nixpkgs/pull/27105#discussion_r130336033).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27804
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
