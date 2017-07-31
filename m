@@ -1,15 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] More correct form of /etc/hosts
-Date: Mon, 31 Jul 2017 08:12:02 +0000
-Message-ID: <27105.c318998744@nixpkgs.nixlore.dev>
-In-Reply-To: <27105@nixpkgs.nixlore.dev>
-References: <27105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] modules sks-keyserver and pgpkeyserver-lite web frontend
+Date: Mon, 31 Jul 2017 08:36:03 +0000
+Message-ID: <27515.rc130297779@nixpkgs.nixlore.dev>
+In-Reply-To: <27515.rc130291262@nixpkgs.nixlore.dev>
+References: <27515@nixpkgs.nixlore.dev> <27515.rc130291262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27105#issuecomment-318998744
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27515#discussion_r130297779
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not exactly clear to me what this PR does to 127.0.0.1. If it adds a mapping for the hostname, then that's incorrect - that's done automatically via `nss_myhostname`.
+> diff --git a/nixos/modules/services/security/sks.nix b/nixos/modules/services/security/sks.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +        type = types.package;
+> +        description = "
+> +          Which sks derivation to use.
+> +        ";
+> +      };
+> +
+> +      hkpAddress = mkOption {
+> +        default = [ "127.0.0.1" "::" ];
+
+Should be ::1, yes.
