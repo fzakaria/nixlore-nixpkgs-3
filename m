@@ -1,37 +1,33 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vm: Add trusty-updates to the packages list
-Date: Mon, 31 Jul 2017 10:43:17 +0000
-Message-ID: <27795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vm: Add trusty-updates to the packages list
+Date: Mon, 31 Jul 2017 10:43:18 +0000
+Message-ID: <27795.patch.bf7c146d7c15@nixpkgs.nixlore.dev>
+In-Reply-To: <27795@nixpkgs.nixlore.dev>
+References: <27795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27795/commits/bf7c146d7c151cee49e904f82fc7b61be1085ba9
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I need latest kernel header version for this ubuntu release.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/vm/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27795
-base-commit: 55742a20445a13d2c7ea1cee7805422784f8a1be
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index d886e9a56fa4..e9310c0c516c 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1687,6 +1687,10 @@ rec {
+             url = mirror://ubuntu/dists/trusty/universe/binary-amd64/Packages.bz2;
+             sha256 = "558637eeb8e340b871653e2060effe36e064677eca4eae62d9e4138dd402a610";
+           })
++          (fetchurl {
++            url = mirror://ubuntu/dists/trusty-updates/main/binary-amd64/Packages.bz2;
++            sha256 = "0hrrcx9kqszla5qkd31gjm87b7hnvjin9vvpga2skb9wl3h7ys2f";
++          })
+         ];
+       urlPrefix = mirror://ubuntu;
+       packages = commonDebPackages ++ [ "diffutils" "libc-bin" ];
