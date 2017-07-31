@@ -1,16 +1,38 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "dalaing" <dalaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pypy: 5.6 -> 5.8
-Date: Mon, 31 Jul 2017 23:19:54 +0000
-Message-ID: <27636.c319223703@nixpkgs.nixlore.dev>
-In-Reply-To: <27636@nixpkgs.nixlore.dev>
-References: <27636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/piwik: clarifies setup documentation
+Date: Mon, 31 Jul 2017 23:28:53 +0000
+Message-ID: <27820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27636#issuecomment-319223703
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27820
+X-GitHub-Login: dalaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking about this, it's actually a regression because now pypy can't be built by pypy anymore ...
-maybe we need to replicate the behavior of `python.interpreter` as part of this PR. What do you think, @FRidh ?
+###### Motivation for this change
+
+This is a proposed documentation fix for #27703.  If folks want changes, I'm happy to make them.
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27820
+base-commit: f5fa5fa4d629a0dbc8033d86f1d5c6b2eb531f96
