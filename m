@@ -1,37 +1,51 @@
-From: "dalaing" <dalaing@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The piwik documentation for setting up the database don't work for any mysql packages in nixpkgs.
-Date: Mon, 31 Jul 2017 05:08:28 +0000
-Message-ID: <27703.c318969074@nixpkgs.nixlore.dev>
-In-Reply-To: <27703@nixpkgs.nixlore.dev>
-References: <27703@nixpkgs.nixlore.dev>
+Subject: snapper: DBus.Error.ServiceUnknown
+Date: Mon, 31 Jul 2017 05:32:43 +0000
+Message-ID: <27787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27703#issuecomment-318969074
-X-GitHub-Login: dalaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27787
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell, these are chunks of setup code that work for different DBs:
+## Issue description
+
+I tried to use snapper but get an error.
+
+### Steps to reproduce
 
 ```
-package = pkgs.mariadb;
-initialScript = pkgs.writeText "piwik-sql-init" ''
-  INSTALL PLUGIN unix_socket SONAME 'auth_socket';
-  CREATE DATABASE piwik;
-  CREATE USER 'piwik'@'localhost' IDENTIFIED WITH unix_socket;
-  GRANT ALL PRIVILEGES ON piwik.* TO 'piwik'@'localhost';
-  '';
+nix-env -iA nixos.snapper
+
+[root@nixos:~]# btrfs subvolume list /data
+ID 258 gen 11 top level 5 path media
+ID 259 gen 11 top level 5 path archiv
+ID 260 gen 11 top level 5 path backup
+ID 261 gen 12 top level 5 path upload
+
+[root@nixos:~]# ll /data/
+total 0
+drwxr-xr-x 1 root root    0 Jul 31 04:44 archiv
+drwxr-xr-x 1 root root    0 Jul 31 04:44 backup
+drwxr-xr-x 1 root root    0 Jul 31 04:44 media
+drwxr-xr-x 1 root root 1384 Jul 31 04:59 upload
+
+[root@nixos:~]# snapper -c archiv create-config /data/archiv/
+Failure (org.freedesktop.DBus.Error.ServiceUnknown).
 ```
 
-```
-package = pkgs.mysql55;
-initialScript = pkgs.writeText "piwik-sql-init" ''
-  INSTALL PLUGIN auth_socket SONAME 'auth_socket.so';
-  CREATE DATABASE piwik;
-  CREATE USER 'piwik'@'localhost' IDENTIFIED WITH auth_socket;
-  GRANT ALL PRIVILEGES ON piwik.* TO 'piwik'@'localhost';
-  '';
-```
+Do i have to wait until https://github.com/NixOS/nixpkgs/pull/27154 lands in stable?
 
-I can PR a change to the docs in a few days time, but I figured I'd put them here in case I forget or in case someone needs this between now and then.
+/cc @nckx @ck3d 
+
+## Technical details
+
+* System: NixOS 17.03.1621.0590ecbe9e (Gorilla)
+* Nix version: nix-env (Nix) 1.11.13
+* Nixpkgs version: "17.03.1621.0590ecbe9e"
+* Sandboxing enabled: build-use-sandbox = false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27787
