@@ -1,19 +1,19 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NixOS /etc/hosts improvements
-Date: Mon, 31 Jul 2017 18:10:39 +0000
-Message-ID: <27804.c319150196@nixpkgs.nixlore.dev>
-In-Reply-To: <27804@nixpkgs.nixlore.dev>
-References: <27804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Convert libs to a fixed-point
+Date: Mon, 31 Jul 2017 18:16:25 +0000
+Message-ID: <27797.r53294480@nixpkgs.nixlore.dev>
+In-Reply-To: <27797@nixpkgs.nixlore.dev>
+References: <27797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27804#issuecomment-319150196
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27797#pullrequestreview-53294480
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth: What exactly are you referring to?
+Approved.
 
-**Edit:** Ah, didn't see your comment on the referenced PR. That's the reason why I've added `coercedTo` to the type, so that it's possible to still use the list form instead. Right now the coercion here is rather simplistic and always uses the first element of the list as the canonical hostname.
+Ah, I was hoping somebody would remove the extra imports eventually! Besides the other benefits, this should speed up evaluation a bit.
 
-So if there is some interest in this PR, the idea would be to merge the list form into aliases if a canonical name is already defined.
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
