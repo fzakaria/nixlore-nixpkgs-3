@@ -1,24 +1,38 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postage: init at 3.2.17 & add NixOS module
-Date: Mon, 31 Jul 2017 22:06:43 +0000
-Message-ID: <27796.rc130475315@nixpkgs.nixlore.dev>
-In-Reply-To: <27796.rc130466347@nixpkgs.nixlore.dev>
-References: <27796@nixpkgs.nixlore.dev> <27796.rc130466347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.diff-so-fancy: 1.1.0 -> 1.1.1
+Date: Mon, 31 Jul 2017 22:12:36 +0000
+Message-ID: <27817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27796#discussion_r130475315
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27817
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -297,6 +297,7 @@
->        clickhouse = 278;
->        rslsync = 279;
->        minio = 280;
-> +      postage = 281;
+###### Motivation for this change
 
-Because of predictability. I maintain multiple systems and I think it would help if the `/var/lib/postage` directory is always owned by the same uid/gid. It will also help with backups/restores or copies between systems if the directories have the same uid/gid.
+Update diff-so-fancy to the last version
 
-What would be the advantage of a dynamic uid/gid?
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27817
+base-commit: 57b15422d9e4fa8fb180639ea56717a6fcbff3dd
