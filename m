@@ -1,22 +1,19 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] masterpdfeditor: init at 4.2.70
-Date: Mon, 31 Jul 2017 07:40:29 +0000
-Message-ID: <27790.rc130288422@nixpkgs.nixlore.dev>
-In-Reply-To: <27790.rc130285942@nixpkgs.nixlore.dev>
-References: <27790@nixpkgs.nixlore.dev> <27790.rc130285942@nixpkgs.nixlore.dev>
+Subject: Re: The piwik documentation for setting up the database don't work for any mysql packages in nixpkgs.
+Date: Mon, 31 Jul 2017 07:41:36 +0000
+Message-ID: <27703.c318992817@nixpkgs.nixlore.dev>
+In-Reply-To: <27703@nixpkgs.nixlore.dev>
+References: <27703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27790#discussion_r130288422
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27703#issuecomment-318992817
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13290,6 +13290,11 @@ with pkgs;
->  
->    adobe-reader = callPackage_i686 ../applications/misc/adobe-reader { };
->  
-> +  masterpdfeditor = callPackage ../applications/misc/masterpdfeditor {
+Wow, the plugins are named auth_socket and unix_socket, making things incompatible, great. 😆
 
-Ok that fills in the qtbase and qtsvg dependencies, but something is still broken with xcb. It didn't happen with nix-shell.
+I'd appreciate a PR updating the docs accordingly, please link it here so I can cross-check it. 👍
+
+You know about the problem that `initialScripts` are only executed on the very first database start, and never after? Or isn't that a problem with NixOPs? While I use `initialScripts` myself as a memory aid and for recreating the machine, I'd probably not mention it in the docs to avoid confusion for users who already have a database up and running and *then* want to install piwik, which is probably the majority.
