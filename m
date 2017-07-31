@@ -1,17 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NixOS /etc/hosts improvements
-Date: Mon, 31 Jul 2017 17:49:39 +0000
-Message-ID: <27804.c319143832@nixpkgs.nixlore.dev>
-In-Reply-To: <27804@nixpkgs.nixlore.dev>
-References: <27804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Convert libs to a fixed-point
+Date: Mon, 31 Jul 2017 17:51:37 +0000
+Message-ID: <27797.r53287117@nixpkgs.nixlore.dev>
+In-Reply-To: <27797@nixpkgs.nixlore.dev>
+References: <27797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27804#issuecomment-319143832
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27797#pullrequestreview-53287117
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are the use cases for this?
+Approved.
 
-Worried that we're over-engineering /etc/hosts.
+Since this makes the functions exposed in `lib` explicit now should we add a deprecation notice to the functions that obviously don't belong there?
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
