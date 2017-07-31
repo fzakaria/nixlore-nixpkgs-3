@@ -1,37 +1,42 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.daphne: 1.2.0 -> 1.3.0
-Date: Mon, 31 Jul 2017 16:04:44 +0000
-Message-ID: <27803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.daphne: 1.2.0 -> 1.3.0
+Date: Mon, 31 Jul 2017 16:04:45 +0000
+Message-ID: <27803.patch.561c815ad7bf@nixpkgs.nixlore.dev>
+In-Reply-To: <27803@nixpkgs.nixlore.dev>
+References: <27803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27803/commits/561c815ad7bf835accb14d1dffbb17e840bb0df4
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/daphne/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27803
-base-commit: b0ea683c920d33c1c5c67b1e42119b31c378e6e5
+diff --git a/pkgs/development/python-modules/daphne/default.nix b/pkgs/development/python-modules/daphne/default.nix
+index 562b29cf0625..c90fb61ce03a 100644
+--- a/pkgs/development/python-modules/daphne/default.nix
++++ b/pkgs/development/python-modules/daphne/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, buildPythonPackage, fetchurl,
++{ stdenv, buildPythonPackage, fetchPypi,
+   asgiref, autobahn, twisted, hypothesis
+ }:
+ buildPythonPackage rec {
+   pname = "daphne";
+   name = "${pname}-${version}";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+-  src = fetchurl {
+-    url = "mirror://pypi/d/daphne/${name}.tar.gz";
+-    sha256 = "084216isw7rwy693i62rbd8kvpqx418jvf1q72cplv833wz3in7l";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1xmmjp21m1w88ljsgnkf6cbzw5nxamh9cfmfgzxffpn4cdmvn96i";
+   };
+ 
+   buildInputs = [ hypothesis ];
