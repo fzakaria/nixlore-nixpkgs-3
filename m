@@ -1,31 +1,15 @@
-From: "ixxie" <ixxie@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google-chrome doesn't to build (curls fail)
-Date: Mon, 31 Jul 2017 19:36:51 +0000
-Message-ID: <27811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postage: init at 3.2.17 & add NixOS module
+Date: Mon, 31 Jul 2017 19:44:53 +0000
+Message-ID: <27796.c319175272@nixpkgs.nixlore.dev>
+In-Reply-To: <27796@nixpkgs.nixlore.dev>
+References: <27796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27811
-X-GitHub-Login: ixxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27796#issuecomment-319175272
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-google-chrome is refusing to build, seemingly because curl fails on all the mirrors. 
-
-Since the chrome derivation gets its version numbers from the chromium derivation, it could be that chrome's numbering has started to deviate. Otherwise all the mirrors are outdated, which seems unlikely; in any case I haven't managed to find any official archive of old chrome .debs - it seems in fact google is actively suppressing them.
-
-### Steps to reproduce
-
-Try and build google-chrome
-
-## Technical details
-
-* System: NixOS 17.03
-* Nix version: 1.11.11
-* Nixpkgs version: 17.03.1623.138313fe01
-* Sandboxing enabled: No
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27811
+Does the program do privsep/it possible to run with reduced privileges? I expect this is not a tool that would generally be exposed to connections from the external network but still.
