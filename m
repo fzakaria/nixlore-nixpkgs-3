@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Enable multiple outputs for haskell packages.
-Date: Mon, 31 Jul 2017 20:40:06 +0000
-Message-ID: <27209.c319189693@nixpkgs.nixlore.dev>
-In-Reply-To: <27209@nixpkgs.nixlore.dev>
-References: <27209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
+Date: Mon, 31 Jul 2017 21:01:57 +0000
+Message-ID: <27536.c319195417@nixpkgs.nixlore.dev>
+In-Reply-To: <27536@nixpkgs.nixlore.dev>
+References: <27536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27209#issuecomment-319189693
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#issuecomment-319195417
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, upon further inspection, we may want to either drop the default split to bin for all executables or also enable the split for other components otherwise we very easily get packages with separate bin with back-reference to things in main output and it's rejected by nix due to cycle. Either we should enable all parts as separate by default or none of them and let users pick and choose.
+CC @orivej --- you've done some great ld-wrapper work, including improving further on style things I pointed out with the old code, so pinging you lest I forget anything here.
