@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postage: init at 3.2.17 & add NixOS module
-Date: Mon, 31 Jul 2017 19:59:28 +0000
-Message-ID: <27796.c319179140@nixpkgs.nixlore.dev>
-In-Reply-To: <27796@nixpkgs.nixlore.dev>
-References: <27796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make buildEnv overridable
+Date: Mon, 31 Jul 2017 20:04:36 +0000
+Message-ID: <27780.c319180493@nixpkgs.nixlore.dev>
+In-Reply-To: <27780@nixpkgs.nixlore.dev>
+References: <27780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27796#issuecomment-319179140
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27780#issuecomment-319180493
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was just about to ask this. I'll create a separate "postage" user and run the systemd service as that user.
+@FRidh  Do you mean inserting makeOverridable [here](https://github.com/NixOS/nixpkgs/blob/87c0e36ea7f1f3a449ea4918d3947395005b5da2/pkgs/build-support/buildenv/default.nix#L6)?
