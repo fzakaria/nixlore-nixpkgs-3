@@ -1,15 +1,18 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "evrim" <evrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
-Date: Sun, 30 Jul 2017 22:17:51 +0000
-Message-ID: <25426.c318933859@nixpkgs.nixlore.dev>
-In-Reply-To: <25426@nixpkgs.nixlore.dev>
-References: <25426@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_custom does not compile linux with parallelism
+Date: Mon, 31 Jul 2017 15:37:14 +0000
+Message-ID: <25208.c319107342@nixpkgs.nixlore.dev>
+In-Reply-To: <25208@nixpkgs.nixlore.dev>
+References: <25208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#issuecomment-318933859
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25208#issuecomment-319107342
+X-GitHub-Login: evrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is this looking?
+ping @thoughtpolice @joachifm 
+
+Is it possible to fix commonMakeFlags in manual-config.nix? 
+It takes so long with the current -j1.
