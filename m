@@ -1,23 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE: Cannot print test page from System Settings
-Date: Mon, 31 Jul 2017 22:49:18 +0000
-Message-ID: <27819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pypy: 5.6 -> 5.8
+Date: Mon, 31 Jul 2017 23:17:00 +0000
+Message-ID: <27636.c319223223@nixpkgs.nixlore.dev>
+In-Reply-To: <27636@nixpkgs.nixlore.dev>
+References: <27636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27819
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27636#issuecomment-319223223
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Attempting to print a test page from the `Printers` module reports `No such file or directory`.
-Test pages can be printed from CUPS directly.
-
-## Technical details
-
-* Nixpkgs version: 2b29c893c12386b36a9cf9116eb6263b64bd470a
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27819
+thanks for the feedback
+I had to get rid of a usage of `python.interpreter`, to use a `python.withPackages` instance, but that would be a separate ticket.
