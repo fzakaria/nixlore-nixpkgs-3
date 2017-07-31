@@ -1,15 +1,16 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtermcontrol: init at 3.3
-Date: Mon, 31 Jul 2017 21:17:36 +0000
-Message-ID: <27814.merged.1501535856@nixpkgs.nixlore.dev>
-In-Reply-To: <27814@nixpkgs.nixlore.dev>
-References: <27814@nixpkgs.nixlore.dev>
+Subject: Re: Etheruem wallet
+Date: Mon, 31 Jul 2017 21:19:31 +0000
+Message-ID: <27786.c319199710@nixpkgs.nixlore.dev>
+In-Reply-To: <27786@nixpkgs.nixlore.dev>
+References: <27786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27814
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27786#issuecomment-319199710
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57b15422d9e4fa8fb180639ea56717a6fcbff3dd.
+It doesn't [look](https://github.com/NixOS/nixpkgs/search?p=1&q=ethereum&type=&utf8=%E2%9C%93) like so. You should open a package request for mist.
+I'm not familiar with electron based applications though, maybe someone else will do it.
