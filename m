@@ -1,26 +1,28 @@
-From: "regellosigkeitsaxiom" <regellosigkeitsaxiom@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] More correct form of /etc/hosts
-Date: Mon, 31 Jul 2017 08:48:05 +0000
-Message-ID: <27105.c319006675@nixpkgs.nixlore.dev>
-In-Reply-To: <27105@nixpkgs.nixlore.dev>
-References: <27105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] modules sks-keyserver and pgpkeyserver-lite web frontend
+Date: Mon, 31 Jul 2017 09:02:00 +0000
+Message-ID: <27515.rc130302705@nixpkgs.nixlore.dev>
+In-Reply-To: <27515.rc130291741@nixpkgs.nixlore.dev>
+References: <27515@nixpkgs.nixlore.dev> <27515.rc130291741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27105#issuecomment-319006675
-X-GitHub-Login: regellosigkeitsaxiom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27515#discussion_r130302705
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra it makes possible to concatenate all mappings to 127.0.0.1 into one line:
-```
-127.0.0.1 foo.bar localhost
-```
-Via `extraHosts` it can only be done like this:
-```
-127.0.0.1 localhost
-127.0.0.1 foo.bar
-```
-which sometimes leads to problems as /etc/hosts actually works as two-way mapping. This PR ensures that every IP occurs only once, and 127.0.0.1 is treated specially only in a way that it guarantees that it will map to `localhost`.
+> diff --git a/nixos/modules/services/web-apps/pgpkeyserver-lite.nix b/nixos/modules/services/web-apps/pgpkeyserver-lite.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      hkpAddress = builtins.concatStringsSep " " cfg.hkpAddress;
+> +      hkpPort = builtins.toString cfg.hkpPort;
+> +    in {
+> +      "${cfg.hostname}" = {
+> +        root = webPkg;
+> +        locations = {
+> +          "/pks".extraConfig = ''
+> +            proxy_pass         http://${hkpAddress}:${hkpPort};
 
-Regarding `networking.fqdn`: according to, for example, [this](https://serverfault.com/questions/331936/setting-the-hostname-fqdn-or-short-name), first column of /etc/hosts should always contain FQDN of the server. `networking.fqdn` emits its contents in first column of 127.0.0.1. Since in "vanilla" linux it is done manually and such FQDN can differ from `hostname ++ domain name`, I added it as a separate option to support such use cases (however I do not know if those actually exist).
+It does not, i wonder if it is applicable to just use the first of the given address list to proxy_pass directive. What's your opinion?
+I just started that way because my use-case was done by setting services.sks.hkpAddress = ["0.0.0.0" "::"] and therefor i had to set  services.pgpkeyserver-lite.hkpAddress anyway and set it to single ["127.0.0.1"]
