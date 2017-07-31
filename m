@@ -1,29 +1,40 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cc-wrapper: Hygiene and `set -u`
-Date: Mon, 31 Jul 2017 22:17:17 +0000
-Message-ID: <27672.c319212568@nixpkgs.nixlore.dev>
-In-Reply-To: <27672@nixpkgs.nixlore.dev>
-References: <27672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alacritty: Don't use xclip from PATH
+Date: Mon, 31 Jul 2017 22:47:36 +0000
+Message-ID: <27818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#issuecomment-319212568
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27818
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 Just saw. Well non-`nativeBuildInput` (which is where `stdenv.cc` is injected) cc-wrapper should *not* ignore those flags. But I think I have a solution.
+###### Motivation for this change
+Tried to use alacritty. Copy/paste was not working since it looks on the PATH.
+This patches the code to look at the buildInput xclip.
 
-1. The setup hook will keep a "set" off the rolls the specific cc-wrapper is used in. Something like:
-   ``` 
-   if isPreNativeBuildInput; NIX_CC_WRAPPER_${salt}_ROLE+=("BUILD_"); fi
-   if isNativeBuildInput; NIX_CC_WRAPPER_${salt}_ROLE+=(""); fi
-   if isBuildInput; NIX_CC_WRAPPER_${salt}_ROLE+=("TARGET_"); fi
-   ```
-   N.B. These conditions will be faked with `crossConfig` like this PR until https://github.com/NixOS/nixpkgs/pull/26805
+###### Things done
 
-2. The env hook (for-each-ed on each dep) will append to the role-specific, not salt-specific names (e.g. `NIX_TARGET_CFLAGS_COMPILE`). Since the setup hook is run for each included cc-wrapper dep, it still only works on one sort of dependency at a time (not all roles).
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
 
-3. `add-flags.sh` will iterate through `NIX_CC_WRAPPER_${salt}_ROLE` and agglomerate in non-exported camel-case names.
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-4. The wrapper scripts will only use the camel-case names.
+---
+
+@Mic92 @puffnfresh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27818
+base-commit: af84611f0c4e205a516682b3a9dcd3d490a08068
