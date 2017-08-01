@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The piwik documentation for setting up the database don't work for any mysql packages in nixpkgs.
-Date: Tue, 01 Aug 2017 10:07:44 +0000
-Message-ID: <27703.c319328179@nixpkgs.nixlore.dev>
-In-Reply-To: <27703@nixpkgs.nixlore.dev>
-References: <27703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 5.5.19 -> 5.5.20
+Date: Tue, 01 Aug 2017 10:20:09 +0000
+Message-ID: <27828.merged.1501582809@nixpkgs.nixlore.dev>
+In-Reply-To: <27828@nixpkgs.nixlore.dev>
+References: <27828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27703#issuecomment-319328179
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27828
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(@dalaing note that the automatically generated “referenced“ backlink here won't trigger a notification for participants in this issue, I only saw #27820 because I still had this tab open. 😉 )
+Merged into master as 091d0c8298d0b553de17b46719f95d220516973d.
