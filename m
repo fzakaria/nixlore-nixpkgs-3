@@ -1,28 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sauyon" <sauyon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
-Date: Tue, 01 Aug 2017 07:27:33 +0000
-Message-ID: <27657.c319290967@nixpkgs.nixlore.dev>
-In-Reply-To: <27657@nixpkgs.nixlore.dev>
-References: <27657@nixpkgs.nixlore.dev>
+Subject: Quodlibet plugins aren't installed and don't work
+Date: Tue, 01 Aug 2017 07:31:55 +0000
+Message-ID: <27830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-319290967
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27830
+X-GitHub-Login: sauyon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the building of `which` on staging.
-https://nix-cache.s3.amazonaws.com/log/5i4cra7k0gxdkj38ngwjrnv018yrvqx8-xz-5.2.3.drv
+## Issue description
 
-```
-XZ Utils 5.2.3
+Title
 
-System type:
-checking whether we are cross compiling... configure: error: in `/build/which-2.21':
-configure: error: cannot run C compiled programs.
-If you meant to cross compile, use `--host'.
-See `config.log' for more details
-builder for ‘/nix/store/sjmpwmqfz580hnw7ymhf44bklbm5jxc6-which-2.21.drv’ failed with exit code 1
-```
-Or is it due to a bug in one of the earlier cross compiling commits?
+### Steps to reproduce
+
+* Install quodlibet, open plugins menu.
+* Try to install plugins from quodlibet repo.
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+17.09pre111447.a7c8f5e419 (Hummingbird)
+* Nix version: (run `nix-env --version`)
+1.11.13
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+17.09pre111447.a7c8f5e419
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+yes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27830
