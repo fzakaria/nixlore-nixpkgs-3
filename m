@@ -1,35 +1,42 @@
-From: "Mark Cohen" <m@mpc.sh>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] keybase-bin: update description, maintainers
-Date: Tue, 01 Aug 2017 04:13:10 +0000
-Message-ID: <27825.patch.6512163d1eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <27825@nixpkgs.nixlore.dev>
-References: <27825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radicale: update to version 2
+Date: Tue, 01 Aug 2017 04:14:16 +0000
+Message-ID: <27826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27825/commits/6512163d1eb7aaf57e75a166c64bbf469abe2546
-X-GitHub-Login: mpcsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27826
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used the existing `keybase-gui` nix expression as a base and forgot to
-update `meta.description` and `meta.maintainers`.
----
- pkgs/tools/security/keybase-bin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+It has been long overdue for a radicale update, this PR does that. I also modified the test to work, it seemed to be disabled for not working.
 
-diff --git a/pkgs/tools/security/keybase-bin/default.nix b/pkgs/tools/security/keybase-bin/default.nix
-index d1f0cc598918..470fd987678a 100644
---- a/pkgs/tools/security/keybase-bin/default.nix
-+++ b/pkgs/tools/security/keybase-bin/default.nix
-@@ -59,8 +59,8 @@ in
- 
-     meta = with stdenv.lib; {
-       homepage = https://www.keybase.io/;
--      description = "The Keybase official GUI.";
-+      description = "The full Keybase client (CLI, GUI, and filesystem) updated nightly-ish";
-       platforms = platforms.linux;
--      maintainers = with maintainers; [ puffnfresh np ];
-+      maintainers = with maintainers; [ mpcsh ];
-     };
-   }
+###### <s>ToDo</s>Done: Backwards-compatibility
+The 2.x releases of radicale are NOT backwards compatible. There should be two derivations for `radicale1` and `radicale2`, while `radicale = radicale2`. To not mess with previously working radicale setups, there should be a `package` option for the radicale module, defaulting to `radicale1` if `systemVersion <= 17.03` and `radicale2` otherwise. Users can then manually upgrade to 2.x by setting `package = radicale2`, adjusting the config and following the [official guide for migration](http://radicale.org/1to2/). This should be added to the release notes.
+
+Edit: This has been done
+
+###### Things done
+
+I have been running this version for a few days now and haven't run into any problems.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27826
+base-commit: 5bc183ebf868b32b599692a3b651a39d8a97dee3
