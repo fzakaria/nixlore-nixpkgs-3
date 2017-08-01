@@ -1,27 +1,27 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
-Date: Tue, 01 Aug 2017 12:08:18 +0000
-Message-ID: <27536.rc130589529@nixpkgs.nixlore.dev>
-In-Reply-To: <27536.patch.cd6c452ade3a@nixpkgs.nixlore.dev>
-References: <27536@nixpkgs.nixlore.dev> <27536.patch.cd6c452ade3a@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2017 12:10:40 +0000
+Message-ID: <27536.rc130589937@nixpkgs.nixlore.dev>
+In-Reply-To: <27536.patch.14e05c30e85f@nixpkgs.nixlore.dev>
+References: <27536@nixpkgs.nixlore.dev> <27536.patch.14e05c30e85f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#discussion_r130589529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#discussion_r130589937
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/macos-sierra-reexport-hack.bash b/pkgs/build-support/cc-wrapper/macos-sierra-reexport-hack.bash
-> @@ -0,0 +1,103 @@
+> diff --git a/pkgs/test/macos-sierra-shared/default.nix b/pkgs/test/macos-sierra-shared/default.nix
+> @@ -0,0 +1,89 @@
 > [...]
-> +declare -r recurThreshold=300
-> +
-> +declare overflowCount=0
-> +for ((n=0; n < $#; ++n)); do
-> +    case "${!n}" in
-> +        -l*) let overflowCount+=1 ;;
-> +        -reexport-l*) let overflowCount+=1 ;;
-> +        *) ;;
+> +  name = "macos-sierra-shared-test";
+> +  buildInputs = [ good.finalExe bad.finalExe ];
+> +  # TODO(@Ericson2314): Be impure or require exact MacOS version of builder?
+> +  buildCommand = ''
+> +    if bad-asdf
+> +    then echo "bad-asdf can succeed on non-sierra, OK" >&2
+> +    else echo "bad-asdf should fail on sierra, OK" >&2
+> +    fi
 
-Should we handle `--` here or elsewhere?
+I don't love that we won't be able to catch regressions due to the exe just no longer breaking the limit for some reason
