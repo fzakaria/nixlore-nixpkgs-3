@@ -1,38 +1,39 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitflow: 1.10.2 -> 1.11.0
-Date: Tue, 01 Aug 2017 18:52:32 +0000
-Message-ID: <27847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitflow: 1.10.2 -> 1.11.0
+Date: Tue, 01 Aug 2017 18:52:33 +0000
+Message-ID: <27847.patch.d942615651cc@nixpkgs.nixlore.dev>
+In-Reply-To: <27847@nixpkgs.nixlore.dev>
+References: <27847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27847/commits/d942615651cc644cb2f6468c91926c4143c01451
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update gitflow to the last version
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/gitflow/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27847
-base-commit: b5057f713dc84049a8c9c379973fbc87b7bf784a
+diff --git a/pkgs/applications/version-management/git-and-tools/gitflow/default.nix b/pkgs/applications/version-management/git-and-tools/gitflow/default.nix
+index 05659a68a522..698de486b5be 100644
+--- a/pkgs/applications/version-management/git-and-tools/gitflow/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gitflow/default.nix
+@@ -4,14 +4,14 @@ with pkgs.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gitflow";
+-  version = "1.10.2";
++  version = "1.11.0";
+   name = "${pname}-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "petervanderdoes";
+     repo = pname;
+     rev = version;
+-    sha256 = "1i8bwi83qcqvi8zrkjn4mp2v8v7y11fd520wpg2jgy5hqyz34chg";
++    sha256 = "0zk53g0wd5n1zlhkwlfp124i6agx8kl0cwvy0dia3jh1p51vsc1q";
+   };
+ 
+   buildInputs = [ pkgs.makeWrapper ];
