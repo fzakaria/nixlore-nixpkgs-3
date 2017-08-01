@@ -1,38 +1,38 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-cola: 2.10 -> 2.11
-Date: Tue, 01 Aug 2017 18:49:11 +0000
-Message-ID: <27845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-cola: 2.10 -> 2.11
+Date: Tue, 01 Aug 2017 18:49:12 +0000
+Message-ID: <27845.patch.bc563c597318@nixpkgs.nixlore.dev>
+In-Reply-To: <27845@nixpkgs.nixlore.dev>
+References: <27845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27845/commits/bc563c59731810781097053ff5e2fddae2b01155
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update git-cola to the last version
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git-cola/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27845
-base-commit: b5057f713dc84049a8c9c379973fbc87b7bf784a
+diff --git a/pkgs/applications/version-management/git-and-tools/git-cola/default.nix b/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
+index 2a9ea0715e03..8e3c6b8d9d02 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
+@@ -4,13 +4,13 @@ let
+   inherit (pythonPackages) buildPythonApplication pyqt4 sip pyinotify python mock;
+ in buildPythonApplication rec {
+   name = "git-cola-${version}";
+-  version = "2.10";
++  version = "2.11";
+ 
+   src = fetchFromGitHub {
+     owner = "git-cola";
+     repo = "git-cola";
+     rev = "v${version}";
+-    sha256 = "067g0yya6718kxagf5qm59zizp0lizca4m3ih85y732i6rqpgwv8";
++    sha256 = "1prv8ib9jdkj5rgixj3hvkivwmbz5xvh8bmllrb1sb301yzi1s0g";
+   };
+ 
+   buildInputs = [ git gettext ];
