@@ -1,40 +1,30 @@
-From: "vinymeuh" <vinymeuh@users.noreply.github.com>
+From: "vinymeuh" <vinymeuh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gcc-arm-embedded: 5-2016-q2-update -> 6-2017-q2-update
-Date: Tue, 01 Aug 2017 22:29:13 +0000
-Message-ID: <27856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add myself to maintainers
+Date: Tue, 01 Aug 2017 22:29:14 +0000
+Message-ID: <27856.patch.647722173e26@nixpkgs.nixlore.dev>
+In-Reply-To: <27856@nixpkgs.nixlore.dev>
+References: <27856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27856/commits/647722173e26db1ee3d0a3d3994235ef89b3e856
 X-GitHub-Login: vinymeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update version, add macOS support and resolve issue #26545.
-
-I don't known if it is necessary to keep all the olds versions (4.7, 4.8, 4.9, 5) but at least I can cleanup their expressions on the same model.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27856
-base-commit: 2f44cbc1ad88c52407d986975dc80fe547b69bbd
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 5efd472d5f87..5762982273be 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -602,6 +602,7 @@
+   vdemeester = "Vincent Demeester <vincent@sbr.pm>";
+   veprbl = "Dmitry Kalinkin <veprbl@gmail.com>";
+   vifino = "Adrian Pistol <vifino@tty.sh>";
++  vinymeuh = "VinyMeuh <vinymeuh@gmail.com>";
+   viric = "Lluís Batlle i Rossell <viric@viric.name>";
+   vizanto = "Danny Wilson <danny@prime.vc>";
+   vklquevs = "vklquevs <vklquevs@gmail.com>";
