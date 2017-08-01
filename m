@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openmw-tes3mp: init at 0.6.0
-Date: Tue, 01 Aug 2017 01:36:34 +0000
-Message-ID: <27646.reopened.1501551394@nixpkgs.nixlore.dev>
-In-Reply-To: <27646@nixpkgs.nixlore.dev>
-References: <27646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Convert libs to a fixed-point
+Date: Tue, 01 Aug 2017 01:38:33 +0000
+Message-ID: <27797.c319243024@nixpkgs.nixlore.dev>
+In-Reply-To: <27797@nixpkgs.nixlore.dev>
+References: <27797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27646
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27797#issuecomment-319243024
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@fpletz what sort of docs and changelog would you like to see?
