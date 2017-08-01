@@ -1,24 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postage: init at 3.2.17 & add NixOS module
-Date: Tue, 01 Aug 2017 00:11:13 +0000
-Message-ID: <27796.rc130493423@nixpkgs.nixlore.dev>
-In-Reply-To: <27796.rc130466347@nixpkgs.nixlore.dev>
-References: <27796@nixpkgs.nixlore.dev> <27796.rc130466347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urxvt_autocomplete_all_the_things: init at 1.6.0
+Date: Tue, 01 Aug 2017 00:23:02 +0000
+Message-ID: <27823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27796#discussion_r130493423
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27823
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -297,6 +297,7 @@
->        clickhouse = 278;
->        rslsync = 279;
->        minio = 280;
-> +      postage = 281;
+A really useful plugin for urxvt autocompletion
 
-Static uids have a few legit use cases, for sure, but I'm not convinced by the predictability argument on its own. Enforcing ownership before use or at the transfer boundary seems much more robust, as it actually addresses the thing you care about.
 
-How often will you be transferring data owned by this service between systems? Is it worth claiming a uid which can "never" be used again (if we're being literal about relying on static uids to preserve ownership in perpetuity) compared to the cost of `chown`'ing the data on first use? If it's very frequently transferred or changing ownership is very costly, then sure, but otherwise it seems wasteful/pointless.
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27823
+base-commit: 4f80406fdd762a1244c7952a04179f32ad6b451c
