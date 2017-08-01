@@ -1,22 +1,73 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postage: init at 3.2.17 & add NixOS module
-Date: Tue, 01 Aug 2017 05:13:26 +0000
-Message-ID: <27796.rc130520679@nixpkgs.nixlore.dev>
-In-Reply-To: <27796.rc130466347@nixpkgs.nixlore.dev>
-References: <27796@nixpkgs.nixlore.dev> <27796.rc130466347@nixpkgs.nixlore.dev>
+Subject: telegraf example doesn't generate correct toml file
+Date: Tue, 01 Aug 2017 05:56:44 +0000
+Message-ID: <27827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27796#discussion_r130520679
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27827
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -297,6 +297,7 @@
->        clickhouse = 278;
->        rslsync = 279;
->        minio = 280;
-> +      postage = 281;
+## Issue description
+The generator for toml for telegraf using the example provided in the module doesn't give quite the right output.
 
-You convinced me. I'll drop the static ids. Thanks.
+output generated:
+```
+[inputs]
+
+[inputs.statsd]
+delete_timings = true
+service_address = ":8125"
+
+[outputs]
+
+[outputs.influxdb]
+database = "telegraf"
+urls = ["http://localhost:8086"]
+
+```
+Output expected:
+```
+[[inputs.statsd]]
+delete_timings = true
+service_address = ":8125"
+[[outputs.influxdb]]
+database = "telegraf"
+urls = ["http://localhost:8086"]
+```
+
+
+### Steps to reproduce
+
+nix configuration:
+```
+    services.telegraf = {
+      enable = true;
+      extraConfig = {
+        outputs = {
+          influxdb = {
+            urls = ["http://localhost:8086"];
+            database = "telegraf";
+          };
+        };
+        inputs = {
+          statsd = {
+            service_address = ":8125";
+            delete_timings = true;
+          };
+        };
+      };
+    };
+```
+
+## Technical details
+
+* System: 17.03.1482.1b57bf274a (Gorilla)
+* Nix version: nix-env (Nix) 1.11.11
+* Nixpkgs version: "17.03.1482.1b57bf274a"
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27827
