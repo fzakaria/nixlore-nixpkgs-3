@@ -1,15 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Convert libs to a fixed-point
-Date: Tue, 01 Aug 2017 05:02:56 +0000
-Message-ID: <27797.c319268443@nixpkgs.nixlore.dev>
-In-Reply-To: <27797@nixpkgs.nixlore.dev>
-References: <27797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postage: init at 3.2.17 & add NixOS module
+Date: Tue, 01 Aug 2017 05:13:26 +0000
+Message-ID: <27796.rc130520679@nixpkgs.nixlore.dev>
+In-Reply-To: <27796.rc130466347@nixpkgs.nixlore.dev>
+References: <27796@nixpkgs.nixlore.dev> <27796.rc130466347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27797#issuecomment-319268443
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27796#discussion_r130520679
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc I haven't looked at the manuals yet but this change at least deserves a paragraph in the nixpkgs manual. We should also mention this in the NixOS 17.09 release notes.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -297,6 +297,7 @@
+>        clickhouse = 278;
+>        rslsync = 279;
+>        minio = 280;
+> +      postage = 281;
+
+You convinced me. I'll drop the static ids. Thanks.
