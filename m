@@ -1,18 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs: refactor needless quoting of homepage meta attribute
-Date: Tue, 01 Aug 2017 19:55:07 +0000
-Message-ID: <27809.c319478366@nixpkgs.nixlore.dev>
-In-Reply-To: <27809@nixpkgs.nixlore.dev>
-References: <27809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swi-prolog: 7.2.3 -> 7.4.2
+Date: Tue, 01 Aug 2017 19:55:49 +0000
+Message-ID: <27849.merged.1501617349@nixpkgs.nixlore.dev>
+In-Reply-To: <27849@nixpkgs.nixlore.dev>
+References: <27849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27809#issuecomment-319478366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27849
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use the following command to check evaluation:
-```
-nix-env -f . -qaP --meta --json --drv-path --show-trace
-```
+Merged into master as c10747578a94efafe91ab8a6ef9110e1cd865076.
