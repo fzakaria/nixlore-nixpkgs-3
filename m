@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python wrapper: undo change package accumulators
-Date: Tue, 01 Aug 2017 14:41:40 +0000
-Message-ID: <27761.c319391060@nixpkgs.nixlore.dev>
-In-Reply-To: <27761@nixpkgs.nixlore.dev>
-References: <27761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] binutils: 2.28 -> 2.29
+Date: Tue, 01 Aug 2017 14:44:16 +0000
+Message-ID: <27744.c319391842@nixpkgs.nixlore.dev>
+In-Reply-To: <27744@nixpkgs.nixlore.dev>
+References: <27744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27761#issuecomment-319391060
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27744#issuecomment-319391842
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow, I meant to do `[ -z ]` or `&&`. Sorry for the breakage / I hope this is the last of it.
+The x86_64-linux jobs seem fine. For i686 I noticed
+https://nix-cache.s3.amazonaws.com/log/y3vbg86vwaq4bakq25a11g22ls89f5qj-boehm-gc-7.6.0.drv
