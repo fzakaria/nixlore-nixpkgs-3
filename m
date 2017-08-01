@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mailutils on 17.03 broken since 359c8c9d9a97307c5bc3f7ee53449424fe0cd5a1
-Date: Tue, 01 Aug 2017 06:43:39 +0000
-Message-ID: <27815.c319282770@nixpkgs.nixlore.dev>
-In-Reply-To: <27815@nixpkgs.nixlore.dev>
-References: <27815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: init at 2.0.0
+Date: Tue, 01 Aug 2017 07:05:38 +0000
+Message-ID: <27783.merged.1501571138@nixpkgs.nixlore.dev>
+In-Reply-To: <27783@nixpkgs.nixlore.dev>
+References: <27783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27815#issuecomment-319282770
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27783
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin Can we backport your mailutils bump & fixes?
+Merged into master as 22f380c5f9eefdbb2303e9e8a96ebff3fcd35888.
