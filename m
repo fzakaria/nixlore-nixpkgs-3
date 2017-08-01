@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: update to 60.0.3112.90 and add flags
-Date: Tue, 01 Aug 2017 19:03:47 +0000
-Message-ID: <27822.c319465796@nixpkgs.nixlore.dev>
-In-Reply-To: <27822@nixpkgs.nixlore.dev>
-References: <27822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Semi-automated Emacs package updates
+Date: Tue, 01 Aug 2017 19:39:45 +0000
+Message-ID: <27836.merged.1501616385@nixpkgs.nixlore.dev>
+In-Reply-To: <27836@nixpkgs.nixlore.dev>
+References: <27836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27822#issuecomment-319465796
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27836
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs now
+Merged into master as 7be40dd899735933fc21f4ed85db1b6f2df7f594.
