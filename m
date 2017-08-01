@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell infra: Misc cleanups
-Date: Tue, 01 Aug 2017 20:24:07 +0000
-Message-ID: <27840.c319485616@nixpkgs.nixlore.dev>
-In-Reply-To: <27840@nixpkgs.nixlore.dev>
-References: <27840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] binutils: 2.28 -> 2.29
+Date: Tue, 01 Aug 2017 20:35:03 +0000
+Message-ID: <27744.c319488697@nixpkgs.nixlore.dev>
+In-Reply-To: <27744@nixpkgs.nixlore.dev>
+References: <27744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27840#issuecomment-319485616
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27744#issuecomment-319488697
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, `nix-env -qaP --show-trace -f .` signed off on it.
+libpng-apng on aarch64 seems to be broken due to this: https://nix-cache.s3.amazonaws.com/log/vk4yhbzpc3811sd2pxw7isw8lfjlv685-libpng-apng-1.6.30.drv
