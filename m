@@ -1,36 +1,93 @@
-From: "mpcsh" <mpcsh@users.noreply.github.com>
+From: "Mark Cohen" <m@mpc.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Create a keybase-bin nixpkg based on the keybase binary releases
-Date: Tue, 01 Aug 2017 04:13:08 +0000
-Message-ID: <27825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keybase-bin: init at 1.0.27-20170728162822+aa79be55c
+Date: Tue, 01 Aug 2017 04:13:09 +0000
+Message-ID: <27825.patch.13fa43893e51@nixpkgs.nixlore.dev>
+In-Reply-To: <27825@nixpkgs.nixlore.dev>
+References: <27825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27825/commits/13fa43893e518926800c5beee35ff7453bc784f3
 X-GitHub-Login: mpcsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The current state of Keybase on NixOS isn't quite ideal, in my mind. In order to use all of the components (the CLI, the GUI, and the filesystem), one must install three packages (`keybase`, `kbfs`, and `keybase-gui`. While some might like the separation of components, for those of us who want to use all three components, I feel that it's better to unify under one package. Furthermore, those three existing packages are pinned at an old version (1.0.22), and are missing a few features that the Keybase team has since added.
-
-So, for those who want to install just one (or two) components of Keybase, the original packages still exist. But for those who want the latest releases and all the components, I have added this `keybase-bin` package.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] ~~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~~ N/A
-- [ ] ~~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~~ N/A
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Unify all keybase components (CLI, GUI, FS) in one package based on
+latest releases at prerelease.keybase.io
 ---
+ pkgs/tools/security/keybase-bin/default.nix | 66 +++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/tools/security/keybase-bin/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27825
-base-commit: f3a54b014ce9cc3bbf2a65ab88291cbc3e3701b6
+diff --git a/pkgs/tools/security/keybase-bin/default.nix b/pkgs/tools/security/keybase-bin/default.nix
+new file mode 100644
+index 000000000000..d1f0cc598918
+--- /dev/null
++++ b/pkgs/tools/security/keybase-bin/default.nix
+@@ -0,0 +1,66 @@
++with import <nixpkgs> { };
++
++let
++  libPath = stdenv.lib.makeLibraryPath [
++    alsaLib
++    atk
++    cairo
++    cups
++    dbus
++    expat
++    fontconfig
++    freetype
++    gcc.cc
++    gdk_pixbuf
++    glib
++    gnome2.GConf
++    gtk2
++    nspr
++    nss
++    pango
++    systemd
++    xorg.libX11
++    xorg.libxcb
++    xorg.libXcomposite
++    xorg.libXcursor
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXi
++    xorg.libXrandr
++    xorg.libXrender
++    xorg.libXScrnSaver
++    xorg.libXtst
++  ];
++in
++  stdenv.mkDerivation rec {
++    name = "keybase-bin-${version}";
++    # version = "1.0.25-20170714172717.73f9070";
++    version = with builtins; replaceStrings ["+"] ["."] (fromJSON (readFile (fetchurl "http://prerelease.keybase.io.s3.amazonaws.com/update-linux-prod.json"))).version;
++    src = builtins.fetchurl "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version}_amd64.deb";
++    phases = ["unpackPhase" "installPhase" "fixupPhase"];
++    unpackPhase = ''
++      ar xf $src
++      tar xf data.tar.xz
++    '';
++    installPhase = ''
++      mkdir -p $out/{bin,share/keybase}
++
++      substitute usr/bin/run_keybase $out/bin/run_keybase --replace /opt $out/share
++      rm usr/bin/run_keybase
++      chmod +x $out/bin/run_keybase
++
++      mv usr/bin/* $out/bin/
++      mv opt/keybase/* $out/share/keybase/
++    '';
++    postFixup = ''
++      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath "${libPath}:\$ORIGIN" "$out/share/keybase/Keybase"
++    '';
++
++    meta = with stdenv.lib; {
++      homepage = https://www.keybase.io/;
++      description = "The Keybase official GUI.";
++      platforms = platforms.linux;
++      maintainers = with maintainers; [ puffnfresh np ];
++    };
++  }
