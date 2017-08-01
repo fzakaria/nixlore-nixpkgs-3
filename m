@@ -1,25 +1,39 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SquircleSpace" <SquircleSpace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kdeconnect: add sshfs dependency and provide NixOS module
-Date: Tue, 01 Aug 2017 07:15:27 +0000
-Message-ID: <27806.c319288512@nixpkgs.nixlore.dev>
-In-Reply-To: <27806@nixpkgs.nixlore.dev>
-References: <27806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update quicklisp packages
+Date: Tue, 01 Aug 2017 07:19:21 +0000
+Message-ID: <27829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27806#issuecomment-319288512
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27829
+X-GitHub-Login: SquircleSpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah it would be more like a user service.
+###### Motivation for this change
+The lispPackages are a bit out of date.  Let's update them!
 
-Indeed, and NixOS services are mostly system services. This might be something for https://github.com/NixOS/nixpkgs/pull/9250.
+Also, quicklisp-to-nix fails to identify some dependencies (due to a bug in quicklisp).  This branch tries to work around that bug.
 
-> that Nixos has a firewall and the ports for kdeconnect needs to be opened.
+###### Things done
 
-Having a service open ports on a firewall is also frowned upon, at least with its current implementation. Please read https://github.com/NixOS/nixpkgs/issues/19504. The idea of a firewall is to block everything by default unless configured otherwise.
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
 
-> This should at least be documented (required open ports and how).
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The firewall is documented in the NixOS manual, https://nixos.org/nixos/manual/index.html#sec-firewall. If you need access to ports you should know that, which means knowing your application, and therefore it is the task of upstream to document that properly. Sure, it may definitely be helpful if we could communicate/suggest somehow that ports need to be opened. Maybe its an idea to use `drv.meta` for that?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27829
+base-commit: 87b215d5f72cd51ea2b649e452c107c9e14f4abf
