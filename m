@@ -1,15 +1,51 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs: refactor needless quoting of homepage meta attribute
-Date: Tue, 01 Aug 2017 20:01:23 +0000
-Message-ID: <27809.c319479920@nixpkgs.nixlore.dev>
-In-Reply-To: <27809@nixpkgs.nixlore.dev>
-References: <27809@nixpkgs.nixlore.dev>
+Subject: mpi4py fails test suite
+Date: Tue, 01 Aug 2017 20:01:32 +0000
+Message-ID: <27854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27809#issuecomment-319479920
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27854
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Thanks a lot, used it to track down the last few errors.
+## Issue description
+
+Building the mpi4py Python 2.7 package fails its own test suite:
+```
+======================================================================
+FAIL: testDL1 (test_dl.TestDL)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/test_dl.py", line 18, in testDL1
+    self.assertTrue(handle != 0)
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+```
+### Steps to reproduce
+
+Evaluate:
+```nix
+with import <nixpkgs> {};
+
+stdenv.mkDerivation rec {
+  name = "foo";
+
+  buildInputs = [
+    (pkgs.python27.withPackages (packages: with packages; [
+      mpi4py
+    ]))
+  ];
+}
+```
+## Technical details
+
+* System: 17.09pre110213.01c3847b9c
+* Nix version: 1.11.11
+* Nixpkgs version: 17.09pre110213.01c3847b9c
+* Sandboxing enabled: no
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27854
