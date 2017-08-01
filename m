@@ -1,23 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
-Date: Tue, 01 Aug 2017 12:01:16 +0000
-Message-ID: <27536.rc130588313@nixpkgs.nixlore.dev>
-In-Reply-To: <27536.patch.0c37778c2c17@nixpkgs.nixlore.dev>
-References: <27536@nixpkgs.nixlore.dev> <27536.patch.0c37778c2c17@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2017 12:08:18 +0000
+Message-ID: <27536.rc130589529@nixpkgs.nixlore.dev>
+In-Reply-To: <27536.patch.cd6c452ade3a@nixpkgs.nixlore.dev>
+References: <27536@nixpkgs.nixlore.dev> <27536.patch.cd6c452ade3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#discussion_r130588313
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#discussion_r130589529
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -297,7 +297,7 @@ in rec {
->      initialPath = import ../common-path.nix { inherit pkgs; };
->      shell       = "${pkgs.bash}/bin/bash";
->  
-> -    cc = import ../../build-support/cc-wrapper {
-> +    cc = lib.callPackageWith {} ../../build-support/cc-wrapper {
+> diff --git a/pkgs/build-support/cc-wrapper/macos-sierra-reexport-hack.bash b/pkgs/build-support/cc-wrapper/macos-sierra-reexport-hack.bash
+> @@ -0,0 +1,103 @@
+> [...]
+> +declare -r recurThreshold=300
+> +
+> +declare overflowCount=0
+> +for ((n=0; n < $#; ++n)); do
+> +    case "${!n}" in
+> +        -l*) let overflowCount+=1 ;;
+> +        -reexport-l*) let overflowCount+=1 ;;
+> +        *) ;;
 
-What does this do?
+Should we handle `--` here or elsewhere?
