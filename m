@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "ob7" <ob7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: update to 60.0.3112.90 and add flags
-Date: Tue, 01 Aug 2017 01:21:42 +0000
-Message-ID: <27822.c319240747@nixpkgs.nixlore.dev>
-In-Reply-To: <27822@nixpkgs.nixlore.dev>
-References: <27822@nixpkgs.nixlore.dev>
+Subject: Re: Etheruem wallet
+Date: Tue, 01 Aug 2017 01:22:15 +0000
+Message-ID: <27786.c319240826@nixpkgs.nixlore.dev>
+In-Reply-To: <27786@nixpkgs.nixlore.dev>
+References: <27786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27822#issuecomment-319240747
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27786#issuecomment-319240826
+X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-__NOPE__ there is a linker error due to `re2` will fix tomorrow ...
+I meant where I should go to learn how to actually package it.  I must admit I don't know how to create a nix expression from scratch that would install something like mist yet... I wish there was more step by step tutorials on it.... the nixpkgs manual is good, but its lacking little details that noobs like me don't understand yet.
