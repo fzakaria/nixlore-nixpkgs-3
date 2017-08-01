@@ -1,15 +1,27 @@
-From: "jhenahan" <jhenahan@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Support High Sierra on Darwin
-Date: Tue, 01 Aug 2017 04:38:16 +0000
-Message-ID: <27318.c319265562@nixpkgs.nixlore.dev>
-In-Reply-To: <27318@nixpkgs.nixlore.dev>
-References: <27318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
+Date: Tue, 01 Aug 2017 06:01:25 +0000
+Message-ID: <27536.rc130525168@nixpkgs.nixlore.dev>
+In-Reply-To: <27536.rc130461919@nixpkgs.nixlore.dev>
+References: <27536@nixpkgs.nixlore.dev> <27536.rc130461919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27318#issuecomment-319265562
-X-GitHub-Login: jhenahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#discussion_r130525168
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`bd2e91e3a2` ought to be in `master`, according to `git log`. I got the same complaint about `libsystem_coretls` when I tried just changing the `nixpkgs` channel to unstable. EDIT: Ah, I see, the build is failing so it hasn't actually made it to unstable, yet.
+> diff --git a/pkgs/build-support/cc-wrapper/macos-sierra-reexport-hack.bash b/pkgs/build-support/cc-wrapper/macos-sierra-reexport-hack.bash
+> @@ -0,0 +1,103 @@
+> [...]
+> +    symbolBloatObject=$outputNameLibless-symbol-hack.o
+> +    if [[ ! -e $symbolBloatObject ]]; then
+> +        printf '.private_extern _______child_hack_foo\nchild_hack_foo:\n' \
+> +            | @binPrefix@as -- -o $symbolBloatObject
+> +    fi
+> +
+> +    # first half of libs
+> +    @binPrefix@ld -macosx_version_min 10.10 -arch x86_64 -dylib \
+
+Thanks!
