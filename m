@@ -1,15 +1,38 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sauyon" <sauyon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updating, fixing and improving dmd
-Date: Tue, 01 Aug 2017 16:12:07 +0000
-Message-ID: <27743.c319418812@nixpkgs.nixlore.dev>
-In-Reply-To: <27743@nixpkgs.nixlore.dev>
-References: <27743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numix-sx-gtk-theme: init at 2017-04-24
+Date: Tue, 01 Aug 2017 16:14:05 +0000
+Message-ID: <27838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27743#issuecomment-319418812
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27838
+X-GitHub-Login: sauyon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, this is odd. The errors look like you are missing libc. Can you go in a nix-shell and do something like `echo '#include <stdlib.h>' | cc -E -v` and checkout out the expansion / include paths?
+###### Motivation for this change
+
+Add a package
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27838
+base-commit: 92031d6e01bd494a6e92d7dee08e7633256657c4
