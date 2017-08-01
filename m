@@ -1,38 +1,36 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] filezilla: 3.25.2 -> 3.27.0.1
-Date: Tue, 01 Aug 2017 18:45:27 +0000
-Message-ID: <27843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfilezilla: 0.9.2 -> 0.10.0
+Date: Tue, 01 Aug 2017 18:45:28 +0000
+Message-ID: <27843.patch.a263de3d3ea0@nixpkgs.nixlore.dev>
+In-Reply-To: <27843@nixpkgs.nixlore.dev>
+References: <27843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27843/commits/a263de3d3ea00a0ed1de1c17548546708692200f
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update libfilezilla and filezilla to the last versions
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27843
-base-commit: b5057f713dc84049a8c9c379973fbc87b7bf784a
+diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+index b0f1046aa594..679f6ba79026 100644
+--- a/pkgs/development/libraries/libfilezilla/default.nix
++++ b/pkgs/development/libraries/libfilezilla/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libfilezilla-${version}";
+-  version = "0.9.2";
++  version = "0.10.0";
+ 
+   src = fetchurl {
+     url = "http://download.filezilla-project.org/libfilezilla/${name}.tar.bz2";
+-    sha256 = "1qrvddjqz5jv6920gcfqsrsjksi2845hn96g0z3vpcsm6nifhqn1";
++    sha256 = "10ik96s4r8kbgc5z4z5mqk8w1p3plakqavf6j86a48gl8in1f45x";
+   };
+ 
+   meta = with stdenv.lib; {
