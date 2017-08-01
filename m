@@ -1,62 +1,15 @@
-From: "Yann Hodique" <hodiquey@vmware.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel: 0.4.5 -> 0.5.3
-Date: Tue, 01 Aug 2017 19:59:04 +0000
-Message-ID: <27853.patch.42348c0b69a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.4.5 -> 0.5.3
+Date: Tue, 01 Aug 2017 19:59:05 +0000
+Message-ID: <27853.c319479355@nixpkgs.nixlore.dev>
 In-Reply-To: <27853@nixpkgs.nixlore.dev>
 References: <27853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27853/commits/42348c0b69a0d35fafa578d2551bd395d2d40e48
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27853#issuecomment-319479355
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/bazel/default.nix          | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index dcdc55f0aef3..b2511a4a8ef1 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, fetchurl, jdk, zip, unzip, bash, makeWrapper, which }:
-+{ stdenv, fetchurl, jdk, zip, unzip, bash, makeWrapper, which, coreutils }:
- 
- stdenv.mkDerivation rec {
- 
--  version = "0.4.5";
-+  version = "0.5.3";
- 
-   meta = with stdenv.lib; {
-     homepage = http://github.com/bazelbuild/bazel/;
-@@ -16,14 +16,17 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
--    sha256 = "0asmq3kxnl4326zhgh13mvcrc8jvmiswjj4ymrq0943q4vj7nwrb";
-+    sha256 = "04jj0w9bkkmshb5qrv4d345lz4m9qiq1pmc5z1q6zk1wpf3pxlnn";
-   };
- 
-   sourceRoot = ".";
- 
-+  # bazel expects bash to find coreutils when starting from an empty environment
-   postPatch = ''
-+    makeWrapper "${bash}/bin/bash" "$out/bin/bash" --argv0 '$0' --prefix PATH : ${coreutils}/bin
-+
-     for f in $(grep -l -r '#!/bin/bash'); do
--      substituteInPlace "$f" --replace '#!/bin/bash' '#!${bash}/bin/bash'
-+      substituteInPlace "$f" --replace '#!/bin/bash' '#!'$out/bin/bash
-     done
-     for f in \
-       src/main/java/com/google/devtools/build/lib/analysis/CommandHelper.java \
-@@ -31,7 +34,7 @@ stdenv.mkDerivation rec {
-       src/main/java/com/google/devtools/build/lib/bazel/rules/sh/BazelShRuleClasses.java \
-       src/main/java/com/google/devtools/build/lib/rules/cpp/LinkCommandLine.java \
-       ; do
--      substituteInPlace "$f" --replace /bin/bash ${bash}/bin/bash
-+      substituteInPlace "$f" --replace /bin/bash $out/bin/bash
-     done
-   '';
- 
+@sigma, thanks for your PR! By analyzing the history of the files in this pull request, we identified @izuk, @IreneKnapp and @benley to be potential reviewers.
