@@ -1,17 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gnome: Fix the issue `Using the 'memory' GSettings backend issue`
-Date: Sat, 29 Jul 2017 23:12:45 +0000
-Message-ID: <26113.c318865731@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2017 23:01:49 +0000
+Message-ID: <26113.c319520951@nixpkgs.nixlore.dev>
 In-Reply-To: <26113@nixpkgs.nixlore.dev>
 References: <26113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26113#issuecomment-318865731
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26113#issuecomment-319520951
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added some more fixes and rebased https://github.com/jtojnar/nixpkgs/tree/fix-gnome Currently rebuilding…
+@jtojnar thanks for this, I've been running your branch for a while now and this command produces no output:
 
-Edit: After some testing, no more errors appear in the journal, the configuration seems to work.
+```
+% journalctl -b 0 | grep -i gsettings; echo $?
+1 
+```
+
+On top of that, it resolves a bunch of other issues I've had with Gnome on the unstable branch for the last few months (keyboard/libinput/libinput settings are respected).
