@@ -1,27 +1,34 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
-Date: Tue, 01 Aug 2017 17:18:01 +0000
-Message-ID: <27536.rc130670370@nixpkgs.nixlore.dev>
-In-Reply-To: <27536.rc130635158@nixpkgs.nixlore.dev>
-References: <27536@nixpkgs.nixlore.dev> <27536.rc130635158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: make enabling SSL port-specific
+Date: Tue, 01 Aug 2017 17:26:42 +0000
+Message-ID: <27426.rc130672533@nixpkgs.nixlore.dev>
+In-Reply-To: <27426.rc129723886@nixpkgs.nixlore.dev>
+References: <27426@nixpkgs.nixlore.dev> <27426.rc129723886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#discussion_r130670370
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27426#discussion_r130672533
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/macos-sierra-reexport-hack.bash b/pkgs/build-support/cc-wrapper/macos-sierra-reexport-hack.bash
-> @@ -0,0 +1,103 @@
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -122,16 +122,32 @@ let
 > [...]
-> +                ;;
-> +            -L)
-> +                echo "cctools LD does not support '-L foo' or '-l foo'" >&2
-> +                exit 1
-> +                ;;
-> +            -l)
-> +                echo "cctools LD does not support '-L foo' or '-l foo'" >&2
-> +                exit 1
+> +        listenString = { addr, port, ssl, ... }:
+> +          "listen ${addr}:${toString port} "
+>            + optionalString ssl "ssl http2 "
+> -          + optionalString vhost.default "default_server"
+> +          + optionalString vhost.default "default_server "
+>            + ";";
+>  
+> +        redirectListen = filter (x: !x.ssl) defaultListen;
 
-@orivej Yes I should special case the rest of those--I only did `-lto_library`.
+There is an assert:
+```
+       assertion = all (conf: with conf; forceSSL -> addSSL) (attrValues virtualHosts);
+       message = ''
+          Option services.nginx.virtualHosts.<name>.forceSSL requires
+          services.nginx.virtualHosts.<name>.addSSL set to true.
+        '';
+```
