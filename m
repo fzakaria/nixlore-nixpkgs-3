@@ -1,27 +1,23 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: 0.4.5 -> 0.5.3
-Date: Wed, 02 Aug 2017 19:26:14 +0000
-Message-ID: <27861.rc130972772@nixpkgs.nixlore.dev>
-In-Reply-To: <27861.patch.3db6ea006f78@nixpkgs.nixlore.dev>
-References: <27861@nixpkgs.nixlore.dev> <27861.patch.3db6ea006f78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: Pass shellcheck and other cleanups
+Date: Wed, 02 Aug 2017 19:43:06 +0000
+Message-ID: <27879.rc130976517@nixpkgs.nixlore.dev>
+In-Reply-To: <27879.rc130963089@nixpkgs.nixlore.dev>
+References: <27879@nixpkgs.nixlore.dev> <27879.rc130963089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27861#discussion_r130972772
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27879#discussion_r130976517
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -16,22 +16,25 @@ stdenv.mkDerivation rec {
-> [...]
-> +    sha256 = "0csk3jzi3dvs24y9cmhlsbjyfv5pqddnqqkx3ywza58b1a4cbdbn";
->    };
+> diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
+> @@ -1,28 +1,37 @@
+>  # `-B@out@/bin' forces cc to use ld-wrapper.sh when calling ld.
+>  export NIX_CFLAGS_COMPILE="-B@out@/bin/ $NIX_CFLAGS_COMPILE"
 >  
->    sourceRoot = ".";
->  
-> +  # bazel expects bash to find coreutils when starting from an empty environment
->    postPatch = ''
-> +    makeWrapper "${bash}/bin/bash" "$out/bin/bash" --argv0 '$0' --prefix PATH : ${coreutils}/bin
+> +# One line export + assign means missing files will not fail script. Not sure
+> +# whether thsi is intentional.
 
-Might make sense to hide this `$out/bin/bash` somewhere other than `$out`, which might otherwise cause confusion when using `buildEnv` and friends (since a certain other package also contains a `bin/bash` 😄)
+Wait, we already check for file existence, so this is definitely isn't needed.
