@@ -1,35 +1,33 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] libcgroup: do not set suid bit in nix store
-Date: Wed, 02 Aug 2017 09:18:12 +0000
-Message-ID: <27870.patch.17e9509d661c@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] Disable pyopenssl tests temporarily, due to hardcoded certificate that depend on a date before June 10-11 2017. Newest version of pyopenssl still has the same certificates as far as I could see.
+Date: Wed, 02 Aug 2017 09:18:13 +0000
+Message-ID: <27870.patch.5cff2032dc62@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/17e9509d661c111af4f3faf0f5d80e07d52acfac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/5cff2032dc622639e401dd6b4f046ee9d31c6c1d
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b788956239172eccd3cb07c5a9c9ccd0891627c8)
 ---
- pkgs/os-specific/linux/libcgroup/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/top-level/python-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/libcgroup/default.nix b/pkgs/os-specific/linux/libcgroup/default.nix
-index b51211e9aaf8..a70ab13db623 100644
---- a/pkgs/os-specific/linux/libcgroup/default.nix
-+++ b/pkgs/os-specific/linux/libcgroup/default.nix
-@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dce1e42e558f..1ef7beadee8c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -21471,6 +21471,10 @@ in {
+       sed -i 's/test_set_default_verify_paths/noop/' tests/test_ssl.py
+     '';
  
-   buildInputs = [ pam yacc flex ];
- 
-+  postPatch = ''
-+    substituteInPlace src/tools/Makefile.in \
-+      --replace 'chmod u+s' 'chmod +x'
-+  '';
++    # 20170626: Disable tests until the hardcoded certificates in the
++    # test sources are updated. This stopped working around June 10-11 2017.
++    doCheck = false;
 +
-   meta = {
-     description = "Library and tools to manage Linux cgroups";
-     homepage    = "http://libcg.sourceforge.net/";
+     checkPhase = ''
+       runHook preCheck
+       export LANG="en_US.UTF-8";
