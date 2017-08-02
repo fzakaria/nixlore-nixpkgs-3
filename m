@@ -1,50 +1,43 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] haskellPackages: make configuration-{nix,common}.nix configurable
-Date: Wed, 02 Aug 2017 09:17:38 +0000
-Message-ID: <27870.patch.496c1f3f7d99@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] hydra: 2017-06-21 -> 2017-06-22
+Date: Wed, 02 Aug 2017 09:17:39 +0000
+Message-ID: <27870.patch.57bbb880d07d@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/496c1f3f7d9900cff85ba56b37f0ed1c10c44189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/57bbb880d07d7e45e24e969b08ad782da38233d3
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The motivation is to be able to get rid of common configuration
-when initial packages differs since common configuration assumes
-a very specific version set.
-
-cc @jmitchell @peti
-
-(cherry picked from commit bb9e23837a3c4334133efa9976cd822b2bf333e3)
+(cherry picked from commit 05f94c8c13dbe4084faea98c62b99d40c7f97acf)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/development/haskell-modules/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/hydra/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
-index 6b5812cd07f5..32fa46f111dd 100644
---- a/pkgs/development/haskell-modules/default.nix
-+++ b/pkgs/development/haskell-modules/default.nix
-@@ -3,6 +3,8 @@
- , packageSetConfig ? (self: super: {})
- , overrides ? (self: super: {})
- , initialPackages ? import ./hackage-packages.nix
-+, configurationCommon ? import ./configuration-common.nix
-+, configurationNix ? import ./configuration-nix.nix
- }:
+diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
+index 42b0094c2cce..fe1bb771fcad 100644
+--- a/pkgs/development/tools/misc/hydra/default.nix
++++ b/pkgs/development/tools/misc/hydra/default.nix
+@@ -62,15 +62,15 @@ let
+   };
+ in releaseTools.nixBuild rec {
+   name = "hydra-${version}";
+-  version = "2017-06-21";
++  version = "2017-06-22";
  
- let
-@@ -15,8 +17,8 @@ let
-     inherit ghc extensible-self;
+   inherit stdenv;
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "hydra";
+-    rev = "6e4a7a30f731c42e64e24ccbf8f25110c02776ab";
+-    sha256 = "0j7s4slmwrmwywvfkxdpg4wgxnfqjzv9dzwvni2n21sbbwjyqgij";
++    rev = "803833aba77e1082c14857aa26933fc7fe5ae190";
++    sha256 = "1cnxpsan8l6fnbr73n0qxxq1szlda1n3qfkk9k9ic8ijk7md4pvs";
    };
  
--  commonConfiguration = import ./configuration-common.nix { inherit pkgs; };
--  nixConfiguration = import ./configuration-nix.nix { inherit pkgs; };
-+  commonConfiguration = configurationCommon { inherit pkgs; };
-+  nixConfiguration = configurationNix { inherit pkgs; };
- 
-   extensible-self = makeExtensible
-     (extends overrides
+   buildInputs =
