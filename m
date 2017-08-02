@@ -1,44 +1,68 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] exim: patch CVE-2017-1000369 (stack clash)
-Date: Wed, 02 Aug 2017 09:17:47 +0000
-Message-ID: <27870.patch.b972c0e6669f@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] linux: patch CVE-2017-1000364 (stack clash)
+Date: Wed, 02 Aug 2017 09:17:48 +0000
+Message-ID: <27870.patch.6c026fe3d0e9@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/b972c0e6669ff26d8f91720ba1aa7b0641569696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/6c026fe3d0e93f5398907f37ed79eb0810dbf802
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 16aa92305bf8141c71cd44bc9af688e246df84df)
+(cherry picked from commit aab71b31d5030bea94804d3677a3ffbc60e1876a)
 ---
- pkgs/servers/mail/exim/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/patches.nix | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 21 insertions(+)
 
-diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
-index bf7b5d8d6ed1..d503a4d7b571 100644
---- a/pkgs/servers/mail/exim/default.nix
-+++ b/pkgs/servers/mail/exim/default.nix
-@@ -1,4 +1,4 @@
--{ coreutils, fetchurl, db, openssl, pcre, perl, pkgconfig, stdenv }:
-+{ coreutils, fetchurl, db, openssl, pcre, perl, pkgconfig, stdenv, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   name = "exim-4.89";
-@@ -8,6 +8,14 @@ stdenv.mkDerivation rec {
-     sha256 = "09lndv34jsxwglq5zsh9y4xaqj5g37g9ca4x0zb25fvvm4f0lj8c";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2017-1000369.patch";
-+      url = "https://anonscm.debian.org/git/pkg-exim4/exim4.git/plain/debian/patches/79_CVE-2017-1000369.patch?h=4.89-2%2bdeb9u1";
-+      sha256 = "0v46zywgkv1rdqhybqqrd0rwkdaj6q1f4x0a3vm9p0wz8vad3023";
-+    })
-+  ];
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 44468a9f8163..a8966d64d99c 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -190,4 +190,23 @@ rec {
+         sha256 = "10dmv3d3gj8rvj9h40js4jh8xbr5wyaqiy0kd819mya441mj8ll2";
+       };
+     };
 +
-   buildInputs = [ coreutils db openssl pcre perl pkgconfig ];
- 
-   preBuild = ''
++  # CVE-2017-1000364 (stack clash)
++  mm_larger_stack_guard_gap_4_9 = rec
++    { name = "mm-larger-stack-guard-gap-between-vmas.patch";
++      patch = fetchpatch {
++        inherit name;
++        url = "https://anonscm.debian.org/cgit/kernel/linux.git/plain/debian/patches/bugfix/all/mm-enlarge-stack-guard-gap.patch?h=debian/4.9.30-2%2bdeb9u1_bpo8%2b1";
++        sha256 = "0bl7w1zgcy691avp54p6mvzdam6snrb7pz3hywsf2g2mcxjkyja5";
++      };
++    };
++
++  mm_larger_stack_guard_gap_4_11 = rec
++    { name = "mm-larger-stack-guard-gap-between-vmas.patch";
++      patch = fetchpatch {
++        inherit name;
++        url = "https://anonscm.debian.org/cgit/kernel/linux.git/plain/debian/patches/bugfix/all/mm-larger-stack-guard-gap-between-vmas.patch?h=debian/4.11.6-1";
++        sha256 = "19bakn3119v5jkhh4w7x3d50py9an1w8h7v3mmy7y2l2agj4mn3i";
++      };
++    };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bec3d1d484e7..9ece83c37bdc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11372,6 +11372,7 @@ with pkgs;
+         kernelPatches.p9_fixes
+         kernelPatches.cpu-cgroup-v2."4.9"
+         kernelPatches.modinst_arg_list_too_long
++        kernelPatches.mm_larger_stack_guard_gap_4_9
+       ]
+       ++ lib.optionals ((platform.kernelArch or null) == "mips")
+       [ kernelPatches.mips_fpureg_emu
+@@ -11388,6 +11389,7 @@ with pkgs;
+         # when adding a new linux version
+         kernelPatches.cpu-cgroup-v2."4.11"
+         kernelPatches.modinst_arg_list_too_long
++        kernelPatches.mm_larger_stack_guard_gap_4_11
+       ]
+       ++ lib.optionals ((platform.kernelArch or null) == "mips")
+       [ kernelPatches.mips_fpureg_emu
