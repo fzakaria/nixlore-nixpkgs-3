@@ -1,36 +1,35 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "timor" <timor.dd@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] glusterfs: do not set setuid in install
-Date: Wed, 02 Aug 2017 09:17:53 +0000
-Message-ID: <27870.patch.e67dd4ac419a@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] kernel: enable audio jack reconfiguration
+Date: Wed, 02 Aug 2017 09:17:54 +0000
+Message-ID: <27870.patch.89aadc39c818@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/e67dd4ac419ad15d746dd7b8c834a77cd7ecb3d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/89aadc39c81854dd010f716433faee18d8c477cd
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related to #26600
+Change kernel config to allow for changing the functions of the audio
+jacks at run-time as well as at boot time.
 
-(cherry picked from commit ecc34cbdb3f04855f7140b96d3631f0f2a4bd9ae)
+(cherry picked from commit d74f8351a525c604d85289119de4e65199365b58)
 ---
- pkgs/tools/filesystems/glusterfs/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
-index 4689207e835a..b832941b2a9e 100644
---- a/pkgs/tools/filesystems/glusterfs/default.nix
-+++ b/pkgs/tools/filesystems/glusterfs/default.nix
-@@ -26,6 +26,10 @@ rec {
-   inherit (s) name version;
-   inherit buildInputs propagatedBuildInputs;
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index bbb25a3412df..8871038e9ea6 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -203,6 +203,8 @@ with stdenv.lib;
+   SND_DYNAMIC_MINORS y
+   SND_AC97_POWER_SAVE y # AC97 Power-Saving Mode
+   SND_HDA_INPUT_BEEP y # Support digital beep via input layer
++  SND_HDA_RECONFIG y # Support reconfiguration of jack functions
++  SND_HDA_PATCH_LOADER y # Support configuring jack functions via fw mechanism at boot
+   SND_USB_CAIAQ_INPUT y
+   PSS_MIXER y # Enable PSS mixer (Beethoven ADSP-16 and other compatible)
  
-+  postPatch = ''
-+    sed -e '/chmod u+s/d' -i contrib/fuse-util/Makefile.am
-+  '';
-+
-   preConfigure = ''
-     ./autogen.sh
-     '';
