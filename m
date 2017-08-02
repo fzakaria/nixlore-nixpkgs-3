@@ -1,39 +1,31 @@
 From: "pe@pijul.org" <pe@pijul.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/42] modules/sshd: firewallOpenPorts -> openInFirewall
-Date: Wed, 02 Aug 2017 15:53:57 +0000
-Message-ID: <27875.patch.ea14eacd4f1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/42] sshd: did not compile
+Date: Wed, 02 Aug 2017 15:53:58 +0000
+Message-ID: <27875.patch.7277ca0af70a@nixpkgs.nixlore.dev>
 In-Reply-To: <27875@nixpkgs.nixlore.dev>
 References: <27875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27875/commits/ea14eacd4f1fa514c399f96b907765f2479a125a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27875/commits/7277ca0af70a089bb42485798a3f8c7f4b536705
 X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ssh/sshd.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/ssh/sshd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index e3a651440220..563f33b08a64 100644
+index 563f33b08a64..731f31a7b632 100644
 --- a/nixos/modules/services/networking/ssh/sshd.nix
 +++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -128,13 +128,13 @@ in
-         '';
+@@ -318,7 +318,7 @@ in
+ 
        };
  
--      firewallOpenPorts = mkOption {
-+      openInFirewall = mkOption {
-         type = types.bool;
-         default = true;
-         description = ''
-           Specifies whether the ports the SSH daemon listens on must
--          be enabled in the firewall. Remember to open at least some
--          of them.
-+          be enabled in the firewall. If set to false, at least some
-+          of them must be open using the firewall module.
-         '';
-       };
+-    networking.firewall.allowedTCPPorts = if cfg.firewallOpenPorts then cfg.ports else [];
++    networking.firewall.allowedTCPPorts = if cfg.openInFirewall then cfg.ports else [];
  
+     security.pam.services.sshd =
+       { startSession = true;
