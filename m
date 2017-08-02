@@ -1,32 +1,39 @@
-From: "Volth" <volth@webmaster.ms>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] mtr: do not do 'setcap' on installPhase, it would fail anyway
-Date: Wed, 02 Aug 2017 09:18:16 +0000
-Message-ID: <27870.patch.b2bf4d8327b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] glusterfs: Remove no longer needed subsitutions of DESTDIR.
+Date: Wed, 02 Aug 2017 09:18:17 +0000
+Message-ID: <27870.patch.8c0620faee3a@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/b2bf4d8327b71f67bb7766fc2cb2988152067b02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/8c0620faee3aa776d9bde8df668bab7ace82f823
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8fe525b6c77ca5fdd2d1922d2e863fbb9198781c)
+They were made unnecessary in commit d07154b3bc8, which added
+`makeFlags = "DESTDIR=$(out)";`.
 ---
- pkgs/tools/networking/mtr/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/filesystems/glusterfs/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/tools/networking/mtr/default.nix b/pkgs/tools/networking/mtr/default.nix
-index c96e5cac367c..0ce3a732daee 100644
---- a/pkgs/tools/networking/mtr/default.nix
-+++ b/pkgs/tools/networking/mtr/default.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
-     sha256 = "01lcy89q3i9g4kz4liy6m7kcq1zyvmbc63rqidgw67341f94inf5";
-   };
+diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
+index b832941b2a9e..70ee6bbb3298 100644
+--- a/pkgs/tools/filesystems/glusterfs/default.nix
++++ b/pkgs/tools/filesystems/glusterfs/default.nix
+@@ -40,14 +40,6 @@ rec {
  
-+  preConfigure = "substituteInPlace Makefile.in --replace ' install-exec-hook' ''";
-+
-   configureFlags = optionalString (!withGtk) "--without-gtk";
+   makeFlags = "DESTDIR=$(out)";
  
-   buildInputs = [ autoconf ncurses ] ++ optional withGtk gtk2;
+-  preInstall = ''
+-    substituteInPlace api/examples/Makefile --replace '$(DESTDIR)' $out
+-    substituteInPlace geo-replication/syncdaemon/Makefile --replace '$(DESTDIR)' $out
+-    substituteInPlace geo-replication/syncdaemon/Makefile --replace '$(DESTDIR)' $out
+-    substituteInPlace xlators/features/glupy/examples/Makefile --replace '$(DESTDIR)' $out
+-    substituteInPlace xlators/features/glupy/src/Makefile --replace '$(DESTDIR)' $out
+-    '';
+-
+   postInstall = ''
+     cp -r $out/$out/* $out
+     rm -r $out/nix
