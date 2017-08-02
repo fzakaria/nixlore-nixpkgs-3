@@ -1,31 +1,47 @@
 From: "pe@pijul.org" <pe@pijul.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/42] Setting $OUT_DIR to an absolute path
-Date: Wed, 02 Aug 2017 15:54:11 +0000
-Message-ID: <27875.patch.1557ba3e5d39@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/42] FIxing compilation issues with paths for some crates in rust-utils
+Date: Wed, 02 Aug 2017 15:54:12 +0000
+Message-ID: <27875.patch.c642489a301f@nixpkgs.nixlore.dev>
 In-Reply-To: <27875@nixpkgs.nixlore.dev>
 References: <27875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27875/commits/1557ba3e5d3979812d18241989dceeddc69c1e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27875/commits/c642489a301f4b672fdf1701384f15c9148c709e
 X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/rust-utils.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/rust/rust-utils.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
-index fc0045918df5..1f1588632087 100644
+index 1f1588632087..d509ac209e51 100644
 --- a/pkgs/build-support/rust/rust-utils.nix
 +++ b/pkgs/build-support/rust/rust-utils.nix
-@@ -43,7 +43,7 @@ let buildCrate = { crateName, crateVersion, dependencies, complete, crateFeature
-       export TARGET="${buildPlatform.system}-gnu"
-       export HOST="${buildPlatform.system}-gnu"
-       export PROFILE=${if release then "release" else "debug"}
--      export OUT_DIR=target/build/${crateName}.out
-+      export OUT_DIR=$(pwd)/target/build/${crateName}.out
+@@ -99,19 +99,23 @@ let buildCrate = { crateName, crateVersion, dependencies, complete, crateFeature
+       echo "$EXTRA_LINK_SEARCH" | while read i; do
+          if [ ! -z "$i" ]; then
+            echo "-L $i" >> target/link
+-           L=$(echo $i | sed -e "s#target/build#$out#")
++           echo "EXTRA_LINK_SEARCH, i = $i"
++           L=$(echo $i | sed -e "s#$(pwd)/target/build#$out#")
+            echo "-L $L" >> target/link.final
+          fi
+       done
+       echo "$EXTRA_LINK" | while read i; do
+          if [ ! -z "$i" ]; then
+            echo "-l $i" >> target/link
++           echo "EXTRA_LINK, i = $i"
+            echo "-l $i" >> target/link.final
+          fi
+       done
  
-       if [[ ! -z "${build}" ]] ; then
-          echo "Building ${build}"
+       if [ -e target/link ]; then
+          LINK=$(cat target/link)
++         sort target/link.final | uniq > target/link.final.sorted
++         mv target/link.final.sorted target/link.final
+       fi
+ 
+       mkdir -p target/bin
