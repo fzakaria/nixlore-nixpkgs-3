@@ -1,34 +1,43 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Container interface is not removed when declarative container is removed.
-Date: Thu, 27 Jul 2017 08:43:50 +0000
-Message-ID: <16330.c318298877@nixpkgs.nixlore.dev>
-In-Reply-To: <16330@nixpkgs.nixlore.dev>
-References: <16330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xonsh: 0.3.4 -> 0.4.1
+Date: Wed, 02 Aug 2017 18:49:52 +0000
+Message-ID: <16498.c319763649@nixpkgs.nixlore.dev>
+In-Reply-To: <16498@nixpkgs.nixlore.dev>
+References: <16498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16330#issuecomment-318298877
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16498#issuecomment-319763649
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. Here is minimal example:
+still fails for me on nixos-unstable?
 ```
-  containers.test-eth = {
-    privateNetwork = true;
-    hostAddress = "10.231.136.1";
-    localAddress = "10.231.136.2";
-    autoStart = true;
-    config = {};
-  };
-```
-Rebuild, then rename container to `test-eth2`, and rebuild again. Observe:
-```
-$ nixos-container list                                                                                                                                    
-test-eth2
+wrapping `/nix/store/jd0106mp7zdvg3502k83qj58qhx7jjv9-xonsh-0.4.3/bin/xonsh'...
+running install tests
+...........................................E
+======================================================================
+ERROR: test_contexts.test_functor_oneline_onecall_class
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/nix/store/5kbiq195wl3hgq92lb2ywg8jrnsy7my4-python3.6-nose-1.3.7/lib/python3.6/site-packages/nose/case.py", line 197, in runTest
+    self.test(*self.arg)
+  File "/tmp/nix-build-xonsh-0.4.3.drv-0/xonsh-0.4.3-src/tests/test_contexts.py", line 251, in test_functor_oneline_onecall_class
+    check_exec(s, glbs=glbs, locs=None)
+  File "/tmp/nix-build-xonsh-0.4.3.drv-0/xonsh-0.4.3-src/tests/tools.py", line 123, in check_exec
+    EXECER.exec(input, **kwargs)
+  File "/tmp/nix-build-xonsh-0.4.3.drv-0/xonsh-0.4.3-src/xonsh/__amalgam__.py", line 16152, in exec
+    transform=transform)
+  File "/tmp/nix-build-xonsh-0.4.3.drv-0/xonsh-0.4.3-src/xonsh/__amalgam__.py", line 16120, in compile
+    code = compile(tree, filename, mode)
+  File "<xonsh-code>", line 3
+SyntaxError: name 'x' is assigned to before global declaration
 
-$ ifconfig | grep ve-                                                                                                                                     
-ve-test-eth: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500                                                                                                                                               
-ve-test-eth2: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+----------------------------------------------------------------------
+Ran 44 tests in 0.539s
+
+FAILED (errors=1)
+builder for ‘/nix/store/acmmr1h0p0k1qcvqr8fyvd0ssgdly2q9-xonsh-0.4.3.drv’ failed with exit code 1
+error: build of ‘/nix/store/acmmr1h0p0k1qcvqr8fyvd0ssgdly2q9-xonsh-0.4.3.drv’ failed
 ```
-I'm on https://github.com/NixOS/nixpkgs/commit/1e1472ed93e1256dfdac4908ae8edcb90ceff21c
