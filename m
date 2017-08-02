@@ -1,34 +1,49 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] glusterfs: do not set setuid in install
-Date: Wed, 02 Aug 2017 09:18:22 +0000
-Message-ID: <27870.patch.1b78b2d18d33@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] hydra: restart daemons on config change
+Date: Wed, 02 Aug 2017 09:18:23 +0000
+Message-ID: <27870.patch.412e55a193e6@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/1b78b2d18d3304beabd28ebbef758ec9b8b630cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/412e55a193e68ebcc918f76fcdedb1fcb78443c8
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related to #26600
+https://github.com/NixOS/hydra/pull/491
+(cherry picked from commit 4dadb12a63d96fe2345141e1d2c83bd44f084dcf)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/tools/filesystems/glusterfs/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../modules/services/continuous-integration/hydra/default.nix  | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
-index 60e49486454b..af76e429d31c 100644
---- a/pkgs/tools/filesystems/glusterfs/default.nix
-+++ b/pkgs/tools/filesystems/glusterfs/default.nix
-@@ -65,6 +65,10 @@ rec {
-   inherit (s) name version;
-   inherit buildInputs propagatedBuildInputs;
- 
-+  postPatch = ''
-+    sed -e '/chmod u+s/d' -i contrib/fuse-util/Makefile.am
-+  '';
-+
-   patches = [
-     ./glusterfs-use-PATH-instead-of-hardcodes.patch
-     ./glusterfs-fix-unsubstituted-autoconf-macros.patch
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+index 2204ba29c37f..3f413f71e473 100644
+--- a/nixos/modules/services/continuous-integration/hydra/default.nix
++++ b/nixos/modules/services/continuous-integration/hydra/default.nix
+@@ -308,6 +308,7 @@ in
+         requires = [ "hydra-init.service" ];
+         after = [ "hydra-init.service" ];
+         environment = serverEnv;
++        restartTriggers = [ hydraConf ];
+         serviceConfig =
+           { ExecStart =
+               "@${cfg.package}/bin/hydra-server hydra-server -f -h '${cfg.listenHost}' "
+@@ -324,6 +325,7 @@ in
+         requires = [ "hydra-init.service" ];
+         after = [ "hydra-init.service" "network.target" ];
+         path = [ cfg.package pkgs.nettools pkgs.openssh pkgs.bzip2 config.nix.package ];
++        restartTriggers = [ hydraConf ];
+         environment = env // {
+           PGPASSFILE = "${baseDir}/pgpass-queue-runner"; # grrr
+           IN_SYSTEMD = "1"; # to get log severity levels
+@@ -345,6 +347,7 @@ in
+         requires = [ "hydra-init.service" ];
+         after = [ "hydra-init.service" "network.target" ];
+         path = with pkgs; [ cfg.package nettools jq ];
++        restartTriggers = [ hydraConf ];
+         environment = env;
+         serviceConfig =
+           { ExecStart = "@${cfg.package}/bin/hydra-evaluator hydra-evaluator";
