@@ -1,35 +1,37 @@
-From: "timor" <timor.dd@googlemail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] kernel: enable audio jack reconfiguration
-Date: Wed, 02 Aug 2017 09:17:54 +0000
-Message-ID: <27870.patch.89aadc39c818@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] linux_4_11: renable CONFIG_UPROBE_EVENTS
+Date: Wed, 02 Aug 2017 09:17:55 +0000
+Message-ID: <27870.patch.233c29a6dc47@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/89aadc39c81854dd010f716433faee18d8c477cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/233c29a6dc47aca45093f6fa97f564daaa0a51ed
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change kernel config to allow for changing the functions of the audio
-jacks at run-time as well as at boot time.
+CONFIG_UPROBE_EVENT was renamed to CONFIG_UPROBE_EVENTS.
 
-(cherry picked from commit d74f8351a525c604d85289119de4e65199365b58)
+(cherry picked from commit e89e96a7551e4213f50e0f44467546a26d42ea5f)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/kernel/common-config.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index bbb25a3412df..8871038e9ea6 100644
+index 8871038e9ea6..c6b871778e62 100644
 --- a/pkgs/os-specific/linux/kernel/common-config.nix
 +++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -203,6 +203,8 @@ with stdenv.lib;
-   SND_DYNAMIC_MINORS y
-   SND_AC97_POWER_SAVE y # AC97 Power-Saving Mode
-   SND_HDA_INPUT_BEEP y # Support digital beep via input layer
-+  SND_HDA_RECONFIG y # Support reconfiguration of jack functions
-+  SND_HDA_PATCH_LOADER y # Support configuring jack functions via fw mechanism at boot
-   SND_USB_CAIAQ_INPUT y
-   PSS_MIXER y # Enable PSS mixer (Beethoven ADSP-16 and other compatible)
+@@ -461,8 +461,10 @@ with stdenv.lib;
+   SCHED_TRACER y
+   STACK_TRACER y
  
+-  ${optionalString (versionOlder version "4.11") ''
++  ${if versionOlder version "4.11" then ''
+     UPROBE_EVENT? y
++  '' else ''
++    UPROBE_EVENTS? y
+   ''}
+ 
+   ${optionalString (versionAtLeast version "4.4") ''
