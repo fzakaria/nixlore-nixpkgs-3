@@ -1,44 +1,51 @@
-From: "Mathias Schreck" <schreck.mathias@googlemail.com>
+From: "eschnett" <eschnett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dockerTools: document image spec v1.2 compatibility
-Date: Wed, 02 Aug 2017 17:41:56 +0000
-Message-ID: <27877.patch.b65af5a38c54@nixpkgs.nixlore.dev>
-In-Reply-To: <27877@nixpkgs.nixlore.dev>
-References: <27877@nixpkgs.nixlore.dev>
+Subject: Cannot build "libarchive" from source (hash problem)
+Date: Wed, 02 Aug 2017 17:58:22 +0000
+Message-ID: <27878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27877/commits/b65af5a38c5431a8dc9150253b2f9d4ba34d3b7d
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27878
+X-GitHub-Login: eschnett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/functions.xml | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I installed nix on Red Hat 7.2 where I don't have root access, following https://github.com/eschnett/nix-no-root . Consequently I have to build all packages from source.
 
-diff --git a/doc/functions.xml b/doc/functions.xml
-index 4a9015602afc..52bdf13eba9b 100644
---- a/doc/functions.xml
-+++ b/doc/functions.xml
-@@ -358,8 +358,8 @@
- <para>
-   <varname>pkgs.dockerTools</varname> is a set of functions for creating and
-   manipulating Docker images according to the
--  <link xlink:href="https://github.com/docker/docker/blob/master/image/spec/v1.md#docker-image-specification-v100">
--  Docker Image Specification v1.0.0
-+  <link xlink:href="https://github.com/moby/moby/blob/master/image/spec/v1.2.md#docker-image-specification-v120">
-+  Docker Image Specification v1.2.0
-   </link>. Docker itself is not used to perform any of the operations done by these
-   functions.
- </para>
-@@ -493,8 +493,8 @@
-     <varname>config</varname> is used to specify the configuration of the
-     containers that will be started off the built image in Docker.
-     The available options are listed in the
--    <link xlink:href="https://github.com/docker/docker/blob/master/image/spec/v1.md#container-runconfig-field-descriptions">
--      Docker Image Specification v1.0.0
-+    <link xlink:href="https://github.com/moby/moby/blob/master/image/spec/v1.2.md#image-json-field-descriptions">
-+      Docker Image Specification v1.2.0
-     </link>.
-     </para>
-   </callout>
+I am using `nixpkgs` `release-17.03`.
+
+When I try to install `hwloc`
+```
+nix-env -f "$NIXROOT/nixpkgs" -i -A hwloc
+```
+then I receive this error:
+```
+building path(s) _/home/eschnett/nix/store/nzyafb9xxr0cmld5nz9r9a51cf9y3ydc-cairo-1.14.8.tar.xz_
+
+trying http://cairographics.org/releases/cairo-1.14.8.tar.xz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   349  100   349    0     0    383      0 --:--:-- --:--:-- --:--:--  7270
+100 33.7M  100 33.7M    0     0  2807k      0  0:00:12  0:00:12 --:--:-- 1992k
+building path(s) _/home/eschnett/nix/store/4bwh9vpkdgfsdqwp6hkxcx3mkn0n1mf3-98dcbbf0bf4854bf987557e55e55fff7abbf3ea9.patch_
+
+trying https://github.com/libarchive/libarchive/commit/98dcbbf0bf4854bf987557e55e55fff7abbf3ea9.patch
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   983    0   983    0     0   3961      0 --:--:-- --:--:-- --:--:--  3995
+output path _/home/eschnett/nix/store/4bwh9vpkdgfsdqwp6hkxcx3mkn0n1mf3-98dcbbf0bf4854bf987557e55e55fff7abbf3ea9.patch_ has sha256 hash _0p1w1ikafkhb0lzsplpsks0zm0plxkn1mgnvwm5jvaqinw4l8db3_ when _1934krf5imc9rq1av6immpsfn77pglanhz1csq8j22h9ab87n5z6_ was expected
+building path(s) _/home/eschnett/nix/store/3pfjqq5svr5z9yhmax1czh2yxjsdgz52-CGI-4.35.tar.gz_
+cannot build derivation _/home/eschnett/nix/store/nkxkk82g4mzdhplhrnx3vy1izih7mzbb-libarchive-3.2.2.drv_: 1 dependencies couldn't be built
+cannot build derivation _/home/eschnett/nix/store/ikk7x38900qrs8hzmpdyg9idgxavj9va-cmake-3.7.2.drv_: 1 dependencies couldn't be built
+cannot build derivation _/home/eschnett/nix/store/g4ns8hfb6qvcgznrizi50mhs03wx5ivv-llvm-3.9.1.drv_: 1 dependencies couldn't be built
+cannot build derivation _/home/eschnett/nix/store/99jpi0hjqw1zwsbj83yh5p2wkrvqshhc-mesa-noglu-17.0.7.drv_: 1 dependencies couldn't be built
+killing process 24560
+building path(s) _/home/eschnett/nix/store/pf239hdiirk5j3m3f9s72h6zi8wx0q06-Python-2.7.13.tar.xz_
+cannot build derivation _/home/eschnett/nix/store/6myyjnpadw5ha1fbj4z5v2s0699skzwz-cairo-1.14.8.drv_: 1 dependencies couldn't be built
+killing process 24565
+cannot build derivation _/home/eschnett/nix/store/8knjpbi2p49n4qc6z3wcdy2i75x7lbb3-hwloc-1.11.2.drv_: 1 dependencies couldn't be built
+error: build of _/home/eschnett/nix/store/8knjpbi2p49n4qc6z3wcdy2i75x7lbb3-hwloc-1.11.2.drv_ failed
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27878
