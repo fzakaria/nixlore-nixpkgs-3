@@ -1,38 +1,96 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] knot-dns: security 2.4.2 -> 2.4.5
-Date: Wed, 02 Aug 2017 09:17:51 +0000
-Message-ID: <27870.patch.7c1a1651a50c@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] pythonPackages.pygraphviz: fix build and add python.pkgs.graphviz
+Date: Wed, 02 Aug 2017 09:17:52 +0000
+Message-ID: <27870.patch.2fee07561f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/7c1a1651a50cfa09f6650ea20d70398bb3d6ac71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/2fee07561f9ba193dae52df7b27484cfdf6f5481
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.nic.cz/pipermail/knot-dns-users/2017-June/001144.html
-(master is using 2.5.x already)
+(cherry picked from commit d8027bd9c4a766dcee7aceba7e0d341d407dad77)
 ---
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pygraphviz/default.nix     | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +++++++--------
+ 2 files changed, 38 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pygraphviz/default.nix
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index 1174f5badba0..075bf87d65aa 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@ with { inherit (stdenv.lib) optional optionals; };
- # Note: ATM only the libraries have been tested in nixpkgs.
- stdenv.mkDerivation rec {
-   name = "knot-dns-${version}";
--  version = "2.4.2";
-+  version = "2.4.5";
- 
-   src = fetchurl {
-     url = "http://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "37da7fcf1f194bd6376c63d8c4fa28a21899b56a3f3b63dba7095740a5752c52";
-+    sha256 = "87ce8ccc83511c5a1f4eadd3f0122f2f5ae86fb68e9b72f0700c6f5340ba95cb";
+diff --git a/pkgs/development/python-modules/pygraphviz/default.nix b/pkgs/development/python-modules/pygraphviz/default.nix
+new file mode 100644
+index 000000000000..911779e67fd7
+--- /dev/null
++++ b/pkgs/development/python-modules/pygraphviz/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, buildPythonPackage, fetchPypi, graphviz
++, pkgconfig, doctest-ignore-unicode, mock, nose }:
++
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "pygraphviz";
++  version = "1.4rc1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "00ck696rddjnrwfnh1zw87b9xzqfm6sqjy6kqf6kmn1xwsi6f19a";
++  };
++
++  buildInputs = [ doctest-ignore-unicode mock nose ];
++  propagatedBuildInputs = [ graphviz pkgconfig ];
++
++  # the tests are currently failing:
++  # check status of pygraphviz/pygraphviz#129
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "Python interface to Graphviz graph drawing package";
++    homepage = https://github.com/pygraphviz/pygraphviz;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ matthiasbeyer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fb66dbf0e5cc..dce1e42e558f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15312,26 +15312,26 @@ in {
+     };
    };
  
-   outputs = [ "bin" "out" "dev" ];
+-  pygraphviz = buildPythonPackage rec {
+-    name = "pygraphviz-${version}";
+-    version = "1.4rc1";
++  graphviz = buildPythonPackage rec {
++    name = "graphviz-${version}";
++    version = "0.5.2";
+ 
+     src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pygraphviz/${name}.tar.gz";
+-      sha256 = "00ck696rddjnrwfnh1zw87b9xzqfm6sqjy6kqf6kmn1xwsi6f19a";
++      url = "mirror://pypi/g/graphviz/${name}.zip";
++      sha256 = "0jh31nlm0qbxwylhdkwnb69pcjlc5z03fcfbs0gvgzp3hfrngsk0";
+     };
+ 
+-    buildInputs = with self; [ doctest-ignore-unicode mock nose ];
+-    propagatedBuildInputs = [ pkgs.graphviz pkgs.pkgconfig ];
++    propagatedBuildInputs = [ pkgs.graphviz ];
+ 
+     meta = {
+-      description = "Python interface to Graphviz graph drawing package";
+-      homepage = https://github.com/pygraphviz/pygraphviz;
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ matthiasbeyer ];
++      description = "Simple Python interface for Graphviz";
++      homepage = https://github.com/xflr6/graphviz;
++      license = licenses.mit;
+     };
+   };
+ 
++  pygraphviz = callPackage ../development/python-modules/pygraphviz { };
++
+   pympler = buildPythonPackage rec {
+     pname = "Pympler";
+     version = "0.4.3";
