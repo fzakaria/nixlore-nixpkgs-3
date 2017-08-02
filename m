@@ -1,31 +1,58 @@
 From: "pe@pijul.org" <pe@pijul.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/42] Firewall: address families (incorrect firewall code)
-Date: Wed, 02 Aug 2017 15:53:47 +0000
-Message-ID: <27875.patch.d503e799372c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/42] Firewall: string -> str
+Date: Wed, 02 Aug 2017 15:53:48 +0000
+Message-ID: <27875.patch.27ce317be24c@nixpkgs.nixlore.dev>
 In-Reply-To: <27875@nixpkgs.nixlore.dev>
 References: <27875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27875/commits/d503e799372c110453d7dd2e2afc65028a6cfa70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27875/commits/27ce317be24c235205ffaad1fd4898d2cf7259ac
 X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/firewall.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/firewall.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-index cd52239b460a..83c0a08c7ef0 100644
+index 83c0a08c7ef0..e24c1118dca8 100644
 --- a/nixos/modules/services/networking/firewall.nix
 +++ b/nixos/modules/services/networking/firewall.nix
-@@ -205,7 +205,7 @@ let
-     ${concatMapStrings (allowed:
-         concatMapStrings (addressFamily:
-         concatMapStrings (protocol:
--          (if addressFamily == "IPv4" then "iptables -w -A nixos-fw "
-+          (if addressFamily == "ipv4" then "iptables -w -A nixos-fw "
-            else "ip6tables -w -A nixos-fw ")
-           + (lib.optionalString (allowed.sourceAddress != null) (" --source " + allowed.sourceAddress))
-           + (lib.optionalString (allowed.destAddress != null) (" --dest " + allowed.destAddress))
+@@ -514,7 +514,7 @@ in
+     networking.firewall.extraAllowed = mkOption {
+       type = types.listOf (types.submodule { options = {
+         sourceAddress = mkOption {
+-          type = types.nullOr types.string;
++          type = types.nullOr types.str;
+           default = null;
+           example = "198.51.100.0";
+           description =
+@@ -527,7 +527,7 @@ in
+             '';
+         };
+         destAddress = mkOption {
+-          type = types.nullOr types.string;
++          type = types.nullOr types.str;
+           default = null;
+           example = "198.51.100.0";
+           description =
+@@ -545,7 +545,7 @@ in
+           description = "Protocol used.";
+         };
+         sport = mkOption {
+-          type = types.nullOr types.string;
++          type = types.nullOr types.str;
+           default = null;
+           example = "32219";
+           description =
+@@ -556,7 +556,7 @@ in
+             '';
+         };
+         dport = mkOption {
+-          type = types.nullOr types.string;
++          type = types.nullOr types.str;
+           default = null;
+           example = "22";
+           description =
