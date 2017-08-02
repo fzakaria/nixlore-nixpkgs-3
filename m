@@ -1,68 +1,43 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] Revert "linux: patch CVE-2017-1000364 (stack clash)"
-Date: Wed, 02 Aug 2017 09:18:04 +0000
-Message-ID: <27870.patch.c1ad03b4602b@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] bcache-tools: add name to the source store path
+Date: Wed, 02 Aug 2017 09:18:05 +0000
+Message-ID: <27870.patch.37ec462019de@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/c1ad03b4602b84851819d733e0f7c5a98ab9ef95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/37ec462019deea8f275111f3fd83ac9898921049
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 6c026fe3d0e93f5398907f37ed79eb0810dbf802.
----
- pkgs/os-specific/linux/kernel/patches.nix | 19 -------------------
- pkgs/top-level/all-packages.nix           |  2 --
- 2 files changed, 21 deletions(-)
+So that
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index a8966d64d99c..44468a9f8163 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -190,23 +190,4 @@ rec {
-         sha256 = "10dmv3d3gj8rvj9h40js4jh8xbr5wyaqiy0kd819mya441mj8ll2";
-       };
-     };
--
--  # CVE-2017-1000364 (stack clash)
--  mm_larger_stack_guard_gap_4_9 = rec
--    { name = "mm-larger-stack-guard-gap-between-vmas.patch";
--      patch = fetchpatch {
--        inherit name;
--        url = "https://anonscm.debian.org/cgit/kernel/linux.git/plain/debian/patches/bugfix/all/mm-enlarge-stack-guard-gap.patch?h=debian/4.9.30-2%2bdeb9u1_bpo8%2b1";
--        sha256 = "0bl7w1zgcy691avp54p6mvzdam6snrb7pz3hywsf2g2mcxjkyja5";
--      };
--    };
--
--  mm_larger_stack_guard_gap_4_11 = rec
--    { name = "mm-larger-stack-guard-gap-between-vmas.patch";
--      patch = fetchpatch {
--        inherit name;
--        url = "https://anonscm.debian.org/cgit/kernel/linux.git/plain/debian/patches/bugfix/all/mm-larger-stack-guard-gap-between-vmas.patch?h=debian/4.11.6-1";
--        sha256 = "19bakn3119v5jkhh4w7x3d50py9an1w8h7v3mmy7y2l2agj4mn3i";
--      };
--    };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9ece83c37bdc..bec3d1d484e7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11372,7 +11372,6 @@ with pkgs;
-         kernelPatches.p9_fixes
-         kernelPatches.cpu-cgroup-v2."4.9"
-         kernelPatches.modinst_arg_list_too_long
--        kernelPatches.mm_larger_stack_guard_gap_4_9
-       ]
-       ++ lib.optionals ((platform.kernelArch or null) == "mips")
-       [ kernelPatches.mips_fpureg_emu
-@@ -11389,7 +11388,6 @@ with pkgs;
-         # when adding a new linux version
-         kernelPatches.cpu-cgroup-v2."4.11"
-         kernelPatches.modinst_arg_list_too_long
--        kernelPatches.mm_larger_stack_guard_gap_4_11
-       ]
-       ++ lib.optionals ((platform.kernelArch or null) == "mips")
-       [ kernelPatches.mips_fpureg_emu
+ $ nix-build -A bcache-tools.src
+
+gives
+
+ /nix/store/HASH-bcache-tools-1.0.7.tar.gz
+
+instead of
+
+ /nix/store/HASH-v1.0.7.tar.gz
+
+(cherry picked from commit f12b0a2179585d443bf0abab3ac1cfccebc24512)
+---
+ pkgs/tools/filesystems/bcache-tools/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/filesystems/bcache-tools/default.nix b/pkgs/tools/filesystems/bcache-tools/default.nix
+index 288cd14c16bb..e1a2f7d5bf7e 100644
+--- a/pkgs/tools/filesystems/bcache-tools/default.nix
++++ b/pkgs/tools/filesystems/bcache-tools/default.nix
+@@ -5,6 +5,7 @@ stdenv.mkDerivation rec {
+   version = "1.0.7";
+ 
+   src = fetchurl {
++    name = "${name}.tar.gz";
+     url = "https://github.com/g2p/bcache-tools/archive/v${version}.tar.gz";
+     sha256 = "1gbsh2qw0a7kgck6w0apydiy37nnz5xvdgipa0yqrfmghl86vmv4";
+   };
