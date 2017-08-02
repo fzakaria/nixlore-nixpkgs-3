@@ -1,17 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Convert libs to a fixed-point
-Date: Wed, 02 Aug 2017 01:46:18 +0000
-Message-ID: <27797.c319544795@nixpkgs.nixlore.dev>
-In-Reply-To: <27797@nixpkgs.nixlore.dev>
-References: <27797@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin 7.0.2 tabs crash
+Date: Wed, 02 Aug 2017 02:18:22 +0000
+Message-ID: <27759.c319549061@nixpkgs.nixlore.dev>
+In-Reply-To: <27759@nixpkgs.nixlore.dev>
+References: <27759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27797#issuecomment-319544795
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27759#issuecomment-319549061
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose I'm having a hard time writing the docs because not much has changed. Maybe:
-
-> It is now required to import the top level `lib` library instead of individual library sets. Before you could `import <nixpkgs/lib/attrsets.nix>` and you must now `(import <nixpkgs/lib>).attrsets`.
+That fixes it, thanks!
