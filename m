@@ -1,38 +1,15 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] linux: 4.4.75 -> 4.4.76
-Date: Wed, 02 Aug 2017 09:19:07 +0000
-Message-ID: <27870.patch.29546eb4e3da@nixpkgs.nixlore.dev>
-In-Reply-To: <27870@nixpkgs.nixlore.dev>
-References: <27870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.16.10 -> 0.16.11
+Date: Wed, 02 Aug 2017 10:02:24 +0000
+Message-ID: <27860.merged.1501668144@nixpkgs.nixlore.dev>
+In-Reply-To: <27860@nixpkgs.nixlore.dev>
+References: <27860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/29546eb4e3da9d86f22a1c5c6d14357e0ac90340
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27860
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a04afd1594d23fcc66c3f432afe273a077011388)
----
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 3e0b8fe872ef..cb4380a30629 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
- 
- import ./generic.nix (args // rec {
--  version = "4.4.75";
-+  version = "4.4.76";
-   extraMeta.branch = "4.4";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0l3rklx1957czsddg3jb5xw5rvw8bf58s4yrkswikphv7j5crzjg";
-+    sha256 = "180mngyar7ky2aiaszmgfqpfvwi0kxcym8j3ifflzggwqjkgrrki";
-   };
- 
-   kernelPatches = args.kernelPatches;
+Merged into master as 45fb1c94d776153ac94c0010afeeb7ced4e992fa.
