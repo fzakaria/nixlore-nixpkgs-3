@@ -1,17 +1,15 @@
-From: "ahmedtd" <ahmedtd@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: Fail loudly when misused
-Date: Sun, 30 Jul 2017 21:22:42 +0000
-Message-ID: <24944.c318930676@nixpkgs.nixlore.dev>
-In-Reply-To: <24944@nixpkgs.nixlore.dev>
-References: <24944@nixpkgs.nixlore.dev>
+Subject: Re: Failing nixops deployment when using `boot.initrd.network.ssh`
+Date: Wed, 02 Aug 2017 05:49:35 +0000
+Message-ID: <24727.c319574331@nixpkgs.nixlore.dev>
+In-Reply-To: <24727@nixpkgs.nixlore.dev>
+References: <24727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#issuecomment-318930676
-X-GitHub-Login: ahmedtd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24727#issuecomment-319574331
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, the patch is rebased on staging and the check has been broken out into its own function, `assertExecutable`.
-
-`nox` is broken right now, but I built a few packages that use `makeWrapper` and they seem to be fine.
+@shlevy Any news on this?
