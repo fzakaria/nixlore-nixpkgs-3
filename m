@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: define firefox settings from about:config declaratively
-Date: Tue, 01 Aug 2017 23:33:55 +0000
-Message-ID: <21244.c319525933@nixpkgs.nixlore.dev>
-In-Reply-To: <21244@nixpkgs.nixlore.dev>
-References: <21244@nixpkgs.nixlore.dev>
+Subject: Re: Drop PHP 5.6 Support
+Date: Wed, 02 Aug 2017 11:55:19 +0000
+Message-ID: <21553.c319650670@nixpkgs.nixlore.dev>
+In-Reply-To: <21553@nixpkgs.nixlore.dev>
+References: <21553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21244#issuecomment-319525933
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21553#issuecomment-319650670
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, Firefox only reads the default preferences from `/usr/lib/firefox` making the configuration change impossible without recompiling Firefox. There exists a patch but it was not accepted very warmly, see [bug 1170092](https://bugzilla.mozilla.org/show_bug.cgi?id=1170092). We could apply the patch locally, as RHEL probably does; it would not be very useful for `-bin` packages, though.
+Security Support ends on December 31 2018, should be removed in 18.09, hopefully PHP5 isn't needed as much as now until then, but closing for now. (http://php.net/supported-versions.php)
