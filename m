@@ -1,37 +1,50 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] iana-etc: 20170417 -> 20170512
-Date: Wed, 02 Aug 2017 09:17:37 +0000
-Message-ID: <27870.patch.25a8ba5bafe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] haskellPackages: make configuration-{nix,common}.nix configurable
+Date: Wed, 02 Aug 2017 09:17:38 +0000
+Message-ID: <27870.patch.496c1f3f7d99@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/25a8ba5bafe7c701589e92d7b9bfad3ea9b584b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/496c1f3f7d9900cff85ba56b37f0ed1c10c44189
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f016fa3ce3adb9d057c3eac44d625de60e12bbdd)
----
- pkgs/data/misc/iana-etc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The motivation is to be able to get rid of common configuration
+when initial packages differs since common configuration assumes
+a very specific version set.
 
-diff --git a/pkgs/data/misc/iana-etc/default.nix b/pkgs/data/misc/iana-etc/default.nix
-index ed70de517abe..842b031c6bed 100644
---- a/pkgs/data/misc/iana-etc/default.nix
-+++ b/pkgs/data/misc/iana-etc/default.nix
-@@ -2,11 +2,11 @@
+cc @jmitchell @peti
+
+(cherry picked from commit bb9e23837a3c4334133efa9976cd822b2bf333e3)
+Signed-off-by: Domen Kožar <domen@dev.si>
+---
+ pkgs/development/haskell-modules/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
+index 6b5812cd07f5..32fa46f111dd 100644
+--- a/pkgs/development/haskell-modules/default.nix
++++ b/pkgs/development/haskell-modules/default.nix
+@@ -3,6 +3,8 @@
+ , packageSetConfig ? (self: super: {})
+ , overrides ? (self: super: {})
+ , initialPackages ? import ./hackage-packages.nix
++, configurationCommon ? import ./configuration-common.nix
++, configurationNix ? import ./configuration-nix.nix
+ }:
  
- stdenv.mkDerivation rec {
-   name = "iana-etc-${version}";
--  version = "20170417";
-+  version = "20170512";
- 
-   src = fetchurl {
-     url = "https://github.com/Mic92/iana-etc/releases/download/${version}/iana-etc-${version}.tar.gz";
--    sha256 = "0gzv8ldyf3g70m4k3m50p2gbqwvxa343v2q4xcnl1jqfgw9db5wf";
-+    sha256 = "0zx2ag894qldvrv8f4hs84644kdcp8a83gjg33xsw8rrn38gll2a";
+ let
+@@ -15,8 +17,8 @@ let
+     inherit ghc extensible-self;
    };
  
-   installPhase = ''
+-  commonConfiguration = import ./configuration-common.nix { inherit pkgs; };
+-  nixConfiguration = import ./configuration-nix.nix { inherit pkgs; };
++  commonConfiguration = configurationCommon { inherit pkgs; };
++  nixConfiguration = configurationNix { inherit pkgs; };
+ 
+   extensible-self = makeExtensible
+     (extends overrides
