@@ -1,52 +1,68 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] Revert "Revert "linux: 4.9.33 -> 4.9.34""
-Date: Wed, 02 Aug 2017 09:18:03 +0000
-Message-ID: <27870.patch.280f0db6a0cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] Revert "linux: patch CVE-2017-1000364 (stack clash)"
+Date: Wed, 02 Aug 2017 09:18:04 +0000
+Message-ID: <27870.patch.c1ad03b4602b@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/280f0db6a0cbb4c45f28a5de7ffa8a775815b684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/c1ad03b4602b84851819d733e0f7c5a98ab9ef95
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0ee624c20844c89c60a31de39a500de45a65d966.
+This reverts commit 6c026fe3d0e93f5398907f37ed79eb0810dbf802.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
- pkgs/os-specific/linux/kernel/linux-4.9.nix     | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/patches.nix | 19 -------------------
+ pkgs/top-level/all-packages.nix           |  2 --
+ 2 files changed, 21 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 06da769339b7..8ad74bc9ffe4 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -579,7 +579,7 @@ with stdenv.lib;
-   FW_LOADER_USER_HELPER_FALLBACK? n
- 
-   # Disable various self-test modules that have no use in a production system
--  ${optionalString (versionOlder version "4.11") ''
-+  ${optionalString (versionOlder version "4.9") ''
-     ARM_KPROBES_TEST? n
-   ''}
- 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index 521f53e309ba..38d63a22f70d 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
- 
- import ./generic.nix (args // rec {
--  version = "4.9.33";
-+  version = "4.9.34";
-   extraMeta.branch = "4.9";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0d2cai3bq1bkmisbsl6l27di765xmzn3lscwray30ldbssijpjpm";
-+    sha256 = "0ij55aqdhqf92a79n9xqw0p32bsksw4zxpn2zhcylhgsn78mkl8k";
-   };
- 
-   kernelPatches = args.kernelPatches;
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index a8966d64d99c..44468a9f8163 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -190,23 +190,4 @@ rec {
+         sha256 = "10dmv3d3gj8rvj9h40js4jh8xbr5wyaqiy0kd819mya441mj8ll2";
+       };
+     };
+-
+-  # CVE-2017-1000364 (stack clash)
+-  mm_larger_stack_guard_gap_4_9 = rec
+-    { name = "mm-larger-stack-guard-gap-between-vmas.patch";
+-      patch = fetchpatch {
+-        inherit name;
+-        url = "https://anonscm.debian.org/cgit/kernel/linux.git/plain/debian/patches/bugfix/all/mm-enlarge-stack-guard-gap.patch?h=debian/4.9.30-2%2bdeb9u1_bpo8%2b1";
+-        sha256 = "0bl7w1zgcy691avp54p6mvzdam6snrb7pz3hywsf2g2mcxjkyja5";
+-      };
+-    };
+-
+-  mm_larger_stack_guard_gap_4_11 = rec
+-    { name = "mm-larger-stack-guard-gap-between-vmas.patch";
+-      patch = fetchpatch {
+-        inherit name;
+-        url = "https://anonscm.debian.org/cgit/kernel/linux.git/plain/debian/patches/bugfix/all/mm-larger-stack-guard-gap-between-vmas.patch?h=debian/4.11.6-1";
+-        sha256 = "19bakn3119v5jkhh4w7x3d50py9an1w8h7v3mmy7y2l2agj4mn3i";
+-      };
+-    };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ece83c37bdc..bec3d1d484e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11372,7 +11372,6 @@ with pkgs;
+         kernelPatches.p9_fixes
+         kernelPatches.cpu-cgroup-v2."4.9"
+         kernelPatches.modinst_arg_list_too_long
+-        kernelPatches.mm_larger_stack_guard_gap_4_9
+       ]
+       ++ lib.optionals ((platform.kernelArch or null) == "mips")
+       [ kernelPatches.mips_fpureg_emu
+@@ -11389,7 +11388,6 @@ with pkgs;
+         # when adding a new linux version
+         kernelPatches.cpu-cgroup-v2."4.11"
+         kernelPatches.modinst_arg_list_too_long
+-        kernelPatches.mm_larger_stack_guard_gap_4_11
+       ]
+       ++ lib.optionals ((platform.kernelArch or null) == "mips")
+       [ kernelPatches.mips_fpureg_emu
