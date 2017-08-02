@@ -1,15 +1,30 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_065/100]_Merge_pull_request_#26868_from_michalpalka/xen-?= =?utf-8?q?security-2017.06-backp=E2=80=A6?=
-Date: Wed, 02 Aug 2017 09:18:32 +0000
-Message-ID: <27870.patch.1201ddaf366c@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] Make cron build.
+Date: Wed, 02 Aug 2017 09:18:33 +0000
+Message-ID: <27870.patch.26d750ebbe97@nixpkgs.nixlore.dev>
 In-Reply-To: <27870@nixpkgs.nixlore.dev>
 References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/1201ddaf366cecea9ac6ad0f6b52dd0dbea8432b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/26d750ebbe97c2140e39a37f4a8ca1953ae670fa
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1201ddaf366cecea9ac6ad0f6b52dd0dbea8432b is a merge and has no patch of its own.]
+---
+ pkgs/tools/system/cron/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/system/cron/default.nix b/pkgs/tools/system/cron/default.nix
+index dec1bacd741c..ae2d09b28d00 100644
+--- a/pkgs/tools/system/cron/default.nix
++++ b/pkgs/tools/system/cron/default.nix
+@@ -12,6 +12,7 @@ stdenv.mkDerivation {
+   hardeningEnable = [ "pie" ];
+ 
+   preBuild = ''
++    substituteInPlace Makefile --replace ' -o root' ' ' --replace 4111 755
+     substituteInPlace Makefile --replace ' -o root' ' ' --replace 111 755
+     makeFlags="DESTROOT=$out"
+ 
