@@ -1,15 +1,38 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gutenprint: 5.2.11 -> 5.2.13
-Date: Wed, 02 Aug 2017 08:35:17 +0000
-Message-ID: <27867.c319606576@nixpkgs.nixlore.dev>
-In-Reply-To: <27867@nixpkgs.nixlore.dev>
-References: <27867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustNightlyBin: 2017-06-26 -> 2017-08-02, use xz-compressed package
+Date: Wed, 02 Aug 2017 08:53:31 +0000
+Message-ID: <27868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27867#issuecomment-319606576
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27868
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure whether other printing related packages should also be updated.
+###### Motivation for this change
+
+xz-compressed package is significantly smaller
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27868
+base-commit: 87b215d5f72cd51ea2b649e452c107c9e14f4abf
