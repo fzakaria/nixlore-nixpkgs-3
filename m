@@ -1,234 +1,128 @@
 From: "pe@pijul.org" <pe@pijul.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/42] Introducing mkRustCrate
-Date: Wed, 02 Aug 2017 15:54:02 +0000
-Message-ID: <27875.patch.d6b480691aa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/42] Firewall
+Date: Wed, 02 Aug 2017 15:54:03 +0000
+Message-ID: <27875.patch.0bf8164b1374@nixpkgs.nixlore.dev>
 In-Reply-To: <27875@nixpkgs.nixlore.dev>
 References: <27875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27875/commits/d6b480691aa007616e12b3d7f6e92604e313bba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27875/commits/0bf8164b1374df05094ed5fc66f7be4458de6828
 X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/rust-utils.nix | 195 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |   2 +
- 2 files changed, 197 insertions(+)
- create mode 100644 pkgs/build-support/rust/rust-utils.nix
+ .../modules/services/networking/firewall.nix  | 92 +++++++++++++++++++
+ 1 file changed, 92 insertions(+)
 
-diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
-new file mode 100644
-index 000000000000..fc0045918df5
---- /dev/null
-+++ b/pkgs/build-support/rust/rust-utils.nix
-@@ -0,0 +1,195 @@
-+{ lib, buildPlatform, stdenv }:
-+
-+let buildCrate = { crateName, crateVersion, dependencies, complete, crateFeatures, libName, build, release, libPath, crateType, metadata, crateBin, finalBins }:
-+
-+      let depsDir = builtins.foldl' (deps: dep: deps + " " + dep.out) "" dependencies;
-+          completeDepsDir = builtins.foldl' (deps: dep: deps + " " + dep.out) "" complete;
-+          deps =
-+            builtins.foldl' (deps: dep:
-+              let extern = lib.strings.replaceStrings ["-"] ["_"] dep.libName; in
-+              deps + (if dep.crateType == "lib" then
-+                 " --extern ${extern}=${dep.out}/lib${extern}-${dep.metadata}.rlib"
-+              else
-+                 " --extern ${extern}=${dep.out}/lib${extern}-${dep.metadata}.so")
-+            ) "" dependencies;
-+          optLevel = if release then 3 else 0;
-+          rustcOpts = (if release then "-C opt-level=3" else "-g");
-+          rustcMeta = "-C metadata=" + metadata + " -C extra-filename=-" + metadata;
-+      in ''
-+      mkdir -p target/deps
-+      mkdir -p target/build
-+      chmod uga+w target -R
-+
-+      for i in ${completeDepsDir}; do
-+         ln -s -f $i/*.rlib target/deps #*/
-+         ln -s -f $i/*.so target/deps #*/
-+         if [ -e "$i/link" ]; then
-+            cat $i/link >> target/link
-+            cat $i/link >> target/link.final
-+         fi
-+      done
-+
-+      EXTRA_BUILD=""
-+      BUILD_OUT_DIR=""
-+      export CARGO_PKG_NAME=${crateName}
-+      export CARGO_PKG_VERSION=${crateVersion}
-+      export CARGO_CFG_TARGET_ARCH=$(echo ${buildPlatform.system} | sed -e "s/\([^-]*\)-\([^-]*\)/\1/")
-+      export CARGO_CFG_TARGET_OS=$(echo ${buildPlatform.system} | sed -e "s/\([^-]*\)-\([^-]*\)/\2/")
-+
-+      export CARGO_CFG_TARGET_ENV="gnu"
-+      export CARGO_MANIFEST_DIR="."
-+      export DEBUG="${toString (!release)}"
-+      export OPT_LEVEL="${toString optLevel}"
-+      export TARGET="${buildPlatform.system}-gnu"
-+      export HOST="${buildPlatform.system}-gnu"
-+      export PROFILE=${if release then "release" else "debug"}
-+      export OUT_DIR=target/build/${crateName}.out
-+
-+      if [[ ! -z "${build}" ]] ; then
-+         echo "Building ${build}"
-+         mkdir -p target/build/${crateName}
-+         rustc --crate-name build_script_build ${build} --crate-type bin ${rustcOpts} ${crateFeatures} --out-dir target/build/${crateName} --emit=dep-info,link -L dependency=target/deps ${deps} --cap-lints allow
-+         mkdir -p target/build/${crateName}.out
-+         export RUST_BACKTRACE=1
-+         BUILD_OUT_DIR="-L $OUT_DIR"
-+         mkdir -p $OUT_DIR
-+         target/build/${crateName}/build_script_build > target/build/${crateName}.opt
-+         set +e
-+         EXTRA_BUILD=$(grep "^cargo:rustc-flags=" target/build/${crateName}.opt | sed -e "s/cargo:rustc-flags=\(.*\)/\1/")
-+         EXTRA_FEATURES=$(grep "^cargo:rustc-cfg=" target/build/${crateName}.opt | sed -e "s/cargo:rustc-cfg=\(.*\)/--cfg \1/")
-+
-+         EXTRA_LINK=$(grep "^cargo:rustc-link-lib=" target/build/${crateName}.opt | sed -e "s/cargo:rustc-link-lib=\(.*\)/\1/")
-+         EXTRA_LINK_SEARCH=$(grep "^cargo:rustc-link-search=" target/build/${crateName}.opt | sed -e "s/cargo:rustc-link-search=\(.*\)/\1/")
-+         set -e
-+         if [ -n "$(ls target/build/${crateName}.out)" ]; then
-+
-+            if [ -e "${libPath}" ] ; then
-+               cp -r target/build/${crateName}.out/* $(dirname ${libPath}) #*/
-+            else
-+               cp -r target/build/${crateName}.out/* src #*/
-+            fi
-+         fi
-+      fi
-+      # echo "Features: ${crateFeatures}" $EXTRA_FEATURES
-+
-+      EXTRA_LIB=""
-+      CRATE_NAME=$(echo ${libName} | sed -e "s/-/_/g")
-+      # echo "Libname" ${libName} ${libPath}
-+      # echo "Deps: ${deps}"
-+      if [ -e "${libPath}" ] ; then
-+
-+         echo "Building ${libPath}"
-+         rustc --crate-name $CRATE_NAME ${libPath} --crate-type ${crateType} ${rustcOpts} ${rustcMeta} ${crateFeatures} --out-dir target/deps --emit=dep-info,link -L dependency=target/deps ${deps} --cap-lints allow $BUILD_OUT_DIR $EXTRA_BUILD $EXTRA_FEATURES
-+         EXTRA_LIB=" --extern $CRATE_NAME=target/deps/lib$CRATE_NAME-${metadata}.rlib"
-+
-+      elif [ -e src/lib.rs ] ; then
-+
-+         echo "Building src/lib.rs"
-+         rustc --crate-name $CRATE_NAME src/lib.rs --crate-type ${crateType} ${rustcOpts} ${rustcMeta} ${crateFeatures} --out-dir target/deps --emit=dep-info,link -L dependency=target/deps ${deps} --cap-lints allow $BUILD_OUT_DIR $EXTRA_BUILD $EXTRA_FEATURES
-+         EXTRA_LIB=" --extern $CRATE_NAME=target/deps/lib$CRATE_NAME-${metadata}.rlib"
-+
-+      elif [ -e src/${libName}.rs ] ; then
-+
-+         echo "Building src/${libName}.rs"
-+         rustc --crate-name $CRATE_NAME src/${libName}.rs --crate-type ${crateType} ${rustcOpts} ${rustcMeta} ${crateFeatures} --out-dir target/deps --emit=dep-info,link -L dependency=target/deps ${deps} --cap-lints allow $BUILD_OUT_DIR $EXTRA_BUILD $EXTRA_FEATURES
-+         EXTRA_LIB=" --extern $CRATE_NAME=target/deps/lib$CRATE_NAME-${metadata}.rlib"
-+
-+      fi
-+
-+      echo "$EXTRA_LINK_SEARCH" | while read i; do
-+         if [ ! -z "$i" ]; then
-+           echo "-L $i" >> target/link
-+           L=$(echo $i | sed -e "s#target/build#$out#")
-+           echo "-L $L" >> target/link.final
-+         fi
-+      done
-+      echo "$EXTRA_LINK" | while read i; do
-+         if [ ! -z "$i" ]; then
-+           echo "-l $i" >> target/link
-+           echo "-l $i" >> target/link.final
-+         fi
-+      done
-+
-+      if [ -e target/link ]; then
-+         LINK=$(cat target/link)
-+      fi
-+
-+      mkdir -p target/bin
-+      echo "${crateBin}" | sed -n 1'p' | tr ',' '\n' | while read BIN; do
-+         if [ ! -z "$BIN" ]; then
-+           echo "Building $BIN"
-+           rustc --crate-name $BIN --crate-type bin ${rustcOpts} ${crateFeatures} --out-dir target/bin --emit=dep-info,link -L dependency=target/deps $LINK ${deps}$EXTRA_LIB --cap-lints allow $BUILD_OUT_DIR $EXTRA_BUILD $EXTRA_FEATURES
-+         fi
-+      done
-+      if [[ (-z "${crateBin}") && (-e src/main.rs) ]]; then
-+         echo "Building src/main.rs"
-+         rustc --crate-name $CRATE_NAME src/main.rs --crate-type bin ${rustcOpts} ${crateFeatures} --out-dir target/bin --emit=dep-info,link -L dependency=target/deps $LINK ${deps}$EXTRA_LIB --cap-lints allow $BUILD_OUT_DIR $EXTRA_BUILD $EXTRA_FEATURES
-+      fi
-+    '' + finalBins;
-+
-+    installCrate = crateName: ''
-+      mkdir -p $out
-+      if [ -e target/link.final ]; then
-+        cp target/link.final $out/link
-+      fi
-+      cp -PR target/deps/* $out # */
-+      if [ "$(ls -A target/build)" ]; then # */
-+        cp -PR target/build/* $out # */
-+      fi
-+      if [ "$(ls -A target/bin)" ]; then # */
-+        mkdir -p $out/bin
-+        cp -P target/bin/* $out/bin # */
-+      fi
-+    '';
-+in
-+
-+crate: rust: stdenv.mkDerivation rec {
-+
-+    inherit (crate) crateName src;
-+
-+    release = if crate ? release then crate.release else false;
-+    name = "rust_${crate.crateName}-${crate.version}";
-+    buildInputs = [ rust ] ++ (lib.attrByPath ["buildInputs"] [] crate);
-+    dependencies = builtins.map (dep: dep rust) (lib.attrByPath ["dependencies"] [] crate);
-+
-+    complete = builtins.foldl' (comp: dep: if lib.lists.any (x: x == comp) dep.complete then comp ++ dep.complete else comp) dependencies dependencies;
-+
-+    crateFeatures = if crate ? features then
-+       builtins.foldl' (features: f: features + " --cfg feature=\\\"${f}\\\"") "" crate.features
-+    else "";
-+
-+    libName = if crate ? libName then crate.libName else crate.crateName;
-+    libPath = if crate ? libPath then crate.libPath else "";
-+
-+    metadata = builtins.substring 0 10 (builtins.hashString "sha256" (crateName + "-" + crateVersion));
-+
-+    crateBin = if crate ? crateBin then
-+       builtins.foldl' (bins: bin:
-+          let name =
-+              lib.strings.replaceStrings ["-"] ["_"]
-+                 (if bin ? name then bin.name else crateName);
-+              path = if bin ? path then bin.path else "src/main.rs";
-+          in
-+          bins + (if bin == "" then "" else ",") + "${name} ${path}"
-+
-+       ) "" crate.crateBin
-+    else "";
-+
-+    finalBins = if crate ? crateBin then
-+       builtins.foldl' (bins: bin:
-+          let name = lib.strings.replaceStrings ["-"] ["_"]
-+                      (if bin ? name then bin.name else crateName);
-+              new_name = if bin ? name then bin.name else crateName;
-+          in
-+          if name == new_name then bins else
-+          (bins + "mv target/bin/${name} target/bin/${new_name};")
-+
-+       ) "" crate.crateBin
-+    else "";
-+
-+    build = if crate ? build then crate.build else "";
-+    crateVersion = crate.version;
-+    crateType = if crate ? procMacro then if crate.procMacro then "proc-macro" else "lib" else "lib";
-+    buildPhase = buildCrate { inherit crateName dependencies complete crateFeatures libName build release libPath crateType crateVersion metadata crateBin finalBins; };
-+    installPhase = installCrate crateName;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 39fef3a2f6b2..167ee25b8528 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5615,6 +5615,8 @@ with pkgs;
-       };
-     });
+diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+index 243cd04c96c2..e24c1118dca8 100644
+--- a/nixos/modules/services/networking/firewall.nix
++++ b/nixos/modules/services/networking/firewall.nix
+@@ -200,6 +200,24 @@ let
+       ip6tables -A nixos-fw -d fe80::/64 -p udp --dport 546 -j nixos-fw-accept
+     ''}
  
-+  mkRustCrate = callPackage ../build-support/rust/rust-utils.nix { };
 +
-   rainicorn = callPackage ../development/tools/rust/rainicorn { };
-   rustfmt = callPackage ../development/tools/rust/rustfmt { };
-   rustracer = callPackage ../development/tools/rust/racer { };
++    # Accept packets on the extra allowed host+port combination.
++    ${concatMapStrings (allowed:
++        concatMapStrings (addressFamily:
++        concatMapStrings (protocol:
++          (if addressFamily == "ipv4" then "iptables -w -A nixos-fw "
++           else "ip6tables -w -A nixos-fw ")
++          + (lib.optionalString (allowed.sourceAddress != null) (" --source " + allowed.sourceAddress))
++          + (lib.optionalString (allowed.destAddress != null) (" --dest " + allowed.destAddress))
++          + (lib.optionalString (protocol != null) (" -p " + protocol))
++          + (lib.optionalString (allowed.dport != null) (" --dport " + toString allowed.dport))
++          + (lib.optionalString (allowed.sport != null) (" --sport " + toString allowed.sport))
++          + " -j nixos-fw-accept\n"
++          ) (if allowed.protocols != null then allowed.protocols else [null])
++        ) allowed.addressFamily
++      ) cfg.extraAllowed
++    }
++
+     ${cfg.extraCommands}
+ 
+     # Reject/drop everything else.
+@@ -493,6 +511,80 @@ in
+         '';
+     };
+ 
++    networking.firewall.extraAllowed = mkOption {
++      type = types.listOf (types.submodule { options = {
++        sourceAddress = mkOption {
++          type = types.nullOr types.str;
++          default = null;
++          example = "198.51.100.0";
++          description =
++            ''
++              Source of the packets. According to the iptables manual,
++              DNS host names might be used here, but their use is
++              discouraged (in particular because this delegates the
++              security rule to DNS servers). DNS host names are resolved
++              only when the rule is loaded.
++            '';
++        };
++        destAddress = mkOption {
++          type = types.nullOr types.str;
++          default = null;
++          example = "198.51.100.0";
++          description =
++            ''
++              Destination of the packets. Same comment as for the
++              `sourceAddress` parameter.
++            '';
++        };
++        protocols = mkOption {
++          type = types.nullOr (types.listOf (types.enum
++            [ "tcp" "udp" "icmp" "udplite" "esp" "ah" "sctp" ]
++          ));
++          default = null;
++          example = [ "tcp" ];
++          description = "Protocol used.";
++        };
++        sport = mkOption {
++          type = types.nullOr types.str;
++          default = null;
++          example = "32219";
++          description =
++            ''
++              Source port of the packet. This might be either an
++              integer port number, or the name of a protocol, such
++              as "http" or "ssh".
++            '';
++        };
++        dport = mkOption {
++          type = types.nullOr types.str;
++          default = null;
++          example = "22";
++          description =
++            ''
++              Destination port of the packet. This might be either an
++              integer port number, or the name of a protocol, such as
++              "http" or "ssh".
++            '';
++        };
++        addressFamily = mkOption {
++          type = types.listOf (types.enum [ "ipv4" "ipv6" ]);
++          default = ["ipv4"];
++          description =
++            ''
++              The address family of the sourceAddress and destAddress
++              parameters. If these addresses use a DNS lookup (despite
++              recommendations), make sure the host has addresses in
++              this family.
++            '';
++        };
++      };});
++      default = [ ];
++      description =
++        ''
++          Additional exceptions in the firewall.
++        '';
++    };
++
+   };
+ 
+ 
