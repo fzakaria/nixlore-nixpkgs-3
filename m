@@ -1,40 +1,30 @@
-From: "Marius Bergmann" <marius@yeai.de>
+From: "mpcsh" <mpcsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restic: 0.7.0 -> 0.7.1
-Date: Wed, 02 Aug 2017 06:23:34 +0000
-Message-ID: <27862.patch.42d93e97243f@nixpkgs.nixlore.dev>
-In-Reply-To: <27862@nixpkgs.nixlore.dev>
-References: <27862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] material-icons-ttf: init at 3.0.1
+Date: Wed, 02 Aug 2017 06:51:48 +0000
+Message-ID: <27863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27862/commits/42d93e97243fff340bab835f990cd06f06036f85
-X-GitHub-Login: mbrgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27863
+X-GitHub-Login: mpcsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/restic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+There was no package for this icon set, and now there is!
 
-diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
-index 8f918dda59be..390727ec7399 100644
---- a/pkgs/tools/backup/restic/default.nix
-+++ b/pkgs/tools/backup/restic/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "restic-${version}";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   goPackagePath = "github.com/restic/restic";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "restic";
-     repo = "restic";
-     rev = "v${version}";
--    sha256 = "1whzzma2c199i604qy1a807zhi8qgri1r9bbxl5l7wlfh7x0n6sd";
-+    sha256 = "07614wp0b6kjl8lq3qir271g0s2h8wvpdh43wsz1k6bip60nmqbf";
-   };
- 
-   buildPhase = ''
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] ~~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~~ N/A
+- [ ] ~~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~~ N/A
+- [x] ~~Tested execution of all binary files (usually in `./result/bin/`)~~ N/A - but did test that the `.ttf` files end up in the same place as other icon packs (e.g. Font Awesome) and show up after an `fc-cache`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27863
+base-commit: 87b215d5f72cd51ea2b649e452c107c9e14f4abf
