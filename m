@@ -1,37 +1,43 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Add nixops-keys support to grafana while also keeping the old interface
-Date: Wed, 02 Aug 2017 09:17:27 +0000
-Message-ID: <27870@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] hydra: 2017-04-26 -> 2017-06-21
+Date: Wed, 02 Aug 2017 09:17:28 +0000
+Message-ID: <27870.patch.14732f856aa9@nixpkgs.nixlore.dev>
+In-Reply-To: <27870@nixpkgs.nixlore.dev>
+References: <27870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27870/commits/14732f856aa91e3a4871a1d558388e24e3ebeef7
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Keeping passwords for grafana out of nix store.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit be4a4ef70126d5f69816ebcfd075b1c08fc004df)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
+ pkgs/development/tools/misc/hydra/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27870
-base-commit: 2639bcee5d63a0c81dc1e66fd3fc463344dd9d7b
+diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
+index ba2c62ce8ea0..42b0094c2cce 100644
+--- a/pkgs/development/tools/misc/hydra/default.nix
++++ b/pkgs/development/tools/misc/hydra/default.nix
+@@ -62,15 +62,15 @@ let
+   };
+ in releaseTools.nixBuild rec {
+   name = "hydra-${version}";
+-  version = "2017-04-26";
++  version = "2017-06-21";
+ 
+   inherit stdenv;
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "hydra";
+-    rev = "1f94f0369937c9187b158f53a4a361507a62c5e9";
+-    sha256 = "0h013690pwm20vykccr6l4k0q1jdb065127pblfhs23a287ayqlm";
++    rev = "6e4a7a30f731c42e64e24ccbf8f25110c02776ab";
++    sha256 = "0j7s4slmwrmwywvfkxdpg4wgxnfqjzv9dzwvni2n21sbbwjyqgij";
+   };
+ 
+   buildInputs =
