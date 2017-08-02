@@ -1,34 +1,38 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gogs: Wrapper causes symlinks to be created all over the place
-Date: Wed, 02 Aug 2017 08:30:16 +0000
-Message-ID: <27866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gutenprint: 5.2.11 -> 5.2.13
+Date: Wed, 02 Aug 2017 08:31:20 +0000
+Message-ID: <27867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27866
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27867
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Since the wrapper for `gogs` includes the  [line](https://github.com/NixOS/nixpkgs/blob/f5fa5fa4d629a0dbc8033d86f1d5c6b2eb531f96/pkgs/applications/version-management/gogs/default.nix#L39) `--run "ln -fs $data/{public,templates} ."` some symbolic link is created whenever `gogs` is run.
-It seems that odd behaviour can be worked around by setting `GOGS_WORK_DIR`, which the wrapper `cd`s to.
-However there is a slight problem with that: `gogs` creates `git` hooks that look like that:
-```
-#!/nix/store/p4csf5alczckcj6j4byc211kpw6ir0kz-coreutils-8.26/bin/env bash
-"/nix/store/dbx6h0sa6z2jzd7jw2kyp5hygylhlv7p-gogs-0.9.113-bin/bin/gogs" update $1 $2 $3 --config=/home/gogs/custom/conf/app.ini'
-```
-This has the following downsides:
-- Gogs creates a symlink on every update of the repository.
-- On every new install of `gogs`, one needs to run the "Rewrite all update hook of repositories (needed when custom config path is changed)" in the admin-Dashboard.
+###### Motivation for this change
 
+New upstream version, supports duplex on my printer. ;)
 
-## Technical details
+###### Things done
 
-* System: openSUSE 12
-* Nix version: 1.11.7
-* Nixpkgs version: 17.09pre102922.22c2651
-* Sandboxing enabled: No
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27866
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27867
+base-commit: 87b215d5f72cd51ea2b649e452c107c9e14f4abf
