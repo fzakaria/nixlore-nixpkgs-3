@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Envoy: init at 1.3.0
-Date: Thu, 03 Aug 2017 07:31:53 +0000
-Message-ID: <27629.merged.1501745513@nixpkgs.nixlore.dev>
-In-Reply-To: <27629@nixpkgs.nixlore.dev>
-References: <27629@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build "intltool" from source
+Date: Thu, 03 Aug 2017 08:19:05 +0000
+Message-ID: <27880.c319901631@nixpkgs.nixlore.dev>
+In-Reply-To: <27880@nixpkgs.nixlore.dev>
+References: <27880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27629
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27880#issuecomment-319901631
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1d8a84d5b61114893e77035bc3e91d78bdd8d09.
+Thanks for reporting. I've pushed 34aa9a6a40.
