@@ -1,32 +1,38 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irony-server: supports darwin
-Date: Thu, 03 Aug 2017 08:31:34 +0000
-Message-ID: <27898.patch.55b80467c328@nixpkgs.nixlore.dev>
-In-Reply-To: <27898@nixpkgs.nixlore.dev>
-References: <27898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emscripten: 1.37.13 -> 1.37.16
+Date: Thu, 03 Aug 2017 08:33:46 +0000
+Message-ID: <27899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27898/commits/55b80467c328d78329c8033d9284935c7e597301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27899
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package should support all unix-like systems.
----
- pkgs/development/tools/irony-server/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/irony-server/default.nix b/pkgs/development/tools/irony-server/default.nix
-index ac5495b98d90..0dcb74b803d2 100644
---- a/pkgs/development/tools/irony-server/default.nix
-+++ b/pkgs/development/tools/irony-server/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     description = "The server part of irony.";
-     homepage = "https://melpa.org/#/irony";
-     maintainers = [ stdenv.lib.maintainers.deepfire ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-     license = stdenv.lib.licenses.free;
-   };
- }
+Update to emscripten
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27899
+base-commit: f6817ddf99e30f2be55bc6a39c5225e0d0e5fbff
