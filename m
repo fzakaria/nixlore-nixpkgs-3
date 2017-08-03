@@ -1,37 +1,42 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang: remove explicit gcc dependency
-Date: Thu, 03 Aug 2017 19:24:32 +0000
-Message-ID: <27911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang: remove explicit gcc dependency
+Date: Thu, 03 Aug 2017 19:24:33 +0000
+Message-ID: <27911.patch.eaf9faef60ad@nixpkgs.nixlore.dev>
+In-Reply-To: <27911@nixpkgs.nixlore.dev>
+References: <27911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27911/commits/eaf9faef60ad4e927e5c9dc18550eb59fb2904ea
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/erlang/generic-builder.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27911
-base-commit: 1793c96be2f732af04fb78008a5c35d2630f9edd
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index 1fdfe4ca61dd..897f84f94ada 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -1,5 +1,5 @@
+ { pkgs, stdenv, fetchurl, fetchFromGitHub, makeWrapper, gawk, gnum4, gnused
+-, libxml2, libxslt, ncurses, openssl, perl, gcc, autoreconfHook
++, libxml2, libxslt, ncurses, openssl, perl, autoreconfHook
+ , openjdk ? null # javacSupport
+ , unixODBC ? null # odbcSupport
+ , mesa ? null, wxGTK ? null, wxmac ? null, xorg ? null # wxSupport
+@@ -47,9 +47,9 @@ in stdenv.mkDerivation ({
+ 
+   inherit src version;
+ 
+-  buildInputs =
+-   [ perl gnum4 ncurses openssl autoreconfHook libxslt libxml2 makeWrapper gcc
+-   ]
++  nativeBuildInputs = [ autoreconfHook makeWrapper perl ];
++
++  buildInputs = [ gnum4 ncurses openssl autoreconfHook libxslt libxml2 ]
+     ++ optionals wxSupport wxPackages2
+     ++ optionals odbcSupport odbcPackages
+     ++ optionals javacSupport javacPackages
