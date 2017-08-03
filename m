@@ -1,17 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Pass shellcheck and other cleanups
-Date: Thu, 03 Aug 2017 23:35:35 +0000
-Message-ID: <27879.r54250354@nixpkgs.nixlore.dev>
-In-Reply-To: <27879@nixpkgs.nixlore.dev>
-References: <27879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cc-wrapper: Hygiene and `set -u`
+Date: Thu, 03 Aug 2017 23:45:36 +0000
+Message-ID: <27672.rc131285373@nixpkgs.nixlore.dev>
+In-Reply-To: <27672.patch.2493454e13c2@nixpkgs.nixlore.dev>
+References: <27672@nixpkgs.nixlore.dev> <27672.patch.2493454e13c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27879#pullrequestreview-54250354
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#discussion_r131285373
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
+> @@ -1,26 +1,41 @@
+> [...]
+> +do
+> +  hardeningDisableMap[$flag]=1
+> +done
+>  
+> -if [[ ! $hardeningDisable =~ "all" ]]; then
+> -  if [[ -n "$NIX_DEBUG" ]]; then echo 'HARDENING: Is active (not completely disabled with "all" flag)' >&2; fi
+> +if [[ -n "$NIX_DEBUG" ]]; then
+> +  # shellcheck disable=SC2016
 
-Reviewed-by: globin <globin@users.noreply.github.com>
+Why SC2016?
