@@ -1,15 +1,17 @@
-From: "lprndn" <lprndn@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome-shell ignores user settings.
-Date: Thu, 03 Aug 2017 17:30:48 +0000
-Message-ID: <27901.closed.1501781448@nixpkgs.nixlore.dev>
-In-Reply-To: <27901@nixpkgs.nixlore.dev>
-References: <27901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irony-server: supports darwin
+Date: Thu, 03 Aug 2017 18:00:08 +0000
+Message-ID: <27898.r54174566@nixpkgs.nixlore.dev>
+In-Reply-To: <27898@nixpkgs.nixlore.dev>
+References: <27898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27901
-X-GitHub-Login: lprndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27898#pullrequestreview-54174566
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
