@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "buildenv: read propagated-user-env-packages line-by-line"
-Date: Thu, 03 Aug 2017 15:17:34 +0000
-Message-ID: <27859.merged.1501773454@nixpkgs.nixlore.dev>
-In-Reply-To: <27859@nixpkgs.nixlore.dev>
-References: <27859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flockit: init at 2012-08-11
+Date: Thu, 03 Aug 2017 15:19:41 +0000
+Message-ID: <27902.c320001125@nixpkgs.nixlore.dev>
+In-Reply-To: <27902@nixpkgs.nixlore.dev>
+References: <27902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27859
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27902#issuecomment-320001125
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f1d48ca6ba77af581fa05d9ea42bfe83da6f0c8d.
+@bjornfor how about this?
+
+Now the following:
+
+```
+$ env LD_PRELOAD=$(nix-build -A pkgs.flockit)/lib/libflockit.so FLOCKIT_FILE_PREFIX=test rsync SRC DEST
+```
+
+can be simplified to:
+
+```
+$ $(nix-build -A pkgs.flockit)/bin/flockit test rsync SRC DEST
+```
