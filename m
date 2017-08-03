@@ -1,37 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intltool: Fix patch url (fixes #27880)
-Date: Thu, 03 Aug 2017 02:20:03 +0000
-Message-ID: <27886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intltool: Fix patch url (fixes #27880)
+Date: Thu, 03 Aug 2017 02:20:04 +0000
+Message-ID: <27886.patch.e6c13cb59611@nixpkgs.nixlore.dev>
+In-Reply-To: <27886@nixpkgs.nixlore.dev>
+References: <27886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27886/commits/e6c13cb59611a51e40425c0070e139ed3882810e
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Patch url broke. No hash changes so this does not cause any rebuilds.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/intltool/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27886
-base-commit: 5d62d8775c77237b9d0917ff935d594abf3cd8b7
+diff --git a/pkgs/development/tools/misc/intltool/default.nix b/pkgs/development/tools/misc/intltool/default.nix
+index 3c5dacb6f65e..537541e37bb7 100644
+--- a/pkgs/development/tools/misc/intltool/default.nix
++++ b/pkgs/development/tools/misc/intltool/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   patches = [(fetchpatch {
+     name = "perl-5.22.patch";
+     url = "https://anonscm.debian.org/viewvc/pkg-gnome/desktop/unstable/intltool"
+-      + "/debian/patches/perl5.22-regex-fixes.patch?revision=47258&view=co";
++      + "/debian/patches/perl5.22-regex-fixes?revision=47258&view=co&pathrev=47258";
+     sha256 = "17clqczb9fky7hp8czxa0fy82b5478irvz4f3fnans3sqxl95hx3";
+   })];
+ 
