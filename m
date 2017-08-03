@@ -1,15 +1,20 @@
-From: "vinymeuh" <vinymeuh@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc-arm-embedded: 5-2016-q2-update -> 6-2017-q2-update
-Date: Thu, 03 Aug 2017 12:18:32 +0000
-Message-ID: <27856.c319952676@nixpkgs.nixlore.dev>
-In-Reply-To: <27856@nixpkgs.nixlore.dev>
-References: <27856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pulseaudio: Fix for missing zeroconf module
+Date: Thu, 03 Aug 2017 12:21:28 +0000
+Message-ID: <27885.c319953290@nixpkgs.nixlore.dev>
+In-Reply-To: <27885@nixpkgs.nixlore.dev>
+References: <27885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27856#issuecomment-319952676
-X-GitHub-Login: vinymeuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27885#issuecomment-319953290
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I will work on old versions cleanup when this pull-request will be clean
+@peterhoeg:
+```
+overriddenPackage = cfg.package.override (optionalAttrs hasZeroconf { zeroconfSupport = true; });
+```
+
+So this is fine, the other issue @danielfullmer mentions can be fixed in another PR
