@@ -1,71 +1,28 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emscripten: 1.37.13 -> 1.37.16
-Date: Thu, 03 Aug 2017 08:33:47 +0000
-Message-ID: <27899.patch.5b996f91257f@nixpkgs.nixlore.dev>
-In-Reply-To: <27899@nixpkgs.nixlore.dev>
-References: <27899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zoom-us: 2.0.91373.0502 -> 2.0.98253.0707, and minor cleanups
+Date: Thu, 03 Aug 2017 09:00:05 +0000
+Message-ID: <27892.c319911096@nixpkgs.nixlore.dev>
+In-Reply-To: <27892@nixpkgs.nixlore.dev>
+References: <27892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27899/commits/5b996f91257f69a0489b11844cc842de2e11cd0d
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27892#issuecomment-319911096
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/emscripten-fastcomp/default.nix | 6 +++---
- pkgs/development/compilers/emscripten/default.nix          | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Nice cleenup! Tested, it works. Out of additional benefits, google login now works.
 
-diff --git a/pkgs/development/compilers/emscripten-fastcomp/default.nix b/pkgs/development/compilers/emscripten-fastcomp/default.nix
-index ae7a5ce87b25..f35ca26584f1 100644
---- a/pkgs/development/compilers/emscripten-fastcomp/default.nix
-+++ b/pkgs/development/compilers/emscripten-fastcomp/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, cmake, python, ... }:
- 
- let
--  rev = "1.37.13";
-+  rev = "1.37.16";
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
- in
- stdenv.mkDerivation rec {
-@@ -10,14 +10,14 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "kripken";
-     repo = "emscripten-fastcomp";
--    sha256 = "1r4f4d5dmhxqwmpf2psainx7sj1j26fdp5acifdwg4sbbpsv96az";
-+    sha256 = "0wj9sc0gciaiidcjv6wb0qn6ks06xds7q34351masc7qpvd217by";
-     inherit rev;
-   };
- 
-   srcFL = fetchFromGitHub {
-     owner = "kripken";
-     repo = "emscripten-fastcomp-clang";
--    sha256 = "1p0108iz77vmzm7i1aa29sk93g5vd95xiwmags18qkr7x3fmfqsw";
-+    sha256 = "1akdgxzxhzjbhp4d14ajcrp9jrf39x004a726ly2gynqc185l4j7";
-     inherit rev;
-   };
- 
-diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index b39198f30a48..ae80ad6fc808 100644
---- a/pkgs/development/compilers/emscripten/default.nix
-+++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- let
--  rev = "1.37.13";
-+  rev = "1.37.16";
-   appdir = "share/emscripten";
- in
- 
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "kripken";
-     repo = "emscripten";
--    sha256 = "0xnr8nq431pksb346fwsbs5knqmcygb8mywzzl0c9nz3ims1vkx5";
-+    sha256 = "1qyhjx5zza01vnwmj6qzxbkagxknn4kzb6gw12fqw5q8pa8fy4zy";
-     inherit rev;
-   };
- 
+I got crash on first start, but subsequent starts didn't crash. I guess I had something wrong in `~/.zoom`
+```
+$ zoom-us                                                                                                                                                       
+zoom started.                                                                                                                                                                                                   
+[CZPClientLogMgr::LogClientEnvironment] [MacAddr: 84:16:F9:14:A3:A6][client: Linux][OS: NixOS 17.09.pre.1e1472e (Hummingbird)][Hardware: CPU Core:2 Frenquency:1.9 G Memory size:3391MB CPU Brand:AMD A8-7600 Radeon R7, 10 Compute Cores 4C+6G  ][Req ID: ]
+Linux Client Version is 2.0.98253.0707
+QSG_RENDER_LOOP is 
+Graphics Card Info:: 
+Zoom package arch is 64bit, runing OS arch is x86_64
+AppIconMgr::systemDesktopName log Desktop Name: none+awesome                                                                                                                                                    
+CSBConfUI::OnConfStatusChanged  UI_CMD_SHARE_READYSegmentation fault
+```
