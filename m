@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Channels i686: build nixos-unstable-small with tests but not nixpkgs-unstable-(small)
-Date: Thu, 03 Aug 2017 07:11:44 +0000
-Message-ID: <27731.c319887827@nixpkgs.nixlore.dev>
-In-Reply-To: <27731@nixpkgs.nixlore.dev>
-References: <27731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "buildenv: read propagated-user-env-packages line-by-line"
+Date: Thu, 03 Aug 2017 07:13:55 +0000
+Message-ID: <27859.c319888237@nixpkgs.nixlore.dev>
+In-Reply-To: <27859@nixpkgs.nixlore.dev>
+References: <27859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27731#issuecomment-319887827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27859#issuecomment-319888237
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc could you mention your proposal/changes on the mailing list? It would be nice to move this forward.
+It's good to come up with a long-term solution, but if that takes time I prefer we roll back as soon as possible and fix issues for our users. We can come up with a long-term solution later.
