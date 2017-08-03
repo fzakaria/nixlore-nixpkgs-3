@@ -1,27 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc-arm-embedded: 5-2016-q2-update -> 6-2017-q2-update
-Date: Thu, 03 Aug 2017 13:46:03 +0000
-Message-ID: <27856.rc131145436@nixpkgs.nixlore.dev>
-In-Reply-To: <27856.rc131104534@nixpkgs.nixlore.dev>
-References: <27856@nixpkgs.nixlore.dev> <27856.rc131104534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flockit: init at 2012-08-11
+Date: Thu, 03 Aug 2017 13:53:07 +0000
+Message-ID: <27902.c319975252@nixpkgs.nixlore.dev>
+In-Reply-To: <27902@nixpkgs.nixlore.dev>
+References: <27902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27856#discussion_r131145436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27902#issuecomment-319975252
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc-arm-embedded/6/default.nix b/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    cp -r * $out
-> +  '';
-> +
-> +  dontPatchELF = true;
-> +  dontStrip = true;
-> +
-> +  preFixup = ''
-> +    for d in bin lib arm-none-eabi/bin arm-none-eabi/lib; do
-
-Idk. Depends on the amount of time saved by skipping that dir. The loop seemed more complicated to me, but no need to bikeshed. Write it as you like.
+Off topic. I was hoping for a flockit _executable_. Having to setup LD_PRELOAD yourself seems more work.
