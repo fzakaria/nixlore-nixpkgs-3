@@ -1,36 +1,75 @@
-From: "Jamey Sharp" <jamey@minilop.net>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zoom-us: 2.0.91373.0502 -> 2.0.98253.0707
-Date: Thu, 03 Aug 2017 04:15:59 +0000
-Message-ID: <27892.patch.462e44233a82@nixpkgs.nixlore.dev>
-In-Reply-To: <27892@nixpkgs.nixlore.dev>
-References: <27892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: 0.4.5 -> 0.5.3
+Date: Thu, 03 Aug 2017 04:16:36 +0000
+Message-ID: <27861.c319863360@nixpkgs.nixlore.dev>
+In-Reply-To: <27861@nixpkgs.nixlore.dev>
+References: <27861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27892/commits/462e44233a82f2f7c78d3eb6b065c5c679ffff13
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27861#issuecomment-319863360
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+To address @copumpkin's point, I'd suggest doing something like this:
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 33ad9981b350..91c77fc9d7ca 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -4,11 +4,11 @@
+```diff
+diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+index dcdc55f0ae..84ca80f5f4 100644
+--- a/pkgs/development/tools/build-managers/bazel/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/default.nix
+@@ -1,8 +1,23 @@
+-{ stdenv, fetchurl, jdk, zip, unzip, bash, makeWrapper, which }:
++{ stdenv, fetchurl, jdk, zip, unzip, bash, makeWrapper, which, coreutils, symlinkJoin }:
++
++let
++  bashEnv =
++    symlinkJoin {
++      name = "bazel-bash-env";
++      paths = [ coreutils ];
++      buildInputs = [ makeWrapper ];
++      postBuild = ''
++        makeWrapper "${bash}/bin/bash" "$out/bin/bash" \
++          --argv0 '$0' \
++          --prefix PATH : "$out/bin"
++      '';
++    };
++
++in
  
- let
+ stdenv.mkDerivation rec {
  
--  version = "2.0.91373.0502";
-+  version = "2.0.98253.0707";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.tar.xz";
--      sha256 = "0gcbfsvybkvnyklm82irgz19x3jl0hz9bwf2l9jga188057pfj7a";
-+      sha256 = "1znw7459pzfl2jzmj9akfwq3z10sndfb1swdr1p3rrjpiwqh3p7r";
-     };
+-  version = "0.4.5";
++  version = "0.5.3";
+ 
+   meta = with stdenv.lib; {
+     homepage = http://github.com/bazelbuild/bazel/;
+@@ -16,14 +31,15 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
+-    sha256 = "0asmq3kxnl4326zhgh13mvcrc8jvmiswjj4ymrq0943q4vj7nwrb";
++    sha256 = "0csk3jzi3dvs24y9cmhlsbjyfv5pqddnqqkx3ywza58b1a4cbdbn";
    };
  
+   sourceRoot = ".";
+ 
++  # bazel expects bash to find coreutils when starting from an empty environment
+   postPatch = ''
+     for f in $(grep -l -r '#!/bin/bash'); do
+-      substituteInPlace "$f" --replace '#!/bin/bash' '#!${bash}/bin/bash'
++      substituteInPlace "$f" --replace '#!/bin/bash' '#!'${bashEnv}/bin/bash
+     done
+     for f in \
+       src/main/java/com/google/devtools/build/lib/analysis/CommandHelper.java \
+@@ -31,7 +47,7 @@ stdenv.mkDerivation rec {
+       src/main/java/com/google/devtools/build/lib/bazel/rules/sh/BazelShRuleClasses.java \
+       src/main/java/com/google/devtools/build/lib/rules/cpp/LinkCommandLine.java \
+       ; do
+-      substituteInPlace "$f" --replace /bin/bash ${bash}/bin/bash
++      substituteInPlace "$f" --replace /bin/bash ${bashEnv}/bin/bash
+     done
+   '';
+ 
+```
