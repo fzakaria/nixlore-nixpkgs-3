@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cc-wrapper: Hygiene and `set -u`
-Date: Thu, 03 Aug 2017 23:47:35 +0000
-Message-ID: <27672.rc131285602@nixpkgs.nixlore.dev>
+Date: Thu, 03 Aug 2017 23:53:25 +0000
+Message-ID: <27672.rc131286288@nixpkgs.nixlore.dev>
 In-Reply-To: <27672.rc131285373@nixpkgs.nixlore.dev>
 References: <27672@nixpkgs.nixlore.dev> <27672.rc131285373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#discussion_r131285602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#discussion_r131286288
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +if [[ -n "$NIX_DEBUG" ]]; then
 > +  # shellcheck disable=SC2016
 
-Good question....
+Ah it used to say `$hardeningDisabled` or whatever
