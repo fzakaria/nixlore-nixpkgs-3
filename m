@@ -1,15 +1,38 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "acertain" <acertain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: update to 60.0.3112.90 and add flags
-Date: Thu, 03 Aug 2017 19:36:57 +0000
-Message-ID: <27822.c320068875@nixpkgs.nixlore.dev>
-In-Reply-To: <27822@nixpkgs.nixlore.dev>
-References: <27822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xf86-video-intel: build intel-virtual-output
+Date: Thu, 03 Aug 2017 19:51:03 +0000
+Message-ID: <27912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27822#issuecomment-320068875
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27912
+X-GitHub-Login: acertain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to latest stable. Still builds and runs. Please merge and cherry-pick to stable
+###### Motivation for this change
+
+`intel-virtual-output` is for laptops where the hdmi port is hard-wired to the nvidia gpu. also I enabled it so that it doesn't get silently disabled in the future.
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27912
+base-commit: 1793c96be2f732af04fb78008a5c35d2630f9edd
