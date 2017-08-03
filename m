@@ -1,17 +1,37 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs: refactor needless quoting of homepage meta attribute
-Date: Thu, 03 Aug 2017 01:44:26 +0000
-Message-ID: <27809.c319844708@nixpkgs.nixlore.dev>
-In-Reply-To: <27809@nixpkgs.nixlore.dev>
-References: <27809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intltool: Fix patch url (fixes #27880)
+Date: Thu, 03 Aug 2017 02:20:03 +0000
+Message-ID: <27886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27809#issuecomment-319844708
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27886
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Dammit, this is the opposite direction I was hoping we'd go :frowning: Lots of us in the community think the magic URI/URL syntax in Nix is a wart and would like to move away from it, so I quote all URLs in my packages precisely because I want to make it easier for us to eventually ditch the special cases in the Nix grammar.
+###### Motivation for this change
+Patch url broke. No hash changes so this does not cause any rebuilds.
 
-FWIW, that's _exactly_ my stance as well. Nixpkgs has had some issues in the past where the ambiguity between functions (`x:y: <body>`) and unquoted URLs caused hard to track problems. Sadly, I can't recall which commits.
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27886
+base-commit: 5d62d8775c77237b9d0917ff935d594abf3cd8b7
