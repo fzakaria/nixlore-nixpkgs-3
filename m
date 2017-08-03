@@ -1,38 +1,31 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python2-pythondialog: fix --replace on substituteInPlace; fixes certbot
-Date: Thu, 03 Aug 2017 20:42:52 +0000
-Message-ID: <27915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2-pythondialog: fix --replace on substituteInPlace
+Date: Thu, 03 Aug 2017 20:42:53 +0000
+Message-ID: <27915.patch.8414af7fea8a@nixpkgs.nixlore.dev>
+In-Reply-To: <27915@nixpkgs.nixlore.dev>
+References: <27915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27915/commits/8414af7fea8a1091a97a499e72987b5f07f5cc16
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes the package itself, as well as certbot
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27915
-base-commit: 06e3727994accd53c715e3196ca53ae33957785f
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f0fd99d17743..df15a5c207de 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10200,7 +10200,7 @@ in {
+     };
+ 
+     patchPhase = ''
+-      substituteInPlace dialog.py ":/bin:/usr/bin" ":$out/bin"
++      substituteInPlace dialog.py --replace ":/bin:/usr/bin" ":$out/bin"
+     '';
+ 
+     meta = with stdenv.lib; {
