@@ -1,15 +1,38 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC5 Build Failure [Darwin]
-Date: Thu, 03 Aug 2017 14:35:43 +0000
-Message-ID: <27889.c319987653@nixpkgs.nixlore.dev>
-In-Reply-To: <27889@nixpkgs.nixlore.dev>
-References: <27889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] restic: enable darwin builds
+Date: Thu, 03 Aug 2017 14:38:31 +0000
+Message-ID: <27905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27889#issuecomment-319987653
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27905
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 has been looking into this but it seems pretty mysterious so far
+###### Motivation for this change
+
+I want to use restic on OS X :)
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27905
+base-commit: caaa79f246fd2dde1b33dea6901d8f4a014c4b21
