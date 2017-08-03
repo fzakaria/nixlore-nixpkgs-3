@@ -1,41 +1,37 @@
-From: "hazedine" <hazedine@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cuda-8.0 derivation does not build
-Date: Thu, 03 Aug 2017 20:24:42 +0000
-Message-ID: <27913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] journalbeat: 5.4.1 -> 5.5.0
+Date: Thu, 03 Aug 2017 20:24:50 +0000
+Message-ID: <27914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27913
-X-GitHub-Login: hazedine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27914
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I want to install tensorflow with cuda on centos 6.x, but it fails to build cuda. Side note: cuda+cudnn are already installed in /usr/local/cuda-8.0.
+###### Motivation for this change
 
-### Steps to reproduce
-```
-$ ls -lhrt /dev/tty
-crw-rw-rw-. 1 root tty 5, 0 Aug  3 16:02 /dev/tty
-$ bash <(curl https://nixos.org/nix/install)
-$ source ~/.nix-profile/etc/profile.d/nix.sh
-$ mkdir -p ~/.config/nixpkgs/
-$ echo  { allowUnfree = true; } > ~/.config/nixpkgs/config.nix
-$ nix-shell -p python27Packages.tensorflowWithCuda
 
-cuda-linux64-rel-8.0.61-21551265.run: line 136: /dev/tty: No such device or address
-..../nix/store/5h0dx5q0dzkm6d8kbdr5flplb2rgmsd1-stdenv/setup: line 924: 30891 Terminated              sh cuda-linux64-rel-8.0.61-*.run --keep --noexec
-[...]
-builder for ‘/nix/store/afmc4aaycs70bc9vnpzbra53h0n8ffm4-cudatoolkit-8.0.61.drv’ failed with exit code 143
-cannot build derivation ‘/nix/store/c8vcwnslfx1ivn1n0pzl0jpvvxnai8pf-python2.7-tensorflow-1.1.0.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/c8vcwnslfx1ivn1n0pzl0jpvvxnai8pf-python2.7-tensorflow-1.1.0.drv’ failed
-```
-## Technical details
+###### Things done
 
-* System: CentOS release 6.9 (Final)
-* Nix version: nix-env (Nix) 1.11.13
-* Nixpkgs version: "17.09pre111456.d4ef5ac0e9"
-* Sandboxing enabled: /etc/nix/nix.conf does not exist.
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27913
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27914
+base-commit: 06e3727994accd53c715e3196ca53ae33957785f
