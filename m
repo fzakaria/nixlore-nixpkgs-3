@@ -1,28 +1,45 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: logrotate fails to build on current master
-Date: Thu, 03 Aug 2017 20:46:10 +0000
-Message-ID: <27916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinentry: fix keyboard/pointer grabbing bugs
+Date: Thu, 03 Aug 2017 20:47:51 +0000
+Message-ID: <27917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27916
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27917
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey :)
+Related reports:
 
-## Issue description
-logrotate fails to build on current master
-See https://hydra.nixos.org/build/57335219
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=850708
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=851707
+https://github.com/ch11ng/exwm/issues/263
+https://github.com/ch11ng/exwm/issues/279
 
-### Steps to reproduce
-With current master:
-`nix-build '<nixpkgs>' --option build-use-chroot true --option build-use-sandbox true --keep-going -K -A logrotate`
+###### Motivation for this change
 
-## Technical details
-Did a quick bisect leading me to 093cc00cdd9d8cf31ecce5bc1dd3645c460a1b98 or 3739858571e24e5f5a97a0627369826b240fb8e0 (ping @Ericson2314)
-Unfortunately my battery is running low so I can not pinpoint which of those 2 introduced the issue at the moment.
+This fixes pinentry for a variety of tiling window managers. Tested on exwm.
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27916
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27917
+base-commit: 0376ccb7045401248dcd2b84f5fb4b8f1df61cb3
