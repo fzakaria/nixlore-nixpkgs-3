@@ -1,15 +1,39 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clementine: 1.2.3 -> 1.3.1
-Date: Thu, 03 Aug 2017 08:30:35 +0000
-Message-ID: <27891.c319904143@nixpkgs.nixlore.dev>
-In-Reply-To: <27891@nixpkgs.nixlore.dev>
-References: <27891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rgbds: 0.2.4 -> 0.3.2
+Date: Thu, 03 Aug 2017 08:31:09 +0000
+Message-ID: <27897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27891#issuecomment-319904143
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27897
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the expression takes an explicit list of gstreamer plugins in the "gst_plugins" parameter, I think you can remove "gst_all_1" from the expression.
+###### Motivation for this change
+
+Update one of my packages.
+
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27897
+base-commit: f6817ddf99e30f2be55bc6a39c5225e0d0e5fbff
