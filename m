@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell infra: Misc cleanups
-Date: Thu, 03 Aug 2017 11:14:35 +0000
-Message-ID: <27840.closed.1501758875@nixpkgs.nixlore.dev>
-In-Reply-To: <27840@nixpkgs.nixlore.dev>
-References: <27840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Channels i686: build nixos-unstable-small with tests but not nixpkgs-unstable-(small)
+Date: Thu, 03 Aug 2017 11:15:49 +0000
+Message-ID: <27731.c319940560@nixpkgs.nixlore.dev>
+In-Reply-To: <27731@nixpkgs.nixlore.dev>
+References: <27731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27840
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27731#issuecomment-319940560
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yeah, I'll start by making a separate PR.
