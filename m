@@ -1,42 +1,36 @@
 From: "Jamey Sharp" <jamey@minilop.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] zoom-us: use makeWrapper instead of wrapProgram
-Date: Thu, 03 Aug 2017 04:15:58 +0000
-Message-ID: <27892.patch.e5e6d566c6a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] zoom-us: 2.0.91373.0502 -> 2.0.98253.0707
+Date: Thu, 03 Aug 2017 04:15:59 +0000
+Message-ID: <27892.patch.462e44233a82@nixpkgs.nixlore.dev>
 In-Reply-To: <27892@nixpkgs.nixlore.dev>
 References: <27892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27892/commits/e5e6d566c6a50bef0a04d963192b145c43c8532a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27892/commits/462e44233a82f2f7c78d3eb6b065c5c679ffff13
 X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the program to be wrapped is already in a different path than
-$out/bin, we don't need the complicated dance that wrapProgram uses to
-put the wrapper in the same location as the original program. Just tell
-makeWrapper to put the wrapper in the final desired output location
-instead.
 ---
- .../networking/instant-messengers/zoom-us/default.nix          | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index aa34866b2af4..33ad9981b350 100644
+index 33ad9981b350..91c77fc9d7ca 100644
 --- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -75,13 +75,12 @@ in stdenv.mkDerivation {
-     #paxmark m $packagePath/QtWebEngineProcess # is this what dtzWill talked about?
+@@ -4,11 +4,11 @@
  
-     # RUNPATH set via patchelf is used only for half of libraries (why?), so wrap it
--    wrapProgram $packagePath/zoom \
-+    makeWrapper $packagePath/zoom $out/bin/zoom-us \
-         --prefix LD_LIBRARY_PATH : "$packagePath:$libPath" \
-         --prefix LD_PRELOAD : "${libv4l}/lib/v4l1compat.so" \
-         --set QT_PLUGIN_PATH "$packagePath/platforms" \
-         --set QT_XKB_CONFIG_ROOT "${xorg.xkeyboardconfig}/share/X11/xkb" \
-         --set QTCOMPOSE "${xorg.libX11.out}/share/X11/locale"
--    ln -s "$packagePath/zoom" "$out/bin/zoom-us"
+ let
  
-     cat > $packagePath/qt.conf <<EOF
-     [Paths]
+-  version = "2.0.91373.0502";
++  version = "2.0.98253.0707";
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.tar.xz";
+-      sha256 = "0gcbfsvybkvnyklm82irgz19x3jl0hz9bwf2l9jga188057pfj7a";
++      sha256 = "1znw7459pzfl2jzmj9akfwq3z10sndfb1swdr1p3rrjpiwqh3p7r";
+     };
+   };
+ 
