@@ -1,15 +1,43 @@
-From: "joehealy" <joehealy@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: 30.4.22 -> 31.4.24
-Date: Thu, 03 Aug 2017 04:08:32 +0000
-Message-ID: <27883.c319862463@nixpkgs.nixlore.dev>
-In-Reply-To: <27883@nixpkgs.nixlore.dev>
-References: <27883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] zoom-us: 2.0.91373.0502 -> 2.0.98253.0707, and minor cleanups
+Date: Thu, 03 Aug 2017 04:15:55 +0000
+Message-ID: <27892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27883#issuecomment-319862463
-X-GitHub-Login: joehealy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27892
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel I'm not sure exactly what you normally do, but this is a PR for the recent dropbox update
+###### Motivation for this change
+
+- Upgrade to newer upstream version;
+- Update homepage;
+- Only declare platform support for systems we have a source URL available for;
+- Generate a simpler wrapper by using `makeWrapper` directly instead of the `wrapProgram` helper.
+
+As maintainer, could you review these patches @danbst?
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27892
+base-commit: cd4d0c72a8fccd1e943b66afc40225105bf63b47
