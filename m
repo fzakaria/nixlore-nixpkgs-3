@@ -1,10 +1,12 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix emacs wrapper expression to honor bash array use
-Date: Fri, 04 Aug 2017 00:34:18 +0000
-Message-ID: <27921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix emacs wrapper expression to honor bash array use
+Date: Fri, 04 Aug 2017 00:34:19 +0000
+Message-ID: <27921.patch.ef5ba4d5b29e@nixpkgs.nixlore.dev>
+In-Reply-To: <27921@nixpkgs.nixlore.dev>
+References: <27921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27921/commits/ef5ba4d5b29e329ab4240120870ef4d860ebd54e
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,30 +21,21 @@ changed to iterate over all the contents of the array, else they would
 only select the first value, which turns out to be somewhat limiting.
 
 Fixes #27873
-
-###### Motivation for this change
-
-Fix a bug!
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/emacs/wrapper.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27921
-base-commit: e0a848fb16244109f700f28bfb1b32c13be3d465
+diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+index e41b1fd6a215..bd733f1b9baf 100644
+--- a/pkgs/build-support/emacs/wrapper.nix
++++ b/pkgs/build-support/emacs/wrapper.nix
+@@ -80,7 +80,8 @@ stdenv.mkDerivation {
+        linkPath "$1" "share/emacs/site-lisp" "share/emacs/site-lisp"
+      }
+ 
+-     for pkg in $requires; do
++     # Iterate over the array of inputs (avoiding nix's own interpolation)
++     for pkg in "''${requires[@]}"; do
+        linkEmacsPackage $pkg
+      done
+ 
