@@ -1,23 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update homepage attributes: http -> https
-Date: Fri, 04 Aug 2017 19:09:57 +0000
-Message-ID: <27881.rc131464847@nixpkgs.nixlore.dev>
-In-Reply-To: <27881.rc131041686@nixpkgs.nixlore.dev>
-References: <27881@nixpkgs.nixlore.dev> <27881.rc131041686@nixpkgs.nixlore.dev>
+Subject: Re: Cannot create efi boot entry - No space left on device
+Date: Fri, 04 Aug 2017 19:19:50 +0000
+Message-ID: <27821.c320332331@nixpkgs.nixlore.dev>
+In-Reply-To: <27821@nixpkgs.nixlore.dev>
+References: <27821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27881#discussion_r131464847
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27821#issuecomment-320332331
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/drumgizmo/default.nix b/pkgs/applications/audio/drumgizmo/default.nix
-> @@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
->    name = "drumgizmo-${version}";
->  
->    src = fetchurl {
-> -    url = "http://www.drumgizmo.org/releases/${name}/${name}.tar.gz";
-> +    url = "https://www.drumgizmo.org/releases/${name}/${name}.tar.gz";
-
-Okay fair point
+```
+subprocess.CalledProcessError: Command '['/nix/store/xckqiwxg8la4p7ln22z7ljalbq1x70xn-systemd-232/bin/bootctl', '--path=/boot', 'install']' returned non-zero exit status 1
+```
+i think its the efi variable filesystem thats full, not the /boot filesystem
+sounds like a firmware problem
