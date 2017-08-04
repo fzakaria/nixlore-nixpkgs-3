@@ -1,19 +1,38 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot create efi boot entry - No space left on device
-Date: Fri, 04 Aug 2017 19:19:50 +0000
-Message-ID: <27821.c320332331@nixpkgs.nixlore.dev>
-In-Reply-To: <27821@nixpkgs.nixlore.dev>
-References: <27821@nixpkgs.nixlore.dev>
+Subject: calibre is broken
+Date: Fri, 04 Aug 2017 19:25:14 +0000
+Message-ID: <27944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27821#issuecomment-320332331
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27944
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## Issue description
+
+Attempting to run calibre produces the following message:
+
 ```
-subprocess.CalledProcessError: Command '['/nix/store/xckqiwxg8la4p7ln22z7ljalbq1x70xn-systemd-232/bin/bootctl', '--path=/boot', 'install']' returned non-zero exit status 1
+bash-4.4$ calibre
+This application failed to start because it could not find or load the Qt platform plugin "xcb"
+in "".
+
+Reinstalling the application may fix this problem.
+Aborted
 ```
-i think its the efi variable filesystem thats full, not the /boot filesystem
-sounds like a firmware problem
+
+### Steps to reproduce
+
+Install the application, attempt to run it
+
+## Technical details
+
+* System: 17.09.git.a61c8c5 (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.13
+* Nixpkgs version: "17.09.git.a61c8c5440"
+* Sandboxing enabled: build-use-sandbox = true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27944
