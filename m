@@ -1,17 +1,32 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cc-wrapper: Hygiene and `set -u`
-Date: Fri, 04 Aug 2017 00:38:37 +0000
-Message-ID: <27672.r54254781@nixpkgs.nixlore.dev>
-In-Reply-To: <27672@nixpkgs.nixlore.dev>
-References: <27672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: Pass shellcheck and other cleanups
+Date: Fri, 04 Aug 2017 00:45:00 +0000
+Message-ID: <27879.r53898244@nixpkgs.nixlore.dev>
+In-Reply-To: <27879@nixpkgs.nixlore.dev>
+References: <27879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#pullrequestreview-54254781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27879#pullrequestreview-53898244
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nicely palindromic PR # 
+I'm worried about the n+=1:
 
-Generally looks fine, but I admit to not being really familiar with stdenv and the various things we do with it.
+```
+[grahamc@Morbo:~]$ declare -i n=0
+
+[grahamc@Morbo:~]$ i+=1
+
+[grahamc@Morbo:~]$ echo $i
+1
+
+[grahamc@Morbo:~]$ i+=1
+
+[grahamc@Morbo:~]$ echo $i
+11
+
+```
+
+otherwise this looks great
