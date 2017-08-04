@@ -1,15 +1,15 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zoom-us: 2.0.91373.0502 -> 2.0.98253.0707, and minor cleanups
-Date: Fri, 04 Aug 2017 01:40:28 +0000
-Message-ID: <27892.c320133738@nixpkgs.nixlore.dev>
-In-Reply-To: <27892@nixpkgs.nixlore.dev>
-References: <27892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashSnippets: 1.12.0 -> 1.17.3
+Date: Fri, 04 Aug 2017 01:42:46 +0000
+Message-ID: <27888.c320134043@nixpkgs.nixlore.dev>
+In-Reply-To: <27888@nixpkgs.nixlore.dev>
+References: <27888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27892#issuecomment-320133738
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27888#issuecomment-320134043
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you both! 😸
+@kristoff3r Thanks, done
