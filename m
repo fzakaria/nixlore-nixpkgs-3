@@ -1,24 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build gnustep-make on osx 10.12
-Date: Fri, 04 Aug 2017 20:51:22 +0000
-Message-ID: <27946.c320350299@nixpkgs.nixlore.dev>
-In-Reply-To: <27946@nixpkgs.nixlore.dev>
-References: <27946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] version updates: monit, movit, volatility, vigra
+Date: Fri, 04 Aug 2017 20:58:14 +0000
+Message-ID: <27947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27946#issuecomment-320350299
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27947
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had this same issue previously but can't reproduce it right now. Hydra has the same issue though:
+###### Things done
 
-https://hydra.nixos.org/build/57646187/nixlog/1
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
 
-Here's the diff that caused it to fail:
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-https://hydra.nixos.org/api/scmdiff?rev2=feeed410ffff620897f61a2beead9415c2e38ef1&rev1=b2608b891062dcc95e50f00c304b297a727adf97&branch=&uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git&type=git
+---
 
-Maybe it is somehow related to changes in stdenv and cross compilation.
-/cc @Ericson2314 maybe?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27947
+base-commit: d93c6367370f6acff76260308f4e7522a41c1c9e
