@@ -1,40 +1,54 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "Phil" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networking/nat: add option for protocol
-Date: Fri, 04 Aug 2017 14:29:19 +0000
-Message-ID: <27933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networking/nat: add option for protocol
+Date: Fri, 04 Aug 2017 14:29:20 +0000
+Message-ID: <27933.patch.9cd78aa3e9ae@nixpkgs.nixlore.dev>
+In-Reply-To: <27933@nixpkgs.nixlore.dev>
+References: <27933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27933/commits/9cd78aa3e9ae4b0de3b0a7914b11f87dd9dab49c
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This commit adds an option to allow udp port forwarding (see #24894).
-
-###### Motivation for this change
-
-Allow forwarding of non-tcp connections.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/nat.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27933
-base-commit: e84c717df69f21d3924a4716bb8c50fe2693f08a
+diff --git a/nixos/modules/services/networking/nat.nix b/nixos/modules/services/networking/nat.nix
+index 41e0a8c84749..366bb2ed7a80 100644
+--- a/nixos/modules/services/networking/nat.nix
++++ b/nixos/modules/services/networking/nat.nix
+@@ -48,7 +48,7 @@ let
+     # NAT from external ports to internal ports.
+     ${concatMapStrings (fwd: ''
+       iptables -w -t nat -A nixos-nat-pre \
+-        -i ${cfg.externalInterface} -p tcp \
++        -i ${cfg.externalInterface} -p ${fwd.proto} \
+         --dport ${builtins.toString fwd.sourcePort} \
+         -j DNAT --to-destination ${fwd.destination}
+     '') cfg.forwardPorts}
+@@ -133,12 +133,19 @@ in
+           destination = mkOption {
+             type = types.str;
+             example = "10.0.0.1:80";
+-            description = "Forward tcp connection to destination ip:port";
++            description = "Forward connection to destination ip:port";
++          };
++
++          proto = mkOption {
++            type = types.str;
++            default = "tcp";
++            example = "udp";
++            description = "Protocol of forwarded connection";
+           };
+         };
+       });
+       default = [];
+-      example = [ { sourcePort = 8080; destination = "10.0.0.1:80"; } ];
++      example = [ { sourcePort = 8080; destination = "10.0.0.1:80"; proto = "tcp"; } ];
+       description =
+         ''
+           List of forwarded ports from the external interface to
