@@ -1,41 +1,22 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix emacs wrapper expression to honor bash array use
-Date: Fri, 04 Aug 2017 00:34:19 +0000
-Message-ID: <27921.patch.ef5ba4d5b29e@nixpkgs.nixlore.dev>
-In-Reply-To: <27921@nixpkgs.nixlore.dev>
-References: <27921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cc-wrapper: Hygiene and `set -u`
+Date: Fri, 04 Aug 2017 00:35:38 +0000
+Message-ID: <27672.rc131290649@nixpkgs.nixlore.dev>
+In-Reply-To: <27672.patch.2493454e13c2@nixpkgs.nixlore.dev>
+References: <27672@nixpkgs.nixlore.dev> <27672.patch.2493454e13c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27921/commits/ef5ba4d5b29e329ab4240120870ef4d860ebd54e
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#discussion_r131290649
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 8d76eff, @Ericson2314 changed the representation of the value that
-`findInputs` generated from a whitespace-separated bunch strings to an
-actual array of strings.
+> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+> @@ -73,7 +73,11 @@ relocatable=
+>  # Find all -L... switches for rpath, and relocatable flags for build id.
+>  if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ] || [ "$NIX_@infixSalt@_SET_BUILD_ID" = 1 ]; then
+>      prev=
+> +    # Old bash thingsq empty arrays are undefined, ugh, so temporarily disable
 
-Expressions that *consume* that value, however, also needed to be
-changed to iterate over all the contents of the array, else they would
-only select the first value, which turns out to be somewhat limiting.
-
-Fixes #27873
----
- pkgs/build-support/emacs/wrapper.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
-index e41b1fd6a215..bd733f1b9baf 100644
---- a/pkgs/build-support/emacs/wrapper.nix
-+++ b/pkgs/build-support/emacs/wrapper.nix
-@@ -80,7 +80,8 @@ stdenv.mkDerivation {
-        linkPath "$1" "share/emacs/site-lisp" "share/emacs/site-lisp"
-      }
- 
--     for pkg in $requires; do
-+     # Iterate over the array of inputs (avoiding nix's own interpolation)
-+     for pkg in "''${requires[@]}"; do
-        linkEmacsPackage $pkg
-      done
- 
+typo
