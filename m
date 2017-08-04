@@ -1,19 +1,38 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot create efi boot entry - No space left on device
-Date: Fri, 04 Aug 2017 19:31:47 +0000
-Message-ID: <27821.c320334588@nixpkgs.nixlore.dev>
-In-Reply-To: <27821@nixpkgs.nixlore.dev>
-References: <27821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio: 2.0 -> 2.1.3, fix desktop file
+Date: Fri, 04 Aug 2017 19:38:20 +0000
+Message-ID: <27945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27821#issuecomment-320334588
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27945
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was referring to the RAM-based Nix store used by the Live CD being full, not `/boot`. The "No space left on device" error can be misleading.
+###### Motivation for this change
 
-If you suspect the EFI variable storage is full, you can try `efi.canTouchEfiVariables = false` in your config.
+Bitwig Studio derivation comes with a broken .desktop file (points to /usr/bin/bitwig-studio) and hasn't been updated in a while.
 
-When you installed Arch, did you use GRUB2 as the EFI boot manager or systemd-boot? The later is what NixOS uses.
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27945
+base-commit: 609ed492e25e60e7f5686d9043f624cb03efb6c7
