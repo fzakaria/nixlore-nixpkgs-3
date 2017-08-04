@@ -1,15 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glslviewer: init at 1.2
-Date: Fri, 04 Aug 2017 05:06:33 +0000
-Message-ID: <27922.merged.1501823193@nixpkgs.nixlore.dev>
-In-Reply-To: <27922@nixpkgs.nixlore.dev>
-References: <27922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager service: use unbound if enabled
+Date: Fri, 04 Aug 2017 05:53:36 +0000
+Message-ID: <27925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27922
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27925
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1de9b95cdd9d3b68442f0f33ac41ae1fa618a8e7.
+###### Motivation for this change
+I want to be able to use unbound for dns together with networkmanager
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27925
+base-commit: ef7f980954d3f33eeeac15b76f82298e42830738
