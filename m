@@ -1,36 +1,15 @@
-From: "Willi Butz" <wbutz@cyberfnord.de>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vigra: 1.10.0 -> 1.11.1
-Date: Fri, 04 Aug 2017 20:58:19 +0000
-Message-ID: <27947.patch.5f42af5d61ce@nixpkgs.nixlore.dev>
-In-Reply-To: <27947@nixpkgs.nixlore.dev>
-References: <27947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-icons-ttf: init at 3.0.1
+Date: Fri, 04 Aug 2017 21:34:19 +0000
+Message-ID: <27863.c320358299@nixpkgs.nixlore.dev>
+In-Reply-To: <27863@nixpkgs.nixlore.dev>
+References: <27863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27947/commits/5f42af5d61cef2438b2154778964f85aed69575b
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27863#issuecomment-320358299
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vigra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
-index c122928eddde..2910e8b7dbbc 100644
---- a/pkgs/development/libraries/vigra/default.nix
-+++ b/pkgs/development/libraries/vigra/default.nix
-@@ -6,11 +6,11 @@ let
-   # Might want to use `python2.withPackages(ps: [ps.numpy]);` here...
- in stdenv.mkDerivation rec {
-   name = "vigra-${version}";
--  version = "1.10.0";
-+  version = "1.11.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ukoethe/vigra/archive/Version-${stdenv.lib.replaceChars ["."] ["-"] version}.tar.gz";
--    sha256 = "1y3yii8wnyz68n0mzcmjylwd6jchqa3l913v39l2zsd2rv5nyvs0";
-+    sha256 = "03i5wfscv83jb8vnwwhfmm8yfiniwkvk13myzhr1kbwbs9884wdj";
-   };
- 
-   NIX_CFLAGS_COMPILE = "-I${ilmbase.dev}/include/OpenEXR";
+Thanks for the contribution! Though, for next time please squash the commits.
