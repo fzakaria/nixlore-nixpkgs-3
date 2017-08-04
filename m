@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: 5.9.0 -> 5.9.1
-Date: Fri, 04 Aug 2017 14:17:11 +0000
-Message-ID: <27485.c320260602@nixpkgs.nixlore.dev>
-In-Reply-To: <27485@nixpkgs.nixlore.dev>
-References: <27485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add system.copySystemNixpkgs nixos option
+Date: Fri, 04 Aug 2017 20:55:50 +0000
+Message-ID: <27313.c320351193@nixpkgs.nixlore.dev>
+In-Reply-To: <27313@nixpkgs.nixlore.dev>
+References: <27313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27485#issuecomment-320260602
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27313#issuecomment-320351193
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It happens, no worries. Thanks for merging!
+So can I close this?
