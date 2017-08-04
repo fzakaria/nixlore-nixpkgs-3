@@ -1,38 +1,75 @@
-From: "Hodapp87" <Hodapp87@users.noreply.github.com>
+From: "Chris Hodapp" <hodapp87@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glslviewer: init at 1.2
-Date: Fri, 04 Aug 2017 01:00:02 +0000
-Message-ID: <27922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glslviewer: init at 1.2
+Date: Fri, 04 Aug 2017 01:00:03 +0000
+Message-ID: <27922.patch.c7864745bdc1@nixpkgs.nixlore.dev>
+In-Reply-To: <27922@nixpkgs.nixlore.dev>
+References: <27922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27922/commits/c7864745bdc1fe7aeec3f3b61703d02a32a4d141
 X-GitHub-Login: Hodapp87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding glslViewer, which is not in nixpkgs presently.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/glslviewer/default.nix | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/tools/glslviewer/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27922
-base-commit: 5b3e403eca517a090f1d98c4cd504762257276a8
+diff --git a/pkgs/development/tools/glslviewer/default.nix b/pkgs/development/tools/glslviewer/default.nix
+new file mode 100644
+index 000000000000..1cca6a096fe6
+--- /dev/null
++++ b/pkgs/development/tools/glslviewer/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, glfw, pkgconfig, libXrandr, libXdamage,
++  libXext, libXrender, libXinerama, libXcursor, libXxf86vm, libXi,
++  libX11, mesa_glu }:
++
++stdenv.mkDerivation rec {
++  name = "glslviewer-${version}";
++  version = "1.2";
++
++  src = fetchFromGitHub {
++    owner = "patriciogonzalezvivo";
++    repo = "glslViewer";
++    rev = version;
++    sha256 = "05ya821l2pd58anyx21mgmlm2bv78rz8cnbvqw4d9pfhq40z9psw";
++  };
++
++  # Makefile has /usr/local/bin hard-coded for 'make install'
++  preConfigure = ''
++    sed s,/usr/local,$out, -i Makefile
++  '';
++
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
++  
++  buildInputs = [ glfw mesa_glu pkgconfig glfw libXrandr libXdamage
++                  libXext libXrender libXinerama libXcursor libXxf86vm
++                  libXi libX11 ];
++  
++  meta = with stdenv.lib; {
++    description = "Live GLSL coding renderer";
++    homepage = http://patriciogonzalezvivo.com/2015/glslViewer/;
++    license = licenses.bsd3;
++    platforms = platforms.linux ++ platforms.darwin;
++    maintainers = [ maintainers.hodapp ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0e7ebedbc135..a338405b76c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1051,6 +1051,8 @@ with pkgs;
+ 
+   glock = callPackage ../development/tools/glock { };
+ 
++  glslviewer = callPackage ../development/tools/glslviewer { };
++  
+   gmic = callPackage ../tools/graphics/gmic { };
+ 
+   goa = callPackage ../development/tools/goa { };
