@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update quicklisp packages
-Date: Fri, 04 Aug 2017 06:33:16 +0000
-Message-ID: <27829.c320168261@nixpkgs.nixlore.dev>
-In-Reply-To: <27829@nixpkgs.nixlore.dev>
-References: <27829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] binutils: 2.28 -> 2.29
+Date: Fri, 04 Aug 2017 06:39:08 +0000
+Message-ID: <27744.c320169665@nixpkgs.nixlore.dev>
+In-Reply-To: <27744@nixpkgs.nixlore.dev>
+References: <27744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27829#issuecomment-320168261
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27744#issuecomment-320169665
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice workaround, I expected something worse would be needed. But I think `iolib/syscalls` gets listed but doesn't build because it needs `split-sequence` and thiis doesn't get detected for some reason (probably some transitivity catch, together with the entire question of `iolib` being a single tarball with many systems). Any ideas about further cheap workarounds? (Just adding an override seems to work).
+For reference, libpng problem seems unrelated and had been fixed on staging ba682312.
