@@ -1,27 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cc-wrapper: Hygiene and `set -u`
-Date: Fri, 04 Aug 2017 15:48:25 +0000
-Message-ID: <27672.rc131422194@nixpkgs.nixlore.dev>
-In-Reply-To: <27672.rc131288990@nixpkgs.nixlore.dev>
-References: <27672@nixpkgs.nixlore.dev> <27672.rc131288990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update quicklisp packages
+Date: Fri, 04 Aug 2017 15:51:31 +0000
+Message-ID: <27829.c320284342@nixpkgs.nixlore.dev>
+In-Reply-To: <27829@nixpkgs.nixlore.dev>
+References: <27829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#discussion_r131422194
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27829#issuecomment-320284342
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
-> @@ -88,35 +89,39 @@ fi
-> [...]
-> +#        if [ "${i:0:3}" = -L/ ]; then
-> +#            extraAfter+=("$i")
-> +#        else
-> +#            extraAfter+=("-largs" "$i")
-> +#        fi
-> +#    done
-> +#    export NIX_LDFLAGS_SET=1
-> +#fi
+>I’m still iterating on this. I’ve figured out how to run the test builds the CI system does, so my next attempt should build before I push it.
 
-I don't know anything about gnat --- I'd figure I'd at least keep the comment up to date?
+Spoiler: `nix-build --no-out-link '<nixpkgs> -A lispPackages'` is good enough more often than not.
+
+>I don’t think it’s possible to catch all dependencies automatically. Some quicklisp packages are pretty funky. I think I’ve maximized the number of automatically detectable dependencies. Now I’m trying to eliminate unnecessary overrides.
+
+Well, booting a fresh image, loading Quicklisp and requiring a system does load some set of systems, so there could be a way to measure this dependency stuff. Just not sure how exactly to do this. Maybe spawning multiple fresh lisp images is needed, after all.
+
+I have a suspicion that you current approach could be amplified by taking transitive closure (or recursive dependencies, or deps-of-deps-of-deps — whatever you prefer to call this, it's the same and it is sometimes annoying)
+
+>I notice that several quicklisp releases have multiple nix packages currently. I’d like to have one package per release and then, ideally, create aliases to that package for convenience. That way, there’s only one copy of each release in the nix store. Does that sound reasonable?
+
+Not sure: this can introduce circular dependencies, for example. For example, `cl-ppcre` and `cl-unicode`.
+
+Thanks for your efforts!
