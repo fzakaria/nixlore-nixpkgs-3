@@ -1,38 +1,19 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: calibre is broken
-Date: Fri, 04 Aug 2017 19:25:14 +0000
-Message-ID: <27944@nixpkgs.nixlore.dev>
+Subject: Re: Cannot create efi boot entry - No space left on device
+Date: Fri, 04 Aug 2017 19:31:47 +0000
+Message-ID: <27821.c320334588@nixpkgs.nixlore.dev>
+In-Reply-To: <27821@nixpkgs.nixlore.dev>
+References: <27821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27944
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27821#issuecomment-320334588
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I was referring to the RAM-based Nix store used by the Live CD being full, not `/boot`. The "No space left on device" error can be misleading.
 
-Attempting to run calibre produces the following message:
+If you suspect the EFI variable storage is full, you can try `efi.canTouchEfiVariables = false` in your config.
 
-```
-bash-4.4$ calibre
-This application failed to start because it could not find or load the Qt platform plugin "xcb"
-in "".
-
-Reinstalling the application may fix this problem.
-Aborted
-```
-
-### Steps to reproduce
-
-Install the application, attempt to run it
-
-## Technical details
-
-* System: 17.09.git.a61c8c5 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.13
-* Nixpkgs version: "17.09.git.a61c8c5440"
-* Sandboxing enabled: build-use-sandbox = true
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27944
+When you installed Arch, did you use GRUB2 as the EFI boot manager or systemd-boot? The later is what NixOS uses.
