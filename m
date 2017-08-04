@@ -1,17 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_SSL_CERT_FILE with mercurial (hg) on MacOS
-Date: Fri, 04 Aug 2017 08:11:58 +0000
-Message-ID: <27928.c320186557@nixpkgs.nixlore.dev>
-In-Reply-To: <27928@nixpkgs.nixlore.dev>
-References: <27928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos,nixpkgs: only build essentials on i686
+Date: Fri, 04 Aug 2017 08:20:05 +0000
+Message-ID: <27923.c320188198@nixpkgs.nixlore.dev>
+In-Reply-To: <27923@nixpkgs.nixlore.dev>
+References: <27923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27928#issuecomment-320186557
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27923#issuecomment-320188198
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xpe Looking into it, it seems that mercurial has a `cacert = /etc/ssl/certs/ca-certificates.crt` in https://github.com/NixOS/nixpkgs/blob/11e13306f7084c0b60a62dc5dd6a3cff92d41e79/pkgs/applications/version-management/mercurial/default.nix#L50. That path does not exist on MacOS, so it explains the failure.
-
-Could you  try to add `cacerts = ` in your .hgrc ? Or `cacerts = $NIX_SSL_CERT_FILE` ? Or directly `cacerts =  /Users/xpe/.nix-profile/etc/ssl/certs/ca-bundle.crt` and report what works ?
+You can use ``wine`` instead jdk for i686 -- for first is most usable 32bit app for x86-64 users, for second is also build most common useable libraries.
