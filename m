@@ -1,27 +1,37 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-minipli: Init at 4.9.40
-Date: Sat, 05 Aug 2017 12:33:34 +0000
-Message-ID: <27935.rc131521301@nixpkgs.nixlore.dev>
-In-Reply-To: <27935.rc131518452@nixpkgs.nixlore.dev>
-References: <27935@nixpkgs.nixlore.dev> <27935.rc131518452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Mopidy-iris: 3.0.5 -> 3.1.3
+Date: Sat, 05 Aug 2017 12:36:36 +0000
+Message-ID: <27957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27935#discussion_r131521301
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27957
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-minipli.nix b/pkgs/os-specific/linux/kernel/linux-minipli.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  version = "4.9.40";
-> +  sha256 = "1rv345hciwc1mjz6r8wx8f0fqd4mkc84q36nna7xq1rlgml8m933";
-> +in
-> +
-> +import ./generic.nix (args // {
-> +  inherit version;
-> +
-> +  extraMeta.branch = intersperse "." (take 2 (splitString "." version));
+###### Motivation for this change
+Upstream update
 
-Oh, never mind. Because `4.10`.
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27957
+base-commit: c7c24740a94a701d7667566f63e61a60a08a2aac
