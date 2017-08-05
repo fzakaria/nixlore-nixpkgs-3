@@ -1,16 +1,23 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-minipli: Init at 4.9.40
-Date: Sat, 05 Aug 2017 19:12:00 +0000
-Message-ID: <27935.c320464651@nixpkgs.nixlore.dev>
-In-Reply-To: <27935@nixpkgs.nixlore.dev>
-References: <27935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: Expand hardened config
+Date: Sat, 05 Aug 2017 19:43:10 +0000
+Message-ID: <27970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27935#issuecomment-320464651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27970
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, maybe hardening a vanilla kernel by hand is the way to go after all... None of the "unofficial grsec successors" out there make me truly happy :)
-Copperhead looks fine but it has none of the PaX stuff...
+Based on latest recommendations at
+http://kernsec.org/wiki/index.php/Kernel_Self_Protection_Project/Recommended_Settings
+
+@joachifm 
+
+
+Also, the Copperhead kernel was pulling the wrong version :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27970
+base-commit: 357b93e1b1ae9b8a5141042fdd502a98ccc84313
