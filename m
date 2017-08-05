@@ -1,17 +1,27 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard: add per-peer routing table option
-Date: Sat, 05 Aug 2017 23:22:30 +0000
-Message-ID: <27939.r54524470@nixpkgs.nixlore.dev>
-In-Reply-To: <27939@nixpkgs.nixlore.dev>
-References: <27939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Expand hardened config
+Date: Sat, 05 Aug 2017 23:49:03 +0000
+Message-ID: <27970.rc131531732@nixpkgs.nixlore.dev>
+In-Reply-To: <27970.rc131529375@nixpkgs.nixlore.dev>
+References: <27970@nixpkgs.nixlore.dev> <27970.rc131529375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27939#pullrequestreview-54524470
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27970#discussion_r131531732
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/kernel/hardened-config.nix b/pkgs/os-specific/linux/kernel/hardened-config.nix
+> @@ -13,51 +13,112 @@ with stdenv.lib;
+> [...]
+> +SECURITY_YAMA y
+>  
+> -# Wipe on free with page_poison=1
+> +# Perform usercopy bounds checking.
+> +HARDENED_USERCOPY y
+> +
+> +# Randomize allocator freelists.
+> +SLAB_FREELIST_RANDOM y
 
-Just small question about something I missed the first time through.
+It sounds useful to me, I'd like to keep it
