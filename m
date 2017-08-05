@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsnes: remove $STRIP from compiler options
-Date: Sat, 05 Aug 2017 14:48:39 +0000
-Message-ID: <27963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsnes: remove $STRIP from compiler options
+Date: Sat, 05 Aug 2017 14:48:40 +0000
+Message-ID: <27963.patch.0b21848e772d@nixpkgs.nixlore.dev>
+In-Reply-To: <27963@nixpkgs.nixlore.dev>
+References: <27963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27963/commits/0b21848e772d82f822a2050205ce00475517be25
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,31 +21,19 @@ g++  -pipe -I. -I/usr/local/include -I/usr/include -D__UNIXSDL__ -I/nix/store/04
 g++: error: strip: No such file or directory
 
 This commit removes that reference to $STRIP too.
-
-
-###### Motivation for this change
-
-package did not compile for me on nixos with nixpkgs git rev acf05ea
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/zsnes/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27963
-base-commit: 46f586fb25337433068e2c1faed21a89e90aabea
+diff --git a/pkgs/misc/emulators/zsnes/default.nix b/pkgs/misc/emulators/zsnes/default.nix
+index ae94c3de41b2..6f3957379e53 100644
+--- a/pkgs/misc/emulators/zsnes/default.nix
++++ b/pkgs/misc/emulators/zsnes/default.nix
+@@ -34,6 +34,7 @@ in stdenv.mkDerivation {
+   preConfigure = ''
+     cd src
+     sed -i "/^STRIP/d" configure
++    sed -i "/\$STRIP/d" configure
+   '';
+ 
+   configureFlags = [ "--enable-release" ];
