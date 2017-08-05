@@ -1,13 +1,13 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: Expand hardened config
-Date: Sat, 05 Aug 2017 22:18:22 +0000
-Message-ID: <27970.rc131530567@nixpkgs.nixlore.dev>
-In-Reply-To: <27970.rc131529284@nixpkgs.nixlore.dev>
-References: <27970@nixpkgs.nixlore.dev> <27970.rc131529284@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2017 22:36:22 +0000
+Message-ID: <27970.rc131530953@nixpkgs.nixlore.dev>
+In-Reply-To: <27970.rc131529396@nixpkgs.nixlore.dev>
+References: <27970@nixpkgs.nixlore.dev> <27970.rc131529396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27970#discussion_r131530567
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27970#discussion_r131530953
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/kernel/hardened-config.nix b/pkgs/os-specific/linux/kernel/hardened-config.nix
 > @@ -13,51 +13,112 @@ with stdenv.lib;
 > [...]
-> +# Reboot devices immediately if kernel experiences an Oops.
-> +PANIC_ON_OOPS y
-> +PANIC_TIMEOUT -1
+>  
+> -# Additional validation of commonly targetted structures
+> +# Do not allow direct physical memory access (but if you must have it, at least enable STRICT mode...)
+> +# DEVMEM is not set
+> +STRICT_DEVMEM y
+> +IO_STRICT_DEVMEM y
 > +
-> +# Keep root from altering kernel memory via loadable modules.
-> +# MODULES is not set
-> +
-> +# But if MODULE y is needed, at least they must be signed with a per-build key.
+> +# Provides some protections against SYN flooding.
 
-Interestingly, it does work... But I rather remove it
+I'm surprised this was not already enabled on the stock nixos kernel, though. It's an old feature.
