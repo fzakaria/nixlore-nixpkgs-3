@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "grantwwu" <grantwwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix #27757: Make Deluge only available under Python 2
-Date: Sat, 05 Aug 2017 21:25:23 +0000
-Message-ID: <27972.rc131529836@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2017 21:37:17 +0000
+Message-ID: <27972.rc131530061@nixpkgs.nixlore.dev>
 In-Reply-To: <27972.rc131529539@nixpkgs.nixlore.dev>
 References: <27972@nixpkgs.nixlore.dev> <27972.rc131529539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27972#discussion_r131529836
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27972#discussion_r131530061
+X-GitHub-Login: grantwwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  deluge = callPackage ../applications/networking/p2p/deluge {
 > +    pythonPackages = python2Packages;
 
-Alright, then have python2Packages as parameter instead.
+Should all packages that are Python 2 or 3 only change to that convention?  There are a few other packages that do that, like beets, buildbot, and catfish.
