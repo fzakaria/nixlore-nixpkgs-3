@@ -1,12 +1,12 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-minipli: Init at 4.9.40
-Date: Sat, 05 Aug 2017 12:33:08 +0000
-Message-ID: <27935.rc131521294@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2017 12:33:34 +0000
+Message-ID: <27935.rc131521301@nixpkgs.nixlore.dev>
 In-Reply-To: <27935.rc131518452@nixpkgs.nixlore.dev>
 References: <27935@nixpkgs.nixlore.dev> <27935.rc131518452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27935#discussion_r131521294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27935#discussion_r131521301
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  extraMeta.branch = intersperse "." (take 2 (splitString "." version));
 
-How is it safer?
+Oh, never mind. Because `4.10`.
