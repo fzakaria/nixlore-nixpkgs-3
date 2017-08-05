@@ -1,27 +1,24 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib/types: add signed/unsigned integer types
-Date: Sat, 05 Aug 2017 20:01:45 +0000
-Message-ID: <27965.rc131528713@nixpkgs.nixlore.dev>
-In-Reply-To: <27965.patch.467f6cb4705e@nixpkgs.nixlore.dev>
-References: <27965@nixpkgs.nixlore.dev> <27965.patch.467f6cb4705e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fish config fix
+Date: Sat, 05 Aug 2017 20:28:52 +0000
+Message-ID: <27971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r131528713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27971
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -107,22 +107,83 @@ rec {
-> [...]
-> +        # the biggest int the nix lexer accepts is 9223372036854775808
-> +        # the smallest int the nix lexer accepts is -9223372036854775807
-> +        # unsigned64 = unsign 64 18446744073709551616;
-> +
-> +        signed = int;
-> +        signed8 = sign 8 256;
-> +        signed16 = sign 16 65536;
-> +        signed32 = sign 32 4294967296;
+###### Motivation for this change
 
-So un-`signed` is intuitive while nobody knows what `signed` means?
+The `fish_config` tool was broken because it depends on python.
+
+- [x] tested manually by sourcing
+- [x] added a test that ensures the tool will create the initial redirect page
+
+The indentation changes in the second commit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27971
+base-commit: e66c85d1962faa99d323eb8980ddbec16dbd98a3
