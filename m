@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: remove version 7_x
-Date: Sat, 05 Aug 2017 11:25:17 +0000
-Message-ID: <27955.c320438368@nixpkgs.nixlore.dev>
-In-Reply-To: <27955@nixpkgs.nixlore.dev>
-References: <27955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyper-haskell: init at 0.1.0.2
+Date: Sat, 05 Aug 2017 11:57:07 +0000
+Message-ID: <27624.c320439679@nixpkgs.nixlore.dev>
+In-Reply-To: <27624@nixpkgs.nixlore.dev>
+References: <27624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27955#issuecomment-320438368
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27624#issuecomment-320439679
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lo1tuma, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cko and @adisbladis to be potential reviewers.
+It's ready to go now. I have taken `[WIP]` off the title now that the following two things are done.
+* Merge HeinrichApfelmus/hyper-haskell#22.
+* Regeneration of `hackage-packages.nix` after NixOS/cabal2nix#276.
