@@ -1,15 +1,24 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-minipli: Init at 4.9.40
-Date: Sat, 05 Aug 2017 21:24:07 +0000
-Message-ID: <27935.c320471209@nixpkgs.nixlore.dev>
-In-Reply-To: <27935@nixpkgs.nixlore.dev>
-References: <27935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix #27757: Make Deluge only available under Python 2
+Date: Sat, 05 Aug 2017 21:25:23 +0000
+Message-ID: <27972.rc131529836@nixpkgs.nixlore.dev>
+In-Reply-To: <27972.rc131529539@nixpkgs.nixlore.dev>
+References: <27972@nixpkgs.nixlore.dev> <27972.rc131529539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27935#issuecomment-320471209
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27972#discussion_r131529836
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My initial idea with the "hardened" kernel config was mostly as a test bed with a view to eventually get stuff into the standard config. I think that eventually benefits more people & reduces maintenance burden.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1610,7 +1610,9 @@ with pkgs;
+>  
+>    ddrescue = callPackage ../tools/system/ddrescue { };
+>  
+> -  deluge = python2Packages.deluge; # Package should be moved out of python-packages.nix
+> +  deluge = callPackage ../applications/networking/p2p/deluge {
+> +    pythonPackages = python2Packages;
+
+Alright, then have python2Packages as parameter instead.
