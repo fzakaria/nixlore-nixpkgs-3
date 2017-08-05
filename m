@@ -1,31 +1,37 @@
-From: "mkocha2" <mkocha2@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hplip broken in 17.03
-Date: Sat, 05 Aug 2017 18:33:57 +0000
-Message-ID: <27968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: Add paxmark
+Date: Sat, 05 Aug 2017 18:37:21 +0000
+Message-ID: <27969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27968
-X-GitHub-Login: mkocha2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27969
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Atom needs this, otherwise it won't run under grsec (or similar) kernels
 
-Using http://nixos.org/channels/nixos-17.03/nixexprs.tar.xz:
+###### Things done
 
-```
-/tmp/nix-build-hplip-3.16.5.drv-0/hplip-3.16.5/missing: line 52: autoconf: command not found
-/tmp/nix-build-hplip-3.16.5.drv-0/hplip-3.16.5/missing: line 52: automake-1.11: command not found
-WARNING: `autoconf' is missing on your system.  You should only need it if
-         you modified `configure.in'.  You might want to install the
-         `Autoconf' and `GNU m4' packages.  Grab them from any GNU
-         archive site.
-WARNING: `automake-1.11' is missing on your system.  You should only need it if
-         you modified `Makefile.am', `acinclude.m4' or `configure.in'.
-         You might want to install the `Automake' and `Perl' packages.
-         Grab them from any GNU archive site.
-```
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27968
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27969
+base-commit: e66c85d1962faa99d323eb8980ddbec16dbd98a3
