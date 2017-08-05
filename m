@@ -1,116 +1,67 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] strongswan-swanctl: support strongswan-5.6.2 configuration options
-Date: Sat, 05 Aug 2017 13:07:21 +0000
-Message-ID: <27958.patch.592a89befc71@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] strongswan-swanctl: fix test
+Date: Sat, 05 Aug 2017 13:07:22 +0000
+Message-ID: <27958.patch.ee95cb8169a5@nixpkgs.nixlore.dev>
 In-Reply-To: <27958@nixpkgs.nixlore.dev>
 References: <27958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27958/commits/592a89befc71867b22960da752b80ab4707ff586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27958/commits/ee95cb8169a5435b860301ecd02510be4b20a525
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../strongswan-charon-params.nix              |  2 +-
- .../strongswan-charon-plugins-params.nix      | 33 ++++++++++++++++++-
- .../strongswan-swanctl/swanctl-params.nix     |  7 ++--
- 3 files changed, 37 insertions(+), 5 deletions(-)
+ nixos/tests/strongswan-swanctl.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/networking/strongswan-swanctl/strongswan-charon-params.nix b/nixos/modules/services/networking/strongswan-swanctl/strongswan-charon-params.nix
-index 2b28b57963e1..17bd632dc180 100644
---- a/nixos/modules/services/networking/strongswan-swanctl/strongswan-charon-params.nix
-+++ b/nixos/modules/services/networking/strongswan-swanctl/strongswan-charon-params.nix
-@@ -19,7 +19,7 @@ in {
-   '';
+diff --git a/nixos/tests/strongswan-swanctl.nix b/nixos/tests/strongswan-swanctl.nix
+index 14be2b9f2206..021743021b40 100644
+--- a/nixos/tests/strongswan-swanctl.nix
++++ b/nixos/tests/strongswan-swanctl.nix
+@@ -19,12 +19,12 @@
+ import ./make-test.nix ({ pkgs, ...} :
  
-   cache_crls = mkYesNoParam no ''
--    Whether Certicate Revocation Lists (CRLs) fetched via HTTP or LDAP
-+    Whether Certificate Revocation Lists (CRLs) fetched via HTTP or LDAP
-     should be saved under a unique file name derived from the public
-     key of the Certification Authority (CA) to
-     <literal>/etc/ipsec.d/crls</literal> (stroke) or
-diff --git a/nixos/modules/services/networking/strongswan-swanctl/strongswan-charon-plugins-params.nix b/nixos/modules/services/networking/strongswan-swanctl/strongswan-charon-plugins-params.nix
-index 5fd2b4b0c0a4..116fb6d00a2c 100644
---- a/nixos/modules/services/networking/strongswan-swanctl/strongswan-charon-plugins-params.nix
-+++ b/nixos/modules/services/networking/strongswan-swanctl/strongswan-charon-plugins-params.nix
-@@ -423,6 +423,12 @@ lib : with (import ./param-constructors.nix lib); {
-     nodes. Set to 0 to disable.
-   '';
+ let
+-  ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ip4).address;
+-
+   allowESP = "iptables --insert INPUT --protocol ESP --jump ACCEPT";
  
-+  ha.buflen = mkIntParam 2048 ''
-+    Buffer size for received HA messages. For IKEv1 the public DH factors are
-+    also transmitted so depending on the DH group the HA messages can get quite
-+    big (the default should be fine up to <literal>modp4096</literal>).
-+  '';
-+
-   ha.fifo_interface = mkYesNoParam yes "";
+   # Shared VPN settings:
+   vlan0         = "192.168.0.0/24";
++  carolIp       = "192.168.1.2";
++  moonIp        = "192.168.1.3";
+   version       = 2;
+   secret        = "0sFpZAZqEN6Ti9sqt4ZP5EWcqx";
+   esp_proposals = [ "aes128gcm128-x25519" ];
+@@ -38,15 +38,12 @@ in {
+       virtualisation.vlans = [ 0 ];
+       networking = {
+         dhcpcd.enable = false;
+-        defaultGateway = ifAddr nodes.moon "eth1";
++        defaultGateway = "192.168.0.3";
+       };
+     };
  
-   ha.heartbeat_delay = mkIntParam 1000 "";
-@@ -461,7 +467,7 @@ lib : with (import ./param-constructors.nix lib); {
-     If the maximum Netlink socket receive buffer in bytes set by
-     receive_buffer_size exceeds the system-wide maximum from
-     <literal>/proc/sys/net/core/rmem_max</literal>, this option can be used to
--    override the limit. Enabling this option requires special priviliges
-+    override the limit. Enabling this option requires special privileges
-     (CAP_NET_ADMIN).
-   '';
+     moon = {pkgs, config, nodes, ...} :
+-      let
+-        carolIp = ifAddr nodes.carol "eth1";
+-        moonIp  = ifAddr nodes.moon  "eth2";
+-        strongswan = config.services.strongswan-swanctl.package;
++      let strongswan = config.services.strongswan-swanctl.package;
+       in {
+         virtualisation.vlans = [ 0 1 ];
+         networking = {
+@@ -98,10 +95,7 @@ in {
+       };
  
-@@ -482,6 +488,12 @@ lib : with (import ./param-constructors.nix lib); {
-     MTU to set on installed routes, 0 to disable.
-   '';
- 
-+  kernel-netlink.process_rules = mkYesNoParam no ''
-+    Whether to process changes in routing rules to trigger roam events. This is
-+    currently only useful if the kernel based route lookup is used (i.e. if
-+    route installation is disabled or an inverted fwmark match is configured).
-+  '';
-+
-   kernel-netlink.receive_buffer_size = mkIntParam 0 ''
-     Maximum Netlink socket receive buffer in bytes. This value controls how many
-     bytes of Netlink messages can be received on a Netlink socket. The default
-@@ -845,6 +857,25 @@ lib : with (import ./param-constructors.nix lib); {
-     Whether OCSP validation should be enabled.
-   '';
- 
-+  save-keys.load = mkYesNoParam no ''
-+    Whether to load the plugin.
-+  '';
-+
-+  save-keys.esp = mkYesNoParam no ''
-+    Whether to save ESP keys.
-+  '';
-+
-+  save-keys.ike = mkYesNoParam no ''
-+    Whether to save IKE keys.
-+  '';
-+
-+  save-keys.wireshark_keys = mkOptionalStrParam ''
-+    Directory where the keys are stored in the format supported by Wireshark.
-+    IKEv1 keys are stored in the <literal>ikev1_decryption_table</literal> file.
-+    IKEv2 keys are stored in the <literal>ikev2_decryption_table</literal> file.
-+    Keys for ESP CHILD_SAs are stored in the <literal>esp_sa</literal> file.
-+  '';
-+
-   socket-default.fwmark = mkOptionalStrParam ''
-     Firewall mark to set on outbound packets (a possible use case are
-     host-to-host tunnels with kernel-libipsec).
-diff --git a/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix b/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix
-index 39d184131c36..939f58e2bab9 100644
---- a/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix
-+++ b/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix
-@@ -583,9 +583,10 @@ in {
-         <literal>rsa-2048-ecdsa-256</literal>). To limit the acceptable set of
-         hashing algorithms for trustchain validation, append hash algorithms to
-         pubkey or a key strength definition (for example
--        <literal>pubkey-sha1-sha256</literal> or
--        <literal>rsa-2048-ecdsa-256-sha256-sha384-sha512</literal>). Unless
--        disabled in <literal>strongswan.conf</literal>, or explicit IKEv2
-+        <literal>pubkey-sha256-sha512</literal>,
-+        <literal>rsa-2048-sha256-sha384-sha512</literal> or
-+        <literal>rsa-2048-sha256-ecdsa-256-sha256-sha384</literal>).
-+        Unless disabled in <literal>strongswan.conf</literal>, or explicit IKEv2
-         signature constraints are configured (refer to the description of the
-         <option>local</option> section's <option>auth</option> keyword for
-         details), such key types and hash algorithms are also applied as
+     carol = {pkgs, config, nodes, ...} :
+-      let
+-        carolIp = ifAddr nodes.carol "eth1";
+-        moonIp  = ifAddr nodes.moon  "eth2";
+-        strongswan = config.services.strongswan-swanctl.package;
++      let strongswan = config.services.strongswan-swanctl.package;
+       in {
+         virtualisation.vlans = [ 1 ];
+         networking = {
