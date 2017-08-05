@@ -1,23 +1,26 @@
-From: "dcci" <dcci@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Consider lld as linker on ELF (Linux)
-Date: Sat, 05 Aug 2017 08:16:10 +0000
-Message-ID: <27951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-minipli: Init at 4.9.40
+Date: Sat, 05 Aug 2017 09:06:27 +0000
+Message-ID: <27935.rc131518077@nixpkgs.nixlore.dev>
+In-Reply-To: <27935.patch.ab083487db08@nixpkgs.nixlore.dev>
+References: <27935@nixpkgs.nixlore.dev> <27935.patch.ab083487db08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27951
-X-GitHub-Login: dcci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27935#discussion_r131518077
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/os-specific/linux/kernel/grsecurity-config.nix b/pkgs/os-specific/linux/kernel/grsecurity-config.nix
+> @@ -0,0 +1,117 @@
+> +{ stdenv, version }:
+> +
+> +with stdenv.lib;
+> +
+> +''
+> +GCC_PLUGINS y
+> +
+> +# Auto configuration with these constraints will enable most of the
 
-lld (http://lld.llvm.org/) seems to be "mature enough", these days.
-With 5.0 release, it might make sense giving a shot as it's much much faster than `ld.bfd` (which is still the default on every Linux as far as I can tell) and reasonably faster than `ld.gold`.
-ghc recently tried it with reasonable success 
-https://www.reddit.com/r/haskell/comments/63y43y/liked_linking_3x_faster_with_gold_link_10x_faster/
-
-I'll be happy to work on this (as I also work on lld/llvm) but first I want to know if it's something reasonable (& probably I'll need some guidance on how to actually implement/try this).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27951
+This comment no longer applies. The reason I originally did not list out every config is that it is verbose and makes it hard to tell how this config deviates from what upstream recommends. Comments like "something about symlinks" could be construed as toggling things without due consideration.
