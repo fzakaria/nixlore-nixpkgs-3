@@ -1,39 +1,47 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsnes: remove $STRIP from compiler options
-Date: Sat, 05 Aug 2017 14:48:40 +0000
-Message-ID: <27963.patch.0b21848e772d@nixpkgs.nixlore.dev>
-In-Reply-To: <27963@nixpkgs.nixlore.dev>
-References: <27963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update cargo builder to fetch registry dynamically.
+Date: Sat, 05 Aug 2017 14:53:13 +0000
+Message-ID: <27964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27963/commits/0b21848e772d82f822a2050205ce00475517be25
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27964
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In ab70693 @viric says zsnes works better without stripping. But the
-build expression kept the $STRIP in the compiler options, so if it is
-set to something it will show up in there. For example:
+###### Motivation for this change
+**See commit message**
 
-g++  -pipe -I. -I/usr/local/include -I/usr/include -D__UNIXSDL__ -I/nix/store/04qgmdpmalgsy92zgs2z896jx073hcn2-SDL-1.2.15-dev/include/SDL -I/nix/store/04qgmdpmalgsy92zgs2z896jx073hcn2-SDL-1.2.15-dev/include/SDL -D_GNU_SOURCE=1 -D_REENTRANT  -DNCURSES -D__OPENGL__ -march=native -O3 -fomit-frame-pointer -fprefetch-loop-arrays -fforce-addr strip -D__RELEASE__ -fno-rtti -o tools/fileutil.o -c tools/fileutil.cpp
+The biggest benifit is that we no longer have to update the registry
+package. This means that just about any cargo package can be built by
+nix. No longer does `cargo update` need to be feared because it will
+update to packages newer then what is available in nixpkgs.
 
-g++: error: strip: No such file or directory
+###### Things done
 
-This commit removes that reference to $STRIP too.
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/misc/emulators/zsnes/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/misc/emulators/zsnes/default.nix b/pkgs/misc/emulators/zsnes/default.nix
-index ae94c3de41b2..6f3957379e53 100644
---- a/pkgs/misc/emulators/zsnes/default.nix
-+++ b/pkgs/misc/emulators/zsnes/default.nix
-@@ -34,6 +34,7 @@ in stdenv.mkDerivation {
-   preConfigure = ''
-     cd src
-     sed -i "/^STRIP/d" configure
-+    sed -i "/\$STRIP/d" configure
-   '';
- 
-   configureFlags = [ "--enable-release" ];
+- [ ] Rename deps attribute
+
+Fixes #14469
+Fixes #23282
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27964
+base-commit: 953b23238528939baca2330b8cbc17bb1a7ceab5
