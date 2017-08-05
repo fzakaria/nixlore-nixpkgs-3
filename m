@@ -1,22 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: 1.37.13 -> 1.37.16
-Date: Sat, 05 Aug 2017 15:51:01 +0000
-Message-ID: <27899.c320451102@nixpkgs.nixlore.dev>
-In-Reply-To: <27899@nixpkgs.nixlore.dev>
-References: <27899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix some KDE applications
+Date: Sat, 05 Aug 2017 15:52:34 +0000
+Message-ID: <27931.rc131524519@nixpkgs.nixlore.dev>
+In-Reply-To: <27931.patch.771c80d216bb@nixpkgs.nixlore.dev>
+References: <27931@nixpkgs.nixlore.dev> <27931.patch.771c80d216bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27899#issuecomment-320451102
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27931#discussion_r131524519
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry forgot to check it. I've only tested on MacOS but it works without problems:
+> diff --git a/pkgs/applications/kde/gwenview.nix b/pkgs/applications/kde/gwenview.nix
+> @@ -17,5 +17,5 @@ mkDerivation {
+>      baloo exiv2 kactivities kdelibs4support kio libkdcraw lcms2 libkipi phonon
+>      qtimageformats qtsvg qtx11extras
+>    ];
+> -  propagatedUserEnvPkgs = [ kipi-plugins ];
+> +  propagatedUserEnvPkgs = [ kipi-plugins libkipi kinit.bin ];
 
-```
-nixpkgs $ nix-build -A emscripten
-/nix/store/1jbcsd6m6dslaa0srf5snicsjw3m0agj-emscripten-1.37.16
-nixpkgs $ ls /nix/store/1jbcsd6m6dslaa0srf5snicsjw3m0agj-emscripten-1.37.16
-bin  share
-```
+Nitpick, but it may be better to use `lib.getBin kinit` because that will always return an output, even when say in the future `kinit` is modified and no longer has a `bin` output.
