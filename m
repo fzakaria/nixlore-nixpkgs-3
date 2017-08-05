@@ -1,20 +1,27 @@
-From: "grantwwu" <grantwwu@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix #27757: Make Deluge only available under Python 2
-Date: Sat, 05 Aug 2017 22:05:22 +0000
-Message-ID: <27972.c320472908@nixpkgs.nixlore.dev>
-In-Reply-To: <27972@nixpkgs.nixlore.dev>
-References: <27972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Expand hardened config
+Date: Sat, 05 Aug 2017 22:06:12 +0000
+Message-ID: <27970.rc131530429@nixpkgs.nixlore.dev>
+In-Reply-To: <27970.rc131529440@nixpkgs.nixlore.dev>
+References: <27970@nixpkgs.nixlore.dev> <27970.rc131529440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27972#issuecomment-320472908
-X-GitHub-Login: grantwwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27970#discussion_r131530429
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl I saw that you were the maintainer of Sonata, which also seems to be a Gtk application.
+> diff --git a/pkgs/os-specific/linux/kernel/hardened-config.nix b/pkgs/os-specific/linux/kernel/hardened-config.nix
+> @@ -13,51 +13,112 @@ with stdenv.lib;
+> [...]
+> +
+> +${optionalString (versionOlder version "4.11") ''
+> +  DEBUG_RODATA y
+> +  DEBUG_SET_MODULE_RONX y
+> +''}
+>  
+>  ${optionalString (versionAtLeast version "4.11") ''
+> +  STRICT_KERNEL_RWX y
 
-Have you ever encountered errors looking like this?
-`deluge:31543): Gtk-WARNING **: Unable to locate theme engine in module_path: "adwaita",`
-
-I tried to emulate Sonata's .nix but it still happens with it.
+As long as nothing touches `ARCH_OPTIONAL_KERNEL_RWX`, you are right
