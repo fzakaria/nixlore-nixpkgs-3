@@ -1,27 +1,29 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Expand hardened config
-Date: Sat, 05 Aug 2017 23:04:50 +0000
-Message-ID: <27970.rc131531276@nixpkgs.nixlore.dev>
-In-Reply-To: <27970.rc131529422@nixpkgs.nixlore.dev>
-References: <27970@nixpkgs.nixlore.dev> <27970.rc131529422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireguard: add per-peer routing table option
+Date: Sat, 05 Aug 2017 23:22:14 +0000
+Message-ID: <27939.rc131531444@nixpkgs.nixlore.dev>
+In-Reply-To: <27939.patch.eaab02b94f72@nixpkgs.nixlore.dev>
+References: <27939@nixpkgs.nixlore.dev> <27939.patch.eaab02b94f72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27970#discussion_r131531276
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27939#discussion_r131531444
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/hardened-config.nix b/pkgs/os-specific/linux/kernel/hardened-config.nix
-> @@ -13,51 +13,112 @@ with stdenv.lib;
-> [...]
-> -# Wipe on free with page_poison=1
-> +# Perform usercopy bounds checking.
-> +HARDENED_USERCOPY y
-> +
-> +# Randomize allocator freelists.
-> +SLAB_FREELIST_RANDOM y
-> +
-> +# Allow allocator validation checking to be enabled (see "slub_debug P" below).
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -160,6 +160,14 @@ let
+>          interval of 25 seconds; however, most users will not need this.'';
+>        };
+>  
+> +      table = mkOption {
+> +        default = "main";
+> +        type = types.str;
+> +        description = ''The kernel routing table to add this peer's associated
 
-If it's entirely opt-in at boot/runtime maybe we leave it in as an optional feature. I'm sure it can catch some bugs ...
+Something I didn't realize first time through. Why is this per-peer? Shouldn't this be per interface?
+
+I realize there's an argument to be made for granularity, but it's hard to imagine what use cases for that you're imagining. Wouldn't it be simpler to do this per-interface instead?
+
+Or do you have a particular per-peer use case in mind?
