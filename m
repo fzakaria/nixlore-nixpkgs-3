@@ -1,27 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: Expand hardened config
-Date: Sat, 05 Aug 2017 22:50:29 +0000
-Message-ID: <27970.rc131531135@nixpkgs.nixlore.dev>
-In-Reply-To: <27970.rc131529284@nixpkgs.nixlore.dev>
-References: <27970@nixpkgs.nixlore.dev> <27970.rc131529284@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2017 22:51:15 +0000
+Message-ID: <27970.c320474795@nixpkgs.nixlore.dev>
+In-Reply-To: <27970@nixpkgs.nixlore.dev>
+References: <27970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27970#discussion_r131531135
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27970#issuecomment-320474795
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/hardened-config.nix b/pkgs/os-specific/linux/kernel/hardened-config.nix
-> @@ -13,51 +13,112 @@ with stdenv.lib;
-> [...]
-> +# Reboot devices immediately if kernel experiences an Oops.
-> +PANIC_ON_OOPS y
-> +PANIC_TIMEOUT -1
-> +
-> +# Keep root from altering kernel memory via loadable modules.
-> +# MODULES is not set
-> +
-> +# But if MODULE y is needed, at least they must be signed with a per-build key.
-
-Naively, I'd expect some gymnastics here to make sure an attacker couldn't just sign stuff themselves, rendering this useless. Seems like it'd be easier for custom kernel builds.
+One more thing: I'd like to tag the hardened kernel so that `uname -r` does not just say `4.12.4` but something like `4.12.4-hardened`, bad idea?
