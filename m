@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonnet: 0.8.9 -> 0.9.4
-Date: Sun, 06 Aug 2017 20:01:57 +0000
-Message-ID: <27989.c320529006@nixpkgs.nixlore.dev>
-In-Reply-To: <27989@nixpkgs.nixlore.dev>
-References: <27989@nixpkgs.nixlore.dev>
+Subject: Re: KDE: Cannot print test page from System Settings
+Date: Sun, 06 Aug 2017 20:08:27 +0000
+Message-ID: <27819.c320529372@nixpkgs.nixlore.dev>
+In-Reply-To: <27819@nixpkgs.nixlore.dev>
+References: <27819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27989#issuecomment-320529006
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27819#issuecomment-320529372
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind - python3Packages.jsonnet was already broken.  The `_jsonnet.c` wrapper needs to be updated for python 3 compatibility upstream.
+The same thing happens in "system-config-printer" in GNOME.
