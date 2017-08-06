@@ -1,40 +1,36 @@
-From: "hhomar" <hhomar@users.noreply.github.com>
+From: "Heitham Omar" <hhomar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-common-config: add CONFIG_HOTPLUG_PCI_ACPI
-Date: Sun, 06 Aug 2017 15:23:18 +0000
-Message-ID: <27981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-common-config: add CONFIG_HOTPLUG_PCI_ACPI
+Date: Sun, 06 Aug 2017 15:23:19 +0000
+Message-ID: <27981.patch.8d6872fa62c5@nixpkgs.nixlore.dev>
+In-Reply-To: <27981@nixpkgs.nixlore.dev>
+References: <27981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27981/commits/8d6872fa62c58d521a377de5d1b3010abb0eb84b
 X-GitHub-Login: hhomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without this config option, my Dell XPS 9350 doesn't recognise any devices when plugged into the USB-C port.
-
-I've checked Arch Linux, Debian, Fedora and Ubuntu and they all have this config option set to yes.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27981
-base-commit: 6b9b08eaedb7ab9cc5e7fa1a280aabb7649ba910
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 5e2b1d610e78..c0ee75ae9f8d 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -450,8 +450,11 @@ with stdenv.lib;
+   X86_CHECK_BIOS_CORRUPTION y
+   X86_MCE y
+ 
+-  # PCI-Expresscard hotplug support
+-  ${optionalString (versionAtLeast version "3.12") "HOTPLUG_PCI_PCIE y"}
++  ${optionalString (versionAtLeast version "3.12") ''
++    HOTPLUG_PCI_ACPI y # PCI hotplug using ACPI
++    HOTPLUG_PCI_PCIE y # PCI-Expresscard hotplug support
++  ''}
++
+ 
+   # Linux containers.
+   NAMESPACES? y #  Required by 'unshare' used by 'nixos-install'
