@@ -1,22 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "stgraber" <stgraber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Document timezone changes in release notes
-Date: Sun, 06 Aug 2017 00:37:41 +0000
-Message-ID: <27954.rc131532139@nixpkgs.nixlore.dev>
-In-Reply-To: <27954.rc131522459@nixpkgs.nixlore.dev>
-References: <27954@nixpkgs.nixlore.dev> <27954.rc131522459@nixpkgs.nixlore.dev>
+Subject: Re: Running LXD > 2.3 on NixOS
+Date: Sun, 06 Aug 2017 01:08:16 +0000
+Message-ID: <27967.c320479258@nixpkgs.nixlore.dev>
+In-Reply-To: <27967@nixpkgs.nixlore.dev>
+References: <27967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27954#discussion_r131532139
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27967#issuecomment-320479258
+X-GitHub-Login: stgraber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1709.xml b/nixos/doc/manual/release-notes/rl-1709.xml
-> @@ -187,6 +187,17 @@ rmdir /var/lib/ipfs/.ipfs
->        have therefore been removed.
->      </para>
->    </listitem>
-> +  <listitem>
+Those lxc.net config options are for standalone LXC, not for a system using LXD.
 
-The salient point that `null` now implies mutable timezone management? If so, maybe say only that. The remainder of the entry reads to me as basically saying that something *hasn't* changed (UTC being the default timezone).
+By the looks of it, you've configured your system to have a bridge called lxdbr0 which is created by the system itself rather than LXD. I'd recommend you undo that bit of configuration and then create the bridge in LXD itself, easiest is through "lxd init" but you can use "lxc network create" too.
