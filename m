@@ -1,35 +1,38 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib/types: add signed/unsigned integer types
-Date: Sun, 06 Aug 2017 06:26:48 +0000
-Message-ID: <27965.rc131535391@nixpkgs.nixlore.dev>
-In-Reply-To: <27965.patch.467f6cb4705e@nixpkgs.nixlore.dev>
-References: <27965@nixpkgs.nixlore.dev> <27965.patch.467f6cb4705e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoinarmory: init at 0.96.1
+Date: Sun, 06 Aug 2017 06:57:40 +0000
+Message-ID: <27974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r131535391
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27974
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -107,22 +107,83 @@ rec {
-> [...]
-> +        signed8 = sign 8 256;
-> +        signed16 = sign 16 65536;
-> +        signed32 = sign 32 4294967296;
-> +
-> +      };
-> 
-> +    /* A network port number. */
-> +    port = ints.unsigned16;
+###### Motivation for this change
 
-https://www.grc.com/port_0.htm
+This is a bitcoin wallet app. The original (corporate) authors abandoned it; this is instead the most active fork of it that I could find on github.
 
-```
-"Port Zero" does not officially exist. […]
-The designers of the original Berkeley UNIX "Sockets" interface, upon which much of the technology and practice we use today is based, set aside the specification of "port 0" to be used as a sort of "wild card" port. When programming the Sockets interface, the provision of a zero value is generally taken to mean "let the system choose one for me". Programmers who specify "port 0" know that it is an invalid port. They are asking the operating system to pick and assign whatever non-zero port is available and appropriate for their purpose.
-```
+###### Things done
 
-In favour of simplicity I’d not overcomplicate the option type.
-cc @aszlig
+~~I managed to switch the libfcgi dep from inside the repository to Nix's. There are many more  lib deps that ought to be switched over still, but I don't know if they're worth it. Libfcgi was the only one tracked as a submodule, which is why I fixed that one.~~ There's still a shutdown bug, where bitcoind stays running in the background. I've filed that here: https://github.com/goatpig/BitcoinArmory/issues/287
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27974
+base-commit: c0fc1670f5a889a991c8ab7b035d30e3d7dbf98c
