@@ -1,47 +1,81 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pkgs/haskell-modules: two small vanity fixes
-Date: Sun, 06 Aug 2017 20:32:14 +0000
-Message-ID: <27991.patch.3f27a3691224@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pkgs/haskell-modules: expose haddockDir as passthru variable
+Date: Sun, 06 Aug 2017 20:32:15 +0000
+Message-ID: <27991.patch.e9e25ec5fe77@nixpkgs.nixlore.dev>
 In-Reply-To: <27991@nixpkgs.nixlore.dev>
 References: <27991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27991/commits/3f27a3691224fe0485ca1dda39fa7789b4a3892d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27991/commits/e9e25ec5fe773ef6bae9363e8f87fd0909f3ee56
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+WIP
+
+If the `hoogle.nix` file wants to have any sane chance of finding haddock
+outputs, the packages need to export the haddock folders as an identifier.
+
+A few TODOs still stand, like passing self to the package instead of needing to
+pass it to `haddockDir`. Maybe the exported identifier should be integrated into
+the fixpoint somehow instead of using `passthru`?
 ---
- pkgs/development/haskell-modules/generic-builder.nix  | 3 ++-
- pkgs/development/haskell-modules/make-package-set.nix | 4 +++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ .../haskell-modules/generic-builder.nix          | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 7e99300a41e1..de90184ac09e 100644
+index de90184ac09e..e12babbd4147 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchurl, ghc, pkgconfig, glibcLocales, coreutils, gnugrep, gnused
- , jailbreak-cabal, hscolour, cpphs, nodejs, lib, removeReferencesTo
--}: let isCross = (ghc.cross or null) != null; in
-+}:
-+let isCross = (ghc.cross or null) != null; in
+@@ -79,6 +79,9 @@ let
+                         then "package-db"
+                         else "package-conf";
  
- { pname
- , dontStrip ? (ghc.isGhcjs or false)
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index 87f3a04ebf57..5215fe4a552d 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -25,7 +25,9 @@
- }:
- 
- # return value: a function from self to the package set
--self: let
-+self:
++  # the target dir for haddock documentation
++  docdir = docoutput: docoutput + "/share/doc";
 +
-+let
+   newCabalFileUrl = "http://hackage.haskell.org/package/${pname}-${version}/revision/${revision}.cabal";
+   newCabalFile = fetchurl {
+     url = newCabalFileUrl;
+@@ -112,7 +115,7 @@ let
+   defaultConfigureFlags = [
+     "--verbose" "--prefix=$out" "--libdir=\\$prefix/lib/\\$compiler" "--libsubdir=\\$pkgid"
+     (optionalString enableSeparateDataOutput "--datadir=$data/share/${ghc.name}")
+-    (optionalString enableSeparateDocOutput "--docdir=$doc/share/doc")
++    (optionalString enableSeparateDocOutput "--docdir=${docdir "$doc"}")
+     "--with-gcc=$CC" # Clang won't work without that extra information.
+     "--package-db=$packageConfDir"
+     (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/lib/${ghc.name}/${pname}-${version}")
+@@ -332,7 +335,7 @@ stdenv.mkDerivation ({
+     ''}
  
-   inherit (stdenv.lib) fix' extends makeOverridable;
-   inherit (haskellLib) overrideCabal;
+     ${optionalString enableSeparateDocOutput ''
+-    for x in $doc/share/doc/html/src/*.html; do
++    for x in ${docdir "$doc"}/html/src/*.html; do
+       remove-references-to -t $out $x
+     done
+     mkdir -p $doc
+@@ -348,6 +351,14 @@ stdenv.mkDerivation ({
+ 
+     isHaskellLibrary = hasActiveLibrary;
+ 
++    # TODO: ask why the split outputs are configurable at all?
++    # TODO: include tests for split if possible
++    # Given the haskell package, returns
++    # the directory containing the haddock documentation.
++    # `null' if no haddock documentation was built.
++    # TODO: fetch the self from the fixpoint instead
++    haddockDir = self: if doHaddock then "${docdir self.doc}/html" else null;
++
+     env = stdenv.mkDerivation {
+       name = "interactive-${pname}-${version}-environment";
+       nativeBuildInputs = [ ghcEnv systemBuildInputs ]
+@@ -357,6 +368,7 @@ stdenv.mkDerivation ({
+       shellHook = ''
+         export NIX_${ghcCommandCaps}="${ghcEnv}/bin/${ghcCommand}"
+         export NIX_${ghcCommandCaps}PKG="${ghcEnv}/bin/${ghcCommand}-pkg"
++        # TODO: is this still valid?
+         export NIX_${ghcCommandCaps}_DOCDIR="${ghcEnv}/share/doc/ghc/html"
+         export LD_LIBRARY_PATH="''${LD_LIBRARY_PATH:+''${LD_LIBRARY_PATH}:}${
+           makeLibraryPath (filter (x: !isNull x) systemBuildInputs)
