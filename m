@@ -1,24 +1,27 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl 1_1_0: fix build on aarch64
-Date: Sun, 06 Aug 2017 14:54:26 +0000
-Message-ID: <27979.rc131544861@nixpkgs.nixlore.dev>
-In-Reply-To: <27979.rc131544676@nixpkgs.nixlore.dev>
-References: <27979@nixpkgs.nixlore.dev> <27979.rc131544676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update cargo builder to fetch registry dynamically.
+Date: Sun, 06 Aug 2017 14:59:13 +0000
+Message-ID: <27964.rc131544967@nixpkgs.nixlore.dev>
+In-Reply-To: <27964.patch.5be1f3209520@nixpkgs.nixlore.dev>
+References: <27964@nixpkgs.nixlore.dev> <27964.patch.5be1f3209520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27979#discussion_r131544861
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27964#discussion_r131544967
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -48,7 +48,8 @@ let
->      ] ++ stdenv.lib.optionals withCryptodev [
->        "-DHAVE_CRYPTODEV"
->        "-DUSE_CRYPTODEV_DIGESTS"
-> -    ] ++ stdenv.lib.optional enableSSL2 "enable-ssl2";
-> +    ] ++ stdenv.lib.optional enableSSL2 "enable-ssl2"
-> +      ++ stdenv.lib.optional (!versionOlder version "1.1.0" && stdenv.isAarch64) "no-afalgeng";
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -28,11 +24,11 @@ let
+> [...]
+>  in stdenv.mkDerivation (args // {
+> -  inherit cargoDeps rustRegistry;
+> +  inherit cargoDeps;
+>  
+>    patchRegistryDeps = ./patch-registry-deps;
+>  
+> -  buildInputs = [ git rust.cargo rust.rustc ] ++ buildInputs;
+> +  buildInputs = [ git rust.cargo rust.rustc strace ] ++ buildInputs;
 
-thanks- tried versionNewer.. :)
+strace should be probably removed again.
