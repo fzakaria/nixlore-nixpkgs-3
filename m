@@ -1,23 +1,45 @@
 From: "richardlarocque" <richardlarocque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mosquitto: Explicitly configure password file
-Date: Sun, 06 Aug 2017 22:48:43 +0000
-Message-ID: <27131.c320537973@nixpkgs.nixlore.dev>
+Date: Sun, 06 Aug 2017 22:52:55 +0000
+Message-ID: <27131.c320538161@nixpkgs.nixlore.dev>
 In-Reply-To: <27131@nixpkgs.nixlore.dev>
 References: <27131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27131#issuecomment-320537973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27131#issuecomment-320538161
 X-GitHub-Login: richardlarocque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've clobbered this PR with a new version.  The merge commit is gone now.
+By the way, I couldn't figure out which tests were relevant, but I did write and run some tests of my own.
 
-Your point about backwards compatibility is a good one.  I've updated the PR to make this change opt-in.  Users must set the `checkPasswords` flag to get the new behavior.
+I used a script to rebuild and restart the mosquitto daemon under various configs:
+```
+#!/usr/bin/env bash
 
-I believe this change has no direct effect on the use of `hashedPassword` configs.  I believe that the flow recommended in the docs (using `mkpasswd` to generate the hash) doesn't work.  Generating hashes with `mosquitto_passwd` gives me different hash values, and those values seem to work just fine.
+X=$(nix-build -A  'config.systemd.units."mosquitto.service".unit')/mosquitto.service
+sudo cp $X /run/systemd/system/tmp-mosquitto.service
+sudo systemctl daemon-reload
+sudo systemctl restart tmp-mosquitto.service
+```
 
-If I'm right, then the effect of this change will be that many users who *thought* they had hashed their passwords correctly will find out that their hashes and passwords do not match.  Previously, it would have appeared to work because the server accepted *any* password as valid, regardless of what hash was specified.
+And another script to verify its behavior:
+```
+#!/usr/bin/env ruby
 
-But all of that only comes into play if they toggle on the flag.  It defaults to providing the old behavior, so any hashed password value is acceptable.
+[
+  ["No auth",                        "mosquitto_pub -t 'test' -m 'Foo'"],
+  ["Unregisterd user, no password",  "mosquitto_pub -u guest -t 'test' -m 'Foo'"],
+  ["Registered user, no password",   "mosquitto_pub -u john -t 'test' -m 'Foo'"],
+  ["Registered user, bad password",  "mosquitto_pub -u john -P 'badpass' -t 'test' -m 'Foo'"],
+  ["Registered user, good password", "mosquitto_pub -u john -P '12345' -t 'test' -m 'Foo'"]
+].each do |name, cmd|
+	result = system(cmd + " 2>/dev/null") ? 'PASS' : 'FAIL'
+	puts "#{name}: #{result}"
+end
+```
+
+I hope this is sufficient.  My changes only touch configs, so I can't imagine how I could have broken package-building.
+
+See also the notes on the related issue.  https://github.com/NixOS/nixpkgs/issues/27130
