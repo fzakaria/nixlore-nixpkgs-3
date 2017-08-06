@@ -1,31 +1,47 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pkgs/haskell-modules: fix hoogleLocal docstring
-Date: Sun, 06 Aug 2017 20:32:13 +0000
-Message-ID: <27991.patch.4e6c41e7fa8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pkgs/haskell-modules: two small vanity fixes
+Date: Sun, 06 Aug 2017 20:32:14 +0000
+Message-ID: <27991.patch.3f27a3691224@nixpkgs.nixlore.dev>
 In-Reply-To: <27991@nixpkgs.nixlore.dev>
 References: <27991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27991/commits/4e6c41e7fa8b415951208d7dd7e99211316f59ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27991/commits/3f27a3691224fe0485ca1dda39fa7789b4a3892d
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/generic-builder.nix  | 3 ++-
+ pkgs/development/haskell-modules/make-package-set.nix | 4 +++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0d2f235862f6..15c06bcfd93b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -34,7 +34,7 @@ self: super: {
-   jailbreak-cabal = (disableSharedExecutables super.jailbreak-cabal).override { Cabal = self.Cabal_1_20_0_4; };
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 7e99300a41e1..de90184ac09e 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchurl, ghc, pkgconfig, glibcLocales, coreutils, gnugrep, gnused
+ , jailbreak-cabal, hscolour, cpphs, nodejs, lib, removeReferencesTo
+-}: let isCross = (ghc.cross or null) != null; in
++}:
++let isCross = (ghc.cross or null) != null; in
  
-   # enable using a local hoogle with extra packagages in the database
--  # nix-shell -p "haskellPackages.hoogleLocal (with haskellPackages; [ mtl lens ])"
-+  # nix-shell -p "haskellPackages.hoogleLocal { packages = with haskellPackages; [ mtl lens ]; }"
-   # $ hoogle server
-   hoogleLocal = { packages ? [] }: self.callPackage ./hoogle.nix { inherit packages; };
+ { pname
+ , dontStrip ? (ghc.isGhcjs or false)
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 87f3a04ebf57..5215fe4a552d 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -25,7 +25,9 @@
+ }:
  
+ # return value: a function from self to the package set
+-self: let
++self:
++
++let
+ 
+   inherit (stdenv.lib) fix' extends makeOverridable;
+   inherit (haskellLib) overrideCabal;
