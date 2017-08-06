@@ -1,27 +1,27 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urweb: 20170105 -> 20170720
-Date: Sun, 06 Aug 2017 03:08:17 +0000
-Message-ID: <27973.rc131533554@nixpkgs.nixlore.dev>
-In-Reply-To: <27973.patch.b769a941533f@nixpkgs.nixlore.dev>
-References: <27973@nixpkgs.nixlore.dev> <27973.patch.b769a941533f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lib/types: add signed/unsigned integer types
+Date: Sun, 06 Aug 2017 06:21:25 +0000
+Message-ID: <27965.rc131535297@nixpkgs.nixlore.dev>
+In-Reply-To: <27965.patch.467f6cb4705e@nixpkgs.nixlore.dev>
+References: <27965@nixpkgs.nixlore.dev> <27965.patch.467f6cb4705e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27973#discussion_r131533554
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r131535297
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/urweb/default.nix b/pkgs/development/compilers/urweb/default.nix
-> @@ -4,11 +4,11 @@
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -107,22 +107,83 @@ rec {
 > [...]
->    name = "urweb-${version}";
-> -  version = "20170105";
-> +  version = "20170720";
->  
->    src = fetchurl {
->      url = "http://www.impredicative.com/ur/${name}.tgz";
-> -    sha256 = "2ad3aea2c4851c9b18f752d38c7127af8293fbbbbdb3dd06b73a4603fe399b67";
-> +    sha256 = "17qh9mcmlhbv6r52yij8l9ik7j7x6x7c09lf6pznnbdh4sf8p5wb";
+> +        # the biggest int the nix lexer accepts is 9223372036854775808
+> +        # the smallest int the nix lexer accepts is -9223372036854775807
+> +        # unsigned64 = unsign 64 18446744073709551616;
+> +
+> +        signed = int;
+> +        signed8 = sign 8 256;
+> +        signed16 = sign 16 65536;
+> +        signed32 = sign 32 4294967296;
 
-Huh - I'm slightly confused that the sha256 is short, but it works.  (I got this using my usual hack of attempting to build it and copying it from the "wrong hash" error message.)
+I don’t buy your reasoning. If one didn’t know what signed means, one shouldn’t know what unsigned means as well. If one knew what unsigned means, the step to signed should be trivial. `uint` is the worst abbreviation of all. `u8` and `i8` are maybe easy for Rust programmers, but horrible abbreviations out of low-level system programming context.
