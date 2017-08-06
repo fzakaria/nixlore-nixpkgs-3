@@ -1,38 +1,36 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "Evan Danaher" <github@edanaher.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urweb: 20170105 -> 20170720
-Date: Sun, 06 Aug 2017 03:06:43 +0000
-Message-ID: <27973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urweb: 20170105 -> 20170720
+Date: Sun, 06 Aug 2017 03:06:44 +0000
+Message-ID: <27973.patch.b769a941533f@nixpkgs.nixlore.dev>
+In-Reply-To: <27973@nixpkgs.nixlore.dev>
+References: <27973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27973/commits/b769a941533f3b69490f160b6b464c4dbc0e4832
 X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Simple version bump
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/urweb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27973
-base-commit: acb9ca300620e38e0be1256834e0b5b5675473cd
+diff --git a/pkgs/development/compilers/urweb/default.nix b/pkgs/development/compilers/urweb/default.nix
+index c1e1e2ece7a8..7145a8f2fa04 100644
+--- a/pkgs/development/compilers/urweb/default.nix
++++ b/pkgs/development/compilers/urweb/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "urweb-${version}";
+-  version = "20170105";
++  version = "20170720";
+ 
+   src = fetchurl {
+     url = "http://www.impredicative.com/ur/${name}.tgz";
+-    sha256 = "2ad3aea2c4851c9b18f752d38c7127af8293fbbbbdb3dd06b73a4603fe399b67";
++    sha256 = "17qh9mcmlhbv6r52yij8l9ik7j7x6x7c09lf6pznnbdh4sf8p5wb";
+   };
+ 
+   buildInputs = [ openssl mlton mysql.client postgresql sqlite ];
