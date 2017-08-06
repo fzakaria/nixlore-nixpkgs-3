@@ -1,24 +1,39 @@
-From: "locdtm" <locdtm@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keybase: 1.0.22 -> 1.0.27-20170726114412.8169d66
-Date: Sun, 06 Aug 2017 17:15:38 +0000
-Message-ID: <27936.rc131547882@nixpkgs.nixlore.dev>
-In-Reply-To: <27936.rc131543683@nixpkgs.nixlore.dev>
-References: <27936@nixpkgs.nixlore.dev> <27936.rc131543683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seafile-client: 5.0.7 -> 6.1.0
+Date: Sun, 06 Aug 2017 17:18:36 +0000
+Message-ID: <27987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27936#discussion_r131547882
-X-GitHub-Login: locdtm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27987
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-> @@ -12,8 +12,8 @@ buildGoPackage rec {
->    src = fetchFromGitHub {
->      owner  = "keybase";
->      repo   = "client";
-> -    rev    = "v${version}";
-> -    sha256 = "1642d11gjgkdklppmm1j3vwc2r3qg9qqw5x07jnqs819i57mr47f";
-> +    rev    = "8169d666e2a4d920da7025170baccde336fce11d";
+fixes ccnet openssl1.1 build issues, bumps to qt5
 
-2227d03 has been added to implement this. I tried keeping the explanation succinct; is anything missing?
+###### Motivation for this change
+ccnet didn't build anymore, and the seafile client was in need of a version bump to the current release anyways. Incorporated the proposed changes from #183 for purity as well.
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27987
+base-commit: c839b6ce0ae75537f557202f941000662c7ac2d7
