@@ -1,17 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] efl: add version 1.20.2
-Date: Sun, 06 Aug 2017 01:42:55 +0000
-Message-ID: <27941.c320480183@nixpkgs.nixlore.dev>
-In-Reply-To: <27941@nixpkgs.nixlore.dev>
-References: <27941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urweb: 20170105 -> 20170720
+Date: Sun, 06 Aug 2017 03:06:43 +0000
+Message-ID: <27973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27941#issuecomment-320480183
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27973
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the patch ephot compiles, but does not run.
+###### Motivation for this change
 
-Marking this PR as work in progress for now.
+Simple version bump
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27973
+base-commit: acb9ca300620e38e0be1256834e0b5b5675473cd
