@@ -1,36 +1,45 @@
-From: "Heitham Omar" <hhomar@gmail.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-common-config: add CONFIG_HOTPLUG_PCI_ACPI
-Date: Sun, 06 Aug 2017 15:23:19 +0000
-Message-ID: <27981.patch.8d6872fa62c5@nixpkgs.nixlore.dev>
-In-Reply-To: <27981@nixpkgs.nixlore.dev>
-References: <27981@nixpkgs.nixlore.dev>
+Subject: xmonad-with-packages broken by enableSeparateDocOutput
+Date: Sun, 06 Aug 2017 15:26:01 +0000
+Message-ID: <27982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27981/commits/8d6872fa62c58d521a377de5d1b3010abb0eb84b
-X-GitHub-Login: hhomar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27982
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 5e2b1d610e78..c0ee75ae9f8d 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -450,8 +450,11 @@ with stdenv.lib;
-   X86_CHECK_BIOS_CORRUPTION y
-   X86_MCE y
- 
--  # PCI-Expresscard hotplug support
--  ${optionalString (versionAtLeast version "3.12") "HOTPLUG_PCI_PCIE y"}
-+  ${optionalString (versionAtLeast version "3.12") ''
-+    HOTPLUG_PCI_ACPI y # PCI hotplug using ACPI
-+    HOTPLUG_PCI_PCIE y # PCI-Expresscard hotplug support
-+  ''}
-+
- 
-   # Linux containers.
-   NAMESPACES? y #  Required by 'unshare' used by 'nixos-install'
+[Separating the `doc` output in Haskell packages](https://github.com/NixOS/nixpkgs/blob/740d76371e6c1c76bae4801fc5b736a796c1ebbe/pkgs/development/haskell-modules/generic-builder.nix#L57) has broken xmonad-with-packages. [wrapper.nix](https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/pkgs/applications/window-managers/xmonad/wrapper.nix) is looking for the man pages of all the installed packages in the `out` output of `ghcWithPackages` but `ghcWithPackages` does not have a `share/man` subdirectory.
+
+### Steps to reproduce
+
+Install `xmonad-with-packages` and observe that `$out/share/man` is a dangling symlink into `ghcWithPackages`:
+```
+$ readlink share/man
+/nix/store/2mhnagikzaild0i9fr6zyf2q1qqcjh49-ghc-8.0.2-with-packages/share/man
+$ ls -L share/man
+ls: cannot access 'share/man': No such file or directory
+```
+
+You might need to install it in a separate profile to avoid an error like:
+```
+collision between directory ‘/nix/store/c09d8sch4kxnh1sim7p5mzf3nq65xkg9-emacs-with-packages-25.2/share/man’ and non-directory ‘/nix/store/0a3ap1j8rlj4ipkcbfngxqywa7834wd0-xmonad-with-packages/share/man’ at /nix/store/64jc9gd2rkbgdb4yjx3nrgc91bpjj5ky-buildenv.pl line 57.
+```
+
+### Potential fixes
+
+1. [The generic haskell builder](https://github.com/NixOS/nixpkgs/blob/740d76371e6c1c76bae4801fc5b736a796c1ebbe/pkgs/development/haskell-modules/generic-builder.nix) could set `outputMan` to `bin`. This would ensure that man pages are always installed alongside their binaries. 
+
+1. `wrapper.nix` could disable the separate `doc` output for xmonad. This would ensure the man page for xmonad gets installed, but not man pages for other packages. See https://github.com/NixOS/cabal2nix/pull/290 for discussions on making sure that disabling the `doc` output does not break the postInstall script.
+
+## Technical details
+
+* System: Up-to-date Arch
+* Nix version: 1.11.10
+* Nixpkgs version: master
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27982
