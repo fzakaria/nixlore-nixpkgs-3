@@ -1,27 +1,29 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "tad-lispy" <tad-lispy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib/types: add signed/unsigned integer types
-Date: Sun, 06 Aug 2017 10:09:27 +0000
-Message-ID: <27965.rc131539215@nixpkgs.nixlore.dev>
-In-Reply-To: <27965.patch.467f6cb4705e@nixpkgs.nixlore.dev>
-References: <27965@nixpkgs.nixlore.dev> <27965.patch.467f6cb4705e@nixpkgs.nixlore.dev>
+Subject: Re: Running LXD > 2.3 on NixOS
+Date: Sun, 06 Aug 2017 11:09:47 +0000
+Message-ID: <27967.c320500256@nixpkgs.nixlore.dev>
+In-Reply-To: <27967@nixpkgs.nixlore.dev>
+References: <27967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r131539215
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27967#issuecomment-320500256
+X-GitHub-Login: tad-lispy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -107,22 +107,83 @@ rec {
-> [...]
-> +        # the biggest int the nix lexer accepts is 9223372036854775808
-> +        # the smallest int the nix lexer accepts is -9223372036854775807
-> +        # unsigned64 = unsign 64 18446744073709551616;
-> +
-> +        signed = int;
-> +        signed8 = sign 8 256;
-> +        signed16 = sign 16 65536;
-> +        signed32 = sign 32 4294967296;
+Hello, @mt-caret. Thanks for your input.
 
-I won’t discuss this any further, since it’s too bike-sheddy for my taste.
+> I think (but I'm far from sure) that lxd init with appropriate answers sets up lxdbr0 for you.
+
+It definitely does that on Ubuntu and probably would on NixOS as well, but to get `lxd init` to work I need to figure out how to fix `missing the required "storage" API extension` error. I guess it has something to do with ZFS. I've tried adding this to my configuration:
+
+```nix
+{
+  boot.supportedFilesystems = [ "zfs" ]; 
+}
+```
+
+but it did not help.
+
+Also - although I'll be happy to get it working by any means - executing `lxd init` doesn't seem very *NixOS-like*. Maybe it's a misconception on my side, but isn't NixOS all about declarative configuration?
