@@ -1,42 +1,36 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mate-themes: 3.20.19 -> 3.20.22, 3.22.10 -> 3.22.13
-Date: Sun, 06 Aug 2017 13:43:33 +0000
-Message-ID: <27980.patch.2f1ae93e43da@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] caja: 1.18.0 -> 1.18.3
+Date: Sun, 06 Aug 2017 13:43:34 +0000
+Message-ID: <27980.patch.eb70dfb1305c@nixpkgs.nixlore.dev>
 In-Reply-To: <27980@nixpkgs.nixlore.dev>
 References: <27980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27980/commits/2f1ae93e43dab9c21a25e226a7a7f8a2555bf49a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27980/commits/eb70dfb1305c807d3b0019dd0a34e183964885f0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-themes/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/mate/caja/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-themes/default.nix b/pkgs/desktops/mate/mate-themes/default.nix
-index 793c68e688a5..45be1d8710d7 100644
---- a/pkgs/desktops/mate/mate-themes/default.nix
-+++ b/pkgs/desktops/mate/mate-themes/default.nix
-@@ -6,15 +6,15 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/mate/caja/default.nix b/pkgs/desktops/mate/caja/default.nix
+index d068f432ee95..07c7d0662a97 100644
+--- a/pkgs/desktops/mate/caja/default.nix
++++ b/pkgs/desktops/mate/caja/default.nix
+@@ -4,11 +4,11 @@ stdenv.mkDerivation rec {
+   name = "caja-${version}";
    version = "${major-ver}.${minor-ver}";
-   major-ver = gnome3.version;
-   minor-ver = {
--    "3.20" = "19";
--    "3.22" = "10";
-+    "3.20" = "22";
-+    "3.22" = "13";
-   }."${major-ver}";
+   major-ver = "1.18";
+-  minor-ver = "0";
++  minor-ver = "3";
  
    src = fetchurl {
-     url = "http://pub.mate-desktop.org/releases/themes/${major-ver}/${name}.tar.xz";
-     sha256 = {
--      "3.20" = "11b8g374dkjhbs7x7khpriabvkip4dmfkma5myzfv6m54qlj3b8g";
--      "3.22" = "03ficjfxa4qpx4vcshhk2zxryivckxpw7wcjgbn8xqnjk3lgzjcb";
-+      "3.20" = "1yjj5w7zvyjyg0k21nwk438jjsnj0qklsf0z5pmmp1jff1vxyck4";
-+      "3.22" = "1p7w63an8qs15hkj79nppy7471glv0rm1b0himn3c4w69q8qdc9i";
-     }."${major-ver}";
+     url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
+-    sha256 = "1fc7dxj9hw8fffrcnwxbj8pq7gl08il68rkpk92rv3qm7siv1606";
++    sha256 = "0mljqcx7k8p27854zm7qzzn8ca6hs7hva9p43hp4p507z52caqmm";
    };
  
+   nativeBuildInputs = [
