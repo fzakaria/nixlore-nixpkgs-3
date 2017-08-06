@@ -1,33 +1,75 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oil: init at 0.0.0
-Date: Sun, 06 Aug 2017 17:19:01 +0000
-Message-ID: <27988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oil: init at 0.0.0
+Date: Sun, 06 Aug 2017 17:19:02 +0000
+Message-ID: <27988.patch.434d3700d3cf@nixpkgs.nixlore.dev>
+In-Reply-To: <27988@nixpkgs.nixlore.dev>
+References: <27988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27988/commits/434d3700d3cfc3acebd1a829c086b58e6d91603c
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-oil seems to be a cool project and since it aims to be a nicer language, maybe it could even replace bash in nixpkgs one day!
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/27988
-base-commit: 147cd29fff3b08d596748c5d7c33bf633aacb428
+ pkgs/shells/oil/default.nix     | 36 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/shells/oil/default.nix
+
+diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
+new file mode 100644
+index 000000000000..eebbc6d1b867
+--- /dev/null
++++ b/pkgs/shells/oil/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, lib, fetchurl, coreutils }:
++let
++  version = "0.0.0";
++in
++stdenv.mkDerivation {
++  name = "oil-${version}";
++
++  src = fetchurl {
++    url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
++    sha256 = "1mvyvvzw149piwa7xdl3byyn7h31p4cnrf3w9dxr5qfd9vc4gmsm";
++  };
++
++  postPatch = ''
++    patchShebangs build
++  '';
++
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
++
++  # Stripping breaks the bundles by removing the zip file from the end.
++  dontStrip = true;
++
++  meta = {
++    homepage = https://www.oilshell.org/;
++
++    description = "A new unix shell, still in its early stages";
++
++    license = with lib.licenses; [
++      psfl # Includes a portion of the python interpreter and standard library
++      asl20 # Licence for Oil itself
++    ];
++
++    maintainers = with lib.maintainers; [ lheckemann ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a8d2e04c7724..814d91d6a4a4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5106,6 +5106,8 @@ with pkgs;
+ 
+   oh = callPackage ../shells/oh { };
+ 
++  oil = callPackage ../shells/oil { };
++
+   pash = callPackage ../shells/pash { };
+ 
+   tcsh = callPackage ../shells/tcsh { };
