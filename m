@@ -1,28 +1,23 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nginx.<vhost>.enableSSL` also disables non-SSL HTTP connections, breaks ACME
-Date: Mon, 07 Aug 2017 16:29:56 +0000
-Message-ID: <27338.c320712741@nixpkgs.nixlore.dev>
-In-Reply-To: <27338@nixpkgs.nixlore.dev>
-References: <27338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] stdenv: Don't put man pages into `doc` outputs
+Date: Mon, 07 Aug 2017 20:28:48 +0000
+Message-ID: <27424.rc131755317@nixpkgs.nixlore.dev>
+In-Reply-To: <27424.rc131538380@nixpkgs.nixlore.dev>
+References: <27424@nixpkgs.nixlore.dev> <27424.rc131538380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27338#issuecomment-320712741
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27424#discussion_r131755317
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -187,7 +187,7 @@ in
+>    };
+>  
+>    libXi = attrs: attrs // {
+> -    outputs = [ "out" "dev" "doc" ];
+> +    outputs = [ "out" "dev" "devdoc" ];
 
-On 7 Aug 2017 17:26, "Wout Mertens" <notifications@github.com> wrote:
-
-> Closed #27338 <https://github.com/NixOS/nixpkgs/issues/27338>.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/27338#event-1195722033>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/ABnuim2K_PeKGHu4Jknnny5dXnifIb6Gks5sVzqwgaJpZM4OWELR>
-> .
->
+Thanks, indeed I seem to have overlooked that. Will double-check.
