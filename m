@@ -1,25 +1,23 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replace "Mac OS X" and "OS X" with "macOS"
-Date: Mon, 07 Aug 2017 17:25:08 +0000
-Message-ID: <27998.rc131714374@nixpkgs.nixlore.dev>
-In-Reply-To: <27998.rc131705760@nixpkgs.nixlore.dev>
-References: <27998@nixpkgs.nixlore.dev> <27998.rc131705760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld-wrapper: Fix adding directories to rpath
+Date: Mon, 07 Aug 2017 17:25:59 +0000
+Message-ID: <28012.rc131714554@nixpkgs.nixlore.dev>
+In-Reply-To: <28012.rc131697091@nixpkgs.nixlore.dev>
+References: <28012@nixpkgs.nixlore.dev> <28012.rc131697091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27998#discussion_r131714374
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28012#discussion_r131714554
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/xcbuild/sdk.nix b/pkgs/development/tools/xcbuild/sdk.nix
-> @@ -12,7 +12,7 @@ let
->    };
->  
->    SystemVersion = {
-> -    ProductName = "Mac OS X";
+> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+> @@ -129,7 +129,7 @@ if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ]; then
+>              # copied to $out/lib.  If not, we're screwed.
+>              continue
+>          fi
+> -        for path in "$dir"/lib*.so; do
+> +        for path in "$dir"/*; do
 
-Version 10.10 is called "OS X", so i corrected it.
-I don't know if we could update `ProductVersion` to 10.13 (newest version) and use "macOS" here.
-
-Thanks for the review!
+Also, it occurred to me that `*` is probably faster anyways.
