@@ -1,38 +1,39 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ponyc: 0.16.1 -> 0.17.0
-Date: Mon, 07 Aug 2017 08:41:26 +0000
-Message-ID: <28003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ponyc: 0.16.1 -> 0.17.0
+Date: Mon, 07 Aug 2017 08:41:27 +0000
+Message-ID: <28003.patch.cc7777f5f81c@nixpkgs.nixlore.dev>
+In-Reply-To: <28003@nixpkgs.nixlore.dev>
+References: <28003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28003/commits/cc7777f5f81c33b8f9c2eea37a6f86ffb415ef3e
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/ponylang/ponyc/issues/2135
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ponyc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28003
-base-commit: f152749c9940cda448153aa4d36dcaea538af8b1
+diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+index c3d9d9882074..ab7881a21514 100644
+--- a/pkgs/development/compilers/ponyc/default.nix
++++ b/pkgs/development/compilers/ponyc/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation ( rec {
+   name = "ponyc-${version}";
+-  version = "0.16.1";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ponylang";
+     repo = "ponyc";
+     rev = version;
+-    sha256 = "175yivc5vjwfdcqcpkdqmdfy72pn4k62n4j3qagfbwya7frq2car";
++    sha256 = "06g811x7vc275ypn3laqcsq7lmp2w8al6ipkpknhpq9c6lf7dvcp";
+   };
+ 
+   buildInputs = [ llvm makeWrapper which ];
