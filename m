@@ -1,33 +1,27 @@
-From: "locdtm" <locdtm@users.noreply.github.com>
+From: "myugan" <myugan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard: add per-peer routing table option
-Date: Mon, 07 Aug 2017 02:20:32 +0000
-Message-ID: <27939.rc131562233@nixpkgs.nixlore.dev>
-In-Reply-To: <27939.rc131531444@nixpkgs.nixlore.dev>
-References: <27939@nixpkgs.nixlore.dev> <27939.rc131531444@nixpkgs.nixlore.dev>
+Subject: whiskermenu installed but not available on panel preferences
+Date: Mon, 07 Aug 2017 02:21:32 +0000
+Message-ID: <28002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27939#discussion_r131562233
-X-GitHub-Login: locdtm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28002
+X-GitHub-Login: myugan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -160,6 +160,14 @@ let
->          interval of 25 seconds; however, most users will not need this.'';
->        };
->  
-> +      table = mkOption {
-> +        default = "main";
-> +        type = types.str;
-> +        description = ''The kernel routing table to add this peer's associated
+## Issue description
 
-Right, I forgot about the case where one configures one interface with many peers and wants their routing table entries in one table *that is not `main`*.
+![whisker](https://user-images.githubusercontent.com/20453528/29009900-67754f64-7b51-11e7-8e5c-a19e81c6437a.png)
 
-Do you think that's going to be a common requirement? It shouldn't be too hard to also introduce a per-interface option that sets a default for the per-peer options.
+i just installed whiskermenu but when i checked on preferences, the package doesn't exist.
 
-> This can't happen. Watch what happens when you try:
+## Technical details
 
-Okay, this seems to mean that for primary/primary, or even primary/secondary setups, using multiple interfaces is necessary.
+* System: 17.03.1645.08bc48049c (Gorilla)
+* Nix version: 1.11.13
+* Nixpkgs version: 17.03.1645.08bc48049c
+* Sandboxing enabled: false
 
-I'm fine with this! Basically, you introduced a complication in WireGuard's design to make a pretty common case easier to set up. :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28002
