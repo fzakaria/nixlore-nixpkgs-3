@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing autoreconf phase in i3 derivation ?
-Date: Mon, 07 Aug 2017 14:06:39 +0000
-Message-ID: <27986.c320673226@nixpkgs.nixlore.dev>
-In-Reply-To: <27986@nixpkgs.nixlore.dev>
-References: <27986@nixpkgs.nixlore.dev>
+Subject: Re: Cross-Compilation: State of the union for x86_64-linux binaries on darwin
+Date: Mon, 07 Aug 2017 14:08:24 +0000
+Message-ID: <27934.c320673693@nixpkgs.nixlore.dev>
+In-Reply-To: <27934@nixpkgs.nixlore.dev>
+References: <27934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27986#issuecomment-320673226
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27934#issuecomment-320673693
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems linked to https://github.com/i3/i3/issues/2833
+@copumpkin That is only the case when you build an image with using `runAsRoot` or am I missing something?
