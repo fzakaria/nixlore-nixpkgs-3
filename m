@@ -1,17 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider lld as linker on ELF (Linux)
-Date: Mon, 07 Aug 2017 20:57:31 +0000
-Message-ID: <27951.c320778520@nixpkgs.nixlore.dev>
-In-Reply-To: <27951@nixpkgs.nixlore.dev>
-References: <27951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-common-config: Refactor, clean up
+Date: Mon, 07 Aug 2017 21:09:55 +0000
+Message-ID: <27949.c320781439@nixpkgs.nixlore.dev>
+In-Reply-To: <27949@nixpkgs.nixlore.dev>
+References: <27949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27951#issuecomment-320778520
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27949#issuecomment-320781439
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This (and more LLVM-based tools in general) might also make cross-compilation more pleasant, cc @Ericson2314 
+Can we revisit this? I agree organizing *entirely* around feature flags/versions is harder to follow than organizing by purpose/topic (fuzzy as that can be).  Is it possible to improve things along the lines in this proposal without completely changing the primary organizing principle?
 
-I'd also love to see `lld` for Mach-O files on Darwin but it's less clear to me how mature it is in that space. We already use LLVM for everything else there, so it wouldn't be too far off.
+Of more immediate concern is that the config no longer builds on i686, some previously optional but now required configs are evidently platform dependent (e.g., `NUMA` and `KEXEC_FILE`).
