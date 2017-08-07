@@ -1,41 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replace "Mac OS X" and "OS X" with "macOS"
-Date: Mon, 07 Aug 2017 19:29:27 +0000
-Message-ID: <27998.rc131743181@nixpkgs.nixlore.dev>
-In-Reply-To: <27998.rc131705760@nixpkgs.nixlore.dev>
-References: <27998@nixpkgs.nixlore.dev> <27998.rc131705760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix `hoogleLocal` and `hoogle.nix` WIP
+Date: Mon, 07 Aug 2017 19:30:29 +0000
+Message-ID: <27991.rc131743362@nixpkgs.nixlore.dev>
+In-Reply-To: <27991.patch.e9e25ec5fe77@nixpkgs.nixlore.dev>
+References: <27991@nixpkgs.nixlore.dev> <27991.patch.e9e25ec5fe77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27998#discussion_r131743181
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27991#discussion_r131743362
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/xcbuild/sdk.nix b/pkgs/development/tools/xcbuild/sdk.nix
-> @@ -12,7 +12,7 @@ let
->    };
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -347,6 +351,14 @@ stdenv.mkDerivation ({
+> [...]
 >  
->    SystemVersion = {
-> -    ProductName = "Mac OS X";
+> +    # TODO: ask why the split outputs are configurable at all?
+> +    # TODO: include tests for split if possible
+> +    # Given the haskell package, returns
+> +    # the directory containing the haddock documentation.
+> +    # `null' if no haddock documentation was built.
+> +    # TODO: fetch the self from the fixpoint instead
+> +    haddockDir = self: if doHaddock then "${docdir self.doc}/html" else null;
 
-```
-imac:~ davidak$ cat /System/Library/CoreServices/SystemVersion.plist
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>ProductBuildVersion</key>
-	<string>14F2109</string>
-	<key>ProductCopyright</key>
-	<string>1983-2016 Apple Inc.</string>
-	<key>ProductName</key>
-	<string>Mac OS X</string>
-	<key>ProductUserVisibleVersion</key>
-	<string>10.10.5</string>
-	<key>ProductVersion</key>
-	<string>10.10.5</string>
-</dict>
-</plist>
-```
-So @apple itself is inconsistent here and we can leave it as is.
+I don't want this attribute to be part of every Haskell package's "API". If you want to abstract the computation of this path in some re-usable fashion, then please add an appropriate function to the `lib.nix` module and re-use it in all places that depend on that path.
