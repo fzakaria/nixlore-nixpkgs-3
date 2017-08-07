@@ -1,13 +1,13 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "locdtm" <locdtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wireguard: add per-peer routing table option
-Date: Mon, 07 Aug 2017 01:56:31 +0000
-Message-ID: <27939.rc131560624@nixpkgs.nixlore.dev>
+Date: Mon, 07 Aug 2017 02:20:32 +0000
+Message-ID: <27939.rc131562233@nixpkgs.nixlore.dev>
 In-Reply-To: <27939.rc131531444@nixpkgs.nixlore.dev>
 References: <27939@nixpkgs.nixlore.dev> <27939.rc131531444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27939#discussion_r131560624
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27939#discussion_r131562233
+X-GitHub-Login: locdtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,10 +22,12 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.str;
 > +        description = ''The kernel routing table to add this peer's associated
 
-Okay that's fine. It'll be a hassle if somebody wants all the peers on the same table and there are a lot of peers, but I guess it's just copy and paste for that. So okie dokes.
+Right, I forgot about the case where one configures one interface with many peers and wants their routing table entries in one table *that is not `main`*.
 
-> So what if multiple peers have the same CIDR range configured as AllowedIPs? 
+Do you think that's going to be a common requirement? It shouldn't be too hard to also introduce a per-interface option that sets a default for the per-peer options.
 
-This can't happen. Watch what happens when you try:
+> This can't happen. Watch what happens when you try:
 
-![image](https://user-images.githubusercontent.com/10643/29009529-547af10c-7b24-11e7-8b80-3304f8c77e6e.png)
+Okay, this seems to mean that for primary/primary, or even primary/secondary setups, using multiple interfaces is necessary.
+
+I'm fine with this! Basically, you introduced a complication in WireGuard's design to make a pretty common case easier to set up. :)
