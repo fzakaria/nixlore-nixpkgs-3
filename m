@@ -1,71 +1,54 @@
-From: "Alexander Gall" <alexander.gall@gmail.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cloud-image: add module
-Date: Mon, 07 Aug 2017 11:42:55 +0000
-Message-ID: <28008.patch.a0a4bea2a6a5@nixpkgs.nixlore.dev>
-In-Reply-To: <28008@nixpkgs.nixlore.dev>
-References: <28008@nixpkgs.nixlore.dev>
+Subject: [RFC] Idea: separate directory for each node package instead of using single `node-packages.nix`
+Date: Mon, 07 Aug 2017 11:46:45 +0000
+Message-ID: <28009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28008/commits/a0a4bea2a6a5ccf4c367e7f71df824c44b2d547b
-X-GitHub-Login: alexandergall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28009
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module creates an image for an openstack-based cloud using the
-cloud-init package.
----
- nixos/modules/virtualisation/cloud-image.nix | 44 ++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 nixos/modules/virtualisation/cloud-image.nix
+A single package add to `pkgs/development/node-packages/node-packages-v6.json` (and/or `node-packages-v4.json`) produce large diff of following files
 
-diff --git a/nixos/modules/virtualisation/cloud-image.nix b/nixos/modules/virtualisation/cloud-image.nix
-new file mode 100644
-index 000000000000..0f0141abfb16
---- /dev/null
-+++ b/nixos/modules/virtualisation/cloud-image.nix
-@@ -0,0 +1,44 @@
-+# Usage:
-+# $ NIX_PATH=`pwd`:nixos-config=`pwd`/nixpkgs/nixos/modules/virtualisation/cloud-image.nix nix-build '<nixpkgs/nixos>' -A config.system.build.cloudImage
-+
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+{
-+  system.build.cloudImage = import ../../lib/make-disk-image.nix {
-+    inherit pkgs lib config;
-+    partitioned = true;
-+    diskSize = 1 * 1024;
-+    configFile = pkgs.writeText "configuration.nix"
-+      ''
-+        { config, lib, pkgs, ... }:
-+
-+        with lib;
-+
-+        {
-+          imports = [ <nixpkgs/nixos/modules/virtualisation/cloud-image.nix> ];
-+        }
-+      '';
-+  };
-+
-+  imports = [ ../profiles/qemu-guest.nix ];
-+
-+  fileSystems."/".device = "/dev/disk/by-label/nixos";
-+
-+  boot = {
-+    kernelParams = [ "console=ttyS0" ];
-+    loader.grub.device = "/dev/vda";
-+    loader.timeout = 0;
-+  };
-+
-+  networking.hostName = mkDefault "";
-+
-+  services.openssh = {
-+    enable = true;
-+    permitRootLogin = "without-password";
-+    passwordAuthentication = mkDefault false;
-+  };
-+
-+  services.cloud-init.enable = true;
-+}
+    pkgs/development/node-packages/node-packages-v4.nix
+    pkgs/development/node-packages/node-packages-v6.nix
+
+for some example, see #23771 #25770 #26018
+
+I have this idea while try to install `jsonlint` (#27952)
+
+* create a new directory
+* create `default.nix` using `node2nix`
+
+    $ echo '["jsonlint"]' > in.json && node2nix -i in.json
+    info attempt registry request try #1 at 6:14:48 PM
+    http request GET http://registry.npmjs.org/jsonlint
+    http 200 http://registry.npmjs.org/jsonlint
+    --truncated--
+
+* build `default.nix`
+
+    $ nix-build -A jsonlint
+    /nix/store/6rcbjvrqrq0ybqdjyrhzp68wdxyp3xiv-node-jsonlint-1.6.2
+
+    $ ./result/bin/jsonlint --version
+    1.6.2
+
+---
+
+I think this work flow might be able to adapt but I don't really sure if it is possible.
+
+Instead of using `pkgs/development/node-packages/generate.sh` to generate all node packages to single nix file; the output of process would be like this for `jsonlint`
+
+    /nix/nixpkgs/pkgs/development/node-packages/jsonlint/default.nix
+
+with `jsonlint = callPackage ...` declared in central `node-packages.nix`
+
+---
+
+Any idea?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28009
