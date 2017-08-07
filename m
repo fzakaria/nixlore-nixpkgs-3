@@ -1,17 +1,21 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "locdtm" <locdtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-common-config: Refactor, clean up
-Date: Mon, 07 Aug 2017 21:09:55 +0000
-Message-ID: <27949.c320781439@nixpkgs.nixlore.dev>
-In-Reply-To: <27949@nixpkgs.nixlore.dev>
-References: <27949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trivial-builders: use shellcheck instead of 'sh -n'
+Date: Mon, 07 Aug 2017 21:14:45 +0000
+Message-ID: <28001.c320782619@nixpkgs.nixlore.dev>
+In-Reply-To: <28001@nixpkgs.nixlore.dev>
+References: <28001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27949#issuecomment-320781439
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28001#issuecomment-320782619
+X-GitHub-Login: locdtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we revisit this? I agree organizing *entirely* around feature flags/versions is harder to follow than organizing by purpose/topic (fuzzy as that can be).  Is it possible to improve things along the lines in this proposal without completely changing the primary organizing principle?
+Maybe I'm misunderstanding a thing or two about the whole 'mass rebuild' thingamajig, but #19050 is linked to from the [Pending Mass Rebuilds](https://github.com/NixOS/nixpkgs/projects/7) page because it modifies `writeTextFile`. *This* PR does not, thus a mass rebuild should not be necessary.
 
-Of more immediate concern is that the config no longer builds on i686, some previously optional but now required configs are evidently platform dependent (e.g., `NUMA` and `KEXEC_FILE`).
+The aforementioned PR was, in the end, merged to `master`, not `staging`.
+
+I could introduce another builder (e.g. `writeShellScriptBinShellchecked`) that includes `shellcheck` in its `checkPhase`, and have `writeShellScriptBin` continue using `sh -n`. With that, we'd be able to use `writeShellScriptBin` where it's sensible to do so, and still provide a ready-made solution for stricter checking during development. With a "soft disallow" on `writeShellScriptBinShellchecked` in PRs, build times should not suffer (because evaluation of `${shellcheck}` would never be forced outside of development). Correct?
+
+Would this be an acceptable way forward?
