@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-Compilation: State of the union for x86_64-linux binaries on darwin
-Date: Mon, 07 Aug 2017 20:29:30 +0000
-Message-ID: <27934.c320771852@nixpkgs.nixlore.dev>
-In-Reply-To: <27934@nixpkgs.nixlore.dev>
-References: <27934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trivial-builders: use shellcheck instead of 'sh -n'
+Date: Mon, 07 Aug 2017 20:37:31 +0000
+Message-ID: <28001.c320773761@nixpkgs.nixlore.dev>
+In-Reply-To: <28001@nixpkgs.nixlore.dev>
+References: <28001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27934#issuecomment-320771852
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28001#issuecomment-320773761
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dockerTools` switched to using Docker to pull images recently. There were problems around image URLs.
+Yeah, as a `stdenv`/platform developer, my life would be significantly less happy if I had to build GHC from scratch a few times every time I changed something. I do however think it would be nice to have an additional layer of validation we could opt into during development somehow, but I'm not sure what that would look like.
