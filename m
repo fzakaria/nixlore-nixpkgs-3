@@ -1,18 +1,44 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-minipli: Init at 4.9.40
-Date: Mon, 07 Aug 2017 14:20:46 +0000
-Message-ID: <27935.c320676967@nixpkgs.nixlore.dev>
-In-Reply-To: <27935@nixpkgs.nixlore.dev>
-References: <27935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cc-wrapper: Hygiene and `set -u`
+Date: Mon, 07 Aug 2017 14:22:06 +0000
+Message-ID: <27672.c320677345@nixpkgs.nixlore.dev>
+In-Reply-To: <27672@nixpkgs.nixlore.dev>
+References: <27672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27935#issuecomment-320676967
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#issuecomment-320677345
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.theregister.co.uk/2017/08/03/linux_kernel_grsecurity_sues_bruce_perens_for_defamation/
-Updated In late June, noted open-source programmer Bruce Perens warned that using Grsecurity's Linux kernel security could invite legal trouble.
+Some fragments from `config.log`.
+```
+configure:13164: result: failed
+configure:13166: error:
+Could not execute a simple test program.  This may be a problem
+related to locating shared libraries.  Check the file 'config.log'
+for the exact reason.
+```
 
-"As a customer, it's my opinion that you would be subject to both contributory infringement and breach of contract by employing this product in conjunction with the Linux kernel under the no-redistribution policy currently employed by Grsecurity," Perens wrote on his blog.
+```
+configure:3847: $? = 0
+configure:3836: gcc -v >&5
+Using built-in specs.
+COLLECT_GCC=/nix/store/3vicjdaxfvcfz3nvc8wghp31n22rflq1-gcc-5.4.0/bin/gcc
+COLLECT_LTO_WRAPPER=/nix/store/3vicjdaxfvcfz3nvc8wghp31n22rflq1-gcc-5.4.0/libexec/gcc/x86_64-unknown-linux-gnu/5.4.0/lto-wrapper
+Target: x86_64-unknown-linux-gnu
+Configured with:
+Thread model: posix
+gcc version 5.4.0 (GCC)
+configure:3847: $? = 0
+configure:3836: gcc -V >&5
+gcc: error: unrecognized command line option '-V'
+gcc: fatal error: no input files
+compilation terminated.
+configure:3847: $? = 1
+configure:3836: gcc -qversion >&5
+gcc: error: unrecognized command line option '-qversion'
+gcc: fatal error: no input files
+```
+That reminds me of https://github.com/NixOS/nixpkgs/pull/27940 where `export LD=$CXX` became necessary. I don't know what caused that.
