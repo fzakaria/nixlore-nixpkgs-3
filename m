@@ -1,23 +1,22 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ld-wrapper: Fix adding directories to rpath
-Date: Mon, 07 Aug 2017 16:46:33 +0000
-Message-ID: <28012.rc131705647@nixpkgs.nixlore.dev>
-In-Reply-To: <28012.rc131697091@nixpkgs.nixlore.dev>
-References: <28012@nixpkgs.nixlore.dev> <28012.rc131697091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replace "Mac OS X" and "OS X" with "macOS"
+Date: Mon, 07 Aug 2017 16:47:02 +0000
+Message-ID: <27998.rc131705760@nixpkgs.nixlore.dev>
+In-Reply-To: <27998@nixpkgs.nixlore.dev>
+References: <27998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28012#discussion_r131705647
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27998#discussion_r131705760
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-> @@ -129,7 +129,7 @@ if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ]; then
->              # copied to $out/lib.  If not, we're screwed.
->              continue
->          fi
-> -        for path in "$dir"/lib*.so; do
-> +        for path in "$dir"/*; do
+> diff --git a/pkgs/development/tools/xcbuild/sdk.nix b/pkgs/development/tools/xcbuild/sdk.nix
+> @@ -12,7 +12,7 @@ let
+>    };
+>  
+>    SystemVersion = {
+> -    ProductName = "Mac OS X";
 
-`*.so*` would work, but I do not want to remember or force others to keep in mind that this wildcard should be wider than anything that goes in `libs`.
+Hmmm, should you not either leave this alone, or replace it with "macOS"?
