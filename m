@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "nonsequitur" <nonsequitur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document pinning nixpkgs in manual
-Date: Mon, 07 Aug 2017 10:48:51 +0000
-Message-ID: <27994.c320632223@nixpkgs.nixlore.dev>
-In-Reply-To: <27994@nixpkgs.nixlore.dev>
-References: <27994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby docs: fix text and example
+Date: Mon, 07 Aug 2017 10:49:02 +0000
+Message-ID: <28006.closed.1502102942@nixpkgs.nixlore.dev>
+In-Reply-To: <28006@nixpkgs.nixlore.dev>
+References: <28006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27994#issuecomment-320632223
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28006
+X-GitHub-Login: nonsequitur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think ideally there'd be a `fetchNixpkgs` function.
+Closed without merging.
