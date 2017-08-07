@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "mpcsh" <mpcsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-Compilation: State of the union for x86_64-linux binaries on darwin
-Date: Mon, 07 Aug 2017 02:37:31 +0000
-Message-ID: <27934.c320554990@nixpkgs.nixlore.dev>
-In-Reply-To: <27934@nixpkgs.nixlore.dev>
-References: <27934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-icons-ttf: init at 3.0.1
+Date: Mon, 07 Aug 2017 02:53:21 +0000
+Message-ID: <27863.c320556739@nixpkgs.nixlore.dev>
+In-Reply-To: <27863@nixpkgs.nixlore.dev>
+References: <27863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27934#issuecomment-320554990
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27863#issuecomment-320556739
+X-GitHub-Login: mpcsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@periklis `dockerTools` has stuff around building root layers, which use `runInLinuxVM`. It should hopefully be possible if you don't use the root layer building.
+@rycee will do, thanks for the heads up
