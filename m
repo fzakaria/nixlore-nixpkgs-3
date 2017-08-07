@@ -1,15 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cc-wrapper: Hygiene and `set -u`
-Date: Mon, 07 Aug 2017 13:38:13 +0000
-Message-ID: <27672.c320665698@nixpkgs.nixlore.dev>
-In-Reply-To: <27672@nixpkgs.nixlore.dev>
-References: <27672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby docs: fix text and example
+Date: Mon, 07 Aug 2017 13:42:05 +0000
+Message-ID: <28006.r54656646@nixpkgs.nixlore.dev>
+In-Reply-To: <28006@nixpkgs.nixlore.dev>
+References: <28006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#issuecomment-320665698
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28006#pullrequestreview-54656646
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Postgresql `./configure` is broken because `/nix/store/…-glibc-2.25/lib/librt.so.1` has `/nix/store/…-bootstrap-glibc/lib` in its `RUNPATH`; previously it had no `RUNPATH`. This may happen if `NIX_DONT_SET_RPATH` is not respected…
+Approved.
+
+LGTM
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
