@@ -1,17 +1,38 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing autoreconf phase in i3 derivation ?
-Date: Mon, 07 Aug 2017 08:37:46 +0000
-Message-ID: <27986.c320604224@nixpkgs.nixlore.dev>
-In-Reply-To: <27986@nixpkgs.nixlore.dev>
-References: <27986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.16.1 -> 0.17.0
+Date: Mon, 07 Aug 2017 08:41:26 +0000
+Message-ID: <28003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27986#issuecomment-320604224
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28003
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->My guess is that because autoreconf is not run (but I don't understand why without my overlay it would work).
+###### Motivation for this change
 
-i3 is usually built from a release tarball which includes the configure script.
+https://github.com/ponylang/ponyc/issues/2135
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28003
+base-commit: f152749c9940cda448153aa4d36dcaea538af8b1
