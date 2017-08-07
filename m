@@ -1,26 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "moesasji" <moesasji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Evaluation error in searx
-Date: Mon, 07 Aug 2017 19:57:56 +0000
-Message-ID: <28015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce4-session: fix lock screen not working with light-locker
+Date: Mon, 07 Aug 2017 20:03:05 +0000
+Message-ID: <28004.c320765437@nixpkgs.nixlore.dev>
+In-Reply-To: <28004@nixpkgs.nixlore.dev>
+References: <28004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28015
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28004#issuecomment-320765437
+X-GitHub-Login: moesasji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something isn't right about `searx`:
+@zarelit Upstream has fixed this in a slightly different/better way by exposing an option that can be used by xfconf-query, see https://github.com/Distrotech/xfce4-session/blob/master/scripts/xflock4
 
-~~~
-$ nix-env -qaP --json >/dev/null
-derivation ‘searx-0.12.0’ has invalid meta attribute ‘override’
-derivation ‘searx-0.12.0’ has invalid meta attribute ‘overrideDerivation’
-~~~
-
-This happens in f152749c9940cda448153aa4d36dcaea538af8b1 (and earlier).
-
-Ping: @matejc @fpletz @profpatsch
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/28015
+Here I went for the quick and dirty fix as I don't see how to use xfconf-query from configuration.nix (yet).
