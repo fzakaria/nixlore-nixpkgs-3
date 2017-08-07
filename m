@@ -1,74 +1,29 @@
-From: "Michal Rus" <m@michalrus.com>
+From: "locdtm" <locdtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geekbench: init at 4.1.1
-Date: Mon, 07 Aug 2017 23:40:25 +0000
-Message-ID: <28020.patch.a809cf409a77@nixpkgs.nixlore.dev>
-In-Reply-To: <28020@nixpkgs.nixlore.dev>
-References: <28020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireguard: add per-peer routing table option
+Date: Mon, 07 Aug 2017 23:48:10 +0000
+Message-ID: <27939.rc131791695@nixpkgs.nixlore.dev>
+In-Reply-To: <27939.rc131531444@nixpkgs.nixlore.dev>
+References: <27939@nixpkgs.nixlore.dev> <27939.rc131531444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28020/commits/a809cf409a772f15ba4f71ec86ac35dc91a13ddb
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27939#discussion_r131791695
+X-GitHub-Login: locdtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/geekbench/default.nix | 35 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/misc/geekbench/default.nix
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -160,6 +160,14 @@ let
+>          interval of 25 seconds; however, most users will not need this.'';
+>        };
+>  
+> +      table = mkOption {
+> +        default = "main";
+> +        type = types.str;
+> +        description = ''The kernel routing table to add this peer's associated
 
-diff --git a/pkgs/tools/misc/geekbench/default.nix b/pkgs/tools/misc/geekbench/default.nix
-new file mode 100644
-index 000000000000..9172c13636a6
---- /dev/null
-+++ b/pkgs/tools/misc/geekbench/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchurl, makeWrapper }:
-+
-+stdenv.mkDerivation rec {
-+  name = "geekbench-${version}";
-+  version = "4.1.1";
-+
-+  src = fetchurl {
-+    url = "http://cdn.primatelabs.com/Geekbench-${version}-Linux.tar.gz";
-+    sha256 = "1n9jyzf0a0w37hb30ip76hz73bvim76jd2fgd6131hh0shp1s4v6";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -r dist/Geekbench-${version}-Linux/. $out/bin
-+    rm $out/bin/geekbench_x86_32
-+
-+    for f in geekbench4 geekbench_x86_64 ; do
-+      patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) $out/bin/$f
-+      wrapProgram $out/bin/$f --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc.lib ]}"
-+    done
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Cross-platform benchmark";
-+    homepage = http://geekbench.com/;
-+    license = licenses.unfree;
-+    maintainers = [ maintainers.michalrus ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c26ba7c8263..f039113e3bdb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1031,6 +1031,8 @@ with pkgs;
- 
-   go-dependency-manager = callPackage ../development/tools/gdm { };
- 
-+  geekbench = callPackage ../tools/misc/geekbench { };
-+
-   gencfsm = callPackage ../tools/security/gencfsm { };
- 
-   genromfs = callPackage ../tools/filesystems/genromfs { };
+After pondering this problem for a while, I have to agree. Policy routing via `ip rule` can never achieve its full potential if, in a single interface, different routes to the same CIDR range are disallowed anyway. So supporting per-peer routing tables is not that much of a win. Furthermore, having to specify `table` for each peer (if it's not `main`) makes the "correct" setup needlessly complicated.
+
+Linux even gives you BCP{38,84} filtering for free, with `net.ipv4.conf.{default,all}.rp_filter`! Using a single interface for multiple peers now seems only marginally easier in the "server-like" case. It does save private keys and UDP ports, though.
+
+In any case: I've modified the branch accordingly. eaab02b has the goods.
