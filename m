@@ -1,35 +1,24 @@
-From: "ahmedtd" <ahmedtd@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makeWrapper: Fail loudly when misused
-Date: Mon, 07 Aug 2017 19:42:53 +0000
-Message-ID: <24944.c320760631@nixpkgs.nixlore.dev>
-In-Reply-To: <24944@nixpkgs.nixlore.dev>
-References: <24944@nixpkgs.nixlore.dev>
+Date: Tue, 08 Aug 2017 06:35:51 +0000
+Message-ID: <24944.rc131831035@nixpkgs.nixlore.dev>
+In-Reply-To: <24944.patch.e1d46c0c4d3b@nixpkgs.nixlore.dev>
+References: <24944@nixpkgs.nixlore.dev> <24944.patch.e1d46c0c4d3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#issuecomment-320760631
-X-GitHub-Login: ahmedtd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#discussion_r131831035
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, it looks like I missed the activity on the other PR.   I will update it
-tonight.
+> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> @@ -24,6 +24,10 @@ makeWrapper() {
+>      local params varName value command separator n fileNames
+>      local argv0 flagsBefore flags
+>  
+> +    # We should only be wrapping executable files.
+> +    [[ -f "${original}" && -x "${original}" ]] || \
+> +        die "makeWrapper cannot be invoked on ${prog} because it is not an executable file"
 
-On Aug 7, 2017 12:36 PM, "Peter Simons" <notifications@github.com> wrote:
-
-> @ahmedtd <https://github.com/ahmedtd>, we cannot merge this patch without
-> #25185 <https://github.com/NixOS/nixpkgs/pull/25185>, and that PR has had
-> merge conflicts and hasn't seen any update since a long time. I would
-> really like to see both PRs merged, like, soon, but I need your help to get
-> that done. If we cannot make progress with these patches in the next couple
-> of days, then I am inclined to declare this a lost cause and to close both
-> PRs.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/24944#issuecomment-320759136>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AA-FcpM4_t5XQb9E8A9olgfSZKIXs4rAks5sV2czgaJpZM4M-jBF>
-> .
->
+Please address https://github.com/NixOS/nixpkgs/pull/24944/files#r129479438.
