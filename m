@@ -1,21 +1,34 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cc-wrapper: Fix standalone gcc
-Date: Tue, 08 Aug 2017 00:42:28 +0000
-Message-ID: <28021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cc-wrapper: Fix adding directories to rpath
+Date: Tue, 08 Aug 2017 00:42:29 +0000
+Message-ID: <28021.patch.b3e4f4559803@nixpkgs.nixlore.dev>
+In-Reply-To: <28021@nixpkgs.nixlore.dev>
+References: <28021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28021/commits/b3e4f45598033a1b64fc502208372d3eee24e0af
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This refactors changes to `add-flags.sh` introduced in #27672 to ensure that all salted variables are defined even if the wrapped program is invoked outside nix-build environment to address https://github.com/NixOS/nixpkgs/pull/27672#issuecomment-320763781 .
-
-This pull request incorporates #28012 .
-
-Currently I'm testing if this can build `kdeFrameworks.kidletime` on Linux.
-
+This fixes a bug introduced in #27831: `for path in "$dir"/lib*.so` assumed that
+all libs match `lib*.so`, but 07674788d6932fe702117649b4cd16512d2da8a9 started
+adding libs that match `*.so` and `*.so.*`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28021
-base-commit: 3e981b9e33141ec8bafd8ecf36cde9cbafaac180
+ pkgs/build-support/cc-wrapper/ld-wrapper.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+index e47a6bfec860..028f2d4f5484 100644
+--- a/pkgs/build-support/cc-wrapper/ld-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+@@ -129,7 +129,7 @@ if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ]; then
+             # copied to $out/lib.  If not, we're screwed.
+             continue
+         fi
+-        for path in "$dir"/lib*.so; do
++        for path in "$dir"/*; do
+             file="${path##*/}"
+             if [ "${libs[$file]:-}" ]; then
+                 libs["$file"]=
