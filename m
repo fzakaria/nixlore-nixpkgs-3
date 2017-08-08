@@ -1,8 +1,8 @@
 From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixuser: declarative user environments
-Date: Tue, 08 Aug 2017 06:13:43 +0000
-Message-ID: <9250.closed.1502172823@nixpkgs.nixlore.dev>
+Date: Tue, 08 Aug 2017 06:14:14 +0000
+Message-ID: <9250.reopened.1502172854@nixpkgs.nixlore.dev>
 In-Reply-To: <9250@nixpkgs.nixlore.dev>
 References: <9250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
