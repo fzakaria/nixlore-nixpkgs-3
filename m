@@ -1,117 +1,73 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] hardenning: Rejigger ifs and explicit declare and unset -v
-Date: Tue, 08 Aug 2017 03:46:00 +0000
-Message-ID: <28029.patch.4c76d8787179@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] hardening: line order, spacing, and pointless quoting for consistency
+Date: Tue, 08 Aug 2017 03:46:01 +0000
+Message-ID: <28029.patch.2364c22ec903@nixpkgs.nixlore.dev>
 In-Reply-To: <28029@nixpkgs.nixlore.dev>
 References: <28029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029/commits/4c76d8787179ca3be2b117cbed0b94d1b2575b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029/commits/2364c22ec903b4836e2610b562174c62d1eb35a7
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bintools-wrapper/add-hardening.sh             | 15 +++++++--------
- pkgs/build-support/cc-wrapper/add-hardening.sh    | 15 +++++++--------
- 2 files changed, 14 insertions(+), 16 deletions(-)
+ pkgs/build-support/bintools-wrapper/add-hardening.sh | 5 +++--
+ pkgs/build-support/cc-wrapper/add-hardening.sh       | 7 ++++---
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/build-support/bintools-wrapper/add-hardening.sh b/pkgs/build-support/bintools-wrapper/add-hardening.sh
-index c81c3b2f2105..19321fcb18b5 100644
+index 19321fcb18b5..2ed36df3e1d0 100644
 --- a/pkgs/build-support/bintools-wrapper/add-hardening.sh
 +++ b/pkgs/build-support/bintools-wrapper/add-hardening.sh
-@@ -1,4 +1,4 @@
--hardeningFlags=()
-+declare -a hardeningLDFlags=()
- 
- declare -A hardeningEnableMap=()
- 
-@@ -11,14 +11,14 @@ done
+@@ -6,7 +6,7 @@ declare -A hardeningEnableMap=()
+ # array expansion also prevents undefined variables from causing trouble with
+ # `set -u`.
+ for flag in ${NIX_@infixSalt@_HARDENING_ENABLE-}; do
+-  hardeningEnableMap[$flag]=1
++  hardeningEnableMap["$flag"]=1
+ done
  
  # Remove unsupported flags.
- for flag in @hardening_unsupported_flags@; do
--  unset hardeningEnableMap[$flag]
-+  unset -v hardeningEnableMap["$flag"]
+@@ -15,9 +15,10 @@ for flag in @hardening_unsupported_flags@; do
  done
  
  if (( "${NIX_DEBUG:-0}" >= 1 )); then
-   # Determine which flags were effectively disabled so we can report below.
--  allHardeningFlags=(pie relro bindnow)
-+  declare -a allHardeningFlags=(pie relro bindnow)
+-  # Determine which flags were effectively disabled so we can report below.
+   declare -a allHardeningFlags=(pie relro bindnow)
    declare -A hardeningDisableMap=()
--  for flag in ${allHardeningFlags[@]}; do
-+  for flag in "${allHardeningFlags[@]}"; do
++
++  # Determine which flags were effectively disabled so we can report below.
+   for flag in "${allHardeningFlags[@]}"; do
      if [[ -z "${hardeningEnableMap[$flag]-}" ]]; then
        hardeningDisableMap[$flag]=1
-     fi
-@@ -27,12 +27,12 @@ if (( "${NIX_DEBUG:-0}" >= 1 )); then
-   printf 'HARDENING: disabled flags:' >&2
-   (( "${#hardeningDisableMap[@]}" )) && printf ' %q' "${!hardeningDisableMap[@]}" >&2
-   echo >&2
--fi
- 
--if (( "${#hardeningEnableMap[@]}" )); then
--  if (( "${NIX_DEBUG:-0}" >= 1 )); then
-+  if (( "${#hardeningEnableMap[@]}" )); then
-     echo 'HARDENING: Is active (not completely disabled with "all" flag)' >&2;
-   fi
-+fi
-+
-   for flag in "${!hardeningEnableMap[@]}"; do
-       case $flag in
-         pie)
-@@ -55,4 +55,3 @@ if (( "${#hardeningEnableMap[@]}" )); then
-           ;;
-       esac
-   done
--fi
 diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-index 7fdfb615f7fa..c8c95d2def42 100644
+index c8c95d2def42..6799899ef89b 100644
 --- a/pkgs/build-support/cc-wrapper/add-hardening.sh
 +++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
-@@ -1,4 +1,4 @@
--hardeningCFlags=()
-+declare -a hardeningCFlags=()
- 
- declare -A hardeningEnableMap=()
- 
-@@ -11,14 +11,14 @@ done
+@@ -6,7 +6,7 @@ declare -A hardeningEnableMap=()
+ # array expansion also prevents undefined variables from causing trouble with
+ # `set -u`.
+ for flag in ${NIX_@infixSalt@_HARDENING_ENABLE-}; do
+-  hardeningEnableMap[$flag]=1
++  hardeningEnableMap["$flag"]=1
+ done
  
  # Remove unsupported flags.
- for flag in @hardening_unsupported_flags@; do
--  unset hardeningEnableMap[$flag]
-+  unset -v hardeningEnableMap["$flag"]
+@@ -15,12 +15,13 @@ for flag in @hardening_unsupported_flags@; do
  done
  
  if (( "${NIX_DEBUG:-0}" >= 1 )); then
-   # Determine which flags were effectively disabled so we can report below.
--  allHardeningFlags=(fortify stackprotector pie pic strictoverflow format)
-+  declare -a allHardeningFlags=(fortify stackprotector pie pic strictoverflow format)
+-  # Determine which flags were effectively disabled so we can report below.
+   declare -a allHardeningFlags=(fortify stackprotector pie pic strictoverflow format)
    declare -A hardeningDisableMap=()
--  for flag in ${allHardeningFlags[@]}; do
-+  for flag in "${allHardeningFlags[@]}"; do
-     if [[ -z "${hardeningEnableMap[$flag]-}" ]]; then
-       hardeningDisableMap[$flag]=1
-     fi
-@@ -27,12 +27,12 @@ if (( "${NIX_DEBUG:-0}" >= 1 )); then
-   printf 'HARDENING: disabled flags:' >&2
-   (( "${#hardeningDisableMap[@]}" )) && printf ' %q' "${!hardeningDisableMap[@]}" >&2
-   echo >&2
--fi
- 
--if (( "${#hardeningEnableMap[@]}" )); then
--  if (( "${NIX_DEBUG:-0}" >= 1 )); then
-+  if (( "${#hardeningEnableMap[@]}" )); then
-     echo 'HARDENING: Is active (not completely disabled with "all" flag)' >&2;
-   fi
-+fi
 +
-   for flag in "${!hardeningEnableMap[@]}"; do
-       case $flag in
-         fortify)
-@@ -69,4 +69,3 @@ if (( "${#hardeningEnableMap[@]}" )); then
-           ;;
-       esac
++  # Determine which flags were effectively disabled so we can report below.
+   for flag in "${allHardeningFlags[@]}"; do
+     if [[ -z "${hardeningEnableMap[$flag]-}" ]]; then
+-      hardeningDisableMap[$flag]=1
++      hardeningDisableMap["$flag"]=1
+     fi
    done
--fi
+ 
