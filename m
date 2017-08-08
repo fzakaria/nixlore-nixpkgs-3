@@ -1,27 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] hardening: fix #18995
-Date: Tue, 08 Aug 2017 07:15:11 +0000
-Message-ID: <28029.rc131836679@nixpkgs.nixlore.dev>
-In-Reply-To: <28029.patch.806edaa0a20d@nixpkgs.nixlore.dev>
-References: <28029@nixpkgs.nixlore.dev> <28029.patch.806edaa0a20d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoinarmory: init at 0.96.1
+Date: Tue, 08 Aug 2017 07:17:36 +0000
+Message-ID: <27974.c320872024@nixpkgs.nixlore.dev>
+In-Reply-To: <27974@nixpkgs.nixlore.dev>
+References: <27974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029#discussion_r131836679
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27974#issuecomment-320872024
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -52,6 +52,22 @@ rec {
-> [...]
-> +
-> +      hardeningDisable =
-> +        let val  = attrs.hardeningDisable or [ ];
-> +        in if builtins.isList val then val else [ val ];
-> +
-> +      hardeningEnable =
-> +        let val = attrs.hardeningEnable or [ ];
-> +        in if builtins.isList val then val else [ val ];
-
-This is implemented in `lib.toList`.
+I'm going to leave out the libfcgi excision for now, since it appears there was a mismatch in versions. I'm still not sure what it's even used for.
