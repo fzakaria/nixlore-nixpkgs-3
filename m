@@ -1,21 +1,19 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-fame: init at 2.5.2
-Date: Mon, 07 Aug 2017 21:41:43 +0000
-Message-ID: <27145.c320788686@nixpkgs.nixlore.dev>
-In-Reply-To: <27145@nixpkgs.nixlore.dev>
-References: <27145@nixpkgs.nixlore.dev>
+Subject: Re: ipfs: "fusermount": executable file not found in $PATH
+Date: Tue, 08 Aug 2017 03:00:13 +0000
+Message-ID: <27414.c320836679@nixpkgs.nixlore.dev>
+In-Reply-To: <27414@nixpkgs.nixlore.dev>
+References: <27414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27145#issuecomment-320788686
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27414#issuecomment-320836679
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I've applied your changes, however running `$(nix-build --no-out-link -A gitAndTools.git-fame)/bin/git-fame` doesn't work; running `$(nix-build --no-out-link -A gitAndTools.git-fame)/lib/ruby/gems/2.3.0/gems/git_fame-2.5.2/bin/git-fame` does though
-```
-$ $(nix-build --no-out-link -A gitAndTools.git-fame)/bin/git-fame
-/nix/store/3d7a11zliyy2djcphlq5mx6rr1yxlll3-bundler-1.14.6/lib/ruby/gems/2.3.0/gems/bundler-1.14.6/lib/bundler/rubygems_integration.rb:408:in `block in replace_bin_path': can't find executable git-fame (Gem::Exception)
-        from /nix/store/3d7a11zliyy2djcphlq5mx6rr1yxlll3-bundler-1.14.6/lib/ruby/gems/2.3.0/gems/bundler-1.14.6/lib/bundler/rubygems_integration.rb:434:in `block in replace_bin_path'
-        from /nix/store/86ahl0dm6j72f34rh191dafp8jhda9kp-git-fame-2.5.2/bin/git-fame:18:in `<main>'
-```
+In your patch, I don't think `buildDepends` does anything outside of haskell packages. There's no strong typing in derivations, yet ;) AFAICT, adding `fuse` there only worked because some part of the build was smart enough to pick it up out of the path somehow. I think this fix is more correct (using makeWrapper):
+https://github.com/elitak/nixpkgs/commit/5d9e9f5414d5b14af93250047c0a505eadc1c675
+(If more appropriate, the PATH could be set in the system-wide wrapper constructed at ./nixos/modules/services/network-filesystems/ipfs.nix exclusively, but I think having fuse in both is better)
+
+... but the problem is that it still will not mount because of some exit code returned by fusermount. I spent some time debugging and found that it's just a permissions problem with fuse. if you set `services.ipfs.user = "root";`, the mounting works fine. I don't know how best to address this in the nixos module, since I see no way to grant user ipfs permission to add this fuse mount. I'll have to dig into exactly how the permissions are mediated between processes. If I figure it out, I'll include it in a PR i'm prepping for the ipfs nixos module.
