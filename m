@@ -1,22 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] hardening: fix #18995
-Date: Tue, 08 Aug 2017 19:37:15 +0000
-Message-ID: <28029.rc132010838@nixpkgs.nixlore.dev>
-In-Reply-To: <28029.rc132006489@nixpkgs.nixlore.dev>
-References: <28029@nixpkgs.nixlore.dev> <28029.rc132006489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] opencore-amr init at 0.1.5
+Date: Tue, 08 Aug 2017 19:48:14 +0000
+Message-ID: <28034.c321062127@nixpkgs.nixlore.dev>
+In-Reply-To: <28034@nixpkgs.nixlore.dev>
+References: <28034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029#discussion_r132010838
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28034#issuecomment-321062127
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -107,6 +123,8 @@ rec {
->              ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
->              ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
->  
-> +        } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != []) {
-
-Well, more bash causes other problems too. I don't think its so clear cut.
+@kiloreux Now it's too late, but just so you know for your next PR: Infinisil was talking about squashing the commits to match the commit-policy here: https://nixos.org/nixpkgs/manual/#idm140737318169792 which keeps the history cleaner. (A single "opencore-amr: init at 0.1.5")
