@@ -1,15 +1,19 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "nonsequitur" <nonsequitur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb module: collectd.port is now called bind-address
-Date: Tue, 08 Aug 2017 10:48:31 +0000
-Message-ID: <27978.c320920328@nixpkgs.nixlore.dev>
-In-Reply-To: <27978@nixpkgs.nixlore.dev>
-References: <27978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby docs: simplify example
+Date: Tue, 08 Aug 2017 10:53:11 +0000
+Message-ID: <28039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27978#issuecomment-320920328
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28039
+X-GitHub-Login: nonsequitur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it does but due to the fact that the port is default the behavior will not change. this is mostly for reference when you want to re-configure the service to listen on a different port.
+The 'phases' attribute is unneeded and misleading.
+
+By mistake I added this line in my last patch. Sorry!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28039
+base-commit: 29c3ea0cf0333fcff392e1866c10dfb1be245fef
