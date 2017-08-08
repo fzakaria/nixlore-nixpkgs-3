@@ -1,23 +1,21 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix `hoogleLocal` and `hoogle.nix` WIP
-Date: Tue, 08 Aug 2017 00:35:04 +0000
-Message-ID: <27991.rc131797320@nixpkgs.nixlore.dev>
-In-Reply-To: <27991.rc131742719@nixpkgs.nixlore.dev>
-References: <27991@nixpkgs.nixlore.dev> <27991.rc131742719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cc-wrapper: Fix standalone gcc
+Date: Tue, 08 Aug 2017 00:42:28 +0000
+Message-ID: <28021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27991#discussion_r131797320
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28021
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -34,7 +34,7 @@ self: super: {
->    jailbreak-cabal = (disableSharedExecutables super.jailbreak-cabal).override { Cabal = self.Cabal_1_20_0_4; };
->  
->    # enable using a local hoogle with extra packagages in the database
-> -  # nix-shell -p "haskellPackages.hoogleLocal (with haskellPackages; [ mtl lens ])"
-> +  # nix-shell -p "haskellPackages.hoogleLocal { packages = with haskellPackages; [ mtl lens ]; }"
+This refactors changes to `add-flags.sh` introduced in #27672 to ensure that all salted variables are defined even if the wrapped program is invoked outside nix-build environment to address https://github.com/NixOS/nixpkgs/pull/27672#issuecomment-320763781 .
 
-Though I can’t reconstruct right now why you have to use `overrideCabal` w/o default argument from the top of my head.
+This pull request incorporates #28012 .
+
+Currently I'm testing if this can build `kdeFrameworks.kidletime` on Linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28021
+base-commit: 3e981b9e33141ec8bafd8ecf36cde9cbafaac180
