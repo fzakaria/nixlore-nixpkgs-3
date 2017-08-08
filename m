@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: Fix debian patch tarball URL
-Date: Tue, 08 Aug 2017 07:12:43 +0000
-Message-ID: <28027.merged.1502176363@nixpkgs.nixlore.dev>
-In-Reply-To: <28027@nixpkgs.nixlore.dev>
-References: <28027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] hardening: fix #18995
+Date: Tue, 08 Aug 2017 07:15:11 +0000
+Message-ID: <28029.rc131836679@nixpkgs.nixlore.dev>
+In-Reply-To: <28029.patch.806edaa0a20d@nixpkgs.nixlore.dev>
+References: <28029@nixpkgs.nixlore.dev> <28029.patch.806edaa0a20d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28027
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029#discussion_r131836679
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85519561a2d02ee21273748a85bfecbefca5962a.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -52,6 +52,22 @@ rec {
+> [...]
+> +
+> +      hardeningDisable =
+> +        let val  = attrs.hardeningDisable or [ ];
+> +        in if builtins.isList val then val else [ val ];
+> +
+> +      hardeningEnable =
+> +        let val = attrs.hardeningEnable or [ ];
+> +        in if builtins.isList val then val else [ val ];
+
+This is implemented in `lib.toList`.
