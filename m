@@ -1,15 +1,24 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "kiloreux" <kiloreux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: Fix debian patch tarball URL
-Date: Tue, 08 Aug 2017 03:12:13 +0000
-Message-ID: <28027.c320838208@nixpkgs.nixlore.dev>
-In-Reply-To: <28027@nixpkgs.nixlore.dev>
-References: <28027@nixpkgs.nixlore.dev>
+Subject: Getting a dead link on faac
+Date: Tue, 08 Aug 2017 03:31:47 +0000
+Message-ID: <28028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28027#issuecomment-320838208
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28028
+X-GitHub-Login: kiloreux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sh01, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vcunat, @edolstra and @oxij to be potential reviewers.
+## Issue description
+I can't download `faac` (trying to compile ffmpeg) because I get the following error 
+
+"curl: (22) The requested URL returned error: 404 
+error: cannot download faac-mp4v2-1.9.patch from any mirror"
+
+The concerned link is 
+
+https://git.archlinux.org/svntogit/packages.git/plain/trunk/mp4v2-1.9.patch?h=packages/faac
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28028
