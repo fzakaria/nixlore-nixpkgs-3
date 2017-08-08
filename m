@@ -1,27 +1,38 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
-Date: Tue, 08 Aug 2017 20:55:03 +0000
-Message-ID: <27657.rc132029343@nixpkgs.nixlore.dev>
-In-Reply-To: <27657.rc132001145@nixpkgs.nixlore.dev>
-References: <27657@nixpkgs.nixlore.dev> <27657.rc132001145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pcmanfm: build with gtk3
+Date: Tue, 08 Aug 2017 21:03:05 +0000
+Message-ID: <28048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#discussion_r132029343
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28048
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-> @@ -60,127 +62,102 @@ fi
-> [...]
-> +                case "$p" in
-> +                    -L/*)
-> +                        libDirs+=("${p:2}")
-> +                        ;;
-> +                    -l?*)
-> +                        libs["lib${p:2}.so"]=1
-> +                        ;;
-> +                    "$NIX_STORE"/*.so | "$NIX_STORE"/*.so.*)
+###### Motivation for this change
 
-Some options do not require an argument, so this check would be incorrect. The idea behind the current option parser is that the path after `-o` and possibly other options, except `-dynamic-linker` and `-plugin`, can not start with `$NIX_STORE` and will not be added to rpath. Only when `ld` is invoked outside `nix-build` environment where `$NIX_STORE` is unset `ld` may add extra rpaths. This is worth fixing by adding `-o` alongside `-plugin` above.
+pcmanfm works with both GTK 2 and 3. As recommended by #18559, I set it to build with GTK 3 per default.
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28048
+base-commit: 8a2977676d19f756bdb9a5d9e72015cf8fd02297
