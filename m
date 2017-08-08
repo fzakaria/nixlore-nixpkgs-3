@@ -1,20 +1,38 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: where to put a disk image registry?
-Date: Tue, 08 Aug 2017 05:32:35 +0000
-Message-ID: <28030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rftg: init at 0.9.4
+Date: Tue, 08 Aug 2017 05:41:53 +0000
+Message-ID: <28031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28030
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28031
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a discussion, to determine where to maintain a registry of all the disk images nixpkgs can build. For example, we just added #28008 but it's just a file somewhere in the tree.
+###### Motivation for this change
 
-Would an attribute like `nixpkgs.diskImages` be sufficient?
+Adds an implementation of the commercial card game "Race for the Galaxy".
 
-/cc @copumpkin @alexandergall
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28030
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28031
+base-commit: 82a4c5e38b8aaa9787eb184adaa54f06b6f68f8e
