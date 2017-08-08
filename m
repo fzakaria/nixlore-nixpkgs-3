@@ -1,33 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix `hoogleLocal` and `hoogle.nix` WIP
-Date: Tue, 08 Aug 2017 00:14:47 +0000
-Message-ID: <27991.rc131794990@nixpkgs.nixlore.dev>
-In-Reply-To: <27991.rc131743362@nixpkgs.nixlore.dev>
-References: <27991@nixpkgs.nixlore.dev> <27991.rc131743362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmonad service: add defaultText to extraPackages to fix rendering in docs
+Date: Tue, 08 Aug 2017 00:15:46 +0000
+Message-ID: <28019.merged.1502151346@nixpkgs.nixlore.dev>
+In-Reply-To: <28019@nixpkgs.nixlore.dev>
+References: <28019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27991#discussion_r131794990
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28019
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -347,6 +351,14 @@ stdenv.mkDerivation ({
-> [...]
->  
-> +    # TODO: ask why the split outputs are configurable at all?
-> +    # TODO: include tests for split if possible
-> +    # Given the haskell package, returns
-> +    # the directory containing the haddock documentation.
-> +    # `null' if no haddock documentation was built.
-> +    # TODO: fetch the self from the fixpoint instead
-> +    haddockDir = self: if doHaddock then "${docdir self.doc}/html" else null;
-
-I’m not sure how this can be done. Something like
-
-```nix
-let getDocPath = drv: overrideCabal drv (drv: if drv.separateDocOutputPath then "$doc/share/doc" else "$out/share/doc" );
-```
-
-cannot be used from within `generic-builder.nix` since there is no `self`, circumventing the idea that the string is only defined in one place.
+Merged into master as bfc78abf2b47c10f3f7451e43f520984d6212195.
