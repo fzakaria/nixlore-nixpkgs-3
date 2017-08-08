@@ -1,27 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updating, fixing and improving dmd
-Date: Tue, 08 Aug 2017 14:22:24 +0000
-Message-ID: <27743.rc131926464@nixpkgs.nixlore.dev>
-In-Reply-To: <27743.patch.0842a451ef6d@nixpkgs.nixlore.dev>
-References: <27743@nixpkgs.nixlore.dev> <27743.patch.0842a451ef6d@nixpkgs.nixlore.dev>
+Subject: Re: where to put a disk image registry?
+Date: Tue, 08 Aug 2017 15:10:45 +0000
+Message-ID: <28030.c320986456@nixpkgs.nixlore.dev>
+In-Reply-To: <28030@nixpkgs.nixlore.dev>
+References: <28030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27743#discussion_r131926464
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28030#issuecomment-320986456
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
-> @@ -1,44 +1,121 @@
-> [...]
-> +      substituteInPlace phobos/posix.mak \
-> +          --replace "-soname=libcurl.so.4" "-soname=${curl.out}/lib/libcurl.so.4"
-> +  ''
-> +
-> +    + stdenv.lib.optionalString stdenv.isDarwin ''
-> +        # Allow to use "clang++", commented in Makefile
-> +        substituteInPlace dmd/posix.mak \
-> +            --replace g++ clang++ \
+I'm thinking we should have some sort of `lib` sub-hierarchy for various sorts of image-building functions, and then an `images` section of nixpkgs. I'd refrain from calling them "disk" images specifically due to Docker and certain other systems having a slightly more nebulous definition of what an image really is.
 
-You can replace with `$(CXX)` everywhere.
+It might be slightly controversial to have a part of nixpkgs that depends on the NixOS hierarchy though? The point is that non-NixOS systems should be able to (and can; I do it all the time) build NixOS images. I'd also like us to stick our other images into that namespace, for what it's worth. Things like our Ubuntu and CentOS test images.
