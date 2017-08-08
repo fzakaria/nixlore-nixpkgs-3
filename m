@@ -1,61 +1,50 @@
 From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] hardening: clarify the whitelist logic
-Date: Tue, 08 Aug 2017 03:45:54 +0000
-Message-ID: <28029.patch.cc7ce57f86b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] hardening: allow user supplied flags to override
+Date: Tue, 08 Aug 2017 03:45:55 +0000
+Message-ID: <28029.patch.fc46895e86a3@nixpkgs.nixlore.dev>
 In-Reply-To: <28029@nixpkgs.nixlore.dev>
 References: <28029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029/commits/cc7ce57f86b0cff87ac74074d45c993cf4ccf6ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029/commits/fc46895e86a33232abbcf8dcee9033d5c58d2f2d
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per @Ericson2314's suggestion [1], make it more clear that the active
-hardenings are decided via whitelist; the blacklist is merely for the
-debug messages.
-
-1: https://github.com/NixOS/nixpkgs/pull/28029/commits/36d5ce41d4538e83199a000e6f849442c1cf959c#r133279731
+Put hardening flags before user supplied flags.
 ---
- .../build-support/cc-wrapper/add-hardening.sh | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/build-support/bintools-wrapper/ld-wrapper.sh | 4 ++--
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-index 5713d93ed3f3..72221eaa28b0 100644
---- a/pkgs/build-support/cc-wrapper/add-hardening.sh
-+++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
-@@ -1,21 +1,25 @@
- allHardeningFlags=(fortify stackprotector pie pic strictoverflow format relro bindnow)
- hardeningCFlags=()
+diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+index 991ed0fe263c..bbab9a6b71d1 100644
+--- a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
++++ b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+@@ -57,8 +57,8 @@ fi
  
--declare -A hardeningDisableMap=()
- declare -A hardeningEnableMap=()
+ source @out@/nix-support/add-hardening.sh
  
--# Create table of unsupported flags for this toolchain.
--for flag in @hardening_unsupported_flags@; do
--  hardeningDisableMap[$flag]=1
--done
--
- # Intentionally word-split in case 'NIX_HARDENING_ENABLE' is defined in Nix. The
- # array expansion also prevents undefined variables from causing trouble with
- # `set -u`.
- for flag in ${NIX_HARDENING_ENABLE-}; do
--  if [[ -z "${hardeningDisableMap[$flag]-}" ]]; then
--    hardeningEnableMap[$flag]=1
-+  hardeningEnableMap[$flag]=1
-+done
-+
-+# Remove unsupported flags.
-+if (( "${NIX_DEBUG:-0}" >= 1 )); then
-+    declare -A hardeningDisableMap=()
-+fi
-+for flag in @hardening_unsupported_flags@; do
-+  [[ -n ${hardeningEnableMap[$flag]} ]] || continue
-+  if (( "${NIX_DEBUG:-0}" >= 1 )); then
-+    hardeningDisableMap[$flag]=1
-   fi
-+  unset hardeningEnableMap[$flag]
- done
+-extraAfter=("${hardeningLDFlags[@]}")
+-extraBefore=()
++extraAfter=()
++extraBefore=("${hardeningLDFlags[@]}")
  
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
+ if [ -z "${NIX_@infixSalt@_LDFLAGS_SET:-}" ]; then
+     extraAfter+=($NIX_@infixSalt@_LDFLAGS)
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index c2e6c1406358..d1018193e5ae 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -134,8 +134,8 @@ fi
+ source @out@/nix-support/add-hardening.sh
+ 
+ # Add the flags for the C compiler proper.
+-extraAfter=($NIX_@infixSalt@_CFLAGS_COMPILE "${hardeningCFlags[@]}")
+-extraBefore=()
++extraAfter=($NIX_@infixSalt@_CFLAGS_COMPILE)
++extraBefore=("${hardeningCFlags[@]}")
+ 
+ if [ "$dontLink" != 1 ]; then
+ 
