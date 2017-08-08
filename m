@@ -1,15 +1,22 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-session: fix lock screen not working with light-locker
-Date: Tue, 08 Aug 2017 07:44:34 +0000
-Message-ID: <28004.c320878079@nixpkgs.nixlore.dev>
-In-Reply-To: <28004@nixpkgs.nixlore.dev>
-References: <28004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Shared monitoring plugins
+Date: Tue, 08 Aug 2017 07:53:35 +0000
+Message-ID: <28025.rc131843589@nixpkgs.nixlore.dev>
+In-Reply-To: <28025.rc131835075@nixpkgs.nixlore.dev>
+References: <28025@nixpkgs.nixlore.dev> <28025.rc131835075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28004#issuecomment-320878079
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28025#discussion_r131843589
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added the screenLock option to provide some default screen locker (#23492), but I've not implemented the lockers that run as a daemon because I thought only gnome-screensaver used that approach (and I could find nothing about it). I'm still not familiar with NixOS expressions that are related to the Display Manager and graphical session so I don't know how to change this at the moment
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -29464,6 +29464,25 @@ EOF
+>      };
+>    };
+>  
+> +  pywbem = buildPythonPackage rec {
+
+I did not know that had been split up, thanks!
