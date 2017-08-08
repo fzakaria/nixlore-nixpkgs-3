@@ -1,15 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoinarmory: init at 0.96.1
-Date: Tue, 08 Aug 2017 07:17:36 +0000
-Message-ID: <27974.c320872024@nixpkgs.nixlore.dev>
-In-Reply-To: <27974@nixpkgs.nixlore.dev>
-References: <27974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] hardening: fix #18995
+Date: Tue, 08 Aug 2017 07:20:21 +0000
+Message-ID: <28029.c320872701@nixpkgs.nixlore.dev>
+In-Reply-To: <28029@nixpkgs.nixlore.dev>
+References: <28029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27974#issuecomment-320872024
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029#issuecomment-320872701
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to leave out the libfcgi excision for now, since it appears there was a mismatch in versions. I'm still not sure what it's even used for.
+Why do you move hardening args before command line args, now that hardening is not enabled outside nix-build environment? AFAIK programs often overspecify `-O` flags, and `-O1` or `-O0` will mess with hardening.
