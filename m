@@ -1,37 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@compositional.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xen-4.8: update changed patch hash
-Date: Tue, 08 Aug 2017 17:49:06 +0000
-Message-ID: <28045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xen-4.8: update changed patch hash
+Date: Tue, 08 Aug 2017 17:49:07 +0000
+Message-ID: <28045.patch.57506bbb2800@nixpkgs.nixlore.dev>
+In-Reply-To: <28045@nixpkgs.nixlore.dev>
+References: <28045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28045/commits/57506bbb2800d5afcf02cc82efd81d3db67fff9c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The patch for a Xen 4.8 seems to have changed. The new patch is signed, and looks good as far as I can tell. This fixes the build for me locally.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/xen/4.8.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28045
-base-commit: 8c86ce707ec555bc2328906a86c83386fea4de4c
+diff --git a/pkgs/applications/virtualization/xen/4.8.nix b/pkgs/applications/virtualization/xen/4.8.nix
+index f6205f5c467a..3429545557ad 100644
+--- a/pkgs/applications/virtualization/xen/4.8.nix
++++ b/pkgs/applications/virtualization/xen/4.8.nix
+@@ -53,7 +53,7 @@ callPackage (import ./generic.nix (rec {
+       patches = [
+         (xsaPatch {
+           name = "216-qemuu";
+-          sha256 = "09gp980qdlfpfmxy0nk7ncyaa024jnrpzx9gpq2kah21xygy5ma1";
++          sha256 = "06w2iw1r5gip2bpbg19cziws965h9in0f6np74cr31f76yy30yxn";
+         })
+       ];
+       meta.description = "Xen's fork of upstream Qemu";
