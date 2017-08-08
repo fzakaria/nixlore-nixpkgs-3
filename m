@@ -1,43 +1,81 @@
 From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] hardening: make requested fixes
-Date: Tue, 08 Aug 2017 03:45:58 +0000
-Message-ID: <28029.patch.273ce83f29a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] hardening: simplify reporting of disabled flags
+Date: Tue, 08 Aug 2017 03:45:59 +0000
+Message-ID: <28029.patch.386e77dae9f5@nixpkgs.nixlore.dev>
 In-Reply-To: <28029@nixpkgs.nixlore.dev>
 References: <28029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029/commits/273ce83f29a24aefd8656dc3c031f56ba543376c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28029/commits/386e77dae9f5ba2cead9984ee737a8a6b7069bf5
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/cc-wrapper/add-flags.sh | 1 -
- pkgs/stdenv/generic/setup.sh               | 1 +
- 2 files changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/bintools-wrapper/add-hardening.sh | 10 ++--------
+ pkgs/build-support/cc-wrapper/add-hardening.sh       | 10 ++--------
+ 2 files changed, 4 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
-index 7dedacf52479..3137c7ca23dd 100644
---- a/pkgs/build-support/cc-wrapper/add-flags.sh
-+++ b/pkgs/build-support/cc-wrapper/add-flags.sh
-@@ -10,7 +10,6 @@ var_templates_list=(
-     NIX+CXXSTDLIB_COMPILE
-     NIX+CXXSTDLIB_LINK
-     NIX+GNATFLAGS_COMPILE
--    NIX+HARDENING_ENABLE
- )
- var_templates_bool=(
-     NIX+ENFORCE_NO_NATIVE
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 5f3808e95888..d7a4781448ae 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -7,6 +7,7 @@ fi
+diff --git a/pkgs/build-support/bintools-wrapper/add-hardening.sh b/pkgs/build-support/bintools-wrapper/add-hardening.sh
+index 0f62aa49542a..c81c3b2f2105 100644
+--- a/pkgs/build-support/bintools-wrapper/add-hardening.sh
++++ b/pkgs/build-support/bintools-wrapper/add-hardening.sh
+@@ -1,4 +1,3 @@
+-allHardeningFlags=(pie relro bindnow)
+ hardeningFlags=()
  
- : ${outputs:=out}
+ declare -A hardeningEnableMap=()
+@@ -11,19 +10,14 @@ for flag in ${NIX_@infixSalt@_HARDENING_ENABLE-}; do
+ done
  
-+
- ######################################################################
- # Hook handling.
+ # Remove unsupported flags.
+-if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-  declare -A hardeningDisableMap=()
+-fi
+ for flag in @hardening_unsupported_flags@; do
+-  [[ -n ${hardeningEnableMap[$flag]} ]] || continue
+-  if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-    hardeningDisableMap[$flag]=1
+-  fi
+   unset hardeningEnableMap[$flag]
+ done
  
+ if (( "${NIX_DEBUG:-0}" >= 1 )); then
+   # Determine which flags were effectively disabled so we can report below.
++  allHardeningFlags=(pie relro bindnow)
++  declare -A hardeningDisableMap=()
+   for flag in ${allHardeningFlags[@]}; do
+     if [[ -z "${hardeningEnableMap[$flag]-}" ]]; then
+       hardeningDisableMap[$flag]=1
+diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
+index 0b483c12e841..7fdfb615f7fa 100644
+--- a/pkgs/build-support/cc-wrapper/add-hardening.sh
++++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
+@@ -1,4 +1,3 @@
+-allHardeningFlags=(fortify stackprotector pie pic strictoverflow format)
+ hardeningCFlags=()
+ 
+ declare -A hardeningEnableMap=()
+@@ -11,19 +10,14 @@ for flag in ${NIX_@infixSalt@_HARDENING_ENABLE-}; do
+ done
+ 
+ # Remove unsupported flags.
+-if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-  declare -A hardeningDisableMap=()
+-fi
+ for flag in @hardening_unsupported_flags@; do
+-  [[ -n ${hardeningEnableMap[$flag]} ]] || continue
+-  if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-    hardeningDisableMap[$flag]=1
+-  fi
+   unset hardeningEnableMap[$flag]
+ done
+ 
+ if (( "${NIX_DEBUG:-0}" >= 1 )); then
+   # Determine which flags were effectively disabled so we can report below.
++  allHardeningFlags=(fortify stackprotector pie pic strictoverflow format)
++  declare -A hardeningDisableMap=()
+   for flag in ${allHardeningFlags[@]}; do
+     if [[ -z "${hardeningEnableMap[$flag]-}" ]]; then
+       hardeningDisableMap[$flag]=1
