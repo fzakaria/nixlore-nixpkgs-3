@@ -1,27 +1,26 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ld-wrapper: Optimize expanding rpath
-Date: Tue, 08 Aug 2017 18:55:13 +0000
-Message-ID: <27657.rc132001145@nixpkgs.nixlore.dev>
-In-Reply-To: <27657.patch.4964b104b946@nixpkgs.nixlore.dev>
-References: <27657@nixpkgs.nixlore.dev> <27657.patch.4964b104b946@nixpkgs.nixlore.dev>
+Subject: No "buildTarget" for buildPhase
+Date: Tue, 08 Aug 2017 19:13:28 +0000
+Message-ID: <28047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27657#discussion_r132001145
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28047
+X-GitHub-Login: LisannaAtHome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-> @@ -60,127 +62,102 @@ fi
-> [...]
-> +                case "$p" in
-> +                    -L/*)
-> +                        libDirs+=("${p:2}")
-> +                        ;;
-> +                    -l?*)
-> +                        libs["lib${p:2}.so"]=1
-> +                        ;;
-> +                    "$NIX_STORE"/*.so | "$NIX_STORE"/*.so.*)
+## Issue description
 
-@orivej It just occurred to me, say somebody does `$LD ... -o $out/lib/asdf.so`? Should we check that `[[ $prev != -* ]]`?
+Build phases like installPhase and checkPhase have various "target" variables which control the make target invoked during the phase.  But for some reason buildPhase does not.  Can this be added?
+
+### Workaround
+
+It looks like the current workaround is to use buildFlags instead (GNU HURD derivation does this: https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/gnu/hurd/default.nix#L82)
+
+## Technical details
+
+* Nixpkgs version: 17.03.1556.4d1e1d07f9
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28047
