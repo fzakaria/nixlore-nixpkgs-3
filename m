@@ -1,38 +1,78 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "Lukas Werling" <lukas.werling@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pcmanfm: build with gtk3
-Date: Tue, 08 Aug 2017 21:03:05 +0000
-Message-ID: <28048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pcmanfm: build with gtk3
+Date: Tue, 08 Aug 2017 21:03:06 +0000
+Message-ID: <28048.patch.11861b7c97af@nixpkgs.nixlore.dev>
+In-Reply-To: <28048@nixpkgs.nixlore.dev>
+References: <28048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28048/commits/11861b7c97af2c64761e68763dd3d13a1508fd4e
 X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pcmanfm works with both GTK 2 and 3. As recommended by #18559, I set it to build with GTK 3 per default.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/pcmanfm/default.nix   | 12 ++++++++++--
+ pkgs/development/libraries/libfm/default.nix | 13 +++++++++----
+ 2 files changed, 19 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28048
-base-commit: 8a2977676d19f756bdb9a5d9e72015cf8fd02297
+diff --git a/pkgs/applications/misc/pcmanfm/default.nix b/pkgs/applications/misc/pcmanfm/default.nix
+index 137d68d81711..8251c07206d4 100644
+--- a/pkgs/applications/misc/pcmanfm/default.nix
++++ b/pkgs/applications/misc/pcmanfm/default.nix
+@@ -1,5 +1,11 @@
+-{ stdenv, fetchurl, glib, gtk2, intltool, libfm, libX11, pango, pkgconfig }:
++{ stdenv, fetchurl, glib, intltool, libfm, libX11, pango, pkgconfig
++, withGtk3 ? true, gtk2, gtk3 }:
+ 
++let
++  libfm' = libfm.override { inherit withGtk3; };
++  gtk = if withGtk3 then gtk3 else gtk2;
++  inherit (stdenv.lib) optional;
++in
+ stdenv.mkDerivation rec {
+   name = "pcmanfm-1.2.5";
+   src = fetchurl {
+@@ -7,7 +13,9 @@ stdenv.mkDerivation rec {
+     sha256 = "0rxdh0dfzc84l85c54blq42gczygq8adhr3l9hqzy1dp530cm1hc";
+   };
+ 
+-  buildInputs = [ glib gtk2 intltool libfm libX11 pango pkgconfig ];
++  buildInputs = [ glib gtk intltool libfm' libX11 pango pkgconfig ];
++
++  configureFlags = optional withGtk3 "--with-gtk=3";
+ 
+   meta = with stdenv.lib; {
+     homepage = http://blog.lxde.org/?cat=28/;
+diff --git a/pkgs/development/libraries/libfm/default.nix b/pkgs/development/libraries/libfm/default.nix
+index c32866a0d26a..d42425c8e185 100644
+--- a/pkgs/development/libraries/libfm/default.nix
++++ b/pkgs/development/libraries/libfm/default.nix
+@@ -1,6 +1,8 @@
+-{ stdenv, fetchurl, glib, gtk2, intltool, menu-cache, pango, pkgconfig, vala_0_34
+-, extraOnly ? false }:
++{ stdenv, fetchurl, glib, intltool, menu-cache, pango, pkgconfig, vala_0_34
++, extraOnly ? false
++, withGtk3 ? false, gtk2, gtk3 }:
+ let
++    gtk = if withGtk3 then gtk3 else gtk2;
+     inherit (stdenv.lib) optional;
+ in
+ stdenv.mkDerivation rec {
+@@ -14,10 +16,13 @@ stdenv.mkDerivation rec {
+     sha256 = "0nlvfwh09gbq8bkbvwnw6iqr918rrs9gc9ljb9pjspyg408bn1n7";
+   };
+ 
+-  buildInputs = [ glib gtk2 intltool pango pkgconfig vala_0_34 ]
++  buildInputs = [ glib gtk intltool pango pkgconfig vala_0_34 ]
+                 ++ optional (!extraOnly) menu-cache;
+ 
+-  configureFlags = optional extraOnly "--with-extra-only";
++  configureFlags = [ (optional extraOnly "--with-extra-only")
++                     (optional withGtk3 "--with-gtk=3") ];
++
++  enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
+     homepage = http://blog.lxde.org/?cat=28/;
