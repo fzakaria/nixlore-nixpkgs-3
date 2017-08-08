@@ -1,17 +1,22 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix accelerate, updating to git versions
-Date: Tue, 08 Aug 2017 12:05:57 +0000
-Message-ID: <27617.c320935835@nixpkgs.nixlore.dev>
-In-Reply-To: <27617@nixpkgs.nixlore.dev>
-References: <27617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcjs / nodejs: Add back older 6.x node version for GHCJS
+Date: Tue, 08 Aug 2017 12:13:26 +0000
+Message-ID: <28017.rc131894608@nixpkgs.nixlore.dev>
+In-Reply-To: <28017.patch.f551ab540207@nixpkgs.nixlore.dev>
+References: <28017@nixpkgs.nixlore.dev> <28017.patch.f551ab540207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27617#issuecomment-320935835
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28017#discussion_r131894608
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a nix specific hack for `cuda` which is a duplicate of this which is already in master (#27615). I needed to update `cuda` here solely because these newer package versions also required newer `cuda` too - should be unnecessary after everything gets bumped.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2628,6 +2628,10 @@ with pkgs;
+>      libtool = darwin.cctools;
+>    };
+>  
+> +  nodejs-ghcjs = callPackage ../development/web/nodejs/v6-ghcjs.nix {
 
-The other issues should ameliorate after a Hackage release too, as Hackage packages are automatically packaged to nix.
+Can you add a comment linking to the relevant issues?
