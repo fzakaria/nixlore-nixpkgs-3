@@ -1,13 +1,13 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ahmedtd" <ahmedtd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makeWrapper: Fail loudly when misused
-Date: Tue, 08 Aug 2017 09:32:49 +0000
-Message-ID: <24944.rc131864395@nixpkgs.nixlore.dev>
-In-Reply-To: <24944.patch.e1d46c0c4d3b@nixpkgs.nixlore.dev>
-References: <24944@nixpkgs.nixlore.dev> <24944.patch.e1d46c0c4d3b@nixpkgs.nixlore.dev>
+Date: Tue, 08 Aug 2017 15:24:32 +0000
+Message-ID: <24944.rc131945632@nixpkgs.nixlore.dev>
+In-Reply-To: <24944.rc131864395@nixpkgs.nixlore.dev>
+References: <24944@nixpkgs.nixlore.dev> <24944.rc131864395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#discussion_r131864395
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#discussion_r131945632
+X-GitHub-Login: ahmedtd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,11 @@ Content-Transfer-Encoding: 8bit
 > +# assertExecutable FILE
 > +assertExecutable() {
 
-What happens if the given path is a symlink to an executable?
+It is handled properly.  Cases I just tested:
+
+  * non-executable file: Assertion failure
+  * symlink to non-executable file: Assertion failure
+  * executable file: Success
+  * symlink to executable file: Success
+  * traversable directory: Assertion failure
+  * symlink to traversable directory: Assertion failure
