@@ -1,159 +1,84 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] monitoring-plugins: rename from nagiosPluginsOfficial
-Date: Tue, 08 Aug 2017 02:25:31 +0000
-Message-ID: <28025.patch.f49aa9029755@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pywbem: init at 0.10.0
+Date: Tue, 08 Aug 2017 02:25:32 +0000
+Message-ID: <28025.patch.b6941c45009b@nixpkgs.nixlore.dev>
 In-Reply-To: <28025@nixpkgs.nixlore.dev>
 References: <28025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28025/commits/f49aa9029755bb0b0bd2a964528c7731b2d3f969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28025/commits/b6941c45009b5e02d2de7a89d3319df03d11ecf8
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream project has renamed itself.
-
-We now stick this into a folder where we can keep other shared monitoring plugins.
 ---
- .../nagios/plugins/official-2.x.nix           | 36 ----------
- pkgs/servers/monitoring/plugins/default.nix   | 71 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +-
- 3 files changed, 74 insertions(+), 37 deletions(-)
- delete mode 100644 pkgs/servers/monitoring/nagios/plugins/official-2.x.nix
- create mode 100644 pkgs/servers/monitoring/plugins/default.nix
+ .../python-modules/pywbem/default.nix         | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pywbem/default.nix
 
-diff --git a/pkgs/servers/monitoring/nagios/plugins/official-2.x.nix b/pkgs/servers/monitoring/nagios/plugins/official-2.x.nix
-deleted file mode 100644
-index 67c3954ef569..000000000000
---- a/pkgs/servers/monitoring/nagios/plugins/official-2.x.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{ stdenv, fetchurl, openssh, openssl }:
--
--stdenv.mkDerivation rec {
--  name = "nagios-plugins-${version}";
--  version = "2.2.0";
--
--  src = fetchurl {
--    url = "http://nagios-plugins.org/download/${name}.tar.gz";
--    sha256 = "074yia04py5y07sbgkvri10dv8nf41kqq1x6kmwqcix5vvm9qyy3";
--  };
--
--  # !!! Awful hack. Grrr... this of course only works on NixOS.
--  # Anyway the check that configure performs to figure out the ping
--  # syntax is totally impure, because it runs an actual ping to
--  # localhost (which won't work for ping6 if IPv6 support isn't
--  # configured on the build machine).
--  preConfigure= "
--    configureFlagsArray=(
--      --with-ping-command='/run/wrappers/bin/ping -4 -n -U -w %d -c %d %s'
--      --with-ping6-command='/run/wrappers/bin/ping -6 -n -U -w %d -c %d %s'
--    )
--  ";
--
--  postInstall = "ln -s libexec $out/bin";
--
--  # !!! make openssh a runtime dependency only
--  buildInputs = [ openssh openssl ];
--
--  meta = {
--    description = "Official plugins for Nagios";
--    homepage    = http://www.nagios.org/download/plugins;
--    license     = stdenv.lib.licenses.gpl2;
--    platforms   = stdenv.lib.platforms.linux;
--    maintainers = with stdenv.lib.maintainers; [ thoughtpolice relrod ];
--  };
--}
-diff --git a/pkgs/servers/monitoring/plugins/default.nix b/pkgs/servers/monitoring/plugins/default.nix
+diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
 new file mode 100644
-index 000000000000..808257ca121f
+index 000000000000..b728d4f6b943
 --- /dev/null
-+++ b/pkgs/servers/monitoring/plugins/default.nix
-@@ -0,0 +1,71 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook
-+, coreutils, gnugrep, gnused, lm_sensors, net_snmp, openssh, openssl, perl }:
++++ b/pkgs/development/python-modules/pywbem/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, libxml2
++, m2crypto, ply, pyyaml, six
++, httpretty, lxml, mock, pytest, requests
++}:
 +
-+with stdenv.lib;
-+
-+let
-+  majorVersion = "2.2";
-+  minorVersion = ".0";
-+
-+  binPath = makeBinPath [ coreutils gnugrep gnused lm_sensors net_snmp ];
-+
-+in stdenv.mkDerivation rec {
-+  name = "monitoring-plugins-${majorVersion}${minorVersion}";
++buildPythonPackage rec {
++  name  = "pywbem-${version}";
++  version = "0.10.0";
 +
 +  src = fetchFromGitHub {
-+    owner  = "monitoring-plugins";
-+    repo   = "monitoring-plugins";
-+    rev    = "v${majorVersion}";
-+    sha256 = "1pw7i6d2cnb5nxi2lbkwps2qzz04j9zd86fzpv9ka896b4aqrwv1";
++    owner  = "pywbem";
++    repo   = "pywbem";
++    rev    = "v${version}";
++    sha256 = "0jcwklip03xcni0dvsk9va8ilqz21g4fxwqd5kzvv91slaadfcym";
 +  };
 +
-+  # !!! Awful hack. Grrr... this of course only works on NixOS.
-+  # Anyway the check that configure performs to figure out the ping
-+  # syntax is totally impure, because it runs an actual ping to
-+  # localhost (which won't work for ping6 if IPv6 support isn't
-+  # configured on the build machine).
-+  preConfigure= ''
-+    substituteInPlace po/Makefile.in.in \
-+      --replace /bin/sh ${stdenv.shell}
++  propagatedBuildInputs = [ m2crypto ply pyyaml six ];
 +
-+    sed -i configure.ac \
-+      -e 's|^DEFAULT_PATH=.*|DEFAULT_PATH=\"\$out/bin:/run/wrappers/bin:${binPath}\"|'
++  checkInputs = [ httpretty lxml mock pytest requests ];
 +
-+    configureFlagsArray=(
-+      --with-ping-command='/run/wrappers/bin/ping -4 -n -U -w %d -c %d %s'
-+      --with-ping6-command='/run/wrappers/bin/ping -6 -n -U -w %d -c %d %s'
-+    )
++  # 1 test fails because it doesn't like running in our sandbox. Deleting the
++  # whole file is admittedly a little heavy-handed but at least the vast
++  # majority of tests are run.
++  checkPhase = ''
++    rm testsuite/testclient/networkerror.yaml
++
++    substituteInPlace makefile \
++      --replace "PYTHONPATH=." "" \
++      --replace '--cov $(package_name) --cov-config coveragerc' ""
++
++    for f in testsuite/test_cim_xml.py testsuite/validate.py ; do
++      substituteInPlace $f --replace "'xmllint" "'${stdenv.lib.getBin libxml2}/bin/xmllint"
++    done
++
++    make PATH=$PATH:${stdenv.lib.getBin libxml2}/bin test
 +  '';
 +
-+  # !!! make openssh a runtime dependency only
-+  buildInputs = [ net_snmp openssh openssl perl ];
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  enableParallelBuilding = true;
-+
-+  # For unknown reasons the installer tries executing $out/share and fails if
-+  # it doesn't succeed.
-+  # So we create it and remove it again later.
-+  preBuild = ''
-+    mkdir -p $out
-+    cat <<_EOF > $out/share
-+#!${stdenv.shell}
-+exit 0
-+_EOF
-+    chmod 755 $out/share
-+  '';
-+
-+  postInstall = ''
-+    rm $out/share
-+    ln -s libexec $out/bin
-+  '';
-+
-+  meta = {
-+    description = "Official monitoring plugins for Nagios/Ichinga/Sensu and others.";
-+    homepage    = https://www.monitoring-plugins.org;
-+    license     = licenses.gpl2;
-+    platforms   = platforms.linux;
-+    maintainers = with maintainers; [ thoughtpolice relrod ];
++  meta = with stdenv.lib; {
++    description = "Support for the WBEM standard for systems management.";
++    homepage = http://pywbem.github.io/pywbem/;
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ peterhoeg ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c2ad6955a4e8..2bf6c719145e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11339,7 +11339,9 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5a817b752925..6aca05cf2c56 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -29464,6 +29464,9 @@ EOF
+     };
+   };
  
-   munin = callPackage ../servers/monitoring/munin { };
- 
--  nagiosPluginsOfficial = callPackage ../servers/monitoring/nagios/plugins/official-2.x.nix { };
-+  monitoring-plugins = callPackage ../servers/monitoring/plugins { };
-+  nagiosPluginsOfficial = monitoring-plugins;
++  # We need "normal" libxml2 and not the python package by the same name.
++  pywbem = callPackage ../development/python-modules/pywbem { libxml2 = pkgs.libxml2; };
 +
-   inherit (callPackage ../servers/monitoring/plugins/labs_consol_de.nix { inherit (perlPackages) NetSNMP; })
-     check-nwc-health
-     check-ups-health;
+   unicorn = buildPythonPackage rec {
+     name  = "unicorn-${version}";
+     version = "1.0.1";
