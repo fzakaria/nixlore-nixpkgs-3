@@ -1,112 +1,76 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] check-nwc-health and check-ups-health: init at 20170804
-Date: Tue, 08 Aug 2017 02:25:29 +0000
-Message-ID: <28025.patch.39bf20e7a3d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] check-esxi-hardware: init at 20161013
+Date: Tue, 08 Aug 2017 02:25:30 +0000
+Message-ID: <28025.patch.6ddd4cec8051@nixpkgs.nixlore.dev>
 In-Reply-To: <28025@nixpkgs.nixlore.dev>
 References: <28025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28025/commits/39bf20e7a3d9828822fcb1c531c2abdb54dc7bd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28025/commits/6ddd4cec8051cfa02cca88b142c2a4eaf4499d7a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/plugins/labs_consol_de.nix     | 72 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/servers/monitoring/plugins/labs_consol_de.nix
+ pkgs/servers/monitoring/plugins/esxi.nix | 37 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/plugins/esxi.nix
 
-diff --git a/pkgs/servers/monitoring/plugins/labs_consol_de.nix b/pkgs/servers/monitoring/plugins/labs_consol_de.nix
+diff --git a/pkgs/servers/monitoring/plugins/esxi.nix b/pkgs/servers/monitoring/plugins/esxi.nix
 new file mode 100644
-index 000000000000..441d9595bbd1
+index 000000000000..312caab954bb
 --- /dev/null
-+++ b/pkgs/servers/monitoring/plugins/labs_consol_de.nix
-@@ -0,0 +1,72 @@
-+{ stdenv, fetchFromGitHub, buildPerlPackage, autoreconfHook, makeWrapper
-+, perl, NetSNMP, coreutils, gnused, gnugrep }:
++++ b/pkgs/servers/monitoring/plugins/esxi.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, python2Packages }:
 +
 +let
-+  owner = "lausser";
++  bName = "check_esxi_hardware";
++  pName = stdenv.lib.replaceStrings [ "_" ] [ "-" ] "${bName}";
 +
-+  glplugin = fetchFromGitHub {
-+    repo   = "GLPlugin";
-+    rev    = "b92a261ca4bf84e5b20d3025cc9a31ade03c474b";
-+    sha256 = "0kflnmpjmklq8fy2vf2h8qyvaiznymdi09z2h5qscrfi51xc9gmh";
-+    inherit owner;
++in python2Packages.buildPythonApplication rec {
++  name = "${pName}-${version}";
++  version = "20161013";
++
++  src = fetchFromGitHub {
++    owner  = "Napsty";
++    repo   = bName;
++    rev    = version;
++    sha256 = "19zybcg62dqcinixnp1p8zw916x3w7xvy6dlsmn347iigfa5s55s";
 +  };
 +
-+  generic = { pname, version, rev, sha256, description, ... } @ attrs:
-+  let
-+    attrs' = builtins.removeAttrs attrs [ "pname" "version" "rev" "sha256"];
-+  in perl.stdenv.mkDerivation rec {
-+    name = stdenv.lib.replaceStrings [ "-" ] [ "_" ] "${pname}-${version}";
++  dontBuild = true;
++  doCheck = false;
 +
-+    src = fetchFromGitHub {
-+      repo   = pname;
-+      inherit owner rev sha256;
-+    };
++  installPhase = ''
++    runHook preInstall
 +
-+    buildInputs = [ perl NetSNMP ];
++    install -Dm755 -t $out/bin                ${bName}.py
++    install -Dm644 -t $out/share/doc/${pName} README.md
 +
-+    nativeBuildInputs = [ autoreconfHook makeWrapper ];
++    runHook postInstall
++  '';
 +
-+    prePatch = with stdenv.lib; ''
-+      ln -s ${glplugin}/* GLPlugin
-+      substituteInPlace plugins-scripts/Makefile.am \
-+        --replace /bin/cat  ${getBin coreutils}/bin/cat \
-+        --replace /bin/echo ${getBin coreutils}/bin/echo \
-+        --replace /bin/grep ${getBin gnugrep}/bin/grep \
-+        --replace /bin/sed  ${getBin gnused}/bin/sed
-+    '';
++  propagatedBuildInputs = with python2Packages; [ pywbem ];
 +
-+    postInstall = ''
-+      test -d $out/libexec && ln -sr $out/libexec $out/bin
-+    '';
-+
-+    postFixup = ''
-+      for f in $out/bin/* ; do
-+        wrapProgram $f --prefix PERL5LIB : $PERL5LIB
-+      done
-+    '';
-+
-+    meta = with stdenv.lib; {
-+      homepage   = https://labs.consol.de/;
-+      license    = licenses.gpl2;
-+      maintainer = with maintainers; [ peterhoeg ];
-+      inherit description;
-+    };
-+  };
-+
-+in {
-+  check-nwc-health = generic {
-+    pname       = "check_nwc_health";
-+    version     = "20170804";
-+    rev         = "e959b412b5cf027c82a446668e026214fdcf8df3";
-+    sha256      = "11l74xw62g15rqrbf9ff2bfd5iw159gwhhgbkxwdqi8sp9j6navk";
-+    description = "Check plugin for network equipment.";
-+  };
-+
-+  check-ups-health = generic {
-+    pname       = "check_ups_health";
-+    version     = "20170804";
-+    rev         = "32a8a359ea46ec0d6f3b7aea19ddedaad63b04b9";
-+    sha256      = "05na48dxfxrg0i9185j1ck2795p0rw1zwcs8ra0f14cm0qw0lp4l";
-+    description = "Check plugin for UPSs.";
++  meta = with stdenv.lib; {
++    homepage = https://www.claudiokuenzler.com/nagios-plugins/;
++    license = licenses.gpl2;
++    maintainer = with maintainers; [ peterhoeg ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c26ba7c8263..2dc4b9c0ee73 100644
+index 2dc4b9c0ee73..c2ad6955a4e8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11340,6 +11340,9 @@ with pkgs;
-   munin = callPackage ../servers/monitoring/munin { };
- 
-   nagiosPluginsOfficial = callPackage ../servers/monitoring/nagios/plugins/official-2.x.nix { };
-+  inherit (callPackage ../servers/monitoring/plugins/labs_consol_de.nix { inherit (perlPackages) NetSNMP; })
-+    check-nwc-health
-+    check-ups-health;
+@@ -11346,6 +11346,8 @@ with pkgs;
  
    neo4j = callPackage ../servers/nosql/neo4j { };
  
++  check-esxi-hardware = callPackage ../servers/monitoring/plugins/esxi.nix {};
++
+   net_snmp = callPackage ../servers/monitoring/net-snmp {
+     # https://sourceforge.net/p/net-snmp/bugs/2712/
+     # remove after net-snmp > 5.7.3
