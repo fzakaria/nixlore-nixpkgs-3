@@ -1,35 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: fix typo in setup.sh
-Date: Wed, 09 Aug 2017 16:35:02 +0000
-Message-ID: <28079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: fix typo in setup.sh
+Date: Wed, 09 Aug 2017 16:35:03 +0000
+Message-ID: <28079.patch.17753fa005fe@nixpkgs.nixlore.dev>
+In-Reply-To: <28079@nixpkgs.nixlore.dev>
+References: <28079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28079/commits/17753fa005feafbcc798996989909ba563153034
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I think that's a typo!
-
-Thanks @andychu for finding it (cf https://github.com/oilshell/oil/issues/26 )!
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28079
-base-commit: 771f28bac804dfb6ebf99122bfe4e5393d9c278d
+ pkgs/stdenv/generic/setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 81ed1c635e17..b6bca3e1f562 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -750,7 +750,7 @@ configurePhase() {
+ buildPhase() {
+     runHook preBuild
+ 
+-    if [[ -z "$makeFlags" && ! ( -n "$makefile" || -e Makefile || -e makefile || -e GNUmakefile[[ ) ]]; then
++    if [[ -z "$makeFlags" && ! ( -n "$makefile" || -e Makefile || -e makefile || -e GNUmakefile ) ]]; then
+         echo "no Makefile, doing nothing"
+     else
+         # See https://github.com/NixOS/nixpkgs/pull/1354#issuecomment-31260409
