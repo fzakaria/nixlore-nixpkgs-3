@@ -1,39 +1,31 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] pythonPackages.zope_testrunner: Remove subunit dependency, no longer necessary since latest release
-Date: Wed, 09 Aug 2017 05:46:07 +0000
-Message-ID: <28059.patch.11288ee4f581@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] pythonPackages.aiohttp-cors: Remove zodb3 dependency
+Date: Wed, 09 Aug 2017 05:46:08 +0000
+Message-ID: <28059.patch.200b10fcee97@nixpkgs.nixlore.dev>
 In-Reply-To: <28059@nixpkgs.nixlore.dev>
 References: <28059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28059/commits/11288ee4f5810c7c3db4fa18f19c6e42cc623427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28059/commits/200b10fcee971e2cda86de277edcad0d29f7aca6
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zope_testrunner/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/zope_testrunner/default.nix b/pkgs/development/python-modules/zope_testrunner/default.nix
-index 6d4d8be48569..7f2af64d9159 100644
---- a/pkgs/development/python-modules/zope_testrunner/default.nix
-+++ b/pkgs/development/python-modules/zope_testrunner/default.nix
-@@ -6,7 +6,6 @@
- , zope_exceptions
- , zope_testing
- , six
--, subunit
- }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6df0af982957..b13fb6ac594e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -339,7 +339,7 @@ in {
+     # Requires network access
+     doCheck = false;
  
+-    propagatedBuildInputs = with self; [ zodb3 aiohttp ]
++    propagatedBuildInputs = with self; [ aiohttp ]
+       ++ optional (pythonOlder "3.5") typing;
  
-@@ -21,7 +20,7 @@ buildPythonPackage rec {
-     extension = "zip";
-   };
- 
--  propagatedBuildInputs = [ zope_interface zope_exceptions zope_testing six ] ++ stdenv.lib.optional (!isPy3k) subunit;
-+  propagatedBuildInputs = [ zope_interface zope_exceptions zope_testing six ];
- 
-   meta = with stdenv.lib; {
-     description = "A flexible test runner with layer support";
+     meta = {
