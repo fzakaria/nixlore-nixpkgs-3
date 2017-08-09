@@ -1,17 +1,37 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "kiloreux" <kiloreux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: Fix standalone gcc
-Date: Wed, 09 Aug 2017 01:12:09 +0000
-Message-ID: <28021.c321124223@nixpkgs.nixlore.dev>
-In-Reply-To: <28021@nixpkgs.nixlore.dev>
-References: <28021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg-full: enable opencore-amr
+Date: Wed, 09 Aug 2017 01:42:43 +0000
+Message-ID: <28054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28021#issuecomment-321124223
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28054
+X-GitHub-Login: kiloreux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently (at least when `qt5.qttools` is already built) `nix-shell '<nixpkgs>' -A qt5.qttools` fails with `mkdir: cannot create directory ‘/nix/store/…-qttools-…/bin’: Read-only file system` [here](https://github.com/NixOS/nixpkgs/blob/b48ffa33/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh#L126). If this could be fixed by not using `/nix/store` for temporary files (deleted [here](https://github.com/NixOS/nixpkgs/blob/b48ffa332bb9814a04a766072f25e08c3f5abe44/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh#L64)), this will also fix building `qjackctl`.
+###### Motivation for this change
+Eanble opencore-amr in ffmpeg-full
 
-Nevertheless, should I revert the aforementioned change (https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-318161946), or shall we fulfill its assumption that used libraries are not deleted from /nix/store, or both?
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28054
+base-commit: b48ffa332bb9814a04a766072f25e08c3f5abe44
