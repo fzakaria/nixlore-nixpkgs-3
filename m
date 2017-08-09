@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bad permissions on /tmp in disk images we build
-Date: Wed, 09 Aug 2017 03:07:57 +0000
-Message-ID: <28055.c321139997@nixpkgs.nixlore.dev>
-In-Reply-To: <28055@nixpkgs.nixlore.dev>
-References: <28055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sensu: nixos module - WIP
+Date: Wed, 09 Aug 2017 03:30:52 +0000
+Message-ID: <28026.c321142847@nixpkgs.nixlore.dev>
+In-Reply-To: <28026@nixpkgs.nixlore.dev>
+References: <28026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28055#issuecomment-321139997
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28026#issuecomment-321142847
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the culprit is `cptofs` in LKL. I opened an issue there (https://github.com/lkl/linux/issues/364) and will see what they say, or fix it myself if nobody bites.
+A quick comment to @cstrahan and @Mic92 (+ whoever else may have taken an interest in this) - please do not waste your time going through this in detail as it is still being changed.
+
+If you find any glaring bits, feel free to shout of course.
