@@ -1,55 +1,43 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv-setup: use `set -u`
-Date: Wed, 09 Aug 2017 17:15:16 +0000
-Message-ID: <28057.rc132247827@nixpkgs.nixlore.dev>
-In-Reply-To: <28057.rc132093312@nixpkgs.nixlore.dev>
-References: <28057@nixpkgs.nixlore.dev> <28057.rc132093312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/tor: add tor hidden service options
+Date: Wed, 09 Aug 2017 17:19:20 +0000
+Message-ID: <28081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28057#discussion_r132247827
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28081
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -13,35 +13,45 @@ set -o pipefail
-> [...]
-> +    local oldOpts="$(shopt -po nounset)"
-> +    set +u # For hook itself and fallback logic
-> +
->      local hookName="$1"
->      shift
->      local var="$hookName"
->      if [[ "$hookName" =~ Hook$ ]]; then var+=s; else var+=Hooks; fi
-> +    local -a "var=(\${$var[@]})"
+###### Motivation for this change
 
-It is surprising that bash is happy with option 1:
-```bash
-set -eu
-hooksVar=abcHooks
-hooksRef="${hooksVar}[@]"
-p() {
-    # option 1
-    local -a hooks="(\"\${$hooksVar[@]}\")"
-    # option 2
-    hooks=("${!hooksRef+${!hooksRef}}")
+Having to configure tor hidden services via the `extraConfig` did not look as nice in the configuration.
+This change allows to configure hidden services more conveniently.
 
-    echo "${#hooks[@]} item(s):"
-    for item in "${hooks[@]}"; do
-        printf '  %q\n' "$item"
-    done
-}
-# not empty
-abcHooks=('a b' 'c d')
-p
-# empty item
-abcHooks=('')
-p
-# empty array
-abcHooks=()
-p
-# undefined
-unset abcHooks
-p
-```
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+Since all changes are only related to generating torrc files i tested it on my local machine.
+I was able to generate valid torrc files and host hidden services using those.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28081
+base-commit: 10bcf0818f47b460d73c812ba50a2d50884bacd2
