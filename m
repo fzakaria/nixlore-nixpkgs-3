@@ -1,18 +1,35 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Fix support for qtbase-setup-hook
-Date: Wed, 09 Aug 2017 16:34:53 +0000
-Message-ID: <28065.c321310248@nixpkgs.nixlore.dev>
-In-Reply-To: <28065@nixpkgs.nixlore.dev>
-References: <28065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: fix typo in setup.sh
+Date: Wed, 09 Aug 2017 16:35:02 +0000
+Message-ID: <28079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28065#issuecomment-321310248
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28079
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin Thanks for merging! This allows us to take upon remaining issues without delaying buildable `staging`:
-1) let `patchelf --shrink-rpath` do this work of `ld-wrapper`
-2) fix `qtbase-setup-hook` to support `nix-shell '<nixpkgs>' -A qt5.qttools`
-3) ignore the argument to the linker after `-o` (https://github.com/NixOS/nixpkgs/pull/27657#pullrequestreview-55036322)
+###### Motivation for this change
+I think that's a typo!
+
+Thanks @andychu for finding it (cf https://github.com/oilshell/oil/issues/26 )!
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28079
+base-commit: 771f28bac804dfb6ebf99122bfe4e5393d9c278d
