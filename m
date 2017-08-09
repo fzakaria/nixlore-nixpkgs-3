@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "grantwwu" <grantwwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] pythonPackages cleanup
-Date: Wed, 09 Aug 2017 06:25:59 +0000
-Message-ID: <28059.c321164855@nixpkgs.nixlore.dev>
-In-Reply-To: <28059@nixpkgs.nixlore.dev>
-References: <28059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Initial attempt to update libtorrent
+Date: Wed, 09 Aug 2017 06:34:34 +0000
+Message-ID: <28058.c321166308@nixpkgs.nixlore.dev>
+In-Reply-To: <28058@nixpkgs.nixlore.dev>
+References: <28058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28059#issuecomment-321164855
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28058#issuecomment-321166308
+X-GitHub-Login: grantwwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Its good to get rid of that old muck. Is this causing a lot of rebuilds, that you based it on staging?
+This pull request is completely bogus.  I conflated libtorrent-rakshasa and libtorrent-rasterbar.
