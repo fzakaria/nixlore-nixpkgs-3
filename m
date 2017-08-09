@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miniupnpc: fix on darwin
-Date: Wed, 09 Aug 2017 03:38:39 +0000
-Message-ID: <28056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miniupnpc: fix on darwin
+Date: Wed, 09 Aug 2017 03:38:40 +0000
+Message-ID: <28056.patch.c7f14143c40d@nixpkgs.nixlore.dev>
+In-Reply-To: <28056@nixpkgs.nixlore.dev>
+References: <28056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28056/commits/c7f14143c40dacbd4ca464a67d3da5538bf4e1ca
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 For some reason miniupnpc needs libtool for static linking. Probably not ideal
 but it’s doing similar on other platforms as well (using ar).
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/miniupnpc/default.nix | 7 +++++--
+ pkgs/top-level/all-packages.nix             | 3 ++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28056
-base-commit: e9a2cfda7bfad1b58b5b316fda77c8be32ef283c
+diff --git a/pkgs/tools/networking/miniupnpc/default.nix b/pkgs/tools/networking/miniupnpc/default.nix
+index 09459e0e2834..2cca57121e91 100644
+--- a/pkgs/tools/networking/miniupnpc/default.nix
++++ b/pkgs/tools/networking/miniupnpc/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, which, cctools }:
+ 
+ let
+   generic = { version, sha256 }:
+@@ -10,11 +10,14 @@ let
+         inherit sha256;
+       };
+ 
++      nativeBuildInputs = [] ++
++        stdenv.lib.optionals stdenv.isDarwin [ which cctools ];
++
+       patches = stdenv.lib.optional stdenv.isFreeBSD ./freebsd.patch;
+ 
+       doCheck = !stdenv.isFreeBSD;
+ 
+-      installFlags = "PREFIX=$(out) INSTALLPREFIX=$(out)";
++      makeFlags = "PREFIX=$(out) INSTALLPREFIX=$(out)";
+ 
+       meta = {
+         homepage = http://miniupnp.free.fr/;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97cd763bb221..2da885c140cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3192,7 +3192,8 @@ with pkgs;
+ 
+   minissdpd = callPackage ../tools/networking/minissdpd { };
+ 
+-  inherit (callPackage ../tools/networking/miniupnpc { })
++  inherit (callPackage ../tools/networking/miniupnpc
++            { inherit (darwin) cctools; })
+     miniupnpc_1 miniupnpc_2;
+   miniupnpc = miniupnpc_1;
+ 
