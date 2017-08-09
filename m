@@ -1,27 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Shared monitoring plugins
-Date: Wed, 09 Aug 2017 09:24:27 +0000
-Message-ID: <28025.rc132132441@nixpkgs.nixlore.dev>
-In-Reply-To: <28025.rc131835418@nixpkgs.nixlore.dev>
-References: <28025@nixpkgs.nixlore.dev> <28025.rc131835418@nixpkgs.nixlore.dev>
+Subject: Re: aarch64 support on Jetson TX1
+Date: Wed, 09 Aug 2017 12:36:45 +0000
+Message-ID: <27602.c321242549@nixpkgs.nixlore.dev>
+In-Reply-To: <27602@nixpkgs.nixlore.dev>
+References: <27602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28025#discussion_r132132441
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27602#issuecomment-321242549
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -29464,6 +29464,25 @@ EOF
-> [...]
-> +    src = pkgs.fetchFromGitHub {
-> +      owner = "pywbem";
-> +      repo = "pywbem";
-> +      rev = "v${version}";
-> +      sha256 = "0jcwklip03xcni0dvsk9va8ilqz21g4fxwqd5kzvv91slaadfcym";
-> +    };
-> +    propagatedBuildInputs = with self; [ m2crypto ply pyyaml six ];
-> +    doCheck = false;
+Indeed `fdt_copy_node_names` doesn't seem to exist on the latest U-Boot environment and it's also ripped out from the sources, so that can't be relied on.
 
-That's likely because `buildPythonPackage` passes its own `checkPhase` to `stdenv.mkDerivation`.
+So indeed it could be best to package the U-Boots in nixpkgs.
