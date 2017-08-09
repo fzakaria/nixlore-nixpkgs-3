@@ -1,16 +1,55 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.54.1 -> 7.55.0
-Date: Wed, 09 Aug 2017 16:48:13 +0000
-Message-ID: <28073.c321313852@nixpkgs.nixlore.dev>
-In-Reply-To: <28073@nixpkgs.nixlore.dev>
-References: <28073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv-setup: use `set -u`
+Date: Wed, 09 Aug 2017 17:15:16 +0000
+Message-ID: <28057.rc132247827@nixpkgs.nixlore.dev>
+In-Reply-To: <28057.rc132093312@nixpkgs.nixlore.dev>
+References: <28057@nixpkgs.nixlore.dev> <28057.rc132093312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28073#issuecomment-321313852
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28057#discussion_r132247827
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good!
-This baby is all yours :D
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -13,35 +13,45 @@ set -o pipefail
+> [...]
+> +    local oldOpts="$(shopt -po nounset)"
+> +    set +u # For hook itself and fallback logic
+> +
+>      local hookName="$1"
+>      shift
+>      local var="$hookName"
+>      if [[ "$hookName" =~ Hook$ ]]; then var+=s; else var+=Hooks; fi
+> +    local -a "var=(\${$var[@]})"
+
+It is surprising that bash is happy with option 1:
+```bash
+set -eu
+hooksVar=abcHooks
+hooksRef="${hooksVar}[@]"
+p() {
+    # option 1
+    local -a hooks="(\"\${$hooksVar[@]}\")"
+    # option 2
+    hooks=("${!hooksRef+${!hooksRef}}")
+
+    echo "${#hooks[@]} item(s):"
+    for item in "${hooks[@]}"; do
+        printf '  %q\n' "$item"
+    done
+}
+# not empty
+abcHooks=('a b' 'c d')
+p
+# empty item
+abcHooks=('')
+p
+# empty array
+abcHooks=()
+p
+# undefined
+unset abcHooks
+p
+```
