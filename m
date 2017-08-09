@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faker: add ipaddress dependency for Python 2
-Date: Wed, 09 Aug 2017 06:41:52 +0000
-Message-ID: <28052.c321167541@nixpkgs.nixlore.dev>
-In-Reply-To: <28052@nixpkgs.nixlore.dev>
-References: <28052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc and gdb: fix clang build
+Date: Wed, 09 Aug 2017 06:49:41 +0000
+Message-ID: <28050.c321168852@nixpkgs.nixlore.dev>
+In-Reply-To: <28050@nixpkgs.nixlore.dev>
+References: <28050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28052#issuecomment-321167541
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28050#issuecomment-321168852
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+@Ericson2314 Is this really how we're supposed to be fixing this?
