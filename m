@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.5.0 -> 1.5.1
-Date: Wed, 09 Aug 2017 09:01:52 +0000
-Message-ID: <28064.c321197286@nixpkgs.nixlore.dev>
-In-Reply-To: <28064@nixpkgs.nixlore.dev>
-References: <28064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: Fix support for qtbase-setup-hook
+Date: Wed, 09 Aug 2017 09:19:33 +0000
+Message-ID: <28065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28064#issuecomment-321197286
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28065
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@couchemar, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ankhers, @the-kenny and @ericbmerritt to be potential reviewers.
+Revert https://github.com/NixOS/nixpkgs/pull/27657#issuecomment-318161946 due to https://github.com/NixOS/nixpkgs/pull/28021#issuecomment-321045542.
+
+I have confirmed that this fixes build of `qjackctl`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28065
+base-commit: 7a6d4f47105379ab2638779aa30250de9e132023
