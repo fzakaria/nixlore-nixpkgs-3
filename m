@@ -1,37 +1,37 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] motu-client: 1.0.8 -> 1.4.0
-Date: Wed, 09 Aug 2017 08:13:55 +0000
-Message-ID: <28062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] motu-client: 1.0.8 -> 1.4.0
+Date: Wed, 09 Aug 2017 08:13:56 +0000
+Message-ID: <28062.patch.38f3153caa17@nixpkgs.nixlore.dev>
+In-Reply-To: <28062@nixpkgs.nixlore.dev>
+References: <28062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28062/commits/38f3153caa17c6f3d0445e5e55696cc041e60e9a
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/misc/motu-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28062
-base-commit: 90282d95bd5c468a10bd06315023830a752918e2
+diff --git a/pkgs/applications/science/misc/motu-client/default.nix b/pkgs/applications/science/misc/motu-client/default.nix
+index b5e9fa6a51ee..0d5c79fde900 100644
+--- a/pkgs/applications/science/misc/motu-client/default.nix
++++ b/pkgs/applications/science/misc/motu-client/default.nix
+@@ -1,11 +1,11 @@
+ { python27Packages, fetchurl, lib } :
+ python27Packages.buildPythonApplication rec {
+   name = "motu-client-${version}";
+-  version = "1.0.8";
++  version = "1.4.00";
+ 
+   src = fetchurl {
+-    url = "https://github.com/quiet-oceans/motuclient-setuptools/archive/${name}.tar.gz";
+-    sha256 = "1naqmav312agn72iad9kyxwscn2lz4v1cfcqqi1qcgvc82vnwkw2";
++    url = "https://github.com/quiet-oceans/motuclient-setuptools/archive/${version}.tar.gz";
++    sha256 = "0v0h90mylhaamd1vm4nc64q63vmlafhijm47hs0xfam33y1q2yvb";
+   };
+ 
+   meta = with lib; {
