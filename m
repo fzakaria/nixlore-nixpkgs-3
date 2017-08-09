@@ -1,15 +1,22 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GHC Head updates
-Date: Wed, 09 Aug 2017 09:10:15 +0000
-Message-ID: <28044.c321199202@nixpkgs.nixlore.dev>
-In-Reply-To: <28044@nixpkgs.nixlore.dev>
-References: <28044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Shared monitoring plugins
+Date: Wed, 09 Aug 2017 09:21:05 +0000
+Message-ID: <28025.rc132131648@nixpkgs.nixlore.dev>
+In-Reply-To: <28025.rc131835075@nixpkgs.nixlore.dev>
+References: <28025@nixpkgs.nixlore.dev> <28025.rc131835075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28044#issuecomment-321199202
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28025#discussion_r132131648
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build seems to work correctly with these changes.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -29464,6 +29464,25 @@ EOF
+>      };
+>    };
+>  
+> +  pywbem = buildPythonPackage rec {
+
+Done
