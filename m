@@ -1,15 +1,21 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpc: fix on darwin
-Date: Wed, 09 Aug 2017 22:08:11 +0000
-Message-ID: <28056.merged.1502316491@nixpkgs.nixlore.dev>
-In-Reply-To: <28056@nixpkgs.nixlore.dev>
-References: <28056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix typo in setup.sh
+Date: Wed, 09 Aug 2017 22:21:04 +0000
+Message-ID: <28079.r55390950@nixpkgs.nixlore.dev>
+In-Reply-To: <28079@nixpkgs.nixlore.dev>
+References: <28079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28056
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28079#pullrequestreview-55390950
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5f0c4f840fb16014be906029efccdb3058cb04b.
+Approved.
+
+Indeed it's a typo. I also fixed in https://github.com/NixOS/nixpkgs/pull/28057 if we want to avoid less rebuilds....but we've had a lot already so whatever.
+
+Good catch!
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
