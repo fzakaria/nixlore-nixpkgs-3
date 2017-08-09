@@ -1,17 +1,40 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use of `throw` in all-packages.nix breaks nix-build with almost no information given
-Date: Wed, 09 Aug 2017 16:44:52 +0000
-Message-ID: <28076.c321312907@nixpkgs.nixlore.dev>
-In-Reply-To: <28076@nixpkgs.nixlore.dev>
-References: <28076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix GHC 7.10 config of vector and tasty-ant-xml
+Date: Wed, 09 Aug 2017 16:45:15 +0000
+Message-ID: <28080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28076#issuecomment-321312907
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28080
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only case in which I could see this happening is if your `nix-build` invocation is trying to build an attrset that includes all of our packages. Are you not passing `-A` into it, or is an attrset somehow sneaking into the thing it sees? If `nix-build` encounters an attrset it'll try to build derivations as keys, so if you're re-exporting nixpkgs somehow, you'll see the behavior.
+###### Motivation for this change
 
-As an example, I've been using `nix-build -A foo` against nixpkgs (it's my primary way of testing things I contribute) for ages since that `throw` appeared and it's never caused me issues.
+They don’t built without this change :)
+
+###### Things done
+
+Updated the GHC 7.10 config of vector and tasty-ant-xml.
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28080
+base-commit: e204bef48775e8618f4497c80b79aa8730c97b2c
