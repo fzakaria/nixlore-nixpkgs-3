@@ -1,40 +1,72 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "Tom Smeets" <Tom.TSmeets@Gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/environment: make default shell aliases overridable
-Date: Wed, 09 Aug 2017 13:03:06 +0000
-Message-ID: <28072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/environment: make default shell aliases overridable
+Date: Wed, 09 Aug 2017 13:03:07 +0000
+Message-ID: <28072.patch.6002ccd9362a@nixpkgs.nixlore.dev>
+In-Reply-To: <28072@nixpkgs.nixlore.dev>
+References: <28072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28072/commits/6002ccd9362adb475dfd68f6d4df7cec0523519c
 X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This fixes issue [#24560](https://github.com/NixOS/nixpkgs/issues/24560)
+by moving the predefined shellAliases to the `environment.shellAliases`
+option definition.
 
-This fixes issue #24560 by moving the predefined shellAliases to the `environment.shellAliases` option definition.
-
-I also used a custom merge function, such that the defaults only get overridden when the user defines an alternative.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I also used a custom merge function, such that the defaults only get
+overridden when the user defines an alternative.
 ---
+ nixos/modules/config/shells-environment.nix | 13 ++++++++++---
+ nixos/modules/programs/shell.nix            |  6 ------
+ 2 files changed, 10 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28072
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+index 65f2e5d7af99..16f0916c9bcc 100644
+--- a/nixos/modules/config/shells-environment.nix
++++ b/nixos/modules/config/shells-environment.nix
+@@ -106,15 +106,22 @@ in
+       type = types.lines;
+     };
+ 
+-    environment.shellAliases = mkOption {
+-      default = {};
++    environment.shellAliases = mkOption rec {
++      default = {
++        ls = "ls --color=tty";
++        ll = "ls -l";
++        l  = "ls -alh";
++      };
+       example = { ll = "ls -l"; };
+       description = ''
+         An attribute set that maps aliases (the top level attribute names in
+         this option) to command strings or directly to build outputs. The
+         aliases are added to all users' shells.
+       '';
+-      type = types.attrs; # types.attrsOf types.stringOrPath;
++      type = types.attrs // {
++        # merge aliases defined by the user and the defaults
++        merge = loc: defs: default // types.attrs.merge loc defs;
++      };
+     };
+ 
+     environment.binsh = mkOption {
+diff --git a/nixos/modules/programs/shell.nix b/nixos/modules/programs/shell.nix
+index d8845fd8f446..35e8147b5366 100644
+--- a/nixos/modules/programs/shell.nix
++++ b/nixos/modules/programs/shell.nix
+@@ -14,12 +14,6 @@ in
+ 
+   config = {
+ 
+-    environment.shellAliases =
+-      { ls = "ls --color=tty";
+-        ll = "ls -l";
+-        l  = "ls -alh";
+-      };
+-
+     environment.shellInit =
+       ''
+         # Set up the per-user profile.
