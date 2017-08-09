@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "CrushedPixel" <CrushedPixel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: add lame support
-Date: Wed, 09 Aug 2017 10:36:16 +0000
-Message-ID: <28068.c321218514@nixpkgs.nixlore.dev>
-In-Reply-To: <28068@nixpkgs.nixlore.dev>
-References: <28068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] check_ssl_cert: init at 1.51.0
+Date: Wed, 09 Aug 2017 10:40:13 +0000
+Message-ID: <28069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28068#issuecomment-321218514
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28069
+X-GitHub-Login: CrushedPixel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll probably make a separate PR regarding my two comments
+Added package for nagios plugin check_ssl_cert
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28069
+base-commit: 345b35c48af0c6534fc649ef4b2050ebf0b91d50
