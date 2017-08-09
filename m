@@ -1,44 +1,45 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] pythonPackages.hypatia: Remove outdated package
-Date: Wed, 09 Aug 2017 05:46:24 +0000
-Message-ID: <28059.patch.6442d869ede3@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] pythonPackages.pyramid_tm: Remove outdated package
+Date: Wed, 09 Aug 2017 05:46:25 +0000
+Message-ID: <28059.patch.8b1244b9465c@nixpkgs.nixlore.dev>
 In-Reply-To: <28059@nixpkgs.nixlore.dev>
 References: <28059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28059/commits/6442d869ede3677944268bf8ed123da2a8848665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28059/commits/8b1244b9465c2e4c47b38aecd8d0d1ce11f3c9c9
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
+ pkgs/top-level/python-packages.nix | 16 ----------------
+ 1 file changed, 16 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1cdfdceb6f4e..92b03349c267 100644
+index 92b03349c267..6f5974838ff7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8366,21 +8366,6 @@ in {
-     };
+@@ -8057,22 +8057,6 @@ in {
    };
  
--  hypatia = buildPythonPackage rec {
--    name = "hypatia-0.3";
+ 
+-  pyramid_tm = buildPythonPackage rec {
+-    name = "pyramid_tm-0.10";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/h/hypatia/${name}.tar.gz";
--      sha256 = "fb4d394eeac4b06ff2259cada6174aebbe77edd243ffd1deda320cb327f98bd9";
+-      url = "mirror://pypi/p/pyramid_tm/${name}.tar.gz";
+-      sha256 = "99528c54accf2bd5860d10634fe8972e8375b2d0f50ee08f208ed0484ffafc1d";
 -    };
 -
--    buildInputs = with self; [ zope_interface zodb ];
--
+-    propagatedBuildInputs = with self; [ transaction pyramid ];
 -    meta = {
--      maintainers = with maintainers; [ domenkozar ];
+-      maintainers = with maintainers; [ garbas domenkozar matejc ];
+-      platforms = platforms.all;
 -    };
 -  };
 -
- 
-   zope_copy = buildPythonPackage rec {
-     name = "zope.copy-4.0.2";
+-
+   pyramid_multiauth = buildPythonPackage rec {
+     name = "pyramid_multiauth-${version}";
+     version = "0.8.0";
