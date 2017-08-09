@@ -1,49 +1,41 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] pythonPackages.zodb3: Remove outdated package
-Date: Wed, 09 Aug 2017 05:46:17 +0000
-Message-ID: <28059.patch.4d9b34a1fbb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] pythonPackages.zope_tales: Remove outdated package
+Date: Wed, 09 Aug 2017 05:46:18 +0000
+Message-ID: <28059.patch.ef9544003ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <28059@nixpkgs.nixlore.dev>
 References: <28059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28059/commits/4d9b34a1fbb8744b979ee73f730f1bf11d48b111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28059/commits/ef9544003ae5bbd4130c6ca228e5fab3ac64da75
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 20 --------------------
- 1 file changed, 20 deletions(-)
+ pkgs/top-level/python-packages.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 687a2c2a4f08..ebf7d34c3f2d 100644
+index ebf7d34c3f2d..414c279383fc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -24792,26 +24792,6 @@ EOF
-     };
+@@ -8813,18 +8813,6 @@ in {
+ 
    };
  
--  zodb3 = buildPythonPackage rec {
--    name = "zodb3-${version}";
--    version = "3.11.0";
--    disabled = isPyPy;
+-  zope_tales = buildPythonPackage rec {
+-    name = "zope.tales-4.0.2";
+-
+-    propagatedBuildInputs = with self; [ zope_interface six zope_testrunner ];
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/Z/ZODB3/ZODB3-${version}.tar.gz";
--      sha256 = "b5767028e732c619f45c27189dd001e14ec155d7984807991fce751b35b4fcb0";
--    };
--
--    propagatedBuildInputs = with self; [ manuel transaction zc_lockfile zconfig zdaemon zope_interface zope_event BTrees persistent ZEO ];
--
--    meta = {
--      description = "An object-oriented database for Python";
--      homepage = http://pypi.python.org/pypi/ZODB3;
--      license = licenses.zpl20;
--      maintainers = with maintainers; [ goibhniu ];
+-      url = "mirror://pypi/z/zope.tales/${name}.zip";
+-      sha256 = "c0485f09c3f23c7a0ceddabcb02d4a40ebecf8f8f36c87fa9a02c415f96c969e";
 -    };
 -  };
 -
-   zodb = buildPythonPackage rec {
-     name = "zodb-${version}";
-     disabled = isPyPy;
+-
+   zope_deprecation = buildPythonPackage rec {
+     name = "zope.deprecation-4.1.2";
+ 
