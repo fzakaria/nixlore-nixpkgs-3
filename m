@@ -1,15 +1,22 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Use openssl 1.1 by default
-Date: Mon, 31 Jul 2017 22:17:51 +0000
-Message-ID: <22357.c319212680@nixpkgs.nixlore.dev>
-In-Reply-To: <22357@nixpkgs.nixlore.dev>
-References: <22357@nixpkgs.nixlore.dev>
+Subject: Re: /tmp has wrong permissions on install
+Date: Wed, 09 Aug 2017 00:55:53 +0000
+Message-ID: <22413.c321122043@nixpkgs.nixlore.dev>
+In-Reply-To: <22413@nixpkgs.nixlore.dev>
+References: <22413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357#issuecomment-319212680
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22413#issuecomment-321122043
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] Mostly reminder to myself: erlang < R20 needs patching
+I'm seeing this in images I'm building on a recent nixpkgs from a few days ago. Not sure if it's related, but I'm getting:
+
+```
+[root@hostname:~]# ls -ld /tmp/
+drwxr-xr-t 12 root root 4096 Aug  8 20:52 /tmp/    
+```
+
+@globin could this be related to tmpfiles stuff repermissioning the `/tmp` on the image?
