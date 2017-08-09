@@ -1,15 +1,37 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtorrentRasterbar 1.1.1 -> 1.1.4
-Date: Wed, 09 Aug 2017 06:57:59 +0000
-Message-ID: <28061.c321170400@nixpkgs.nixlore.dev>
-In-Reply-To: <28061@nixpkgs.nixlore.dev>
-References: <28061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] motu-client: 1.0.8 -> 1.4.0
+Date: Wed, 09 Aug 2017 08:13:55 +0000
+Message-ID: <28062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28061#issuecomment-321170400
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28062
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grantwwu, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @fpletz and @ebzzry to be potential reviewers.
+###### Motivation for this change
+
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28062
+base-commit: 90282d95bd5c468a10bd06315023830a752918e2
