@@ -1,33 +1,39 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpdris2: move mutagen to `pythonPath`
-Date: Wed, 09 Aug 2017 08:14:00 +0000
-Message-ID: <28063.patch.200e7d836014@nixpkgs.nixlore.dev>
-In-Reply-To: <28063@nixpkgs.nixlore.dev>
-References: <28063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir: 1.5.0 -> 1.5.1
+Date: Wed, 09 Aug 2017 09:01:50 +0000
+Message-ID: <28064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28063/commits/200e7d836014272e456f278623dfbdbd6db4d573
-X-GitHub-Login: casey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28064
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/mpdris2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/audio/mpdris2/default.nix b/pkgs/tools/audio/mpdris2/default.nix
-index ed3361ac244e..c326533ece14 100644
---- a/pkgs/tools/audio/mpdris2/default.nix
-+++ b/pkgs/tools/audio/mpdris2/default.nix
-@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [ intltool autoreconfHook pythonPackages.wrapPython ];
--  propagatedBuildInputs = with pythonPackages; [ python pygtk dbus-python mutagen ];
--  pythonPath = with pythonPackages; [ mpd pygtk dbus-python notify ];
-+  propagatedBuildInputs = with pythonPackages; [ python pygtk dbus-python  ];
-+  pythonPath = with pythonPackages; [ mpd pygtk dbus-python notify mutagen ];
-   postInstall = "wrapPythonPrograms";
- 
-   meta = with stdenv.lib; {
+Elixir is updated to most recent version. 
+Also homepage URL is updated, because there is permanent redirect from HTTP to HTTPS, so HTTP URL is absurd.
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28064
+base-commit: 90282d95bd5c468a10bd06315023830a752918e2
