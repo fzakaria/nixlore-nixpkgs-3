@@ -1,113 +1,99 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] pythonPackages.zodb: 4.0.1 -> 5.2.4
-Date: Wed, 09 Aug 2017 05:46:28 +0000
-Message-ID: <28059.patch.cc978da55bb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] vulnix: use zodb from pythonPackages
+Date: Wed, 09 Aug 2017 05:46:29 +0000
+Message-ID: <28059.patch.bea27dd6f11d@nixpkgs.nixlore.dev>
 In-Reply-To: <28059@nixpkgs.nixlore.dev>
 References: <28059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28059/commits/cc978da55bb7a1896684b8f8e36dde9c80a3e792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28059/commits/bea27dd6f11d86488a9b3925a98438f5384ec727
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zodb/default.nix           | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +----------
- 2 files changed, 49 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/zodb/default.nix
+ pkgs/tools/security/vulnix/default.nix      | 10 ++---
+ pkgs/tools/security/vulnix/requirements.nix | 47 ---------------------
+ 2 files changed, 3 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/tools/security/vulnix/requirements.nix
 
-diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
-new file mode 100644
-index 000000000000..a4855c23865c
---- /dev/null
-+++ b/pkgs/development/python-modules/zodb/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv
-+, fetchPypi
-+, buildPythonPackage
-+, isPy3k
-+, zope_testrunner
-+, transaction
-+, six
-+, wheel
-+, zope_interface
-+, zodbpickle
-+, zconfig
-+, persistent
-+, zc_lockfile
-+, BTrees
-+, manuel
-+}:
-+
-+buildPythonPackage rec {
-+    pname = "ZODB";
-+    version = "5.2.4";
-+    name = "${pname}-${version}";
-+
-+    src = fetchPypi {
-+      inherit pname version;
-+      sha256 = "1pya0inkkxaqmi14gp796cidf894nz64n603zk670jj9xz0wkhgc";
-+    };
-+
-+    propagatedBuildInputs = [
-+      manuel
-+      transaction
-+      zope_testrunner
-+      six
-+      wheel
-+      zope_interface
-+      zodbpickle
-+      zconfig
-+      persistent
-+      zc_lockfile
-+      BTrees
-+    ];
-+
-+    meta = with stdenv.lib; {
-+      description = "Zope Object Database: object database and persistence";
-+      homepage = http://pypi.python.org/pypi/ZODB;
-+      license = licenses.zpl21;
-+      maintainers = with maintainers; [ goibhniu ];
-+    };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 827a1b91084a..58bbef3a42b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -24632,33 +24632,7 @@ EOF
-     };
-   };
+diff --git a/pkgs/tools/security/vulnix/default.nix b/pkgs/tools/security/vulnix/default.nix
+index a058c2ee1a87..1beb2268fc6c 100644
+--- a/pkgs/tools/security/vulnix/default.nix
++++ b/pkgs/tools/security/vulnix/default.nix
+@@ -1,10 +1,6 @@
+-{ stdenv, pythonPackages, fetchurl, callPackage, nix, }:
++{ stdenv, pythonPackages, fetchurl, callPackage, nix }:
  
--  zodb = buildPythonPackage rec {
--    name = "zodb-${version}";
--    disabled = isPyPy;
+-let
+-  external = callPackage ./requirements.nix {
+-    inherit pythonPackages;
+-  };
+-in pythonPackages.buildPythonApplication rec{
++pythonPackages.buildPythonApplication rec {
+   name = "${pname}-${version}";
+   pname = "vulnix";
+   version = "1.2.2";
+@@ -28,7 +24,7 @@ in pythonPackages.buildPythonApplication rec{
+     lxml
+     pyyaml
+     requests
+-    external.zodb
++    zodb
+   ]);
+ 
+   checkPhase = "py.test";
+diff --git a/pkgs/tools/security/vulnix/requirements.nix b/pkgs/tools/security/vulnix/requirements.nix
+deleted file mode 100644
+index 716b0aac51e7..000000000000
+--- a/pkgs/tools/security/vulnix/requirements.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ pythonPackages, fetchurl, stdenv }:
 -
--    version = "4.0.1";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/Z/ZODB/ZODB-${version}.tar.gz";
--      sha256 = "c5d8ffcca37ab4d0a9bfffead6228d58c00cf1c78135abc98a8dbf05b8c8fb58";
+-rec {
+-  zodb = pythonPackages.buildPythonPackage {
+-    name = "ZODB-5.2.0";
+-    src = fetchurl {
+-      url = "https://pypi.python.org/packages/1e/47/2f17075ca94a4a537ebd8e195c458456ef49aa67355ec805e478b8ad1959/ZODB-5.2.0.tar.gz";
+-      sha256 = "11l495lyym2fpvalj18yvcqwnsp8gyp18sgv5v575k4s2035lz0x";
 -    };
+-    doCheck = false;
+-    propagatedBuildInputs = [
+-      transaction
+-    ] ++ (with pythonPackages; [
+-      six
+-      wheel
+-      zope_interface
+-      zodbpickle
+-      zconfig
+-      persistent
+-      zc_lockfile
+-      BTrees
+-    ]);
 -
--    propagatedBuildInputs = with self; [ manuel transaction zc_lockfile zconfig zdaemon zope_interface persistent BTrees ]
--      ++ optionals isPy3k [ zodbpickle ];
--
--    preCheck = if isPy3k then ''
--      # test failure on py3.4
--      rm src/ZODB/tests/testDB.py
--      rm src/ZODB/tests/test_fsdump.py # Error with Python 3.6
--    '' else "";
--
--    meta = {
--      description = "An object-oriented database for Python";
--      homepage = http://pypi.python.org/pypi/ZODB;
--      license = licenses.zpl20;
--      maintainers = with maintainers; [ goibhniu ];
+-    meta = with stdenv.lib; {
+-      license = licenses.zpl21;
+-      description = "Zope Object Database: object database and persistence";
 -    };
 -  };
-+  zodb = callPackage ../development/python-modules/zodb {};
- 
-   zodbpickle = callPackage ../development/python-modules/zodbpickle {};
- 
+-
+-  transaction = pythonPackages.buildPythonPackage {
+-    name = "transaction-2.0.3";
+-    src = fetchurl {
+-      url = "https://pypi.python.org/packages/8c/af/3ffafe85bcc93ecb09459f3f2bd8fbe142e9ab34048f9e2774543b470cbd/transaction-2.0.3.tar.gz";
+-      sha256 = "67bfb81309ba9717edbb2ca2e5717c325b78beec0bf19f44e5b4b9410f82df7f";
+-    };
+-    propagatedBuildInputs = with pythonPackages; [
+-      zope_interface
+-      six
+-      wheel
+-      mock
+-    ];
+-    meta = with stdenv.lib; {
+-      license = licenses.zpl21;
+-      description = "Transaction management for Python";
+-    };
+-  };
+-}
