@@ -1,24 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv-setup: use `set -u`
-Date: Wed, 09 Aug 2017 19:33:11 +0000
-Message-ID: <28057.rc132283634@nixpkgs.nixlore.dev>
-In-Reply-To: <28057.patch.81194eef45e2@nixpkgs.nixlore.dev>
-References: <28057@nixpkgs.nixlore.dev> <28057.patch.81194eef45e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpc: fix on darwin
+Date: Wed, 09 Aug 2017 19:44:25 +0000
+Message-ID: <28056.c321361222@nixpkgs.nixlore.dev>
+In-Reply-To: <28056@nixpkgs.nixlore.dev>
+References: <28056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28057#discussion_r132283634
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28056#issuecomment-321361222
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -987,3 +1041,6 @@ runHook userHook
->  
->  
->  dumpVars
-> +
-> +# Disable nounset for nix-shell.
-> +set +u
+The binary doesn't work for me.
 
-We should probably make `nix-shell` do this, like it does for `set -e`.
+```
+/nix/store/1hg5k2yfwicf9n1iqwsxj7g628fm64r5-miniupnpc-1.9.20160209/bin/upnpc
+dyld: Library not loaded: /usr/lib/libminiupnpc.16.dylib
+  Referenced from: /nix/store/1hg5k2yfwicf9n1iqwsxj7g628fm64r5-miniupnpc-1.9.20160209/bin/upnpc
+  Reason: image not found
+Trace/BPT trap: 5
+```
