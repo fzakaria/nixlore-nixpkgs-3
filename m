@@ -1,15 +1,33 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-copy-closure has a hidden dependency on ssh
-Date: Thu, 10 Aug 2017 12:40:07 +0000
-Message-ID: <26973.c321539358@nixpkgs.nixlore.dev>
-In-Reply-To: <26973@nixpkgs.nixlore.dev>
-References: <26973@nixpkgs.nixlore.dev>
+Subject: Re: lxappearance unable to save gtk2 settings
+Date: Thu, 10 Aug 2017 18:11:54 +0000
+Message-ID: <26909.c321630875@nixpkgs.nixlore.dev>
+In-Reply-To: <26909@nixpkgs.nixlore.dev>
+References: <26909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26973#issuecomment-321539358
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26909#issuecomment-321630875
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime, for anyone blocked by this issue (as I was), I have made the following dirty wrapper around nix that adds `ssh` to the PATH of `nix-copy-closure`: https://github.com/Nadrieril/dotfiles/blob/67061b004fa5c3c1f7f498f200b9bddfb6bee11c/.config/nixpkgs/overlays/11-nix-wrapper.nix
+@Nobabs27 you can try the following in your configuration.nix for reverting the package to 0.6.2:
+
+```nix
+  nixpkgs.config.packageOverrides = pkgs:
+  { lxappearance = pkgs.lxappearance.overrideAttrs(old: rec {
+      name = "lxappearance-0.6.2";
+      src = pkgs.fetchurl {
+        url = "mirror://sourceforge/project/lxde/LXAppearance/${name}.tar.xz";
+        sha256 = "07r0xbi6504zjnbpan7zrn7gi4j0kbsqqfpj8v2x94gr05p16qj4";
+      };
+    });
+  };
+```
+
+And if the themes are installed via configuration.nix as well can you try launching lxappearance with the following command and see if they are found:
+
+```shell
+$ GTK_DATA_PREFIX=/run/current-system/sw lxappearance
+```
