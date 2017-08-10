@@ -1,36 +1,15 @@
-From: "loskutov" <loskutov@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive: xelatex doesn't see fonts
-Date: Sun, 06 Aug 2017 19:45:11 +0000
-Message-ID: <24485.c320528000@nixpkgs.nixlore.dev>
-In-Reply-To: <24485@nixpkgs.nixlore.dev>
-References: <24485@nixpkgs.nixlore.dev>
+Subject: Re: Volume control with media keys not working for regular user account.
+Date: Thu, 10 Aug 2017 22:36:27 +0000
+Message-ID: <24297.c321692068@nixpkgs.nixlore.dev>
+In-Reply-To: <24297@nixpkgs.nixlore.dev>
+References: <24297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24485#issuecomment-320528000
-X-GitHub-Login: loskutov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24297#issuecomment-321692068
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, in my case it doesn't :(
-```
-% fc-match "Times New Roman"
-Times New Roman.ttf: "Times New Roman" "Regular"
-```
-```
-% xelatex demo.tex
-This is XeTeX, Version 3.14159265-2.6-0.99996 (Web2C 2016/NixOS.org) (preloaded format=xelatex)
-
-...
-
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-!
-! fontspec error: "font-not-found"
-! 
-! The font "Times New Roman" cannot be found.
-! 
-! See the fontspec documentation for further information.
-! 
-! For immediate help type H <return>.
-!...............................................
-```
+PulseAudio does complicate the situation: it requires that you connect as the same user that is running the PulseAudio server. I think `kbdat` commands run as root.
