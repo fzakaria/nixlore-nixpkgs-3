@@ -1,31 +1,38 @@
-From: "Grant Wu" <grantwwu@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtorrentRasterbar_1_0 1.0.10 -> 1.0.11
-Date: Thu, 10 Aug 2017 02:41:46 +0000
-Message-ID: <28093.patch.a77c7e95fbb5@nixpkgs.nixlore.dev>
-In-Reply-To: <28093@nixpkgs.nixlore.dev>
-References: <28093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gist: 4.5.0 -> 4.6.1
+Date: Thu, 10 Aug 2017 02:54:46 +0000
+Message-ID: <28094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28093/commits/a77c7e95fbb56af347cc6d731f8a9c343cdcf1a9
-X-GitHub-Login: grantwwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28094
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libtorrent-rasterbar/1.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+`gist -s` which is supposed to shorten the URL to a git.io one doesn't work anymore with version 4.5.0. A fix for it is in the latest version, making `-s` work again.
 
-diff --git a/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix b/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
-index 97aa0145956c..877d8ed434c6 100644
---- a/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
-+++ b/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix (args // {
--  version = "1.0.10";
--  sha256 = "1x5gvajplmwx869avlpx8p3c12pzi6wkgqaxmj5049nvw57l00kl";
-+  version = "1.0.11";
-+  sha256 = "17p34d3n29q04pvz975gfl1fyj3sg9cl5l6j673xqfq3fpyis58i";
- })
+###### Things done
+
+Shortened a link with -s, it worked
+
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28094
+base-commit: 767b2ae327ba3dcd0e245c074836893439e53148
