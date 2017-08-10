@@ -1,37 +1,32 @@
-From: "cocreature" <cocreature@users.noreply.github.com>
+From: "Moritz Kiefer" <moritz.kiefer@purelyfunctional.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: remove any extraneous outputs from sdistTarball
-Date: Thu, 10 Aug 2017 06:49:52 +0000
-Message-ID: <28097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: remove any extraneous outputs from sdistTarball
+Date: Thu, 10 Aug 2017 06:49:53 +0000
+Message-ID: <28097.patch.291da85ed958@nixpkgs.nixlore.dev>
+In-Reply-To: <28097@nixpkgs.nixlore.dev>
+References: <28097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28097/commits/291da85ed9582320694100c851e459793e5dad8a
 X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/lib.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28097
-base-commit: b224644795bc2601da244b0e708ca7754bac64d4
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+index c67b61acd78d..43723b807741 100644
+--- a/pkgs/development/haskell-modules/lib.nix
++++ b/pkgs/development/haskell-modules/lib.nix
+@@ -75,6 +75,9 @@ rec {
+ 
+   sdistTarball = pkg: lib.overrideDerivation pkg (drv: {
+     name = "${drv.pname}-source-${drv.version}";
++    # Since we disable the haddock phase, we also need to override the
++    # outputs since the separate doc output will not be produced.
++    outputs = ["out"];
+     buildPhase = "./Setup sdist";
+     haddockPhase = ":";
+     checkPhase = ":";
