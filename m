@@ -1,60 +1,38 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] graylog module: adapt to Graylog version 2.3.0
-Date: Thu, 10 Aug 2017 19:37:55 +0000
-Message-ID: <28115.patch.f4729ddb778c@nixpkgs.nixlore.dev>
-In-Reply-To: <28115@nixpkgs.nixlore.dev>
-References: <28115@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?attribute_=E2=80=98localtime=E2=80=99_missing_(cron_service)?=
+Date: Thu, 10 Aug 2017 20:02:55 +0000
+Message-ID: <28116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28115/commits/f4729ddb778c12ab0636e8e0f06b77732bbf27a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28116
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/logging/graylog.nix | 24 +++++-----------------
- 1 file changed, 5 insertions(+), 19 deletions(-)
+Hey :)
+## Issue description
+After updating my nixpkgs to a more current version I am unable to deploy a system via NixOps:
+```
+λ becky nixos.wiki → λ git master* → nixops deploy -d wiki --copy-only                                                            ~/documents/code/nixos.wiki                           
+building all machine configurations...
+trace: warning: The services.postfix.extraConfig option was deprecated. Please use services.postfix.config instead.
+error: attribute ‘localtime’ missing, at /home/fadenb/nixpkgs/nixos/modules/services/scheduling/cron.nix:125:31
+(use ‘--show-trace’ to show detailed location information)
+error: unable to build all machine configurations
+```
+It seems to be related to a0d464033c2bacffa9c05d27903fb03cd09ace46 (4f901203e8d1a0ded90a73e2670ce493ed051299).
 
-diff --git a/nixos/modules/services/logging/graylog.nix b/nixos/modules/services/logging/graylog.nix
-index 9f0fb11f0252..a0dc0d6d089d 100644
---- a/nixos/modules/services/logging/graylog.nix
-+++ b/nixos/modules/services/logging/graylog.nix
-@@ -11,9 +11,7 @@ let
-     password_secret = ${cfg.passwordSecret}
-     root_username = ${cfg.rootUsername}
-     root_password_sha2 = ${cfg.rootPasswordSha2}
--    elasticsearch_cluster_name = ${cfg.elasticsearchClusterName}
--    elasticsearch_discovery_zen_ping_multicast_enabled = ${boolToString cfg.elasticsearchDiscoveryZenPingMulticastEnabled}
--    elasticsearch_discovery_zen_ping_unicast_hosts = ${cfg.elasticsearchDiscoveryZenPingUnicastHosts}
-+    elasticsearch_hosts = ${concatStringsSep "," cfg.elasticsearchHosts}
-     message_journal_dir = ${cfg.messageJournalDir}
-     mongodb_uri = ${cfg.mongodbUri}
-     plugin_dir = /var/lib/graylog/plugins
-@@ -91,22 +89,10 @@ in
-         '';
-       };
- 
--      elasticsearchClusterName = mkOption {
--        type = types.str;
--        example = "graylog";
--        description = "This must be the same as for your Elasticsearch cluster";
--      };
--
--      elasticsearchDiscoveryZenPingMulticastEnabled = mkOption {
--        type = types.bool;
--        default = false;
--        description = "Whether to use elasticsearch multicast discovery";
--      };
--
--      elasticsearchDiscoveryZenPingUnicastHosts = mkOption {
--        type = types.str;
--        default = "127.0.0.1:9300";
--        description = "Tells Graylogs Elasticsearch client how to find other cluster members. See Elasticsearch documentation for details";
-+      elasticsearchHosts = mkOption {
-+        type = types.listOf types.str;
-+        example = literalExample ''[ "http://node1:9200" "http://user:password@node2:19200" ]'';
-+        description = "List of valid URIs of the http ports of your elastic nodes. If one or more of your elasticsearch hosts require authentication, include the credentials in each node URI that requires authentication";
-       };
- 
-       messageJournalDir = mkOption {
+I did not have `time.timeZone` configured. Once I set `time.timeZone = "UTC";` everything works as expected.
+
+The documentation stated
+`This is additionally now the default value for the option, which means that systems where the option has not been set explicitly will continue to use UTC but allow imperative timezone adjustments now.`
+but has been changed to
+`This value allows changing the timezone of a system imperatively using <command>timedatectl set-timezone</command>. The default timezone is still UTC.`.
+
+Both variants do not imply I need to configure the timezone as it defaults to UTC. I believe this is a bug.
+
+/cc @lheckemann
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28116
