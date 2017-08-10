@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update cargo builder to fetch registry dynamically.
-Date: Thu, 10 Aug 2017 13:49:36 +0000
-Message-ID: <27964.rc132457528@nixpkgs.nixlore.dev>
+Date: Thu, 10 Aug 2017 14:04:11 +0000
+Message-ID: <27964.rc132461649@nixpkgs.nixlore.dev>
 In-Reply-To: <27964.rc131548016@nixpkgs.nixlore.dev>
 References: <27964@nixpkgs.nixlore.dev> <27964.rc131548016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27964#discussion_r132457528
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27964#discussion_r132461649
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,5 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  platform =
 > +    if stdenv.system == "x86_64-linux"
 
-Maybe we can use this one for bootstrapping: https://github.com/NixOS/nixpkgs/pull/24991
-I have not found yet find to the time to inspect it closer.
+The reason I prefer this approach is it doesn't require any preprocessing or extra files. It simply reads the Cargo.toml file. I do think that those are fixable but this is also a nice quick improvement on the current state.
