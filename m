@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GHC Head updates
-Date: Thu, 10 Aug 2017 07:30:00 +0000
-Message-ID: <28044.merged.1502350200@nixpkgs.nixlore.dev>
-In-Reply-To: <28044@nixpkgs.nixlore.dev>
-References: <28044@nixpkgs.nixlore.dev>
+Subject: Re: hplip broken in 17.03
+Date: Thu, 10 Aug 2017 08:15:01 +0000
+Message-ID: <27968.c321483560@nixpkgs.nixlore.dev>
+In-Reply-To: <27968@nixpkgs.nixlore.dev>
+References: <27968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28044
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27968#issuecomment-321483560
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff5fd118b9fa119adf3482abd2c47e5ddd78766c.
+@mkocha2 is this issue still occurring?
