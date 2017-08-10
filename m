@@ -1,17 +1,15 @@
-From: "yacinehmito" <yacinehmito@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Asciidoctor cannot find its gems
-Date: Thu, 10 Aug 2017 07:18:26 +0000
-Message-ID: <28075.c321471878@nixpkgs.nixlore.dev>
-In-Reply-To: <28075@nixpkgs.nixlore.dev>
-References: <28075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.54.1 -> 7.55.0
+Date: Thu, 10 Aug 2017 08:17:19 +0000
+Message-ID: <28073.c321484091@nixpkgs.nixlore.dev>
+In-Reply-To: <28073@nixpkgs.nixlore.dev>
+References: <28073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28075#issuecomment-321471878
-X-GitHub-Login: yacinehmito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28073#issuecomment-321484091
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The issue can be solved for asciidoctor by switching from ruby_2_2 to ruby in the asciidoctor nix expression.
-
-Would you mind submitting a PR if it works for you?
+@fpletz staging is looking good right now, at least for `x86_64-linux`. https://hydra.nixos.org/jobset/nixpkgs/staging
