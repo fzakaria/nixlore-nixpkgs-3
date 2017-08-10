@@ -1,22 +1,18 @@
 From: "myugan" <myugan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 1 dependencies couldn't be built when nixos-rebuild
-Date: Thu, 10 Aug 2017 09:07:25 +0000
-Message-ID: <28099@nixpkgs.nixlore.dev>
+Subject: lsb_release none information
+Date: Thu, 10 Aug 2017 09:08:48 +0000
+Message-ID: <28100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28100
 X-GitHub-Login: myugan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 ## Issue description
-![error](https://user-images.githubusercontent.com/20453528/29162977-354dd60a-7de5-11e7-85ce-95571483d678.png)
+![lsb_release](https://user-images.githubusercontent.com/20453528/29163240-0faba2c8-7de6-11e7-8697-eaa06d6773cf.png)
 
-
-### Steps to reproduce
-when i run `nixos-rebuild switch` the error appears as above.
 
 
 ## Technical details
@@ -27,4 +23,4 @@ when i run `nixos-rebuild switch` the error appears as above.
 * Sandboxing enabled: false
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28099
+GitHub: https://github.com/NixOS/nixpkgs/issues/28100
