@@ -1,33 +1,30 @@
-From: "cocreature" <cocreature@users.noreply.github.com>
+From: "TerkiKerel" <TerkiKerel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: phantomjs2 does not find libQt5Sensors.so.5
-Date: Thu, 10 Aug 2017 18:17:38 +0000
-Message-ID: <28112@nixpkgs.nixlore.dev>
+Subject: KolourPaint's can not browser the system files (Cannot talk to klauncher)
+Date: Thu, 10 Aug 2017 18:23:52 +0000
+Message-ID: <28113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28112
-X-GitHub-Login: cocreature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28113
+X-GitHub-Login: TerkiKerel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Since 1ff2c65acfb7361423ed877c1b066ca4543e0c4a has been merged, trying to run `phantomjs` results in the following error:
-```
-phantomjs: error while loading shared libraries: libQt5Sensors.so.5: cannot open shared object file: No such file or directory
-```
+Hi,
 
-### Steps to reproduce
-* Open a shell using `nix-shell -p phantomjs2`
-* Run `phantomjs`.
+I am using KolourPaint (Version 17.04.2). When I want to save an image file, it can not open the file-chooser (file-browser) popup. It gives this error:
 
-## Technical details
+"Unable to create io-slave. Cannot talk to klauncher: The name org.kde.klauncher5 was not provided by any .service files"
 
-* System: Archlinux 64bit
-* Nix version: 1.11.13(run `nix-env --version`)
-* Nixpkgs version: after commit 1ff2c65acfb7361423ed877c1b066ca4543e0c4a
-* Sandboxing enabled: no
+I re-install completely KolourPaint but the same problem still exist. The %90 same problem exist also for KDE's default file browser (Dolphin).
 
-I tried just adding `qtsensors` to `buildInputs` but that doesn’t seem to help.
+What should I try to solve this problem?
+
+Thank you 
+
+System info:
+Ubuntu 16.04 64 bit (Unity desktop as default)
+Nix - latest stable
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28112
+GitHub: https://github.com/NixOS/nixpkgs/issues/28113
