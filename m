@@ -1,15 +1,25 @@
-From: "konimex" <konimex@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neofetch: 3.0.1 -> 3.2.0
-Date: Thu, 10 Aug 2017 12:31:43 +0000
-Message-ID: <27608.closed.1502368303@nixpkgs.nixlore.dev>
-In-Reply-To: <27608@nixpkgs.nixlore.dev>
-References: <27608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update cargo builder to fetch registry dynamically.
+Date: Thu, 10 Aug 2017 13:49:36 +0000
+Message-ID: <27964.rc132457528@nixpkgs.nixlore.dev>
+In-Reply-To: <27964.rc131548016@nixpkgs.nixlore.dev>
+References: <27964@nixpkgs.nixlore.dev> <27964.rc131548016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27608
-X-GitHub-Login: konimex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27964#discussion_r132457528
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/build-support/rust/cargo-local-registry.nix b/pkgs/build-support/rust/cargo-local-registry.nix
+> @@ -0,0 +1,33 @@
+> +{ fetchurl, stdenv }:
+> +
+> +let
+> +  version = "0.1.4";
+> +  platform =
+> +    if stdenv.system == "x86_64-linux"
+
+Maybe we can use this one for bootstrapping: https://github.com/NixOS/nixpkgs/pull/24991
+I have not found yet find to the time to inspect it closer.
