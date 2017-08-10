@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcmanfm: build with gtk3
-Date: Thu, 10 Aug 2017 10:51:29 +0000
-Message-ID: <28048.c321518421@nixpkgs.nixlore.dev>
-In-Reply-To: <28048@nixpkgs.nixlore.dev>
-References: <28048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neofetch: 3.0.1 -> 3.2.0
+Date: Thu, 10 Aug 2017 10:55:52 +0000
+Message-ID: <27608.c321519335@nixpkgs.nixlore.dev>
+In-Reply-To: <27608@nixpkgs.nixlore.dev>
+References: <27608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28048#issuecomment-321518421
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27608#issuecomment-321519335
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea of the change, will try to test it in the next time :-)
+The sha256 for the patch is wrong. It should be:
+
+```
+0c6vsa74bxq6qlgbv3rrkhzkpvnq4304s6y2r1bl0sachyakaljy
+```
