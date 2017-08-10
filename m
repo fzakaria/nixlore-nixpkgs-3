@@ -1,37 +1,31 @@
-From: "grantwwu" <grantwwu@users.noreply.github.com>
+From: "Grant Wu" <grantwwu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtorrentRasterbar_1_0 1.0.10 -> 1.0.11
-Date: Thu, 10 Aug 2017 02:41:45 +0000
-Message-ID: <28093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtorrentRasterbar_1_0 1.0.10 -> 1.0.11
+Date: Thu, 10 Aug 2017 02:41:46 +0000
+Message-ID: <28093.patch.a77c7e95fbb5@nixpkgs.nixlore.dev>
+In-Reply-To: <28093@nixpkgs.nixlore.dev>
+References: <28093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28093/commits/a77c7e95fbb56af347cc6d731f8a9c343cdcf1a9
 X-GitHub-Login: grantwwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump version for the 1.0 series for libtorrentRasterbar
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libtorrent-rasterbar/1.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28093
-base-commit: 767b2ae327ba3dcd0e245c074836893439e53148
+diff --git a/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix b/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
+index 97aa0145956c..877d8ed434c6 100644
+--- a/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
++++ b/pkgs/development/libraries/libtorrent-rasterbar/1.0.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix (args // {
+-  version = "1.0.10";
+-  sha256 = "1x5gvajplmwx869avlpx8p3c12pzi6wkgqaxmj5049nvw57l00kl";
++  version = "1.0.11";
++  sha256 = "17p34d3n29q04pvz975gfl1fyj3sg9cl5l6j673xqfq3fpyis58i";
+ })
