@@ -1,23 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix ruby built
-Date: Fri, 11 Aug 2017 17:27:10 +0000
-Message-ID: <28083.rc132741270@nixpkgs.nixlore.dev>
-In-Reply-To: <28083.rc132740875@nixpkgs.nixlore.dev>
-References: <28083@nixpkgs.nixlore.dev> <28083.rc132740875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.paramz: init at 0.7.4
+Date: Fri, 11 Aug 2017 17:29:03 +0000
+Message-ID: <28167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28083#discussion_r132741270
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28167
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-> @@ -49,12 +49,12 @@ let
->            rev    = tag;
->            sha256 = sha256.git;
->          } else fetchurl {
-> -          url = "http://cache.ruby-lang.org/pub/ruby/${ver.majMin}/ruby-${ver}.tar.gz";
+###### Motivation for this change
 
-Method was introduced here: https://github.com/NixOS/nix/pull/721
-This does not explain, why it happened to you in `16.09`.
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [N/A] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [N/A] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [N/A] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28167
+base-commit: e34ce9d1c551fb43742aada6bb43ccb1a52e64a1
