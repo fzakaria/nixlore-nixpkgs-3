@@ -1,37 +1,40 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbt: 0.13.16 -> 1.0.0
-Date: Fri, 11 Aug 2017 14:22:58 +0000
-Message-ID: <28162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbt: 0.13.16 -> 1.0.0
+Date: Fri, 11 Aug 2017 14:22:59 +0000
+Message-ID: <28162.patch.ae5e8dda0775@nixpkgs.nixlore.dev>
+In-Reply-To: <28162@nixpkgs.nixlore.dev>
+References: <28162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28162/commits/ae5e8dda0775784ccf1d9e63bf45fcefad42b6e7
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/sbt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28162
-base-commit: 7f1f74a0149f5eca5ddce02cf5706f94d39e395a
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index 8d121b28c956..4627a6bd312a 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sbt-${version}";
+-  version = "0.13.16";
++  version = "1.0.0";
+ 
+   src = fetchurl {
+     urls = [
+       "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${name}.tgz"
+-      "https://cocl.us/sbt01316tgz"
++      "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
+     ];
+-    sha256 = "033nvklclvbirhpsiy28d3ccmbm26zcs9vb7j8jndsc1ln09awi2";
++    sha256 = "0njwch97g69vzxfqhlaibjwbif2vka68dssddk2jlpqlf94lzq4s";
+   };
+ 
+   patchPhase = ''
