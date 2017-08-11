@@ -1,15 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create a Cross Compiler for a Bare Bones Freestanding Program (Bootloader/OS)
-Date: Fri, 11 Aug 2017 14:57:01 +0000
-Message-ID: <28160.c321836281@nixpkgs.nixlore.dev>
-In-Reply-To: <28160@nixpkgs.nixlore.dev>
-References: <28160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tor: add tor hidden service options
+Date: Fri, 11 Aug 2017 15:13:47 +0000
+Message-ID: <28081.rc132710825@nixpkgs.nixlore.dev>
+In-Reply-To: <28081.patch.7e99abb95922@nixpkgs.nixlore.dev>
+References: <28081@nixpkgs.nixlore.dev> <28081.patch.7e99abb95922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28160#issuecomment-321836281
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28081#discussion_r132710825
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, not sure if you saw the comment in `lib/systems/parse.nix`, but I try to make the parsing follow http://llvm.org/doxygen/Triple_8cpp_source.html somewhat. I guess there is an `elf` there, interesting.
+> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+> @@ -46,8 +46,22 @@ let
+> [...]
+> +    in
+> +      "HiddenServiceDir ${hiddenServiceDir}\n${hsports}\n${hs.extraConfig}\n"
+> +    ) cfg.hiddenServices);
+> +
+> +    mkHiddenServicePort = hsport: let
+> +      trgt = if (hsport.target != null) then
+> +        " " + hsport.target
+> +      else "";
+
+This could be simplified like:
+
+    trgt = optionalString (hsport.target != null) (" " + hsport.target)
