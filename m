@@ -1,21 +1,27 @@
-From: "marvin2k" <marvin2k@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libsigcxx: do not export "-std=c++11" via pkg-config
-Date: Fri, 11 Aug 2017 12:11:04 +0000
-Message-ID: <28149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nixpkgs manual: expand documentation for overlays
+Date: Fri, 11 Aug 2017 12:37:47 +0000
+Message-ID: <28082.rc132675557@nixpkgs.nixlore.dev>
+In-Reply-To: <28082.patch.22517083f796@nixpkgs.nixlore.dev>
+References: <28082@nixpkgs.nixlore.dev> <28082.patch.22517083f796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28149
-X-GitHub-Login: marvin2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28082#discussion_r132675557
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/doc/overlays.xml b/doc/overlays.xml
+> @@ -8,59 +8,62 @@
+> [...]
+> 
+>  <section xml:id="sec-overlays-install">
+> -<title>Installing Overlays</title>
+> +<title>Installing overlays</title>
+> 
+> -<para>The set of overlays is looked for in the following places. The
+> -first one present is considered, and all the rest are ignored:
+> +<para>The list of overlays is determined as follows:
 
-The values contained in the "Cflags" variable of a `.pc` file, like `-std=c++11` as added in [this](https://github.com/NixOS/nixpkgs/blob/83f8ffb11d0a229873d6e4895865a1eed11aa1f0/pkgs/development/libraries/libsigcxx/default.nix#L15) patch, will be added to C_FLAGS by CMakes `pkg-config` module. `gcc` is happily tugging along, but `clang` will complain fatally:
-```text
-error: invalid argument '-std=c++11' not allowed with 'C/ObjC'
-```
-so maybe skip this patch? See also [gnome](https://bugzilla.gnome.org/show_bug.cgi?id=755750#c19) and [debian](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=800399). Note: I did not buildtest anything, just debugged my problem ;-)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/28149
+Maybe I missed it, but seems like the new version does not mention that only the first match is used (or is that not actually the case?)
