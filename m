@@ -1,66 +1,37 @@
-From: "wisut hantanong" <wizzup@gmail.com>
+From: "uralbash" <uralbash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages.jsonlint init : at 1.6.2
-Date: Fri, 11 Aug 2017 09:42:25 +0000
-Message-ID: <28146.patch.d5294f7359be@nixpkgs.nixlore.dev>
-In-Reply-To: <28146@nixpkgs.nixlore.dev>
-References: <28146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] red: init at 0.6.3
+Date: Fri, 11 Aug 2017 09:50:19 +0000
+Message-ID: <28147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28146/commits/d5294f7359beb3a149cf55d9021e69ce118dff4e
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28147
+X-GitHub-Login: uralbash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/node-packages-v6.json       |  1 +
- .../node-packages/node-packages-v6.nix        | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/node-packages/node-packages-v6.json b/pkgs/development/node-packages/node-packages-v6.json
-index 1da53d8e7739..1941d9821b42 100644
---- a/pkgs/development/node-packages/node-packages-v6.json
-+++ b/pkgs/development/node-packages/node-packages-v6.json
-@@ -33,6 +33,7 @@
- , "jshint"
- , "json"
- , "js-beautify"
-+, "jsonlint"
- , "jsontool"
- , "json-refs"
- , "json-server"
-diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
-index 229c5743a4d6..f4f225ec5854 100644
---- a/pkgs/development/node-packages/node-packages-v6.nix
-+++ b/pkgs/development/node-packages/node-packages-v6.nix
-@@ -25643,6 +25643,30 @@ in
-     };
-     production = true;
-   };
-+  jsonlint = nodeEnv.buildNodePackage {
-+    name = "jsonlint";
-+    packageName = "jsonlint";
-+    version = "1.6.2";
-+    src = fetchurl {
-+      url = "https://registry.npmjs.org/jsonlint/-/jsonlint-1.6.2.tgz";
-+      sha1 = "5737045085f55eb455c68b1ff4ebc01bd50e8830";
-+    };
-+    dependencies = [
-+      sources."nomnom-1.8.1"
-+      sources."JSV-4.0.2"
-+      sources."underscore-1.6.0"
-+      sources."chalk-0.4.0"
-+      sources."has-color-0.1.7"
-+      sources."ansi-styles-1.0.0"
-+      sources."strip-ansi-0.1.1"
-+    ];
-+    buildInputs = globalBuildInputs;
-+    meta = {
-+      description = "Validate JSON";
-+      homepage = http://zaach.github.com/jsonlint/;
-+    };
-+    production = true;
-+  };
-   jsontool = nodeEnv.buildNodePackage {
-     name = "jsontool";
-     packageName = "jsontool";
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28147
+base-commit: 47ec1bcb8c387fa5f974c8b6ae55788465b7c8b3
