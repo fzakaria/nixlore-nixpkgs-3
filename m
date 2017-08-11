@@ -1,23 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Gnome 3.24
-Date: Fri, 11 Aug 2017 22:27:08 +0000
-Message-ID: <28053.rc132794974@nixpkgs.nixlore.dev>
-In-Reply-To: <28053.patch.b73e3b6095e5@nixpkgs.nixlore.dev>
-References: <28053@nixpkgs.nixlore.dev> <28053.patch.b73e3b6095e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frog: init at v0.13.7
+Date: Fri, 11 Aug 2017 22:59:50 +0000
+Message-ID: <28036.rc132798446@nixpkgs.nixlore.dev>
+In-Reply-To: <28036.rc132027621@nixpkgs.nixlore.dev>
+References: <28036@nixpkgs.nixlore.dev> <28036.rc132027621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28053#discussion_r132794974
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28036#discussion_r132798446
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/3.24/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/3.24/core/gnome-control-center/default.nix
-> @@ -40,7 +40,8 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8432,6 +8432,8 @@ with pkgs;
+>    };
+>    libkrb5 = krb5Full.override { type = "lib"; };
 >  
->    preFixup = with gnome3; ''
->      gappsWrapperArgs+=(
-> -      --prefix XDG_DATA_DIRS : "${gnome3.gnome_themes_standard}/share:${sound-theme-freedesktop}/share"
-> +      --prefix GIO_EXTRA_MODULES : "${gnome3.dconf}/lib/gio/modules"
+> +  languageMachines = import ../development/libraries/languagemachines/packages.nix { inherit callPackage; };
 
-Another rebase artefact.
+You can add it to `checkPhase`, so it will be run when the package is build.
