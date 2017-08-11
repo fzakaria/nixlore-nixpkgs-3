@@ -1,35 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] kbdlight: Fix installation permissions
-Date: Fri, 11 Aug 2017 13:32:49 +0000
-Message-ID: <28153.patch.3d89df66b3f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] Update nixops to 1.5.1
+Date: Fri, 11 Aug 2017 13:32:50 +0000
+Message-ID: <28153.patch.1b57bf274ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/3d89df66b3f00f8d7d744eb865b857c7f2d69cf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/1b57bf274ae5c76e91b2b264d8aa8bfcecb72102
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like NixOS creates a security wrapper for this already, FWIW.
-
-(cherry picked from commit 09d85c49c47c10f200ad377fa9940e613e016292)
 ---
- pkgs/os-specific/linux/kbdlight/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/package-management/nixops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kbdlight/default.nix b/pkgs/os-specific/linux/kbdlight/default.nix
-index 1bc07f357a8a..44a63c9f1ece 100644
---- a/pkgs/os-specific/linux/kbdlight/default.nix
-+++ b/pkgs/os-specific/linux/kbdlight/default.nix
-@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/package-management/nixops/default.nix b/pkgs/tools/package-management/nixops/default.nix
+index 820bcbb9a35a..1467faac8e3f 100644
+--- a/pkgs/tools/package-management/nixops/default.nix
++++ b/pkgs/tools/package-management/nixops/default.nix
+@@ -1,9 +1,9 @@
+ { callPackage, fetchurl }:
  
-   preConfigure = ''
-     substituteInPlace Makefile \
--      --replace /usr/local $out
-+      --replace /usr/local $out \
-+      --replace 4755 0755
-   '';
- 
-   meta = with stdenv.lib; {
+ callPackage ./generic.nix (rec {
+-  version = "1.5";
++  version = "1.5.1";
+   src = fetchurl {
+     url = "http://nixos.org/releases/nixops/nixops-${version}/nixops-${version}.tar.bz2";
+-    sha256 = "0z4pzc55wjab8v4bkrff94f8qp1g9ydgxxpl2dvy5130bg1s52wd";
++    sha256 = "0pba9c8ya4hvqmg458p74g69hb06lh0f5bsgw7dsi8pjrcb0624g";
+   };
+ })
