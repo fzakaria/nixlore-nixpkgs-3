@@ -1,58 +1,52 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] disnix: 0.7 -> 0.7.1
-Date: Fri, 11 Aug 2017 13:33:12 +0000
-Message-ID: <28153.patch.27ab44fc093d@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] texlive: switch to a *working* temporary mirror
+Date: Fri, 11 Aug 2017 13:33:13 +0000
+Message-ID: <28153.patch.9948e9157585@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/27ab44fc093dc440d4db8d078390dfb74537c5a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/9948e91575855695edd3c56331dc125dfeb0ff46
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 42e6b754fbc5c0d887f4730fcc1de77800000b93)
----
- pkgs/tools/package-management/disnix/default.nix          | 6 +++---
- pkgs/tools/package-management/disnix/disnixos/default.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+See #24683.
 
-diff --git a/pkgs/tools/package-management/disnix/default.nix b/pkgs/tools/package-management/disnix/default.nix
-index e83f8047f4ba..534f8767a055 100644
---- a/pkgs/tools/package-management/disnix/default.nix
-+++ b/pkgs/tools/package-management/disnix/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, glib, libxml2, libxslt, getopt, nixUnstable, dysnomia, libintlOrEmpty, libiconv }:
+(cherry picked from commit 7d547a6b4c1611051dc9b3b23f1df2ebf3f25927)
+---
+ pkgs/tools/typesetting/tex/texlive/bin.nix     | 4 +++-
+ pkgs/tools/typesetting/tex/texlive/default.nix | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 5591f64cee94..34520e92a9ae 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -20,7 +20,9 @@ let
+   common = rec {
+     src = fetchurl {
+       url = # "ftp://tug.org/historic/systems/texlive/${year}/"
+-        "http://lipa.ms.mff.cuni.cz/~cunav5am/nix/texlive-2016" # FIXME: a proper mirror
++      #"http://lipa.ms.mff.cuni.cz/~cunav5am/nix/texlive-2016"
++      # FIXME: a proper mirror, though tarballs.nixos.org saves this case ATM
++        http://146.185.144.154/texlive-2016
+         + "/texlive-${year}0523b-source.tar.xz";
+       sha256 = "1v91vahxlxkdra0qz3f132vvx5d9cx2jy84yl1hkch0agyj2rcx8";
+     };
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index 701ce7f67b2d..6f4c780e30b5 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -109,7 +109,9 @@ let
  
- stdenv.mkDerivation {
--  name = "disnix-0.7";
-+  name = "disnix-0.7.1";
-   
-   src = fetchurl {
--    url = https://github.com/svanderburg/disnix/files/842828/disnix-0.7.tar.gz;
--    sha256 = "120iaqpj7zcy94dpizzdxjwf8qb2rfrx5394jghmhc6jy88vdp71";
-+    url = https://github.com/svanderburg/disnix/releases/download/disnix-0.7.1/disnix-0.7.1.tar.gz;
-+    sha256 = "0wxik73bk3hh4xjjj8jcgrwv1722m7cqgpiiwjsgxs346jvhrv2s";
-   };
-   
-   buildInputs = [ pkgconfig glib libxml2 libxslt getopt nixUnstable libintlOrEmpty libiconv dysnomia ];
-diff --git a/pkgs/tools/package-management/disnix/disnixos/default.nix b/pkgs/tools/package-management/disnix/disnixos/default.nix
-index 81be1549c83c..2a6a0dcc78a3 100644
---- a/pkgs/tools/package-management/disnix/disnixos/default.nix
-+++ b/pkgs/tools/package-management/disnix/disnixos/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, dysnomia, disnix, socat, pkgconfig, getopt }:
- 
- stdenv.mkDerivation {
--  name = "disnixos-0.6";
-+  name = "disnixos-0.6.1";
-   
-   src = fetchurl {
--    url = https://github.com/svanderburg/disnixos/files/842874/disnixos-0.6.tar.gz;
--    sha256 = "0pgqsk8qndn614z02jq3vbxzpx6fmgsm6pr1g0iqz55pzwamw9j7";
-+    url = https://github.com/svanderburg/disnixos/releases/download/disnixos-0.6.1/disnixos-0.6.1.tar.gz;
-+    sha256 = "0pqv8n9942vjwmb32m1af29fi0vjlsbwkj2c7h1xs28z6wahr7wa";
-   };
-   
-   buildInputs = [ socat pkgconfig dysnomia disnix getopt ];
+       url = args.url or "${urlPrefix}/${urlName}.tar.xz";
+       urlPrefix = args.urlPrefix or
+-        http://lipa.ms.mff.cuni.cz/~cunav5am/nix/texlive-2016;
++        http://146.185.144.154/texlive-2016
++        #http://lipa.ms.mff.cuni.cz/~cunav5am/nix/texlive-2016
++        ;
+       # XXX XXX XXX FIXME: mirror the snapshot XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX
+       #  ("${mirror}/pub/tex/historic/systems/texlive/${bin.texliveYear}/tlnet-final/archive");
+       #mirror = "http://ftp.math.utah.edu";
