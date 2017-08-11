@@ -1,31 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc-arm-embedded: 5-2016-q2-update -> 6-2017-q2-update
-Date: Fri, 11 Aug 2017 17:29:48 +0000
-Message-ID: <27856.rc132741875@nixpkgs.nixlore.dev>
-In-Reply-To: <27856.patch.52dd7cb82719@nixpkgs.nixlore.dev>
-References: <27856@nixpkgs.nixlore.dev> <27856.patch.52dd7cb82719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry: fix keyboard/pointer grabbing bugs
+Date: Fri, 11 Aug 2017 18:16:05 +0000
+Message-ID: <27917.c321883407@nixpkgs.nixlore.dev>
+In-Reply-To: <27917@nixpkgs.nixlore.dev>
+References: <27917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27856#discussion_r132741875
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27917#issuecomment-321883407
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc-arm-embedded/6/default.nix b/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  urlString = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-${platformString}.tar.bz2";
-> +
-> +  src =
-> +    if stdenv.isLinux then fetchurl { url=urlString; sha256="1hvwi02mx34al525sngnl0cm7dkmzxfkb1brq9kvbv28wcplp3p6"; }
-> +    else if stdenv.isDarwin then fetchurl { url=urlString; sha256="0019ylpq4inq7p5gydpmc9m8ni72fz2csrjlqmgx1698998q0c3x"; }
-> +    else throw "unsupported platform";
-> +
-> +  phases = [ "unpackPhase installPhase fixupPhase" ];
+The gtk3 version indeed doesn't have that problem. Still the current default version is gtk2 and even if that were to change, it should either work or be dropped.
 
-Oops, that won't work (did you try it?). Try this instead:
-
-```
-phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
-```
+Those patches fix the problem for me and other users of alternative WMs, _now_. We will drop the patches anyway, once the official fix arrives. But maybe the already accepted patch will do the trick alone .. can you tell me which one you meant? @jtojnar
