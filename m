@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard: add per-peer routing table option
-Date: Fri, 11 Aug 2017 14:27:40 +0000
-Message-ID: <27939.c321828412@nixpkgs.nixlore.dev>
-In-Reply-To: <27939@nixpkgs.nixlore.dev>
-References: <27939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcmanfm: build with gtk3
+Date: Fri, 11 Aug 2017 15:47:55 +0000
+Message-ID: <28048.c321848999@nixpkgs.nixlore.dev>
+In-Reply-To: <28048@nixpkgs.nixlore.dev>
+References: <28048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27939#issuecomment-321828412
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28048#issuecomment-321848999
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR and to the reviewers!
+@lluchs I checked out your branch locally and built pcmanfm using `nix-build -A pcmanfm`.
+
+It seems to work, so :+1: on these changes :-)
