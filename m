@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtags: 2.11 -> 2.12
-Date: Fri, 11 Aug 2017 20:48:38 +0000
-Message-ID: <28168.merged.1502484518@nixpkgs.nixlore.dev>
-In-Reply-To: <28168@nixpkgs.nixlore.dev>
-References: <28168@nixpkgs.nixlore.dev>
+Subject: Re: Ansible missing (optional) dependency boto3/botocore
+Date: Fri, 11 Aug 2017 20:50:41 +0000
+Message-ID: <28171.c321915667@nixpkgs.nixlore.dev>
+In-Reply-To: <28171@nixpkgs.nixlore.dev>
+References: <28171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28168
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28171#issuecomment-321915667
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a078da8dc4cb73baae55f8f50f8a94a453e5e3d.
+IIRC there was an ansible bug where it would use the wrong python when executing modules. I think we had a patch in there for 1.9 but I don't know what happened with 2, since I stopped using it around then. Here's some context from back then: https://github.com/ansible/ansible/issues/13421
