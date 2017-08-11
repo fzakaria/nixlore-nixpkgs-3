@@ -1,43 +1,40 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Vince v. Oosten" <vince@vince.lol>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] nginx: add patch to fix CVE-2017-7529
-Date: Fri, 11 Aug 2017 13:33:30 +0000
-Message-ID: <28153.patch.911d8e7fdc3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] add disk storage to libvirt
+Date: Fri, 11 Aug 2017 13:33:31 +0000
+Message-ID: <28153.patch.dac0d0f35643@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/911d8e7fdc3eb3b6043c1a822f34af98b9d9f024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/dac0d0f35643c8e456a4fbae2abfdb528e5823f3
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 39e95aa159ec002f1c1f4bfa28e0eb944e80da5c)
 ---
- pkgs/servers/http/nginx/generic.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libvirt/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index dfde20452723..ec4f09d813ae 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, fetchFromGitHub, openssl, zlib, pcre, libxml2, libxslt, expat
--, gd, geoip
-+, gd, geoip, fetchpatch
- , withStream ? false
- , modules ? []
- , hardening ? true
-@@ -16,6 +16,13 @@ stdenv.mkDerivation {
-     inherit sha256;
-   };
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index 96649a0927ee..9eb4c1164850 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -4,7 +4,7 @@
+ , iproute, iptables, readline, lvm2, utillinux, systemd, libpciaccess, gettext
+ , libtasn1, ebtables, libgcrypt, yajl, pmutils, libcap_ng, libapparmor
+ , dnsmasq, libnl, libpcap, libxslt, xhtml1, numad, numactl, perlPackages
+-, curl, libiconv, gmp, xen, zfs
++, curl, libiconv, gmp, xen, zfs, parted
+ }:
  
-+  patches = [
-+    (fetchpatch {
-+      # CVE-2017-7529
-+      url = "http://hg.nginx.org/nginx/raw-rev/1adc6b0d5eaa";
-+      sha256 = "1iyxk2l2xg2wx2pzqsgyy3baik0b0g275j80hdxa3c6i06vcs4c3";
-+    })
-+  ];
- 
-   buildInputs =
-     [ openssl zlib pcre libxml2 libxslt gd geoip ]
+ with stdenv.lib;
+@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
+     "--with-test"
+     "--with-esx"
+     "--with-remote"
++    "--with-storage-disk"
+   ] ++ optionals stdenv.isLinux [
+     "--with-attr"
+     "--with-apparmor"
