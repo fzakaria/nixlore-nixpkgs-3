@@ -1,37 +1,40 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtags: 2.11 -> 2.12
-Date: Fri, 11 Aug 2017 17:41:16 +0000
-Message-ID: <28168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtags: 2.11 -> 2.12
+Date: Fri, 11 Aug 2017 17:41:17 +0000
+Message-ID: <28168.patch.c7474e223ae1@nixpkgs.nixlore.dev>
+In-Reply-To: <28168@nixpkgs.nixlore.dev>
+References: <28168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28168/commits/c7474e223ae10e9b2f4257863b028271bda858fc
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rtags/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28168
-base-commit: 0604106b30c41e9b1f78810176f6145803515a93
+diff --git a/pkgs/development/tools/rtags/default.nix b/pkgs/development/tools/rtags/default.nix
+index 85d14835a251..39ee3179e9c4 100644
+--- a/pkgs/development/tools/rtags/default.nix
++++ b/pkgs/development/tools/rtags/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rtags-${version}";
+-  version = "2.11";
++  version = "2.12";
+ 
+   buildInputs = [ cmake llvmPackages.llvm openssl llvmPackages.clang emacs ]
+     ++ lib.optionals stdenv.isDarwin [ apple_sdk.libs.xpc apple_sdk.frameworks.CoreServices ];
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     rev = "refs/tags/v${version}";
+     fetchSubmodules = true;
+     url = "https://github.com/andersbakken/rtags.git";
+-    sha256 = "0965jn8zk3mh07yzw6jmwwp56xly1sihkn0vhv07izkh41mdkrvv";
++    sha256 = "0bgjcvyvkpqcgw4571iz39sqydmcaz6ymx7kxcmq6j7rffs6qs7l";
+     # unicode file names lead to different checksums on HFS+ vs. other
+     # filesystems because of unicode normalisation
+     postFetch = ''
