@@ -1,32 +1,42 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] firejail: don't try to set setuid bit
-Date: Fri, 11 Aug 2017 13:32:35 +0000
-Message-ID: <28153.patch.12e8dcafb7f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] vlock: Don't try to install setuid binary
+Date: Fri, 11 Aug 2017 13:32:36 +0000
+Message-ID: <28153.patch.e29bf5025cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/12e8dcafb7f352c8a235e59f625b02a65b2da1bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/e29bf5025cc68c141bac8a59629d36862f8432e0
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 707145a955ad0e771154cc45479038282c87dc41)
----
- pkgs/os-specific/linux/firejail/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+With newer Nix it's (fortunately) no longer possible to create a file
+with setuid bits, even though the permissions are fixed later the build
+will fail during installPhase already.
 
-diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
-index 27acc8f1c283..dd1c53b9b85c 100644
---- a/pkgs/os-specific/linux/firejail/default.nix
-+++ b/pkgs/os-specific/linux/firejail/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation {
+I've verified whether the contents of the output path are the same as
+before this change and the contents match.
+
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+(cherry picked from commit 4007ee974c68a65444d939312ffe308297bdd3f6)
+---
+ pkgs/misc/screensavers/vlock/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/screensavers/vlock/default.nix b/pkgs/misc/screensavers/vlock/default.nix
+index 031afeeca2fc..0e5e87245f32 100644
+--- a/pkgs/misc/screensavers/vlock/default.nix
++++ b/pkgs/misc/screensavers/vlock/default.nix
+@@ -9,7 +9,9 @@ stdenv.mkDerivation {
+   };
+ 
+   prePatch = ''
+-    sed -i -e '/INSTALL/s/-[og] [^ ]*//g' Makefile modules/Makefile
++    sed -i -e '/INSTALL/ {
++      s/-[og] [^ ]*//g; s/4711/755/
++    }' Makefile modules/Makefile
    '';
  
-   preBuild = ''
--    sed -e "s@/etc/@$out/etc/@g" -i Makefile
-+    sed -e "s@/etc/@$out/etc/@g" -e "/chmod u+s/d" -i Makefile
-   '';
- 
-   meta = {
+   patches = [ ./eintr.patch ];
