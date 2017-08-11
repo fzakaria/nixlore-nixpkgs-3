@@ -1,47 +1,53 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] influxdb (on nixos): reduce closure size by 99.99% (and a bit)
-Date: Fri, 11 Aug 2017 02:35:13 +0000
-Message-ID: <28127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] collectd-data: init at 5.7.0 - contains just data files from collectd
+Date: Fri, 11 Aug 2017 02:35:14 +0000
+Message-ID: <28127.patch.719aa35c0cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <28127@nixpkgs.nixlore.dev>
+References: <28127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28127/commits/719aa35c0cbd0cfaa4856b428f1d0717cff024dc
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The influxdb nixos module pulls in ```collectd``` in order to fetch a single file which pulls in a number of other things (java, gtk and loads more).
-
-This PR creates a separate derivation for the just the data bits and makes it configurable for influxdb.
-
-Closure size before: 897M
-Closure size after: 36K
-
-My question is - should we instead change the collectd derivation to properly use multiple outputs and then stick the data bits in there instead of making the separate ```collectd-data``` derivation?
-
-@joachifm @fpletz 
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/collectd/data.nix | 14 ++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/tools/system/collectd/data.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28127
-base-commit: 7f1f74a0149f5eca5ddce02cf5706f94d39e395a
+diff --git a/pkgs/tools/system/collectd/data.nix b/pkgs/tools/system/collectd/data.nix
+new file mode 100644
+index 000000000000..cb8c4cc7d029
+--- /dev/null
++++ b/pkgs/tools/system/collectd/data.nix
+@@ -0,0 +1,14 @@
++{ stdenv, collectd }:
++
++stdenv.mkDerivation rec {
++  inherit (collectd) meta version;
++
++  name = "collectd-data-${version}";
++
++  phases = [ "installPhase" ];
++
++  installPhase = ''
++    mkdir -p $out/share/collectd
++    cp ${collectd}/share/collectd/*.{db,conf} $out/share/collectd/
++  '';
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7c26ba7c8263..7396fc180158 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1362,6 +1362,8 @@ with pkgs;
+     libsigrok = libsigrok-0-3-0; # not compatible with >= 0.4.0 yet
+   };
+ 
++  collectd-data = callPackage ../tools/system/collectd/data.nix { };
++
+   colormake = callPackage ../development/tools/build-managers/colormake { };
+ 
+   cpuminer = callPackage ../tools/misc/cpuminer { };
