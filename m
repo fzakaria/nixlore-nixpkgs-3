@@ -1,15 +1,15 @@
-From: "SquircleSpace" <SquircleSpace@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update quicklisp packages
-Date: Fri, 11 Aug 2017 16:14:09 +0000
-Message-ID: <27829.c321855347@nixpkgs.nixlore.dev>
+Date: Fri, 11 Aug 2017 16:25:30 +0000
+Message-ID: <27829.c321857991@nixpkgs.nixlore.dev>
 In-Reply-To: <27829@nixpkgs.nixlore.dev>
 References: <27829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27829#issuecomment-321855347
-X-GitHub-Login: SquircleSpace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27829#issuecomment-321857991
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just giving a status update. I’m still working on this. I’m now trying to build packages in isolation and tracking which packages quicklisp installs (like 7c6f434c recommended), but some packages aren’t building. It looks like quicklisp’s handler-case that catches missing dependencies isn’t being respected. Still trying to figure it out.
+Isn't the problem about non-Lisp dependencies? Maybe I should delay trying to think of a brute-force work-around for a bit, because it will probably be just too crazy.
