@@ -1,33 +1,33 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] systemd: Apply fix for CVE-2017-9445
-Date: Fri, 11 Aug 2017 13:32:06 +0000
-Message-ID: <28153.patch.a2c7482319cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] suid-chroot: do not set suid bit during install
+Date: Fri, 11 Aug 2017 13:32:07 +0000
+Message-ID: <28153.patch.a10cbbd59147@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/a2c7482319cb5384f518f318c2ecd5d64adba7d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/a10cbbd591479f0e6fab8cc22e8fd6b2c614b067
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+To be useful in nixos, it probably also requires a module to set up a hardening wrapper.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index d1042723a71a..25c730c4c1f0 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -15,8 +15,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "nixos";
-     repo = "systemd";
--    rev = "66e778e851440fde7f20cff0c24d23538144be8d";
--    sha256 = "1valz8v2q4cj0ipz2b6mh5p0rjxpy3m88gg9xa2rcc4gcmscndzk";
-+    rev = "82c566d15eb0463351303c1ea58c8e4a2528bf3d";
-+    sha256 = "04j5c1p67jjxvm5d12wgc0mh42ykzwyck9ik4hr1bd47j332abax";
-   };
+(cherry picked from commit 855c1bde4285b3ece6c6a6bbd475b36ea0bc10b1)
+---
+ pkgs/tools/system/suid-chroot/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/system/suid-chroot/default.nix b/pkgs/tools/system/suid-chroot/default.nix
+index 1278480973f9..ebedf5f544e6 100644
+--- a/pkgs/tools/system/suid-chroot/default.nix
++++ b/pkgs/tools/system/suid-chroot/default.nix
+@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
  
-   outputs = [ "out" "lib" "man" "dev" ];
+   postPatch = ''
+     substituteInPlace Makefile --replace /usr $out
++    sed -i -e '/chmod u+s/d' Makefile
+   '';
+ 
+   meta = with stdenv.lib; {
