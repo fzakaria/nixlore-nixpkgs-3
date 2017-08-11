@@ -1,39 +1,39 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] matrix-synapse: 0.20.0 -> 0.21.0
-Date: Fri, 11 Aug 2017 13:33:03 +0000
-Message-ID: <28153.patch.cad1a8f885ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] matrix-synapse service: restart on failure
+Date: Fri, 11 Aug 2017 13:33:04 +0000
+Message-ID: <28153.patch.42ce762672a1@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/cad1a8f885ba0922c83be8ade17bfcba9a5beb14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/42ce762672a1010972cead805e5dbc2d25f50a6c
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b7eb321de0fb18bbee9ba7ab8122b27799f5e68)
+(cherry picked from commit 4ec09476f2ce33395abc36db21ebe161c2cce4f9)
 ---
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/matrix-synapse.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 85ebb5a80431..49ac4b63de82 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -24,13 +24,13 @@ let
-   };
- in pythonPackages.buildPythonApplication rec {
-   name = "matrix-synapse-${version}";
--  version = "0.20.0";
-+  version = "0.21.0";
+diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+index 4a1bea50c14e..8d749bffcf9c 100644
+--- a/nixos/modules/services/misc/matrix-synapse.nix
++++ b/nixos/modules/services/misc/matrix-synapse.nix
+@@ -606,6 +606,7 @@ in {
+       } ];
  
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    sha256 = "1ss89dd4xn80y0zafs6dc9c24ba1kxk20jhjvqbcbbng6mlynj9h";
-+    sha256 = "0mxgpfyh7265kh379hsb53lni43xcq9nffanbxwrg8hp8c79pcg3";
+     systemd.services.matrix-synapse = {
++      description = "Synapse Matrix homeserver";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       preStart = ''
+@@ -621,6 +622,7 @@ in {
+         WorkingDirectory = "/var/lib/matrix-synapse";
+         PermissionsStartOnly = true;
+         ExecStart = "${cfg.package}/bin/homeserver --config-path ${configFile} --keys-directory /var/lib/matrix-synapse";
++        Restart = "on-failure";
+       };
+     };
    };
- 
-   patches = [ ./matrix-synapse.patch ];
