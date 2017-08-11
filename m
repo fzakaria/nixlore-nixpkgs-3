@@ -1,39 +1,38 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] influxdb nixos module: allow customizing the collectd dependency
-Date: Fri, 11 Aug 2017 02:35:15 +0000
-Message-ID: <28127.patch.211593fe4909@nixpkgs.nixlore.dev>
-In-Reply-To: <28127@nixpkgs.nixlore.dev>
-References: <28127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eom: init at 1.18.2
+Date: Fri, 11 Aug 2017 03:19:10 +0000
+Message-ID: <28129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28127/commits/211593fe4909fecdb3afc1b2388c37f8392109a0
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28129
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/influxdb.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/databases/influxdb.nix b/nixos/modules/services/databases/influxdb.nix
-index dd88624f406c..7fe252523502 100644
---- a/nixos/modules/services/databases/influxdb.nix
-+++ b/nixos/modules/services/databases/influxdb.nix
-@@ -68,7 +68,7 @@ let
- 
-     collectd = [{
-       enabled = false;
--      typesdb = "${pkgs.collectd}/share/collectd/types.db";
-+      typesdb = "${pkgs.collectd-data}/share/collectd/types.db";
-       database = "collectd_db";
-       port = 25826;
-     }];
-@@ -149,7 +149,6 @@ in
-         type = types.attrs;
-       };
-     };
--
-   };
- 
- 
+Add Eye of MATE (eom) package.
+
+[eom](https://github.com/mate-desktop/eom) is an image viewer for [MATE](http://www.mate-desktop.org/).
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28129
+base-commit: ca99ec3f58a9cee35ae8317bf3a64aab5ebb526e
