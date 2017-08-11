@@ -1,57 +1,35 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] pythonPackages.phonenumbers: init at 8.4.0
-Date: Fri, 11 Aug 2017 13:33:06 +0000
-Message-ID: <28153.patch.5287b6566a70@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] knot-resolver: remove aarch64 from meta.platforms
+Date: Fri, 11 Aug 2017 13:33:07 +0000
+Message-ID: <28153.patch.a595e78cdfba@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/5287b6566a7066dfc5cdb1e97daf19f9f9b8bd12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/a595e78cdfbad77e4b72374b7c5dcdd351920207
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cf957fedea1660f30a3f8d9156e3f5de712cb3eb)
----
- .../python-modules/phonenumbers/default.nix     | 17 +++++++++++++++++
- pkgs/top-level/python-packages.nix              |  2 ++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/python-modules/phonenumbers/default.nix
+It will compile but won't really work ATM.
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-new file mode 100644
-index 000000000000..ead0e3d858d6
---- /dev/null
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -0,0 +1,17 @@
-+{ stdenv, fetchurl, buildPythonPackage }:
-+
-+buildPythonPackage rec {
-+  name = "phonenumbers-8.4.0";
-+
-+  meta = {
-+    description = "Python version of Google's common library for parsing, formatting, storing and validating international phone numbers";
-+    homepage    = "https://github.com/daviddrysdale/python-phonenumbers";
-+    license     = stdenv.lib.licenses.asl20;
-+    maintainers = with stdenv.lib.maintainers; [ fadenb ];
-+  };
-+
-+  src = fetchurl {
-+    url = "mirror://pypi/p/phonenumbers/${name}.tar.gz";
-+    sha256 = "1c052gd7ra3v183jq2x5nwa428wxh1g3psfh0ay5jwwmcxy78vab";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2414ae248946..3b60319a6974 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -118,6 +118,8 @@ in {
-     };
+(cherry picked from commit 3678981f9f90815230eaaa656611b59885b037ad)
+---
+ pkgs/servers/dns/knot-resolver/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index f388302f4bf5..02acbff228c5 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -62,7 +62,8 @@ stdenv.mkDerivation rec {
+     description = "Caching validating DNS resolver, from .cz domain registry";
+     homepage = https://knot-resolver.cz;
+     license = licenses.gpl3Plus;
+-    platforms = platforms.unix;
++    # Platforms using negative pointers for stack won't work ATM due to LuaJIT impl.
++    platforms = filter (p: p != "aarch64-linux") platforms.unix;
+     maintainers = [ maintainers.vcunat /* upstream developer */ ];
    };
- 
-+  phonenumbers = callPackage ../development/python-modules/phonenumbers { };
-+
-   agate-dbf = buildPythonPackage rec {
-     name = "agate-dbf-0.1.0";
-     disabled = isPy3k;
+ }
