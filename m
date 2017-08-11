@@ -1,56 +1,38 @@
-From: "Emmanuel Rosa" <goaway1000@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] pgadmin: make desktop item
-Date: Fri, 11 Aug 2017 13:33:19 +0000
-Message-ID: <28153.patch.b63d2c3dd08d@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] linux: 4.9.35 -> 4.9.36
+Date: Fri, 11 Aug 2017 13:33:20 +0000
+Message-ID: <28153.patch.310e0941f752@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/b63d2c3dd08dc61a92f9fdd41c0bee0dc43ecd4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/310e0941f75263f47e7ed822e58fe1d6194f8bac
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change adds the .desktop file so that pgAdmin shows up in the menu
-system of desktop environments (ex. GNOME, XFCE, etc).
-
-Closes #27067
-
-(cherry picked from commit b6e15bde7a48f9ee1b0e44b0def6b3d20e241a93)
+(cherry picked from commit 05bd289ff83caafbc8c9f976182d634151738965)
 ---
- pkgs/applications/misc/pgadmin/default.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/pgadmin/default.nix b/pkgs/applications/misc/pgadmin/default.nix
-index fba7b6371f67..968071e454e2 100644
---- a/pkgs/applications/misc/pgadmin/default.nix
-+++ b/pkgs/applications/misc/pgadmin/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, postgresql, wxGTK, libxml2, libxslt, openssl, zlib }:
-+{ stdenv, fetchurl, postgresql, wxGTK, libxml2, libxslt, openssl, zlib, makeDesktopItem }:
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index 71c8701f2dfb..a0a5095c5c4d 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, perl, buildLinux, ... } @ args:
  
- stdenv.mkDerivation rec {
-   name = "pgadmin3-${version}";
-@@ -29,4 +29,21 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ domenkozar wmertens ];
-     platforms = platforms.unix;
+ import ./generic.nix (args // rec {
+-  version = "4.9.35";
++  version = "4.9.36";
+   extraMeta.branch = "4.9";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0dklbr686ygvpbjs6chra9vycfvp8xjgkvapai14lglzsx72749l";
++    sha256 = "1x615q5fl17fqr8h0552l7lzrpmn1n9azmsrnq9xhf980imfj0d0";
    };
-+
-+  postFixup = let
-+    desktopItem = makeDesktopItem {
-+      name = "pgAdmin";
-+      desktopName = "pgAdmin III";
-+      genericName = "SQL Administration";
-+      exec = "pgadmin3";
-+      icon = "pgAdmin3";
-+      type = "Application";
-+      categories = "Application;Development;";
-+      mimeType = "text/html";
-+    };
-+  in ''
-+    mkdir -p $out/share/pixmaps;
-+    cp pgadmin/include/images/pgAdmin3.png $out/share/pixmaps/;
-+    cp -rv ${desktopItem}/share/applications $out/share/
-+  '';
- }
+ 
+   kernelPatches = args.kernelPatches;
