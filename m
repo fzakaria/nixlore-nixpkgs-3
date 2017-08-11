@@ -1,15 +1,19 @@
-From: "zraexy" <zraexy@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] KDE PIM Applications
-Date: Fri, 11 Aug 2017 18:12:37 +0000
-Message-ID: <27224.c321882669@nixpkgs.nixlore.dev>
-In-Reply-To: <27224@nixpkgs.nixlore.dev>
-References: <27224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pinentry: add GNOME frontend
+Date: Fri, 11 Aug 2017 18:12:44 +0000
+Message-ID: <27468.r55869659@nixpkgs.nixlore.dev>
+In-Reply-To: <27468@nixpkgs.nixlore.dev>
+References: <27468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224#issuecomment-321882669
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27468#pullrequestreview-55869659
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this going to be merged before the 17.09 branch off?
+Approved.
+
+Just built it. Works fine and fixes a problem for me, that the gtk2 version has.
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>
