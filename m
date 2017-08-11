@@ -1,33 +1,36 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] suid-chroot: do not set suid bit during install
-Date: Fri, 11 Aug 2017 13:32:07 +0000
-Message-ID: <28153.patch.a10cbbd59147@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] docker: 17.03.1-ce -> 17.03.2-ce
+Date: Fri, 11 Aug 2017 13:32:08 +0000
+Message-ID: <28153.patch.3a76840b2d58@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/a10cbbd591479f0e6fab8cc22e8fd6b2c614b067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/3a76840b2d5869665abd41cd18da1814ceaeb7ec
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be useful in nixos, it probably also requires a module to set up a hardening wrapper.
-
-(cherry picked from commit 855c1bde4285b3ece6c6a6bbd475b36ea0bc10b1)
+(cherry picked from commit add90948bc19e1e9397f4730da226bd0cd7a6766)
 ---
- pkgs/tools/system/suid-chroot/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/virtualization/docker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/suid-chroot/default.nix b/pkgs/tools/system/suid-chroot/default.nix
-index 1278480973f9..ebedf5f544e6 100644
---- a/pkgs/tools/system/suid-chroot/default.nix
-+++ b/pkgs/tools/system/suid-chroot/default.nix
-@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 6f3feddfda0b..a1f0f83e52af 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -146,9 +146,9 @@ rec {
+   };
  
-   postPatch = ''
-     substituteInPlace Makefile --replace /usr $out
-+    sed -i -e '/chmod u+s/d' Makefile
-   '';
- 
-   meta = with stdenv.lib; {
+   docker_17_03 = dockerGen rec {
+-    version = "17.03.1-ce";
+-    rev = "c6d412e"; # git commit
+-    sha256 = "1h3hkg15c3isfgaqpkp3mr7ys5826cz24hn3f3wz07jmismq98q7";
++    version = "17.03.2-ce";
++    rev = "f5ec1e2"; # git commit
++    sha256 = "1y3rkzgg8vpjq61y473lnh0qyc6msl4ixw7ci2p56fyqrhkmhf96";
+     runcRev = "54296cf40ad8143b62dbcaa1d90e520a2136ddfe";
+     runcSha256 = "0ylymx7pi4jmvbqj94j2i8qspy8cpq0m91l6a0xiqlx43yx6qi2m";
+     containerdRev = "4ab9917febca54791c5f071a9d1f404867857fcc";
