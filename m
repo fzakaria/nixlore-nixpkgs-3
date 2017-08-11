@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add node 8
-Date: Fri, 11 Aug 2017 15:52:36 +0000
-Message-ID: <28153.c321850174@nixpkgs.nixlore.dev>
-In-Reply-To: <28153@nixpkgs.nixlore.dev>
-References: <28153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.jsonlint init : at 1.6.2
+Date: Fri, 11 Aug 2017 15:53:14 +0000
+Message-ID: <28146.merged.1502466794@nixpkgs.nixlore.dev>
+In-Reply-To: <28146@nixpkgs.nixlore.dev>
+References: <28146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153#issuecomment-321850174
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28146
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't get what's going on in this PR 😕 looks like a ton of unrelated commits. Needs a rebase perhaps?
+Merged into master as 995ad59c70a343ec774e136956ed6a725e74f377.
