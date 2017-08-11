@@ -1,39 +1,69 @@
-From: "rybern" <rybern@users.noreply.github.com>
+From: "Ryan Bernstein" <ryanbernstein1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] moon-buggy: init at 1.0.51
-Date: Fri, 11 Aug 2017 16:13:43 +0000
-Message-ID: <28165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] moon-buggy: init at 1.0.51
+Date: Fri, 11 Aug 2017 16:13:44 +0000
+Message-ID: <28165.patch.5a32d385878f@nixpkgs.nixlore.dev>
+In-Reply-To: <28165@nixpkgs.nixlore.dev>
+References: <28165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28165/commits/5a32d385878f9b06d88926e023ae656cbce3c2bb
 X-GitHub-Login: rybern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-moon-buggy is fun
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/moon-buggy/default.nix | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/games/moon-buggy/default.nix
 
-This is my first pull request. Please let me know anything I can improve on, because I'd like to contribute more in the future.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28165
-base-commit: f2d420e4c982a102fc40c8b412180a3a102a4a54
+diff --git a/pkgs/games/moon-buggy/default.nix b/pkgs/games/moon-buggy/default.nix
+new file mode 100644
+index 000000000000..51faf612dfce
+--- /dev/null
++++ b/pkgs/games/moon-buggy/default.nix
+@@ -0,0 +1,30 @@
++{stdenv, fetchurl, ncurses}:
++let
++  s = 
++  rec {
++    baseName = "moon-buggy";
++    version = "1.0.51";
++    name = "${baseName}-${version}";
++    url = "http://m.seehuhn.de/programs/moon-buggy-1.0.51.tar.gz";
++    sha256 = "352dc16ccae4c66f1e87ab071e6a4ebeb94ff4e4f744ce1b12a769d02fe5d23f";
++  };
++  buildInputs = [
++    ncurses
++  ];
++in
++stdenv.mkDerivation {
++  inherit (s) name version;
++  inherit buildInputs;
++  src = fetchurl {
++    inherit (s) url sha256;
++  };
++
++  meta = {
++    inherit (s) version;
++    description = ''A simple character graphics game where you drive some kind of car across the moon's surface'';
++    license = stdenv.lib.licenses.gpl2;
++    maintainers = [];
++    platforms = stdenv.lib.platforms.linux;
++    homepage = http://www.seehuhn.de/pages/moon-buggy;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a31aefbab694..e07467ecb613 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17339,6 +17339,8 @@ with pkgs;
+ 
+   minecraft-server = callPackage ../games/minecraft-server { };
+ 
++  moon-buggy = callPackage ../games/moon-buggy {};
++
+   multimc = libsForQt5.callPackage ../games/multimc { };
+ 
+   minetest = callPackage ../games/minetest {
