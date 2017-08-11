@@ -1,50 +1,40 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] Revert "linux: 4.9.35 -> 4.9.36"
-Date: Fri, 11 Aug 2017 13:32:51 +0000
-Message-ID: <28153.patch.d8ea4c4196ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] httpd: 2.4.25 -> 2.4.26
+Date: Fri, 11 Aug 2017 13:32:52 +0000
+Message-ID: <28153.patch.8cb29b3c849b@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/d8ea4c4196ac7e997dd7dcab08a7089a751aab17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/8cb29b3c849ba94d2dd3918008b678dd23bc924b
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c9cf9ceac3b247be874fd1879fb523d8ccff6d87.
+CVE-2017-3167, CVE-2017-3169, CVE-2017-7659, CVE-2017-7668,  CVE-2017-7679
 
-Upstream commit b6f75b986a7f7b79953b94f9778de295a253c624 [1] adds a call to a non-existent function, breaking perf:
-
-util/probe-event.c: In function 'post_process_module_probe_trace_events':
-util/probe-event.c:669:9: error: implicit declaration of function 'post_process_probe_trace_point' [-Werror=implicit-function-declaration]
-   ret = post_process_probe_trace_point(&tevs[i].point,
-         ^
-util/probe-event.c:669:3: error: nested extern declaration of 'post_process_probe_trace_point' [-Werror=nested-externs]
-   ret = post_process_probe_trace_point(&tevs[i].point,
-   ^
-
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/tools/perf/util/probe-event.c?h=v4.9.36&id=b6f75b986a7f7b79953b94f9778de295a253c624
+(cherry picked from commit 8fc5beb8553eeb016870528f74f1b89527a08b1b)
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index a0a5095c5c4d..71c8701f2dfb 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index f70d6266e8d7..568b0ee6c045 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
+ assert http2Support -> nghttp2 != null;
  
- import ./generic.nix (args // rec {
--  version = "4.9.36";
-+  version = "4.9.35";
-   extraMeta.branch = "4.9";
+ stdenv.mkDerivation rec {
+-  version = "2.4.25";
++  version = "2.4.26";
+   name = "apache-httpd-${version}";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1x615q5fl17fqr8h0552l7lzrpmn1n9azmsrnq9xhf980imfj0d0";
-+    sha256 = "0dklbr686ygvpbjs6chra9vycfvp8xjgkvapai14lglzsx72749l";
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    sha256 = "1cl0bkqg6srb1sypga0cn8dcmdyxldavij73zmmkxvlz3kgw4zpq";
++    sha1 = "b10b0f569a0e5adfef61d8c7f0813d42046e399a";
    };
  
-   kernelPatches = args.kernelPatches;
+   # FIXME: -dev depends on -doc
