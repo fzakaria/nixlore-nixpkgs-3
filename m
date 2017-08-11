@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] influxdb (on nixos): reduce closure size by 99.99% (and a bit)
-Date: Fri, 11 Aug 2017 16:01:47 +0000
-Message-ID: <28127.merged.1502467307@nixpkgs.nixlore.dev>
-In-Reply-To: <28127@nixpkgs.nixlore.dev>
-References: <28127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv-setup: use `set -u`
+Date: Fri, 11 Aug 2017 16:02:12 +0000
+Message-ID: <28057.c321852540@nixpkgs.nixlore.dev>
+In-Reply-To: <28057@nixpkgs.nixlore.dev>
+References: <28057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28127
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28057#issuecomment-321852540
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6f7713d3342de89e4c54930d5966a8c06ba3d2e.
+Ah, the issue was I messed up the "run setup hook just once" logic.
+
+This caused a near-infinite loop filling up `PYTHONPATH`, at which point bash refused to exec any process saying the argument list is too big.
