@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Gnome 3.24
-Date: Fri, 11 Aug 2017 01:14:47 +0000
-Message-ID: <28053.rc132604118@nixpkgs.nixlore.dev>
-In-Reply-To: <28053.patch.b73e3b6095e5@nixpkgs.nixlore.dev>
-References: <28053@nixpkgs.nixlore.dev> <28053.patch.b73e3b6095e5@nixpkgs.nixlore.dev>
+Date: Fri, 11 Aug 2017 01:15:38 +0000
+Message-ID: <28053.rc132604174@nixpkgs.nixlore.dev>
+In-Reply-To: <28053.rc132604118@nixpkgs.nixlore.dev>
+References: <28053@nixpkgs.nixlore.dev> <28053.rc132604118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28053#discussion_r132604118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28053#discussion_r132604174
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      pythonEnv gobjectIntrospection (stdenv.lib.getLib dconf) ];
 > +      pythonEnv gobjectIntrospection dconf ];
 
-This does not look like it was merged properly. It is actually reverting the changes I made in the gsettings PR.
+This commit should not be needed anyway since the issue is already fixed in the staging branch.
