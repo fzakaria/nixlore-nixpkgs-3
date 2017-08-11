@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "00vareladavid" <00vareladavid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Thu, 10 Aug 2017 23:10:21 +0000
-Message-ID: <26805.c321697484@nixpkgs.nixlore.dev>
-In-Reply-To: <26805@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev>
+Subject: Re: 17.03's nixStable can't be used to build 17.03
+Date: Fri, 11 Aug 2017 01:56:52 +0000
+Message-ID: <26600.c321716955@nixpkgs.nixlore.dev>
+In-Reply-To: <26600@nixpkgs.nixlore.dev>
+References: <26600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-321697484
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26600#issuecomment-321716955
+X-GitHub-Login: 00vareladavid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@periklis I've redone this to support specifying both the host and target platforms of dependencies, as opposed to assuming `dep-host=plats[n]; dep-target=plats[n+1]`. You can compare `cross-elegant-old` to see the difference.
-
- I still need to rewrite documentation and debug a bunch, however. And for that + your input on the design we should sync up / I should write the meta issue.
+@lheckemann, you are correct. Sorry about that, I had a temporary mind lapse from lack of sleep. I'll dig around a little more and open a seperate issue if necessary, thanks
