@@ -1,31 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpDris2: add mutagen for cover art support
-Date: Fri, 11 Aug 2017 22:42:52 +0000
-Message-ID: <28063.rc132796754@nixpkgs.nixlore.dev>
-In-Reply-To: <28063.patch.200e7d836014@nixpkgs.nixlore.dev>
-References: <28063@nixpkgs.nixlore.dev> <28063.patch.200e7d836014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] altcoins: fix build of freicoin, memorycoin and primecoin
+Date: Fri, 11 Aug 2017 22:43:00 +0000
+Message-ID: <28173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28063#discussion_r132796754
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28173
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/mpdris2/default.nix b/pkgs/tools/audio/mpdris2/default.nix
-> @@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    buildInputs = [ intltool autoreconfHook pythonPackages.wrapPython ];
-> -  propagatedBuildInputs = with pythonPackages; [ python pygtk dbus-python ];
-> +  propagatedBuildInputs = with pythonPackages; [ python pygtk dbus-python mutagen ];
+###### Things done
 
-this only works, when you are in a `nix-shell`.
-Otherwise you will see the following:
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
 
-```
-$ /nix/store/123j3zdik295fjnbgcrlsrf5zmgx97vk-mpDris2/bin/mpDris2
-...
-2017-08-11 23:40:27,583 .mpDris2-wrapped INFO: Mutagen not available, covers in music files will be ignored.
-...
-```
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28173
+base-commit: fc988f0d616eeb4d4d0423dbd3172708aee5cfd7
