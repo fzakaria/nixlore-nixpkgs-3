@@ -1,34 +1,32 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] leafnode: patch around setting special bits
-Date: Fri, 11 Aug 2017 13:32:34 +0000
-Message-ID: <28153.patch.3b45e1bdcf87@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] firejail: don't try to set setuid bit
+Date: Fri, 11 Aug 2017 13:32:35 +0000
+Message-ID: <28153.patch.12e8dcafb7f3@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/3b45e1bdcf87ecaad55099510c400190014eae4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/12e8dcafb7f352c8a235e59f625b02a65b2da1bd
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed0ac2fece5baf028d44281f3f24a2815d47e6ac)
+(cherry picked from commit 707145a955ad0e771154cc45479038282c87dc41)
 ---
- pkgs/servers/news/leafnode/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/firejail/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/news/leafnode/default.nix b/pkgs/servers/news/leafnode/default.nix
-index a3579aa83099..9a8a0a80e522 100644
---- a/pkgs/servers/news/leafnode/default.nix
-+++ b/pkgs/servers/news/leafnode/default.nix
-@@ -10,6 +10,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
+index 27acc8f1c283..dd1c53b9b85c 100644
+--- a/pkgs/os-specific/linux/firejail/default.nix
++++ b/pkgs/os-specific/linux/firejail/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation {
+   '';
  
-   configureFlags = "--enable-runas-user=nobody";
+   preBuild = ''
+-    sed -e "s@/etc/@$out/etc/@g" -i Makefile
++    sed -e "s@/etc/@$out/etc/@g" -e "/chmod u+s/d" -i Makefile
+   '';
  
-+  prePatch = ''
-+    substituteInPlace Makefile.in --replace 02770 0770
-+  '';
-+
-   preConfigure = ''
-     # configure uses id to check environment; we don't want this check
-     sed -re 's/^ID[=].*/ID="echo whatever"/' -i configure
+   meta = {
