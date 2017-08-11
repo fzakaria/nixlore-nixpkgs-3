@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix download URL of libtiff for 17.03 release
-Date: Fri, 11 Aug 2017 22:33:21 +0000
-Message-ID: <28066.closed.1502490801@nixpkgs.nixlore.dev>
-In-Reply-To: <28066@nixpkgs.nixlore.dev>
-References: <28066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update: elixir 1.5.0 -> 1.5.1
+Date: Fri, 11 Aug 2017 22:42:03 +0000
+Message-ID: <28151.c321934431@nixpkgs.nixlore.dev>
+In-Reply-To: <28151@nixpkgs.nixlore.dev>
+References: <28151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28066
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28151#issuecomment-321934431
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/28064
