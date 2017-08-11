@@ -1,39 +1,39 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] matrix-synapse service: restart on failure
-Date: Fri, 11 Aug 2017 13:33:04 +0000
-Message-ID: <28153.patch.42ce762672a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] matrix-synapse: 0.21.0 -> 0.22.1
+Date: Fri, 11 Aug 2017 13:33:05 +0000
+Message-ID: <28153.patch.d02087843e1e@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/42ce762672a1010972cead805e5dbc2d25f50a6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/d02087843e1e08f054a024da303ecb62d7a4c285
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ec09476f2ce33395abc36db21ebe161c2cce4f9)
+(cherry picked from commit 90f9d52b738618cd4ee6840456a6ca54e5d722e1)
 ---
- nixos/modules/services/misc/matrix-synapse.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-index 4a1bea50c14e..8d749bffcf9c 100644
---- a/nixos/modules/services/misc/matrix-synapse.nix
-+++ b/nixos/modules/services/misc/matrix-synapse.nix
-@@ -606,6 +606,7 @@ in {
-       } ];
- 
-     systemd.services.matrix-synapse = {
-+      description = "Synapse Matrix homeserver";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       preStart = ''
-@@ -621,6 +622,7 @@ in {
-         WorkingDirectory = "/var/lib/matrix-synapse";
-         PermissionsStartOnly = true;
-         ExecStart = "${cfg.package}/bin/homeserver --config-path ${configFile} --keys-directory /var/lib/matrix-synapse";
-+        Restart = "on-failure";
-       };
-     };
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 49ac4b63de82..686fe9111dfd 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -24,13 +24,13 @@ let
    };
+ in pythonPackages.buildPythonApplication rec {
+   name = "matrix-synapse-${version}";
+-  version = "0.21.0";
++  version = "0.22.1";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "synapse";
+     rev = "v${version}";
+-    sha256 = "0mxgpfyh7265kh379hsb53lni43xcq9nffanbxwrg8hp8c79pcg3";
++    sha256 = "06kqqsfqmziff7i99yyxqvkqjm7fwi56abc2vy25g9kqzpdvkay7";
+   };
+ 
+   patches = [ ./matrix-synapse.patch ];
