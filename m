@@ -1,39 +1,41 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] linux: 4.12 -> 4.12.1
-Date: Fri, 11 Aug 2017 13:33:23 +0000
-Message-ID: <28153.patch.33e2402afb22@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] tinycc: 0.9.27pre-20170605 -> 0.9.27pre-20170710
+Date: Fri, 11 Aug 2017 13:33:24 +0000
+Message-ID: <28153.patch.e9200fc3a1f9@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/33e2402afb22269652972c0cba713fbc6a9ca897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/e9200fc3a1f98c23f0e8141baf55efa30c574028
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6131b4d52d2f5fa46551b07c51dc6fe9c06c42a9)
----
- pkgs/os-specific/linux/kernel/linux-4.12.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Various CPP improvements/fixes
+Support forward declaration of enums (GNU extension)
+Initial implementation of C11 _Generic
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.12.nix b/pkgs/os-specific/linux/kernel/linux-4.12.nix
-index d4861e1de555..5ce28029c112 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.12.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.12.nix
-@@ -1,13 +1,12 @@
- { stdenv, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
+(cherry picked from commit cfc6e4471b10d79f618b3cfd8fd59aca2752dee9)
+---
+ pkgs/development/compilers/tinycc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/tinycc/default.nix b/pkgs/development/compilers/tinycc/default.nix
+index c7e3c4b3c672..7e083ffe67be 100644
+--- a/pkgs/development/compilers/tinycc/default.nix
++++ b/pkgs/development/compilers/tinycc/default.nix
+@@ -2,10 +2,10 @@
+ with stdenv.lib;
  
- import ./generic.nix (args // rec {
--  version = "4.12";
--  modDirVersion = "4.12.0";
-+  version = "4.12.1";
-   extraMeta.branch = "4.12";
+ let
+-  date = "20170605";
++  date = "20170710";
+   version = "0.9.27pre-${date}";
+-  rev = "3e4b7693bfd5b76570b35558c83a935326513eff";
+-  sha256 = "0m5k1df73kakvg9xz06y3nlac4mwfccni6hdijaf4w8fyy3zz4bg";
++  rev = "2acb04f7f2077a4cff103421d79ceee48441918a";
++  sha256 = "1rh89dx1myqfm752d4rlzrm8aadfm17fm88ps0q9ibmbxavb45qw";
+ in
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1asq73lq0f81qwv21agcrpc3694fs14sja26q48y936hskn3np54";
-+    sha256 = "0qm8lp6z3f2frqb585i5r7cb6hbzd0m13p0ywz4s8bqxwmrym1cw";
-   };
- 
-   kernelPatches = args.kernelPatches;
+ stdenv.mkDerivation rec {
