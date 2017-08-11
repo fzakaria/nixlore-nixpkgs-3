@@ -1,17 +1,23 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry: fix keyboard/pointer grabbing bugs
-Date: Fri, 11 Aug 2017 18:16:05 +0000
-Message-ID: <27917.c321883407@nixpkgs.nixlore.dev>
-In-Reply-To: <27917@nixpkgs.nixlore.dev>
-References: <27917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen-4.8: update changed patch hash
+Date: Fri, 11 Aug 2017 18:16:51 +0000
+Message-ID: <28045.c321883543@nixpkgs.nixlore.dev>
+In-Reply-To: <28045@nixpkgs.nixlore.dev>
+References: <28045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27917#issuecomment-321883407
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28045#issuecomment-321883543
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gtk3 version indeed doesn't have that problem. Still the current default version is gtk2 and even if that were to change, it should either work or be dropped.
+The new patch says:
 
-Those patches fix the problem for me and other users of alternative WMs, _now_. We will drop the patches anyway, once the official fix arrives. But maybe the already accepted patch will do the trick alone .. can you tell me which one you meant? @jtojnar
+    v2: Add QEMU_PACKED to fix handling 32-bit guests by 64-bit qemu.
+
+and changes the following line
+
+    +                  struct blkif_response QEMU_PACKED)
+
+LGTM.
