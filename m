@@ -1,31 +1,33 @@
 From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] postfix: warn about deprecated extraMasterConf option
-Date: Fri, 11 Aug 2017 01:35:36 +0000
-Message-ID: <28123.patch.01fbf30041d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] postfix: wakeup value should be used even if wakeupUnusedComponent is not defined
+Date: Fri, 11 Aug 2017 01:35:37 +0000
+Message-ID: <28123.patch.9186dda4a9a5@nixpkgs.nixlore.dev>
 In-Reply-To: <28123@nixpkgs.nixlore.dev>
 References: <28123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28123/commits/01fbf30041d1ee0c3ad819fe59389eadc92d9ac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28123/commits/9186dda4a9a519aeb73b68358ff9e4af911647c3
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/postfix.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/modules/services/mail/postfix.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index 47ce2c4c5e32..a3e60cfecad7 100644
+index a3e60cfecad7..cc17db103a0d 100644
 --- a/nixos/modules/services/mail/postfix.nix
 +++ b/nixos/modules/services/mail/postfix.nix
-@@ -839,5 +839,8 @@ in
-     (mkIf (cfg.extraConfig != "") {
-       warnings = [ "The services.postfix.extraConfig option was deprecated. Please use services.postfix.config instead." ];
-     })
-+    (mkIf (cfg.extraMasterConf != "") {
-+      warnings = [ "The services.postfix.extraMasterConf option was deprecated. Please use services.postfix.masterConfig instead." ];
-+    })
-   ]);
- }
+@@ -213,8 +213,8 @@ let
+         wakeupDefined = options.wakeup.isDefined;
+         wakeupUCDefined = options.wakeupUnusedComponent.isDefined;
+         finalValue = toString config.wakeup
+-                   + optionalString (!config.wakeupUnusedComponent) "?";
+-      in if wakeupDefined && wakeupUCDefined then finalValue else "-";
++                   + optionalString (wakeupUCDefined && !config.wakeupUnusedComponent) "?";
++      in if wakeupDefined then finalValue else "-";
+ 
+     in [
+       config.name
