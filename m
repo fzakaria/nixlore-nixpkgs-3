@@ -1,76 +1,54 @@
-From: "Wout Mertens" <Wout.Mertens@gmail.com>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-8_x: backport from master
-Date: Fri, 11 Aug 2017 13:33:35 +0000
-Message-ID: <28154.patch.3955c37c44e9@nixpkgs.nixlore.dev>
-In-Reply-To: <28154@nixpkgs.nixlore.dev>
-References: <28154@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] nlopt: build without octave support, as it is broken with octave 4.x+
+Date: Fri, 11 Aug 2017 13:33:36 +0000
+Message-ID: <28153.patch.3597b5f7fcb3@nixpkgs.nixlore.dev>
+In-Reply-To: <28153@nixpkgs.nixlore.dev>
+References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28154/commits/3955c37c44e96ebed8cbea80252292501b9cb65d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/3597b5f7fcb31b54131bfbcccf397aa82c69215f
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/nodejs/v8.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    | 10 ++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/web/nodejs/v8.nix
+ pkgs/development/libraries/nlopt/default.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
-new file mode 100644
-index 000000000000..593e9d1e5622
---- /dev/null
-+++ b/pkgs/development/web/nodejs/v8.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl, openssl, python2, zlib, libuv, v8, utillinux, http-parser
-+, pkgconfig, runCommand, which, libtool, fetchpatch
-+, callPackage
-+, darwin ? null
-+, enableNpm ? true
-+}@args:
-+
-+let
-+  nodejs = import ./nodejs.nix args;
-+  baseName = if enableNpm then "nodejs" else "nodejs-slim";
-+in
-+  stdenv.mkDerivation (nodejs // rec {
-+    version = "8.2.1";
-+    name = "${baseName}-${version}";
-+    src = fetchurl {
-+      url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
-+      sha256 = "12wcmm2g1zlihja41my5r06sla0s6ygvycxds1ryl3jl2j4nvi02";
-+    };
-+
-+    patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
-+  })
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d86c012a1cb0..9ced8e905cc2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2639,6 +2639,7 @@ with pkgs;
-     enableNpm = false;
+diff --git a/pkgs/development/libraries/nlopt/default.nix b/pkgs/development/libraries/nlopt/default.nix
+index 4e3db9b0d401..27ddd2090178 100644
+--- a/pkgs/development/libraries/nlopt/default.nix
++++ b/pkgs/development/libraries/nlopt/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, octave ? null }:
++{ fetchurl, stdenv}:
+ 
+ stdenv.mkDerivation rec {
+   name = "nlopt-2.4.2";
+@@ -8,24 +8,13 @@ stdenv.mkDerivation rec {
+     sha256 = "12cfkkhcdf4zmb6h7y6qvvdvqjs2xf9sjpa3rl3bq76px4yn76c0";
    };
  
-+  # 7 will be removed in 17.09
-   nodejs-7_x = callPackage ../development/web/nodejs/v7.nix {
-     libtool = darwin.cctools;
-   };
-@@ -2648,6 +2649,15 @@ with pkgs;
-     enableNpm = false;
+-  buildInputs = [ octave ];
+-
+-  configureFlags = "--with-cxx --enable-shared --with-pic --without-guile --without-python
+-  --without-matlab " +
+-    stdenv.lib.optionalString (octave != null) ("--with-octave " +
+-        "M_INSTALL_DIR=$(out)/${octave.sitePath}/m " +
+-        "OCT_INSTALL_DIR=$(out)/${octave.sitePath}/oct ");
+-
+-  preConfigure = ''
+-    find octave -name '*.cc' | xargs sed -i 's|Octave_map|octave_map|g'
+-  '';
++  configureFlags = "--with-cxx --enable-shared --with-pic --without-guile --without-python --without-matlab ";
+ 
+   meta = {
+     homepage = "http://ab-initio.mit.edu/nlopt/";
+     description = "Free open-source library for nonlinear optimization";
+     license = stdenv.lib.licenses.lgpl21Plus;
+     hydraPlatforms = stdenv.lib.platforms.linux;
+-    broken = true;              # cannot cope with Octave 4.x
    };
  
-+  nodejs-8_x = callPackage ../development/web/nodejs/v8.nix {
-+    libtool = darwin.cctools;
-+  };
-+
-+  nodejs-slim-8_x = callPackage ../development/web/nodejs/v8.nix {
-+    libtool = darwin.cctools;
-+    enableNpm = false;
-+  };
-+
-   nodePackages_6_x = callPackage ../development/node-packages/default-v6.nix {
-     nodejs = pkgs.nodejs-6_x;
-   };
+ }
