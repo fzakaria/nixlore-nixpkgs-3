@@ -1,36 +1,40 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] docker: 17.03.1-ce -> 17.03.2-ce
-Date: Fri, 11 Aug 2017 13:32:08 +0000
-Message-ID: <28153.patch.3a76840b2d58@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] mendeley: ignore errors attempting to install link handler on startup
+Date: Fri, 11 Aug 2017 13:32:09 +0000
+Message-ID: <28153.patch.55bc539b8058@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/3a76840b2d5869665abd41cd18da1814ceaeb7ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/55bc539b805893fb7db77fc2d8186571af550d6f
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit add90948bc19e1e9397f4730da226bd0cd7a6766)
----
- pkgs/applications/virtualization/docker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It's not critical functionality and AFAICT only fails in environments
+that wouldn't benefit from "successfully" installing it anyway.
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 6f3feddfda0b..a1f0f83e52af 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -146,9 +146,9 @@ rec {
-   };
+Fixes #24709
+Fixes #24821
+
+(cherry picked from commit 4f4ae214a3a46ba83f790d23c0e9df0bf9f04215)
+---
+ pkgs/applications/office/mendeley/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
+index d24c59b87d99..96f9c86d96b2 100644
+--- a/pkgs/applications/office/mendeley/default.nix
++++ b/pkgs/applications/office/mendeley/default.nix
+@@ -109,8 +109,8 @@ stdenv.mkDerivation {
  
-   docker_17_03 = dockerGen rec {
--    version = "17.03.1-ce";
--    rev = "c6d412e"; # git commit
--    sha256 = "1h3hkg15c3isfgaqpkp3mr7ys5826cz24hn3f3wz07jmismq98q7";
-+    version = "17.03.2-ce";
-+    rev = "f5ec1e2"; # git commit
-+    sha256 = "1y3rkzgg8vpjq61y473lnh0qyc6msl4ixw7ci2p56fyqrhkmhf96";
-     runcRev = "54296cf40ad8143b62dbcaa1d90e520a2136ddfe";
-     runcSha256 = "0ylymx7pi4jmvbqj94j2i8qspy8cpq0m91l6a0xiqlx43yx6qi2m";
-     containerdRev = "4ab9917febca54791c5f071a9d1f404867857fcc";
+     wrapQtProgram $out/bin/mendeleydesktop \
+       --add-flags "--unix-distro-build" \
+-      ${stdenv.lib.optionalString autorunLinkHandler
+-      ''--run "$out/bin/install-mendeley-link-handler.sh $out/bin/mendeleydesktop"''}
++      ${stdenv.lib.optionalString autorunLinkHandler # ignore errors installing the link handler
++      ''--run "$out/bin/install-mendeley-link-handler.sh $out/bin/mendeleydesktop ||:"''}
+ 
+     # Remove bundled qt bits
+     rm -rf $out/lib/qt
