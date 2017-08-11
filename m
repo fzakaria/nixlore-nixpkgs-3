@@ -1,31 +1,34 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] httpd: don't install suid executables into nix store
-Date: Fri, 11 Aug 2017 13:32:33 +0000
-Message-ID: <28153.patch.799eb69009ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] leafnode: patch around setting special bits
+Date: Fri, 11 Aug 2017 13:32:34 +0000
+Message-ID: <28153.patch.3b45e1bdcf87@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/799eb69009ab030d77420adcbe3ddff711aa3b41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/3b45e1bdcf87ecaad55099510c400190014eae4c
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8bfc8dae29d1b5daf156916faabac77783fb3cc)
+(cherry picked from commit ed0ac2fece5baf028d44281f3f24a2815d47e6ac)
 ---
- pkgs/servers/http/thttpd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/news/leafnode/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/servers/http/thttpd/default.nix b/pkgs/servers/http/thttpd/default.nix
-index 692bba846eaf..96652515f7ab 100644
---- a/pkgs/servers/http/thttpd/default.nix
-+++ b/pkgs/servers/http/thttpd/default.nix
-@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/news/leafnode/default.nix b/pkgs/servers/news/leafnode/default.nix
+index a3579aa83099..9a8a0a80e522 100644
+--- a/pkgs/servers/news/leafnode/default.nix
++++ b/pkgs/servers/news/leafnode/default.nix
+@@ -10,6 +10,10 @@ stdenv.mkDerivation rec {
  
-   prePatch = ''
-     sed -i -e 's/getline/getlineX/' extras/htpasswd.c
-+    sed -i -e 's/chmod 2755/chmod 755/' extras/Makefile.in
-   '';
+   configureFlags = "--enable-runas-user=nobody";
  
-   preInstall = ''
++  prePatch = ''
++    substituteInPlace Makefile.in --replace 02770 0770
++  '';
++
+   preConfigure = ''
+     # configure uses id to check environment; we don't want this check
+     sed -re 's/^ID[=].*/ID="echo whatever"/' -i configure
