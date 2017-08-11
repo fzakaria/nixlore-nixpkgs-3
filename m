@@ -1,26 +1,21 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfsapi: 0.4.5-pre -> 0.4.2.post1
-Date: Fri, 11 Aug 2017 19:00:38 +0000
-Message-ID: <28166.rc132761901@nixpkgs.nixlore.dev>
-In-Reply-To: <28166.patch.f77825618f54@nixpkgs.nixlore.dev>
-References: <28166@nixpkgs.nixlore.dev> <28166.patch.f77825618f54@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireguard: 0.0.20170726 -> 0.0.20170810
+Date: Fri, 11 Aug 2017 19:05:50 +0000
+Message-ID: <28169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28166#discussion_r132761901
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28169
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6648,14 +6648,14 @@ in {
->  
->    ipfsapi = buildPythonPackage rec {
->      name = "ipfsapi-${version}";
-> -    version = "0.4.5-pre";
-> +    version = "0.4.2.post1";
+Simple version bump. Should be uncontroversial.
 
-The release tag needs to be pushed to github, but it's already on pypi:
-https://pypi.python.org/pypi/ipfsapi/0.4.2.post1
+I'm leaving for a trip in a few minutes, so I won't have time to adjust this if there are any nitpicks. So if that's the case, maintainers, feel free to commit ontop of this, or ignore this for something different.
 
-also see https://github.com/ipfs/py-ipfs-api/pull/105
+However, this really is a boring commit, so I imagine there won't be any issues.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28169
+base-commit: e8f924aef8858f88dd557504030f4e09fcdb6cf7
