@@ -1,40 +1,31 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Post fix up
-Date: Fri, 11 Aug 2017 01:35:34 +0000
-Message-ID: <28123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] postfix: fix typo in transport_maps path
+Date: Fri, 11 Aug 2017 01:35:35 +0000
+Message-ID: <28123.patch.edd4a0efe3da@nixpkgs.nixlore.dev>
+In-Reply-To: <28123@nixpkgs.nixlore.dev>
+References: <28123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28123/commits/edd4a0efe3daf137c043275062581a9ae8ac8a1e
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A couple of loose ends from #27276, cc @qknight @aszlig @abbradar @peti @fpletz 
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/postfix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I've only tested this by diffing the generated config files, not by actually running postfix yet.  But these all seem pretty obvious.  :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28123
-base-commit: f40f4f5440ba438f9e0c43a804849f174f43c80b
+diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+index 845c6acc7feb..47ce2c4c5e32 100644
+--- a/nixos/modules/services/mail/postfix.nix
++++ b/nixos/modules/services/mail/postfix.nix
+@@ -76,7 +76,7 @@ let
+   // optionalAttrs (cfg.relayDomains != null) { relay_domains = cfg.relayDomains; }
+   // optionalAttrs (cfg.recipientDelimiter != "") { recipient_delimiter = cfg.recipientDelimiter; }
+   // optionalAttrs haveAliases { alias_maps = "${cfg.aliasMapType}:/etc/postfix/aliases"; }
+-  // optionalAttrs haveTransport { transport_maps = "hash:/etc/postfx/transport"; }
++  // optionalAttrs haveTransport { transport_maps = "hash:/etc/postfix/transport"; }
+   // optionalAttrs haveVirtual { virtual_alias_maps = "${cfg.virtualMapType}:/etc/postfix/virtual"; }
+   // optionalAttrs (cfg.dnsBlacklists != []) { smtpd_client_restrictions = clientRestrictions; }
+   // optionalAttrs cfg.enableHeaderChecks { header_checks = "regexp:/etc/postfix/header_checks"; }
