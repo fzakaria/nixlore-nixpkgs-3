@@ -1,40 +1,84 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] httpd: 2.4.25 -> 2.4.26
-Date: Fri, 11 Aug 2017 13:32:52 +0000
-Message-ID: <28153.patch.8cb29b3c849b@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] Merge #27165: ttf-envy-code-r: init at 0.PR7
+Date: Fri, 11 Aug 2017 13:32:53 +0000
+Message-ID: <28153.patch.a07c52bb8e46@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/8cb29b3c849ba94d2dd3918008b678dd23bc924b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/a07c52bb8e46767e1d78d575620b0a7f6f1a012d
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2017-3167, CVE-2017-3169, CVE-2017-7659, CVE-2017-7668,  CVE-2017-7679
-
-(cherry picked from commit 8fc5beb8553eeb016870528f74f1b89527a08b1b)
+(cherry picked from commit c057098b7d344677640a790402da02a9ac2aab2c)
+It just adds a new package.
 ---
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/maintainers.nix                         |  1 +
+ pkgs/data/fonts/ttf-envy-code-r/default.nix | 30 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 3 files changed, 33 insertions(+)
+ create mode 100644 pkgs/data/fonts/ttf-envy-code-r/default.nix
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index f70d6266e8d7..568b0ee6c045 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
- assert http2Support -> nghttp2 != null;
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 55702c4c0326..3b6ad356c34d 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -277,6 +277,7 @@
+   luispedro = "Luis Pedro Coelho <luis@luispedro.org>";
+   lukego = "Luke Gorrie <luke@snabb.co>";
+   lw = "Sergey Sofeychuk <lw@fmap.me>";
++  lyt = "Tim Liou <wheatdoge@gmail.com>";
+   ma27 = "Maximilian Bosch <maximilian@mbosch.me>";
+   madjar = "Georges Dubus <georges.dubus@compiletoi.net>";
+   magnetophon = "Bart Brouns <bart@magnetophon.nl>";
+diff --git a/pkgs/data/fonts/ttf-envy-code-r/default.nix b/pkgs/data/fonts/ttf-envy-code-r/default.nix
+new file mode 100644
+index 000000000000..8db10d7f582c
+--- /dev/null
++++ b/pkgs/data/fonts/ttf-envy-code-r/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, unzip }:
++let
++  pname = "ttf-envy-code-r";
++  version = "PR7";
++in
++stdenv.mkDerivation rec {
++  name = "${pname}-0.${version}";
++
++  src = fetchurl {
++    url = "http://download.damieng.com/fonts/original/EnvyCodeR-${version}.zip";
++    sha256 = "9f7e9703aaf21110b4e1a54d954d57d4092727546348598a5a8e8101e4597aff";
++  };
++
++  buildInputs = [unzip];
++
++  installPhase = ''
++    for f in *.ttf; do
++        install -Dm 644 "$f" "$out/share/fonts/truetype/$f"
++    done
++    install -Dm 644 Read\ Me.txt "$out/share/doc/${pname}/readme.txt"
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = http://damieng.com/blog/tag/envy-code-r;
++    description = "Free scalable coding font by DamienG";
++    license = licenses.unfree;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.lyt ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1943cfd6509..1e10b0330958 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12452,6 +12452,8 @@ with pkgs;
  
- stdenv.mkDerivation rec {
--  version = "2.4.25";
-+  version = "2.4.26";
-   name = "apache-httpd-${version}";
+   ttf_bitstream_vera = callPackage ../data/fonts/ttf-bitstream-vera { };
  
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "1cl0bkqg6srb1sypga0cn8dcmdyxldavij73zmmkxvlz3kgw4zpq";
-+    sha1 = "b10b0f569a0e5adfef61d8c7f0813d42046e399a";
-   };
++  ttf-envy-code-r = callPackage ../data/fonts/ttf-envy-code-r {};
++
+   tzdata = callPackage ../data/misc/tzdata { };
  
-   # FIXME: -dev depends on -doc
+   ubuntu_font_family = callPackage ../data/fonts/ubuntu-font-family { };
