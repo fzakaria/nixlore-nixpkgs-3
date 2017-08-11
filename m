@@ -1,40 +1,35 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] netselect: Fix attempt to use unsupported permissions on files in store
-Date: Fri, 11 Aug 2017 13:33:10 +0000
-Message-ID: <28153.patch.69a346fc50a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] wcslib: fix attempts to use unsupported permissions during install
+Date: Fri, 11 Aug 2017 13:33:11 +0000
+Message-ID: <28153.patch.86ca675a2847@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/69a346fc50a88f06b83d641ef356035671d66874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/86ca675a284770bf8bf58c07a6ee67a7c3bed258
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59bf263a593748bf5bb0510c5c638ef9c7c91045)
+(cherry picked from commit 15253a8dde07bfaaeb9980bdbd9b7cc65913b08e)
 ---
- pkgs/tools/networking/netselect/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/wcslib/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/networking/netselect/default.nix b/pkgs/tools/networking/netselect/default.nix
-index f326059d9d77..6015ff9fbc7c 100644
---- a/pkgs/tools/networking/netselect/default.nix
-+++ b/pkgs/tools/networking/netselect/default.nix
-@@ -8,10 +8,13 @@ stdenv.mkDerivation {
-     sha256 = "0y69z59vylj9x9nk5jqn6ihx7dkzg09gpv2w1q1rs8fmi4jr90gy";
+diff --git a/pkgs/development/libraries/wcslib/default.nix b/pkgs/development/libraries/wcslib/default.nix
+index 6bbc77056710..64c5293fac7d 100644
+--- a/pkgs/development/libraries/wcslib/default.nix
++++ b/pkgs/development/libraries/wcslib/default.nix
+@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
+     sha256 ="1s2nig327g4bimd9xshlk11ww09a7mrjmsbpdcd8smsmn2kl1glb";
    };
  
--  preBuild = "
-+  preBuild = ''
-     makeFlagsArray=(PREFIX=$out)
--    substituteInPlace Makefile --replace '-o root' '' --replace '-g root' ''
--  ";
-+    substituteInPlace Makefile \
-+      --replace "-o root" "" \
-+      --replace "-g root" "" \
-+      --replace "4755"    "0755"
++  prePatch = ''
++    substituteInPlace GNUmakefile --replace 2775 0775
++    substituteInPlace C/GNUmakefile --replace 2775 0775
 +  '';
-   
++
+   enableParallelBuilding = true;
+ 
    meta = {
-     homepage = http://alumnit.ca/~apenwarr/netselect/;
