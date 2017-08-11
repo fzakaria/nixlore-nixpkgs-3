@@ -1,41 +1,44 @@
-From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireguard: 0.0.20170726 -> 0.0.20170810
-Date: Fri, 11 Aug 2017 19:05:51 +0000
-Message-ID: <28169.patch.decbc7d50ed0@nixpkgs.nixlore.dev>
-In-Reply-To: <28169@nixpkgs.nixlore.dev>
-References: <28169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Restore Chromium update in release-17.03, fix beta build
+Date: Fri, 11 Aug 2017 19:11:37 +0000
+Message-ID: <28170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28169/commits/decbc7d50ed0cd769c86f6a9de5fc32aab439589
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28170
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/wireguard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index ef6a538af79a..277c6d19f5b3 100644
---- a/pkgs/os-specific/linux/wireguard/default.nix
-+++ b/pkgs/os-specific/linux/wireguard/default.nix
-@@ -6,15 +6,15 @@ assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.10";
- let
-   name = "wireguard-${version}";
- 
--  version = "0.0.20170726";
-+  version = "0.0.20170810";
- 
-   src = fetchurl {
-     url    = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
--    sha256 = "1nq1h9k1kf6p28ykids5mmdq50q6zpj0ylhsf94q1hjydcmlb4fv";
-+    sha256 = "ab96230390625aad6f4816fa23aef6e9f7fee130f083d838919129ff12089bf7";
-   };
- 
-   meta = with stdenv.lib; {
--    homepage     = https://www.wireguard.io/;
-+    homepage     = https://www.wireguard.com/;
-     downloadPage = https://git.zx2c4.com/WireGuard/refs/;
-     description  = "A prerelease of an experimental VPN tunnel which is not to be depended upon for security";
-     maintainers  = with maintainers; [ ericsagnes mic92 zx2c4 ];
+Chromium is out of date in 17.03 release branch. Reverts reversion of updates and fixes beta build error.
+
+I tested the beta (60) version which had the build error and it builds and seems to run fine. I didn't test the stable (59) version, presumably the submitter of the original update already tested that.
+
+By the way, I don't think a build error in beta or stable warrants reverting updates as long as the stable version works. I would even question the need to maintain beta and dev builds considering the long build time; that triplicates the already huge time it takes to test before submitting a pull request.
+
+/cc @globin 
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28170
+base-commit: f40bd007d40bc6d55946e5582a8a7b2521e5b867
