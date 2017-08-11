@@ -1,39 +1,52 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] feh: 2.18.2 -> 2.19
-Date: Fri, 11 Aug 2017 13:32:54 +0000
-Message-ID: <28153.patch.a27b43c2af96@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] chrome 59 requieres gtk3
+Date: Fri, 11 Aug 2017 13:32:55 +0000
+Message-ID: <28153.patch.9872fb2768db@nixpkgs.nixlore.dev>
 In-Reply-To: <28153@nixpkgs.nixlore.dev>
 References: <28153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/a27b43c2af96245086b1c2ecc64f52c1432caafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28153/commits/9872fb2768db1045723b45f2ae8915be3657c3dd
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1df820cd3df68cbf281f37c92b5ee620dfefd6ac)
+(cherry picked from commit f09c2e774577b41114c44b14e0cb58e3031c407d)
 
-Contains fix for https://nvd.nist.gov/vuln/detail/CVE-2017-7875
+release-17.03 now contains chrome & chromium version >= 59, in form of dev and
+beta releases.
 ---
- pkgs/applications/graphics/feh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/google-chrome/default.nix          | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index 3208f4273ff2..977d088abb86 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -6,11 +6,11 @@ with stdenv.lib;
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index abc314f85699..e06d8cc30628 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -4,7 +4,7 @@
+ , glib, fontconfig, freetype, pango, cairo, libX11, libXi, atk, gconf, nss, nspr
+ , libXcursor, libXext, libXfixes, libXrender, libXScrnSaver, libXcomposite, libxcb
+ , alsaLib, libXdamage, libXtst, libXrandr, expat, cups
+-, dbus_libs, gtk2, gdk_pixbuf, gcc
++, dbus_libs, gtk2, gtk3, gdk_pixbuf, gcc
  
- stdenv.mkDerivation rec {
-   name = "feh-${version}";
--  version = "2.18.2";
-+  version = "2.19";
+ # command line arguments which are always set e.g "--disable-gpu"
+ , commandLineArgs ? ""
+@@ -47,13 +47,14 @@ let
+     glib fontconfig freetype pango cairo libX11 libXi atk gconf nss nspr
+     libXcursor libXext libXfixes libXrender libXScrnSaver libXcomposite libxcb
+     alsaLib libXdamage libXtst libXrandr expat cups
+-    dbus_libs gtk2 gdk_pixbuf gcc
++    dbus_libs gdk_pixbuf gcc
+     systemd
+     libexif
+     liberation_ttf curl utillinux xdg_utils wget
+     flac harfbuzz icu libpng opusWithCustomModes snappy speechd
+     bzip2 libcap
+-  ] ++ optional pulseSupport libpulseaudio;
++  ] ++ optional pulseSupport libpulseaudio
++    ++ (if (versionAtLeast version "59.0.0.0") then [gtk3] else [gtk2]);
  
-   src = fetchurl {
-     url = "http://feh.finalrewind.org/${name}.tar.bz2";
--    sha256 = "09f5rfzls4h5jcrp7ylwbiljp5qzc2nbw9p2csv0pnlaixj69gil";
-+    sha256 = "1sfhr6628xpj9p6bqihdq35y139x2gmrpydjlrwsl1rs77c2bgnf";
-   };
+   suffix = if channel != "stable" then "-" + channel else "";
  
-   outputs = [ "out" "doc" ];
