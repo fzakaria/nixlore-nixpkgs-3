@@ -1,27 +1,36 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox syncserver service: fix PYTHONPATH
-Date: Sat, 12 Aug 2017 12:17:11 +0000
-Message-ID: <28188.rc132816874@nixpkgs.nixlore.dev>
-In-Reply-To: <28188.rc132815148@nixpkgs.nixlore.dev>
-References: <28188@nixpkgs.nixlore.dev> <28188.rc132815148@nixpkgs.nixlore.dev>
+Subject: sysdig fails to build on NixOS 17.03
+Date: Sat, 12 Aug 2017 12:38:20 +0000
+Message-ID: <28191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188#discussion_r132816874
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28191
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firefox/sync-server.nix b/nixos/modules/services/networking/firefox/sync-server.nix
-> @@ -124,7 +124,13 @@ in
-> [...]
->        path = [ pkgs.pythonPackages.pasteScript pkgs.coreutils ];
-> -      environment.PYTHONPATH = "${pkgs.pythonPackages.syncserver}/lib/${pkgs.pythonPackages.python.libPrefix}/site-packages";
-> +      environment.PYTHONPATH = let
-> +          penv = pkgs.python.buildEnv.override {
-> +            extraLibs = [ pkgs.pythonPackages.syncserver ];
-> +            ignoreCollisions = true;
-> +          };
-> +        in "${penv}/${pkgs.python.sitePackages}/";
+## Issue description
+A recent update broke building sysdig on release-17.03 branch.
 
-Indeed, `webtest` is a testing framework, it should never be propagated. But a number of packages do not make the distinction (e.g. https://github.com/mozilla-services/pyramid_hawkauth/blob/master/setup.py)
+
+### Steps to reproduce
+```
+$ nix-build -A linuxPackages.sysdig
+...
+[ 58%] Building CXX object userspace/libsinsp/CMakeFiles/sinsp.dir/marathon_component.cpp.o
+[ 59%] Building CXX object userspace/libsinsp/CMakeFiles/sinsp.dir/marathon_http.cpp.o
+/tmp/nix-build-sysdig-0.15.0.drv-0/sysdig-0.15.0/userspace/libsinsp/marathon_http.cpp:10:28: fatal error: curl/curlbuild.h: No such file or directory
+compilation terminated.
+make[2]: *** [userspace/libsinsp/CMakeFiles/sinsp.dir/build.make:1047: userspace/libsinsp/CMakeFiles/sinsp.dir/marathon_http.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:517: userspace/libsinsp/CMakeFiles/sinsp.dir/all] Error 2
+make: *** [Makefile:150: all] Error 2
+builder for ‘/nix/store/4ws62lyvffyqam1d6srbcg39d7fn3rbi-sysdig-0.15.0.drv’ failed with exit code 2
+error: build of ‘/nix/store/4ws62lyvffyqam1d6srbcg39d7fn3rbi-sysdig-0.15.0.drv’ failed
+```
+
+## Technical details
+* Nixpkgs version: 36b4c4ed44333d561ad59c7c0b474439b0443dae
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28191
