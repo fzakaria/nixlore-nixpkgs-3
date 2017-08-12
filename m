@@ -1,39 +1,33 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cron service: fix reliance on etc.timezone
-Date: Sat, 12 Aug 2017 09:25:01 +0000
-Message-ID: <28185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cron service: fix reliance on etc.timezone
+Date: Sat, 12 Aug 2017 09:25:02 +0000
+Message-ID: <28185.patch.85cab748c7a5@nixpkgs.nixlore.dev>
+In-Reply-To: <28185@nixpkgs.nixlore.dev>
+References: <28185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28185/commits/85cab748c7a572995e8832cc815be99ba5b0919f
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28116
-
 This does not fully address the issue, as cron will not restart when
-the timezone is changed imperatively as it presumably needs to — see discussion in issue.
-
-
-###### Things done
-
-**NOT TESTED**
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+the timezone is changed imperatively as it presumably needs to.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28185
-base-commit: 73d4e93597863183a527d5a74166ccbfd06def85
+ nixos/modules/services/scheduling/cron.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/scheduling/cron.nix b/nixos/modules/services/scheduling/cron.nix
+index 7b1a1599e141..6f6977b38a1d 100644
+--- a/nixos/modules/services/scheduling/cron.nix
++++ b/nixos/modules/services/scheduling/cron.nix
+@@ -122,7 +122,7 @@ in
+               fi
+             '';
+ 
+-          restartTriggers = [ config.environment.etc.localtime.source ];
++          restartTriggers = [ config.time.timeZone ];
+           serviceConfig.ExecStart = "${cronNixosPkg}/bin/cron -n";
+         };
+ 
