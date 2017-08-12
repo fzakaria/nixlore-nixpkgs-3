@@ -1,39 +1,41 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncserver: fix dependency conflict with webtest
-Date: Sat, 12 Aug 2017 13:00:27 +0000
-Message-ID: <28193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncserver: fix dependency conflict with webtest
+Date: Sat, 12 Aug 2017 13:00:28 +0000
+Message-ID: <28193.patch.f7e4531979d4@nixpkgs.nixlore.dev>
+In-Reply-To: <28193@nixpkgs.nixlore.dev>
+References: <28193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28193/commits/f7e4531979d4beb889b52663efbff2c718c70335
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When trying to use `syncserver`, I discovered a conflict between two packages providing `import wsgproxy` (see https://github.com/NixOS/nixpkgs/pull/28188).
-The problem comes from the `webtest` dependency of `pyramid_hawkauth`. `webtest` being a testing framework, it should never be in `propagatedBuildInputs`.
-
-###### Things done
-
-I moved the `webtest` dependency of `pyramid_hawkauth` to `buildInputs`. The only packages that depends on this library is `syncserver`, and I have both tested building it and running it in a production context. It seems to work as expected.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28193
-base-commit: a33dfc86f3c63b377951a41efdfea8e1a4d3aafe
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1764b4b743bf..a4f7520c86c4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8146,7 +8146,8 @@ in {
+       sha256 = "038ign7qlavlmvrhb2y8bygbxvy4j7bx2k1zg0i3wblg2ja50w7h";
+     };
+ 
+-    propagatedBuildInputs = with self; [ pyramid hawkauthlib tokenlib webtest ];
++    propagatedBuildInputs = with self; [ pyramid hawkauthlib tokenlib ];
++    buildInputs = with self; [ webtest ];
+   };
+ 
+   pyroute2 = callPackage ../development/python-modules/pyroute2 { };
+@@ -26681,7 +26682,7 @@ EOF
+       pyramid sqlalchemy simplejson mozsvc cornice pyramid_hawkauth pymysql
+       pymysqlsa umemcache WSGIProxy requests pybrowserid
+     ];
+-    buildInputs = with self; [ testfixtures unittest2  ];
++    buildInputs = with self; [ testfixtures unittest2 webtest ];
+ 
+     #doCheck = false; # lazy packager
+   };
