@@ -1,27 +1,27 @@
 From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox syncserver service: run as non-root user by default
-Date: Sat, 12 Aug 2017 10:36:37 +0000
-Message-ID: <28189.rc132815421@nixpkgs.nixlore.dev>
-In-Reply-To: <28189.rc132815367@nixpkgs.nixlore.dev>
-References: <28189@nixpkgs.nixlore.dev> <28189.rc132815367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox syncserver service: fix PYTHONPATH
+Date: Sat, 12 Aug 2017 10:39:24 +0000
+Message-ID: <28188.rc132815458@nixpkgs.nixlore.dev>
+In-Reply-To: <28188.rc132815148@nixpkgs.nixlore.dev>
+References: <28188@nixpkgs.nixlore.dev> <28188.rc132815148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28189#discussion_r132815421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188#discussion_r132815458
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1709.xml b/nixos/doc/manual/release-notes/rl-1709.xml
-> @@ -154,6 +154,15 @@ rmdir /var/lib/ipfs/.ipfs
+> diff --git a/nixos/modules/services/networking/firefox/sync-server.nix b/nixos/modules/services/networking/firefox/sync-server.nix
+> @@ -124,7 +124,13 @@ in
 > [...]
->    </listitem>
-> +  <listitem>
-> +    <para>
-> +      <literal>services.firefox.syncserver</literal> now runs by default as a
-> +      non-root user. You may have to fix permissions on the database and secret
-> +      file, or set it to run as root. To accomodate this change, the default
-> +      sqlite database location has also been changed. Refer to the description
-> +      of the options for more details.
+>        path = [ pkgs.pythonPackages.pasteScript pkgs.coreutils ];
+> -      environment.PYTHONPATH = "${pkgs.pythonPackages.syncserver}/lib/${pkgs.pythonPackages.python.libPrefix}/site-packages";
+> +      environment.PYTHONPATH = let
+> +          penv = pkgs.python.buildEnv.override {
+> +            extraLibs = [ pkgs.pythonPackages.syncserver ];
+> +            ignoreCollisions = true;
+> +          };
+> +        in "${penv}/${pkgs.python.sitePackages}/";
 
-Since only the prestart script has root access, we need to set up the permissions before the service first starts. If no database exists, there is no file to chown so I put the db in a new folder so that we can chown the folder itself.
+Oh I didn't know about withPackages. How would I use it ? Would `${python.withPackages (ps: [ps.syncserver ps.paster])}/bin/paster` work ?
