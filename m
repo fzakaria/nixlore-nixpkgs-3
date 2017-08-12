@@ -1,27 +1,36 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qutebrowser broken on nixos-unstable
-Date: Sat, 12 Aug 2017 22:56:51 +0000
-Message-ID: <28214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dateutils: 0.4.1 -> 0.4.2
+Date: Sat, 12 Aug 2017 23:02:44 +0000
+Message-ID: <28215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28214
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28215
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
- ❯ qutebrowser --backend webengine                                                                          [23:55:13]
-Cannot mix incompatible Qt library (version 0x50900) with this library (version 0x50901)
-[1]    6745 abort      qutebrowser --backend webengine
-```
+###### Motivation for this change
 
-## Technical details
+Update dateutils to the last version
 
-* System: 17.09pre112691.abdb58e407 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.13
-* Nixpkgs version: 17.09pre112691.abdb58e407
-* Sandboxing enabled: yes
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28214
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28215
+base-commit: ef026e02fcaa92323be875d8c7146b0b86e31880
