@@ -1,15 +1,36 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.16.4 -> 2.16.6 [security]
-Date: Sat, 12 Aug 2017 22:40:39 +0000
-Message-ID: <28199.merged.1502577639@nixpkgs.nixlore.dev>
-In-Reply-To: <28199@nixpkgs.nixlore.dev>
-References: <28199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] byobu: 5.112 -> 5.121
+Date: Sat, 12 Aug 2017 22:52:02 +0000
+Message-ID: <28213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28199
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28213
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee85d3d166c2b659fc00ee1c7398d7a6aee12e00.
+###### Motivation for this change
+
+Update byobu to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28213
+base-commit: ef026e02fcaa92323be875d8c7146b0b86e31880
