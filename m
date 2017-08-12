@@ -1,23 +1,38 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv-setup: use `set -u`
-Date: Sat, 12 Aug 2017 14:51:29 +0000
-Message-ID: <28057.rc132819655@nixpkgs.nixlore.dev>
-In-Reply-To: <28057.patch.81194eef45e2@nixpkgs.nixlore.dev>
-References: <28057@nixpkgs.nixlore.dev> <28057.patch.81194eef45e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh: 5.3.1 -> 5.4.1
+Date: Sat, 12 Aug 2017 15:05:01 +0000
+Message-ID: <28197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28057#discussion_r132819655
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28197
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -367,7 +402,9 @@ _addToCrossEnv() {
->      runHook crossEnvHook "$pkg"
->  }
->  
-> +set +u
->  for i in "${crossPkgs[@]}"; do
+###### Motivation for this change
 
-Forgot these too.
+Update zsh to the last version
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28197
+base-commit: 0376ccb7045401248dcd2b84f5fb4b8f1df61cb3
