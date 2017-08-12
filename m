@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] enable hydra jobs for packages x86_64-linux does not support
-Date: Fri, 11 Aug 2017 23:19:09 +0000
-Message-ID: <28174.c321938778@nixpkgs.nixlore.dev>
-In-Reply-To: <28174@nixpkgs.nixlore.dev>
-References: <28174@nixpkgs.nixlore.dev>
+Subject: system-config-printer wrapper broken
+Date: Sat, 12 Aug 2017 02:21:40 +0000
+Message-ID: <28175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28174#issuecomment-321938778
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28175
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @rbvermaa and @Ericson2314 to be potential reviewers.
+## Issue description
+
+system-config-printer no longer builds on master
+
+### Steps to reproduce
+
+ nix-build -A system-config-printer
+
+## Technical details
+
+Wrappers are now checked before they're created. Likely there is a bug in the code that wants to create the wrapper. (See https://github.com/NixOS/nixpkgs/pull/24944)
+
+* System: 17.09pre111447.a7c8f5e419
+* Nix version: nix-env (Nix) 1.11.13
+* Nixpkgs version: "17.09pre111447.a7c8f5e419"
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28175
