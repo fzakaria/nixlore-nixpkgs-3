@@ -1,37 +1,35 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dateutils: 0.4.1 -> 0.4.2
-Date: Sat, 12 Aug 2017 23:02:45 +0000
-Message-ID: <28215.patch.32e329b1c73e@nixpkgs.nixlore.dev>
-In-Reply-To: <28215@nixpkgs.nixlore.dev>
-References: <28215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.14.2 -> 1.15.0
+Date: Sat, 12 Aug 2017 23:45:42 +0000
+Message-ID: <28217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28215/commits/32e329b1c73e59429496b7ee2ad1024af33ad669
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28217
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dateutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/tools/misc/dateutils/default.nix b/pkgs/tools/misc/dateutils/default.nix
-index 396d26a6cd14..86a8d3f234b3 100644
---- a/pkgs/tools/misc/dateutils/default.nix
-+++ b/pkgs/tools/misc/dateutils/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  version = "0.4.1";
-+  version = "0.4.2";
-   name = "dateutils-${version}";
- 
-   src = fetchurl {
-     url = "https://bitbucket.org/hroptatyr/dateutils/downloads/${name}.tar.xz";
--    sha256 = "0y2jsmvilljbid14lzmk3kgvasn4h7hr6y3wwbr3lkgwfn4y9k3c";
-+    sha256 = "0sxl5rz9rw02dfn5mdww378hjgnnbxavs52viyfyx620b29finpc";
-   };
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28217
+base-commit: ef026e02fcaa92323be875d8c7146b0b86e31880
