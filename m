@@ -1,17 +1,32 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_attribute_=E2=80=98localtime=E2=80=99_missing_(cron_service?= =?utf-8?q?)?=
-Date: Sat, 12 Aug 2017 09:31:14 +0000
-Message-ID: <28116.c321969019@nixpkgs.nixlore.dev>
-In-Reply-To: <28116@nixpkgs.nixlore.dev>
-References: <28116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] umemcache: fix build; remove broken status
+Date: Sat, 12 Aug 2017 09:31:47 +0000
+Message-ID: <28186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28116#issuecomment-321969019
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28186
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you edit the issue title to mention cron?
+Disabling format hardening was enough to get the package to build.
 
-I've just found out that we can probably use a [.path unit](https://www.freedesktop.org/software/systemd/man/systemd.path.html) to watch /etc/localtime and restart services as appropriate.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28186
+base-commit: 73d4e93597863183a527d5a74166ccbfd06def85
