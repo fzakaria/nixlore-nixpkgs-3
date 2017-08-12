@@ -1,38 +1,45 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh: 5.3.1 -> 5.4.1
-Date: Sat, 12 Aug 2017 15:05:01 +0000
-Message-ID: <28197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh: 5.3.1 -> 5.4.1
+Date: Sat, 12 Aug 2017 15:05:02 +0000
+Message-ID: <28197.patch.7eca5a73885b@nixpkgs.nixlore.dev>
+In-Reply-To: <28197@nixpkgs.nixlore.dev>
+References: <28197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28197/commits/7eca5a73885b6a764283909ccc71408a7346ce63
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update zsh to the last version
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28197
-base-commit: 0376ccb7045401248dcd2b84f5fb4b8f1df61cb3
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index 8299bef691aa..50481dd941bb 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -2,11 +2,11 @@
+ 
+ let
+ 
+-  version = "5.3.1";
++  version = "5.4.1";
+ 
+   documentation = fetchurl {
+     url = "mirror://sourceforge/zsh/zsh-${version}-doc.tar.gz";
+-    sha256 = "0hbqn1zg3x5i9klqfzhizk88jzy8pkg65r9k41b3cn42lg3ncsy1";
++    sha256 = "17qg4iqhvkxsmk1p04brkjq20vb7zx6d8qx1r2q8v6cy4qvqjbjr";
+   };
+ 
+ in
+@@ -16,7 +16,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/zsh/zsh-${version}.tar.gz";
+-    sha256 = "03h42gjqx7yb7qggi7ha0ndsggnnav1qm9vx737jwmiwzy8ab51x";
++    sha256 = "1qhw00y0gnr66bil48hj4wjm0cbjxfdkz5hyb82garp8r8rbhiy4";
+   };
+ 
+   buildInputs = [ ncurses pcre ];
