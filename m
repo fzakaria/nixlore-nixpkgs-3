@@ -1,25 +1,17 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoctor: use ruby 2.3
-Date: Sat, 12 Aug 2017 09:26:12 +0000
-Message-ID: <28125.c321968787@nixpkgs.nixlore.dev>
-In-Reply-To: <28125@nixpkgs.nixlore.dev>
-References: <28125@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_attribute_=E2=80=98localtime=E2=80=99_missing_(cron_service?= =?utf-8?q?)?=
+Date: Sat, 12 Aug 2017 09:31:14 +0000
+Message-ID: <28116.c321969019@nixpkgs.nixlore.dev>
+In-Reply-To: <28116@nixpkgs.nixlore.dev>
+References: <28116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28125#issuecomment-321968787
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28116#issuecomment-321969019
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Thanks for merging!
+Could you edit the issue title to mention cron?
 
-> Does this also affects 17.03?
-
-It doesn't seems the case, asciidoctor works fine on 17.03:
-
-```sh
-$ $(nix-build -A asciidoctor -I nixpkgs=https://github.com/nixos/nixpkgs/archive/release-17.03.tar.gz)/bin/asciidoctor --version
-Asciidoctor 1.5.5 [http://asciidoctor.org]
-Runtime Environment (ruby 2.2.5p319 (2016-04-26) [x86_64-linux]) (lc:UTF-8 fs:UTF-8 in:- ex:UTF-8)
-```
+I've just found out that we can probably use a [.path unit](https://www.freedesktop.org/software/systemd/man/systemd.path.html) to watch /etc/localtime and restart services as appropriate.
