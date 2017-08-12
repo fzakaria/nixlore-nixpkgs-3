@@ -1,32 +1,36 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] umemcache: fix build; remove broken status
-Date: Sat, 12 Aug 2017 09:31:47 +0000
-Message-ID: <28186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] umemcache: fix build; remove broken status
+Date: Sat, 12 Aug 2017 09:31:48 +0000
+Message-ID: <28186.patch.b2353e60420f@nixpkgs.nixlore.dev>
+In-Reply-To: <28186@nixpkgs.nixlore.dev>
+References: <28186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28186/commits/b2353e60420fca037fa99bceca8bf065399f16c2
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabling format hardening was enough to get the package to build.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28186
-base-commit: 73d4e93597863183a527d5a74166ccbfd06def85
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1764b4b743bf..be5b4233ea74 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23908,11 +23908,12 @@ in {
+       sha256 = "211031a03576b7796bf277dbc9c9e3e754ba066bbb7fb601ab5c6291b8ec1918";
+     };
+ 
++    hardeningDisable = [ "format" ];
++
+     meta = {
+       description = "Ultra fast memcache client written in highly optimized C++ with Python bindings";
+       homepage = https://github.com/esnme/ultramemcache;
+       license = licenses.bsdOriginal;
+-      broken = true;
+     };
+   };
+ 
