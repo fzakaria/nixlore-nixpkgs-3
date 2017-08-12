@@ -1,12 +1,12 @@
 From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox syncserver service: fix PYTHONPATH
-Date: Sat, 12 Aug 2017 11:22:33 +0000
-Message-ID: <28188.rc132816119@nixpkgs.nixlore.dev>
+Date: Sat, 12 Aug 2017 11:27:20 +0000
+Message-ID: <28188.rc132816193@nixpkgs.nixlore.dev>
 In-Reply-To: <28188.rc132815148@nixpkgs.nixlore.dev>
 References: <28188@nixpkgs.nixlore.dev> <28188.rc132815148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188#discussion_r132816119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188#discussion_r132816193
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          };
 > +        in "${penv}/${pkgs.python.sitePackages}/";
 
-The collision is between wsgiproxy 0.4.2 and 0.2.2. There is actually both `wsgiproxy` and `WSGIProxy` in nixpkgs, hence the collision
+This works and might be a bit cleaner: https://github.com/Nadrieril/nixpkgs/commit/a0cc46de4c8cc3000a164696f058b923ecb1508a
