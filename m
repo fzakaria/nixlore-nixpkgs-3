@@ -1,45 +1,37 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emby: 3.2.22.0 -> 3.2.26.0
-Date: Sat, 12 Aug 2017 08:34:17 +0000
-Message-ID: <28181.patch.35a268795c5c@nixpkgs.nixlore.dev>
-In-Reply-To: <28181@nixpkgs.nixlore.dev>
-References: <28181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.phonenumbers: 8.5.1 -> 8.7.1
+Date: Sat, 12 Aug 2017 08:51:27 +0000
+Message-ID: <28182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28181/commits/35a268795c5ce93c05ecbdb155f7bb88f4210e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28182
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/emby/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
-index 7e4c69e3862d..4480d9507663 100644
---- a/pkgs/servers/emby/default.nix
-+++ b/pkgs/servers/emby/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "emby-${version}";
--  version = "3.2.22.0";
-+  version = "3.2.26.0";
- 
-   src = fetchurl {
-     url = "https://github.com/MediaBrowser/Emby/releases/download/${version}/Emby.Mono.zip";
--    sha256 = "0vc9391q1mi16k05yl5lqs2cmsgcid339pbqm9fyqzm33fk7d73r";
-+    sha256 = "04d06640g56f894ypxyp7q5ikbp29nw19w6z136b5kdjy97b6idr";
-   };
- 
-   buildInputs = with pkgs; [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "MediaBrowser - Bring together your videos, music, photos, and live television";
--    homepage = http://emby.media/;
-+    homepage = https://emby.media/;
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = [ stdenv.lib.maintainers.fadenb ];
-     platforms = stdenv.lib.platforms.all;
+
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28182
+base-commit: e0e6f46cd8122c8f68448e8a6d1626edeba417d3
