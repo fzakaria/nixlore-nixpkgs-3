@@ -1,13 +1,13 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox syncserver service: fix PYTHONPATH
-Date: Sat, 12 Aug 2017 11:59:21 +0000
-Message-ID: <28188.rc132816623@nixpkgs.nixlore.dev>
+Date: Sat, 12 Aug 2017 12:00:54 +0000
+Message-ID: <28188.rc132816640@nixpkgs.nixlore.dev>
 In-Reply-To: <28188.rc132815148@nixpkgs.nixlore.dev>
 References: <28188@nixpkgs.nixlore.dev> <28188.rc132815148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188#discussion_r132816623
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188#discussion_r132816640
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          };
 > +        in "${penv}/${pkgs.python.sitePackages}/";
 
-if I replace your withPackages with a buildEnv ignoreCollisions, I think it would work though
+Yes, but that's not a solution: there shouldn't be two different versions of the same package in one environment.
+
+That option is basically only supposed to be used in case of namespace packages.
