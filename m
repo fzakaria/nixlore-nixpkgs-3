@@ -1,47 +1,33 @@
-From: "Nadrieril" <nadrieril@gmail.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] konfig: remove obsolete argparse dependency; fixes build failure
-Date: Sat, 12 Aug 2017 09:43:35 +0000
-Message-ID: <28187.patch.5acb1b2d0fa5@nixpkgs.nixlore.dev>
-In-Reply-To: <28187@nixpkgs.nixlore.dev>
-References: <28187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox syncserver service: fix PYTHONPATH
+Date: Sat, 12 Aug 2017 09:53:03 +0000
+Message-ID: <28188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28187/commits/5acb1b2d0fa5bf291cef88165c7e68b96a07f71a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+Along with https://github.com/NixOS/nixpkgs/pull/28187 and https://github.com/NixOS/nixpkgs/pull/28186, this is enough to make the sync server work again (see https://github.com/NixOS/nixpkgs/issues/25530).
+I have been using the service with two devices for a week now, and as far as I can tell it works well.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bc1cc902173e..3c7d841821ef 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12026,7 +12026,23 @@ in {
-       sha256 = "1h780fbrv275dcik4cs3rincza805z6q726b48r4a0qmh5d8160c";
-     };
- 
--    propagatedBuildInputs = with self; [ configparser argparse six ];
-+    propagatedBuildInputs = with self; [ configparser six ];
-+
-+    patches = [ (pkgs.writeText "konfig.patch" ''
-+      diff --git a/setup.py b/setup.py
-+      index 96fd858..bb4db06 100644
-+      --- a/setup.py
-+      +++ b/setup.py
-+      @@ -20,7 +20,7 @@ setup(name='konfig',
-+             author_email="tarek@mozilla.com",
-+             include_package_data=True,
-+             install_requires = [
-+      -        'configparser', 'argparse', 'six'
-+      +        'configparser', 'six'
-+             ],
-+             zip_safe=False,
-+             classifiers=classifiers,
-+    '') ];
- 
-     meta = {
-       description = "Yet Another Config Parser";
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28188
+base-commit: f7a90867582c7c75223bdb034dfaceeb9fd68c3b
