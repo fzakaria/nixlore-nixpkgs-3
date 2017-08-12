@@ -1,19 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create a Cross Compiler for a Bare Bones Freestanding Program (Bootloader/OS)
-Date: Sat, 12 Aug 2017 14:09:15 +0000
-Message-ID: <28160.c321983559@nixpkgs.nixlore.dev>
-In-Reply-To: <28160@nixpkgs.nixlore.dev>
-References: <28160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pasteScript: fix typo in name
+Date: Sat, 12 Aug 2017 14:16:24 +0000
+Message-ID: <28195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28160#issuecomment-321983559
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28195
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How does crossSystem translate to buildPlatform, hostPlatform and targetPlatform?
+###### Motivation for this change
+the name of the package is pastescript, not pasterscript
 
-See https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/cross/default.nix. This adds two additional bootstrapping stages, the first of which changes just the target platform, and the second of which also changes the host platform.
+###### Things done
 
-If you have any suggestions on how I could make the docs clearer, I'd love to hear them!
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28195
+base-commit: c06fb4a269d1b3f42238047f49f7742ce35488fe
