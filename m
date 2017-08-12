@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gti: 2016-12-07 -> 1.6.1
-Date: Sat, 12 Aug 2017 11:19:28 +0000
-Message-ID: <28184.merged.1502536768@nixpkgs.nixlore.dev>
-In-Reply-To: <28184@nixpkgs.nixlore.dev>
-References: <28184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox syncserver service: fix PYTHONPATH
+Date: Sat, 12 Aug 2017 11:22:33 +0000
+Message-ID: <28188.rc132816119@nixpkgs.nixlore.dev>
+In-Reply-To: <28188.rc132815148@nixpkgs.nixlore.dev>
+References: <28188@nixpkgs.nixlore.dev> <28188.rc132815148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28184
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188#discussion_r132816119
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b80b54fbfb1d046f0f86565f6836666f751cf2ce.
+> diff --git a/nixos/modules/services/networking/firefox/sync-server.nix b/nixos/modules/services/networking/firefox/sync-server.nix
+> @@ -124,7 +124,13 @@ in
+> [...]
+>        path = [ pkgs.pythonPackages.pasteScript pkgs.coreutils ];
+> -      environment.PYTHONPATH = "${pkgs.pythonPackages.syncserver}/lib/${pkgs.pythonPackages.python.libPrefix}/site-packages";
+> +      environment.PYTHONPATH = let
+> +          penv = pkgs.python.buildEnv.override {
+> +            extraLibs = [ pkgs.pythonPackages.syncserver ];
+> +            ignoreCollisions = true;
+> +          };
+> +        in "${penv}/${pkgs.python.sitePackages}/";
+
+The collision is between wsgiproxy 0.4.2 and 0.2.2. There is actually both `wsgiproxy` and `WSGIProxy` in nixpkgs, hence the collision
