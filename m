@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox syncserver service: run as non-root user by default
-Date: Sat, 12 Aug 2017 10:34:28 +0000
-Message-ID: <28189.rc132815367@nixpkgs.nixlore.dev>
-In-Reply-To: <28189.patch.69a4836df5f5@nixpkgs.nixlore.dev>
-References: <28189@nixpkgs.nixlore.dev> <28189.patch.69a4836df5f5@nixpkgs.nixlore.dev>
+Date: Sat, 12 Aug 2017 10:36:37 +0000
+Message-ID: <28189.rc132815421@nixpkgs.nixlore.dev>
+In-Reply-To: <28189.rc132815367@nixpkgs.nixlore.dev>
+References: <28189@nixpkgs.nixlore.dev> <28189.rc132815367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28189#discussion_r132815367
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28189#discussion_r132815421
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      sqlite database location has also been changed. Refer to the description
 > +      of the options for more details.
 
-From my perspective permission migration is handled be service itself properly. So why was changing the database location necessary?
+Since only the prestart script has root access, we need to set up the permissions before the service first starts. If no database exists, there is no file to chown so I put the db in a new folder so that we can chown the folder itself.
