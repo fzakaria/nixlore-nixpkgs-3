@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix ruby built
-Date: Sat, 12 Aug 2017 13:47:48 +0000
-Message-ID: <28083.c321982183@nixpkgs.nixlore.dev>
-In-Reply-To: <28083@nixpkgs.nixlore.dev>
-References: <28083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv-setup: use `set -u`
+Date: Sat, 12 Aug 2017 13:49:52 +0000
+Message-ID: <28057.c321982350@nixpkgs.nixlore.dev>
+In-Reply-To: <28057@nixpkgs.nixlore.dev>
+References: <28057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28083#issuecomment-321982183
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28057#issuecomment-321982350
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, there should be a check on minimal Nix version before evaluating rest of nixpkgs
+Ok, This fixed almost all failures, and the remainder seem to be due to other things like the `makeWrapper` change. @edolstra @dezgeg what do you say now?
