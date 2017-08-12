@@ -1,38 +1,36 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] axel: 2.12 -> 2.13.1
-Date: Sat, 12 Aug 2017 16:21:50 +0000
-Message-ID: <28201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] axel: 2.12 -> 2.13.1
+Date: Sat, 12 Aug 2017 16:21:51 +0000
+Message-ID: <28201.patch.e01c538f4fd6@nixpkgs.nixlore.dev>
+In-Reply-To: <28201@nixpkgs.nixlore.dev>
+References: <28201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28201/commits/e01c538f4fd64b22a2a0e2fdd6ac36e2a4205c97
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update axel to the last version
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/axel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28201
-base-commit: a9e463bc9d97fcc3a909014594f99590d3198a18
+diff --git a/pkgs/tools/networking/axel/default.nix b/pkgs/tools/networking/axel/default.nix
+index 8c23e11017cb..322a1a06289e 100644
+--- a/pkgs/tools/networking/axel/default.nix
++++ b/pkgs/tools/networking/axel/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "axel-${version}";
+-  version = "2.12";
++  version = "2.13.1";
+ 
+   src = fetchurl {
+     url = "mirror://debian/pool/main/a/axel/axel_${version}.orig.tar.gz";
+-    sha256 = "12sa5whd5mjn1idd83hbhm0rmsh5bvhhgvv03fk5cgxynwkbprr8";
++    sha256 = "15bi5wx6fyf9k0y03dy5mk2rv06mrfgiyrlh44add9n07wi574p1";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
