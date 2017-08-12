@@ -1,31 +1,22 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pasteScript: fix typo in name
-Date: Sat, 12 Aug 2017 14:16:25 +0000
-Message-ID: <28195.patch.9b92af99420d@nixpkgs.nixlore.dev>
-In-Reply-To: <28195@nixpkgs.nixlore.dev>
-References: <28195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Pull request template: comment out instructions
+Date: Sat, 12 Aug 2017 14:18:56 +0000
+Message-ID: <28196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28195/commits/9b92af99420d644f1574955200112f1d52284eae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28196
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+The message
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 54cc59be09a3..62a228a165eb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16266,7 +16266,7 @@ in {
- 
-    pasteScript = buildPythonPackage rec {
-     version = "1.7.5";
--    name = "PasterScript-${version}";
-+    name = "PasteScript-${version}";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/P/PasteScript/${name}.tar.gz";
+>Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
+
+has been included in many PRs recently, although it's an instruction to the PR author which doesn't really need to be included in the PR's text.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28196
+base-commit: c06fb4a269d1b3f42238047f49f7742ce35488fe
