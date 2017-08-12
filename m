@@ -1,40 +1,34 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rtl8812au driver fixes
-Date: Sat, 12 Aug 2017 17:31:03 +0000
-Message-ID: <28203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rtl8812au: Fix comment typo
+Date: Sat, 12 Aug 2017 17:31:04 +0000
+Message-ID: <28203.patch.afa9031062c4@nixpkgs.nixlore.dev>
+In-Reply-To: <28203@nixpkgs.nixlore.dev>
+References: <28203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28203/commits/afa9031062c40ef75d95c2c91c3c0d6e4925f3e7
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR has two commits, one to fix a regression caused by a 5d693c8, which cleaned up the
-substitute() function in stdenv and caused a line in this derivation to fail.
-The other commit includes patches to fix compilation against 4.12.
-
-I've tested this against both 4.9 and 4.12 and it works with fine with my AC1200 wireless USB adapter.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The commit 5d693c84d2e492080e982bf7429d6e923229d721 cleaned up the
+substitute() function in stdenv and caused this line to
+fail.
 ---
+ pkgs/os-specific/linux/rtl8812au/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28203
-base-commit: beace037d0f77b83064f0e0beca0f29d4a2ac7f4
+diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
+index 34fc7b5c7592..6528614f32d0 100644
+--- a/pkgs/os-specific/linux/rtl8812au/default.nix
++++ b/pkgs/os-specific/linux/rtl8812au/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   patchPhase = ''
+     substituteInPlace ./Makefile --replace /lib/modules/ "${kernel.dev}/lib/modules/"
+     substituteInPlace ./Makefile --replace '$(shell uname -r)' "${kernel.modDirVersion}"
+-    substituteInPlace ./Makefile --replace /sbin/depmod #
++    substituteInPlace ./Makefile --replace /sbin/depmod \#
+     substituteInPlace ./Makefile --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+ 
