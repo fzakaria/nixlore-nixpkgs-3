@@ -1,13 +1,13 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox syncserver service: fix PYTHONPATH
-Date: Sat, 12 Aug 2017 11:46:13 +0000
-Message-ID: <28188.rc132816453@nixpkgs.nixlore.dev>
+Date: Sat, 12 Aug 2017 11:52:04 +0000
+Message-ID: <28188.rc132816537@nixpkgs.nixlore.dev>
 In-Reply-To: <28188.rc132815148@nixpkgs.nixlore.dev>
 References: <28188@nixpkgs.nixlore.dev> <28188.rc132815148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188#discussion_r132816453
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188#discussion_r132816537
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          };
 > +        in "${penv}/${pkgs.python.sitePackages}/";
 
-It builds, but if you do `nix-shell -p pythonPackages.syncserver`, you'll notice that both versions of wsgiproxy are in PYTHONPATH. This does not clash yet because PYTHONPATH building does not check for collisions. However, buildEnv or withPackages do
+That's build time. I don't see how that can give collisions. One more try:
+https://github.com/FRidh/nixpkgs/commit/1a6f64a771781469d35be6fdd2452de294a3de01
