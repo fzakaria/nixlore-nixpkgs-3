@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: polkit: links to patches are broken
-Date: Sat, 12 Aug 2017 14:29:44 +0000
-Message-ID: <28084.c321984836@nixpkgs.nixlore.dev>
-In-Reply-To: <28084@nixpkgs.nixlore.dev>
-References: <28084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pasteScript: fix typo in name
+Date: Sat, 12 Aug 2017 14:38:30 +0000
+Message-ID: <28195.merged.1502548710@nixpkgs.nixlore.dev>
+In-Reply-To: <28195@nixpkgs.nixlore.dev>
+References: <28195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28084#issuecomment-321984836
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28195
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure this is polkit and not a dependency of polkit? Could you provide a full build log? I've just built polkit from source successfully using `nix-build '<nixpkgs>' -A polkit --check` after obtaining it from a binary cache. In addition, your command won't work as the file/dir "polkit" does not exist.
+Merged into master as b5982a59bd44e5a4a4bdc6031e6b1cd38527a02f.
