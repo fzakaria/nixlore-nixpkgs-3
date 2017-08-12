@@ -1,38 +1,36 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zynaddsubfx: 3.0.1 -> 3.0.2
-Date: Sat, 12 Aug 2017 15:35:25 +0000
-Message-ID: <28200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zynaddsubfx: 3.0.1 -> 3.0.2
+Date: Sat, 12 Aug 2017 15:35:26 +0000
+Message-ID: <28200.patch.db6a966868ec@nixpkgs.nixlore.dev>
+In-Reply-To: <28200@nixpkgs.nixlore.dev>
+References: <28200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28200/commits/db6a966868ecbccae4cd75a9a48d5483f052434e
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update zynaddsubfx to the last version
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/zynaddsubfx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28200
-base-commit: 0376ccb7045401248dcd2b84f5fb4b8f1df61cb3
+diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
+index 42fe3e34cd42..52b9a57c00b2 100644
+--- a/pkgs/applications/audio/zynaddsubfx/default.nix
++++ b/pkgs/applications/audio/zynaddsubfx/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation  rec {
+   name = "zynaddsubfx-${version}";
+-  version = "3.0.1";
++  version = "3.0.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/zynaddsubfx/zynaddsubfx-${version}.tar.bz2";
+-    sha256 = "1qijvlbv41lnqaqbp6gh1i42xzf1syviyxz8wr39xbz55cw7y0d8";
++    sha256 = "09mr23lqc51r7gskry5b7hk84pghdpgn1s4vnrzvx7xpa21gvplm";
+   };
+ 
+   buildInputs = [ alsaLib cairo libjack2 fftw fltk13 lash libjpeg libXpm minixml ntk zlib liblo ];
