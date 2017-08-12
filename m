@@ -1,30 +1,27 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/environment: make default shell aliases overridable
-Date: Sat, 12 Aug 2017 11:11:53 +0000
-Message-ID: <28072.rc132815916@nixpkgs.nixlore.dev>
-In-Reply-To: <28072.rc132692309@nixpkgs.nixlore.dev>
-References: <28072@nixpkgs.nixlore.dev> <28072.rc132692309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox syncserver service: fix PYTHONPATH
+Date: Sat, 12 Aug 2017 11:13:37 +0000
+Message-ID: <28188.rc132815968@nixpkgs.nixlore.dev>
+In-Reply-To: <28188.rc132815148@nixpkgs.nixlore.dev>
+References: <28188@nixpkgs.nixlore.dev> <28188.rc132815148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28072#discussion_r132815916
-X-GitHub-Login: TomSmeets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28188#discussion_r132815968
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-> @@ -107,14 +107,28 @@ in
+> diff --git a/nixos/modules/services/networking/firefox/sync-server.nix b/nixos/modules/services/networking/firefox/sync-server.nix
+> @@ -124,7 +124,13 @@ in
 > [...]
-> +      };
-> +      example = { gst = "git status"; };
->        description = ''
->          An attribute set that maps aliases (the top level attribute names in
->          this option) to command strings or directly to build outputs. The
->          aliases are added to all users' shells.
-> +
-> +        <note><para>
+>        path = [ pkgs.pythonPackages.pasteScript pkgs.coreutils ];
+> -      environment.PYTHONPATH = "${pkgs.pythonPackages.syncserver}/lib/${pkgs.pythonPackages.python.libPrefix}/site-packages";
+> +      environment.PYTHONPATH = let
+> +          penv = pkgs.python.buildEnv.override {
+> +            extraLibs = [ pkgs.pythonPackages.syncserver ];
+> +            ignoreCollisions = true;
+> +          };
+> +        in "${penv}/${pkgs.python.sitePackages}/";
 
-@danbst
-Yes I have build the manual, and everything looks good.
-However, I couldn't find any documentation on the available tags.
-I used existing options as a reference.
+It seems to me that paster will look for syncserver in its pythonpath and then load it with the same pythonpath, so I'm not sure if we can really separate the two pythonpaths
