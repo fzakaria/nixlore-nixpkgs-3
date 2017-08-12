@@ -1,22 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grantwwu" <grantwwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frog: init at v0.13.7
-Date: Fri, 11 Aug 2017 22:59:50 +0000
-Message-ID: <28036.rc132798446@nixpkgs.nixlore.dev>
-In-Reply-To: <28036.rc132027621@nixpkgs.nixlore.dev>
-References: <28036@nixpkgs.nixlore.dev> <28036.rc132027621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix #27757: Make Deluge only available under Python 2
+Date: Sat, 12 Aug 2017 03:39:37 +0000
+Message-ID: <27972.c321955036@nixpkgs.nixlore.dev>
+In-Reply-To: <27972@nixpkgs.nixlore.dev>
+References: <27972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28036#discussion_r132798446
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27972#issuecomment-321955036
+X-GitHub-Login: grantwwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8432,6 +8432,8 @@ with pkgs;
->    };
->    libkrb5 = krb5Full.override { type = "lib"; };
->  
-> +  languageMachines = import ../development/libraries/languagemachines/packages.nix { inherit callPackage; };
+I still got the Gtk-Warning.  I'm not 100% sure what the app is supposed to look like - I'll install Deluge from apt to check.
 
-You can add it to `checkPhase`, so it will be run when the package is build.
+Also, please don't merge this yet, the Deluge devs actually told me that Deluge ought to be built against a 1.0.x series version of libtorrentRasterbar.
