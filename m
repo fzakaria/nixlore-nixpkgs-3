@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcmanfm: build with gtk3
-Date: Sat, 12 Aug 2017 06:52:16 +0000
-Message-ID: <28048.merged.1502520736@nixpkgs.nixlore.dev>
-In-Reply-To: <28048@nixpkgs.nixlore.dev>
-References: <28048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: enable crypt
+Date: Sat, 12 Aug 2017 07:48:01 +0000
+Message-ID: <28038.merged.1502524081@nixpkgs.nixlore.dev>
+In-Reply-To: <28038@nixpkgs.nixlore.dev>
+References: <28038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28038
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 929b655416faefd76995bd1b2f4249a8748e4bb8.
+Merged into staging as 4c4920567605bd24226522fbd4c2a24d8cef86b6.
