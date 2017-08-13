@@ -1,17 +1,15 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nixpkgs config: NIXPKGS_CONFIG -> <nixpkgs-config>
-Date: Sun, 13 Aug 2017 16:30:52 +0000
-Message-ID: <28240.c322052004@nixpkgs.nixlore.dev>
-In-Reply-To: <28240@nixpkgs.nixlore.dev>
-References: <28240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: Don't link python3 executables if they don't exist
+Date: Sun, 13 Aug 2017 16:37:58 +0000
+Message-ID: <28230.c322052362@nixpkgs.nixlore.dev>
+In-Reply-To: <28230@nixpkgs.nixlore.dev>
+References: <28230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28240#issuecomment-322052004
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28230#issuecomment-322052362
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `nix.nixPath` overwrites the default, so if you want any of the default bits you have to copy them over yourself. This adds to the default value, so anyone using it won't get that, where they probably would have got `NIXPKGS_CONFIG`.
-
-I'm not sure there's much we can do about this, short of making `nix.nixPath` configurable as an attribute set which could then be merged with the default. However, I don't think it's a bit problem, since it seems like almost nobody uses `NIXPGS_CONFIG`, since it's undocumented.
+Thanks, but I already pushed fixes to staging. E.g. https://github.com/NixOS/nixpkgs/commit/748589bf60feb00f54c325503e87771754bdc044
