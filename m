@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox sync module broken (fails to build)
-Date: Sat, 12 Aug 2017 13:13:51 +0000
-Message-ID: <25530.closed.1502543631@nixpkgs.nixlore.dev>
-In-Reply-To: <25530@nixpkgs.nixlore.dev>
-References: <25530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binder and pybind11 packages
+Date: Sun, 13 Aug 2017 19:54:22 +0000
+Message-ID: <25065.c322063571@nixpkgs.nixlore.dev>
+In-Reply-To: <25065@nixpkgs.nixlore.dev>
+References: <25065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25530
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25065#issuecomment-322063571
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing because I'm not working on this anymore.
