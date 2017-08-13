@@ -1,24 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frog: init at v0.13.7
-Date: Sun, 13 Aug 2017 20:49:02 +0000
-Message-ID: <28036.rc132852922@nixpkgs.nixlore.dev>
-In-Reply-To: <28036.rc132027621@nixpkgs.nixlore.dev>
-References: <28036@nixpkgs.nixlore.dev> <28036.rc132027621@nixpkgs.nixlore.dev>
+Subject: Re: Getting a dead link on faac
+Date: Sun, 13 Aug 2017 20:50:13 +0000
+Message-ID: <28028.c322066636@nixpkgs.nixlore.dev>
+In-Reply-To: <28028@nixpkgs.nixlore.dev>
+References: <28028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28036#discussion_r132852922
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28028#issuecomment-322066636
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8432,6 +8432,8 @@ with pkgs;
->    };
->    libkrb5 = krb5Full.override { type = "lib"; };
->  
-> +  languageMachines = import ../development/libraries/languagemachines/packages.nix { inherit callPackage; };
-
-> As it is not part of the main namespace, the packages will be not build by hydra
-
-Its possible to use `recurseIntoAttrs`
+@kiloreux This should be fixed now and will, with any luck, show up in the next channel update. Thanks for the report!
