@@ -1,25 +1,46 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create a Cross Compiler for a Bare Bones Freestanding Program (Bootloader/OS)
-Date: Sun, 13 Aug 2017 09:04:31 +0000
-Message-ID: <28160.c322030539@nixpkgs.nixlore.dev>
-In-Reply-To: <28160@nixpkgs.nixlore.dev>
-References: <28160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Overlays: allow overlays to be specified as a file
+Date: Sun, 13 Aug 2017 10:19:24 +0000
+Message-ID: <28228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28160#issuecomment-322030539
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28228
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you have any suggestions on how I could make the docs clearer, I'd love to hear them!
+###### Motivation for this change
+This allows overlays to be specified as a file containing a list of overlays in two ways:
+- `<nixpkgs-overlays>` can point to a file.
+- `~/.confix/nixpkgs/overlays.nix` can be used.
 
-Examples for common use cases would be good. Kind of like. If I want to build on A, run on B, targeting C, how would I write a shell.nix/default.nix to do such a thing. Cross system specifications basically. Currently I only learned about the format of `crossSystem` when looking into `lib/systems/default.nix`.
+This enables two use-cases which have bothered me (and several other people on IRC):
+- It allows you to specify overlays for Nixpkgs with an explicit order. Currently you can do this on NixOS with the `nixpkgs.overlays` option, but Nixpkgs has to use the directory method, which cedes control over what order the overlays are applied in.
+- It allows you to conveniently share an overlays specification between a NixOS system configuration and user nixpkgs, by both importing a file as `nixpkgs.overlays` and symlinking it to `~/.config/nixpkgs/overlays.nix`. Currently NixOS uses an explicit list and Nixpkgs uses a directory, which is annoying. (You can use `NIX_PATH`, but I prefer doing it more explicitly.)
+    - This is the same approach that you can use for `config.nix`, which makes things nice and consistent.
 
-I would like the simple specification of `i686-pc-none-elf` to work. Is the main issue right now just the parsing of this specification? If I were to look into fixing this, would there be other incompatibilities such as the current way gcc/binutils.. etc are specified that would prevent me from creating a freestanding executable?
+Based on https://github.com/NixOS/nixpkgs/pull/28082 for documentation.
 
-> See https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/cross/default.nix. This adds two additional bootstrapping stages, the first of which changes just the target platform, and the second of which also changes the host platform.
+@nbp
 
-I see, so this means basically either I build and run on the same A, while targeting B, or I build on A, while running on B targeting B. Is there no use case for building on A, running on B and targeting C?
+###### Things done
 
-In the mean time, I've been trying to just build the cross compilers directly using `nix-build`, and while cross binutils worked great, cross gcc failed with the same errors occurring here: https://github.com/NixOS/nixpkgs/issues/27889 This happened with gcc 5 and gcc 4.9.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28228
+base-commit: 19a5e00985304c2e10295e6c421a1995b0907b0a
