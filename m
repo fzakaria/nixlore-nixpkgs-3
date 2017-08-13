@@ -1,23 +1,27 @@
-From: "00vareladavid" <00vareladavid@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: glibc is not visible
-Date: Sun, 13 Aug 2017 12:44:17 +0000
-Message-ID: <28234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nixpkgs manual: expand documentation for overlays
+Date: Sun, 13 Aug 2017 13:15:37 +0000
+Message-ID: <28082.rc132841992@nixpkgs.nixlore.dev>
+In-Reply-To: <28082.patch.22517083f796@nixpkgs.nixlore.dev>
+References: <28082@nixpkgs.nixlore.dev> <28082.patch.22517083f796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28234
-X-GitHub-Login: 00vareladavid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28082#discussion_r132841992
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Installing glibc has no effect no the ~/.nix-profile directory. I'm new to Nix, so I apologize in advance if I am misunderstanding the expected behavior: I would expect ~/.nix-profile/inlcude and ~/.nix-profile/lib to be updated with the proper files, but they don't appear to change at all. (As context, I am trying to get clang and lld to compile a c program using only packages on nixpkgs)
+> diff --git a/doc/overlays.xml b/doc/overlays.xml
+> @@ -8,59 +8,62 @@
+> [...]
+>  </para>
+> 
+> -<para>For the second and third options, the directory should contain Nix expressions defining the
+> -overlays. Each overlay can be a file, a directory containing a
+> -<filename>default.nix</filename>, or a symlink to one of those. The expressions should follow
+> -the syntax described in <xref linkend="sec-overlays-layout"/>.</para>
+> +<para>For the second and third options overlays can be provided as files,
+> +directories containing a <filename>default.nix</filename>, or symlinks to one of those.</para>
 
-### Steps to reproduce
-I ran `nix-env -i glibc` to install the package. It seems to have installed glibc version 2.25 from the nixpkgs repo.
-
-## Technical details
-I'm running Nix version 1.11.13 on a fresh install of debian stretch.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/28234
+nit: For the second and third options*,* overlays are registered in the given directory as files, directories containing …
