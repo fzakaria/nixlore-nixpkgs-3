@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Port Nix Pills in to a document produced by Nixpkgs
-Date: Sun, 13 Aug 2017 13:02:21 +0000
-Message-ID: <27908.c322040905@nixpkgs.nixlore.dev>
-In-Reply-To: <27908@nixpkgs.nixlore.dev>
-References: <27908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.19.3 -> 3.20.0
+Date: Sun, 13 Aug 2017 13:13:24 +0000
+Message-ID: <27910.merged.1502630004@nixpkgs.nixlore.dev>
+In-Reply-To: <27910@nixpkgs.nixlore.dev>
+References: <27910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27908#issuecomment-322040905
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27910
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I put the screen contents in separate files because of difficulties with whitespace in screens.
+Merged into staging as 36f6e4c16764aa548841d40b57e68b8e9f435ce5.
