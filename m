@@ -1,15 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bad gtk theme on Xfce4
-Date: Sun, 13 Aug 2017 18:39:59 +0000
-Message-ID: <28000.c322059235@nixpkgs.nixlore.dev>
-In-Reply-To: <28000@nixpkgs.nixlore.dev>
-References: <28000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calibre: 3.3.0 -> 3.5.0
+Date: Sun, 13 Aug 2017 19:00:36 +0000
+Message-ID: <27707.c322060459@nixpkgs.nixlore.dev>
+In-Reply-To: <27707@nixpkgs.nixlore.dev>
+References: <27707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28000#issuecomment-322059235
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27707#issuecomment-322060459
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See if this works: https://www.youtube.com/watch?v=dTC4vfDu5bs
+Testing the Python packages that need to be rebuild at https://headcounter.org/hydra/eval/369772. Other rebuilds I cannot really test.
