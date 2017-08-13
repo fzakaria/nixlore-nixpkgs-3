@@ -1,25 +1,26 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox-bin is outdated, how to update it?
-Date: Sun, 13 Aug 2017 04:05:47 +0000
-Message-ID: <28225@nixpkgs.nixlore.dev>
+Subject: Re: Emacs doesn't follow Xresources settings on nixos-unstable
+Date: Sun, 13 Aug 2017 04:17:00 +0000
+Message-ID: <28221.c322020877@nixpkgs.nixlore.dev>
+In-Reply-To: <28221@nixpkgs.nixlore.dev>
+References: <28221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28225
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28221#issuecomment-322020877
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I am using firefox developer version 55.0b2 installed from `nixos.firefox-devedition-bin` with `-I nixpkgs=/path/to/this_repo_snapshot`.
+Oh yes I remember, thank you @matthewbauer.
 
-The new version 56.0b is available. How can I update it?
+`xrdb -query` gives:
 
-Looking into `pkgs/applications/networking/browsers/firefox-bin/`, I found [update.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox-bin/update.nix) but I have no idea how to use it.
+```
+emacs.cursorBlink:      off
+emacs.menuBar:  off
+emacs.toolBar:  off
+emacs.verticalScrollBars:       off
+```
 
-I know that someone will update it very soon but I want to learn from try doing it myself.
-
-I can't find any documentation on this process.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/28225
+`(x-get-resource "cursorBlink" "CursorBlink")` returns `nil`.
