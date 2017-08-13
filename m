@@ -1,24 +1,34 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs doesn't follow Xresources settings on nixos-unstable
-Date: Sun, 13 Aug 2017 01:29:58 +0000
-Message-ID: <28221.c322015927@nixpkgs.nixlore.dev>
-In-Reply-To: <28221@nixpkgs.nixlore.dev>
-References: <28221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notmuch: 0.24.2 -> 0.25
+Date: Sun, 13 Aug 2017 02:01:45 +0000
+Message-ID: <28222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28221#issuecomment-322015927
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28222
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is easy to do via `init.el` instead:
+###### Motivation for this change
 
-``` elisp
-(blink-cursor-mode -1)
-(menu-bar-mode -1)
-(toggle-scroll-bar -1)
-(tool-bar-mode -1)
-```
+###### Things done
 
-I don't think I had any particular reason for disabling these in xresources instead of init.el in the first place, therefore I'll close this eventually if no one has any ideas. 😮
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28222
+base-commit: ef026e02fcaa92323be875d8c7146b0b86e31880
