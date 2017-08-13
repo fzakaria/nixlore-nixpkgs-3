@@ -1,15 +1,29 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jpierre03" <jpierre03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automake: 1.15 -> 1.15.1
-Date: Sun, 13 Aug 2017 12:02:20 +0000
-Message-ID: <28232.closed.1502625740@nixpkgs.nixlore.dev>
-In-Reply-To: <28232@nixpkgs.nixlore.dev>
-References: <28232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aescrypt: use https to fetch archive
+Date: Sun, 13 Aug 2017 12:21:45 +0000
+Message-ID: <28233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28232
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28233
+X-GitHub-Login: jpierre03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+Use HTTPS instead of HTTP where available.
+
+###### Things done
+
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+
+cc @lovek323  @qknight
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28233
+base-commit: 48541d463bb8180de10d705da7ac0d0f5c1d632d
