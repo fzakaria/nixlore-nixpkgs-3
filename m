@@ -1,34 +1,27 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Overlays: allow overlays to be specified as a file
-Date: Sun, 13 Aug 2017 13:41:46 +0000
-Message-ID: <28228.r55966068@nixpkgs.nixlore.dev>
-In-Reply-To: <28228@nixpkgs.nixlore.dev>
-References: <28228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nixpkgs manual: expand documentation for overlays
+Date: Sun, 13 Aug 2017 13:43:19 +0000
+Message-ID: <28082.rc132842606@nixpkgs.nixlore.dev>
+In-Reply-To: <28082.rc132841992@nixpkgs.nixlore.dev>
+References: <28082@nixpkgs.nixlore.dev> <28082.rc132841992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28228#pullrequestreview-55966068
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28082#discussion_r132842606
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/doc/overlays.xml b/doc/overlays.xml
+> @@ -8,59 +8,62 @@
+> [...]
+>  </para>
+> 
+> -<para>For the second and third options, the directory should contain Nix expressions defining the
+> -overlays. Each overlay can be a file, a directory containing a
+> -<filename>default.nix</filename>, or a symlink to one of those. The expressions should follow
+> -the syntax described in <xref linkend="sec-overlays-layout"/>.</para>
+> +<para>For the second and third options overlays can be provided as files,
+> +directories containing a <filename>default.nix</filename>, or symlinks to one of those.</para>
 
-I understand the use case. Now I think I might one alternative and/or an other proposal to offer.
-
-Comments:
- - I like the idea that <nixpkgs-overlays> can be either a nix file, or a directory.
- - I do not like the idea of ~/.config/nixpkgs/overlay.nix , as this defeat the purpose of having overlays.
-
-Alternative:
- - NixOS gives you the ability to set the environment variable, thus you could technically define from NixOS the NIX_PATH environment variable with the extra overlays.
-
-Other proposal:
- - Overlay directories: list of overlays, or overlay directories.
- - Overlay: function with `self: super:`
-
-`overlays` argument, `<nixpkgs-overlay>` are overlay directories. `~/.config/nixpkgs/overlays` is a (fs-)directory of overlay or overlay directories.
-
-Thus you could have a single file in the ~/.config/nixpkgs/overlays/nixos-overlays.nix , which contains the list imported in NixOS.
-
-What do you think?
+Thanks, changed.
