@@ -1,27 +1,23 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs doesn't follow Xresources settings on nixos-unstable
-Date: Sun, 13 Aug 2017 03:30:51 +0000
-Message-ID: <28221.c322019601@nixpkgs.nixlore.dev>
-In-Reply-To: <28221@nixpkgs.nixlore.dev>
-References: <28221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] enable hydra jobs for packages x86_64-linux does not support
+Date: Sun, 13 Aug 2017 03:33:36 +0000
+Message-ID: <28174.rc132831518@nixpkgs.nixlore.dev>
+In-Reply-To: <28174.rc132821409@nixpkgs.nixlore.dev>
+References: <28174@nixpkgs.nixlore.dev> <28174.rc132821409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28221#issuecomment-322019601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28174#discussion_r132831518
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main advantage of the Xresources method is that Emacs will turn off those things before it even creates the frame, potentially giving faster startup.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11763,7 +11763,7 @@ with pkgs;
+>  
+>    darwin = let
+>      apple-source-releases = callPackage ../os-specific/darwin/apple-source-releases { };
+> -  in apple-source-releases // rec {
+> +  in recurseIntoAttrs (apple-source-releases // rec {
 
-A few debugging things to try:
-
-```sh
-$ xrdb -query
-```
-
-and in Emacs:
-
-```lisp
-(x-get-resource "cursorBlink" "CursorBlink")
-```
+~Shouldn't it be marked with unfree license in that case?~
