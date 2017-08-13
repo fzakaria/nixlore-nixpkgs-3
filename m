@@ -1,33 +1,15 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qt5: Cleanup temporary Qt root on nix-shell exit
-Date: Sun, 13 Aug 2017 14:40:34 +0000
-Message-ID: <28237.patch.a830aa3af026@nixpkgs.nixlore.dev>
-In-Reply-To: <28237@nixpkgs.nixlore.dev>
-References: <28237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nixpkgs manual: expand documentation for overlays
+Date: Sun, 13 Aug 2017 14:48:42 +0000
+Message-ID: <28082.merged.1502635722@nixpkgs.nixlore.dev>
+In-Reply-To: <28082@nixpkgs.nixlore.dev>
+References: <28082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28237/commits/a830aa3af026ea6186becb12a6ed612a2fda6186
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28082
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/qtbase-setup-hook.sh | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh
-index 4b0bad583350..a10da7ac2eec 100644
---- a/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh
-+++ b/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh
-@@ -146,3 +146,10 @@ EOF
-     export QMAKE="$NIX_QT5_TMP/bin/qmake"
- fi
- 
-+_qtShellCleanupHook () {
-+    rm -fr $NIX_QT5_TMP
-+}
-+
-+if [ -n "$IN_NIX_SHELL" ]; then
-+    trap _qtShellCleanupHook EXIT
-+fi
+Merged into master as 5bc183ebf868b32b599692a3b651a39d8a97dee3.
