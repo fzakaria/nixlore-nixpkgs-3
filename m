@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ixxie" <ixxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: 3.19.3 -> 3.20.0
-Date: Sun, 13 Aug 2017 12:42:13 +0000
-Message-ID: <27910.r55965100@nixpkgs.nixlore.dev>
-In-Reply-To: <27910@nixpkgs.nixlore.dev>
-References: <27910@nixpkgs.nixlore.dev>
+Subject: Re: Port Nix Pills in to a document produced by Nixpkgs
+Date: Sun, 13 Aug 2017 12:58:37 +0000
+Message-ID: <27908.c322040709@nixpkgs.nixlore.dev>
+In-Reply-To: <27908@nixpkgs.nixlore.dev>
+References: <27908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27910#pullrequestreview-55965100
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27908#issuecomment-322040709
+X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems a safe update.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+@grahamc so instead of `<screen>`s importing external files one can use `<programlisting>`s to put multiline code blocks in the file? It would certainly make it easier for future editing.
