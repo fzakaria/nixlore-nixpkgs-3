@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calibre: 3.3.0 -> 3.5.0
-Date: Sun, 13 Aug 2017 19:00:36 +0000
-Message-ID: <27707.c322060459@nixpkgs.nixlore.dev>
-In-Reply-To: <27707@nixpkgs.nixlore.dev>
-References: <27707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: 1.27.0 -> 1.27.1
+Date: Sun, 13 Aug 2017 19:35:09 +0000
+Message-ID: <27746.c322062481@nixpkgs.nixlore.dev>
+In-Reply-To: <27746@nixpkgs.nixlore.dev>
+References: <27746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27707#issuecomment-322060459
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27746#issuecomment-322062481
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing the Python packages that need to be rebuild at https://headcounter.org/hydra/eval/369772. Other rebuilds I cannot really test.
+Interesting... and very curious... Unfortunately, I don't know much about our stdenv/bootstrapping and will be away for a while. Feel free to revert. If anybody finds the issue with this, please do ping me as I'd love to understand more about it.
