@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Port Nix Pills in to a document produced by Nixpkgs
-Date: Sun, 13 Aug 2017 01:14:04 +0000
-Message-ID: <27908.c322015455@nixpkgs.nixlore.dev>
-In-Reply-To: <27908@nixpkgs.nixlore.dev>
-References: <27908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update homepage attributes: http -> https
+Date: Sun, 13 Aug 2017 05:22:17 +0000
+Message-ID: <27881.r55957091@nixpkgs.nixlore.dev>
+In-Reply-To: <27881@nixpkgs.nixlore.dev>
+References: <27881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27908#issuecomment-322015455
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27881#pullrequestreview-55957091
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oooh, nice! Thank you @lethalman !
+Approved.
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
