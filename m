@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gkrellm fails to install
-Date: Sun, 13 Aug 2017 20:42:26 +0000
-Message-ID: <28239.c322066219@nixpkgs.nixlore.dev>
-In-Reply-To: <28239@nixpkgs.nixlore.dev>
-References: <28239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixxx: fix build
+Date: Sun, 13 Aug 2017 20:45:44 +0000
+Message-ID: <28210.merged.1502657144@nixpkgs.nixlore.dev>
+In-Reply-To: <28210@nixpkgs.nixlore.dev>
+References: <28210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28239#issuecomment-322066219
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28210
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pmiddend It should work now.
+Merged into master as 651236d4efda5f04763c878b1a95c8a2a3c322e3.
