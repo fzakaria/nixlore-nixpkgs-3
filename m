@@ -1,20 +1,34 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Overlays: allow overlays to be specified as a file
-Date: Sun, 13 Aug 2017 16:56:21 +0000
-Message-ID: <28228.c322053390@nixpkgs.nixlore.dev>
-In-Reply-To: <28228@nixpkgs.nixlore.dev>
-References: <28228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipster: 1.0.1 -> 1.2.5
+Date: Sun, 13 Aug 2017 16:58:03 +0000
+Message-ID: <28242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28228#issuecomment-322053390
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28242
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> […] I do think that merging the two sounds plausible […]
+###### Motivation for this change
 
-```nix
-  (if pathExists overlayNix then import overlayNix else []) ++
-  (if pathExists overlayDir then overlays overlayDir else [])
-```
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28242
+base-commit: 05212cd4d677e3f1c00e25ebd67773c112eaee7d
