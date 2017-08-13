@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCE bootstrap image still weighs in at 100 GB
-Date: Sun, 13 Aug 2017 19:35:29 +0000
-Message-ID: <28243.c322062506@nixpkgs.nixlore.dev>
-In-Reply-To: <28243@nixpkgs.nixlore.dev>
-References: <28243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Python: build 2.7 and 3.6 packages on Hydra again
+Date: Sun, 13 Aug 2017 19:35:33 +0000
+Message-ID: <28244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28243#issuecomment-322062506
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28244
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, this commit doesn't seem to have been applied to 17.03 in any way, so it doesn't take effect in there; on the other hand, if you had an image from unstable (17.09)... ;-)
+The builds were disabled in https://github.com/NixOS/nixpkgs/commit/ccd1029f58a3bb9eca32d81bf3f33cb4be25cc66 because of evaluations that timed out. Since then SSD's are used and the amount of evaluations has dropped considerably since we stopped building all of i686.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28244
+base-commit: a0aae85012ec4807d46495f44246ea092db2570e
