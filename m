@@ -1,23 +1,25 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] enable hydra jobs for packages x86_64-linux does not support
-Date: Sun, 13 Aug 2017 03:33:36 +0000
-Message-ID: <28174.rc132831518@nixpkgs.nixlore.dev>
-In-Reply-To: <28174.rc132821409@nixpkgs.nixlore.dev>
-References: <28174@nixpkgs.nixlore.dev> <28174.rc132821409@nixpkgs.nixlore.dev>
+Subject: firefox-bin is outdated, how to update it?
+Date: Sun, 13 Aug 2017 04:05:47 +0000
+Message-ID: <28225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28174#discussion_r132831518
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28225
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11763,7 +11763,7 @@ with pkgs;
->  
->    darwin = let
->      apple-source-releases = callPackage ../os-specific/darwin/apple-source-releases { };
-> -  in apple-source-releases // rec {
-> +  in recurseIntoAttrs (apple-source-releases // rec {
+## Issue description
+I am using firefox developer version 55.0b2 installed from `nixos.firefox-devedition-bin` with `-I nixpkgs=/path/to/this_repo_snapshot`.
 
-~Shouldn't it be marked with unfree license in that case?~
+The new version 56.0b is available. How can I update it?
+
+Looking into `pkgs/applications/networking/browsers/firefox-bin/`, I found [update.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox-bin/update.nix) but I have no idea how to use it.
+
+I know that someone will update it very soon but I want to learn from try doing it myself.
+
+I can't find any documentation on this process.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28225
