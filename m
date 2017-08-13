@@ -1,34 +1,56 @@
-From: "RocketPuppy" <RocketPuppy@users.noreply.github.com>
+From: "Daniel Wilson-Thomas" <daniel@mojotech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Literate: init at 2017-05-28
-Date: Sun, 13 Aug 2017 02:25:11 +0000
-Message-ID: <28224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Literate: init
+Date: Sun, 13 Aug 2017 02:25:12 +0000
+Message-ID: <28224.patch.02d52d8f931c@nixpkgs.nixlore.dev>
+In-Reply-To: <28224@nixpkgs.nixlore.dev>
+References: <28224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28224/commits/02d52d8f931c7548d5f4c012b4ee9781d79424d3
 X-GitHub-Login: RocketPuppy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../literate-programming/Literate/default.nix   | 17 +++++++++++++++++
+ pkgs/top-level/all-packages.nix                 |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/tools/literate-programming/Literate/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28224
-base-commit: a196033f01a0cb6502095dd68a34b451f419562a
+diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
+new file mode 100644
+index 000000000000..28ef14a80cc3
+--- /dev/null
++++ b/pkgs/development/tools/literate-programming/Literate/default.nix
+@@ -0,0 +1,17 @@
++{ stdenv, fetchgit, dmd, dub }:
++
++stdenv.mkDerivation {
++  name = "Literate";
++  src = fetchgit {
++    url = "https://github.com/zyedidia/Literate.git";
++    rev = "23928d64bb19b5101dbcc794da6119beaf59f679";
++    sha256 = "094lramvacarzj8443ns18zyv7dxnivwi7kdk5xi5r2z4gx338iq";
++  };
++  buildInputs = [dmd dub];
++  preInstall = ''
++  # Gross, but the Makefile doesn't provide an install target
++  mkdir $out
++  cp -R bin $out/bin
++  '';
++  phases = "unpackPhase patchPhase buildPhase checkPhase preInstall fixupPhase";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6ae62db18db..87fc89e4eae0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7019,6 +7019,8 @@ with pkgs;
+ 
+   kube-aws = callPackage ../development/tools/kube-aws { };
+ 
++  Literate = callPackage ../development/tools/literate-programming/Literate {};
++
+   lcov = callPackage ../development/tools/analysis/lcov { };
+ 
+   leiningen = callPackage ../development/tools/build-managers/leiningen { };
