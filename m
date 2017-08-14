@@ -1,29 +1,19 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pangolin: init at 2017-08-02
-Date: Sun, 13 Aug 2017 22:52:48 +0000
-Message-ID: <28035.c322072737@nixpkgs.nixlore.dev>
-In-Reply-To: <28035@nixpkgs.nixlore.dev>
-References: <28035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix gogs service in the absence of any passwords
+Date: Mon, 14 Aug 2017 06:13:44 +0000
+Message-ID: <27950.c322107930@nixpkgs.nixlore.dev>
+In-Reply-To: <27950@nixpkgs.nixlore.dev>
+References: <27950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28035#issuecomment-322072737
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27950#issuecomment-322107930
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Hi, this is probably my fault from the changes in #25116.
 
-On Sat, 12 Aug 2017, 8:52 am Jörg Thalheim, <notifications@github.com>
-wrote:
+Thanks for identifying it @jgertm. Your fix leaves `#dbpass#` unsubstituted in `gogs.ini` though.
 
-> Merged #28035 <https://github.com/NixOS/nixpkgs/pull/28035>.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/28035#event-1203545259>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AA0U3OdwVOb0HFYsPi9W62Qsw9oRO_lMks5sXVnGgaJpZM4OwcGB>
-> .
->
+What I tried (which works seems to work for all 4 cases) is removing the string `mkIf (cfg.database.password != "")`.
