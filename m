@@ -1,20 +1,23 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "casey" <casey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-install --chroot ignored
-Date: Mon, 14 Aug 2017 07:39:24 +0000
-Message-ID: <28251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services.mpd: allow configuring playlist directory
+Date: Mon, 14 Aug 2017 07:49:02 +0000
+Message-ID: <28252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28251
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28252
+X-GitHub-Login: casey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the runChroot code in nixos-install was removed in https://github.com/NixOS/nixpkgs/commit/d990aa716327abb018e8352dcf7ba2fcfb4fc34c
+Modify the mpd service to allow configuring the playlist directory separately.
 
-it will now try to do a full install if you run `nixos-install --chroot`
+Tested on NixOS with sandboxing.
 
-cc @copumpkin
+The removed line in `preStart` will be a no-op for existing systems. Since they won't have the new `playlistDirectory`, and the old `playlistDirectory` is underneath the old `dataDir`.
+
+I removed that line since it seemed inappropriate to modify user and owner in the `playlistDirectory`, which might be outside of mpd's data directory.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28251
+GitHub: https://github.com/NixOS/nixpkgs/pull/28252
+base-commit: cb2f2aa563a5be0eca70d3a16a9351a7d419438f
