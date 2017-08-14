@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Improve `set -u` compliance
-Date: Mon, 14 Aug 2017 19:35:39 +0000
-Message-ID: <28269.c322287208@nixpkgs.nixlore.dev>
-In-Reply-To: <28269@nixpkgs.nixlore.dev>
-References: <28269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] busybox: 1.26.2 -> 1.27.1, fix bootstrap
+Date: Mon, 14 Aug 2017 19:40:13 +0000
+Message-ID: <28261.merged.1502739613@nixpkgs.nixlore.dev>
+In-Reply-To: <28261@nixpkgs.nixlore.dev>
+References: <28261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28269#issuecomment-322287208
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28261
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314, thanks for your PR! By analyzing the history of the files in this pull request, we identified @orivej, @edolstra and @abbradar to be potential reviewers.
+Merged into master as 3e8d68e5140ef491fb6288c0093e24697b5171e1.
