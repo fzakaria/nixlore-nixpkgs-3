@@ -1,19 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broken patch URL in pkgs/tools/misc/fontforge/default.nix
-Date: Mon, 14 Aug 2017 20:02:25 +0000
-Message-ID: <28270.c322293691@nixpkgs.nixlore.dev>
-In-Reply-To: <28270@nixpkgs.nixlore.dev>
-References: <28270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [WIP] Travis tweaks
+Date: Mon, 14 Aug 2017 20:10:42 +0000
+Message-ID: <28271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28270#issuecomment-322293691
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28271
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the latest url of the patch:
+WIP
 
-https://src.fedoraproject.org/rpms/fontforge/raw/master/f/fontforge-20140813-use-system-uthash.patch
-
-I think we should try to track down all of these fedora patches because they must have been moved around recently.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28271
+base-commit: 3e8d68e5140ef491fb6288c0093e24697b5171e1
