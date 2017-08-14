@@ -1,30 +1,34 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "lzhang10" <lzhang10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] TEST CHANGE PLEASE IGNORE
-Date: Mon, 14 Aug 2017 20:10:45 +0000
-Message-ID: <28271.patch.61ade946ac7a@nixpkgs.nixlore.dev>
-In-Reply-To: <28271@nixpkgs.nixlore.dev>
-References: <28271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix broken patch url in pkgs/tools/misc/fontforge/default.nix #28270
+Date: Mon, 14 Aug 2017 20:18:02 +0000
+Message-ID: <28272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28271/commits/61ade946ac7ad3a2e83b92b28440224faef87c87
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28272
+X-GitHub-Login: lzhang10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hello/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/hello/default.nix b/pkgs/applications/misc/hello/default.nix
-index 8a31c591b29b..f407d4aa053b 100644
---- a/pkgs/applications/misc/hello/default.nix
-+++ b/pkgs/applications/misc/hello/default.nix
-@@ -7,6 +7,7 @@ stdenv.mkDerivation rec {
-     url = "mirror://gnu/hello/${name}.tar.gz";
-     sha256 = "0ssi1wpaf7plaswqqjwigppsg5fyh99vdlb9kzl7c9lng89ndq1i";
-   };
-+  foo = "bar";
- 
-   doCheck = true;
- 
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28272
+base-commit: 3e8d68e5140ef491fb6288c0093e24697b5171e1
