@@ -1,36 +1,38 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpxsee: 4.8 -> 4.9
-Date: Mon, 14 Aug 2017 20:53:08 +0000
-Message-ID: <28274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpxsee: 4.8 -> 4.9
+Date: Mon, 14 Aug 2017 20:53:09 +0000
+Message-ID: <28274.patch.310746b6dbdb@nixpkgs.nixlore.dev>
+In-Reply-To: <28274@nixpkgs.nixlore.dev>
+References: <28274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28274/commits/310746b6dbdb1f5c644357c6b86d51281b8c31aa
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bump to latest upstream
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gpxsee/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28274
-base-commit: fe078d796d517f274257aaadbd5f0c03e0ec5aa9
+diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
+index 16147715705e..6da16545aa71 100644
+--- a/pkgs/applications/misc/gpxsee/default.nix
++++ b/pkgs/applications/misc/gpxsee/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gpxsee-${version}";
+-  version = "4.8";
++  version = "4.9";
+ 
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "GPXSee";
+     rev = version;
+-    sha256 = "17s1v6b1j7pi0yj554bd0cg14bl854gssp5gj2pl51rxji6zr0wp";
++    sha256 = "0jk99yhrms1wzqpcnsjydcl2nysidv639s2j7l53yp60g0zz8174";
+   };
+ 
+   nativeBuildInputs = [ qmake qttools ];
