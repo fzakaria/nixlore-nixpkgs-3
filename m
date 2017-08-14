@@ -1,33 +1,21 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] make-bootstrap-tools: Fix config opts for ash builtins after upgrade
-Date: Mon, 14 Aug 2017 14:48:57 +0000
-Message-ID: <28261.patch.b038ac255882@nixpkgs.nixlore.dev>
-In-Reply-To: <28261@nixpkgs.nixlore.dev>
-References: <28261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dns-root-data: 2017-07-11 -> 2017-07-26
+Date: Mon, 14 Aug 2017 14:53:19 +0000
+Message-ID: <28178.rc132971608@nixpkgs.nixlore.dev>
+In-Reply-To: <28178.rc132811236@nixpkgs.nixlore.dev>
+References: <28178@nixpkgs.nixlore.dev> <28178.rc132811236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28261/commits/b038ac25588237e2c2b73e9bc85b5466772482ed
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28178#discussion_r132971608
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/linux/make-bootstrap-tools.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/misc/dns-root-data/default.nix b/pkgs/data/misc/dns-root-data/default.nix
+> @@ -4,7 +4,7 @@ let
+>  
+>    rootHints = fetchurl {
+>      url = "http://www.internic.net/domain/named.root";
 
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index 2ce73eb781d8..c8cddf248ab9 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -21,8 +21,8 @@ rec {
-     enableMinimal = true;
-     extraConfig = ''
-       CONFIG_ASH y
--      CONFIG_ASH_BUILTIN_ECHO y
--      CONFIG_ASH_BUILTIN_TEST y
-+      CONFIG_ASH_ECHO y
-+      CONFIG_ASH_TEST y
-       CONFIG_ASH_OPTIMIZE_FOR_SIZE y
-       CONFIG_MKDIR y
-       CONFIG_TAR y
+This should only change every few years. I think's that should be fine for now.
