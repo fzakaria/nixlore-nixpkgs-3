@@ -1,23 +1,25 @@
-From: "casey" <casey@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.mpd: allow configuring playlist directory
-Date: Mon, 14 Aug 2017 23:16:38 +0000
-Message-ID: <28252.rc133085289@nixpkgs.nixlore.dev>
-In-Reply-To: <28252.rc132943526@nixpkgs.nixlore.dev>
-References: <28252@nixpkgs.nixlore.dev> <28252.rc132943526@nixpkgs.nixlore.dev>
+Subject: Re: Create a Cross Compiler for a Bare Bones Freestanding Program (Bootloader/OS)
+Date: Mon, 14 Aug 2017 23:44:14 +0000
+Message-ID: <28160.c322339488@nixpkgs.nixlore.dev>
+In-Reply-To: <28160@nixpkgs.nixlore.dev>
+References: <28160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28252#discussion_r133085289
-X-GitHub-Login: casey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28160#issuecomment-322339488
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -62,6 +60,14 @@ in {
->          '';
->        };
->  
-> +      playlistDirectory = mkOption {
-> +        type = types.path;
+> Examples for common use cases would be good. Kind of like. If I want to build on A, run on B, targeting C, how would I write a shell.nix/default.nix to do such a thing.
 
-Is `types.path` here different from a nix path literal? A path literal being `/this/is/a/path/literal`, as opposed to `"/this/is/just/a/string"`.
+Ok, I'll keep that in mind.
+
+> Cross system specifications basically. Currently I only learned about the format of crossSystem when looking into lib/systems/default.nix.
+
+Did you see `lib/systems/examples.nix`? I think that's in the manual, but it could be emphasized more in conjunction with the above.
+
+> Is the main issue right now just the parsing of this specification?
+
+Well, the parser needs to understand it, not merely accept it. Based on the LLVM, understanding would be adding a new field in `thinggy.parsed`.
