@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] busybox: 1.26.2 -> 1.27.1, fix bootstrap
-Date: Mon, 14 Aug 2017 16:00:44 +0000
-Message-ID: <28261.c322231342@nixpkgs.nixlore.dev>
-In-Reply-To: <28261@nixpkgs.nixlore.dev>
-References: <28261@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages stdenv broken on master and unstable, can't find C++ headers?
+Date: Mon, 14 Aug 2017 16:03:58 +0000
+Message-ID: <28223.c322232201@nixpkgs.nixlore.dev>
+In-Reply-To: <28223@nixpkgs.nixlore.dev>
+References: <28223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28261#issuecomment-322231342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28223#issuecomment-322232201
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would this be a mass rebuild?
+This have something to do with `default_cxx_stdlib_compile`?
