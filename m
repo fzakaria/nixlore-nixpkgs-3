@@ -1,23 +1,26 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.mpd: allow configuring playlist directory
-Date: Mon, 14 Aug 2017 15:15:40 +0000
-Message-ID: <28252.rc132977914@nixpkgs.nixlore.dev>
-In-Reply-To: <28252.rc132943526@nixpkgs.nixlore.dev>
-References: <28252@nixpkgs.nixlore.dev> <28252.rc132943526@nixpkgs.nixlore.dev>
+Subject: feature request: a way to put a build in a GRUB submenu without making it the default
+Date: Mon, 14 Aug 2017 15:18:52 +0000
+Message-ID: <28262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28252#discussion_r132977914
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28262
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -62,6 +60,14 @@ in {
->          '';
->        };
->  
-> +      playlistDirectory = mkOption {
-> +        type = types.path;
+## Issue description
+When you ``nixos-rebuild switch`` (and presumably also when you ``boot``) with a ``-p`` flag, to put the build in a GRUB submenu, it also gets added to the GRUB main menu, so IOW it becomes the default boot.
+It would be nice if there was a way to put the build just in the submenu.  
+Arguably, the ``-p`` flag should always but the build just in the submenu, and never make it the default.
 
-I think `path` is okay, it's just a string that begins with a slash: https://github.com/NixOS/nixpkgs-channels/blob/nixos-unstable/lib/types.nix#L167 It's a little unfortunate that the name is overloaded (I too tend to think of store paths in this context).
+My use case is as follows:
+I have 2 configs for my laptop: one for maximum battery life, and one for real-time audio, with a separate kernel.
+I have the battery config as my default, and I build the audio one with: ``nixos-rebuild switch -p rt -I nixos-config=/my-rt-conf``.
+
+How do other [musnix](https://github.com/musnix/musnix) users handle this?
+@henrytill @tg-x @thomas-morgan @pngwjpgh @kmicu @cillianderoiste @cleverca22 @michalrus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28262
