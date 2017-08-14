@@ -1,47 +1,25 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Blueman applet does not start (incomplete python path)
-Date: Mon, 14 Aug 2017 12:48:30 +0000
-Message-ID: <28260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 10.55 -> 10.60
+Date: Mon, 14 Aug 2017 12:51:02 +0000
+Message-ID: <28256.rc132942227@nixpkgs.nixlore.dev>
+In-Reply-To: <28256.patch.fb5dc68b5b02@nixpkgs.nixlore.dev>
+References: <28256@nixpkgs.nixlore.dev> <28256.patch.fb5dc68b5b02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28260
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28256#discussion_r132942227
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -7245,7 +7245,7 @@ let self = _self // overrides; _self = with self; {
+>  
+>        license = with licenses; [ gpl1Plus /* or */ artistic2 ];
+>  
+> -      maintainers = [ ];
+> +      maintainers = [ kiloreux ];
 
-When starting blueman applet, the command fails with `ImportError: No module named blueman.Constants` (see below). The issue can be fixed by exporting first `PYTHONPATH=${blueman}/lib/python2.7/site-packages` before invoking blueman-applet
+Your maintainer entry is not in scope here like this: https://travis-ci.org/NixOS/nixpkgs/jobs/264326247#L548
 
-The applet file is so much wrapped that it is nearly impossible to understand what happens here.
-```
-Here are all the redrections to reach blueman-applets
-/nix/store/...-blueman-2.0.4/bin/blueman-applet
-/nix/store/...-blueman-2.0.4/bin/.blueman-applet-wrapped_
-/nix/store/...-blueman-2.0.4/bin/.blueman-applet-wrapped
-/nix/store/...-blueman-2.0.4/bin/..blueman-applet-wrapped-wrapped
-```
-### Steps to reproduce
-
-install blueman-applet, and try to run ${blueman-applet}/bin/blueman-applet
-
-## Technical details
-
-* System: 17.09pre111460.b636a98efb (custom branch, based on d4ef5ac0e962bd6604dda38617c4b98c77a62949)
-* Nix version: nix-env (Nix) 1.11.13
-* Nixpkgs version: 17.09pre111460.b636a98efb (as above)
-* Sandboxing enabled: yes
-
-The complete error :
-```
-$ blueman-applet 
-Traceback (most recent call last):
-  File "/nix/store/njz24q9j9xkhs3m97i8ja6zipzq6214x-blueman-2.0.4/bin/..blueman-applet-wrapped-wrapped", line 15, in <module>
-    from blueman.Constants import *
-ImportError: No module named blueman.Constants
-```
-/cc @abbradar as maintainer of blueman.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/28260
+It is in `lib.maintainers`, so as we're in a `with stdenv.lib;` you could either use `[ maintainers.kiloreux ]` or `with maintainers; [ kiloreux ]`.
