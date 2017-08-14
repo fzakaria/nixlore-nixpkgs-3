@@ -1,12 +1,12 @@
 From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Overlays: allow overlays to be specified as a file
-Date: Mon, 14 Aug 2017 20:30:09 +0000
-Message-ID: <28228.rc133053021@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2017 20:33:07 +0000
+Message-ID: <28228.rc133053715@nixpkgs.nixlore.dev>
 In-Reply-To: <28228.patch.3c5f948611e0@nixpkgs.nixlore.dev>
 References: <28228@nixpkgs.nixlore.dev> <28228.patch.3c5f948611e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28228#discussion_r133053021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28228#discussion_r133053715
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/overlays.xml b/doc/overlays.xml
 > @@ -17,42 +17,55 @@ if multiple layers override the same package.</para>
 > [...]
-> -    non-NixOS operations (e.g. <literal>nix-env</literal>), which are looked up independently.</para>
-> -  </listitem>
-> +<orderedlist>
+>  </para>
 > 
->    <listitem>
-> -    <para>Otherwise, if the Nix path entry <literal>&lt;nixpkgs-overlays></literal> exists and is a
-> -    directory, then the result is the set of overlays found in that directory, ordered lexicographically.</para>
-> +    <para>First, if the Nix path entry <literal>&lt;nixpkgs-overlays></literal> exists, then it is used.</para>
+> -<para>For the second and third options, overlays are extracted from the given directory as files,
+> -directories containing a <filename>default.nix</filename>, or symlinks to one of those.</para>
+> +<para>If the path is a file, then the file is imported as a Nix expression and used as the list of
+> +overlays.</para>
+> +
+> +<para>If the path is a directory, then we take the set of children of the directory and order it
 
-nit: `Firstly` then `First`.  and having an ordered list with only 2 items.  I think it makes more sense to have all 3 cases under the same ordered list.
+nit: s/set of children/content/
