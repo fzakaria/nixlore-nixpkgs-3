@@ -1,25 +1,15 @@
-From: "uralbash" <uralbash@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] red: init at 0.6.3
-Date: Mon, 14 Aug 2017 05:11:35 +0000
-Message-ID: <28147.rc132874698@nixpkgs.nixlore.dev>
-In-Reply-To: <28147.rc132851518@nixpkgs.nixlore.dev>
-References: <28147@nixpkgs.nixlore.dev> <28147.rc132851518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] munin-node: scripts need to be executable to build a wrapper
+Date: Mon, 14 Aug 2017 05:55:48 +0000
+Message-ID: <28208.c322105965@nixpkgs.nixlore.dev>
+In-Reply-To: <28208@nixpkgs.nixlore.dev>
+References: <28208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28147#discussion_r132874698
-X-GitHub-Login: uralbash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28208#issuecomment-322105965
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/red/default.nix b/pkgs/development/interpreters/red/default.nix
-> @@ -0,0 +1,92 @@
-> +{ stdenv, stdenv_32bit, pkgsi686Linux, fetchFromGitHub, fetchurl }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "red-${version}";
-> +  version = "0.6.3";
-> +  src = fetchFromGitHub {
-> +    rev = "6a43c767fa2e85d668b83f749158a18e62c30f70";
-
-@FRidh added "v"
+Applied to master (e6157451c18f884b37c14a69f585900c0107dccf). Thanks!
