@@ -1,15 +1,25 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "uralbash" <uralbash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDB: doesn't build on darwin
-Date: Mon, 14 Aug 2017 04:44:51 +0000
-Message-ID: <28246.c322099454@nixpkgs.nixlore.dev>
-In-Reply-To: <28246@nixpkgs.nixlore.dev>
-References: <28246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] red: init at 0.6.3
+Date: Mon, 14 Aug 2017 05:11:35 +0000
+Message-ID: <28147.rc132874698@nixpkgs.nixlore.dev>
+In-Reply-To: <28147.rc132851518@nixpkgs.nixlore.dev>
+References: <28147@nixpkgs.nixlore.dev> <28147.rc132851518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28246#issuecomment-322099454
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28147#discussion_r132874698
+X-GitHub-Login: uralbash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is another instance of the curiously recurring header bug that @LnL7 has already fixed for gcc.
+> diff --git a/pkgs/development/interpreters/red/default.nix b/pkgs/development/interpreters/red/default.nix
+> @@ -0,0 +1,92 @@
+> +{ stdenv, stdenv_32bit, pkgsi686Linux, fetchFromGitHub, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "red-${version}";
+> +  version = "0.6.3";
+> +  src = fetchFromGitHub {
+> +    rev = "6a43c767fa2e85d668b83f749158a18e62c30f70";
+
+@FRidh added "v"
