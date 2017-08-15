@@ -1,19 +1,22 @@
-From: "mrobbetts" <mrobbetts@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixpkgs error (infinite recursion) with libressl override
-Date: Tue, 15 Aug 2017 17:37:40 +0000
-Message-ID: <28302.c322535585@nixpkgs.nixlore.dev>
+Date: Tue, 15 Aug 2017 17:48:16 +0000
+Message-ID: <28302.c322538375@nixpkgs.nixlore.dev>
 In-Reply-To: <28302@nixpkgs.nixlore.dev>
 References: <28302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28302#issuecomment-322535585
-X-GitHub-Login: mrobbetts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28302#issuecomment-322538375
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I'm not sure if it's right, but I added:
 ```
-libressl = pkgs.libressl.override { fetchurl = pkgs.fetchurlBoot; };
+packageOverrides = super: let self = {
+  libressl = super.libressl.override { fetchurl = super.fetchurlBoot; };
+
+  openssl = self.libressl;
+}; in self;
 ```
-after the override I showed above, and the error output has not changed :/
+Then `nix-build '<nixpkgs>' -A openssl` works as expected on my end, fwiw. Perhaps there is a similar cycle elsewhere (I know `nghttp2` also needs a similar work-around). Other than that I've never had to do anything else to achieve a pure libressl package set ... but I've not built nixos systems from it.
