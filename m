@@ -1,34 +1,34 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ruby gems pull in gcc as runtime dependency
-Date: Tue, 15 Aug 2017 06:55:26 +0000
-Message-ID: <28283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepalived: 1.3.5 -> 1.3.6
+Date: Tue, 15 Aug 2017 06:57:41 +0000
+Message-ID: <28284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28283
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28284
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Some ruby gems have a compiled component which requires gcc and libffi, but they will retain a *runtime* dependency on gcc as well.
+###### Things done
 
-I am not sure if this is a nixpkgs or bundix issue.
-
-Cc: @manveru @cstrahan
-
-### Steps to reproduce
-
-1. Deploy ```sensu-client```  with nixops to any host
-2. Notice the presence of gcc
-
-## Technical details
-
-* NixOS: 17.09.git.d7adff9938M (Hummingbird)
-* Nix: nix-env (Nix) 1.11.13
-* nixpkgs: 17.09.git.ffc06685a4M
-* Sandboxing enabled:  true
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28283
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28284
+base-commit: 55a642f5cfbe506e9631bd09eed644ff5eaf7a13
