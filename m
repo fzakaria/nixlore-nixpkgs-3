@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs error (infinite recursion) with libressl override
-Date: Tue, 15 Aug 2017 17:49:00 +0000
-Message-ID: <28302.c322538560@nixpkgs.nixlore.dev>
-In-Reply-To: <28302@nixpkgs.nixlore.dev>
-References: <28302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpy: init at 1.7.7
+Date: Tue, 15 Aug 2017 17:50:18 +0000
+Message-ID: <28172.c322538900@nixpkgs.nixlore.dev>
+In-Reply-To: <28172@nixpkgs.nixlore.dev>
+References: <28172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28302#issuecomment-322538560
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28172#issuecomment-322538900
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, you need some patches, too, but nothing more in terms of cycle-breaking overrides (for the packages I've cared to build).
+I've disabled the tests for now and added a comment regarding this.
