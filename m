@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: x32 abi in future?
-Date: Tue, 15 Aug 2017 05:58:53 +0000
-Message-ID: <1579.c322383849@nixpkgs.nixlore.dev>
+Date: Tue, 15 Aug 2017 18:58:52 +0000
+Message-ID: <1579.c322557232@nixpkgs.nixlore.dev>
 In-Reply-To: <1579@nixpkgs.nixlore.dev>
 References: <1579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1579#issuecomment-322383849
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1579#issuecomment-322557232
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-32-bit firefox does save memory noticeably, which is why I commonly used it on my 4GiB-RAM systems (I have more RAM now); IIRC it/upstream didn't support x32abi when I last checked ([perhaps most hopeful link](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=775321)).
+I do want to have `hydra.nixos.org` cross compile the whole world to some platform, say post `17.09`. Doesn't really matter what the target platform is, so this could be it.
