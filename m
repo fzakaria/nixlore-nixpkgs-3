@@ -1,18 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK themes and icons can be selected, but not loading.
-Date: Sun, 06 Aug 2017 02:36:02 +0000
-Message-ID: <13537.c320481740@nixpkgs.nixlore.dev>
-In-Reply-To: <13537@nixpkgs.nixlore.dev>
-References: <13537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc5: add libgccjit language
+Date: Tue, 15 Aug 2017 13:40:39 +0000
+Message-ID: <13400.c322468634@nixpkgs.nixlore.dev>
+In-Reply-To: <13400@nixpkgs.nixlore.dev>
+References: <13400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13537#issuecomment-320481740
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13400#issuecomment-322468634
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing via nix-env no change.
-Created a .gtkrc-2.0 with this line: ```gtk-theme-name="Arc-Dark"```
-No change still...
-Although lxappearance works fine in XFCE, it does not work in i3wm.
+We will move to GCC 6 in 17.09 and this hasn't been updated in a while. Feel free to reopen if there is still interest in getting this merged.
