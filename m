@@ -1,15 +1,18 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: 1.0.22 -> 1.0.27
-Date: Tue, 15 Aug 2017 15:02:06 +0000
-Message-ID: <28290.c322494310@nixpkgs.nixlore.dev>
-In-Reply-To: <28290@nixpkgs.nixlore.dev>
-References: <28290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox syncserver service: run as non-root user by default
+Date: Tue, 15 Aug 2017 15:03:22 +0000
+Message-ID: <28189.c322494663@nixpkgs.nixlore.dev>
+In-Reply-To: <28189@nixpkgs.nixlore.dev>
+References: <28189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28290#issuecomment-322494310
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28189#issuecomment-322494663
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz Yes, `sort.Slice` was added in Go 1.8. I could write a patch to cover for that, though?
+> What should I do to become maintainer ?
+
+Add your-self to the `meta.maintainer` field of the module.
+Which also require you to add your-self to the https://github.com/NixOS/nixpkgs/blob/master/lib/maintainers.nix file.
