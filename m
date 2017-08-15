@@ -1,27 +1,25 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nixpkgs config: NIXPKGS_CONFIG -> <nixpkgs-config>
-Date: Tue, 15 Aug 2017 13:06:28 +0000
-Message-ID: <28240.rc133184159@nixpkgs.nixlore.dev>
-In-Reply-To: <28240.patch.de4bc7c566b2@nixpkgs.nixlore.dev>
-References: <28240@nixpkgs.nixlore.dev> <28240.patch.de4bc7c566b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueman: fix python wrapper mockup
+Date: Tue, 15 Aug 2017 13:12:49 +0000
+Message-ID: <28275.rc133185525@nixpkgs.nixlore.dev>
+In-Reply-To: <28275.rc133127454@nixpkgs.nixlore.dev>
+References: <28275@nixpkgs.nixlore.dev> <28275.rc133127454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28240#discussion_r133184159
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28275#discussion_r133185525
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
-> @@ -24,16 +24,26 @@ in
-> [...]
-> +          throw (configFile + " must be a file")
-> +        else import configFile
-> +      else if configFile2 != "" && pathExists configFile2 then
-> +        if isDir configFile2 then
-> +          throw (configFile2 + " must be a file")
-> +        else import configFile2
-> +      else if configFile3 != "" && pathExists configFile3 then
-> +        if isDir configFile then
+> diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
+> @@ -31,10 +31,11 @@ in stdenv.mkDerivation rec {
+>  
+>    configureFlags = [ (lib.enableFeature withPulseAudio "pulseaudio") ];
+>  
+> -  preFixup = ''
+> +  # This mimics ../../../development/interpreters/python/wrap.sh
+> +  postFixup = ''
+>      makeWrapperArgs="--prefix PATH ':' ${binPath}"
 
-Shouldn't this be `configFile3`?
+@FRidh `wrapPythonPrograms` does but `wrapPythonProgramsIn` doesn't. We need the latter because `/libexec` also needs to be wrapped (perhaps we could just add it to `wrapPythonPrograms` instead?).
