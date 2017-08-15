@@ -1,31 +1,42 @@
 From: "Albert Peschar" <albert@peschar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] raven: add contextlib2 for <= Python 3.1
-Date: Tue, 15 Aug 2017 14:21:49 +0000
-Message-ID: <28297.patch.ccc418fddc5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] graphite: fix carbon services
+Date: Tue, 15 Aug 2017 14:21:50 +0000
+Message-ID: <28297.patch.fd3ece629cd9@nixpkgs.nixlore.dev>
 In-Reply-To: <28297@nixpkgs.nixlore.dev>
 References: <28297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28297/commits/ccc418fddc5da71ee13650436112d4a4fda9936b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28297/commits/fd3ece629cd9034fef26c090629d8df1585d2b81
 X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/services/monitoring/graphite.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9d0406d09d7b..878313df2a71 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8178,6 +8178,8 @@ in {
-       sha256 = "1158fsjjl8byzl9nw52jhhdssjl6n7l0hjaxm5hdi69v2zxvzjh2";
-     };
- 
-+    buildInputs = stdenv.lib.optionals (pythonOlder "3.2") [ self.contextlib2 ];
-+
-     # way too many dependencies to run tests
-     # see https://github.com/getsentry/raven-python/blob/master/setup.py
-     doCheck = false;
+diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
+index d4e51b425bda..05cf63d88456 100644
+--- a/nixos/modules/services/monitoring/graphite.nix
++++ b/nixos/modules/services/monitoring/graphite.nix
+@@ -417,7 +417,8 @@ in {
+           ExecStart = "${pkgs.pythonPackages.twisted}/bin/twistd ${carbonOpts name}";
+           User = "graphite";
+           Group = "graphite";
+-          PIDFile="/run/${name}/${name}.pid";
++          PIDFile = "/run/${name}/${name}.pid";
++          RuntimeDirectory = name;
+         };
+         preStart = mkPidFileDir name;
+       };
+@@ -433,7 +434,8 @@ in {
+           ExecStart = "${pkgs.pythonPackages.twisted}/bin/twistd ${carbonOpts name}";
+           User = "graphite";
+           Group = "graphite";
+-          PIDFile="/run/${name}/${name}.pid";
++          PIDFile = "/run/${name}/${name}.pid";
++          RuntimeDirectory = name;
+         };
+         preStart = mkPidFileDir name;
+       };
