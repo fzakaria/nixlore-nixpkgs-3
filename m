@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.django_extensions : init at 1.8.1
-Date: Sun, 13 Aug 2017 20:58:36 +0000
-Message-ID: <27378.merged.1502657916@nixpkgs.nixlore.dev>
-In-Reply-To: <27378@nixpkgs.nixlore.dev>
-References: <27378@nixpkgs.nixlore.dev>
+Subject: Re: vcsh: test suite failure
+Date: Tue, 15 Aug 2017 11:09:50 +0000
+Message-ID: <27134.c322440283@nixpkgs.nixlore.dev>
+In-Reply-To: <27134@nixpkgs.nixlore.dev>
+References: <27134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27378
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27134#issuecomment-322440283
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dc63e69dbc4acacdbf08fee71be994b15829f50.
+@ttuegel Thanks for the fix ! 
+
+Have you an idea about when the patch would be applied in the stable branch ? The nixos-stable channel (17.03) is still failing (or it has just started to fail again I am not quite sure)
