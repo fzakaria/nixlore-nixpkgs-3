@@ -1,38 +1,37 @@
-From: "casey" <casey@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.mpd: allow configuring playlist directory
-Date: Tue, 15 Aug 2017 23:09:14 +0000
-Message-ID: <28252.c322613799@nixpkgs.nixlore.dev>
-In-Reply-To: <28252@nixpkgs.nixlore.dev>
-References: <28252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: 8.3.0 -> 8.4.0
+Date: Tue, 15 Aug 2017 23:20:03 +0000
+Message-ID: <28309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28252#issuecomment-322613799
-X-GitHub-Login: casey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28309
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm So for the `musicDirectory` option, its default is `"${cfg.dataDir}/music"`. Which form should defaultText be in:
+###### Motivation for this change
 
-String literal, doesn't change if default changes:
-`defaultText = "/var/lib/mpd/music"`
+Minor update of nodejs v8.
+[Release Notes](https://nodejs.org/en/blog/release/v8.4.0/)
 
-Use the default directly, not actually sure if this is possible:
-`defaultText = "${cfg.dataDir.default}/music"`
+###### Things done
 
-Pull the dataDir default to somewhere else in the program, then use it:
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-let
-  dataDirDefault = "/var/lib/${name}"
-in {
-...
-  # in musicDirectory option
-  defaultText = "${dataDirDefault}/music"
+---
 
-  # in dataDir option
-  default = $dataDirDefault
-  defaultText = $dataDirDefault
-...
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28309
+base-commit: ed0f2641cb026a87151b81c94cb4e64f8dca9535
