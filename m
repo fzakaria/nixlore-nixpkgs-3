@@ -1,10 +1,12 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix taskwarrior fish completions
-Date: Tue, 15 Aug 2017 22:31:35 +0000
-Message-ID: <28307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix taskwarrior fish completions
+Date: Tue, 15 Aug 2017 22:31:36 +0000
+Message-ID: <28307.patch.e285527b3bde@nixpkgs.nixlore.dev>
+In-Reply-To: <28307@nixpkgs.nixlore.dev>
+References: <28307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28307/commits/e285527b3bdec38b0f477fe637157ce9866a2173
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,28 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Fish expects third party completions to be in a directory called
 `vendor_completions.d` rather than `completions`.
-
-###### Motivation for this change
-
-taskwarrior's fish completions don't work.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/taskwarrior/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28307
-base-commit: 1799e1464722fabbd0473cb9e836caa21e905e66
+diff --git a/pkgs/applications/misc/taskwarrior/default.nix b/pkgs/applications/misc/taskwarrior/default.nix
+index 841e0a494e48..74ef55ee8cc8 100644
+--- a/pkgs/applications/misc/taskwarrior/default.nix
++++ b/pkgs/applications/misc/taskwarrior/default.nix
+@@ -18,8 +18,8 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     mkdir -p "$out/share/bash-completion/completions"
+     ln -s "../../doc/task/scripts/bash/task.sh" "$out/share/bash-completion/completions/"
+-    mkdir -p "$out/etc/fish/completions"
+-    ln -s "../../../share/doc/task/scripts/fish/task.fish" "$out/etc/fish/completions/"
++    mkdir -p "$out/share/fish/vendor_completions.d"
++    ln -s "../../../share/doc/task/scripts/fish/task.fish" "$out/share/fish/vendor_completions.d/"
+   '';
+ 
+   meta = with stdenv.lib; {
