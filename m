@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gradle fails to run on 16.03
-Date: Tue, 08 Aug 2017 15:32:08 +0000
-Message-ID: <14596.c320992973@nixpkgs.nixlore.dev>
-In-Reply-To: <14596@nixpkgs.nixlore.dev>
-References: <14596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: nixos: mkEnableOption on steroids for discoverable `man configuration.nix`
+Date: Tue, 15 Aug 2017 13:59:55 +0000
+Message-ID: <14860.c322474078@nixpkgs.nixlore.dev>
+In-Reply-To: <14860@nixpkgs.nixlore.dev>
+References: <14860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14596#issuecomment-320992973
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14860#issuecomment-322474078
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then again, I'm not using sandboxed builds or `stdenvNoCc` so that probably isn't it. What's weird is that it worked fine on a CentOS linux box but failed on an Ubuntu one.
+Feel free to reopen if there is still interest in this.
