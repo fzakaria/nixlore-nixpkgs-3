@@ -2,14 +2,14 @@ From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.hyperlink: init at 17.3.0
 Date: Tue, 15 Aug 2017 10:42:30 +0000
-Message-ID: <28287.c322435838@nixpkgs.nixlore.dev>
+Message-ID: <28287.closed.1502793750@nixpkgs.nixlore.dev>
 In-Reply-To: <28287@nixpkgs.nixlore.dev>
 References: <28287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28287#issuecomment-322435838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28287
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pushed cfda60042d
+Closed without merging.
