@@ -1,39 +1,31 @@
 From: "Albert Peschar" <albert@peschar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] django_tagging_0_3: remove
-Date: Tue, 15 Aug 2017 14:21:48 +0000
-Message-ID: <28297.patch.35a7a326dd7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] raven: add contextlib2 for <= Python 3.1
+Date: Tue, 15 Aug 2017 14:21:49 +0000
+Message-ID: <28297.patch.ccc418fddc5d@nixpkgs.nixlore.dev>
 In-Reply-To: <28297@nixpkgs.nixlore.dev>
 References: <28297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28297/commits/35a7a326dd7a8c4bc4fd5eee665c573269b8acff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28297/commits/ccc418fddc5da71ee13650436112d4a4fda9936b
 X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6274265c79ab..9d0406d09d7b 100644
+index 9d0406d09d7b..878313df2a71 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8977,16 +8977,6 @@ in {
+@@ -8178,6 +8178,8 @@ in {
+       sha256 = "1158fsjjl8byzl9nw52jhhdssjl6n7l0hjaxm5hdi69v2zxvzjh2";
+     };
  
-   django_tagging = callPackage ../development/python-modules/django_tagging { };
- 
--  django_tagging_0_3 = self.django_tagging.overrideAttrs (attrs: rec {
--    name = "django-tagging-0.3.6";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/django-tagging/${name}.tar.gz";
--      sha256 = "03zlbq13rydfh28wh0jk3x3cjk9x6jjmqnx1i3ngjmfwbxf8x6j1";
--    };
--    propagatedBuildInputs = with self; [ django ];
--  });
--
-   django_classytags = buildPythonPackage rec {
-     name = "django-classy-tags-${version}";
-     version = "0.6.1";
++    buildInputs = stdenv.lib.optionals (pythonOlder "3.2") [ self.contextlib2 ];
++
+     # way too many dependencies to run tests
+     # see https://github.com/getsentry/raven-python/blob/master/setup.py
+     doCheck = false;
