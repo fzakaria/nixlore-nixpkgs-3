@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "nc6" <nc6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vcsh: test suite failure
-Date: Tue, 15 Aug 2017 11:47:20 +0000
-Message-ID: <27134.c322446174@nixpkgs.nixlore.dev>
-In-Reply-To: <27134@nixpkgs.nixlore.dev>
-References: <27134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Enable multiple outputs for haskell packages.
+Date: Tue, 15 Aug 2017 14:24:07 +0000
+Message-ID: <27209.c322481959@nixpkgs.nixlore.dev>
+In-Reply-To: <27209@nixpkgs.nixlore.dev>
+References: <27209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27134#issuecomment-322446174
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27209#issuecomment-322481959
+X-GitHub-Login: nc6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PierreR Sorry, I didn't realize the patch was needed on the stable branch. The update that broke vcsh would seem to violate our stable branch policy. I will backport the patch ASAP.
+@peti I've fixed all the issues I could spot in the current hydra build - any chance you can retrigger?
