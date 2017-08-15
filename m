@@ -1,15 +1,15 @@
-From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Caps lock indicator light does not work during stage 1 boot
-Date: Mon, 24 Jul 2017 00:37:08 +0000
-Message-ID: <12456.reopened.1500856628@nixpkgs.nixlore.dev>
-In-Reply-To: <12456@nixpkgs.nixlore.dev>
-References: <12456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package and module for Rundeck
+Date: Tue, 15 Aug 2017 13:38:32 +0000
+Message-ID: <12544.c322468106@nixpkgs.nixlore.dev>
+In-Reply-To: <12544@nixpkgs.nixlore.dev>
+References: <12544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12456
-X-GitHub-Login: IreneKnapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12544#issuecomment-322468106
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closing for now. Feel free to reopen.
