@@ -1,27 +1,26 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 0.40.0 -> 0.41.2
-Date: Tue, 15 Aug 2017 09:58:24 +0000
-Message-ID: <28267.rc133155321@nixpkgs.nixlore.dev>
-In-Reply-To: <28267.rc133128462@nixpkgs.nixlore.dev>
-References: <28267@nixpkgs.nixlore.dev> <28267.rc133128462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keybase: 1.0.22 -> 1.0.27
+Date: Tue, 15 Aug 2017 09:59:53 +0000
+Message-ID: <28290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28267#discussion_r133155321
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28290
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-> @@ -1,14 +1,16 @@
-> [...]
->  
->    src = python3Packages.fetchPypi {
->      inherit pname version;
-> -    sha256 = "1hb6y5phzd5738rlpz78w8hfzk7sbxj81551mb7bbkkqz8ql1gjw";
-> +    sha256 = "0p69hir68ar3nzrjn0zjsnyzq181b0kq6arrcmxqpzl7g5qhf5xd";
->    };
->  
-> +  propagatedBuildInputs = [ ninja ];
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Fixed. I thought it would be a good idea. It is the default behaviour in Arch.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28290
+base-commit: 698efcb7b5e556e36711ec7a612b1fccdb3eb47f
