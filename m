@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 4.8 -> 4.9
-Date: Tue, 15 Aug 2017 07:01:36 +0000
-Message-ID: <28274.merged.1502780496@nixpkgs.nixlore.dev>
-In-Reply-To: <28274@nixpkgs.nixlore.dev>
-References: <28274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: fix build of ghcjs and ghcjsHEAD
+Date: Tue, 15 Aug 2017 07:02:25 +0000
+Message-ID: <28098.c322392393@nixpkgs.nixlore.dev>
+In-Reply-To: <28098@nixpkgs.nixlore.dev>
+References: <28098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28274
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28098#issuecomment-322392393
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f44cbc1ad88c52407d986975dc80fe547b69bbd.
+@peti It would be great if you could take a look at this.
