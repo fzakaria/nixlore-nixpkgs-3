@@ -1,19 +1,15 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Limited documentation on the dotnet/mono framework
-Date: Tue, 15 Aug 2017 13:01:29 +0000
-Message-ID: <28294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Fix HDA recording latency
+Date: Tue, 15 Aug 2017 13:03:34 +0000
+Message-ID: <28249.c322460214@nixpkgs.nixlore.dev>
+In-Reply-To: <28249@nixpkgs.nixlore.dev>
+References: <28249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28294
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28249#issuecomment-322460214
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-While the dotnet framework is documented in the [nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#dotnet), it is currently not very thorough. The internals of the framework used for building dotnet applications ([`buildDotnetModule`](https://nixos.org/manual/nixpkgs/unstable/#packaging-a-dotnet-application)) are mostly undocumented right now. 
-
-Documentation for using `mono` is also completely missing.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/28294
+Where is the patch coming from? Any author attribution or link?
