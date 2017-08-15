@@ -1,36 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cbatticon: 1.6.5 -> 1.6.6
-Date: Tue, 15 Aug 2017 11:34:35 +0000
-Message-ID: <28291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cbatticon: 1.6.5 -> 1.6.6
+Date: Tue, 15 Aug 2017 11:34:36 +0000
+Message-ID: <28291.patch.774e4616d5c3@nixpkgs.nixlore.dev>
+In-Reply-To: <28291@nixpkgs.nixlore.dev>
+References: <28291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28291/commits/774e4616d5c30769c4e097dab9da58ae60acc86d
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version 1.6.6
-
-[Release](https://github.com/valr/cbatticon/releases/tag/1.6.6)
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28291
-base-commit: cfda60042d9ecab8809e3dc0694908c6c39099c2
+ pkgs/applications/misc/cbatticon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/cbatticon/default.nix b/pkgs/applications/misc/cbatticon/default.nix
+index efe2b2863ace..1aeb45f1e206 100644
+--- a/pkgs/applications/misc/cbatticon/default.nix
++++ b/pkgs/applications/misc/cbatticon/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+ 
+   name = "cbatticon-${version}";
+-  version = "1.6.5";
++  version = "1.6.6";
+ 
+   src = fetchFromGitHub {
+     owner = "valr";
+     repo = "cbatticon";
+     rev = version;
+-    sha256 = "1j7gbmmygvbrawqn1bbaf47lb600lylslzqbvfwlhifmi7qnm6ca";
++    sha256 = "0gphijkjmg5q349ffhnx12dppg6hajkr90n0x5b6s9cad5b4q0kq";
+   };
+ 
+   makeFlags = "PREFIX=$(out)";
