@@ -1,34 +1,38 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] das_watchdog: git-2015-04-02 -> git-2015-09-12
-Date: Tue, 15 Aug 2017 07:51:20 +0000
-Message-ID: <28286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] das_watchdog: git-2015-04-02 -> git-2015-09-12
+Date: Tue, 15 Aug 2017 07:51:21 +0000
+Message-ID: <28286.patch.befbbed0efe5@nixpkgs.nixlore.dev>
+In-Reply-To: <28286@nixpkgs.nixlore.dev>
+References: <28286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28286/commits/befbbed0efe5500101c261fd8ec041bd242e100b
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/das_watchdog/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28286
-base-commit: 2f44cbc1ad88c52407d986975dc80fe547b69bbd
+diff --git a/pkgs/tools/system/das_watchdog/default.nix b/pkgs/tools/system/das_watchdog/default.nix
+index 465ae48063b8..fbca63b0e0a3 100644
+--- a/pkgs/tools/system/das_watchdog/default.nix
++++ b/pkgs/tools/system/das_watchdog/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "das_watchdog-${version}";
+-  version = "git-2015-04-02";
++  version = "git-2015-09-12";
+ 
+   src = fetchgit {
+     url = "https://github.com/kmatheussen/das_watchdog.git";
+-    rev = "1c203d9a55455c4670c164f945ea2dd9fd197ba9";
+-    sha256 = "c817491d67d31297dcd6177b9c33b5c3977c1c383eac588026631dd6961ba6bf";
++    rev = "5ac0db0b98e5b4e690aca0aa7fb6ec60ceddcb06";
++    sha256 = "02y1vfb3wh4908xjj1kpyf8kgxk29x8dw7yl3pnl220qz2gi99vr";
+   };
+ 
+   buildInputs = [ libgtop xmessage which pkgconfig ];
