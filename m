@@ -1,12 +1,12 @@
 From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Nixpkgs config: NIXPKGS_CONFIG -> <nixpkgs-config>
-Date: Tue, 15 Aug 2017 19:53:29 +0000
-Message-ID: <28240.rc133286269@nixpkgs.nixlore.dev>
+Date: Tue, 15 Aug 2017 19:55:19 +0000
+Message-ID: <28240.rc133286682@nixpkgs.nixlore.dev>
 In-Reply-To: <28240.rc133184159@nixpkgs.nixlore.dev>
 References: <28240@nixpkgs.nixlore.dev> <28240.rc133184159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28240#discussion_r133286269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28240#discussion_r133286682
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      else if configFile3 != "" && pathExists configFile3 then
 > +        if isDir configFile then
 
-Ouch, good spot.
+Fixed.
