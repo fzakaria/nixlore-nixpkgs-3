@@ -1,26 +1,25 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox syncserver service: run as non-root user by default
-Date: Tue, 15 Aug 2017 11:46:06 +0000
-Message-ID: <28189.rc133170961@nixpkgs.nixlore.dev>
-In-Reply-To: <28189.rc133151448@nixpkgs.nixlore.dev>
-References: <28189@nixpkgs.nixlore.dev> <28189.rc133151448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueman: fix python wrapper mockup
+Date: Tue, 15 Aug 2017 12:05:14 +0000
+Message-ID: <28275.rc133173762@nixpkgs.nixlore.dev>
+In-Reply-To: <28275.rc133127454@nixpkgs.nixlore.dev>
+References: <28275@nixpkgs.nixlore.dev> <28275.rc133127454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28189#discussion_r133170961
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28275#discussion_r133173762
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firefox/sync-server.nix b/nixos/modules/services/networking/firefox/sync-server.nix
-> @@ -65,6 +70,18 @@ in
->          '';
->        };
+> diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
+> @@ -31,10 +31,11 @@ in stdenv.mkDerivation rec {
 >  
-> +      user = mkOption {
-> +        type = types.str;
-> +        default = "syncserver";
-> +        description = "User account under which syncserver runs.";
-> +      };
+>    configureFlags = [ (lib.enableFeature withPulseAudio "pulseaudio") ];
+>  
+> -  preFixup = ''
+> +  # This mimics ../../../development/interpreters/python/wrap.sh
+> +  postFixup = ''
+>      makeWrapperArgs="--prefix PATH ':' ${binPath}"
 
-Indeed I don't see good reasons for changing this, I just assumed it was standard procedure to have the user configurable. I'll remove the option for now and if someone needs it they can open an issue for it.
+Yes, but I thought wrapPythonPrograms adds `$out` to `PATH` already.
