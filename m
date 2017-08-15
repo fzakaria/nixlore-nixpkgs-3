@@ -1,54 +1,52 @@
-From: "koenigmaximilian" <github@koenigmaximilian.de>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 27.2.1 -> 27.4.1
-Date: Tue, 15 Aug 2017 00:38:03 +0000
-Message-ID: <28276.patch.7fdf6e6b99f5@nixpkgs.nixlore.dev>
-In-Reply-To: <28276@nixpkgs.nixlore.dev>
-References: <28276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-with-extensions: init at 1.10.2
+Date: Tue, 15 Aug 2017 01:05:06 +0000
+Message-ID: <28177.rc133098506@nixpkgs.nixlore.dev>
+In-Reply-To: <28177.rc132811434@nixpkgs.nixlore.dev>
+References: <28177@nixpkgs.nixlore.dev> <28177.rc132811434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28276/commits/7fdf6e6b99f58f88973b31f74c2ca13961405ebd
-X-GitHub-Login: MDeltaX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28177#discussion_r133098506
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/browsers/palemoon/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode-with-extensions/default.nix b/pkgs/applications/editors/vscode-with-extensions/default.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +      ~~~
+> +      vscode-with-extensions.override {
+> +        vsixExtensions = {
+> +          "nix" = {
+> +            publisher = "bbenoist";
+> +            version = "1.0.1";
+> +            sha256 = "0zd0n9f5z1f0ckzfjr38xw2zzmcxg1gjrava7yahg5cvdcw6l35b";
+> +          };
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index bd334356df5c..bd841ba8110f 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -5,19 +5,19 @@
- , gtk2, hunspell, icu, libevent, libjpeg, libnotify
- , libstartup_notification, libvpx, makeWrapper, mesa
- , nspr, nss, pango, perl, python, libpulseaudio, sqlite
--, unzip, xlibs, which, yasm, zip, zlib
-+, unzip, xlibs, which, yasm, zip, zlib, gcc
- }:
- 
- stdenv.mkDerivation rec {
-   name = "palemoon-${version}";
--  version = "27.2.1";
-+  version = "27.4.1";
- 
-   src = fetchFromGitHub {
-     name   = "palemoon-src";
-     owner  = "MoonchildProductions";
-     repo   = "Pale-Moon";
-     rev    = version + "_Release";
--    sha256 = "1yyipxd5lmavf4aca4vrcnp7hb8zkn4sv2zp6n2cm6w4pxlza0g4";
-+    sha256 = "0sgy0iq038pj676w6k5nwbavrdmrznhydjibdpj6irdz5qxxdgjn";
-   };
- 
-   desktopItem = makeDesktopItem {
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     gst-plugins-base gstreamer gst_all_1.gst-plugins-base gtk2
-     hunspell icu libevent libjpeg libnotify libstartup_notification
-     libvpx makeWrapper mesa nspr nss pango perl pkgconfig python
--    libpulseaudio sqlite unzip which yasm zip zlib
-+    libpulseaudio sqlite unzip which yasm zip zlib gcc
-   ] ++ (with xlibs; [
-     libX11 libXext libXft libXi libXrender libXScrnSaver
-     libXt pixman scrnsaverproto xextproto
+Seems like sensible suggestions. I assume you meant that `vsixExtensions` would take a list of derivations instead of the attr set of sources. If so, I would then rename this to `vscodeExtensions` at this would no longer be simple descriptions how to retrieves `*.vsix` files but full fledged derivations with the `*.vsix` in its already installed / unpacked form.
+
+The `vscode-extensions` seems a great idea in later iterations. I'm not quite sure how to handle the licensing of the extensions so as a first iteration I would rather provide simple tools so that users can concisely provide their own listing of extension from the marketplace directly at this point, overriding the derivation and as you propose combine these with full fledged derivations if need be. I was thinking of a function taking a list of sources (same as the attrset above but the name moved to items and the attrset -> list named something like `extensionsFromVscodeMarketplace`) and returning a list of derivation. The function could be implemented using a `fetchVsixFromVscodeMarketplace` (analogous to the `fetchFromGitHub` used by `buildVimPluginFrom2Nix`).
+
+In this first iteration, I'm not quite there managing dependencies same as `buildVimPluginFrom2Nix`. Could this part be done in later iterations?
+
+This first draft would be used like this:
+
+~~~{.nix}
+(vscode-with-extensions.override {
+  vscodeExtensions = extensionsFromVscodeMarketplace [
+    { 
+      name = "nix"
+      publisher = "bbenoist";
+      version = "1.0.1";
+      sha256 = "0zd0n9f5z1f0ckzfjr38xw2zzmcxg1gjrava7yahg5cvdcw6l35b";
+    }
+  ]
+  # ++ with vscode-extensions; [  drvFromThisNamespaceCouldBeAddedAtSomePoint ] */ 
+  # ++ moreComplexDerivationWithPatchesOrFromOtherSourcesConcatenedHere*/;
+})
+~~~
+
+The helpers could be provided in a `vscodeUtils` namespace same as vim.
+
+Does it seem ok for you?
