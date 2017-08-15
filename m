@@ -1,35 +1,32 @@
-From: "puneetar" <puneetar@users.noreply.github.com>
+From: "Puneet Arora" <parora@atlassian.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update subversion to 1.9.7
-Date: Tue, 15 Aug 2017 22:22:39 +0000
-Message-ID: <28306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Updating the version and sha256 for subversion 1.9.7
+Date: Tue, 15 Aug 2017 22:22:40 +0000
+Message-ID: <28306.patch.bfb851642ed7@nixpkgs.nixlore.dev>
+In-Reply-To: <28306@nixpkgs.nixlore.dev>
+References: <28306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28306/commits/bfb851642ed79d51ac18aeff78121452d57efbfa
 X-GitHub-Login: puneetar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updating to subversion 1.9.7, to fix vulnerability. Take a look at : https://subversion.apache.org/security/CVE-2017-9800-advisory.txt
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/subversion/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28306
-base-commit: ed0f2641cb026a87151b81c94cb4e64f8dca9535
+diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+index 586f4c527924..039e7db9fe40 100644
+--- a/pkgs/applications/version-management/subversion/default.nix
++++ b/pkgs/applications/version-management/subversion/default.nix
+@@ -109,7 +109,7 @@ in {
+   };
+ 
+   subversion19 = common {
+-    version = "1.9.6";
+-    sha256 = "06dfram53lyfyyqgz1r7c5323qqc6mjcpwi1j402y21lnqgwbjyv";
++    version = "1.9.7";
++    sha256 = "c3b118333ce12e501d509e66bb0a47bcc34d053990acab45559431ac3e491623";
+   };
+ }
