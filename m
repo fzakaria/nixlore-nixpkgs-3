@@ -1,27 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Graphite
-Date: Tue, 15 Aug 2017 15:08:34 +0000
-Message-ID: <28297.rc133214782@nixpkgs.nixlore.dev>
-In-Reply-To: <28297.rc133209175@nixpkgs.nixlore.dev>
-References: <28297@nixpkgs.nixlore.dev> <28297.rc133209175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueman: fix python wrapper mockup
+Date: Tue, 15 Aug 2017 15:19:25 +0000
+Message-ID: <28275.rc133217805@nixpkgs.nixlore.dev>
+In-Reply-To: <28275.rc133185639@nixpkgs.nixlore.dev>
+References: <28275@nixpkgs.nixlore.dev> <28275.rc133185639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28297#discussion_r133214782
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28275#discussion_r133217805
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -25665,21 +25657,18 @@ EOF
-> [...]
->      src = pkgs.fetchurl rec {
->        url = "mirror://pypi/g/graphite-web/${name}.tar.gz";
-> -      sha256 = "1c0kclbv8shv9nvjx19wqm4asia58s3qmd9fapchc6y9fjpjax6q";
-> +      sha256 = "0q8bwlj75jqyzmazfsi5sa26xl58ssa8wdxm2l4j0jqyn8xpfnmc";
->      };
+> diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
+> @@ -31,10 +31,11 @@ in stdenv.mkDerivation rec {
 >  
-> -    propagatedBuildInputs = with self; [ django django_tagging_0_3 whisper pycairo ldap memcached pytz ];
-> +    propagatedBuildInputs = with self; [ django_1_8 (django_tagging.override { django = django_1_8; }) whisper pycairo ldap memcached pytz urllib3 cairocffi scandir pyparsing ];
+>    configureFlags = [ (lib.enableFeature withPulseAudio "pulseaudio") ];
+>  
+> -  preFixup = ''
+> +  postFixup = ''
 
-yes
+Because this package includes wrapGAppsHooks. If you wrap in preFixup, then wrapGAppsHooks wraps both the executable and its wrapper. This gives the insane wrappers chain described in #28260.
+
+Now that I write it, I wonder why the same does not occur with wrapPythonProgramsIn. Maybe because it only wraps python scripts, not bash wrappers ?
+[edit] Yes, that's the case: https://github.com/NixOS/nixpkgs/blob/c473d90ab7b738ac29e6591365a4e6da2ed85a3a/pkgs/development/interpreters/python/wrap.sh#L59-L60
