@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix so that ucl compiles with gcc6 [staging branch]
-Date: Tue, 15 Aug 2017 12:57:50 +0000
-Message-ID: <28285.c322458994@nixpkgs.nixlore.dev>
-In-Reply-To: <28285@nixpkgs.nixlore.dev>
-References: <28285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pony-stable: unstable-2017-07-26 -> 0.0.1
+Date: Tue, 15 Aug 2017 12:58:35 +0000
+Message-ID: <28253.merged.1502801915@nixpkgs.nixlore.dev>
+In-Reply-To: <28253@nixpkgs.nixlore.dev>
+References: <28253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28285#issuecomment-322458994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28253
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 9ca7f38ce90b97f4e389c2976514409f25bc0e4f.
