@@ -1,40 +1,94 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] module gitlab-runner: introduce configOptions and configFile
-Date: Tue, 15 Aug 2017 12:32:07 +0000
-Message-ID: <28293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] module gitlab-runner: introduce configOptions and configFile
+Date: Tue, 15 Aug 2017 12:32:08 +0000
+Message-ID: <28293.patch.e6785422ae21@nixpkgs.nixlore.dev>
+In-Reply-To: <28293@nixpkgs.nixlore.dev>
+References: <28293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28293/commits/e6785422ae213dffe19bc2a2bb6b2dd275799be0
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-This commit introduces configOptions and configFile to services.gitlab-runner for a more convenient usage than writing verbatim toml.
-
-It also removes configText, this functionality is now provided more conveniently by configOptions.
+Also removes configText, functionality is now provided more conveniently by configOptions.
 Keep in mind that this breaks compatibility with previous configurations,
 configFile provides a means to protect the CI token from being written into the nix store.
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-- [x] test configOptions and configFile
-
 ---
+ .../continuous-integration/gitlab-runner.nix  | 56 ++++++++++++++++++-
+ 1 file changed, 53 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28293
-base-commit: 252ea0609797e6ce54cc1492c4fd8672f35548a8
+diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+index b11bc031b3ff..ce0583dad54d 100644
+--- a/nixos/modules/services/continuous-integration/gitlab-runner.nix
++++ b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+@@ -4,15 +4,65 @@ with lib;
+ 
+ let
+   cfg = config.services.gitlab-runner;
+-  configFile = pkgs.writeText "config.toml" cfg.configText;
++  configFile =
++    if (cfg.configFile == null) then
++      (pkgs.runCommand "config.toml" {
++        buildInputs = [ pkgs.remarshal ];
++      } ''
++        remarshal -if json -of toml \
++          < ${pkgs.writeText "config.json" (builtins.toJSON cfg.configOptions)} \
++          > $out
++      '')
++    else
++      cfg.configFile;
+   hasDocker = config.virtualisation.docker.enable;
+ in
+ {
+   options.services.gitlab-runner = {
+     enable = mkEnableOption "Gitlab Runner";
+ 
+-    configText = mkOption {
+-      description = "Verbatim config.toml to use";
++    configFile = mkOption {
++      default = null;
++      description = ''
++        Configuration file for gitlab-runner.
++        Use this option in favor of configOptions to avoid placing CI tokens in the nix store.
++
++        <option>configFile</option> takes precedence over <option>configOptions</option>.
++
++        Warning: Not using <option>configFile</option> will potentially result in secrets
++        leaking into the WORLD-READABLE nix store.
++      '';
++      type = types.nullOr types.path;
++    };
++
++    configOptions = mkOption {
++      description = ''
++        Configuration for gitlab-runner
++        <option>configFile</option> will take precedence over this option.
++
++        Warning: all Configuration, especially CI token, will be stored in a
++        WORLD-READABLE file in the Nix Store.
++
++        If you want to protect your CI token use <option>configFile</option> instead.
++      '';
++      type = types.attrs;
++      example = {
++        concurrent = 2;
++        runners = [{
++          name = "docker-nix-1.11";
++          url = "https://CI/";
++          token = "TOKEN";
++          executor = "docker";
++          builds_dir = "";
++          docker = {
++            host = "";
++            image = "nixos/nix:1.11";
++            privileged = true;
++            disable_cache = true;
++            cache_dir = "";
++          };
++        }];
++      };
+     };
+ 
+     gracefulTermination = mkOption {
