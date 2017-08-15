@@ -1,32 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.shell-conduit: fix failing test
-Date: Tue, 15 Aug 2017 04:06:05 +0000
-Message-ID: <28280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.shell-conduit: fix failing test
+Date: Tue, 15 Aug 2017 04:06:06 +0000
+Message-ID: <28280.patch.0b4c2bb11326@nixpkgs.nixlore.dev>
+In-Reply-To: <28280@nixpkgs.nixlore.dev>
+References: <28280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28280/commits/0b4c2bb11326feb5343219a792ede1758af69117
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #28194 
-
-###### Things done
-
-- [x] Tested using sandboxing
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
-- [ ] Tested compilation of all pkgs that depend on this change
-- [x] Tested execution of all binary files (none)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28280
-base-commit: 55a642f5cfbe506e9631bd09eed644ff5eaf7a13
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 9d916e70645e..cc1adff9547a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -87,6 +87,11 @@ self: super: {
+     hinotify = if pkgs.stdenv.isLinux then self.hinotify else self.fsnotify;
+   };
+ 
++  # Fix test trying to access /home directory
++  shell-conduit = (overrideCabal super.shell-conduit (drv: {
++    postPatch = "sed -i s/home/tmp/ test/Spec.hs";
++  }));
++
+   # https://github.com/froozen/kademlia/issues/2
+   kademlia = dontCheck super.kademlia;
+ 
