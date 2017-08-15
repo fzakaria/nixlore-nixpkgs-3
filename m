@@ -1,15 +1,39 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "apeschar" <apeschar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.mpd: allow configuring playlist directory
-Date: Tue, 15 Aug 2017 14:13:35 +0000
-Message-ID: <28252.c322478432@nixpkgs.nixlore.dev>
-In-Reply-To: <28252@nixpkgs.nixlore.dev>
-References: <28252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Graphite
+Date: Tue, 15 Aug 2017 14:21:46 +0000
+Message-ID: <28297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28252#issuecomment-322478432
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28297
+X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@casey default values are evaluated & the result converted to a string for rendering, the purpose of `defaultText` is to short.circuit that by providing the desired display string directly, avoiding unnecessary/expensive work.
+###### Motivation for this change
+
+* Graphite 1.0.2 is newer.
+* This also fixes carbonRelay and carbonAggregate services, that specified a PIDFile in a non-existent RuntimeDirectory.
+* `django_tagging_0_3` was only used by the older Graphite, so can be removed. (I suppose.)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+    - Made sure all the services work
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28297
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
