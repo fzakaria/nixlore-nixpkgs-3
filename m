@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUPS: PPD version is not compatible with Gutenprint
-Date: Tue, 15 Aug 2017 12:33:20 +0000
-Message-ID: <28273.c322454110@nixpkgs.nixlore.dev>
-In-Reply-To: <28273@nixpkgs.nixlore.dev>
-References: <28273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepalived: 1.3.5 -> 1.3.6
+Date: Tue, 15 Aug 2017 12:50:32 +0000
+Message-ID: <28284.merged.1502801432@nixpkgs.nixlore.dev>
+In-Reply-To: <28284@nixpkgs.nixlore.dev>
+References: <28284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28273#issuecomment-322454110
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28284
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos We are aware of this problem; because of this you need instead to set `printing.gutenprint = true` which adds autoupdating of PPD drivers.
-
-Maybe we can somehow detect `gutenprint ` in drivers instead? For example, `meta.gutenprint = true`.
+Merged into master as 1e9606adb76a13c18ef876a72eb6ae5e68c6a76c.
