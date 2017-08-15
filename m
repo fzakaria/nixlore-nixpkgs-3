@@ -1,42 +1,21 @@
-From: "ivan-m" <ivan-m@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Collision between cassandra and liquibase
-Date: Tue, 15 Aug 2017 06:11:27 +0000
-Message-ID: <28281@nixpkgs.nixlore.dev>
+Subject: Re: Create a Cross Compiler for a Bare Bones Freestanding Program (Bootloader/OS)
+Date: Tue, 15 Aug 2017 06:17:01 +0000
+Message-ID: <28160.c322386079@nixpkgs.nixlore.dev>
+In-Reply-To: <28160@nixpkgs.nixlore.dev>
+References: <28160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28281
-X-GitHub-Login: ivan-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28160#issuecomment-322386079
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I did finally build the gcc cross compiler but outside of the nixpkgs infrastructure. This required using sources of its dependencies gmp mpfr libmpc that was brought in from the the `./contrib/download_prerequisites` script inside gcc source. I was hoping to be able to just use the nixpkgs provided gmp, mpfr, and libmpc, however it appears I was missing some flags that is meant to go to the configure script, either that or I don't understand nix-build vs nix-shell well enough (for example, what would $out be used inside nix-shell!?) My experiments are happening here: https://github.com/MatrixAI/Kernel-Experiments
 
-Both Cassandra and Liquibase install their `LICENSE.txt` file at the top level, but Cassandra seems to have some extra terms in its license, causing a conflict.
+This was A->A->B. I kind of see what you mean by A->B->C being not necessary, but hopefully that can also be made clear on the manual as well.
 
-### Steps to reproduce
+> Well, the parser needs to understand it, not merely accept it. Based on the LLVM, understanding would be adding a new field in thinggy.parsed.
 
-```
-$ nix-env -iA nixpkgs.cassandra nixpkgs.liquibase
-replacing old ‘cassandra-3.0.9’
-replacing old ‘liquibase-3.5.3’
-installing ‘cassandra-3.0.9’
-installing ‘liquibase-3.5.3’
-building path(s) ‘/nix/store/99dm82frmzrir201kp6cwip8pyg7wxfc-user-environment’
-Wide character in die at /nix/store/64jc9gd2rkbgdb4yjx3nrgc91bpjj5ky-buildenv.pl line 79.
-collision between ‘/nix/store/q1q6b0praj07xjsm2yzjwpm67pmb9v1z-liquibase-3.5.3/LICENSE.txt’ and ‘/nix/store/lgp50h69j7waixgzqg9c6f2i8k50ypdr-cassandra-3.0.9/LICENSE.txt’; use ‘nix-env --set-flag priority NUMBER PKGNAME’ to change the priority of one of the conflicting packages
-builder for ‘/nix/store/qgs4ac3cdi18lbxgnlhj5z0i1mp7p20c-user-environment.drv’ failed with exit code 2
-error: build of ‘/nix/store/qgs4ac3cdi18lbxgnlhj5z0i1mp7p20c-user-environment.drv’ failed
-```
-
-(I have tried setting priorities for both without any success.)
-
-## Technical details
-
-* System: macOS Sierra 10.12.6
-* Nix version: 1.11.13
-* Nixpkgs version: 17.09pre110532.50831d543d
-* Sandboxing enabled: true
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/28281
+What is `thingy.parsed`? Is that a field in the resulting attribute set after `elaborate`? I also meant if there would be potential pitfalls in the expressions for gcc and binutils that would prevent `i686-pc-none-elf` from working.
