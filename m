@@ -1,27 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc-arm-embedded: 5-2016-q2-update -> 6-2017-q2-update
-Date: Tue, 15 Aug 2017 20:06:50 +0000
-Message-ID: <27856.rc133289382@nixpkgs.nixlore.dev>
-In-Reply-To: <27856.rc132741875@nixpkgs.nixlore.dev>
-References: <27856@nixpkgs.nixlore.dev> <27856.rc132741875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Gnome 3.24
+Date: Tue, 15 Aug 2017 20:52:01 +0000
+Message-ID: <28053.rc133300280@nixpkgs.nixlore.dev>
+In-Reply-To: <28053.rc132794243@nixpkgs.nixlore.dev>
+References: <28053@nixpkgs.nixlore.dev> <28053.rc132794243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27856#discussion_r133289382
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28053#discussion_r133300280
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc-arm-embedded/6/default.nix b/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/desktops/gnome-3/3.24/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/3.24/apps/seahorse/default.nix
+> @@ -16,11 +16,12 @@ stdenv.mkDerivation rec {
 > [...]
-> +  urlString = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-${platformString}.tar.bz2";
-> +
-> +  src =
-> +    if stdenv.isLinux then fetchurl { url=urlString; sha256="1hvwi02mx34al525sngnl0cm7dkmzxfkb1brq9kvbv28wcplp3p6"; }
-> +    else if stdenv.isDarwin then fetchurl { url=urlString; sha256="0019ylpq4inq7p5gydpmc9m8ni72fz2csrjlqmgx1698998q0c3x"; }
-> +    else throw "unsupported platform";
-> +
-> +  phases = [ "unpackPhase installPhase fixupPhase" ];
+>                    gdk_pixbuf gnome3.defaultIconTheme librsvg gpgme
+> -                  libsecret avahi libsoup p11_kit vala_0_32
+> +                  libsecret avahi libsoup p11_kit vala_0_32 gnome3.dconf
+>                    openssh ];
+>  
+>    preFixup = ''
+>      gappsWrapperArgs+=(
+> +      --prefix GIO_EXTRA_MODULES : "${gnome3.dconf}/lib/gio/modules"
 
-Oh, I think it's a bug that it worked in the first place :-/
+Does that mean I can remove all changes from seahorse/default.nix?
