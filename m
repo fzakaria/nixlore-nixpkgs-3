@@ -1,15 +1,36 @@
-From: "lzhang10" <lzhang10@users.noreply.github.com>
+From: "jamtrott" <jamtrott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix broken patch url in pkgs/tools/misc/fontforge/default.nix #28270
-Date: Tue, 15 Aug 2017 14:28:50 +0000
-Message-ID: <28272.closed.1502807330@nixpkgs.nixlore.dev>
-In-Reply-To: <28272@nixpkgs.nixlore.dev>
-References: <28272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fenics: init at 2017.1.0
+Date: Tue, 15 Aug 2017 14:30:38 +0000
+Message-ID: <28298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28272
-X-GitHub-Login: lzhang10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28298
+X-GitHub-Login: jamtrott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+Add the FEniCS computing platform for solving partial differential equations (PDEs).  See https://fenicsproject.org.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28298
+base-commit: 252ea0609797e6ce54cc1492c4fd8672f35548a8
