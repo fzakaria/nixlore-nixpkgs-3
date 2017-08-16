@@ -1,16 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueman: fix python wrapper mockup
-Date: Wed, 16 Aug 2017 06:43:58 +0000
-Message-ID: <28275.c322681063@nixpkgs.nixlore.dev>
-In-Reply-To: <28275@nixpkgs.nixlore.dev>
-References: <28275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Fix HDA recording latency
+Date: Wed, 16 Aug 2017 07:48:50 +0000
+Message-ID: <28249.merged.1502869730@nixpkgs.nixlore.dev>
+In-Reply-To: <28249@nixpkgs.nixlore.dev>
+References: <28249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28275#issuecomment-322681063
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28249
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh, @abbradar : Thanks for your reviews! I replied to above comments.
-I think this is ready to land, the other improvements to python infra can still be implemented & applied later.
+Merged into master as 0c1c3d2b996cff8b96b3f9b53e7780c88e1b4d13.
