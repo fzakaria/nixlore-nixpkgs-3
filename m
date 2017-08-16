@@ -1,15 +1,17 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser broken on nixos-unstable
-Date: Wed, 16 Aug 2017 20:15:11 +0000
-Message-ID: <28214.c322885845@nixpkgs.nixlore.dev>
-In-Reply-To: <28214@nixpkgs.nixlore.dev>
-References: <28214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenvs: Distinguish between `extraBuildInputs` and `extraNativeBuildInputs`
+Date: Wed, 16 Aug 2017 20:21:57 +0000
+Message-ID: <28304.r56752287@nixpkgs.nixlore.dev>
+In-Reply-To: <28304@nixpkgs.nixlore.dev>
+References: <28304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28214#issuecomment-322885845
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28304#pullrequestreview-56752287
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing the version from nixpkgs-unstable-small did not fix the problem, unfortunately.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
