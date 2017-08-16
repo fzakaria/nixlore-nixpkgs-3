@@ -1,16 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "rybern" <rybern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ruby gems pull in gcc as runtime dependency
-Date: Wed, 16 Aug 2017 19:36:51 +0000
-Message-ID: <28283.c322876478@nixpkgs.nixlore.dev>
-In-Reply-To: <28283@nixpkgs.nixlore.dev>
-References: <28283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poretools: init at 0.6.0
+Date: Wed, 16 Aug 2017 19:43:40 +0000
+Message-ID: <28320.c322878046@nixpkgs.nixlore.dev>
+In-Reply-To: <28320@nixpkgs.nixlore.dev>
+References: <28320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28283#issuecomment-322876478
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28320#issuecomment-322878046
+X-GitHub-Login: rybern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, you can still use the `gem` command in ruby, which is also used by `bundle`, and that needs access to a compiler to build gems. Right now there's no real distinction between a "production" and "development" ruby, but might be worth providing an option for it, since we already have quite a few options to make the closure smaller.
-I'll look into this, since it would be really neat for smaller docker images.
+Great, didn't think that would work for some reason. I changed the pull request title, do I need to go back and change the commit message?
