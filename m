@@ -1,15 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lfam" <lfam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: displaylink driver has broken source URL
-Date: Wed, 16 Aug 2017 00:15:52 +0000
-Message-ID: <28279.c322623505@nixpkgs.nixlore.dev>
-In-Reply-To: <28279@nixpkgs.nixlore.dev>
-References: <28279@nixpkgs.nixlore.dev>
+Subject: Syncthing security issue
+Date: Wed, 16 Aug 2017 00:40:58 +0000
+Message-ID: <28310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28279#issuecomment-322623505
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28310
+X-GitHub-Login: lfam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you feel like taking a stab at a PR, that would be most welcome. You can refer to citrix or virtualbox that both use requirefile.
+## Issue description
+
+The Syncthing project recently released a fix for a security vulnerability, the symlink attack described here:
+
+https://github.com/syncthing/syncthing/issues/4286
+
+The issue was fixed in Syncthing 0.14.35. However, this release contained a serious bug, so 0.14.36 should be used instead.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28310
