@@ -1,19 +1,18 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "coveralls" <coveralls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchzip: respect the `name` argument
-Date: Sun, 09 Jul 2017 20:15:41 +0000
-Message-ID: <10539.c313951684@nixpkgs.nixlore.dev>
-In-Reply-To: <10539@nixpkgs.nixlore.dev>
-References: <10539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Slic3r: 1.2.7 -> 1.2.9
+Date: Wed, 16 Aug 2017 13:14:49 +0000
+Message-ID: <10533.c322766975@nixpkgs.nixlore.dev>
+In-Reply-To: <10533@nixpkgs.nixlore.dev>
+References: <10533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10539#issuecomment-313951684
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10533#issuecomment-322766975
+X-GitHub-Login: coveralls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0xABAB 
 
-> In order to move this forward, please articulate the specific problem that this will solve and how it solves this.
+[![Coverage Status](https://coveralls.io/builds/12858447/badge)](https://coveralls.io/builds/12858447)
 
-Oh, and, by the way, I am inclined to believe that the problem is articulated rather clearly in the PR referenced in the OP.
+Changes Unknown when pulling **d8028930a0680d3a25d253736e6f811e917b287d on bobvanderlinden:slic3r-1.2.9** into ** on NixOS:master**.
