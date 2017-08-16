@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: Bump to 2.02-rc2
-Date: Mon, 14 Aug 2017 06:04:33 +0000
-Message-ID: <24451.closed.1502690673@nixpkgs.nixlore.dev>
-In-Reply-To: <24451@nixpkgs.nixlore.dev>
-References: <24451@nixpkgs.nixlore.dev>
+Subject: Re: Speed up autoconf generated ./configure with a site file
+Date: Wed, 16 Aug 2017 23:42:50 +0000
+Message-ID: <24081.c322929314@nixpkgs.nixlore.dev>
+In-Reply-To: <24081@nixpkgs.nixlore.dev>
+References: <24081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24451
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24081#issuecomment-322929314
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, sounds like a duplicate of  #14586.
