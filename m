@@ -1,36 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: php package pulls in apache dependency
-Date: Wed, 16 Aug 2017 11:44:06 +0000
-Message-ID: <28312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv-setup: use `set -u`
+Date: Wed, 16 Aug 2017 12:19:50 +0000
+Message-ID: <28057.c322752772@nixpkgs.nixlore.dev>
+In-Reply-To: <28057@nixpkgs.nixlore.dev>
+References: <28057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28312
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28057#issuecomment-322752772
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using the `phpfpm` service for use with nginx, it pulls in `php` which in turn pulls in `apache` and `apache-dev`. This is wholly unnecessary for the operation of phpfpm.
+No, I don't see how this can be done without being unbearably ugly.
 
-The culprit is this line in `/nix/store/6y6zxcj8ps4273s77c2z2g3zblrxfasm-php-7.1.5/include/php/main/build-defs.h`:
-
-```
-#define PHP_INSTALL_IT          "$(mkinstalldirs) '/nix/store/6y6zxcj8ps4273s77c2z2g3zblrxfasm-php-7.1.5/modules' &&   
-              $(mkinstalldirs) '$(INSTALL_ROOT)/nix/store/k6gqdllpsvj1h7i9hj903di61ggkzc8g-apache-httpd-2.4.25/conf' &&        
-          /nix/store/85x2nk3klnwb6gr9p1him18ds1pf4sqj-apache-httpd-2.4.25-dev/bin/apxs -S LIBEXECDIR='/nix/store/6y6zxcj8ps4273s77c2z2g3zblrxfasm-php-7.1.5/modules'           
-
--S SYSCONFDIR='$(INSTALL_ROOT)/nix/store/k6gqdllpsvj1h7i9hj903di61ggkzc8g-apache-httpd-2.4.25/conf'           
-
-^^^^ this setting here
-
-             -i -a -n php7 libphp7.la"
-```
-
-I don't know enough about PHP to know if this should be there or not, but in any case it is the only reference to it. It seems that elsewhere on the web that `SYSCONFDIR` is set to `/etc/php`…
-
-## Technical details
-
-* System: NixOS: 17.03.1463.81fceb2554 (Gorilla)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/28312
+Besides, I don't see how set -u is really a good match for stdenv code since a huge number of the variables are optional / valid to have unset... leading to this sprinkling of `${:-}` everywhere and the potential minefield of forgetting to use it where necessary.
