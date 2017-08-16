@@ -1,17 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poretools: init at 0.6.0
-Date: Wed, 16 Aug 2017 19:34:31 +0000
-Message-ID: <28320.c322875976@nixpkgs.nixlore.dev>
-In-Reply-To: <28320@nixpkgs.nixlore.dev>
-References: <28320@nixpkgs.nixlore.dev>
+Subject: Re: Ruby gems pull in gcc as runtime dependency
+Date: Wed, 16 Aug 2017 19:36:51 +0000
+Message-ID: <28283.c322876478@nixpkgs.nixlore.dev>
+In-Reply-To: <28283@nixpkgs.nixlore.dev>
+References: <28283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28320#issuecomment-322875976
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28283#issuecomment-322876478
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok, this is exactly what I was wondering about. Currently I think the only way to reference it is with python27Packages.poretools, because it's in top-level/python-packages.nix. Is that wrong? If so how should it be? Or, is it just the commit message that's the issue?
-
-Looks to me like this is used only as an application. Therefore, it should be called from `all-packages.nix` and not `python-packages.nix`.
+Well, you can still use the `gem` command in ruby, which is also used by `bundle`, and that needs access to a compiler to build gems. Right now there's no real distinction between a "production" and "development" ruby, but might be worth providing an option for it, since we already have quite a few options to make the closure smaller.
+I'll look into this, since it would be really neat for smaller docker images.
