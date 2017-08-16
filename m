@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot Browse Network Shares in Thunar
-Date: Sat, 12 Aug 2017 13:42:53 +0000
-Message-ID: <22064.c321981866@nixpkgs.nixlore.dev>
-In-Reply-To: <22064@nixpkgs.nixlore.dev>
-References: <22064@nixpkgs.nixlore.dev>
+Subject: Re: patchelf fails in chromium 56 build with widevine plugin
+Date: Wed, 16 Aug 2017 18:00:20 +0000
+Message-ID: <22333.c322851388@nixpkgs.nixlore.dev>
+In-Reply-To: <22333@nixpkgs.nixlore.dev>
+References: <22333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22064#issuecomment-321981866
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22333#issuecomment-322851388
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @vcunat
+close the issue when this is fixed, please,  so I know when to update my system
