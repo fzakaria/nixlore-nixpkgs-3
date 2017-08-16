@@ -1,31 +1,23 @@
-From: "Ryan Bernstein" <ryanbernstein1@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] poretools: version number to commit date
-Date: Wed, 16 Aug 2017 16:47:57 +0000
-Message-ID: <28320.patch.749e702a4602@nixpkgs.nixlore.dev>
-In-Reply-To: <28320@nixpkgs.nixlore.dev>
-References: <28320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenvs: Distinguish between `extraBuildInputs` and `extraNativeBuildInputs`
+Date: Wed, 16 Aug 2017 16:49:51 +0000
+Message-ID: <28304.rc133505312@nixpkgs.nixlore.dev>
+In-Reply-To: <28304.rc133350115@nixpkgs.nixlore.dev>
+References: <28304@nixpkgs.nixlore.dev> <28304.rc133350115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28320/commits/749e702a4602f53f882ff71f43f21cd5f65b1bb1
-X-GitHub-Login: rybern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28304#discussion_r133505312
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/poretools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -59,11 +59,12 @@ in rec {
+>    stageFun = step: last: {shell             ? "${bootstrapTools}/bin/bash",
+>                            overrides         ? (self: super: {}),
+>                            extraPreHook      ? "",
+> +                          extraNativeBuildInputs,
+>                            extraBuildInputs,
 
-diff --git a/pkgs/applications/science/biology/poretools/default.nix b/pkgs/applications/science/biology/poretools/default.nix
-index 520c508e2ac1..3bb9ea06fd46 100755
---- a/pkgs/applications/science/biology/poretools/default.nix
-+++ b/pkgs/applications/science/biology/poretools/default.nix
-@@ -2,7 +2,7 @@
- 
- pythonPackages.buildPythonPackage rec {
-   pname = "poretools";
--  version = "0.6.0";
-+  version = "unstable-2016-07-10";
-   name = "${pname}-${version}";
- 
-   src = fetchFromGitHub {
+Also, instead of just setting `allowedRequisites` in the final stdenv, we'll have the opportunity to set it in intermediate derivations based just on  `buildInputs`/`propagatedBuildInputs`. This will make bootstrapping closure problems easier to debug, cc @copumpkin.
