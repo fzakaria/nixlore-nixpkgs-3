@@ -1,45 +1,34 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cassandra: clean up installed documentation
-Date: Wed, 16 Aug 2017 13:33:38 +0000
-Message-ID: <28315.patch.332114ab007c@nixpkgs.nixlore.dev>
-In-Reply-To: <28315@nixpkgs.nixlore.dev>
-References: <28315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liquibase: clean up installed documentation
+Date: Wed, 16 Aug 2017 13:34:14 +0000
+Message-ID: <28316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28315/commits/332114ab007cd77adb5da25063f827b4eef478ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28316
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #28281.
----
- pkgs/servers/nosql/cassandra/generic.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
-index 7541f76b40e1..848d181867ed 100644
---- a/pkgs/servers/nosql/cassandra/generic.nix
-+++ b/pkgs/servers/nosql/cassandra/generic.nix
-@@ -26,6 +26,21 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     mkdir $out
-     mv * $out
-+
-+    # Clean up documentation.
-+    mkdir -p $out/share/doc/${name}
-+    mv $out/CHANGES.txt \
-+       $out/LICENSE.txt \
-+       $out/NEWS.txt \
-+       $out/NOTICE.txt \
-+       $out/javadoc \
-+       $out/share/doc/${name}
-+
-+    if [[ -d $out/doc ]]; then
-+      mv "$out/doc/"* $out/share/doc/${name}
-+      rmdir $out/doc
-+    fi
-+
-     for cmd in bin/cassandra bin/nodetool bin/sstablekeys \
-       bin/sstableloader bin/sstableupgrade \
-       tools/bin/cassandra-stress tools/bin/cassandra-stressd \
+To fix #28281 by not having documentation in the root directory.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28316
+base-commit: dc282c12852d720db775a33fa6f02cf435c9573e
