@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP: nixos: mkEnableOption on steroids for discoverable `man configuration.nix`
-Date: Tue, 15 Aug 2017 13:59:55 +0000
-Message-ID: <14860.closed.1502805595@nixpkgs.nixlore.dev>
-In-Reply-To: <14860@nixpkgs.nixlore.dev>
-References: <14860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_attribute_=E2=80=98bin=E2=80=99_missing_when_upgrading_to_l?= =?utf-8?q?atest_unstable?=
+Date: Wed, 16 Aug 2017 23:17:00 +0000
+Message-ID: <15036.c322925364@nixpkgs.nixlore.dev>
+In-Reply-To: <15036@nixpkgs.nixlore.dev>
+References: <15036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14860
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15036#issuecomment-322925364
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+AFAICT the problem was solved with the mentioned commits.
