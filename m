@@ -1,27 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenvs: Distinguish between `extraBuildInputs` and `extraNativeBuildInputs`
-Date: Wed, 16 Aug 2017 15:56:38 +0000
-Message-ID: <28304.rc133492141@nixpkgs.nixlore.dev>
-In-Reply-To: <28304.rc133349770@nixpkgs.nixlore.dev>
-References: <28304@nixpkgs.nixlore.dev> <28304.rc133349770@nixpkgs.nixlore.dev>
+Subject: Re: aspellWithDicts fails when running aspell
+Date: Wed, 16 Aug 2017 16:07:51 +0000
+Message-ID: <28318.c322820915@nixpkgs.nixlore.dev>
+In-Reply-To: <28318@nixpkgs.nixlore.dev>
+References: <28318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28304#discussion_r133492141
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28318#issuecomment-322820915
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
-> @@ -6,15 +6,20 @@ done
-> [...]
->  echo "$preHook" >> $out/setup
->  cat "$setup" >> $out/setup
->  
->  # Allow the user to install stdenv using nix-env and get the packages
->  # in stdenv.
-> -mkdir $out/nix-support
-> +mkdir -p "$out/nix-support"
-> +echo '# Hack to induce runtime dependencies on the default inputs' \
-
-This should only affect stdenv itself (a derivation which should go away) not anything downstream of it.
+Running
+```
+$(nix-build -E 'with import <nixpkgs> {}; aspellWithDicts(ps: with ps; [ en ])' )/bin/aspell -c file.tex
+```
+causes the same error. Running `aspell` without -c prints the help options.
