@@ -1,31 +1,35 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] poppler: use https for homepage
-Date: Thu, 17 Aug 2017 22:07:09 +0000
-Message-ID: <28359.patch.3fcbc66a4b93@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] adobe-flex-sdk: fix homepage link
+Date: Thu, 17 Aug 2017 22:07:10 +0000
+Message-ID: <28359.patch.278de152cf3b@nixpkgs.nixlore.dev>
 In-Reply-To: <28359@nixpkgs.nixlore.dev>
 References: <28359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28359/commits/3fcbc66a4b93ffb2725ba1553b3be4ad5b2a5969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28359/commits/278de152cf3b89e0fd39907b29f8ece4118ff818
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+old link was broken
 ---
- pkgs/data/misc/poppler-data/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/adobe-flex-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/poppler-data/default.nix b/pkgs/data/misc/poppler-data/default.nix
-index 59f4724e1bee..f0f6505cb247 100644
---- a/pkgs/data/misc/poppler-data/default.nix
-+++ b/pkgs/data/misc/poppler-data/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   installFlags = [ "prefix=$(out)" ];
+diff --git a/pkgs/development/compilers/adobe-flex-sdk/default.nix b/pkgs/development/compilers/adobe-flex-sdk/default.nix
+index 03cfee61ce48..ccb366ffe1cb 100644
+--- a/pkgs/development/compilers/adobe-flex-sdk/default.nix
++++ b/pkgs/development/compilers/adobe-flex-sdk/default.nix
+@@ -32,9 +32,9 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
-   meta = with stdenv.lib; {
--    homepage = http://poppler.freedesktop.org/;
-+    homepage = https://poppler.freedesktop.org/;
-     description = "Encoding files for Poppler, a PDF rendering library";
-     platforms = platforms.all;
-     license = licenses.free; # more free licenses combined
+-  meta = { 
++  meta = {
+     description = "Flex SDK for Adobe Flash / ActionScript";
+-    homepage = "http://www.adobe.com/support/documentation/en/flex/3/releasenotes_flex3_sdk.html#installation";
++    homepage = "http://www.adobe.com/products/flex.html";
+     license = stdenv.lib.licenses.mpl11;
+     platforms = stdenv.lib.platforms.unix;
+   };
