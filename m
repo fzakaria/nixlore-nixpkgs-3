@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] enable hydra jobs for packages x86_64-linux does not support
-Date: Thu, 17 Aug 2017 21:09:10 +0000
-Message-ID: <28174.rc133829699@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2017 21:10:13 +0000
+Message-ID: <28174.rc133829943@nixpkgs.nixlore.dev>
 In-Reply-To: <28174.rc132821409@nixpkgs.nixlore.dev>
 References: <28174@nixpkgs.nixlore.dev> <28174.rc132821409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28174#discussion_r133829699
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28174#discussion_r133829943
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  in apple-source-releases // rec {
 > +  in recurseIntoAttrs (apple-source-releases // rec {
 
-it should be ```darwin.cf-private = {}```, right?
+yeah, I think that should work.
