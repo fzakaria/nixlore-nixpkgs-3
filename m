@@ -1,15 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenvs: Distinguish between `extraBuildInputs` and `extraNativeBuildInputs`
-Date: Thu, 17 Aug 2017 03:09:41 +0000
-Message-ID: <28304.c322957069@nixpkgs.nixlore.dev>
-In-Reply-To: <28304@nixpkgs.nixlore.dev>
-References: <28304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 6.9.9-3 -> 6.9.9-7
+Date: Thu, 17 Aug 2017 03:16:15 +0000
+Message-ID: <28329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28304#issuecomment-322957069
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28329
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could have `default*` attributes on the derivation, if you like. That still accomplishes my goal of less bash.
+###### Motivation for this change
+
+The old release has been removed from https://www.imagemagick.org/download/releases/ causing new builds to fail. Please pick this change to 17.03 because it's failing there too.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28329
+base-commit: 57ee7283d2ad14138e4ebb70977fb9f450273e1d
