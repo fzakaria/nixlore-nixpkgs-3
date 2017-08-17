@@ -1,22 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] Use https for some homepages
-Date: Thu, 17 Aug 2017 22:06:56 +0000
-Message-ID: <28359@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] cryptop: https
+Date: Thu, 17 Aug 2017 22:06:57 +0000
+Message-ID: <28359.patch.1c4171c5caba@nixpkgs.nixlore.dev>
+In-Reply-To: <28359@nixpkgs.nixlore.dev>
+References: <28359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28359/commits/1c4171c5cabae57ae14eb7d11fe52fc0a3dbf76c
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is not all of the homepages but it this is quite a few homepages that are either redirects or 404s. I've either changed to where they redirect or found some other page that is not 404.
-
-For a full list:
-
-https://repology.org/repository/nix_unstable/problems
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28359
-base-commit: 060a41d225b099cd843bea1b431dc7aae8ed1d1a
+ pkgs/applications/altcoins/cryptop/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/altcoins/cryptop/default.nix b/pkgs/applications/altcoins/cryptop/default.nix
+index a37ff5639d94..0136ab18ceac 100644
+--- a/pkgs/applications/altcoins/cryptop/default.nix
++++ b/pkgs/applications/altcoins/cryptop/default.nix
+@@ -16,7 +16,7 @@ python2.pkgs.buildPythonApplication rec {
+   doCheck = false;
+ 
+   meta = {
+-    homepage = http://github.com/huwwp/cryptop;
++    homepage = https://github.com/huwwp/cryptop;
+     description = "Command line Cryptocurrency Portfolio";
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ bhipple ];
