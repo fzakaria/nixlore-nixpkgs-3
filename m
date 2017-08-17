@@ -1,15 +1,15 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser broken on nixos-unstable
-Date: Thu, 17 Aug 2017 17:22:34 +0000
-Message-ID: <28214.c323138881@nixpkgs.nixlore.dev>
-In-Reply-To: <28214@nixpkgs.nixlore.dev>
-References: <28214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: fix build of ghcjs and ghcjsHEAD
+Date: Thu, 17 Aug 2017 17:40:25 +0000
+Message-ID: <28098.c323143552@nixpkgs.nixlore.dev>
+In-Reply-To: <28098@nixpkgs.nixlore.dev>
+References: <28098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28214#issuecomment-323138881
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28098#issuecomment-323143552
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, my system is on stable. My user environment is using `nixpkgs-unstable-small`. I guess I'm gonna have to wait.
+Thanks!
