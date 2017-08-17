@@ -1,25 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frog: init at v0.13.7
-Date: Thu, 17 Aug 2017 07:59:21 +0000
-Message-ID: <28036.c322997707@nixpkgs.nixlore.dev>
-In-Reply-To: <28036@nixpkgs.nixlore.dev>
-References: <28036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Shared monitoring plugins
+Date: Thu, 17 Aug 2017 11:56:49 +0000
+Message-ID: <28025.rc133692065@nixpkgs.nixlore.dev>
+In-Reply-To: <28025.rc131835418@nixpkgs.nixlore.dev>
+References: <28025@nixpkgs.nixlore.dev> <28025.rc131835418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28036#issuecomment-322997707
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28025#discussion_r133692065
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, what happens is that nix-shell wants to run the output of the test. I have no idea why that happens, because for example
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -29464,6 +29464,25 @@ EOF
+> [...]
+> +    src = pkgs.fetchFromGitHub {
+> +      owner = "pywbem";
+> +      repo = "pywbem";
+> +      rev = "v${version}";
+> +      sha256 = "0jcwklip03xcni0dvsk9va8ilqz21g4fxwqd5kzvv91slaadfcym";
+> +    };
+> +    propagatedBuildInputs = with self; [ m2crypto ply pyyaml six ];
+> +    doCheck = false;
 
-    nix-shell --keep-going -p languageMachines.frog
-
-does not run the executable. I did't expect `nix-shell -p` to try to run text files as scripts. (Did you?)
-
-The following works and seems sufficient:
-
-    nix-build -A languageMachines.test '<nixpkgs>'
-
-I think the nix-shell behaviour might be a bug.
+Tests are sorted.
