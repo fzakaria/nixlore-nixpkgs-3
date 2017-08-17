@@ -1,15 +1,15 @@
-From: "BjarniRunar" <BjarniRunar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mailpile now available as 1.0rc1
-Date: Thu, 17 Aug 2017 01:48:13 +0000
-Message-ID: <28111.c322946382@nixpkgs.nixlore.dev>
-In-Reply-To: <28111@nixpkgs.nixlore.dev>
-References: <28111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenvs: Distinguish between `extraBuildInputs` and `extraNativeBuildInputs`
+Date: Thu, 17 Aug 2017 03:09:41 +0000
+Message-ID: <28304.c322957069@nixpkgs.nixlore.dev>
+In-Reply-To: <28304@nixpkgs.nixlore.dev>
+References: <28304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28111#issuecomment-322946382
-X-GitHub-Login: BjarniRunar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28304#issuecomment-322957069
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar The way I build the Debian packages is largely based on Docker; if I had a Dockerfile that would build Mailpile packages for NixOS then that would be relatively easy to add to my build-bot.
+We could have `default*` attributes on the derivation, if you like. That still accomplishes my goal of less bash.
