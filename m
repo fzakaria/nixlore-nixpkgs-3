@@ -1,35 +1,31 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] adobe-flex-sdk: fix homepage link
-Date: Thu, 17 Aug 2017 22:07:10 +0000
-Message-ID: <28359.patch.278de152cf3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] cargo: use https://crates.io for homepage
+Date: Thu, 17 Aug 2017 22:07:11 +0000
+Message-ID: <28359.patch.f2141a96e526@nixpkgs.nixlore.dev>
 In-Reply-To: <28359@nixpkgs.nixlore.dev>
 References: <28359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28359/commits/278de152cf3b89e0fd39907b29f8ece4118ff818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28359/commits/f2141a96e526da36ae9f4932aa4ec2c196ab3556
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-old link was broken
 ---
- pkgs/development/compilers/adobe-flex-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/rust/cargo.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/adobe-flex-sdk/default.nix b/pkgs/development/compilers/adobe-flex-sdk/default.nix
-index 03cfee61ce48..ccb366ffe1cb 100644
---- a/pkgs/development/compilers/adobe-flex-sdk/default.nix
-+++ b/pkgs/development/compilers/adobe-flex-sdk/default.nix
-@@ -32,9 +32,9 @@ stdenv.mkDerivation rec {
-     done
-   '';
+diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+index 2d4d6ad4db1f..ac4102c9a63c 100644
+--- a/pkgs/development/compilers/rust/cargo.nix
++++ b/pkgs/development/compilers/rust/cargo.nix
+@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage rec {
+   doCheck = false;
  
--  meta = { 
-+  meta = {
-     description = "Flex SDK for Adobe Flash / ActionScript";
--    homepage = "http://www.adobe.com/support/documentation/en/flex/3/releasenotes_flex3_sdk.html#installation";
-+    homepage = "http://www.adobe.com/products/flex.html";
-     license = stdenv.lib.licenses.mpl11;
-     platforms = stdenv.lib.platforms.unix;
-   };
+   meta = with stdenv.lib; {
+-    homepage = http://crates.io;
++    homepage = https://crates.io;
+     description = "Downloads your Rust project's dependencies and builds your project";
+     maintainers = with maintainers; [ wizeman retrry ];
+     license = [ licenses.mit licenses.asl20 ];
