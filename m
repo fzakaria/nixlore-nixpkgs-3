@@ -1,17 +1,15 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "traverseda" <traverseda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support Linux audit subsystem
-Date: Sun, 23 Jul 2017 06:58:28 +0000
-Message-ID: <11864.c317233617@nixpkgs.nixlore.dev>
-In-Reply-To: <11864@nixpkgs.nixlore.dev>
-References: <11864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odroid xu4: kernel + uboot + platform (should also work on xu3)
+Date: Thu, 17 Aug 2017 19:54:47 +0000
+Message-ID: <11633.c323176926@nixpkgs.nixlore.dev>
+In-Reply-To: <11633@nixpkgs.nixlore.dev>
+References: <11633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11864#issuecomment-317233617
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11633#issuecomment-323176926
+X-GitHub-Login: traverseda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The auditd.service creates an ordering cycle on basic.target/start, and therefore breaks the ordering cycle by deleting job systemd-update-utmp.service/start.
-This leads to an unstable system.
-https://bugs.archlinux.org/task/42633#comment129347 suggests to add DefaultDependencies=no which i will do in following merge-request.
+Bump
