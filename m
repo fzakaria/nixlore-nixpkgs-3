@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ImageMagick: 6.9.9-3 -> 6.9.9-5
-Date: Thu, 17 Aug 2017 12:16:50 +0000
-Message-ID: <28341.c323055205@nixpkgs.nixlore.dev>
-In-Reply-To: <28341@nixpkgs.nixlore.dev>
-References: <28341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: 6.0 -> 6.0-20170729
+Date: Thu, 17 Aug 2017 12:18:26 +0000
+Message-ID: <28334.c323055594@nixpkgs.nixlore.dev>
+In-Reply-To: <28334@nixpkgs.nixlore.dev>
+References: <28334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28341#issuecomment-323055205
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28334#issuecomment-323055594
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fpletz, @Ericson2314 and @vcunat to be potential reviewers.
+@bjornfor I would say that this is the versioning scheme of ncurses. Every distro is using these, from debian to fedora. I can however ask to the main developper, but I am not sure it is worth bothering him with that.
