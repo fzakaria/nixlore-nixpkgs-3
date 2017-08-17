@@ -1,45 +1,52 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: QtPass not prompting for gpg password
-Date: Thu, 17 Aug 2017 09:06:25 +0000
-Message-ID: <28335@nixpkgs.nixlore.dev>
+Subject: QML2_IMPORT_PATH is not set by package qtquickcontrols2
+Date: Thu, 17 Aug 2017 09:18:49 +0000
+Message-ID: <28336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28335
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28336
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Update Nixos Unstable yesterday and since then QtPass isn't working properly anymore. It will display all stored sites/entries just fine, but when selecting one, the GPG password entry won't appear - hence nothing being displayed.
+The package qtquickcontrols2 does not set QML2_IMPORT_PATH, so the qml files cannot be found.
 
-pass on the cli still works fine.
+#### workaround
+
+```bash
+export  QML2_IMPORT_PATH=$QML2_IMPORT_PATH:$(nix-env --query --no-name --out-path  qtquickcontrols2)/lib/qt-5.9/qml
+```
 
 ### Steps to reproduce
 
-Switch to Nixos-Unstable channel
-Install QtPass
-Add a few sites (through the cli)
-Try to see them in QtPass
+1) install qtquickcontrols2
+2)
+Write this to test.qml
+
+```qml
+import QtQuick.Controls 2.2
+
+Page {
+    id: page
+    hoverEnabled: true
+    Label {
+        text: "Hello QtQuick.Controls 2"
+        font.pixelSize: 100
+        font.italic: page.hovered
+    }
+}
+```
+3) open `qmlscene test.qml`
 
 ## Technical details
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-
-17.09pre112899.129f8d7e99 (Hummingbird)
-
-* Nix version: (run `nix-env --version`)
-
-nix-env (Nix) 1.11.13
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
-"17.09pre112899.129f8d7e99"
-
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-
-build-use-sandbox = false
+* System: (NixOS: 17.03.1623.138313fe01 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.13
+* Nixpkgs version: nix-env (Nix) 1.11.13 and 17.09pre-git
+* Sandboxing enabled: build-use-sandbox = true
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28335
+GitHub: https://github.com/NixOS/nixpkgs/issues/28336
