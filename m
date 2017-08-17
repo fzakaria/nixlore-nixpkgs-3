@@ -1,15 +1,39 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttylog: fix typo in homepage
-Date: Thu, 17 Aug 2017 19:12:41 +0000
-Message-ID: <28354.merged.1502997161@nixpkgs.nixlore.dev>
-In-Reply-To: <28354@nixpkgs.nixlore.dev>
-References: <28354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash: cleanup unused file
+Date: Thu, 17 Aug 2017 19:41:51 +0000
+Message-ID: <28355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28354
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28355
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cce954c50f295af815d2966f0e5cf579657050d.
+###### Motivation for this change
+
+The only usage location was removed in f803270b7e00fa7124282809838d5652083b6aad
+Grepping for bash-4.3 yields no results
+
+###### Things done
+
+Most of the below do not apply, as the file is completely unused.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28355
+base-commit: 6694abdc31bb032281bc79bd1bdd574f5e9b56ce
