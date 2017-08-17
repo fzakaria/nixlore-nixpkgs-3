@@ -1,36 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hardware.nvidiaOptimus.disable no longer works
-Date: Thu, 17 Aug 2017 08:13:50 +0000
-Message-ID: <28333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncurses: 6.0 -> 6.0-20170729
+Date: Thu, 17 Aug 2017 08:46:45 +0000
+Message-ID: <28334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28333
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28334
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current versions of `nixos-unstable` (like 129f8d7e99) can no longer load the `bbswitch` module on my Latitude E7450 laptop:
+Ncurses has no stable release since v6.0 which was released two years ago.
+Given that even debian started using unstable weekly updates, I see no issue in doing the same.
 
-~~~
-$ modprobe -v bbswitch                                                  root/git/master 
-insmod /run/current-system/kernel-modules/lib/modules/4.9.43/misc/bbswitch.ko 
-modprobe: ERROR: could not insert 'bbswitch': No such device
-~~~
+This has been tested on my package set, but not the whole nixpkgs.
+:warning: this is a small mass-rebuild.
 
-The systemd journal says:
-
-~~~~
-kernel: bbswitch: version 0.8
-kernel: bbswitch: Found integrated VGA device 0000:00:02.0: \_SB_.PCI0.GFX0
-kernel: bbswitch: Found discrete VGA device 0000:03:00.0: \_SB_.PCI0.RP05.D034
-kernel: bbswitch: failed to evaluate \_SB_.PCI0.RP05.D034._DSM {0xF8,0xD8,0x86,0xA4,0xDA,0x0B,0x1B,0x47,0xA7,0x2B,0x60,0x42,0xA6,0xB5,0xBE,0xE0} 0x100 0x0 {0x00,0x00,0x00,0x00}: AE_NOT_FO
-kernel: bbswitch: failed to evaluate \_SB_.PCI0.RP05.D034._DSM {0xA0,0xA0,0x95,0x9D,0x60,0x00,0x48,0x4D,0xB3,0x4D,0x7E,0x5F,0xEA,0x12,0x9F,0xD4} 0x102 0x0 {0x00,0x00,0x00,0x00}: AE_NOT_FO
-kernel: bbswitch: failed to evaluate \_SB_.PCI0.GFX0._DSM {0xA0,0xA0,0x95,0x9D,0x60,0x00,0x48,0x4D,0xB3,0x4D,0x7E,0x5F,0xEA,0x12,0x9F,0xD4} 0x102 0x0 {0x00,0x00,0x00,0x00}: AE_NOT_FOUND
-kernel: bbswitch: No suitable _DSM call found.
-~~~~
-
-This used to work fine in previous versions of NixOS.
+Fixes #19785.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28333
+GitHub: https://github.com/NixOS/nixpkgs/pull/28334
+base-commit: 9289365627ce6b82d9ec2f3029e82aa8fc93e655
