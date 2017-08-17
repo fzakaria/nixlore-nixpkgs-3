@@ -1,15 +1,22 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] enable hydra jobs for packages x86_64-linux does not support
-Date: Thu, 17 Aug 2017 21:29:01 +0000
-Message-ID: <28174.merged.1503005341@nixpkgs.nixlore.dev>
-In-Reply-To: <28174@nixpkgs.nixlore.dev>
-References: <28174@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] Use https for some homepages
+Date: Thu, 17 Aug 2017 22:06:56 +0000
+Message-ID: <28359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28174
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28359
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6a870a59f8b974786503e7efab4aa19875205c76.
+###### Motivation for this change
+This is not all of the homepages but it this is quite a few homepages that are either redirects or 404s. I've either changed to where they redirect or found some other page that is not 404.
+
+For a full list:
+
+https://repology.org/repository/nix_unstable/problems
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28359
+base-commit: 060a41d225b099cd843bea1b431dc7aae8ed1d1a
