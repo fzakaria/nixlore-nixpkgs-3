@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.docker: 2.3.0 -> 2.4.2
-Date: Thu, 17 Aug 2017 18:18:39 +0000
-Message-ID: <28350.c323153321@nixpkgs.nixlore.dev>
-In-Reply-To: <28350@nixpkgs.nixlore.dev>
-References: <28350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.docker_compose: 1.13.0 -> 1.15.0
+Date: Thu, 17 Aug 2017 18:20:00 +0000
+Message-ID: <28351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28350#issuecomment-323153321
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28351
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aske, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh and @lsix to be potential reviewers.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28351
+base-commit: 7c58d1261609a6b660de917e9010a3d15af8c07b
