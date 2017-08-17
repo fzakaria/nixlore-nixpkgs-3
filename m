@@ -1,23 +1,26 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.mpd: allow configuring playlist directory
-Date: Thu, 17 Aug 2017 14:17:48 +0000
-Message-ID: <28252.rc133725750@nixpkgs.nixlore.dev>
-In-Reply-To: <28252.rc132943526@nixpkgs.nixlore.dev>
-References: <28252@nixpkgs.nixlore.dev> <28252.rc132943526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tasksh: 1.1.0 -> 1.2.0
+Date: Thu, 17 Aug 2017 14:31:50 +0000
+Message-ID: <28344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28252#discussion_r133725750
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28344
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -62,6 +60,14 @@ in {
->          '';
->        };
->  
-> +      playlistDirectory = mkOption {
-> +        type = types.path;
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-As is, there should be no difference as far as `types.path` is concerned. The check would accept both.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28344
+base-commit: b5af77004ad39ec7461e07c9eadec2d21f13f6e0
