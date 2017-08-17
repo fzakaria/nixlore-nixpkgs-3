@@ -1,15 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patchelf fails in chromium 56 build with widevine plugin
-Date: Wed, 16 Aug 2017 18:00:20 +0000
-Message-ID: <22333.c322851388@nixpkgs.nixlore.dev>
-In-Reply-To: <22333@nixpkgs.nixlore.dev>
-References: <22333@nixpkgs.nixlore.dev>
+Subject: Re: Noisy output from nixos-rebuild with dictd enabled
+Date: Thu, 17 Aug 2017 07:39:00 +0000
+Message-ID: <22442.c322993547@nixpkgs.nixlore.dev>
+In-Reply-To: <22442@nixpkgs.nixlore.dev>
+References: <22442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22333#issuecomment-322851388
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22442#issuecomment-322993547
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-close the issue when this is fixed, please,  so I know when to update my system
+@edwtjo, @olejorgenb Any progress on this ? Is it still reproducible ?
