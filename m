@@ -1,21 +1,21 @@
-From: "purefn" <purefn@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmonad-with-packages broken by enableSeparateDocOutput
-Date: Thu, 17 Aug 2017 00:32:44 +0000
-Message-ID: <27982.c322936262@nixpkgs.nixlore.dev>
-In-Reply-To: <27982@nixpkgs.nixlore.dev>
-References: <27982@nixpkgs.nixlore.dev>
+Subject: Re: Port Nix Pills in to a document produced by Nixpkgs
+Date: Thu, 17 Aug 2017 02:30:14 +0000
+Message-ID: <27908.c322952071@nixpkgs.nixlore.dev>
+In-Reply-To: <27908@nixpkgs.nixlore.dev>
+References: <27908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27982#issuecomment-322936262
-X-GitHub-Login: purefn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27908#issuecomment-322952071
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a work around for this? I just did a `nix-channel --update && nix-env -u` and my `xmonad-with-packages` install is running into a similar collision the OP mentioned.
+Please send future PRs to http://github.com/nixos/nix-pills
 
-```
-Use of uninitialized value $stat2 in numeric ne (!=) at /nix/store/yc66k23wjs8lb3b1pr0vlray3p9vh45n-builder.pl line 74.
-Use of uninitialized value $stat1 in numeric ne (!=) at /nix/store/yc66k23wjs8lb3b1pr0vlray3p9vh45n-builder.pl line 74.
-collision between `/nix/store/h0p1in9zy3byvbvw3xl96p504dlmk5zy-xmonad-with-packages/share/man' and `'
-```
+I've made a hydra jobset: https://hydra.nixos.org/jobset/nix-pills/master
+
+I've also made a PR to put the pills on the website: https://github.com/NixOS/nixos-homepage/pull/153
+
+We're in the home stretch. Unfortunately porting a pill is quite typing-heavy, and am not ready to do that yet.
