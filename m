@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] axoloti: init at 1.0.12
-Date: Thu, 17 Aug 2017 00:26:27 +0000
-Message-ID: <28328.c322935439@nixpkgs.nixlore.dev>
-In-Reply-To: <28328@nixpkgs.nixlore.dev>
-References: <28328@nixpkgs.nixlore.dev>
+Subject: Re: Syncthing security issue
+Date: Thu, 17 Aug 2017 00:31:33 +0000
+Message-ID: <28310.c322936105@nixpkgs.nixlore.dev>
+In-Reply-To: <28310@nixpkgs.nixlore.dev>
+References: <28310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28328#issuecomment-322935439
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28310#issuecomment-322936105
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TealG, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @zraexy and @vcunat to be potential reviewers.
+0.14.36 was already in master but now 17.03 has been updated too. Thanks for spotting this @lfam!
