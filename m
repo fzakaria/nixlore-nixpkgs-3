@@ -1,31 +1,15 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dns-root-data: use https
-Date: Thu, 17 Aug 2017 12:12:48 +0000
-Message-ID: <28340.patch.afc8405a7a3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dns-root-data: use https
+Date: Thu, 17 Aug 2017 12:12:49 +0000
+Message-ID: <28340.c323054286@nixpkgs.nixlore.dev>
 In-Reply-To: <28340@nixpkgs.nixlore.dev>
 References: <28340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28340/commits/afc8405a7a3ca7386e5ef442ee06aaac1ef978fe
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28340#issuecomment-323054286
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/dns-root-data/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/data/misc/dns-root-data/default.nix b/pkgs/data/misc/dns-root-data/default.nix
-index 1786d877dbc2..3d3bca29d15f 100644
---- a/pkgs/data/misc/dns-root-data/default.nix
-+++ b/pkgs/data/misc/dns-root-data/default.nix
-@@ -3,7 +3,7 @@
- let
- 
-   rootHints = fetchurl {
--    url = "http://www.internic.net/domain/named.root";
-+    url = "https://www.internic.net/domain/named.root";
-     sha256 = "0qsyxpj5b3i7n162qfyv76ljqbvnwjii7jk8mpfinklx0sk01473";
-   };
- 
+@oxij, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fpletz and @sigma to be potential reviewers.
