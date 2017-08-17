@@ -1,31 +1,37 @@
-From: "Maarten Hoogendoorn" <maarten@moretea.nl>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mount is in utillinux
-Date: Thu, 17 Aug 2017 15:13:59 +0000
-Message-ID: <28345.patch.d27f710b87f4@nixpkgs.nixlore.dev>
-In-Reply-To: <28345@nixpkgs.nixlore.dev>
-References: <28345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readline 7.0 -> 7.0.3
+Date: Thu, 17 Aug 2017 15:16:31 +0000
+Message-ID: <28346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28345/commits/d27f710b87f4bde3ab81bd75edd3c7dfc7550ebf
-X-GitHub-Login: moretea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28346
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/openshift/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
-index e7e2d1763ad7..fdc97733c773 100644
---- a/pkgs/applications/networking/cluster/openshift/default.nix
-+++ b/pkgs/applications/networking/cluster/openshift/default.nix
-@@ -32,7 +32,7 @@ in buildGoPackage rec {
- 
-     substituteInPlace pkg/bootstrap/docker/host/host.go  \
-       --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt mkdir' \
--      'nsenter --mount=/rootfs/proc/1/ns/mnt ${coreutils}/bin/mount'
-+      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/mount'
-   '';
- 
-   buildPhase = ''
+Full motivation: https://groups.google.com/forum/#!topic/nix-devel/agupzdm352Q
+
+###### Things done
+
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28346
+base-commit: 30815015ba2b9cec5d39d081a7366b99ff0ab0ef
