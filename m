@@ -1,27 +1,31 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/usbguard: create package and module
-Date: Fri, 18 Aug 2017 12:05:35 +0000
-Message-ID: <28363.rc133942931@nixpkgs.nixlore.dev>
-In-Reply-To: <28363.rc133888912@nixpkgs.nixlore.dev>
-References: <28363@nixpkgs.nixlore.dev> <28363.rc133888912@nixpkgs.nixlore.dev>
+Subject: Add EmojiTwo (fork of now-proprietary EmojiOne)
+Date: Fri, 18 Aug 2017 12:18:40 +0000
+Message-ID: <28369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28363#discussion_r133942931
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28369
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/usbguard/daemon_read_only_config.patch b/pkgs/os-specific/linux/usbguard/daemon_read_only_config.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/src/Library/ConfigFilePrivate.cpp
-> ++++ b/src/Library/ConfigFilePrivate.cpp
-> +@@ -51,7 +51,7 @@ namespace usbguard
-> + 
-> +   void ConfigFilePrivate::open(const std::string& path)
-> +   {
-> +-    _stream.open(path, std::ios::in|std::ios::out);
-> ++    _stream.open(path, std::ios::in);
+## Issue description
 
-It does attempt to write the file, when the user tries to do save daemon settings from the applet. In order to be able to maintain the config inside the nixstore I did not see a better way. (if this tries to open rw the daemon just exists)
+The EmojiOne font ([package here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/emojione/default.nix)) has [gone proprietary](https://www.emojione.com/blog/emojione-30-new-licensing-explained). A community fork has been created, based on the last open-source (CC-BY) EmojiOne version, named [EmojiTwo](https://github.com/EmojiTwo/emojitwo). In the interest of preferring maintained open-source packages over unmaintained/proprietary ones, it should probably be added to the package collection.
+
+(Unless you're particularly bored or want to have it added *right now*, don't prioritize adding this package; I'll probably be creating a PR for it myself in the near-ish future once I get around to it, and I'm just using this as a tracking issue so I don't forget.)
+
+### Steps to reproduce
+
+N/A
+
+## Technical details
+
+* System: 17.03.1700.51a83266d1 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.13
+* Nixpkgs version: "17.03.1700.51a83266d1"
+* Sandboxing enabled: true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28369
