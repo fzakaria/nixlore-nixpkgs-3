@@ -1,15 +1,17 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "rybern" <rybern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QtPass not prompting for gpg password
-Date: Thu, 17 Aug 2017 23:02:42 +0000
-Message-ID: <28335.c323217029@nixpkgs.nixlore.dev>
-In-Reply-To: <28335@nixpkgs.nixlore.dev>
-References: <28335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poretools: init at 0.6.0
+Date: Fri, 18 Aug 2017 01:08:58 +0000
+Message-ID: <28320.c323233512@nixpkgs.nixlore.dev>
+In-Reply-To: <28320@nixpkgs.nixlore.dev>
+References: <28320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28335#issuecomment-323217029
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28320#issuecomment-323233512
+X-GitHub-Login: rybern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sjau would you like to git-bisect to find the first err commit?
+@FRidh Is this what you're asking for?
+
+Is there some documentation other than the manual that I'm missing, so I don't have to keep asking you about conventions like this?
