@@ -1,29 +1,19 @@
 From: "binaryphile" <binaryphile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Datadog: package update + module refactoring
-Date: Fri, 18 Aug 2017 13:24:37 +0000
-Message-ID: <26350.rc133957509@nixpkgs.nixlore.dev>
-In-Reply-To: <26350.patch.fabc6d1ef97b@nixpkgs.nixlore.dev>
-References: <26350@nixpkgs.nixlore.dev> <26350.patch.fabc6d1ef97b@nixpkgs.nixlore.dev>
+Date: Fri, 18 Aug 2017 13:29:35 +0000
+Message-ID: <26350.c323353784@nixpkgs.nixlore.dev>
+In-Reply-To: <26350@nixpkgs.nixlore.dev>
+References: <26350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26350#discussion_r133957509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26350#issuecomment-323353784
 X-GitHub-Login: binaryphile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dd-agent/default.nix b/pkgs/tools/networking/dd-agent/default.nix
-> @@ -26,61 +33,158 @@ let
-> [...]
-> +    pythonPackages.python-etcd
-> +    pythonPackages.pyyaml
-> +    pythonPackages.requests
-> +    pythonPackages.simplejson
-> +    pythonPackages.supervisor
-> +    pythonPackages.tornado_3_2_2
-> +    pythonPackages.uptime
-> +  ] ++ extraBuildInputs;
+Another thing which is broken with the current package of dd-agent is the "Processes Memory Usage" report.  I've found that it depends on the [gohai](https://github.com/DataDog/gohai) package, which for some reason datadog decided not to include in their source-based installation process.
 
-Since this PR seems to be the direction dd-agent is going for updates, I wanted to let you know that I discovered a problem with the existing package which could be fixed here.
+gohai is a binary which simply needs to be on the path, so it could be a propagatedBuildInput, if there were a nix gohai package.
 
-dd-agent has proxy functionality which is currently not working because it relies on pycurl, which is not in the package dependencies.  I've patched it for my install, but official support by adding the pycurl dependency here would fix a bug in the current package.
+I haven't tried creating one, so I don't know the difficulty level, but I thought I would share my findings.
