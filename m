@@ -1,27 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/usbguard: create package and module
-Date: Fri, 18 Aug 2017 21:14:18 +0000
-Message-ID: <28363.rc134056953@nixpkgs.nixlore.dev>
-In-Reply-To: <28363.rc133888721@nixpkgs.nixlore.dev>
-References: <28363@nixpkgs.nixlore.dev> <28363.rc133888721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] renoise: 3.0.1 -> 3.1.0
+Date: Fri, 18 Aug 2017 21:49:03 +0000
+Message-ID: <28380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28363#discussion_r134056953
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28380
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/usbguard/default.nix b/pkgs/os-specific/linux/usbguard/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  ++ (lib.optional (libsodium != null) "--with-crypto-library=sodium");
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-> +    description = "The USBGuard software framework helps to protect your computer against BadUSB.";
-> +    homepage = "https://dkopecek.github.io/usbguard/";
-> +    license = licenses.gpl2;
+###### Motivation for this change
 
-can you add yourself as a maintainer then to `maintainers.nix` and add a reference here?
+- Bump to 3.1.0.
+- Renoise non-demo builds have a licence baked into them, which means each is a totally individual bundle so SHAs can't be used.
+
+###### Things done
+
+- Updated the version to 3.1.0.
+- Replaced the demo parameter with the releasePath parameter so that a path to the full version can be supplied.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28380
+base-commit: ea064461cb0ac9b2cc406c4b11ad4c95430bd604
