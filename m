@@ -1,75 +1,45 @@
-From: "romildo" <malaquias@gmail.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] engrampa: init at 1.18.2
-Date: Fri, 18 Aug 2017 03:27:30 +0000
-Message-ID: <28362.patch.e04c4d0fbb83@nixpkgs.nixlore.dev>
-In-Reply-To: <28362@nixpkgs.nixlore.dev>
-References: <28362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/usbguard: create package and module
+Date: Fri, 18 Aug 2017 04:21:55 +0000
+Message-ID: <28363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28362/commits/e04c4d0fbb83423cb05f54d300d0c1070a11a514
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28363
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/mate/default.nix          |  1 +
- pkgs/desktops/mate/engrampa/default.nix | 37 +++++++++++++++++++++++++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/desktops/mate/engrampa/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 58b4f405cc8c..fd326b6bbbbb 100644
---- a/pkgs/desktops/mate/default.nix
-+++ b/pkgs/desktops/mate/default.nix
-@@ -6,6 +6,7 @@ rec {
-   cajaWithExtensions = callPackage ./caja/cajaWithExtensions.nix {
-     extensions = [ caja-extensions ];
-   };
-+  engrampa = callPackage ./engrampa { };
-   eom = callPackage ./eom { };
-   pluma = callPackage ./pluma { };
-   mate-common = callPackage ./mate-common { };
-diff --git a/pkgs/desktops/mate/engrampa/default.nix b/pkgs/desktops/mate/engrampa/default.nix
-new file mode 100644
-index 000000000000..dea2bea5ee9b
---- /dev/null
-+++ b/pkgs/desktops/mate/engrampa/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, itstool, libxml2, gnome3, mate, wrapGAppsHook }:
-+
-+stdenv.mkDerivation rec {
-+  name = "engrampa-${version}";
-+  version = "${major-ver}.${minor-ver}";
-+  major-ver = "1.18";
-+  minor-ver = "2";
-+
-+  src = fetchurl {
-+    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "0d98zhqqc7qdnxcf0195kd04xmhijc0w2qrn6q61zd0daiswnv98";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+    intltool
-+    itstool
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    libxml2
-+    gnome3.gtk
-+    mate.caja
-+    mate.mate-desktop
-+  ];
-+
-+  configureFlags = [ "--with-cajadir=$$out/lib/caja/extensions-2.0" ];
-+
-+  meta = {
-+    description = "Archive Manager for MATE";
-+    homepage = http://mate-desktop.org;
-+    license = stdenv.lib.licenses.gpl2;
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ stdenv.lib.maintainers.romildo ];
-+  };
-+}
+No usbguard module or package existed for NixOS previously. USBGuard
+will protect you from BadUSB attacks. (assuming configuration is done
+correctly)
+
+
+###### Things done
+
+I build and tested the libsodium and libgcrypt variants on my nixos-unstable system. Specifying rules for devices works.
+
+Using the qt-applet did not work for my normal user due to the `Cannot mix incompatible Qt library ...`, but running `usbguard-applet-qt` as root works fine. (found out about by accident, can someone explain why?)
+
+As noted in `description`-fields of the nixos-module options, editing the rules or daemon configuration is not possible via GUI since they are inside the nixstore. (I did not see a better way to solve this. Please let me know if I missed something)
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28363
+base-commit: 58c0d63100244211f5a898d5c26a76aca038698c
