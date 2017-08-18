@@ -1,29 +1,17 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Datadog: package update + module refactoring
-Date: Fri, 18 Aug 2017 14:19:28 +0000
-Message-ID: <26350.rc133970142@nixpkgs.nixlore.dev>
-In-Reply-To: <26350.rc133956338@nixpkgs.nixlore.dev>
-References: <26350@nixpkgs.nixlore.dev> <26350.rc133956338@nixpkgs.nixlore.dev>
+Date: Fri, 18 Aug 2017 14:22:01 +0000
+Message-ID: <26350.c323367072@nixpkgs.nixlore.dev>
+In-Reply-To: <26350@nixpkgs.nixlore.dev>
+References: <26350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26350#discussion_r133970142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26350#issuecomment-323367072
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dd-agent/default.nix b/pkgs/tools/networking/dd-agent/default.nix
-> @@ -26,61 +33,158 @@ let
-> [...]
->  
->    buildInputs = [
->      python
->      unzip
->      makeWrapper
-> -    pythonPackages.requests
-> -    pythonPackages.psycopg2
-> -    pythonPackages.psutil
+@binaryphile w.r.t. gohai: yeah, I saw it complain about it in logs but could not determine the cause.
 
-The idea behind the removal of these was that they are not strictly necessary. They were simply the "defaults". NixOS service happens to provide these defaults but there's nothing stopping the user from adding these and any other packages back into dd-agent with an override whereas it's much more difficult to opt out of these from the service side of things.
-
-Having said that maybe dd-agent expression itself should be more configurable with these things enabled by default and the service could flip things that way. Seems ugly to me though…
+w.r.t. everything else; this code was written for a multiple machine NixOS deployment; we are now however in process of moving into kubernetes with containers and so this became a much lower piority: we still have NixOS boxes using it but not as many. If someone is interested in getting these changes landed sooner than later (with any amends), please don't hesitate to pick up this work. If not, I may eventually get around to addressing any comments myself though the priority for that is much lower now.
