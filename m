@@ -1,36 +1,30 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perl-ExtUtils-LibBuilder: Use the C compiler to link
-Date: Fri, 18 Aug 2017 19:10:45 +0000
-Message-ID: <28375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl-ExtUtils-LibBuilder: Use the C compiler to link
+Date: Fri, 18 Aug 2017 19:10:46 +0000
+Message-ID: <28375.patch.2bbd1d877b97@nixpkgs.nixlore.dev>
+In-Reply-To: <28375@nixpkgs.nixlore.dev>
+References: <28375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28375/commits/2bbd1d877b971801020bb7a84341c0463934a569
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes the build on Darwin. Linux might have been broken before too.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built *biber* on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28375
-base-commit: b6a746daa1677f3a56a72cea8bc97a9618a667bd
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index dd39fa078b9a..781d3f89bbf5 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5119,6 +5119,7 @@ let self = _self // overrides; _self = with self; {
+       url = mirror://cpan/authors/id/A/AM/AMBS/ExtUtils/ExtUtils-LibBuilder-0.04.tar.gz;
+       sha256 = "0j4rhx3w6nbvmxqjg6q09gm10nnpkcmqmh29cgxsfc9k14d8bb6w";
+     };
++    perlPreHook = "export LD=$CC";
+     meta = {
+       description = "A tool to build C libraries";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
