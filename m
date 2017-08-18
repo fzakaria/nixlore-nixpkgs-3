@@ -1,27 +1,36 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpy: init at 1.7.7
-Date: Fri, 18 Aug 2017 19:03:16 +0000
-Message-ID: <28172.rc134033225@nixpkgs.nixlore.dev>
-In-Reply-To: <28172.rc134027291@nixpkgs.nixlore.dev>
-References: <28172@nixpkgs.nixlore.dev> <28172.rc134027291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl-ExtUtils-LibBuilder: Use the C compiler to link
+Date: Fri, 18 Aug 2017 19:10:45 +0000
+Message-ID: <28375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28172#discussion_r134033225
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28375
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gpy/default.nix b/pkgs/development/python-modules/gpy/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [ numpy scipy six paramz ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Gaussian process framework in Python";
-> +    homepage = https://sheffieldml.github.io/GPy;
-> +    license = licenses.bsd3;
-> +    maintainers = with maintainers; [ bcdarwin ];
+###### Motivation for this change
 
-Oh nevermind, didn't realize it was python.
+Fixes the build on Darwin. Linux might have been broken before too.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built *biber* on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28375
+base-commit: b6a746daa1677f3a56a72cea8bc97a9618a667bd
