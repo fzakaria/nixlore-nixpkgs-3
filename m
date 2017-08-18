@@ -1,31 +1,24 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add EmojiTwo (fork of now-proprietary EmojiOne)
-Date: Fri, 18 Aug 2017 12:18:40 +0000
-Message-ID: <28369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Make UEFI installer test release critical
+Date: Fri, 18 Aug 2017 12:28:53 +0000
+Message-ID: <28370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28369
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28370
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Seems to be (mostly) working fine, based on the history:
 
-The EmojiOne font ([package here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/emojione/default.nix)) has [gone proprietary](https://www.emojione.com/blog/emojione-30-new-licensing-explained). A community fork has been created, based on the last open-source (CC-BY) EmojiOne version, named [EmojiTwo](https://github.com/EmojiTwo/emojitwo). In the interest of preferring maintained open-source packages over unmaintained/proprietary ones, it should probably be added to the package collection.
+https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.installer.simpleUefiGummiboot.i686-linux/all
+https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.installer.simpleUefiGummiboot.x86_64-linux/all
 
-(Unless you're particularly bored or want to have it added *right now*, don't prioritize adding this package; I'll probably be creating a PR for it myself in the near-ish future once I get around to it, and I'm just using this as a tracking issue so I don't forget.)
+I do see one failure due to a race condition during partitioning in https://hydra.nixos.org/build/54464614 but as far as I can tell that isn't specific to EFI partitions.
 
-### Steps to reproduce
-
-N/A
-
-## Technical details
-
-* System: 17.03.1700.51a83266d1 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.13
-* Nixpkgs version: "17.03.1700.51a83266d1"
-* Sandboxing enabled: true
+Fixes https://github.com/NixOS/nixpkgs/issues/14956
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28369
+GitHub: https://github.com/NixOS/nixpkgs/pull/28370
+base-commit: cc1c817fdc8b8d48a69722518d1e923e8b648b92
