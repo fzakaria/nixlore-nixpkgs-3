@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updating, fixing and improving dmd
-Date: Fri, 18 Aug 2017 15:19:48 +0000
-Message-ID: <27743.c323382630@nixpkgs.nixlore.dev>
-In-Reply-To: <27743@nixpkgs.nixlore.dev>
-References: <27743@nixpkgs.nixlore.dev>
+Subject: Re: NIX_SSL_CERT_FILE with mercurial (hg) on MacOS
+Date: Fri, 18 Aug 2017 15:57:37 +0000
+Message-ID: <27928.c323392431@nixpkgs.nixlore.dev>
+In-Reply-To: <27928@nixpkgs.nixlore.dev>
+References: <27928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27743#issuecomment-323382630
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27928#issuecomment-323392431
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 we have the policy to have a commit per logical change, which typically means a commit per package or a commit per major change, not 20 commits as it was.
+@jamtrott, excellent! This means we can get rid of the offending line mentioned above in https://github.com/NixOS/nixpkgs/issues/27928#issuecomment-320186557 \o/
