@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 17.06.0-ce -> 17.06.1-ce
-Date: Fri, 18 Aug 2017 20:40:47 +0000
-Message-ID: <28379.c323455779@nixpkgs.nixlore.dev>
-In-Reply-To: <28379@nixpkgs.nixlore.dev>
-References: <28379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/usbguard: create package and module
+Date: Fri, 18 Aug 2017 21:13:19 +0000
+Message-ID: <28363.rc134056795@nixpkgs.nixlore.dev>
+In-Reply-To: <28363.patch.b7709c87ad39@nixpkgs.nixlore.dev>
+References: <28363@nixpkgs.nixlore.dev> <28363.patch.b7709c87ad39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28379#issuecomment-323455779
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28363#discussion_r134056795
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vdemeester, @offlinehacker and @joachifm to be potential reviewers.
+> diff --git a/pkgs/os-specific/linux/usbguard/default.nix b/pkgs/os-specific/linux/usbguard/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +}:
+> +
+> +with stdenv.lib;
+> +let
+> +  xor = a: b: (a || b) && (!(a && b));
+> +in
+> +
+> +assert xor (libgcrypt != null) (libsodium != null);
+
+We have the `->` operator for that:
+
+```
+assert libgcrypt != null -> libsodium == null;
+```
