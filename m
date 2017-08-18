@@ -1,15 +1,35 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl-ExtUtils-LibBuilder: Use the C compiler to link
-Date: Fri, 18 Aug 2017 20:32:47 +0000
-Message-ID: <28375.merged.1503088367@nixpkgs.nixlore.dev>
-In-Reply-To: <28375@nixpkgs.nixlore.dev>
-References: <28375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: 17.06.0-ce -> 17.06.1-ce
+Date: Fri, 18 Aug 2017 20:40:45 +0000
+Message-ID: <28379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28375
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28379
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8b02ef3592a73cf08153455ddff564657e5baa1.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28379
+base-commit: d8b02ef3592a73cf08153455ddff564657e5baa1
