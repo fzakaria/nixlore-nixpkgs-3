@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin stdenv: Float `persistentN` bindings into per-stage `let`s
-Date: Fri, 18 Aug 2017 13:04:41 +0000
-Message-ID: <28322.merged.1503061481@nixpkgs.nixlore.dev>
-In-Reply-To: <28322@nixpkgs.nixlore.dev>
-References: <28322@nixpkgs.nixlore.dev>
+Subject: Re: Never put `buildInputs` and `propagatedBuildInputs` on the PATH
+Date: Fri, 18 Aug 2017 13:45:05 +0000
+Message-ID: <28325.c323357715@nixpkgs.nixlore.dev>
+In-Reply-To: <28325@nixpkgs.nixlore.dev>
+References: <28325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28322
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28325#issuecomment-323357715
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b190c06e32b8687eb7a48b53aba22281a0a38349.
+I run into this a surprising amount, especially when building LLVM-based tools (things that look for LLVM and Clang headers).  I can imagine it's even more painful for cross-compilation.  Because it's amusing terrible--  my solution usually is to add 'stdenv.cc' as an input, being careful to order it so that the right CC appears in PATH first...  :sob:
