@@ -1,17 +1,17 @@
-From: "rybern" <rybern@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poretools: init at 0.6.0
-Date: Fri, 18 Aug 2017 14:00:44 +0000
-Message-ID: <28320.c323361837@nixpkgs.nixlore.dev>
-In-Reply-To: <28320@nixpkgs.nixlore.dev>
-References: <28320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: better tor config
+Date: Fri, 18 Aug 2017 14:11:58 +0000
+Message-ID: <28338.c323364561@nixpkgs.nixlore.dev>
+In-Reply-To: <28338@nixpkgs.nixlore.dev>
+References: <28338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28320#issuecomment-323361837
-X-GitHub-Login: rybern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28338#issuecomment-323364561
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Thanks for the pointer. Was just looking in the wrong section, I'll have to give the whole thing another go over.
+Travis error is a doc build error which is a ghc build error.
 
-Fixed the version issue.
+This patchset had ~6 months of testing, so lets proceed to the discussion.
