@@ -1,41 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] programs.zsh: move evlauation of `${zshAliases}` after `cfg.interactiveShellInit`
-Date: Fri, 18 Aug 2017 19:58:24 +0000
-Message-ID: <28378.patch.a73c721f3fa7@nixpkgs.nixlore.dev>
-In-Reply-To: <28378@nixpkgs.nixlore.dev>
-References: <28378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/usbguard: create package and module
+Date: Fri, 18 Aug 2017 20:22:27 +0000
+Message-ID: <28363.rc134047768@nixpkgs.nixlore.dev>
+In-Reply-To: <28363.rc133888912@nixpkgs.nixlore.dev>
+References: <28363@nixpkgs.nixlore.dev> <28363.rc133888912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28378/commits/a73c721f3fa726d2f7d29e46289913ad2d519e0f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28363#discussion_r134047768
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cfg.interactiveShellInit` is used by modules like
-`programs.zsh.oh-my-zsh`. This means that all aliases defined in
-`programs.zsh.shellAliases` might be overriden which is highly
-unpredictable
----
- nixos/modules/programs/zsh/zsh.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/usbguard/daemon_read_only_config.patch b/pkgs/os-specific/linux/usbguard/daemon_read_only_config.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/src/Library/ConfigFilePrivate.cpp
+> ++++ b/src/Library/ConfigFilePrivate.cpp
+> +@@ -51,7 +51,7 @@ namespace usbguard
+> + 
+> +   void ConfigFilePrivate::open(const std::string& path)
+> +   {
+> +-    _stream.open(path, std::ios::in|std::ios::out);
+> ++    _stream.open(path, std::ios::in);
 
-diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-index a055291282c9..5d3fa37df8ca 100644
---- a/nixos/modules/programs/zsh/zsh.nix
-+++ b/nixos/modules/programs/zsh/zsh.nix
-@@ -164,12 +164,12 @@ in
-           "source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-         }
- 
--        ${zshAliases}
--
-         ${cfge.interactiveShellInit}
- 
-         ${cfg.interactiveShellInit}
- 
-+        ${zshAliases}
-+
-         ${cfg.promptInit}
- 
-         # Tell zsh how to find installed completions
+Does the daemon continues (i.e no crash), if the applet attempt to save settings?
