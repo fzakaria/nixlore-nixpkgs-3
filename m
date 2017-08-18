@@ -1,28 +1,38 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/usbguard: create package and module
-Date: Fri, 18 Aug 2017 21:54:24 +0000
-Message-ID: <28363.rc134062912@nixpkgs.nixlore.dev>
-In-Reply-To: <28363.rc133888912@nixpkgs.nixlore.dev>
-References: <28363@nixpkgs.nixlore.dev> <28363.rc133888912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Describe CC Wrapper in more detail
+Date: Fri, 18 Aug 2017 22:11:43 +0000
+Message-ID: <28381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28363#discussion_r134062912
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28381
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/usbguard/daemon_read_only_config.patch b/pkgs/os-specific/linux/usbguard/daemon_read_only_config.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/src/Library/ConfigFilePrivate.cpp
-> ++++ b/src/Library/ConfigFilePrivate.cpp
-> +@@ -51,7 +51,7 @@ namespace usbguard
-> + 
-> +   void ConfigFilePrivate::open(const std::string& path)
-> +   {
-> +-    _stream.open(path, std::ios::in|std::ios::out);
-> ++    _stream.open(path, std::ios::in);
+###### Motivation for this change
 
-Neither the daemon nor the applet crash when you try to save rules. 
-applet writes `edit: editing failed` to stdout
+The main motivation for this is to have something to google for `LD=$CC`.
+
+Eventually, this should probably be moved to another section, but we can deal with that later.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28381
+base-commit: 2e7cac6c822b6fca79b6798b86b3e53a6f8d73a0
