@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/usbguard: create package and module
-Date: Fri, 18 Aug 2017 20:22:27 +0000
-Message-ID: <28363.rc134047768@nixpkgs.nixlore.dev>
-In-Reply-To: <28363.rc133888912@nixpkgs.nixlore.dev>
-References: <28363@nixpkgs.nixlore.dev> <28363.rc133888912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl-ExtUtils-LibBuilder: Use the C compiler to link
+Date: Fri, 18 Aug 2017 20:32:47 +0000
+Message-ID: <28375.merged.1503088367@nixpkgs.nixlore.dev>
+In-Reply-To: <28375@nixpkgs.nixlore.dev>
+References: <28375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28363#discussion_r134047768
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28375
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/usbguard/daemon_read_only_config.patch b/pkgs/os-specific/linux/usbguard/daemon_read_only_config.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/src/Library/ConfigFilePrivate.cpp
-> ++++ b/src/Library/ConfigFilePrivate.cpp
-> +@@ -51,7 +51,7 @@ namespace usbguard
-> + 
-> +   void ConfigFilePrivate::open(const std::string& path)
-> +   {
-> +-    _stream.open(path, std::ios::in|std::ios::out);
-> ++    _stream.open(path, std::ios::in);
-
-Does the daemon continues (i.e no crash), if the applet attempt to save settings?
+Merged into master as d8b02ef3592a73cf08153455ddff564657e5baa1.
