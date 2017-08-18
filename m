@@ -1,38 +1,39 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils: Pass --build --host on non-arm
-Date: Fri, 18 Aug 2017 17:02:46 +0000
-Message-ID: <28374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: Pass --build --host on non-arm
+Date: Fri, 18 Aug 2017 17:02:47 +0000
+Message-ID: <28374.patch.41abe41fd946@nixpkgs.nixlore.dev>
+In-Reply-To: <28374@nixpkgs.nixlore.dev>
+References: <28374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28374/commits/41abe41fd946c567f80356d6cc439b13970c6924
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In response to thread in https://github.com/NixOS/nixpkgs/commit/88efc22b44dedf423398491f9a55d1631b0b50ff
-
-This is needed for build != host == target builds. Moreover, we want to move towards always passing all 3, and the previous change to unbreak Arm moved us away from that.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is needed for build != host == target builds. Moreoever, we want
+to move towards always passing all 3, and the previous change to
+unbreak Arm moved us away from that.
 ---
+ pkgs/development/tools/misc/binutils/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28374
-base-commit: 7320fa9d4581e634fec4db848d7a4d157a51303d
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index e02cf1667cdf..a528cb0bba93 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -84,7 +84,12 @@ stdenv.mkDerivation rec {
+     else "-static-libgcc";
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms = stdenv.lib.optionals (targetPlatform != hostPlatform) [ "build" "host" "target" ];
++  configurePlatforms =
++    # TODO(@Ericson2314): Figure out what's going wrong with Arm
++    if hostPlatform == targetPlatform && targetPlatform.isArm32
++    then []
++    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++
+   configureFlags =
+     [ "--enable-shared" "--enable-deterministic-archives" "--disable-werror" ]
+     ++ optional (stdenv.system == "mips64el-linux") "--enable-fix-loongson2f-nop"
