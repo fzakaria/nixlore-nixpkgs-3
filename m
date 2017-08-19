@@ -1,39 +1,39 @@
 From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] akonadicondole: add dependency
-Date: Sat, 19 Aug 2017 23:48:05 +0000
-Message-ID: <28418.patch.c59a09d1fbaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] kontact: add missing dependency
+Date: Sat, 19 Aug 2017 23:48:06 +0000
+Message-ID: <28418.patch.cea59ffb797b@nixpkgs.nixlore.dev>
 In-Reply-To: <28418@nixpkgs.nixlore.dev>
 References: <28418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28418/commits/c59a09d1fbaffdafe446554fe26fa7516010d7b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28418/commits/cea59ffb797bbc7d77a73b6e11249558ef75facd
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/akonadiconsole.nix | 4 ++--
+ pkgs/applications/kde/kontact.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/akonadiconsole.nix b/pkgs/applications/kde/akonadiconsole.nix
-index 844cbc7d17f2..3d7bf26c794e 100644
---- a/pkgs/applications/kde/akonadiconsole.nix
-+++ b/pkgs/applications/kde/akonadiconsole.nix
-@@ -2,7 +2,7 @@
-   mkDerivation, lib, kdepimTeam,
-   extra-cmake-modules, kdoctools,
-   akonadi, akonadi-contacts, calendarsupport, kcalcore, kcompletion,
--  kconfigwidgets, kcontacts, kdbusaddons, kitemmodels, kpimtextedit,
-+  kconfigwidgets, kcontacts, kdbusaddons, kitemmodels, kpimtextedit, libkdepim,
-   ktextwidgets, kxmlgui, messagelib, qtbase,
+diff --git a/pkgs/applications/kde/kontact.nix b/pkgs/applications/kde/kontact.nix
+index 4bbee9c3ffa6..bb44762e65c5 100644
+--- a/pkgs/applications/kde/kontact.nix
++++ b/pkgs/applications/kde/kontact.nix
+@@ -4,7 +4,7 @@
+   qtwebengine,
+   kcmutils, kcrash, kdbusaddons, kwindowsystem,
+   akonadi, grantleetheme, kdepim-apps-libs, kontactinterface, kpimtextedit,
+-  mailcommon,
++  mailcommon, libkdepim
  }:
  
-@@ -16,6 +16,6 @@ mkDerivation {
-   buildInputs = [
-     akonadi akonadi-contacts calendarsupport kcalcore kcompletion kconfigwidgets
-     kcontacts kdbusaddons kitemmodels kpimtextedit ktextwidgets kxmlgui
--    messagelib qtbase
-+    messagelib qtbase libkdepim
+ mkDerivation {
+@@ -18,6 +18,6 @@ mkDerivation {
+     qtwebengine
+     kcmutils kcrash kdbusaddons kwindowsystem
+     akonadi grantleetheme kdepim-apps-libs kontactinterface kpimtextedit
+-    mailcommon
++    mailcommon libkdepim
    ];
  }
