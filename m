@@ -1,47 +1,35 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] browserpass: 1.0.5 -> 1.0.6
-Date: Sat, 19 Aug 2017 19:40:01 +0000
-Message-ID: <28413.patch.83370e5b4c95@nixpkgs.nixlore.dev>
-In-Reply-To: <28413@nixpkgs.nixlore.dev>
-References: <28413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-iris: 3.1.3 -> 3.2.0
+Date: Sat, 19 Aug 2017 19:40:21 +0000
+Message-ID: <28414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28413/commits/83370e5b4c95d546aacde898ae3966bd91f95ef7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28414
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/browserpass/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upstream update
 
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index 9f8a00c5956d..c078c3a21c5a 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -3,7 +3,7 @@
- 
- buildGoPackage rec {
-   name = "browserpass-${version}";
--  version = "1.0.5";
-+  version = "1.0.6";
- 
-   goPackagePath = "github.com/dannyvankooten/browserpass";
- 
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     repo = "browserpass";
-     owner = "dannyvankooten";
-     rev = version;
--    sha256 = "1r9x1asgblay7pry2jpgfisfgb3423x3cqd3g68q8b98zvc9l9lz";
-+    sha256 = "07wkvwb9klzxnlrm9a07kxzj3skpy0lymc9ijr8ykfbz6l0bpbqy";
-   };
- 
-   postInstall = ''
-@@ -31,5 +31,6 @@ buildGoPackage rec {
-     homepage = https://github.com/dannyvankooten/browserpass;
-     license = licenses.mit;
-     platforms = with platforms; linux ++ darwin ++ openbsd;
-+    maintainers = with maintainers; [ rvolosatovs ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28414
+base-commit: 0e5ff829543ffa1e17527763175166b6ba1d9f38
