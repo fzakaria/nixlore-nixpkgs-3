@@ -1,38 +1,43 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pytorch: 0.1.12 -> 0.2.0
-Date: Sat, 19 Aug 2017 01:24:44 +0000
-Message-ID: <28386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pytorch: 0.1.12 -> 0.2.0
+Date: Sat, 19 Aug 2017 01:24:45 +0000
+Message-ID: <28386.patch.dd809b930e4e@nixpkgs.nixlore.dev>
+In-Reply-To: <28386@nixpkgs.nixlore.dev>
+References: <28386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28386/commits/dd809b930e4e1d5de7d1dd33310a8c28d9515992
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version.
-
-cc maintainer @teh
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pytorch/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28386
-base-commit: c3acd48763ba47277407f3d477f7f959f59fcb2b
+diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+index 2088b2e0b103..64175ea6d6db 100644
+--- a/pkgs/development/python-modules/pytorch/default.nix
++++ b/pkgs/development/python-modules/pytorch/default.nix
+@@ -2,15 +2,15 @@
+   git, stdenv }:
+ 
+ buildPythonPackage rec {
+-  version = "0.1.12";
++  version = "0.2.0";
+   pname = "pytorch";
+   name = "${pname}-${version}";
+ 
+   src = fetchFromGitHub {
+-    owner = "pytorch";
+-    repo = "pytorch";
+-    rev = "v${version}";
+-    sha256 = "0r8mf4xya76gz83y5z3hfxh0rydkydafhipl8g7d0bfrgw961jy9";
++    owner  = "pytorch";
++    repo   = "pytorch";
++    rev    = "v${version}";
++    sha256 = "112mp3r70d8f15dhxm6k7912b5i6c2q8hv9462s808y84grr2jdm";
+   };
+ 
+   checkPhase = ''
