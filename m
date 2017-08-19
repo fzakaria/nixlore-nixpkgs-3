@@ -1,32 +1,38 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] chromium: fix duplicate parameters
-Date: Sat, 19 Aug 2017 04:41:59 +0000
-Message-ID: <28389.patch.673c8f0b3476@nixpkgs.nixlore.dev>
-In-Reply-To: <28389@nixpkgs.nixlore.dev>
-References: <28389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gcc: Use `configurePlatforms` to control --build, --host, and --target
+Date: Sat, 19 Aug 2017 06:05:56 +0000
+Message-ID: <28391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28389/commits/673c8f0b3476bbcda34fc3ce23c27c65a5a925b5
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28391
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-probably this was caused by not cherry picking carefully enough
----
- pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 4ba8bc7f491b..64f6ad2780e1 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -14,7 +14,7 @@
- , glib, gtk2, gtk3, dbus_glib
- , libXScrnSaver, libXcursor, libXtst, mesa
- , protobuf, speechd, libXdamage, cups
--, ffmpeg, harfbuzz, harfbuzz-icu, libxslt, libxml2
-+, ffmpeg, harfbuzz, harfbuzz-icu
- 
- # optional dependencies
- , libgcrypt ? null # gnomeSupport || cupsSupport
+A step in consolidating the configure flags logic within these derivations.
+
+###### Things done
+
+There's quite a few combination of platforms to try. I don't expect the cross ones to work until https://github.com/NixOS/nixpkgs/pull/26805 but the native ones can be tested. @dezgeg let me know how/whether to reproduce the ARM issue for binutils, as I suspect it's a general autoconf one and might affect GCC too.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built stdenv on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28391
+base-commit: 9884a3b17a817b4b5aee2ce01a10a08f98653a62
