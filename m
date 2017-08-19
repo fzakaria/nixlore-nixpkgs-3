@@ -1,32 +1,62 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpfshell: init at 0.8.1
-Date: Sat, 19 Aug 2017 00:10:13 +0000
-Message-ID: <28384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Adding mpfshell
+Date: Sat, 19 Aug 2017 00:10:14 +0000
+Message-ID: <28384.patch.1cd4e809f71a@nixpkgs.nixlore.dev>
+In-Reply-To: <28384@nixpkgs.nixlore.dev>
+References: <28384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28384/commits/1cd4e809f71a10d59063c09c18b7e30c74c5b261
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This pull requests adds the [mpfshell](https://github.com/wendlers/mpfshell)-software.
-
-###### Things done
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28384
-base-commit: d8b02ef3592a73cf08153455ddff564657e5baa1
+ pkgs/development/tools/mpfshell/default.nix | 23 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/tools/mpfshell/default.nix
+
+diff --git a/pkgs/development/tools/mpfshell/default.nix b/pkgs/development/tools/mpfshell/default.nix
+new file mode 100644
+index 000000000000..2fffc0acab0d
+--- /dev/null
++++ b/pkgs/development/tools/mpfshell/default.nix
+@@ -0,0 +1,23 @@
++{ lib, python3Packages, fetchFromGitHub }:
++
++python3Packages.buildPythonPackage rec {
++  name = "mpfshell";
++  version = "0.8.1";
++
++  src = fetchFromGitHub {
++    owner = "wendlers";
++    repo = "mpfshell";
++    rev = version;
++    sha256 = "1n4ap4yfii54y125f9n9krc0lc0drwg3hsq4z6g89xbswdx9sygr";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    pyserial colorama websocket_client
++  ];
++
++  meta = with lib; {
++    homepage = https://github.com/wendlers/mpfshell;
++    description = "A simple shell based file explorer for ESP8266 Micropython based devices";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 896dc4e8e5e2..728e7257648d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8048,6 +8048,8 @@ with pkgs;
+ 
+   mpfi = callPackage ../development/libraries/mpfi { };
+ 
++  mpfshell = callPackage ../development/tools/mpfshell { };
++
+   # A GMP fork
+   mpir = callPackage ../development/libraries/mpir {};
+ 
