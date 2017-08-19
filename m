@@ -1,15 +1,27 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytorch: 0.1.12 -> 0.2.0
-Date: Sat, 19 Aug 2017 07:49:07 +0000
-Message-ID: <28386.c323507705@nixpkgs.nixlore.dev>
-In-Reply-To: <28386@nixpkgs.nixlore.dev>
-References: <28386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Describe CC Wrapper in more detail
+Date: Sat, 19 Aug 2017 09:10:23 +0000
+Message-ID: <28381.rc134087265@nixpkgs.nixlore.dev>
+In-Reply-To: <28381.patch.0578dda8e1c7@nixpkgs.nixlore.dev>
+References: <28381@nixpkgs.nixlore.dev> <28381.patch.0578dda8e1c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28386#issuecomment-323507705
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28381#discussion_r134087265
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: Added torchvision
+> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+> @@ -1342,12 +1343,34 @@ someVar=$(stripHash $name)
+> [...]
+> +        They are defined to just be the base name of the tools, under the assumption that CC Wrapper's binaries will be on the path.
+> +        Firstly, this helps poorly-written packages, e.g. ones that look for just <command>gcc</command> when <envar>CC</envar> isn't defined yet <command>clang</command> is to be used.
+> +        Secondly, this helps packages not get confused when cross-compiling, in which case multiple CC wrappers may be simultaneous in use (targeting different platforms).
+> +        <envar>BUILD_</envar>- and <envar>TARGET_</envar>-prefixed versions of the normal environment variable are defined for the additional CC Wrappers, properly disambiguating them.
+> +      </para>
+> +      <para>
+> +        A problem with this final task is that CC Wrapper is honest and defines <envar>LD</envar> as ld.
+> +        Man packages, however, firstly use the C compiler for linking, secondly use <envar>LD</envar> anyways, defining it as the C compiler, and thirdly, only so define <envar>LD</envar> when it is undefined as a fallback.
+
+typo
