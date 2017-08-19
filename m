@@ -1,27 +1,38 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/usbguard: create package and module
-Date: Sat, 19 Aug 2017 00:34:34 +0000
-Message-ID: <28363.rc134077205@nixpkgs.nixlore.dev>
-In-Reply-To: <28363.rc133888721@nixpkgs.nixlore.dev>
-References: <28363@nixpkgs.nixlore.dev> <28363.rc133888721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pytorch: 0.1.12 -> 0.2.0
+Date: Sat, 19 Aug 2017 01:24:44 +0000
+Message-ID: <28386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28363#discussion_r134077205
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28386
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/usbguard/default.nix b/pkgs/os-specific/linux/usbguard/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  ++ (lib.optional (libsodium != null) "--with-crypto-library=sodium");
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-> +    description = "The USBGuard software framework helps to protect your computer against BadUSB.";
-> +    homepage = "https://dkopecek.github.io/usbguard/";
-> +    license = licenses.gpl2;
+###### Motivation for this change
 
-done.
+Update to latest version.
+
+cc maintainer @teh
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28386
+base-commit: c3acd48763ba47277407f3d477f7f959f59fcb2b
