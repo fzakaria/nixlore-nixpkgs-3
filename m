@@ -1,15 +1,37 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing cabal2nix 2.4 via nix-env fails on running doctests
-Date: Sat, 19 Aug 2017 23:24:03 +0000
-Message-ID: <28403.c323553394@nixpkgs.nixlore.dev>
-In-Reply-To: <28403@nixpkgs.nixlore.dev>
-References: <28403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Kdepim 17.08
+Date: Sat, 19 Aug 2017 23:48:01 +0000
+Message-ID: <28418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28403#issuecomment-323553394
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28418
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the detailed issue. I checked out version e619ace733 but I am not able to reproduce. My derivation hash is different to yours. Do you have some custom nixpkgs configuration? Maybe some Haskell overrides?
+##### Motivation for this change
+
+Compile fixes for the KDEPIM packages.
+
+###### Things done
+
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28418
+base-commit: 017b33aaaa02fd7c9d9b3b88970c2e4948a8b452
