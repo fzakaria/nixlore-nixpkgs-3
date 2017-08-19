@@ -1,45 +1,32 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Additional Nginx features
-Date: Sat, 19 Aug 2017 22:38:46 +0000
-Message-ID: <28417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nginx: remove deprecated ipv6 compile flag
+Date: Sat, 19 Aug 2017 22:38:47 +0000
+Message-ID: <28417.patch.fd4555296e59@nixpkgs.nixlore.dev>
+In-Reply-To: <28417@nixpkgs.nixlore.dev>
+References: <28417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28417/commits/fd4555296e593178ce9f6d0f5d316d4caaf6f257
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Nginx can work as TCP and Mail reverser proxy too.
-
-So far the package only supported activating streams (optional) and now way to enable mail functionality.
-
-This PR does the following things:
-- Add way to enable mail support (disabled by default)
-- Enable additional functionality (TLS support, geoip, ...) when stream is enabled
-- Enable TCP (stream) support by default
-- Remove deprecated compile flags and add some new ones
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The build process for both mainline and stable print a warning that
+"--with-ipv6" is deprecated
 ---
+ pkgs/servers/http/nginx/generic.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28417
-base-commit: 0e5ff829543ffa1e17527763175166b6ba1d9f38
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index dfde20452723..a9d84ac144d2 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -39,7 +39,6 @@ stdenv.mkDerivation {
+     "--with-http_secure_link_module"
+     "--with-http_degradation_module"
+     "--with-http_stub_status_module"
+-    "--with-ipv6"
+     # Install destination problems
+     # "--with-http_perl_module"
+   ] ++ optional withStream "--with-stream"
