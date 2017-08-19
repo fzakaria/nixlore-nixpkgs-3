@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: 0.17.2 -> 0.18.2
-Date: Sat, 19 Aug 2017 09:36:06 +0000
-Message-ID: <28395.c323512664@nixpkgs.nixlore.dev>
-In-Reply-To: <28395@nixpkgs.nixlore.dev>
-References: <28395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.15.0 -> 1.15.1
+Date: Sat, 19 Aug 2017 09:46:36 +0000
+Message-ID: <28388.merged.1503135996@nixpkgs.nixlore.dev>
+In-Reply-To: <28388@nixpkgs.nixlore.dev>
+References: <28388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28395#issuecomment-323512664
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28388
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MtP76, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Phreedom, @edolstra and @vcunat to be potential reviewers.
+Merged into master as 77dfa05bd5a296476143f02f2cfc0e47bdded01a.
