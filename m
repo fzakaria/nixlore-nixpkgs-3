@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: 55.0 -> 55.0.2
-Date: Sat, 19 Aug 2017 17:16:30 +0000
-Message-ID: <28332.merged.1503162990@nixpkgs.nixlore.dev>
-In-Reply-To: <28332@nixpkgs.nixlore.dev>
-References: <28332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird: 52.2.1 -> 52.3.0
+Date: Sat, 19 Aug 2017 17:16:45 +0000
+Message-ID: <28331.merged.1503163005@nixpkgs.nixlore.dev>
+In-Reply-To: <28331@nixpkgs.nixlore.dev>
+References: <28331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28331
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8233560e4b98d85da017683917d354328a02ab94.
+Merged into master as 99f1b3eed8de3249bc5001ed32cb85e1b298abe4.
