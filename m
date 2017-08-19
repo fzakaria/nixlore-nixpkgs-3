@@ -1,37 +1,29 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Kdepim 17.08
-Date: Sat, 19 Aug 2017 23:48:01 +0000
-Message-ID: <28418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] k3b: fixup inputs
+Date: Sat, 19 Aug 2017 23:48:02 +0000
+Message-ID: <28418.patch.d5abffac81b8@nixpkgs.nixlore.dev>
+In-Reply-To: <28418@nixpkgs.nixlore.dev>
+References: <28418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28418/commits/d5abffac81b823b390fb8b72c8099a7b20269619
 X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Compile fixes for the KDEPIM packages.
-
-###### Things done
-
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/k3b.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28418
-base-commit: 017b33aaaa02fd7c9d9b3b88970c2e4948a8b452
+diff --git a/pkgs/applications/kde/k3b.nix b/pkgs/applications/kde/k3b.nix
+index c70c3ea877b9..ec789c626d2a 100644
+--- a/pkgs/applications/kde/k3b.nix
++++ b/pkgs/applications/kde/k3b.nix
+@@ -1,5 +1,5 @@
+ { mkDerivation, lib
+-, extra-cmake-modules, kdoctools, makeWrapper
++, extra-cmake-modules, kdoctools, makeWrapper, shared_mime_info
+ , qtwebkit
+ , libkcddb, karchive, kcmutils, kfilemetadata, knewstuff, knotifyconfig, solid, kxmlgui
+ , flac, lame, libmad, libmpcdec, libvorbis
