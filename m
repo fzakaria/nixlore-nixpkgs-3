@@ -1,36 +1,68 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Terraform 0.10.2
-Date: Sat, 19 Aug 2017 22:35:29 +0000
-Message-ID: <28416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] terraform: remove version specificity
+Date: Sat, 19 Aug 2017 22:35:30 +0000
+Message-ID: <28416.patch.55b89e45a12d@nixpkgs.nixlore.dev>
+In-Reply-To: <28416@nixpkgs.nixlore.dev>
+References: <28416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28416/commits/55b89e45a12d2808474a13d98c5e0404bccc2fba
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-terraform v0.10.x is finally stable
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Don't let user select the exact version. We only support minor releases.
 ---
+ .../networking/cluster/terraform/default.nix             | 6 +++---
+ pkgs/top-level/all-packages.nix                          | 9 +++------
+ 2 files changed, 6 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28416
-base-commit: 0e5ff829543ffa1e17527763175166b6ba1d9f38
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index a04cbed96101..8bf4b2a67240 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -43,19 +43,19 @@ in {
+     sha256 = "1cxwv3652fpsbm2zk1akw356cd7w7vhny1623ighgbz9ha8gvg09";
+   };
+ 
+-  terraform_0_8_8 = generic {
++  terraform_0_8 = generic {
+     version = "0.8.8";
+     sha256 = "0ibgpcpvz0bmn3cw60nzsabsrxrbmmym1hv7fx6zmjxiwd68w5gb";
+   };
+ 
+-  terraform_0_9_11 = generic {
++  terraform_0_9 = generic {
+     version = "0.9.11";
+     sha256 = "045zcpd4g9c52ynhgh3213p422ahds63mzhmd2iwcmj88g8i1w6x";
+     # checks are failing again
+     doCheck = false;
+   };
+ 
+-  terraform_0_10_0 = generic {
++  terraform_0_10 = generic {
+     version = "0.10.0";
+     sha256 = "1z6pmyfh4z5w8k2j46ancc0m9lsiq6d0m56nxj1kawb3n5q9dgds";
+     # remove debugging and the -dev postfix in the version
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 896dc4e8e5e2..24846adc76e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18872,13 +18872,10 @@ with pkgs;
+ 
+   inherit (callPackage ../applications/networking/cluster/terraform {})
+     terraform_0_8_5
+-    terraform_0_8_8
+-    terraform_0_9_11
+-    terraform_0_10_0;
++    terraform_0_8
++    terraform_0_9
++    terraform_0_10;
+ 
+-  terraform_0_8 = terraform_0_8_8;
+-  terraform_0_9 = terraform_0_9_11;
+-  terraform_0_10 = terraform_0_10_0;
+   terraform = terraform_0_9;
+ 
+   terraform-inventory = callPackage ../applications/networking/cluster/terraform-inventory {};
