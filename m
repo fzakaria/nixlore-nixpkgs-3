@@ -1,37 +1,35 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kotlin: 1.1.2-5 -> 1.1.4-2
-Date: Sat, 19 Aug 2017 13:12:31 +0000
-Message-ID: <28399.patch.a741ac5a1ee7@nixpkgs.nixlore.dev>
-In-Reply-To: <28399@nixpkgs.nixlore.dev>
-References: <28399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: 1.19.0 -> 1.19.2
+Date: Sat, 19 Aug 2017 13:12:58 +0000
+Message-ID: <28400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28399/commits/a741ac5a1ee7021c634170c75887db1547844c07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28400
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/kotlin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-index e23bee15e1bf..65c2125dfbca 100644
---- a/pkgs/development/compilers/kotlin/default.nix
-+++ b/pkgs/development/compilers/kotlin/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, makeWrapper, jre, unzip }:
- 
- stdenv.mkDerivation rec {
--  version = "1.1.2-5";
-+  version = "1.1.4-2";
-   name = "kotlin-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
--    sha256 = "0whfnn7wf8nil9lb8hl9bccjrzwf9zpbf8pz607zg9x3q8g01p9d";
-+    sha256 = "09sikwk5xxn4b30icbq28mjs4lm9xbj0bv5yjx75r165iz65g2cv";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28400
+base-commit: 0965a3a8a8e15b197615d151bfea1207b90bb513
