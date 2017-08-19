@@ -1,41 +1,31 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nginx: add possibility to compile reverse proxy with mail support
-Date: Sat, 19 Aug 2017 22:38:50 +0000
-Message-ID: <28417.patch.765f09a08c42@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nginx: enable stream support by default
+Date: Sat, 19 Aug 2017 22:38:51 +0000
+Message-ID: <28417.patch.731993ea95cd@nixpkgs.nixlore.dev>
 In-Reply-To: <28417@nixpkgs.nixlore.dev>
 References: <28417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28417/commits/765f09a08c421e6814df9730571f1511385eb9da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28417/commits/731993ea95cdd021651852a6a354bf1365e452b0
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+TCP proxying should be a default feature of nginx
 ---
- pkgs/servers/http/nginx/generic.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/http/nginx/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 41623c600f60..0f467efc26a5 100644
+index 0f467efc26a5..c79bbc989bc8 100644
 --- a/pkgs/servers/http/nginx/generic.nix
 +++ b/pkgs/servers/http/nginx/generic.nix
-@@ -1,6 +1,7 @@
+@@ -1,6 +1,6 @@
  { stdenv, fetchurl, fetchFromGitHub, openssl, zlib, pcre, libxml2, libxslt, expat
  , gd, geoip
- , withStream ? false
-+, withMail ? false
+-, withStream ? false
++, withStream ? true
+ , withMail ? false
  , modules ? []
  , hardening ? true
- , version, sha256, ...
-@@ -49,6 +50,10 @@ stdenv.mkDerivation {
-     "--with-stream_realip_module"
-     "--with-stream_ssl_module"
-     "--with-stream_ssl_preread_module"
-+  ] ++ optional withMail [
-+    "--with-mail"
-+    "--with-mail_ssl_module"
-+  ]
-     ++ optional (gd != null) "--with-http_image_filter_module"
-     ++ optional (elem stdenv.system (with platforms; linux ++ freebsd)) "--with-file-aio"
-     ++ map (mod: "--add-module=${mod.src}") modules;
