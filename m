@@ -1,48 +1,35 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keybase: 1.0.27 -> 1.0.28
-Date: Sat, 19 Aug 2017 19:39:17 +0000
-Message-ID: <28412.patch.5791a2574e1c@nixpkgs.nixlore.dev>
-In-Reply-To: <28412@nixpkgs.nixlore.dev>
-References: <28412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] browserpass: 1.0.5 -> 1.0.6
+Date: Sat, 19 Aug 2017 19:40:00 +0000
+Message-ID: <28413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28412/commits/5791a2574e1c04902eed97c318404337a49907ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28413
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keybase/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Upstream update
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index 474455258a4a..5294f32864d1 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "keybase-${version}";
--  version = "1.0.27";
-+  version = "1.0.28";
- 
-   goPackagePath = "github.com/keybase/client";
-   subPackages = [ "go/keybase" ];
-@@ -13,7 +13,7 @@ buildGoPackage rec {
-     owner  = "keybase";
-     repo   = "client";
-     rev    = "v${version}";
--    sha256 = "0s68awgaq32hl5rvcrnhn9i98dwh23kws0l4czcghyn6imx8h89i";
-+    sha256 = "03ldg7r0d9glccbx2xb3g3xyla82j5hkmmwfvzdqg43740l51mci";
-   };
- 
-   buildFlags = [ "-tags production" ];
-@@ -22,6 +22,6 @@ buildGoPackage rec {
-     homepage = https://www.keybase.io/;
-     description = "The Keybase official command-line utility and service.";
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ carlsverre np ];
-+    maintainers = with maintainers; [ carlsverre np rvolosatovs ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28413
+base-commit: 0e5ff829543ffa1e17527763175166b6ba1d9f38
