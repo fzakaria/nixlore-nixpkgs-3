@@ -1,15 +1,27 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] KDE Frameworks: 5.36 -> 5.37 and KDE Applications 17.04.3 -> 17.08.0
-Date: Sat, 19 Aug 2017 14:14:38 +0000
-Message-ID: <28366.c323525621@nixpkgs.nixlore.dev>
-In-Reply-To: <28366@nixpkgs.nixlore.dev>
-References: <28366@nixpkgs.nixlore.dev>
+Subject: Wine seems not to build in parallel
+Date: Sat, 19 Aug 2017 14:26:34 +0000
+Message-ID: <28405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28366#issuecomment-323525621
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28405
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Committed [upstream](https://phabricator.kde.org/D7413)
+## Issue description
+I gather from `nix-instantiate --eval '<nixpkgs>' -A wine.enableParallelBuilding` outputting `true` that wine should build in parallel. However, it does not seem to do so. This is a bit of an annoyance as it takes very long to build.
+
+### Steps to reproduce
+`nix-build -j9 '<nixpkgs>' -A wine --check` and in another terminal `watch pgrep -a gcc` — there only ever seems to be one process running.
+
+## Technical details
+
+- System: 17.03.1700.51a83266d1 (Gorilla)
+- Nix version: nix-env (Nix) 1.11.13
+- Nixpkgs version: "17.03.1700.51a83266d1"
+- Sandboxing enabled:  true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28405
