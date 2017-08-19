@@ -1,17 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: roaming laptop: network proxy configuration
-Date: Fri, 18 Aug 2017 19:09:26 +0000
-Message-ID: <27535.c323437066@nixpkgs.nixlore.dev>
-In-Reply-To: <27535@nixpkgs.nixlore.dev>
-References: <27535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
+Date: Sat, 19 Aug 2017 00:35:08 +0000
+Message-ID: <27344.c323488253@nixpkgs.nixlore.dev>
+In-Reply-To: <27344@nixpkgs.nixlore.dev>
+References: <27344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27535#issuecomment-323437066
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#issuecomment-323488253
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I did on my last laptop to manage this was run a squid proxy locally and point everything to it. When I changed networks/needed to change proxies, a script would rewrite its upstream proxy setting and restart it.
+Current blockers for building on Darwin with master:
 
-I'm still working out how to make that happen on Nix.
+- [x] #30238 (qt4)
+- [x] [gfortran](https://hydra.nixos.org/build/57639613) -> [fixed](https://hydra.nixos.org/build/59098957)
+
+Check compatibility with #29740 as change to GCC6 as default occurred after qt4-darwin broke. Changes probably apply to this on Darwin.
+
+
+also check how #27598 affects this.
+
+
+notes: 
+
+- pyqt4 fails in sandbox on darwin 10.11.6
+- hupper tests fail 
+- [new gr errors](https://gist.github.com/lukeadams/03133ffdaa51d2694348e8c23d607424)
