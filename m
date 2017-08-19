@@ -1,37 +1,36 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] busybox: 1.27.1 -> 1.27.2
-Date: Sat, 19 Aug 2017 13:18:55 +0000
-Message-ID: <28401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] busybox: 1.27.1 -> 1.27.2
+Date: Sat, 19 Aug 2017 13:18:56 +0000
+Message-ID: <28401.patch.09f591391290@nixpkgs.nixlore.dev>
+In-Reply-To: <28401@nixpkgs.nixlore.dev>
+References: <28401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28401/commits/09f591391290071ab953e1f58091bb9686507343
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/busybox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-@vcunat
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28401
-base-commit: 0a4d102b98e2b503f2717588248a8730e87712ce
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index bab8c5502de1..d12a81ed0d80 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -27,11 +27,11 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  name = "busybox-1.27.1";
++  name = "busybox-1.27.2";
+ 
+   src = fetchurl {
+     url = "http://busybox.net/downloads/${name}.tar.bz2";
+-    sha256 = "0dprylmcignrp29g41nkwr1b30v7i5x21lwymp3b93i1zd9sr468";
++    sha256 = "1pv3vs2w4l2wnw5qb0rkbpvjjdd1fwjv87miavqq0r0ynqbfajwx";
+   };
+ 
+   hardeningDisable = [ "format" ] ++ lib.optional enableStatic [ "fortify" ];
