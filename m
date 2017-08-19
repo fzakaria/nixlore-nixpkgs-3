@@ -1,35 +1,35 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minikube-kubernetes: 1.7.0 -> 1.7.3
-Date: Sat, 19 Aug 2017 13:12:10 +0000
-Message-ID: <28398.patch.14eb44d2b8b8@nixpkgs.nixlore.dev>
-In-Reply-To: <28398@nixpkgs.nixlore.dev>
-References: <28398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotlin: 1.1.2-5 -> 1.1.4-2
+Date: Sat, 19 Aug 2017 13:12:30 +0000
+Message-ID: <28399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28398/commits/14eb44d2b8b84c86b4a80fbb38304620b6cf4cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28399
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/minikube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-index 081811ecd646..0a3cede66f33 100644
---- a/pkgs/applications/networking/cluster/minikube/default.nix
-+++ b/pkgs/applications/networking/cluster/minikube/default.nix
-@@ -14,10 +14,10 @@ let
-   # instead, we download localkube ourselves and shove it into the minikube binary. The versions URL that minikube uses is
-   # currently https://storage.googleapis.com/minikube/k8s_releases.json
- 
--  localkube-version = "1.7.0";
-+  localkube-version = "1.7.3";
-   localkube-binary = fetchurl {
-     url = "https://storage.googleapis.com/minikube/k8sReleases/v${localkube-version}/localkube-linux-amd64";
--    sha256 = "1pp5bi0bpxxzrshvkv47hqs20jfx3gp1i1p3pw1rvzm5n1fn2q1a";
-+    sha256 = "1ay11321kg3waxzi9d885pr08hz97a8ajwk31kbfxlm3x5bk3jii";
-   };
- in buildGoPackage rec {
-   pname   = "minikube";
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28399
+base-commit: 0965a3a8a8e15b197615d151bfea1207b90bb513
