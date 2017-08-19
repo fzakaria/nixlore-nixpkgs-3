@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] busybox: 1.27.1 -> 1.27.2
-Date: Sat, 19 Aug 2017 18:18:18 +0000
-Message-ID: <28401.c323539370@nixpkgs.nixlore.dev>
-In-Reply-To: <28401@nixpkgs.nixlore.dev>
-References: <28401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 1.1.2-5 -> 1.1.4-2
+Date: Sat, 19 Aug 2017 18:22:27 +0000
+Message-ID: <28399.merged.1503166947@nixpkgs.nixlore.dev>
+In-Reply-To: <28399@nixpkgs.nixlore.dev>
+References: <28399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28401#issuecomment-323539370
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28399
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this change causes almost no rebuilds, so it could go to master directly...
+Merged into master as ecb492c694fa25740b5f6db289f0de40dd3d550c.
