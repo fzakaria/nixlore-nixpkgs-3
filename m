@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Regression_in_autofs:_cannot_open_mount_module_nfs_(/nix/st?= =?utf-8?q?ore/=E2=80=A6-autofs-5.1.3/lib/autofs/mount=5Fnfs.so:_undefined?= =?utf-8?q?_symbol:_xdr=5Fexports)?=
-Date: Sun, 20 Aug 2017 20:57:14 +0000
-Message-ID: <28282.c323611521@nixpkgs.nixlore.dev>
-In-Reply-To: <28282@nixpkgs.nixlore.dev>
-References: <28282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 10.55 -> 10.60
+Date: Sun, 20 Aug 2017 21:01:15 +0000
+Message-ID: <28256.c323611731@nixpkgs.nixlore.dev>
+In-Reply-To: <28256@nixpkgs.nixlore.dev>
+References: <28256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28282#issuecomment-323611521
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28256#issuecomment-323611731
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also experiencing this with systemd automounter
+The point of the policy is to make it easy to identify package updates in the commit log. Please refer to the contribution guidelines for more information about commit messages.
