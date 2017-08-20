@@ -1,17 +1,15 @@
-From: "bnikolic" <bnikolic@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Empy array workaround for native stdenv
-Date: Sun, 20 Aug 2017 20:56:00 +0000
-Message-ID: <28415.c323611456@nixpkgs.nixlore.dev>
-In-Reply-To: <28415@nixpkgs.nixlore.dev>
-References: <28415@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Regression_in_autofs:_cannot_open_mount_module_nfs_(/nix/st?= =?utf-8?q?ore/=E2=80=A6-autofs-5.1.3/lib/autofs/mount=5Fnfs.so:_undefined?= =?utf-8?q?_symbol:_xdr=5Fexports)?=
+Date: Sun, 20 Aug 2017 20:57:14 +0000
+Message-ID: <28282.c323611521@nixpkgs.nixlore.dev>
+In-Reply-To: <28282@nixpkgs.nixlore.dev>
+References: <28282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28415#issuecomment-323611456
-X-GitHub-Login: bnikolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28282#issuecomment-323611521
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've switched to staging. 
-
-@Ericson2314 : the remainder of the file uses set +u / set -u scopes for this workaround so I used the same.
+Also experiencing this with systemd automounter
