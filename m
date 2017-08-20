@@ -1,18 +1,15 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updating, fixing and improving dmd
-Date: Sun, 20 Aug 2017 16:52:03 +0000
-Message-ID: <27743.c323597223@nixpkgs.nixlore.dev>
-In-Reply-To: <27743@nixpkgs.nixlore.dev>
-References: <27743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver: 2.29 -> 2.31
+Date: Sun, 20 Aug 2017 20:04:07 +0000
+Message-ID: <27642.merged.1503259447@nixpkgs.nixlore.dev>
+In-Reply-To: <27642@nixpkgs.nixlore.dev>
+References: <27642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27743#issuecomment-323597223
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27642
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/28396 depends on the fixes in here.
-
-@FRidh Is there still something missing or can it be merged?
-I have created an issue for the failing CI. (see https://github.com/NixOS/nixpkgs/issues/28371)
+Merged into master as 8608d32ad62ece440ce33d7e7083f4c8237c8633.
