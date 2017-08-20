@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jeaye" <jeaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reduce Elm closure
-Date: Thu, 27 Jul 2017 13:13:23 +0000
-Message-ID: <15800.closed.1501161203@nixpkgs.nixlore.dev>
-In-Reply-To: <15800@nixpkgs.nixlore.dev>
-References: <15800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Seafile: service and refactor
+Date: Sun, 20 Aug 2017 01:27:31 +0000
+Message-ID: <15900.c323557367@nixpkgs.nixlore.dev>
+In-Reply-To: <15900@nixpkgs.nixlore.dev>
+References: <15900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15800
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15900#issuecomment-323557367
+X-GitHub-Login: jeaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Having a Seafile service in NixOS would be superb; thanks for this work!
