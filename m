@@ -1,37 +1,44 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: 1.14.2 -> 1.15.1
-Date: Sun, 20 Aug 2017 00:54:02 +0000
-Message-ID: <28419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: 1.14.2 -> 1.15.1
+Date: Sun, 20 Aug 2017 00:54:03 +0000
+Message-ID: <28419.patch.fe5faecab195@nixpkgs.nixlore.dev>
+In-Reply-To: <28419@nixpkgs.nixlore.dev>
+References: <28419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28419/commits/fe5faecab1954262194391df17bd99c88c570d0e
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This updates vscode to the latest stable release.
-Note that I updated the hashes on all three supported platforms, but only tested on Linux.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [*] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vscode/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28419
-base-commit: 0e5ff829543ffa1e17527763175166b6ba1d9f38
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index 18eb1803fd62..420fa23a10b5 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -2,7 +2,7 @@
+   makeWrapper, libXScrnSaver, libxkbfile }:
+ 
+ let
+-  version = "1.14.2";
++  version = "1.15.1";
+   channel = "stable";
+ 
+   plat = {
+@@ -12,9 +12,9 @@ let
+   }.${stdenv.system};
+ 
+   sha256 = {
+-    "i686-linux" = "0ladqwgy37imq957mmbdfslaxcnx8gcl9nb1q5p8r91vldvf31zd";
+-    "x86_64-linux" = "1nb9n6511v2p1nwcwh6kbpxgydfs66yn7q2nf1rmh42ha5yzqkja";
+-    "x86_64-darwin" = "0yk2yd8rzhmsh276xfgywp1gjjkvxypgnjhs8jaxvrgsj7aw1s39";
++    "i686-linux" = "09vvq02bsq6fdb0ibshn97kll43dpfmyq2dahl9gj02jlwardq27";
++    "x86_64-linux" = "1kg25i4kavmgivnk4w3dsbsnn9vncl5d2m0ds93f8qvmxpizwg21";
++    "x86_64-darwin" = "1fgjg7c9appp8v0ir7m2r3a3x4z0gx4na0p3d8j1x4pcs0kqy0qp";
+   }.${stdenv.system};
+ 
+   archive_fmt = if stdenv.system == "x86_64-darwin" then "zip" else "tar.gz";
