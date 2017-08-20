@@ -1,22 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: fix build
-Date: Sun, 20 Aug 2017 14:01:58 +0000
-Message-ID: <28421.c323586851@nixpkgs.nixlore.dev>
-In-Reply-To: <28421@nixpkgs.nixlore.dev>
-References: <28421@nixpkgs.nixlore.dev>
+Subject: Re: ibus-1.5.14 hangs during build (lt-emoji-parser never finishes)
+Date: Sun, 20 Aug 2017 14:10:26 +0000
+Message-ID: <28404.c323587335@nixpkgs.nixlore.dev>
+In-Reply-To: <28404@nixpkgs.nixlore.dev>
+References: <28404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28421#issuecomment-323586851
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28404#issuecomment-323587335
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> change ${qt5.qmake}/bin/qmake" to $NIX_QT5_TMP/bin/qmake", since this is the correct path to find qmake binary.
+Wrt b590b82: @svanderburg why was this backported to 17.03, were there security fixes or any other larger issue? Otherwise I'd prefer reverting this, as this obviously is causing some issues..
 
-Thanks for catching this. Referring directly to the store path for `qmake` was never correct.
-
-
-> removes nativeBuildInputs = [ qt5.qmake ];, which was added by @ttuegel . This change makes rstudio built again. Although I have no idea why removing qt5.qmake from nativeBuildInputs will fix the problem and I am not very sure if this is the correct fix (maybe this breaks cross compiling or something?).
-
-Including the `qt5.qmake` setup hook is required for `qmake` to find Qt during the build. I would be very surprised if the build succeeds without it. However, some builds only use `qmake` to find certain paths and not to do the actual build; possibly that is happening here. If it works, then it works.
+Wrt 38625a8: we had the same issue that is occuring now, as the emoji handling broke due to a emojione update and ibus changed the build to not use that anymore with this version update.
