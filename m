@@ -1,10 +1,12 @@
-From: "locdtm" <locdtm@users.noreply.github.com>
+From: "evujumenuk" <evujumenuk@mailinator.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] containers: automatically use user namespaces on supporting systems
-Date: Sun, 20 Aug 2017 18:58:15 +0000
-Message-ID: <28425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] containers: automatically use user namespaces on supporting systems
+Date: Sun, 20 Aug 2017 18:58:16 +0000
+Message-ID: <28425.patch.0d906b101f08@nixpkgs.nixlore.dev>
+In-Reply-To: <28425@nixpkgs.nixlore.dev>
+References: <28425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28425/commits/0d906b101f08c8b36d67d828dfe598eca925bfff
 X-GitHub-Login: locdtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,26 +15,20 @@ Content-Transfer-Encoding: 8bit
 On kernels that support user namespaces, `-U` enables their use. This is the default if `systemd-nspawn@.service` is used (which it isn't (yet) in `containers.nix`).
 
 Basically, a 16-bit subset (that is not 0-65535) of the 32-bit UID and GID spaces is chosen and used as the hosts' UID and GID segments the container's UID and GID ranges map to. The container's directory will be `chown`ed recursively to ensure that this works.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/containers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28425
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index 6adb2c1681a2..ab33fdbfabf1 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -123,7 +123,7 @@ let
+       EXIT_ON_REBOOT=1 \
+       exec ${config.systemd.package}/bin/systemd-nspawn \
+         --keep-unit \
+-        -M "$INSTANCE" -D "$root" $extraFlags \
++        -M "$INSTANCE" -D "$root" -U $extraFlags \
+         $EXTRA_NSPAWN_FLAGS \
+         --notify-ready=yes \
+         --bind-ro=/nix/store \
