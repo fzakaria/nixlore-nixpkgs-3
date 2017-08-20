@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: Use `configurePlatforms` to control --build, --host, and --target
-Date: Sun, 20 Aug 2017 19:58:41 +0000
-Message-ID: <28391.c323608092@nixpkgs.nixlore.dev>
-In-Reply-To: <28391@nixpkgs.nixlore.dev>
-References: <28391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browserpass: 1.0.5 -> 1.0.6
+Date: Sun, 20 Aug 2017 20:08:59 +0000
+Message-ID: <28413.merged.1503259739@nixpkgs.nixlore.dev>
+In-Reply-To: <28413@nixpkgs.nixlore.dev>
+References: <28413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28391#issuecomment-323608092
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28413
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made an attempt at laying the benefits in the binutils thread https://github.com/NixOS/nixpkgs/pull/28374#issuecomment-323598869
-
-Raspberry Pis are Arm v7? Then I might just be able to test this out.
+Merged into master as b37dab6f915c2a46360a88481ea1715bfb2cb90f.
