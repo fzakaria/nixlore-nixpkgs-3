@@ -1,18 +1,15 @@
-From: "coveralls" <coveralls@users.noreply.github.com>
+From: "cumber" <cumber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Slic3r: 1.2.7 -> 1.2.9
-Date: Wed, 16 Aug 2017 13:14:49 +0000
-Message-ID: <10533.c322766975@nixpkgs.nixlore.dev>
-In-Reply-To: <10533@nixpkgs.nixlore.dev>
-References: <10533@nixpkgs.nixlore.dev>
+Subject: Re: Lightdm does not "remember" user session
+Date: Sun, 20 Aug 2017 23:28:40 +0000
+Message-ID: <10349.c323618841@nixpkgs.nixlore.dev>
+In-Reply-To: <10349@nixpkgs.nixlore.dev>
+References: <10349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10533#issuecomment-322766975
-X-GitHub-Login: coveralls
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10349#issuecomment-323618841
+X-GitHub-Login: cumber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-[![Coverage Status](https://coveralls.io/builds/12858447/badge)](https://coveralls.io/builds/12858447)
-
-Changes Unknown when pulling **d8028930a0680d3a25d253736e6f811e917b287d on bobvanderlinden:slic3r-1.2.9** into ** on NixOS:master**.
+And this issue is back to affecting me too, now. It does give me a choice box, it's just sitting on "Other" (and there are no more options when I click on it), displaying a typeable username field underneath.
