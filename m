@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx service: reload instead of restart
-Date: Sat, 19 Aug 2017 21:50:13 +0000
-Message-ID: <24476.c323549686@nixpkgs.nixlore.dev>
-In-Reply-To: <24476@nixpkgs.nixlore.dev>
-References: <24476@nixpkgs.nixlore.dev>
+Subject: Re: xdg-open in plasma5 fails when multiple desktop files for the same firefox exist and some are invalid
+Date: Sun, 20 Aug 2017 07:48:04 +0000
+Message-ID: <24316.c323569682@nixpkgs.nixlore.dev>
+In-Reply-To: <24316@nixpkgs.nixlore.dev>
+References: <24316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24476#issuecomment-323549686
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24316#issuecomment-323569682
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz Did you make any progress on this?
+firefox now always has a nice symlink there
+
+other apps still have the issue tho (like chrome)
