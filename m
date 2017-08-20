@@ -1,51 +1,47 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: avarice missing libbfd dependency.
-Date: Sun, 20 Aug 2017 11:41:55 +0000
-Message-ID: <28422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cups service: Automatically detect Gutenprint in drivers
+Date: Sun, 20 Aug 2017 12:24:42 +0000
+Message-ID: <28423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28422
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28423
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-<pre>
-$ nix-build '&lt;nixpkgs&gt;' -A avarice
-/nix/store/xb4xl89rj5yqxqqc2s4zc5w195xk19w0-avarice-2.13
-[~]$ cd result
-[~/result]$ ls
-bin  share
-[~/result]$ cd bin
-[:~/result/bin]$ ls
-avarice  ice-gdb  ice-insight  kill-avarice  start-avarice
-[~/result/bin]$ ./avarice
-./avarice: error while loading shared libraries: libbfd-2.28.so: cannot open shared object file: No such file or directory
-[~/result/bin]$ ldd ./avarice
-	linux-vdso.so.1 (0x00006e7aec864000)
-	libusb-0.1.so.4 => /nix/store/2z2mmx0b7zqr2f4sqai3xj78nb5c9wm1-libusb-compat-0.1.5/lib/libusb-0.1.so.4 (0x00006e7aec43d000)
-	libbfd-2.28.so => not found
-	libdl.so.2 => /nix/store/l48biijfr1j6d5kdg911051x2phfjrz7-glibc-2.25/lib/libdl.so.2 (0x00006e7aec239000)
-	libstdc++.so.6 => /nix/store/mq1hf5fz1dwcmq8q0gng3cx35qdbi9fk-gcc-4.9.4-lib/lib/libstdc++.so.6 (0x00006e7aebf30000)
-	libm.so.6 => /nix/store/l48biijfr1j6d5kdg911051x2phfjrz7-glibc-2.25/lib/libm.so.6 (0x00006e7aebc1d000)
-	libgcc_s.so.1 => /nix/store/l48biijfr1j6d5kdg911051x2phfjrz7-glibc-2.25/lib/libgcc_s.so.1 (0x00006e7aeba07000)
-	libc.so.6 => /nix/store/l48biijfr1j6d5kdg911051x2phfjrz7-glibc-2.25/lib/libc.so.6 (0x00006e7aeb668000)
-	libusb-1.0.so.0 => /nix/store/5r1g0zm13s8wq667l0myvg3smxmg9zsh-libusb-1.0.20/lib/libusb-1.0.so.0 (0x00006e7aeb44f000)
-	libudev.so.1 => /nix/store/nvzg17v5vn2awbimflw6lrfb8gbdrwq0-systemd-233-lib/lib/libudev.so.1 (0x00006e7aec83c000)
-	libpthread.so.0 => /nix/store/l48biijfr1j6d5kdg911051x2phfjrz7-glibc-2.25/lib/libpthread.so.0 (0x00006e7aeb231000)
-	/nix/store/l48biijfr1j6d5kdg911051x2phfjrz7-glibc-2.25/lib/ld-linux-x86-64.so.2 (0x00006e7aec643000)
-	libresolv.so.2 => /nix/store/l48biijfr1j6d5kdg911051x2phfjrz7-glibc-2.25/lib/libresolv.so.2 (0x00006e7aeb01b000)
-	libcap.so.2 => /nix/store/jdw077mgjw7zhcnvr5wi6ifx5vliisb9-libcap-2.25-lib/lib/libcap.so.2 (0x00006e7aeae16000)
-	librt.so.1 => /nix/store/l48biijfr1j6d5kdg911051x2phfjrz7-glibc-2.25/lib/librt.so.1 (0x00006e7aeac0e000)
-</pre>
+###### Motivation for this change
 
-## Technical details
+See #28273 or the commit message.
 
-<pre>
-$ nixos-version
-17.09pre111447.a7c8f5e419 (Hummingbird)
-</pre>
+TODO:
+- [x] Should we remove the old option or leave it there?
+- [x] Mention this in the changelog?
+  - Probably unnecessary since this change is backwards compatible and prints a warning
+
+Advantages:
+- Using a customized `gutenprint` derivation in `drivers` should be possible.
+- Consistency (Gutenprint isn't an exception anymore).
+
+Disadvantages:
+- Adding a `gutenprint` derivation to `drivers` will cause automatic PPD updates (which isn't obvious from the description - This shouldn't be a problem though)
+- Some people will have to change their config or they will get an annoying warning.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28422
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28423
+base-commit: 2639bcee5d63a0c81dc1e66fd3fc463344dd9d7b
