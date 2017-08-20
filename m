@@ -1,27 +1,17 @@
-From: "grantwwu" <grantwwu@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix #27757: Make Deluge only available under Python 2
-Date: Sun, 20 Aug 2017 07:33:16 +0000
-Message-ID: <27972.rc134108513@nixpkgs.nixlore.dev>
-In-Reply-To: <27972.rc131529539@nixpkgs.nixlore.dev>
-References: <27972@nixpkgs.nixlore.dev> <27972.rc131529539@nixpkgs.nixlore.dev>
+Subject: Re: ibus-setup-hangul in ibus-hangul not working
+Date: Sun, 20 Aug 2017 11:04:00 +0000
+Message-ID: <27619.c323578040@nixpkgs.nixlore.dev>
+In-Reply-To: <27619@nixpkgs.nixlore.dev>
+References: <27619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27972#discussion_r134108513
-X-GitHub-Login: grantwwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27619#issuecomment-323578040
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1610,7 +1610,9 @@ with pkgs;
->  
->    ddrescue = callPackage ../tools/system/ddrescue { };
->  
-> -  deluge = python2Packages.deluge; # Package should be moved out of python-packages.nix
-> +  deluge = callPackage ../applications/networking/p2p/deluge {
-> +    pythonPackages = python2Packages;
+Might be due to 66b05cd4e68408bf9026bb304f344b87c66feec3.
 
-I'm asking mainly what we should do with these packages:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L1223
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L6667
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L13524
+@abbradar What was the reason to remove `pygobject3` from `ibus-hangul` dependencies?
