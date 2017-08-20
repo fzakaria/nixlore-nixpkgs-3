@@ -1,17 +1,18 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ibus-setup-hangul in ibus-hangul not working
-Date: Sun, 20 Aug 2017 11:04:00 +0000
-Message-ID: <27619.c323578040@nixpkgs.nixlore.dev>
-In-Reply-To: <27619@nixpkgs.nixlore.dev>
-References: <27619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updating, fixing and improving dmd
+Date: Sun, 20 Aug 2017 16:52:03 +0000
+Message-ID: <27743.c323597223@nixpkgs.nixlore.dev>
+In-Reply-To: <27743@nixpkgs.nixlore.dev>
+References: <27743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27619#issuecomment-323578040
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27743#issuecomment-323597223
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be due to 66b05cd4e68408bf9026bb304f344b87c66feec3.
+https://github.com/NixOS/nixpkgs/pull/28396 depends on the fixes in here.
 
-@abbradar What was the reason to remove `pygobject3` from `ibus-hangul` dependencies?
+@FRidh Is there still something missing or can it be merged?
+I have created an issue for the failing CI. (see https://github.com/NixOS/nixpkgs/issues/28371)
