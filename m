@@ -1,15 +1,15 @@
-From: "kiloreux" <kiloreux@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 10.55 -> 10.60
-Date: Sun, 20 Aug 2017 20:30:53 +0000
-Message-ID: <28256.c323609953@nixpkgs.nixlore.dev>
-In-Reply-To: <28256@nixpkgs.nixlore.dev>
-References: <28256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-with-extensions: init at 1.10.2
+Date: Sun, 20 Aug 2017 20:33:41 +0000
+Message-ID: <28177.merged.1503261221@nixpkgs.nixlore.dev>
+In-Reply-To: <28177@nixpkgs.nixlore.dev>
+References: <28177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28256#issuecomment-323609953
-X-GitHub-Login: kiloreux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28177
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor not sure what you mean ?
+Merged into master as 61aa254204c83f8a3728547a41390cfd9f5d5771.
