@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solvespace: 2.3-20170416 -> 2.3-20170808
-Date: Sun, 20 Aug 2017 20:17:32 +0000
-Message-ID: <28339.merged.1503260252@nixpkgs.nixlore.dev>
-In-Reply-To: <28339@nixpkgs.nixlore.dev>
-References: <28339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Backport google-chrome and chromium to release-17.03
+Date: Sun, 20 Aug 2017 20:17:39 +0000
+Message-ID: <28389.c323609207@nixpkgs.nixlore.dev>
+In-Reply-To: <28389@nixpkgs.nixlore.dev>
+References: <28389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28339
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28389#issuecomment-323609207
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 417c1ed4f1a743cbfe8f0d90f2aa80dd328d8c0b.
+Backport commits should be done with "git cherry-pick -x ...", so we know where they come from and that they don't have to be forward ported to master.
