@@ -1,37 +1,38 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Version bumps: tcpdump, valgrind, qjson, rmlint, rawdog
-Date: Mon, 21 Aug 2017 21:17:36 +0000
-Message-ID: <28451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] valgrind: 3.12.0 -> 3.13.0
+Date: Mon, 21 Aug 2017 21:17:37 +0000
+Message-ID: <28451.patch.ec22741307d2@nixpkgs.nixlore.dev>
+In-Reply-To: <28451@nixpkgs.nixlore.dev>
+References: <28451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28451/commits/ec22741307d21ab8f85ae59a6cb044b5b89056d9
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-tcpdump: 4.9.0 -> 4.9.1
-valgrind: 3.12.0 -> 3.13.0
-qjson: 0.8.1 -> 0.9.0
-rmlint: 2.4.4 -> 2.6.1
-rawdog: 2.21 -> 2.22
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fetching from sourceware, as linked on http://valgrind.org/downloads/
 ---
+ pkgs/development/tools/analysis/valgrind/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28451
-base-commit: b6014cc463374962003e9036022512219b3a6197
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index 80e3fdfc8072..21dba34e8843 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, fetchpatch, perl, gdb, llvm, cctools, xnu, bootstrap_cmds }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "valgrind-3.12.0";
++  name = "valgrind-3.13.0";
+ 
+   src = fetchurl {
+-    url = "http://valgrind.org/downloads/${name}.tar.bz2";
+-    sha256 = "18bnrw9b1d55wi1wnl68n25achsp9w48n51n1xw4fwjjnaal7jk7";
++    url = "https://sourceware.org/pub/valgrind/${name}.tar.bz2";
++    sha256 = "0fqc3684grrbxwsic1rc5ryxzxmigzjx9p5vf3lxa37h0gpq0rnp";
+   };
+ 
+   outputs = [ "out" "dev" "man" "doc" ];
