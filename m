@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Empy array workaround for native stdenv
-Date: Mon, 21 Aug 2017 21:21:30 +0000
-Message-ID: <28415.c323856282@nixpkgs.nixlore.dev>
-In-Reply-To: <28415@nixpkgs.nixlore.dev>
-References: <28415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [17.03] firefox: 54.02 -> 55.0.2
+Date: Mon, 21 Aug 2017 21:34:13 +0000
+Message-ID: <28450.c323859185@nixpkgs.nixlore.dev>
+In-Reply-To: <28450@nixpkgs.nixlore.dev>
+References: <28450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28415#issuecomment-323856282
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28450#issuecomment-323859185
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah OK. So yes then it would be be the user of native stdenv's responsibility to have a new enough bash. I think that's fair once we clean our own house re the bootstrap tools and `nix-shell`.
+Doesn't build yet:
+DEBUG: configure:10890:23: error: #error "Insufficient libpng version (10629 required)."
