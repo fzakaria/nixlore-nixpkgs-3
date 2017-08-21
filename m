@@ -1,27 +1,30 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: Newstyle setup vars
-Date: Mon, 21 Aug 2017 20:24:45 +0000
-Message-ID: <28448.rc134322730@nixpkgs.nixlore.dev>
-In-Reply-To: <28448.patch.43e113739786@nixpkgs.nixlore.dev>
-References: <28448@nixpkgs.nixlore.dev> <28448.patch.43e113739786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sha1collisiondetection: 1.0.1 -> 1.0.3
+Date: Mon, 21 Aug 2017 20:28:02 +0000
+Message-ID: <28449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28448#discussion_r134322730
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28449
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
-> @@ -97,10 +97,12 @@ ccWrapper_addCVars () {
-> [...]
-> -    role="BUILD_"
-> +    role='BUILD_'
-> +    role_post='_FOR_BUILD'
->  else
->      export NIX_CC_WRAPPER_@infixSalt@_TARGET_HOST=1
-> -    role=""
-> +    role=''
-> +    role_post=''
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-We could probably make this `'_FOR_HOST`, but I doubt that's necessary / I don't particularly want to deal with more native breakage.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28449
+base-commit: 50a9f98c42b64ad084853db312b7fb265de4a157
