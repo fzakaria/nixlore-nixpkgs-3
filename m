@@ -1,17 +1,23 @@
-From: "tad-lispy" <tad-lispy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atom editor's Git integration not working
-Date: Mon, 21 Aug 2017 16:31:44 +0000
-Message-ID: <28436.c323792559@nixpkgs.nixlore.dev>
-In-Reply-To: <28436@nixpkgs.nixlore.dev>
-References: <28436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: Empy array workaround for native stdenv
+Date: Mon, 21 Aug 2017 16:35:33 +0000
+Message-ID: <28415.rc134278286@nixpkgs.nixlore.dev>
+In-Reply-To: <28415.rc134277070@nixpkgs.nixlore.dev>
+References: <28415@nixpkgs.nixlore.dev> <28415.rc134277070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28436#issuecomment-323792559
-X-GitHub-Login: tad-lispy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28415#discussion_r134278286
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can I test it locally? I suppose I need to clone this report, checkout your PR and use `nix-shell` somehow, but how do I point it to use the expression from the PR?
+> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+> @@ -121,7 +121,7 @@ if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ]; then
+>      # It's important to add the rpath in the order of -L..., so
+>      # the link time chosen objects will be those of runtime linking.
+>      declare -A rpaths
+> -    for dir in "${libDirs[@]}"; do
+> +    for dir in ${libDirs+"${libDirs[@]}"}; do
 
-I'm a total noob and a monkey when it comes to Nix and NixOS 🐒
+@edolstra we can get rid of this as soon as we bump the bootstrap tools to 4.4 bash. Unlike `setup.sh`, this doesn't ever run in system bash due to leaky `nix-shell`.
