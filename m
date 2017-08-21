@@ -1,46 +1,39 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tcpdump: 4.9.0 -> 4.9.1
-Date: Mon, 21 Aug 2017 21:17:38 +0000
-Message-ID: <28451.patch.e898d5e9773a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] qjson: 0.8.1 -> 0.9.0
+Date: Mon, 21 Aug 2017 21:17:39 +0000
+Message-ID: <28451.patch.917f6df3b268@nixpkgs.nixlore.dev>
 In-Reply-To: <28451@nixpkgs.nixlore.dev>
 References: <28451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28451/commits/e898d5e9773ac47f460b760561012eee83563c30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28451/commits/917f6df3b268ffcf33cb5d08e2c557e00b0e30cf
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fetch from GitHub instead of debian mirror
 ---
- pkgs/tools/networking/tcpdump/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/qjson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/tcpdump/default.nix b/pkgs/tools/networking/tcpdump/default.nix
-index a7130a3891b9..77e74569ee55 100644
---- a/pkgs/tools/networking/tcpdump/default.nix
-+++ b/pkgs/tools/networking/tcpdump/default.nix
-@@ -1,15 +1,16 @@
--{ stdenv, fetchurl, libpcap, enableStatic ? false
-+{ stdenv, fetchFromGitHub, libpcap, enableStatic ? false
- , hostPlatform
- }:
+diff --git a/pkgs/development/libraries/qjson/default.nix b/pkgs/development/libraries/qjson/default.nix
+index 6ab134a03064..29202396c058 100644
+--- a/pkgs/development/libraries/qjson/default.nix
++++ b/pkgs/development/libraries/qjson/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, cmake, qt4 }:
  
  stdenv.mkDerivation rec {
-   name = "tcpdump-${version}";
--  version = "4.9.0";
-+  version = "4.9.1";
+-  version = "0.8.1";
++  version = "0.9.0";
+   name = "qjson-${version}";
  
--  src = fetchurl {
--    #url = "http://www.tcpdump.org/release/${name}.tar.gz";
--    url = "mirror://debian/pool/main/t/tcpdump/tcpdump_${version}.orig.tar.gz";
--    sha256 = "0pjsxsy8l71i813sa934cwf1ryp9xbr7nxwsvnzavjdirchq3sga";
-+  src = fetchFromGitHub rec {
-+    owner = "the-tcpdump-group";
-+    repo = "tcpdump";
-+    rev = "${repo}-${version}";
-+    sha256 = "1vzrvn1q7x28h18yskqc390y357pzpg5xd3pzzj4xz3llnvsr64p";
+   src = fetchFromGitHub {
+     owner = "flavio";
+     repo = "qjson";
+     rev = "${version}";
+-    sha256 = "1rb3ydrhyd4bczqzfv0kqpi2mx4hlpq1k8jvnwpcmvyaypqpqg59";
++    sha256 = "1f4wnxzx0qdmxzc7hqk28m0sva7z9p9xmxm6aifvjlp0ha6pmfxs";
    };
  
-   buildInputs = [ libpcap ];
+   buildInputs = [ cmake qt4 ];
