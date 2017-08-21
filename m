@@ -1,43 +1,38 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sha1collisiondetection: 1.0.1 -> 1.0.3
-Date: Mon, 21 Aug 2017 20:28:03 +0000
-Message-ID: <28449.patch.32127361e6ee@nixpkgs.nixlore.dev>
-In-Reply-To: <28449@nixpkgs.nixlore.dev>
-References: <28449@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] [17.03] firefox: 54.02 -> 55.0.2
+Date: Mon, 21 Aug 2017 20:29:49 +0000
+Message-ID: <28450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28449/commits/32127361e6ee16f83b5531c0ba2627791f92859a
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28450
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/security/sha1collisiondetection/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/sha1collisiondetection/default.nix b/pkgs/tools/security/sha1collisiondetection/default.nix
-index de1796f431d3..38da14484147 100644
---- a/pkgs/tools/security/sha1collisiondetection/default.nix
-+++ b/pkgs/tools/security/sha1collisiondetection/default.nix
-@@ -1,15 +1,14 @@
- { stdenv, fetchFromGitHub, libtool, which }:
- 
- stdenv.mkDerivation  rec {
--  pname = "sha1collisiondetection";
--  version = "1.0.1";
--  name = "${pname}-${version}";
-+  name = "sha1collisiondetection-${version}";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "cr-marcstevens";
--    repo = pname;
--    rev = "development-v${version}";
--    sha256 = "09vd5mgclcdx7yq3kwzxy1z7pbxcp0xljfly7hy4ixahmnn290h6";
-+    repo = "sha1collisiondetection";
-+    rev = "stable-v${version}";
-+    sha256 = "0xn31hkkqs0kj9203rzx6w4nr0lq8fnrlm5i76g0px3q4v2dzw1s";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+Firefox update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Note: I'm unable to test the build on my local system due to low battery issues, so I have to rely on the CI check.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28450
+base-commit: dad3c2231cfbcdf5ccb6fe74097320fee4b0f91e
