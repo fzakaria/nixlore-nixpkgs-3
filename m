@@ -1,38 +1,36 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] [17.03] firefox: 54.02 -> 55.0.2
-Date: Mon, 21 Aug 2017 20:29:49 +0000
-Message-ID: <28450@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] libpng: 1.6.28 -> 1.6.29
+Date: Mon, 21 Aug 2017 20:29:50 +0000
+Message-ID: <28450.patch.d65603851a0d@nixpkgs.nixlore.dev>
+In-Reply-To: <28450@nixpkgs.nixlore.dev>
+References: <28450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28450/commits/d65603851a0d931dc0effc8721b4d75fc2514a99
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Firefox update
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 6230bfa123ee48e6eb62d3033f928edce9c13b82)
 ---
+ pkgs/development/libraries/libpng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Note: I'm unable to test the build on my local system due to low battery issues, so I have to rely on the CI check.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28450
-base-commit: dad3c2231cfbcdf5ccb6fe74097320fee4b0f91e
+diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+index 545c58f976e9..92e0fa339b24 100644
+--- a/pkgs/development/libraries/libpng/default.nix
++++ b/pkgs/development/libraries/libpng/default.nix
+@@ -3,10 +3,10 @@
+ assert zlib != null;
+ 
+ let
+-  version = "1.6.28";
++  version = "1.6.29";
+   patchVersion = "1.6.26";
+   # patchVersion = version;
+-  sha256 = "0ylgyx93hnk38haqrh8prd3ax5ngzwvjqw5cxw7p9nxmwsfyrlyq";
++  sha256 = "0fgjqp7x6jynacmqh6dj72cn6nnf6yxjfqqqfsxrx0pyx22bcia2";
+   patch_src = fetchurl {
+     url = "mirror://sourceforge/libpng-apng/libpng-${patchVersion}-apng.patch.gz";
+     sha256 = "0b6p2k4afvhk1svargpllcvhxb4g3p857wkqk85cks0yv42ckph1";
