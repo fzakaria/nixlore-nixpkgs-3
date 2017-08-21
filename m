@@ -1,23 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add ABC verifier library in addition to the executable.
-Date: Sun, 20 Aug 2017 21:14:52 +0000
-Message-ID: <27198.rc134126584@nixpkgs.nixlore.dev>
-In-Reply-To: <27198.rc128893045@nixpkgs.nixlore.dev>
-References: <27198@nixpkgs.nixlore.dev> <27198.rc128893045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Improved makeOverridable
+Date: Mon, 21 Aug 2017 00:52:05 +0000
+Message-ID: <27319.c323623422@nixpkgs.nixlore.dev>
+In-Reply-To: <27319@nixpkgs.nixlore.dev>
+References: <27319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27198#discussion_r134126584
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-323623422
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/abc/libabc.nix b/pkgs/applications/science/logic/abc/libabc.nix
-> @@ -30,6 +30,6 @@ stdenv.mkDerivation rec {
->      homepage    = "https://people.eecs.berkeley.edu/~alanmi/abc/abc.htm";
->      license     = stdenv.lib.licenses.mit;
->      platforms   = stdenv.lib.platforms.unix;
-> -    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
-> +    maintainers = [ ];
+@nbp I could be misunderstanding your comment, but the problem this PR solves isn't that you couldn't use `extend` inside the package set. The problem that currently exists is that anyone with a `haskellPackages` is not able to call `extend` on it without then losing the `override` function. The `extend` that currently exists on `haskellPackages` is just broken. The changes made in this PR are necessary to fix it, because the current model for `extend` in `haskellPackages` ignores `override` entirely.
 
-@kwquick that's about the extent of it, if you're still up for it please consider adding yourself as the maintainer.
+That said, I will agree that it ought to be inadvisable for a package set's definition to make use of its own `extend`, so I could see an argument for removing the "output" stuff in `callPackageWithOutputWith` from this PR.
