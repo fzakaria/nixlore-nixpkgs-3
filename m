@@ -1,23 +1,15 @@
-From: "NWuensche" <NWuensche@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Where is the Cups Log FIle?
-Date: Mon, 21 Aug 2017 14:12:57 +0000
-Message-ID: <28440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix ruby built
+Date: Mon, 21 Aug 2017 14:14:05 +0000
+Message-ID: <28083.c323753285@nixpkgs.nixlore.dev>
+In-Reply-To: <28083@nixpkgs.nixlore.dev>
+References: <28083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28440
-X-GitHub-Login: NWuensche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28083#issuecomment-323753285
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-
-I'm trying to set up my Printer and need therefore the log from cups. However, I added `services.printing.extraConf = ''LogLevel debug'';` to my configuration.nix, rebuilt, but I can't find this log file. Could someone please explain where one can find it? 
-
-Thanks in advance,
-Niklas
-
-https://github.com/NixOS/nixpkgs/blob/f4c3bdc1dfdc2418b7b9f908cb254e9fdd883b44/nixos/modules/services/printing/cupsd.nix#L69
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/28440
+did you reboot your machine after upgrade to 17.03?
