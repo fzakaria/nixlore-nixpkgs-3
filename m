@@ -1,36 +1,39 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcl: 1.4.0 -> 1.5.0
-Date: Mon, 21 Aug 2017 07:12:10 +0000
-Message-ID: <28433.patch.061d934a5799@nixpkgs.nixlore.dev>
-In-Reply-To: <28433@nixpkgs.nixlore.dev>
-References: <28433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abiword: 3.0.1 -> 3.0.2
+Date: Mon, 21 Aug 2017 07:34:33 +0000
+Message-ID: <28434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28433/commits/061d934a57999007ea48a8e69554c938a84db0a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28434
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/abcl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
-index 678cdcc22ccf..c48b36e5aba5 100644
---- a/pkgs/development/compilers/abcl/default.nix
-+++ b/pkgs/development/compilers/abcl/default.nix
-@@ -2,11 +2,11 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "abcl";
--  version = "1.4.0";
-+  version = "1.5.0";
-   # or fetchFromGitHub(owner,repo,rev) or fetchgit(rev)
-   src = fetchurl {
-     url = "https://common-lisp.net/project/armedbear/releases/${version}/${pname}-src-${version}.tar.gz";
--    sha256 = "1y4nixm1459ch6226ikdilcsf91c2rg1d82cqqmcn24kfjl1m62i";
-+    sha256 = "1hhvcg050nfpjbdmskc1cv2j38qi6qfl77a61b5cxx576kbff3lj";
-   };
-   configurePhase = ''
-     mkdir nix-tools
+Abiword did not build with GCC6, so I grabbed a patch.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Somebody needs to test this, it works fine for me but the document background flickers, which I blame on my setup.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28434
+base-commit: 746979e0fc0c5043838962a67afd1baad017ee96
