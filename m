@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: Empy array workaround for native stdenv
-Date: Mon, 21 Aug 2017 16:35:33 +0000
-Message-ID: <28415.rc134278286@nixpkgs.nixlore.dev>
+Date: Mon, 21 Aug 2017 16:37:19 +0000
+Message-ID: <28415.rc134278648@nixpkgs.nixlore.dev>
 In-Reply-To: <28415.rc134277070@nixpkgs.nixlore.dev>
 References: <28415@nixpkgs.nixlore.dev> <28415.rc134277070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28415#discussion_r134278286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28415#discussion_r134278648
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    for dir in "${libDirs[@]}"; do
 > +    for dir in ${libDirs+"${libDirs[@]}"}; do
 
-@edolstra we can get rid of this as soon as we bump the bootstrap tools to 4.4 bash. Unlike `setup.sh`, this doesn't ever run in system bash due to leaky `nix-shell`.
+It is indeed ugly, but it really has helped me catch all sorts of bugs---and we've been changing stdenv and cc-wrapper more lately than we have in years. My takeaway then is the maintainability benefit is ongoing, but the ugliness is temporary, so it's a clear win.
