@@ -1,44 +1,32 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cc-wrapper: Don't leave CMD defined after setup hook
-Date: Mon, 21 Aug 2017 20:15:12 +0000
-Message-ID: <28448.patch.994cb768506d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cc-wrapper: Export env vars for objdump and readelf in setup-hook
+Date: Mon, 21 Aug 2017 20:15:13 +0000
+Message-ID: <28448.patch.f4cb1e2ffccb@nixpkgs.nixlore.dev>
 In-Reply-To: <28448@nixpkgs.nixlore.dev>
 References: <28448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28448/commits/994cb768506d827f03295d23b2cb672aa00c00f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28448/commits/f4cb1e2ffccbc3ef2ef57866869b81d61b6a2529
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rename to `cmd` too, as uppercase typically means the variable is
-exported.
+Also fix alphabetical order
 ---
- pkgs/build-support/cc-wrapper/setup-hook.sh | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/build-support/cc-wrapper/setup-hook.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
-index a8f29bd5877d..c55bcf75a9e8 100644
+index c55bcf75a9e8..4b4c40dd1c16 100644
 --- a/pkgs/build-support/cc-wrapper/setup-hook.sh
 +++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
-@@ -138,15 +138,15 @@ export NIX_${role}CC=@out@
- export ${role}CC=@named_cc@
+@@ -139,7 +139,7 @@ export ${role}CC=@named_cc@
  export ${role}CXX=@named_cxx@
  
--for CMD in \
-+for cmd in \
-     ar as nm objcopy ranlib strip strings size ld windres
+ for cmd in \
+-    ar as nm objcopy ranlib strip strings size ld windres
++    ar as ld nm objcopy objdump readelf ranlib strip strings size windres
  do
      if
--        PATH=$_PATH type -p "@targetPrefix@$CMD" > /dev/null
-+        PATH=$_PATH type -p "@targetPrefix@${cmd}" > /dev/null
-     then
--        export "${role}$(echo "$CMD" | tr "[:lower:]" "[:upper:]")=@targetPrefix@${CMD}";
-+        export "${role}$(echo "$cmd" | tr "[:lower:]" "[:upper:]")=@targetPrefix@${cmd}";
-     fi
- done
- 
- # No local scope in sourced file
--unset role
-+unset -v role cmd
+         PATH=$_PATH type -p "@targetPrefix@${cmd}" > /dev/null
