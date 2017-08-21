@@ -1,40 +1,44 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cc-wrapper: Newstyle setup vars
-Date: Mon, 21 Aug 2017 20:15:11 +0000
-Message-ID: <28448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cc-wrapper: Don't leave CMD defined after setup hook
+Date: Mon, 21 Aug 2017 20:15:12 +0000
+Message-ID: <28448.patch.994cb768506d@nixpkgs.nixlore.dev>
+In-Reply-To: <28448@nixpkgs.nixlore.dev>
+References: <28448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28448/commits/994cb768506d827f03295d23b2cb672aa00c00f5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I suspect this change might be needed for building GCC. I incorporated this into https://github.com/NixOS/nixpkgs/pull/26805, tested https://hydra.nixos.org/jobset/nixpkgs/ericson2314-cross-trunk per https://github.com/NixOS/nixpkgs/pull/30882 this is needed, and in https://github.com/NixOS/nixpkgs/pull/30882#issuecomment-346022433 @dezgeg agrees we should be doing this across the board for cross.
-
-Also threw in cleaning up the `CMD` env var, which @edolstra mentioned once, and two missing env vars for more binutils tools.
-
-###### Things done
-
-It's all these changes have been tested tested as part of various PRs. I started a stdenv build of this PR in particular as quick smoke check.
-
--  [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Rename to `cmd` too, as uppercase typically means the variable is
+exported.
 ---
+ pkgs/build-support/cc-wrapper/setup-hook.sh | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28448
-base-commit: 8b53b2ec2c7ec4d87b8d27df7fe0c85812e29bf5
+diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+index a8f29bd5877d..c55bcf75a9e8 100644
+--- a/pkgs/build-support/cc-wrapper/setup-hook.sh
++++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
+@@ -138,15 +138,15 @@ export NIX_${role}CC=@out@
+ export ${role}CC=@named_cc@
+ export ${role}CXX=@named_cxx@
+ 
+-for CMD in \
++for cmd in \
+     ar as nm objcopy ranlib strip strings size ld windres
+ do
+     if
+-        PATH=$_PATH type -p "@targetPrefix@$CMD" > /dev/null
++        PATH=$_PATH type -p "@targetPrefix@${cmd}" > /dev/null
+     then
+-        export "${role}$(echo "$CMD" | tr "[:lower:]" "[:upper:]")=@targetPrefix@${CMD}";
++        export "${role}$(echo "$cmd" | tr "[:lower:]" "[:upper:]")=@targetPrefix@${cmd}";
+     fi
+ done
+ 
+ # No local scope in sourced file
+-unset role
++unset -v role cmd
