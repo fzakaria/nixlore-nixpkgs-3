@@ -1,23 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "tad-lispy" <tad-lispy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Empy array workaround for native stdenv
-Date: Mon, 21 Aug 2017 16:29:42 +0000
-Message-ID: <28415.rc134277070@nixpkgs.nixlore.dev>
-In-Reply-To: <28415.patch.ad8d5649a24b@nixpkgs.nixlore.dev>
-References: <28415@nixpkgs.nixlore.dev> <28415.patch.ad8d5649a24b@nixpkgs.nixlore.dev>
+Subject: Re: Atom editor's Git integration not working
+Date: Mon, 21 Aug 2017 16:31:44 +0000
+Message-ID: <28436.c323792559@nixpkgs.nixlore.dev>
+In-Reply-To: <28436@nixpkgs.nixlore.dev>
+References: <28436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28415#discussion_r134277070
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28436#issuecomment-323792559
+X-GitHub-Login: tad-lispy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-> @@ -121,7 +121,7 @@ if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ]; then
->      # It's important to add the rpath in the order of -L..., so
->      # the link time chosen objects will be those of runtime linking.
->      declare -A rpaths
-> -    for dir in "${libDirs[@]}"; do
-> +    for dir in ${libDirs+"${libDirs[@]}"}; do
+How can I test it locally? I suppose I need to clone this report, checkout your PR and use `nix-shell` somehow, but how do I point it to use the expression from the PR?
 
-Ugh. The ugliness of this kind of construct makes me seriously reconsider whether `set -u` is desirable.
+I'm a total noob and a monkey when it comes to Nix and NixOS 🐒
