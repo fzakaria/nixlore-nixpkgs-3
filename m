@@ -1,57 +1,46 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] rmlint: 2.4.4 -> 2.6.1
-Date: Mon, 21 Aug 2017 21:17:40 +0000
-Message-ID: <28451.patch.fdc8a00c33f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] rawdog: 2.21 -> 2.22, http -> https
+Date: Mon, 21 Aug 2017 21:17:41 +0000
+Message-ID: <28451.patch.869b578aefe2@nixpkgs.nixlore.dev>
 In-Reply-To: <28451@nixpkgs.nixlore.dev>
 References: <28451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28451/commits/fdc8a00c33f3894a00ded7dcc02088ba2e167348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28451/commits/869b578aefe273638f43c63e5e9fdee22d131b99
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- version bump: 2.4.4 -> 2.6.1
-- fetchurl -> fetchFromGitHub
-- hompage: http -> https
 ---
- pkgs/tools/misc/rmlint/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../networking/feedreaders/rawdog/default.nix             | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/rmlint/default.nix b/pkgs/tools/misc/rmlint/default.nix
-index e962bcb0155d..e321670068cf 100644
---- a/pkgs/tools/misc/rmlint/default.nix
-+++ b/pkgs/tools/misc/rmlint/default.nix
-@@ -1,14 +1,16 @@
--{ stdenv, fetchurl
--, gettext, glib, json_glib, libelf, pkgconfig, scons, sphinx, utillinux }:
-+{ stdenv, fetchFromGitHub,
-+  gettext, glib, json_glib, libelf, pkgconfig, scons, sphinx, utillinux }:
+diff --git a/pkgs/applications/networking/feedreaders/rawdog/default.nix b/pkgs/applications/networking/feedreaders/rawdog/default.nix
+index 41f578759dfd..72a98a996046 100644
+--- a/pkgs/applications/networking/feedreaders/rawdog/default.nix
++++ b/pkgs/applications/networking/feedreaders/rawdog/default.nix
+@@ -2,11 +2,11 @@
  
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "rmlint-${version}";
--  version = "2.4.4";
-+  version = "2.6.1";
+ python2Packages.buildPythonApplication rec {
+   name = "rawdog-${version}";
+-  version = "2.21";
++  version = "2.22";
  
--  src = fetchurl {
--    url = "https://github.com/sahib/rmlint/archive/v${version}.tar.gz";
--    sha256 = "1g38wmf58m9lbdngfsbz3dbkd44yqxppzvgi5mwag0w7r7khhir9";
-+  src = fetchFromGitHub {
-+    owner = "sahib";
-+    repo = "rmlint";
-+    rev = "v${version}";
-+    sha256 = "1j09qk3zypw4my713q9g36kq37ggqd5v9vrs3h821p6p3qmmkdn8";
+   src = fetchurl {
+-    url = "http://offog.org/files/${name}.tar.gz";
+-    sha256 = "0f5z7b70pyhjl6s28hgxninsr86s4dj5ycd50sv6bfz4hm1c2030";
++    url = "https://offog.org/files/${name}.tar.gz";
++    sha256 = "01ircwl80xi5lamamsb22i7vmsh2ysq3chn9mbsdhqic2i32hcz0";
    };
  
-   configurePhase = "scons config";
-@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = with python2Packages; [ feedparser ];
+@@ -14,7 +14,7 @@ python2Packages.buildPythonApplication rec {
+   namePrefix = "";
  
-   meta = {
-     description = "Extremely fast tool to remove duplicates and other lint from your filesystem";
--    homepage = http://rmlint.readthedocs.org;
-+    homepage = https://rmlint.readthedocs.org;
-     platforms = platforms.linux;
-     license = licenses.gpl3;
-     maintainers = [ maintainers.koral ];
+   meta = with stdenv.lib; {
+-    homepage = http://offog.org/code/rawdog/;
++    homepage = https://offog.org/code/rawdog/;
+     description = "RSS Aggregator Without Delusions Of Grandeur";
+     license = licenses.gpl2;
+     platforms = platforms.unix;
