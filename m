@@ -1,38 +1,37 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] sqlite3_analyzer: 3.19.2 -> 3.20.0
-Date: Mon, 21 Aug 2017 20:29:58 +0000
-Message-ID: <28450.patch.08b9e470ecba@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] firefox: 54.0.1 -> 55.0
+Date: Mon, 21 Aug 2017 20:29:59 +0000
+Message-ID: <28450.patch.88be2c8155dd@nixpkgs.nixlore.dev>
 In-Reply-To: <28450@nixpkgs.nixlore.dev>
 References: <28450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28450/commits/08b9e470ecba251119b5ed12580aadf6f4ff2c34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28450/commits/88be2c8155dde87944dd4df0c8437f9bf744a086
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1b7ec57d065f1872e1e8de24726ee503c5e16507)
+(cherry picked from commit 39e6dfe2f600cc1fff763008a7e7fdd8761f6273)
 ---
- pkgs/development/libraries/sqlite/sqlite3_analyzer.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix b/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix
-index e5fffc076f7b..f6a96df3eb61 100644
---- a/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix
-+++ b/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, unzip, tcl }:
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 987f8e9acdf7..b3173ada4330 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -6,11 +6,10 @@ rec {
  
- stdenv.mkDerivation {
--  name = "sqlite3_analyzer-3.19.2";
-+  name = "sqlite3_analyzer-3.20.0";
+   firefox = common rec {
+     pname = "firefox";
+-    version = "54.0.1";
+-
++    version = "55.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "43607c2c0af995a21dc7f0f68b24b7e5bdb3faa5ee06025901c826bfe4d169256ea1c9eb5fcc604c4d6426ced53e80787c12fc07cda014eca09199ef3df783a2";
++      sha512 = "b3ca0a926faedfc12c859965629330489ac6c05730a0dc38748704a1a25e876decfba78a3d665e22a6773b0a3bfed3109cd624be77d130785b4097d6d9f9c94b";
+     };
  
-   src = fetchurl {
--    url = "https://www.sqlite.org/2017/sqlite-src-3190200.zip";
--    sha256 = "1hdbs41mdyyy641gix87pllsd29p8dim7gj4qvmiyfra2q5kg749";
-+    url = "https://www.sqlite.org/2017/sqlite-src-3200000.zip";
-+    sha256 = "1vjbc5i95wildrdfzalrsgai1ziz4m4gbah4wm8qc4jxm1vqwdab";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+     meta = {
