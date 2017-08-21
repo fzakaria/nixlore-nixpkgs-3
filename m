@@ -1,12 +1,12 @@
 From: "Ruben Maher" <r@rkm.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.blessed: init at 1.14.2
-Date: Mon, 21 Aug 2017 00:36:33 +0000
-Message-ID: <28428.patch.1951e8f9169a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.cement: init at 2.8.2
+Date: Mon, 21 Aug 2017 00:36:34 +0000
+Message-ID: <28428.patch.b21900b5b12f@nixpkgs.nixlore.dev>
 In-Reply-To: <28428@nixpkgs.nixlore.dev>
 References: <28428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28428/commits/1951e8f9169aa3068de71a778ba9ca7ac31914cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28428/commits/b21900b5b12f9bfc0985f2d8b4ec33781f6607a1
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,48 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 This is a dependency of awsebcli.
 ---
- .../python-modules/blessed/default.nix        | 21 +++++++++++++++++++
+ .../python-modules/cement/default.nix         | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/blessed/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cement/default.nix
 
-diff --git a/pkgs/development/python-modules/blessed/default.nix b/pkgs/development/python-modules/blessed/default.nix
+diff --git a/pkgs/development/python-modules/cement/default.nix b/pkgs/development/python-modules/cement/default.nix
 new file mode 100644
-index 000000000000..2d1ac11f3b54
+index 000000000000..2ed704e34825
 --- /dev/null
-+++ b/pkgs/development/python-modules/blessed/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi, six, wcwidth }:
++++ b/pkgs/development/python-modules/cement/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
++  pname = "cement";
 +  name = "${pname}-${version}";
-+  pname = "blessed";
-+  version = "1.14.2";
++  version = "2.8.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0fv9f0074kxy1849h0kwwxw12sifpq3bv63pcz900zzjsigi4hi3";
++    sha256 = "1li2whjzfhbpg6fjb6r1r92fb3967p1xv6hqs3j787865h2ysrc7";
 +  };
 +
-+  propagatedBuildInputs = [ wcwidth six ];
++  # Disable test tests since they depend on a memcached server running on
++  # 127.0.0.1:11211.
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/jquast/blessed;
-+    description = "A thin, practical wrapper around terminal capabilities in Python.";
++    homepage = http://builtoncement.com/;
++    description = "A CLI Application Framework for Python.";
 +    maintainers = with maintainers; [ eqyiel ];
-+    license = licenses.mit;
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9edf6571a527..f1ace1aae573 100644
+index f1ace1aae573..efa2a07a0cf2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1513,6 +1513,8 @@ in {
+@@ -1603,6 +1603,8 @@ in {
      };
    };
  
-+  blessed = callPackage ../development/python-modules/blessed {};
++  cement = callPackage ../development/python-modules/cement {};
 +
-   # Build boost for this specific Python version
-   # TODO: use separate output for libboost_python.so
-   boost = pkgs.boost.override {inherit python;};
+   cgroup-utils = callPackage ../development/python-modules/cgroup-utils {};
+     postPatch = ''
+       substituteInPlace setup.py --replace "argparse" ""
