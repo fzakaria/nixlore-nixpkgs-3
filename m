@@ -1,19 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add nix packages for plugins for Jenkins + allow using them in the service config.
-Date: Sat, 20 May 2017 21:56:36 +0000
-Message-ID: <12743.c302901151@nixpkgs.nixlore.dev>
-In-Reply-To: <12743@nixpkgs.nixlore.dev>
-References: <12743@nixpkgs.nixlore.dev>
+Subject: Re: evolution-ews missing, needed for exchange support
+Date: Mon, 21 Aug 2017 12:51:49 +0000
+Message-ID: <12847.c323736680@nixpkgs.nixlore.dev>
+In-Reply-To: <12847@nixpkgs.nixlore.dev>
+References: <12847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12743#issuecomment-302901151
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12847#issuecomment-323736680
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for anyone interested in the future
-https://github.com/NixOS/nixpkgs/commit/41ea71a3475174daba0708dae2b365c2dd6f5d30 for service change
-https://github.com/Fuuzetsu/jenkinsPlugins2nix for generator
-
-plugins are not added to nixpkgs, you are intended to run the generator yourself. It will recursively pull in dependencies as well.
+Hi,
+Any news on this?
+I would like to add evolution-rss plugin based on @bjornfor's fork but I don't know if I can base my work on it to make a PR.
