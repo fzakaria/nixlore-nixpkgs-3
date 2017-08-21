@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renoise: 3.0.1 -> 3.1.0
-Date: Mon, 21 Aug 2017 22:12:29 +0000
-Message-ID: <28380.merged.1503353549@nixpkgs.nixlore.dev>
-In-Reply-To: <28380@nixpkgs.nixlore.dev>
-References: <28380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [17.03] firefox: 54.02 -> 55.0.2
+Date: Mon, 21 Aug 2017 22:35:16 +0000
+Message-ID: <28450.c323870286@nixpkgs.nixlore.dev>
+In-Reply-To: <28450@nixpkgs.nixlore.dev>
+References: <28450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28380
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28450#issuecomment-323870286
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 830d8b3b8fd507a5ec6610b476d2c5f7e0c8c3ea.
+Yep... firefox also needs a newer sqlite...
