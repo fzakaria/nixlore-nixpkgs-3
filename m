@@ -1,34 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] root: 6.10.02 -> 6.10.04
-Date: Mon, 21 Aug 2017 13:33:39 +0000
-Message-ID: <28439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] root: 6.10.02 -> 6.10.04
+Date: Mon, 21 Aug 2017 13:33:40 +0000
+Message-ID: <28439.patch.e929a22445fe@nixpkgs.nixlore.dev>
+In-Reply-To: <28439@nixpkgs.nixlore.dev>
+References: <28439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28439/commits/e929a22445feac703712b821adccd81105a82274
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/misc/root/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28439
-base-commit: 37c340728eb0be40ff1b78b4f855a6625ff58475
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index cc961c8d392b..86e074dbe5d4 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "root-${version}";
+-  version = "6.10.02";
++  version = "6.10.04";
+ 
+   src = fetchurl {
+     url = "https://root.cern.ch/download/root_v${version}.source.tar.gz";
+-    sha256 = "1ryp9397xpbnxha6s222c10pa50lf2qf5s35n31lc29s90p8s9kc";
++    sha256 = "0nwg4bw02v6vahm2rwfaj7fzp3ffhjg5jk7h20il4246swhxw6s6";
+   };
+ 
+   buildInputs = [ cmake pcre pkgconfig python2 zlib libxml2 lzma gsl ]
