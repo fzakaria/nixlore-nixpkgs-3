@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] module gitlab-runner: introduce configOptions and configFile
-Date: Mon, 21 Aug 2017 18:29:36 +0000
-Message-ID: <28293.c323817872@nixpkgs.nixlore.dev>
-In-Reply-To: <28293@nixpkgs.nixlore.dev>
-References: <28293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Additional Nginx features
+Date: Mon, 21 Aug 2017 18:30:42 +0000
+Message-ID: <28417.merged.1503340242@nixpkgs.nixlore.dev>
+In-Reply-To: <28417@nixpkgs.nixlore.dev>
+References: <28417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28293#issuecomment-323817872
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28417
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, totally forgot. We should also should mention the change that in the release notes and create a `mkRenamedOptionModule` import.
+Merged into master as ec779fb2c30bfc9a9a80765d246a23f239eee49f.
