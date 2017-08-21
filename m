@@ -1,38 +1,38 @@
 From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] sqlite: 3.19.3 -> 3.20.0
-Date: Mon, 21 Aug 2017 20:29:57 +0000
-Message-ID: <28450.patch.e4e8579e3cff@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] sqlite3_analyzer: 3.19.2 -> 3.20.0
+Date: Mon, 21 Aug 2017 20:29:58 +0000
+Message-ID: <28450.patch.08b9e470ecba@nixpkgs.nixlore.dev>
 In-Reply-To: <28450@nixpkgs.nixlore.dev>
 References: <28450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28450/commits/e4e8579e3cff52fe23c1bf9bb148c410a6cb263d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28450/commits/08b9e470ecba251119b5ed12580aadf6f4ff2c34
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36f6e4c16764aa548841d40b57e68b8e9f435ce5)
+(cherry picked from commit 1b7ec57d065f1872e1e8de24726ee503c5e16507)
 ---
- pkgs/development/libraries/sqlite/default.nix | 6 +++---
+ pkgs/development/libraries/sqlite/sqlite3_analyzer.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 5230df995242..6fe52c576ecb 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -3,11 +3,11 @@
- assert interactive -> readline != null && ncurses != null;
+diff --git a/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix b/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix
+index e5fffc076f7b..f6a96df3eb61 100644
+--- a/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix
++++ b/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix
+@@ -1,11 +1,11 @@
+ { lib, stdenv, fetchurl, unzip, tcl }:
  
  stdenv.mkDerivation {
--  name = "sqlite-3.19.3";
-+  name = "sqlite-3.20.0";
+-  name = "sqlite3_analyzer-3.19.2";
++  name = "sqlite3_analyzer-3.20.0";
  
    src = fetchurl {
--    url = "http://sqlite.org/2017/sqlite-autoconf-3190300.tar.gz";
--    sha256 = "00b3l2qglpl1inx21fckiwxnfq5xf6441flc79rqg7zdvh1rq4h6";
-+    url = "http://sqlite.org/2017/sqlite-autoconf-3200000.tar.gz";
-+    sha256 = "1876dapm1xx5aqd2d8l7ymmkd2z9rybh99rp5f5rd4zz57vcc51q";
+-    url = "https://www.sqlite.org/2017/sqlite-src-3190200.zip";
+-    sha256 = "1hdbs41mdyyy641gix87pllsd29p8dim7gj4qvmiyfra2q5kg749";
++    url = "https://www.sqlite.org/2017/sqlite-src-3200000.zip";
++    sha256 = "1vjbc5i95wildrdfzalrsgai1ziz4m4gbah4wm8qc4jxm1vqwdab";
    };
  
-   outputs = [ "bin" "dev" "out" ];
+   nativeBuildInputs = [ unzip ];
