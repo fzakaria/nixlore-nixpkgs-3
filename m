@@ -1,35 +1,38 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atom: fixes #28436 - atom git integration
-Date: Mon, 21 Aug 2017 19:11:38 +0000
-Message-ID: <28446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atom: fixes #28436 - atom git integration
+Date: Mon, 21 Aug 2017 19:11:39 +0000
+Message-ID: <28446.patch.7838f2c38a76@nixpkgs.nixlore.dev>
+In-Reply-To: <28446@nixpkgs.nixlore.dev>
+References: <28446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28446/commits/7838f2c38a766ba911c40382fd03e87ea28ced4d
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #28436 using nix git package.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/atom/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28446
-base-commit: 50a9f98c42b64ad084853db312b7fb265de4a157
+diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+index 31e6476d282f..07728ed7f3be 100644
+--- a/pkgs/applications/editors/atom/default.nix
++++ b/pkgs/applications/editors/atom/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, lib, makeWrapper, gvfs, atomEnv}:
++{ stdenv, pkgs, fetchurl, lib, makeWrapper, gvfs, atomEnv}:
+ 
+ stdenv.mkDerivation rec {
+   name = "atom-${version}";
+@@ -32,6 +32,9 @@ stdenv.mkDerivation rec {
+       --set-rpath "${atomEnv.libPath}" \
+       $out/share/atom/resources/app/apm/bin/node
+ 
++    rm -f $out/share/atom/resources/app/node_modules/dugite/git/bin/git
++    ln -s ${pkgs.git}/bin/git $out/share/atom/resources/app/node_modules/dugite/git/bin/git
++
+     find $out/share/atom -name "*.node" -exec patchelf --set-rpath "${atomEnv.libPath}:$out/share/atom" {} \;
+ 
+     paxmark m $out/share/atom/atom
