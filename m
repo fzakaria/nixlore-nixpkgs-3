@@ -1,63 +1,39 @@
 From: "Ruben Maher" <r@rkm.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythonPackages.cement: init at 2.8.2
-Date: Mon, 21 Aug 2017 00:36:34 +0000
-Message-ID: <28428.patch.b21900b5b12f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages.tabulate: use fetchPypi
+Date: Mon, 21 Aug 2017 00:36:35 +0000
+Message-ID: <28428.patch.f6ebad07c481@nixpkgs.nixlore.dev>
 In-Reply-To: <28428@nixpkgs.nixlore.dev>
 References: <28428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28428/commits/b21900b5b12f9bfc0985f2d8b4ec33781f6607a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28428/commits/f6ebad07c481bfd2d8c9bec976c86107424bc78a
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a dependency of awsebcli.
+In order to make it nicer to override when a specific version is required for
+Python derivations.
 ---
- .../python-modules/cement/default.nix         | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/cement/default.nix
+ pkgs/top-level/python-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cement/default.nix b/pkgs/development/python-modules/cement/default.nix
-new file mode 100644
-index 000000000000..2ed704e34825
---- /dev/null
-+++ b/pkgs/development/python-modules/cement/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "cement";
-+  name = "${pname}-${version}";
-+  version = "2.8.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1li2whjzfhbpg6fjb6r1r92fb3967p1xv6hqs3j787865h2ysrc7";
-+  };
-+
-+  # Disable test tests since they depend on a memcached server running on
-+  # 127.0.0.1:11211.
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://builtoncement.com/;
-+    description = "A CLI Application Framework for Python.";
-+    maintainers = with maintainers; [ eqyiel ];
-+    license = licenses.bsd3;
-+  };
-+}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f1ace1aae573..efa2a07a0cf2 100644
+index efa2a07a0cf2..efca89555a8f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1603,6 +1603,8 @@ in {
-     };
-   };
+@@ -21586,10 +21586,11 @@ in {
  
-+  cement = callPackage ../development/python-modules/cement {};
-+
-   cgroup-utils = callPackage ../development/python-modules/cgroup-utils {};
-     postPatch = ''
-       substituteInPlace setup.py --replace "argparse" ""
+   tabulate = buildPythonPackage rec {
+     version = "0.7.7";
+-    name = "tabulate-${version}";
++    pname = "tabulate";
++    name = "${pname}-${version}";
+ 
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/t/tabulate/${name}.tar.gz";
++    src = fetchPypi {
++      inherit pname version;
+       sha256 = "83a0b8e17c09f012090a50e1e97ae897300a72b35e0c86c0b53d3bd2ae86d8c6";
+     };
+ 
