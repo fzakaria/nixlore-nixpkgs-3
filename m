@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailman: 2.1.23 -> 2.1.24
-Date: Mon, 21 Aug 2017 20:04:31 +0000
-Message-ID: <28447.c323838844@nixpkgs.nixlore.dev>
-In-Reply-To: <28447@nixpkgs.nixlore.dev>
-References: <28447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: fix build
+Date: Mon, 21 Aug 2017 20:14:00 +0000
+Message-ID: <28421.c323841186@nixpkgs.nixlore.dev>
+In-Reply-To: <28421@nixpkgs.nixlore.dev>
+References: <28421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28447#issuecomment-323838844
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28421#issuecomment-323841186
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ciil, thanks for your PR! By analyzing the history of the files in this pull request, we identified @grahamc, @domenkozar and @peti to be potential reviewers.
+Thank god, it's running again *and* it's a reasonably current release. Just tested the build with your changes as well and encountered no problems.
