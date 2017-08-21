@@ -1,96 +1,34 @@
 From: "Philipp Hausmann" <ph_git@314.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hail: Add NixOS module
-Date: Mon, 21 Aug 2017 14:30:06 +0000
-Message-ID: <28442.patch.26977ba8a75e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hail: Expand NixOS module description
+Date: Mon, 21 Aug 2017 14:30:07 +0000
+Message-ID: <28442.patch.036fc8cf8344@nixpkgs.nixlore.dev>
 In-Reply-To: <28442@nixpkgs.nixlore.dev>
 References: <28442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28442/commits/26977ba8a75e63885ec8a9514379c8111143d198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28442/commits/036fc8cf8344f6fbbe6bbf241302c566acf397a1
 X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../services/continuous-integration/hail.nix  | 58 +++++++++++++++++++
- 2 files changed, 59 insertions(+)
- create mode 100644 nixos/modules/services/continuous-integration/hail.nix
+ nixos/modules/services/continuous-integration/hail.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index bfc554cc936c..c4530c1ee4be 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -165,6 +165,7 @@
-   ./services/continuous-integration/buildbot/master.nix
-   ./services/continuous-integration/buildbot/worker.nix
-   ./services/continuous-integration/buildkite-agent.nix
-+  ./services/continuous-integration/hail.nix
-   ./services/continuous-integration/hydra/default.nix
-   ./services/continuous-integration/gitlab-runner.nix
-   ./services/continuous-integration/gocd-agent/default.nix
 diff --git a/nixos/modules/services/continuous-integration/hail.nix b/nixos/modules/services/continuous-integration/hail.nix
-new file mode 100644
-index 000000000000..761442127fbb
---- /dev/null
+index 761442127fbb..5d0c3f7b4ab3 100644
+--- a/nixos/modules/services/continuous-integration/hail.nix
 +++ b/nixos/modules/services/continuous-integration/hail.nix
-@@ -0,0 +1,58 @@
-+{ config, lib, pkgs, ...}:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.hail;
-+in {
-+
-+
-+  ###### interface
-+
-+  options.services.hail = {
-+    enable = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = "Enable Hail Auto Update Service.";
-+    };
-+    profile = mkOption {
-+      type = types.str;
-+      default = "hail-profile";
-+      description = "The name of the Nix profile used by Hail.";
-+    };
-+    hydraJobUri = mkOption {
-+      type = types.str;
-+      description = "The URI of the Hydra Job.";
-+    };
-+    netrc = mkOption {
-+      type = types.nullOr types.path;
-+      description = "The netrc file to use when fetching data from Hydra.";
-+      default = null;
-+    };
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.haskellPackages.hail;
-+      defaultText = "pkgs.haskellPackages.hail";
-+      description = "Hail package to use.";
-+    };
-+  };
-+
-+
-+  ###### implementation
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.hail = {
-+      description = "Hail Auto Update Service";
-+      wants = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      path = with pkgs; [ nix ];
-+      environment = {
-+        HOME = "/var/lib/empty";
-+      };
-+      serviceConfig = {
-+        ExecStart = "${cfg.package}/bin/hail --profile ${cfg.profile} --job-uri ${cfg.hydraJobUri}"
-+          + lib.optionalString (cfg.netrc != null) " --netrc-file ${cfg.netrc}";
-+      };
-+    };
-+  };
-+}
+@@ -13,7 +13,10 @@ in {
+     enable = mkOption {
+       type = types.bool;
+       default = false;
+-      description = "Enable Hail Auto Update Service.";
++      description = ''
++        Enables the Hail Auto Update Service. Hail can automatically deploy artifacts
++        built by a Hydra Continous Integration server. A common use case is to provide
++        continous deployment for single services or a full NixOS configuration.'';
+     };
+     profile = mkOption {
+       type = types.str;
