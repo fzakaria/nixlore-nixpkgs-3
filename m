@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix ruby built
-Date: Tue, 22 Aug 2017 10:50:12 +0000
-Message-ID: <28083.c323990546@nixpkgs.nixlore.dev>
-In-Reply-To: <28083@nixpkgs.nixlore.dev>
-References: <28083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: Newstyle setup vars
+Date: Tue, 22 Aug 2017 10:58:11 +0000
+Message-ID: <28448.r57738261@nixpkgs.nixlore.dev>
+In-Reply-To: <28448@nixpkgs.nixlore.dev>
+References: <28448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28083#issuecomment-323990546
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28448#pullrequestreview-57738261
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I've bumped Nix version for future 17.09 to Nix 1.11 (hope it will be merged soon), but it won't go into 17.03. Unfortunately, that doesn't solve a problem, it only can help people when they update from 15.09 to 17.09 in one go. So this PR is still valid for 17.03.
+@Ericson2314: I have no opinion here. If you wan't to merge, that's fine by me.
