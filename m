@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [17.03] firefox: 54.02 -> 55.0.2
-Date: Tue, 22 Aug 2017 09:21:01 +0000
-Message-ID: <28450.c323969727@nixpkgs.nixlore.dev>
-In-Reply-To: <28450@nixpkgs.nixlore.dev>
-References: <28450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Semi-automated Emacs package updates
+Date: Tue, 22 Aug 2017 09:30:42 +0000
+Message-ID: <28462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28450#issuecomment-323969727
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28462
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tokudan: I don't think so. Better use the ```git rebase -i ...``` on the command line. (No rush.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28462
+base-commit: 3b3f6d191a8fb4376e690beed52ae0b65fae0351
