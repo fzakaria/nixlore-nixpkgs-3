@@ -1,27 +1,26 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] et: init at 2017-03-04
-Date: Tue, 22 Aug 2017 01:25:14 +0000
-Message-ID: <28427.rc134366491@nixpkgs.nixlore.dev>
-In-Reply-To: <28427.patch.0c54ccdd4f89@nixpkgs.nixlore.dev>
-References: <28427@nixpkgs.nixlore.dev> <28427.patch.0c54ccdd4f89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openfst: init at 1.6.3
+Date: Tue, 22 Aug 2017 01:27:07 +0000
+Message-ID: <28430.rc134366677@nixpkgs.nixlore.dev>
+In-Reply-To: <28430.patch.58ee808614c0@nixpkgs.nixlore.dev>
+References: <28430@nixpkgs.nixlore.dev> <28430.patch.58ee808614c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28427#discussion_r134366491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28430#discussion_r134366677
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/et/default.nix b/pkgs/applications/misc/et/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    cp et-status.sh $out/bin/et-status
-> +  '';
+> diff --git a/pkgs/development/libraries/openfst/default.nix b/pkgs/development/libraries/openfst/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, fetchurl }:
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Minimal libnotify-based (egg) timer for GNU/Linux";
-> +    homepage = https://github.com/geistesk/et;
-> +    license = licenses.gpl3;
-> +    platforms = platforms.linux;
+> +stdenv.mkDerivation rec {
+> +  name = "${pname}-${version}";
+> +  pname = "openfst";
+> +  version = "1.6.3";
+> +
+> +  src =fetchurl {
 
-I think we could go with `platforms.unix` here, right? The code looks portable enough. :)
+One extra space after the = please. :)
