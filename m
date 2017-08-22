@@ -1,41 +1,26 @@
-From: "m0rphism" <m0rphism@users.noreply.github.com>
+From: "mpcsh" <mpcsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Agda unable to compile base library
-Date: Tue, 22 Aug 2017 21:17:04 +0000
-Message-ID: <28466.c324154257@nixpkgs.nixlore.dev>
-In-Reply-To: <28466@nixpkgs.nixlore.dev>
-References: <28466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/caddy: improve documentation
+Date: Tue, 22 Aug 2017 21:24:10 +0000
+Message-ID: <28481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28466#issuecomment-324154257
-X-GitHub-Login: m0rphism
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28481
+X-GitHub-Login: mpcsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm the issue.
+###### Motivation for this change
+There was no documentation for the "config" option, and it wasn't quite clear whether it was supposed to be a file, a string, or what. This commit removes that ambiguity.
 
-As a temporary workaround I've used the Agda package from an older nixpkgs revision by adding a package override to my `~/.nixpkgs/config.nix`
+###### Things done
+(I haven't done any testing because I've only changed documentation)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-    {
-      packageOverrides = pkgs :
-        let
-          fetchNixPkgs = { rev, sha256 }:
-            pkgs.fetchFromGitHub {
-              inherit sha256 rev;
-              owner = "NixOS";
-              repo = "nixpkgs-channels";
-            };
-          pinnedPkgs = import (fetchNixPkgs {
-            rev = "2180d2c1180b04b14877cccad841fdb06941255a";
-            sha256 = "0kf5babd9y7r5wz4982m637x65lh8m4qma6gpc9mix1bxp2bvh8q";
-          }) {};
-        in {
-          pinned = pinnedPkgs;
-        };
-    }
+---
 
-and installing it via
+Also, the diff is a bit messy because the indentation was off, and my editor fixed it.
 
-    nix-env -f "<nixpkgs>" -iA pinned.haskellPackages.Agda
-
-For details on the workaround see [this blog post](http://edwtjo.me/posts/2016-04-24-installing-older-pkgs-in-nixos/).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28481
+base-commit: 1f4fdbcb7ff0604c3eb1d027c93c7ec80d57a107
