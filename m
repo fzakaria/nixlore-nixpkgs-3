@@ -1,31 +1,36 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "ilpianista" <ilpianista@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wine fails to execute 64bit binaries
-Date: Tue, 22 Aug 2017 22:53:09 +0000
-Message-ID: <28486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qoauth: 1.0.1 -> 2.0.0
+Date: Tue, 22 Aug 2017 23:13:02 +0000
+Message-ID: <28487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28486
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28487
+X-GitHub-Login: ilpianista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-https://gist.github.com/bendlas/5c650de337ce464402d3445ff77e8e66
+Update to 2.0.0 which uses Qt5.
 
-It seems, that wine has a problem to `execve` into wine64. Maybe removing the wrapper script for wine64 can help. This should be called via wine anyway.
+###### Things done
 
-### Steps to reproduce
-
-see description, I used this binary: http://www.chip.de/downloads/Notepad2-64-Bit_48895401.html
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28486
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28487
+base-commit: f1514a5876ef78d45fda94121985f2150abe0774
