@@ -1,57 +1,23 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Tue, 22 Aug 2017 15:32:56 +0000
-Message-ID: <26805.c324064155@nixpkgs.nixlore.dev>
+Date: Tue, 22 Aug 2017 17:20:10 +0000
+Message-ID: <26805.c324094276@nixpkgs.nixlore.dev>
 In-Reply-To: <26805@nixpkgs.nixlore.dev>
 References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-324064155
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-324094276
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not quite sure what you are asking, but I think the answer is in pkgs/stdenv/generic/make-derivation.nix along with pkgs/top-level/splice.nix. See how they work together to get the correct version of each dep.
+`targetPkgs.buildPackages.hello` would have a native build platform and host platform.
 
-i am asking for the user input of `crossSystem` that gets used in the bootstrap phase of the `stdenv/cross/default.nix` bootStages:
-```nix
-  (buildPackages: {
-    inherit config overlays;
-    selfBuild = false;
-    stdenv = buildPackages.makeStdenvCross {
-      inherit (buildPackages) stdenv;
-      buildPlatform = localSystem;
-      hostPlatform = crossSystem;
-      targetPlatform = crossSystem;
-      cc = if crossSystem.useiOSCross or false
-           then buildPackages.darwin.ios-cross
-           else buildPackages.gccCrossStageFinal;
-    };
-  })
-```
-If the user defines his own default.nix like this:
-```nix
-let
-  targetSystem = rec {
-    config = "x86_64-linux-gnu";
-    arch = "x86_64";
-    withTLS = true;
-    libc = "glibc";
-    platform = (with buildPkgs.lib.systems.platforms; pc64 // { kernelMajor = "2.6"; });
-    openssl.system = "linux-generic64";
-    isDarwin = false;
-    isWindows = false;
-    isCygwin = false;
-    isLinux = true;
-  };
+1. `splice.nix` would make a `targetPkgs.hello.nativeDrv = targetPkgs.buildPackages.hello`, and `targetPkgs.hello.crossDrv = targetPkgs.hello`, along with other such things for the other deps
 
-  buildPkgs = import ../nixpkgs {};
+2. `make-derivation.nix` fishes out the `nativeDrv` `crossDrv` and `__splice.*`.
 
-  targetPkgs = import ../nixpkgs {
-    crossSystem = targetSystem;
-  };
-in
-targetPkgs.hello
-```
-then he gets the same platform for host and target. How is this handled by the deps-Variables you mentioned?
+3. Since there is no dedicated `build = build; host = build; target = target;` attribute set, the splicing for `depsBuildTarget` is conditional.
+
+The two commits after the doc change do this [beware that github will display the commits chronologically and thus out of order with with all my rebasing].
