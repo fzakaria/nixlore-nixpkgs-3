@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-upgrade: add proxy support
-Date: Tue, 22 Aug 2017 08:34:01 +0000
-Message-ID: <28460.c323957824@nixpkgs.nixlore.dev>
-In-Reply-To: <28460@nixpkgs.nixlore.dev>
-References: <28460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nix minimal version: 1.10 -> 1.11
+Date: Tue, 22 Aug 2017 08:42:27 +0000
+Message-ID: <28458.c323959880@nixpkgs.nixlore.dev>
+In-Reply-To: <28458@nixpkgs.nixlore.dev>
+References: <28458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28460#issuecomment-323957824
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28458#issuecomment-323959880
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't tested this yet. I will verify it later.
+I think this should *not* be backported to 17.03 because we shouldn't introduce breaking changes (i.e. Nixpkgs suddenly failing to evaluate on an older version of Nix) on a stable branch.
