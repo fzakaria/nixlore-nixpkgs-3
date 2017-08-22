@@ -1,43 +1,42 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idris: Fix build-idris-packages
-Date: Tue, 22 Aug 2017 20:15:47 +0000
-Message-ID: <28479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idris: Fix build-idris-packages
+Date: Tue, 22 Aug 2017 20:15:48 +0000
+Message-ID: <28479.patch.6101cb9b8f92@nixpkgs.nixlore.dev>
+In-Reply-To: <28479@nixpkgs.nixlore.dev>
+References: <28479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28479/commits/6101cb9b8f923d843a2ee13611b2f01a410a5be9
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-idrisPackages.with-packages [] was broken. No output was ever produced for any package, and even Prelude failed to import.
-
-This minor change makes it possible to at least run a basic "Hello, World!" in the interpreter again, and module imports *seem* to work, eg:
-
-    nix-shell -p 'idrisPackages.with-packages [ idrisPackages.lightyear ]'
-    idris -p lightyear
-    :module Lightyear
-
-... does not simply error out. All in all I think it's strictly an improvement, though there may still be pitfalls that I havent't immediately identified.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/idris-modules/build-idris-package.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28479
-base-commit: 4565378641e668a15ba0d03a6ecec297551c74f9
+diff --git a/pkgs/development/idris-modules/build-idris-package.nix b/pkgs/development/idris-modules/build-idris-package.nix
+index a00f5e74b845..b6adbc8fc9d2 100644
+--- a/pkgs/development/idris-modules/build-idris-package.nix
++++ b/pkgs/development/idris-modules/build-idris-package.nix
+@@ -16,10 +16,6 @@
+     envHooks+=(addIdrisLibs)
+   '';
+ 
+-  configurePhase = ''
+-    export TARGET=$out/lib/${idris.name}
+-  '';
+-
+   buildPhase = ''
+     ${idris}/bin/idris --build *.ipkg
+   '';
+@@ -33,7 +29,7 @@
+   '';
+ 
+   installPhase = ''
+-    ${idris}/bin/idris --install *.ipkg
++    ${idris}/bin/idris --ibcsubdir $out/lib/${idris.name} --install *.ipkg
+   '';
+ 
+   buildInputs = [ gmp ];
