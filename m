@@ -1,50 +1,40 @@
-From: "Mark Cohen" <m@mpc.sh>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/caddy: improve documentation
-Date: Tue, 22 Aug 2017 21:24:11 +0000
-Message-ID: <28481.patch.8511a3378b3a@nixpkgs.nixlore.dev>
-In-Reply-To: <28481@nixpkgs.nixlore.dev>
-References: <28481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.memcache: fix php startup warning
+Date: Tue, 22 Aug 2017 21:29:35 +0000
+Message-ID: <28482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28481/commits/8511a3378b3a26497bcff1a3acb292a0f300886f
-X-GitHub-Login: mpcsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28482
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was no documentation for the "config" option, and it wasn't quite
-clear whether it was supposed to be a file, a string, or what. This
-commit removes that ambiguity.
----
- nixos/modules/services/web-servers/caddy.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
-index ee32a1c86d4d..d8efa24bc6d5 100644
---- a/nixos/modules/services/web-servers/caddy.nix
-+++ b/nixos/modules/services/web-servers/caddy.nix
-@@ -5,12 +5,22 @@ with lib;
- let
-   cfg = config.services.caddy;
-   configFile = pkgs.writeText "Caddyfile" cfg.config;
--in
--{
-+in {
-   options.services.caddy = {
-     enable = mkEnableOption "Caddy web server";
- 
-     config = mkOption {
-+      default = "";
-+      example = ''
-+        example.com {
-+        gzip
-+        minify
-+        log syslog
-+
-+        root /srv/http
-+        }
-+      '';
-+      type = types.lines;
-       description = "Verbatim Caddyfile to use";
-     };
- 
+Adds make flag for compiling to prevent "unable to load dynamic library"
+warning.
+
+Example output:
+`PHP Warning:  PHP Startup: Unable to load dynamic library '/nix/store/b32xqnj7f1y6b8x558js7bsm6i2i1cnx-php-memcache-3.0.8/lib/php/extensions/memcache.so' - /nix/store/b32xqnj7f1y6b8x558js7bsm6i2i1cnx-php-memcache-3.0.8/lib/php/extensions/memcache.so: undefined symbol: mmc_queue_remove in Unknown on line 0`
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28482
+base-commit: d9b27fa623e2de5c2f8ffbba1332725e7b8374bc
