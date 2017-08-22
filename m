@@ -1,35 +1,58 @@
-From: "ilpianista" <ilpianista@users.noreply.github.com>
+From: "Andrea Scarpino" <me@andreascarpino.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5: Add qtnetworkauth submodule
-Date: Tue, 22 Aug 2017 20:58:06 +0000
-Message-ID: <28480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5: Add qtnetworkauth submodule
+Date: Tue, 22 Aug 2017 20:58:07 +0000
+Message-ID: <28480.patch.ab1075c0d5df@nixpkgs.nixlore.dev>
+In-Reply-To: <28480@nixpkgs.nixlore.dev>
+References: <28480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28480/commits/ab1075c0d5df8a4656b651d6c2c5f9da14bc2723
 X-GitHub-Login: ilpianista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add QtNetworkAuth module available since Qt 5.8.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-5/5.9/default.nix       | 7 ++++---
+ pkgs/development/libraries/qt-5/5.9/qtnetworkauth.nix | 7 +++++++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/qt-5/5.9/qtnetworkauth.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28480
-base-commit: cf7be87348667e92cc9d02da53628401c2f40cba
+diff --git a/pkgs/development/libraries/qt-5/5.9/default.nix b/pkgs/development/libraries/qt-5/5.9/default.nix
+index 8f9be38fc882..1aa222e8827e 100644
+--- a/pkgs/development/libraries/qt-5/5.9/default.nix
++++ b/pkgs/development/libraries/qt-5/5.9/default.nix
+@@ -110,6 +110,7 @@ let
+       qtmultimedia = callPackage ./qtmultimedia.nix {
+         inherit gstreamer gst-plugins-base;
+       };
++      qtnetworkauth = callPackage ./qtnetworkauth.nix {};
+       qtquick1 = null;
+       qtquickcontrols = callPackage ./qtquickcontrols.nix {};
+       qtquickcontrols2 = callPackage ./qtquickcontrols2.nix {};
+@@ -130,9 +131,9 @@ let
+       env = callPackage ../qt-env.nix {};
+       full = env "qt-${qtbase.version}" ([
+         qtcharts qtconnectivity qtdeclarative qtdoc qtgraphicaleffects
+-        qtimageformats qtlocation qtmultimedia qtquickcontrols qtscript
+-        qtsensors qtserialport qtsvg qttools qttranslations qtwebsockets
+-        qtx11extras qtxmlpatterns
++        qtimageformats qtlocation qtmultimedia qtnetworkauth qtquickcontrols
++        qtscript qtsensors qtserialport qtsvg qttools qttranslations
++        qtwebsockets qtx11extras qtxmlpatterns
+       ] ++ optional (!stdenv.isDarwin) qtwayland
+         ++ optional (stdenv.isDarwin) qtmacextras);
+ 
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtnetworkauth.nix b/pkgs/development/libraries/qt-5/5.9/qtnetworkauth.nix
+new file mode 100644
+index 000000000000..019654ad5c0b
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.9/qtnetworkauth.nix
+@@ -0,0 +1,7 @@
++{ qtSubmodule, qtbase }:
++
++qtSubmodule {
++  name = "qtnetworkauth";
++  qtInputs = [ qtbase ];
++  outputs = [ "out" "dev" ];
++}
