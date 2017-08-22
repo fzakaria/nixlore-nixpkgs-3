@@ -1,35 +1,37 @@
-From: "mrobbetts" <mrobbetts@users.noreply.github.com>
+From: "Matthew Robbetts" <mrobbetts@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openldap: Fix build with LibreSSL.
-Date: Tue, 22 Aug 2017 06:29:19 +0000
-Message-ID: <28457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openldap: Fix build with LibreSSL.
+Date: Tue, 22 Aug 2017 06:29:20 +0000
+Message-ID: <28457.patch.348de47abb39@nixpkgs.nixlore.dev>
+In-Reply-To: <28457@nixpkgs.nixlore.dev>
+References: <28457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28457/commits/348de47abb3962e1db5317876cf4de7cd0326b98
 X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`openldap` doesn't build with `LibreSSL` as-is. This patch is pulled from upstream to fix it.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/openldap/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28457
-base-commit: 665d3939192e8c44207dcb1ee95f25addd4c3d38
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index 94a4db43fda6..06288ce9a6b8 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -8,6 +8,14 @@ stdenv.mkDerivation rec {
+     sha256 = "091qvwk5dkcpp17ziabcnh3rg3m7qwzw2pihfcd1d5fdxgywzmnd";
+   };
+ 
++  patches = [
++    (fetchurl {
++      url = "https://bz-attachments.freebsd.org/attachment.cgi?id=183223";
++      sha256 = "1fiy457hrxmydybjlvn8ypzlavz22cz31q2rga07n32dh4x759r3";
++    })
++  ];
++  patchFlags = [ "-p0" ];
++
+   # TODO: separate "out" and "bin"
+   outputs = [ "out" "dev" "man" "devdoc" ];
+ 
