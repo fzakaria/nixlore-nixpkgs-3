@@ -1,15 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: Use `configurePlatforms` to control --build, --host, and --target
-Date: Tue, 22 Aug 2017 07:26:13 +0000
-Message-ID: <28391.c323942362@nixpkgs.nixlore.dev>
-In-Reply-To: <28391@nixpkgs.nixlore.dev>
-References: <28391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add Meson/ninja setup hooks
+Date: Tue, 22 Aug 2017 07:31:42 +0000
+Message-ID: <28444.c323943442@nixpkgs.nixlore.dev>
+In-Reply-To: <28444@nixpkgs.nixlore.dev>
+References: <28444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28391#issuecomment-323942362
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28444#issuecomment-323943442
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, then I'll do the same arm special case as binutils. Sound good then?
+Thanks for the hint, I'm going to try building those packages.
+
+ - [x] pitivi/gst-transcoder: does not have configure/build commands as the repository includes a configure script. Should work just fine with the setup hooks here though (I'll check that)
+ - [ ] i-score: cmake/ninja, has obsolete preBuild - doesn't build because of some unrelated cmake error
+ - [x] ao: cmake/ninja, has obsolete buildPhase
+ - [x] llpp: custom build/install
+ - [x] chromium/vivaldi: custom build/install
+ - [x] lean2: will check, ninja appears to be a runtime dependency and not used for the build
+ - [x] swift: custom build/install
+ - [x] jamomacore: already fixed
+ - [x] qtwebengine: not sure, will have to try building
+ - [x] xcbuild: will check, ninja appears to be a runtime dependency
+ - [x] swift-corefoundation: custom build/install
+ - [x] fcitx-mozc/ibus-mozc: custom build/install
+ - [x] illum: has obsolete buildPhase
