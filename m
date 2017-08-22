@@ -1,36 +1,35 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.pcs: init at 1.3.3
-Date: Tue, 22 Aug 2017 21:37:36 +0000
-Message-ID: <28484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php pcs: init at 1.3.3
+Date: Tue, 22 Aug 2017 21:37:37 +0000
+Message-ID: <28484.patch.c295413ba1b8@nixpkgs.nixlore.dev>
+In-Reply-To: <28484@nixpkgs.nixlore.dev>
+References: <28484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28484/commits/c295413ba1b8273d98f3f02a239043519acace06
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds php pcs extension. Needed for a following PR when adding php couchbase extension to nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/php-packages.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28484
-base-commit: d9b27fa623e2de5c2f8ffbba1332725e7b8374bc
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 1d07acb8e77c..7dac8fc04627 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -72,6 +72,12 @@ let
+     buildInputs = with pkgs; [ pkgconfig cyrus_sasl zlib ];
+   };
+ 
++  pcs = buildPecl rec {
++    name = "pcs-1.3.3";
++
++    sha256 = "0d4p1gpl8gkzdiv860qzxfz250ryf0wmjgyc8qcaaqgkdyh5jy5p";
++  };
++
+   # No support for PHP 7 yet (and probably never will be)
+   spidermonkey = assert !isPhp7; buildPecl rec {
+     name = "spidermonkey-1.0.0";
