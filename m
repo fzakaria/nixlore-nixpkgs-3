@@ -1,36 +1,39 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcouchbase: 2.7.2 -> 2.7.6
-Date: Tue, 22 Aug 2017 21:35:04 +0000
-Message-ID: <28483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcouchbase: 2.7.2 -> 2.7.6
+Date: Tue, 22 Aug 2017 21:35:05 +0000
+Message-ID: <28483.patch.0b74f6f16ee6@nixpkgs.nixlore.dev>
+In-Reply-To: <28483@nixpkgs.nixlore.dev>
+References: <28483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28483/commits/0b74f6f16ee6530dc7e0ec8fcf93c5ae1da89315
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version Update of libcouchbase. Needed for a following PR when adding php couchbase extension to nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libcouchbase/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28483
-base-commit: d9b27fa623e2de5c2f8ffbba1332725e7b8374bc
+diff --git a/pkgs/development/libraries/libcouchbase/default.nix b/pkgs/development/libraries/libcouchbase/default.nix
+index 5f39e2f49714..2fccee0160b3 100644
+--- a/pkgs/development/libraries/libcouchbase/default.nix
++++ b/pkgs/development/libraries/libcouchbase/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libcouchbase-${version}";
+-  version = "2.7.2";
++  version = "2.7.6";
+ 
+   src = fetchFromGitHub {
+     owner = "couchbase";
+-    repo ="libcouchbase";
++    repo = "libcouchbase";
+     rev = version;
+-    sha256 = "1182r9z3cykkgx1vn36l0a50wvh5mr3yj89x0ynyjhfi3iwalrar";
++    sha256 = "13g7r0mcmrj37mihj6g1x1ckpaps659c4qwnw3ixrg7p5mb3p41f";
+   };
+ 
+   cmakeFlags = "-DLCB_NO_MOCK=ON";
