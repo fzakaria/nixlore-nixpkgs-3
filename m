@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sha1collisiondetection: 1.0.1 -> 1.0.3
-Date: Tue, 22 Aug 2017 00:02:58 +0000
-Message-ID: <28449.merged.1503360178@nixpkgs.nixlore.dev>
-In-Reply-To: <28449@nixpkgs.nixlore.dev>
-References: <28449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailman: 2.1.23 -> 2.1.24
+Date: Tue, 22 Aug 2017 00:03:51 +0000
+Message-ID: <28447.merged.1503360231@nixpkgs.nixlore.dev>
+In-Reply-To: <28447@nixpkgs.nixlore.dev>
+References: <28447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28447
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7354913c2d105e41d2486ff11305c0012302dafb.
+Merged into master as 574f3c62e3f5b4a88565295bd21e19888af185bd.
