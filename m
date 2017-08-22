@@ -1,17 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: pdf-tools binary server no longer installed
-Date: Tue, 22 Aug 2017 13:59:07 +0000
-Message-ID: <28468.c324035019@nixpkgs.nixlore.dev>
-In-Reply-To: <28468@nixpkgs.nixlore.dev>
-References: <28468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polybar: fixes issue #28387
+Date: Tue, 22 Aug 2017 14:08:37 +0000
+Message-ID: <28441.c324037830@nixpkgs.nixlore.dev>
+In-Reply-To: <28441@nixpkgs.nixlore.dev>
+References: <28441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28468#issuecomment-324035019
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28441#issuecomment-324037830
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What a pity, thanks.
-
-However, I'm on NixOS unstable
+It's a one line patch though iirc 🤷
