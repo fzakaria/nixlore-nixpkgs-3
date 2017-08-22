@@ -1,15 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: emacs: pdf-tools binary server no longer installed
-Date: Tue, 22 Aug 2017 13:58:03 +0000
-Message-ID: <28468.c324034638@nixpkgs.nixlore.dev>
+Date: Tue, 22 Aug 2017 13:59:07 +0000
+Message-ID: <28468.c324035019@nixpkgs.nixlore.dev>
 In-Reply-To: <28468@nixpkgs.nixlore.dev>
 References: <28468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28468#issuecomment-324034638
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28468#issuecomment-324035019
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I regret it, but I'm no longer using NixOS. I can't help you, sorry.
+What a pity, thanks.
+
+However, I'm on NixOS unstable
