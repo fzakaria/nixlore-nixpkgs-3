@@ -1,15 +1,23 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nghttp2 => 1.24.0 + --enable-app
-Date: Wed, 23 Aug 2017 00:04:14 +0000
-Message-ID: <28376.c324184266@nixpkgs.nixlore.dev>
-In-Reply-To: <28376@nixpkgs.nixlore.dev>
-References: <28376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elk: 5.4.2 -> 5.5.2
+Date: Wed, 23 Aug 2017 00:06:10 +0000
+Message-ID: <28489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28376#issuecomment-324184266
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28489
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't merge yet. I have one more change to make to fix an issue I just noticed with `nghttpx` in our own test (ocsp cert stapling needs python, so I need to wrap `nghttpx`).
+Release notes:
+
+* https://www.elastic.co/guide/en/elasticsearch/reference/5.5/release-notes-5.5.2.html
+* https://www.elastic.co/guide/en/logstash/5.5/logstash-5-5-2.html
+* https://www.elastic.co/guide/en/kibana/current/release-notes-5.5.2.html
+
+The test `nix-build nixos/release.nix -A tests.elk` completes successfully:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28489
+base-commit: f1514a5876ef78d45fda94121985f2150abe0774
