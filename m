@@ -1,138 +1,45 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.thrift: move out of pythonPackages
-Date: Wed, 23 Aug 2017 14:42:25 +0000
-Message-ID: <28507.patch.c244d452904d@nixpkgs.nixlore.dev>
-In-Reply-To: <28507@nixpkgs.nixlore.dev>
-References: <28507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eigen: fix configuration file for pkg-config
+Date: Wed, 23 Aug 2017 14:54:43 +0000
+Message-ID: <28508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28507/commits/c244d452904d1f8291323478a839f9d730dc97eb
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28508
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/thrift/default.nix         | 24 +++++++++++
- pkgs/top-level/python-packages.nix            | 43 +++++--------------
- 2 files changed, 35 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/development/python-modules/thrift/default.nix
+###### Motivation for this change
+Fix pkg-config file for eigen3_3 (same as eigen) -> the command:
+```
+$ nix-shell -p eigen3_3 pkgconfig --pure --run "pkg-config --cflags eigen3"
+```
+returns something like:
+```
+-I/nix/store/2f366hh65bb46jpzk5m9wvmbfm8d7fia-eigen-3.3.3//nix/store/2f366hh65bb46jpzk5m9wvmbfm8d7fia-eigen-3.3.3/include/eigen3
+```
+but it should return  something like:
+```
+-I/nix/store/8c33w272zvxwaacyharsrmzp2m7827f1-eigen-3.3.3/include/eigen3
+```
+###### Things done
 
-diff --git a/pkgs/development/python-modules/thrift/default.nix b/pkgs/development/python-modules/thrift/default.nix
-new file mode 100644
-index 000000000000..d0dc0d987bc4
---- /dev/null
-+++ b/pkgs/development/python-modules/thrift/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchPypi, six }:
-+
-+buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "thrift";
-+  version = "0.10.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "029jcdjdiw7pm1dllcvw3r4cg8542pf21yzr0fpnj49jan8w1xmp";
-+  };
-+
-+  # No tests. Breaks when not disabling.
-+  doCheck = false;
-+
-+  propagatedBuildInputs = [ six ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Python bindings for the Apache Thrift RPC system";
-+    homepage = http://thrift.apache.org/;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ hbunke ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 24bd35ffc228..9c9c18ceb528 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5460,7 +5460,7 @@ in {
-   };
- 
-   easydict = callPackage ../development/python-modules/easydict { };
--  
-+
-   EasyProcess = buildPythonPackage rec {
-     name = "EasyProcess-0.2.3";
- 
-@@ -7289,17 +7289,17 @@ in {
-   logfury = buildPythonPackage rec {
-     name = "logfury-${version}";
-     version = "0.1.2";
--  
-+
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/l/logfury/${name}.tar.gz";
-       sha256 = "1lywirv3d1lw691mc4mfpz7ak6r49klri43bbfgdnvsfppxminj2";
-     };
--  
-+
-     buildInputs =
-       [ self.funcsigs
-         self.six
-       ];
--  
-+
-     meta = with pkgs.stdenv.lib; {
-       description = "Logfury is for python library maintainers. It allows for responsible, low-boilerplate logging of method calls.";
-       homepage = "https://github.com/ppolewicz/logfury";
-@@ -26834,28 +26834,7 @@ EOF
-     };
-   };
- 
--  thrift = buildPythonPackage rec {
--    name = "thrift-${version}";
--    version = "0.10.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/thrift/${name}.zip";
--      sha256 = "029jcdjdiw7pm1dllcvw3r4cg8542pf21yzr0fpnj49jan8w1xmp";
--    };
--
--    # No tests. Breaks when not disabling.
--    doCheck = false;
--
--    propagatedBuildInputs = [ self.six ];
--
--    meta = {
--      description = "Python bindings for the Apache Thrift RPC system";
--      homepage = http://thrift.apache.org/;
--      license = licenses.asl20;
--      maintainers = with maintainers; [ hbunke ];
--
--    };
--  };
-+  thrift = callPackage ../development/python-modules/thrift { };
- 
-   geeknote = buildPythonPackage rec {
-     version = "2015-05-11";
-@@ -28755,17 +28734,17 @@ EOF
- 
-   cymem = callPackage ../development/python-modules/cymem { };
- 
--  ftfy = callPackage ../development/python-modules/ftfy { };    
-+  ftfy = callPackage ../development/python-modules/ftfy { };
-+
-+  murmurhash = callPackage ../development/python-modules/murmurhash { };
- 
--  murmurhash = callPackage ../development/python-modules/murmurhash { };      
-+  plac = callPackage ../development/python-modules/plac { };
- 
--  plac = callPackage ../development/python-modules/plac { };        
--  
-   preshed = callPackage ../development/python-modules/preshed { };
- 
--  thinc = callPackage ../development/python-modules/thinc { };  
-+  thinc = callPackage ../development/python-modules/thinc { };
- 
--  spacy = callPackage ../development/python-modules/spacy { };  
-+  spacy = callPackage ../development/python-modules/spacy { };
- });
- 
- in fix' (extends overrides packages)
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28508
+base-commit: 9f2ef9c25b6b80cb70e2ce7cb3c78b4d1dec3b6b
