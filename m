@@ -1,36 +1,44 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "Philipp Middendorf" <middendorf@plapadoo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonpackages.thrift: 0.9.3 -> 0.10.0
-Date: Wed, 23 Aug 2017 14:42:23 +0000
-Message-ID: <28507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonpackages.thrift: 0.9.3 -> 0.10.0
+Date: Wed, 23 Aug 2017 14:42:24 +0000
+Message-ID: <28507.patch.cc88eb54a3b3@nixpkgs.nixlore.dev>
+In-Reply-To: <28507@nixpkgs.nixlore.dev>
+References: <28507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28507/commits/cc88eb54a3b3470e3d3e95076da266e30636a001
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-thrift-0.10.0 was released some time ago.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28507
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e14cd9303945..24bd35ffc228 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -26836,16 +26836,18 @@ EOF
+ 
+   thrift = buildPythonPackage rec {
+     name = "thrift-${version}";
+-    version = "0.9.3";
++    version = "0.10.0";
+ 
+     src = pkgs.fetchurl {
+-      url = "mirror://pypi/t/thrift/${name}.tar.gz";
+-      sha256 = "dfbc3d3bd19d396718dab05abaf46d93ae8005e2df798ef02e32793cd963877e";
++      url = "mirror://pypi/t/thrift/${name}.zip";
++      sha256 = "029jcdjdiw7pm1dllcvw3r4cg8542pf21yzr0fpnj49jan8w1xmp";
+     };
+ 
+     # No tests. Breaks when not disabling.
+     doCheck = false;
+ 
++    propagatedBuildInputs = [ self.six ];
++
+     meta = {
+       description = "Python bindings for the Apache Thrift RPC system";
+       homepage = http://thrift.apache.org/;
