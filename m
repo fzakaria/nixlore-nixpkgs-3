@@ -1,28 +1,15 @@
-From: "Philipp Hausmann" <ph_git@314.ch>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] FusionInventory: Remove unused parameters
-Date: Wed, 23 Aug 2017 11:53:16 +0000
-Message-ID: <28503.patch.00bc46b72271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fusion inventory: Init at 2.3.18
+Date: Wed, 23 Aug 2017 11:53:22 +0000
+Message-ID: <28503.c324305707@nixpkgs.nixlore.dev>
 In-Reply-To: <28503@nixpkgs.nixlore.dev>
 References: <28503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28503/commits/00bc46b72271c26d4af8df98c653335d38a18b6d
-X-GitHub-Login: phile314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28503#issuecomment-324305707
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/fusion-inventory/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/monitoring/fusion-inventory/default.nix b/pkgs/servers/monitoring/fusion-inventory/default.nix
-index 8b3f902b00cb..2e694ede497f 100644
---- a/pkgs/servers/monitoring/fusion-inventory/default.nix
-+++ b/pkgs/servers/monitoring/fusion-inventory/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, gnused, buildPerlPackage, perl, perlPackages
-+{ stdenv, fetchurl, buildPerlPackage, perlPackages
- }:
- 
- buildPerlPackage rec {
+@phile314, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @bjornfor and @offlinehacker to be potential reviewers.
