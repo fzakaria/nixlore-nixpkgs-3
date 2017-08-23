@@ -1,30 +1,15 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openjk: comment why we set DCMAKE_INSTALL_PREFIX
-Date: Wed, 23 Aug 2017 16:23:17 +0000
-Message-ID: <28512.patch.ff68bcd563d8@nixpkgs.nixlore.dev>
-In-Reply-To: <28512@nixpkgs.nixlore.dev>
-References: <28512@nixpkgs.nixlore.dev>
+Subject: Re: Mailpile now available as 1.0rc1
+Date: Wed, 23 Aug 2017 16:35:14 +0000
+Message-ID: <28111.c324391785@nixpkgs.nixlore.dev>
+In-Reply-To: <28111@nixpkgs.nixlore.dev>
+References: <28111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28512/commits/ff68bcd563d853a2aca26c7ca28b0efac9337a54
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28111#issuecomment-324391785
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openjk/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/games/openjk/default.nix b/pkgs/games/openjk/default.nix
-index dc6d3595416b..02afa0a8edc2 100644
---- a/pkgs/games/openjk/default.nix
-+++ b/pkgs/games/openjk/default.nix
-@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ makeWrapper cmake ];
-   buildInputs = [ libjpeg zlib libpng mesa_noglu SDL2 ];
- 
-+  # move from $out/JediAcademy to $out/opt/JediAcademy
-   preConfigure = ''
-     cmakeFlagsArray=("-DCMAKE_INSTALL_PREFIX=$out/opt")
-   '';
+I updated the [mailpile package for local use](https://github.com/yorickvP/dotfiles/blob/master/nix/.config/nixpkgs/pkgs/mailpile.nix), so I could at least check out what mailpile is about. It'll stop working once another 1.0 release comes out.
