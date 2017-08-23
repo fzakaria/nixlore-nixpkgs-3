@@ -1,38 +1,15 @@
-From: "Alexandre Peyroux" <alex@xn--wxa.email>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.dropbox: 3.37 -> 8.0.0
-Date: Wed, 23 Aug 2017 14:32:13 +0000
-Message-ID: <28506.patch.373970d9137e@nixpkgs.nixlore.dev>
-In-Reply-To: <28506@nixpkgs.nixlore.dev>
-References: <28506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kde-Frameworks: Increases the minimum qt version to 5.7
+Date: Wed, 23 Aug 2017 14:32:52 +0000
+Message-ID: <28499.c324353642@nixpkgs.nixlore.dev>
+In-Reply-To: <28499@nixpkgs.nixlore.dev>
+References: <28499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28506/commits/373970d9137e950b616a66a251844571e284d1b8
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28499#issuecomment-324353642
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e31987a8cf7..3eeb6cd1aa0a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6181,12 +6181,12 @@ in {
- 
-   dropbox = buildPythonPackage rec {
-     name = "dropbox-${version}";
--    version = "3.37";
--    #doCheck = false; # python 2.7.9 does verify ssl certificates
-+    version = "8.0.0";
-+    doCheck = false; # Set DROPBOX_TOKEN environment variable to a valid token.
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/d/dropbox/${name}.tar.gz";
--      sha256 = "f65c12bd97f09e29a951bc7cb30a74e005fc4b2f8bb48778796be3f73866b173";
-+      sha256 = "0bixx80zjq0286dwm4zhg8bdhc8pqlrqy4n2jg7i6m6a4gv4gak5";
-     };
- 
-     propagatedBuildInputs = with self; [ requests urllib3 mock setuptools ];
+OK, then I'll merge this and look into those other packages. In principle, we are only keeping Qt 5.6 around because it was an LTS release, but since there is a newer LTS release, it is no longer supported.
