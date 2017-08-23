@@ -1,37 +1,36 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: improve documentation
-Date: Wed, 23 Aug 2017 15:13:52 +0000
-Message-ID: <28481.rc134781816@nixpkgs.nixlore.dev>
-In-Reply-To: <28481.patch.8511a3378b3a@nixpkgs.nixlore.dev>
-References: <28481@nixpkgs.nixlore.dev> <28481.patch.8511a3378b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] grammalecte: 0.5.17.2 -> 0.5.18
+Date: Wed, 23 Aug 2017 15:15:24 +0000
+Message-ID: <28510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28481#discussion_r134781816
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28510
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
-> @@ -6,90 +6,101 @@ let
->    cfg = config.services.caddy;
->    configFile = pkgs.writeText "Caddyfile" cfg.config;
->  in
-> -{
-> -  options.services.caddy = {
-> -    enable = mkEnableOption "Caddy web server";
-> +  {
+###### Motivation for this change
 
-Thank you for this. We are in nit-picking territory but the indentation is incorrect. It should either be:
+grammalecte: 0.5.17.2 -> 0.5.18
 
-```
-in
-{
-  options....
-```
-or
-```
-in {
-  options...
-```
-That basically throws off the indentation for the rest of the PR.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28510
+base-commit: 9f2ef9c25b6b80cb70e2ce7cb3c78b4d1dec3b6b
