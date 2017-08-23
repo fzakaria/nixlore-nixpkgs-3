@@ -1,21 +1,21 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reloadable containers
-Date: Wed, 23 Aug 2017 09:52:06 +0000
-Message-ID: <28465.c324280178@nixpkgs.nixlore.dev>
-In-Reply-To: <28465@nixpkgs.nixlore.dev>
-References: <28465@nixpkgs.nixlore.dev>
+Subject: Re: QtPass not prompting for gpg password
+Date: Wed, 23 Aug 2017 09:54:28 +0000
+Message-ID: <28335.c324280799@nixpkgs.nixlore.dev>
+In-Reply-To: <28335@nixpkgs.nixlore.dev>
+References: <28335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28465#issuecomment-324280178
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28335#issuecomment-324280799
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @volth @kampfschlaefer @fpletz who run containers
+Here is an example of how to use git bisect: http://webchick.net/node/99
 
-I'm not going to address "pitfalls" problems in this PR. I'd rather say that current PR is a compromise of usefulness VS correctness.
+Basically, you can checkout nixpkgs. Your current nixpkgs revision is `bad`, while your previous one (before you have updated the channel) is `good`. Then you can do a binary search to find the first commit that introduced the break (git bisect will guide you through the process).
 
-Also, pitfalls 1 and 2 are present already, so the only real problem is slower activation time when many containers are running. It may also start failing, because of real problems in container configuration.
+On every bisect stop, you should check whether qtpass works or not and mark it with either `git bisect good` or `git bisect bad`.
 
-@globin @fpletz do you think this can go to 17.09?
+You can verify the package in a next way: execute `nix-build -A qtpass` to build the qtpass, then run `./results/bin/qtpass` and check if the bug is present.
