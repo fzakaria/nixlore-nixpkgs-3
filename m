@@ -1,37 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tor: default of IsolateClientAddr in SocksPort was inverted
-Date: Wed, 23 Aug 2017 22:23:05 +0000
-Message-ID: <28522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tor: default of IsolateClientAddr in SocksPort was inverted
+Date: Wed, 23 Aug 2017 22:23:06 +0000
+Message-ID: <28522.patch.3e4e67174a7f@nixpkgs.nixlore.dev>
+In-Reply-To: <28522@nixpkgs.nixlore.dev>
+References: <28522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28522/commits/3e4e67174a7fe912cdc54ae50f39657358887b54
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current documentation is misleading, since both ports `9050` and `9063` will have `IsolateClientAddr` enabled. The tor project does not recommend to disable it: https://www.torproject.org/docs/tor-manual.html.en
-An alternative would be to completely remove the option `services.tor.client.enable` and `services.tor.socksListenAddressFaster`.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/security/tor.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28522
-base-commit: 6e200f264444a7d9c23ce06d8ce2eb4043ba9c68
+diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+index 3f1450ebfbd7..887a2e8c5151 100644
+--- a/nixos/modules/services/security/tor.nix
++++ b/nixos/modules/services/security/tor.nix
+@@ -21,8 +21,8 @@ let
+   ''
+   # Client connection config
+   + optionalString cfg.client.enable  ''
+-    SOCKSPort ${cfg.client.socksListenAddress} IsolateDestAddr
+-    SOCKSPort ${cfg.client.socksListenAddressFaster}
++    SOCKSPort ${cfg.client.socksListenAddress}
++    SOCKSPort ${cfg.client.socksListenAddressFaster} NoIsolateClientAddr
+     ${opt "SocksPolicy" cfg.client.socksPolicy}
+   ''
+   # Relay config
