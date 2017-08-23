@@ -1,17 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Fix pam_kwallet5 integration
-Date: Wed, 23 Aug 2017 23:15:02 +0000
-Message-ID: <28470.c324488583@nixpkgs.nixlore.dev>
-In-Reply-To: <28470@nixpkgs.nixlore.dev>
-References: <28470@nixpkgs.nixlore.dev>
+Subject: Re: Wine not executing most binaries
+Date: Wed, 23 Aug 2017 23:57:49 +0000
+Message-ID: <28504.c324494699@nixpkgs.nixlore.dev>
+In-Reply-To: <28504@nixpkgs.nixlore.dev>
+References: <28504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28470#issuecomment-324488583
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28504#issuecomment-324494699
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, rest of Nixpkgs follows the convention that binaries are in the first output which `libsForQt5` doesn't seem to follow. It probably should.
-
-(Also path to `pam_kwallet5.so` needs to be fixed then :)
+I can't remember how to get the value of `${pkgsi686Linux.glxinfo}`, and I can't find any documentation on how to do so, either. I have many `glxinfo` directories in /nix/store.
