@@ -1,15 +1,17 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdevelop: add missing dependencies
-Date: Wed, 23 Aug 2017 23:14:23 +0000
-Message-ID: <28523.closed.1503530063@nixpkgs.nixlore.dev>
-In-Reply-To: <28523@nixpkgs.nixlore.dev>
-References: <28523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Fix pam_kwallet5 integration
+Date: Wed, 23 Aug 2017 23:15:02 +0000
+Message-ID: <28470.c324488583@nixpkgs.nixlore.dev>
+In-Reply-To: <28470@nixpkgs.nixlore.dev>
+References: <28470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28523
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28470#issuecomment-324488583
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+BTW, rest of Nixpkgs follows the convention that binaries are in the first output which `libsForQt5` doesn't seem to follow. It probably should.
+
+(Also path to `pam_kwallet5.so` needs to be fixed then :)
