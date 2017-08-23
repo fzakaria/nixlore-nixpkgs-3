@@ -1,36 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdevelop: add missing dependencies
-Date: Wed, 23 Aug 2017 23:07:27 +0000
-Message-ID: <28523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdevelop: add missing dependencies
+Date: Wed, 23 Aug 2017 23:07:28 +0000
+Message-ID: <28523.c324487388@nixpkgs.nixlore.dev>
+In-Reply-To: <28523@nixpkgs.nixlore.dev>
+References: <28523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28523
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28523#issuecomment-324487388
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compile fix. Missing dependencies since upgrade to KDE applications 17.08.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28523
-base-commit: c60cbef91c78dbd6b33aabe32c4fa8547504055c
+@vandenoever, thanks for your PR! By analyzing the history of the files in this pull request, we identified @bkchr, @ambrop72 and @ttuegel to be potential reviewers.
