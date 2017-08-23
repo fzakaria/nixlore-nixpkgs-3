@@ -1,38 +1,45 @@
 From: "Alexandre Peyroux" <alex@xn--wxa.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.dropbox: 3.37 -> 8.0.0
-Date: Wed, 23 Aug 2017 14:56:15 +0000
-Message-ID: <28509.patch.373970d9137e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] grammalecte: 0.5.17 -> 0.5.18
+Date: Wed, 23 Aug 2017 14:56:16 +0000
+Message-ID: <28509.patch.e55e94022600@nixpkgs.nixlore.dev>
 In-Reply-To: <28509@nixpkgs.nixlore.dev>
 References: <28509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28509/commits/373970d9137e950b616a66a251844571e284d1b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28509/commits/e55e94022600b0dcac523d6ce487eae353d9d924
 X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/grammalecte/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e31987a8cf7..3eeb6cd1aa0a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6181,12 +6181,12 @@ in {
+diff --git a/pkgs/development/python-modules/grammalecte/default.nix b/pkgs/development/python-modules/grammalecte/default.nix
+index 8ad1dd628696..1eb6d52acc9a 100644
+--- a/pkgs/development/python-modules/grammalecte/default.nix
++++ b/pkgs/development/python-modules/grammalecte/default.nix
+@@ -7,12 +7,12 @@
  
-   dropbox = buildPythonPackage rec {
-     name = "dropbox-${version}";
--    version = "3.37";
--    #doCheck = false; # python 2.7.9 does verify ssl certificates
-+    version = "8.0.0";
-+    doCheck = false; # Set DROPBOX_TOKEN environment variable to a valid token.
+ buildPythonPackage rec {
+   pname = "grammalecte";
+-  version = "0.5.17";
++  version = "0.5.18";
+   name = "${pname}-${version}";
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/d/dropbox/${name}.tar.gz";
--      sha256 = "f65c12bd97f09e29a951bc7cb30a74e005fc4b2f8bb48778796be3f73866b173";
-+      sha256 = "0bixx80zjq0286dwm4zhg8bdhc8pqlrqy4n2jg7i6m6a4gv4gak5";
-     };
+   src = fetchurl {
+-    url = "http://www.dicollecte.org/grammalecte/oxt/Grammalecte-fr-v${version}.zip";
+-    sha256 = "0ccvj8p8bwvrj8bp370dzjs16pwm755a7364lvk8bp4505n7g0b6";
++    url = "http://www.dicollecte.org/grammalecte/zip/Grammalecte-fr-v${version}.zip";
++    sha256 = "0izfsqsj8w4awhmwmn4x8wwpqsmqbnfvfafzk93i6yj0l3fn3i97";
+   };
  
-     propagatedBuildInputs = with self; [ requests urllib3 mock setuptools ];
+   propagatedBuildInputs = [ bottle ];
+@@ -34,4 +34,4 @@ buildPythonPackage rec {
+     license = with lib.licenses; [ gpl3 ];
+     maintainers = with lib.maintainers; [ apeyroux ];
+   };
+-}
+\ No newline at end of file
++}
