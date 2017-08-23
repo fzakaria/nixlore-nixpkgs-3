@@ -1,17 +1,15 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine fails to execute 64bit binaries
-Date: Wed, 23 Aug 2017 15:30:04 +0000
-Message-ID: <28486.c324372920@nixpkgs.nixlore.dev>
-In-Reply-To: <28486@nixpkgs.nixlore.dev>
-References: <28486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonpackages.thrift: 0.9.3 -> 0.10.0
+Date: Wed, 23 Aug 2017 15:30:32 +0000
+Message-ID: <28507.c324373055@nixpkgs.nixlore.dev>
+In-Reply-To: <28507@nixpkgs.nixlore.dev>
+References: <28507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28486#issuecomment-324372920
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28507#issuecomment-324373055
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we have any simple application for win64 to test builds? Small (less than 1G free game for example, or something).
-
-I am usually test only 32bit builds (not 64, nor wow, which not very correct)
+Please change commit message part "increase version to 0.10.0" to "0.9.3 -> 0.10.0".
