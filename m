@@ -1,15 +1,15 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grammalecte: 0.5.17 -> 0.5.18
-Date: Wed, 23 Aug 2017 14:57:17 +0000
-Message-ID: <28509.c324362882@nixpkgs.nixlore.dev>
-In-Reply-To: <28509@nixpkgs.nixlore.dev>
-References: <28509@nixpkgs.nixlore.dev>
+Subject: Re: qml not installed for qtcharts
+Date: Wed, 23 Aug 2017 15:02:37 +0000
+Message-ID: <28343.c324364578@nixpkgs.nixlore.dev>
+In-Reply-To: <28343@nixpkgs.nixlore.dev>
+References: <28343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28509#issuecomment-324362882
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28343#issuecomment-324364578
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bad commit
+Yes, `qtcharts` does not list any `qtdeclarative` dependency, so it is built without.
