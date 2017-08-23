@@ -1,15 +1,15 @@
 From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] grammalecte: 0.5.17 -> 0.5.18
-Date: Wed, 23 Aug 2017 14:57:09 +0000
-Message-ID: <28509.closed.1503500229@nixpkgs.nixlore.dev>
+Date: Wed, 23 Aug 2017 14:57:17 +0000
+Message-ID: <28509.c324362882@nixpkgs.nixlore.dev>
 In-Reply-To: <28509@nixpkgs.nixlore.dev>
 References: <28509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28509#issuecomment-324362882
 X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+bad commit
