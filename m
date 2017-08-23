@@ -1,23 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Improved makeOverridable
-Date: Tue, 22 Aug 2017 21:14:16 +0000
-Message-ID: <27319.c324153594@nixpkgs.nixlore.dev>
-In-Reply-To: <27319@nixpkgs.nixlore.dev>
-References: <27319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Enable multiple outputs for haskell packages.
+Date: Wed, 23 Aug 2017 12:07:40 +0000
+Message-ID: <27209.c324308787@nixpkgs.nixlore.dev>
+In-Reply-To: <27209@nixpkgs.nixlore.dev>
+References: <27209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-324153594
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27209#issuecomment-324308787
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While you are correct that this is where the problem lies, I should point out that the symptoms of breakage are a little different than you've described.
-> [...]
-> Namely, the former line will simply fail [...]
-
-Right, exactly. That's why I said "the best you could get [...]" in my comment, but I probably should have explicitly pointed out that this use case will currently throw before it could even get that far.
-
-> [...] and the latter will work "correctly."
-
-Hm... Right, I think all uses of `makeExtensible` might allow for `override` followed by `extend` in a way that works correctly (without scare quotes), though not the reverse. Too busy at the moment to test that.
+Builds are runninig ...
