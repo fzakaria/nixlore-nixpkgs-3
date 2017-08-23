@@ -1,15 +1,34 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: fix build
-Date: Wed, 23 Aug 2017 08:34:26 +0000
-Message-ID: <28421.c324260670@nixpkgs.nixlore.dev>
-In-Reply-To: <28421@nixpkgs.nixlore.dev>
-References: <28421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Plasma: 5.10.4 -> 5.10.5
+Date: Wed, 23 Aug 2017 09:00:07 +0000
+Message-ID: <28495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28421#issuecomment-324260670
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28495
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this PR is ready to be merged, since `rstudio` had successfully been built on travis and also @ciil reports this PR solves the problem.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28495
+base-commit: 9d4b711908a6f53669dc42a762c78c686c5390ed
