@@ -1,15 +1,15 @@
-From: "a1russell" <a1russell@users.noreply.github.com>
+From: "casey" <casey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wine seems not to build in parallel
-Date: Wed, 23 Aug 2017 02:37:05 +0000
-Message-ID: <28405.c324204656@nixpkgs.nixlore.dev>
-In-Reply-To: <28405@nixpkgs.nixlore.dev>
-References: <28405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: put tic binary in bin
+Date: Wed, 23 Aug 2017 03:51:33 +0000
+Message-ID: <28226.c324213746@nixpkgs.nixlore.dev>
+In-Reply-To: <28226@nixpkgs.nixlore.dev>
+References: <28226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28405#issuecomment-324204656
-X-GitHub-Login: a1russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28226#issuecomment-324213746
+X-GitHub-Login: casey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I pass this option when I'm installing it via `nix-env`?
+I looked at the travis output, and it looks like it's just stalled because it's triggering a huge rebuild.
