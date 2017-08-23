@@ -1,19 +1,39 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "rdjy" <rdjy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nghttp2 => 1.24.0 + --enable-app
-Date: Wed, 23 Aug 2017 00:26:16 +0000
-Message-ID: <28376.c324187170@nixpkgs.nixlore.dev>
-In-Reply-To: <28376@nixpkgs.nixlore.dev>
-References: <28376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tasks/filesystems: Make sure file mode of /dev/pts/ptmx is 0666
+Date: Wed, 23 Aug 2017 00:30:26 +0000
+Message-ID: <28490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28376#issuecomment-324187170
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28490
+X-GitHub-Login: rdjy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz @globin @Mic92 I'd appreciate your feedback on a1c6bfe. I didn't squash it with the other commit because I'm not positive it's the right thing to do here.
+This is required for running commands likes screen and tmux, especially inside containers.
 
-It fixes an issue I noticed with nghttpx by providing a python interpreter for ocsp stapling. However this means pulling in python for `nghttp2` which I don't think is _bad_ but it does make it heavier which is leaving me with the feeling that I might not be thinking about a second order effect given how central `nghttp2` is in the build graph.
+See also : https://www.kernel.org/doc/Documentation/filesystems/devpts.txt
 
-So I kept the commit separate in-case any of you have a really good reason for me to rethink how I'm solving this...
+###### Motivation for this change
+Currently, when creating a container, the pts filesystem is mounted without the right permission. As a result, tmux fails to create a new session. According to the kernel doc, it should be mounted with mode 0666.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28490
+base-commit: f1514a5876ef78d45fda94121985f2150abe0774
