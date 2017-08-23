@@ -1,23 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grammalecte: 0.5.17.2 -> 0.5.18
-Date: Wed, 23 Aug 2017 19:26:59 +0000
-Message-ID: <28510.rc134847778@nixpkgs.nixlore.dev>
-In-Reply-To: <28510.patch.96b1120b13ab@nixpkgs.nixlore.dev>
-References: <28510@nixpkgs.nixlore.dev> <28510.patch.96b1120b13ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fusion inventory: Init at 2.3.18
+Date: Wed, 23 Aug 2017 19:27:32 +0000
+Message-ID: <28503.rc134847902@nixpkgs.nixlore.dev>
+In-Reply-To: <28503.patch.1a23ff8a13e4@nixpkgs.nixlore.dev>
+References: <28503@nixpkgs.nixlore.dev> <28503.patch.1a23ff8a13e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28510#discussion_r134847778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28503#discussion_r134847902
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/grammalecte/default.nix b/pkgs/development/python-modules/grammalecte/default.nix
-> @@ -31,7 +30,7 @@ buildPythonPackage rec {
->  
->    meta = {
->      description = "Grammalecte is an open source grammar checker for the French language";
-> -    homepage = https://dicollecte.org/grammalecte/;
-> +    homepage = "https://dicollecte.org/grammalecte/";
+> diff --git a/nixos/modules/services/monitoring/fusion-inventory.nix b/nixos/modules/services/monitoring/fusion-inventory.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +        default = false;
+> +        description = ''
+> +          Whether to run the Fusion Inventory agent on this machine.
+> +        '';
+> +      };
+> +
+> +      servers = mkOption {
+> +        type = types.listOf types.string;
 
-Note that quoting urls like this is unnecessary
+Please use `types.str`
