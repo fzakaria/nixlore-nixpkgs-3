@@ -1,15 +1,31 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wine not executing most binaries
-Date: Wed, 23 Aug 2017 15:32:32 +0000
-Message-ID: <28504.c324373665@nixpkgs.nixlore.dev>
-In-Reply-To: <28504@nixpkgs.nixlore.dev>
-References: <28504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mitmproxy: fix dependency requirement
+Date: Wed, 23 Aug 2017 16:00:44 +0000
+Message-ID: <28511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28504#issuecomment-324373665
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28511
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually tests only 32bit builds of wine, with open source radeon drivers. Do other apps (glxgears, native games) able to find proper (nvidia's) libGL.so?
+###### Motivation for this change
+The build is failing due to the usual dependency pinning thing.
+
+###### Things done
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28511
+base-commit: 2639bcee5d63a0c81dc1e66fd3fc463344dd9d7b
