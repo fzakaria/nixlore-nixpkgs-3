@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mailpile now available as 1.0rc1
-Date: Wed, 23 Aug 2017 14:12:32 +0000
-Message-ID: <28111.c324345952@nixpkgs.nixlore.dev>
-In-Reply-To: <28111@nixpkgs.nixlore.dev>
-References: <28111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Plasma: 5.10.4 -> 5.10.5
+Date: Wed, 23 Aug 2017 14:30:54 +0000
+Message-ID: <28495.c324352871@nixpkgs.nixlore.dev>
+In-Reply-To: <28495@nixpkgs.nixlore.dev>
+References: <28495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28111#issuecomment-324345952
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28495#issuecomment-324352871
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps try building distro-agnostic packages? For example, https://github.com/matthewbauer/nix-bundle?
+Looks good here. Thanks!
