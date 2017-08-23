@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: Newstyle setup vars
-Date: Wed, 23 Aug 2017 19:05:42 +0000
-Message-ID: <28448.c324432804@nixpkgs.nixlore.dev>
-In-Reply-To: <28448@nixpkgs.nixlore.dev>
-References: <28448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigen: fix configuration file for pkg-config
+Date: Wed, 23 Aug 2017 19:25:12 +0000
+Message-ID: <28508.merged.1503516312@nixpkgs.nixlore.dev>
+In-Reply-To: <28508@nixpkgs.nixlore.dev>
+References: <28508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28448#issuecomment-324432804
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28508
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to hold off temporarily unless it turns out https://github.com/NixOS/nixpkgs/pull/26805 for sure needs this.
+Merged into master as 3709a864df0fe22ed4285c0c485488c923099f6b.
