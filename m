@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -qaP inconsistency among xxxPackages on top-level
-Date: Wed, 23 Aug 2017 11:23:01 +0000
-Message-ID: <28502.c324299732@nixpkgs.nixlore.dev>
-In-Reply-To: <28502@nixpkgs.nixlore.dev>
-References: <28502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: better tor config
+Date: Wed, 23 Aug 2017 11:45:52 +0000
+Message-ID: <28338.c324304136@nixpkgs.nixlore.dev>
+In-Reply-To: <28338@nixpkgs.nixlore.dev>
+References: <28338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28502#issuecomment-324299732
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28338#issuecomment-324304136
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python was added back only a couple of days ago: https://github.com/NixOS/nixpkgs/pull/28244
+Tested the fixes myself. Travis is happy too.
