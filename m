@@ -1,34 +1,15 @@
-From: "Jos van den Oever" <jos@vandenoever.info>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.qtcharts: enable qml
-Date: Wed, 23 Aug 2017 18:07:02 +0000
-Message-ID: <28516.patch.b6bf1ce319d8@nixpkgs.nixlore.dev>
-In-Reply-To: <28516@nixpkgs.nixlore.dev>
-References: <28516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canto-{daemon,curses}: 0.9.6,0.9.7 -> 0.9.7,0.9.9
+Date: Wed, 23 Aug 2017 18:16:40 +0000
+Message-ID: <28463.merged.1503512200@nixpkgs.nixlore.dev>
+In-Reply-To: <28463@nixpkgs.nixlore.dev>
+References: <28463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28516/commits/b6bf1ce319d8a9888cc5fe92be8facc9c677ebf1
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28463
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency qtdeclarative was missing so QML plugin was not built.
----
- pkgs/development/libraries/qt-5/5.9/qtcharts.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtcharts.nix b/pkgs/development/libraries/qt-5/5.9/qtcharts.nix
-index 46713eb7a9e7..58e197d504f9 100644
---- a/pkgs/development/libraries/qt-5/5.9/qtcharts.nix
-+++ b/pkgs/development/libraries/qt-5/5.9/qtcharts.nix
-@@ -1,8 +1,8 @@
--{ qtSubmodule, qtbase }:
-+{ qtSubmodule, qtbase, qtdeclarative }:
- 
- qtSubmodule {
-   name = "qtcharts";
--  qtInputs = [ qtbase ];
-+  qtInputs = [ qtbase qtdeclarative ];
-   outputs = [ "out" "dev" "bin" ];
-   postInstall = ''
-     moveToOutput "$qtQmlPrefix" "$bin"
+Merged into master as e2fbaa856f1cc7f20e6c54b8622ae3d981088273.
