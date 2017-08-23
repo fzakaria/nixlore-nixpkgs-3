@@ -1,35 +1,40 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Slack: 2.6.2 -> 2.7.1
-Date: Wed, 23 Aug 2017 16:36:47 +0000
-Message-ID: <28513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Slack: 2.6.2 -> 2.7.1
+Date: Wed, 23 Aug 2017 16:36:48 +0000
+Message-ID: <28513.patch.f9a42ed10e6b@nixpkgs.nixlore.dev>
+In-Reply-To: <28513@nixpkgs.nixlore.dev>
+References: <28513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28513/commits/f9a42ed10e6b1da2eabbd6d63d14ef2c41f4c9b4
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/slack/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28513
-base-commit: 2724f6539207339e20da337d7b36a470326e998b
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 5a477b2a591c..f36f0956f654 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -4,7 +4,7 @@
+ 
+ let
+ 
+-  version = "2.6.2";
++  version = "2.7.1";
+ 
+   rpath = stdenv.lib.makeLibraryPath [
+     alsaLib
+@@ -46,7 +46,7 @@ let
+     if stdenv.system == "x86_64-linux" then
+       fetchurl {
+         url = "https://downloads.slack-edge.com/linux_releases/slack-desktop-${version}-amd64.deb";
+-        sha256 = "01zdzzpnv8qpmcpy6h9x7izrnwm0y015j5p5rnjwx8ki712wnmm8";
++        sha256 = "1na163lr0lfii9z1v4q9a3scqlaxg0s561a9nhadbqj03k74dw6s";
+       }
+     else
+       throw "Slack is not supported on ${stdenv.system}";
