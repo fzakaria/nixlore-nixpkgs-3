@@ -1,15 +1,37 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qml not installed for qtcharts
-Date: Wed, 23 Aug 2017 15:02:37 +0000
-Message-ID: <28343.c324364578@nixpkgs.nixlore.dev>
-In-Reply-To: <28343@nixpkgs.nixlore.dev>
-References: <28343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: improve documentation
+Date: Wed, 23 Aug 2017 15:13:52 +0000
+Message-ID: <28481.rc134781816@nixpkgs.nixlore.dev>
+In-Reply-To: <28481.patch.8511a3378b3a@nixpkgs.nixlore.dev>
+References: <28481@nixpkgs.nixlore.dev> <28481.patch.8511a3378b3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28343#issuecomment-324364578
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28481#discussion_r134781816
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, `qtcharts` does not list any `qtdeclarative` dependency, so it is built without.
+> diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
+> @@ -6,90 +6,101 @@ let
+>    cfg = config.services.caddy;
+>    configFile = pkgs.writeText "Caddyfile" cfg.config;
+>  in
+> -{
+> -  options.services.caddy = {
+> -    enable = mkEnableOption "Caddy web server";
+> +  {
+
+Thank you for this. We are in nit-picking territory but the indentation is incorrect. It should either be:
+
+```
+in
+{
+  options....
+```
+or
+```
+in {
+  options...
+```
+That basically throws off the indentation for the rest of the PR.
