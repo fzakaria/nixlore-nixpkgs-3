@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libsigsegv-2.11 tests fail / cannot compile nix default environment
-Date: Wed, 23 Aug 2017 18:54:41 +0000
-Message-ID: <28464.c324429846@nixpkgs.nixlore.dev>
-In-Reply-To: <28464@nixpkgs.nixlore.dev>
-References: <28464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emby: 3.2.26.0 -> 3.2.28.0
+Date: Wed, 23 Aug 2017 18:58:19 +0000
+Message-ID: <28518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28464#issuecomment-324429846
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28518
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Host's kernel isn't accounted in derivation hashes, so acting based on that would be an impurity, and you might get surprises when using substitutes, copying to other hosts, changing kernels, etc.  I would most likely prefer some *explicit* option when desiring this workaround, perhaps `packageOverrides` or something like that.
+###### Motivation for this change
+Bugfixes:
+https://github.com/MediaBrowser/Emby/releases/tag/3.2.27.0
+https://github.com/MediaBrowser/Emby/releases/tag/3.2.28.0
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28518
+base-commit: e9f9dee39f017144277faae5d0e43c12e20e887e
