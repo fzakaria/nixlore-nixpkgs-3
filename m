@@ -1,21 +1,15 @@
-From: "tad-lispy" <tad-lispy@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atom editor's Git integration not working
-Date: Thu, 24 Aug 2017 07:35:13 +0000
-Message-ID: <28436.c324557632@nixpkgs.nixlore.dev>
-In-Reply-To: <28436@nixpkgs.nixlore.dev>
-References: <28436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: better tor config
+Date: Thu, 24 Aug 2017 08:12:59 +0000
+Message-ID: <28338.merged.1503562379@nixpkgs.nixlore.dev>
+In-Reply-To: <28338@nixpkgs.nixlore.dev>
+References: <28338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28436#issuecomment-324557632
-X-GitHub-Login: tad-lispy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28338
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- It worked! Thank you @FRidh.
-
-For the record and a benefit of posterity, this is the whole command that installs a package from local clone:
-
-```sh
-nix-env --install --file $HOME/Projects/nixpkgs/ atom
-```
+Merged into master as 9447b8b9cd9ac1ff8e5d051de752e7f78c8bbca5.
