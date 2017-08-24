@@ -1,61 +1,48 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] watchman: 4.7.0 -> 4.9.0
-Date: Thu, 24 Aug 2017 18:50:01 +0000
-Message-ID: <28548.patch.8ddc3eb988e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] whois: 5.2.17 -> 5.2.18
+Date: Thu, 24 Aug 2017 18:50:02 +0000
+Message-ID: <28548.patch.a8db87efd893@nixpkgs.nixlore.dev>
 In-Reply-To: <28548@nixpkgs.nixlore.dev>
 References: <28548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28548/commits/8ddc3eb988e73d75fc72532a2d36af1d95e494a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28548/commits/a8db87efd8938c78d0a7d0fe6cf135a105efbe42
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/watchman/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/tools/networking/whois/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/watchman/default.nix b/pkgs/development/tools/watchman/default.nix
-index 379f87b4cf4f..15f265e31e3f 100644
---- a/pkgs/development/tools/watchman/default.nix
-+++ b/pkgs/development/tools/watchman/default.nix
-@@ -1,20 +1,22 @@
--{ stdenv, lib, config, fetchFromGitHub, autoconf, automake, pcre
--, confFile ? config.watchman.confFile or null
-+{ stdenv, lib, config, fetchFromGitHub, autoconf, automake, pcre,
-+  libtool, pkgconfig, openssl,
-+  confFile ? config.watchman.confFile or null
- }:
+diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
+index e6f251768645..ed8f2eebc75f 100644
+--- a/pkgs/tools/networking/whois/default.nix
++++ b/pkgs/tools/networking/whois/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, perl, gettext }:
  
  stdenv.mkDerivation rec {
-   name = "watchman-${version}";
- 
--  version = "4.7.0";
-+  version = "4.9.0";
+-  version = "5.2.17";
++  version = "5.2.18";
+   name = "whois-${version}";
  
    src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "watchman";
+     owner = "rfc1036";
+     repo = "whois";
      rev = "v${version}";
--    sha256 = "0xnd7jvrmyxhlw2ggd37swv1mk6vw9j91fdxps6njgvnlfg9zs5n";
-+    sha256 = "0fdaj5pmicm6j17d5q7px800m5rmam1a400x3hv1iiifnmhgnkal";
+-    sha256 = "15jnzk0js8wxiapz1bw7jnck0fl3mcli56f9635z9x7vk63ss68z";
++    sha256 = "0jzyq1rj6balc6a28swzgspv55xhkc75dw6wsn159in4ap61bzmi";
    };
  
--  buildInputs = [ autoconf automake pcre ];
-+  buildInputs = [ pcre openssl ];
-+  nativeBuildInputs = [ autoconf automake pkgconfig libtool ];
+   buildInputs = [ perl gettext ];
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+       select the appropriate WHOIS server for most queries.
+     '';
  
-   configureFlags = [
-       "--enable-lenient"
-@@ -26,6 +28,10 @@ stdenv.mkDerivation rec {
-       "--disable-statedir"
-   ];
- 
-+  prePatch = ''
-+    patchShebangs .
-+  '';
-+
-   preConfigure = ''
-     ./autogen.sh
-   '';
+-    homepage = http://packages.qa.debian.org/w/whois.html;
++    homepage = https://packages.qa.debian.org/w/whois.html;
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ fpletz ];
+     platforms = platforms.linux;
