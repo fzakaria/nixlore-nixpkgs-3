@@ -1,13 +1,13 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Tensorflow1.3 dependencies
-Date: Thu, 24 Aug 2017 12:07:35 +0000
-Message-ID: <28530.rc134997134@nixpkgs.nixlore.dev>
+Date: Thu, 24 Aug 2017 12:10:41 +0000
+Message-ID: <28530.rc134997656@nixpkgs.nixlore.dev>
 In-Reply-To: <28530.rc134995159@nixpkgs.nixlore.dev>
 References: <28530@nixpkgs.nixlore.dev> <28530.rc134995159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28530#discussion_r134997134
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28530#discussion_r134997656
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = stdenv.lib.licenses.unfree;
 > +    maintainers = with maintainers; [ mdaiter ];
 
-If you mean the license, nvidia states: "If the SOFTWARE is provided in source form, Licensee may not modify or create derivative works of the SOFTWARE." So I'd say definitely unfree.
-
-If you mean the maintainer then I have no opinion.
+The maintainer. You add a new expression (I suppose you copied it) adding someone else as maintainer. You've asked the person whether they're willing to maintain this expression?
