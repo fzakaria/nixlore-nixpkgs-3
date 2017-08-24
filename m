@@ -1,45 +1,38 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Clang 3.4 is broken by hardening
-Date: Thu, 24 Aug 2017 17:13:19 +0000
-Message-ID: <28543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add matrix-python-sdk (pypi: matrix-client)
+Date: Thu, 24 Aug 2017 17:20:21 +0000
+Message-ID: <28538.rc135077069@nixpkgs.nixlore.dev>
+In-Reply-To: <28538.rc135059601@nixpkgs.nixlore.dev>
+References: <28538@nixpkgs.nixlore.dev> <28538.rc135059601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28543
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28538#discussion_r135077069
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/matrix-client/default.nix b/pkgs/development/python-modules/matrix-client/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "15kx5px26hwr0sxpyjk4w61fjnabg1b57hwys1nyarc0jx4qjhiq";
+> +  };
+> +
+> +  buildInputs = with pythonPackages; [ requests ];
+> +
+> +  # Tests need extra requirements, disabling for now.
+> +  doCheck = false;
 
-Hardening gives old Clang flags that it cannot handle and fails. A same problem, I imagine, would arise with old GCC versions. A possible solution is to list somewhere what hardening methods are supported and use the list when deciding what hardening to apply. For example:
-```
- nixpkgs git:(master) ✗ result/bin/clang++ test.cpp
-clang-3.4: error: unknown argument: '-fstack-protector-strong'
-clang-3.4: error: unknown argument: '-z'
-clang-3.4: error: unknown argument: '-z'
-clang-3.4: error: no such file or directory: 'relro'
-clang-3.4: error: no such file or directory: 'now'
-```
-### Steps to reproduce
+Tried to get the tests up and running:
 
-1. Create a file `test.cpp`:
-```
-#include <iostream>
+For python2 it worked (but `setup.py test` doesn't seem to do anything. `pytest` does however, so I added a `checkPhase` (possible the setup check is something else?))
 
-int main()
-{
-  std::cout << "Hello, world!\n";
-  return 0;
-}
-```
-2. `clang++ test.cpp`
-3. Observe an error.
+Then I tried python3 (which should be supported) but that fails on a simple build (also without doCheck) so consider this PR on halt until I figure out the python3 thing. (I'll \@mention you when I'm done)
 
-## Technical details
+Snippet from the failed build in case you have any immediate hunches:
 
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`) 6e200f264444a7d9c23ce06d8ce2eb4043ba9c68
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`) yes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/28543
+    Processing ./matrix_client-0.0.6-py3-none-any.whl
+    Collecting requests (from matrix-client==0.0.6)
+      Could not find a version that satisfies the requirement requests (from matrix-client==0.0.6) (from versions: )
+    No matching distribution found for requests (from matrix-client==0.0.6)
