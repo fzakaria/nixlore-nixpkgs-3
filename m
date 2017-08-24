@@ -1,17 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx service recommendedTlsSettings leads to B grade on SSL test
-Date: Thu, 24 Aug 2017 06:52:07 +0000
-Message-ID: <28493.c324549572@nixpkgs.nixlore.dev>
-In-Reply-To: <28493@nixpkgs.nixlore.dev>
-References: <28493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgraph: init at 0.8.1
+Date: Thu, 24 Aug 2017 06:59:38 +0000
+Message-ID: <28529.c324550985@nixpkgs.nixlore.dev>
+In-Reply-To: <28529@nixpkgs.nixlore.dev>
+References: <28529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28493#issuecomment-324549572
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28529#issuecomment-324550985
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. How about a warning at activation time then, with the command to
-run, and a configuration so that the values are used at run time if
-they are there?
+Thanks!
