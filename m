@@ -1,39 +1,37 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Tensorflow1.3 dependencies
-Date: Thu, 24 Aug 2017 09:04:51 +0000
-Message-ID: <28530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.markdown: 2.6.7 -> 2.6.8
+Date: Thu, 24 Aug 2017 09:04:52 +0000
+Message-ID: <28530.patch.3d360512223d@nixpkgs.nixlore.dev>
+In-Reply-To: <28530@nixpkgs.nixlore.dev>
+References: <28530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28530/commits/3d360512223d8480175c5818d257e01d280ee935
 X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This branch prepares for tensorflow 1.3 by adding the necessary dependencies.
-Unfortunately, this branch does not add tensorflow 1.3 itself because of a circular dependency between tensorflow and tensorflow_tensorboard.
-
-Reviewers: please advise as how to deal with such a circular dependency between python packages. The manual https://nixos.org/nixpkgs/manual/#how-to-solve-circular-dependencies prescribe to override the packages to remove the offending dependency however it is silent on how this should be done.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28530
-base-commit: 46cb14c8cc2d8fa1a46289d9bc72f721f8cdd715
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 03808ed07894..5d31406628df 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12377,12 +12377,12 @@ in {
+   };
+ 
+   markdown = buildPythonPackage rec {
+-    version = "2.6.7";
++    version = "2.6.8";
+     name = "markdown-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/M/Markdown/Markdown-${version}.tar.gz";
+-      sha256 = "1h055llfd0ps0ig7qb3v1j9068xv90dc9s7xkhkgz9zg8r4g5sys";
++      sha256 = "0cqfhr1km2s5d8jm6hbwgkrrj9hvkjf2gab3s2axlrw1clgaij0a";
+     };
+ 
+     # error: invalid command 'test'
