@@ -1,22 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Handle Terraform plugins in a first-class manner
-Date: Thu, 24 Aug 2017 15:27:43 +0000
-Message-ID: <28537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add matrix-python-sdk (pypi: matrix-client)
+Date: Thu, 24 Aug 2017 15:28:42 +0000
+Message-ID: <28538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28537
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28538
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Python libraries for https://matrix.org/
 
-Now that Terraform 0.10 has been released, it includes a mini "package manager of its own", and downloads its plugins on the fly. That reduces determinism (Nix doesn't control what ends up on your system), can potentially have incompatibilities with the host system (most plugins are static binaries but don't have to be, and if they ever reference ld.so in a common location, they'll break on NixOS), and will break on deployments that can't hit the internet.
+###### Things done
 
-It would be nice instead to package the Terraform plugins independently, so we can build them from source (and patch as needed, of course), and so we can have something like `terraform.withPlugins` function, like we do in many other similar situations.
-
-cc @zimbatm @shlevy
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28537
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28538
+base-commit: 77404dbf37838dfc6b8a10d8c7298d813481705f
