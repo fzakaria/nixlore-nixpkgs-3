@@ -1,17 +1,27 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Document that systemd.services.<name>.script is the same as systemd.services.<name>.serviceConfig.ExecStart
-Date: Thu, 24 Aug 2017 22:23:23 +0000
-Message-ID: <28539.c324773655@nixpkgs.nixlore.dev>
-In-Reply-To: <28539@nixpkgs.nixlore.dev>
-References: <28539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Add ModSecurity Connector
+Date: Thu, 24 Aug 2017 22:33:37 +0000
+Message-ID: <28544.rc135147605@nixpkgs.nixlore.dev>
+In-Reply-To: <28544@nixpkgs.nixlore.dev>
+References: <28544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28539#issuecomment-324773655
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28544#discussion_r135147605
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually agreed, it was late :/
+> diff --git a/pkgs/tools/security/libmodsecurity/default.nix b/pkgs/tools/security/libmodsecurity/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    "--with-curl=${curl.dev}"
+> +    "--with-libxml=${libxml2.dev}"
+> +    "--with-pcre=${pcre.dev}"
+> +    "--with-yajl=${yajl}"
+> +  ];
+> +
+> +  meta = {
+> +    description = "libModSecurity";
 
-~~I'll update this later don't merge.~~ updated
+Please provide a proper description.  Also consider indicating which license is used, too.
