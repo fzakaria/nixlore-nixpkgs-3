@@ -1,49 +1,51 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reloadable containers
-Date: Thu, 24 Aug 2017 12:49:43 +0000
-Message-ID: <28465.c324625385@nixpkgs.nixlore.dev>
-In-Reply-To: <28465@nixpkgs.nixlore.dev>
-References: <28465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: default of IsolateClientAddr in SocksPort was inverted
+Date: Thu, 24 Aug 2017 13:08:25 +0000
+Message-ID: <28522.c324629700@nixpkgs.nixlore.dev>
+In-Reply-To: <28522@nixpkgs.nixlore.dev>
+References: <28522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28465#issuecomment-324625385
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28522#issuecomment-324629700
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I've done some research which templated services will be affected. Here is a list of all templated:
-```
-$ grep -r "@\"" ~/nixpkgs/nixos | grep -Ev "\"(@|\\$)" | grep -E '"[[:alpha:]]' | grep -v test-driver                                                                                      
-/home/danbst/nixpkgs/nixos/tests/virtualbox.nix:      systemd.services."vboxtestlog-${name}@" = {                                                                                                               
-/home/danbst/nixpkgs/nixos/modules/virtualisation/containers.nix:      [{ name = "container@"; value = unit; }]
-/home/danbst/nixpkgs/nixos/modules/profiles/headless.nix:  systemd.services."autovt@".enable = false;
-/home/danbst/nixpkgs/nixos/modules/tasks/swraid.nix:  systemd.services."mdmon@" = {
-/home/danbst/nixpkgs/nixos/modules/tasks/swraid.nix:  systemd.services."mdadm-grow-continue@" = {
-/home/danbst/nixpkgs/nixos/modules/services/networking/ssh/sshd.nix:        services."sshd@" = service;
-/home/danbst/nixpkgs/nixos/modules/services/networking/websockify.nix:    systemd.services."websockify@" = {
-/home/danbst/nixpkgs/nixos/modules/services/networking/spiped.nix:    systemd.services."spiped@" = {
-/home/danbst/nixpkgs/nixos/modules/services/networking/supplicant.nix:  serviceName = iface: "supplicant-${if (iface=="WLAN") then "wlan@" else (
-/home/danbst/nixpkgs/nixos/modules/services/networking/supplicant.nix:                                     if (iface=="LAN") then "lan@" else (
-/home/danbst/nixpkgs/nixos/modules/services/hardware/sane.nix:      systemd.services."saned@" = {
-/home/danbst/nixpkgs/nixos/modules/services/hardware/tlp.nix:      "systemd-rfkill@".enable = false;
-/home/danbst/nixpkgs/nixos/modules/services/hardware/actkbd.nix:    systemd.services."actkbd@" = {
-/home/danbst/nixpkgs/nixos/modules/services/x11/terminal-server.nix:    systemd.services."terminal-server@" =
-/home/danbst/nixpkgs/nixos/modules/services/ttys/agetty.nix:    systemd.services."getty@" =
-/home/danbst/nixpkgs/nixos/modules/services/ttys/agetty.nix:    systemd.services."serial-getty@" =
-/home/danbst/nixpkgs/nixos/modules/services/ttys/agetty.nix:    systemd.services."container-getty@" =
-/home/danbst/nixpkgs/nixos/modules/services/network-filesystems/u9fs.nix:      services."u9fs@" = {
-/home/danbst/nixpkgs/nixos/modules/system/boot/systemd.nix:    systemd.services."systemd-backlight@".restartIfChanged = false;
-/home/danbst/nixpkgs/nixos/modules/system/boot/systemd.nix:    systemd.services."systemd-fsck@".restartIfChanged = false;
-/home/danbst/nixpkgs/nixos/modules/system/boot/systemd.nix:    systemd.services."systemd-fsck@".path = [ config.system.path ];
-/home/danbst/nixpkgs/nixos/modules/system/boot/systemd.nix:    systemd.services."user@".restartIfChanged = false;
-/home/danbst/nixpkgs/nixos/modules/system/boot/systemd-nspawn.nix:      systemd.services."systemd-nspawn@" = {
-/home/danbst/nixpkgs/nixos/modules/system/boot/networkd.nix:    systemd.services."systemd-network-wait-online@" = {
-```
-and here is list of reloadable templated services:
-```
-$ grep -E "reloadIfChanged.*=" $(grep -r "@\"" ~/nixpkgs/nixos | grep -Ev "\"(@|\\$)" | grep -E '"[[:alpha:]]' | grep -v test-driver | cut -d: -f1)                                         
-/home/danbst/nixpkgs/nixos/modules/virtualisation/containers.nix:              reloadIfChanged = true;                                                                                                          
-/home/danbst/nixpkgs/nixos/modules/services/network-filesystems/u9fs.nix:        reloadIfChanged = true;  
-```
-That `u9fs` stuff is socket activated, so I don't know how to get it reloading in my synthetic tests.
+"Joachim F." <notifications@github.com> writes:
+
+> @oxij sounds right.  At first glance I didn't realize this pr replaced one option with another ... so the point of this PR is not to remove client isolation per se, but to fix a mistake on the assumption that the faster variant was supposed to disable client isolation to begin with. That's how I read it, anyway.
+
+AFAIK since tor uses simple SOCKS for most things (unlike i2p which has
+SAM) it can't distinguish between different processes on the same
+machine unless they provide different SOCKS auth (see IsolateSOCKSAuth
+flag in the man). Which is why you can't configure it to isolate
+different processes from each other by default.
+
+That is a pity. So current default NixOS config tries to fix that as
+much as possible by isolating streams if they connect to different
+destinations. [1] Not ideal: different processes can get a single exit
+if they ask for the same destination host, but better than nothing. A
+very healthy level of paranoia, IMHO.
+
+Current config has a clear use case: browser goes to `*Faster`,
+`torsocks` and whatever else uses tor SOCKS goes to the default port and
+gets isolated as much as possible by default.
+
+If you want to completely isolate some process with tor you should
+configure it to provide some unique SOCKS auth to tor.
+
+I agree that the doc strings can be clearer on all of that. But it seems
+to me that the `man tor` is the culprit here.
+
+I disagree that `IsolateDestAddr` should be removed because of the above
+(assuming my mental model of tor is correct).
+
+I don't understand why `NoIsolateClientAddr` should be set by default.
+What is the intended use case? A whole LAN using a single exit node or
+what?
+
+[1] Actually, its just struck me: why can't we just generate a random
+SOCKS auth in our `torsocks` wrapper on every invocation? Sure, its
+going to be ugly, as it would have to generate torsocks.conf files on
+the fly, but why not?
