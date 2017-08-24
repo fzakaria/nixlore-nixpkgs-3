@@ -1,34 +1,61 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nginx: add ModSecurity Nginx Connector
-Date: Thu, 24 Aug 2017 18:08:44 +0000
-Message-ID: <28545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nginx: add ModSecurity Nginx Connector
+Date: Thu, 24 Aug 2017 18:08:45 +0000
+Message-ID: <28545.patch.18dba0d052c0@nixpkgs.nixlore.dev>
+In-Reply-To: <28545@nixpkgs.nixlore.dev>
+References: <28545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28545/commits/18dba0d052c0c60276ef4b21fa5d017edfb35116
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/modules.nix | 10 ++++++++++
+ pkgs/top-level/all-packages.nix     | 10 ++++++++++
+ 2 files changed, 20 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28545
-base-commit: 204a15ec42abe0c23fc29c7a1ee67d945cad1e90
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index ea819c7ec835..54615ba54b53 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -47,6 +47,16 @@
+     '';
+   };
+ 
++  modsecurity-beta = {
++    src = fetchFromGitHub {
++      owner = "SpiderLabs";
++      repo = "ModSecurity-nginx";
++      rev = "abbf2c47f6f3205484a1a9db618e067dce213b89";
++      sha256 = "04ar51bnqjca6g4p2irymgdmc8rh5nsi8ml43srm4krllnkvw8qn";
++    };
++    inputs = [ pkgs.curl pkgs.geoip pkgs.libmodsecurity pkgs.libxml2 pkgs.lmdb pkgs.yajl ];
++  };
++
+   echo = {
+     src = fetchFromGitHub {
+       owner = "openresty";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d75dbc28b5c..d105d0b529e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11273,6 +11273,16 @@ with pkgs;
+     modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders nginxModules.shibboleth ];
+   };
+ 
++  nginxStableModSecurity-beta = callPackage ../servers/http/nginx/stable.nix {
++    modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders modsecurity-beta ];
++  };
++
++  nginxMainlineModSecurity-beta = callPackage ../servers/http/nginx/mainline.nix {
++    modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders modsecurity-beta ];
++  };
++
++  libmodsecurity = callPackage ../tools/security/libmodsecurity { };
++
+   ngircd = callPackage ../servers/irc/ngircd { };
+ 
+   nix-binary-cache = callPackage ../servers/http/nix-binary-cache {};
