@@ -1,79 +1,26 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copyq: 2.9.0 -> 3.0.3
-Date: Thu, 24 Aug 2017 13:36:04 +0000
-Message-ID: <28534.patch.be8e1b99176b@nixpkgs.nixlore.dev>
-In-Reply-To: <28534@nixpkgs.nixlore.dev>
-References: <28534@nixpkgs.nixlore.dev>
+Subject: Bootstrap a nix store in a docker image
+Date: Thu, 24 Aug 2017 13:56:38 +0000
+Message-ID: <28535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28534/commits/be8e1b99176b384e7576369060be88432bb18ede
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28535
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updated to use qt5
-- Added a required cmake patch (like this one for kdenlive
-  https://github.com/NixOS/nixpkgs/issues/26160)
-- Optional, by default true, dependency on qtwebkit
----
- .../misc/copyq/cmake-modules.patch             | 12 ++++++++++++
- pkgs/applications/misc/copyq/default.nix       | 18 +++++++++++++-----
- 2 files changed, 25 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/applications/misc/copyq/cmake-modules.patch
+I would like to use nix in a docker container built with `pkgs.dockerTools.buildImage` but there is currently no nix database in this container.
 
-diff --git a/pkgs/applications/misc/copyq/cmake-modules.patch b/pkgs/applications/misc/copyq/cmake-modules.patch
-new file mode 100644
-index 000000000000..f21105763de9
---- /dev/null
-+++ b/pkgs/applications/misc/copyq/cmake-modules.patch
-@@ -0,0 +1,12 @@
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index d910299e..69888477 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -99,6 +99,7 @@ endif()
-+ 
-+ # Qt modules
-+ if (WITH_QT5)
-++    find_package(Qt5 REQUIRED COMPONENTS Network Svg Xml Script)
-+     qt5_use_modules(copyq Widgets Network Svg Xml Script ${copyq_Qt5_Modules})
-+ else()
-+     set(QT_USE_QTNETWORK TRUE)
-diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
-index 7461f6853f47..4fd30c547b5c 100644
---- a/pkgs/applications/misc/copyq/default.nix
-+++ b/pkgs/applications/misc/copyq/default.nix
-@@ -1,19 +1,27 @@
--{ stdenv, fetchFromGitHub, cmake, qt4, libXfixes, libXtst}:
-+{ stdenv, fetchFromGitHub, cmake, qt5, libXfixes, libXtst, git
-+, webkitSupport ? true
-+}:
- 
- stdenv.mkDerivation rec {
-   name = "CopyQ-${version}";
--  version = "2.9.0";
-+  version = "3.0.3";
- 
-   src  = fetchFromGitHub {
-     owner = "hluk";
-     repo = "CopyQ";
-     rev = "v${version}";
--    sha256 = "1gnqsfh50w3qcnbghkpjr5qs42fgl6643lmg4mg4wam8a852s64f";
-+    sha256 = "0wpxqrg4mn8xjsrwsmlhh731s2kr6afnzpqif1way0gi7fqr73jl";
-   };
- 
-+  patches = [
-+    ./cmake-modules.patch
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
--  
--  buildInputs = [ qt4 libXfixes libXtst ];
-+
-+  buildInputs = [
-+    git qt5.full libXfixes libXtst
-+  ] ++ stdenv.lib.optional webkitSupport qt5.qtwebkit;
- 
-   meta = with stdenv.lib; {
-     homepage    = https://hluk.github.io/CopyQ;
+Currently, at image build time, the user can specified contents (nix store paths) which are rsync into the layer. At container runtime, the `/nix/store` contains expected files, but `/nix/var` doesn't exist.
+This works pretty well, expects if the user wants to use nix and have a correct store in the container. In this case, I think we would have to initialize a container nix database.
+
+I'm trying to boostrap the nix store but I'm not able to find a way to fill the nix database. I've tryied a bit with `nix-store --dump-db` but it dumps the whole database while I only need a subset of it.
+I also try to put the nix store in a different place (not in `/nix/store`) but this leads to others problems (no cache, no relocation...).
+
+Is there a example of the boostraping of a prefiled nix store?
+How could I initialize a nix database by selecting a subset of an existing nix store?
+Do you have other ideas to use nix in a Docker container?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28535
