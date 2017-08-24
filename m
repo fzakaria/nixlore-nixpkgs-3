@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maxx: init at 1.1.0
-Date: Thu, 24 Aug 2017 06:43:25 +0000
-Message-ID: <27096.c324548072@nixpkgs.nixlore.dev>
-In-Reply-To: <27096@nixpkgs.nixlore.dev>
-References: <27096@nixpkgs.nixlore.dev>
+Subject: Re: What is the difference between wrapped and unwrapped packages? (Firefox e.g.)
+Date: Thu, 24 Aug 2017 12:34:07 +0000
+Message-ID: <27164.c324621969@nixpkgs.nixlore.dev>
+In-Reply-To: <27164@nixpkgs.nixlore.dev>
+References: <27164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27096#issuecomment-324548072
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27164#issuecomment-324621969
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, this looks pretty ugly. I think it would be better to redirecting reads to `/opt` to `$out/opt` using `libredirect`. Here is an example: https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/security/enpass/default.nix#L88
+`firefox-*-unwrapped` is just a pure firefox browser.
+
+Wrapper adds a desktop icon. Also it can add an Adobe Flash plugin and
+many other codecs and gstreamer plugins (including `gst-plugins-bad` and
+`-ugly` which is probably bad for security) if you ask for them with
+options.
+
+$ nix-instantiate --eval --strict -A "firefox.meta.description"
+"A web browser built from Firefox source tree (with plugins: )"
