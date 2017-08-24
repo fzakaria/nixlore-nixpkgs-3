@@ -1,10 +1,10 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Add ModSecurity Connector
-Date: Thu, 24 Aug 2017 18:04:04 +0000
-Message-ID: <28544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nginx: add ModSecurity Nginx Connector
+Date: Thu, 24 Aug 2017 18:08:44 +0000
+Message-ID: <28545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28545
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,5 +30,5 @@ Content-Transfer-Encoding: 8bit
 ---
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28544
-base-commit: cea12461cd1bff461d4fa64df614bdefa43b3fa5
+GitHub: https://github.com/NixOS/nixpkgs/pull/28545
+base-commit: 204a15ec42abe0c23fc29c7a1ee67d945cad1e90
