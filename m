@@ -1,42 +1,38 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] debianutils: 4.8.1 -> 4.8.2
-Date: Thu, 24 Aug 2017 18:50:04 +0000
-Message-ID: <28548.patch.1c0e7d631db7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] duc: 1.4.1 -> 1.4.3
+Date: Thu, 24 Aug 2017 18:50:05 +0000
+Message-ID: <28548.patch.0fbafd6195a6@nixpkgs.nixlore.dev>
 In-Reply-To: <28548@nixpkgs.nixlore.dev>
 References: <28548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28548/commits/1c0e7d631db7e731787ff19bf98225a46adc5a45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28548/commits/0fbafd6195a63982bd8e27e55dfd66cd1cdd1602
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/debianutils/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/tools/misc/duc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/debianutils/default.nix b/pkgs/tools/misc/debianutils/default.nix
-index e22539827886..6575c19391c0 100644
---- a/pkgs/tools/misc/debianutils/default.nix
-+++ b/pkgs/tools/misc/debianutils/default.nix
-@@ -1,16 +1,12 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/tools/misc/duc/default.nix b/pkgs/tools/misc/duc/default.nix
+index ba1abb7c86df..06862a634238 100644
+--- a/pkgs/tools/misc/duc/default.nix
++++ b/pkgs/tools/misc/duc/default.nix
+@@ -2,13 +2,13 @@
  
--let
--  checksums = {
--    "4.8.1" = "09phylg8ih1crgxjadkdb8idbpj9ap62a7cbh8qdx2gyvh5mqf9c";
--  };
--in stdenv.mkDerivation rec {
--  version = "4.8.1";
-+stdenv.mkDerivation rec {
-+  version = "4.8.2";
-   name = "debianutils-${version}";
+ stdenv.mkDerivation rec {
+   name = "duc-${version}";
+-  version = "1.4.1";
++  version = "1.4.3";
  
-   src = fetchurl {
-     url = "mirror://debian/pool/main/d/debianutils/debianutils_${version}.tar.xz";
--    sha256 = checksums."${version}";
-+    sha256 = "0s3w3svcsh984zinkxvpzxi7dc0ginqk0nk299fkrr6k7wlmzssd";
+   src = fetchFromGitHub {
+     owner = "zevv";
+     repo = "duc";
+     rev = "${version}";
+-    sha256 = "0rnar2zacsb9rvdmp1a62xixhy69s5vh0nwgrklqxhb19qkzhdp7";
++    sha256 = "1h7vll8a78ijan9bmnimmsviywmc39x8h9iikx8vm98kwyxi4xif";
    };
  
-   meta = {
+   buildInputs = [ autoreconfHook pkgconfig tokyocabinet cairo pango ncurses ];
