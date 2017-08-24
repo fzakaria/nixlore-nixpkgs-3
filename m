@@ -1,19 +1,15 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Tensorflow1.3 dependencies
-Date: Thu, 24 Aug 2017 19:51:06 +0000
-Message-ID: <28530.c324738853@nixpkgs.nixlore.dev>
-In-Reply-To: <28530@nixpkgs.nixlore.dev>
-References: <28530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: Remove dead code
+Date: Thu, 24 Aug 2017 20:05:52 +0000
+Message-ID: <28521.merged.1503605152@nixpkgs.nixlore.dev>
+In-Reply-To: <28521@nixpkgs.nixlore.dev>
+References: <28521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28530#issuecomment-324738853
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28521
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I don't think I made myself so clear :)
-
-I'm thinking to remove *tensorboard*  from the dependencies of tensorflow (core). Tensorboard is the visualization engine of tensorflow. According to my tests it isn't required to run tensorflow models --- only to visualize the results. So as far as I understand tensorboard is not a necessary component and should be dropped from the dependencies of tensorflow --- even upstream. 
-
-Now, we have then the opportunity to remove tensorboard entirely from nixpkgs; and in turn its dependencies, including bleach 1.5.
+Merged into staging as 4f7f48fb1af67be2b7cce25570e7aa767ec25031.
