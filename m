@@ -1,26 +1,19 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix zsh completions
-Date: Thu, 24 Aug 2017 19:44:38 +0000
-Message-ID: <28550.c324737268@nixpkgs.nixlore.dev>
-In-Reply-To: <28550@nixpkgs.nixlore.dev>
-References: <28550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Tensorflow1.3 dependencies
+Date: Thu, 24 Aug 2017 19:51:06 +0000
+Message-ID: <28530.c324738853@nixpkgs.nixlore.dev>
+In-Reply-To: <28530@nixpkgs.nixlore.dev>
+References: <28530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28550#issuecomment-324737268
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28530#issuecomment-324738853
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash your commits into one single commit.
-That should be:
-`git rebase --interactive HEAD~9`
-then replace `pick` with `s`, starting with the second commit:
+@FRidh I don't think I made myself so clear :)
 
-`pick foo
- s      bar
-[...]
- s      foo
-`
-Save+Close and edit the message, save again.
-Check again using `git log`, then use `git push --force`
+I'm thinking to remove *tensorboard*  from the dependencies of tensorflow (core). Tensorboard is the visualization engine of tensorflow. According to my tests it isn't required to run tensorflow models --- only to visualize the results. So as far as I understand tensorboard is not a necessary component and should be dropped from the dependencies of tensorflow --- even upstream. 
+
+Now, we have then the opportunity to remove tensorboard entirely from nixpkgs; and in turn its dependencies, including bleach 1.5.
