@@ -1,17 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libsigsegv-2.11 tests fail / cannot compile nix default environment
-Date: Thu, 24 Aug 2017 09:10:23 +0000
-Message-ID: <28464.c324579288@nixpkgs.nixlore.dev>
-In-Reply-To: <28464@nixpkgs.nixlore.dev>
-References: <28464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: default of IsolateClientAddr in SocksPort was inverted
+Date: Thu, 24 Aug 2017 09:50:49 +0000
+Message-ID: <28522.c324588998@nixpkgs.nixlore.dev>
+In-Reply-To: <28522@nixpkgs.nixlore.dev>
+References: <28522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28464#issuecomment-324579288
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28522#issuecomment-324588998
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't realize it's involved in stdenv bootstrap; the standard overriding might not work there, I'm not sure.
-
-Actually, ATM the libsigsegv usage in the bootstrap seems useless, as it's only used in gawk which for some reason loses the reference and therefore would most likely be unable to use the library.  After 8137a8cb738, neither stdenv nor nix will depend on libsigsegv (not even transitively).
+I agree the old version is incorrect (perhaps the defaults used to be different?) I'm weakly in favour of removing the "fast" variant, but I think it makes sense to merge this in the interim anyway.
+EDIT: I was too hasty, I think the above is incorrect.
