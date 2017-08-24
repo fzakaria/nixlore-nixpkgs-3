@@ -1,15 +1,22 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bootstrap a nix store in a docker image
-Date: Thu, 24 Aug 2017 15:24:34 +0000
-Message-ID: <28535.c324669193@nixpkgs.nixlore.dev>
-In-Reply-To: <28535@nixpkgs.nixlore.dev>
-References: <28535@nixpkgs.nixlore.dev>
+Subject: Handle Terraform plugins in a first-class manner
+Date: Thu, 24 Aug 2017 15:27:43 +0000
+Message-ID: <28537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28535#issuecomment-324669193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28537
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might make sense to split `nixos-prepare-root` from the stuff that just prepares a Nix store and registers packages in it. Then `nix-prepare-root` could be used for non-NixOS images, and `nixos-prepare-root` would overlay `/etc/NIXOS`, set up the system profile, and other NixOS-specific stuff.
+## Issue description
+
+Now that Terraform 0.10 has been released, it includes a mini "package manager of its own", and downloads its plugins on the fly. That reduces determinism (Nix doesn't control what ends up on your system), can potentially have incompatibilities with the host system (most plugins are static binaries but don't have to be, and if they ever reference ld.so in a common location, they'll break on NixOS), and will break on deployments that can't hit the internet.
+
+It would be nice instead to package the Terraform plugins independently, so we can build them from source (and patch as needed, of course), and so we can have something like `terraform.withPlugins` function, like we do in many other similar situations.
+
+cc @zimbatm @shlevy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28537
