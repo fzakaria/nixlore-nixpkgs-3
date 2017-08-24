@@ -1,58 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.matrix-client: don't pass pythonPackages
-Date: Thu, 24 Aug 2017 15:28:45 +0000
-Message-ID: <28538.patch.b854e83183ab@nixpkgs.nixlore.dev>
-In-Reply-To: <28538@nixpkgs.nixlore.dev>
-References: <28538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-headers: Improve derivation, removing cross arg
+Date: Thu, 24 Aug 2017 15:32:59 +0000
+Message-ID: <28519.rc135049809@nixpkgs.nixlore.dev>
+In-Reply-To: <28519.patch.791ce593ce06@nixpkgs.nixlore.dev>
+References: <28519@nixpkgs.nixlore.dev> <28519.patch.791ce593ce06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28538/commits/b854e83183ab92e05e8697f2f94d10aa60c59492
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28519#discussion_r135049809
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/matrix-client/default.nix | 7 ++++---
- pkgs/top-level/python-packages.nix                        | 2 +-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel-headers/4.4.nix b/pkgs/os-specific/linux/kernel-headers/4.4.nix
+> @@ -1,43 +1,37 @@
+> [...]
+> +    if hostPlatform.system == "i686-linux" then "i386" else
+> +    if hostPlatform.system == "x86_64-linux" then "x86_64" else
+> +    if hostPlatform.system == "powerpc-linux" then "powerpc" else
+> +    if hostPlatform.isArm then "arm" else
+> +    abort "don't know what the kernel include directory is called for this platform");
+>  
+> -  buildInputs = [perl];
+> +  # It may look odd that we use `stdenvNoCC`, and yet explicit depend on a cc.
 
-diff --git a/pkgs/development/python-modules/matrix-client/default.nix b/pkgs/development/python-modules/matrix-client/default.nix
-index d0bbef8a78fd..20af252f58f6 100644
---- a/pkgs/development/python-modules/matrix-client/default.nix
-+++ b/pkgs/development/python-modules/matrix-client/default.nix
-@@ -1,7 +1,8 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
--, pythonPackages
-+, requests
-+, tox, pytest, flake8, responses
- }:
- 
- buildPythonPackage rec {
-@@ -14,9 +15,9 @@ buildPythonPackage rec {
-     sha256 = "15kx5px26hwr0sxpyjk4w61fjnabg1b57hwys1nyarc0jx4qjhiq";
-   };
- 
--  checkInputs = with pythonPackages; [ tox pytest flake8 responses ];
-+  checkInputs = [ tox pytest flake8 responses ];
- 
--  propagatedBuildInputs = with pythonPackages; [ requests ];
-+  propagatedBuildInputs = [ requests ];
- 
-   checkPhase = ''
-     pytest
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d00d7f5d1647..894742625b38 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12539,7 +12539,7 @@ in {
-     inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
-   };
- 
--  matrix-client = callPackage ../development/python-modules/matrix-client/default.nix { pythonPackages = self; };
-+  matrix-client = callPackage ../development/python-modules/matrix-client/default.nix { };
- 
-   mccabe = callPackage ../development/python-modules/mccabe { };
- 
+@dezgeg Added this explanatory comment, as it does indeed look weird at first glance.
