@@ -1,27 +1,48 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "lpenz" <lpenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix zsh completions
-Date: Thu, 24 Aug 2017 20:47:51 +0000
-Message-ID: <28550.rc135126573@nixpkgs.nixlore.dev>
-In-Reply-To: <28550.patch.f0509c244276@nixpkgs.nixlore.dev>
-References: <28550@nixpkgs.nixlore.dev> <28550.patch.f0509c244276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "gnu global: set path of default gtags.conf in wrapper"
+Date: Thu, 24 Aug 2017 20:48:15 +0000
+Message-ID: <28551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28550#discussion_r135126573
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28551
+X-GitHub-Login: lpenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-> @@ -156,6 +156,11 @@ in
-> [...]
-> +        # Tell zsh how to find installed completions
-> +        for p in ''${(z)NIX_PROFILES}; do
-> +          fpath+=($p/share/zsh/site-functions $p/share/zsh/$ZSH_VERSION/functions $p/share/zsh/vendor-completions)
-> +        done
-> +
->          HELPDIR="${pkgs.zsh}/share/zsh/$ZSH_VERSION/help"
->  
->          ${optionalString cfg.enableCompletion "autoload -U compinit && compinit"}
+This reverts commit bd0d64730a90c8447245e415a2d10982ca95ba35.
 
-It might be better to move this after `cfg.interactiveShellInit` that way extending fpath in there also works as expected.
+Setting GTAGSCONF is not an adequate solution as it prevents the use of
+it and the way it was done also breaks gtags when it is called by
+global.
+
+Fixes NixOS/nixpkgs#26971
+
+###### Motivation for this change
+
+Setting GTAGSCONF is not an adequate solution as it prevents the use of
+it and the way it was done also breaks gtags when it is called by
+global.
+
+See also #26971.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28551
+base-commit: 31ba3649ec1e6973eadaa40fe6bd42861901b3e0
