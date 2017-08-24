@@ -1,30 +1,61 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] maintainers: add myself
-Date: Thu, 24 Aug 2017 18:50:00 +0000
-Message-ID: <28548.patch.3ac73fbb810a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] watchman: 4.7.0 -> 4.9.0
+Date: Thu, 24 Aug 2017 18:50:01 +0000
+Message-ID: <28548.patch.8ddc3eb988e7@nixpkgs.nixlore.dev>
 In-Reply-To: <28548@nixpkgs.nixlore.dev>
 References: <28548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28548/commits/3ac73fbb810a2c1965eaee0b21b90e9d788191cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28548/commits/8ddc3eb988e73d75fc72532a2d36af1d95e494a6
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/watchman/default.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index d904c5368bf4..50efd46e27c1 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -619,6 +619,7 @@
-   vrthra = "Rahul Gopinath <rahul@gopinath.org>";
-   vyp = "vyp <elisp.vim@gmail.com>";
-   wedens = "wedens <kirill.wedens@gmail.com>";
-+  willibutz = "Willi Butz <willibutz@posteo.de>";
-   willtim = "Tim Philip Williams <tim.williams.public@gmail.com>";
-   winden = "Antonio Vargas Gonzalez <windenntw@gmail.com>";
-   wizeman = "Ricardo M. Correia <rcorreia@wizy.org>";
+diff --git a/pkgs/development/tools/watchman/default.nix b/pkgs/development/tools/watchman/default.nix
+index 379f87b4cf4f..15f265e31e3f 100644
+--- a/pkgs/development/tools/watchman/default.nix
++++ b/pkgs/development/tools/watchman/default.nix
+@@ -1,20 +1,22 @@
+-{ stdenv, lib, config, fetchFromGitHub, autoconf, automake, pcre
+-, confFile ? config.watchman.confFile or null
++{ stdenv, lib, config, fetchFromGitHub, autoconf, automake, pcre,
++  libtool, pkgconfig, openssl,
++  confFile ? config.watchman.confFile or null
+ }:
+ 
+ stdenv.mkDerivation rec {
+   name = "watchman-${version}";
+ 
+-  version = "4.7.0";
++  version = "4.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "watchman";
+     rev = "v${version}";
+-    sha256 = "0xnd7jvrmyxhlw2ggd37swv1mk6vw9j91fdxps6njgvnlfg9zs5n";
++    sha256 = "0fdaj5pmicm6j17d5q7px800m5rmam1a400x3hv1iiifnmhgnkal";
+   };
+ 
+-  buildInputs = [ autoconf automake pcre ];
++  buildInputs = [ pcre openssl ];
++  nativeBuildInputs = [ autoconf automake pkgconfig libtool ];
+ 
+   configureFlags = [
+       "--enable-lenient"
+@@ -26,6 +28,10 @@ stdenv.mkDerivation rec {
+       "--disable-statedir"
+   ];
+ 
++  prePatch = ''
++    patchShebangs .
++  '';
++
+   preConfigure = ''
+     ./autogen.sh
+   '';
