@@ -1,15 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox syncserver service: run as non-root user by default
-Date: Thu, 24 Aug 2017 18:47:53 +0000
-Message-ID: <28189.merged.1503600473@nixpkgs.nixlore.dev>
-In-Reply-To: <28189@nixpkgs.nixlore.dev>
-References: <28189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] update packages: watchman, feh, whois, duc, evemu and debianutils
+Date: Thu, 24 Aug 2017 18:49:59 +0000
+Message-ID: <28548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28189
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28548
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31ba3649ec1e6973eadaa40fe6bd42861901b3e0.
+###### Things done
+- updated the packages
+- refactored wordnet a bit
+- added myself to maintainers.nix
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28548
+base-commit: 31ba3649ec1e6973eadaa40fe6bd42861901b3e0
