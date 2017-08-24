@@ -1,22 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Kdepim 17.08
-Date: Thu, 24 Aug 2017 13:17:51 +0000
-Message-ID: <28418.rc135011452@nixpkgs.nixlore.dev>
-In-Reply-To: <28418.patch.1c0179e84da8@nixpkgs.nixlore.dev>
-References: <28418@nixpkgs.nixlore.dev> <28418.patch.1c0179e84da8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: default of IsolateClientAddr in SocksPort was inverted
+Date: Thu, 24 Aug 2017 13:19:46 +0000
+Message-ID: <28522.c324632479@nixpkgs.nixlore.dev>
+In-Reply-To: <28522@nixpkgs.nixlore.dev>
+References: <28522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28418#discussion_r135011452
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28522#issuecomment-324632479
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/k3b.nix b/pkgs/applications/kde/k3b.nix
-> @@ -15,7 +15,7 @@ mkDerivation {
->      maintainers = with maintainers; [ sander phreedom ];
->      platforms = platforms.linux;
->    };
-> -  nativeBuildInputs = [ extra-cmake-modules kdoctools makeWrapper shared_mime_info ];
-
-Why is `shared_mime_info` removed from `nativeBuildInputs` but retained in the arguments to the package (above)?
+@oxij I'm not disagreeing with you nor saying we should merge this PR, quite the opposite.  The PR only makes sense if disabling client isolation was the intended behavior to begin with, and then it's arguable that removing the fast option would be better, for the reasons you've already touched on. That's all :)
