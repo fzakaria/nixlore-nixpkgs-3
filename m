@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] OpenJK: init at 2017-08-11
-Date: Thu, 24 Aug 2017 06:35:09 +0000
-Message-ID: <28512.rc134936644@nixpkgs.nixlore.dev>
-In-Reply-To: <28512.rc134892709@nixpkgs.nixlore.dev>
-References: <28512@nixpkgs.nixlore.dev> <28512.rc134892709@nixpkgs.nixlore.dev>
+Date: Thu, 24 Aug 2017 06:44:28 +0000
+Message-ID: <28512.rc134937807@nixpkgs.nixlore.dev>
+In-Reply-To: <28512.patch.ff68bcd563d8@nixpkgs.nixlore.dev>
+References: <28512@nixpkgs.nixlore.dev> <28512.patch.ff68bcd563d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28512#discussion_r134936644
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28512#discussion_r134937807
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [ libjpeg zlib libpng mesa_noglu SDL2 ];
 > +
 > +  preConfigure = ''
-> +    cmakeFlags="-DCMAKE_INSTALL_PREFIX=$out/opt"
+> +    cmakeFlagsArray=("-DCMAKE_INSTALL_PREFIX=$out/opt")
 
-@Mic92 Fixed, thanks!
+Any reason not to use `"-DCMAKE_INSTALL_PREFIX=$out"` instead?
