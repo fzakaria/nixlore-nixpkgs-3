@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use case for wine64 vs winewow?
-Date: Tue, 22 Aug 2017 22:50:37 +0000
-Message-ID: <21913.c324173149@nixpkgs.nixlore.dev>
-In-Reply-To: <21913@nixpkgs.nixlore.dev>
-References: <21913@nixpkgs.nixlore.dev>
+Subject: Re: gnome-tweak-tool-3.22 does not start; confused dependencies.
+Date: Thu, 24 Aug 2017 09:27:30 +0000
+Message-ID: <21851.c324583441@nixpkgs.nixlore.dev>
+In-Reply-To: <21851@nixpkgs.nixlore.dev>
+References: <21851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21913#issuecomment-324173149
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21851#issuecomment-324583441
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WineWOW needs the wine64 binary.
+I also run into this problem while updating to unstable. But, I just check in the package and gtweak is there and in python2: ``/nix/store/gk3id8jkh7jipaw77bz5xay8c79iqy8k-gnome-tweak-tool-3.22.0/lib/python2.7/site-packages/gtweak``
