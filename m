@@ -1,19 +1,26 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: global: GTAGSCONF path
-Date: Thu, 24 Aug 2017 02:57:29 +0000
-Message-ID: <26971.c324519021@nixpkgs.nixlore.dev>
-In-Reply-To: <26971@nixpkgs.nixlore.dev>
-References: <26971@nixpkgs.nixlore.dev>
+Subject: Re: Can't send mail from php-fpm via sendmail
+Date: Thu, 24 Aug 2017 12:59:09 +0000
+Message-ID: <26611.c324627447@nixpkgs.nixlore.dev>
+In-Reply-To: <26611@nixpkgs.nixlore.dev>
+References: <26611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26971#issuecomment-324519021
-X-GitHub-Login: vmandela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26611#issuecomment-324627447
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0xABAB
+@fpletz Yay, thanks alot for tracking this down. 😄
 
-I am facing the same issue as well and have reverted https://github.com/NixOS/nixpkgs/pull/24057 to fix the issue. I believe the issue in the original PR can be fixed by copying gtags.conf from the installation directory in to the users home folder as ~/.globalrc. Is that an acceptable solution? If yes, can we revert https://github.com/NixOS/nixpkgs/commit/5f488bfc342371d632fe95a3d1c11cc91f03c442
+@fpletz @ixmatus Can you confirm sending mail from php-fpm now works in your setups?
 
-CC: @lpenz @acowley
+With my setup (IPv6 enabled), after updating to the current master, I still can't send mail from piwik or from my test script, now with a different error:
+
+```
+php-fpm[26577]: [WARNING] [pool piwik] child 26596 said into stderr: "sendmail: fatal: inet_addr_local[getifaddrs]: getifaddrs: Address family not supported by protocol"
+postfix/sendmail[7962]: fatal: inet_addr_local[getifaddrs]: getifaddrs: Address family not supported by protocol
+```
+
+Could this be some other capability problem? `sendmail` still works just fine when used on the command line or by a python daemon.
