@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Terraform 0.10.2
-Date: Thu, 24 Aug 2017 14:40:12 +0000
-Message-ID: <28416.closed.1503585612@nixpkgs.nixlore.dev>
-In-Reply-To: <28416@nixpkgs.nixlore.dev>
-References: <28416@nixpkgs.nixlore.dev>
+Subject: Re: Bootstrap a nix store in a docker image
+Date: Thu, 24 Aug 2017 14:45:40 +0000
+Message-ID: <28535.c324656913@nixpkgs.nixlore.dev>
+In-Reply-To: <28535@nixpkgs.nixlore.dev>
+References: <28535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28416
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28535#issuecomment-324656913
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Our disk image building machinery does a lot of this. Check how `nixos-prepare-root.sh` works for example.
