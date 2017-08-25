@@ -1,23 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kiloreux" <kiloreux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: documentation missing for pull request template
-Date: Fri, 25 Aug 2017 23:12:04 +0000
-Message-ID: <28579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xpdf: 3.04-> 4.00
+Date: Fri, 25 Aug 2017 23:12:57 +0000
+Message-ID: <28580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28579
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28580
+X-GitHub-Login: kiloreux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The TODO list in the pull request template does not explain itself properly or link to documentation so that new people can quickly figure out what is necessary to do:
+###### Things done
 
--  `Tested using sandboxing`:  It is not clear for newcomers what this pratically mean. While there are links to the manual, the description of this option requires too much knowledge about low-level operating system details and nix. It also does concretely not explain what changes should be applied to enable sandboxing.
-- `Tested via one or more NixOS test(s)` provides no explanation how to run these tests or how they work
-- `Tested compilation of all pkgs that depend on this change using nix-shell -p nox --run "nox-review wip"`
-  There is no indication how to use nox (in example it should be run against the uncommitted changes in the nixpkgs repo)
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28579
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28580
+base-commit: 4f2935390e208a08992db8625d6b0db48ee280ad
