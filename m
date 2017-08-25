@@ -1,10 +1,12 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qbittorrent: 3.3.13 -> 3.3.15
-Date: Fri, 25 Aug 2017 22:58:59 +0000
-Message-ID: <28578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbittorrent: 3.3.13 -> 3.3.15
+Date: Fri, 25 Aug 2017 22:59:00 +0000
+Message-ID: <28578.patch.a75d04a970b8@nixpkgs.nixlore.dev>
+In-Reply-To: <28578@nixpkgs.nixlore.dev>
+References: <28578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28578/commits/a75d04a970b87bd54003d3485333d7c5d8880e34
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 This version contains among other things a fix for a too restrictive
 XSS filter. See the full change log at https://www.qbittorrent.org/news.php
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/p2p/qbittorrent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28578
-base-commit: 4f2935390e208a08992db8625d6b0db48ee280ad
+diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+index c848f13b0d98..3baa5a8e480d 100644
+--- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
++++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+@@ -10,11 +10,11 @@ assert guiSupport -> (dbus_libs != null);
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "qbittorrent-${version}";
+-  version = "3.3.13";
++  version = "3.3.15";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qbittorrent/${name}.tar.xz";
+-    sha256 = "13a6rv4f4xgbjh6nai7fnqb04rh7i2kjpp7y2z5j1wyy4x8pncc4";
++    sha256 = "1bnfnbkdg0088h25zzhlpcdh30y0k1m76bkhjsj1aali765c1fx7";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig which ];
