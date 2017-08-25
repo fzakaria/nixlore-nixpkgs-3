@@ -1,17 +1,36 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "phryneas" <phryneas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No documentation in manuals on using overlays for nixos
-Date: Fri, 25 Aug 2017 08:46:50 +0000
-Message-ID: <28558.c324860126@nixpkgs.nixlore.dev>
-In-Reply-To: <28558@nixpkgs.nixlore.dev>
-References: <28558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.phpstorm: 2017.1.4 -> 2017.2.1
+Date: Fri, 25 Aug 2017 09:52:24 +0000
+Message-ID: <28560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28558#issuecomment-324860126
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28560
+X-GitHub-Login: phryneas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The section on overlays in the Nixpkgs manual was recently expanded (although it doesn't seem to be showing up on https://nixos.org/nixpkgs/manual/, perhaps that's tracking stable), and the NixOS option is fairly self-explanatory.
+###### Motivation for this change
 
-I guess the NixOS manual could do with a note that refers you to the Nixpkgs manual for details.
+phpstorm 2017.2 is out for a while and required for development for newer versions of typescript (> 2.5)
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28560
+base-commit: f7ae955bc2d6ab74ff396f2be14e42a712dba61c
