@@ -1,36 +1,45 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] highlight: 3.35 -> 3.39
-Date: Fri, 25 Aug 2017 14:29:25 +0000
-Message-ID: <28564.patch.8c8e72047baa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] freeradius: 3.0.14 -> 3.0.15
+Date: Fri, 25 Aug 2017 14:29:26 +0000
+Message-ID: <28564.patch.e8fd5a525678@nixpkgs.nixlore.dev>
 In-Reply-To: <28564@nixpkgs.nixlore.dev>
 References: <28564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28564/commits/8c8e72047baaa712a18224fe8b6fa6106eeb4454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28564/commits/e8fd5a5256783a694f693904ec207f69667f637f
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/highlight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/freeradius/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/text/highlight/default.nix b/pkgs/tools/text/highlight/default.nix
-index f452a98a4db6..71c5e352b949 100644
---- a/pkgs/tools/text/highlight/default.nix
-+++ b/pkgs/tools/text/highlight/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
- 
+diff --git a/pkgs/servers/freeradius/default.nix b/pkgs/servers/freeradius/default.nix
+index ec6610b8245f..aca534f1d6fa 100644
+--- a/pkgs/servers/freeradius/default.nix
++++ b/pkgs/servers/freeradius/default.nix
+@@ -40,11 +40,11 @@ assert withCollectd -> collectd != null;
+ with stdenv.lib;
  stdenv.mkDerivation rec {
-   name = "highlight-${version}";
--  version = "3.35";
-+  version = "3.39";
+   name = "freeradius-${version}";
+-  version = "3.0.14";
++  version = "3.0.15";
  
    src = fetchurl {
-     url = "http://www.andre-simon.de/zip/${name}.tar.bz2";
--    sha256 = "8a14b49f5e0c07daa9f40b4ce674baa00bb20061079473a5d386656f6d236d05";
-+    sha256 = "0z8gs69sqlyis4kvl8wwdgzywi199k73kkvn1mf9pf60npvcxwj4";
+     url = "ftp://ftp.freeradius.org/pub/freeradius/freeradius-server-${version}.tar.gz";
+-    sha256 = "02ar0xn4dfrs95cmd4c798k95rmnzzvcryyyl2vjv53ak16igmpw";
++    sha256 = "1qygf5if2xjzl7kfzwl428ydz5q1m0j5sx077n12v7znlgnwaagx";
    };
  
-   nativeBuildInputs = [ pkgconfig ] ++ optional stdenv.isDarwin  gcc ;
+   nativeBuildInputs = [ autoreconfHook ];
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with stdenv.lib; {
+-    homepage = http://freeradius.org/;
++    homepage = https://freeradius.org/;
+     description = "A modular, high performance free RADIUS suite";
+     license = stdenv.lib.licenses.gpl2;
+     maintainers = with maintainers; [ sheenobu ];
