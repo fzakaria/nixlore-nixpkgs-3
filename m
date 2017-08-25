@@ -1,50 +1,39 @@
 From: "SLNOS" <anonymous@wired>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nixos: i2pd: add logLevel
-Date: Fri, 25 Aug 2017 12:55:20 +0000
-Message-ID: <28562.patch.af5de701b7ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nixos: i2pd: enable ElGamal precomputation by default
+Date: Fri, 25 Aug 2017 12:55:21 +0000
+Message-ID: <28562.patch.fd872c9b71d1@nixpkgs.nixlore.dev>
 In-Reply-To: <28562@nixpkgs.nixlore.dev>
 References: <28562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28562/commits/af5de701b7ea5e97e43ffee4de250dbcbf3b244c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28562/commits/fd872c9b71d1ef31e0f2895d934126c20f2ce21d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/i2pd.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ nixos/modules/services/networking/i2pd.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-index a6e7cd2d2e15..16c247a3a04c 100644
+index 16c247a3a04c..14b98f8f7158 100644
 --- a/nixos/modules/services/networking/i2pd.nix
 +++ b/nixos/modules/services/networking/i2pd.nix
-@@ -72,6 +72,8 @@ let
+@@ -275,9 +275,14 @@ in
  
-   i2pdConf = pkgs.writeText "i2pd.conf"
-   ''
-+  loglevel = ${cfg.logLevel}
+       precomputation.elgamal = mkOption {
+         type = types.bool;
+-        default = false;
++        default = true;
+         description = ''
+-          Use ElGamal precomputated tables.
++          Whenever to use precomputated tables for ElGamal.
++          <command>i2pd</command> defaults to <literal>false</literal>
++          to save 64M of memory (and looses some performance).
 +
-   ipv4 = ${boolToString cfg.enableIPv4}
-   ipv6 = ${boolToString cfg.enableIPv6}
-   notransit = ${boolToString cfg.notransit}
-@@ -176,6 +178,18 @@ in
++          We default to <literal>true</literal> as that is what most
++          users want anyway.
          '';
        };
  
-+      logLevel = mkOption {
-+        type = types.enum ["debug" "info" "warn" "error"];
-+        default = "error";
-+        description = ''
-+          The log level. <command>i2pd</command> defaults to "info"
-+          but that generates copious amounts of log messages.
-+
-+          We default to "error" which is similar to the default log
-+          level of <command>tor</command>.
-+        '';
-+      };
-+
-       address = mkOption {
-         type = with types; nullOr str;
-         default = null;
