@@ -1,36 +1,41 @@
-From: "phryneas" <phryneas@users.noreply.github.com>
+From: "Lenz Weber" <lenz.weber@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.phpstorm: 2017.1.4 -> 2017.2.1
-Date: Fri, 25 Aug 2017 09:52:24 +0000
-Message-ID: <28560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.phpstorm: 2017.1.4 -> 2017.2.1
+Date: Fri, 25 Aug 2017 09:52:25 +0000
+Message-ID: <28560.patch.b656c1b6bcf2@nixpkgs.nixlore.dev>
+In-Reply-To: <28560@nixpkgs.nixlore.dev>
+References: <28560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28560/commits/b656c1b6bcf26da11a4af4fff516dfa85bc3afe9
 X-GitHub-Login: phryneas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-phpstorm 2017.2 is out for a while and required for development for newer versions of typescript (> 2.5)
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28560
-base-commit: f7ae955bc2d6ab74ff396f2be14e42a712dba61c
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 08fc25fe9c14..46f210260505 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -320,15 +320,15 @@ in
+ 
+   phpstorm = buildPhpStorm rec {
+     name = "phpstorm-${version}";
+-    version = "2017.1.4";
++    version = "2017.2.1";
+     description = "Professional IDE for Web and PHP developers";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
+-      sha256 = "0zrbcziznz6dwh56snr27752xcsnl2gsxzi6jiraplkd92f2xlaf";
++      sha256 = "0phyww25xavjalcml7cxvw7g1bpvskr2b6m116l2bnlwdvpzj6ig";
+     };
+     wmClass = "jetbrains-phpstorm";
+-    update-channel = "PS2017.1";
++    update-channel = "PS2017.2";
+   };
+ 
+   phpstorm10 = buildPhpStorm rec {
