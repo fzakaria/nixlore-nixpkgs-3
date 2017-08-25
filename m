@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cc-wrapper: Cleanup of Nix
-Date: Fri, 25 Aug 2017 19:15:14 +0000
-Message-ID: <28556.rc135334063@nixpkgs.nixlore.dev>
-In-Reply-To: <28556.rc135298148@nixpkgs.nixlore.dev>
-References: <28556@nixpkgs.nixlore.dev> <28556.rc135298148@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2017 19:15:39 +0000
+Message-ID: <28556.rc135334142@nixpkgs.nixlore.dev>
+In-Reply-To: <28556.rc135297966@nixpkgs.nixlore.dev>
+References: <28556@nixpkgs.nixlore.dev> <28556.rc135297966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28556#discussion_r135334063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28556#discussion_r135334142
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
 > @@ -314,12 +234,126 @@ stdenv.mkDerivation {
 > [...]
-> +    '' + (if targetPlatform.isDarwin then ''
-> +        printf "export LD_DYLD_PATH=%q\n" "$dynamicLinker" >> $out/nix-support/setup-hook
-> +    '' else ''
-> +        if [ -e ${libc_lib}/lib/32/ld-linux.so.2 ]; then
-> +          echo ${libc_lib}/lib/32/ld-linux.so.2 > $out/nix-support/dynamic-linker-m32
-> +        fi
 > +
-> +        local ldflagsBefore=(-dynamic-linker "$dynamicLinker")
+> +      ##
+> +      ## Dynamic linker support
+> +      ##
+> +
+> +      if [[ -z ''${dynamicLinker+x} ]]; then
+> +        echo "Don't know the name of the dynamic linker for platform '${targetPlatform.config}', so guessing instead." >&2
+> +        local dynamicLinker="${libc_lib}/lib/ld*.so.?"
 
-Ensured in finished Linux build that these were still written to the right file.
+Ensured in both builds this made it the right file.
