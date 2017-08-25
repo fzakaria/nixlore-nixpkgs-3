@@ -1,24 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phantomjs2: fix references to qt plugins
-Date: Fri, 25 Aug 2017 13:52:17 +0000
-Message-ID: <28515.rc135263418@nixpkgs.nixlore.dev>
-In-Reply-To: <28515.rc135012068@nixpkgs.nixlore.dev>
-References: <28515@nixpkgs.nixlore.dev> <28515.rc135012068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonpackages.thrift: 0.9.3 -> 0.10.0
+Date: Fri, 25 Aug 2017 14:00:19 +0000
+Message-ID: <28507.c324928634@nixpkgs.nixlore.dev>
+In-Reply-To: <28507@nixpkgs.nixlore.dev>
+References: <28507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28515#discussion_r135263418
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28507#issuecomment-324928634
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/phantomjs2/default.nix b/pkgs/development/tools/phantomjs2/default.nix
-> @@ -104,6 +104,10 @@ in stdenv.mkDerivation rec {
->      rm -r ../__nix_qt5__
->    '';
->  
-> +  postFixup = ''
+Let's not have multiple versions of one package inside `python-packages.nix`, because that will open the possibility again for collisions.
 
-@Mic92 `QT_QPA_PLATFORM_PLUGIN_PATH` doesn't get any value. Our Qt is patched to search in the system and user environments for plugins (platform or otherwise). Installation simple ensures that the required plugins are installed in one of those places.
-
-I think it should be OK for you to set that variable in `shellHook`.
+If our current packages break with the new version, then I think we should stick with the current version of `thrift`, unless its very outdated/broken/insecure.
