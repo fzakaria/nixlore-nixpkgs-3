@@ -1,17 +1,34 @@
-From: "phryneas" <phryneas@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.phpstorm: 2017.1.4 -> 2017.2.1
-Date: Fri, 25 Aug 2017 11:04:38 +0000
-Message-ID: <28560.c324888772@nixpkgs.nixlore.dev>
-In-Reply-To: <28560@nixpkgs.nixlore.dev>
-References: <28560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] nixos: i2pd: bits and pieces
+Date: Fri, 25 Aug 2017 12:55:15 +0000
+Message-ID: <28562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28560#issuecomment-324888772
-X-GitHub-Login: phryneas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28562
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that didn't update phpstorm - phpstorm is still at 2017.1.4
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/jetbrains/default.nix
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28562
+base-commit: 30c15c9149a6ea37533cd4b7cc8f231bd1f21780
