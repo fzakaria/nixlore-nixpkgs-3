@@ -1,24 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nocoolnametom" <nocoolnametom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cc-wrapper: Cleanup of Nix
-Date: Fri, 25 Aug 2017 19:36:45 +0000
-Message-ID: <28556.rc135337721@nixpkgs.nixlore.dev>
-In-Reply-To: <28556.patch.df7c305c4cba@nixpkgs.nixlore.dev>
-References: <28556@nixpkgs.nixlore.dev> <28556.patch.df7c305c4cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.ast: init AST extension at 0.1.5
+Date: Fri, 25 Aug 2017 19:39:03 +0000
+Message-ID: <28572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28556#discussion_r135337721
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28572
+X-GitHub-Login: nocoolnametom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -320,15 +234,129 @@ stdenv.mkDerivation {
->  
->      + optionalString cc.langVhdl or false ''
->        ln -s $ccPath/${prefix}ghdl $out/bin/${prefix}ghdl
-> +    '';
-> +
-> +  propagatedBuildInputs = extraPackages;
+###### Motivation for this change
 
-This was tantamount `propagatedNativeBuildInputs` before, but it doesn't (currently) make a difference with native, and this is more correct with cross.
+This allows the use of the AST extension for PHP which exposes the AST parser introduced in PHP 7.
+
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28572
+base-commit: 7e26e69a4b0ce0d121ed935e22582c830c763b91
