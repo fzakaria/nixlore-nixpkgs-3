@@ -1,15 +1,15 @@
-From: "mickours" <mickours@users.noreply.github.com>
+From: "probonopd" <probonopd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-tweak-tool-3.22 does not start; confused dependencies.
-Date: Thu, 24 Aug 2017 09:27:30 +0000
-Message-ID: <21851.c324583441@nixpkgs.nixlore.dev>
-In-Reply-To: <21851@nixpkgs.nixlore.dev>
-References: <21851@nixpkgs.nixlore.dev>
+Subject: Re: arduino: No GSettings schemas are installed on the system
+Date: Fri, 25 Aug 2017 17:41:02 +0000
+Message-ID: <21647.c324989379@nixpkgs.nixlore.dev>
+In-Reply-To: <21647@nixpkgs.nixlore.dev>
+References: <21647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21851#issuecomment-324583441
-X-GitHub-Login: mickours
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21647#issuecomment-324989379
+X-GitHub-Login: probonopd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also run into this problem while updating to unstable. But, I just check in the package and gtweak is there and in python2: ``/nix/store/gk3id8jkh7jipaw77bz5xay8c79iqy8k-gnome-tweak-tool-3.22.0/lib/python2.7/site-packages/gtweak``
+The same happens when trying to run Arduino on Deepin.
