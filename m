@@ -1,15 +1,35 @@
-From: "taktoa" <taktoa@users.noreply.github.com>
+From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add some `lib` helpers
-Date: Fri, 25 Aug 2017 20:53:14 +0000
-Message-ID: <28574.c325031865@nixpkgs.nixlore.dev>
-In-Reply-To: <28574@nixpkgs.nixlore.dev>
-References: <28574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Update kubes to 1.7.0
+Date: Fri, 25 Aug 2017 21:51:07 +0000
+Message-ID: <28575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28574#issuecomment-325031865
-X-GitHub-Login: taktoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28575
+X-GitHub-Login: Fresheyeball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's analogous to [this](https://hackage.haskell.org/package/deepseq-1.4.3.0/docs/Control-DeepSeq.html#v:force) Haskell function
+###### Motivation for this change
+Need access to breaking changes from the Kubernetes api, present in the new version.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28575
+base-commit: 89e542d824a9b34dda28c02a522b5dfcd3f544ea
