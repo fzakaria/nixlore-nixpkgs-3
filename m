@@ -1,23 +1,23 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine fails to execute 64bit binaries
-Date: Fri, 25 Aug 2017 08:46:03 +0000
-Message-ID: <28486.c324859956@nixpkgs.nixlore.dev>
-In-Reply-To: <28486@nixpkgs.nixlore.dev>
-References: <28486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luacheck : init at 0.20.0
+Date: Fri, 25 Aug 2017 08:46:24 +0000
+Message-ID: <28531.rc135211327@nixpkgs.nixlore.dev>
+In-Reply-To: <28531.patch.2131b0925a48@nixpkgs.nixlore.dev>
+References: <28531@nixpkgs.nixlore.dev> <28531.patch.2131b0925a48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28486#issuecomment-324859956
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28531#discussion_r135211327
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this exact same issue, in regards to the it telling me the wrapper is not an ELF binary so it can't load it. From inspecting the wine nix expressions, it appears to be something to do with the use of makeWrapper. Perhaps something to do with wrapping both a 32-bit executable and a 64-bit executable using the same makeWrapper?
+> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+> @@ -71,6 +71,32 @@ let
+>      };
+>    };
+>  
+> +  luacheck = buildLuaPackage rec {
 
-Relevant lines:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/emulators/wine/base.nix#L95
-
-I currently work around this by overriding my wineWow derivation to set 'gstreamerSupport = false;'
-
-example here:
-https://github.com/MP2E/nix-projects/blob/master/nixpkgs-config/config.nix#L147
+For lua packages, your approach is fine. 
+We do no have too much lua packages to worry about the size of this file.
