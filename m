@@ -1,34 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "SLNOS" <anonymous@wired>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixos: i2pd: bits and pieces
-Date: Fri, 25 Aug 2017 12:55:15 +0000
-Message-ID: <28562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] i2pd: fix meta.license
+Date: Fri, 25 Aug 2017 12:55:16 +0000
+Message-ID: <28562.patch.cd6df6bbf7fe@nixpkgs.nixlore.dev>
+In-Reply-To: <28562@nixpkgs.nixlore.dev>
+References: <28562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28562/commits/cd6df6bbf7fe673fecb2ba43e3c14a4195733945
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/i2pd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28562
-base-commit: 30c15c9149a6ea37533cd4b7cc8f231bd1f21780
+diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
+index 8d2ac5ce9d73..ef2bc0c4828d 100644
+--- a/pkgs/tools/networking/i2pd/default.nix
++++ b/pkgs/tools/networking/i2pd/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = https://i2pd.website;
+     description = "Minimal I2P router written in C++";
+-    license = licenses.gpl2;
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ edwtjo ];
+     platforms = platforms.linux;
+   };
