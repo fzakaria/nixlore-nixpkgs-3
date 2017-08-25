@@ -1,40 +1,61 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Binutils-wrapper: Init by refactoring out of cc-wrapper
-Date: Fri, 25 Aug 2017 05:29:17 +0000
-Message-ID: <28557@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] cc-wrapper: Clean up dynamic linking with x86 multilib
+Date: Fri, 25 Aug 2017 05:29:18 +0000
+Message-ID: <28557.patch.94c0267fc1d2@nixpkgs.nixlore.dev>
+In-Reply-To: <28557@nixpkgs.nixlore.dev>
+References: <28557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28557/commits/94c0267fc1d2dc8db27d9c4ff07dcb4d3fb23df5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I need this so packages that just use binutils (e.g. gcc building its standard library until https://github.com/NixOS/nixpkgs/issues/26004) get the same setup-hook support. More broadly, having two wrappers will help enforce proper layering between binutils and the C compiler.
-
-This depends on https://github.com/NixOS/nixpkgs/pull/28556
-
-###### Things done
-
-Right now cc-wrapper just calls binutils wrapper, but I should add another commit exposing wrapped binutils on it's own and changing the stdenv bootstrapping.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It's better layering to do everything in ld-wrapper.
 ---
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh |  4 ----
+ pkgs/build-support/cc-wrapper/ld-wrapper.sh | 15 +++++++++++++++
+ 2 files changed, 15 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28557
-base-commit: 61733ed6ccde3427016720f2e0cd191d3d95152c
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index aacaf196f313..e4ffe53e2613 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -57,10 +57,6 @@ while (( "$n" < "$nParams" )); do
+         cppInclude=0
+     elif [ "${p:0:1}" != - ]; then
+         nonFlagArgs=1
+-    elif [ "$p" = -m32 ]; then
+-        if [ -e @out@/nix-support/dynamic-linker-m32 ]; then
+-            NIX_@infixSalt@_LDFLAGS+=" -dynamic-linker $(< @out@/nix-support/dynamic-linker-m32)"
+-        fi
+     fi
+     n+=1
+ done
+diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+index a9cc1e3f9e6f..a80f0a1e09b8 100644
+--- a/pkgs/build-support/cc-wrapper/ld-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+@@ -63,6 +63,21 @@ fi
+ 
+ extraAfter+=($NIX_@infixSalt@_LDFLAGS_AFTER)
+ 
++# Choose 32-bit dynamic linker if needed
++if [ -e @out@/nix-support/dynamic-linker-m32 ]; then
++    prev=
++    for p in ${params+"${params[@]}"}; do
++        if [[ "$prev" = "-m" && "$p" = "elf_i386" ]]; then
++           extraAfter+=(
++               '-dynamic-linker'
++               "$(< @out@/nix-support/dynamic-linker-m32)"
++           )
++           break
++        fi
++        prev="$p"
++    done
++fi
++
+ declare -a libDirs
+ declare -A libs
+ relocatable=
