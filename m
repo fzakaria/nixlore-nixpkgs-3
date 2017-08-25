@@ -1,15 +1,36 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: populate the nix database of the container nix store
-Date: Fri, 25 Aug 2017 16:41:08 +0000
-Message-ID: <28561.c324973796@nixpkgs.nixlore.dev>
-In-Reply-To: <28561@nixpkgs.nixlore.dev>
-References: <28561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Kubernetes 1.5.2 -> 1.6.9
+Date: Fri, 25 Aug 2017 16:49:32 +0000
+Message-ID: <28569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28561#issuecomment-324973796
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28569
+X-GitHub-Login: Fresheyeball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@puffnfresh I added the option `populateNixDb` to `dockerTools.buildImage` and set it to false by default.
+###### Motivation for this change
+I needed the new version because of breaking api changes.
+
+###### Things done
+Updated the version, removed stale references to `pause` in the output.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28569
+base-commit: 58c0d63100244211f5a898d5c26a76aca038698c
