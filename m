@@ -1,12 +1,12 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phantomjs2: fix references to qt plugins
-Date: Fri, 25 Aug 2017 13:49:30 +0000
-Message-ID: <28515.rc135262830@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2017 13:52:17 +0000
+Message-ID: <28515.rc135263418@nixpkgs.nixlore.dev>
 In-Reply-To: <28515.rc135012068@nixpkgs.nixlore.dev>
 References: <28515@nixpkgs.nixlore.dev> <28515.rc135012068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28515#discussion_r135262830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28515#discussion_r135263418
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  postFixup = ''
 
-@cocreature No, unfortunately. I don't know how to support `nix-shell` and desktop integration for Qt applications at the same time. If we set paths in a wrapper, then `nix-shell` works, but the applications break under a desktop environment. If we don't set paths in the wrapper, the opposite.
+@Mic92 `QT_QPA_PLATFORM_PLUGIN_PATH` doesn't get any value. Our Qt is patched to search in the system and user environments for plugins (platform or otherwise). Installation simple ensures that the required plugins are installed in one of those places.
+
+I think it should be OK for you to set that variable in `shellHook`.
