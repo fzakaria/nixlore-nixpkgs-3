@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups service: Automatically detect Gutenprint in drivers
-Date: Thu, 24 Aug 2017 22:39:14 +0000
-Message-ID: <28423.c324776341@nixpkgs.nixlore.dev>
-In-Reply-To: <28423@nixpkgs.nixlore.dev>
-References: <28423@nixpkgs.nixlore.dev>
+Subject: Re: Wine not executing most binaries
+Date: Fri, 25 Aug 2017 00:03:42 +0000
+Message-ID: <28504.c324789394@nixpkgs.nixlore.dev>
+In-Reply-To: <28504@nixpkgs.nixlore.dev>
+References: <28504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28423#issuecomment-324776341
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28504#issuecomment-324789394
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar Hope that works :smile:. I also extended the example a bit to include `gutenprint` and `hplip` as they might be the most common.
+I've now tried top-level wineStaging and wine packages, with no config or overrides (so pretty sure 32 bit only), only to see the same problem.
+
+I've also tried installing Battle.net fresh...
