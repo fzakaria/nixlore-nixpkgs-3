@@ -1,69 +1,70 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] darwin binutils: Unwrap GNU Binutils before splicing with cctools
-Date: Fri, 25 Aug 2017 05:29:24 +0000
-Message-ID: <28557.patch.b64736a8e4ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] gcc_multi: Fix so binutils wrapper also has glibc_multi
+Date: Fri, 25 Aug 2017 05:29:25 +0000
+Message-ID: <28557.patch.ce359d49fb40@nixpkgs.nixlore.dev>
 In-Reply-To: <28557@nixpkgs.nixlore.dev>
 References: <28557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28557/commits/b64736a8e4eae4c3b5267c9f6a7e6d741c1165c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28557/commits/ce359d49fb409083416031d37e080f8d14ffb5e5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/binutils/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/top-level/all-packages.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
-index 933e7558dbbf..690fd93fcf8a 100644
---- a/pkgs/os-specific/darwin/binutils/default.nix
-+++ b/pkgs/os-specific/darwin/binutils/default.nix
-@@ -2,12 +2,15 @@
- , hostPlatform, targetPlatform
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d0b295c0c2fb..eb0daba46ec0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1790,7 +1790,7 @@ with pkgs;
+   emscripten = callPackage ../development/compilers/emscripten { };
  
-+# despite the name, binutils-raw is in fact wrapped.
-+let binutils-unwrapped = binutils-raw.binutils; in
-+
- # Make sure both underlying packages claim to have prepended their binaries
- # with the same prefix.
--assert binutils-raw.prefix == cctools.prefix;
-+assert binutils-unwrapped.prefix == cctools.prefix;
+   emscriptenfastcomp-unwrapped = callPackage ../development/compilers/emscripten-fastcomp { };
+-  emscriptenfastcomp-wrapped = wrapCCWith stdenv.cc.libc ''
++  emscriptenfastcomp-wrapped = wrapCCWith stdenv.cc.libc stdenv.cc.binutils ''
+     # hardening flags break WASM support
+     cat > $out/nix-support/add-hardening.sh
+   '' emscriptenfastcomp-unwrapped;
+@@ -5311,8 +5311,12 @@ with pkgs;
+         extraBuildCommands = ''
+           echo "dontMoveLib64=1" >> $out/nix-support/setup-hook
+         '';
+-      in wrapCCWith glibc_multi extraBuildCommands (cc.cc.override {
+-        stdenv = overrideCC stdenv (wrapCCWith glibc_multi "" cc.cc);
++        # Binutils with glibc multi
++        binutils = cc.binutils.override {
++          libc = glibc_multi;
++        };
++      in wrapCCWith glibc_multi binutils extraBuildCommands (cc.cc.override {
++        stdenv = overrideCC stdenv (wrapCCWith glibc_multi binutils "" cc.cc);
+         profiledCompiler = false;
+         enableMultilib = true;
+       }))
+@@ -6106,20 +6110,20 @@ with pkgs;
  
- let
--  inherit (binutils-raw) prefix;
-+  inherit (binutils-unwrapped) prefix;
-   cmds = [
-     "ar" "ranlib" "as" "dsymutil" "install_name_tool"
-     "ld" "strip" "otool" "lipo" "nm" "strings" "size"
-@@ -20,7 +23,7 @@ stdenv.mkDerivation {
-   buildCommand = ''
-     mkdir -p $out/bin $out/include
+   wla-dx = callPackage ../development/compilers/wla-dx { };
  
--    ln -s ${binutils-raw.out}/bin/${prefix}c++filt $out/bin/${prefix}c++filt
-+    ln -s ${binutils-unwrapped.out}/bin/${prefix}c++filt $out/bin/${prefix}c++filt
+-  wrapCCWith = libc: extraBuildCommands: baseCC: ccWrapperFun {
++  wrapCCWith = libc: binutils: extraBuildCommands: baseCC: ccWrapperFun {
+     nativeTools = stdenv.cc.nativeTools or false;
+     nativeLibc = stdenv.cc.nativeLibc or false;
+     nativePrefix = stdenv.cc.nativePrefix or "";
+     cc = baseCC;
+     isGNU = baseCC.isGNU or false;
+     isClang = baseCC.isClang or false;
+-    inherit libc extraBuildCommands;
++    inherit libc binutils extraBuildCommands;
+   };
  
-     # We specifically need:
-     # - ld: binutils doesn't provide it on darwin
-@@ -37,7 +40,7 @@ stdenv.mkDerivation {
-       ln -sf "${cctools}/bin/$i" "$out/bin/$i"
-     done
+   ccWrapperFun = callPackage ../build-support/cc-wrapper;
+   binutilsWrapperFun = callPackage ../build-support/binutils-wrapper;
  
--    for i in ${binutils-raw.dev or binutils-raw.out}/include/*.h; do
-+    for i in ${binutils-unwrapped.dev or binutils-unwrapped.out}/include/*.h; do
-       ln -s "$i" "$out/include/$(basename $i)"
-     done
- 
-@@ -46,8 +49,8 @@ stdenv.mkDerivation {
-     done
- 
-     # FIXME: this will give us incorrect man pages for bits of cctools
--    ln -s ${binutils-raw.out}/share $out/share
--    ln -s ${binutils-raw.out}/lib $out/lib
-+    ln -s ${binutils-unwrapped.out}/share $out/share
-+    ln -s ${binutils-unwrapped.out}/lib $out/lib
- 
-     ln -s ${cctools}/libexec $out/libexec
-   '';
+-  wrapCC = wrapCCWith stdenv.cc.libc "";
++  wrapCC = wrapCCWith stdenv.cc.libc stdenv.cc.binutils "";
+   # legacy version, used for gnat bootstrapping
+   wrapGCC-old = baseGCC: callPackage ../build-support/gcc-wrapper-old {
+     nativeTools = stdenv.cc.nativeTools or false;
