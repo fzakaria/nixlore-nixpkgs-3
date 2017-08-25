@@ -1,15 +1,38 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "sorpaas" <sorpaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kubernetes 1.5.2 -> 1.6.9
-Date: Fri, 25 Aug 2017 16:49:35 +0000
-Message-ID: <28569.c324975946@nixpkgs.nixlore.dev>
-In-Reply-To: <28569@nixpkgs.nixlore.dev>
-References: <28569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btc1: init at 1.14.5
+Date: Fri, 25 Aug 2017 17:08:27 +0000
+Message-ID: <28570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28569#issuecomment-324975946
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28570
+X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fresheyeball, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker, @moretea and @copumpkin to be potential reviewers.
+###### Motivation for this change
+
+A portion of Bitcoin users (including the super-majority of the miners) decided to hard fork to segwit2x around this November. At that time this will not be compatible with the Bitcoin Core client.
+
+1.14.5 is known as "the Production Release".
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28570
+base-commit: 58c0d63100244211f5a898d5c26a76aca038698c
