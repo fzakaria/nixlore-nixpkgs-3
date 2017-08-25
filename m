@@ -1,172 +1,20 @@
-From: "postadelmaga" <postadelmaga@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Okular's PDF rendering is awful
-Date: Wed, 23 Aug 2017 15:58:23 +0000
-Message-ID: <6366.c324381409@nixpkgs.nixlore.dev>
-In-Reply-To: <6366@nixpkgs.nixlore.dev>
-References: <6366@nixpkgs.nixlore.dev>
+Subject: Re: Users can't run "nix-collect-garbage -d" any more
+Date: Fri, 25 Aug 2017 02:09:31 +0000
+Message-ID: <6244.c324805092@nixpkgs.nixlore.dev>
+In-Reply-To: <6244@nixpkgs.nixlore.dev>
+References: <6244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6366#issuecomment-324381409
-X-GitHub-Login: postadelmaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6244#issuecomment-324805092
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it really fixed ? 
-If I open a PDF with chrome looks nice, with okular font render is ugly.
-I am running Okular 1.2.0, KDE Frameworks 5.37.0 - Qt 5.9.1 (built against 5.9.1)
-Is this related to Okular or to HiDpi settings ?
+I had a similar-looking issue today whereby user `xxx` trying to use `nix-env -i` would fail miserably with:
+```
+error: opening lock file ‘/nix/var/nix/profiles/per-user/yyy/profile.lock’: Permission denied
+```
 
-```
-$ xrdb -query | grep X
-*XmCascadeButton.background:    #31363b
-*XmCascadeButton.foreground:    #eff0f1
-*XmCascadeButtonGadget.background:      #31363b
-*XmCascadeButtonGadget.foreground:      #eff0f1
-*XmDialogShell.background:      #31363b
-*XmDialogShell.foreground:      #eff0f1
-*XmFileSelectionBox.background: #31363b
-*XmFileSelectionBox.foreground: #eff0f1
-*XmForm.background:     #31363b
-*XmForm.foreground:     #eff0f1
-*XmFrame.background:    #31363b
-*XmFrame.foreground:    #eff0f1
-*XmLabel.background:    #31363b
-*XmLabel.foreground:    #eff0f1
-*XmLabelGadget.background:      #31363b
-*XmLabelGadget.foreground:      #eff0f1
-*XmList.background:     #232629
-*XmList.foreground:     #eff0f1
-*XmMenuShell.background:        #31363b
-*XmMenuShell.foreground:        #eff0f1
-*XmMessageBox.background:       #31363b
-*XmMessageBox.foreground:       #eff0f1
-*XmPanedWindow.background:      #31363b
-*XmPanedWindow.foreground:      #eff0f1
-*XmPushButton.background:       #31363b
-*XmPushButton.foreground:       #eff0f1
-*XmPushButtonGadget.background: #31363b
-*XmPushButtonGadget.foreground: #eff0f1
-*XmRowColumn.background:        #31363b
-*XmRowColumn.foreground:        #eff0f1
-*XmSash.background:     #31363b
-*XmSash.foreground:     #eff0f1
-*XmScrollBar.background:        #31363b
-*XmScrollBar.foreground:        #eff0f1
-*XmScrolledWindow.background:   #31363b
-*XmScrolledWindow.foreground:   #eff0f1
-*XmSelectionBox.background:     #31363b
-*XmSelectionBox.foreground:     #eff0f1
-*XmSeparator.background:        #31363b
-*XmSeparator.foreground:        #eff0f1
-*XmSeparatorGadget.background:  #31363b
-*XmSeparatorGadget.foreground:  #eff0f1
-*XmTearOffButton.background:    #31363b
-*XmTearOffButton.foreground:    #eff0f1
-*XmTearOffButtonGadget.background:      #31363b
-*XmTearOffButtonGadget.foreground:      #eff0f1
-*XmText.background:     #232629
-*XmText.foreground:     #eff0f1
-*XmTextField.background:        #232629
-*XmTextField.foreground:        #eff0f1
-*XmToggleButton.background:     #31363b
-*XmToggleButton.foreground:     #eff0f1
-*XmToggleButtonGadget.background:       #31363b
-*XmToggleButtonGadget.foreground:       #eff0f1
-AcroRead.XmScreen.background:   #232629
-AcroRead.XmScreen.borderColor:  #eff0f1
-Emacs*XlwScrollBar.Background:  #31363b
-Emacs*XlwScrollBar.Foreground:  #eff0f1
-Netscape*XmLGrid.background:    #31363b
-Netscape*XmLGrid.foreground:    #eff0f1
-Netscape*XmList*background:     #232629
-Netscape*XmList*foreground:     #eff0f1
-Netscape*XmText*background:     #232629
-Netscape*XmText*foreground:     #eff0f1
-Netscape*XmTextField*background:        #232629
-Netscape*XmTextField*foreground:        #eff0f1
-WPFMShell*XmDialogShell*XmDrawingArea*background:       #232629
-WPFMShell*XmDialogShell*XmDrawingArea*foreground:       #eff0f1
-WPFMShell*XmDialogShell*XmList*background:      #232629
-WPFMShell*XmDialogShell*XmList*foreground:      #eff0f1
-WPFMShell*XmDialogShell*XmScrolledWindow*XmDrawingArea.background:      #232629
-WPFMShell*XmDialogShell*XmScrolledWindow*XmDrawingArea.foreground:      #eff0f1
-WPFMShell*XmDialogShell*XmText*background:      #232629
-WPFMShell*XmDialogShell*XmText*foreground:      #eff0f1
-WPFMShell*XmDialogShell*XmTextField*background: #232629
-WPFMShell*XmDialogShell*XmTextField*foreground: #eff0f1
-WPFMShell*XmDialogShell*background:     #232629
-WPFMShell*XmDialogShell*foreground:     #eff0f1
-WPFMShell*XmDrawingArea*background:     #232629
-WPFMShell*XmDrawingArea*foreground:     #eff0f1
-WPFMShell*XmList*background:    #232629
-WPFMShell*XmList*foreground:    #eff0f1
-WPFMShell*XmScrolledWindow*XmDrawingArea.background:    #31363b
-WPFMShell*XmScrolledWindow*XmDrawingArea.foreground:    #eff0f1
-WPFMShell*XmText*background:    #232629
-WPFMShell*XmText*foreground:    #eff0f1
-WPFMShell*XmTextField*background:       #232629
-WPFMShell*XmTextField*foreground:       #eff0f1
-XWp*MenuBar*background: #31363b
-XWp*MenuBar*foreground: #eff0f1
-XWp*XmDialogShell*XmDrawingArea.background:     #232629
-XWp*XmDialogShell*XmDrawingArea.foreground:     #eff0f1
-XWp*XmDialogShell*XmList*background:    #232629
-XWp*XmDialogShell*XmList*foreground:    #eff0f1
-XWp*XmDialogShell*XmScrolledWindow*XmDrawingArea.background:    #232629
-XWp*XmDialogShell*XmScrolledWindow*XmDrawingArea.foreground:    #eff0f1
-XWp*XmDialogShell*XmText*background:    #232629
-XWp*XmDialogShell*XmText*foreground:    #eff0f1
-XWp*XmDialogShell*XmTextField*background:       #232629
-XWp*XmDialogShell*XmTextField*foreground:       #eff0f1
-XWp*XmDialogShell*background:   #31363b
-XWp*XmDialogShell*foreground:   #eff0f1
-XWp*XmDrawingArea.background:   #232629
-XWp*XmDrawingArea.foreground:   #eff0f1
-XWp*XmList*background:  #232629
-XWp*XmList*foreground:  #eff0f1
-XWp*XmScrolledWindow*XmDrawingArea.background:  #31363b
-XWp*XmScrolledWindow*XmDrawingArea.foreground:  #eff0f1
-XWp*XmText*background:  #232629
-XWp*XmText*foreground:  #eff0f1
-XWp*XmTextField*background:     #FFFFFFFFFFFF
-XWp*XmTextField*foreground:     #eff0f1
-XWp*background: #31363b
-XWp*foreground: #eff0f1
-XWp*menubar*background: #31363b
-XWp*menubar*foreground: #eff0f1
-XWp*popmenu*background: #31363b
-XWp*popmenu*foreground: #eff0f1
-XWp.form.controlbar.menubar.CBHlpButton*background:     #31363b
-XWp.form.hscrollbar.background: #31363b
-XWp.form.rulerframe.ruler*background:   #31363b
-XWp.form.scrollbar0.background: #31363b
-XWp.mainWindowForm.mainWindowMenubar*background:        #31363b
-XWp.mainWindowForm.mainWindowMenubar*foreground:        #eff0f1
-Xawtv*Dialog.value.background:  #31363b
-Xawtv*background:       #31363b
-Xawtv*foreground:       #eff0f1
-Xcursor.theme:  breeze_cursors
-Xft.antialias:  1
-Xft.dpi:        118
-Xft.hinting:    1
-Xft.hintstyle:  hintfull
-Xft.rgba:       rgb
-ml*XmCascadeButton.marginHeight:        2
-ml*XmCascadeButton.marginWidth: 8
-ml*XmForm*bottomOffset: 0
-ml*XmForm*topOffset:    0
-ml*XmForm*verticalSpacing:      0
-ml*XmList*background:   #232629
-ml*XmList*foreground:   #eff0f1
-ml*XmList*highlightThickness:   0
-ml*XmPushButton.marginHeight:   1
-ml*XmRowColumn*marginHeight:    1
-ml*XmRowColumn*spacing: 0
-ml*XmRowColumn.entryBorder:     0
-ml*XmText*background:   #232629
-ml*XmText*foreground:   #eff0f1
-ml*XmTextField*background:      #232629
-ml*XmTextField*foreground:      #eff0f1
-ml*XmToggleButton.marginHeight: 1
-```
+The reason, identified by `clever` on IRC, was that `~xxx/.nix-profile` was a symlink to `~yyy/.nix-profile`, after I tried to symlink some configuration files from user `yyy` to user `xxx`. The solution involved removing that symlink, logging out and logging back in, whereby NixOS somehow created back the correct symlink.
