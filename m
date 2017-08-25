@@ -1,27 +1,42 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Add ModSecurity Connector
-Date: Fri, 25 Aug 2017 10:51:44 +0000
-Message-ID: <28544.rc135232772@nixpkgs.nixlore.dev>
-In-Reply-To: <28544@nixpkgs.nixlore.dev>
-References: <28544@nixpkgs.nixlore.dev>
+Subject: Re: Wine not executing most binaries
+Date: Fri, 25 Aug 2017 11:08:52 +0000
+Message-ID: <28504.c324889590@nixpkgs.nixlore.dev>
+In-Reply-To: <28504@nixpkgs.nixlore.dev>
+References: <28504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28544#discussion_r135232772
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28504#issuecomment-324889590
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/libmodsecurity/default.nix b/pkgs/tools/security/libmodsecurity/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    "--with-curl=${curl.dev}"
-> +    "--with-libxml=${libxml2.dev}"
-> +    "--with-pcre=${pcre.dev}"
-> +    "--with-yajl=${yajl}"
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = ''
+> No, wineStaging is a version (unstable+patchset).
+> And can be built for both 64- and 32-bit.
 
-This is more appropriate as a `longDescription`. The `description` should be only a few words at most (so that it renders nicely in a package listing).
+You caught my post before I edited it. Even still, I was wrong. Looks like the default changes based on architecture.
+
+I have now set override (installing my special package, `wine_`, of course):
+```
+    wine_ = winePackages.full.override {
+      wineRelease = "unstable";
+      wineBuild = "wine32";
+    };
+```
+And still get the same problem.
+
+On another note, for my OP, I was using config:
+```
+  wine = {
+    release = "unstable";
+    build = "wineWow";
+  };
+```
+but when I switched to overrides for wineWow, I get a new problem:
+```
+$ /nix/store/9rsimzmxbgprfbi9id57pl1fc5s1jknc-wine-wow-2.14/bin/wine64: not an ELF binary... don't know how to load it
+/nix/store/9rsimzmxbgprfbi9id57pl1fc5s1jknc-wine-wow-2.14/bin/wine64: not an ELF binary... don't know how to load it
+```
+
+As for testing, I haven't looked for anything optimal, but I'm using Battle.net launcher now, since I'm pretty sure it allows both architectures.
