@@ -1,20 +1,15 @@
-From: "apeschar" <apeschar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Graphite
-Date: Fri, 25 Aug 2017 05:24:27 +0000
-Message-ID: <28297.c324826855@nixpkgs.nixlore.dev>
-In-Reply-To: <28297@nixpkgs.nixlore.dev>
-References: <28297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv-setup: use `set -u`
+Date: Fri, 25 Aug 2017 05:40:39 +0000
+Message-ID: <28057.c324828690@nixpkgs.nixlore.dev>
+In-Reply-To: <28057@nixpkgs.nixlore.dev>
+References: <28057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28297#issuecomment-324826855
-X-GitHub-Login: apeschar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28057#issuecomment-324828690
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh:
-
-* graphite_web now uses just django and django_tagging
-* django is overridden in the pythonPackages that is used in the service
-
-This means the 'stock' pythonPackages.graphite_web doesn't build, since it relies on Django 1.8. Is that expected?
+See https://github.com/NixOS/nixpkgs/projects/8 for all my PRs that (directly or indirectly) depend on this. To unblock those, I hope we can merge this, and merge it soon.
