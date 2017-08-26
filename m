@@ -1,68 +1,88 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] SDL2_mixer: build with libmodplug and smpeg2
-Date: Sat, 26 Aug 2017 23:24:30 +0000
-Message-ID: <28597.patch.e5be0e82d2e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] rocksndiamonds: init at 4.0.0.2
+Date: Sat, 26 Aug 2017 23:24:31 +0000
+Message-ID: <28597.patch.927eb6f41738@nixpkgs.nixlore.dev>
 In-Reply-To: <28597@nixpkgs.nixlore.dev>
 References: <28597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28597/commits/e5be0e82d2e19e31fef4d7a8724d86173eb914c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28597/commits/927eb6f41738b5111920322fbbc0d77ecf71992e
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/SDL2_mixer/default.nix  | 14 ++++++++++++--
- .../libraries/SDL2_mixer/libmodplug.patch          | 13 +++++++++++++
- 2 files changed, 25 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/libraries/SDL2_mixer/libmodplug.patch
+ pkgs/games/rocksndiamonds/default.nix | 49 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/games/rocksndiamonds/default.nix
 
-diff --git a/pkgs/development/libraries/SDL2_mixer/default.nix b/pkgs/development/libraries/SDL2_mixer/default.nix
-index 0203b8a1a8d9..bca90fd4abd8 100644
---- a/pkgs/development/libraries/SDL2_mixer/default.nix
-+++ b/pkgs/development/libraries/SDL2_mixer/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, lib, fetchurl, SDL2, libogg, libvorbis, smpeg, flac, enableNativeMidi ? false, fluidsynth ? null }:
-+{ stdenv, lib, fetchurl, autoconf, pkgconfig, which
-+, SDL2, libogg, libvorbis, smpeg2, flac, libmodplug
-+, enableNativeMidi ? false, fluidsynth ? null }:
- 
- stdenv.mkDerivation rec {
-   name = "SDL2_mixer-${version}";
-@@ -9,7 +11,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0pv9jzjpcjlbiaybvwrb4avmv46qk7iqxlnqrd2dfj82c4mgc92s";
-   };
- 
--  propagatedBuildInputs = [ SDL2 libogg libvorbis fluidsynth smpeg flac ];
-+  nativeBuildInputs = [ autoconf pkgconfig which ];
-+
-+  propagatedBuildInputs = [ SDL2 libogg libvorbis fluidsynth smpeg2 flac libmodplug ];
-+
-+  patches = [ ./libmodplug.patch ];
-+
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
- 
-   configureFlags = [ "--disable-music-ogg-shared" ] ++ lib.optional enableNativeMidi "--enable-music-native-midi-gpl";
- 
-diff --git a/pkgs/development/libraries/SDL2_mixer/libmodplug.patch b/pkgs/development/libraries/SDL2_mixer/libmodplug.patch
+diff --git a/pkgs/games/rocksndiamonds/default.nix b/pkgs/games/rocksndiamonds/default.nix
 new file mode 100644
-index 000000000000..63ed2732ebfe
+index 000000000000..caaedc44ee0c
 --- /dev/null
-+++ b/pkgs/development/libraries/SDL2_mixer/libmodplug.patch
-@@ -0,0 +1,13 @@
-+diff --git a/configure.in b/configure.in
-+index d511646..77dc3fe 100644
-+--- a/configure.in
-++++ b/configure.in
-+@@ -258,7 +258,7 @@ if test x$enable_music_mod = xyes -a x$enable_music_mod_modplug = xyes; then
-+             have_libmodplug_lib=yes
-+         ], [dnl
-+             AC_CHECK_HEADER([libmodplug/modplug.h], [have_libmodplug_hdr=yes])
-+-            AC_CHECK_LIB([modplug], [have_libmodplug_lib=yes])
-++            AC_CHECK_LIB([modplug], [ModPlug_Load], [have_libmodplug_lib=yes])
-+         ])
-+ 
-+     if test x$have_libmodplug_hdr = xyes -a x$have_libmodplug_lib = xyes; then
++++ b/pkgs/games/rocksndiamonds/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv, fetchurl, makeDesktopItem, SDL2, SDL2_image, SDL2_mixer, SDL2_net }:
++
++stdenv.mkDerivation rec {
++  name = "${project}-${version}";
++  project = "rocksndiamonds";
++  version = "4.0.0.2";
++
++  src = fetchurl {
++    url = "https://www.artsoft.org/RELEASES/unix/${project}/${name}.tar.gz";
++    sha256 = "0dzn6vlayvnkjm64zwva337rn07lc21kq93m2h8zz8j3wpl11pb4";
++  };
++
++  desktopItem = makeDesktopItem {
++    name = "rocksndiamonds";
++    exec = "rocksndiamonds";
++    icon = "rocksndiamonds";
++    comment = meta.description;
++    desktopName = "Rocks'n'Diamonds";
++    genericName = "Tile-based puzzle";
++    categories = "Game;LogicGame;";
++  };
++
++  buildInputs = [ SDL2 SDL2_image SDL2_mixer SDL2_net ];
++
++  preBuild = ''
++    dataDir="$out/share/rocksndiamonds"
++    makeFlags+="RO_GAME_DIR=$dataDir"
++  '';
++
++  installPhase = ''
++    appDir=$out/share/applications
++    iconDir=$out/share/icons/hicolor/32x32/apps
++    mkdir -p $out/bin $appDir $iconDir $dataDir
++    cp rocksndiamonds $out/bin/
++    ln -s ${desktopItem}/share/applications/* $appDir/
++    ln -s $dataDir/graphics/gfx_classic/RocksIcon32x32.png $iconDir/rocksndiamonds.png
++    cp -r docs graphics levels music sounds $dataDir
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    description = "Scrolling tile-based arcade style puzzle game";
++    homepage = https://www.artsoft.org/rocksndiamonds/;
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ orivej ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 49b32f30e132..71cd91fff58b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17513,6 +17513,8 @@ with pkgs;
+ 
+   robotfindskitten = callPackage ../games/robotfindskitten { };
+ 
++  rocksndiamonds = callPackage ../games/rocksndiamonds { };
++
+   saga = callPackage ../applications/gis/saga { };
+ 
+   samplv1 = callPackage ../applications/audio/samplv1 { };
