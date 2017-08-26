@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linux-testing-bcachefs: init at 87a9a6e
-Date: Sat, 26 Aug 2017 17:55:12 +0000
-Message-ID: <25603.rc135393771@nixpkgs.nixlore.dev>
-In-Reply-To: <25603.rc122647410@nixpkgs.nixlore.dev>
-References: <25603@nixpkgs.nixlore.dev> <25603.rc122647410@nixpkgs.nixlore.dev>
+Subject: Re: Steam doesn't run ("libGL error: failed to load driver: swrast")
+Date: Sat, 26 Aug 2017 18:25:13 +0000
+Message-ID: <25957.c325153846@nixpkgs.nixlore.dev>
+In-Reply-To: <25957@nixpkgs.nixlore.dev>
+References: <25957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603#discussion_r135393771
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25957#issuecomment-325153846
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  inInitrd = any (fs: fs == "bcachefs") config.boot.initrd.supportedFilesystems;
-> +
-> +in
-> +
-> +{
-> +  config = mkIf (any (fs: fs == "bcachefs") config.boot.supportedFilesystems) {
-> +
-> +    system.fsPackages = [ pkgs.bcachefs-tools ];
+`  environment.systemPackages = with pkgs; [ (steam.override { newStdcpp = true; }) ];`
 
-ok, I can copy the tutorial into the [wiki](nixos.wiki) later?
+With the above line it's working fine with mesa drivers.
