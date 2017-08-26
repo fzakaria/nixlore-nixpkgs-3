@@ -1,22 +1,15 @@
-From: "NickSeagull" <NickSeagull@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Would an additional platform check GHC version for Windows Subsystem for Linux make sense?
-Date: Sat, 26 Aug 2017 11:47:04 +0000
-Message-ID: <28471.c325119010@nixpkgs.nixlore.dev>
-In-Reply-To: <28471@nixpkgs.nixlore.dev>
-References: <28471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] et: init at 2017-03-04
+Date: Sat, 26 Aug 2017 12:36:31 +0000
+Message-ID: <28427.merged.1503750991@nixpkgs.nixlore.dev>
+In-Reply-To: <28427@nixpkgs.nixlore.dev>
+References: <28427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28471#issuecomment-325119010
-X-GitHub-Login: NickSeagull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28427
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Definitely, disabling it for all of Linux is not feasible at all.
-
-The situation that I'm thinking of is:
-
-* User wants to create package **A** which depends on package **B**
-* The package **B** depends on GHC8+, but its author didnt enable the `large-address-space` flag.
-
-How the user would proceed on enabling that flag, and furthermore, could they dynamicly enable it in their `default.nix` file? I think it would be interesting if the check was automatic @peti
+Merged into master as ffa499f9ec0a5d1b26796bf0caa1ac84c2dc815f.
