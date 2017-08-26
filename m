@@ -1,30 +1,36 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smplayer: 17.7.0 -> 17.8.0
-Date: Sat, 26 Aug 2017 16:45:58 +0000
-Message-ID: <28592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smplayer: 17.7.0 -> 17.8.0
+Date: Sat, 26 Aug 2017 16:45:59 +0000
+Message-ID: <28592.patch.383f3f3a1bf4@nixpkgs.nixlore.dev>
+In-Reply-To: <28592@nixpkgs.nixlore.dev>
+References: <28592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28592/commits/383f3f3a1bf4ed55d71f812f0a9ede9e27bf19ce
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28592
-base-commit: 0387f84cf37acdf322aa020a6c4aac0eb1c07c28
+ pkgs/applications/video/smplayer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/smplayer/default.nix b/pkgs/applications/video/smplayer/default.nix
+index 187f869bcfac..7877d8ec27af 100644
+--- a/pkgs/applications/video/smplayer/default.nix
++++ b/pkgs/applications/video/smplayer/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, qmake, qtscript }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "smplayer-17.7.0";
++  name = "smplayer-17.8.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/smplayer/${name}.tar.bz2";
+-    sha256 = "1g35h8xqs2bdwjdibzgs1ab2z2lmwgj8h53a7vqydv3j3crxx9wk";
++    sha256 = "0sm7zf7nvcjlx8fvzfnlrs7rr0c549j7r60j68lv898vp6yhwybh";
+   };
+ 
+   buildInputs = [ qtscript ];
