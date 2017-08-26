@@ -1,15 +1,15 @@
-From: "mrobbetts" <mrobbetts@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: Fix build with LibreSSL.
-Date: Fri, 25 Aug 2017 23:38:30 +0000
-Message-ID: <28457.c325056890@nixpkgs.nixlore.dev>
-In-Reply-To: <28457@nixpkgs.nixlore.dev>
-References: <28457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Document that systemd.services.<name>.script is the same as systemd.services.<name>.serviceConfig.ExecStart
+Date: Sat, 26 Aug 2017 02:18:22 +0000
+Message-ID: <28539.c325074441@nixpkgs.nixlore.dev>
+In-Reply-To: <28539@nixpkgs.nixlore.dev>
+References: <28539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28457#issuecomment-325056890
-X-GitHub-Login: mrobbetts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28539#issuecomment-325074441
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed base branch to `staging`
+"Functionally equivalent"?
