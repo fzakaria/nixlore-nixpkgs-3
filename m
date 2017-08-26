@@ -1,15 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.phpstorm: 2017.1.4 -> 2017.2.1
-Date: Sat, 26 Aug 2017 13:37:51 +0000
-Message-ID: <28560.c325128352@nixpkgs.nixlore.dev>
-In-Reply-To: <28560@nixpkgs.nixlore.dev>
-References: <28560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] riot-web: init at 0.12.2
+Date: Sat, 26 Aug 2017 13:41:19 +0000
+Message-ID: <28585.c325128647@nixpkgs.nixlore.dev>
+In-Reply-To: <28585@nixpkgs.nixlore.dev>
+References: <28585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28560#issuecomment-325128352
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28585#issuecomment-325128647
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed I had to updated the `update-channel` for the script to catch it: 6dae73f552f299e4be792a8f526dda98f427149e
+@fadenb But the default config is fully functional an might be enough in many cases.
+
+In order to provide a custom config I'm currently using it like this with nginx:
+```
+ services.nginx = {
+    enable = true;
+    virtualHosts = {
+      "chat.example.com" = {
+        root = pkgs.riot-web;
+        locations."/config.json" = {
+          alias = (pkgs.writeText "config.json" ''<YOUR CONFIG HERE>'');
+        };
+     };
+ };
+```
+I'm planing to integrate this with the matrix-synapse service in order to replace the no longer supported matrix client that is currently installed with it.
