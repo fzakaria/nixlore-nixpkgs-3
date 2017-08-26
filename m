@@ -1,13 +1,13 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] linux-testing-bcachefs: init at 87a9a6e
-Date: Sat, 26 Aug 2017 17:08:12 +0000
-Message-ID: <25603.rc135392941@nixpkgs.nixlore.dev>
+Date: Sat, 26 Aug 2017 17:55:12 +0000
+Message-ID: <25603.rc135393771@nixpkgs.nixlore.dev>
 In-Reply-To: <25603.rc122647410@nixpkgs.nixlore.dev>
 References: <25603@nixpkgs.nixlore.dev> <25603.rc122647410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603#discussion_r135392941
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603#discussion_r135393771
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    system.fsPackages = [ pkgs.bcachefs-tools ];
 
-Still has issues, don't merge yet.
+ok, I can copy the tutorial into the [wiki](nixos.wiki) later?
