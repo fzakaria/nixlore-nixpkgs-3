@@ -1,15 +1,35 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The Broadcom 4331 firmware does not always load
-Date: Sat, 26 Aug 2017 11:19:10 +0000
-Message-ID: <28567.c325116603@nixpkgs.nixlore.dev>
-In-Reply-To: <28567@nixpkgs.nixlore.dev>
-References: <28567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ppl: 1.1 -> 1.2
+Date: Sat, 26 Aug 2017 12:22:15 +0000
+Message-ID: <28587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28567#issuecomment-325116603
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28587
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those messages imply that the kernel's built-in `b43` driver got loaded before your proprietary `wl` driver. So you need to blacklist that (what exactly needs blacklisting is documented somewhere online IIRC) or maybe there's even the possibility getting the open source builtin driver to work once given the right firmware files.
+###### Motivation for this change
+
+`ppl-1.1` (in `nixpkgs`) is currently broken on Linux; I suspect that GCC is too recent.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28587
+base-commit: 8c3cc7c7c4fa88b4df7adf7841cb5cbf03459f8f
