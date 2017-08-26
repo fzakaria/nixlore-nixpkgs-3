@@ -1,49 +1,38 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] SDL2_mixer: use autoreconfHook
-Date: Sat, 26 Aug 2017 23:24:32 +0000
-Message-ID: <28597.patch.3eae39b38a58@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python.pkgs.pygame_sdl2: python3 tests are non-functional
+Date: Sat, 26 Aug 2017 23:24:33 +0000
+Message-ID: <28597.patch.b0e90b99db9c@nixpkgs.nixlore.dev>
 In-Reply-To: <28597@nixpkgs.nixlore.dev>
 References: <28597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28597/commits/3eae39b38a5842e5473e1c01efdf0ba37d7c9866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28597/commits/b0e90b99db9c6e728676a85f2006038f5fcb092e
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/SDL2_mixer/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pygame_sdl2/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/SDL2_mixer/default.nix b/pkgs/development/libraries/SDL2_mixer/default.nix
-index bca90fd4abd8..c0fdbf921a60 100644
---- a/pkgs/development/libraries/SDL2_mixer/default.nix
-+++ b/pkgs/development/libraries/SDL2_mixer/default.nix
+diff --git a/pkgs/development/python-modules/pygame_sdl2/default.nix b/pkgs/development/python-modules/pygame_sdl2/default.nix
+index 6f6163bb35e8..eab56f9f7ac0 100644
+--- a/pkgs/development/python-modules/pygame_sdl2/default.nix
++++ b/pkgs/development/python-modules/pygame_sdl2/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, autoconf, pkgconfig, which
-+{ stdenv, lib, fetchurl, autoreconfHook, pkgconfig, which
- , SDL2, libogg, libvorbis, smpeg2, flac, libmodplug
- , enableNativeMidi ? false, fluidsynth ? null }:
+-{ stdenv, pkgs, buildPythonPackage, fetchFromGitHub
++{ stdenv, pkgs, buildPythonPackage, fetchFromGitHub, isPy27
+ , cython, SDL2, SDL2_image, SDL2_ttf, SDL2_mixer, libjpeg, libpng }:
  
-@@ -11,17 +11,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0pv9jzjpcjlbiaybvwrb4avmv46qk7iqxlnqrd2dfj82c4mgc92s";
-   };
+ buildPythonPackage rec {
+@@ -18,6 +18,9 @@ buildPythonPackage rec {
+     cython libjpeg libpng
+   ];
  
--  nativeBuildInputs = [ autoconf pkgconfig which ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig which ];
- 
-   propagatedBuildInputs = [ SDL2 libogg libvorbis fluidsynth smpeg2 flac libmodplug ];
- 
-   patches = [ ./libmodplug.patch ];
- 
--  preConfigure = ''
--    ./autogen.sh
--  '';
--
--  configureFlags = [ "--disable-music-ogg-shared" ] ++ lib.optional enableNativeMidi "--enable-music-native-midi-gpl";
-+  configureFlags = [ "--disable-music-ogg-shared" ]
-+    ++ lib.optional enableNativeMidi "--enable-music-native-midi-gpl";
- 
-   meta = with stdenv.lib; {
-     description = "SDL multi-channel audio mixer library";
++
++  doCheck = isPy27; # python3 tests are non-functional
++
+   postInstall = ''
+     ( cd "$out"/include/python*/ ;
+       ln -s pygame-sdl2 pygame_sdl2 || true ; )
