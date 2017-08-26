@@ -1,32 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xpdf: 3.04-> 4.00
-Date: Fri, 25 Aug 2017 23:25:08 +0000
-Message-ID: <28580.c325055072@nixpkgs.nixlore.dev>
-In-Reply-To: <28580@nixpkgs.nixlore.dev>
-References: <28580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corebird: 1.5.1 -> 1.6
+Date: Sat, 26 Aug 2017 03:20:55 +0000
+Message-ID: <28581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28580#issuecomment-325055072
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28581
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it missing a Makefile:
+###### Motivation for this change
 
-```
-building path(s) ‘/nix/store/zxmnqc34yavbx9fg0p9dwyfcvlmcclvi-xpdf-4.00’
-unpacking sources
-unpacking source archive /nix/store/hpkwr44b5rhlcnhikhw9y0a7ll0cccxk-xpdf-4.00.tar.gz
-source root is xpdf-4.00
-setting SOURCE_DATE_EPOCH to timestamp 1502234570 of file xpdf-4.00/xpdf/pdftotext.cc
-patching sources
-configuring
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
-install flags:
- install
-make: *** No rule to make target 'install'.  Stop.
-```
+Version update. Drops rest dependency (now vendored, see changelog at https://github.com/baedert/corebird/releases/tag/1.6).
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28581
+base-commit: 1799e1464722fabbd0473cb9e836caa21e905e66
