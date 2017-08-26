@@ -1,21 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The Broadcom 4331 firmware does not always load
-Date: Sat, 26 Aug 2017 13:32:28 +0000
-Message-ID: <28567.c325127884@nixpkgs.nixlore.dev>
-In-Reply-To: <28567@nixpkgs.nixlore.dev>
-References: <28567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.phpstorm: 2017.1.4 -> 2017.2.1
+Date: Sat, 26 Aug 2017 13:37:51 +0000
+Message-ID: <28560.c325128352@nixpkgs.nixlore.dev>
+In-Reply-To: <28560@nixpkgs.nixlore.dev>
+References: <28560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28567#issuecomment-325127884
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28560#issuecomment-325128352
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahhhh. I didn't know about the `b43` driver. I would have used it instead.
-
-I removed the `wl` driver to allow the `b43` driver to take over, also adding this to my config:
-
-`networking.enableB43Firmware = true;`
-
-So far so good. Thank you @dezgeg
+Indeed I had to updated the `update-channel` for the script to catch it: 6dae73f552f299e4be792a8f526dda98f427149e
