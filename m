@@ -1,13 +1,13 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] riot-web: init at 0.12.2
-Date: Sat, 26 Aug 2017 13:43:30 +0000
-Message-ID: <28585.rc135389178@nixpkgs.nixlore.dev>
+Date: Sat, 26 Aug 2017 13:54:43 +0000
+Message-ID: <28585.rc135389371@nixpkgs.nixlore.dev>
 In-Reply-To: <28585.rc135388315@nixpkgs.nixlore.dev>
 References: <28585@nixpkgs.nixlore.dev> <28585.rc135388315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28585#discussion_r135389178
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28585#discussion_r135389371
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = http://riot.im/;
 > +    maintainers = with stdenv.lib.maintainers; [ bachp ];
 
-Wouldn't that lead to having no binary package for it available? I think that is not desirable in case you have a machine that can only connect to the nixos cache but not to github directly.
+This is a common practice in nixpkgs we use for fonts and data only packages. I don't think it is quite common to use matrix - a federated services - if you are not connected to the internet.
