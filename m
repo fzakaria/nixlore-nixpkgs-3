@@ -1,27 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: explain pull request template
-Date: Sat, 26 Aug 2017 19:47:23 +0000
-Message-ID: <28589.rc135396259@nixpkgs.nixlore.dev>
-In-Reply-To: <28589.patch.aae774571e6f@nixpkgs.nixlore.dev>
-References: <28589@nixpkgs.nixlore.dev> <28589.patch.aae774571e6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cc-wrapper: Cleanup of Nix
+Date: Sat, 26 Aug 2017 21:48:35 +0000
+Message-ID: <28556.merged.1503784115@nixpkgs.nixlore.dev>
+In-Reply-To: <28556@nixpkgs.nixlore.dev>
+References: <28556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28589#discussion_r135396259
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28556
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-> @@ -224,6 +224,139 @@ Additional information.
-> [...]
-> +    </para>
-> +    <para>
-> +      Depending if you use NixOS or other platforms you can use one of the
-> +      following methods to enable sandboxing:
-> +      <itemizedlist>
-> +        <listitem>
-> +          <para><emphasis role="bold">Enable sandboxing for single build</emphasis>:
-> +            <screen>nix-shell -I nixpkgs=/path/to/nixpkgs --option build-use-sandbox true -p hello</screen>
-
-The way this is worded gives the impression that an ordinary user can control sandbox usage even if they are using the Nix daemon.
+Merged into staging as 42e639066b28922bc3629e4994d336a00897f554.
