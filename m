@@ -1,19 +1,27 @@
-From: "kostix" <kostix@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Go does not build
-Date: Fri, 25 Aug 2017 08:55:23 +0000
-Message-ID: <27357.c324861943@nixpkgs.nixlore.dev>
-In-Reply-To: <27357@nixpkgs.nixlore.dev>
-References: <27357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Enable multiple outputs for haskell packages.
+Date: Sat, 26 Aug 2017 10:54:57 +0000
+Message-ID: <27209.rc135386882@nixpkgs.nixlore.dev>
+In-Reply-To: <27209.rc134227477@nixpkgs.nixlore.dev>
+References: <27209@nixpkgs.nixlore.dev> <27209.rc134227477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27357#issuecomment-324861943
-X-GitHub-Login: kostix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27209#discussion_r135386882
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd note that on Debian, the `sysctl` command is under `/sbin`, and `/sbin` is — by default — not listed in the users' `$PATH`.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -177,7 +197,15 @@ assert allPkgconfigDepends != [] -> pkgconfig != null;
+> [...]
+>  
+> -  outputs = if (args ? outputs) then args.outputs else ([ "out" ] ++ (optional enableSeparateDataOutput "data") ++ (optional enableSeparateDocOutput "doc"));
+> +  outputs = if (args ? outputs) then args.outputs else
+> +    ( [ "out" ]
+> +    ++ (optional enableSeparateDataOutput "data")
+> +    ++ (optional enableSeparateDocOutput "doc")
+> +    ++ (optional enableSeparateBinOutput "bin")
+> +    ++ (optional enableSeparateBinOutput "libexec")
 
-Unfortunately, there seems to be no agreed-upon location of this program. For instance, on a nearby Gentoo system I have access to, it's located under `/usr/sbin`, and this location might eventually be standardized by Debian as well due to the so-called [`/usr` merge](https://wiki.debian.org/UsrMerge).
-
-Maybe the script could be taught to try several possible locations?
+Why not propagate inputs from .dev instead?  EDIT: it's the standard way in other packages, due to stdenv using `{!outputDev}/nix-support/*`.
