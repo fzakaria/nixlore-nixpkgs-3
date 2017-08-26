@@ -1,29 +1,40 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] riot-web: don't build on hydra as it is only downloading
-Date: Sat, 26 Aug 2017 10:51:08 +0000
-Message-ID: <28585.patch.1647147cf30f@nixpkgs.nixlore.dev>
-In-Reply-To: <28585@nixpkgs.nixlore.dev>
-References: <28585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flyway: init at 4.2.0
+Date: Sat, 26 Aug 2017 10:52:23 +0000
+Message-ID: <28586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28585/commits/1647147cf30ff77ac3f1a574099a839d4723215a
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28586
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/instant-messengers/riot/riot-web.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-index beb65900e565..ea6ec1676ec8 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
-     maintainers = with stdenv.lib.maintainers; [ bachp ];
-     license = stdenv.lib.licenses.asl20;
-     platforms = stdenv.lib.platforms.all;
-+    hydraPlatforms = [];
-   };
- }
+Added Flyway for SQL migrations!
+
+Note that flyway doesn't work without those directories copied into the $out/share/flyway!
+
+So to use it on your on local directory do things like `flyway -locations=filesystem:sql` or point to a local configuration file that does this `flyway -configFile=./flyway.conf`.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28586
+base-commit: 227697bc67b8228c454752d70a0b67071176b1e6
