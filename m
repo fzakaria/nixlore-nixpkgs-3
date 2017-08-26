@@ -1,38 +1,66 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] riot-web: init at 0.12.2
-Date: Sat, 26 Aug 2017 10:51:06 +0000
-Message-ID: <28585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] riot-web: init at 0.12.2
+Date: Sat, 26 Aug 2017 10:51:07 +0000
+Message-ID: <28585.patch.e06a087ca9b5@nixpkgs.nixlore.dev>
+In-Reply-To: <28585@nixpkgs.nixlore.dev>
+References: <28585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28585/commits/e06a087ca9b5594b1ecfb073fb3f1bf18a61f61d
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This is only the web appication that can be used together with a web server.
 In a later step the desktop version based on electron can be added and use
 this package too.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`) (no binary but index.html opened in browser)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/riot/riot-web.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/riot/riot-web.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28585
-base-commit: 227697bc67b8228c454752d70a0b67071176b1e6
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+new file mode 100644
+index 000000000000..beb65900e565
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl, fetchpatch }:
++
++stdenv.mkDerivation rec {
++  name= "riot-web-${version}";
++  version = "0.12.2";
++
++  src = fetchurl {
++    url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
++    sha256 = "0zyddpnng1vjli12hn1hd0w99g6sfsk80dn2ll5h9276nc677pnh";
++  };
++
++  installPhase = ''
++    mkdir -p $out/
++    cp -R . $out/
++  '';
++
++  meta = {
++    description = "A glossy Matrix collaboration client for the web";
++    homepage = http://riot.im/;
++    maintainers = with stdenv.lib.maintainers; [ bachp ];
++    license = stdenv.lib.licenses.asl20;
++    platforms = stdenv.lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 605baef68940..976e64fdb6c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1141,6 +1141,8 @@ with pkgs;
+ 
+   ring-daemon = callPackage ../applications/networking/instant-messengers/ring-daemon { };
+ 
++  riot-web = callPackage ../applications/networking/instant-messengers/riot/riot-web.nix { };
++
+   rsyslog = callPackage ../tools/system/rsyslog {
+     hadoop = null; # Currently Broken
+     czmq = czmq3;
