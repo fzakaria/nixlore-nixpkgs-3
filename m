@@ -1,31 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: explain pull request template
-Date: Sat, 26 Aug 2017 18:14:15 +0000
-Message-ID: <28589.rc135394189@nixpkgs.nixlore.dev>
-In-Reply-To: <28589.patch.aae774571e6f@nixpkgs.nixlore.dev>
-References: <28589@nixpkgs.nixlore.dev> <28589.patch.aae774571e6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xsv: 0.12.1 -> 0.12.2
+Date: Sat, 26 Aug 2017 18:15:22 +0000
+Message-ID: <28594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28589#discussion_r135394189
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28594
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-> @@ -224,6 +224,139 @@ Additional information.
-> [...]
-> +      are asked to test builds with sandboxing enabled (see
-> +      <literal>Tested using sandboxing</literal> in the pull request template)
-> +      because in<link xlink:href="https://nixos.org/hydra/">https://nixos.org/hydra/</link>
-> +      sandboxing is also used.
-> +    </para>
-> +    <para>
-> +      Depending if you use NixOS or other platforms you can use one of the
-> +      following methods to enable sandboxing:
+###### Motivation for this change
 
-what I forgot to add here is the following:
-```diff
-- following methods to enable sandboxing.
-+ following methods to enable sandboxing <emphasis role="bold">before</emphasis> building the package.
-```
+Update xsv again to the last version. Bad hash in #27813
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28594
+base-commit: ee1f1216c6bd7394594b3ed69f5029ba2ebcf648
