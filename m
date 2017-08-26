@@ -1,27 +1,35 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riot-web: init at 0.12.2
-Date: Sat, 26 Aug 2017 15:45:08 +0000
-Message-ID: <28585.rc135391532@nixpkgs.nixlore.dev>
-In-Reply-To: <28585.rc135388315@nixpkgs.nixlore.dev>
-References: <28585@nixpkgs.nixlore.dev> <28585.rc135388315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nignx-dav-ext-module: 0.0.3 -> 0.1.0
+Date: Sat, 26 Aug 2017 16:09:38 +0000
+Message-ID: <28590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28585#discussion_r135391532
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28590
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    mkdir -p $out/
-> +    cp -R . $out/
-> +  '';
-> +
-> +  meta = {
-> +    description = "A glossy Matrix collaboration client for the web";
-> +    homepage = http://riot.im/;
-> +    maintainers = with stdenv.lib.maintainers; [ bachp ];
+###### Motivation for this change
+Update nignx-dav-ext module
 
-I updated the PR
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28590
+base-commit: 58dc4a85691343a200c1c4495c1bd839b84c2824
