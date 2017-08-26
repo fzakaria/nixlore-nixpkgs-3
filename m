@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS EBS AMI has a default root filesystem size that's uncomfortably small
-Date: Wed, 23 Aug 2017 18:50:55 +0000
-Message-ID: <22211.reopened.1503514255@nixpkgs.nixlore.dev>
-In-Reply-To: <22211@nixpkgs.nixlore.dev>
-References: <22211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Use openssl 1.1 by default
+Date: Sat, 26 Aug 2017 10:50:54 +0000
+Message-ID: <22357.c325114335@nixpkgs.nixlore.dev>
+In-Reply-To: <22357@nixpkgs.nixlore.dev>
+References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22211
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357#issuecomment-325114335
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I wonder, do you still plan to have this in 17.09?
