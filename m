@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] et: init at 2017-03-04
-Date: Sat, 26 Aug 2017 12:36:34 +0000
-Message-ID: <28427.c325123206@nixpkgs.nixlore.dev>
-In-Reply-To: <28427@nixpkgs.nixlore.dev>
-References: <28427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlmap: 1.0.11 -> 1.1
+Date: Sat, 26 Aug 2017 12:57:17 +0000
+Message-ID: <28314.merged.1503752237@nixpkgs.nixlore.dev>
+In-Reply-To: <28314@nixpkgs.nixlore.dev>
+References: <28314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28427#issuecomment-325123206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28314
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 69e7307b182af0d11ce71cbb44d437b741f6885f.
