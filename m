@@ -1,38 +1,30 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] racket: fix shared library build
-Date: Sat, 26 Aug 2017 16:43:27 +0000
-Message-ID: <28591.patch.5ae506e94a26@nixpkgs.nixlore.dev>
-In-Reply-To: <28591@nixpkgs.nixlore.dev>
-References: <28591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smplayer: 17.7.0 -> 17.8.0
+Date: Sat, 26 Aug 2017 16:45:58 +0000
+Message-ID: <28592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28591/commits/5ae506e94a269a5092e019dbbd5197789a0ac3d0
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28592
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/racket/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Things done
 
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 79759eb6443c..07f622931faa 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -47,12 +47,14 @@ stdenv.mkDerivation rec {
-   buildInputs = [ fontconfig libffi libtool makeWrapper sqlite ];
- 
-   preConfigure = ''
-+    unset AR
-     substituteInPlace src/configure --replace /usr/bin/uname ${coreutils}/bin/uname
-     mkdir src/build
-     cd src/build
-   '';
- 
--  configureFlags = [ "--enable-lt=${libtool}/bin/libtool" ]
-+  shared = if stdenv.isDarwin then "dylib" else "shared";
-+  configureFlags = [ "--enable-${shared}"  "--enable-lt=${libtool}/bin/libtool" ]
-                    ++ stdenv.lib.optional disableDocs [ "--disable-docs" ]
-                    ++ stdenv.lib.optional stdenv.isDarwin [ "--enable-xonx" ];
- 
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28592
+base-commit: 0387f84cf37acdf322aa020a6c4aac0eb1c07c28
