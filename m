@@ -1,16 +1,36 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbuffer: 20160613 -> 20170806
-Date: Sun, 27 Aug 2017 15:59:10 +0000
-Message-ID: <28612.c325207157@nixpkgs.nixlore.dev>
-In-Reply-To: <28612@nixpkgs.nixlore.dev>
-References: <28612@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/27] WIP: flexget: 2.10.40 -> 2.10.82
+Date: Sun, 27 Aug 2017 16:09:32 +0000
+Message-ID: <28615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28612#issuecomment-325207157
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changelog lists an error with a thread-unsafe sleep being used in the old version and some other minor fixes.
-I do not know the exact impact as I usually do not use the function that would use that, but assume it could lead to some hard to diagnose errors, so I thought I'd just throw it into 17.03 since it's a very quick rebuild.
+###### Motivation for this change
+
+needs more testing what dependent packages are broken by the update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28615
+base-commit: 4a6295e6fbcfc0e13db74960b3f39b10c1335f67
