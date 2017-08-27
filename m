@@ -1,34 +1,15 @@
-From: "sigma" <sigma@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fzf: 0.16.11 -> 0.17.0
-Date: Sun, 27 Aug 2017 04:51:31 +0000
-Message-ID: <28601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.16.11 -> 0.17.0
+Date: Sun, 27 Aug 2017 04:51:32 +0000
+Message-ID: <28601.c325177026@nixpkgs.nixlore.dev>
+In-Reply-To: <28601@nixpkgs.nixlore.dev>
+References: <28601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28601
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28601#issuecomment-325177026
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28601
-base-commit: fc7397d66b1aba8a769747ddcdf40c875e70d061
+@sigma, thanks for your PR! By analyzing the history of the files in this pull request, we identified @kamilchm, @nhooyr and @mimadrid to be potential reviewers.
