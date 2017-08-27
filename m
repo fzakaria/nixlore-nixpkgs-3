@@ -1,67 +1,62 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/27] python.pkgs.cheroot: init at 5.5.0
-Date: Sun, 27 Aug 2017 16:09:46 +0000
-Message-ID: <28615.patch.f6c14260375c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/27] python.pkgs.portend: init at 2.1.2
+Date: Sun, 27 Aug 2017 16:09:47 +0000
+Message-ID: <28615.patch.0febced6e087@nixpkgs.nixlore.dev>
 In-Reply-To: <28615@nixpkgs.nixlore.dev>
 References: <28615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/f6c14260375c8de57142041eeaad670c355b31ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/0febced6e08716e797257531be731a1d567249a9
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cheroot/default.nix        | 28 +++++++++++++++++++
+ .../python-modules/portend/default.nix        | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/cheroot/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/portend/default.nix
 
-diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
+diff --git a/pkgs/development/python-modules/portend/default.nix b/pkgs/development/python-modules/portend/default.nix
 new file mode 100644
-index 000000000000..c20cbabe0d61
+index 000000000000..9092185a40f2
 --- /dev/null
-+++ b/pkgs/development/python-modules/cheroot/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchPypi, buildPythonPackage
-+, six
-+, coverage, codecov, pytest, pytestcov, pytest-sugar, portend
-+, backports_unittest-mock, setuptools_scm }:
++++ b/pkgs/development/python-modules/portend/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, pytest, pytest-sugar, pytest-warnings, setuptools_scm
++, tempora }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "cheroot";
-+  version = "5.5.0";
++  pname = "portend";
++  version = "2.1.2";
++
++  buildInputs = [ pytest pytest-sugar pytest-warnings setuptools_scm ];
++  propagatedBuildInputs = [ tempora ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1fhyk8lgs2blfx4zjvwsy6f0ynrs5fwnnr3qf07r6c4j3gwlkqsr";
++    sha256 = "0dx8b1rn64ymx5s4mdzlw5hz59qi167z7nny36dl75ghlldn41w4";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
-+  buildInputs = [ coverage codecov pytest pytestcov pytest-sugar portend backports_unittest-mock setuptools_scm ];
-+
-+  checkPhase = ''
-+    py.test cheroot
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "High-performance, pure-Python HTTP";
-+    homepage = https://github.com/cherrypy/cheroot;
-+    license = licenses.mit;
++    description = "Monitor TCP ports for bound or unbound states";
++    homepage = https://github.com/jaraco/portend;
++    license = lib.licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb55d685d167..e6c9a01cecd2 100644
+index e6c9a01cecd2..126948077ace 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1659,6 +1659,8 @@ in {
+@@ -16659,6 +16659,8 @@ in {
+     };
+   };
  
-   channels = callPackage ../development/python-modules/channels {};
- 
-+  cheroot = callPackage ../development/python-modules/cheroot {};
++  portend = callPackage ../development/python-modules/portend { };
 +
-   circus = buildPythonPackage rec {
-     name = "circus-0.11.1";
+   powerline = callPackage ../development/python-modules/powerline { };
  
+   pox = buildPythonPackage rec {
