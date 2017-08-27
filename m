@@ -1,34 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yices: 2.5.2 -> 2.5.3, libpoly: 0.1.3 -> 0.1.4
-Date: Sun, 27 Aug 2017 15:13:29 +0000
-Message-ID: <28614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libpoly: 0.1.3 -> 0.1.4
+Date: Sun, 27 Aug 2017 15:13:30 +0000
+Message-ID: <28614.patch.3ab85383a085@nixpkgs.nixlore.dev>
+In-Reply-To: <28614@nixpkgs.nixlore.dev>
+References: <28614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28614/commits/3ab85383a0859623e5f5e53cb1c1115befe4ac1e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/logic/poly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28614
-base-commit: 592d23d7db0880f92bb6c71b83368b9fa6412d70
+diff --git a/pkgs/applications/science/logic/poly/default.nix b/pkgs/applications/science/logic/poly/default.nix
+index 2fdbd87a275c..1b401c927b6e 100644
+--- a/pkgs/applications/science/logic/poly/default.nix
++++ b/pkgs/applications/science/logic/poly/default.nix
+@@ -1,6 +1,6 @@
+ {stdenv, fetchurl, gmp, cmake, python}:
+ 
+-let version = "0.1.3";
++let version = "0.1.4";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -8,7 +8,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://github.com/SRI-CSL/libpoly/archive/v${version}.tar.gz";
+-    sha256 = "0nd90585imnznyp04vg6a5ixxkd3bavhv1437397aj2k3dfc0y2k";
++    sha256 = "16x1pk2a3pcb5a0dzyw28ccjwkhmbsck4hy80ss7kx0dd7qgpi7j";
+   };
+ 
+   buildInputs = [ cmake gmp python ];
