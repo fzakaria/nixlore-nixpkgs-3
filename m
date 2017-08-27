@@ -1,15 +1,34 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notion missing fonts
-Date: Sun, 27 Aug 2017 03:28:09 +0000
-Message-ID: <28599.c325174842@nixpkgs.nixlore.dev>
-In-Reply-To: <28599@nixpkgs.nixlore.dev>
-References: <28599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.16.11 -> 0.17.0
+Date: Sun, 27 Aug 2017 04:51:31 +0000
+Message-ID: <28601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28599#issuecomment-325174842
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28601
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just making sure, you're sure you don't need that patch anymore right? (And also question, shouldn't the sha256 be different than before..?)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28601
+base-commit: fc7397d66b1aba8a769747ddcdf40c875e70d061
