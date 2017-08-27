@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] WIP: flexget: 2.10.40 -> 2.10.82
-Date: Sun, 27 Aug 2017 17:44:43 +0000
-Message-ID: <28615.c325213241@nixpkgs.nixlore.dev>
-In-Reply-To: <28615@nixpkgs.nixlore.dev>
-References: <28615@nixpkgs.nixlore.dev>
+Subject: Re: Fetch nixpkgs in restricted evaluation?
+Date: Sun, 27 Aug 2017 18:01:09 +0000
+Message-ID: <28613.c325214166@nixpkgs.nixlore.dev>
+In-Reply-To: <28613@nixpkgs.nixlore.dev>
+References: <28613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615#issuecomment-325213241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28613#issuecomment-325214166
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a lot of Python package updates on staging, so let's wait till staging is merged into master.
+Use Nix 1.12 and its `fetchTarball` function.
