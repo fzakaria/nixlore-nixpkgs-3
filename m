@@ -1,27 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Turn boot.kernelParams into an attribute set
-Date: Sun, 27 Aug 2017 09:39:25 +0000
-Message-ID: <28593.rc135407142@nixpkgs.nixlore.dev>
-In-Reply-To: <28593.patch.6fb98da07578@nixpkgs.nixlore.dev>
-References: <28593@nixpkgs.nixlore.dev> <28593.patch.6fb98da07578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: 12.0.0 -> 12.0.2, nextcloud-news-updater: 9.0.2 -> 10.0.0
+Date: Sun, 27 Aug 2017 09:52:19 +0000
+Message-ID: <28605.c325188362@nixpkgs.nixlore.dev>
+In-Reply-To: <28605@nixpkgs.nixlore.dev>
+References: <28605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28593#discussion_r135407142
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28605#issuecomment-325188362
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-> @@ -54,9 +54,76 @@ in
-> [...]
-> +        You could directly use <option>boot.kernelParams</option> to do the
-> +        same thing, but if there are collisions with existing kernel parameters
-> +        it's very likely that the init argument is silently ignored.
-> +
-> +        Furthermore, passing init arguments via
-> +        <option>boot.kernelParams</option> will cause the arguments to be
-> +        sorted, so it's unsuitable if you use an init that depends on the order
-> +        of arguments.
-
-Are there any init arguments that depend on the order? `systemd(1)` suggests the order shouldn't matter.
+Do maintainers have to guarantee that they update packages in a timely manner? I certainly cannot do that for the packages I'm maintaining. I don't think the packages will be updated more timely if you remove yourself as maintainer :-) The maintainers entry is a list after all, so there can be multiple maintainers.
