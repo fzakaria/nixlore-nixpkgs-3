@@ -1,45 +1,17 @@
-From: "schneefux" <schneefux+commit@schneefux.xyz>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shaarli: 0.9.0 -> 0.9.1
-Date: Sun, 27 Aug 2017 09:54:19 +0000
-Message-ID: <28606.patch.6dafc6c78b55@nixpkgs.nixlore.dev>
-In-Reply-To: <28606@nixpkgs.nixlore.dev>
-References: <28606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: 12.0.0 -> 12.0.2, nextcloud-news-updater: 9.0.2 -> 10.0.0
+Date: Sun, 27 Aug 2017 09:59:31 +0000
+Message-ID: <28605.c325188715@nixpkgs.nixlore.dev>
+In-Reply-To: <28605@nixpkgs.nixlore.dev>
+References: <28605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28606/commits/6dafc6c78b55c53b125b59d765d392fa6e1f6019
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28605#issuecomment-325188715
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/shaarli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Anyway, I think maintainer removal deserves separate commit(s). So I edited the commits so that they do only what they say (version bump), and merged to master (777075295686c7aa529362c1d3d3456f9efd918f and parent).
 
-diff --git a/pkgs/servers/web-apps/shaarli/default.nix b/pkgs/servers/web-apps/shaarli/default.nix
-index 1c58194027ad..21e8dc5be34d 100644
---- a/pkgs/servers/web-apps/shaarli/default.nix
-+++ b/pkgs/servers/web-apps/shaarli/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "shaarli-${version}";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchurl {
-     url = "https://github.com/shaarli/Shaarli/releases/download/v${version}/shaarli-v${version}-full.tar.gz";
--    sha256 = "1l8waa26cq9rjh8hvhnlrsvj4606pz81msdmhljgqx7fdn5wzs5c";
-+    sha256 = "10arm3sm9dbzi97x1mjh46r5f6zii4f1w8nl0zfw3knbapab8xv5";
-   };
- 
-   outputs = [ "out" "doc" ];
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     description = "The personal, minimalist, super-fast, database free, bookmarking service";
-     license = licenses.gpl3Plus;
-     homepage = https://github.com/shaarli/Shaarli;
--    maintainers = with maintainers; [ schneefux ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.all;
-   };
- }
+Please open a separate PR if you really want to be removed as maintainer :-)
