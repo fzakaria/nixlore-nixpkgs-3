@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 1.13.1 -> 1.13.3
-Date: Sun, 27 Aug 2017 18:20:29 +0000
-Message-ID: <28617.c325215274@nixpkgs.nixlore.dev>
-In-Reply-To: <28617@nixpkgs.nixlore.dev>
-References: <28617@nixpkgs.nixlore.dev>
+Subject: Re: Clang++ wrapper does not add standard header
+Date: Sun, 27 Aug 2017 18:21:28 +0000
+Message-ID: <28604.c325215328@nixpkgs.nixlore.dev>
+In-Reply-To: <28604@nixpkgs.nixlore.dev>
+References: <28604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28617#issuecomment-325215274
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28604#issuecomment-325215328
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winniequinn, thanks for your PR! By analyzing the history of the files in this pull request, we identified @volth, @mimadrid and @cstrahan to be potential reviewers.
+Hmm. Yet again, it seems something is wrong with `CXXSTDLIB_*. (Déjà vu of https://github.com/NixOS/nixpkgs/pull/26474!)
+
+How are you getting access to clang? `nix-shell`. `nix-env`, something else? Right now there is no use of those env vars in the trace you uploaded, just `add-flags boilerplate collecting it. That seems odd.
