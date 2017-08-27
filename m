@@ -1,31 +1,33 @@
-From: "moaxcp" <moaxcp@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notion missing fonts
-Date: Sun, 27 Aug 2017 19:05:17 +0000
-Message-ID: <28599.c325217719@nixpkgs.nixlore.dev>
-In-Reply-To: <28599@nixpkgs.nixlore.dev>
-References: <28599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edk2: 2014-12-10 -> UDK2017
+Date: Sun, 27 Aug 2017 19:07:49 +0000
+Message-ID: <28618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28599#issuecomment-325217719
-X-GitHub-Login: moaxcp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28618
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess what I mean to say is I'm not seeing anything changing when I add
+###### Motivation for this change
+Newer upstream version. This also includes a fix for OVMF, which it otherwise breaks.
 
-```
-fonts.fonts = [pkgs.xorg.libXfont ];
-```
+###### Things done
 
-to `nixos/modules/services/x11/window-managers/notion.nix`
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-john@n1 ~/p/nixpkgs (local)> nano nixos/modules/services/x11/window-managers/notion.nix
-# added font section
-john@n1 ~/p/nixpkgs (local)> nix-env -f . -i notion
-replacing old ‘notion’
-installing ‘notion’
-```
-
-I also ran xfontsel in the Xephyr window while notion was running. It says it cannot find the font. When I run it from my normal desktop xfontsel can find it. Maybe there are settings that need to be passed into Xephyr?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28618
+base-commit: 9c3fd150a2445d82061a5db62f0d58359702051f
