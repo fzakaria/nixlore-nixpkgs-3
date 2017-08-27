@@ -1,45 +1,38 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbuffer: 20160613 -> 20170806
-Date: Sun, 27 Aug 2017 14:22:04 +0000
-Message-ID: <28611.patch.821881030d44@nixpkgs.nixlore.dev>
-In-Reply-To: <28611@nixpkgs.nixlore.dev>
-References: <28611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mbuffer: 20160613 -> 20170806
+Date: Sun, 27 Aug 2017 14:24:49 +0000
+Message-ID: <28612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28611/commits/821881030d4467893c14a8500934aa52862376c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28612
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mbuffer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+(cherry picked from commit 821881030d4467893c14a8500934aa52862376c6)
 
-diff --git a/pkgs/tools/misc/mbuffer/default.nix b/pkgs/tools/misc/mbuffer/default.nix
-index 51c0ebc82aeb..4c4204badb19 100644
---- a/pkgs/tools/misc/mbuffer/default.nix
-+++ b/pkgs/tools/misc/mbuffer/default.nix
-@@ -3,19 +3,19 @@
-  } :
- 
- stdenv.mkDerivation rec {
--  version = "20160613";
-+  version = "20170806";
-   name = "mbuffer-${version}";
- 
-   src = fetchurl {
-     url = "http://www.maier-komor.de/software/mbuffer/mbuffer-${version}.tgz";
--    sha256 = "1za9yqfn23axnp4zymdsrjkqcci3wxywqw3bv4dxms57q1ljiab7";
-+    sha256 = "0kbvxrd1k0509whgyl7w20cmqn5q16vjjh7d9glpl2j4lfd66ljw";
-   };
- 
-   buildInputs = [ openssl ];
- 
-   meta = {
-     homepage = http://www.maier-komor.de/mbuffer.html;
--    description  = "mbuffer is a tool for buffering data streams with a large set of unique features";
-+    description  = "A tool for buffering data streams with a large set of unique features";
-     license = stdenv.lib.licenses.gpl3;
-     maintainers = with stdenv.lib.maintainers; [ tokudan ];
-     platforms = with stdenv.lib.platforms; allBut darwin;
+###### Motivation for this change
+
+Update mbuffer
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28612
+base-commit: 46e6cde798010aec1bd07b5cd347cb8131564f3f
