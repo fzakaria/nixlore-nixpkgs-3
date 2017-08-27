@@ -1,27 +1,19 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ipfs improvements
-Date: Sun, 27 Aug 2017 23:00:01 +0000
-Message-ID: <28621.rc135423544@nixpkgs.nixlore.dev>
-In-Reply-To: <28621@nixpkgs.nixlore.dev>
-References: <28621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbuffer: 20160613 -> 20170806
+Date: Sun, 27 Aug 2017 23:01:28 +0000
+Message-ID: <28612.r58833886@nixpkgs.nixlore.dev>
+In-Reply-To: <28612@nixpkgs.nixlore.dev>
+References: <28612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28621#discussion_r135423544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28612#pullrequestreview-58833886
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
-> @@ -1,26 +1,35 @@
-> [...]
-> +    sha256 = "03fvfr1ih0m12wpjvfavw67l03pnj3f7z33wjm8j9r4b700rc5qr";
->    };
->  
-> +  buildInputs = [ makeWrapper ];
-> +
-> +  postFixup = ''
-> +    wrapProgram $bin/bin/ipfs \
-> +      --prefix PATH : ${fuse}/bin
+Approved.
 
-Are you sure that this will work? The fuse tools need SUID root to work IIRC which isn't possible in the Nix store.
+If there are no backwards-incompatible changes, this looks fine to me.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
