@@ -1,78 +1,90 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/27] python.pkgs.flask-cors: 2.1.2 -> 3.0.2
-Date: Sun, 27 Aug 2017 16:09:36 +0000
-Message-ID: <28615.patch.6abe810b0f61@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/27] python.pkgs.flask-restful: 0.3.5 -> 0.3.6
+Date: Sun, 27 Aug 2017 16:09:37 +0000
+Message-ID: <28615.patch.a1c9a9239fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <28615@nixpkgs.nixlore.dev>
 References: <28615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/6abe810b0f61e9ff8bd62249681247d01c338a46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/a1c9a9239fbb15eee80db4b482c3ab06641345cc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-cors/default.nix     | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +---------------
- 2 files changed, 23 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/flask-cors/default.nix
+ .../python-modules/flask-restful/default.nix  | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +--------------
+ 2 files changed, 30 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/flask-restful/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-cors/default.nix b/pkgs/development/python-modules/flask-cors/default.nix
+diff --git a/pkgs/development/python-modules/flask-restful/default.nix b/pkgs/development/python-modules/flask-restful/default.nix
 new file mode 100644
-index 000000000000..4521374a0bb3
+index 000000000000..c54c015af123
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-cors/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchPypi, buildPythonPackage
-+, nose, flask, six }:
++++ b/pkgs/development/python-modules/flask-restful/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k
++, nose, mock, blinker
++, flask, six, pytz, aniso8601, pycrypto
++}:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "Flask-Cors";
-+  version = "3.0.2";
++  pname = "Flask-RESTful";
++  version = "0.3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1mnsyyqn8akin2vz98b9fbv63hcvwmfkaapsglw5jizdkmaz628a";
++    sha256 = "01rlvl2iq074ciyn4schmjip7cyplkwkysbb8f610zil06am35ap";
 +  };
 +
-+  buildInputs = [ nose ];
-+  propagatedBuildInputs = [ flask six ];
++# TypeError: Only byte strings can be passed to C code
++  patchPhase = if isPy3k then ''
++    rm tests/test_crypto.py tests/test_paging.py
++    '' else null;
++  buildInputs = [ nose mock blinker ];
++  propagatedBuildInputs = [ flask six pytz aniso8601 pycrypto ];
++  PYTHON_EGG_CACHE = "`pwd`/.egg-cache";
 +
 +  meta = with stdenv.lib; {
-+    description = "A Flask extension adding a decorator for CORS support";
-+    homepage = https://github.com/corydolphin/flask-cors;
-+    license = with licenses; [ mit ];
++    homepage = "http://flask-restful.readthedocs.io/";
++    description = "REST API building blocks for Flask";
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f9f9a37c081..6e0e2a392bf5 100644
+index 6e0e2a392bf5..5f23e99aa515 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9637,24 +9637,7 @@ in {
+@@ -9671,29 +9671,7 @@ in {
  
-   flask-compress = callPackage ../development/python-modules/flask-compress { };
+   flask-pymongo = callPackage ../development/python-modules/Flask-PyMongo { };
  
--  flask-cors = buildPythonPackage rec {
--    name = "Flask-Cors-${version}";
--    version = "2.1.2";
+-  flask-restful = buildPythonPackage rec {
+-    name = "Flask-RESTful-${version}";
+-    version = "0.3.5";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/F/Flask-Cors/${name}.tar.gz";
--      sha256 = "0fd618a4f88ykqx4x55viz47cm9rl214q1b45a0b4mz5vhxffqpj";
+-      url = "mirror://pypi/F/Flask-RESTful/${name}.tar.gz";
+-      sha256 = "cce4aeff959b571136b5af098bebe7d3deeca7eb1411c4e722ff2c5356ab4c42";
 -    };
 -
--    buildInputs = with self; [ nose ];
--    propagatedBuildInputs = with self; [ flask six ];
+-    # TypeError: Only byte strings can be passed to C code
+-    patchPhase = if isPy3k then ''
+-      rm tests/test_crypto.py tests/test_paging.py
+-    '' else null;
+-    buildInputs = with self; [ nose mock blinker ];
+-    propagatedBuildInputs = with self; [ flask six pytz aniso8601 pycrypto ];
+-    PYTHON_EGG_CACHE = "`pwd`/.egg-cache";
 -
 -    meta = {
--      description = "A Flask extension adding a decorator for CORS support";
--      homepage = https://github.com/corydolphin/flask-cors;
--      license = with licenses; [ mit ];
+-      homepage = "http://flask-restful.readthedocs.io/";
+-      description = "REST API building blocks for Flask";
+-      license = licenses.bsd3;
 -    };
 -  };
-+  flask-cors = callPackage ../development/python-modules/flask-cors { };
++  flask-restful = callPackage ../development/python-modules/flask-restful { };
  
-   flask_elastic = callPackage ../development/python-modules/flask-elastic.nix { };
- 
+   flask-restplus = callPackage ../development/python-modules/flask-restplus/default.nix { };
+   # Exactly 0.8.6 is required by flexget
