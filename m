@@ -1,97 +1,72 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/27] python.pkgs.jinja2: 2.9.5 -> 2.9.6
-Date: Sun, 27 Aug 2017 16:09:55 +0000
-Message-ID: <28615.patch.a744ff0b5eaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/27] guessit_2_0: init at 2.0.4
+Date: Sun, 27 Aug 2017 16:09:56 +0000
+Message-ID: <28615.patch.550118559a0f@nixpkgs.nixlore.dev>
 In-Reply-To: <28615@nixpkgs.nixlore.dev>
 References: <28615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/a744ff0b5eaa50a56f45f3fe4e7111c5f4692c6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/550118559a0f587b82cdb368908da73fd3702e58
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jinja2/default.nix         | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 29 +----------------
- 2 files changed, 32 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/development/python-modules/jinja2/default.nix
+ .../python-modules/guessit/2.0.nix            | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/guessit/2.0.nix
 
-diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
+diff --git a/pkgs/development/python-modules/guessit/2.0.nix b/pkgs/development/python-modules/guessit/2.0.nix
 new file mode 100644
-index 000000000000..ca286ae06aab
+index 000000000000..960babd84e2b
 --- /dev/null
-+++ b/pkgs/development/python-modules/jinja2/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, markupsafe }:
++++ b/pkgs/development/python-modules/guessit/2.0.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestrunner
++, dateutil
++, babelfish
++, rebulk
++}:
 +
 +buildPythonPackage rec {
-+  pname = "Jinja2";
-+  version = "2.9.6";
++  pname = "guessit";
++  version = "2.0.4";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1zzrkywhziqffrzks14kzixz7nd4yh2vc0fb04a68vfd2ai03anx";
++    sha256 = "1cfcgb0px6i9jl8nwkx8j06j4y6p5975a9pfmd8lcacwr8gy4wjg";
 +  };
 +
-+  propagatedBuildInputs = [ markupsafe ];
-+
-+  # No tests included
++  # Tests require more packages.
 +  doCheck = false;
++  buildInputs = [ pytestrunner ];
++  propagatedBuildInputs = [
++    dateutil babelfish rebulk
++  ];
 +
-+  meta = with stdenv.lib; {
-+    homepage = http://jinja.pocoo.org/;
-+    description = "Stand-alone template engine";
-+    license = licenses.bsd3;
-+    longDescription = ''
-+      Jinja2 is a template engine written in pure Python. It provides a
-+      Django inspired non-XML syntax but supports inline expressions and
-+      an optional sandboxed environment.
-+      '';
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ pierron garbas sjourdois ];
++  meta = {
++    homepage = http://pypi.python.org/pypi/guessit;
++    license = lib.licenses.lgpl3;
++    description = "A library for guessing information from video files";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e79d7329d802..037cca0b4467 100644
+index 037cca0b4467..ce7c2dcc3574 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11248,34 +11248,7 @@ in {
-     };
-   };
+@@ -10549,6 +10549,9 @@ in {
  
--  jinja2 = buildPythonPackage rec {
--    pname = "Jinja2";
--    version = "2.9.5";
--    name = "${pname}-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/J/Jinja2/${name}.tar.gz";
--      sha256 = "702a24d992f856fa8d5a7a36db6128198d0c21e1da34448ca236c42e92384825";
--    };
--
--    propagatedBuildInputs = with self; [ markupsafe ];
--
--    # No tests included
--    doCheck = false;
--
--    meta = {
--      homepage = http://jinja.pocoo.org/;
--      description = "Stand-alone template engine";
--      license = licenses.bsd3;
--      longDescription = ''
--        Jinja2 is a template engine written in pure Python. It provides a
--        Django inspired non-XML syntax but supports inline expressions and
--        an optional sandboxed environment.
--      '';
--      platforms = platforms.all;
--      maintainers = with maintainers; [ pierron garbas sjourdois ];
--    };
--  };
-+  jinja2 = callPackage ../development/python-modules/jinja2 { };
+   guessit = callPackage ../development/python-modules/guessit { };
  
-   jinja2_time = buildPythonPackage rec {
-     version = "0.2.0";
++  # used by flexget
++  guessit_2_0 = callPackage ../development/python-modules/guessit/2.0.nix { };
++
+   rebulk = callPackage ../development/python-modules/rebulk { };
+ 
+   gunicorn = callPackage ../development/python-modules/gunicorn.nix { };
