@@ -1,61 +1,67 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/27] python.pkgs.backports_unittest-mock: init at 1.3
-Date: Sun, 27 Aug 2017 16:09:45 +0000
-Message-ID: <28615.patch.c35208bcddfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/27] python.pkgs.cheroot: init at 5.5.0
+Date: Sun, 27 Aug 2017 16:09:46 +0000
+Message-ID: <28615.patch.f6c14260375c@nixpkgs.nixlore.dev>
 In-Reply-To: <28615@nixpkgs.nixlore.dev>
 References: <28615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/c35208bcddfc8ca4090194f000d233ff21ff68da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/f6c14260375c8de57142041eeaad670c355b31ba
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../backports_unittest-mock/default.nix       | 22 +++++++++++++++++++
+ .../python-modules/cheroot/default.nix        | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/backports_unittest-mock/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cheroot/default.nix
 
-diff --git a/pkgs/development/python-modules/backports_unittest-mock/default.nix b/pkgs/development/python-modules/backports_unittest-mock/default.nix
+diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
 new file mode 100644
-index 000000000000..e64f51fe7ca1
+index 000000000000..c20cbabe0d61
 --- /dev/null
-+++ b/pkgs/development/python-modules/backports_unittest-mock/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi, setuptools_scm, mock }:
++++ b/pkgs/development/python-modules/cheroot/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchPypi, buildPythonPackage
++, six
++, coverage, codecov, pytest, pytestcov, pytest-sugar, portend
++, backports_unittest-mock, setuptools_scm }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "backports.unittest_mock";
-+  version = "1.3";
++  pname = "cheroot";
++  version = "5.5.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0xdkx5wf5a2w2zd2pshk7z2cvbv6db64c1x6v9v1a18ja7bn9nf6";
++    sha256 = "1fhyk8lgs2blfx4zjvwsy6f0ynrs5fwnnr3qf07r6c4j3gwlkqsr";
 +  };
 +
-+  propagatedBuildInputs = [ mock ];
++  propagatedBuildInputs = [ six ];
++  buildInputs = [ coverage codecov pytest pytestcov pytest-sugar portend backports_unittest-mock setuptools_scm ];
 +
-+  buildInputs = [ setuptools_scm ];
++  checkPhase = ''
++    py.test cheroot
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Provides a function install() which makes the mock module";
-+    homepage = https://github.com/jaraco/backports.unittest_mock;
++    description = "High-performance, pure-Python HTTP";
++    homepage = https://github.com/cherrypy/cheroot;
 +    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0de7a68482f0..cb55d685d167 100644
+index cb55d685d167..e6c9a01cecd2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1259,6 +1259,8 @@ in {
-     };
-   };
+@@ -1659,6 +1659,8 @@ in {
  
-+  backports_unittest-mock = callPackage ../development/python-modules/backports_unittest-mock {};
+   channels = callPackage ../development/python-modules/channels {};
+ 
++  cheroot = callPackage ../development/python-modules/cheroot {};
 +
-   babelfish = buildPythonPackage rec {
-     version = "0.5.5";
-     name = "babelfish-${version}";
+   circus = buildPythonPackage rec {
+     name = "circus-0.11.1";
+ 
