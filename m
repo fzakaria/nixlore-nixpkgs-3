@@ -1,15 +1,15 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmonad-with-packages broken by enableSeparateDocOutput
-Date: Sun, 27 Aug 2017 16:35:35 +0000
-Message-ID: <27982.c325209329@nixpkgs.nixlore.dev>
-In-Reply-To: <27982@nixpkgs.nixlore.dev>
-References: <27982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Gnome 3.24
+Date: Sun, 27 Aug 2017 17:30:47 +0000
+Message-ID: <28053.c325212525@nixpkgs.nixlore.dev>
+In-Reply-To: <28053@nixpkgs.nixlore.dev>
+References: <28053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27982#issuecomment-325209329
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28053#issuecomment-325212525
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Funny it works from `configuration.nix` with nixpkgsVersion "17.09pre113138.96457d26dd" with your configuration. So why does it break in home-manager… I'm gonna check the home-manager sources.
+When setting `XDG_DATA_DIRS` for `dbus-daemon` to `.nix-profile/share` I can see the file being picked up with strace, but them the user service is in a different path `.nix-profile/etc/systemd/user/` so we are still in a broken situation. I followed the paths from dbus to systemd which seems to just check `/etc/systemd/user`, so I don't think user installed activations ever worked?
