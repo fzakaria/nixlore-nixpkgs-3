@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guitarix: 0.35.3 -> 0.35.6
-Date: Sun, 27 Aug 2017 22:25:19 +0000
-Message-ID: <28627.c325228823@nixpkgs.nixlore.dev>
-In-Reply-To: <28627@nixpkgs.nixlore.dev>
-References: <28627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Binutils-wrapper: Init by refactoring out of cc-wrapper
+Date: Sun, 27 Aug 2017 22:28:57 +0000
+Message-ID: <28557.c325228999@nixpkgs.nixlore.dev>
+In-Reply-To: <28557@nixpkgs.nixlore.dev>
+References: <28557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28627#issuecomment-325228823
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28557#issuecomment-325228999
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cillianderoiste, @astsmtl and @FRidh to be potential reviewers.
+Something really weird is going on where binutils' configure tests for various headers fail despite the underlying `gcc -E conftest.c` succeeding.
