@@ -1,15 +1,34 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "winniequinn" <winniequinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modified `findInputs` breaks backward compatibility
-Date: Sun, 27 Aug 2017 18:07:41 +0000
-Message-ID: <28600.c325214543@nixpkgs.nixlore.dev>
-In-Reply-To: <28600@nixpkgs.nixlore.dev>
-References: <28600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka: 1.13.1 -> 1.13.3
+Date: Sun, 27 Aug 2017 18:20:27 +0000
+Message-ID: <28617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28600#issuecomment-325214543
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28617
+X-GitHub-Login: winniequinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It accumulates in an array now. Let me hop on computer to fix example.
+###### Motivation for this change
+
+https://github.com/be5invis/Iosevka/releases/tag/v1.13.3
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28617
+base-commit: 4d858a2a17d1c65b4cabd43e5b63de3e58c0b12c
