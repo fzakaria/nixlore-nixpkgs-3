@@ -1,15 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild in nix-shell produces corrupt grub.cfg
-Date: Sun, 27 Aug 2017 19:14:35 +0000
-Message-ID: <28598.c325218225@nixpkgs.nixlore.dev>
-In-Reply-To: <28598@nixpkgs.nixlore.dev>
-References: <28598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: explain pull request template
+Date: Sun, 27 Aug 2017 19:32:43 +0000
+Message-ID: <28589.rc135419217@nixpkgs.nixlore.dev>
+In-Reply-To: <28589.patch.aae774571e6f@nixpkgs.nixlore.dev>
+References: <28589@nixpkgs.nixlore.dev> <28589.patch.aae774571e6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28598#issuecomment-325218225
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28589#discussion_r135419217
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dupe of https://github.com/NixOS/nixpkgs/issues/14999 and fix is https://github.com/NixOS/nixpkgs/pull/27367 (I think).
+> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
+> @@ -224,6 +224,139 @@ Additional information.
+> [...]
+> +  </section>
+> +  <section>
+> +    <title>Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)</title>
+> +    <para>
+> +      Packages with automated tests are much more likely to be merged in a
+> +      timely fashion because it doesn't require as much manual testing by the
+> +      maintainer to verify the functionality of the package. If there are
+> +      existing tests for the package, they should be ran to verify your changes
+
+ran -> run
