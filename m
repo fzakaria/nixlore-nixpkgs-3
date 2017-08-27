@@ -1,17 +1,33 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam doesn't run ("libGL error: failed to load driver: swrast")
-Date: Sat, 26 Aug 2017 23:24:13 +0000
-Message-ID: <25957.c325167371@nixpkgs.nixlore.dev>
-In-Reply-To: <25957@nixpkgs.nixlore.dev>
-References: <25957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linux-testing-bcachefs: init at 87a9a6e
+Date: Sun, 27 Aug 2017 03:58:04 +0000
+Message-ID: <25603.rc135402170@nixpkgs.nixlore.dev>
+In-Reply-To: <25603.rc122647410@nixpkgs.nixlore.dev>
+References: <25603@nixpkgs.nixlore.dev> <25603.rc122647410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25957#issuecomment-325167371
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603#discussion_r135402170
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there, just wanted to state that I have had the same issue with Steam on my Lenovo Thinkpad X240 with an Intel integrated gpu, but do not see this issue on my desktop which uses the proprietary Nvidia drivers.
+> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  inInitrd = any (fs: fs == "bcachefs") config.boot.initrd.supportedFilesystems;
+> +
+> +in
+> +
+> +{
+> +  config = mkIf (any (fs: fs == "bcachefs") config.boot.supportedFilesystems) {
+> +
+> +    system.fsPackages = [ pkgs.bcachefs-tools ];
 
-The workaround stated above makes steam run perfectly on my laptop
+sure.
+
+the iso builds now and i can make a bcachefs partition.
+
+good to merge :)
+
+(i wonder why the `nixos-install` compiles the kernel again and not use the package in the iso)
