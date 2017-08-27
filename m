@@ -1,27 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uutils/coreutils
-Date: Sun, 27 Aug 2017 14:50:50 +0000
-Message-ID: <28114.c325203161@nixpkgs.nixlore.dev>
-In-Reply-To: <28114@nixpkgs.nixlore.dev>
-References: <28114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsigsegv: add enableSigbusFix option (fix bug related to old kernels)
+Date: Sun, 27 Aug 2017 14:53:01 +0000
+Message-ID: <28536.rc135413672@nixpkgs.nixlore.dev>
+In-Reply-To: <28536.patch.3eca1c5500aa@nixpkgs.nixlore.dev>
+References: <28536@nixpkgs.nixlore.dev> <28536.patch.3eca1c5500aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28114#issuecomment-325203161
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28536#discussion_r135413672
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for the delay at first.
+> diff --git a/pkgs/development/libraries/libsigsegv/sigbus_fix.patch b/pkgs/development/libraries/libsigsegv/sigbus_fix.patch
+> @@ -0,0 +1,8 @@
+> +--- a/src/signals.h	2017-08-23 14:07:05.000000000 +0100
+> ++++ b/src/signals.h	2017-08-23 14:06:53.000000000 +0100
+> +@@ -18,4 +18,4 @@
+> + /* List of signals that are sent when an invalid virtual memory address
+> +    is accessed, or when the stack overflows.  */
+> + #define SIGSEGV_FOR_ALL_SIGNALS(var,body) \
+> +-  { int var; var = SIGSEGV; { body } }
+> ++  { int var; var = SIGSEGV; { body } var = SIGBUS; { body } }
 
-> This rewrite is not compatible with the GNU coreutils. 
-
-I'm aware of this. I just proposed an approach to switch the `coreutils` package just for system-wide testing purposes.
-
-> I had contemplated using a package override and just make coreutils equal to uutils-coreutils
-
-This is actually the better approach. Furthermore this is something anyone can do locally, so @fpletz shouldn't have concers with it as it shouldn't affect code in `nixpkgs` for now :-)
-
-> Could you just wrap this into a PR then?
-
-I'll certainly do. However we have to wait for #28459 since the latest revisions of `uutils-coreutils` require Rust 1.19 (I'm currenty using an older revision from July 2017 locally). I checked out this change tried to compile uutils-coreutils against the new Rust compiler, but it cargo builds seem to fail (https://github.com/NixOS/nixpkgs/pull/28459#issuecomment-324858946)
+Ugh, changing this macro is a black magic, really.  I'm confident about this patch without deep study only thanks to some other uses with multiple signals (e.g. `signals-macos.h`).
