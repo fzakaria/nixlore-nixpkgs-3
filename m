@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ngrok: 1.7.1 -> 2.2.8, added ngrok1 1.1.7
-Date: Sun, 27 Aug 2017 22:53:43 +0000
-Message-ID: <28623.merged.1503874423@nixpkgs.nixlore.dev>
-In-Reply-To: <28623@nixpkgs.nixlore.dev>
-References: <28623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ipfs improvements
+Date: Sun, 27 Aug 2017 22:58:12 +0000
+Message-ID: <28621.rc135423499@nixpkgs.nixlore.dev>
+In-Reply-To: <28621@nixpkgs.nixlore.dev>
+References: <28621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28623
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28621#discussion_r135423499
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e531f92b249fe2c58b8c94717c566c8bc837ca41.
+> diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
+> @@ -1,26 +1,35 @@
+> [...]
+> +, makeWrapper, fuse
+> +}:
+>  
+>  buildGoPackage rec {
+>    name = "ipfs-${version}";
+> -  version = "0.4.10";
+> -  rev = "4679f806bd00c0a5299c22c82d1fbfdbad928e6d";
+> +  version = "0.4.11-pre";
+
+What's the reason to package an unreleased version? We generally try to use releases with patches to fix specific issues if needed.
