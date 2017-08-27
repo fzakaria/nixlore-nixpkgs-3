@@ -1,76 +1,73 @@
 From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ipfs: add extraConfig option
-Date: Sun, 27 Aug 2017 21:02:51 +0000
-Message-ID: <28621.patch.5f9bad6ceb75@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ipfs: optionally manage ulimit -n in serviceConfig
+Date: Sun, 27 Aug 2017 21:02:52 +0000
+Message-ID: <28621.patch.952424217b0e@nixpkgs.nixlore.dev>
 In-Reply-To: <28621@nixpkgs.nixlore.dev>
 References: <28621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28621/commits/5f9bad6ceb75713c051ef722f5b57dd6c036a67a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28621/commits/952424217b0e0177362a7e9e00305abc22762a19
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/network-filesystems/ipfs.nix     | 35 ++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
+ .../services/network-filesystems/ipfs.nix        | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-index 74711a10abb2..f93f5bcb6287 100644
+index f93f5bcb6287..df8506dd3d41 100644
 --- a/nixos/modules/services/network-filesystems/ipfs.nix
 +++ b/nixos/modules/services/network-filesystems/ipfs.nix
-@@ -103,11 +103,32 @@ in
-         '';
-       };
+@@ -8,6 +8,7 @@ let
+   cfg = config.services.ipfs;
  
-+      extraConfig = mkOption {
-+        type = types.attrs;
-+        description = toString [
-+          "Attrset of daemon configuration to set using `ipfs config`, every time the daemon starts."
-+          "These are applied last, so may override configuration set by other options in this module."
-+          "Keep in mind that this configuration is stateful; i.e., unsetting anything in here does not reset the value to the default!"
-+        ];
-+        default = {};
-+        example = {
-+          Datastore.StorageMax = "100GB";
-+          Discovery.MDNS.Enabled = false;
-+          Bootstrap = [
-+            "/ip4/128.199.219.111/tcp/4001/ipfs/QmSoLSafTMBsPKadTEgaXctDQVcqN88CNLHXMkTNwMKPnu"
-+            "/ip4/162.243.248.213/tcp/4001/ipfs/QmSoLueR4xBeUbY9WZ9xGUUxunbKWcrNFTDAadQJmocnWm"
-+          ];
-+          Swarm.AddrFilters = null;
-+        };
-+
-+      };
-+
-       extraFlags = mkOption {
-         type = types.listOf types.str;
-         description = "Extra flags passed to the IPFS daemon";
+   ipfsFlags = toString ([
++    (optionalString (cfg.serviceFdlimit != null) "--manage-fdlimit=true")
+     (optionalString cfg.autoMount   "--mount")
+     (optionalString cfg.autoMigrate "--migrate")
+     (optionalString cfg.enableGC    "--enable-gc")
+@@ -129,6 +130,15 @@ in
          default = [];
        };
+ 
++      serviceFdlimit = mkOption {
++        type = types.nullOr types.int;
++        default = null;
++        description = ''
++          The fdlimit for the IPFS systemd unit or `null` to have the daemon attempt to manage it.
++        '';
++        example = 256*1024;
++      };
 +
      };
    };
  
-@@ -155,7 +176,19 @@ in
-         ${ipfs}/bin/ipfs --local config Mounts.FuseAllowOther --json true
-         mkdir -p $(${ipfs}/bin/ipfs --local config Mounts.IPFS)
-         mkdir -p $(${ipfs}/bin/ipfs --local config Mounts.IPNS)
--      '';
-+      '' + concatStringsSep "\n" (collect
-+            isString
-+            (mapAttrsRecursive
-+              (path: value:
-+              # Using heredoc below so that the value is never improperly quoted
-+              ''
-+                read value <<EOF
-+                ${builtins.toJSON value}
-+                EOF
-+                ipfs --local config --json "${concatStringsSep "." path}" "$value"
-+              '')
-+              cfg.extraConfig)
-+          );
+@@ -219,7 +229,7 @@ in
+         Group = cfg.group;
+         Restart = "on-failure";
+         RestartSec = 1;
+-      };
++      } // optionalAttrs (cfg.serviceFdlimit != null) { LimitNOFILE = cfg.serviceFdlimit; };
+     };
  
-       serviceConfig = {
-         User = cfg.user;
+     systemd.services.ipfs-offline = {
+@@ -242,7 +252,7 @@ in
+         Group = cfg.group;
+         Restart = "on-failure";
+         RestartSec = 1;
+-      };
++      } // optionalAttrs (cfg.serviceFdlimit != null) { LimitNOFILE = cfg.serviceFdlimit; };
+     };
+ 
+     systemd.services.ipfs-norouting = {
+@@ -265,7 +275,7 @@ in
+         Group = cfg.group;
+         Restart = "on-failure";
+         RestartSec = 1;
+-      };
++      } // optionalAttrs (cfg.serviceFdlimit != null) { LimitNOFILE = cfg.serviceFdlimit; };
+     };
+ 
+   };
