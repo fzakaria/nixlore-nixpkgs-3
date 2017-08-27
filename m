@@ -1,15 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Gnome 3.24
-Date: Sun, 27 Aug 2017 16:10:32 +0000
-Message-ID: <28053.c325207861@nixpkgs.nixlore.dev>
-In-Reply-To: <28053@nixpkgs.nixlore.dev>
-References: <28053@nixpkgs.nixlore.dev>
+Subject: Re: xmonad-with-packages broken by enableSeparateDocOutput
+Date: Sun, 27 Aug 2017 16:35:35 +0000
+Message-ID: <27982.c325209329@nixpkgs.nixlore.dev>
+In-Reply-To: <27982@nixpkgs.nixlore.dev>
+References: <27982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28053#issuecomment-325207861
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27982#issuecomment-325209329
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm reasonably certain that most remaining issues are related to `XDG_CONFIG_DIRS` missing in the dbus environment, resulting dbus not having `~/.nix-profile/share` and some other required paths for lookup. This means I can run gweather fine in my shell with `XDG_CONFIG_DIRS`, but can't start it through dbus.
+Funny it works from `configuration.nix` with nixpkgsVersion "17.09pre113138.96457d26dd" with your configuration. So why does it break in home-manager… I'm gonna check the home-manager sources.
