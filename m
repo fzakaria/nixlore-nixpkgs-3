@@ -1,17 +1,36 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notion missing fonts
-Date: Sun, 27 Aug 2017 13:47:17 +0000
-Message-ID: <28599.c325199399@nixpkgs.nixlore.dev>
-In-Reply-To: <28599@nixpkgs.nixlore.dev>
-References: <28599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] mbuffer: 20160613 -> 20170806
+Date: Sun, 27 Aug 2017 14:11:37 +0000
+Message-ID: <28609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28599#issuecomment-325199399
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28609
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@moaxcp Ok just making sure. But the hash thing is really strange, I just ran `nix-prefetch-url 'https://github.com/raboof/notion/archive/3-2017050501.tar.gz'` and got the following hash (which is different to the one in your nix expression):
+###### Motivation for this change
 
-    1fsvv6182jjgh40i1x0pvswf2gm6wfj8xpzzv827ixifc03r2r50
+Update to current version
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28609
+base-commit: bebaf083cd297429f53ce3a86d77ad09702d3235
