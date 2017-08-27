@@ -1,75 +1,75 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/27] python.pkgs.chardet: 2.3.0 -> 3.0.4
-Date: Sun, 27 Aug 2017 16:09:34 +0000
-Message-ID: <28615.patch.a0f5e1765a24@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/27] python.pkgs.flask-compress: 1.3.2 -> 1.4.0
+Date: Sun, 27 Aug 2017 16:09:35 +0000
+Message-ID: <28615.patch.450be3171895@nixpkgs.nixlore.dev>
 In-Reply-To: <28615@nixpkgs.nixlore.dev>
 References: <28615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/a0f5e1765a24c157a63fb3241c0d2d1490498053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/450be3171895115e4ae4a9d97d023251e40ecc8e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/chardet/default.nix        | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-------------
- 2 files changed, 23 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/chardet/default.nix
+ .../python-modules/flask-compress/default.nix | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +----------------
+ 2 files changed, 21 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/flask-compress/default.nix
 
-diff --git a/pkgs/development/python-modules/chardet/default.nix b/pkgs/development/python-modules/chardet/default.nix
+diff --git a/pkgs/development/python-modules/flask-compress/default.nix b/pkgs/development/python-modules/flask-compress/default.nix
 new file mode 100644
-index 000000000000..7e50dca40660
+index 000000000000..c46fce2fe757
 --- /dev/null
-+++ b/pkgs/development/python-modules/chardet/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, pytest, pytestrunner, hypothesis }:
++++ b/pkgs/development/python-modules/flask-compress/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchPypi, buildPythonPackage, flask }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "chardet";
-+  version = "3.0.4";
++  version = "1.4.0";
++  pname = "Flask-Compress";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1bpalpia6r5x1kknbk11p1fzph56fmmnp405ds8icksd3knr5aw4";
++    sha256 = "1cxdbdiyxkspg7vkchfmaqr7c6q79gwvakna3fjcc6nivps971j6";
 +  };
 +
-+  buildInputs = [ pytest pytestrunner hypothesis ];
++  propagatedBuildInputs = [ flask ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/chardet/chardet;
-+    description = "Universal encoding detector";
-+    license = licenses.lgpl2;
-+    maintainers = with maintainers; [ domenkozar ];
++    description = "Compress responses in your Flask app with gzip";
++    homepage = "https://libwilliam.github.io/flask-compress/";
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 948051cf90b5..7699d9d00546 100644
+index 7699d9d00546..1f9f9a37c081 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8713,21 +8713,7 @@ in {
+@@ -9635,23 +9635,7 @@ in {
      };
    };
  
--  chardet = buildPythonPackage rec {
--    name = "chardet-2.3.0";
+-  flask-compress = buildPythonPackage rec {
+-    name = "Flask-Compress-${version}";
+-    version = "1.3.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/chardet/${name}.tar.gz";
--      sha256 = "e53e38b3a4afe6d1132de62b7400a4ac363452dc5dfcf8d88e8e0cce663c68aa";
+-      url = "mirror://pypi/F/Flask-Compress/${name}.tar.gz";
+-      sha256 = "4fbb53e7f6ce8b1458a2c3d7a528564912f2641ab2f9f43819fc96ed7f770734";
 -    };
 -
+-    propagatedBuildInputs = with self; [ flask ];
+-
 -    meta = {
--      homepage = https://github.com/chardet/chardet;
--      description = "Universal encoding detector";
--      license = licenses.lgpl2;
--      maintainers = with maintainers; [ domenkozar ];
+-      description = "Compress responses in your Flask app with gzip";
+-      homepage = "https://libwilliam.github.io/flask-compress/";
+-      license = licenses.mit;
 -    };
 -  };
-+  chardet = callPackage ../development/python-modules/chardet { };
++  flask-compress = callPackage ../development/python-modules/flask-compress { };
  
-   django = self.django_1_11;
- 
+   flask-cors = buildPythonPackage rec {
+     name = "Flask-Cors-${version}";
