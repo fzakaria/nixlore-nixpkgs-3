@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaarli: 0.9.0 -> 0.9.1
-Date: Sun, 27 Aug 2017 10:29:30 +0000
-Message-ID: <28606.merged.1503829770@nixpkgs.nixlore.dev>
-In-Reply-To: <28606@nixpkgs.nixlore.dev>
-References: <28606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postage: 3.2.17 -> 3.2.18
+Date: Sun, 27 Aug 2017 11:58:23 +0000
+Message-ID: <28607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28606
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28607
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c19d52523bf1ee6ed0677ae8fcaf2f19f44564ac.
+Release notes: https://github.com/workflowproducts/postage/releases/tag/eV3.2.18
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28607
+base-commit: c19d52523bf1ee6ed0677ae8fcaf2f19f44564ac
