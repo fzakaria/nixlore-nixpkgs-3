@@ -1,59 +1,59 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/27] python.pkgs.pytest-warnings: init at 0.3.0
-Date: Sun, 27 Aug 2017 16:09:50 +0000
-Message-ID: <28615.patch.209a91fc72af@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/27] python.pkgs.pytest-sugar: init at 0.9.0
+Date: Sun, 27 Aug 2017 16:09:51 +0000
+Message-ID: <28615.patch.248f83a684fd@nixpkgs.nixlore.dev>
 In-Reply-To: <28615@nixpkgs.nixlore.dev>
 References: <28615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/209a91fc72affa045c0eb539d01725bdd482bc72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615/commits/248f83a684fdc9ffe5a1eedc7c75c2236bd1bf92
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-warnings/default.nix               | 20 +++++++++++++++++++
+ .../python-modules/pytest-sugar/default.nix   | 20 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-warnings/default.nix
+ create mode 100644 pkgs/development/python-modules/pytest-sugar/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-warnings/default.nix b/pkgs/development/python-modules/pytest-warnings/default.nix
+diff --git a/pkgs/development/python-modules/pytest-sugar/default.nix b/pkgs/development/python-modules/pytest-sugar/default.nix
 new file mode 100644
-index 000000000000..e6ebfcbb7167
+index 000000000000..81f5a2cbd4b4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-warnings/default.nix
++++ b/pkgs/development/python-modules/pytest-sugar/default.nix
 @@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pytest }:
++{ stdenv, buildPythonPackage, fetchPypi, termcolor, pytest }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "pytest-warnings";
-+  version = "0.3.0";
++  pname = "pytest-sugar";
++  version = "0.9.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "18yxh153icmndaw8fkl1va0bk0mwzrbpaa6wxd29w3iwxym5zn2a";
++    sha256 = "11lni9kn0r1y896xg20qjv4yjcyr56h0hx9dprdgjnam4dqcl6lg";
 +  };
 +
-+  propagatedBuildInputs = [ pytest ];
++  propagatedBuildInputs = [ termcolor pytest ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Plugin to list Python warnings in pytest report";
-+    homepage = github.com/fschulze/pytest-warnings;
-+    license = lib.licenses.mit;
++    description = "A plugin that changes the default look and feel of py.test";
++    homepage = https://github.com/Frozenball/pytest-sugar;
++    license = lib.licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 113dd208ba49..84e9d62a947e 100644
+index 84e9d62a947e..4831453661c4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4232,6 +4232,8 @@ in {
+@@ -4444,6 +4444,8 @@ in {
      };
    };
  
-+  pytest-warnings = callPackage ../development/python-modules/pytest-warnings { };
++  pytest-sugar = callPackage ../development/python-modules/pytest-sugar { };
 +
-   pytestpep8 = buildPythonPackage rec {
-     name = "pytest-pep8";
-     src = pkgs.fetchurl {
+   tinycss = buildPythonPackage rec {
+     name = "tinycss-${version}";
+     version = "0.3";
