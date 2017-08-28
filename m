@@ -1,36 +1,71 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "Alex Brandt" <alunduil@alunduil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add behave
-Date: Mon, 28 Aug 2017 03:13:18 +0000
-Message-ID: <28628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.parse: init at 1.6.6
+Date: Mon, 28 Aug 2017 03:13:19 +0000
+Message-ID: <28628.patch.04de78e61687@nixpkgs.nixlore.dev>
+In-Reply-To: <28628@nixpkgs.nixlore.dev>
+References: <28628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28628/commits/04de78e616879310e7961ce8bc41ad16fef2af66
 X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding package for behave.  Please, let me know if I missed anything.  I think I understood the examples and documentation correctly but would love to know any tips as well.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/parse/default.nix          | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/parse/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28628
-base-commit: 2c301b1b48f7443a8346301162de24bfcb30dc1d
+diff --git a/pkgs/development/python-modules/parse/default.nix b/pkgs/development/python-modules/parse/default.nix
+new file mode 100644
+index 000000000000..eaca200e2bff
+--- /dev/null
++++ b/pkgs/development/python-modules/parse/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchPypi, fetchpatch
++, buildPythonPackage, python
++}:
++buildPythonPackage rec {
++  pname = "parse";
++  version = "1.6.6";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "71435aaac494e08cec76de646de2aab8392c114e56fe3f81c565ecc7eb886178";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "python-3.5-tests-compat.patch";
++      url = "https://github.com/r1chardj0n3s/parse/pull/34.patch";
++      sha256 = "16iicgkf3lwivmdnp3xkq4n87wjmr3nb77z8mwz67b7by9nnp3jg";
++    })
++  ];
++
++  checkPhase = ''
++    ${python.interpreter} test_parse.py
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/r1chardj0n3s/parse;
++    description = "parse() is the opposite of format()";
++    license = licenses.bsdOriginal;
++    maintainers = with maintainers; [ alunduil ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5ef570bc5e02..90bc742ae94d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -28105,6 +28105,8 @@ EOF
+   thinc = callPackage ../development/python-modules/thinc { };
+ 
+   spacy = callPackage ../development/python-modules/spacy { };
++ 
++  parse = callPackage ../development/python-modules/parse { };
+ });
+ 
+ in fix' (extends overrides packages)
