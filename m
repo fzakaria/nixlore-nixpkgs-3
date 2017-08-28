@@ -1,32 +1,47 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-bindgen: 0.29.0 -> 0.30.0
-Date: Mon, 28 Aug 2017 21:20:59 +0000
-Message-ID: <28655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-bindgen: 0.29.0 -> 0.30.0
+Date: Mon, 28 Aug 2017 21:21:00 +0000
+Message-ID: <28655.patch.f71d1211734f@nixpkgs.nixlore.dev>
+In-Reply-To: <28655@nixpkgs.nixlore.dev>
+References: <28655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28655/commits/f71d1211734f4c25f8317c5a23348535ad227c88
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/bindgen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28655
-base-commit: 9206a15985dcbebd4debe4a3d0278fb7df06ac31
+diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
+index 9be048257ced..78a327c9ea15 100644
+--- a/pkgs/development/tools/rust/bindgen/default.nix
++++ b/pkgs/development/tools/rust/bindgen/default.nix
+@@ -4,13 +4,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "rust-bindgen-${version}";
+-  version = "0.29.0";
++  version = "0.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang-nursery";
+     repo = "rust-bindgen";
+     rev = "v${version}";
+-    sha256 = "190nilbqch8w2hcdmzgkk2npgsn49a4y9c5r0mxa9d7nz7h0imxk";
++    sha256 = "02ic48qng76rvwa54i8zkvqgr8kfsyj3axc08naylzcvwzp84bsf";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
+     wrapProgram $out/bin/bindgen --set LIBCLANG_PATH "${llvmPackages.clang-unwrapped}/lib"
+   '';
+ 
+-  depsSha256 = "1y55xdqsk200hj5dhbigsgsx11w5cfxms84hhyl9y7w6jszbzxzw";
++  depsSha256 = "06b5zyw9p7h73h30c1nlnwjb0zmkfx52wqsl9b14y9hx51g9bw0r";
+ 
+   doCheck = false; # A test fails because it can't find standard headers in NixOS
+ 
