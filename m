@@ -1,17 +1,27 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Init ldc at 1.3.0, fix bootstrap dmd build, fix dtools test, run dmd-testsuite in checkPhase and fix Foundation framework
-Date: Mon, 28 Aug 2017 13:37:01 +0000
-Message-ID: <28635.c325355288@nixpkgs.nixlore.dev>
-In-Reply-To: <28635@nixpkgs.nixlore.dev>
-References: <28635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ipfs improvements
+Date: Mon, 28 Aug 2017 14:14:38 +0000
+Message-ID: <28621.rc135535318@nixpkgs.nixlore.dev>
+In-Reply-To: <28621.rc135423544@nixpkgs.nixlore.dev>
+References: <28621@nixpkgs.nixlore.dev> <28621.rc135423544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28635#issuecomment-325355288
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28621#discussion_r135535318
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Do you happen to know what to do about the timeout on Travis?
+> diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
+> @@ -1,26 +1,35 @@
+> [...]
+> +    sha256 = "03fvfr1ih0m12wpjvfavw67l03pnj3f7z33wjm8j9r4b700rc5qr";
+>    };
+>  
+> +  buildInputs = [ makeWrapper ];
+> +
+> +  postFixup = ''
+> +    wrapProgram $bin/bin/ipfs \
+> +      --prefix PATH : ${fuse}/bin
 
-The checkPhases happen to be very long now but they are producing regular output to stdout and I haven't witnessed a stall for multiple minutes on my machines.
+Probably; I didn't know about those, thanks. I will try it out and update this PR today.
