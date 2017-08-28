@@ -1,17 +1,15 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud-client 2.3.2
-Date: Mon, 28 Aug 2017 20:44:09 +0000
-Message-ID: <28645.c325475725@nixpkgs.nixlore.dev>
-In-Reply-To: <28645@nixpkgs.nixlore.dev>
-References: <28645@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install failing with nix-1.12 due to missing Perl
+Date: Mon, 28 Aug 2017 20:44:44 +0000
+Message-ID: <28595.c325475889@nixpkgs.nixlore.dev>
+In-Reply-To: <28595@nixpkgs.nixlore.dev>
+References: <28595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28645#issuecomment-325475725
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28595#issuecomment-325475889
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Mic92!
-
-By the way, are you aware of a direct way to obtain the sha256 hash for the git repository in connection with `fetchSubmodules = true`? In my case I first put an arbitrary hash, tried to build (which obviously failed) and then copied the hash from the failure message. However, that felt a bit like a dirty hack…
+Not a blocker for 17.09 because Nix 1.12 will not the default yet.
