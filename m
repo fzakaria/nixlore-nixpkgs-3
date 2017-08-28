@@ -1,37 +1,51 @@
-From: "zraexy" <zraexy@gmail.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broadcom-bt-firmware: 12.0.1.1011 -> 12.0.1.1012
-Date: Mon, 28 Aug 2017 21:27:56 +0000
-Message-ID: <28657.patch.30ad3834a953@nixpkgs.nixlore.dev>
-In-Reply-To: <28657@nixpkgs.nixlore.dev>
-References: <28657@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trezor-agent: 0.9.0 -> 0.9.2
+Date: Mon, 28 Aug 2017 21:27:57 +0000
+Message-ID: <28656.patch.ef5a485a03f2@nixpkgs.nixlore.dev>
+In-Reply-To: <28656@nixpkgs.nixlore.dev>
+References: <28656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28657/commits/30ad3834a953f06aa7c5fc3d98be09753cdceb1e
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28656/commits/ef5a485a03f2fbf18b3e8203c46e0c9c4a88e5cc
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/broadcom-bt-firmware/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+trezor-agent now splits agents into different packages. This commit still points
+trezor_agent to the trezor-specific agent to maintain backwards compatibility.
 
-diff --git a/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix b/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix
-index 87232acfa832..01609c8779dd 100644
---- a/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix
-@@ -5,11 +5,11 @@
- # see: https://github.com/NixOS/nixpkgs/pull/25478#issuecomment-299034865
- stdenv.mkDerivation rec {
-   name = "broadcom-bt-firmware-${version}";
--  version = "12.0.1.1011";
-+  version = "12.0.1.1012";
+We should probably abstract this a bit into ledgernano_agent, keepkey_agent, etc
+---
+ pkgs/top-level/python-packages.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1af49ba3da38..cbc09e84a983 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -25714,16 +25714,18 @@ EOF
+   trezor_agent = buildPythonPackage rec{
+     name = "${pname}-${version}";
+     pname = "trezor_agent";
+-    version = "0.9.0";
++    version = "0.9.2";
  
-   src = fetchurl {
--    url = "http://download.windowsupdate.com/d/msdownload/update/driver/drvs/2016/11/200033618_94cfea9130b30c04bc602cd3dcc1f9a793fc75bb.cab";
--    sha256 = "6091e49c9d9c71cbe3aed2db3c0d60994ff562804c3b40e1e8bcbb818180987b";
-+    url = "http://download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/04/852bb503-de7b-4810-a7dd-cbab62742f09_7cf83a4c194116648d17707ae37d564f9c70bec2.cab";
-+    sha256 = "1b1qjwxjk4y91l3iz157kms8601n0mmiik32cs6w9b1q4sl4pxx9";
-   };
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "1i5cdamlf3c0ym600pjklij74p8ifj9cv7xrpnrfl1b8nkadswbz";
+-    };
++    src = "${pkgs.fetchFromGitHub {
++      repo = "trezor-agent";
++      owner = "romanz";
++      rev = "v${version}";
++      sha256 = "1wrmf76016ksx394l1xknnqn08sc5pid5ihri619cd83zsxpkfvk";
++    }}/agents/trezor";
  
-   nativeBuildInputs = [ cabextract bt-fw-converter ];
+     propagatedBuildInputs = with self; [
+       trezor libagent ecdsa ed25519
+-      mnemonic keepkey semver
++      mnemonic semver unidecode
+     ];
+ 
+     meta = {
