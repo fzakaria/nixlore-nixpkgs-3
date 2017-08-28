@@ -1,33 +1,33 @@
 From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] dtools: Fix rdmd test when building with newer phobos version which doesn't include std.stdiobase.d anymore.
-Date: Mon, 28 Aug 2017 11:38:57 +0000
-Message-ID: <28635.patch.930b01ab3d60@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] apple-sdk: Move cf-private first in list, otherwise the build fails because CoreFoundation/CFAttributedString.h could not be found.
+Date: Mon, 28 Aug 2017 11:38:58 +0000
+Message-ID: <28635.patch.2a0f1ecdc810@nixpkgs.nixlore.dev>
 In-Reply-To: <28635@nixpkgs.nixlore.dev>
 References: <28635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28635/commits/930b01ab3d6066d2a7313c3d54d392d8e040630f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28635/commits/2a0f1ecdc81074158ed2e33c53016cf8f3a0f227
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The problem appeared when building ldc on Mac OSX. See also 13778.
 ---
- pkgs/development/tools/dtools/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/darwin/apple-sdk/frameworks.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/dtools/default.nix b/pkgs/development/tools/dtools/default.nix
-index 4d93eda24df7..0d639875da57 100644
---- a/pkgs/development/tools/dtools/default.nix
-+++ b/pkgs/development/tools/dtools/default.nix
-@@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
- 
-       substituteInPlace posix.mak \
-           --replace gcc $CC
-+
-+      # To fix rdmd test with newer phobos
-+      substituteInPlace rdmd.d \
-+          --replace " std.stdiobase," ""
-   '';
- 
-   nativeBuildInputs = [ dmd ];
+diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+index 5475b6641707..7b930e86a39f 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+@@ -46,7 +46,8 @@ with frameworks; with libs; {
+   ExceptionHandling       = [];
+   FWAUserLib              = [];
+   ForceFeedback           = [ CF IOKit ];
+-  Foundation              = [ CF libobjc Security ApplicationServices SystemConfiguration ];
++  # cf-private was moved first in list because of https://github.com/NixOS/nixpkgs/pull/28635
++  Foundation              = [ cf-private CF libobjc Security ApplicationServices SystemConfiguration ];
+   GLKit                   = [ CF ];
+   GLUT                    = [ OpenGL ];
+   GSS                     = [];
