@@ -1,21 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang++ wrapper does not add standard header
-Date: Mon, 28 Aug 2017 12:52:09 +0000
-Message-ID: <28604.c325344881@nixpkgs.nixlore.dev>
-In-Reply-To: <28604@nixpkgs.nixlore.dev>
-References: <28604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btc1: init at 1.14.5
+Date: Mon, 28 Aug 2017 13:06:01 +0000
+Message-ID: <28570.c325347847@nixpkgs.nixlore.dev>
+In-Reply-To: <28570@nixpkgs.nixlore.dev>
+References: <28570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28604#issuecomment-325344881
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28570#issuecomment-325347847
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 I used `nix-shell` (also this should make a difference)
-
-```
-$ nix-shell -p clang --command 'clang++ foo.cpp'
-```
-
-Do you have problems to reproduce it?
+@sorpaas I'd probably just open a PR adding yourself to the maintainer list of that package, and maybe highlight any existing maintainers in that PR.
