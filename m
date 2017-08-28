@@ -1,36 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextcloud-client: nitpicks
-Date: Mon, 28 Aug 2017 19:39:18 +0000
-Message-ID: <28645.patch.57d8329eb997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud-client 2.3.2
+Date: Mon, 28 Aug 2017 19:39:26 +0000
+Message-ID: <28645.c325456934@nixpkgs.nixlore.dev>
 In-Reply-To: <28645@nixpkgs.nixlore.dev>
 References: <28645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28645/commits/57d8329eb997a62c4b740175cca2db6059c26075
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28645#issuecomment-325456934
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextcloud-client/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index d56e5142feb4..d369ec63a948 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -14,12 +14,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig cmake ];
-   buildInputs = [ qtbase qtwebkit qtkeychain sqlite ];
- 
--  cmakeFlags = [
--    "-UCMAKE_INSTALL_LIBDIR"
--  ];
--
-   preConfigure = ''
--    cmakeFlags="$cmakeFlags -DOEM_THEME_DIR=$(realpath ./nextcloudtheme) ../client"
-+    cmakeFlagsArray+=("-UCMAKE_INSTALL_LIBDIR" "-DOEM_THEME_DIR=$(realpath ./nextcloudtheme)" "../client")
-   '';
- 
-   meta = with stdenv.lib; {
+@caugner, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @zraexy and @vcunat to be potential reviewers.
