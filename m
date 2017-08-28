@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btc1: init at 1.14.5
-Date: Mon, 28 Aug 2017 13:06:01 +0000
-Message-ID: <28570.c325347847@nixpkgs.nixlore.dev>
-In-Reply-To: <28570@nixpkgs.nixlore.dev>
-References: <28570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init ldc at 1.3.0, fix bootstrap dmd build, fix dtools test, run dmd-testsuite in checkPhase and fix Foundation framework
+Date: Mon, 28 Aug 2017 13:37:01 +0000
+Message-ID: <28635.c325355288@nixpkgs.nixlore.dev>
+In-Reply-To: <28635@nixpkgs.nixlore.dev>
+References: <28635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28570#issuecomment-325347847
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28635#issuecomment-325355288
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sorpaas I'd probably just open a PR adding yourself to the maintainer list of that package, and maybe highlight any existing maintainers in that PR.
+@Mic92 Do you happen to know what to do about the timeout on Travis?
+
+The checkPhases happen to be very long now but they are producing regular output to stdout and I haven't witnessed a stall for multiple minutes on my machines.
