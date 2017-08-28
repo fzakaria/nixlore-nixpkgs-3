@@ -1,36 +1,44 @@
-From: "zraexy" <zraexy@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] broadcom-bt-firmware: 12.0.1.1011 -> 12.0.1.1012
-Date: Mon, 28 Aug 2017 21:27:55 +0000
-Message-ID: <28657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libagent: 0.9.1 -> 0.9.2
+Date: Mon, 28 Aug 2017 21:27:56 +0000
+Message-ID: <28656.patch.58f5034ba29c@nixpkgs.nixlore.dev>
+In-Reply-To: <28656@nixpkgs.nixlore.dev>
+References: <28656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28657
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28656/commits/58f5034ba29c0aee33ac5b00b33d5e2fc9844331
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/libagent/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28657
-base-commit: 9b65bc9649616d06a1dc32075807fd73ff26525c
+diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
+index 5318142fe706..77188cfcc9c5 100644
+--- a/pkgs/development/python-modules/libagent/default.nix
++++ b/pkgs/development/python-modules/libagent/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchPypi, buildPythonPackage, ed25519, ecdsa
+-, semver, keepkey, trezor, mnemonic, ledgerblue
++, semver, keepkey, trezor, mnemonic, ledgerblue, unidecode
+ }:
+ 
+ buildPythonPackage rec {
+@@ -9,12 +9,12 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi{
+     inherit pname version;
+-    sha256 = "d6c6dccc0a7693fc966f5962604a69a800e044ac5add3dd030c34cfd4d64311f";
++    sha256 = "07rici6zsk636383vpasmi2f0058d5560qjrdybgr4vn1b6drinn";
+   };
+ 
+   buildInputs = [
+     ed25519 ecdsa semver keepkey
+-    trezor mnemonic ledgerblue
++    trezor mnemonic ledgerblue unidecode
+   ];
+ 
+   meta = with stdenv.lib; {
