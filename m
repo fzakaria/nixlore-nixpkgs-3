@@ -1,24 +1,22 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clementine: fix build with gcc6
-Date: Mon, 28 Aug 2017 11:27:03 +0000
-Message-ID: <28634.rc135500791@nixpkgs.nixlore.dev>
-In-Reply-To: <28634.rc135498607@nixpkgs.nixlore.dev>
-References: <28634@nixpkgs.nixlore.dev> <28634.rc135498607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk24x: fix build with gcc6
+Date: Mon, 28 Aug 2017 11:29:17 +0000
+Message-ID: <28633.rc135501136@nixpkgs.nixlore.dev>
+In-Reply-To: <28633.patch.22a270b05037@nixpkgs.nixlore.dev>
+References: <28633@nixpkgs.nixlore.dev> <28633.patch.22a270b05037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28634#discussion_r135500791
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28633#discussion_r135501136
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/projectm/default.nix b/pkgs/applications/audio/projectm/default.nix
-> @@ -24,7 +24,13 @@ stdenv.mkDerivation {
->      sha256 = "1vh6jk68a0jdb6qwppb6f8cbgmhnv2ba3bcavzfd6sq06gq08cji";
->    };
->  
-> +  patch_gcc6 = fetchurl {
+> diff --git a/pkgs/development/libraries/webkitgtk/2.4.nix b/pkgs/development/libraries/webkitgtk/2.4.nix
+> @@ -44,6 +44,10 @@ stdenv.mkDerivation rec {
+>    '';
+>    patches = [
+>      ./webcore-svg-libxml-cflags.patch
+> +    (fetchurl {
 
-I can not use `patches` because this patch needs to be applied in `./src/libprojectM`, not in the top level directory.
-
-I have changed `fetchurl` to `fetchpatch`. Should we use `fetchpatch` for patches even when its `filterdiff` functionality is not necessary and `fetchurl` is fine?
+please also use `fetchpatch` here
