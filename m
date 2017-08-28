@@ -1,10 +1,12 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "Servilio Afre Puentes" <afrepues@sharcnet.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: fix permission issue in build phase
-Date: Mon, 28 Aug 2017 18:46:48 +0000
-Message-ID: <28641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: fix permission issue in build phase
+Date: Mon, 28 Aug 2017 18:46:49 +0000
+Message-ID: <28641.patch.9662d78b943a@nixpkgs.nixlore.dev>
+In-Reply-To: <28641@nixpkgs.nixlore.dev>
+References: <28641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28641/commits/9662d78b943ac2efbdfceb6f69f7216e282aad8f
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,26 +20,20 @@ told to just extract the filesystem tar file and that is unpacked by
 tar directly.
 
 Fixes #28494
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/gitlab/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28641
-base-commit: db88de3725aecf69009d690c51d2a449c55e9395
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+index 9929c94198d9..41a07270fa94 100644
+--- a/pkgs/applications/version-management/gitlab/default.nix
++++ b/pkgs/applications/version-management/gitlab/default.nix
+@@ -73,7 +73,7 @@ stdenv.mkDerivation rec {
+   buildPhase = ''
+     mv config/gitlab.yml.example config/gitlab.yml
+ 
+-    dpkg -x ${gitlabDeb} .
++    dpkg --fsys-tarfile ${gitlabDeb} | tar -x --no-same-permissions --no-same-owner
+     mv -v opt/gitlab/embedded/service/gitlab-rails/public/assets public
+     rm -rf opt
+ 
