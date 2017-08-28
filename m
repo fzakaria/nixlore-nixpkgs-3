@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Init ldc at 1.3.0, fix bootstrap dmd build, fix dtools test, run dmd-testsuite in checkPhase and fix Foundation framework
-Date: Mon, 28 Aug 2017 19:58:23 +0000
-Message-ID: <28635.c325462370@nixpkgs.nixlore.dev>
-In-Reply-To: <28635@nixpkgs.nixlore.dev>
-References: <28635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud-client 2.3.2
+Date: Mon, 28 Aug 2017 20:01:50 +0000
+Message-ID: <28645.rc135619032@nixpkgs.nixlore.dev>
+In-Reply-To: <28645.patch.57d8329eb997@nixpkgs.nixlore.dev>
+References: <28645@nixpkgs.nixlore.dev> <28645.patch.57d8329eb997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28635#issuecomment-325462370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28645#discussion_r135619032
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ThomasMader yes, for big builds, travis is sometimes useless. There were actually plans to let hydra take over. Just ignore the build failure, we usually build manually before merging in this case.
+> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  preConfigure = ''
+> +    cmakeFlags="$cmakeFlags -DOEM_THEME_DIR=$(realpath ./nextcloudtheme) ../client"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Nextcloud themed desktop client";
+> +    homepage = https://nextcloud.com;
+> +    maintainers = [ ];
+
+Did you indent to add your alias here?
