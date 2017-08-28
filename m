@@ -1,15 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-shell doesn't build because of gjs-internals dependency
-Date: Mon, 28 Aug 2017 22:19:34 +0000
-Message-ID: <28658.closed.1503958774@nixpkgs.nixlore.dev>
-In-Reply-To: <28658@nixpkgs.nixlore.dev>
-References: <28658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple misc pkgs: `buildInputs` -> `nativeBuildInputs`
+Date: Mon, 28 Aug 2017 22:29:08 +0000
+Message-ID: <28646.r59086861@nixpkgs.nixlore.dev>
+In-Reply-To: <28646@nixpkgs.nixlore.dev>
+References: <28646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28658
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28646#pullrequestreview-59086861
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: globin <globin@users.noreply.github.com>
