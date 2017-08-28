@@ -1,17 +1,18 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple misc pkgs: `buildInputs` -> `nativeBuildInputs`
-Date: Mon, 28 Aug 2017 22:29:08 +0000
-Message-ID: <28646.r59086861@nixpkgs.nixlore.dev>
-In-Reply-To: <28646@nixpkgs.nixlore.dev>
-References: <28646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frandom: Remove
+Date: Mon, 28 Aug 2017 22:38:50 +0000
+Message-ID: <28660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28646#pullrequestreview-59086861
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28660
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+#28643
 
-Reviewed-by: globin <globin@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28660
+base-commit: da988970b271abc3d08255929be6529f9e9472d6
