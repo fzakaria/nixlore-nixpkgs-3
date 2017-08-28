@@ -1,46 +1,25 @@
-From: "Servilio Afre Puentes" <afrepues@sharcnet.ca>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: 8.17.6 -> 8.17.8
-Date: Mon, 28 Aug 2017 19:01:38 +0000
-Message-ID: <28644.patch.df325d4e57b3@nixpkgs.nixlore.dev>
-In-Reply-To: <28644@nixpkgs.nixlore.dev>
-References: <28644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init ldc at 1.3.0, fix bootstrap dmd build, fix dtools test, run dmd-testsuite in checkPhase and fix Foundation framework
+Date: Mon, 28 Aug 2017 19:11:15 +0000
+Message-ID: <28635.rc135607733@nixpkgs.nixlore.dev>
+In-Reply-To: <28635.patch.2a0f1ecdc810@nixpkgs.nixlore.dev>
+References: <28635@nixpkgs.nixlore.dev> <28635.patch.2a0f1ecdc810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28644/commits/df325d4e57b3b754c8729831987ee9582acdee23
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28635#discussion_r135607733
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest release has important bugfixes.
----
- pkgs/applications/version-management/gitlab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+> @@ -46,7 +46,7 @@ with frameworks; with libs; {
+>    ExceptionHandling       = [];
+>    FWAUserLib              = [];
+>    ForceFeedback           = [ CF IOKit ];
+> -  Foundation              = [ CF libobjc Security ApplicationServices SystemConfiguration ];
+> +  Foundation              = [ cf-private CF libobjc Security ApplicationServices SystemConfiguration ];
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 9929c94198d9..c139a3ff45dd 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -18,11 +18,11 @@ let
-     };
-   };
- 
--  version = "8.17.6";
-+  version = "8.17.8";
- 
-   gitlabDeb = fetchurl {
-     url = "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/jessie/gitlab-ce_${version}-ce.0_amd64.deb/download";
--    sha256 = "1pr8nfnkzmicn5nxjkq48l4nfjsp6v5j3v8p7cp8r86lgfdc6as3";
-+    sha256 = "0r4f1illaalhrvc6zgq19g4jcs77jf665l8bgx6pyvw45yn6wv7h";
-   };
- 
- in
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     owner = "gitlabhq";
-     repo = "gitlabhq";
-     rev = "v${version}";
--    sha256 = "1yyyn2j0a457q2xbcxz6b33r23myr8kxbm9whj2dwrrbp4p273hr";
-+    sha256 = "041ld3na8m42akqpljipid984d0mv0wzk2p1630fncc1w3iaq06d";
-   };
- 
-   patches = [
+It's been a while since I looked at this but I'm a little concerned at what this does. This may end up working, but I think it's a little hacky. "ApplicationServices" will already add cf-private as a framework and I think the reason this works is because clang will just use the first "CF" it finds (in this case cf-private). I think we need to look at just including cf-private in CF as that distinction doesn't really exist outside Nixpkgs.
+
+/cc @copumpkin
