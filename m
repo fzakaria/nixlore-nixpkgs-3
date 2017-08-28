@@ -1,27 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Turn boot.kernelParams into an attribute set
-Date: Mon, 28 Aug 2017 09:53:34 +0000
-Message-ID: <28593.rc135485158@nixpkgs.nixlore.dev>
-In-Reply-To: <28593.rc135407142@nixpkgs.nixlore.dev>
-References: <28593@nixpkgs.nixlore.dev> <28593.rc135407142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2: 2014-12-10 -> UDK2017
+Date: Mon, 28 Aug 2017 10:03:48 +0000
+Message-ID: <28618.merged.1503914628@nixpkgs.nixlore.dev>
+In-Reply-To: <28618@nixpkgs.nixlore.dev>
+References: <28618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28593#discussion_r135485158
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28618
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-> @@ -54,9 +54,76 @@ in
-> [...]
-> +        You could directly use <option>boot.kernelParams</option> to do the
-> +        same thing, but if there are collisions with existing kernel parameters
-> +        it's very likely that the init argument is silently ignored.
-> +
-> +        Furthermore, passing init arguments via
-> +        <option>boot.kernelParams</option> will cause the arguments to be
-> +        sorted, so it's unsuitable if you use an init that depends on the order
-> +        of arguments.
-
-Well, in NixOS init is always systemd.
+Merged into master as 0f789e7a0c00fb708c00a5595f84a727c54aaf3b.
