@@ -1,23 +1,15 @@
-From: "TealG" <TealG@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] axoloti: init at 1.0.12
-Date: Sun, 27 Aug 2017 22:55:59 +0000
-Message-ID: <28328.rc135423455@nixpkgs.nixlore.dev>
-In-Reply-To: <28328.rc135388594@nixpkgs.nixlore.dev>
-References: <28328@nixpkgs.nixlore.dev> <28328.rc135388594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups service: Automatically detect Gutenprint in drivers
+Date: Mon, 28 Aug 2017 00:54:17 +0000
+Message-ID: <28423.c325236590@nixpkgs.nixlore.dev>
+In-Reply-To: <28423@nixpkgs.nixlore.dev>
+References: <28423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28328#discussion_r135423455
-X-GitHub-Login: TealG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28423#issuecomment-325236590
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-> @@ -5,19 +5,19 @@
->  , gtk2, hunspell, icu, libevent, libjpeg, libnotify
->  , libstartup_notification, libvpx, makeWrapper, mesa
->  , nspr, nss, pango, perl, python, libpulseaudio, sqlite
-> -, unzip, xlibs, which, yasm, zip, zlib
-> +, unzip, xlibs, which, yasm, zip, zlib, gcc
-
-indeed, this does not belong there, must be a merge issue since I didn't modify this myself -- will check
+Sorry, got busy at the weekend. I'll test my system later today just in case and merge then. Thank you for your work and fixes!
