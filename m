@@ -1,27 +1,24 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Turn boot.kernelParams into an attribute set
-Date: Mon, 28 Aug 2017 11:21:05 +0000
-Message-ID: <28593.rc135499935@nixpkgs.nixlore.dev>
-In-Reply-To: <28593.rc135407142@nixpkgs.nixlore.dev>
-References: <28593@nixpkgs.nixlore.dev> <28593.rc135407142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clementine: fix build with gcc6
+Date: Mon, 28 Aug 2017 11:27:03 +0000
+Message-ID: <28634.rc135500791@nixpkgs.nixlore.dev>
+In-Reply-To: <28634.rc135498607@nixpkgs.nixlore.dev>
+References: <28634@nixpkgs.nixlore.dev> <28634.rc135498607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28593#discussion_r135499935
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28634#discussion_r135500791
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-> @@ -54,9 +54,76 @@ in
-> [...]
-> +        You could directly use <option>boot.kernelParams</option> to do the
-> +        same thing, but if there are collisions with existing kernel parameters
-> +        it's very likely that the init argument is silently ignored.
-> +
-> +        Furthermore, passing init arguments via
-> +        <option>boot.kernelParams</option> will cause the arguments to be
-> +        sorted, so it's unsuitable if you use an init that depends on the order
-> +        of arguments.
+> diff --git a/pkgs/applications/audio/projectm/default.nix b/pkgs/applications/audio/projectm/default.nix
+> @@ -24,7 +24,13 @@ stdenv.mkDerivation {
+>      sha256 = "1vh6jk68a0jdb6qwppb6f8cbgmhnv2ba3bcavzfd6sq06gq08cji";
+>    };
+>  
+> +  patch_gcc6 = fetchurl {
 
-By default it is, but for example to build for embedded systems, it might make sense to change it. An example of this is in the [VirtualBox tests](https://github.com/NixOS/nixpkgs/blob/49b17a81270535179458050ff648064edf87be0f/nixos/tests/virtualbox.nix#L40-L44) which changes init to avoid running a full system during software virtualization (which already is slow as hell).
+I can not use `patches` because this patch needs to be applied in `./src/libprojectM`, not in the top level directory.
+
+I have changed `fetchurl` to `fetchpatch`. Should we use `fetchpatch` for patches even when its `filterdiff` functionality is not necessary and `fetchurl` is fine?
