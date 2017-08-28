@@ -1,15 +1,23 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fetch nixpkgs in restricted evaluation?
-Date: Mon, 28 Aug 2017 11:14:21 +0000
-Message-ID: <28613.closed.1503918861@nixpkgs.nixlore.dev>
-In-Reply-To: <28613@nixpkgs.nixlore.dev>
-References: <28613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] WIP: flexget: 2.10.40 -> 2.10.82
+Date: Mon, 28 Aug 2017 11:17:58 +0000
+Message-ID: <28615.rc135499435@nixpkgs.nixlore.dev>
+In-Reply-To: <28615.rc135455158@nixpkgs.nixlore.dev>
+References: <28615@nixpkgs.nixlore.dev> <28615.rc135455158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28613
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615#discussion_r135499435
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/ansible/2.1.nix b/pkgs/development/python-modules/ansible/2.1.nix
+> @@ -15,15 +15,15 @@
+>  }:
+>  
+>  let
+> -  jinja = jinja2.override rec {
+> +  jinja = jinja2.overrideDerivation (old: rec {
+
+Exactly the same.
