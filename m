@@ -1,27 +1,40 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud-client 2.3.2
-Date: Mon, 28 Aug 2017 20:17:52 +0000
-Message-ID: <28645.rc135622915@nixpkgs.nixlore.dev>
-In-Reply-To: <28645.rc135619032@nixpkgs.nixlore.dev>
-References: <28645@nixpkgs.nixlore.dev> <28645.rc135619032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lilypond-unstable: 2.19.24 -> 2.19.65
+Date: Mon, 28 Aug 2017 20:20:14 +0000
+Message-ID: <28649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28645#discussion_r135622915
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28649
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  preConfigure = ''
-> +    cmakeFlags="$cmakeFlags -DOEM_THEME_DIR=$(realpath ./nextcloudtheme) ../client"
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Nextcloud themed desktop client";
-> +    homepage = https://nextcloud.com;
-> +    maintainers = [ ];
+###### Motivation for this change
 
-Also, I have added the license now.
+ZHF #28643
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Briefly tested `lilypond` on NixOS.
+
+Does not build on darwin.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28649
+base-commit: 8324397af5a3c9f06f7e33cdc576b58c9c1caa78
