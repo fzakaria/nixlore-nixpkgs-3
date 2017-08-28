@@ -1,68 +1,37 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xssproxy: init at 1.0.0
-Date: Mon, 28 Aug 2017 08:05:29 +0000
-Message-ID: <28629.patch.22002cb41ba4@nixpkgs.nixlore.dev>
-In-Reply-To: <28629@nixpkgs.nixlore.dev>
-References: <28629@nixpkgs.nixlore.dev>
+Subject: Cannot install vcsh in nixos-stable
+Date: Mon, 28 Aug 2017 08:34:47 +0000
+Message-ID: <28630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28629/commits/22002cb41ba4e0d612bafad2c4363a85386e7feb
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28630
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/xssproxy/default.nix | 29 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/misc/screensavers/xssproxy/default.nix
+## Issue description
+Can't install `vcsh` in nixos-stable 17.03 with
+```
+trying https://patch-diff.githubusercontent.com/raw/RichiH/vcsh/pull/228.patch
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
 
-diff --git a/pkgs/misc/screensavers/xssproxy/default.nix b/pkgs/misc/screensavers/xssproxy/default.nix
-new file mode 100644
-index 000000000000..e5b6bf0d167c
---- /dev/null
-+++ b/pkgs/misc/screensavers/xssproxy/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub, glib, pkgconfig, xorg, dbus }:
-+
-+let rev = "1.0.0"; in
-+
-+stdenv.mkDerivation {
-+  name = "xssproxy-${rev}";
-+
-+  src = fetchFromGitHub {
-+    owner = "timakro";
-+    repo = "xssproxy";
-+    rev = "v${rev}";
-+    sha256 = "0c83wmipnsdnbihc5niyczs7jrkss2s8n6iwwjdia7hkjzbd0hl7";
-+  };
-+
-+  buildInputs = [ glib pkgconfig xorg.libX11 xorg.libXScrnSaver dbus ];
-+
-+  makeFlags = [
-+    "bindir=$(out)/bin"
-+    "man1dir=$(out)/share/man/man1"
-+  ];
-+
-+  meta = {
-+    description = "Forward freedesktop.org Idle Inhibition Service calls to Xss";
-+    homepage = https://github.com/timakro/xssproxy;
-+    license = stdenv.lib.licenses.gpl3;
-+    maintainers = with stdenv.lib.maintainers; [ benley ];
-+    platforms = stdenv.lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dddbdd7174bb..de5410075b66 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17007,6 +17007,8 @@ with pkgs;
- 
-   xss-lock = callPackage ../misc/screensavers/xss-lock { };
- 
-+  xssproxy = callPackage ../misc/screensavers/xssproxy { };
-+
-   xsynth_dssi = callPackage ../applications/audio/xsynth-dssi { };
- 
-   xterm = callPackage ../applications/misc/xterm { };
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  1808    0  1808    0     0   1808      0 --:--:-- --:--:-- --:--:--  3018
+output path ‘/nix/store/glixqp5ki6haspaq80b5cm3ab8h8awsa-228.patch’ has sha256 hash ‘0sdn4mzrhaynw85knia2iw5b6rgy0l1rd6dwh0lwspnh668wqgam’ when ‘04djxdqzrza3p6q7qm9c84inlj34khabz90j5smnjv5gyzc43c90’ was expected
+```
+
+### Steps to reproduce
+
+Using the current `nixos-stable` 17.03, `nixos-rebuild switch` will break if `vcsh` is in the list of ` environment.systemPackages.
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+[root@nixbox:/home/vagrant]# nixos-version
+17.03.1759.e56d163c96 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.13
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28630
