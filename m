@@ -1,35 +1,68 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xssproxy: init at 1.0.0
-Date: Mon, 28 Aug 2017 08:05:28 +0000
-Message-ID: <28629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xssproxy: init at 1.0.0
+Date: Mon, 28 Aug 2017 08:05:29 +0000
+Message-ID: <28629.patch.22002cb41ba4@nixpkgs.nixlore.dev>
+In-Reply-To: <28629@nixpkgs.nixlore.dev>
+References: <28629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28629/commits/22002cb41ba4e0d612bafad2c4363a85386e7feb
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.reddit.com/r/xmonad/comments/6wclw7/xssproxy_suspends_the_screensaver_when_watching/
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/screensavers/xssproxy/default.nix | 29 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/misc/screensavers/xssproxy/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28629
-base-commit: b24099cb176b3fc1737c53afa24523cab483eaa1
+diff --git a/pkgs/misc/screensavers/xssproxy/default.nix b/pkgs/misc/screensavers/xssproxy/default.nix
+new file mode 100644
+index 000000000000..e5b6bf0d167c
+--- /dev/null
++++ b/pkgs/misc/screensavers/xssproxy/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, glib, pkgconfig, xorg, dbus }:
++
++let rev = "1.0.0"; in
++
++stdenv.mkDerivation {
++  name = "xssproxy-${rev}";
++
++  src = fetchFromGitHub {
++    owner = "timakro";
++    repo = "xssproxy";
++    rev = "v${rev}";
++    sha256 = "0c83wmipnsdnbihc5niyczs7jrkss2s8n6iwwjdia7hkjzbd0hl7";
++  };
++
++  buildInputs = [ glib pkgconfig xorg.libX11 xorg.libXScrnSaver dbus ];
++
++  makeFlags = [
++    "bindir=$(out)/bin"
++    "man1dir=$(out)/share/man/man1"
++  ];
++
++  meta = {
++    description = "Forward freedesktop.org Idle Inhibition Service calls to Xss";
++    homepage = https://github.com/timakro/xssproxy;
++    license = stdenv.lib.licenses.gpl3;
++    maintainers = with stdenv.lib.maintainers; [ benley ];
++    platforms = stdenv.lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dddbdd7174bb..de5410075b66 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17007,6 +17007,8 @@ with pkgs;
+ 
+   xss-lock = callPackage ../misc/screensavers/xss-lock { };
+ 
++  xssproxy = callPackage ../misc/screensavers/xssproxy { };
++
+   xsynth_dssi = callPackage ../applications/audio/xsynth-dssi { };
+ 
+   xterm = callPackage ../applications/misc/xterm { };
