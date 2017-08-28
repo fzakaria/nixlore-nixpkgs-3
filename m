@@ -1,36 +1,46 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "Servilio Afre Puentes" <afrepues@sharcnet.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: 8.17.6 -> 8.17.8
-Date: Mon, 28 Aug 2017 19:01:37 +0000
-Message-ID: <28644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: 8.17.6 -> 8.17.8
+Date: Mon, 28 Aug 2017 19:01:38 +0000
+Message-ID: <28644.patch.df325d4e57b3@nixpkgs.nixlore.dev>
+In-Reply-To: <28644@nixpkgs.nixlore.dev>
+References: <28644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28644/commits/df325d4e57b3b754c8729831987ee9582acdee23
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Latest release has important bugfixes.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/gitlab/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28644
-base-commit: db88de3725aecf69009d690c51d2a449c55e9395
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+index 9929c94198d9..c139a3ff45dd 100644
+--- a/pkgs/applications/version-management/gitlab/default.nix
++++ b/pkgs/applications/version-management/gitlab/default.nix
+@@ -18,11 +18,11 @@ let
+     };
+   };
+ 
+-  version = "8.17.6";
++  version = "8.17.8";
+ 
+   gitlabDeb = fetchurl {
+     url = "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/jessie/gitlab-ce_${version}-ce.0_amd64.deb/download";
+-    sha256 = "1pr8nfnkzmicn5nxjkq48l4nfjsp6v5j3v8p7cp8r86lgfdc6as3";
++    sha256 = "0r4f1illaalhrvc6zgq19g4jcs77jf665l8bgx6pyvw45yn6wv7h";
+   };
+ 
+ in
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     owner = "gitlabhq";
+     repo = "gitlabhq";
+     rev = "v${version}";
+-    sha256 = "1yyyn2j0a457q2xbcxz6b33r23myr8kxbm9whj2dwrrbp4p273hr";
++    sha256 = "041ld3na8m42akqpljipid984d0mv0wzk2p1630fncc1w3iaq06d";
+   };
+ 
+   patches = [
