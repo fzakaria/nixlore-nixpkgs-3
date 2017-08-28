@@ -1,25 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] WIP: flexget: 2.10.40 -> 2.10.82
-Date: Mon, 28 Aug 2017 07:40:11 +0000
-Message-ID: <28615.rc135459418@nixpkgs.nixlore.dev>
-In-Reply-To: <28615.rc135455158@nixpkgs.nixlore.dev>
-References: <28615@nixpkgs.nixlore.dev> <28615.rc135455158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xssproxy: init at 1.0.0
+Date: Mon, 28 Aug 2017 08:05:28 +0000
+Message-ID: <28629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615#discussion_r135459418
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28629
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible/2.1.nix b/pkgs/development/python-modules/ansible/2.1.nix
-> @@ -15,15 +15,15 @@
->  }:
->  
->  let
-> -  jinja = jinja2.override rec {
-> +  jinja = jinja2.overrideDerivation (old: rec {
+###### Motivation for this change
+https://www.reddit.com/r/xmonad/comments/6wclw7/xssproxy_suspends_the_screensaver_when_watching/
 
-Overriding within a derivation should indeed be prevented inside `python-packages.nix` to avoid multiple versions. But when you do override, I think `overridePythonAttrs` is typically most useful now.
+###### Things done
 
-I agree that `ansible` doesn't belong there, and if it would be moved the overriding wouldn't be an issue.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28629
+base-commit: b24099cb176b3fc1737c53afa24523cab483eaa1
