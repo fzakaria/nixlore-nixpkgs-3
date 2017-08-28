@@ -1,44 +1,37 @@
-From: "William Casarin" <jb55@jb55.com>
+From: "zraexy" <zraexy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libagent: 0.9.1 -> 0.9.2
+Subject: [PATCH 1/1] broadcom-bt-firmware: 12.0.1.1011 -> 12.0.1.1012
 Date: Mon, 28 Aug 2017 21:27:56 +0000
-Message-ID: <28656.patch.58f5034ba29c@nixpkgs.nixlore.dev>
-In-Reply-To: <28656@nixpkgs.nixlore.dev>
-References: <28656@nixpkgs.nixlore.dev>
+Message-ID: <28657.patch.30ad3834a953@nixpkgs.nixlore.dev>
+In-Reply-To: <28657@nixpkgs.nixlore.dev>
+References: <28657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28656/commits/58f5034ba29c0aee33ac5b00b33d5e2fc9844331
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28657/commits/30ad3834a953f06aa7c5fc3d98be09753cdceb1e
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libagent/default.nix | 6 +++---
+ .../linux/firmware/broadcom-bt-firmware/default.nix         | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
-index 5318142fe706..77188cfcc9c5 100644
---- a/pkgs/development/python-modules/libagent/default.nix
-+++ b/pkgs/development/python-modules/libagent/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchPypi, buildPythonPackage, ed25519, ecdsa
--, semver, keepkey, trezor, mnemonic, ledgerblue
-+, semver, keepkey, trezor, mnemonic, ledgerblue, unidecode
- }:
+diff --git a/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix b/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix
+index 87232acfa832..01609c8779dd 100644
+--- a/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix
+@@ -5,11 +5,11 @@
+ # see: https://github.com/NixOS/nixpkgs/pull/25478#issuecomment-299034865
+ stdenv.mkDerivation rec {
+   name = "broadcom-bt-firmware-${version}";
+-  version = "12.0.1.1011";
++  version = "12.0.1.1012";
  
- buildPythonPackage rec {
-@@ -9,12 +9,12 @@ buildPythonPackage rec {
- 
-   src = fetchPypi{
-     inherit pname version;
--    sha256 = "d6c6dccc0a7693fc966f5962604a69a800e044ac5add3dd030c34cfd4d64311f";
-+    sha256 = "07rici6zsk636383vpasmi2f0058d5560qjrdybgr4vn1b6drinn";
+   src = fetchurl {
+-    url = "http://download.windowsupdate.com/d/msdownload/update/driver/drvs/2016/11/200033618_94cfea9130b30c04bc602cd3dcc1f9a793fc75bb.cab";
+-    sha256 = "6091e49c9d9c71cbe3aed2db3c0d60994ff562804c3b40e1e8bcbb818180987b";
++    url = "http://download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/04/852bb503-de7b-4810-a7dd-cbab62742f09_7cf83a4c194116648d17707ae37d564f9c70bec2.cab";
++    sha256 = "1b1qjwxjk4y91l3iz157kms8601n0mmiik32cs6w9b1q4sl4pxx9";
    };
  
-   buildInputs = [
-     ed25519 ecdsa semver keepkey
--    trezor mnemonic ledgerblue
-+    trezor mnemonic ledgerblue unidecode
-   ];
- 
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ cabextract bt-fw-converter ];
