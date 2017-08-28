@@ -1,23 +1,36 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Init ldc at 1.3.0, fix bootstrap dmd build, fix dtools test, run dmd-testsuite in checkPhase and fix Foundation framework
-Date: Mon, 28 Aug 2017 22:39:56 +0000
-Message-ID: <28635.rc135653360@nixpkgs.nixlore.dev>
-In-Reply-To: <28635.rc135607733@nixpkgs.nixlore.dev>
-References: <28635@nixpkgs.nixlore.dev> <28635.rc135607733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ixgbevf: 4.1.2 -> 4.2.1
+Date: Mon, 28 Aug 2017 22:42:40 +0000
+Message-ID: <28661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28635#discussion_r135653360
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28661
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-> @@ -46,7 +46,7 @@ with frameworks; with libs; {
->    ExceptionHandling       = [];
->    FWAUserLib              = [];
->    ForceFeedback           = [ CF IOKit ];
-> -  Foundation              = [ CF libobjc Security ApplicationServices SystemConfiguration ];
-> +  Foundation              = [ cf-private CF libobjc Security ApplicationServices SystemConfiguration ];
+###### Motivation for this change
+Update
+#28643
 
-If you're going to add it, please comment why it was needed. In a slightly more ideal world, `cf-private` wouldn't really exist at all, so I want to keep track of what requires it and why (even just as a link to the other ticket).
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28661
+base-commit: 1bfda6a8c0efd24e02ae38aa669702f9aaf53702
