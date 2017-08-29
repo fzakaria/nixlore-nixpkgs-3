@@ -1,28 +1,27 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ipfs improvements
-Date: Tue, 29 Aug 2017 13:28:17 +0000
-Message-ID: <28621.rc135788531@nixpkgs.nixlore.dev>
-In-Reply-To: <28621.patch.5050c5638235@nixpkgs.nixlore.dev>
-References: <28621@nixpkgs.nixlore.dev> <28621.patch.5050c5638235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: explain pull request template
+Date: Tue, 29 Aug 2017 13:43:11 +0000
+Message-ID: <28589.rc135792475@nixpkgs.nixlore.dev>
+In-Reply-To: <28589.rc135393910@nixpkgs.nixlore.dev>
+References: <28589@nixpkgs.nixlore.dev> <28589.rc135393910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28621#discussion_r135788531
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28589#discussion_r135792475
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-> @@ -158,34 +172,28 @@ in
+> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
+> @@ -224,6 +224,139 @@ Additional information.
 > [...]
-> +        ipfs --local config Addresses.Gateway ${cfg.gatewayAddress}
->        '' + optionalString cfg.autoMount ''
-> -        ${ipfs}/bin/ipfs --local config Mounts.FuseAllowOther --json true
-> -        mkdir -p $(${ipfs}/bin/ipfs --local config Mounts.IPFS)
-> -        mkdir -p $(${ipfs}/bin/ipfs --local config Mounts.IPNS)
-> +        ipfs --local config Mounts.FuseAllowOther --json true
-> +        mkdir -p $(ipfs --local config Mounts.IPFS)
-> +        mkdir -p $(ipfs --local config Mounts.IPNS)
+> +      When sandbox builds are enabled, Nix will setup an isolated environment
+> +      for each build process. It is used to remove further hidden dependencies
+> +      set by the build environment to improve reproducibility. This includes
+> +      access to the network during the build outside of
+> +      <literal>fetch*</literal> functions and files outside the Nix store.
+> +      Depending on the operating system access to other resources are blocked
+> +      as well (ex. inter process communication is isolated on Linux); see <link
+> +      xlink:href="https://nixos.org/nix/manual/#description-45">build-use-sandbox</link>
 
-This should be in `preStart` as normal users like `ipfs` are not allowed to create the directories `/ipfs` `/ipns`.
-However ipfs is not initialized in `preStart`, so `$(ipfs --local config Mounts.IPFS)` is not possible. Maybe make the mount points configurable in nix and then use `cfg.ipfsMountPoint` and set pass that to ipfs accordingly.
+I don't think you can because these are in separate documents. This is linking the nix manual, but this is in the nixpkgs manual. Someone that knows docbook better than me can correct me if I'm wrong here.
