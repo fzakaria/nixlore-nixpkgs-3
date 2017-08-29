@@ -1,39 +1,42 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/62] ibus-engines.anthy: 1.5.8 -> 1.5.9
-Date: Tue, 29 Aug 2017 15:12:46 +0000
-Message-ID: <28690.patch.c387c54b3c32@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/62] tokei: 6.0.0 -> 6.0.1
+Date: Tue, 29 Aug 2017 15:12:47 +0000
+Message-ID: <28690.patch.92523344d113@nixpkgs.nixlore.dev>
 In-Reply-To: <28690@nixpkgs.nixlore.dev>
 References: <28690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/c387c54b3c322b0c2a819b5f88713af6de0aca57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/92523344d113601718722cc3e2356bf9ae1ba9b7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/ibus-engines/ibus-anthy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/tokei/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-anthy/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-anthy/default.nix
-index 5d130d7ad807..f93edffa7bde 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-anthy/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-anthy/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/tools/misc/tokei/default.nix b/pkgs/development/tools/misc/tokei/default.nix
+index 057c01a1885b..f47fab71b830 100644
+--- a/pkgs/development/tools/misc/tokei/default.nix
++++ b/pkgs/development/tools/misc/tokei/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   name = "ibus-anthy-${version}";
--  version = "1.5.8";
-+  version = "1.5.9";
+ rustPlatform.buildRustPackage rec {
+   name = "tokei-${version}";
+-  version = "6.0.0";
++  version = "6.0.1";
  
-   meta = with stdenv.lib; {
-     isIbusEngine = true;
-@@ -30,6 +30,6 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/ibus/ibus-anthy/releases/download/${version}/${name}.tar.gz";
--    sha256 = "1aj7vnfky7izl23xyjky78z3qas3q72l3kr8dnql2lnivsrb8q1y";
-+    sha256 = "1y8sf837rmp662bv6zakny0xcm7c9c5qda7f9kq9riv9ywpcbw6x";
+   src = fetchFromGitHub {
+     owner = "Aaronepower";
+     repo = "tokei";
+     rev = "v${version}";
+-    sha256 = "1j8k2i25c989mf15jwy4a4vazjc7x7pm8zywycg8xvv4ik1im7m7";
++    sha256 = "1v9h45vspsqsy86fm78bc2g5byqa4cd9b9fbmv7imi87yjbm8i7x";
    };
- }
+ 
+-  depsSha256 = "184x6lwma3lawr2dcc7ivkp1j049af9w040dyzca6i56i2s9998p";
++  depsSha256 = "0jqzk5qlrc7pm3s7jf8130vgnrcd54izw3mx84m9b5lhf3rz98hm";
+ 
+   installPhase = ''
+     mkdir -p $out/bin
