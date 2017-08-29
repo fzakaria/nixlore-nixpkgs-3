@@ -1,39 +1,43 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/62] rustRegistry: 2017-08-24 -> 2017-08-27
-Date: Tue, 29 Aug 2017 15:12:36 +0000
-Message-ID: <28690.patch.4adee2534a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/62] alacritty: 2017-07-25 -> 2017-08-28
+Date: Tue, 29 Aug 2017 15:12:37 +0000
+Message-ID: <28690.patch.774e93858964@nixpkgs.nixlore.dev>
 In-Reply-To: <28690@nixpkgs.nixlore.dev>
 References: <28690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/4adee2534a6b4ec48a72ff31bb6c2c87c3cd75e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/774e93858964a033949162e5d8faddea31f70f0e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/alacritty/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index f49b1e444e50..2bc4ea967054 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,13 +7,13 @@
- { stdenv, fetchFromGitHub, git }:
+diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+index 50af18ca1fca..cc21703082ab 100644
+--- a/pkgs/applications/misc/alacritty/default.nix
++++ b/pkgs/applications/misc/alacritty/default.nix
+@@ -29,16 +29,16 @@ let
+ in
  
- stdenv.mkDerivation {
--  name = "rustRegistry-2017-08-24";
-+  name = "rustRegistry-2017-08-27";
+ buildRustPackage rec {
+-  name = "alacritty-unstable-2017-07-25";
++  name = "alacritty-unstable-2017-08-28";
  
    src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "crates.io-index";
--    rev = "53fd44d796ca10ec0a5a9b657d8c7f8964695a49";
--    sha256 = "1ppg3q001ypdh6w0ymhkcilr5gyr2pnrha9vdixa0gzgw06k7k0s";
-+    rev = "2f344732d240aaa8b5090f0c280ea05382a1c8cb";
-+    sha256 = "19h8znbmq2skcrzmc0rcn1c6m3qqb58v8qfh8svkvmihhzpkmhmv";
+     owner = "jwilm";
+     repo = "alacritty";
+-    rev = "49c73f6d55e5a681a0e0f836cd3e9fe6af30788f";
+-    sha256 = "0h5hrb2g0fpc6xn94hmvxjj21cqbj4vgqkznvd64jl84qbyh1xjl";
++    rev = "c4ece6dde3c9dcf825a44aa775535a65c0c376a6";
++    sha256 = "1n1ncz45h0zgprsm2wkj11i9wwpg3kba4wv5mcs1xx793aq16x82";
    };
-   phases = [ "unpackPhase" "installPhase" ];
-   installPhase = ''
+ 
+-  depsSha256 = "1pbb0swgpsbd6x3avxz6fv3q31dg801li47jibz721a4n9c0rssx";
++  depsSha256 = "19lrj4i6vzmf22r6xg99zcwvzjpiar8pqin1m2nvv78xzxx5yvgb";
+ 
+   buildInputs = [
+     cmake
