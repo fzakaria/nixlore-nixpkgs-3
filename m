@@ -1,47 +1,39 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/62] rust-bindgen: 0.29.0 -> 0.30.0
-Date: Tue, 29 Aug 2017 15:12:35 +0000
-Message-ID: <28690.patch.f71d1211734f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/62] rustRegistry: 2017-08-24 -> 2017-08-27
+Date: Tue, 29 Aug 2017 15:12:36 +0000
+Message-ID: <28690.patch.4adee2534a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <28690@nixpkgs.nixlore.dev>
 References: <28690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/f71d1211734f4c25f8317c5a23348535ad227c88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/4adee2534a6b4ec48a72ff31bb6c2c87c3cd75e1
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/bindgen/default.nix | 6 +++---
+ pkgs/top-level/rust-packages.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
-index 9be048257ced..78a327c9ea15 100644
---- a/pkgs/development/tools/rust/bindgen/default.nix
-+++ b/pkgs/development/tools/rust/bindgen/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
+index f49b1e444e50..2bc4ea967054 100644
+--- a/pkgs/top-level/rust-packages.nix
++++ b/pkgs/top-level/rust-packages.nix
+@@ -7,13 +7,13 @@
+ { stdenv, fetchFromGitHub, git }:
  
- rustPlatform.buildRustPackage rec {
-   name = "rust-bindgen-${version}";
--  version = "0.29.0";
-+  version = "0.30.0";
+ stdenv.mkDerivation {
+-  name = "rustRegistry-2017-08-24";
++  name = "rustRegistry-2017-08-27";
  
    src = fetchFromGitHub {
-     owner = "rust-lang-nursery";
-     repo = "rust-bindgen";
-     rev = "v${version}";
--    sha256 = "190nilbqch8w2hcdmzgkk2npgsn49a4y9c5r0mxa9d7nz7h0imxk";
-+    sha256 = "02ic48qng76rvwa54i8zkvqgr8kfsyj3axc08naylzcvwzp84bsf";
+     owner = "rust-lang";
+     repo = "crates.io-index";
+-    rev = "53fd44d796ca10ec0a5a9b657d8c7f8964695a49";
+-    sha256 = "1ppg3q001ypdh6w0ymhkcilr5gyr2pnrha9vdixa0gzgw06k7k0s";
++    rev = "2f344732d240aaa8b5090f0c280ea05382a1c8cb";
++    sha256 = "19h8znbmq2skcrzmc0rcn1c6m3qqb58v8qfh8svkvmihhzpkmhmv";
    };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
-     wrapProgram $out/bin/bindgen --set LIBCLANG_PATH "${llvmPackages.clang-unwrapped}/lib"
-   '';
- 
--  depsSha256 = "1y55xdqsk200hj5dhbigsgsx11w5cfxms84hhyl9y7w6jszbzxzw";
-+  depsSha256 = "06b5zyw9p7h73h30c1nlnwjb0zmkfx52wqsl9b14y9hx51g9bw0r";
- 
-   doCheck = false; # A test fails because it can't find standard headers in NixOS
- 
+   phases = [ "unpackPhase" "installPhase" ];
+   installPhase = ''
