@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libipfix: init at 110209
-Date: Tue, 29 Aug 2017 23:41:41 +0000
-Message-ID: <28638.merged.1504050101@nixpkgs.nixlore.dev>
-In-Reply-To: <28638@nixpkgs.nixlore.dev>
-References: <28638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hhvm: fix build
+Date: Tue, 29 Aug 2017 23:48:21 +0000
+Message-ID: <28695.c325836455@nixpkgs.nixlore.dev>
+In-Reply-To: <28695@nixpkgs.nixlore.dev>
+References: <28695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28638
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28695#issuecomment-325836455
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88dcd4d5143ebf5c16e72e21e332e86d1934d59c.
+3.15.8 - most recent release in 3.15 release series suffers from the same error, it may require adjusting the patch slightly. I haven't tried updating to the most recent upstream release.
