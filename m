@@ -1,75 +1,72 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/62] lprof: fix build
-Date: Tue, 29 Aug 2017 15:13:21 +0000
-Message-ID: <28690.patch.d881b024d492@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/62] direwolf: 1.3 -> 1.4
+Date: Tue, 29 Aug 2017 15:13:22 +0000
+Message-ID: <28690.patch.e9648952dc32@nixpkgs.nixlore.dev>
 In-Reply-To: <28690@nixpkgs.nixlore.dev>
 References: <28690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/d881b024d492fea78d9987a6ffeaa1e3290be668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/e9648952dc32f1d11956567844060b0ffe8ee307
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/lprof/default.nix            | 13 +------------
- pkgs/tools/graphics/lprof/keep-environment.patch | 16 ++++++++++++++++
- 2 files changed, 17 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/tools/graphics/lprof/keep-environment.patch
+ pkgs/applications/misc/direwolf/default.nix | 27 +++++++++++----------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/tools/graphics/lprof/default.nix b/pkgs/tools/graphics/lprof/default.nix
-index 6e09dc191acc..e6773e42304b 100644
---- a/pkgs/tools/graphics/lprof/default.nix
-+++ b/pkgs/tools/graphics/lprof/default.nix
-@@ -19,27 +19,16 @@ stdenv.mkDerivation {
-     sha256 = "0q8x24fm5yyvm151xrl3l03p7hvvciqnkbviprfnvlr0lyg9wsrn";
+diff --git a/pkgs/applications/misc/direwolf/default.nix b/pkgs/applications/misc/direwolf/default.nix
+index d4c8b1ada6c3..f1e33ea53571 100644
+--- a/pkgs/applications/misc/direwolf/default.nix
++++ b/pkgs/applications/misc/direwolf/default.nix
+@@ -6,35 +6,36 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "direwolf-${version}";
+-  version = "1.3";
++  version = "1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "wb2osz";
+     repo = "direwolf";
+     rev = version;
+-    sha256 = "1x6vvl3fy70ic5pqvqsyr0bkqwim8m9jaqnm5ls8z8i66rwq23fg";
++    sha256 = "033sffjs2dz48077hc58jr4lxxs8md1fyfh4lig6ib7pyigiv1y0";
    };
  
--  # The sed commands disable header checks and add LDFLAGS NIX_CFLAGS_COMPILE
--  # to the gcc environment
-   buildPhase = ''
-     mkdir -p $out
-     export CXX=g++
--    sed -i  SConstruct \
--     -e 's/def CheckForQt(context):/def CheckForQt(context):\n  return 1/' \
--     -e "s/not config.CheckHeader('lcms.h')/False/" \
--     -e "s/not config.CheckHeader('tiff.h')/False/" \
--     -e "s/not config.CheckCXXHeader('vigra\/impex.hxx')/False/" \
--     \
--     -e "s/^\(      'LDFLAGS'.*\)/\1\n,'hardeningDisable' : os.environ['hardeningDisable']/" \
--     -e "s/^\(      'LDFLAGS'.*\)/\1\n,'NIX_CFLAGS_COMPILE' : os.environ['NIX_CFLAGS_COMPILE']/" \
--     -e "s/^\(      'LDFLAGS'.*\)/\1\n,'NIX_LDFLAGS' : os.environ['NIX_LDFLAGS']/"
+   buildInputs = [
+     espeak perl python
+   ] ++ (optional stdenv.isLinux alsaLib);
  
-     scons PREFIX=$out SYSLIBS=1 install
-   '';
+-  patchPhase = ''
+-        substituteInPlace Makefile.* \
+-          --replace /usr/share $out/share
++  postPatch = ''
++    for i in Makefile.*; do
++      substituteInPlace "$i" \
++        --replace /usr/share $out/share
++    done
  
-   installPhase = ":";
+-        substituteInPlace dwespeak.sh \
+-          --replace espeak ${espeak}/bin/espeak
+-        '';
++    substituteInPlace dwespeak.sh \
++      --replace espeak ${espeak}/bin/espeak
++  '';
  
--  patches = [ ./lcms-1.17.patch ];
-+  patches = [ ./lcms-1.17.patch  ./keep-environment.patch ];
+-  installPhase = ''
+-    mkdir -p $out/bin 
+-    make INSTALLDIR=$out install
+-    '';
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
++  installFlags = [ "INSTALLDIR=$(out)" ];
  
    meta = {
-     description = "Little CMS ICC profile construction set";
-diff --git a/pkgs/tools/graphics/lprof/keep-environment.patch b/pkgs/tools/graphics/lprof/keep-environment.patch
-new file mode 100644
-index 000000000000..4dcb5b0448dd
---- /dev/null
-+++ b/pkgs/tools/graphics/lprof/keep-environment.patch
-@@ -0,0 +1,16 @@
-+--- lprof-1.11.4.1.org/SConstruct	2006-06-06 02:11:32.000000000 +0100
-++++ lprof-1.11.4.1/SConstruct	2017-08-29 12:56:13.425654683 +0100
-+@@ -22,12 +22,7 @@
-+ # opts.Add(BoolOption('qt-mt-lib', 'Flag used to set QT library to either qt-mt or qt. Value of 1 = qt-mt, 0 = qt.', 'yes'))
-+ 
-+ # setup base environemnt 
-+-env = Environment(
-+-    ENV = {
-+-      'PATH' : os.environ[ 'PATH' ],
-+-      'HOME' : os.environ[ 'HOME' ], # required for distcc
-+-      'LDFLAGS' : ''
-+-    }, options = opts)
-++env = Environment(ENV = os.environ, options = opts)
-+ 
-+ opts.Update(env)
-+ opts.Save('lprof.conf', env) # Save, so user doesn't have to 
+     description = "A Soundcard Packet TNC, APRS Digipeater, IGate, APRStt gateway";
+-    # On the page: This page will be disappearing on October 8, 2015.
+     homepage = https://github.com/wb2osz/direwolf/;
+     license = licenses.gpl2;
+     platforms = platforms.unix;
