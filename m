@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swc: remove setuid from install script
-Date: Tue, 29 Aug 2017 23:07:44 +0000
-Message-ID: <28700.merged.1504048064@nixpkgs.nixlore.dev>
-In-Reply-To: <28700@nixpkgs.nixlore.dev>
-References: <28700@nixpkgs.nixlore.dev>
+Subject: Support progress reporting in default stdenv builder
+Date: Tue, 29 Aug 2017 23:12:24 +0000
+Message-ID: <28720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28700
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28720
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5172dfd2d1e16f2f3d07787d9931baa20110613b.
+As of Nix 1.12, we have preliminary progress reporting support. It would be great to experiment with sandwiching that into our default `stdenv` builder (the one that calls `configure/make/make install`). This would cause a mass rebuild but would be a good step towards reducing build noise and improving user friendliness.
+
+We'll obviously want to do this for all sorts of language-specific builders too, but for now I'd start with the basic one.
+
+cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28720
