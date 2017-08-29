@@ -1,59 +1,50 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/62] libqalculate: 1.0.0a -> 2.0.0
-Date: Tue, 29 Aug 2017 15:12:44 +0000
-Message-ID: <28690.patch.df0ec10c51ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/62] qalculate-gtk: 1.0.0 -> 2.0.0a
+Date: Tue, 29 Aug 2017 15:12:45 +0000
+Message-ID: <28690.patch.393f1f53bef9@nixpkgs.nixlore.dev>
 In-Reply-To: <28690@nixpkgs.nixlore.dev>
 References: <28690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/df0ec10c51cee086c22ac7c01f2e79e351c94335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/393f1f53bef9540bdd9b07c6643d50cf0b82e07a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libqalculate/default.nix        | 22 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ pkgs/applications/science/math/qalculate-gtk/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
-index 2e748d266897..f16f51105d4d 100644
---- a/pkgs/development/libraries/libqalculate/default.nix
-+++ b/pkgs/development/libraries/libqalculate/default.nix
-@@ -1,19 +1,31 @@
--{ stdenv, fetchurl, cln, libxml2, glib, intltool, pkgconfig, doxygen, autoreconfHook, readline }:
-+{ stdenv, fetchurl, mpfr, libxml2, intltool, pkgconfig, doxygen,
-+  autoreconfHook, readline, libiconv, icu, curl, gnuplot, gettext }:
+diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
+index cd89fbbe1871..6b5cb452f591 100644
+--- a/pkgs/applications/science/math/qalculate-gtk/default.nix
++++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
+@@ -2,23 +2,22 @@
  
  stdenv.mkDerivation rec {
-   name = "libqalculate-${version}";
--  version = "1.0.0a";
-+  version = "2.0.0";
+   name = "qalculate-gtk-${version}";
+-  version = "1.0.0";
++  version = "2.0.0a";
  
    src = fetchurl {
-     url = "https://github.com/Qalculate/libqalculate/archive/v${version}.tar.gz";
--    sha256 = "12igmd1rn6zwrsg0mmn5pwy2bqj2gmc08iry0vcdxgzi7jc9x7ix";
-+    sha256 = "1ziw48djccsgfcjd1h3834sihr89pyb3mna096cpm47bc71saqvh";
+     url = "https://github.com/Qalculate/qalculate-gtk/archive/v${version}.tar.gz";
+-    sha256 = "08sg6kfcfdpxjsl538ba26ncm2cxzc63nlafj99ff4b46wxia57k";
++    sha256 = "0bif79wl2hi0sf4pk2b4s2xz33lj7401pygsdmxrnr5gqqq0s696";
    };
  
-   outputs = [ "out" "dev" "doc" ];
+   patchPhase = ''
+-    for fn in src/interface.cc src/main.cc; do
+-      substituteInPlace $fn --replace 'getPackageDataDir().c_str()' \"$out/share\"
+-    done
++    substituteInPlace src/main.cc --replace 'getPackageDataDir().c_str()' \"$out/share\"
+   '';
  
-   nativeBuildInputs = [ intltool pkgconfig autoreconfHook doxygen ];
--  buildInputs = [ readline ];
--  propagatedBuildInputs = [ cln libxml2 glib ];
-+  buildInputs = [ curl gettext libiconv readline ];
-+  propagatedBuildInputs = [ libxml2 mpfr icu ];
+   hardeningDisable = [ "format" ];
+ 
+   nativeBuildInputs = [ intltool pkgconfig autoreconfHook wrapGAppsHook ];
+   buildInputs = [ libqalculate gtk3 ];
 +  enableParallelBuilding = true;
-+
-+  preConfigure = ''
-+    intltoolize -f
-+  '';
-+
-+  patchPhase = ''
-+    substituteInPlace libqalculate/Calculator.cc \
-+      --replace 'commandline = "gnuplot"' 'commandline = "${gnuplot}/bin/gnuplot"' \
-+      --replace '"gnuplot -"' '"${gnuplot}/bin/gnuplot -"'
-+  '';
  
-   preBuild = ''
-     pushd docs/reference
+   meta = with stdenv.lib; {
+     description = "The ultimate desktop calculator";
