@@ -1,35 +1,39 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] containerd: 0.2.5 -> 0.2.9
-Date: Tue, 29 Aug 2017 00:22:29 +0000
-Message-ID: <28665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] containerd: 0.2.5 -> 0.2.9
+Date: Tue, 29 Aug 2017 00:22:30 +0000
+Message-ID: <28665.patch.52b56bf02dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <28665@nixpkgs.nixlore.dev>
+References: <28665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28665/commits/52b56bf02dbc9c83958c161e68e5301a1b113cd6
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28643
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/containerd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28665
-base-commit: ff3f6f38c4735a921c71412ec55068fdd89addbf
+diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+index b918177f543f..3316633e4378 100644
+--- a/pkgs/applications/virtualization/containerd/default.nix
++++ b/pkgs/applications/virtualization/containerd/default.nix
+@@ -5,13 +5,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "containerd-${version}";
+-  version = "0.2.5";
++  version = "0.2.9";
+ 
+   src = fetchFromGitHub {
+-    owner = "docker";
++    owner = "containerd";
+     repo = "containerd";
+     rev = "v${version}";
+-    sha256 = "16p8kixhzdx8afpciyf3fjx43xa3qrqpx06r5aqxdrqviw851zh8";
++    sha256 = "0rix0mv203fn3rcxmpqdpb54l1a0paqplg2xgldpd943qi1rm552";
+   };
+ 
+   buildInputs = [ removeReferencesTo go ];
