@@ -1,37 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] massif-visualizer: 0.3.90 unstable -> 0.4.0 stable
-Date: Tue, 29 Aug 2017 15:04:51 +0000
-Message-ID: <28689.patch.821f342df130@nixpkgs.nixlore.dev>
-In-Reply-To: <28689@nixpkgs.nixlore.dev>
-References: <28689@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/62] valgrind: 3.12 -> 3.13
+Date: Tue, 29 Aug 2017 15:12:30 +0000
+Message-ID: <28690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28689/commits/821f342df1307065913fc41ba16bac223e40d314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/analysis/massif-visualizer/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release notes: http://valgrind.org/docs/manual/dist.news.html
 
-diff --git a/pkgs/development/tools/analysis/massif-visualizer/default.nix b/pkgs/development/tools/analysis/massif-visualizer/default.nix
-index 79c826c08fef..f3195a23f883 100644
---- a/pkgs/development/tools/analysis/massif-visualizer/default.nix
-+++ b/pkgs/development/tools/analysis/massif-visualizer/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "massif-visualizer-${version}";
--  version = "0.3.90";
-+  version = "0.4.0";
- 
-   src = fetchurl {
--    url = "mirror://kde/unstable/massif-visualizer/${version}/src/${name}.tar.xz";
--    sha256 = "9940fa90137ca5eef08b9ec220825fadbf03db423a670a2c7fe3edab271d9922";
-+    url = "mirror://kde/stable/massif-visualizer/${version}/src/${name}.tar.xz";
-+    sha256 = "0yawzp5lw7ryjcpqkhz70q4hc5hwq5imq5lgqnwgss057zcln7z8";
-   };
- 
-   nativeBuildInputs = [ automoc4 cmake gettext perl pkgconfig ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Works well for me, but valgrind is a complicated bit of software with lots of features and platform-specific details so additional testing is probably warranted.
+
+Thought I'd put this on the queue to get things started.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28690
+base-commit: 95a4c03c7d17bff956313c3eb51df91262bec11f
