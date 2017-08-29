@@ -1,34 +1,38 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "rushmorem" <rushmore@webenchanter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lizardfs: 3.10.2 -> 3.11.3
-Date: Tue, 29 Aug 2017 15:50:44 +0000
-Message-ID: <28691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lizardfs: 3.10.2 -> 3.11.3
+Date: Tue, 29 Aug 2017 15:50:45 +0000
+Message-ID: <28691.patch.fafa1cca63d6@nixpkgs.nixlore.dev>
+In-Reply-To: <28691@nixpkgs.nixlore.dev>
+References: <28691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28691/commits/fafa1cca63d6a5d47eabe465cc3540fab8e484d6
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/lizardfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28691
-base-commit: c6cb461babfd82970f8c7f4652f23709acdddc07
+diff --git a/pkgs/tools/filesystems/lizardfs/default.nix b/pkgs/tools/filesystems/lizardfs/default.nix
+index a50d8341f6b0..0c8f05d6904d 100644
+--- a/pkgs/tools/filesystems/lizardfs/default.nix
++++ b/pkgs/tools/filesystems/lizardfs/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lizardfs-${version}";
+-  version = "3.10.2";
++  version = "3.11.3";
+ 
+   src = fetchFromGitHub {
+     owner = "lizardfs";
+     repo = "lizardfs";
+     rev = "v${version}";
+-    sha256 = "0xw6skprxw0wcbqh4yx8f8a4q00x0sfz42llqgd047bcbga1k5zg";
++    sha256 = "1njgj242vgpdqb1di321jfqk4al5lk72x2iyp0nldy7h6r98l2ww";
+   };
+ 
+   buildInputs = 
