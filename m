@@ -1,51 +1,49 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Wei Tang" <hi@that.world>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/62] fstrm: 0.3.1 -> 0.3.2
-Date: Tue, 29 Aug 2017 15:13:17 +0000
-Message-ID: <28690.patch.263978219cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/62] go-ethereum-classic: 3.5.0 -> 3.5.86
+Date: Tue, 29 Aug 2017 15:13:18 +0000
+Message-ID: <28690.patch.6da8f82d6bcf@nixpkgs.nixlore.dev>
 In-Reply-To: <28690@nixpkgs.nixlore.dev>
 References: <28690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/263978219cf570d57d61377d14f73b5a38e295cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/6da8f82d6bcf572ff312a26fa2157c241139fe74
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fstrm/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../applications/altcoins/go-ethereum-classic/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/fstrm/default.nix b/pkgs/development/libraries/fstrm/default.nix
-index 3700b6f63551..9c4bf00347c4 100644
---- a/pkgs/development/libraries/fstrm/default.nix
-+++ b/pkgs/development/libraries/fstrm/default.nix
-@@ -1,20 +1,24 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libevent }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libevent, openssl }:
+diff --git a/pkgs/applications/altcoins/go-ethereum-classic/default.nix b/pkgs/applications/altcoins/go-ethereum-classic/default.nix
+index 3687905ae57a..37d6264d82f3 100644
+--- a/pkgs/applications/altcoins/go-ethereum-classic/default.nix
++++ b/pkgs/applications/altcoins/go-ethereum-classic/default.nix
+@@ -2,16 +2,15 @@
  
- stdenv.mkDerivation rec {
-   name = "fstrm-${version}";
--  version = "0.3.1";
-+  version = "0.3.2";
+ buildGoPackage rec {
+   name = "go-ethereum-classic-${version}";
+-  version = "3.5.0";
+-  rev = "402c1700fbefb9512e444b32fe12c2d674638ddb";
++  version = "3.5.86";
  
-   src = fetchFromGitHub {
-     owner = "farsightsec";
-     repo = "fstrm";
-     rev = "v${version}";
--    sha256 = "1n8hpywjgkzm0xh0hvryf5r6v2sbpgr3qy0grxq9yha7kqcam4f3";
-+    sha256 = "135m0d4z1wbiaazs3bh6z53a35mgs33gvfki8pl4xfaw9cfcfpd2";
+   goPackagePath = "github.com/ethereumproject/go-ethereum";
+   subPackages = [ "cmd/evm" "cmd/geth" ];
+ 
+   src = fetchgit {
+-    inherit rev;
++    rev = "v${version}";
+     url = "https://github.com/ethereumproject/go-ethereum";
+-    sha256 = "15wji12wqcrgsb1glwwz4jv7rsas71bbxh7750iv2phn7jivm0fi";
++    sha256 = "1k59hl3qvx4422zqlp259566fnxq5bs67jhm0v6a1zfr1k8iqzwh";
    };
  
-   outputs = [ "bin" "out" "dev" ];
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  buildInputs = [ libevent ];
-+  buildInputs = [ libevent openssl ];
-+
-+  preBuild = ''
-+    NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -L${openssl}/lib"
-+  '';
- 
-   doCheck = true;
- 
+   goDeps = ./deps.nix;
+@@ -20,5 +19,6 @@ buildGoPackage rec {
+     description = "Golang implementation of Ethereum Classic";
+     homepage = https://github.com/ethereumproject/go-ethereum;
+     license = with lib.licenses; [ lgpl3 gpl3 ];
++    maintainers = with lib.maintainers; [ sorpaas ];
+   };
+ }
