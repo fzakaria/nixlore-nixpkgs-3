@@ -1,17 +1,30 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] awsebcli: init at 3.10.5
-Date: Tue, 29 Aug 2017 08:08:20 +0000
-Message-ID: <28428.r59158291@nixpkgs.nixlore.dev>
-In-Reply-To: <28428@nixpkgs.nixlore.dev>
-References: <28428@nixpkgs.nixlore.dev>
+Subject: Re: emacs: pdf-tools binary server no longer installed
+Date: Tue, 29 Aug 2017 08:23:24 +0000
+Message-ID: <28468.c325591079@nixpkgs.nixlore.dev>
+In-Reply-To: <28468@nixpkgs.nixlore.dev>
+References: <28468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28428#pullrequestreview-59158291
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28468#issuecomment-325591079
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hi, in my configuration.nix I have:
 
-`package_V_V` is indeed the way forward.
+```
+environment.systemPackages = with pkgs.emacs25PackagesNg; [
+melpaPackages.pdf-tools 
+# other packages
+];
+```
+
+and in init.el
+```
+
+(use-package pdf-tools :defer t
+  :mode "\\.pdf$"
+  :config (pdf-tools-install))
+```
