@@ -1,71 +1,35 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shallot: init at 0.0.3
-Date: Tue, 29 Aug 2017 21:48:21 +0000
-Message-ID: <28715.patch.41aaeef570e4@nixpkgs.nixlore.dev>
-In-Reply-To: <28715@nixpkgs.nixlore.dev>
-References: <28715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: 1.19.3 -> 1.19.4
+Date: Tue, 29 Aug 2017 21:54:41 +0000
+Message-ID: <28716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28715/commits/41aaeef570e4b6c009f3a84abf6577582cf91deb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28716
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/shallot/default.nix | 32 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/misc/shallot/default.nix
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/tools/misc/shallot/default.nix b/pkgs/tools/misc/shallot/default.nix
-new file mode 100644
-index 000000000000..279de83e817a
---- /dev/null
-+++ b/pkgs/tools/misc/shallot/default.nix
-@@ -0,0 +1,32 @@
-+{ 
-+  stdenv, fetchFromGitHub,
-+  openssl
-+}:
-+
-+let 
-+  version = "0.0.3";
-+in stdenv.mkDerivation {
-+  name = "shallot-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "katmagic";
-+    repo = "Shallot";
-+    rev = "shallot-${version}";
-+    sha256 = "0cjafdxvjkwb9vyifhh11mw0la7yfqswqwqmrfp1fy9jl7m0il9k";
-+  };
-+
-+  buildInputs = [ openssl ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp ./shallot $out/bin/
-+  '';
-+
-+  meta = {
-+    description = "Shallot allows you to create customized .onion addresses for your hidden service";
-+
-+    license = stdenv.lib.licenses.mit;
-+    homepage = https://github.com/katmagic/Shallot;
-+    platforms = stdenv.lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 94b1c68804c9..626e96f78cff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7303,6 +7303,8 @@ with pkgs;
-   sbt-with-scala-native = callPackage ../development/tools/build-managers/sbt/scala-native.nix { };
-   simpleBuildTool = sbt;
- 
-+  shallot = callPackage ../tools/misc/shallot { };
-+
-   shards = callPackage ../development/tools/build-managers/shards { };
- 
-   shellcheck = haskell.lib.justStaticExecutables haskellPackages.ShellCheck;
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28716
+base-commit: 1160be027b89136f0f82f7e9f1c664be903af13d
