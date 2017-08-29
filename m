@@ -1,36 +1,52 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Mednafen: 0.9.38.7 -> 0.9.47
-Date: Tue, 29 Aug 2017 03:18:04 +0000
-Message-ID: <28668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Mednafen-server: change download location
+Date: Tue, 29 Aug 2017 03:18:05 +0000
+Message-ID: <28668.patch.18df335c17d6@nixpkgs.nixlore.dev>
+In-Reply-To: <28668@nixpkgs.nixlore.dev>
+References: <28668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28668/commits/18df335c17d63a45651c5fef52f2cf4e080a9709
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Also, update mednafen-server expression.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+And some minor modifications
 ---
+ pkgs/misc/emulators/mednafen/server.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28668
-base-commit: d25134b196ea6dba3c55da33fac48fad18184747
+diff --git a/pkgs/misc/emulators/mednafen/server.nix b/pkgs/misc/emulators/mednafen/server.nix
+index 3854caf22423..91a74171da9a 100644
+--- a/pkgs/misc/emulators/mednafen/server.nix
++++ b/pkgs/misc/emulators/mednafen/server.nix
+@@ -2,22 +2,22 @@
+ 
+ stdenv.mkDerivation rec {
+ 
+-  name = "mednafen-server-${meta.version}";
++  name = "mednafen-server-${version}";
++  version = "0.5.2";
+ 
+   src = fetchurl {
+-    url = "http://mednafen.fobby.net/releases/files/${name}.tar.gz";
+-    sha256="06fal6hwrb8gw94yp7plhcz55109128cgp35m7zs5vvjf1zfhcs9";
++    url = "https://mednafen.github.io/releases/files/mednafen-server-0.5.2.tar.xz";
++    sha256 = "0xm7dj5nwnrsv69r72rcnlw03jm0l8rmrg3s05gjfvxyqmlb36dq";
+   };
+ 
+   postInstall = ''
+-    mkdir -p $out/share/$name 
++    mkdir -p $out/share/$name
+     install -m 644 -t $out/share/$name standard.conf
+   '';
+ 
+   meta = with stdenv.lib; {
+-    version = "0.5.2";
+     description = "Netplay server for Mednafen";
+-    homepage = http://mednafen.sourceforge.net/;
++    homepage = http://mednafen.github.io/;
+     license = licenses.gpl2;
+     maintainers = [ maintainers.AndersonTorres ];
+     platforms = platforms.linux;
