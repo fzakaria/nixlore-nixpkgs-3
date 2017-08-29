@@ -1,42 +1,42 @@
-From: "Hoang Xuan Phu" <phuhimself@phunehehe.net>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.withPackages: ignore collisions
-Date: Tue, 29 Aug 2017 02:07:45 +0000
-Message-ID: <28666.patch.449bdf0813c8@nixpkgs.nixlore.dev>
-In-Reply-To: <28666@nixpkgs.nixlore.dev>
-References: <28666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Desmume: fix gcc6
+Date: Tue, 29 Aug 2017 02:12:38 +0000
+Message-ID: <28667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28666/commits/449bdf0813c890306d6c4ceb5b21969b1faac6f4
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28667
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some Python packages have paths that will otherwise collide. As an
-example:
+Fix a gcc6 compilation problem
 
-```
-nix-build --no-out-link --expr '(import ./. {}).python.withPackages (ps: with ps; [pylint pytest])'
-these derivations will be built:
-  /nix/store/p45ffzp7h06vsp76lss76mvrz0xc10z2-python-2.7.13-env.drv
-building path(s) ‘/nix/store/j1dvlk4207vi7szx41jjipbafyxyi6h7-python-2.7.13-env’
-collision between `/nix/store/r8vhvakvxac14rggwfxddyqhhpwsn5pf-python2.7-logilab-common-0.63.2/bin/.pytest-wrapped' and `/nix/store/8mv8wrrmnads4lqmh0nic1xfdgwdvdxx-python2.7-pytest-3.0.7/bin/.pytest-wrapped'
-builder for ‘/nix/store/p45ffzp7h06vsp76lss76mvrz0xc10z2-python-2.7.13-env.drv’ failed with exit code 25
-error: build of ‘/nix/store/p45ffzp7h06vsp76lss76mvrz0xc10z2-python-2.7.13-env.drv’ failed
-```
+###### Motivation for this change
+
+Fix Hydra failure described in #28643
+
+Applying a patch by Debian developers to fix a GCC6 problem.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/python/with-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/with-packages.nix b/pkgs/development/interpreters/python/with-packages.nix
-index e1de0b2ee4ca..5083b8abffc9 100644
---- a/pkgs/development/interpreters/python/with-packages.nix
-+++ b/pkgs/development/interpreters/python/with-packages.nix
-@@ -1,3 +1,6 @@
- { buildEnv, pythonPackages }:
- 
--f: let packages = f pythonPackages; in buildEnv.override { extraLibs = packages; }
-+f: let packages = f pythonPackages; in buildEnv.override {
-+  extraLibs = packages;
-+  ignoreCollisions = true;
-+}
+Additional reminder: a experimental "github" version is also available, but marked as "broken" because of desmume gtk bug,.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28667
+base-commit: c8f43edaf5ed74ced224f3a485006d6aafdc0031
