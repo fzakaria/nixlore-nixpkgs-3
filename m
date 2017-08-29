@@ -1,39 +1,70 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/62] containerd: 0.2.5 -> 0.2.9
-Date: Tue, 29 Aug 2017 15:12:38 +0000
-Message-ID: <28690.patch.52b56bf02dbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/62] python.pkgs.zetup: init at 0.2.34
+Date: Tue, 29 Aug 2017 15:12:39 +0000
+Message-ID: <28690.patch.b57deb82421b@nixpkgs.nixlore.dev>
 In-Reply-To: <28690@nixpkgs.nixlore.dev>
 References: <28690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/52b56bf02dbc9c83958c161e68e5301a1b113cd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/b57deb82421b8353a662c0ce55b38de882649dd9
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(needed as dependency for moretools)
 ---
- pkgs/applications/virtualization/containerd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/zetup/default.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zetup/default.nix
 
-diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
-index b918177f543f..3316633e4378 100644
---- a/pkgs/applications/virtualization/containerd/default.nix
-+++ b/pkgs/applications/virtualization/containerd/default.nix
-@@ -5,13 +5,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   name = "containerd-${version}";
--  version = "0.2.5";
-+  version = "0.2.9";
- 
-   src = fetchFromGitHub {
--    owner = "docker";
-+    owner = "containerd";
-     repo = "containerd";
-     rev = "v${version}";
--    sha256 = "16p8kixhzdx8afpciyf3fjx43xa3qrqpx06r5aqxdrqviw851zh8";
-+    sha256 = "0rix0mv203fn3rcxmpqdpb54l1a0paqplg2xgldpd943qi1rm552";
+diff --git a/pkgs/development/python-modules/zetup/default.nix b/pkgs/development/python-modules/zetup/default.nix
+new file mode 100644
+index 000000000000..66a4718fe9e7
+--- /dev/null
++++ b/pkgs/development/python-modules/zetup/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, setuptools_scm, pathpy, nbconvert
++, pytest }:
++
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "zetup";
++  version = "0.2.34";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0k4lm51b5qjy7yxy3n5z8vc5hlvjcsfsvwjgqzkr0pisysar1kpf";
++  };
++
++  checkPhase = ''
++    py.test test
++  '';
++
++  buildInputs = [ pytest pathpy nbconvert ];
++  propagatedBuildInputs = [ setuptools_scm ];
++
++  meta = with stdenv.lib; {
++    description = ''
++      Zimmermann's Extensible Tools for Unified Project setups
++    '';
++    homepage = https://github.com/zimmermanncode/zetup;
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 74d874205027..8eeeac3ead72 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -24556,6 +24556,8 @@ EOF
+     };
    };
  
-   buildInputs = [ removeReferencesTo go ];
++  zetup = callPackage ../development/python-modules/zetup { };
++
+   zope_broken = buildPythonPackage rec {
+     name = "zope.broken-3.6.0";
+ 
