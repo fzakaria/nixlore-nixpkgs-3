@@ -1,35 +1,43 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ply: Allow building for git-fetched kernels
-Date: Tue, 29 Aug 2017 00:12:42 +0000
-Message-ID: <28664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ply: Allow building for git-fetched kernels
+Date: Tue, 29 Aug 2017 00:12:43 +0000
+Message-ID: <28664.patch.56beae4db6c0@nixpkgs.nixlore.dev>
+In-Reply-To: <28664@nixpkgs.nixlore.dev>
+References: <28664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28664/commits/56beae4db6c00b493c1dcdabd7a63721bb852e77
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28643
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/ply/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28664
-base-commit: ff3f6f38c4735a921c71412ec55068fdd89addbf
+diff --git a/pkgs/os-specific/linux/ply/default.nix b/pkgs/os-specific/linux/ply/default.nix
+index a9c84516ef84..8ae731892768 100644
+--- a/pkgs/os-specific/linux/ply/default.nix
++++ b/pkgs/os-specific/linux/ply/default.nix
+@@ -16,9 +16,17 @@ in stdenv.mkDerivation {
+   };
+ 
+   preAutoreconf = ''
+-    # ply wants to install header fails to its build directory
+-    # use 7z to handle multiple archive formats transparently
+-    7z x ${kernel.src} -so | 7z x -aoa -si -ttar
++    # If kernel sources are a folder (i.e. fetched from git), we just copy them in
++    # Since they are owned by uid 0 and read-only, we need to fix permissions
++    if [ -d ${kernel.src} ]; then
++      cp -r ${kernel.src} linux-${kernel.version}
++      chown -R $(whoami): linux-${kernel.version}
++      chmod -R a+w linux-${kernel.version}
++    else
++      # ply wants to install header files to its build directory
++      # use 7z to handle multiple archive formats transparently
++      7z x ${kernel.src} -so | 7z x -aoa -si -ttar
++    fi
+ 
+     configureFlagsArray+=(--with-kerneldir=$(echo $(pwd)/linux-*))
+     ./autogen.sh --prefix=$out
