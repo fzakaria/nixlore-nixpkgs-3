@@ -1,15 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: 4.0.1 -> 5.0.0rc2
-Date: Tue, 29 Aug 2017 12:38:39 +0000
-Message-ID: <28410.c325650682@nixpkgs.nixlore.dev>
-In-Reply-To: <28410@nixpkgs.nixlore.dev>
-References: <28410@nixpkgs.nixlore.dev>
+Subject: Re: Haskell: Nonsensical paths are generated into setup-config
+Date: Tue, 29 Aug 2017 14:43:04 +0000
+Message-ID: <28301.c325686479@nixpkgs.nixlore.dev>
+In-Reply-To: <28301@nixpkgs.nixlore.dev>
+References: <28301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28410#issuecomment-325650682
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28301#issuecomment-325686479
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are the rc3 hashes: https://github.com/andrewrk/nixpkgs/commit/f18e59cb0769b750f1919c5786101a76818a783c
+@mdorman The generic Haskell builder passes all kinds of flags to Cabal. It is not clear to me whether it passes some wrong/unnecessary flags in this case, or if it passes the right ones but Cabal does the wrong thing with them.
