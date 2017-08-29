@@ -1,40 +1,15 @@
-From: "Victor Calvert" <calvertvl@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/62] loccount: 1.0 -> 1.1
-Date: Tue, 29 Aug 2017 15:12:58 +0000
-Message-ID: <28690.patch.51c713c538fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/62] Merge pull request #28578 from kevincox/qb
+Date: Tue, 29 Aug 2017 15:12:59 +0000
+Message-ID: <28690.patch.4b8435dceeeb@nixpkgs.nixlore.dev>
 In-Reply-To: <28690@nixpkgs.nixlore.dev>
 References: <28690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/51c713c538fbe055ea10a7cef321541ef506f9f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/4b8435dceeeb2fd4bf69da2d9271641d599c34c3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/loccount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/loccount/default.nix b/pkgs/development/tools/misc/loccount/default.nix
-index d0458c304679..ad4e5d112d1e 100644
---- a/pkgs/development/tools/misc/loccount/default.nix
-+++ b/pkgs/development/tools/misc/loccount/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, buildGoPackage, fetchFromGitLab }:
- buildGoPackage rec {
-   name = "loccount-${version}";
--  version = "1.0";
-+  version = "1.1";
- 
-   goPackagePath = "gitlab.com/esr/loccount";
-   excludedPackages = "tests";
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "esr";
-     repo = "loccount";
-     rev = version;
--    sha256 = "081wf7fckn76m4x0jwq4h2fsbhpb6f67dha77ni3p6wg7q6sihqx";
-+    sha256 = "1wx31hraxics8x8w42jy5b10wdx1368zp2p6gplcfmpjssf9pacr";
-   };
- 
-   meta = with stdenv.lib; {
+[nixlore: commit 4b8435dceeeb2fd4bf69da2d9271641d599c34c3 is a merge and has no patch of its own.]
