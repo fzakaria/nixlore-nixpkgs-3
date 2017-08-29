@@ -1,35 +1,34 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Kdeframeworks prison: Require at least Qt 5.7
-Date: Tue, 29 Aug 2017 12:35:29 +0000
-Message-ID: <28686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Kdeframeworks prison: Require at least Qt 5.7
+Date: Tue, 29 Aug 2017 12:35:30 +0000
+Message-ID: <28686.patch.0118ff09404b@nixpkgs.nixlore.dev>
+In-Reply-To: <28686@nixpkgs.nixlore.dev>
+References: <28686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28686/commits/0118ff09404ba1503268ee870d2aab9d1aeef08a
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Progress on: https://github.com/NixOS/nixpkgs/issues/28643
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/kde-frameworks/prison.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28686
-base-commit: 09eb4adf91e80ce44953894cf8126aa02377e514
+diff --git a/pkgs/development/libraries/kde-frameworks/prison.nix b/pkgs/development/libraries/kde-frameworks/prison.nix
+index 2d86f3fbf051..404c8cf4d2fc 100644
+--- a/pkgs/development/libraries/kde-frameworks/prison.nix
++++ b/pkgs/development/libraries/kde-frameworks/prison.nix
+@@ -6,7 +6,10 @@
+ 
+ mkDerivation {
+   name = "prison";
+-  meta = { maintainers = [ lib.maintainers.ttuegel ]; };
++  meta = { 
++    maintainers = [ lib.maintainers.ttuegel ];
++    broken = builtins.compareVersions qtbase.version "5.7.0" < 0;
++  };
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ libdmtx qrencode ];
+   propagatedBuildInputs = [ qtbase ];
