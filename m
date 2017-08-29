@@ -1,27 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sorpaas" <sorpaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add behave
-Date: Tue, 29 Aug 2017 07:54:31 +0000
-Message-ID: <28628.rc135717659@nixpkgs.nixlore.dev>
-In-Reply-To: <28628.rc135717530@nixpkgs.nixlore.dev>
-References: <28628@nixpkgs.nixlore.dev> <28628.rc135717530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] litecoin: 0.13.2.1 -> 0.14.2
+Date: Tue, 29 Aug 2017 07:55:13 +0000
+Message-ID: <28672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28628#discussion_r135717659
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28672
+X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/parse-type/default.nix b/pkgs/development/python-modules/parse-type/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "parse_type";
-> +    sha256 = "3dd0b323bafcb8c25e000ce5589042a1c99cba9c3bec77b9f591e46bc9606147";
-> +  };
-> +
-> +  patches = [
-> +    (fetchpatch {
+###### Motivation for this change
 
-Oh, nevermind, the patch name clarifies it.
+litecoin: 0.13.2.1 -> 0.14.2
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28672
+base-commit: e1f755e44faa5745ad3a8b18e18017e77dfbe67c
