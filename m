@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlmap: 1.0.11 -> 1.1
-Date: Tue, 29 Aug 2017 12:29:22 +0000
-Message-ID: <28314.c325648531@nixpkgs.nixlore.dev>
-In-Reply-To: <28314@nixpkgs.nixlore.dev>
-References: <28314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: 4.0.1 -> 5.0.0rc2
+Date: Tue, 29 Aug 2017 12:38:39 +0000
+Message-ID: <28410.c325650682@nixpkgs.nixlore.dev>
+In-Reply-To: <28410@nixpkgs.nixlore.dev>
+References: <28410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28314#issuecomment-325648531
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28410#issuecomment-325650682
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That will be difficult, I think, but we should find some way to improve it.  As announced, staging is for non-breaking changes only, but in practice it's difficult to always use it that way.  (Because one doesn't have any darwin machines, for example.)
+Here are the rc3 hashes: https://github.com/andrewrk/nixpkgs/commit/f18e59cb0769b750f1919c5786101a76818a783c
