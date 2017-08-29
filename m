@@ -1,15 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 3.3.13 -> 3.3.15
-Date: Tue, 29 Aug 2017 10:09:13 +0000
-Message-ID: <28578.merged.1504001353@nixpkgs.nixlore.dev>
-In-Reply-To: <28578@nixpkgs.nixlore.dev>
-References: <28578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] loccount: 1.0 -> 1.1
+Date: Tue, 29 Aug 2017 10:17:57 +0000
+Message-ID: <28675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28578
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28675
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b8435dceeeb2fd4bf69da2d9271641d599c34c3.
+###### Motivation for this change
+
+Version bump.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] [Does not apply] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28675
+base-commit: 4b8435dceeeb2fd4bf69da2d9271641d599c34c3
