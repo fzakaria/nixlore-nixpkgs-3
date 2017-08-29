@@ -1,30 +1,17 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: pdf-tools binary server no longer installed
-Date: Tue, 29 Aug 2017 08:23:24 +0000
-Message-ID: <28468.c325591079@nixpkgs.nixlore.dev>
-In-Reply-To: <28468@nixpkgs.nixlore.dev>
-References: <28468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlmap: 1.0.11 -> 1.1
+Date: Tue, 29 Aug 2017 08:52:35 +0000
+Message-ID: <28314.c325599166@nixpkgs.nixlore.dev>
+In-Reply-To: <28314@nixpkgs.nixlore.dev>
+References: <28314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28468#issuecomment-325591079
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28314#issuecomment-325599166
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, in my configuration.nix I have:
+Ew, this conflicted with 7a6b150f94b, /cc @FRidh & @Mic92.  I resolved now for the other commit, but I mainly didn't want to spend much time resolving conflicts between staging and master that are unrelated to my changes.  There were more conflicts, usually trivial where I went for `fetchPypi` over `fetchurl`.
 
-```
-environment.systemPackages = with pkgs.emacs25PackagesNg; [
-melpaPackages.pdf-tools 
-# other packages
-];
-```
-
-and in init.el
-```
-
-(use-package pdf-tools :defer t
-  :mode "\\.pdf$"
-  :config (pdf-tools-install))
-```
+A couple more complex cases: for mitmproxy I took the version from 27ac74daa586 and not 19183d17ed; for flask-testing I took 9b65bc9649 over d58e1f1c7b (different hashes! so I tested).
