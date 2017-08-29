@@ -1,91 +1,104 @@
-From: "Andrew Cobb" <andrew.cobb@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kupfer: init at 319
-Date: Tue, 29 Aug 2017 22:58:45 +0000
-Message-ID: <28719.patch.3a3ea0921ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] kupfer: wrap with wrapGAppsHook
+Date: Tue, 29 Aug 2017 22:58:46 +0000
+Message-ID: <28719.patch.c9b56dd03696@nixpkgs.nixlore.dev>
 In-Reply-To: <28719@nixpkgs.nixlore.dev>
 References: <28719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28719/commits/3a3ea0921ba85e6e861d775563be660a80c0367b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28719/commits/c9b56dd03696913f9655beb77f3aea049c05ba6d
 X-GitHub-Login: cobbal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kupfer/default.nix | 52 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/misc/kupfer/default.nix
+ pkgs/applications/misc/kupfer/default.nix | 49 ++++++++++++++---------
+ 1 file changed, 31 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/applications/misc/kupfer/default.nix b/pkgs/applications/misc/kupfer/default.nix
-new file mode 100644
-index 000000000000..3f0affe41094
---- /dev/null
+index 3f0affe41094..5313713eacff 100644
+--- a/pkgs/applications/misc/kupfer/default.nix
 +++ b/pkgs/applications/misc/kupfer/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, stdenv
-+, makeWrapper
-+, fetchurl
-+, intltool
-+, python3Packages
-+, gtk3
-+, dbus
-+, libwnck3
-+, keybinder3
-+, hicolor_icon_theme
-+}:
+@@ -1,5 +1,4 @@
+-{ lib
+-, stdenv
++{ stdenv
+ , makeWrapper
+ , fetchurl
+ , intltool
+@@ -9,44 +8,58 @@
+ , libwnck3
+ , keybinder3
+ , hicolor_icon_theme
++, wrapGAppsHook
+ }:
+ 
+-let inherit (python3Packages) mkPythonDerivation pygobject3 pyxdg dbus-python docutils;
+-in  mkPythonDerivation rec {
++with python3Packages;
 +
-+let inherit (python3Packages) mkPythonDerivation pygobject3 pyxdg dbus-python docutils;
-+in  mkPythonDerivation rec {
-+  name = "kupfer-${version}";
-+  version = "319";
-+  # Since this is an application, don't prefix it with python3.x-
-+  namePrefix = "";
-+
-+  src = fetchurl {
-+    url = "https://github.com/kupferlauncher/kupfer/releases/download/v${version}/kupfer-v${version}.tar.xz";
-+    sha256 = "0c9xjx13r8ckfr4az116bhxsd3pk78v04c3lz6lqhraak0rp4d92";
-+  };
-+
-+  buildInputs = [ intltool hicolor_icon_theme docutils ];
-+  propagatedBuildInputs = [ pygobject3 gtk3 pyxdg dbus dbus-python libwnck3 keybinder3 ];
-+
-+  configurePhase = ''
-+    ./waf configure --prefix=$prefix
-+  '';
-+
-+  buildPhase = ''
-+    ./waf
-+  '';
-+
-+  installPhase = ''
-+    ./waf install
-+
-+    # TODO: we're capturing unneeded build inputs here...
-+    wrapProgram $out/bin/kupfer \
-+        --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
-+        --prefix PYTHONPATH : "$PYTHONPATH" \
-+        --set PYTHONNOUSERSITE 1
-+  '';
-+
-+  meta = with lib; {
-+    description = "A smart, quick launcher";
-+    homepage    = "https://kupferlauncher.github.io/";
-+    license     = licenses.gpl3;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 94b1c68804c9..6fa64ec13218 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14976,6 +14976,8 @@ with pkgs;
-     go = go_1_7;
++buildPythonApplication rec {
+   name = "kupfer-${version}";
+   version = "319";
+-  # Since this is an application, don't prefix it with python3.x-
+-  namePrefix = "";
+ 
+   src = fetchurl {
+     url = "https://github.com/kupferlauncher/kupfer/releases/download/v${version}/kupfer-v${version}.tar.xz";
+     sha256 = "0c9xjx13r8ckfr4az116bhxsd3pk78v04c3lz6lqhraak0rp4d92";
    };
  
-+  kupfer = callPackage ../applications/misc/kupfer { };
-+
-   lame = callPackage ../development/libraries/lame { };
+-  buildInputs = [ intltool hicolor_icon_theme docutils ];
+-  propagatedBuildInputs = [ pygobject3 gtk3 pyxdg dbus dbus-python libwnck3 keybinder3 ];
++  nativeBuildInputs = [ wrapGAppsHook intltool ];
++  buildInputs = [ hicolor_icon_theme docutils libwnck3 keybinder3 ];
++  propagatedBuildInputs = [ pygobject3 gtk3 pyxdg dbus-python ];
  
-   larswm = callPackage ../applications/window-managers/larswm { };
+   configurePhase = ''
+-    ./waf configure --prefix=$prefix
++    runHook preConfigure
++    python ./waf configure --prefix=$prefix
++    runHook postConfigure
+   '';
+ 
+   buildPhase = ''
+-    ./waf
++    runHook preBuild
++    python ./waf
++    runHook postBuild
+   '';
+ 
+-  installPhase = ''
+-    ./waf install
++  installPhase = let
++    pythonPath = (stdenv.lib.concatMapStringsSep ":"
++      (m: "${m}/lib/${python.libPrefix}/site-packages")
++      propagatedBuildInputs);
++  in ''
++    runHook preInstall
++    python ./waf install
++
++    gappsWrapperArgs+=(
++      "--prefix" "PYTHONPATH" : pythonPath
++      "--set" "PYTHONNOUSERSITE" "1"
++    )
+ 
+-    # TODO: we're capturing unneeded build inputs here...
+-    wrapProgram $out/bin/kupfer \
+-        --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
+-        --prefix PYTHONPATH : "$PYTHONPATH" \
+-        --set PYTHONNOUSERSITE 1
++    runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  doCheck = false; # no tests
++
++  meta = with stdenv.lib; {
+     description = "A smart, quick launcher";
+     homepage    = "https://kupferlauncher.github.io/";
+     license     = licenses.gpl3;
++    platforms   = platforms.linux;
+   };
+ }
