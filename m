@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moretools: fix build and 0.1a41 -> 0.1.8
-Date: Tue, 29 Aug 2017 09:38:07 +0000
-Message-ID: <28670.merged.1503999487@nixpkgs.nixlore.dev>
-In-Reply-To: <28670@nixpkgs.nixlore.dev>
-References: <28670@nixpkgs.nixlore.dev>
+Subject: Re: gnome-shell doesn't build because of gjs-internals dependency
+Date: Tue, 29 Aug 2017 09:40:30 +0000
+Message-ID: <28658.c325611514@nixpkgs.nixlore.dev>
+In-Reply-To: <28658@nixpkgs.nixlore.dev>
+References: <28658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28670
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28658#issuecomment-325611514
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c80497312641a98f3516bdebabcb221e80719eb1.
+The months-old change disappeared in a recent merge staging->master 6bbc3a0b245.  I wonder if there were more mistakes in there.
