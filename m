@@ -1,60 +1,72 @@
 From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Openshot: 2.3.1 -> 2.3.4
-Date: Tue, 29 Aug 2017 10:33:55 +0000
-Message-ID: <28677.patch.75f86ae83114@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libopenshot: 0.1.4 -> 0.1.7
+Date: Tue, 29 Aug 2017 10:33:56 +0000
+Message-ID: <28677.patch.f5f0d8389015@nixpkgs.nixlore.dev>
 In-Reply-To: <28677@nixpkgs.nixlore.dev>
 References: <28677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28677/commits/75f86ae83114e37229cf9cd84118f811ff4f1115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28677/commits/f5f0d8389015fe93d376a0cfbd1c6344ea04b33e
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removes ruby to fix compilation errors.
 ---
- pkgs/applications/video/openshot-qt/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix                 | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../applications/video/openshot-qt/libopenshot.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
-index f67ab412c26e..86b8dab7f1f2 100644
---- a/pkgs/applications/video/openshot-qt/default.nix
-+++ b/pkgs/applications/video/openshot-qt/default.nix
-@@ -4,20 +4,20 @@
+diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
+index b45460c426cc..02a19c935e73 100644
+--- a/pkgs/applications/video/openshot-qt/libopenshot.nix
++++ b/pkgs/applications/video/openshot-qt/libopenshot.nix
+@@ -1,34 +1,32 @@
+-{ stdenv, fetchFromGitHub
++{ stdenv, fetchFromGitHub, fetchpatch
+ , pkgconfig, cmake, doxygen
+ , libopenshot-audio, imagemagick, ffmpeg
+-, swig, python3, ruby
++, swig, python3
+ , unittest-cpp, cppzmq, czmqpp
+ , qtbase, qtmultimedia }:
  
- python3Packages.buildPythonApplication rec {
-   name = "openshot-qt-${version}";
--  version = "2.3.1";
-+  version = "2.3.4";
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libopenshot-${version}";
+-  version = "0.1.4";
++  version = "0.1.7";
  
    src = fetchFromGitHub {
      owner = "OpenShot";
-     repo = "openshot-qt";
+     repo = "libopenshot";
      rev = "v${version}";
--    sha256 = "10j3p10q66m9nhzcd8315q1yiqscidkjbm474mllw7c281vacvzw";
-+    sha256 = "026zxvg5mij49g021hipv3hspsx8m5bs4v9pm2axqw6rvszjk90z";
+-    sha256 = "1mqci103kn4l7w8i9kqzi705kxn4q596vw0sh05r1w5nbyjwcyp6";
++    sha256 = "1dk40qild8d3s99p2kkm0mjvxfxrz2wns7ij1brzqmcdnaxqdhlp";
    };
  
-   nativeBuildInputs = [ doxygen wrapGAppsHook ];
+   patchPhase = ''
+     sed -i 's/{UNITTEST++_INCLUDE_DIR}/ENV{UNITTEST++_INCLUDE_DIR}/g' tests/CMakeLists.txt
+     sed -i 's/{_REL_PYTHON_MODULE_PATH}/ENV{_REL_PYTHON_MODULE_PATH}/g' src/bindings/python/CMakeLists.txt
+-    sed -i 's/{RUBY_VENDOR_ARCH_DIR}/ENV{RUBY_VENDOR_ARCH_DIR}/g' src/bindings/ruby/CMakeLists.txt
+     export _REL_PYTHON_MODULE_PATH=$(toPythonPath $out)
+-    export RUBY_VENDOR_ARCH_DIR=$out/lib/ruby/site-packages
+   '';
  
-   buildInputs = [ gtk3 ];
+   nativeBuildInputs = [ pkgconfig cmake doxygen ];
  
--  propagatedBuildInputs = with python3Packages; [ libopenshot pyqt5 sip httplib2 pyzmq ];
-+  propagatedBuildInputs = with python3Packages; [ libopenshot pyqt5 requests sip httplib2 pyzmq ];
+   buildInputs =
+-  [ imagemagick ffmpeg swig python3 ruby unittest-cpp
++  [ imagemagick ffmpeg swig python3 unittest-cpp
+     cppzmq czmqpp qtbase qtmultimedia ];
  
+   LIBOPENSHOT_AUDIO_DIR = "${libopenshot-audio}";
+@@ -36,6 +34,8 @@ stdenv.mkDerivation rec {
  
-   preConfigure = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8fb970357945..33e14148c26c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5747,7 +5747,7 @@ with pkgs;
-   jre = jre8;
-   jre_headless = jre8_headless;
+   doCheck = false;
  
--  openshot-qt = libsForQt56.callPackage ../applications/video/openshot-qt { };
-+  openshot-qt = libsForQt5.callPackage ../applications/video/openshot-qt { };
- 
-   oraclejdk = pkgs.jdkdistro true false;
- 
++  cmakeFlags = [ "-DENABLE_RUBY=OFF" ];
++
+   meta = {
+     homepage = http://openshot.org/;
+     description = "Free, open-source video editor library";
