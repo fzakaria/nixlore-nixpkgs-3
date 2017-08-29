@@ -1,40 +1,28 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis: 2.18.10 -> 2.18.12
-Date: Tue, 29 Aug 2017 13:26:21 +0000
-Message-ID: <28688.patch.fdf6090e0f84@nixpkgs.nixlore.dev>
-In-Reply-To: <28688@nixpkgs.nixlore.dev>
-References: <28688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ipfs improvements
+Date: Tue, 29 Aug 2017 13:28:17 +0000
+Message-ID: <28621.rc135788531@nixpkgs.nixlore.dev>
+In-Reply-To: <28621.patch.5050c5638235@nixpkgs.nixlore.dev>
+References: <28621@nixpkgs.nixlore.dev> <28621.patch.5050c5638235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28688/commits/fdf6090e0f8463b561ff4701aa533439b3448e0d
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28621#discussion_r135788531
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -158,34 +172,28 @@ in
+> [...]
+> +        ipfs --local config Addresses.Gateway ${cfg.gatewayAddress}
+>        '' + optionalString cfg.autoMount ''
+> -        ${ipfs}/bin/ipfs --local config Mounts.FuseAllowOther --json true
+> -        mkdir -p $(${ipfs}/bin/ipfs --local config Mounts.IPFS)
+> -        mkdir -p $(${ipfs}/bin/ipfs --local config Mounts.IPNS)
+> +        ipfs --local config Mounts.FuseAllowOther --json true
+> +        mkdir -p $(ipfs --local config Mounts.IPFS)
+> +        mkdir -p $(ipfs --local config Mounts.IPNS)
 
-diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
-index 10c2ab9ebf99..a3ea89e26687 100644
---- a/pkgs/applications/gis/qgis/default.nix
-+++ b/pkgs/applications/gis/qgis/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "qgis-2.18.10";
-+  name = "qgis-2.18.12";
- 
-   buildInputs = [ gdal qt4 flex openssl bison proj geos xlibsWrapper sqlite gsl qwt qscintilla
-     fcgi libspatialindex libspatialite postgresql qjson qca2 txt2tags ] ++
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://qgis.org/downloads/${name}.tar.bz2";
--    sha256 = "1vrzxhnpzd75iia4xmhbxy90x0wlvj2w4210f0r8203hd2m4sxdj";
-+    sha256 = "0fh256j2d2kh9hjx6q1zdzxfqsgifg9dvgk214sv6zxzhsn0kxvs";
-   };
- 
-   cmakeFlags = stdenv.lib.optional withGrass "-DGRASS_PREFIX7=${grass}/${grass.name}";
+This should be in `preStart` as normal users like `ipfs` are not allowed to create the directories `/ipfs` `/ipns`.
+However ipfs is not initialized in `preStart`, so `$(ipfs --local config Mounts.IPFS)` is not possible. Maybe make the mount points configurable in nix and then use `cfg.ipfsMountPoint` and set pass that to ipfs accordingly.
