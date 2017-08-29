@@ -1,31 +1,40 @@
-From: "Peter Simons" <simons@cryp.to>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/62] ledger-3.1.1: mark build broken
-Date: Tue, 29 Aug 2017 15:13:15 +0000
-Message-ID: <28690.patch.2f73fd3eea61@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/62] git-review: fix build
+Date: Tue, 29 Aug 2017 15:13:16 +0000
+Message-ID: <28690.patch.1bfda6a8c0ef@nixpkgs.nixlore.dev>
 In-Reply-To: <28690@nixpkgs.nixlore.dev>
 References: <28690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/2f73fd3eea61a562c0b420ee1c1796dd288307dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28690/commits/1bfda6a8c0efd24e02ae38aa669702f9aaf53702
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/ledger/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/version-management/git-review/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
-index a459909764e7..a761b9fd5b94 100644
---- a/pkgs/applications/office/ledger/default.nix
-+++ b/pkgs/applications/office/ledger/default.nix
-@@ -42,6 +42,7 @@ stdenv.mkDerivation {
-     '';
+diff --git a/pkgs/applications/version-management/git-review/default.nix b/pkgs/applications/version-management/git-review/default.nix
+index a824b55fca84..c9251b987e93 100644
+--- a/pkgs/applications/version-management/git-review/default.nix
++++ b/pkgs/applications/version-management/git-review/default.nix
+@@ -8,12 +8,16 @@ pythonPackages.buildPythonApplication rec {
+   # upstream repository (and we are installing from tarball instead)
+   PBR_VERSION = "${version}";
  
-     platforms = stdenv.lib.platforms.all;
--    maintainers = with stdenv.lib.maintainers; [ peti the-kenny jwiegley ];
-+    maintainers = with stdenv.lib.maintainers; [ the-kenny jwiegley ];
-+    broken = true;
++  postPatch = ''
++    sed -i -e '/argparse/d' requirements.txt
++  '';
++
+   src = fetchurl rec {
+     url = "https://github.com/openstack-infra/git-review/archive/${version}.tar.gz";
+     sha256 = "aa594690ed586041a524d6e5ae76152cbd53d4f03a98b20b213d15cecbe128ce";
    };
- }
+ 
+-  propagatedBuildInputs = [ pythonPackages.pbr pythonPackages.requests pythonPackages.argparse pythonPackages.setuptools ];
++  propagatedBuildInputs = with pythonPackages; [ pbr requests setuptools ];
+ 
+   # Don't do tests because they require gerrit which is not packaged
+   doCheck = false;
