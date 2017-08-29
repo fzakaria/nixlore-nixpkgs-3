@@ -1,72 +1,38 @@
 From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libopenshot: 0.1.4 -> 0.1.7
-Date: Tue, 29 Aug 2017 10:33:56 +0000
-Message-ID: <28677.patch.f5f0d8389015@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libopenshot-audio: 0.1.2 -> 0.1.4
+Date: Tue, 29 Aug 2017 10:33:57 +0000
+Message-ID: <28677.patch.bebcef8892c6@nixpkgs.nixlore.dev>
 In-Reply-To: <28677@nixpkgs.nixlore.dev>
 References: <28677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28677/commits/f5f0d8389015fe93d376a0cfbd1c6344ea04b33e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28677/commits/bebcef8892c624711a05749e4b2ce6d1e613b276
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes ruby to fix compilation errors.
 ---
- .../applications/video/openshot-qt/libopenshot.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/video/openshot-qt/libopenshot-audio.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
-index b45460c426cc..02a19c935e73 100644
---- a/pkgs/applications/video/openshot-qt/libopenshot.nix
-+++ b/pkgs/applications/video/openshot-qt/libopenshot.nix
-@@ -1,34 +1,32 @@
--{ stdenv, fetchFromGitHub
-+{ stdenv, fetchFromGitHub, fetchpatch
- , pkgconfig, cmake, doxygen
- , libopenshot-audio, imagemagick, ffmpeg
--, swig, python3, ruby
-+, swig, python3
- , unittest-cpp, cppzmq, czmqpp
- , qtbase, qtmultimedia }:
- 
+diff --git a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+index 82c7f247189e..6591af9d0d87 100644
+--- a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
++++ b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+@@ -4,13 +4,13 @@
  with stdenv.lib;
  stdenv.mkDerivation rec {
-   name = "libopenshot-${version}";
--  version = "0.1.4";
-+  version = "0.1.7";
+   name = "libopenshot-audio-${version}";
+-  version = "0.1.2";
++  version = "0.1.4";
  
    src = fetchFromGitHub {
      owner = "OpenShot";
-     repo = "libopenshot";
+     repo = "libopenshot-audio";
      rev = "v${version}";
--    sha256 = "1mqci103kn4l7w8i9kqzi705kxn4q596vw0sh05r1w5nbyjwcyp6";
-+    sha256 = "1dk40qild8d3s99p2kkm0mjvxfxrz2wns7ij1brzqmcdnaxqdhlp";
+-    sha256 = "0dxyhnqkjc5y4hra8s17q9lafll6fx0pgibmmjznjm70whqcj8a6";
++    sha256 = "07615vacbvi08pzm4lxfckfwib2xcfdjaggpda58hy8nr0677fzq";
    };
  
-   patchPhase = ''
-     sed -i 's/{UNITTEST++_INCLUDE_DIR}/ENV{UNITTEST++_INCLUDE_DIR}/g' tests/CMakeLists.txt
-     sed -i 's/{_REL_PYTHON_MODULE_PATH}/ENV{_REL_PYTHON_MODULE_PATH}/g' src/bindings/python/CMakeLists.txt
--    sed -i 's/{RUBY_VENDOR_ARCH_DIR}/ENV{RUBY_VENDOR_ARCH_DIR}/g' src/bindings/ruby/CMakeLists.txt
-     export _REL_PYTHON_MODULE_PATH=$(toPythonPath $out)
--    export RUBY_VENDOR_ARCH_DIR=$out/lib/ruby/site-packages
-   '';
- 
-   nativeBuildInputs = [ pkgconfig cmake doxygen ];
- 
-   buildInputs =
--  [ imagemagick ffmpeg swig python3 ruby unittest-cpp
-+  [ imagemagick ffmpeg swig python3 unittest-cpp
-     cppzmq czmqpp qtbase qtmultimedia ];
- 
-   LIBOPENSHOT_AUDIO_DIR = "${libopenshot-audio}";
-@@ -36,6 +34,8 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false;
- 
-+  cmakeFlags = [ "-DENABLE_RUBY=OFF" ];
-+
-   meta = {
-     homepage = http://openshot.org/;
-     description = "Free, open-source video editor library";
+   nativeBuildInputs =
