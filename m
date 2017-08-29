@@ -1,23 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "cyraxjoe" <cyraxjoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linux-testing-bcachefs: init at 87a9a6e
-Date: Sun, 27 Aug 2017 12:59:21 +0000
-Message-ID: <25603.rc135411112@nixpkgs.nixlore.dev>
-In-Reply-To: <25603.rc135404577@nixpkgs.nixlore.dev>
-References: <25603@nixpkgs.nixlore.dev> <25603.rc135404577@nixpkgs.nixlore.dev>
+Subject: Re: Gnome 3 touchscreen issue: touch events crash Gnome session
+Date: Tue, 29 Aug 2017 04:55:07 +0000
+Message-ID: <25968.c325555025@nixpkgs.nixlore.dev>
+In-Reply-To: <25968@nixpkgs.nixlore.dev>
+References: <25968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603#discussion_r135411112
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25968#issuecomment-325555025
+X-GitHub-Login: cyraxjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-> @@ -221,6 +221,9 @@ checkFS() {
->      # Don't check resilient COWs as they validate the fs structures at mount time
->      if [ "$fsType" = btrfs -o "$fsType" = zfs ]; then return 0; fi
->  
-> +    # Skip fsck for bcachefs - not implemented yet.
-> +    if [ "$fsType" = bcachefs ]; then return 0; fi
-
-No, it's just a symlink to the binary. fsck is not implemented yet.
+Same for a Thinkpad T450s
