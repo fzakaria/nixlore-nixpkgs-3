@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add behave
-Date: Tue, 29 Aug 2017 07:47:51 +0000
-Message-ID: <28628.rc135716228@nixpkgs.nixlore.dev>
+Date: Tue, 29 Aug 2017 07:53:12 +0000
+Message-ID: <28628.rc135717402@nixpkgs.nixlore.dev>
 In-Reply-To: <28628.rc135710543@nixpkgs.nixlore.dev>
 References: <28628@nixpkgs.nixlore.dev> <28628.rc135710543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28628#discussion_r135716228
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28628#discussion_r135717402
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  checkPhase = ''
 > +    ${python.interpreter} test_parse.py
 
-Are there cases where both interpreters end up in `buildPythonPackage`?
+I hope not because then we would have issues also with `PYTHONPATH`.
+
+In the end you need to be able to write `python test_parse.py` or `pypy test_parse.py` so I don't see any other way than using a variable like that here.
