@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Package updates: inkscape, netcat-openbsd, nasm, freeradius, curl and highlight
-Date: Tue, 29 Aug 2017 14:25:33 +0000
-Message-ID: <28564.c325680874@nixpkgs.nixlore.dev>
-In-Reply-To: <28564@nixpkgs.nixlore.dev>
-References: <28564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: explain pull request template
+Date: Tue, 29 Aug 2017 14:29:49 +0000
+Message-ID: <28589.merged.1504016989@nixpkgs.nixlore.dev>
+In-Reply-To: <28589@nixpkgs.nixlore.dev>
+References: <28589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28564#issuecomment-325680874
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28589
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased curl out since it's on staging already and testing the rest
+Merged into master as e682cfc83f10b610a436f21a3ee1e61741a45b23.
