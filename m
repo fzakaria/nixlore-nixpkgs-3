@@ -1,35 +1,67 @@
-From: "ciil" <ciil@users.noreply.github.com>
+From: "Simon Lackerbauer" <simon@lackerbauer.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rstudio: 1.1.216 -> 1.1.351
-Date: Tue, 29 Aug 2017 11:29:00 +0000
-Message-ID: <28682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rstudio: 1.1.216 -> 1.1.351
+Date: Tue, 29 Aug 2017 11:29:01 +0000
+Message-ID: <28682.patch.a3cafa8c8ecd@nixpkgs.nixlore.dev>
+In-Reply-To: <28682@nixpkgs.nixlore.dev>
+References: <28682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28682/commits/a3cafa8c8ecd575b0e2af3ccff78228e00899005
 X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest version. Builds against both master and openssl-1.1 branch with the patch from AUR.
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/rstudio/default.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28682
-base-commit: 263978219cf570d57d61377d14f73b5a38e295cf
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+index efb0a6f624d8..930a18e39a62 100644
+--- a/pkgs/applications/editors/rstudio/default.nix
++++ b/pkgs/applications/editors/rstudio/default.nix
+@@ -1,24 +1,30 @@
+-{ stdenv, fetchurl, makeDesktopItem, cmake, boost163, zlib, openssl,
++{ stdenv, fetchurl, fetchpatch, makeDesktopItem, cmake, boost163, zlib, openssl,
+ R, qt5, libuuid, hunspellDicts, unzip, ant, jdk, gnumake, makeWrapper, pandoc
+ }:
+ 
+ let
+-  version = "1.1.216";
++  version = "1.1.351";
+   ginVer = "1.5";
+   gwtVer = "2.7.0";
+ in
+ stdenv.mkDerivation rec {
+   name = "RStudio-${version}";
+ 
+-  buildInputs = [ cmake boost163 zlib openssl R qt5.full qt5.qtwebkit libuuid unzip ant jdk makeWrapper pandoc ];
++  buildInputs = [ cmake boost163 zlib openssl R qt5.full qt5.qtwebkit qt5.qtwebchannel libuuid unzip ant jdk makeWrapper pandoc ];
+ 
+   src = fetchurl {
+     url = "https://github.com/rstudio/rstudio/archive/v${version}.tar.gz";
+-    sha256 = "07lp2ybvj7ippdrp7fv7j54dp0mm6k19j1vqdvjdk95acg3xgcjf";
++    sha256 = "0dpzmkq7jkdndidmmgdcr849q33ypmzkqwx22fraaqcy7w4f0pcn";
+   };
+ 
+   # Hack RStudio to only use the input R.
+-  patches = [ ./r-location.patch ];
++  patches = [ 
++    ./r-location.patch 
++    (fetchpatch {
++      url = https://aur.archlinux.org/cgit/aur.git/plain/socketproxy-openssl.patch?h=rstudio-desktop-git;
++      sha256 = "0ywq9rk14s5961l6hvd3cw70jsm73r16h0bsh4yp52vams7cwy9d";
++    })
++  ];
+   postPatch = "substituteInPlace src/cpp/core/r_util/REnvironmentPosix.cpp --replace '@R@' ${R}";
+ 
+   inherit ginVer;
+@@ -115,7 +121,7 @@ stdenv.mkDerivation rec {
+     { description = "Set of integrated tools for the R language";
+       homepage = http://www.rstudio.com/;
+       license = licenses.agpl3;
+-      maintainers = [ maintainers.ehmry maintainers.changlinli ];
++      maintainers = with maintainers; [ ehmry changlinli ciil ];
+       platforms = platforms.linux;
+     };
+ }
