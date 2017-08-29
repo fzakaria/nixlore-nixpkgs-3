@@ -1,16 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gnome-shell doesn't build because of gjs-internals dependency
-Date: Tue, 29 Aug 2017 11:14:17 +0000
-Message-ID: <28658.c325632418@nixpkgs.nixlore.dev>
+Date: Tue, 29 Aug 2017 11:16:06 +0000
+Message-ID: <28658.c325632797@nixpkgs.nixlore.dev>
 In-Reply-To: <28658@nixpkgs.nixlore.dev>
 References: <28658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28658#issuecomment-325632418
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28658#issuecomment-325632797
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, I didn't think merges were able to do that. At least it should be discovered by people trying to pull, right?
-It reminds me of a behavior, that I semi-regularly run into, during my rebases, where git would consider commits gone, hence drop them from my PR queue, without them actually having gone upstream...
+The original commit was cherry-picked from the gcc6 branch then reverted on master and now re-applied with gcc6 branch merge.
