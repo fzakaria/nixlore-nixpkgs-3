@@ -1,87 +1,55 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.moretools: 0.1a41 -> 0.1.8
-Date: Tue, 29 Aug 2017 06:38:10 +0000
-Message-ID: <28670.patch.bbd2a0323bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <28670@nixpkgs.nixlore.dev>
-References: <28670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Desmume: fix gcc6
+Date: Tue, 29 Aug 2017 07:05:29 +0000
+Message-ID: <28667.c325574279@nixpkgs.nixlore.dev>
+In-Reply-To: <28667@nixpkgs.nixlore.dev>
+References: <28667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28670/commits/bbd2a0323bf514ba47b6dc6ead29bac21771f8f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28667#issuecomment-325574279
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Progress on: #28643
----
- .../python-modules/moretools/default.nix      | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +-----------
- 2 files changed, 31 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/moretools/default.nix
-
-diff --git a/pkgs/development/python-modules/moretools/default.nix b/pkgs/development/python-modules/moretools/default.nix
-new file mode 100644
-index 000000000000..83fa05d4b1cb
---- /dev/null
-+++ b/pkgs/development/python-modules/moretools/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, six, pathpy, zetup, pytest
-+, decorator }:
-+
-+buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "moretools";
-+  version = "0.1.8";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "03ni7k0kcgrm3y605c29gqlyp779fx1xc3r8xb742lzd6ni30kdg";
-+  };
-+
-+  checkPhase = ''
-+    py.test test
-+  '';
-+
-+  buildInputs = [ six pathpy pytest ];
-+  propagatedBuildInputs = [ decorator zetup ];
-+
-+  meta = with stdenv.lib; {
-+    description = ''
-+      Many more basic tools for python 2/3 extending itertools, functools, operator and collections
-+    '';
-+    homepage = https://bitbucket.org/userzimmermann/python-moretools;
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8eeeac3ead72..15052c708e9a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12976,24 +12976,7 @@ in {
-     };
-   });
- 
--  moretools = buildPythonPackage rec {
--    name = "moretools-0.1a41";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/moretools/${name}.tar.gz";
--      sha256 = "1n442wprbl3cmg08233m1sr3g4z0i8hv9g6bhch7kzdmbl21399f";
--    };
--
--    buildInputs = with self; [ six pathpy setuptools ];
--    propagatedBuildInputs = with self; [ decorator ];
--
--    meta = {
--      description = "Many more basic tools for python 2/3 extending itertools, functools, operator and collections";
--      homepage = https://bitbucket.org/userzimmermann/python-moretools;
--      license = licenses.gpl3Plus;
--      platforms = platforms.linux;
--    };
--  };
-+  moretools = callPackage ../development/python-modules/moretools { };
- 
-   moto = buildPythonPackage rec {
-     version = "0.4.25";
+I get the following build error on nixpkgs master:
+```
+In file included from armcpu.cpp:32:0:
+MMU_timing.h: In instantiation of 'class CacheController<13, 2, 5>':
+MMU_timing.h:253:26:   required from here
+MMU_timing.h:158:28: error: left operand of shift expression '(-1 << 11)' is negative [-fpermissive]
+  enum { TAGMASK = (u32)(~0 << TAGSHIFT) };
+                        ~~~~^~~~~~~~~~~~
+MMU_timing.h:158:7: error: enumerator value for 'TAGMASK' is not an integer constant
+  enum { TAGMASK = (u32)(~0 << TAGSHIFT) };
+       ^
+MMU_timing.h:159:61: error: left operand of shift expression '(-1 << 5)' is negative [-fpermissive]
+  enum { BLOCKMASK = ((u32)~0 >> (32 - TAGSHIFT)) & (u32)(~0 << BLOCKSIZESHIFT) };
+                                                         ~~~~^~~~~~~~~~~~~~~~~~
+MMU_timing.h:159:7: error: enumerator value for 'BLOCKMASK' is not an integer constant
+  enum { BLOCKMASK = ((u32)~0 >> (32 - TAGSHIFT)) & (u32)(~0 << BLOCKSIZESHIFT) };
+       ^
+MMU_timing.h: In instantiation of 'class CacheController<12, 2, 5>':
+MMU_timing.h:254:26:   required from here
+MMU_timing.h:158:28: error: left operand of shift expression '(-1 << 10)' is negative [-fpermissive]
+  enum { TAGMASK = (u32)(~0 << TAGSHIFT) };
+                        ~~~~^~~~~~~~~~~~
+MMU_timing.h:158:7: error: enumerator value for 'TAGMASK' is not an integer constant
+  enum { TAGMASK = (u32)(~0 << TAGSHIFT) };
+       ^
+MMU_timing.h:159:61: error: left operand of shift expression '(-1 << 5)' is negative [-fpermissive]
+  enum { BLOCKMASK = ((u32)~0 >> (32 - TAGSHIFT)) & (u32)(~0 << BLOCKSIZESHIFT) };
+                                                         ~~~~^~~~~~~~~~~~~~~~~~
+MMU_timing.h:159:7: error: enumerator value for 'BLOCKMASK' is not an integer constant
+  enum { BLOCKMASK = ((u32)~0 >> (32 - TAGSHIFT)) & (u32)(~0 << BLOCKSIZESHIFT) };
+       ^
+make[2]: *** [Makefile:1205: armcpu.o] Error 1
+make[2]: Leaving directory '/tmp/nix-build-desmume-0.9.11.drv-0/desmume-0.9.11/src'
+make[1]: *** [Makefile:1222: all-recursive] Error 1
+make[1]: Leaving directory '/tmp/nix-build-desmume-0.9.11.drv-0/desmume-0.9.11/src'
+make: *** [Makefile:350: all-recursive] Error 1
+builder for ‘/nix/store/vwsp68cpgfyfyn576pyqmbcc9w9cdcp7-desmume-0.9.11.drv’ failed with exit code 2
+error: build of ‘/nix/store/vwsp68cpgfyfyn576pyqmbcc9w9cdcp7-desmume-0.9.11.drv’ failed
+/run/current-system/sw/bin/nix-shell: failed to build all dependencies
+The invocation of "nix-shell --keep-going -j4 --option build-use-sandbox true -p desmume" failed
+```
