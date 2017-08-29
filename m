@@ -1,38 +1,15 @@
-From: "rushmorem" <rushmore@webenchanter.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lizardfs: 3.10.2 -> 3.11.3
-Date: Tue, 29 Aug 2017 15:50:45 +0000
-Message-ID: <28691.patch.fafa1cca63d6@nixpkgs.nixlore.dev>
-In-Reply-To: <28691@nixpkgs.nixlore.dev>
-References: <28691@nixpkgs.nixlore.dev>
+Subject: Re: clang doesn't provide symlink from gcc to clang
+Date: Tue, 29 Aug 2017 16:15:12 +0000
+Message-ID: <28647.c325715491@nixpkgs.nixlore.dev>
+In-Reply-To: <28647@nixpkgs.nixlore.dev>
+References: <28647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28691/commits/fafa1cca63d6a5d47eabe465cc3540fab8e484d6
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28647#issuecomment-325715491
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/lizardfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/lizardfs/default.nix b/pkgs/tools/filesystems/lizardfs/default.nix
-index a50d8341f6b0..0c8f05d6904d 100644
---- a/pkgs/tools/filesystems/lizardfs/default.nix
-+++ b/pkgs/tools/filesystems/lizardfs/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "lizardfs-${version}";
--  version = "3.10.2";
-+  version = "3.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "lizardfs";
-     repo = "lizardfs";
-     rev = "v${version}";
--    sha256 = "0xw6skprxw0wcbqh4yx8f8a4q00x0sfz42llqgd047bcbga1k5zg";
-+    sha256 = "1njgj242vgpdqb1di321jfqk4al5lk72x2iyp0nldy7h6r98l2ww";
-   };
- 
-   buildInputs = 
+@ThomasMader we've generally avoided the compatibility lie that Xcode provides, preferring instead to catch things that expect `gcc` figure out if they actually depend on `gcc` or switch them to use `cc`. It's a question of "do you want to silently do something that's 99% of the time the right thing but will cause really painful-to-track-down issues 1% of the time" vs. "do you want to fix programs that assume `gcc` 10% of the time". I generally prefer the latter approach and in practice most software respects `$CC` or other common generic C compiler mechanisms.
