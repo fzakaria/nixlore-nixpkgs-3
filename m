@@ -1,19 +1,15 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.withPackages: ignore collisions
-Date: Tue, 29 Aug 2017 02:39:09 +0000
-Message-ID: <28666.c325538169@nixpkgs.nixlore.dev>
-In-Reply-To: <28666@nixpkgs.nixlore.dev>
-References: <28666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add behave
+Date: Tue, 29 Aug 2017 03:13:33 +0000
+Message-ID: <28628.c325542777@nixpkgs.nixlore.dev>
+In-Reply-To: <28628@nixpkgs.nixlore.dev>
+References: <28628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28666#issuecomment-325538169
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28628#issuecomment-325542777
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(
-
-> @phunehehe phunehehe requested a review from FRidh as a code owner 30 minutes ago
-
-I'm not too sure but I think GitHub lied a bit here. I didn't explicitly requested it.)
+I've cleaned up an issue I found with the licenses but I'm not sure how to handle the license for parse (it only indicates the license through the pypi classifiers as BSD).  I've currently set the parse license to all BSD licenses but this doesn't feel correct.  Can you let me know what the best case would be for this?
