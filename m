@@ -1,37 +1,60 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Openshot: 2.3.1 -> 2.3.4
-Date: Tue, 29 Aug 2017 10:33:54 +0000
-Message-ID: <28677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Openshot: 2.3.1 -> 2.3.4
+Date: Tue, 29 Aug 2017 10:33:55 +0000
+Message-ID: <28677.patch.75f86ae83114@nixpkgs.nixlore.dev>
+In-Reply-To: <28677@nixpkgs.nixlore.dev>
+References: <28677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28677/commits/75f86ae83114e37229cf9cd84118f811ff4f1115
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates all the openshot libraries and the openshot-qt application.
-
-The fixes for libopenshot are progress on: https://github.com/NixOS/nixpkgs/issues/28643
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/openshot-qt/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28677
-base-commit: 4b8435dceeeb2fd4bf69da2d9271641d599c34c3
+diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
+index f67ab412c26e..86b8dab7f1f2 100644
+--- a/pkgs/applications/video/openshot-qt/default.nix
++++ b/pkgs/applications/video/openshot-qt/default.nix
+@@ -4,20 +4,20 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "openshot-qt-${version}";
+-  version = "2.3.1";
++  version = "2.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenShot";
+     repo = "openshot-qt";
+     rev = "v${version}";
+-    sha256 = "10j3p10q66m9nhzcd8315q1yiqscidkjbm474mllw7c281vacvzw";
++    sha256 = "026zxvg5mij49g021hipv3hspsx8m5bs4v9pm2axqw6rvszjk90z";
+   };
+ 
+   nativeBuildInputs = [ doxygen wrapGAppsHook ];
+ 
+   buildInputs = [ gtk3 ];
+ 
+-  propagatedBuildInputs = with python3Packages; [ libopenshot pyqt5 sip httplib2 pyzmq ];
++  propagatedBuildInputs = with python3Packages; [ libopenshot pyqt5 requests sip httplib2 pyzmq ];
+ 
+ 
+   preConfigure = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8fb970357945..33e14148c26c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5747,7 +5747,7 @@ with pkgs;
+   jre = jre8;
+   jre_headless = jre8_headless;
+ 
+-  openshot-qt = libsForQt56.callPackage ../applications/video/openshot-qt { };
++  openshot-qt = libsForQt5.callPackage ../applications/video/openshot-qt { };
+ 
+   oraclejdk = pkgs.jdkdistro true false;
+ 
