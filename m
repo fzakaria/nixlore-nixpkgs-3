@@ -1,15 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thumbor: fix build
-Date: Wed, 30 Aug 2017 18:48:57 +0000
-Message-ID: <28758.merged.1504118937@nixpkgs.nixlore.dev>
-In-Reply-To: <28758@nixpkgs.nixlore.dev>
-References: <28758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k9copy: fix build with gcc6
+Date: Wed, 30 Aug 2017 18:55:19 +0000
+Message-ID: <28759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28758
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28759
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56c1c527aa60bb6df46735a6912d27a3bd61421a.
+###### Motivation for this change
+fixes build for k9copy.
+
+Related: #28643
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28759
+base-commit: 56c1c527aa60bb6df46735a6912d27a3bd61421a
