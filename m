@@ -1,54 +1,37 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tiros: 1.0.38 -> 1.0.39
-Date: Wed, 30 Aug 2017 10:20:21 +0000
-Message-ID: <28740.patch.156c4799bf3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] awscli: 1.11.108 -> 1.11.162
+Date: Wed, 30 Aug 2017 10:20:22 +0000
+Message-ID: <28740.patch.a56d75e87c5d@nixpkgs.nixlore.dev>
 In-Reply-To: <28740@nixpkgs.nixlore.dev>
 References: <28740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28740/commits/156c4799bf3da0c7ba663fe3334d043f8f467126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28740/commits/a56d75e87c5df9e4938468cb23a195cff8622022
 X-GitHub-Login: Hinidu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tiros/default.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tiros/default.nix b/pkgs/development/python-modules/tiros/default.nix
-index ab7de4bfa772..c0056eb66b3b 100644
---- a/pkgs/development/python-modules/tiros/default.nix
-+++ b/pkgs/development/python-modules/tiros/default.nix
-@@ -1,20 +1,15 @@
--{ stdenv
--, fetchPypi
--, buildPythonPackage
--, semantic-version
--, boto3
--, flask
--, docutils
-+{ stdenv, fetchPypi, buildPythonPackage
-+, semantic-version, boto3, flask, docutils, requests
- }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 986e977624f9..f43a32e7f528 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -776,12 +776,12 @@ in {
+   in buildPythonPackage rec {
+     name = "${pname}-${version}";
+     pname = "awscli";
+-    version = "1.11.108";
++    version = "1.11.162";
+     namePrefix = "";
  
- buildPythonPackage rec {
-   pname = "tiros";
-   name = "${pname}-${version}";
--  version = "1.0.38";
-+  version = "1.0.39";
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "1wz76hkljc25zzfa2l5jv0mbr5vx6d9ixq4sq0p3zf3l45ql6mdf";
++      sha256 = "0ff17fdzzncrzl7ps1cyrs0c5f82ncbvflnjz8sd1vkcmn9yij8r";
+     };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0k668z9gb5vh304gysynj4rxgi24wy2vl4a33dnwkri2g6db3s4n";
-+    sha256 = "10wh84lpl7k8i69hlxwrzp2lln63w2afv9l7ij7r3lqjwd0z0skr";
-   };
- 
-   patchPhase = ''
-@@ -22,5 +17,5 @@ buildPythonPackage rec {
-     sed -i "s/'datetime',//" setup.py
-   '';
- 
--  propagatedBuildInputs = [ semantic-version boto3 flask docutils ];
-+  propagatedBuildInputs = [ semantic-version boto3 flask docutils requests ];
- }
+     # No tests included
