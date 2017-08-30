@@ -1,29 +1,38 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "afrepues" <afrepues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/piwik: Adjust to recent NixOS changes, use nginx's virtualHost instead of replicating
-Date: Wed, 30 Aug 2017 20:26:38 +0000
-Message-ID: <28749.rc136179899@nixpkgs.nixlore.dev>
-In-Reply-To: <28749.rc136167069@nixpkgs.nixlore.dev>
-References: <28749@nixpkgs.nixlore.dev> <28749.rc136167069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Gitlab 8.17.8 and fix build phase
+Date: Wed, 30 Aug 2017 20:27:05 +0000
+Message-ID: <28765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28749#discussion_r136179899
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28765
+X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/piwik.nix b/nixos/modules/services/web-apps/piwik.nix
-> @@ -170,11 +167,15 @@ in {
-> [...]
-> -        forceSSL   = cfg.nginx.forceSSL;
-> +      "${user}.${config.networking.hostName}" = mkMerge [ cfg.nginx {
-> +        # don't allow to override root, as it will almost certainly break piwik
-> +        root = mkForce "${pkgs.piwik}/share";
-> +
-> +        # allow to override SSL settings if necessary, i.e. when using another method than ACME
-> +        # but enable them by default, as sensitive login and piwik data should not be transmitted in clear text.
-> +        addSSL = mkDefault true;
+###### Motivation for this change
 
-By trial and error, I found out the priority has to be less than 100 for the options here to be used when no option is specified. So that's why mkForce works. By searching through the code I now know that 100 is the default priority when no priority is specified. But then of course, if I use a priority < 100, the user can't overwrite it easily anymore.
+Latest release has important bugfixes. In that release the DEB package contains a setuid binary causing the issue reported in #28494, this is fixed here as well.
 
-So still out of ideas how to solve this.
+Obsoletes: #28641, #28644
+
+cc  @fpletz @Mic92
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28765
+base-commit: de31f879bd1a08ed35f9e3b632a5ab22837b58be
