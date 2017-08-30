@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vidalia: fix build with gcc6
-Date: Wed, 30 Aug 2017 17:30:13 +0000
-Message-ID: <28753.c326062724@nixpkgs.nixlore.dev>
-In-Reply-To: <28753@nixpkgs.nixlore.dev>
-References: <28753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: fix build with gcc6
+Date: Wed, 30 Aug 2017 17:33:06 +0000
+Message-ID: <28748.merged.1504114386@nixpkgs.nixlore.dev>
+In-Reply-To: <28748@nixpkgs.nixlore.dev>
+References: <28748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28753#issuecomment-326062724
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28748
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Note that even though the mailing list posting linked above is from 2015, vidalia was discontinued in 2011, EDIT: afaik).
+Merged into master as 1f0d6f11908d725aadd691a8c60e5c47f9b47f79.
