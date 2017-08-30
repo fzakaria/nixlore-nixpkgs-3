@@ -1,57 +1,36 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "umazalakain" <umazalakain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can a binary that link to hard-code path libraries be wrap/patch to make it able to run?
-Date: Wed, 30 Aug 2017 14:29:59 +0000
-Message-ID: <28745.c326008545@nixpkgs.nixlore.dev>
-In-Reply-To: <28745@nixpkgs.nixlore.dev>
-References: <28745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jrnl: support journal encryption by default
+Date: Wed, 30 Aug 2017 14:30:37 +0000
+Message-ID: <28750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28745#issuecomment-326008545
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28750
+X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    $ readelf -l SC2_x64 
+###### Motivation for this change
 
-    Elf file type is EXEC (Executable file)
-    Entry point 0x5ed2b0
-    There are 10 program headers, starting at offset 64
+Currently `jrnl` doesn't support encrypted journals because it doesn't depend on `pycrypto`. I enabled encryption by default, as I think it's a small dependency and the feature is a commonly used one.
 
-    Program Headers:
-      Type           Offset             VirtAddr           PhysAddr
-                    FileSiz            MemSiz              Flags  Align
-      PHDR           0x0000000000000040 0x0000000000400040 0x0000000000400040
-                    0x0000000000000230 0x0000000000000230  R E    0x8
-      INTERP         0x0000000000000270 0x0000000000400270 0x0000000000400270
-                    0x000000000000001c 0x000000000000001c  R      0x1
-          [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
-      LOAD           0x0000000000000000 0x0000000000400000 0x0000000000400000
-                    0x0000000003490e90 0x0000000003490e90  R E    0x200000
-      LOAD           0x0000000003491430 0x0000000003a91430 0x0000000003a91430
-                    0x0000000000012d60 0x0000000003f44ef0  RW     0x200000
-      DYNAMIC        0x0000000003496dd0 0x0000000003a96dd0 0x0000000003a96dd0
-                    0x0000000000000220 0x0000000000000220  RW     0x8
-      NOTE           0x000000000000028c 0x000000000040028c 0x000000000040028c
-                    0x0000000000000044 0x0000000000000044  R      0x4
-      TLS            0x0000000003491430 0x0000000003a91430 0x0000000003a91430
-                    0x0000000000000005 0x00000000000021c0  R      0x10
-      GNU_EH_FRAME   0x000000000297d8bc 0x0000000002d7d8bc 0x0000000002d7d8bc
-                    0x0000000000157b0c 0x0000000000157b0c  R      0x4
-      GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
-                    0x0000000000000000 0x0000000000000000  RW     0x10
-      GNU_RELRO      0x0000000003491430 0x0000000003a91430 0x0000000003a91430
-                    0x0000000000005bd0 0x0000000000005bd0  R      0x1
+###### Things done
 
-    Section to Segment mapping:
-      Segment Sections...
-      00     
-      01     .interp 
-      02     .interp .note.ABI-tag .note.gnu.build-id .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt .init .plt .plt.got .text .fini .rodata .eh_frame_hdr .eh_frame .gcc_except_table 
-      03     .tdata .init_array .fini_array .jcr .dynamic .got .got.plt .data .bss 
-      04     .dynamic 
-      05     .note.ABI-tag .note.gnu.build-id 
-      06     .tdata .tbss 
-      07     .eh_frame_hdr 
-      08     
-      09     .tdata .init_array .fini_array .jcr .dynamic .got
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28750
+base-commit: 1c0a5671a1bcb657a6e171fdcc1d026dba02c5bb
