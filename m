@@ -1,15 +1,37 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nodePackages.ocaml-language-server: init at 0.2.0
-Date: Wed, 30 Aug 2017 17:09:09 +0000
-Message-ID: <28747.c326056968@nixpkgs.nixlore.dev>
-In-Reply-To: <28747@nixpkgs.nixlore.dev>
-References: <28747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sword: fix build with gcc6
+Date: Wed, 30 Aug 2017 17:12:21 +0000
+Message-ID: <28754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28747#issuecomment-326056968
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28754
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update to fix the merge conflict.
+###### Motivation for this change
+Fixes build with gcc6
+
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28754
+base-commit: b5a95f628981ed49350e2558c90939d1fcbc2326
