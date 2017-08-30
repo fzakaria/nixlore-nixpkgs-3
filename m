@@ -1,35 +1,36 @@
-From: "Hinidu" <Hinidu@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] awscli: 1.11.108 -> 1.11.162
-Date: Wed, 30 Aug 2017 10:20:18 +0000
-Message-ID: <28740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] botocore: 1.5.71 -> 1.7.20
+Date: Wed, 30 Aug 2017 10:20:19 +0000
+Message-ID: <28740.patch.d943f68a985d@nixpkgs.nixlore.dev>
+In-Reply-To: <28740@nixpkgs.nixlore.dev>
+References: <28740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28740/commits/d943f68a985d783c88fb8a874f7c84c86fa701dd
 X-GitHub-Login: Hinidu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I need new commands released recently for GameLift.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28740
-base-commit: 8f99dc2cc9fcfd1f2f779e174bed586aad0baf68
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0d3b38066b54..956f1d297fb5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2184,11 +2184,11 @@ in {
+   botocore = buildPythonPackage rec {
+     name = "${pname}-${version}";
+     pname = "botocore";
+-    version = "1.5.71";
++    version = "1.7.20";
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "1fgg28halsy4g43wjpkbd6l0wqiwyzkd4zjrzbbyzw4dxbsf3xfm";
++      sha256 = "16sy35bp9i2g9785l8jzcd4ddc2nydqs3wnkqwi36xx6l3bdbn13";
+     };
+ 
+     propagatedBuildInputs = with self; [
