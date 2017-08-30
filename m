@@ -1,40 +1,38 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vidalia: fix build with gcc6
-Date: Wed, 30 Aug 2017 16:46:09 +0000
-Message-ID: <28753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vidalia: fix build with gcc6
+Date: Wed, 30 Aug 2017 16:46:10 +0000
+Message-ID: <28753.patch.dd8b4e160fe8@nixpkgs.nixlore.dev>
+In-Reply-To: <28753@nixpkgs.nixlore.dev>
+References: <28753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28753/commits/dd8b4e160fe8d0c23dbc5ddb65f49c3c811866d6
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix build with gcc6. Note - the package doesn't appear to be supported upstream any more https://lists.torproject.org/pipermail/tor-talk/2015-February/036833.html but I wasn't sure if that would qualify it for being removed.
-
-https://github.com/NixOS/nixpkgs/issues/28643
-
-/cc @Phreedom
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/vidalia/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28753
-base-commit: 55a123a49db4371b9108e35b675a6924df76a04f
+diff --git a/pkgs/tools/security/vidalia/default.nix b/pkgs/tools/security/vidalia/default.nix
+index fc1d98806f08..7d53b3be61ad 100644
+--- a/pkgs/tools/security/vidalia/default.nix
++++ b/pkgs/tools/security/vidalia/default.nix
+@@ -11,7 +11,14 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ cmake qt4 doxygen ];
+ 
+-  patches = [ ./gcc-4.7.patch ];
++  patches = [ 
++    ./gcc-4.7.patch
++    (fetchurl {
++        name = "TorSettings.h.patch";
++        url = "https://aur.archlinux.org/cgit/aur.git/plain/TorSettings.h.patch?h=vidalia";
++        sha256 = "1yvgpq60mqschfawmc3l7l86w95mxc4nplj8rf7hh9z7xl9xcqii";
++    })
++  ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://www.torproject.org/projects/vidalia.html.en;
