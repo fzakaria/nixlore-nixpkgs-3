@@ -1,83 +1,106 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] misc pkgs: Duplicate Perl dependencies
-Date: Wed, 30 Aug 2017 22:07:54 +0000
-Message-ID: <28769.patch.8c491e9d5811@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] misc pkgs: Explicitly pass in PERL and other buildInputs
+Date: Wed, 30 Aug 2017 22:07:55 +0000
+Message-ID: <28769.patch.04df64cf4114@nixpkgs.nixlore.dev>
 In-Reply-To: <28769@nixpkgs.nixlore.dev>
 References: <28769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28769/commits/8c491e9d5811f2ae3339f4b703cb9f25a9583aee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28769/commits/04df64cf4114955a657bfce0c672ac3cd3d8be7e
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, it's hard to tell when Perl is actually needed at build-
-time, vs when it isn't but the configure script wants to run it anyways
-to figure out something (version, presence of perl module, etc).
+Because buildInputs don't go on the PATH, this is needed for configure
+scripts to find them. But it would be nice to try a cross build first to
+see if these deps actually are only needed at run time, because if not,
+adding additional build-time deps is a far lighter way to get configure
+scripts to find them.
 ---
- pkgs/development/perl-modules/generic/default.nix | 3 ++-
- pkgs/development/tools/misc/help2man/default.nix  | 2 +-
- pkgs/development/tools/misc/texinfo/5.2.nix       | 2 ++
- pkgs/development/tools/misc/texinfo/6.3.nix       | 2 ++
- 4 files changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/autoconf/2.13.nix            | 5 +++++
+ pkgs/development/tools/misc/autoconf/2.64.nix            | 5 +++++
+ pkgs/development/tools/misc/autoconf/default.nix         | 5 +++++
+ pkgs/development/tools/misc/automake/automake-1.15.x.nix | 5 +++++
+ pkgs/development/tools/misc/libtool/libtool2.nix         | 4 ++++
+ 5 files changed, 24 insertions(+)
 
-diff --git a/pkgs/development/perl-modules/generic/default.nix b/pkgs/development/perl-modules/generic/default.nix
-index 9e21a141c728..8415487d018a 100644
---- a/pkgs/development/perl-modules/generic/default.nix
-+++ b/pkgs/development/perl-modules/generic/default.nix
-@@ -1,6 +1,6 @@
- perl:
+diff --git a/pkgs/development/tools/misc/autoconf/2.13.nix b/pkgs/development/tools/misc/autoconf/2.13.nix
+index d47483376261..d4bd1e6763f2 100644
+--- a/pkgs/development/tools/misc/autoconf/2.13.nix
++++ b/pkgs/development/tools/misc/autoconf/2.13.nix
+@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
+   nativebuildInputs = [ lzma ];
+   buildInputs = [ m4 perl ];
  
--{ buildInputs ? [], name, ... } @ attrs:
-+{ nativeBuildInputs ? [], buildInputs ? [], name, ... } @ attrs:
++  configureFlags = [
++    "PERL=${perl}/bin/perl"
++    "M4=${m4}/bin/m4"
++  ];
++
+   doCheck = true;
  
- perl.stdenv.mkDerivation (
-   {
-@@ -27,6 +27,7 @@ perl.stdenv.mkDerivation (
-   {
-     name = "perl-" + name;
-     builder = ./builder.sh;
-+    nativeBuildInputs = nativeBuildInputs ++ [ perl ];
-     buildInputs = buildInputs ++ [ perl ];
-   }
- )
-diff --git a/pkgs/development/tools/misc/help2man/default.nix b/pkgs/development/tools/misc/help2man/default.nix
-index ada2dd1a89a1..96230677f709 100644
---- a/pkgs/development/tools/misc/help2man/default.nix
-+++ b/pkgs/development/tools/misc/help2man/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0lvp4306f5nq08f3snffs5pp1zwv8l35z6f5g0dds51zs6bzdv6l";
-   };
+   # Don't fixup "#! /bin/sh" in Autoconf, otherwise it will use the
+diff --git a/pkgs/development/tools/misc/autoconf/2.64.nix b/pkgs/development/tools/misc/autoconf/2.64.nix
+index 9e70833e008f..d60866b772c5 100644
+--- a/pkgs/development/tools/misc/autoconf/2.64.nix
++++ b/pkgs/development/tools/misc/autoconf/2.64.nix
+@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
  
--  nativeBuildInputs = [ makeWrapper gettext LocaleGettext ];
-+  nativeBuildInputs = [ makeWrapper gettext perl LocaleGettext ];
-   buildInputs = [ perl LocaleGettext ];
+   buildInputs = [ m4 perl ];
  
-   doCheck = false;                                # target `check' is missing
-diff --git a/pkgs/development/tools/misc/texinfo/5.2.nix b/pkgs/development/tools/misc/texinfo/5.2.nix
-index 571af764fcf7..4e3220eb0c2d 100644
---- a/pkgs/development/tools/misc/texinfo/5.2.nix
-+++ b/pkgs/development/tools/misc/texinfo/5.2.nix
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1njfwh2z34r2c4r0iqa7v24wmjzvsfyz4vplzry8ln3479lfywal";
-   };
++  configureFlags = [
++    "PERL=${perl}/bin/perl"
++    "M4=${m4}/bin/m4"
++  ];
++
+   # Work around a known issue in Cygwin.  See
+   # http://thread.gmane.org/gmane.comp.sysutils.autoconf.bugs/6822 for
+   # details.
+diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
+index 472f437978bf..4cc77ac9fe46 100644
+--- a/pkgs/development/tools/misc/autoconf/default.nix
++++ b/pkgs/development/tools/misc/autoconf/default.nix
+@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
  
-+  # TODO(@Ericson2314): Not sure whether Perl is actually needed at build-time.
-+  nativeBuildInputs = [ perl ];
-   buildInputs = [ perl xz.bin ]
-     ++ optional interactive ncurses
-     ++ optional doCheck procps; # for tests
-diff --git a/pkgs/development/tools/misc/texinfo/6.3.nix b/pkgs/development/tools/misc/texinfo/6.3.nix
-index 704611e315a3..65620a660ead 100644
---- a/pkgs/development/tools/misc/texinfo/6.3.nix
-+++ b/pkgs/development/tools/misc/texinfo/6.3.nix
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0fpr9kdjjl6nj2pc50k2zr7134hvqz8bi8pfqa7131a9lpzz6v14";
-   };
+   buildInputs = [ m4 perl ];
  
-+  # TODO(@Ericson2314): Not sure whether Perl is actually needed at build-time.
-+  nativeBuildInputs = [ perl ];
-   buildInputs = [ perl xz ]
-     ++ optionals stdenv.isSunOS [ libiconv gawk ]
-     ++ optional interactive ncurses
++  configureFlags = [
++    "PERL=${perl}/bin/perl"
++    "M4=${m4}/bin/m4"
++  ];
++
+   # Work around a known issue in Cygwin.  See
+   # http://thread.gmane.org/gmane.comp.sysutils.autoconf.bugs/6822 for
+   # details.
+diff --git a/pkgs/development/tools/misc/automake/automake-1.15.x.nix b/pkgs/development/tools/misc/automake/automake-1.15.x.nix
+index d6399e128a39..2df65eeff776 100644
+--- a/pkgs/development/tools/misc/automake/automake-1.15.x.nix
++++ b/pkgs/development/tools/misc/automake/automake-1.15.x.nix
+@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ perl autoconf ];
+ 
++  configureFlags = [
++    "AUTOCONF=${autoconf}/bin/autoconf"
++    "PERL=${perl}/bin/perl"
++  ];
++
+   setupHook = ./setup-hook.sh;
+ 
+   # Disable indented log output from Make, otherwise "make.test" will
+diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
+index bf134c459d97..3be337b09ffa 100644
+--- a/pkgs/development/tools/misc/libtool/libtool2.nix
++++ b/pkgs/development/tools/misc/libtool/libtool2.nix
+@@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ perl help2man ];
+   propagatedBuildInputs = [ m4 ];
+ 
++  configureFlags = [
++    "M4=${m4}/bin/m4"
++  ];
++
+   # Don't fixup "#! /bin/sh" in Libtool, otherwise it will use the
+   # "fixed" path in generated files!
+   dontPatchShebangs = true;
