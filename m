@@ -1,37 +1,41 @@
-From: "luispedro" <luispedro@users.noreply.github.com>
+From: "Luis Pedro Coelho" <luis@luispedro.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.jug: 1.4.0 -> 1.6.1
-Date: Wed, 30 Aug 2017 18:58:14 +0000
-Message-ID: <28760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.jug: 1.4.0 -> 1.6.1
+Date: Wed, 30 Aug 2017 18:58:15 +0000
+Message-ID: <28760.patch.db2b2f459085@nixpkgs.nixlore.dev>
+In-Reply-To: <28760@nixpkgs.nixlore.dev>
+References: <28760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28760/commits/db2b2f45908586fc9680218500c1e065a2f29278
 X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Update Jug Python package
-
-###### Motivation for this change
-
-This is a trivial update of the origin of the source.
-
-###### Things done
-
-- [x] Tested using sandboxing
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-
-No dependencies
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-
-Python files only. Package includes unit tests.
-
-- [x] Fits [CONTRIBUTING.md]
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28760
-base-commit: 56c1c527aa60bb6df46735a6912d27a3bd61421a
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d3f93621d8da..0954db68b7c5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6732,7 +6732,7 @@ in {
+   jsbeautifier = callPackage ../development/python-modules/jsbeautifier {};
+ 
+   jug = buildPythonPackage rec {
+-    version = "1.4.0";
++    version = "1.6.1";
+     name = "jug-${version}";
+     buildInputs = with self; [ nose numpy ];
+     propagatedBuildInputs = with self; [
+@@ -6746,7 +6746,7 @@ in {
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/J/Jug/Jug-${version}.tar.gz";
+-      sha256 = "0s9m34k8w59k32sjcg74qqdz8r492sxhsdmlhca1z7jazdk56dzb";
++      sha256 = "15lv998mz6kpp65kh8wsfnrl5ay02bk1lm07nbbdv2k455bhrn1i";
+     };
+ 
+     meta = {
