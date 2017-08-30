@@ -1,38 +1,54 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] boto3: 1.4.4 -> 1.4.7
-Date: Wed, 30 Aug 2017 10:20:20 +0000
-Message-ID: <28740.patch.4ae505074144@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tiros: 1.0.38 -> 1.0.39
+Date: Wed, 30 Aug 2017 10:20:21 +0000
+Message-ID: <28740.patch.156c4799bf3d@nixpkgs.nixlore.dev>
 In-Reply-To: <28740@nixpkgs.nixlore.dev>
 References: <28740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28740/commits/4ae505074144b5dcc91b76963febbc25632f00a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28740/commits/156c4799bf3da0c7ba663fe3334d043f8f467126
 X-GitHub-Login: Hinidu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tiros/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 956f1d297fb5..986e977624f9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2145,13 +2145,13 @@ in {
+diff --git a/pkgs/development/python-modules/tiros/default.nix b/pkgs/development/python-modules/tiros/default.nix
+index ab7de4bfa772..c0056eb66b3b 100644
+--- a/pkgs/development/python-modules/tiros/default.nix
++++ b/pkgs/development/python-modules/tiros/default.nix
+@@ -1,20 +1,15 @@
+-{ stdenv
+-, fetchPypi
+-, buildPythonPackage
+-, semantic-version
+-, boto3
+-, flask
+-, docutils
++{ stdenv, fetchPypi, buildPythonPackage
++, semantic-version, boto3, flask, docutils, requests
+ }:
  
-   boto3 = buildPythonPackage rec {
-     name = "boto3-${version}";
--    version = "1.4.4";
-+    version = "1.4.7";
+ buildPythonPackage rec {
+   pname = "tiros";
+   name = "${pname}-${version}";
+-  version = "1.0.38";
++  version = "1.0.39";
  
-     src = pkgs.fetchFromGitHub {
-       owner = "boto";
-       repo  = "boto3";
-       rev   = version;
--      sha256 = "1zngj38a2dmc02p3ha9crzv9k682f0zgyyfx1bgg8hwwrnggikwl";
-+      sha256 = "0ca08xkkx6py08gqgn1aci9pklidwivxbvpwjv7623jr21avakdi";
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0k668z9gb5vh304gysynj4rxgi24wy2vl4a33dnwkri2g6db3s4n";
++    sha256 = "10wh84lpl7k8i69hlxwrzp2lln63w2afv9l7ij7r3lqjwd0z0skr";
+   };
  
-     propagatedBuildInputs = [ self.botocore self.jmespath self.s3transfer ] ++
+   patchPhase = ''
+@@ -22,5 +17,5 @@ buildPythonPackage rec {
+     sed -i "s/'datetime',//" setup.py
+   '';
+ 
+-  propagatedBuildInputs = [ semantic-version boto3 flask docutils ];
++  propagatedBuildInputs = [ semantic-version boto3 flask docutils requests ];
+ }
