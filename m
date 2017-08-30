@@ -1,15 +1,20 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handle Terraform plugins in a first-class manner
-Date: Wed, 30 Aug 2017 06:03:14 +0000
-Message-ID: <28537.c325890741@nixpkgs.nixlore.dev>
-In-Reply-To: <28537@nixpkgs.nixlore.dev>
-References: <28537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Tensorflow1.3 dependencies
+Date: Wed, 30 Aug 2017 07:41:03 +0000
+Message-ID: <28530.c325909428@nixpkgs.nixlore.dev>
+In-Reply-To: <28530@nixpkgs.nixlore.dev>
+References: <28530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28537#issuecomment-325890741
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28530#issuecomment-325909428
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm @shlevy first attempt at addressing this in #28729
+@FRidh Do you think that this PR could be accepted in the current state? I've dropped the extra bleach version. What remains is I believe rather uncontroversial:
+
+- update version of markdown
+- add newest protobuf version
+- add newest cudnn version
+- add weakref backport
