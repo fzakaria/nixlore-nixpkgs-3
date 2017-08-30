@@ -1,37 +1,27 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] awscli: 1.11.108 -> 1.11.162
-Date: Wed, 30 Aug 2017 10:20:22 +0000
-Message-ID: <28740.patch.a56d75e87c5d@nixpkgs.nixlore.dev>
-In-Reply-To: <28740@nixpkgs.nixlore.dev>
-References: <28740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] interception-tools: init at 0.1.1
+Date: Wed, 30 Aug 2017 10:44:50 +0000
+Message-ID: <28726.rc136033775@nixpkgs.nixlore.dev>
+In-Reply-To: <28726.rc136011975@nixpkgs.nixlore.dev>
+References: <28726@nixpkgs.nixlore.dev> <28726.rc136011975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28740/commits/a56d75e87c5df9e4938468cb23a195cff8622022
-X-GitHub-Login: Hinidu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28726#discussion_r136033775
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/hardware/interception-tools.nix b/nixos/modules/services/hardware/interception-tools.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  config = mkIf cfg.enable {
+> +    systemd.services.interception-tools = {
+> +      description = ''
+> +        Minimal composable infrastructure on top of libudev and libevdev
+> +      '';
+> +      path = [ pkgs.bash pkgs.interception-tools ] ++ cfg.plugins;
+> +      script = ''
+> +        nice -n -20 udevmon -c \
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 986e977624f9..f43a32e7f528 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -776,12 +776,12 @@ in {
-   in buildPythonPackage rec {
-     name = "${pname}-${version}";
-     pname = "awscli";
--    version = "1.11.108";
-+    version = "1.11.162";
-     namePrefix = "";
- 
-     src = fetchPypi {
-       inherit pname version;
--      sha256 = "1wz76hkljc25zzfa2l5jv0mbr5vx6d9ixq4sq0p3zf3l45ql6mdf";
-+      sha256 = "0ff17fdzzncrzl7ps1cyrs0c5f82ncbvflnjz8sd1vkcmn9yij8r";
-     };
- 
-     # No tests included
+Why is it actually necessary to change the nice level to lower priority at all? Shouldn't user input be processed as fast as possible?
