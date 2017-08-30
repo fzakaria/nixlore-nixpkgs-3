@@ -1,79 +1,65 @@
-From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tests: fix ipfs test, test actual networking functionality
-Date: Wed, 30 Aug 2017 13:32:12 +0000
-Message-ID: <28746.patch.a1302eab3ad8@nixpkgs.nixlore.dev>
-In-Reply-To: <28746@nixpkgs.nixlore.dev>
-References: <28746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ipfs improvements
+Date: Wed, 30 Aug 2017 13:35:05 +0000
+Message-ID: <28621.c325991887@nixpkgs.nixlore.dev>
+In-Reply-To: <28621@nixpkgs.nixlore.dev>
+References: <28621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28746/commits/a1302eab3ad89440edad3e5a360875ba97be1d17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28621#issuecomment-325991887
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/ipfs.nix | 38 +++++++++++++++++++++++++++++---------
- 1 file changed, 29 insertions(+), 9 deletions(-)
+Please see #28746 for an updated IPFS test. The current test is mostly useless \o/
 
-diff --git a/nixos/tests/ipfs.nix b/nixos/tests/ipfs.nix
-index 92d742e4f37f..a93f8f175c55 100644
---- a/nixos/tests/ipfs.nix
-+++ b/nixos/tests/ipfs.nix
-@@ -11,27 +11,47 @@ import ./make-test.nix ({ pkgs, ...} : {
-       {
-         services.ipfs = {
-           enable = true;
-+          defaultMode = "norouting";
-           gatewayAddress = "/ip4/127.0.0.1/tcp/2323";
-           apiAddress = "/ip4/127.0.0.1/tcp/2324";
-         };
-+        networking.firewall.allowedTCPPorts = [ 4001 ];
+Remove the `#` to test the autoMount feature: https://github.com/NixOS/nixpkgs/pull/28746/files#diff-5b094f3f9b39431503bfe48522a2adfdR27
+
+please also check out this updated patch. However `fusermount` within `ipfs` still fails.
+```diff
+diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+index 34bb6770ef..31aa7d475a 100644
+--- a/nixos/modules/services/network-filesystems/ipfs.nix
++++ b/nixos/modules/services/network-filesystems/ipfs.nix
+@@ -41,8 +41,8 @@ let
+       ipfs --local config Addresses.Gateway ${cfg.gatewayAddress}
+     '' + optionalString cfg.autoMount ''
+       ipfs --local config Mounts.FuseAllowOther --json true
+-      mkdir -p $(ipfs --local config Mounts.IPFS)
+-      mkdir -p $(ipfs --local config Mounts.IPNS)
++      ipfs --local config Mounts.IPFS ${cfg.ipfsMountDir}
++      ipfs --local config Mounts.IPNS ${cfg.ipnsMountDir}
+     '' + concatStringsSep "\n" (collect
+           isString
+           (mapAttrsRecursive
+@@ -110,6 +110,18 @@ in {
+         description = "Whether IPFS should try to mount /ipfs and /ipns at startup.";
        };
-     getter =
-       { config, pkgs, ... }:
-       {
--         services.ipfs.enable = true;
-+        services.ipfs = {
-+          enable = true;
-+          defaultMode = "norouting";
-+          # not yet. See #28621
-+          #autoMount = true;
-+        };
-+        networking.firewall.allowedTCPPorts = [ 4001 ];
-       };
-   };
  
-   testScript = ''
-     startAll;
--    $adder->waitForUnit("ipfs");
--    # * => needs ipfs dht (internet)
--    # $getter->waitForUnit("ipfs");
-+    $adder->waitForUnit("ipfs-norouting");
-+    $getter->waitForUnit("ipfs-norouting");
++      ipfsMountDir = mkOption {
++        type = types.str;
++        default = "/ipfs";
++        description = "Where to mount the IPFS namespace to";
++      };
 +
-+    # wait until api is available
-     $adder->waitUntilSucceeds("ipfs --api /ip4/127.0.0.1/tcp/2324 id");
--    $adder->mustSucceed("([[ -n '$(ipfs --api /ip4/127.0.0.1/tcp/2324 config Addresses.gatewayAddress | grep /ip4/127.0.0.1/tcp/2323)' ]])");
--    # * $getter->waitUntilSucceeds("ipfs --api /ip4/127.0.0.1/tcp/5001 id");
--    # * my $ipfsHash = $adder->mustSucceed("echo fnord | ipfs --api /ip4/127.0.0.1/tcp/2324 add | cut -d' ' -f2");
--    $adder->mustSucceed("([[ -n '$(echo fnord | ipfs --api /ip4/127.0.0.1/tcp/2324 add | grep added)' ]])");
--    # * $getter->mustSucceed("ipfs --api /ip4/127.0.0.1/tcp/5001 cat $ipfsHash");
-+    my $addrId = $adder->succeed("ipfs --api /ip4/127.0.0.1/tcp/2324 id -f=\"<id>\"");
-+    my $addrIp = (split /[ \/]+/, $adder->succeed("ip -o -4 addr show dev eth1"))[3];
++      ipnsMountDir = mkOption {
++        type = types.str;
++        default = "/ipns";
++        description = "Where to mount the IPNS namespace to";
++      };
 +
-+    $adder->mustSucceed("[ -n \"\$(ipfs --api /ip4/127.0.0.1/tcp/2324 config Addresses.Gateway | grep /ip4/127.0.0.1/tcp/2323)\" ]");
-+
-+    # wait until api is available
-+    $getter->waitUntilSucceeds("ipfs --api /ip4/127.0.0.1/tcp/5001 id");
-+    my $ipfsHash = $adder->mustSucceed("echo fnord | ipfs --api /ip4/127.0.0.1/tcp/2324 add | cut -d' ' -f2");
-+    chomp($ipfsHash);
-+
-+    $adder->mustSucceed("[ -n \"\$(echo fnord | ipfs --api /ip4/127.0.0.1/tcp/2324 add | grep added)\" ]");
-+
-+    $getter->mustSucceed("ipfs --api /ip4/127.0.0.1/tcp/5001 swarm connect /ip4/$addrIp/tcp/4001/ipfs/$addrId");
-+    $getter->mustSucceed("[ -n \"\$(ipfs --api /ip4/127.0.0.1/tcp/5001 cat /ipfs/$ipfsHash | grep fnord)\" ]");
-+    # not yet. See #28621
-+    # $getter->mustSucceed("[ -n \"$(cat /ipfs/$ipfsHash | grep fnord)\" ]");
-     '';
- })
+       gatewayAddress = mkOption {
+         type = types.str;
+         default = "/ip4/127.0.0.1/tcp/8080";
+@@ -203,6 +215,9 @@ in {
+ 
+       preStart = ''
+         install -m 0755 -o ${cfg.user} -g ${cfg.group} -d ${cfg.dataDir}
++      '' + optionalString cfg.autoMount ''
++        install -m 0755 -o ${cfg.user} -g ${cfg.group} -d ${cfg.ipfsMountDir}
++        install -m 0755 -o ${cfg.user} -g ${cfg.group} -d ${cfg.ipnsMountDir}
+       '';
+       script = ''
+         if [[ ! -f ${cfg.dataDir}/config ]]; then
+```
