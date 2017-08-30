@@ -1,15 +1,36 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2017.08.23 -> 2017.08.27
-Date: Wed, 30 Aug 2017 19:10:38 +0000
-Message-ID: <28761.merged.1504120238@nixpkgs.nixlore.dev>
-In-Reply-To: <28761@nixpkgs.nixlore.dev>
-References: <28761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix https://github.com/systemd/systemd/pull/6678
+Date: Wed, 30 Aug 2017 19:12:48 +0000
+Message-ID: <28762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28761
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28762
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bff3b10e1a1314b78e5b5dc90b39287abb363d2.
+###### Motivation for this change
+
+Laptop suspend is currently broken - this patch fixes suspend until we have an updated upstream version. Tested only on one laptop (mine).
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28762
+base-commit: e82cb3dfa4de3e29ce52afd5576e9c50581e2b0f
