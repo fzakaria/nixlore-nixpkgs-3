@@ -1,38 +1,30 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@siemens.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Gitlab runner improve
-Date: Wed, 30 Aug 2017 12:01:25 +0000
-Message-ID: <28741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab-runner service: honor proxy variables
+Date: Wed, 30 Aug 2017 12:01:26 +0000
+Message-ID: <28741.patch.73c4a3f641ee@nixpkgs.nixlore.dev>
+In-Reply-To: <28741@nixpkgs.nixlore.dev>
+References: <28741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28741/commits/73c4a3f641ee2d3af2e0ff5f70fd8f1e373a934a
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix several shortcoming of the gitlab-runner service:
-- Honor proxy
-- Allow to add additional tools to the PATH, this allows to use for example the `docker+machine` runner type.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/continuous-integration/gitlab-runner.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28741
-base-commit: 9fd315a62faa9011afb34f1d9e0372ccb3983ab9
+diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+index ce0583dad54d..b18221456cbd 100644
+--- a/nixos/modules/services/continuous-integration/gitlab-runner.nix
++++ b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+@@ -100,6 +100,7 @@ in
+ 
+   config = mkIf cfg.enable {
+     systemd.services.gitlab-runner = {
++      environment = config.networking.proxy.envVars;
+       description = "Gitlab Runner";
+       after = [ "network.target" ]
+         ++ optional hasDocker "docker.service";
