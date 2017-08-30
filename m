@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] network-interfaces-scripted: don't add 'lo' as device dependency
-Date: Wed, 30 Aug 2017 06:05:39 +0000
-Message-ID: <28730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] network-interfaces-scripted: don't add 'lo' as device dependency
+Date: Wed, 30 Aug 2017 06:05:40 +0000
+Message-ID: <28730.patch.3bb738ba3f96@nixpkgs.nixlore.dev>
+In-Reply-To: <28730@nixpkgs.nixlore.dev>
+References: <28730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28730/commits/3bb738ba3f969dc8bdbfdccb3d51a8784b9f766f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 systemd does not create device units for loopback devices,
 since they are not physical.
-
-tested with:
-```
-interfaces.lo.ip4 = [ { address = "172.23.42.73"; prefixLength = 29; } ];
-interfaces.lo.ip6 = [ { address = "fd42:23:42:dd02::1"; prefixLength = 128; } ];
-```
-cc @mweinelt
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/network-interfaces-scripted.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28730
-base-commit: a9be3c20d16df5cddbacd5b808b52052ceff6482
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index f6f104ce7a68..15b36cfcb113 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -71,7 +71,7 @@ let
+              (hasAttr dev cfg.vswitches) ||
+              (hasAttr dev cfg.wlanInterfaces)
+           then [ "${dev}-netdev.service" ]
+-          else optional (dev != null && !config.boot.isContainer) (subsystemDevice dev);
++          else optional (dev != null && dev != "lo" && !config.boot.isContainer) (subsystemDevice dev);
+ 
+         networkLocalCommands = {
+           after = [ "network-setup.service" ];
