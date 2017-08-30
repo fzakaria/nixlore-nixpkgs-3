@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pulseview and sigrok updates
-Date: Wed, 30 Aug 2017 18:11:58 +0000
-Message-ID: <28756.c326074036@nixpkgs.nixlore.dev>
-In-Reply-To: <28756@nixpkgs.nixlore.dev>
-References: <28756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hhvm: fix build
+Date: Wed, 30 Aug 2017 18:12:46 +0000
+Message-ID: <28695.c326074268@nixpkgs.nixlore.dev>
+In-Reply-To: <28695@nixpkgs.nixlore.dev>
+References: <28695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28756#issuecomment-326074036
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28695#issuecomment-326074268
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-running nox-review found sigrok-cli needed updated as well.
+Even on 3.21 - most recent upstream LTS release - patching for gcc6 is still required for the bundled re2 library. Only tested briefly with a simple CLI PHP script and a simple WordPress site.
