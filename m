@@ -1,15 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: 55.0 -> 55.0.3
-Date: Wed, 30 Aug 2017 12:20:19 +0000
-Message-ID: <28742.merged.1504095619@nixpkgs.nixlore.dev>
-In-Reply-To: <28742@nixpkgs.nixlore.dev>
-References: <28742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: add the checkUnusedPackages function including docs
+Date: Wed, 30 Aug 2017 12:48:20 +0000
+Message-ID: <28744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28742
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28744
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.03 as 956fe00bc7700df91058bb4b022cfd654efe153c.
+@peti we use `checkUnusedPackages` at LumiGuide to ensure we don't have redundant dependencies in our Haskell packages.
+
+One minor issue is that `checkUnusedPackages` currently crashes when applied to a GHCJS package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28744
+base-commit: 97a4088d339f2595fa5722b5aec9a39f08ab560a
