@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "league" <league@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sword: fix build with gcc6
-Date: Wed, 30 Aug 2017 19:54:51 +0000
-Message-ID: <28754.merged.1504122891@nixpkgs.nixlore.dev>
-In-Reply-To: <28754@nixpkgs.nixlore.dev>
-References: <28754@nixpkgs.nixlore.dev>
+Subject: Re: phpPackages.imagick fails to build: wand/MagickWand.h: No such file or directory
+Date: Wed, 30 Aug 2017 19:55:13 +0000
+Message-ID: <28727.c326100855@nixpkgs.nixlore.dev>
+In-Reply-To: <28727@nixpkgs.nixlore.dev>
+References: <28727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28754
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28727#issuecomment-326100855
+X-GitHub-Login: league
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed6bd02a9d1446e5e2af9f599e49ab69a9d72e06.
+@vbgl  Indeed, that solves it. So this is a plea to cherry-pick 82a4c5e into the stable nixos-17.03 channel, but otherwise I can close it.
