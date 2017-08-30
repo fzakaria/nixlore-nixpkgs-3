@@ -1,19 +1,37 @@
-From: "mbrock" <mbrock@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solc: v0.4.13 -> v0.4.16
-Date: Wed, 30 Aug 2017 14:38:38 +0000
-Message-ID: <28732.c326011329@nixpkgs.nixlore.dev>
-In-Reply-To: <28732@nixpkgs.nixlore.dev>
-References: <28732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xplanet: gcc6 patch
+Date: Wed, 30 Aug 2017 15:07:37 +0000
+Message-ID: <28751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28732#issuecomment-326011329
-X-GitHub-Login: mbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28751
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @fpletz! The Travis errors look pretty obscure:
+###### Motivation for this change
+Fixes xplanet building with gcc6
 
-    getting status of ‘/tmp/nix-build-nixpkgs-tarball-17.09pre1234.abcdef.drv-0/nixpkgs/pkgs/applications/window-managers/clfswm’: No such file or directory
+Related to #28643
 
-Kind of feel like it's not related to my changes!
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28751
+base-commit: 0bb2d3112b259940df18ec6c0203bb01234f4e48
