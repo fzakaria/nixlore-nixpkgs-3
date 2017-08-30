@@ -1,19 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: fix build with gcc6
-Date: Wed, 30 Aug 2017 16:05:31 +0000
-Message-ID: <28748.c326039144@nixpkgs.nixlore.dev>
-In-Reply-To: <28748@nixpkgs.nixlore.dev>
-References: <28748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solc: v0.4.13 -> v0.4.16
+Date: Wed, 30 Aug 2017 16:21:03 +0000
+Message-ID: <28732.c326043455@nixpkgs.nixlore.dev>
+In-Reply-To: <28732@nixpkgs.nixlore.dev>
+References: <28732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28748#issuecomment-326039144
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28732#issuecomment-326043455
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping `glibc` from buildInputs seems to do the trick regarding the `#include_next` problems during configure.  About halfway through the compilation at this point :).
-
-Possibly related: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=70129
-
-EDIT: Yep, dropping glibc from buildInputs fixes w/gcc6.
+Yeah, that is unrelated to your changes.
