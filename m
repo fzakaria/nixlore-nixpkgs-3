@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: provide plugins for 0.10
-Date: Thu, 31 Aug 2017 08:24:30 +0000
-Message-ID: <28729.c326226364@nixpkgs.nixlore.dev>
-In-Reply-To: <28729@nixpkgs.nixlore.dev>
-References: <28729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pulseview and sigrok updates
+Date: Thu, 31 Aug 2017 08:28:45 +0000
+Message-ID: <28756.merged.1504168125@nixpkgs.nixlore.dev>
+In-Reply-To: <28756@nixpkgs.nixlore.dev>
+References: <28756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28729#issuecomment-326226364
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28756
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM & composable! ❤️
+Merged into master as ed997b153c10c4da6e064ccf5d7c09b35a969b61.
