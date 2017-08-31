@@ -1,90 +1,93 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] mate-control-center: init at 1.18.2
-Date: Thu, 31 Aug 2017 03:32:48 +0000
-Message-ID: <28781.patch.c1e18929f074@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] mate-panel: init at 1.18.4
+Date: Thu, 31 Aug 2017 03:32:49 +0000
+Message-ID: <28781.patch.25f65c4339f5@nixpkgs.nixlore.dev>
 In-Reply-To: <28781@nixpkgs.nixlore.dev>
 References: <28781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/c1e18929f0746aa60131f60a6d36bff441715d04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/25f65c4339f5e1e2104663eeb8b72d6f486b2906
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/default.nix                |  2 +
- .../mate/mate-control-center/default.nix      | 45 +++++++++++++++++++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/desktops/mate/mate-control-center/default.nix
+ pkgs/desktops/mate/default.nix            |  2 +
+ pkgs/desktops/mate/mate-panel/default.nix | 48 +++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/desktops/mate/mate-panel/default.nix
 
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 10fea9501e82..82d8ca75f469 100644
+index 82d8ca75f469..d1f28b0ff766 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
-@@ -15,6 +15,7 @@ rec {
-   libmateweather = callPackage ./libmateweather { };
-   marco = callPackage ./marco { };
-   mate-common = callPackage ./mate-common { };
-+  mate-control-center = callPackage ./mate-control-center { };
-   mate-desktop = callPackage ./mate-desktop { };
+@@ -20,6 +20,7 @@ rec {
    mate-icon-theme = callPackage ./mate-icon-theme { };
    mate-icon-theme-faenza = callPackage ./mate-icon-theme-faenza { };
-@@ -31,6 +32,7 @@ rec {
-     libmateweather
-     marco
-     mate-common
-+    mate-control-center
+   mate-menus = callPackage ./mate-menus { };
++  mate-panel = callPackage ./mate-panel { };
+   mate-settings-daemon = callPackage ./mate-settings-daemon { };
+   mate-terminal = callPackage ./mate-terminal { };
+   mate-themes = callPackage ./mate-themes { };
+@@ -36,6 +37,7 @@ rec {
      mate-desktop
      mate-icon-theme
      mate-menus
-diff --git a/pkgs/desktops/mate/mate-control-center/default.nix b/pkgs/desktops/mate/mate-control-center/default.nix
++    mate-panel
+     mate-settings-daemon
+     mate-themes
+   ];
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
 new file mode 100644
-index 000000000000..ad91069356f1
+index 000000000000..cc6fd6c363c4
 --- /dev/null
-+++ b/pkgs/desktops/mate/mate-control-center/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, itstool, libxml2, dbus_glib, libxklavier, libcanberra_gtk3, desktop_file_utils, gnome3, mate, wrapGAppsHook }:
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -0,0 +1,48 @@
++{ stdenv, fetchurl, pkgconfig, intltool, itstool, glib, dbus_glib, libwnck3, librsvg, libxml2, gnome3, mate, wrapGAppsHook }:
 +
 +stdenv.mkDerivation rec {
-+  name = "mate-control-center-${version}";
++  name = "mate-panel-${version}";
 +  version = "${major-ver}.${minor-ver}";
 +  major-ver = "1.18";
-+  minor-ver = "2";
++  minor-ver = "4";
 +
 +  src = fetchurl {
 +    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "0flnn0h8f5aqyccwrlv7qxchvr3kqmlfdga6wq28d55zkpv5m7dl";
++    sha256 = "1n565ff1n7jrfx223i3cl3m69wjda506nvbn8gra7m1jwdfzpbw1";
 +  };
 +
 +  nativeBuildInputs = [
 +    pkgconfig
 +    intltool
 +    itstool
-+    desktop_file_utils
 +    wrapGAppsHook
 +  ];
 +
 +  buildInputs = [
-+    libxml2
++    glib
 +    dbus_glib
-+    libxklavier
-+    libcanberra_gtk3
++    libwnck3
++    librsvg
++    libxml2
 +    gnome3.gtk
 +    gnome3.dconf
++    mate.libmateweather
 +    mate.mate-desktop
-+    mate.libmatekbd
 +    mate.mate-menus
-+    mate.marco
-+    mate.mate-settings-daemon
 +  ];
 +
-+  configureFlags = "--disable-update-mimedb";
++  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
++
++  makeFlags = [
++    "INTROSPECTION_GIRDIR=$(out)/share/gir-1.0/"
++    "INTROSPECTION_TYPELIBDIR=$(out)/lib/girepository-1.0"
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Utilities to configure the MATE desktop";
-+    homepage = https://github.com/mate-desktop/mate-control-center;
-+    license = licenses.gpl2;
++    description = "The MATE panel";
++    homepage = https://github.com/mate-desktop/mate-panel;
++    license = with licenses; [ gpl2 lgpl2 ];
 +    platforms = platforms.unix;
 +    maintainers = [ maintainers.romildo ];
 +  };
