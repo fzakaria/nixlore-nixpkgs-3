@@ -1,75 +1,82 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] mate-menus: init at 1.18.0
-Date: Thu, 31 Aug 2017 03:32:45 +0000
-Message-ID: <28781.patch.7e151599f44e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] marco: init at 1.18.1
+Date: Thu, 31 Aug 2017 03:32:46 +0000
+Message-ID: <28781.patch.5bbe177b3f78@nixpkgs.nixlore.dev>
 In-Reply-To: <28781@nixpkgs.nixlore.dev>
 References: <28781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/7e151599f44e265bca18c7620ad9763f63b0f3dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/5bbe177b3f781fa024e9404c6aa52ba5b2e10b39
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/default.nix            |  2 ++
- pkgs/desktops/mate/mate-menus/default.nix | 30 +++++++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/desktops/mate/mate-menus/default.nix
+ pkgs/desktops/mate/default.nix       |  2 ++
+ pkgs/desktops/mate/marco/default.nix | 37 ++++++++++++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/desktops/mate/marco/default.nix
 
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index d02258de590a..1dca7b4c16f3 100644
+index 1dca7b4c16f3..de8efa08966c 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
-@@ -17,6 +17,7 @@ rec {
+@@ -13,6 +13,7 @@ rec {
+   libmatekbd = callPackage ./libmatekbd { };
+   libmatemixer = callPackage ./libmatemixer { };
+   libmateweather = callPackage ./libmateweather { };
++  marco = callPackage ./marco { };
+   mate-common = callPackage ./mate-common { };
    mate-desktop = callPackage ./mate-desktop { };
    mate-icon-theme = callPackage ./mate-icon-theme { };
-   mate-icon-theme-faenza = callPackage ./mate-icon-theme-faenza { };
-+  mate-menus = callPackage ./mate-menus { };
-   mate-terminal = callPackage ./mate-terminal { };
-   mate-themes = callPackage ./mate-themes { };
-   pluma = callPackage ./pluma { };
-@@ -29,6 +30,7 @@ rec {
+@@ -27,6 +28,7 @@ rec {
+     libmatekbd
+     libmatemixer
+     libmateweather
++    marco
      mate-common
      mate-desktop
      mate-icon-theme
-+    mate-menus
-     mate-themes
-   ];
- 
-diff --git a/pkgs/desktops/mate/mate-menus/default.nix b/pkgs/desktops/mate/mate-menus/default.nix
+diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
 new file mode 100644
-index 000000000000..a3da557f2a21
+index 000000000000..1846bccacefb
 --- /dev/null
-+++ b/pkgs/desktops/mate/mate-menus/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, glib, gobjectIntrospection, python }:
++++ b/pkgs/desktops/mate/marco/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchurl, pkgconfig, intltool, itstool, libxml2, libcanberra_gtk3, libgtop, gnome2, gnome3, wrapGAppsHook }:
 +
 +stdenv.mkDerivation rec {
-+  name = "mate-menus-${version}";
++  name = "marco-${version}";
 +  version = "${major-ver}.${minor-ver}";
 +  major-ver = "1.18";
-+  minor-ver = "0";
++  minor-ver = "1";
 +
 +  src = fetchurl {
 +    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "05kyr37xqv6hm1rlvnqd5ng0x1n883brqynkirkk5drl56axnz7h";
++    sha256 = "0lwbp9wyd66hl5d7g272l8g3k1pb9s4s2p9fb04750a58w87d8k5";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig intltool ];
-+
-+  buildInputs = [ glib gobjectIntrospection python ];
-+
-+  makeFlags = [
-+    "INTROSPECTION_GIRDIR=$(out)/share/gir-1.0/"
-+    "INTROSPECTION_TYPELIBDIR=$(out)/lib/girepository-1.0"
++  nativeBuildInputs = [
++    pkgconfig
++    intltool
++    itstool
++    wrapGAppsHook
 +  ];
 +
++  buildInputs = [
++    libxml2
++    libcanberra_gtk3
++    libgtop
++    gnome2.startup_notification
++    gnome3.gtk
++    gnome3.zenity
++  ];
++  
 +  meta = with stdenv.lib; {
-+    description = "Menu system for MATE";
-+    homepage = https://github.com/mate-desktop/mate-menus;
-+    license = with licenses; [ gpl2 lgpl2 ];
++    description = "MATE default window manager";
++    homepage = https://github.com/mate-desktop/marco;
++    license = [ licenses.gpl2 ];
 +    platforms = platforms.unix;
 +    maintainers = [ maintainers.romildo ];
 +  };
