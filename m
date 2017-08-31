@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgcrypt: 1.8.0 -> 1.8.1
-Date: Thu, 31 Aug 2017 14:25:23 +0000
-Message-ID: <28791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgrypt: 1.8.0 -> 1.8.1
+Date: Thu, 31 Aug 2017 14:25:24 +0000
+Message-ID: <28791.patch.b257568cdcd5@nixpkgs.nixlore.dev>
+In-Reply-To: <28791@nixpkgs.nixlore.dev>
+References: <28791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28791/commits/b257568cdcd579049e315782dcb5e2c684ca25f0
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,26 @@ Content-Transfer-Encoding: 8bit
 Fixes CVE-2017-0379
 
 See http://lists.gnu.org/archive/html/info-gnu/2017-08/msg00014.html
-for release announcement and CVE details.
-
-This causes quite a number of rebuilds and it might go into staging before master.
-
-Another PR is comming for the `release-17.03`.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+for release announcement
 ---
+ pkgs/development/libraries/libgcrypt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28791
-base-commit: 8c09e207ef84f69c0d6445924ce57cf0c14d4fed
+diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
+index 732f3710563a..34a3ed65b124 100644
+--- a/pkgs/development/libraries/libgcrypt/default.nix
++++ b/pkgs/development/libraries/libgcrypt/default.nix
+@@ -4,11 +4,11 @@ assert enableCapabilities -> stdenv.isLinux;
+ 
+ stdenv.mkDerivation rec {
+   name = "libgcrypt-${version}";
+-  version = "1.8.0";
++  version = "1.8.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/libgcrypt/${name}.tar.bz2";
+-    sha256 = "06w97l88y2c29zf8p8cg0m4k2kiiyj6pqxdl0cxigi3wp2brdr13";
++    sha256 = "1cvqd9jk5qshbh48yh3ixw4zyr4n5k50r3475rrh20xfn7w7aa3s";
+   };
+ 
+   outputs = [ "out" "dev" "info" ];
