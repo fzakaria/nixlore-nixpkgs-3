@@ -1,21 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Gnome 3.24
-Date: Thu, 31 Aug 2017 17:55:45 +0000
-Message-ID: <28053.c326374094@nixpkgs.nixlore.dev>
-In-Reply-To: <28053@nixpkgs.nixlore.dev>
-References: <28053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CoreFoundation: use rpath to fix issues when using frameworks
+Date: Thu, 31 Aug 2017 18:05:07 +0000
+Message-ID: <27598.rc136407134@nixpkgs.nixlore.dev>
+In-Reply-To: <27598.rc136397512@nixpkgs.nixlore.dev>
+References: <27598@nixpkgs.nixlore.dev> <27598.rc136397512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28053#issuecomment-326374094
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27598#discussion_r136407134
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat It does
-```
-$ journalctl -b | grep 'GNOME Shell started'
-Aug 31 19:48:38 kaiser org.gnome.Shell.desktop[1637]: GNOME Shell started at Thu Aug 31 2017 19:48:33 GMT+0200 (CEST)
-$ gnome-shell --version
-GNOME Shell 3.24.3
-```
+> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+> @@ -145,6 +145,10 @@ if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ]; then
+>              fi
+>          done
+>      done
+> +
+> +    if [ -n "${NIX_COREFOUNDATION_RPATH:-}" ]; then
+
+I wrote this before the salts where added. Not sure if it really matters since it will only point to `/System/Library/Frameworks`, similar to the dyld path with `LD_DYLD_PATH`.
