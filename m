@@ -1,40 +1,30 @@
-From: "Unai Zalakain" <unai@gisa-elkartea.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agda: fix primitive precompilation path
-Date: Thu, 31 Aug 2017 19:24:21 +0000
-Message-ID: <28803.patch.d8b7a023d258@nixpkgs.nixlore.dev>
-In-Reply-To: <28803@nixpkgs.nixlore.dev>
-References: <28803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion: 3-2015061300 -> 3-2017050501
+Date: Thu, 31 Aug 2017 19:25:45 +0000
+Message-ID: <28723.rc136426727@nixpkgs.nixlore.dev>
+In-Reply-To: <28723.patch.fc0e22b7a78f@nixpkgs.nixlore.dev>
+References: <28723@nixpkgs.nixlore.dev> <28723.patch.fc0e22b7a78f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28803/commits/d8b7a023d2583a4b9405c6eba9f07efed6d0aefa
-X-GitHub-Login: umazalakain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28723#discussion_r136426727
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/hackage-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/notion/default.nix b/pkgs/applications/window-managers/notion/default.nix
+> @@ -1,33 +1,45 @@
+> [...]
+>  
+>    buildFlags = "LUA_DIR=${lua} X11_PREFIX=/no-such-path PREFIX=\${out}";
+>    installFlags = "PREFIX=\${out}";
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/notion \
+> +      --prefix PATH ':' '${xmessage}/bin' \
+> +      --prefix PATH ':' '${xterm}/bin'
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 6e4f936245a3..6344220af52d 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -742,7 +742,7 @@ self: {
-        executableHaskellDepends = [ base directory filepath process ];
-        executableToolDepends = [ emacs ];
-        postInstall = ''
--         files=("$out/share/"*"-ghc-"*"/Agda-"*"/lib/prim/Agda/"{Primitive.agda,Builtin"/"*.agda})
-+         files=("$data/share/ghc-"*"/"*"-ghc-"*"/Agda-"*"/lib/prim/Agda/"{Primitive.agda,Builtin"/"*.agda})
-          for f in "''${files[@]}" ; do
-            $out/bin/agda $f
-          done
-@@ -754,7 +754,7 @@ self: {
-        homepage = "http://wiki.portal.chalmers.se/agda/";
-        description = "A dependently typed functional programming language and proof assistant";
-        license = "unknown";
--       maintainers = with stdenv.lib.maintainers; [ abbradar ];
-+       maintainers = with stdenv.lib.maintainers; [ abbradar zalakain ];
-      }) {inherit (pkgs) emacs;};
- 
-   "Agda-executable" = callPackage
+```
+wrapProgram $out/bin/notion \ 
+   --prefix PATH ':' '${xmessage}/bin:${xterm}/bin' \
+```
