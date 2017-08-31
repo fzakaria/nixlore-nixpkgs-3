@@ -1,15 +1,15 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pdfcrop, contained in texlive's collection-binextra misses a runtime dependency to ghostscript
-Date: Thu, 31 Aug 2017 07:06:27 +0000
-Message-ID: <28411.c326209459@nixpkgs.nixlore.dev>
-In-Reply-To: <28411@nixpkgs.nixlore.dev>
-References: <28411@nixpkgs.nixlore.dev>
+Subject: Re: displaylink driver has broken source URL
+Date: Thu, 31 Aug 2017 15:34:45 +0000
+Message-ID: <28279.closed.1504193685@nixpkgs.nixlore.dev>
+In-Reply-To: <28279@nixpkgs.nixlore.dev>
+References: <28279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28411#issuecomment-326209459
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28279
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I can't figure it out, how can we find out the path to `pdfcrop` under `collection-binextra`?
+Closed.
