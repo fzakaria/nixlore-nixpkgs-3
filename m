@@ -1,40 +1,17 @@
-From: "Servilio Afre Puentes" <afrepues@sharcnet.ca>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmime: updated home and description
-Date: Thu, 31 Aug 2017 14:57:26 +0000
-Message-ID: <28794.patch.ddaa696a4e5c@nixpkgs.nixlore.dev>
-In-Reply-To: <28794@nixpkgs.nixlore.dev>
-References: <28794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: re-enable --chroot option
+Date: Thu, 31 Aug 2017 15:13:57 +0000
+Message-ID: <28777.c326327294@nixpkgs.nixlore.dev>
+In-Reply-To: <28777@nixpkgs.nixlore.dev>
+References: <28777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28794/commits/ddaa696a4e5c29b22ea26efeb9e69ee8cdf5bf5b
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28777#issuecomment-326327294
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GMime home has moved to Github as the list of commits clearly shows,
-i.e.:
-
-  https://github.com/jstedfast/gmime/commit/b5cbc68a67956643862d894f0e9c95a0eb803f3b
-
-The description is updated as well to be closer to the one used there
-and over at gnome.org.
----
- pkgs/development/libraries/gmime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gmime/default.nix b/pkgs/development/libraries/gmime/default.nix
-index e908c9b5b134..a01f3890453c 100644
---- a/pkgs/development/libraries/gmime/default.nix
-+++ b/pkgs/development/libraries/gmime/default.nix
-@@ -17,8 +17,8 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = {
--    homepage = http://spruce.sourceforge.net/gmime/;
--    description = "A C/C++ library for manipulating MIME messages";
-+    homepage = https://github.com/jstedfast/gmime/;
-+    description = "A C/C++ library for creating, editing and parsing MIME messages and structures";
-     maintainers = [ stdenv.lib.maintainers.chaoflow ];
-     platforms = stdenv.lib.platforms.unix;
-   };
+there was also a weird quick in how `--chroot` was parsed in the old version
+it takes an optional argument, what to run in the chroot, which defaults to the shell
+and the arg parsing treats `--chroot --mnt /mnt` as running `--mnt` in the chroot
