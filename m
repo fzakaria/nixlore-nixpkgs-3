@@ -1,17 +1,15 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ipfs improvements
-Date: Thu, 31 Aug 2017 11:25:18 +0000
-Message-ID: <28621.c326267116@nixpkgs.nixlore.dev>
-In-Reply-To: <28621@nixpkgs.nixlore.dev>
-References: <28621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/calibre-server: fix ExecStart call
+Date: Thu, 31 Aug 2017 12:36:59 +0000
+Message-ID: <28783.merged.1504183019@nixpkgs.nixlore.dev>
+In-Reply-To: <28783@nixpkgs.nixlore.dev>
+References: <28783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28621#issuecomment-326267116
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28783
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, from the strace(1) man page:
-
-> Programs that use the setuid bit do not have effective user ID privileges while being traced.
+Merged into master as 1dcfcefd353b0c584a630113c8a6d78773eb89e7.
