@@ -1,42 +1,36 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "frankbo" <frankbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jrnl: support journal encryption by default
-Date: Thu, 31 Aug 2017 19:39:41 +0000
-Message-ID: <28750.c326399904@nixpkgs.nixlore.dev>
-In-Reply-To: <28750@nixpkgs.nixlore.dev>
-References: <28750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] profanity support for unix
+Date: Thu, 31 Aug 2017 19:49:26 +0000
+Message-ID: <28804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28750#issuecomment-326399904
-X-GitHub-Login: nixy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28804
+X-GitHub-Login: frankbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are going to expose support `supportEncryption` as an option you will probably want to take it as an argument. I haven't done this before myself but I took a poke through python packages and found this example which does something similar to what you are trying to do.
+###### Motivation for this change
+I wanted to be able to use profanity for MacOS (in that case 10.12.6 Sierra). Currently it is only available for Linux
 
-```
-  binwalk_fun = { visualizationSupport ? false, pyqtgraph ? null }:
-    assert visualizationSupport -> pyqtgraph != null;
+###### Things done
+It is really confusing what is behind the `platforms` variable. I tried switching `platforms.linux` to `platforms.unix` (maybe there is an option to be more specific). When i ran `nix-build -A profanity` nix told me that `libmesode` is not availble for unix, so i upgraded the platforms there as well.
 
-    buildPythonPackage rec {
-    name = "binwalk-${version}";
-    version = "2.1.1";
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-    src = pkgs.fetchFromGitHub {
-      owner = "devttys0";
-      repo = "binwalk";
-      rev = "291a03595d17f848c73b74cb6ca508da782cd8f7";
-      sha256 = "0grid93yz6i6jb2zggrqncp5awdf7qi88j5y2k7dq0k9r6b8zydw";
-    };
+---
 
-    propagatedBuildInputs = with stdenv.lib; with pkgs; [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract lzma self.pycrypto ]
-      ++ optional visualizationSupport pyqtgraph;
-
-    meta = with stdenv.lib; {
-      homepage = "http://binwalk.org";
-      description = "A tool for searching a given binary image for embedded files";
-      platforms = platforms.all;
-      maintainers = [ maintainers.koral ];
-    };
-  };
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28804
+base-commit: 91054336ce8fcaedb5d98a4b53f177b52f63d0d6
