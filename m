@@ -1,34 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sherpa: 2.2.1 -> 2.2.4
-Date: Thu, 31 Aug 2017 18:34:36 +0000
-Message-ID: <28801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sherpa: 2.2.1 -> 2.2.4
+Date: Thu, 31 Aug 2017 18:34:37 +0000
+Message-ID: <28801.patch.59b525e5595e@nixpkgs.nixlore.dev>
+In-Reply-To: <28801@nixpkgs.nixlore.dev>
+References: <28801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28801/commits/59b525e5595ef300a34381e672f33465b6561464
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/physics/sherpa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28801
-base-commit: 40cbf908619514cfe504536a1eb95c9cf7453bc8
+diff --git a/pkgs/applications/science/physics/sherpa/default.nix b/pkgs/applications/science/physics/sherpa/default.nix
+index e1e7c43943a7..cdbe19c53b33 100644
+--- a/pkgs/applications/science/physics/sherpa/default.nix
++++ b/pkgs/applications/science/physics/sherpa/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sherpa-${version}";
+-  version = "2.2.1";
++  version = "2.2.4";
+ 
+   src = fetchurl {
+     url = "http://www.hepforge.org/archive/sherpa/SHERPA-MC-${version}.tar.gz";
+-    sha256 = "13vkz6w8kqyv8sgy3mxnlps5ykml5rnlj50vjj0pp9rgbl5y8ali";
++    sha256 = "1rw0ivx78zkbkl7nwil9i4fn8rvkifc3i20zrq3asbi4kb6brj2x";
+   };
+ 
+   buildInputs = [ gfortran sqlite lhapdf rivet ];
