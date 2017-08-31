@@ -1,38 +1,44 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darwin-stdenv: Don't use `nativeTools`
-Date: Thu, 31 Aug 2017 16:43:28 +0000
-Message-ID: <28798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin-stdenv: Don't use `nativeTools`
+Date: Thu, 31 Aug 2017 16:43:29 +0000
+Message-ID: <28798.patch.3b6e7fe123ad@nixpkgs.nixlore.dev>
+In-Reply-To: <28798@nixpkgs.nixlore.dev>
+References: <28798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28798/commits/3b6e7fe123ad8dec62e780bac6efe7754a3cbca4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Now, we'll actually use the wrapped ld to link.
-
-Unfortunately this necessitates the `--disable-curses` hack, but that can hopefully be done away with by either copying clang out of the bootstrap tools, or keeping the derivations separate in bootstrap tools (like the Nix store itself).
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] ~~NixOS~~
-   - [x] macOS
-   - [ ] ~~Linux~~
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Now, we'll actually use the wrapped ld to link
 ---
+ pkgs/stdenv/darwin/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28798
-base-commit: 095af3e63b26e4984c95de7d8a495503e6bfa605
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 6739ce3f5c8f..9070f4b6dca9 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -79,15 +79,17 @@ in rec {
+           inherit shell;
+           inherit (last) stdenv;
+ 
+-          nativeTools  = true;
+-          nativePrefix = bootstrapTools;
++          nativeTools  = false;
+           nativeLibc   = false;
+           buildPackages = lib.optionalAttrs (last ? stdenv) {
+             inherit (last) stdenv;
+           };
+           libc         = last.pkgs.darwin.Libsystem;
+           isClang      = true;
+-          cc           = { name = "clang-9.9.9"; outPath = bootstrapTools; };
++          cc           = { name = "clang-9.9.9";     outPath = bootstrapTools; };
++          binutils     = { name = "binutils-9.9.9";  outPath = bootstrapTools; };
++          coreutils    = { name = "coreutils-9.9.9"; outPath = bootstrapTools; };
++          gnugrep      = { name = "gnugrep-9.9.9";   outPath = bootstrapTools; };
+         };
+ 
+         preHook = stage0.stdenv.lib.optionalString (shell == "${bootstrapTools}/bin/bash") ''
