@@ -1,60 +1,96 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] pythonPackages.pyftgl : move to separate expression
-Date: Thu, 31 Aug 2017 14:34:03 +0000
-Message-ID: <28793.patch.d94d826433e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] pythonPackages.pygeoip : move to separate expression
+Date: Thu, 31 Aug 2017 14:34:04 +0000
+Message-ID: <28793.patch.282216c635a4@nixpkgs.nixlore.dev>
 In-Reply-To: <28793@nixpkgs.nixlore.dev>
 References: <28793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28793/commits/d94d826433e53dbf892217313e6084cf9ea3405f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28793/commits/282216c635a4da125cac615b17f4812a6e4a2533
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyftgl/default.nix         | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  3 +--
- 2 files changed, 21 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyftgl/default.nix
+ .../python-modules/pygeoip/default.nix        | 24 +++++++++++++
+ pkgs/top-level/python-packages.nix            | 35 +------------------
+ 2 files changed, 25 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pygeoip/default.nix
 
-diff --git a/pkgs/development/python-modules/pyftgl/default.nix b/pkgs/development/python-modules/pyftgl/default.nix
+diff --git a/pkgs/development/python-modules/pygeoip/default.nix b/pkgs/development/python-modules/pygeoip/default.nix
 new file mode 100644
-index 000000000000..51de5e8fad5c
+index 000000000000..a0a92ffc287e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyftgl/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub
-+, boost, freetype, ftgl, mesa }:
++++ b/pkgs/development/python-modules/pygeoip/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, nose }:
 +
 +buildPythonPackage rec {
-+  name = "pyftgl-0.4b";
++  pname = "pygeoip";
++  version = "0.3.2";
++  name = "${pname}-${version}";
 +
-+  src = fetchFromGitHub {
-+    owner = "umlaeute";
-+    repo = "pyftgl";
-+    rev = "0.4b";
-+    sha256 = "12zcjv4cwwjihiaf74kslrdmmk4bs47h7006gyqfwdfchfjdgg4r";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "f22c4e00ddf1213e0fae36dc60b46ee7c25a6339941ec1a975539014c1f9a96d";
 +  };
 +
-+  buildInputs = [ boost freetype ftgl mesa ];
++  # requires geoip samples
++  doCheck = false;
++
++  buildInputs = [ nose ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Python bindings for FTGL (FreeType for OpenGL)";
-+    license = licenses.gpl2Plus;
++    description = "Pure Python GeoIP API";
++    homepage = https://github.com/appliedsec/pygeoip;
++    license = licenses.lgpl3Plus;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 76ddbbd349a5..6c940f56f2af 100644
+index 6c940f56f2af..9db0ff7da8d5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17784,8 +17784,7 @@ in {
+@@ -17786,40 +17786,7 @@ in {
  
-   pyflakes = callPackage ../development/python-modules/pyflakes { };
+   pyftgl = callPackage ../development/python-modules/pyftgl { };
  
--  pyftgl = buildPythonPackage rec {
--    name = "pyftgl-0.4b";
-+  pyftgl = callPackage ../development/python-modules/pyftgl { };
+-    src = pkgs.fetchFromGitHub {
+-      owner = "umlaeute";
+-      repo = "pyftgl";
+-      rev = "0.4b";
+-      sha256 = "12zcjv4cwwjihiaf74kslrdmmk4bs47h7006gyqfwdfchfjdgg4r";
+-    };
+-
+-    buildInputs = with self; [ boost pkgs.freetype pkgs.ftgl pkgs.mesa ];
+-
+-    meta = {
+-      description = "Python bindings for FTGL (FreeType for OpenGL)";
+-      license = licenses.gpl2Plus;
+-    };
+-  };
+-
+-  pygeoip = buildPythonPackage rec {
+-    name = "pygeoip-0.3.2";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pygeoip/pygeoip-0.3.2.tar.gz";
+-      sha256 = "f22c4e00ddf1213e0fae36dc60b46ee7c25a6339941ec1a975539014c1f9a96d";
+-    };
+-
+-    # requires geoip samples
+-    doCheck = false;
+-
+-    buildInputs = with self; [ nose ];
+-
+-    meta = {
+-      description = "Pure Python GeoIP API";
+-      homepage = https://github.com/appliedsec/pygeoip;
+-      license = licenses.lgpl3Plus;
+-    };
+-  };
++  pygeoip = callPackage ../development/python-modules/pygeoip {};
  
-     src = pkgs.fetchFromGitHub {
-       owner = "umlaeute";
+   PyGithub = callPackage ../development/python-modules/pyGithub {};
+ 
