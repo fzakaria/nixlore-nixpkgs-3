@@ -1,29 +1,21 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interception-tools: init at 0.1.1
-Date: Thu, 31 Aug 2017 01:54:19 +0000
-Message-ID: <28726.rc136230591@nixpkgs.nixlore.dev>
-In-Reply-To: <28726.rc136011975@nixpkgs.nixlore.dev>
-References: <28726@nixpkgs.nixlore.dev> <28726.rc136011975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-install: re-enable --chroot option
+Date: Thu, 31 Aug 2017 01:58:59 +0000
+Message-ID: <28777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28726#discussion_r136230591
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28777
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/interception-tools.nix b/nixos/modules/services/hardware/interception-tools.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  config = mkIf cfg.enable {
-> +    systemd.services.interception-tools = {
-> +      description = ''
-> +        Minimal composable infrastructure on top of libudev and libevdev
-> +      '';
-> +      path = [ pkgs.bash pkgs.interception-tools ] ++ cfg.plugins;
-> +      script = ''
-> +        nice -n -20 udevmon -c \
+I forgot to implement it the first time around. Whoops!
 
-Thanks, updated. I didn't know about `Nice`.
+###### Motivation for this change
 
-And yeah if you check the manpage for `systemd.exec` and search for nice, it says that -20 is the highest priority. But I just got this from the [package readme](https://gitlab.com/interception/linux/tools#execution), where it says that it increases the `udevmon` priority since it'll be responsible for a vital input device, just to make sure it stays "responsible".
+I broke it, I fix it. Should fix #28251. @cleverca22 do you have an easy harness to check this? It would be nice to add to the installer tests but I can't really engage with any of the VM tests easily since I don't have a machine that can run them right now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28777
+base-commit: b4824605be8c2a470c5e190f7b590142ab0fe058
