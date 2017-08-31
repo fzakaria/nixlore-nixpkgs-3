@@ -1,46 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stdenv-setup: fix substituteAll with set -eu
-Date: Thu, 31 Aug 2017 17:42:46 +0000
-Message-ID: <28799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mkDerivation: explain "all" in hardeningDisable
+Date: Thu, 31 Aug 2017 17:42:47 +0000
+Message-ID: <28799.patch.447240b19f1f@nixpkgs.nixlore.dev>
+In-Reply-To: <28799@nixpkgs.nixlore.dev>
+References: <28799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28799/commits/447240b19f1fc5ee5d33950560002b9661a3d10e
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Environment variable filter in substituteAll was not precise and produced undefined and invalid variable names.  Vladimír Čunát tried to fix that in [1], but `env -0` did not work during Darwin bootstrap, so [2] reverted this change and replaced an error due to invalid variables with a warning.  Recently in #28057 John Ericson added `set -u` to `setup.sh` and undefined variables made the setup fail during e.g. `nix-build -A gnat` with `setup: line 519: !varName: unbound variable`.
-
-This patch fixes the cause of such warnings as [3]:
-
-     WARNING: substitution variables should be valid bash names,
-       "ccLDFlags+" isn't and therefore was skipped; it might be caused
-       by multi-line phases in variables - see #14907 for details.
-
-[1] https://github.com/NixOS/nixpkgs/commit/62fc8859c10dd18b005b9bcaa0b429103d7661d9
-[2] https://github.com/NixOS/nixpkgs/commit/81df0354290389128077e00edfd2368eeeea0c24
-[3] https://github.com/NixOS/nixpkgs/pull/14907#issuecomment-240309994
-
-###### Things done
-
-Tested building some packages (e.g. `nix`) on NixOS and Darwin.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/pull/28806#discussion_r136516276
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28799
-base-commit: 3980abe191d4b9f8d4d60b101f67f3658f380a56
+ pkgs/stdenv/generic/make-derivation.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index c2f4f1c7b281..23a77719fa0a 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -49,6 +49,7 @@ rec {
+     # TODO(@Ericson2314): Make this more modular, and not O(n^2).
+     let
+       supportedHardeningFlags = [ "fortify" "stackprotector" "pie" "pic" "strictoverflow" "format" "relro" "bindnow" ];
++      # hardeningDisable additionally supports "all".
+       erroneousHardeningFlags = lib.subtractLists supportedHardeningFlags (hardeningEnable ++ lib.remove "all" hardeningDisable);
+     in if builtins.length erroneousHardeningFlags != 0
+     then abort ("mkDerivation was called with unsupported hardening flags: " + lib.generators.toPretty {} {
