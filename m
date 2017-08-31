@@ -1,70 +1,78 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] libmatekbd: init at 1.18.2
-Date: Thu, 31 Aug 2017 03:32:42 +0000
-Message-ID: <28781.patch.75d643ee838d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] libmatemixer: init at 1.18.0
+Date: Thu, 31 Aug 2017 03:32:43 +0000
+Message-ID: <28781.patch.20f3dfd5799b@nixpkgs.nixlore.dev>
 In-Reply-To: <28781@nixpkgs.nixlore.dev>
 References: <28781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/75d643ee838d455526380ac13a8ccb960e2e340d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/20f3dfd5799be3f175a62c280897634b6d08b2ec
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/default.nix            |  2 ++
- pkgs/desktops/mate/libmatekbd/default.nix | 25 +++++++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/desktops/mate/libmatekbd/default.nix
+ pkgs/desktops/mate/default.nix              |  2 ++
+ pkgs/desktops/mate/libmatemixer/default.nix | 33 +++++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/desktops/mate/libmatemixer/default.nix
 
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 2a47e6d97567..1764b32863ce 100644
+index 1764b32863ce..01c3d373d3c5 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
-@@ -10,6 +10,7 @@ rec {
-   };
+@@ -11,6 +11,7 @@ rec {
    engrampa = callPackage ./engrampa { };
    eom = callPackage ./eom { };
-+  libmatekbd = callPackage ./libmatekbd { };
+   libmatekbd = callPackage ./libmatekbd { };
++  libmatemixer = callPackage ./libmatemixer { };
    mate-common = callPackage ./mate-common { };
    mate-desktop = callPackage ./mate-desktop { };
    mate-icon-theme = callPackage ./mate-icon-theme { };
-@@ -20,6 +21,7 @@ rec {
- 
+@@ -22,6 +23,7 @@ rec {
    basePackages = [
      caja
-+    libmatekbd
+     libmatekbd
++    libmatemixer
      mate-common
      mate-desktop
      mate-icon-theme
-diff --git a/pkgs/desktops/mate/libmatekbd/default.nix b/pkgs/desktops/mate/libmatekbd/default.nix
+diff --git a/pkgs/desktops/mate/libmatemixer/default.nix b/pkgs/desktops/mate/libmatemixer/default.nix
 new file mode 100644
-index 000000000000..a02f605b470c
+index 000000000000..614124f8a0c5
 --- /dev/null
-+++ b/pkgs/desktops/mate/libmatekbd/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, gtk3, libxklavier }:
++++ b/pkgs/desktops/mate/libmatemixer/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl, pkgconfig, intltool, glib
++, alsaSupport ? stdenv.isLinux, alsaLib
++, pulseaudioSupport ? stdenv.config.pulseaudio or true, libpulseaudio
++, ossSupport ? false
++ }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libmatekbd-${version}";
++  name = "libmatemixer-${version}";
 +  version = "${major-ver}.${minor-ver}";
 +  major-ver = "1.18";
-+  minor-ver = "2";
++  minor-ver = "0";
 +
 +  src = fetchurl {
 +    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "030bl18qbjm7l92bp1bhs7v82bp8j3mv7c1j1a4gd89iz4611pq3";
++    sha256 = "09vyxnlnalws318gsafdfi5c6jwpp92pbafn1ddlqqds23ihk4mr";
 +  };
 +
 +  nativeBuildInputs = [ pkgconfig intltool ];
 +
-+  buildInputs = [ gtk3 libxklavier ];
++  buildInputs = [ glib ]
++    ++ stdenv.lib.optional alsaSupport alsaLib
++    ++ stdenv.lib.optional pulseaudioSupport libpulseaudio;
++
++  configureFlags = stdenv.lib.optional ossSupport "--enable-oss";
 +
 +  meta = with stdenv.lib; {
-+    description = "Keyboard management library for MATE";
-+    homepage = https://github.com/mate-desktop/libmatekbd;
-+    license = licenses.gpl2;
++    description = "Mixer library for MATE";
++    homepage = https://github.com/mate-desktop/libmatemixer;
++    license = with licenses; [ gpl2 lgpl2 ];
 +    platforms = platforms.unix;
 +    maintainers = [ maintainers.romildo ];
 +  };
