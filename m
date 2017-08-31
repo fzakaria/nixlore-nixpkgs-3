@@ -1,27 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dia: enable on darwin, 0.97 -> 2017-06-22
-Date: Thu, 31 Aug 2017 06:14:57 +0000
-Message-ID: <28776.rc136252865@nixpkgs.nixlore.dev>
-In-Reply-To: <28776.patch.13d628d2d39f@nixpkgs.nixlore.dev>
-References: <28776@nixpkgs.nixlore.dev> <28776.patch.13d628d2d39f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: re-enable --chroot option
+Date: Thu, 31 Aug 2017 06:25:24 +0000
+Message-ID: <28777.rc136254160@nixpkgs.nixlore.dev>
+In-Reply-To: <28777.patch.186c120bed6b@nixpkgs.nixlore.dev>
+References: <28777@nixpkgs.nixlore.dev> <28777.patch.186c120bed6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28776#discussion_r136252865
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28777#discussion_r136254160
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/dia/default.nix b/pkgs/applications/graphics/dia/default.nix
-> @@ -1,50 +1,43 @@
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -102,16 +102,37 @@ fi
 > [...]
-> +libxslt, intltool, libart_lgpl, withGNOME ? false, libgnomeui,
-> +gtk-mac-integration }:
+>  export NIX_PATH="nixpkgs=$nixpkgs:nixos-config=$mountPoint/$NIXOS_CONFIG"
+>  unset NIXOS_CONFIG
 >  
->  stdenv.mkDerivation rec {
-> -  name = "dia-${minVer}.3";
-> -  minVer = "0.97";
-> +  name = "dia-${version}";
-> +  version = "2017-06-22";
+> -# TODO: do I need to set NIX_SUBSTITUTERS here or is the --option binary-caches above enough?
+> +# Set up some bind mounts we'll want regardless of chroot or not
+> +mount --rbind /dev $mountPoint/dev
+> +mount --rbind /proc $mountPoint/proc
+> +mount --rbind /sys $mountPoint/sys
 
-I  think it is recommended to write something like `0.97.3.20170622` just in case there is ever a `0.97.4`
+Is the `mountPoint ` chosen by users? I wonder if it make sense to quote it.
