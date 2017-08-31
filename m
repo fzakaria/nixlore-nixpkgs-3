@@ -1,75 +1,75 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] libmateweather: init at 1.18.1
-Date: Thu, 31 Aug 2017 03:32:44 +0000
-Message-ID: <28781.patch.dd3703e166ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] mate-menus: init at 1.18.0
+Date: Thu, 31 Aug 2017 03:32:45 +0000
+Message-ID: <28781.patch.7e151599f44e@nixpkgs.nixlore.dev>
 In-Reply-To: <28781@nixpkgs.nixlore.dev>
 References: <28781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/dd3703e166ac8a491f269fe88f69ff3ef532673c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/7e151599f44e265bca18c7620ad9763f63b0f3dc
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/default.nix                |  2 ++
- pkgs/desktops/mate/libmateweather/default.nix | 30 +++++++++++++++++++
+ pkgs/desktops/mate/default.nix            |  2 ++
+ pkgs/desktops/mate/mate-menus/default.nix | 30 +++++++++++++++++++++++
  2 files changed, 32 insertions(+)
- create mode 100644 pkgs/desktops/mate/libmateweather/default.nix
+ create mode 100644 pkgs/desktops/mate/mate-menus/default.nix
 
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 01c3d373d3c5..d02258de590a 100644
+index d02258de590a..1dca7b4c16f3 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
-@@ -12,6 +12,7 @@ rec {
-   eom = callPackage ./eom { };
-   libmatekbd = callPackage ./libmatekbd { };
-   libmatemixer = callPackage ./libmatemixer { };
-+  libmateweather = callPackage ./libmateweather { };
-   mate-common = callPackage ./mate-common { };
+@@ -17,6 +17,7 @@ rec {
    mate-desktop = callPackage ./mate-desktop { };
    mate-icon-theme = callPackage ./mate-icon-theme { };
-@@ -24,6 +25,7 @@ rec {
-     caja
-     libmatekbd
-     libmatemixer
-+    libmateweather
+   mate-icon-theme-faenza = callPackage ./mate-icon-theme-faenza { };
++  mate-menus = callPackage ./mate-menus { };
+   mate-terminal = callPackage ./mate-terminal { };
+   mate-themes = callPackage ./mate-themes { };
+   pluma = callPackage ./pluma { };
+@@ -29,6 +30,7 @@ rec {
      mate-common
      mate-desktop
      mate-icon-theme
-diff --git a/pkgs/desktops/mate/libmateweather/default.nix b/pkgs/desktops/mate/libmateweather/default.nix
++    mate-menus
+     mate-themes
+   ];
+ 
+diff --git a/pkgs/desktops/mate/mate-menus/default.nix b/pkgs/desktops/mate/mate-menus/default.nix
 new file mode 100644
-index 000000000000..aafc0fa9ceba
+index 000000000000..a3da557f2a21
 --- /dev/null
-+++ b/pkgs/desktops/mate/libmateweather/default.nix
++++ b/pkgs/desktops/mate/mate-menus/default.nix
 @@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, gtk3, libsoup, tzdata }:
++{ stdenv, fetchurl, pkgconfig, intltool, glib, gobjectIntrospection, python }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libmateweather-${version}";
++  name = "mate-menus-${version}";
 +  version = "${major-ver}.${minor-ver}";
 +  major-ver = "1.18";
-+  minor-ver = "1";
++  minor-ver = "0";
 +
 +  src = fetchurl {
 +    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "0z6vfh42fv9rqjrraqfpf6h9nd9h662bxy3l3r48j19xvxrwmx3a";
++    sha256 = "05kyr37xqv6hm1rlvnqd5ng0x1n883brqynkirkk5drl56axnz7h";
 +  };
 +
 +  nativeBuildInputs = [ pkgconfig intltool ];
 +
-+  buildInputs = [ gtk3 libsoup tzdata ];
++  buildInputs = [ glib gobjectIntrospection python ];
 +
-+  configureFlags = [
-+    "--with-zoneinfo-dir=${tzdata}/share/zoneinfo"
-+    "--enable-locations-compression"
++  makeFlags = [
++    "INTROSPECTION_GIRDIR=$(out)/share/gir-1.0/"
++    "INTROSPECTION_TYPELIBDIR=$(out)/lib/girepository-1.0"
 +  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Library to access weather information from online services for MATE";
-+    homepage = https://github.com/mate-desktop/libmateweather;
-+    license = licenses.gpl2;
++    description = "Menu system for MATE";
++    homepage = https://github.com/mate-desktop/mate-menus;
++    license = with licenses; [ gpl2 lgpl2 ];
 +    platforms = platforms.unix;
 +    maintainers = [ maintainers.romildo ];
 +  };
