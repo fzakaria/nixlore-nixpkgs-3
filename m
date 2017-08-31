@@ -1,83 +1,117 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] mate-session-manager: init at 1.18.1
-Date: Thu, 31 Aug 2017 03:32:50 +0000
-Message-ID: <28781.patch.934b9bef41d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] mate: add the MATE desktop environment
+Date: Thu, 31 Aug 2017 03:32:51 +0000
+Message-ID: <28781.patch.dcebb0668b7e@nixpkgs.nixlore.dev>
 In-Reply-To: <28781@nixpkgs.nixlore.dev>
 References: <28781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/934b9bef41d89c418bd92618e042f0852c7b1336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/dcebb0668b7e767095b395267fb0a151e588a2ae
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/default.nix                |  2 +
- .../mate/mate-session-manager/default.nix     | 37 +++++++++++++++++++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/desktops/mate/mate-session-manager/default.nix
+ .../services/x11/desktop-managers/default.nix |  1 +
+ .../services/x11/desktop-managers/mate.nix    | 79 +++++++++++++++++++
+ 2 files changed, 80 insertions(+)
+ create mode 100644 nixos/modules/services/x11/desktop-managers/mate.nix
 
-diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index d1f28b0ff766..5657f3093626 100644
---- a/pkgs/desktops/mate/default.nix
-+++ b/pkgs/desktops/mate/default.nix
-@@ -21,6 +21,7 @@ rec {
-   mate-icon-theme-faenza = callPackage ./mate-icon-theme-faenza { };
-   mate-menus = callPackage ./mate-menus { };
-   mate-panel = callPackage ./mate-panel { };
-+  mate-session-manager = callPackage ./mate-session-manager { };
-   mate-settings-daemon = callPackage ./mate-settings-daemon { };
-   mate-terminal = callPackage ./mate-terminal { };
-   mate-themes = callPackage ./mate-themes { };
-@@ -38,6 +39,7 @@ rec {
-     mate-icon-theme
-     mate-menus
-     mate-panel
-+    mate-session-manager
-     mate-settings-daemon
-     mate-themes
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+index 4b57d9641f50..13f339e3fbf3 100644
+--- a/nixos/modules/services/x11/desktop-managers/default.nix
++++ b/nixos/modules/services/x11/desktop-managers/default.nix
+@@ -20,6 +20,7 @@ in
+   imports = [
+     ./none.nix ./xterm.nix ./xfce.nix ./plasma5.nix ./lumina.nix
+     ./lxqt.nix ./enlightenment.nix ./gnome3.nix ./kodi.nix ./maxx.nix
++    ./mate.nix
    ];
-diff --git a/pkgs/desktops/mate/mate-session-manager/default.nix b/pkgs/desktops/mate/mate-session-manager/default.nix
+ 
+   options = {
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
 new file mode 100644
-index 000000000000..316104334ac8
+index 000000000000..239cd772fc2f
 --- /dev/null
-+++ b/pkgs/desktops/mate/mate-session-manager/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, itstool, dbus_glib, systemd, xtrans, xorg, gnome3, mate, wrapGAppsHook }:
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -0,0 +1,79 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "mate-session-manager-${version}";
-+  version = "${major-ver}.${minor-ver}";
-+  major-ver = "1.18";
-+  minor-ver = "1";
++with lib;
 +
-+  src = fetchurl {
-+    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "0i0xq6041x2qmb26x9bawx0qpfkgjn6x9w3phnm9s7rc4s0z20ll";
++let
++
++  # Remove packages of ys from xs, based on their names
++  removePackagesByName = xs: ys:
++    let
++      pkgName = drv: (builtins.parseDrvName drv.name).name;
++      ysNames = map pkgName ys;
++    in
++      filter (x: !(builtins.elem (pkgName x) ysNames)) xs;
++
++  xcfg = config.services.xserver;
++  cfg = xcfg.desktopManager.mate;
++
++in
++
++{
++  options = {
++
++    services.xserver.desktopManager.mate.enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Enable the MATE desktop environment";
++    };
++
++    environment.mate.excludePackages = mkOption {
++      default = [];
++      example = literalExample "[ pkgs.mate.mate-terminal pkgs.mate.pluma ]";
++      type = types.listOf types.package;
++      description = "Which MATE packages to exclude from the default environment";
++    };
++
 +  };
 +
-+  nativeBuildInputs = [
-+    pkgconfig
-+    intltool
-+    wrapGAppsHook
-+  ];
++  config = mkIf (xcfg.enable && cfg.enable) {
 +
-+  buildInputs = [
-+    dbus_glib
-+    systemd
-+    xtrans
-+    xorg.libSM
-+    gnome3.gtk3
-+    gnome3.gsettings_desktop_schemas
-+    mate.mate-desktop
-+  ];
++    services.xserver.desktopManager.session = singleton {
++      name = "mate";
++      bgSupport = true;
++      start = ''
++        # Set GTK_DATA_PREFIX so that GTK+ can find the themes
++        export GTK_DATA_PREFIX=${config.system.path}
 +
-+  meta = with stdenv.lib; {
-+    description = "MATE Desktop session manager";
-+    homepage = https://github.com/mate-desktop/mate-session-manager;
-+    license = with licenses; [ gpl2 lgpl2 ];
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
++        # Find theme engines
++        export GTK_PATH=${config.system.path}/lib/gtk-3.0:${config.system.path}/lib/gtk-2.0
++
++        export XDG_MENU_PREFIX=mate
++
++        # Find the mouse
++        export XCURSOR_PATH=~/.icons:${config.system.path}/share/icons
++
++        # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
++        ${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update
++
++        ${pkgs.mate.mate-session-manager}/bin/mate-session &
++        waitPID=$!
++      '';
++    };
++
++    environment.systemPackages =
++      pkgs.mate.basePackages ++
++      (removePackagesByName
++        pkgs.mate.extraPackages
++        config.environment.mate.excludePackages);
++
++    services.dbus.packages = [
++      pkgs.gnome3.dconf
++      pkgs.at_spi2_core
++    ];
++
++    services.gnome3.gnome-keyring.enable = true;
++
++    environment.pathsToLink = [ "/share" ];    
 +  };
++
 +}
