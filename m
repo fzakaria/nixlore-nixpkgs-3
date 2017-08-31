@@ -1,27 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update nexus
-Date: Thu, 31 Aug 2017 19:56:28 +0000
-Message-ID: <28797.rc136433207@nixpkgs.nixlore.dev>
-In-Reply-To: <28797.patch.044321b58049@nixpkgs.nixlore.dev>
-References: <28797@nixpkgs.nixlore.dev> <28797.patch.044321b58049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv-setup: fix substituteAll with set -eu
+Date: Thu, 31 Aug 2017 19:57:01 +0000
+Message-ID: <28799.c326403942@nixpkgs.nixlore.dev>
+In-Reply-To: <28799@nixpkgs.nixlore.dev>
+References: <28799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28797#discussion_r136433207
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28799#issuecomment-326403942
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/repository-managers/nexus/default.nix b/pkgs/development/tools/repository-managers/nexus/default.nix
-> @@ -1,29 +1,48 @@
-> [...]
->  
->    meta = with stdenv.lib; {
->      description = "Repository manager for binary software components";
->      homepage = http://www.sonatype.org/nexus;
->      license = licenses.epl10;
->      platforms = platforms.all;
-> -    maintainers = [ maintainers.aespinosa ];
-> +    maintainers = [ maintainers.aespinosa maintainers.ironpinguin ];
+@dezgeg
+> overriding a builtin feels dirty
 
-`with maintainers; [ aespinosa ironpinguin ];` makes it easier to read/type when adding further maintainers :)
+Actually, overriding builtins with functions is well defined:
+
+     2. If the name does not match a function, the shell searches for it in the list of shell builtins.
+
+https://www.gnu.org/software/bash/manual/html_node/Command-Search-and-Execution.html
+
+Nevertheless, I'm going to continue with `awk` for now.
+
+Could someone test this on hydra? I have successfully built some packages on Linux and Darwin with this pull request, but I don't know how to test properly without hydra.
