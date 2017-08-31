@@ -1,36 +1,32 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Enable libinput in the installer and start deprecating synaptics
-Date: Thu, 31 Aug 2017 00:34:44 +0000
-Message-ID: <28772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] installer: add a comment hinting about enabling libinput for touchpads
+Date: Thu, 31 Aug 2017 00:34:45 +0000
+Message-ID: <28772.patch.af51aa79d2bb@nixpkgs.nixlore.dev>
+In-Reply-To: <28772@nixpkgs.nixlore.dev>
+References: <28772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28772/commits/af51aa79d2bb8ebedd9c241e7e3be719e3d944ed
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #20189
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/tools/nixos-generate-config.pl | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28772
-base-commit: b35972b3fa4e844accc01a87b5b8d1e6676d16bd
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 29b447912e70..f15f08613883 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -605,6 +605,9 @@ $bootLoaderConfig
+   # services.xserver.layout = "us";
+   # services.xserver.xkbOptions = "eurosign:e";
+ 
++  # Enable touchpad support.
++  # services.xserver.libinput.enable = true;
++
+   # Enable the KDE Desktop Environment.
+   # services.xserver.displayManager.sddm.enable = true;
+   # services.xserver.desktopManager.plasma5.enable = true;
