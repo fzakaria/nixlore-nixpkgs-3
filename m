@@ -1,74 +1,102 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] pythonPackages.ROPGadget : move to separate expression
-Date: Thu, 31 Aug 2017 14:33:59 +0000
-Message-ID: <28793.patch.fcba0a1cb7ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] pythonPackages.pyfeed : move to separate expression
+Date: Thu, 31 Aug 2017 14:34:00 +0000
+Message-ID: <28793.patch.64fb8817578d@nixpkgs.nixlore.dev>
 In-Reply-To: <28793@nixpkgs.nixlore.dev>
 References: <28793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28793/commits/fcba0a1cb7ff15de11f493fa9fe75eff1be9d854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28793/commits/64fb8817578dac0c52dff0a52b03afd02dcd568d
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ROPGadget/default.nix      | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 15 +------------
- 2 files changed, 23 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/development/python-modules/ROPGadget/default.nix
+ .../python-modules/pyfeed/default.nix         | 23 ++++++++++
+ pkgs/top-level/python-packages.nix            | 42 +------------------
+ 2 files changed, 24 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyfeed/default.nix
 
-diff --git a/pkgs/development/python-modules/ROPGadget/default.nix b/pkgs/development/python-modules/ROPGadget/default.nix
+diff --git a/pkgs/development/python-modules/pyfeed/default.nix b/pkgs/development/python-modules/pyfeed/default.nix
 new file mode 100644
-index 000000000000..41b92683b07a
+index 000000000000..a1591037fb5a
 --- /dev/null
-+++ b/pkgs/development/python-modules/ROPGadget/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, capstone}:
++++ b/pkgs/development/python-modules/pyfeed/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchurl
++, xe }:
 +
 +buildPythonPackage rec {
-+  pname = "ROPGadget";
-+  version = "5.4";
-+  name = "${pname}-${version}";
++  url = "http://www.blarg.net/%7Esteveha/pyfeed-0.7.4.tar.gz";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "19wly4x3mq73c91pplqjk0c7sx6710887czh514qk5l7j0ky6dxg";
++  name = stdenv.lib.nameFromURL url ".tar";
++
++  src = fetchurl {
++    inherit url;
++    sha256 = "1h4msq573m7wm46h3cqlx4rsn99f0l11rhdqgf50lv17j8a8vvy1";
 +  };
 +
-+  propagatedBuildInputs = [ capstone ];
++  propagatedBuildInputs = [ xe ];
++
++  # error: invalid command 'test'
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Tool to search for gadgets in binaries to facilitate ROP exploitation";
-+    homepage = "http://shell-storm.org/project/ROPgadget/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ bennofs ];
++    homepage = "http://home.blarg.net/~steveha/pyfeed.html";
++    description = "Tools for syndication feeds";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc391405ee24..296de16d3c38 100644
+index 296de16d3c38..71af3719575a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -28278,20 +28278,7 @@ EOF
-     };
-   };
+@@ -17776,47 +17776,7 @@ in {
+      };
+    };
  
--  ROPGadget = buildPythonPackage rec {
--    name = "ROPGadget-5.4";
+-  pyfeed = buildPythonPackage rec {
+-    url = "http://www.blarg.net/%7Esteveha/pyfeed-0.7.4.tar.gz";
+-    name = stdenv.lib.nameFromURL url ".tar";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/R/ROPGadget/${name}.tar.gz";
--      sha256 = "19wly4x3mq73c91pplqjk0c7sx6710887czh514qk5l7j0ky6dxg";
+-      inherit url;
+-      sha256 = "1h4msq573m7wm46h3cqlx4rsn99f0l11rhdqgf50lv17j8a8vvy1";
 -    };
--    propagatedBuildInputs = with self; [ capstone ];
--    meta = with pkgs.stdenv.lib; {
--      description = "Tool to search for gadgets in binaries to facilitate ROP exploitation";
--      homepage = "http://shell-storm.org/project/ROPgadget/";
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ bennofs ];
+-    propagatedBuildInputs = with self; [xe];
+-
+-    # error: invalid command 'test'
+-    doCheck = false;
+-
+-    meta = {
+-      homepage = "http://home.blarg.net/~steveha/pyfeed.html";
+-      description = "Tools for syndication feeds";
 -    };
 -  };
-+  ROPGadget = callPackage ../development/python-modules/ROPGadget { };
+-
+-  pyfftw = buildPythonPackage rec {
+-    name = "pyfftw-${version}";
+-    version = "0.10.4";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pyFFTW/pyFFTW-${version}.tar.gz";
+-      sha256 = "739b436b7c0aeddf99a48749380260364d2dc027cf1d5f63dafb5f50068ede1a";
+-    };
+-
+-    buildInputs = [ pkgs.fftw pkgs.fftwFloat pkgs.fftwLongDouble];
+-
+-    propagatedBuildInputs = with self; [ numpy scipy ];
+-
+-    # Tests cannot import pyfftw. pyfftw works fine though.
+-    doCheck = false;
+-
+-    preConfigure = ''
+-      export LDFLAGS="-L${pkgs.fftw.out}/lib -L${pkgs.fftwFloat.out}/lib -L${pkgs.fftwLongDouble.out}/lib"
+-      export CFLAGS="-I${pkgs.fftw.dev}/include -I${pkgs.fftwFloat.dev}/include -I${pkgs.fftwLongDouble.dev}/include"
+-    '';
+-    #+ optionalString isDarwin ''
+-    #  export DYLD_LIBRARY_PATH="${pkgs.fftw.out}/lib"
+-    #'';
++  pyfeed = callPackage ../development/python-modules/pyfeed { };
  
-   # We need "normal" libxml2 and not the python package by the same name.
-   pywbem = callPackage ../development/python-modules/pywbem { libxml2 = pkgs.libxml2; };
+     meta = {
+       description = "A pythonic wrapper around FFTW, the FFT library, presenting a unified interface for all the supported transforms";
