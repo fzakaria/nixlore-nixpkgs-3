@@ -1,17 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building images doesn't work with Nix 1.12 on NixOS
-Date: Thu, 31 Aug 2017 10:53:07 +0000
-Message-ID: <28768.c326260761@nixpkgs.nixlore.dev>
-In-Reply-To: <28768@nixpkgs.nixlore.dev>
-References: <28768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ipfs improvements
+Date: Thu, 31 Aug 2017 11:25:18 +0000
+Message-ID: <28621.c326267116@nixpkgs.nixlore.dev>
+In-Reply-To: <28621@nixpkgs.nixlore.dev>
+References: <28621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28768#issuecomment-326260761
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28621#issuecomment-326267116
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure you don't have non-canonical timestamps in the store on your host machine, or during some part of the image generation?
+FYI, from the strace(1) man page:
 
-Something like `find /nix/store/ -printf '%T@ %p\n' | grep -v '^1\.0'` tells.
+> Programs that use the setuid bit do not have effective user ID privileges while being traced.
