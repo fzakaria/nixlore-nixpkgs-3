@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity support for unix
-Date: Thu, 31 Aug 2017 19:56:20 +0000
-Message-ID: <28804.merged.1504209380@nixpkgs.nixlore.dev>
-In-Reply-To: <28804@nixpkgs.nixlore.dev>
-References: <28804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update nexus
+Date: Thu, 31 Aug 2017 19:56:28 +0000
+Message-ID: <28797.rc136433207@nixpkgs.nixlore.dev>
+In-Reply-To: <28797.patch.044321b58049@nixpkgs.nixlore.dev>
+References: <28797@nixpkgs.nixlore.dev> <28797.patch.044321b58049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28804
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28797#discussion_r136433207
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd94a8aad1fd38a6276c1216f969000d2aafef64.
+> diff --git a/pkgs/development/tools/repository-managers/nexus/default.nix b/pkgs/development/tools/repository-managers/nexus/default.nix
+> @@ -1,29 +1,48 @@
+> [...]
+>  
+>    meta = with stdenv.lib; {
+>      description = "Repository manager for binary software components";
+>      homepage = http://www.sonatype.org/nexus;
+>      license = licenses.epl10;
+>      platforms = platforms.all;
+> -    maintainers = [ maintainers.aespinosa ];
+> +    maintainers = [ maintainers.aespinosa maintainers.ironpinguin ];
+
+`with maintainers; [ aespinosa ironpinguin ];` makes it easier to read/type when adding further maintainers :)
