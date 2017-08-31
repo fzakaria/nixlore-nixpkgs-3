@@ -1,15 +1,22 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "afrepues" <afrepues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rethinkdb: fix build with gcc6
-Date: Thu, 31 Aug 2017 18:49:30 +0000
-Message-ID: <28802.c326387861@nixpkgs.nixlore.dev>
-In-Reply-To: <28802@nixpkgs.nixlore.dev>
-References: <28802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: gmime3: init at 3.0.1
+Date: Thu, 31 Aug 2017 18:57:47 +0000
+Message-ID: <28796.rc136420504@nixpkgs.nixlore.dev>
+In-Reply-To: <28796.rc136375917@nixpkgs.nixlore.dev>
+References: <28796@nixpkgs.nixlore.dev> <28796.rc136375917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28802#issuecomment-326387861
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28796#discussion_r136420504
+X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan, thanks for your PR! By analyzing the history of the files in this pull request, we identified @bluescreen303, @wkennington and @pikajude to be potential reviewers.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8105,6 +8105,8 @@ with pkgs;
+>  
+>    gmime = callPackage ../development/libraries/gmime { };
+>  
+> +  gmime3 = callPackage ../development/libraries/gmime/3.0.nix { };
+
+I will add an explanation to the commit message.
