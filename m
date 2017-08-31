@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Gnome 3.24
-Date: Thu, 31 Aug 2017 14:09:35 +0000
-Message-ID: <28053.c326307000@nixpkgs.nixlore.dev>
-In-Reply-To: <28053@nixpkgs.nixlore.dev>
-References: <28053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos: add the strongswan-swanctl service
+Date: Thu, 31 Aug 2017 17:14:22 +0000
+Message-ID: <27958.c326362703@nixpkgs.nixlore.dev>
+In-Reply-To: <27958@nixpkgs.nixlore.dev>
+References: <27958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28053#issuecomment-326307000
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27958#issuecomment-326362703
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gnome3 tests are failing: https://hydra.nixos.org/build/59816180
+I fixed the [test](https://github.com/LumiGuide/nixpkgs/blob/c16b7285fe9cc379227a255f955b38c6830a7b24/nixos/tests/strongswan-swanctl.nix#L150) by delaying the startup of carol after moon has started the strongswan-swanctl service.
