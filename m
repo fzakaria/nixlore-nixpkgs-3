@@ -1,86 +1,71 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] pythonPackages.pygpgme : move to separate expression
-Date: Thu, 31 Aug 2017 14:34:06 +0000
-Message-ID: <28793.patch.80ca1cae8b72@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] pythonPackages.pyrr : move to separate expression
+Date: Thu, 31 Aug 2017 14:34:07 +0000
+Message-ID: <28793.patch.b9eebaf8bbcc@nixpkgs.nixlore.dev>
 In-Reply-To: <28793@nixpkgs.nixlore.dev>
 References: <28793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28793/commits/80ca1cae8b72767e2b27164e8c499e7ac894f36a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28793/commits/b9eebaf8bbcc9d01beb04146ae5f8ab9069715d9
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygpgme/default.nix        | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +---------------
- 2 files changed, 27 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/pygpgme/default.nix
+ .../python-modules/pyrr/default.nix           | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 12 +---------
+ 2 files changed, 23 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyrr/default.nix
 
-diff --git a/pkgs/development/python-modules/pygpgme/default.nix b/pkgs/development/python-modules/pygpgme/default.nix
+diff --git a/pkgs/development/python-modules/pyrr/default.nix b/pkgs/development/python-modules/pyrr/default.nix
 new file mode 100644
-index 000000000000..85bf262837f7
+index 000000000000..fba7a0b27dd9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pygpgme/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildPythonPackage, fetchurl, isPyPy
-+, gpgme }:
++++ b/pkgs/development/python-modules/pyrr/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, setuptools, multipledispatch, numpy }:
 +
 +buildPythonPackage rec {
-+  version = "0.3";
-+  pname = "pygpgme";
++  version = "0.7.2";
++  pname = "pyrr";
 +  name = "${pname}-${version}";
-+  disabled = isPyPy;
 +
-+  src = fetchurl {
-+    url = "https://launchpad.net/pygpgme/trunk/${version}/+download/${name}.tar.gz";
-+    sha256 = "5fd887c407015296a8fd3f4b867fe0fcca3179de97ccde90449853a3dfb802e1";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "04a65a9fb5c746b41209f55b21abf47a0ef80a4271159d670ca9579d9be3b4fa";
 +  };
 +
-+  # error: invalid command 'test'
-+  doCheck = false;
-+
-+  propagatedBuildInputs = [ gpgme ];
++  buildInputs = [ setuptools ];
++  propagatedBuildInputs = [ multipledispatch numpy ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://launchpad.net/pygpgme";
-+    description = "A Python wrapper for the GPGME library";
-+    license = licenses.lgpl21;
-+    maintainers = with maintainers; [ garbas ];
++    description = "3D mathematical functions using NumPy";
++    homepage = https://github.com/adamlwgriffiths/Pyrr/;
++    license = licenses.bsd2;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c0748876922e..bf9076850bef 100644
+index bf9076850bef..e606bac98c65 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17805,28 +17805,7 @@ in {
-     };
-   });
+@@ -17817,17 +17817,7 @@ in {
+     proj = null;
+   };
  
--  pygpgme = buildPythonPackage rec {
--    version = "0.3";
--    name = "pygpgme-${version}";
--    disabled = isPyPy;
+-  pyrr = buildPythonPackage rec {
+-    name = "pyrr-${version}";
+-    version = "0.7.2";
 -
 -    src = pkgs.fetchurl {
--      url = "https://launchpad.net/pygpgme/trunk/${version}/+download/${name}.tar.gz";
--      sha256 = "5fd887c407015296a8fd3f4b867fe0fcca3179de97ccde90449853a3dfb802e1";
+-      url = "mirror://pypi/p/pyrr/pyrr-${version}.tar.gz";
+-      sha256 = "04a65a9fb5c746b41209f55b21abf47a0ef80a4271159d670ca9579d9be3b4fa";
 -    };
 -
--    # error: invalid command 'test'
--    doCheck = false;
--
--    propagatedBuildInputs = with self; [ pkgs.gpgme ];
--
--    meta = {
--      homepage = "https://launchpad.net/pygpgme";
--      description = "A Python wrapper for the GPGME library";
--      license = licenses.lgpl21;
--      maintainers = with maintainers; [ garbas ];
--    };
--  };
-+  pygpgme = callPackage ../development/python-modules/pygpgme { };
+-    buildInputs = with self; [ setuptools ];
+-    propagatedBuildInputs = with self; [ multipledispatch numpy ];
++  pyrr = callPackage ../development/python-modules/pyrr { };
  
-   pylint = callPackage ../development/python-modules/pylint { };
- 
+     meta = {
+       description = "3D mathematical functions using NumPy";
