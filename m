@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: add noSplash option
-Date: Thu, 31 Aug 2017 00:39:25 +0000
-Message-ID: <28773.c326156810@nixpkgs.nixlore.dev>
-In-Reply-To: <28773@nixpkgs.nixlore.dev>
-References: <28773@nixpkgs.nixlore.dev>
+Subject: Re: Building images doesn't work with Nix 1.12 on NixOS
+Date: Thu, 31 Aug 2017 00:43:02 +0000
+Message-ID: <28768.c326157300@nixpkgs.nixlore.dev>
+In-Reply-To: <28768@nixpkgs.nixlore.dev>
+References: <28768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28773#issuecomment-326156810
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28768#issuecomment-326157300
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl, thanks for your PR! By analyzing the history of the files in this pull request, we identified @sprock, @vcunat and @peti to be potential reviewers.
+Hmm, I think the issue is a bit more complicated than I paint it in the repro above. Still looking into it.
