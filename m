@@ -1,93 +1,74 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] pythonPackages.ramlfications : move to separate expression
-Date: Thu, 31 Aug 2017 14:33:58 +0000
-Message-ID: <28793.patch.31b7f8701a0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] pythonPackages.ROPGadget : move to separate expression
+Date: Thu, 31 Aug 2017 14:33:59 +0000
+Message-ID: <28793.patch.fcba0a1cb7ff@nixpkgs.nixlore.dev>
 In-Reply-To: <28793@nixpkgs.nixlore.dev>
 References: <28793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28793/commits/31b7f8701a0c31d4f66508fed1ce1ea475e38dcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28793/commits/fcba0a1cb7ff15de11f493fa9fe75eff1be9d854
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ramlfications/default.nix  | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +---------------
- 2 files changed, 31 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/ramlfications/default.nix
+ .../python-modules/ROPGadget/default.nix      | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 15 +------------
+ 2 files changed, 23 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ROPGadget/default.nix
 
-diff --git a/pkgs/development/python-modules/ramlfications/default.nix b/pkgs/development/python-modules/ramlfications/default.nix
+diff --git a/pkgs/development/python-modules/ROPGadget/default.nix b/pkgs/development/python-modules/ROPGadget/default.nix
 new file mode 100644
-index 000000000000..1042b8de98ed
+index 000000000000..41b92683b07a
 --- /dev/null
-+++ b/pkgs/development/python-modules/ramlfications/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/ROPGadget/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, mock, pytest, pytest-mock, pytest-server-fixtures, pytest-localserver
-+, termcolor, click, markdown2, six, jsonref, pyyaml, xmltodict, attrs
-+}:
++, capstone}:
 +
 +buildPythonPackage rec {
-+  pname = "ramlfications";
-+  version = "0.1.9";
++  pname = "ROPGadget";
++  version = "5.4";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0xvnna7kaq4nm5nfnwcwbr5bcm2s532hgyp7kq4v9iivn48rrf3v";
++    sha256 = "19wly4x3mq73c91pplqjk0c7sx6710887czh514qk5l7j0ky6dxg";
 +  };
++
++  propagatedBuildInputs = [ capstone ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A Python RAML parser.";
-+    homepage    = "https://ramlfications.readthedocs.org";
-+    license     = licenses.asl20;
-+    maintainers = with maintainers; [ nand0p ];
-+    platforms   = platforms.all;
++    description = "Tool to search for gadgets in binaries to facilitate ROP exploitation";
++    homepage = "http://shell-storm.org/project/ROPgadget/";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ bennofs ];
 +  };
-+
-+  doCheck = false;
-+  # [darwin]  AssertionError: Expected 'update_mime_types' to have been called once. Called 0 times.
-+
-+  buildInputs = [ mock pytest pytest-mock pytest-server-fixtures pytest-localserver ];
-+
-+  propagatedBuildInputs = [ termcolor click markdown2 six jsonref pyyaml xmltodict attrs ];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df3c33442d51..cc391405ee24 100644
+index cc391405ee24..296de16d3c38 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -28229,31 +28229,7 @@ EOF
+@@ -28278,20 +28278,7 @@ EOF
+     };
+   };
  
-   txaio = callPackage ../development/python-modules/txaio { };
- 
--  ramlfications = buildPythonPackage rec {
--    name = "${pname}-${version}";
--    pname = "ramlfications";
--    version = "0.1.9";
--
--    meta = {
--      description = "A Python RAML parser.";
--      homepage    = "https://ramlfications.readthedocs.org";
--      license     = licenses.asl20;
--      maintainers = with maintainers; [ nand0p ];
--      platforms   = platforms.all;
--    };
--
--    doCheck = false;
--    # [darwin]  AssertionError: Expected 'update_mime_types' to have been called once. Called 0 times.
--
--    buildInputs = with self; [ mock pytest pytest-mock pytest-server-fixtures pytest-localserver ];
--
--    propagatedBuildInputs = with self; [ termcolor click markdown2 six jsonref pyyaml xmltodict attrs ];
--
+-  ROPGadget = buildPythonPackage rec {
+-    name = "ROPGadget-5.4";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/r/${pname}/${name}.tar.gz";
--      sha256 = "0xvnna7kaq4nm5nfnwcwbr5bcm2s532hgyp7kq4v9iivn48rrf3v";
+-      url = "mirror://pypi/R/ROPGadget/${name}.tar.gz";
+-      sha256 = "19wly4x3mq73c91pplqjk0c7sx6710887czh514qk5l7j0ky6dxg";
+-    };
+-    propagatedBuildInputs = with self; [ capstone ];
+-    meta = with pkgs.stdenv.lib; {
+-      description = "Tool to search for gadgets in binaries to facilitate ROP exploitation";
+-      homepage = "http://shell-storm.org/project/ROPgadget/";
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ bennofs ];
 -    };
 -  };
-+  ramlfications = callPackage ../development/python-modules/ramlfications { };
++  ROPGadget = callPackage ../development/python-modules/ROPGadget { };
  
-   yapf = callPackage ../development/python-modules/yapf { };
- 
+   # We need "normal" libxml2 and not the python package by the same name.
+   pywbem = callPackage ../development/python-modules/pywbem { libxml2 = pkgs.libxml2; };
