@@ -1,78 +1,75 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] libmatemixer: init at 1.18.0
-Date: Thu, 31 Aug 2017 03:32:43 +0000
-Message-ID: <28781.patch.20f3dfd5799b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] libmateweather: init at 1.18.1
+Date: Thu, 31 Aug 2017 03:32:44 +0000
+Message-ID: <28781.patch.dd3703e166ac@nixpkgs.nixlore.dev>
 In-Reply-To: <28781@nixpkgs.nixlore.dev>
 References: <28781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/20f3dfd5799be3f175a62c280897634b6d08b2ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28781/commits/dd3703e166ac8a491f269fe88f69ff3ef532673c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/default.nix              |  2 ++
- pkgs/desktops/mate/libmatemixer/default.nix | 33 +++++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/desktops/mate/libmatemixer/default.nix
+ pkgs/desktops/mate/default.nix                |  2 ++
+ pkgs/desktops/mate/libmateweather/default.nix | 30 +++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/desktops/mate/libmateweather/default.nix
 
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 1764b32863ce..01c3d373d3c5 100644
+index 01c3d373d3c5..d02258de590a 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
-@@ -11,6 +11,7 @@ rec {
-   engrampa = callPackage ./engrampa { };
+@@ -12,6 +12,7 @@ rec {
    eom = callPackage ./eom { };
    libmatekbd = callPackage ./libmatekbd { };
-+  libmatemixer = callPackage ./libmatemixer { };
+   libmatemixer = callPackage ./libmatemixer { };
++  libmateweather = callPackage ./libmateweather { };
    mate-common = callPackage ./mate-common { };
    mate-desktop = callPackage ./mate-desktop { };
    mate-icon-theme = callPackage ./mate-icon-theme { };
-@@ -22,6 +23,7 @@ rec {
-   basePackages = [
+@@ -24,6 +25,7 @@ rec {
      caja
      libmatekbd
-+    libmatemixer
+     libmatemixer
++    libmateweather
      mate-common
      mate-desktop
      mate-icon-theme
-diff --git a/pkgs/desktops/mate/libmatemixer/default.nix b/pkgs/desktops/mate/libmatemixer/default.nix
+diff --git a/pkgs/desktops/mate/libmateweather/default.nix b/pkgs/desktops/mate/libmateweather/default.nix
 new file mode 100644
-index 000000000000..614124f8a0c5
+index 000000000000..aafc0fa9ceba
 --- /dev/null
-+++ b/pkgs/desktops/mate/libmatemixer/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl, pkgconfig, intltool, glib
-+, alsaSupport ? stdenv.isLinux, alsaLib
-+, pulseaudioSupport ? stdenv.config.pulseaudio or true, libpulseaudio
-+, ossSupport ? false
-+ }:
++++ b/pkgs/desktops/mate/libmateweather/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, pkgconfig, intltool, gtk3, libsoup, tzdata }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libmatemixer-${version}";
++  name = "libmateweather-${version}";
 +  version = "${major-ver}.${minor-ver}";
 +  major-ver = "1.18";
-+  minor-ver = "0";
++  minor-ver = "1";
 +
 +  src = fetchurl {
 +    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "09vyxnlnalws318gsafdfi5c6jwpp92pbafn1ddlqqds23ihk4mr";
++    sha256 = "0z6vfh42fv9rqjrraqfpf6h9nd9h662bxy3l3r48j19xvxrwmx3a";
 +  };
 +
 +  nativeBuildInputs = [ pkgconfig intltool ];
 +
-+  buildInputs = [ glib ]
-+    ++ stdenv.lib.optional alsaSupport alsaLib
-+    ++ stdenv.lib.optional pulseaudioSupport libpulseaudio;
++  buildInputs = [ gtk3 libsoup tzdata ];
 +
-+  configureFlags = stdenv.lib.optional ossSupport "--enable-oss";
++  configureFlags = [
++    "--with-zoneinfo-dir=${tzdata}/share/zoneinfo"
++    "--enable-locations-compression"
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Mixer library for MATE";
-+    homepage = https://github.com/mate-desktop/libmatemixer;
-+    license = with licenses; [ gpl2 lgpl2 ];
++    description = "Library to access weather information from online services for MATE";
++    homepage = https://github.com/mate-desktop/libmateweather;
++    license = licenses.gpl2;
 +    platforms = platforms.unix;
 +    maintainers = [ maintainers.romildo ];
 +  };
