@@ -1,15 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pulseview and sigrok updates
-Date: Thu, 31 Aug 2017 08:28:51 +0000
-Message-ID: <28756.c326227408@nixpkgs.nixlore.dev>
-In-Reply-To: <28756@nixpkgs.nixlore.dev>
-References: <28756@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?whois_doesn=E2=80=99t_work?=
+Date: Thu, 31 Aug 2017 08:30:07 +0000
+Message-ID: <28787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28756#issuecomment-326227408
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28787
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+## Issue description
+
+In a terminal, `whois nixos.org` returns:
+
+```
+getaddrinfo: Servname not supported for ai_socktype
+```
+
+### Steps to reproduce
+
+1. Run `nix-shell -p inetutils --run 'whois nixos.org'`.
+
+## Technical details
+
+* System: 17.03.1700.51a83266d1 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.13
+* Nixpkgs version: "17.03.1700.51a83266d1"
+* Sandboxing enabled: yes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28787
