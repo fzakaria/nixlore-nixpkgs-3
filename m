@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv-setup: fix substituteAll with set -eu
-Date: Thu, 31 Aug 2017 19:12:45 +0000
-Message-ID: <28799.c326393636@nixpkgs.nixlore.dev>
-In-Reply-To: <28799@nixpkgs.nixlore.dev>
-References: <28799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netmask: init at 2.4.3
+Date: Thu, 31 Aug 2017 19:15:16 +0000
+Message-ID: <28800.merged.1504206916@nixpkgs.nixlore.dev>
+In-Reply-To: <28800@nixpkgs.nixlore.dev>
+References: <28800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28799#issuecomment-326393636
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28800
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin `setup.sh` is needed on Darwin before any `bash` or `env` from nixpkgs is available. See https://github.com/NixOS/nixpkgs/commit/81df0354290389128077e00edfd2368eeeea0c24.
+Merged into master as 57c40d02c1716d2efd69161b252d793bfa0084da.
