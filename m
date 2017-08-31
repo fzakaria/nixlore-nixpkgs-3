@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv-setup: fix substituteAll with set -eu
-Date: Thu, 31 Aug 2017 22:02:11 +0000
-Message-ID: <28799.c326432450@nixpkgs.nixlore.dev>
-In-Reply-To: <28799@nixpkgs.nixlore.dev>
-References: <28799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin-stdenv: Don't use `nativeTools`
+Date: Thu, 31 Aug 2017 22:09:37 +0000
+Message-ID: <28798.c326433810@nixpkgs.nixlore.dev>
+In-Reply-To: <28798@nixpkgs.nixlore.dev>
+References: <28798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28799#issuecomment-326432450
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28798#issuecomment-326433810
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin You are right, since 2bc7b4e134079cf72307538e57b8968cfb27d70c Darwin always uses Bash from nixpkgs for `setup.sh`. However, over programs from bootstrap-tools (including `env` and `awk`) are not in `PATH` during early stages (when the shell is `${bootstrapTools}/bin/bash`), e.g. `env` or `awk 'BEGIN {}'` at the beginning of `setup.sh` will cause failure, so it is not quite safe to use them at the moment… Currently bootstrap succeeds because early stages do not call `substituteAll`
+I fixed the allowed requisites issue in a gross way. The right solution is to make sure that `${stdenv.cc.cc}/lib` doesn't contain every last damn thing in the bootstrap tools.
