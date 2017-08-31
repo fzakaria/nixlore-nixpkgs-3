@@ -1,27 +1,38 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: re-enable --chroot option
-Date: Thu, 31 Aug 2017 08:04:10 +0000
-Message-ID: <28777.rc136270336@nixpkgs.nixlore.dev>
-In-Reply-To: <28777.patch.186c120bed6b@nixpkgs.nixlore.dev>
-References: <28777@nixpkgs.nixlore.dev> <28777.patch.186c120bed6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mysql-workbench: fix build with gcc6
+Date: Thu, 31 Aug 2017 08:13:44 +0000
+Message-ID: <28786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28777#discussion_r136270336
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28786
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -102,16 +102,37 @@ fi
-> [...]
-> +# set up by a previous nixos-install invocation. In that case we set up some remaining bind mounts and
-> +# exec the requested command, skipping the rest of the installation procedure.
-> +if [ -n "$runChroot" ]; then
-> +    mount -t tmpfs -o "mode=0755" none $mountPoint/run
-> +    rm -rf $mountPoint/var/run
-> +    ln -s /run $mountPoint/var/run
-> +    for f in /etc/resolv.conf /etc/hosts; do rm -f $mountPoint/$f; [ -f "$f" ] && cp -Lf $f $mountPoint/etc/; done
-> +    for f in /etc/passwd /etc/group;      do touch $mountPoint/$f; [ -f "$f" ] && mount --rbind -o ro $f $mountPoint/$f; done
+###### Motivation for this change
 
-This line means that you cannot chroot into the new installation, and use `passwd` to setup passwords, right?
+This fixes the build of mysql-workench (see #28643).
+
+An update is available (6.3.9) but it will require more work to get it in `nixpkgs` (gtk3 migration). I leave it for later work.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28786
+base-commit: 7a2c831bf1063b0169ffadcee88b626087a7885d
