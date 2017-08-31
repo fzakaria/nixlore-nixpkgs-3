@@ -1,15 +1,15 @@
-From: "hamishmack" <hamishmack@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: temp fix for font size on Retina displays
-Date: Thu, 31 Aug 2017 11:14:10 +0000
-Message-ID: <27392.closed.1504178050@nixpkgs.nixlore.dev>
-In-Reply-To: <27392@nixpkgs.nixlore.dev>
-References: <27392@nixpkgs.nixlore.dev>
+Subject: Re: stdenv for nix-shell is broken on master
+Date: Thu, 31 Aug 2017 14:22:02 +0000
+Message-ID: <27493.c326310845@nixpkgs.nixlore.dev>
+In-Reply-To: <27493@nixpkgs.nixlore.dev>
+References: <27493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27392
-X-GitHub-Login: hamishmack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27493#issuecomment-326310845
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in https://github.com/NixOS/nixpkgs/pull/27618
