@@ -1,102 +1,91 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] pythonPackages.pyfeed : move to separate expression
-Date: Thu, 31 Aug 2017 14:34:00 +0000
-Message-ID: <28793.patch.64fb8817578d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] pythonPackages.pyfftw : move to separate expression
+Date: Thu, 31 Aug 2017 14:34:01 +0000
+Message-ID: <28793.patch.4f43682759f6@nixpkgs.nixlore.dev>
 In-Reply-To: <28793@nixpkgs.nixlore.dev>
 References: <28793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28793/commits/64fb8817578dac0c52dff0a52b03afd02dcd568d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28793/commits/4f43682759f6a4741c4ff6f175f8c9f9c5ea62cc
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyfeed/default.nix         | 23 ++++++++++
- pkgs/top-level/python-packages.nix            | 42 +------------------
- 2 files changed, 24 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyfeed/default.nix
+ .../python-modules/pyfftw/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +---------
+ 2 files changed, 36 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyfftw/default.nix
 
-diff --git a/pkgs/development/python-modules/pyfeed/default.nix b/pkgs/development/python-modules/pyfeed/default.nix
+diff --git a/pkgs/development/python-modules/pyfftw/default.nix b/pkgs/development/python-modules/pyfftw/default.nix
 new file mode 100644
-index 000000000000..a1591037fb5a
+index 000000000000..973a2e84ffa7
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyfeed/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchurl
-+, xe }:
++++ b/pkgs/development/python-modules/pyfftw/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, fftw, fftwFloat, fftwLongDouble, numpy, scipy }:
 +
 +buildPythonPackage rec {
-+  url = "http://www.blarg.net/%7Esteveha/pyfeed-0.7.4.tar.gz";
++  version = "0.10.4";
++  pname = "pyFFTW";
++  name = "${pname}-${version}";
 +
-+  name = stdenv.lib.nameFromURL url ".tar";
-+
-+  src = fetchurl {
-+    inherit url;
-+    sha256 = "1h4msq573m7wm46h3cqlx4rsn99f0l11rhdqgf50lv17j8a8vvy1";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "739b436b7c0aeddf99a48749380260364d2dc027cf1d5f63dafb5f50068ede1a";
 +  };
 +
-+  propagatedBuildInputs = [ xe ];
++  buildInputs = [ fftw fftwFloat fftwLongDouble];
 +
-+  # error: invalid command 'test'
++  propagatedBuildInputs = [ numpy scipy ];
++
++  # Tests cannot import pyfftw. pyfftw works fine though.
 +  doCheck = false;
 +
++  preConfigure = ''
++    export LDFLAGS="-L${fftw.out}/lib -L${fftwFloat.out}/lib -L${fftwLongDouble.out}/lib"
++    export CFLAGS="-I${fftw.dev}/include -I${fftwFloat.dev}/include -I${fftwLongDouble.dev}/include"
++  '';
++  #+ optionalString isDarwin ''
++  #  export DYLD_LIBRARY_PATH="${pkgs.fftw.out}/lib"
++  #'';
++
 +  meta = with stdenv.lib; {
-+    homepage = "http://home.blarg.net/~steveha/pyfeed.html";
-+    description = "Tools for syndication feeds";
++    description = "A pythonic wrapper around FFTW, the FFT library, presenting a unified interface for all the supported transforms";
++    homepage = http://hgomersall.github.com/pyFFTW/;
++    license = with licenses; [ bsd2 bsd3 ];
++    maintainers = with maintainers; [ fridh ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 296de16d3c38..71af3719575a 100644
+index 71af3719575a..b6c920d36113 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17776,47 +17776,7 @@ in {
-      };
-    };
+@@ -17778,24 +17778,7 @@ in {
  
--  pyfeed = buildPythonPackage rec {
--    url = "http://www.blarg.net/%7Esteveha/pyfeed-0.7.4.tar.gz";
--    name = stdenv.lib.nameFromURL url ".tar";
--    src = pkgs.fetchurl {
--      inherit url;
--      sha256 = "1h4msq573m7wm46h3cqlx4rsn99f0l11rhdqgf50lv17j8a8vvy1";
--    };
--    propagatedBuildInputs = with self; [xe];
--
--    # error: invalid command 'test'
--    doCheck = false;
--
+   pyfeed = callPackage ../development/python-modules/pyfeed { };
+ 
 -    meta = {
--      homepage = "http://home.blarg.net/~steveha/pyfeed.html";
--      description = "Tools for syndication feeds";
+-      description = "A pythonic wrapper around FFTW, the FFT library, presenting a unified interface for all the supported transforms";
+-      homepage = http://hgomersall.github.com/pyFFTW/;
+-      license = with licenses; [ bsd2 bsd3 ];
+-      maintainers = with maintainers; [ fridh ];
 -    };
 -  };
 -
--  pyfftw = buildPythonPackage rec {
--    name = "pyfftw-${version}";
--    version = "0.10.4";
+-  pyfiglet = buildPythonPackage rec {
+-    name = "pyfiglet-${version}";
+-    version = "0.7.5";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pyFFTW/pyFFTW-${version}.tar.gz";
--      sha256 = "739b436b7c0aeddf99a48749380260364d2dc027cf1d5f63dafb5f50068ede1a";
+-      url    = "mirror://pypi/p/pyfiglet/${name}.tar.gz";
+-      sha256 = "04jy4182hn5xfs6jf432gxclfj1rhssd7bsf0b4gymrjzkhr8qa4";
 -    };
 -
--    buildInputs = [ pkgs.fftw pkgs.fftwFloat pkgs.fftwLongDouble];
--
--    propagatedBuildInputs = with self; [ numpy scipy ];
--
--    # Tests cannot import pyfftw. pyfftw works fine though.
 -    doCheck = false;
--
--    preConfigure = ''
--      export LDFLAGS="-L${pkgs.fftw.out}/lib -L${pkgs.fftwFloat.out}/lib -L${pkgs.fftwLongDouble.out}/lib"
--      export CFLAGS="-I${pkgs.fftw.dev}/include -I${pkgs.fftwFloat.dev}/include -I${pkgs.fftwLongDouble.dev}/include"
--    '';
--    #+ optionalString isDarwin ''
--    #  export DYLD_LIBRARY_PATH="${pkgs.fftw.out}/lib"
--    #'';
-+  pyfeed = callPackage ../development/python-modules/pyfeed { };
++  pyfftw = callPackage ../development/python-modules/pyfftw { };
  
      meta = {
-       description = "A pythonic wrapper around FFTW, the FFT library, presenting a unified interface for all the supported transforms";
+       description = "FIGlet in pure Python";
