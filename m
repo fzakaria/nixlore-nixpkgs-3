@@ -1,15 +1,35 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hydra: Fix #27314 and add test case
-Date: Fri, 01 Sep 2017 12:21:04 +0000
-Message-ID: <28805.c326566293@nixpkgs.nixlore.dev>
-In-Reply-To: <28805@nixpkgs.nixlore.dev>
-References: <28805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-iris: 3.2.0 -> 3.3.3
+Date: Fri, 01 Sep 2017 12:23:19 +0000
+Message-ID: <28821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28805#issuecomment-326566293
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28821
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The travis check fails are not fault of the commit, I think.
+###### Motivation for this change
+Upstream update
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28821
+base-commit: 52eb0e0fbde795dc998158dac2e9ccef4f30f088
