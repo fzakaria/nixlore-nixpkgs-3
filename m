@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: asynk.py does not work
-Date: Fri, 01 Sep 2017 05:43:11 +0000
-Message-ID: <28790.c326494025@nixpkgs.nixlore.dev>
-In-Reply-To: <28790@nixpkgs.nixlore.dev>
-References: <28790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lftp: fix build on darwin
+Date: Fri, 01 Sep 2017 05:47:08 +0000
+Message-ID: <28809.merged.1504244828@nixpkgs.nixlore.dev>
+In-Reply-To: <28809@nixpkgs.nixlore.dev>
+References: <28809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28790#issuecomment-326494025
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28809
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You will need to give more information. Please use the template and describe how you "install".
+Merged into master as 4c99d55bedbf933f1daf61c127fd7ccef83d5654.
