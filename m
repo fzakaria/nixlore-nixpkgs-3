@@ -1,38 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clang 3.4: Disable hardening bits (#28543)
-Date: Fri, 01 Sep 2017 17:17:36 +0000
-Message-ID: <28860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clang_34: Disable hardening bits (#28543)
+Date: Fri, 01 Sep 2017 17:17:37 +0000
+Message-ID: <28860.patch.cc45a96aea56@nixpkgs.nixlore.dev>
+In-Reply-To: <28860@nixpkgs.nixlore.dev>
+References: <28860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28860/commits/cc45a96aea5609d3cc19460c5edf02f631df539e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#28543
-
-Grabbed from local tree, it might be overkill but is simple and effective to get clang 3.4 working again.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28860
-base-commit: 799435b7cab97a39893a104999b3bc589e1172b1
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2993b0647e4..b743b7dcbe92 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5242,7 +5242,13 @@ with pkgs;
+   clang_38 = llvmPackages_38.clang;
+   clang_37 = llvmPackages_37.clang;
+   clang_35 = wrapCC llvmPackages_35.clang;
+-  clang_34 = wrapCC llvmPackages_34.clang;
++  clang_34 = (wrapCC llvmPackages_34.clang).override {
++    # Default cc-wrapper's hardening flags don't work with clang-3.4,
++    # so just remove it entirely for this wrapper.
++    extraBuildCommands = ''
++    :> $out/nix-support/add-hardening.sh
++    '';
++  };
+ 
+   clang-tools = callPackage ../development/tools/clang-tools { };
+ 
