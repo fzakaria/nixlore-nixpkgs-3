@@ -1,69 +1,64 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] pythonPackages.django-sampledatahelper: init at 0.4.1
-Date: Fri, 01 Sep 2017 17:28:36 +0000
-Message-ID: <28861.patch.c987d65a243d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] pythonPackages.django-sites: init at 0.9
+Date: Fri, 01 Sep 2017 17:28:37 +0000
+Message-ID: <28861.patch.83c420f27497@nixpkgs.nixlore.dev>
 In-Reply-To: <28861@nixpkgs.nixlore.dev>
 References: <28861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28861/commits/c987d65a243dcfd3f3a5d8f858e7ab216bcef10a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28861/commits/83c420f2749774e20c44005415889ed4cfc4b113
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-sampledatahelper/default.nix       | 31 +++++++++++++++++++
+ .../python-modules/django-sites/default.nix   | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-sampledatahelper/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-sites/default.nix
 
-diff --git a/pkgs/development/python-modules/django-sampledatahelper/default.nix b/pkgs/development/python-modules/django-sampledatahelper/default.nix
+diff --git a/pkgs/development/python-modules/django-sites/default.nix b/pkgs/development/python-modules/django-sites/default.nix
 new file mode 100644
-index 000000000000..5bc0dc379dc2
+index 000000000000..41b532ea184f
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-sampledatahelper/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildPythonPackage, fetchPypi,
-+  django, nose, pillow, sampledata, six, versiontools
-+}:
++++ b/pkgs/development/python-modules/django-sites/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchPypi, django }:
 +
 +buildPythonPackage rec {
-+  pname = "django-sampledatahelper";
++  pname = "django-sites";
 +  name = "${pname}-${version}";
-+  version = "0.4.1";
++  version = "0.9";
 +
 +  meta = {
-+    description = "Helper class for generate sample data for django apps development";
-+    homepage = https://github.com/kaleidos/django-sampledatahelper;
++    description = ''
++      Alternative implementation of django "sites" framework
++      based on settings instead of models.
++    '';
++    homepage = https://github.com/niwinz/django-sites;
 +    license = lib.licenses.bsd3;
 +  };
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1795zg73lajcsfyd8i8cprb2v93d4csifjnld6bfnya90ncsbl4n";
++    sha256 = "05nrydk4a5a99qrxjrcnacs8nbbq5pfjikdpj4w9yn5yfayp057s";
 +  };
 +
-+  buildInputs = [ django nose pillow sampledata six versiontools ];
-+  propagatedBuildInputs = [ django sampledata ];
++  propagatedBuildInputs = [ django ];
 +
-+  # HACK To prevent collision with pythonPackages.sampledata
-+  preBuild = ''
-+    rm tests/*
-+  '';
-+
-+  # ERROR: test_image_from_directory (tests.tests.TestImageHelpers)
++  # django.core.exceptions.ImproperlyConfigured: Requested settings, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
 +  doCheck = false;
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1ddafd49e4c3..fa49986346b4 100644
+index fa49986346b4..c62297900a04 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8881,6 +8881,8 @@ in {
+@@ -8883,6 +8883,8 @@ in {
  
-   django_polymorphic = callPackage ../development/python-modules/django-polymorphic { };
+   django-sampledatahelper = callPackage ../development/python-modules/django-sampledatahelper { };
  
-+  django-sampledatahelper = callPackage ../development/python-modules/django-sampledatahelper { };
++  django-sites = callPackage ../development/python-modules/django-sites { };
 +
    django_tagging = callPackage ../development/python-modules/django_tagging { };
  
