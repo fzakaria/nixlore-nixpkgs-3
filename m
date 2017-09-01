@@ -1,15 +1,37 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.5.10 -> 4.5.13
-Date: Fri, 01 Sep 2017 19:32:37 +0000
-Message-ID: <28865.c326666005@nixpkgs.nixlore.dev>
-In-Reply-To: <28865@nixpkgs.nixlore.dev>
-References: <28865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] freebayes: 1.1.0 -> 2017-08-23
+Date: Fri, 01 Sep 2017 19:44:10 +0000
+Message-ID: <28866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28865#issuecomment-326666005
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28866
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mguentner, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @edolstra and @abbradar to be potential reviewers.
+###### Motivation for this change
+Per @fpletz switching to timestamp. This should be ready to merge.
+
+Related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28866
+base-commit: 00422b227968b698c3f109c46b8cd1a4c8590b4e
