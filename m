@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/piwik: fix nginx submodule's ssl defaults
-Date: Fri, 01 Sep 2017 06:13:36 +0000
-Message-ID: <28795.merged.1504246416@nixpkgs.nixlore.dev>
-In-Reply-To: <28795@nixpkgs.nixlore.dev>
-References: <28795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Overhaul quicklisp-to-nix
+Date: Fri, 01 Sep 2017 06:34:54 +0000
+Message-ID: <28810.c326501967@nixpkgs.nixlore.dev>
+In-Reply-To: <28810@nixpkgs.nixlore.dev>
+References: <28810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28795
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28810#issuecomment-326501967
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 786e9711f5b3a9c27840c260354f0ea774d5f826.
+We don't have any Lisp binaries that you are expected to run without writing additional Lisp code, as far as I know…
