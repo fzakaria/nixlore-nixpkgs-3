@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xcbuild: fix sdk dir name issue
-Date: Fri, 01 Sep 2017 20:20:45 +0000
-Message-ID: <28868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xcbuild: fix sdk dir name issue
+Date: Fri, 01 Sep 2017 20:20:46 +0000
+Message-ID: <28868.patch.f8f338463882@nixpkgs.nixlore.dev>
+In-Reply-To: <28868@nixpkgs.nixlore.dev>
+References: <28868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28868/commits/f8f338463882f0f7a026de9f862eacfebd0e4e86
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,30 +25,19 @@ xcbuild sdk is:
 that is an issue we pass -isysroot ${sdk} to clang where it will interpret that
 hanging "1068638". It would probably go away as soon as the hash changes but
 this hacky fix will solve the problem.
-
-###### Motivation for this change
-
-Broken pinentry-mac:
-
-https://hydra.nixos.org/build/59720871/nixlog/1
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/xcbuild/platform.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28868
-base-commit: cc44675dfc1d4482a85d4cb2c7eab970091c0047
+diff --git a/pkgs/development/tools/xcbuild/platform.nix b/pkgs/development/tools/xcbuild/platform.nix
+index 31692d9bee68..df1e38fb4deb 100644
+--- a/pkgs/development/tools/xcbuild/platform.nix
++++ b/pkgs/development/tools/xcbuild/platform.nix
+@@ -228,6 +228,6 @@ stdenv.mkDerivation {
+ 
+     mkdir -p $out/Developer/SDKs/
+     cd $out/Developer/SDKs/
+-    ln -s ${sdk}
++    cp -r ${sdk} nix.nixpkgs.sdk
+   '';
+ }
