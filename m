@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: use buildEnv for application, remove PYTHONPATH wrapper
-Date: Sat, 19 Aug 2017 07:34:59 +0000
-Message-ID: <16672.closed.1503128099@nixpkgs.nixlore.dev>
-In-Reply-To: <16672@nixpkgs.nixlore.dev>
-References: <16672@nixpkgs.nixlore.dev>
+Subject: Re: Enable the gnome-keyring service when gnome3 is used
+Date: Fri, 01 Sep 2017 22:42:43 +0000
+Message-ID: <16846.c326698713@nixpkgs.nixlore.dev>
+In-Reply-To: <16846@nixpkgs.nixlore.dev>
+References: <16846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16672
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16846#issuecomment-326698713
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+gnome-keyring service is enabled since b0154961ed7765ae11dd857a4699e18a0a36015b.
