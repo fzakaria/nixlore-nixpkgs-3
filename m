@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crrcsim: build with gcc6
-Date: Fri, 01 Sep 2017 12:59:58 +0000
-Message-ID: <28825.c326573761@nixpkgs.nixlore.dev>
-In-Reply-To: <28825@nixpkgs.nixlore.dev>
-References: <28825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pybitmessage: 0.4.4 -> 0.6.2
+Date: Fri, 01 Sep 2017 13:12:20 +0000
+Message-ID: <28824.merged.1504271540@nixpkgs.nixlore.dev>
+In-Reply-To: <28824@nixpkgs.nixlore.dev>
+References: <28824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28825#issuecomment-326573761
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28824
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@disassembler, thanks for your PR! By analyzing the history of the files in this pull request, we identified @the-kenny, @7c6f434c and @ambrop72 to be potential reviewers.
+Merged into master as e316930b773771a4eb28813105ace2d1b97391e5.
