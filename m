@@ -1,63 +1,64 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.marshmallow-sqlalchemy: init at 0.13.1
-Date: Fri, 01 Sep 2017 14:27:40 +0000
-Message-ID: <28843.patch.542b19226846@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.flask-marshmallow: init at 0.8.0
+Date: Fri, 01 Sep 2017 14:27:41 +0000
+Message-ID: <28843.patch.3ab809202b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <28843@nixpkgs.nixlore.dev>
 References: <28843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28843/commits/542b192268466502c92b0c590634bbea8b72fe21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28843/commits/3ab809202b0f4410cec1fa32ec15c2ccc35c40b7
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../marshmallow-sqlalchemy/default.nix        | 24 +++++++++++++++++++
+ .../flask-marshmallow/default.nix             | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-marshmallow/default.nix
 
-diff --git a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
+diff --git a/pkgs/development/python-modules/flask-marshmallow/default.nix b/pkgs/development/python-modules/flask-marshmallow/default.nix
 new file mode 100644
-index 000000000000..a024d73037f9
+index 000000000000..078b23869756
 --- /dev/null
-+++ b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/flask-marshmallow/default.nix
+@@ -0,0 +1,25 @@
 +{ lib, buildPythonPackage, fetchPypi,
-+  marshmallow, sqlalchemy
++  flask, six, marshmallow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "marshmallow-sqlalchemy";
++  pname = "flask-marshmallow";
 +  name = "${pname}-${version}";
-+  version = "0.13.1";
++  version = "0.8.0";
 +
 +  meta = {
-+    homepage = "https://github.com/marshmallow-code/marshmallow-sqlalchemy";
-+    description = "SQLAlchemy integration with marshmallow ";
++    homepage = "https://github.com/marshmallow-code/flask-marshmallow";
++    description = "Flask + marshmallow for beautiful APIs";
 +    license = lib.licenses.mit;
-+  };
++  }; 
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0082ca2wwc9bymzkp1mr1l5h6rq0k1csv3vcq8ab24x0hdyg5qgk";
++    sha256 = "1fa6xgxrn9bbc2pazbg46iw3ykvpcwib5b5s46qn59ndwj77lifi";
 +  };
 +
-+  propagatedBuildInputs = [ marshmallow sqlalchemy ];
++  propagatedBuildInputs = [ flask marshmallow ];
++  buildInputs = [ six ];
 +
 +  doCheck = false;
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d7dbebc27037..1f61f1bca538 100644
+index 1f61f1bca538..f94e9cdc4cd3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12263,6 +12263,8 @@ in {
+@@ -9723,6 +9723,8 @@ in {
  
-   marshmallow = callPackage ../development/python-modules/marshmallow { };
+   flask_ldap_login = callPackage ../development/python-modules/flask-ldap-login.nix { };
  
-+  marshmallow-sqlalchemy = callPackage ../development/python-modules/marshmallow-sqlalchemy { };
++  flask_marshmallow = callPackage ../development/python-modules/flask-marshmallow { };
 +
-   manuel = buildPythonPackage rec {
-     name = "manuel-${version}";
-     version = "1.8.0";
+   flask_migrate = callPackage ../development/python-modules/flask-migrate { };
+ 
+   flask_oauthlib = callPackage ../development/python-modules/flask-oauthlib.nix { };
