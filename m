@@ -1,63 +1,63 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] pythonPackages.flask-mail: init at 0.9.1
-Date: Fri, 01 Sep 2017 17:28:40 +0000
-Message-ID: <28861.patch.a2a7b9c021a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] pythonPackages.flask-marshmallow: init at 0.8.0
+Date: Fri, 01 Sep 2017 17:28:41 +0000
+Message-ID: <28861.patch.2a9d0d3668a8@nixpkgs.nixlore.dev>
 In-Reply-To: <28861@nixpkgs.nixlore.dev>
 References: <28861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28861/commits/a2a7b9c021a121643ca17691c74d2b41d01a8938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28861/commits/2a9d0d3668a80fa9fecd01e103c8ed7bee72e6f5
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-mail/default.nix     | 25 +++++++++++++++++++
+ .../flask-marshmallow/default.nix             | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-mail/default.nix
+ create mode 100644 pkgs/development/python-modules/flask-marshmallow/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-mail/default.nix b/pkgs/development/python-modules/flask-mail/default.nix
+diff --git a/pkgs/development/python-modules/flask-marshmallow/default.nix b/pkgs/development/python-modules/flask-marshmallow/default.nix
 new file mode 100644
-index 000000000000..99545a55ba39
+index 000000000000..078b23869756
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-mail/default.nix
++++ b/pkgs/development/python-modules/flask-marshmallow/default.nix
 @@ -0,0 +1,25 @@
 +{ lib, buildPythonPackage, fetchPypi,
-+  blinker, flask, mock, nose, speaklater
++  flask, six, marshmallow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "Flask-Mail";
++  pname = "flask-marshmallow";
 +  name = "${pname}-${version}";
-+  version = "0.9.1";
++  version = "0.8.0";
 +
 +  meta = {
-+    description = "Flask-Mail is a Flask extension providing simple email sending capabilities.";
-+    homepage = "https://pypi.python.org/pypi/Flask-Mail";
-+    license = lib.licenses.bsd3;
-+  };
++    homepage = "https://github.com/marshmallow-code/flask-marshmallow";
++    description = "Flask + marshmallow for beautiful APIs";
++    license = lib.licenses.mit;
++  }; 
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0hazjc351s3gfbhk975j8k65cg4gf31yq404yfy0gx0bjjdfpr92";
++    sha256 = "1fa6xgxrn9bbc2pazbg46iw3ykvpcwib5b5s46qn59ndwj77lifi";
 +  };
 +
-+  propagatedBuildInputs = [ blinker flask ];
-+  buildInputs = [ blinker mock nose speaklater ];
++  propagatedBuildInputs = [ flask marshmallow ];
++  buildInputs = [ six ];
 +
 +  doCheck = false;
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3652a7735d71..21b7237dd253 100644
+index 21b7237dd253..24d1b380d14c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9751,6 +9751,8 @@ in {
+@@ -9753,6 +9753,8 @@ in {
  
-   flask_ldap_login = callPackage ../development/python-modules/flask-ldap-login.nix { };
+   flask_mail = callPackage ../development/python-modules/flask-mail { };
  
-+  flask_mail = callPackage ../development/python-modules/flask-mail { };
++  flask_marshmallow = callPackage ../development/python-modules/flask-marshmallow { };
 +
    flask_migrate = callPackage ../development/python-modules/flask-migrate { };
  
