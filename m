@@ -1,56 +1,99 @@
 From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] espeak-classic: fix build with gcc6
-Date: Fri, 01 Sep 2017 14:49:39 +0000
-Message-ID: <28853.patch.6c1364712afd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] espeakedit: fix build with gcc6
+Date: Fri, 01 Sep 2017 14:49:40 +0000
+Message-ID: <28853.patch.b2fd2a810081@nixpkgs.nixlore.dev>
 In-Reply-To: <28853@nixpkgs.nixlore.dev>
 References: <28853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28853/commits/6c1364712afd2d48173d2e87d49b7cdc6aecda51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28853/commits/b2fd2a8100819913c2740003e82d3418a0b6a672
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/espeak/default.nix |  6 +++++-
- pkgs/applications/audio/espeak/gcc6.patch  | 13 +++++++++++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/audio/espeak/gcc6.patch
+ pkgs/applications/audio/espeak/edit.nix       |  2 +
+ .../audio/espeak/espeakedit-gcc6.patch        | 57 +++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/applications/audio/espeak/espeakedit-gcc6.patch
 
-diff --git a/pkgs/applications/audio/espeak/default.nix b/pkgs/applications/audio/espeak/default.nix
-index 0faf4841c71b..6b5101b50b5a 100644
---- a/pkgs/applications/audio/espeak/default.nix
-+++ b/pkgs/applications/audio/espeak/default.nix
-@@ -10,7 +10,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/audio/espeak/edit.nix b/pkgs/applications/audio/espeak/edit.nix
+index 524a95bcca06..11a0576bf437 100644
+--- a/pkgs/applications/audio/espeak/edit.nix
++++ b/pkgs/applications/audio/espeak/edit.nix
+@@ -20,9 +20,11 @@ stdenv.mkDerivation rec {
+   #  chmod +w ~/espeak-data
  
-   buildInputs = [ unzip portaudio ];
- 
--  patchPhase = ''
-+  patches = [
+   patches = [
 +    ./gcc6.patch
-+  ];
-+
-+  prePatch = ''
-     sed -e s,/bin/ln,ln,g -i src/Makefile
-     sed -e 's,^CXXFLAGS=-O2,CXXFLAGS=-O2 -D PATH_ESPEAK_DATA=\\\"$(DATADIR)\\\",' -i src/Makefile
-   '' + (if portaudio.api_version == 19 then ''
-diff --git a/pkgs/applications/audio/espeak/gcc6.patch b/pkgs/applications/audio/espeak/gcc6.patch
+     ./espeakedit-fix-makefile.patch
+     ./espeakedit-configurable-sox-path.patch
+     ./espeakedit-configurable-path-espeak-data.patch
++    ./espeakedit-gcc6.patch
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/applications/audio/espeak/espeakedit-gcc6.patch b/pkgs/applications/audio/espeak/espeakedit-gcc6.patch
 new file mode 100644
-index 000000000000..58036ecbe509
+index 000000000000..1e0cb20bbf76
 --- /dev/null
-+++ b/pkgs/applications/audio/espeak/gcc6.patch
-@@ -0,0 +1,13 @@
-+diff --git c/src/tr_languages.cpp i/src/tr_languages.cpp
-+index ec210a5..9503f47 100755
-+--- c/src/tr_languages.cpp
-++++ i/src/tr_languages.cpp
-+@@ -198,7 +198,7 @@ static const unsigned short chars_ignore_zwnj_hyphen[] = {
-+ 	0x200d,  1, // zero width joiner
-+ 	0, 0 };
++++ b/pkgs/applications/audio/espeak/espeakedit-gcc6.patch
+@@ -0,0 +1,57 @@
++diff --git i/src/compiledata.cpp w/src/compiledata.cpp
++index f1bcb30..30e9e2d 100755
++--- i/src/compiledata.cpp
+++++ w/src/compiledata.cpp
++@@ -212,7 +212,7 @@ enum {
++ 	kTUNE_SPLIT,
++ };
 + 
-+-const char string_ordinal[] = {0xc2,0xba,0};  // masculine ordinal character, UTF-8
-++const char string_ordinal[] = {char(0xc2),char(0xba),0};  // masculine ordinal character, UTF-8
++-static const char utf8_bom[] = {0xef,0xbb,0xbf,0};
+++static const char utf8_bom[] = {char(0xef),char(0xbb),char(0xbf),0};
++ 
++ static keywtab_t k_intonation[] = {
++ 	{"tune",      0,   kTUNE},
++diff --git i/src/espeakedit.cpp w/src/espeakedit.cpp
++index bde03ea..071689d 100755
++--- i/src/espeakedit.cpp
+++++ w/src/espeakedit.cpp
++@@ -744,7 +744,7 @@ void MyFrame::OnTools(wxCommandEvent& event)
++ 	int debug_flag=0;
++ 	char fname_log[sizeof(path_dsource)+12];
++ 	char err_fname[sizeof(path_home)+15];
++-	static const char utf8_bom[] = {0xef,0xbb,0xbf,0};
+++	static const char utf8_bom[] = {char(0xef),char(0xbb),char(0xbf),0};
++ 
++ 	switch(event.GetId())
++ 	{
++diff --git i/src/extras.cpp w/src/extras.cpp
++index fa6ac3b..ee68f59 100644
++--- i/src/extras.cpp
+++++ w/src/extras.cpp
++@@ -335,16 +335,16 @@ void Lexicon_It(int pass)
++ 	static const char *vowels1 = "aeiou";
++ 	static const char *vowels2 = "aeou";
++ 
++-	static const char ex1[] = {'a',0xc3,0xac,0};  // aì
++-	static const char ex2[] = {'e',0xc3,0xac,0};  // eì
++-	static const char ex3[] = {0xc3,0xb9,'a',0};  // ùa
++-	static const char ex4[] = {0xc3,0xb9,'e',0};  // ùe
++-	static const char ex5[] = {0xc3,0xb9,'i',0};  // ùi
++-	static const char ex6[] = {0xc3,0xb9,'o',0};  // ùo
++-	static const char ex7[] = {'c',0xc3,0xac,'a',0};  // cìa
++-	static const char ex8[] = {'c',0xc3,0xac,'o',0};  // cìo
++-	static const char ex9[] = {'c',0xc3,0xac,'u',0};  // cìu
++-	static const char ex10[] = {'g','l',0xc3,0xac,0};  // glì
+++	static const char ex1[] = {'a',char(0xc3),char(0xac),0};  // aì
+++	static const char ex2[] = {'e',char(0xc3),char(0xac),0};  // eì
+++	static const char ex3[] = {char(0xc3),char(0xb9),'a',0};  // ùa
+++	static const char ex4[] = {char(0xc3),char(0xb9),'e',0};  // ùe
+++	static const char ex5[] = {char(0xc3),char(0xb9),'i',0};  // ùi
+++	static const char ex6[] = {char(0xc3),char(0xb9),'o',0};  // ùo
+++	static const char ex7[] = {'c',char(0xc3),char(0xac),'a',0};  // cìa
+++	static const char ex8[] = {'c',char(0xc3),char(0xac),'o',0};  // cìo
+++	static const char ex9[] = {'c',char(0xc3),char(0xac),'u',0};  // cìu
+++	static const char ex10[] = {'g','l',char(0xc3),char(0xac),0};  // glì
 + 
 + 
-+ static Translator* NewTranslator(void)
++ 	static const char *exceptions[] = {ex1, ex2, ex3, ex4, ex5, ex6, ex7, ex8, ex9, ex10, NULL};
