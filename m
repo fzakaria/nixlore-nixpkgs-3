@@ -1,34 +1,17 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mattermost: fix create role
-Date: Fri, 01 Sep 2017 21:32:25 +0000
-Message-ID: <28874.patch.8585898909e9@nixpkgs.nixlore.dev>
-In-Reply-To: <28874@nixpkgs.nixlore.dev>
-References: <28874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: add combinator to enable DWARF debugging
+Date: Fri, 01 Sep 2017 21:38:41 +0000
+Message-ID: <28854.r60247594@nixpkgs.nixlore.dev>
+In-Reply-To: <28854@nixpkgs.nixlore.dev>
+References: <28854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28874/commits/8585898909e9a68c97483316d7c50a2d8135d8e1
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28854#pullrequestreview-60247594
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-postgresql create role no longer supports NOCREATEUSER option. See
-https://www.postgresql.org/docs/9.6/static/release-9-6.html for
-details.
----
- nixos/modules/services/web-apps/mattermost.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
-index be9af78da181..bc88a808abc9 100644
---- a/nixos/modules/services/web-apps/mattermost.nix
-+++ b/nixos/modules/services/web-apps/mattermost.nix
-@@ -185,7 +185,7 @@ in
-         '' + lib.optionalString cfg.localDatabaseCreate ''
-           if ! test -e "${cfg.statePath}/.db-created"; then
-             ${config.services.postgresql.package}/bin/psql postgres -c \
--              "CREATE ROLE ${cfg.localDatabaseUser} WITH LOGIN NOCREATEDB NOCREATEROLE NOCREATEUSER ENCRYPTED PASSWORD '${cfg.localDatabasePassword}'"
-+              "CREATE ROLE ${cfg.localDatabaseUser} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.localDatabasePassword}'"
-             ${config.services.postgresql.package}/bin/createdb \
-               --owner ${cfg.localDatabaseUser} ${cfg.localDatabaseName}
-             touch ${cfg.statePath}/.db-created
+Reviewed-by: shlevy <shlevy@users.noreply.github.com>
