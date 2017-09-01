@@ -1,15 +1,15 @@
 From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.aioamqp: init at 0.10.0
-Date: Fri, 01 Sep 2017 17:31:53 +0000
-Message-ID: <28829.closed.1504287113@nixpkgs.nixlore.dev>
-In-Reply-To: <28829@nixpkgs.nixlore.dev>
-References: <28829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.asana: init at 0.6.2
+Date: Fri, 01 Sep 2017 17:32:02 +0000
+Message-ID: <28830.c326639682@nixpkgs.nixlore.dev>
+In-Reply-To: <28830@nixpkgs.nixlore.dev>
+References: <28830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28830#issuecomment-326639682
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+this package is now part of a combined PR: #28861
