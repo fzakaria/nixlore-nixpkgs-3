@@ -1,28 +1,36 @@
-From: "gspia" <gspia@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshd does not start when listenAddresses is set to an bridge interface
-Date: Fri, 18 Aug 2017 11:59:59 +0000
-Message-ID: <4748.c323335121@nixpkgs.nixlore.dev>
-In-Reply-To: <4748@nixpkgs.nixlore.dev>
-References: <4748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Dockerfile, which builds docker with nix package manager
+Date: Fri, 01 Sep 2017 02:28:21 +0000
+Message-ID: <4642.c326471433@nixpkgs.nixlore.dev>
+In-Reply-To: <4642@nixpkgs.nixlore.dev>
+References: <4642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4748#issuecomment-323335121
-X-GitHub-Login: gspia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4642#issuecomment-326471433
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this same problem as #4748 but without listenAddresses in configuration.nix sshd status is ok and with listenAddresses with the proposed systemd-setting above nor without is it not working (on 17.03):
+Using a very simple Dockerfile, I get an error that seems to indicate `/bin/sh` does not exist.
 
- > systemctl status sshd
 
-The message:
+```
+FROM offlinehacker/nixos
+COPY *.nix /etc/nixos/
+RUN "nixos-rebuild switch --upgrade"
+```
 
->   ● sshd.service - SSH Daemon
->        Loaded: loaded (/nix/store/23ww1a7j0g98ym1896y4drcfn63gdynd-unit-sshd.service/sshd.service; enabled; vendor preset: enabled)
->        Active: failed (Result: exit-code) since Fri 2017-08-18 14:49:40 EEST; 1s ago
->       Process: 6677 ExecStart=/nix/store/vmisgqfbqywgsw9php70bbx90czr398i-openssh-7.4p1/bin/sshd -f /nix/store/lngl452hr12niq1gzjgjkgmi0c19xmdr-sshd_config (code=exited, status=255)
->      Process: 6673 ExecStartPre=/nix/store/39j4ry5wr9ppy0bi4x48qlr75v5vc6fz-unit-script/bin/sshd-pre-start (code=exited, status=0/SUCCESS)
->      Main PID: 6677 (code=exited, status=255)
- 
-and after that it says that "unit entered failed state" & "failed to start SSH daemon".
+```
+$ docker build -t nixos:testing0 -f NixOS .                                                                                                                                                                                                                                                                                                                                                                       
+Sending build context to Docker daemon  14.34kB
+Step 1/3 : FROM offlinehacker/nixos
+ ---> 65f8b74f4779
+Step 2/3 : COPY *.nix /etc/nixos/
+ ---> 4543000ca04b
+Removing intermediate container de86ee1dd67c
+Step 3/3 : RUN "nixos-rebuild switch --upgrade"
+ ---> Running in 671ac3ef975d
+container_linux.go:262: starting container process caused "exec: \"/bin/sh\": stat /bin/sh: no such file or directory"
+oci runtime error: container_linux.go:262: starting container process caused "exec: \"/bin/sh\": stat /bin/sh: no such file or directory"
+```
