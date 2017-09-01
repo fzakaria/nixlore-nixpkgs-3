@@ -1,62 +1,15 @@
-From: "Samuel Leathers" <sam@appliedtrust.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freewheeling: UNSTABLE -> 0.6.2
-Date: Fri, 01 Sep 2017 21:22:44 +0000
-Message-ID: <28872.patch.232c6a00ce41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freewheeling: UNSTABLE -> 0.6.2
+Date: Fri, 01 Sep 2017 21:22:45 +0000
+Message-ID: <28872.c326686720@nixpkgs.nixlore.dev>
 In-Reply-To: <28872@nixpkgs.nixlore.dev>
 References: <28872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28872/commits/232c6a00ce415b6ca7e07dd7d71335ae41ed4450
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28872#issuecomment-326686720
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/freewheeling/default.nix             | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/applications/audio/freewheeling/default.nix b/pkgs/applications/audio/freewheeling/default.nix
-index f37b44f92317..25704d262801 100644
---- a/pkgs/applications/audio/freewheeling/default.nix
-+++ b/pkgs/applications/audio/freewheeling/default.nix
-@@ -1,20 +1,23 @@
--{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, gnutls, freetype
-+{ lib, stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, gnutls, freetype
- , SDL, SDL_gfx, SDL_ttf, liblo, libxml2, alsaLib, libjack2, libvorbis
--, libSM, libsndfile, libogg
-+, libSM, libsndfile, libogg, libtool
- }:
-+let
-+  makeSDLFlags = map (p: "-I${lib.getDev p}/include/SDL");
-+in
- 
- stdenv.mkDerivation rec {
-   name = "freewheeling-${version}";
--  version = "2016-11-15";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "free-wheeling";
-     repo = "freewheeling";
--    rev = "05ef3bf150fa6ba1b1d437b1fd70ef363289742f";
--    sha256 = "19plf7r0sq4271ln5bya95mp4i1j30x8hsxxga2kla27z953n9ih";
-+    rev = "v${version}";
-+    sha256 = "01hmp0jxzxpb5sl0x91hdlwmbw9n4yffrpra4f89s4n8cixrz3d9";
-   };
- 
--  nativeBuildInputs = [ pkgconfig autoreconfHook ];
-+  nativeBuildInputs = [ pkgconfig autoreconfHook libtool ];
-   buildInputs = [
-     freetype SDL SDL_gfx SDL_ttf
-     liblo libxml2 libjack2 alsaLib libvorbis libsndfile libogg libSM
-@@ -22,8 +25,7 @@ stdenv.mkDerivation rec {
-       configureFlags = oldAttrs.configureFlags ++ [ "--enable-openssl-compatibility" ];
-     }))
-   ];
--
--  patches = [ ./am_path_sdl.patch ./xml.patch ];
-+  NIX_CFLAGS_COMPILE = makeSDLFlags [ SDL SDL_ttf SDL_gfx ] ++ [ "-I${libxml2.dev}/include/libxml2" ];
- 
-   hardeningDisable = [ "format" ];
- 
+@disassembler, thanks for your PR! By analyzing the history of the files in this pull request, we identified @globin, @cillianderoiste and @wkennington to be potential reviewers.
