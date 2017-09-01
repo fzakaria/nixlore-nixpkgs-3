@@ -1,76 +1,57 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] pythonPackages.asana: init at 0.6.2
-Date: Fri, 01 Sep 2017 17:28:27 +0000
-Message-ID: <28861.patch.55aba34326a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] pythonPackages.diff-match-patch: init at 20121119
+Date: Fri, 01 Sep 2017 17:28:28 +0000
+Message-ID: <28861.patch.85fe9935139f@nixpkgs.nixlore.dev>
 In-Reply-To: <28861@nixpkgs.nixlore.dev>
 References: <28861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28861/commits/55aba34326a4ac80d02d8e385aa27d0d2b1b8af5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28861/commits/85fe9935139f4a78c72635d66c4a4c90bad421df
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asana/default.nix          | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/asana/default.nix
+ .../diff-match-patch/default.nix               | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/diff-match-patch/default.nix
 
-diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
+diff --git a/pkgs/development/python-modules/diff-match-patch/default.nix b/pkgs/development/python-modules/diff-match-patch/default.nix
 new file mode 100644
-index 000000000000..346257db098f
+index 000000000000..7907f1ffac0b
 --- /dev/null
-+++ b/pkgs/development/python-modules/asana/default.nix
-@@ -0,0 +1,37 @@
-+{ lib, buildPythonPackage, fetchPypi,
-+  pytest, requests, requests_oauthlib, six
-+}:
++++ b/pkgs/development/python-modules/diff-match-patch/default.nix
+@@ -0,0 +1,18 @@
++{ lib, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "asana";
-+  version = "0.6.2";
++  pname = "diff-match-patch";
 +  name = "${pname}-${version}";
++  version = "20121119";
 +
 +  meta = {
-+    description = "Python client library for Asana";
-+    homepage = https://github.com/asana/python-asana;
-+    license = lib.licenses.mit;
++    homepage = https://code.google.com/p/google-diff-match-patch/;
++    description = "Diff, Match and Patch libraries for Plain Text";
++    license = lib.licenses.asl20;
 +  };
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0skai72392n3i1c4bl3hn2kh5lj990qsbasdwkbjdcy6vq57jggf";
++    sha256 = "0k1f3v8nbidcmmrk65m7h8v41jqi37653za9fcs96y7jzc8mdflx";
 +  };
-+
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ requests requests_oauthlib six ];
-+
-+  patchPhase = ''
-+    echo > requirements.txt
-+    sed -i "s/requests~=2.9.1/requests >=2.9.1/" setup.py
-+    sed -i "s/requests_oauthlib~=0.6.1/requests_oauthlib >=0.6.1/" setup.py
-+  '';
-+
-+  # ERROR: file not found: tests
-+  doCheck = false; 
-+
-+  checkPhase = ''
-+    py.test tests
-+  '';
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d8ce138b4880..4a5ed27ed1ef 100644
+index 4a5ed27ed1ef..78abec4531f0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -121,6 +121,8 @@ in {
+@@ -169,6 +169,8 @@ in {
  
-   ansicolor = callPackage ../development/python-modules/ansicolor { };
+   distorm3 = callPackage ../development/python-modules/distorm3 { };
  
-+  asana = callPackage ../development/python-modules/asana { };
++  diff-match-patch = callPackage ../development/python-modules/diff-match-patch { };
 +
-   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
- 
-   astropy = callPackage ../development/python-modules/astropy {  };
+   h5py = callPackage ../development/python-modules/h5py {
+     hdf5 = pkgs.hdf5;
+   };
