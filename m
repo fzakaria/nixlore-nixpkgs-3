@@ -1,34 +1,76 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.asana: init at 0.6.2
-Date: Fri, 01 Sep 2017 14:09:23 +0000
-Message-ID: <28830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.asana: init at 0.6.2
+Date: Fri, 01 Sep 2017 14:09:24 +0000
+Message-ID: <28830.patch.533e809897a4@nixpkgs.nixlore.dev>
+In-Reply-To: <28830@nixpkgs.nixlore.dev>
+References: <28830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28830/commits/533e809897a4f0264bfde71469595ad92a42f347
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/asana/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asana/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28830
-base-commit: b2e7e231ec3ec67545aa9ace003973543dedb801
+diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
+new file mode 100644
+index 000000000000..346257db098f
+--- /dev/null
++++ b/pkgs/development/python-modules/asana/default.nix
+@@ -0,0 +1,37 @@
++{ lib, buildPythonPackage, fetchPypi,
++  pytest, requests, requests_oauthlib, six
++}:
++
++buildPythonPackage rec {
++  pname = "asana";
++  version = "0.6.2";
++  name = "${pname}-${version}";
++
++  meta = {
++    description = "Python client library for Asana";
++    homepage = https://github.com/asana/python-asana;
++    license = lib.licenses.mit;
++  };
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0skai72392n3i1c4bl3hn2kh5lj990qsbasdwkbjdcy6vq57jggf";
++  };
++
++  buildInputs = [ pytest ];
++  propagatedBuildInputs = [ requests requests_oauthlib six ];
++
++  patchPhase = ''
++    echo > requirements.txt
++    sed -i "s/requests~=2.9.1/requests >=2.9.1/" setup.py
++    sed -i "s/requests_oauthlib~=0.6.1/requests_oauthlib >=0.6.1/" setup.py
++  '';
++
++  # ERROR: file not found: tests
++  doCheck = false; 
++
++  checkPhase = ''
++    py.test tests
++  '';
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 165a92c315ef..11af9b2dfc22 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -119,6 +119,8 @@ in {
+ 
+   ansicolor = callPackage ../development/python-modules/ansicolor { };
+ 
++  asana = callPackage ../development/python-modules/asana { };
++
+   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
+ 
+   astropy = callPackage ../development/python-modules/astropy {  };
