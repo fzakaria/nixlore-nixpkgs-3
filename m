@@ -1,61 +1,75 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libktorrent: 2.0.1 -> 2.1
-Date: Fri, 01 Sep 2017 13:58:53 +0000
-Message-ID: <28828.patch.82e0b910e705@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ktorrent: 5.0.1 -> 5.1.0
+Date: Fri, 01 Sep 2017 13:58:54 +0000
+Message-ID: <28828.patch.17f4cb4eb822@nixpkgs.nixlore.dev>
 In-Reply-To: <28828@nixpkgs.nixlore.dev>
 References: <28828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28828/commits/82e0b910e705d5a2d57ab8c85fc918cd8e41f86e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28828/commits/17f4cb4eb8223748f6b5b62be20a5386739bfaa9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libktorrent/default.nix         | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ .../networking/p2p/ktorrent/default.nix       | 40 ++++++++-----------
+ 1 file changed, 16 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/libraries/libktorrent/default.nix b/pkgs/development/libraries/libktorrent/default.nix
-index 8b9778b269d1..8b5f189a9e1e 100644
---- a/pkgs/development/libraries/libktorrent/default.nix
-+++ b/pkgs/development/libraries/libktorrent/default.nix
-@@ -3,27 +3,35 @@
- , boost, gmp, qca-qt5, libgcrypt
+diff --git a/pkgs/applications/networking/p2p/ktorrent/default.nix b/pkgs/applications/networking/p2p/ktorrent/default.nix
+index 77c7cf321cbd..d9ffb6e2aa97 100644
+--- a/pkgs/applications/networking/p2p/ktorrent/default.nix
++++ b/pkgs/applications/networking/p2p/ktorrent/default.nix
+@@ -1,41 +1,33 @@
+ { stdenv, fetchurl, cmake
+ , extra-cmake-modules, qtbase, qtscript
+-, ki18n, kio, knotifications, knotifyconfig, kdoctools, kross, kcmutils, kdelibs4support
++, karchive, kcrash, kdnssd, ki18n, kio, knotifications, knotifyconfig
++, kdoctools, kross, kcmutils, kwindowsystem
+ , libktorrent, boost, taglib, libgcrypt, kplotting
  }:
  
--stdenv.mkDerivation rec {
--  name = "libktorrent-2.0.1";
-+let
-+    mainVersion = "5.1";
-+
-+in stdenv.mkDerivation rec {
-+  name = "libktorrent-2.1";
+ stdenv.mkDerivation rec {
+-  name = pname + "-" + version;
+-
+-  pname = "ktorrent";
+-  version = "5.0.1";
++  name = "ktorrent-${version}";
++  version = "${libktorrent.mainVersion}.0";
  
    src = fetchurl {
--    url = http://download.kde.org/stable/ktorrent/5.0/libktorrent-2.0.1.tar.xz;
--    sha256 = "0hiz4wm8jkymp24r6f1g8svj3pw9qspbjajf512m3j8s3bhrw3f7";
-+    url    = "mirror://kde/stable/ktorrent/${mainVersion}/${name}.tar.xz";
-+    sha256 = "0vz2dwc4xd80q56g6r5bx5wqdl9fxcibxmw2irahqhbkxk7drvry";
+-    url = http://download.kde.org/stable/ktorrent/5.0/ktorrent-5.0.1.tar.xz;
+-    sha256 = "1rbr932djmn1la6vs2sy1zdf39fmla8vwzfn76h7csncbp5fw3yh";
++    url    = "mirror://kde/stable/ktorrent/${libktorrent.mainVersion}/${name}.tar.xz";
++    sha256 = "18w6qh09k84qpzaxxb76a4g59k4mx5wk897vqp1wwv80g0pqhmrw";
    };
  
-   outputs = [ "out" "dev" ];
+-  patches =
+-    [ (fetchurl {
+-        url = https://cgit.kde.org/ktorrent.git/patch/?id=f48acc22f0105ce6bac63294d248873ae231c6cc;
+-        sha256 = "0jm4y35w2ypbjzf165rnjr224nq4w651ydnpd9zdn3inxh8r4s0v";
+-      })
+-    ];
+-
+-  nativeBuildInputs = [ kdoctools extra-cmake-modules ];
++  nativeBuildInputs = [ cmake kdoctools extra-cmake-modules ];
  
-   nativeBuildInputs = [ cmake extra-cmake-modules ];
-+
-   buildInputs = [ karchive kcrash ki18n kio solid qca-qt5 libgcrypt ];
- 
-   propagatedBuildInputs = [ gmp boost ];
+-  buildInputs =
+-    [ cmake qtbase qtscript
+-      ki18n kio knotifications knotifyconfig kross kcmutils kdelibs4support
+-      libktorrent taglib libgcrypt kplotting
+-    ];
++  buildInputs = [
++    qtbase qtscript
++    karchive kcrash kdnssd ki18n kio knotifications knotifyconfig kross kcmutils kwindowsystem
++    libktorrent taglib libgcrypt kplotting
++  ];
  
    enableParallelBuilding = true;
  
 -  meta = {
-+  passthru = {
-+    inherit mainVersion;
-+  };
-+
 +  meta = with stdenv.lib; {
-     description = "A BitTorrent library used by KTorrent";
+     description = "KDE integrated BtTorrent client";
 -    homepage = https://www.kde.org/applications/internet/ktorrent/;
 -    maintainers = [ stdenv.lib.maintainers.eelco ];
 -    platforms = stdenv.lib.platforms.linux;
