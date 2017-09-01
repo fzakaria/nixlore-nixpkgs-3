@@ -1,21 +1,27 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] awsebcli: init at 3.10.5
-Date: Fri, 01 Sep 2017 00:31:18 +0000
-Message-ID: <28428.c326455320@nixpkgs.nixlore.dev>
-In-Reply-To: <28428@nixpkgs.nixlore.dev>
-References: <28428@nixpkgs.nixlore.dev>
+Date: Fri, 01 Sep 2017 05:38:06 +0000
+Message-ID: <28428.rc136502251@nixpkgs.nixlore.dev>
+In-Reply-To: <28428.patch.2ba4bc70fc36@nixpkgs.nixlore.dev>
+References: <28428@nixpkgs.nixlore.dev> <28428.patch.2ba4bc70fc36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28428#issuecomment-326455320
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28428#discussion_r136502251
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh thank you for the review, I've tried to address those points and updated the PR.
+> diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +let
+> +  inherit (localPythonPackageSet) pkgs;
+> +  inherit (pkgs) fetchPypi buildPythonApplication;
+> +
+> +  localPythonPackageSet = python.override {
+> +    packageOverrides = self: super: rec {
+> +      docker = super.docker.overridePythonAttrs (oldAttrs: rec {
+> +          pname = "docker-py";
 
-Overriding the package set is a lot nicer!
-
-I also rebased onto master again.
-
-I plan to add myself as a maintainer for the new packages and update to [3.10.6](https://pypi.org/project/awsebcli/3.10.6/) in separate commits, is that the convention here?
+you can use oldAttrs
