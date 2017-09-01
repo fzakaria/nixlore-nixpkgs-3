@@ -1,31 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea module: init at 1.1.3
-Date: Fri, 01 Sep 2017 15:23:22 +0000
-Message-ID: <28851.rc136600413@nixpkgs.nixlore.dev>
-In-Reply-To: <28851.patch.d11b7042f6c9@nixpkgs.nixlore.dev>
-References: <28851@nixpkgs.nixlore.dev> <28851.patch.d11b7042f6c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.at-spi2-core: fix service not found error
+Date: Fri, 01 Sep 2017 15:24:33 +0000
+Message-ID: <28856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28851#discussion_r136600413
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28856
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -0,0 +1,405 @@
-> [...]
-> +
-> +    services.postgresql = mkIf useLocalPostgresqlDatabase {
-> +      enable = true;
-> +    };
-> +
-> +    system.activationScripts.gitea = ''
-> +      mkdir -p ${cfg.stateDir}
-> +      chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
+###### Motivation for this change
+The service was not registered as a systemd service resulting in errors in the system journal every time a GNOME application was launched.
 
-This might be an expensive operation (if a lot git repositories are present). Since you have allocated static uid/gid number, please only change permission of the root state directory:
+See: #16327
 
-```
-install -d -g ${cfg.group} -o ${cfg.user} ${cfg.stateDir}
-```
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28856
+base-commit: 6443915b07e347baeb3d6953a18204a2406cd9b6
