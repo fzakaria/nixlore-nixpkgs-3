@@ -1,65 +1,62 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.marshmallow: init at 2.13.5
-Date: Fri, 01 Sep 2017 14:27:39 +0000
-Message-ID: <28843.patch.d6a6e3c1fd09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.marshmallow-sqlalchemy: init at 0.13.1
+Date: Fri, 01 Sep 2017 14:27:40 +0000
+Message-ID: <28843.patch.542b19226846@nixpkgs.nixlore.dev>
 In-Reply-To: <28843@nixpkgs.nixlore.dev>
 References: <28843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28843/commits/d6a6e3c1fd096c3b9376ce771ee0533dc989bec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28843/commits/542b192268466502c92b0c590634bbea8b72fe21
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/marshmallow/default.nix    | 27 +++++++++++++++++++
+ .../marshmallow-sqlalchemy/default.nix        | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/marshmallow/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
 
-diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
+diff --git a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
 new file mode 100644
-index 000000000000..17325d3204d0
+index 000000000000..a024d73037f9
 --- /dev/null
-+++ b/pkgs/development/python-modules/marshmallow/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
+@@ -0,0 +1,24 @@
 +{ lib, buildPythonPackage, fetchPypi,
-+  dateutil, simplejson
++  marshmallow, sqlalchemy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "marshmallow";
++  pname = "marshmallow-sqlalchemy";
 +  name = "${pname}-${version}";
-+  version = "2.13.5";
++  version = "0.13.1";
 +
 +  meta = {
-+    homepage = "https://github.com/marshmallow-code/marshmallow";
-+    description = ''
-+      A lightweight library for converting complex objects to and from
-+      simple Python datatypes.
-+    '';
++    homepage = "https://github.com/marshmallow-code/marshmallow-sqlalchemy";
++    description = "SQLAlchemy integration with marshmallow ";
 +    license = lib.licenses.mit;
 +  };
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "048rzdkvnais51xdiy27nail5vxjb4ggw3vd60prn1q11lf16wig";
++    sha256 = "0082ca2wwc9bymzkp1mr1l5h6rq0k1csv3vcq8ab24x0hdyg5qgk";
 +  };
 +
-+  propagatedBuildInputs = [ dateutil simplejson ];
++  propagatedBuildInputs = [ marshmallow sqlalchemy ];
 +
 +  doCheck = false;
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 165a92c315ef..d7dbebc27037 100644
+index d7dbebc27037..1f61f1bca538 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12261,6 +12261,8 @@ in {
-     };
-   };
+@@ -12263,6 +12263,8 @@ in {
  
-+  marshmallow = callPackage ../development/python-modules/marshmallow { };
+   marshmallow = callPackage ../development/python-modules/marshmallow { };
+ 
++  marshmallow-sqlalchemy = callPackage ../development/python-modules/marshmallow-sqlalchemy { };
 +
    manuel = buildPythonPackage rec {
      name = "manuel-${version}";
