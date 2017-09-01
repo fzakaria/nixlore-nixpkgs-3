@@ -1,27 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: fix hardening flags check
-Date: Fri, 01 Sep 2017 10:11:31 +0000
-Message-ID: <28806.rc136542717@nixpkgs.nixlore.dev>
-In-Reply-To: <28806.rc136516276@nixpkgs.nixlore.dev>
-References: <28806@nixpkgs.nixlore.dev> <28806.rc136516276@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Evolution_doesn=E2=80=99t_see_installed_Aspell_dictionaries?=
+Date: Fri, 01 Sep 2017 10:29:02 +0000
+Message-ID: <28815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28806#discussion_r136542717
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28815
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -47,15 +47,14 @@ rec {
-> [...]
-> -      "bindnow"
-> -    ];
-> -    in assert lib.all
-> -      (flag: lib.elem flag allHardeningFlags)
-> -      (hardeningEnable ++ hardeningDisable);
-> -
->      let
-> +      supportedHardeningFlags = [ "fortify" "stackprotector" "pie" "pic" "strictoverflow" "format" "relro" "bindnow" ];
+## Issue description
 
-OK, bundled it with #28799: https://github.com/NixOS/nixpkgs/pull/28799/commits/818be0ba22c961f8c23952128b73bf561f30a1c4
+In the Evolution mail client, I can only see a “Hebrew” dictionary, while EN and DE are installed in the system.
+
+Setting `ASPELL_CONF="dict-dir /run/current-system/sw/lib/aspell"` doesn’t help either.
+
+### Steps to reproduce
+
+1. Install the following packages: `gnome3.evolution`, `aspell`, `aspellDicts.en`, `aspellDicts.de`.
+1. Open Evolution and go to Edit → Preferences → Editor → Spell checking.
+1. There, you can only see Hebrew.
+
+## Technical details
+
+* System: 17.03.1700.51a83266d1 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.13
+* Nixpkgs version: "17.03.1700.51a83266d1"
+* Sandboxing enabled: yes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28815
