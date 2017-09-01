@@ -1,19 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] john: workaroud for build failure
-Date: Fri, 01 Sep 2017 15:36:33 +0000
-Message-ID: <28855.r60170175@nixpkgs.nixlore.dev>
-In-Reply-To: <28855@nixpkgs.nixlore.dev>
-References: <28855@nixpkgs.nixlore.dev>
+Subject: Re: Build chromium with clang
+Date: Fri, 01 Sep 2017 15:38:54 +0000
+Message-ID: <28822.c326613384@nixpkgs.nixlore.dev>
+In-Reply-To: <28822@nixpkgs.nixlore.dev>
+References: <28822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28855#pullrequestreview-60170175
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28822#issuecomment-326613384
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for documenting the exact reason why, too!
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Quick and dirty but seems to work as far as using system clang - https://github.com/NixOS/nixpkgs/compare/master...pbogdan:chromium-clang So far a build is still going at ~ 70% complete.
+EDIT: chromium stable builds & runs FWIW.
