@@ -1,61 +1,71 @@
 From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] rebulk_0_8: init at 0.8.2
-Date: Fri, 01 Sep 2017 16:40:06 +0000
-Message-ID: <28858.patch.dd07c1c9ad22@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] flexget: 2.10.40 -> 2.10.83
+Date: Fri, 01 Sep 2017 16:40:07 +0000
+Message-ID: <28858.patch.2ab640e82fe9@nixpkgs.nixlore.dev>
 In-Reply-To: <28858@nixpkgs.nixlore.dev>
 References: <28858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28858/commits/dd07c1c9ad22c3f1eb0bcf25fb7db4805e29d898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28858/commits/2ab640e82fe920a9aaa90b9fee4581abf5e4817d
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/rebulk/0_8.nix | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/rebulk/0_8.nix
+ pkgs/applications/networking/flexget/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rebulk/0_8.nix b/pkgs/development/python-modules/rebulk/0_8.nix
-new file mode 100644
-index 000000000000..e9737d3e051e
---- /dev/null
-+++ b/pkgs/development/python-modules/rebulk/0_8.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pytest, pytestrunner, six, regex}:
-+
-+buildPythonPackage rec {
-+  pname = "rebulk";
-+  version = "0.8.2";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "06j081k8l1i4z19xpaxx716sayh1gpb8kx7s8qfs4ybvv8dr02cc";
-+  };
-+
-+  # Some kind of trickery with imports that doesn't work.
-+  doCheck = false;
-+  buildInputs = [ pytest pytestrunner ];
-+  propagatedBuildInputs = [ six regex ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/Toilal/rebulk/;
-+    license = licenses.mit;
-+    description = "Advanced string matching from simple patterns";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ade677a0713d..c1cf3a4fc44b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10744,6 +10744,7 @@ in {
-   guessit_2_0 = callPackage ../development/python-modules/guessit/2_0.nix {};
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index 814f6bb5548e..34a905e20bdf 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -9,14 +9,14 @@
+ with python.pkgs;
  
-   rebulk = callPackage ../development/python-modules/rebulk { };
-+  rebulk_0_8 = callPackage ../development/python-modules/rebulk/0_8.nix {};
+ buildPythonApplication rec {
+-  version = "2.10.40";
++  version = "2.10.83";
+   name = "FlexGet-${version}";
  
-   gunicorn = callPackage ../development/python-modules/gunicorn.nix { };
+   src = fetchFromGitHub {
+     owner = "Flexget";
+     repo = "Flexget";
+     rev = version;
+-    sha256 = "0hh21yv1lvdfi198snwjabfsdh04fnpjszpgg28wvg5pd1qq8lqv";
++    sha256 = "08r99259zg4czkyzlkg87bn9v7lfkgc71kf1v41cps7k2pq817wh";
+   };
  
+   doCheck = true;
+@@ -27,14 +27,15 @@ buildPythonApplication rec {
+     sed -i '/def test_non_ascii/i\    import pytest\
+         @pytest.mark.skip' flexget/tests/test_filesystem.py
+ 
+-    substituteInPlace requirements.txt --replace "guessit<=2.0.4" "guessit"
++    substituteInPlace requirements.txt --replace "sqlalchemy==1.1.10" "sqlalchemy"
++    substituteInPlace requirements.txt --replace "chardet==3.0.3" "chardet"
+   '';
+ 
+   # Disable 3 failing tests caused by guessit upgrade
+   # https://github.com/Flexget/Flexget/issues/1804
+   checkPhase = ''
+     export HOME=.
+-    py.test --disable-pytest-warnings -k "not test_date_options and not test_ep_as_quality and not testFromGroup"
++    py.test --disable-pytest-warnings
+   '';
+ 
+   buildInputs = [ pytest mock vcrpy pytest-catchlog boto3 ];
+@@ -42,9 +43,10 @@ buildPythonApplication rec {
+     feedparser sqlalchemy pyyaml
+     beautifulsoup4 html5lib PyRSS2Gen pynzb
+     rpyc jinja2 requests dateutil jsonschema
+-    pathpy guessit APScheduler
+-    terminaltables colorclass
+-    cherrypy flask flask-restful flask-restplus_0_8
++    pathpy guessit_2_0 APScheduler pytz
++    terminaltables colorclass tempora
++    cherrypy cheroot rebulk_0_8 portend
++    flask flask-restful flask-restplus
+     flask-compress flask_login flask-cors
+     pyparsing safe future zxcvbn-python ]
+   ++ lib.optional (pythonOlder "3.4") pathlib
