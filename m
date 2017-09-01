@@ -1,26 +1,32 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Overhaul quicklisp-to-nix
-Date: Fri, 01 Sep 2017 22:48:23 +0000
-Message-ID: <28810.rc136677776@nixpkgs.nixlore.dev>
-In-Reply-To: <28810.patch.d1e11cd41e68@nixpkgs.nixlore.dev>
-References: <28810@nixpkgs.nixlore.dev> <28810.patch.d1e11cd41e68@nixpkgs.nixlore.dev>
+Subject: maintainers/scripts/update.nix for packages does not work
+Date: Fri, 01 Sep 2017 22:53:12 +0000
+Message-ID: <28875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28810#discussion_r136677776
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28875
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
-> @@ -23,9 +22,6 @@ in
->          cp "$out/lib/common-lisp/stumpwm/stumpwm" "$out/bin"
->        '';
->      };
-> -    propagatedBuildInputs = (x.propagatedBuildInputs or []) ++ (with qlnp; [
-> -      alexandria cl-ppcre clx
-> -    ]);
->    };
->    iterate = skipBuildPhase;
+## Issue description
+```
+$ nix-shell maintainers/scripts/update.nix --argstr package firefox-devedition-bin --show-trace 
+error: while evaluating the attribute ‘shellHook’ of the derivation ‘nixpkgs-update-script’ at /media/OldRoot/home/jtojnar/projects/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:85:11:
+while evaluating anonymous function at /media/OldRoot/home/jtojnar/projects/nixpkgs/maintainers/scripts/update.nix:116:50, called from undefined position:
+while evaluating ‘packageByName’ at /media/OldRoot/home/jtojnar/projects/nixpkgs/maintainers/scripts/update.nix:50:19, called from /media/OldRoot/home/jtojnar/projects/nixpkgs/maintainers/scripts/update.nix:63:10:
+Package with an attribute name `firefox-devedition-bin` does have an `passthru.updateScript` defined.
+```
 
-If I understand your changes correctly, `skipBuildPhase` is now the default
+When trying to update packages by maintainer’s name, it fails for a different reason: #28876
+
+## Technical details
+
+* System: NixOS 18.03.git.7913ba8
+* Nix version: 1.11.14
+* Nixpkgs version: 86e6e8016d0f9280167745c19d394311be0f9002
+* Sandboxing enabled: yes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28875
