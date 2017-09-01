@@ -1,71 +1,82 @@
 From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] flexget: 2.10.40 -> 2.10.83
-Date: Fri, 01 Sep 2017 16:40:07 +0000
-Message-ID: <28858.patch.2ab640e82fe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] flask-restplus: delete unused obsolete version 0.8
+Date: Fri, 01 Sep 2017 16:40:08 +0000
+Message-ID: <28858.patch.71d3fe8b2216@nixpkgs.nixlore.dev>
 In-Reply-To: <28858@nixpkgs.nixlore.dev>
 References: <28858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28858/commits/2ab640e82fe920a9aaa90b9fee4581abf5e4817d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28858/commits/71d3fe8b22160dfd93de3da0fca74775bce3b383
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/flexget/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../python-modules/flask-restplus/0.8.nix     | 42 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 2 files changed, 44 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/flask-restplus/0.8.nix
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 814f6bb5548e..34a905e20bdf 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -9,14 +9,14 @@
- with python.pkgs;
- 
- buildPythonApplication rec {
--  version = "2.10.40";
-+  version = "2.10.83";
-   name = "FlexGet-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "Flexget";
-     repo = "Flexget";
-     rev = version;
--    sha256 = "0hh21yv1lvdfi198snwjabfsdh04fnpjszpgg28wvg5pd1qq8lqv";
-+    sha256 = "08r99259zg4czkyzlkg87bn9v7lfkgc71kf1v41cps7k2pq817wh";
+diff --git a/pkgs/development/python-modules/flask-restplus/0.8.nix b/pkgs/development/python-modules/flask-restplus/0.8.nix
+deleted file mode 100644
+index 2c415ec47e38..000000000000
+--- a/pkgs/development/python-modules/flask-restplus/0.8.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, nose
+-, blinker
+-, tzlocal
+-, mock
+-, rednose
+-, flask
+-, six
+-, jsonschema
+-, pytz
+-, aniso8601
+-, flask-restful
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "flask-restplus";
+-  version = "0.8.6";
+-  name = "${pname}-${version}";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "3bb76cc156b9a09da62396d82b29fa31e4f27cccf79528538fe7155cf2785593";
+-  };
+-
+-  checkInputs = [ nose blinker tzlocal mock rednose ];
+-  propagatedBuildInputs = [ flask six jsonschema pytz aniso8601 flask-restful ];
+-
+-  # RuntimeError: Working outside of application context.
+-  doCheck = false;
+-
+-  checkPhase = ''
+-    nosetests
+-  '';
+-
+-  meta = {
+-    homepage = https://github.com/noirbizarre/flask-restplus;
+-    description = "Fast, easy and documented API development with Flask";
+-    license = lib.licenses.mit;
+-  };
+-}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c1cf3a4fc44b..8215bf5ee123 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9781,8 +9781,6 @@ in {
    };
  
-   doCheck = true;
-@@ -27,14 +27,15 @@ buildPythonApplication rec {
-     sed -i '/def test_non_ascii/i\    import pytest\
-         @pytest.mark.skip' flexget/tests/test_filesystem.py
+   flask-restplus = callPackage ../development/python-modules/flask-restplus/default.nix { };
+-  # Exactly 0.8.6 is required by flexget
+-  flask-restplus_0_8 = callPackage ../development/python-modules/flask-restplus/0.8.nix { };
  
--    substituteInPlace requirements.txt --replace "guessit<=2.0.4" "guessit"
-+    substituteInPlace requirements.txt --replace "sqlalchemy==1.1.10" "sqlalchemy"
-+    substituteInPlace requirements.txt --replace "chardet==3.0.3" "chardet"
-   '';
- 
-   # Disable 3 failing tests caused by guessit upgrade
-   # https://github.com/Flexget/Flexget/issues/1804
-   checkPhase = ''
-     export HOME=.
--    py.test --disable-pytest-warnings -k "not test_date_options and not test_ep_as_quality and not testFromGroup"
-+    py.test --disable-pytest-warnings
-   '';
- 
-   buildInputs = [ pytest mock vcrpy pytest-catchlog boto3 ];
-@@ -42,9 +43,10 @@ buildPythonApplication rec {
-     feedparser sqlalchemy pyyaml
-     beautifulsoup4 html5lib PyRSS2Gen pynzb
-     rpyc jinja2 requests dateutil jsonschema
--    pathpy guessit APScheduler
--    terminaltables colorclass
--    cherrypy flask flask-restful flask-restplus_0_8
-+    pathpy guessit_2_0 APScheduler pytz
-+    terminaltables colorclass tempora
-+    cherrypy cheroot rebulk_0_8 portend
-+    flask flask-restful flask-restplus
-     flask-compress flask_login flask-cors
-     pyparsing safe future zxcvbn-python ]
-   ++ lib.optional (pythonOlder "3.4") pathlib
+   flask_script = buildPythonPackage rec {
+     name = "Flask-Script-${version}";
