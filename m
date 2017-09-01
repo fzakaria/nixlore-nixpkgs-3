@@ -1,18 +1,34 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: fix hardening flags check
-Date: Fri, 01 Sep 2017 01:00:37 +0000
-Message-ID: <28806.c326459299@nixpkgs.nixlore.dev>
-In-Reply-To: <28806@nixpkgs.nixlore.dev>
-References: <28806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmw: 0.41 -> 0.42
+Date: Fri, 01 Sep 2017 01:21:47 +0000
+Message-ID: <28807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28806#issuecomment-326459299
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28807
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error message now looks like:
+###### Motivation for this change
 
-> error: evaluation aborted with the following error message: ‘mkDerivation was called with unsupported hardening flags: { "erroneousHardeningFlags" = [ [ "fortify" ] ]; "hardeningDisable" = [ "format" [ "fortify" ] ]; "hardeningEnable" = [  ]; "supportedHardeningFlags" = [ "fortify" "stackprotector" "pie" "pic" "strictoverflow" "format" "relro" "bindnow" ]; }’
-> (use ‘--show-trace’ to show detailed location information)
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28807
+base-commit: 86e6e8016d0f9280167745c19d394311be0f9002
