@@ -1,15 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: gmime3: init at 3.0.1
-Date: Fri, 01 Sep 2017 20:44:26 +0000
-Message-ID: <28796.c326679887@nixpkgs.nixlore.dev>
-In-Reply-To: <28796@nixpkgs.nixlore.dev>
-References: <28796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm-stdenv: fix default stdlib
+Date: Fri, 01 Sep 2017 21:01:15 +0000
+Message-ID: <28870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28796#issuecomment-326679887
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28870
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is the problem of `propagateBuildDependencies`, it hide dependencies. You can use `nox-review`, if you want to what breaks, if remove `propagateBuildDependencies` from `gmime`.
+###### Motivation for this change
+
+Fixes #28223
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28870
+base-commit: 22b79aecc662b60ad39b272be1ec9254134ad5b8
