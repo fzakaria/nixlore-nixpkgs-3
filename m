@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.6.4 -> 4.6.7
-Date: Fri, 01 Sep 2017 19:13:39 +0000
-Message-ID: <28864.c326662265@nixpkgs.nixlore.dev>
-In-Reply-To: <28864@nixpkgs.nixlore.dev>
-References: <28864@nixpkgs.nixlore.dev>
+Subject: Re: Build chromium with clang
+Date: Fri, 01 Sep 2017 19:14:44 +0000
+Message-ID: <28822.c326662475@nixpkgs.nixlore.dev>
+In-Reply-To: <28822@nixpkgs.nixlore.dev>
+References: <28822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28864#issuecomment-326662265
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28822#issuecomment-326662475
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mguentner, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @edolstra and @abbradar to be potential reviewers.
+@pbogdan can you make a PR?
