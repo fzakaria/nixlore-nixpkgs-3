@@ -1,22 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SquircleSpace" <SquircleSpace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv-setup: fix substituteAll with set -eu
-Date: Fri, 01 Sep 2017 16:12:00 +0000
-Message-ID: <28799.rc136611558@nixpkgs.nixlore.dev>
-In-Reply-To: <28799.rc136471171@nixpkgs.nixlore.dev>
-References: <28799@nixpkgs.nixlore.dev> <28799.rc136471171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Overhaul quicklisp-to-nix
+Date: Fri, 01 Sep 2017 16:20:49 +0000
+Message-ID: <28810.c326623339@nixpkgs.nixlore.dev>
+In-Reply-To: <28810@nixpkgs.nixlore.dev>
+References: <28810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28799#discussion_r136611558
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28810#issuecomment-326623339
+X-GitHub-Login: SquircleSpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -497,10 +497,8 @@ substitute() {
->                  shift 2
->                  # check if the used nix attribute name is a valid bash name
->                  if ! [[ "$varName" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then
-> -                    echo "${FUNCNAME[0]}(): WARNING: substitution variables should be valid bash names," >&2
+I can't reproduce the build failure for 7a9dxzcii40616l2dlv1vkjnkf21n501-lisp-alexandria-20170630-git on my NixOS box.  I did the following.
 
-(I'll merge it after that.)
+1. Added "nix.useSandbox = true;" to my system's configuration.nix
+2. Ran "nixos-rebuild test"
+3. Removed all gc roots related to my local clone of nixpkgs
+4. Merged my branch with top-of-tree master
+5. Built alexandria.  It built cleanly with the same hash.
+
+Am I missing something?
