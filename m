@@ -1,26 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ironpinguin" <ironpinguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv-setup: fix substituteAll with set -eu
-Date: Fri, 01 Sep 2017 03:40:11 +0000
-Message-ID: <28799.rc136493398@nixpkgs.nixlore.dev>
-In-Reply-To: <28799.rc136484487@nixpkgs.nixlore.dev>
-References: <28799@nixpkgs.nixlore.dev> <28799.rc136484487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update nexus
+Date: Fri, 01 Sep 2017 05:01:44 +0000
+Message-ID: <28797.rc136499467@nixpkgs.nixlore.dev>
+In-Reply-To: <28797.rc136454840@nixpkgs.nixlore.dev>
+References: <28797@nixpkgs.nixlore.dev> <28797.rc136454840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28799#discussion_r136493398
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28797#discussion_r136499467
+X-GitHub-Login: ironpinguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -497,10 +497,8 @@ substitute() {
->                  shift 2
->                  # check if the used nix attribute name is a valid bash name
->                  if ! [[ "$varName" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then
-> -                    echo "${FUNCNAME[0]}(): WARNING: substitution variables should be valid bash names," >&2
-> -                    echo "  \"$varName\" isn't and therefore was skipped; it might be caused" >&2
-> -                    echo "  by multi-line phases in variables - see #14907 for details." >&2
-> -                    continue
-> +                    echo "substitution variables must be valid Bash names, \"$varName\" isn't."
+> diff --git a/nixos/tests/nexus.nix b/nixos/tests/nexus.nix
+> @@ -0,0 +1,32 @@
+> +# verifies:
 
-Thanks, didn't notice that.
+:-D
