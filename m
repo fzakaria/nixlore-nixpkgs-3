@@ -1,37 +1,38 @@
 From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] pytz: 2016.6.1 -> 2017.2
-Date: Fri, 01 Sep 2017 16:40:00 +0000
-Message-ID: <28858.patch.0d4e4e539627@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] tzlocal: 1.2.2 -> 1.4
+Date: Fri, 01 Sep 2017 16:40:01 +0000
+Message-ID: <28858.patch.7e6d7e56ea33@nixpkgs.nixlore.dev>
 In-Reply-To: <28858@nixpkgs.nixlore.dev>
 References: <28858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28858/commits/0d4e4e5396271b76c39fbf67a977c1caf7d466a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28858/commits/7e6d7e56ea330245d711e8cb32e062edda05a0ba
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3ff77076b07a..5fd53c596959 100644
+index 5fd53c596959..24500479787e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19158,11 +19158,11 @@ in {
+@@ -23216,13 +23216,13 @@ in {
+   twisted = callPackage ../development/python-modules/twisted { };
  
-   pytz = buildPythonPackage rec {
-     name = "pytz-${version}";
--    version = "2016.6.1";
-+    version = "2017.2";
+   tzlocal = buildPythonPackage rec {
+-    name = "tzlocal-1.2.2";
++    name = "tzlocal-1.4";
+ 
+     propagatedBuildInputs = with self; [ pytz ];
  
      src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pytz/${name}.tar.gz";
--      sha256 = "6f57732f0f8849817e9853eb9d50d85d1ebb1404f702dbc44ee627c642a486ca";
-+      url = "mirror://pypi/p/pytz/${name}.zip";
-+      sha256 = "12cmd3j46d2gcw08bspvp6s9icfcvx88zjz52n1bli9dyvl5dh7m";
+       url = "mirror://pypi/t/tzlocal/${name}.tar.gz";
+-      sha256 = "0paj7vlsb0np8b5sp4bv64wxv7qk2piyp7xg29pkhdjwsbls9fnb";
++      sha256 = "0n9hw4kqblyc0avzwi26rqmvyk9impb608rvy11qifmigy7r18h5";
      };
  
-     checkPhase = ''
+      # test fail (timezone test fail)
