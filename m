@@ -1,17 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform providers list
-Date: Fri, 01 Sep 2017 12:39:22 +0000
-Message-ID: <28818.r60123290@nixpkgs.nixlore.dev>
-In-Reply-To: <28818@nixpkgs.nixlore.dev>
-References: <28818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crda: fix build with gcc6
+Date: Fri, 01 Sep 2017 12:39:47 +0000
+Message-ID: <28823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28818#pullrequestreview-60123290
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28823
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+fixes build with gcc6
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+related to #28643
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28823
+base-commit: 52eb0e0fbde795dc998158dac2e9ccef4f30f088
