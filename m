@@ -1,39 +1,91 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uget: 2.0.8 -> 2.0.10
-Date: Fri, 01 Sep 2017 14:25:35 +0000
-Message-ID: <28840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uget: 2.0.8 -> 2.0.10
+Date: Fri, 01 Sep 2017 14:25:36 +0000
+Message-ID: <28840.patch.1f48ad869918@nixpkgs.nixlore.dev>
+In-Reply-To: <28840@nixpkgs.nixlore.dev>
+References: <28840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28840/commits/1f48ad86991832d71792c1bf85d481a40dfa2619
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 - Update to version 2.0.10
 - Use wrapGAppsHook to wrap binaries
 - Use gstreamer-1.0
 - Add dependence on libappindicator
-
-[Announcement](http://www.ugetdm.com/blog/6-news/85-new-stablebeta-releases-of-uget-plus-new-website-coming-soon)
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28840
-base-commit: b2e7e231ec3ec67545aa9ace003973543dedb801
+ pkgs/tools/networking/uget/default.nix | 39 +++++++++++++++-----------
+ 1 file changed, 22 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/tools/networking/uget/default.nix b/pkgs/tools/networking/uget/default.nix
+index d38772604502..7d3e4ba1c61b 100644
+--- a/pkgs/tools/networking/uget/default.nix
++++ b/pkgs/tools/networking/uget/default.nix
+@@ -1,32 +1,37 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, openssl, curl, libnotify, gstreamer,
+-  gst-plugins-base, gst-plugins-good, gnome3, makeWrapper, aria2 ? null }:
++{ stdenv, fetchurl, pkgconfig, intltool, openssl, curl, libnotify,
++  libappindicator-gtk3, gst_all_1, gnome3, wrapGAppsHook, aria2 ? null
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "uget-${version}";
+-  version = "2.0.8";
++  version = "2.0.10";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/urlget/${name}.tar.gz";
+-    sha256 = "0919cf7lfk1djdl003cahqjvafdliv7v2l8r5wg95n4isqggdk75";
++    sha256 = "1zldsiy83xxpm8jdh1i9h7zrh8ak52srgy38fiyszysfapl8nx8a";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig intltool makeWrapper ];
++  nativeBuildInputs = [
++    pkgconfig
++    intltool
++    wrapGAppsHook
++  ];
+   
+   buildInputs = [
+-    openssl curl libnotify gstreamer gst-plugins-base gst-plugins-good
+-    gnome3.gtk (stdenv.lib.getLib gnome3.dconf)
++    openssl
++    curl
++    libnotify
++    libappindicator-gtk3
++    gnome3.gtk
++    (stdenv.lib.getLib gnome3.dconf)
+   ]
++  ++ (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good ])
+   ++ (stdenv.lib.optional (aria2 != null) aria2);
+ 
+   enableParallelBuilding = true;
+-  
+-  preFixup = ''
+-    wrapProgram $out/bin/uget-gtk \
+-      ${stdenv.lib.optionalString (aria2 != null) ''--suffix PATH : "${aria2}/bin"''} \
+-      --prefix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH" \
+-      --prefix GST_PLUGIN_SYSTEM_PATH : "$GST_PLUGIN_SYSTEM_PATH" \
+-      --prefix GIO_EXTRA_MODULES : "${stdenv.lib.getLib gnome3.dconf}/lib/gio/modules"
+-  '';
++
++  preFixup = stdenv.lib.optionalString (aria2 != null)
++               ''gappsWrapperArgs+=(--suffix PATH : "${aria2}/bin")'';
+ 
+   meta = with stdenv.lib; {
+     description = "Download manager using gtk+ and libcurl";
+@@ -37,9 +42,9 @@ stdenv.mkDerivation rec {
+       thinking that it "might be too powerful" because remember power is good
+       and lightweight power is uGet!
+     '';
+-    license = licenses.lgpl21;
+     homepage = http://www.ugetdm.com;
+-    maintainers = with maintainers; [ romildo ];
++    license = licenses.lgpl21;
+     platforms = platforms.unix;
++    maintainers = with maintainers; [ romildo ];
+   };
+ }
