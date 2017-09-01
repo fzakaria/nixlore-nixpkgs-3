@@ -1,37 +1,62 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freewheeling: UNSTABLE -> 0.6.2
-Date: Fri, 01 Sep 2017 21:22:43 +0000
-Message-ID: <28872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freewheeling: UNSTABLE -> 0.6.2
+Date: Fri, 01 Sep 2017 21:22:44 +0000
+Message-ID: <28872.patch.232c6a00ce41@nixpkgs.nixlore.dev>
+In-Reply-To: <28872@nixpkgs.nixlore.dev>
+References: <28872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28872/commits/232c6a00ce415b6ca7e07dd7d71335ae41ed4450
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes build failures in hydra
-
-related #28643
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../audio/freewheeling/default.nix             | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28872
-base-commit: cc44675dfc1d4482a85d4cb2c7eab970091c0047
+diff --git a/pkgs/applications/audio/freewheeling/default.nix b/pkgs/applications/audio/freewheeling/default.nix
+index f37b44f92317..25704d262801 100644
+--- a/pkgs/applications/audio/freewheeling/default.nix
++++ b/pkgs/applications/audio/freewheeling/default.nix
+@@ -1,20 +1,23 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, gnutls, freetype
++{ lib, stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, gnutls, freetype
+ , SDL, SDL_gfx, SDL_ttf, liblo, libxml2, alsaLib, libjack2, libvorbis
+-, libSM, libsndfile, libogg
++, libSM, libsndfile, libogg, libtool
+ }:
++let
++  makeSDLFlags = map (p: "-I${lib.getDev p}/include/SDL");
++in
+ 
+ stdenv.mkDerivation rec {
+   name = "freewheeling-${version}";
+-  version = "2016-11-15";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "free-wheeling";
+     repo = "freewheeling";
+-    rev = "05ef3bf150fa6ba1b1d437b1fd70ef363289742f";
+-    sha256 = "19plf7r0sq4271ln5bya95mp4i1j30x8hsxxga2kla27z953n9ih";
++    rev = "v${version}";
++    sha256 = "01hmp0jxzxpb5sl0x91hdlwmbw9n4yffrpra4f89s4n8cixrz3d9";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig autoreconfHook ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook libtool ];
+   buildInputs = [
+     freetype SDL SDL_gfx SDL_ttf
+     liblo libxml2 libjack2 alsaLib libvorbis libsndfile libogg libSM
+@@ -22,8 +25,7 @@ stdenv.mkDerivation rec {
+       configureFlags = oldAttrs.configureFlags ++ [ "--enable-openssl-compatibility" ];
+     }))
+   ];
+-
+-  patches = [ ./am_path_sdl.patch ./xml.patch ];
++  NIX_CFLAGS_COMPILE = makeSDLFlags [ SDL SDL_ttf SDL_gfx ] ++ [ "-I${libxml2.dev}/include/libxml2" ];
+ 
+   hardeningDisable = [ "format" ];
+ 
