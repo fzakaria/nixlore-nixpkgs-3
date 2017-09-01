@@ -1,17 +1,15 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm crash on unstable
-Date: Fri, 01 Sep 2017 12:17:15 +0000
-Message-ID: <24172.c326565645@nixpkgs.nixlore.dev>
-In-Reply-To: <24172@nixpkgs.nixlore.dev>
-References: <24172@nixpkgs.nixlore.dev>
+Subject: Re: gnome-logs-3.20.1 fails to start with error Settings schema 'org.gnome.desktop.interface' is not installed
+Date: Fri, 01 Sep 2017 16:16:17 +0000
+Message-ID: <24419.c326622260@nixpkgs.nixlore.dev>
+In-Reply-To: <24419@nixpkgs.nixlore.dev>
+References: <24419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-326565645
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24419#issuecomment-326622260
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another temporary fix:
-
-https://github.com/michalrus/dotfiles/commit/1068843182e0c1a23ed7a83c7fe741a5fb89b7ad
+This was fixed in #28053
