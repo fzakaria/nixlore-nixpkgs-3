@@ -1,70 +1,65 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] pythonPackages.sampledata: init at 0.3.7
-Date: Fri, 01 Sep 2017 17:28:47 +0000
-Message-ID: <28861.patch.81c5f2a01507@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] pythonPackages.serpy: init at 0.1.1
+Date: Fri, 01 Sep 2017 17:28:48 +0000
+Message-ID: <28861.patch.5e7e668a76b9@nixpkgs.nixlore.dev>
 In-Reply-To: <28861@nixpkgs.nixlore.dev>
 References: <28861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28861/commits/81c5f2a015073f8ddd736ab64b58f10a6c1ba30f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28861/commits/5e7e668a76b95ff2c816e020651e4862a9cba903
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sampledata/default.nix     | 31 +++++++++++++++++++
+ .../python-modules/serpy/default.nix          | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/sampledata/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/serpy/default.nix
 
-diff --git a/pkgs/development/python-modules/sampledata/default.nix b/pkgs/development/python-modules/sampledata/default.nix
+diff --git a/pkgs/development/python-modules/serpy/default.nix b/pkgs/development/python-modules/serpy/default.nix
 new file mode 100644
-index 000000000000..b6beb3ec8875
+index 000000000000..e2ecbdcb67ae
 --- /dev/null
-+++ b/pkgs/development/python-modules/sampledata/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/serpy/default.nix
+@@ -0,0 +1,26 @@
 +{ lib, buildPythonPackage, fetchPypi,
-+  nose, pytz, six, versiontools
++  flake8, py, pyflakes, six, tox
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sampledata";
++  pname = "serpy";
 +  name = "${pname}-${version}";
-+  version = "0.3.7";
++  version = "0.1.1";
 +
 +  meta = {
-+    description = "Sample Data generator for Python ";
-+    homepage = https://github.com/jespino/sampledata;
-+    license = lib.licenses.bsd3;
++    description = "ridiculously fast object serialization";
++    homepage = https://github.com/clarkduvall/serpy;
++    license = lib.licenses.mit;
 +  };
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1kx2j49lag30d32zhzsr50gl5b949wa4lcdap2filg0d07picsdh";
++    sha256 = "0r9wn99x9nbqxfancnq9jh3cn83i1b6gc79xj0ipnxixp661yj5i";
 +  };
 +
-+  buildInputs = [ nose versiontools ];
-+  propagatedBuildInputs = [ pytz six ];
++  buildInputs = [ flake8 py pyflakes tox ];
++  propagatedBuildInputs = [ six ];
 +
-+# ERROR: test_image_path_from_directory (tests.tests.TestImageHelpers)
-+# ERROR: test_image_stream (tests.tests.TestImageHelpers)
++  # ImportError: No module named 'tests
 +  doCheck = false;
-+
-+  checkPhase = ''
-+    nosetests -e "TestImageHelpers"
-+  '';
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36cb6163b5ee..176b4d8f4f14 100644
+index 176b4d8f4f14..e7489325167a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20606,6 +20606,8 @@ in {
-     propagatedBuildInputs = [ self.cffi ];
+@@ -20732,6 +20732,8 @@ in {
+     '';
    };
  
-+  sampledata = callPackage ../development/python-modules/sampledata { };
++  serpy = callPackage ../development/python-modules/serpy { };
 +
-   scapy = buildPythonPackage rec {
-     name = "scapy-2.2.0";
+   setuptools_scm = callPackage ../development/python-modules/setuptools_scm { };
  
+   setuptoolsDarcs = buildPythonPackage rec {
