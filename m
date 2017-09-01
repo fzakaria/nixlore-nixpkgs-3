@@ -1,37 +1,30 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bossa: fix build with gcc6
-Date: Fri, 01 Sep 2017 02:45:58 +0000
-Message-ID: <28808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bossa: fix build with gcc6
+Date: Fri, 01 Sep 2017 02:45:59 +0000
+Message-ID: <28808.patch.39154ab86f15@nixpkgs.nixlore.dev>
+In-Reply-To: <28808@nixpkgs.nixlore.dev>
+References: <28808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28808/commits/39154ab86f15d75496c7d5b418cb6cf5e037f47c
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes build with gcc6
-
-Related to #28643
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/bossa/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28808
-base-commit: 86e6e8016d0f9280167745c19d394311be0f9002
+diff --git a/pkgs/development/tools/misc/bossa/default.nix b/pkgs/development/tools/misc/bossa/default.nix
+index 86a714a9882d..8035388c5f06 100644
+--- a/pkgs/development/tools/misc/bossa/default.nix
++++ b/pkgs/development/tools/misc/bossa/default.nix
+@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+ 
+   # Explicitly specify targets so they don't get stripped.
+   makeFlags = [ "bin/bossac" "bin/bossash" "bin/bossa" ];
++  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
+ 
+   installPhase = ''
+     mkdir -p $out/bin
