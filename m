@@ -1,35 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] gnome3: Add dleyna service
-Date: Fri, 01 Sep 2017 13:25:33 +0000
-Message-ID: <28826@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_01/10]_gupnp=5Fav:_0.12.2_=E2=86=92_0.12.10?=
+Date: Fri, 01 Sep 2017 13:25:34 +0000
+Message-ID: <28826.patch.d676108f4507@nixpkgs.nixlore.dev>
+In-Reply-To: <28826@nixpkgs.nixlore.dev>
+References: <28826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28826/commits/d676108f45071973c9500ee847cf6def9e79275f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-dleyna services provide DLNA support for applications.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gupnp-av/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28826
-base-commit: f46003798e3c0ca023b3f0cf44d1f7f5640ba874
+diff --git a/pkgs/development/libraries/gupnp-av/default.nix b/pkgs/development/libraries/gupnp-av/default.nix
+index 789fdcd9c2a7..9b61f4b648e1 100644
+--- a/pkgs/development/libraries/gupnp-av/default.nix
++++ b/pkgs/development/libraries/gupnp-av/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "gupnp-av-${version}";
+   majorVersion = "0.12";
+-  version = "${majorVersion}.7";
++  version = "${majorVersion}.10";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gupnp-av/${majorVersion}/${name}.tar.xz";
+-    sha256 = "35e775bc4f7801d65dcb710905a6b8420ce751a239b5651e6d830615dc906ea8";
++    sha256 = "0nmq6wlbfsssanv3jgv2z0nhfkv8vzfr3gq5qa8svryvvn2fyf40";
+   };
+   
+   nativeBuildInputs = [ pkgconfig ];
