@@ -1,15 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Drop remaining grsecurity bits for 17.09
-Date: Fri, 01 Sep 2017 17:53:43 +0000
-Message-ID: <28859.c326644627@nixpkgs.nixlore.dev>
-In-Reply-To: <28859@nixpkgs.nixlore.dev>
-References: <28859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] small documentation fixes
+Date: Fri, 01 Sep 2017 17:57:16 +0000
+Message-ID: <28862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28859#issuecomment-326644627
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28862
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I intend to purge all grsec bits for the release.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28862
+base-commit: 4a6295e6fbcfc0e13db74960b3f39b10c1335f67
