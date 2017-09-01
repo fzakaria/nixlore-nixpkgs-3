@@ -1,36 +1,91 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitea module: init at 1.1.3
-Date: Fri, 01 Sep 2017 14:35:23 +0000
-Message-ID: <28851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitea: init at 1.1.3
+Date: Fri, 01 Sep 2017 14:35:24 +0000
+Message-ID: <28851.patch.1d2d799056ef@nixpkgs.nixlore.dev>
+In-Reply-To: <28851@nixpkgs.nixlore.dev>
+References: <28851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28851/commits/1d2d799056ef17f6b8979a89d77f7d5ba729e20c
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As Gogs has been forked to Gitea I wanted to be able to run gitea.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/gitea/default.nix      | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/applications/version-management/gitea/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28851
-base-commit: 88bb678bab6ac02f28fb880ace7795ead565d337
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+new file mode 100644
+index 000000000000..02545b0af527
+--- /dev/null
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv, lib, buildGoPackage, fetchFromGitHub, makeWrapper
++, git, coreutils, bash, gzip, openssh
++, sqliteSupport ? true
++}:
++
++buildGoPackage rec {
++  name = "gitea-${version}";
++  version = "1.1.3";
++
++  meta = {
++    description = "Gitea is a painless self-hosted Git service";
++    homepage = "https://gitea.io";
++    license = stdenv.lib.licenses.mit;
++  };
++
++  src = fetchFromGitHub {
++    owner = "go-gitea";
++    repo = "gitea";
++    rev = "v${version}";
++    sha256 = "0lmki6z80b3lny8gqfz1qiwmx68bb2gzkfdzv9xynixp3pyj1zfc";
++  };
++
++  goPackagePath = "code.gitea.io/gitea";
++
++  patchPhase = ''
++    substituteInPlace models/repo.go \
++      --replace '#!/usr/bin/env' '#!${coreutils}/bin/env'
++    substituteInPlace models/migrations/v19.go \
++      --replace '#!/usr/bin/env' '#!${coreutils}/bin/env'
++    substituteInPlace  models/migrations/v22.go \
++      --replace '#!/usr/bin/env' '#!${coreutils}/bin/env'
++  '';
++
++  buildInputs = [ makeWrapper ];
++
++  buildFlags = stdenv.lib.optionalString sqliteSupport "-tags sqlite";
++
++  outputs = [ "bin" "out" "data" ];
++
++  postInstall = ''
++    mkdir -p $data/conf
++    cp -R $src/options/locale $data/conf
++    cp -R $src/{public,templates} $data
++
++    wrapProgram $bin/bin/gitea \
++      --prefix PATH : ${stdenv.lib.makeBinPath [ bash git gzip openssh ]} \
++      --run 'export GITEA_WORK_DIR=''${GITEA_WORK_DIR:-$PWD}' \
++      --run 'mkdir -p "$GITEA_WORK_DIR" && cd "$GITEA_WORK_DIR"' \
++      --run "ln -fs $data/{conf,public,templates} ."
++  '';
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 890d69d4f0b6..aa15036cab62 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2162,6 +2162,8 @@ with pkgs;
+ 
+   git-up = callPackage ../applications/version-management/git-up { };
+ 
++  gitea = callPackage ../applications/version-management/gitea { };
++
+   gitfs = callPackage ../tools/filesystems/gitfs { };
+ 
+   gitinspector = callPackage ../applications/version-management/gitinspector { };
