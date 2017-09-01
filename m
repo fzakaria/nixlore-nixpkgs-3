@@ -1,37 +1,31 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crda: fix build with gcc6
-Date: Fri, 01 Sep 2017 12:39:47 +0000
-Message-ID: <28823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crda: fix build with gcc6
+Date: Fri, 01 Sep 2017 12:39:48 +0000
+Message-ID: <28823.patch.e92f5b54fbe0@nixpkgs.nixlore.dev>
+In-Reply-To: <28823@nixpkgs.nixlore.dev>
+References: <28823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28823/commits/e92f5b54fbe06c8564e2ce8a3718c9f1a41244a9
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes build with gcc6
-
-related to #28643
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/crda/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28823
-base-commit: 52eb0e0fbde795dc998158dac2e9ccef4f30f088
+diff --git a/pkgs/os-specific/linux/crda/default.nix b/pkgs/os-specific/linux/crda/default.nix
+index 5e63524e7dcb..63330020afe6 100644
+--- a/pkgs/os-specific/linux/crda/default.nix
++++ b/pkgs/os-specific/linux/crda/default.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
+     "REG_BIN=${wireless-regdb}/lib/crda/regulatory.bin"
+   ];
+ 
++  NIX_CFLAGS_COMPILE = "-Wno-error=unused-const-variable";
++
+   buildFlags = [ "all_noverify" ];
+   enableParallelBuilding = true;
+ 
