@@ -1,37 +1,15 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] john: workaroud for build failure
-Date: Fri, 01 Sep 2017 15:17:47 +0000
-Message-ID: <28855.patch.28b1170f492d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] john: workaroud for build failure
+Date: Fri, 01 Sep 2017 15:17:48 +0000
+Message-ID: <28855.c326608032@nixpkgs.nixlore.dev>
 In-Reply-To: <28855@nixpkgs.nixlore.dev>
 References: <28855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28855/commits/28b1170f492da51c95277e0868d14182d4ce0e6c
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28855#issuecomment-326608032
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/john/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/security/john/default.nix b/pkgs/tools/security/john/default.nix
-index f5d253af9ff3..37946b940cf1 100644
---- a/pkgs/tools/security/john/default.nix
-+++ b/pkgs/tools/security/john/default.nix
-@@ -26,7 +26,13 @@ stdenv.mkDerivation rec {
-     }' run/*.conf
-   '';
- 
--  preConfigure = "cd src";
-+  preConfigure = ''
-+    cd src
-+    # Makefile.in depends on AS and LD being set to CC, which is set by default in configure.ac.
-+    # This ensures we override the environment variables set in cc-wrapper/setup-hook.sh
-+    export AS=$CC
-+    export LD=$CC
-+  '';
-   configureFlags = [ "--disable-native-macro" ];
- 
-   buildInputs = [ openssl nss nspr kerberos gmp zlib libpcap re2 gcc ];
+@danielfullmer, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aszlig, @offlinehacker and @bjornfor to be potential reviewers.
