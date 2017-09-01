@@ -1,38 +1,46 @@
 From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] tzlocal: 1.2.2 -> 1.4
-Date: Fri, 01 Sep 2017 16:40:01 +0000
-Message-ID: <28858.patch.7e6d7e56ea33@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] tempora: 1.4 -> 1.8
+Date: Fri, 01 Sep 2017 16:40:02 +0000
+Message-ID: <28858.patch.ba29c9c7113d@nixpkgs.nixlore.dev>
 In-Reply-To: <28858@nixpkgs.nixlore.dev>
 References: <28858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28858/commits/7e6d7e56ea330245d711e8cb32e062edda05a0ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28858/commits/ba29c9c7113dd21ca34f3cca972054805965bc78
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tempora/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5fd53c596959..24500479787e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -23216,13 +23216,13 @@ in {
-   twisted = callPackage ../development/python-modules/twisted { };
+diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
+index 69006a319055..aa04e79f6478 100644
+--- a/pkgs/development/python-modules/tempora/default.nix
++++ b/pkgs/development/python-modules/tempora/default.nix
+@@ -1,19 +1,19 @@
+ { stdenv, buildPythonPackage, fetchPypi
+-, setuptools_scm, six }:
++, setuptools_scm, six, pytz }:
  
-   tzlocal = buildPythonPackage rec {
--    name = "tzlocal-1.2.2";
-+    name = "tzlocal-1.4";
+ buildPythonPackage rec {
+-  version = "1.4";
++  version = "1.8";
+   pname = "tempora";
+   name = "${pname}-${version}";
  
-     propagatedBuildInputs = with self; [ pytz ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ysvns22i5hzhl5ln4n86bq10j8xwvd09z8qw1zjr3s0fj3lynza";
++    sha256 = "1b29d19r8h5my9kzzywi9khn1qzvk3qzp08k0f4rrsa7qks930l4";
+   };
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/t/tzlocal/${name}.tar.gz";
--      sha256 = "0paj7vlsb0np8b5sp4bv64wxv7qk2piyp7xg29pkhdjwsbls9fnb";
-+      sha256 = "0n9hw4kqblyc0avzwi26rqmvyk9impb608rvy11qifmigy7r18h5";
-     };
+   doCheck = false;
  
-      # test fail (timezone test fail)
+   buildInputs = [ setuptools_scm ];
+ 
+-  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [ six pytz ];
+ }
