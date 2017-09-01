@@ -1,40 +1,36 @@
 From: "Peter Marheine" <peter@taricorp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] flask: 0.12 -> 0.12.2
-Date: Fri, 01 Sep 2017 16:39:50 +0000
-Message-ID: <28858.patch.06f5827af6a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] flask-compress: 1.3.2 -> 1.4.0
+Date: Fri, 01 Sep 2017 16:39:51 +0000
+Message-ID: <28858.patch.0783cd76f7f1@nixpkgs.nixlore.dev>
 In-Reply-To: <28858@nixpkgs.nixlore.dev>
 References: <28858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28858/commits/06f5827af6a07e10c2ed81198e0b7e10210de8c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28858/commits/0783cd76f7f12bb6a0b7b37f03b8359d6708fb18
 X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7637095beee9..a14201820a2b 100644
+index a14201820a2b..146fb6669bf5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9631,12 +9631,13 @@ in {
-     };
-   };
+@@ -9687,11 +9687,11 @@ in {
  
--  flask = buildPythonPackage {
--    name = "flask-0.12";
-+  flask = buildPythonPackage rec {
-+    name = "flask-${version}";
-+    version = "0.12.2";
+   flask-compress = buildPythonPackage rec {
+     name = "Flask-Compress-${version}";
+-    version = "1.3.2";
++    version = "1.4.0";
  
      src = pkgs.fetchurl {
--      url = "mirror://pypi/F/Flask/Flask-0.12.tar.gz";
--      sha256 = "12yasybryp33rdchsqgckf15zj4pjfam7ly5spmn2sijpv6h7s4k";
-+      url = "mirror://pypi/F/Flask/Flask-${version}.tar.gz";
-+      sha256 = "1hfs2jr2m5lr51xd4gblb28rncd0xrpycz6c07cyqsbv4dhl9x29";
+       url = "mirror://pypi/F/Flask-Compress/${name}.tar.gz";
+-      sha256 = "4fbb53e7f6ce8b1458a2c3d7a528564912f2641ab2f9f43819fc96ed7f770734";
++      sha256 = "1cxdbdiyxkspg7vkchfmaqr7c6q79gwvakna3fjcc6nivps971j6";
      };
  
-     propagatedBuildInputs = with self; [ itsdangerous click werkzeug jinja2 ];
+     propagatedBuildInputs = with self; [ flask ];
