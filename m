@@ -1,170 +1,118 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/64] python.pkgs.bokeh: 0.12.3 -> 0.12.7
-Date: Sat, 02 Sep 2017 08:47:40 +0000
-Message-ID: <28884.patch.54e502272886@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/64] python.pkgs.prompt_toolkit: 1.0.14 -> 1.0.15
+Date: Sat, 02 Sep 2017 08:47:41 +0000
+Message-ID: <28884.patch.413b54bcef65@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/54e502272886f23434306f0aeec60d1802b694be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/413b54bcef65a31bc2dda01b3e084682fad78c4a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bokeh/default.nix          | 82 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 48 +----------
- 2 files changed, 83 insertions(+), 47 deletions(-)
- create mode 100644 pkgs/development/python-modules/bokeh/default.nix
+ .../python-modules/prompt_toolkit/default.nix | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 37 +++--------------
+ 2 files changed, 45 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/development/python-modules/prompt_toolkit/default.nix
 
-diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
+diff --git a/pkgs/development/python-modules/prompt_toolkit/default.nix b/pkgs/development/python-modules/prompt_toolkit/default.nix
 new file mode 100644
-index 000000000000..43c176a09ec6
+index 000000000000..9704f1b92c96
 --- /dev/null
-+++ b/pkgs/development/python-modules/bokeh/default.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/development/python-modules/prompt_toolkit/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, isPyPy
-+, mock
 +, pytest
-+, flask
-+, jinja2
-+, markupsafe
-+, werkzeug
-+, itsdangerous
-+, dateutil
-+, requests
++, docopt
 +, six
++, wcwidth
 +, pygments
-+, pystache
-+, markdown
-+, pyyaml
-+, pyzmq
-+, tornado
-+, colorama
-+, isPy3k
-+, futures
-+, websocket_client
-+, numpy
-+, pandas
-+, greenlet
-+, python
-+, bkcharts
-+, pillow
-+, selenium
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bokeh";
-+  name = "${pname}${version}";
-+  version = "0.12.7";
++  pname = "prompt_toolkit";
++  name = "${pname}-${version}";
++  version = "1.0.15";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "2c42c95bf1a418c758dbff8446b4f5e5fc72ac10ea5da4e6b5010067396d0880";
++    sha256 = "858588f1983ca497f1cf4ffde01d978a3ea02b01c8a26a8bbc5cd2e66d816917";
 +  };
-+
-+  disabled = isPyPy;
-+
-+  # Some test that uses tornado fails
-+#   doCheck = false;
-+
-+  checkInputs = [ mock pytest pillow selenium ];
-+
-+  propagatedBuildInputs = [
-+    flask
-+    jinja2
-+    markupsafe
-+    werkzeug
-+    itsdangerous
-+    dateutil
-+    requests
-+    six
-+    pygments
-+    pystache
-+    markdown
-+    pyyaml
-+    pyzmq
-+    tornado
-+    colorama
-+    bkcharts
-+  ]
-+  ++ lib.optionals ( !isPy3k ) [ futures ]
-+  ++ lib.optionals ( !isPy3k && !isPyPy ) [ websocket_client ]
-+  ++ lib.optionals ( !isPyPy ) [ numpy pandas greenlet ];
-+
 +  checkPhase = ''
-+    ${python.interpreter} -m unittest discover -s bokeh/tests
++    rm prompt_toolkit/win32_types.py
++    py.test -k 'not test_pathcompleter_can_expanduser'
 +  '';
 +
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ docopt six wcwidth pygments ];
++
 +  meta = {
-+    description = "Statistical and novel interactive HTML plots for Python";
-+    homepage = "http://github.com/bokeh/bokeh";
++    description = "Python library for building powerful interactive command lines";
++    longDescription = ''
++      prompt_toolkit could be a replacement for readline, but it can be
++      much more than that. It is cross-platform, everything that you build
++      with it should run fine on both Unix and Windows systems. Also ships
++      with a nice interactive Python shell (called ptpython) built on top.
++    '';
++    homepage = https://github.com/jonathanslenders/python-prompt-toolkit;
 +    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ nckx ];
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 22a1b8e35314..759a9ed22501 100644
+index 759a9ed22501..dca008eee604 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2106,55 +2106,9 @@ in {
-     };
+@@ -16457,41 +16457,14 @@ in {
    };
  
--  bokeh = buildPythonPackage rec {
--    name = "bokeh-${version}";
--    version = "0.12.3";
-   bkcharts = callPackage ../development/python-modules/bkcharts { };
+ 
+-  prompt_toolkit = buildPythonPackage rec {
+-    name = "prompt_toolkit-${version}";
+-    version = "1.0.14";
++  prompt_toolkit = callPackage ../development/python-modules/prompt_toolkit { };
  
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/b/bokeh/${name}.tar.gz";
--      sha256 = "e138941b62f59bc48bc5b8d249e90c03fed31c1d5abe47ab2ce9e4c83202f73c";
+-      sha256 = "cc66413b1b4b17021675d9f2d15d57e640b06ddfd99bb724c73484126d22622f";
+-      url = "mirror://pypi/p/prompt_toolkit/${name}.tar.gz";
 -    };
--
--    disabled = isPyPy;
--
--    # Some test that uses tornado fails
--    doCheck = false;
--
--    buildInputs = with self; [ mock pytest ];
--
--    propagatedBuildInputs = with self; [
--      flask
--      jinja2
--      markupsafe
--      werkzeug
--      itsdangerous
--      dateutil
--      requests
--      six
--      pygments
--      pystache
--      markdown
--      pyyaml
--      pyzmq
--      tornado
--      colorama
--      ]
--      ++ optionals ( !isPy3k ) [ futures ]
--      ++ optionals ( isPy26 ) [ argparse ]
--      ++ optionals ( !isPy3k && !isPyPy ) [ websocket_client ]
--      ++ optionals ( !isPyPy ) [ numpy pandas greenlet ];
--
 -    checkPhase = ''
--      ${python.interpreter} -m unittest discover -s bokeh/tests
+-      rm prompt_toolkit/win32_types.py
+-      py.test -k 'not test_pathcompleter_can_expanduser'
 -    '';
 -
+-    buildInputs = with self; [ pytest ];
+-    propagatedBuildInputs = with self; [ docopt six wcwidth pygments ];
+-
 -    meta = {
--      description = "Statistical and novel interactive HTML plots for Python";
--      homepage = "http://github.com/bokeh/bokeh";
+-      description = "Python library for building powerful interactive command lines";
+-      longDescription = ''
+-        prompt_toolkit could be a replacement for readline, but it can be
+-        much more than that. It is cross-platform, everything that you build
+-        with it should run fine on both Unix and Windows systems. Also ships
+-        with a nice interactive Python shell (called ptpython) built on top.
+-      '';
+-      homepage = https://github.com/jonathanslenders/python-prompt-toolkit;
 -      license = licenses.bsd3;
+-      maintainers = with maintainers; [ nckx ];
 -    };
 -  };
-+  bokeh = callPackage ../development/python-modules/bokeh { };
+-  prompt_toolkit_52 = self.prompt_toolkit.override(self: rec {
+-    name = "prompt_toolkit-${version}";
++  prompt_toolkit_52 = self.prompt_toolkit.overridePythonAttrs(oldAttrs: rec {
++    name = "${oldAttrs.pname}-${version}";
+     version = "0.52";
+-    src = pkgs.fetchurl {
++    src = oldAttrs.src.override {
++      inherit version;
+       sha256 = "00h9ldqmb33nhg2kpks7paldf3n3023ipp124alwp96yz16s7f1m";
+-      url = "mirror://pypi/p/prompt_toolkit/${name}.tar.gz";
+     };
  
-   boto = buildPythonPackage rec {
-     name = "boto-${version}";
+     # No tests included in archive
