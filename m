@@ -1,15 +1,37 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theme-vertex: do not explicitly indicate the gnome version
-Date: Sat, 02 Sep 2017 01:57:52 +0000
-Message-ID: <28879.c326714916@nixpkgs.nixlore.dev>
-In-Reply-To: <28879@nixpkgs.nixlore.dev>
-References: <28879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glmark2: 2016-05-11 -> 2017-09-01
+Date: Sat, 02 Sep 2017 02:02:31 +0000
+Message-ID: <28880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28879#issuecomment-326714916
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28880
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rycee to be a potential reviewer.
+###### Motivation for this change
+fixes build
+
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28880
+base-commit: 40b76c880943af92f38df406c666e4eea8f758b2
