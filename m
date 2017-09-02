@@ -1,23 +1,23 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interception-tools: init at 0.1.1
-Date: Sat, 02 Sep 2017 06:04:09 +0000
-Message-ID: <28726.rc136690138@nixpkgs.nixlore.dev>
-In-Reply-To: <28726.rc136013895@nixpkgs.nixlore.dev>
-References: <28726@nixpkgs.nixlore.dev> <28726.rc136013895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init ldc at 1.3.0, fix bootstrap dmd build, fix dtools test, run dmd-testsuite in checkPhase and fix Foundation framework
+Date: Sat, 02 Sep 2017 06:38:59 +0000
+Message-ID: <28635.rc136690577@nixpkgs.nixlore.dev>
+In-Reply-To: <28635.rc135607733@nixpkgs.nixlore.dev>
+References: <28635@nixpkgs.nixlore.dev> <28635.rc135607733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28726#discussion_r136690138
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28635#discussion_r136690577
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/interception-tools/default.nix b/pkgs/tools/inputmethods/interception-tools/default.nix
-> @@ -0,0 +1,49 @@
-> +{ stdenv, fetchurl, fetchFromGitHub, pkgconfig, cmake, libyamlcpp, libevdev,
-> +  libudev }:
-> +
-> +let
-> +  libyamlcppWithoutBoost = libyamlcpp.overrideAttrs (oldAttrs: rec {
+> diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+> @@ -46,7 +46,7 @@ with frameworks; with libs; {
+>    ExceptionHandling       = [];
+>    FWAUserLib              = [];
+>    ForceFeedback           = [ CF IOKit ];
+> -  Foundation              = [ CF libobjc Security ApplicationServices SystemConfiguration ];
+> +  Foundation              = [ cf-private CF libobjc Security ApplicationServices SystemConfiguration ];
 
-Ok, done. :+1:
+I added a comment to link to this PR because in here it explains why it is needed for ldc and a further reference to the other bug exists anyway.
