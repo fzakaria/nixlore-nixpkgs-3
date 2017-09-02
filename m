@@ -1,75 +1,95 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/64] python.pkgs.flask: 0.12 -> 0.12.2
-Date: Sat, 02 Sep 2017 08:47:03 +0000
-Message-ID: <28884.patch.32a158b43a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/64] python.pkgs.jsonschema: 2.5.3 -> 2.6.0
+Date: Sat, 02 Sep 2017 08:47:04 +0000
+Message-ID: <28884.patch.4e1b5e15fbc1@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/32a158b43a1e38761f44d382d13b40a6f8172842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/4e1b5e15fbc15d7d7ea05f7247428d0145e66dfd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask/default.nix          | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +--------------
- 2 files changed, 22 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/flask/default.nix
+ .../python-modules/jsonschema/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +----------------
+ 2 files changed, 31 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jsonschema/default.nix
 
-diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
+diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
 new file mode 100644
-index 000000000000..b16dc08a5e16
+index 000000000000..cd29d7b5d310
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, itsdangerous, click, werkzeug, jinja2 }:
++++ b/pkgs/development/python-modules/jsonschema/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, buildPythonPackage, fetchPypi, python
++, nose, mock, vcversioner, functools32 }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  version = "0.12.2";
-+  pname = "Flask";
++  pname = "jsonschema";
++  version = "2.6.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1hfs2jr2m5lr51xd4gblb28rncd0xrpycz6c07cyqsbv4dhl9x29";
++    sha256 = "00kf3zmpp9ya4sydffpifn0j0mzm342a2vzh82p6r0vh10cg7xbg";
 +  };
 +
-+  propagatedBuildInputs = [ itsdangerous click werkzeug jinja2 ];
++  buildInputs = [ nose mock vcversioner ];
++  propagatedBuildInputs = [ functools32 ];
++
++  patchPhase = ''
++    substituteInPlace jsonschema/tests/test_jsonschema_test_suite.py \
++      --replace "python" "${python}/bin/${python.executable}"
++  '';
++
++  checkPhase = "nosetests";
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://flask.pocoo.org/;
-+    description = "A microframework based on Werkzeug, Jinja 2, and good intentions";
-+    license = licenses.bsd3;
++    homepage = https://github.com/Julian/jsonschema;
++    description = "An implementation of JSON Schema validation for Python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ domenkozar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ab90dfd5e012..5da7d551e5c4 100644
+index 5da7d551e5c4..8b951465c39d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9551,22 +9551,7 @@ in {
+@@ -9804,33 +9804,7 @@ in {
      };
    };
  
--  flask = buildPythonPackage {
--    name = "flask-0.12";
+-  jsonschema = buildPythonPackage (rec {
+-    version = "2.5.1";
+-    name = "jsonschema-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/F/Flask/Flask-0.12.tar.gz";
--      sha256 = "12yasybryp33rdchsqgckf15zj4pjfam7ly5spmn2sijpv6h7s4k";
+-      url = "mirror://pypi/j/jsonschema/jsonschema-${version}.tar.gz";
+-      sha256 = "0hddbqjm4jq63y8jf44nswina1crjs16l9snb6m3vvgyg31klrrn";
 -    };
 -
--    propagatedBuildInputs = with self; [ itsdangerous click werkzeug jinja2 ];
+-    buildInputs = with self; [ nose mock vcversioner ];
+-    propagatedBuildInputs = with self; [ functools32 ];
+-
+-    patchPhase = ''
+-      substituteInPlace jsonschema/tests/test_jsonschema_test_suite.py --replace "python" "${python}/bin/${python.executable}"
+-    '';
+-
+-    checkPhase = ''
+-      nosetests
+-    '';
 -
 -    meta = {
--      homepage = http://flask.pocoo.org/;
--      description = "A microframework based on Werkzeug, Jinja 2, and good intentions";
--      license = licenses.bsd3;
+-      homepage = https://github.com/Julian/jsonschema;
+-      description = "An implementation of JSON Schema validation for Python";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ domenkozar ];
 -    };
--  };
-+  flask = callPackage ../development/python-modules/flask { };
+-  });
++  jsonschema = callPackage ../development/python-modules/jsonschema { };
  
-   flask_assets = buildPythonPackage rec {
-     name = "Flask-Assets-${version}";
+   vcversioner = buildPythonPackage rec {
+     name = "vcversioner-${version}";
