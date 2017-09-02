@@ -1,31 +1,39 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gpaste: add adwaita-icon-theme theme
-Date: Sat, 02 Sep 2017 15:41:59 +0000
-Message-ID: <28893.patch.c2881983fb52@nixpkgs.nixlore.dev>
-In-Reply-To: <28893@nixpkgs.nixlore.dev>
-References: <28893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] herqq: 1.0.0 -> 2.1.0
+Date: Sat, 02 Sep 2017 15:44:21 +0000
+Message-ID: <28894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28893/commits/c2881983fb52c50d8ddb1187458b519a058cc2ab
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28894
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/3.24/misc/gpaste/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+I requested an upstream release for this from a fork that has already ported to qt5.
 
-diff --git a/pkgs/desktops/gnome-3/3.24/misc/gpaste/default.nix b/pkgs/desktops/gnome-3/3.24/misc/gpaste/default.nix
-index b7fd8d8e763b..a43f9206cdd6 100644
---- a/pkgs/desktops/gnome-3/3.24/misc/gpaste/default.nix
-+++ b/pkgs/desktops/gnome-3/3.24/misc/gpaste/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig vala wrapGAppsHook ];
--  buildInputs = [ glib gjs mutter
-+  buildInputs = [ glib gjs mutter gnome3.adwaita-icon-theme
-                   gtk3 gnome3.gnome_control_center dbus
-                   clutter pango appstream-glib systemd gobjectIntrospection ];
- 
+Related to #28643
+
+Upstream issue: https://github.com/ThomArmax/HUPnP/issues/7
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28894
+base-commit: 8502d94b31fb1aadbd984a7a0e8febbe274e8664
