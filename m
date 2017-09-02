@@ -1,53 +1,42 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/64] python.pkgs.twisted: add the tls extras
-Date: Sat, 02 Sep 2017 08:47:12 +0000
-Message-ID: <28884.patch.8521ea97a76c@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/64] python.pkgs.sqlalchemy-migrate: disable tests
+Date: Sat, 02 Sep 2017 08:47:13 +0000
+Message-ID: <28884.patch.93a13c19bc43@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/8521ea97a76c1ce3c45c0e4040a0b14a4ee6d088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/93a13c19bc43e8cf83c6df9042d02a8edc585f95
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With setuptools it is possible to define optional sets of packages.
-Sometimes packages may require a dependency with such extras. In that
-case we could now add e.g. twisted.extras.tls to the
-propagatedBuildInputs.
+because they depend on oslo-config which is broken.
 ---
- .../python-modules/twisted/default.nix           | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ .../python-modules/sqlalchemy-migrate/default.nix            | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index 66a6022802fb..8acbfc91a41b 100644
---- a/pkgs/development/python-modules/twisted/default.nix
-+++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -1,5 +1,15 @@
--{ stdenv, buildPythonPackage, fetchurl, python,
--  zope_interface, incremental, automat, constantly, hyperlink
-+{ stdenv
-+, buildPythonPackage
-+, fetchurl
-+, python
-+, zope_interface
-+, incremental
-+, automat
-+, constantly
-+, hyperlink
-+, pyopenssl
-+, service-identity
-+, idna
- }:
- buildPythonPackage rec {
-   pname = "Twisted";
-@@ -13,6 +23,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+index 9cf1ba1b3d87..9b431f29acb8 100644
+--- a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+     sha256 = "0ld2bihp9kmf57ykgzrfgxs4j9kxlw79sgdj9sfn47snw3izb2p6";
+   };
  
-   propagatedBuildInputs = [ zope_interface incremental automat constantly hyperlink ];
+-  buildInputs = [ unittest2 scripttest pytz pylint tempest-lib mock testtools ];
++  checkInputs = [ unittest2 scripttest pytz pylint  mock testtools ];
+   propagatedBuildInputs = [ pbr tempita decorator sqlalchemy six sqlparse ];
  
-+  passthru.extras.tls = [ pyopenssl service-identity idna ];
+   checkPhase = ''
+@@ -27,6 +27,9 @@ buildPythonPackage rec {
+     ${python.interpreter} setup.py test
+   '';
+ 
++  # Tests require tempest-lib which requires the broken oslo-config
++  doCheck = false;
 +
-   # Patch t.p._inotify to point to libc. Without this,
-   # twisted.python.runtime.platform.supportsINotify() == False
-   patchPhase = stdenv.lib.optionalString stdenv.isLinux ''
+   meta = with stdenv.lib; {
+     homepage = http://code.google.com/p/sqlalchemy-migrate/;
+     description = "Schema migration tools for SQLAlchemy";
