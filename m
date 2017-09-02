@@ -1,81 +1,85 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/64] python.pkgs.tzlocal: 1.2.2 -> 1.4
-Date: Sat, 02 Sep 2017 08:46:52 +0000
-Message-ID: <28884.patch.c9f387a55c7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/64] python.pkgs.werkzeug: 0.11.10 -> 0.12
+Date: Sat, 02 Sep 2017 08:46:53 +0000
+Message-ID: <28884.patch.50cc30da735c@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/c9f387a55c7bbb8a67e86fa254f1684ce8972a16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/50cc30da735c75885789de1728e43d54d318a07a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tzlocal/default.nix        | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +---------------
- 2 files changed, 25 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/tzlocal/default.nix
+ .../python-modules/werkzeug/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +----------------
+ 2 files changed, 26 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/werkzeug/default.nix
 
-diff --git a/pkgs/development/python-modules/tzlocal/default.nix b/pkgs/development/python-modules/tzlocal/default.nix
+diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
 new file mode 100644
-index 000000000000..2277cb7c4ca4
+index 000000000000..5979d895a747
 --- /dev/null
-+++ b/pkgs/development/python-modules/tzlocal/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/werkzeug/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, tzlocal, pytz }:
++, itsdangerous
++, pytest, requests, glibcLocales }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "tzlocal";
-+  version = "1.4";
-+
-+  propagatedBuildInputs = [ pytz ];
++  pname = "Werkzeug";
++  version = "0.12.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0n9hw4kqblyc0avzwi26rqmvyk9impb608rvy11qifmigy7r18h5";
++    sha256 = "09mv4cya3lywkn4mi3qrqmjgwiw99kdk03dk912j8da6ny3pnflh";
 +  };
 +
-+  # test fail (timezone test fail)
-+  doCheck = false;
++  LC_ALL = "en_US.UTF-8";
++
++  propagatedBuildInputs = [ itsdangerous ];
++  buildInputs = [ pytest requests glibcLocales ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Tzinfo object for the local timezone";
-+    homepage = https://github.com/regebro/tzlocal;
-+    license = licenses.cddl;
++    homepage = http://werkzeug.pocoo.org/;
++    description = "A WSGI utility library for Python";
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ccc01a4abf48..a949db1b263e 100644
+index a949db1b263e..a4bd8e43b45b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22973,25 +22973,7 @@ in {
+@@ -23648,28 +23648,7 @@ EOF
+     };
+   };
  
-   twisted = callPackage ../development/python-modules/twisted { };
- 
--  tzlocal = buildPythonPackage rec {
--    name = "tzlocal-1.2.2";
 -
--    propagatedBuildInputs = with self; [ pytz ];
+-  werkzeug = buildPythonPackage rec {
+-    name = "Werkzeug-0.11.10";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/tzlocal/${name}.tar.gz";
--      sha256 = "0paj7vlsb0np8b5sp4bv64wxv7qk2piyp7xg29pkhdjwsbls9fnb";
+-      url = "mirror://pypi/W/Werkzeug/${name}.tar.gz";
+-      sha256 = "1vpf98k4jp4yhbv2jbyq8dj5fdasrd26rkq34pacs5n7mkxxlr6c";
 -    };
 -
--     # test fail (timezone test fail)
--     doCheck = false;
+-    LC_ALL = "en_US.UTF-8";
 -
--    meta = with pkgs.stdenv.lib; {
--      description = "Tzinfo object for the local timezone";
--      homepage = https://github.com/regebro/tzlocal;
--      license = licenses.cddl;
+-    propagatedBuildInputs = with self; [ itsdangerous ];
+-    buildInputs = with self; [ pytest requests pkgs.glibcLocales ];
+-
+-
+-
+-    meta = {
+-      homepage = http://werkzeug.pocoo.org/;
+-      description = "A WSGI utility library for Python";
+-      license = licenses.bsd3;
 -    };
 -  };
-+  tzlocal = callPackage ../development/python-modules/tzlocal { };
++  werkzeug = callPackage ../development/python-modules/werkzeug { };
  
-   u-msgpack-python = callPackage ../development/python-modules/u-msgpack-python { };
+   wheel = callPackage ../development/python-modules/wheel { };
  
