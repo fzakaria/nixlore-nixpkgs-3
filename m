@@ -1,35 +1,15 @@
-From: "gabesoft" <gabesoft@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meteor: 1.4.2.3 -> 1.5
-Date: Sat, 02 Sep 2017 19:55:27 +0000
-Message-ID: <28905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteor: 1.4.2.3 -> 1.5
+Date: Sat, 02 Sep 2017 19:55:28 +0000
+Message-ID: <28905.c326766138@nixpkgs.nixlore.dev>
+In-Reply-To: <28905@nixpkgs.nixlore.dev>
+References: <28905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28905
-X-GitHub-Login: gabesoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28905#issuecomment-326766138
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgraded the [meteor](https://www.meteor.com/) package to 1.5
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28905
-base-commit: 8d8b5f57ebb03bec60bc169792ce22d0dfeead7d
+@gabesoft, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cstrahan, @sorpaas and @dezgeg to be potential reviewers.
