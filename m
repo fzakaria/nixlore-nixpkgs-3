@@ -1,36 +1,27 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emby: 3.2.28.0 -> 3.2.30.0
-Date: Sat, 02 Sep 2017 17:37:57 +0000
-Message-ID: <28900.patch.0ca6c58d26f6@nixpkgs.nixlore.dev>
-In-Reply-To: <28900@nixpkgs.nixlore.dev>
-References: <28900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: add FHS wrapper
+Date: Sat, 02 Sep 2017 18:04:56 +0000
+Message-ID: <28897.rc136700661@nixpkgs.nixlore.dev>
+In-Reply-To: <28897.patch.784ccb6244b2@nixpkgs.nixlore.dev>
+References: <28897@nixpkgs.nixlore.dev> <28897.patch.784ccb6244b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28900/commits/0ca6c58d26f64377a324da8b05019bef237a4603
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28897#discussion_r136700661
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/emby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/irc/weechat/wrapper.nix b/pkgs/applications/networking/irc/weechat/wrapper.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    '';
+> +
+> +    pluginScripts = map (a: ''
+> +      mkdir -p ${homeDir}/$(dirname ${a})
+> +      cp -f ${plugins."${a}"}/share/$(basename ${a}) ${homeDir}/${a}
+> +    '') (builtins.attrNames plugins);
+> +  in
+> +    buildFHSUserEnv {
 
-diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
-index 2ba0146520a4..5b749b92c037 100644
---- a/pkgs/servers/emby/default.nix
-+++ b/pkgs/servers/emby/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "emby-${version}";
--  version = "3.2.28.0";
-+  version = "3.2.30.0";
- 
-   src = fetchurl {
-     url = "https://github.com/MediaBrowser/Emby/releases/download/${version}/Emby.Mono.zip";
--    sha256 = "0bv0wj7rny3gh4d6qdyd8widd549ap3fl35sz3q6w9x8sqhw5nfi";
-+    sha256 = "1aqal7n4a9dvy97zw4aah9a8jm4l2v1qgjgs5kvskrvir2dbid27";
-   };
- 
-   buildInputs = with pkgs; [
+I have not yet understood, how `buildFHSUserEnv` is useful here.
