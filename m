@@ -1,37 +1,78 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP?] ispc: use libcxxStdenv
-Date: Sat, 02 Sep 2017 17:08:47 +0000
-Message-ID: <28898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ispc: use libcxxStdenv
+Date: Sat, 02 Sep 2017 17:08:48 +0000
+Message-ID: <28898.patch.8bb1b65bc323@nixpkgs.nixlore.dev>
+In-Reply-To: <28898@nixpkgs.nixlore.dev>
+References: <28898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28898/commits/8bb1b65bc323131b0956e22f64dd4c92cababa93
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixing ispc build.
-
-Related to #28643
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ispc/default.nix | 20 +++++++++-----------
+ pkgs/top-level/all-packages.nix             |  1 +
+ 2 files changed, 10 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28898
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+index 6bc7f66ca299..99095213ab2c 100644
+--- a/pkgs/development/compilers/ispc/default.nix
++++ b/pkgs/development/compilers/ispc/default.nix
+@@ -1,5 +1,5 @@
+-{stdenv, fetchFromGitHub, bash, which, m4, python, bison, flex, llvmPackages, clangWrapSelf,
+-testedTargets ? ["sse2" "host"] # the default test target is sse4, but that is not supported by all Hydra agents
++{stdenv, fetchFromGitHub, bash, which, m4, python, bison, flex, llvmPackages,
++testedTargets ? ["sse2" "host"], ncurses
+ }:
+ 
+ # TODO: patch LLVM so Skylake-EX works better (patch included in ispc github) - needed for LLVM 3.9?
+@@ -24,14 +24,18 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
+-  buildInputs = with llvmPackages; [
++  buildInputs = [
+     which
+     m4
+     python
++    llvmPackages.llvm
++    llvmPackages.clang
+     bison
+     flex
+-    llvm
+-    llvmPackages.clang-unwrapped # we need to link against libclang, so we need the unwrapped
++    ncurses
++  ];
++  makeFlags = [
++    "CLANG_INCLUDE=${llvmPackages.clang-unwrapped}/include"
+   ];
+ 
+   postPatch = "sed -i -e 's/\\/bin\\///g' -e 's/-lcurses/-lncurses/g' Makefile";
+@@ -59,12 +63,6 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  makeFlags = [
+-    "CXX=${llvmPackages.clang}/bin/clang++"
+-    "CLANG=${llvmPackages.clang}/bin/clang"
+-    "CLANG_INCLUDE=${llvmPackages.clang-unwrapped}/include"
+-    ];
+-
+   meta = with stdenv.lib; {
+     homepage = https://ispc.github.io/ ;
+     description = "Intel 'Single Program, Multiple Data' Compiler, a vectorised language";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 431321452fc2..0ea0c439d605 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8473,6 +8473,7 @@ with pkgs;
+   isocodes = callPackage ../development/libraries/iso-codes { };
+ 
+   ispc = callPackage ../development/compilers/ispc {
++    stdenv = libcxxStdenv;
+     llvmPackages = llvmPackages_39;
+   };
+ 
