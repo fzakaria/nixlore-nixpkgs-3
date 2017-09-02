@@ -1,47 +1,62 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/64] python.pkgs.service-identity: init at 17.0.0
-Date: Sat, 02 Sep 2017 08:47:16 +0000
-Message-ID: <28884.patch.ef49ba9d1b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/64] python.pkgs.treq: disable tests
+Date: Sat, 02 Sep 2017 08:47:17 +0000
+Message-ID: <28884.patch.bef9aa432ce5@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/ef49ba9d1b7ccc4bb886901e6d4ea524d46863f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/bef9aa432ce570f39468d792f5b62fc58b388dd1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/service_identity/default.nix            | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../development/python-modules/treq/default.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/service_identity/default.nix b/pkgs/development/python-modules/service_identity/default.nix
-index 69f9d7bf3f5c..d27c4fe2975c 100644
---- a/pkgs/development/python-modules/service_identity/default.nix
-+++ b/pkgs/development/python-modules/service_identity/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/treq/default.nix b/pkgs/development/python-modules/treq/default.nix
+index 5ee984941d07..6bd7355b34df 100644
+--- a/pkgs/development/python-modules/treq/default.nix
++++ b/pkgs/development/python-modules/treq/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchPypi, buildPythonPackage, service-identity, requests, six
+-, mock, twisted, incremental, pep8 }:
++, mock, twisted, incremental, pep8, httpbin
++}:
  
  buildPythonPackage rec {
-   pname = "service_identity";
--  version = "16.0.0";
-+  version = "17.0.0";
    name = "${pname}-${version}";
- 
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0dih7i7d36nbllcxgfkvbnaj1wlzhwfnpr4b97dz74czylif4c06";
-+    sha256 = "4001fbb3da19e0df22c47a06d29681a398473af4aa9d745eca525b3b2c2302ab";
+@@ -11,11 +12,20 @@ buildPythonPackage rec {
+     sha256 = "ef72d2d5e0b24bdf29267b608fa33df0ac401743af8524438b073e1fb2b66f16";
    };
  
-   propagatedBuildInputs = [
-@@ -32,4 +32,7 @@ buildPythonPackage rec {
-   checkPhase = ''
-     py.test
+-  propagatedBuildInputs = [ twisted requests six incremental service-identity ];
++  propagatedBuildInputs = [
++    requests
++    six
++    incremental
++    service-identity
++    twisted
++    # twisted [tls] requirements (we should find a way to list "extras")
++    twisted.extras.tls
++  ];
+ 
+   checkInputs = [
+     pep8
+     mock
++    httpbin
+   ];
+ 
+   postPatch = ''
+@@ -35,6 +45,9 @@ buildPythonPackage rec {
+     trial treq
    '';
-+
-+  # Tests not included in archive
+ 
++  # Failing tests https://github.com/twisted/treq/issues/208
 +  doCheck = false;
- }
-\ No newline at end of file
++
+   meta = with stdenv.lib; {
+     homepage = http://github.com/twisted/treq;
+     description = "A requests-like API built on top of twisted.web's Agent";
