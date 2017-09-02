@@ -1,34 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] theme-vertex: do not explicitly indicate the gnome version
-Date: Sat, 02 Sep 2017 01:57:50 +0000
-Message-ID: <28879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] theme-vertex: do not explicitly indicate the gnome version
+Date: Sat, 02 Sep 2017 01:57:51 +0000
+Message-ID: <28879.patch.7ef6d3ced9b8@nixpkgs.nixlore.dev>
+In-Reply-To: <28879@nixpkgs.nixlore.dev>
+References: <28879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28879/commits/7ef6d3ced9b865a7180d58ce78ed62aad93189a0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is no need to explicitly indicate the gnome version when building vertex-theme.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/28879
-base-commit: 40b76c880943af92f38df406c666e4eea8f758b2
+ pkgs/misc/themes/vertex/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/themes/vertex/default.nix b/pkgs/misc/themes/vertex/default.nix
+index 5db712f818ec..9c41d8386592 100644
+--- a/pkgs/misc/themes/vertex/default.nix
++++ b/pkgs/misc/themes/vertex/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ gtk-engine-murrine ];
+ 
+-  configureFlags = [ "--disable-unity" "--with-gnome=${gnome3.version}" ];
++  configureFlags = [ "--disable-unity" ];
+ 
+   postInstall = ''
+     mkdir -p $out/share/plank/themes
