@@ -1,75 +1,78 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/64] python.pkgs.flask-compress: 1.3.2 -> 1.4.0
-Date: Sat, 02 Sep 2017 08:46:46 +0000
-Message-ID: <28884.patch.8bc620ddc2bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/64] python.pkgs.flask-cors: 2.1.2 -> 3.0.2
+Date: Sat, 02 Sep 2017 08:46:47 +0000
+Message-ID: <28884.patch.99ed36e590cb@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/8bc620ddc2bbcf7794194f218d66b0e141d9d1a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/99ed36e590cb290e4092e0fec74d46081680f08f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-compress/default.nix | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +----------------
- 2 files changed, 21 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/flask-compress/default.nix
+ .../python-modules/flask-cors/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +---------------
+ 2 files changed, 23 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/flask-cors/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-compress/default.nix b/pkgs/development/python-modules/flask-compress/default.nix
+diff --git a/pkgs/development/python-modules/flask-cors/default.nix b/pkgs/development/python-modules/flask-cors/default.nix
 new file mode 100644
-index 000000000000..c46fce2fe757
+index 000000000000..4521374a0bb3
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-compress/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchPypi, buildPythonPackage, flask }:
++++ b/pkgs/development/python-modules/flask-cors/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchPypi, buildPythonPackage
++, nose, flask, six }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  version = "1.4.0";
-+  pname = "Flask-Compress";
++  pname = "Flask-Cors";
++  version = "3.0.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1cxdbdiyxkspg7vkchfmaqr7c6q79gwvakna3fjcc6nivps971j6";
++    sha256 = "1mnsyyqn8akin2vz98b9fbv63hcvwmfkaapsglw5jizdkmaz628a";
 +  };
 +
-+  propagatedBuildInputs = [ flask ];
++  buildInputs = [ nose ];
++  propagatedBuildInputs = [ flask six ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Compress responses in your Flask app with gzip";
-+    homepage = "https://libwilliam.github.io/flask-compress/";
-+    license = licenses.mit;
++    description = "A Flask extension adding a decorator for CORS support";
++    homepage = https://github.com/corydolphin/flask-cors;
++    license = with licenses; [ mit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aa3d8d438a3d..a12a95b5132e 100644
+index a12a95b5132e..f07657796139 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9635,23 +9635,7 @@ in {
-     };
-   };
+@@ -9637,24 +9637,7 @@ in {
  
--  flask-compress = buildPythonPackage rec {
--    name = "Flask-Compress-${version}";
--    version = "1.3.2";
+   flask-compress = callPackage ../development/python-modules/flask-compress { };
+ 
+-  flask-cors = buildPythonPackage rec {
+-    name = "Flask-Cors-${version}";
+-    version = "2.1.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/F/Flask-Compress/${name}.tar.gz";
--      sha256 = "4fbb53e7f6ce8b1458a2c3d7a528564912f2641ab2f9f43819fc96ed7f770734";
+-      url = "mirror://pypi/F/Flask-Cors/${name}.tar.gz";
+-      sha256 = "0fd618a4f88ykqx4x55viz47cm9rl214q1b45a0b4mz5vhxffqpj";
 -    };
 -
--    propagatedBuildInputs = with self; [ flask ];
+-    buildInputs = with self; [ nose ];
+-    propagatedBuildInputs = with self; [ flask six ];
 -
 -    meta = {
--      description = "Compress responses in your Flask app with gzip";
--      homepage = "https://libwilliam.github.io/flask-compress/";
--      license = licenses.mit;
+-      description = "A Flask extension adding a decorator for CORS support";
+-      homepage = https://github.com/corydolphin/flask-cors;
+-      license = with licenses; [ mit ];
 -    };
 -  };
-+  flask-compress = callPackage ../development/python-modules/flask-compress { };
++  flask-cors = callPackage ../development/python-modules/flask-cors { };
  
-   flask-cors = buildPythonPackage rec {
-     name = "Flask-Cors-${version}";
+   flask_elastic = callPackage ../development/python-modules/flask-elastic.nix { };
+ 
