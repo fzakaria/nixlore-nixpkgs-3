@@ -1,32 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/64] python.pkgs.discordpy: disable tests
-Date: Sat, 02 Sep 2017 08:47:29 +0000
-Message-ID: <28884.patch.2f91d7fd361f@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/64] python.pkgs.multidict: fix tests
+Date: Sat, 02 Sep 2017 08:47:30 +0000
+Message-ID: <28884.patch.8fca4f3fdf86@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/2f91d7fd361f3b5db7ad4df930a8bbea29f05f21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/8fca4f3fdf864df7e41125a3d090c9ffa08a2e76
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/discordpy/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/multidict/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
-index 03b04aacebf0..c9ae73b1661d 100644
---- a/pkgs/development/python-modules/discordpy/default.nix
-+++ b/pkgs/development/python-modules/discordpy/default.nix
-@@ -31,6 +31,9 @@ in buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/multidict/default.nix b/pkgs/development/python-modules/multidict/default.nix
+index fc0bdf906275..4141b69f0cdc 100644
+--- a/pkgs/development/python-modules/multidict/default.nix
++++ b/pkgs/development/python-modules/multidict/default.nix
+@@ -3,6 +3,7 @@
+ , buildPythonPackage
+ , pytest
+ , isPy3k
++, psutil
+ }:
  
-   disabled = pythonOlder "3.5";
+ let
+@@ -16,7 +17,7 @@ in buildPythonPackage rec {
+     sha256 = "875f80a046e7799b40df4b015b8fc5dae91697936872a8d7362c909a02ec6d12";
+   };
  
-+  # No tests in archive
-+  doCheck = false;
-+
-   meta = {
-     description = "A python wrapper for the Discord API";
-     homepage    = "https://discordpy.rtfd.org/";
+-  buildInputs = [ pytest ];
++  checkInputs = [ pytest psutil ];
+ 
+   checkPhase = ''
+     py.test
