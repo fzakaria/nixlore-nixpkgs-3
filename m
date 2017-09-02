@@ -1,15 +1,35 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "gabesoft" <gabesoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hydra: Fix #27314 and add test case
-Date: Sat, 02 Sep 2017 19:27:09 +0000
-Message-ID: <28805.c326764715@nixpkgs.nixlore.dev>
-In-Reply-To: <28805@nixpkgs.nixlore.dev>
-References: <28805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mmake: init at 1.2.0
+Date: Sat, 02 Sep 2017 19:30:51 +0000
+Message-ID: <28904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28805#issuecomment-326764715
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28904
+X-GitHub-Login: gabesoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reworked the patch with @globin s suggestions. It uses an internal option now.
+###### Motivation for this change
+Added the [mmake](https://github.com/tj/mmake) package
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28904
+base-commit: bb036a327cca6601900991f70daaf82152de243c
