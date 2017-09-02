@@ -1,111 +1,69 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/64] python.pkgs.flit: 0.10.0 -> 0.11.4
-Date: Sat, 02 Sep 2017 08:47:32 +0000
-Message-ID: <28884.patch.2c762cd68e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/64] pythonPackages.GeoIP: init at 1.3.2
+Date: Sat, 02 Sep 2017 08:47:33 +0000
+Message-ID: <28884.patch.fd2c1fe610cd@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/2c762cd68e4b6ada0a2a2488ba78ad8394a5c2b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/fd2c1fe610cdf463f21cdabe9a6280277ba34525
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flit/default.nix           | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +--------
- 2 files changed, 51 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/flit/default.nix
+ .../python-modules/GeoIP/default.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/GeoIP/default.nix
 
-diff --git a/pkgs/development/python-modules/flit/default.nix b/pkgs/development/python-modules/flit/default.nix
+diff --git a/pkgs/development/python-modules/GeoIP/default.nix b/pkgs/development/python-modules/GeoIP/default.nix
 new file mode 100644
-index 000000000000..2154feeebb7c
+index 000000000000..6c4453774ced
 --- /dev/null
-+++ b/pkgs/development/python-modules/flit/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, fetchurl
-+, isPy3k
-+, docutils
-+, requests
-+, requests_download
-+, zipfile36
-+, pythonOlder
-+, pytest
-+, testpath
-+, responses
-+}:
-+
-+# Flit is actually an application to build universal wheels.
-+# It requires Python 3 and should eventually be moved outside of
-+# python-packages.nix. When it will be used to build wheels,
-+# care should be taken that there is no mingling of PYTHONPATH.
++++ b/pkgs/development/python-modules/GeoIP/default.nix
+@@ -0,0 +1,30 @@
++{lib, buildPythonPackage, fetchPypi, isPy3k, incremental, ipaddress, twisted
++, automat, zope_interface, idna, pyopenssl, service-identity, pytest, mock, lsof
++, geoip, nose}:
 +
 +buildPythonPackage rec {
-+  pname = "flit";
-+  version = "0.11.4";
 +  name = "${pname}-${version}";
++  pname = "GeoIP";
++  version = "1.3.2";
 +
-+#   format = "wheel";
++  checkInputs = [ nose ];
++  propagatedBuildInputs = [
++    geoip
++  ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+#     url = https://files.pythonhosted.org/packages/24/98/50a090112a04d9e29155c31a222637668b0a4dd778fefcd3132adc50e877/flit-0.10-py3-none-any.whl;
-+    sha256 = "8ba7603cc3bf4149d81811d40fe331abc45ff37a207c63f5f712a0fdb69297bb";
++    sha256 = "1rphxf3vrn8wywjgr397f49s0s22m83lpwcq45lm0h2p45mdm458";
 +  };
 +
-+  disabled = !isPy3k;
-+  propagatedBuildInputs = [ docutils requests requests_download ] ++ lib.optional (pythonOlder "3.6") zipfile36;
-+
-+  checkInputs = [ pytest testpath responses ];
-+
-+  # Disable test that needs some ini file.
-+  checkPhase = ''
-+    py.test -k "not test_invalid_classifier"
-+  '';
++  # Tests cannot be run because they require data that isn't included in the
++  # release tarball.
++  checkPhase = "true";
 +
 +  meta = {
-+    description = "A simple packaging tool for simple packages";
-+    homepage = https://github.com/takluyver/flit;
-+    license = lib.licenses.bsd3;
-+    maintainer = lib.maintainers.fridh;
++    description = "MaxMind GeoIP Legacy Database - Python API";
++    homepage = http://www.maxmind.com/;
++    maintainers = with lib.maintainers; [ jluttine ];
++    license = lib.licenses.lgpl21Plus;
 +  };
 +}
-\ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b592a4f2871f..b4ef9a8ce113 100644
+index b4ef9a8ce113..de79d5dc5020 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5766,28 +5766,7 @@ in {
-     propagatedBuildInputs = with self; [ rpkg offtrac urlgrabber fedora_cert ];
-   });
+@@ -5974,6 +5974,8 @@ in {
+     };
+   };
  
--  flit = buildPythonPackage rec {
--    pname = "flit";
--    version = "0.10";
--    name = "${pname}-${version}";
--
--    format = "wheel";
--
--    src = pkgs.fetchurl {
--      url = https://files.pythonhosted.org/packages/24/98/50a090112a04d9e29155c31a222637668b0a4dd778fefcd3132adc50e877/flit-0.10-py3-none-any.whl;
--      sha256 = "4566b2e1807abeb1fd7bfaa9b444447556f1720518edfb134b56a6a1272b0428";
--    };
--
--    disabled = !isPy3k;
--    propagatedBuildInputs = with self; [ docutils requests requests_download zipfile36];
--
--    meta = {
--      description = "A simple packaging tool for simple packages";
--      homepage = https://github.com/takluyver/flit;
--      license = licenses.bsd3;
--      maintainer = maintainers.fridh;
--    };
--  };
-+  flit = callPackage ../development/python-modules/flit { };
- 
-   Flootty = buildPythonPackage rec {
-     name = "Flootty-3.2.0";
++  GeoIP = callPackage ../development/python-modules/GeoIP { };
++
+   gmpy = buildPythonPackage rec {
+     name = "gmpy-1.17";
+     disabled = isPyPy;
