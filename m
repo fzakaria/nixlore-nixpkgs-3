@@ -1,37 +1,22 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/64] python.pkgs.debtcollector: disable tests
-Date: Sat, 02 Sep 2017 08:47:22 +0000
-Message-ID: <28884.patch.0c4c819b4d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <28884@nixpkgs.nixlore.dev>
-References: <28884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.at-spi2-core: fix service not found error
+Date: Sat, 02 Sep 2017 08:47:23 +0000
+Message-ID: <28856.rc136692062@nixpkgs.nixlore.dev>
+In-Reply-To: <28856.patch.137db3efb518@nixpkgs.nixlore.dev>
+References: <28856@nixpkgs.nixlore.dev> <28856.patch.137db3efb518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/0c4c819b4d5db24f4fe0a9e886d2345b12bb9721
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28856#discussion_r136692062
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because oslo is entirely broken.
----
- pkgs/top-level/python-packages.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/desktops/gnome3/at-spi2-core.nix b/nixos/modules/services/desktops/gnome3/at-spi2-core.nix
+> @@ -34,6 +34,8 @@ with lib;
+>  
+>      services.dbus.packages = [ pkgs.at_spi2_core ];
+>  
+> +    systemd.packages = [ pkgs.at_spi2_core ];
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d73f340b860a..99aa74348e53 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15616,8 +15616,11 @@ in {
-       sed -i 's@python@${python.interpreter}@' .testr.conf
-     '';
- 
--    buildInputs = with self; [ pbr Babel six wrapt testtools testscenarios
--      testrepository subunit coverage oslotest ];
-+    buildInputs = with self; [ pbr ];
-+    propagatedBuildInputs = with self; [ wrapt Babel six doc8 ];
-+    checkInputs = with self; [ pbr Babel six wrapt testtools testscenarios
-+       testrepository subunit coverage oslotest ];
-+    doCheck = false; # oslo is broken
-   };
- 
-   doc8 = callPackage ../development/python-modules/doc8 { };
+Is this a user service or system service?
