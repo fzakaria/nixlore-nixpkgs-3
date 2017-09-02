@@ -1,54 +1,95 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/64] ansible_2_2/ansible_2_1: switch to overrideDerivation for jinja2
-Date: Sat, 02 Sep 2017 08:47:10 +0000
-Message-ID: <28884.patch.8d015553d5c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/64] python.pkgs.service-identity: move expression
+Date: Sat, 02 Sep 2017 08:47:11 +0000
+Message-ID: <28884.patch.f1796b8be047@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/8d015553d5c5eca77b140b21608f34d07dff0496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/f1796b8be0472e6e790a07a18e5b4c02907dffe4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/ansible/2.1.nix | 4 ++--
- pkgs/tools/admin/ansible/2.2.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../service_identity/default.nix              | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-----------
+ 2 files changed, 36 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/service_identity/default.nix
 
-diff --git a/pkgs/tools/admin/ansible/2.1.nix b/pkgs/tools/admin/ansible/2.1.nix
-index 5a20b5256076..d8400b66928a 100644
---- a/pkgs/tools/admin/ansible/2.1.nix
-+++ b/pkgs/tools/admin/ansible/2.1.nix
-@@ -7,7 +7,7 @@
- with pythonPackages;
+diff --git a/pkgs/development/python-modules/service_identity/default.nix b/pkgs/development/python-modules/service_identity/default.nix
+new file mode 100644
+index 000000000000..69f9d7bf3f5c
+--- /dev/null
++++ b/pkgs/development/python-modules/service_identity/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, characteristic
++, pyasn1
++, pyasn1-modules
++, pyopenssl
++, idna
++, attrs
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "service_identity";
++  version = "16.0.0";
++  name = "${pname}-${version}";
++
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0dih7i7d36nbllcxgfkvbnaj1wlzhwfnpr4b97dz74czylif4c06";
++  };
++
++  propagatedBuildInputs = [
++    characteristic pyasn1 pyasn1-modules pyopenssl idna attrs
++  ];
++
++  checkInputs = [
++    pytest
++  ];
++
++  checkPhase = ''
++    py.test
++  '';
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c6798d63602a..a165531365ca 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -25585,27 +25585,7 @@ EOF
  
- let
--  jinja = jinja2.override rec {
-+  jinja = jinja2.overrideDerivation (old: rec {
-     pname = "Jinja2";
-     version = "2.8.1";
-     name = "${pname}-${version}";
-@@ -15,7 +15,7 @@ let
-       url = "mirror://pypi/J/Jinja2/${name}.tar.gz";
-       sha256 = "35341f3a97b46327b3ef1eb624aadea87a535b8f50863036e085e7c426ac5891";
-     };
+   };
+ 
+-  service-identity = buildPythonPackage rec {
+-    name = "service-identity-${version}";
+-    version = "16.0.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/s/service_identity/service_identity-${version}.tar.gz";
+-      sha256 = "0dih7i7d36nbllcxgfkvbnaj1wlzhwfnpr4b97dz74czylif4c06";
+-    };
+-
+-    propagatedBuildInputs = with self; [
+-      characteristic pyasn1 pyasn1-modules pyopenssl idna attrs
+-    ];
+-
+-    buildInputs = with self; [
+-      pytest
+-    ];
+-
+-    checkPhase = ''
+-      py.test
+-    '';
 -  };
-+  });
++  service-identity = callPackage ../development/python-modules/service_identity { };
  
- in buildPythonPackage rec {
-   pname = "ansible";
-diff --git a/pkgs/tools/admin/ansible/2.2.nix b/pkgs/tools/admin/ansible/2.2.nix
-index 528dbf0e97bc..3da3802e40ff 100644
---- a/pkgs/tools/admin/ansible/2.2.nix
-+++ b/pkgs/tools/admin/ansible/2.2.nix
-@@ -9,7 +9,7 @@ with pythonPackages;
- let
-   # Shouldn't be needed anymore in next version
-   # https://github.com/NixOS/nixpkgs/pull/22345#commitcomment-20718521
--  jinja = (jinja2.override rec {
-+  jinja = jinja2.overrideDerivation (old: rec {
-     pname = "Jinja2";
-     version = "2.8.1";
-     name = "${pname}-${version}";
+   signedjson = buildPythonPackage rec {
+     name = "signedjson-${version}";
