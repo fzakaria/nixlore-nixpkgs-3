@@ -1,69 +1,78 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/64] pythonPackages.GeoIP: init at 1.3.2
-Date: Sat, 02 Sep 2017 08:47:33 +0000
-Message-ID: <28884.patch.fd2c1fe610cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/64] pythonPackages.txtorcon: init at 0.19.3
+Date: Sat, 02 Sep 2017 08:47:34 +0000
+Message-ID: <28884.patch.81d2549e8b49@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/fd2c1fe610cdf463f21cdabe9a6280277ba34525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/81d2549e8b49fdf3f6e826dc96ad602d822b2714
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/GeoIP/default.nix          | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/GeoIP/default.nix
+ .../python-modules/txtorcon/default.nix       | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/txtorcon/default.nix
 
-diff --git a/pkgs/development/python-modules/GeoIP/default.nix b/pkgs/development/python-modules/GeoIP/default.nix
+diff --git a/pkgs/development/python-modules/txtorcon/default.nix b/pkgs/development/python-modules/txtorcon/default.nix
 new file mode 100644
-index 000000000000..6c4453774ced
+index 000000000000..60947bc769c7
 --- /dev/null
-+++ b/pkgs/development/python-modules/GeoIP/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/txtorcon/default.nix
+@@ -0,0 +1,39 @@
 +{lib, buildPythonPackage, fetchPypi, isPy3k, incremental, ipaddress, twisted
 +, automat, zope_interface, idna, pyopenssl, service-identity, pytest, mock, lsof
-+, geoip, nose}:
++, GeoIP}:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "GeoIP";
-+  version = "1.3.2";
++  pname = "txtorcon";
++  version = "0.19.3";
 +
-+  checkInputs = [ nose ];
++  checkInputs = [ pytest mock lsof GeoIP ];
 +  propagatedBuildInputs = [
-+    geoip
-+  ];
++    incremental twisted automat zope_interface
++    # extra dependencies required by twisted[tls]
++    idna pyopenssl service-identity
++  ] ++ lib.optionals (!isPy3k) [ ipaddress ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1rphxf3vrn8wywjgr397f49s0s22m83lpwcq45lm0h2p45mdm458";
++    sha256 = "1za4qag4g2lbw695v4ssxqc2aspdyknnbn2diylwg8q9g5k9cczp";
 +  };
 +
-+  # Tests cannot be run because they require data that isn't included in the
-+  # release tarball.
-+  checkPhase = "true";
++  # ipaddress isn't required for Python 3 although it's in requirements.txt.
++  # Because ipaddress doesn't install on Python 3, remove the requirement so the
++  # installation of this package doesn't fail on Python 3.
++  postPatch = "" + lib.optionalString isPy3k ''
++    substituteInPlace requirements.txt --replace "ipaddress>=1.0.16" ""
++  '';
++
++  checkPhase = ''
++    pytest .
++  '';
 +
 +  meta = {
-+    description = "MaxMind GeoIP Legacy Database - Python API";
-+    homepage = http://www.maxmind.com/;
++    description = "Twisted-based Tor controller client, with state-tracking and configuration abstractions";
++    homepage = https://github.com/meejah/txtorcon;
 +    maintainers = with lib.maintainers; [ jluttine ];
-+    license = lib.licenses.lgpl21Plus;
++    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b4ef9a8ce113..de79d5dc5020 100644
+index de79d5dc5020..1ba770ac0315 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5974,6 +5974,8 @@ in {
-     };
-   };
+@@ -22736,6 +22736,8 @@ in {
  
-+  GeoIP = callPackage ../development/python-modules/GeoIP { };
+   twisted = callPackage ../development/python-modules/twisted { };
+ 
++  txtorcon = callPackage ../development/python-modules/txtorcon { };
 +
-   gmpy = buildPythonPackage rec {
-     name = "gmpy-1.17";
-     disabled = isPyPy;
+   tzlocal = callPackage ../development/python-modules/tzlocal { };
+ 
+   u-msgpack-python = callPackage ../development/python-modules/u-msgpack-python { };
