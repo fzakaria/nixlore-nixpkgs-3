@@ -1,45 +1,51 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/64] python.pkgs.cryptography: 1.8.1 -> 2.0.3
-Date: Sat, 02 Sep 2017 08:47:26 +0000
-Message-ID: <28884.patch.19d789607ec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/64] python.pkgs.optfunc: remove dead code
+Date: Sat, 02 Sep 2017 08:47:27 +0000
+Message-ID: <28884.patch.bea4c2141323@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/19d789607ec3b7742bcb24f2d38c277245ca08d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/bea4c214132385b48687a739d777ee8aa0d3960e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 22 ----------------------
+ 1 file changed, 22 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3e5df0dddd77..aeadcfa755dd 100644
+index aeadcfa755dd..51264c800e66 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3448,11 +3448,11 @@ in {
-     # also bump cryptography_vectors
-     pname = "cryptography";
-     name = "${pname}-${version}";
--    version = "1.8.1";
-+    version = "2.0.3";
- 
-     src = fetchPypi {
-       inherit pname version;
--      sha256 = "323524312bb467565ebca7e50c8ae5e9674e544951d28a2904a50012a8828190";
-+      sha256 = "d04bb2425086c3fe86f7bc48915290b13e798497839fbb18ab7f6dffcf98cc3a";
+@@ -14284,28 +14284,6 @@ in {
      };
+   };
  
-     buildInputs = [ pkgs.openssl self.cryptography_vectors ]
-@@ -3495,7 +3495,7 @@ in {
- 
-     src = fetchPypi {
-       inherit pname version;
--      sha256 = "2fd61facea08800ca98ac923f6d02f48a7ae6648025b29cdeb51987c1532add6";
-+      sha256 = "beb831aa73663a224f4d7520483ed02da544533bb03b26ec07a5f9a0dd0941e1";
-     };
- 
-     # No tests included
+-  # optfunc = buildPythonPackage ( rec {
+-  #   name = "optfunc-git";
+-  #
+-  #   src = pkgs.fetchgit {
+-  #     url = "https://github.com/simonw/optfunc.git";
+-  #     rev = "e3fa034a545ed94ac5a039cf5b170c7d0ee21b7b";
+-  #   };
+-  #
+-  #   installCommand = ''
+-  #     dest=$(toPythonPath $out)/optfunc
+-  #     mkdir -p $dest
+-  #     cp * $dest/
+-  #   '';
+-  #
+-  #   doCheck = false;
+-  #
+-  #   meta = {
+-  #     description = "A new experimental interface to optparse which works by introspecting a function definition";
+-  #     homepage = "http://simonwillison.net/2009/May/28/optfunc/";
+-  #   };
+-  # });
+-
+   ordereddict = buildPythonPackage rec {
+     name = "ordereddict-${version}";
+     version = "1.1";
