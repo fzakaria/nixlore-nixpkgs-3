@@ -1,15 +1,22 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: asynk.py does not work
-Date: Sat, 02 Sep 2017 09:54:13 +0000
-Message-ID: <28790.c326734439@nixpkgs.nixlore.dev>
-In-Reply-To: <28790@nixpkgs.nixlore.dev>
-References: <28790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.at-spi2-core: fix service not found error
+Date: Sat, 02 Sep 2017 09:54:34 +0000
+Message-ID: <28856.rc136692821@nixpkgs.nixlore.dev>
+In-Reply-To: <28856.rc136692062@nixpkgs.nixlore.dev>
+References: <28856@nixpkgs.nixlore.dev> <28856.rc136692062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28790#issuecomment-326734439
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28856#discussion_r136692821
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems (from [here](https://github.com/skarra/ASynK/blob/05b8118039aa2d8193a7f738b03e559e5d2becce/.gitmodules) and [the author response](https://github.com/skarra/ASynK/issues/113)) that it's using vobject from a submodule
+> diff --git a/nixos/modules/services/desktops/gnome3/at-spi2-core.nix b/nixos/modules/services/desktops/gnome3/at-spi2-core.nix
+> @@ -34,6 +34,8 @@ with lib;
+>  
+>      services.dbus.packages = [ pkgs.at_spi2_core ];
+>  
+> +    systemd.packages = [ pkgs.at_spi2_core ];
+
+It is a user service (located in `$out/lib/systemd/user/at-spi-dbus-bus.service`).
