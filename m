@@ -1,15 +1,36 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i-score: 1.0.0-a67 -> 1.0.0-b31
-Date: Sat, 02 Sep 2017 13:45:03 +0000
-Message-ID: <28888.merged.1504359903@nixpkgs.nixlore.dev>
-In-Reply-To: <28888@nixpkgs.nixlore.dev>
-References: <28888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: add gccStdenv for darwin
+Date: Sat, 02 Sep 2017 14:15:29 +0000
+Message-ID: <28889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28888
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28889
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a61e631f3c5c18260373d447ff8d34ce02f5bae6.
+###### Motivation for this change
+
+Some things like libcxx leak out of the darwin stdenv so `overrideCC stdenv gcc` doesn't work.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28889
+base-commit: 64d8f4f97241992c96e38514ee453fb42195a5e1
