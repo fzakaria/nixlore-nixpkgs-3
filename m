@@ -1,84 +1,89 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/64] python.pkgs.coverage: 4.0.1 -> 4.4.1
-Date: Sat, 02 Sep 2017 08:47:44 +0000
-Message-ID: <28884.patch.5d057a2d7f28@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/64] python.pkgs.dill: 0.2.6 -> 0.2.7.1
+Date: Sat, 02 Sep 2017 08:47:45 +0000
+Message-ID: <28884.patch.a2fb79f86504@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/5d057a2d7f28e1c37c111c0d90ee32a1a9a9de7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/a2fb79f86504c7d84b61aa18e79ea3b7fba4a9d9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/coverage/default.nix       | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +------------
- 2 files changed, 28 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/coverage/default.nix
+ .../python-modules/dill/default.nix           | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +----------
+ 2 files changed, 33 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/dill/default.nix
 
-diff --git a/pkgs/development/python-modules/coverage/default.nix b/pkgs/development/python-modules/coverage/default.nix
+diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
 new file mode 100644
-index 000000000000..137cef06b9e2
+index 000000000000..79c87772ffe7
 --- /dev/null
-+++ b/pkgs/development/python-modules/coverage/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/dill/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
-+, mock
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "coverage";
-+  version = "4.4.1";
++  pname = "dill";
++  version = "0.2.7.1";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "7a9c44400ee0f3b4546066e0710e1250fd75831adc02ab99dda176ad8726f424";
++    sha256 = "97fd758f5fe742d42b11ec8318ecfcff8776bccacbfcec05dfd6276f5d450f73";
 +  };
 +
-+  # No tests in archive
++  # Messy test suite. Even when running the tests like tox does, it fails
 +  doCheck = false;
-+  checkInputs = [ mock ];
++  checkPhase = ''
++    for test in tests/*.py; do
++      ${python.interpreter} $test
++    done
++  '';
++  # Following error without setting checkPhase
++  # TypeError: don't know how to make test from: {'byref': False, 'recurse': False, 'protocol': 3, 'fmode': 0}
 +
 +  meta = {
-+    description = "Code coverage measurement for python";
-+    homepage = http://nedbatchelder.com/code/coverage/;
++    description = "Serialize all of python (almost)";
++    homepage = http://www.cacr.caltech.edu/~mmckerns/dill.htm;
 +    license = lib.licenses.bsd3;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19199c13626b..f611902a9fc7 100644
+index f611902a9fc7..f14cf82dc683 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3223,24 +3223,7 @@ in {
+@@ -4946,24 +4946,7 @@ in {
+   };
  
-   coveralls = callPackage ../development/python-modules/coveralls { };
  
--  coverage = buildPythonPackage rec {
--    name = "coverage-4.0.1";
+-  dill = buildPythonPackage rec {
+-    name = "dill-${version}";
+-    version = "0.2.6";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/coverage/${name}.tar.gz";
--      sha256 = "0nrd817pzjw1haaz6gambgwf4jdjnh9kyxkgj6l8qgl6hdxga45w";
+-      url = "mirror://pypi/d/dill/${name}.zip";
+-      sha256 = "6c1ccca68be483fa8c66e85a89ffc850206c26373aa77a97b83d8d0994e7f1fd";
 -    };
 -
--    # TypeError: __call__() takes 1 positional argument but 2 were given
--    doCheck = !isPy3k;
--    buildInputs = with self; [ mock ];
+-    # TypeError: don't know how to make test from: {'byref': False, 'recurse': False, 'protocol': 3, 'fmode': 0}
+-    doCheck = false;
 -
 -    meta = {
--      description = "Code coverage measurement for python";
--      homepage = http://nedbatchelder.com/code/coverage/;
+-      description = "Serialize all of python (almost)";
+-      homepage = http://www.cacr.caltech.edu/~mmckerns/dill.htm;
 -      license = licenses.bsd3;
 -    };
 -  };
-+  coverage = callPackage ../development/python-modules/coverage { };
++  dill = callPackage ../development/python-modules/dill { };
  
-   covCore = buildPythonPackage rec {
-     name = "cov-core-1.15.0";
+   discogs_client = buildPythonPackage rec {
+     name = "discogs-client-2.0.2";
