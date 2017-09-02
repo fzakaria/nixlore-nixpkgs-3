@@ -1,68 +1,170 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/64] python.pkgs.bkcharts: init at 0.2
-Date: Sat, 02 Sep 2017 08:47:39 +0000
-Message-ID: <28884.patch.e9215bda4529@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/64] python.pkgs.bokeh: 0.12.3 -> 0.12.7
+Date: Sat, 02 Sep 2017 08:47:40 +0000
+Message-ID: <28884.patch.54e502272886@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/e9215bda452984b6caadd74a14763d583f401b6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/54e502272886f23434306f0aeec60d1802b694be
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bkcharts/default.nix       | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/bkcharts/default.nix
+ .../python-modules/bokeh/default.nix          | 82 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 48 +----------
+ 2 files changed, 83 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/development/python-modules/bokeh/default.nix
 
-diff --git a/pkgs/development/python-modules/bkcharts/default.nix b/pkgs/development/python-modules/bkcharts/default.nix
+diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
 new file mode 100644
-index 000000000000..dee19b45f449
+index 000000000000..43c176a09ec6
 --- /dev/null
-+++ b/pkgs/development/python-modules/bkcharts/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/bokeh/default.nix
+@@ -0,0 +1,82 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, isPyPy
++, mock
++, pytest
++, flask
++, jinja2
++, markupsafe
++, werkzeug
++, itsdangerous
++, dateutil
++, requests
++, six
++, pygments
++, pystache
++, markdown
++, pyyaml
++, pyzmq
++, tornado
++, colorama
++, isPy3k
++, futures
++, websocket_client
 +, numpy
 +, pandas
++, greenlet
++, python
++, bkcharts
++, pillow
++, selenium
 +}:
 +
-+
 +buildPythonPackage rec {
-+  pname = "bkcharts";
-+  version = "0.2";
-+  name = "${pname}-${version}";
++  pname = "bokeh";
++  name = "${pname}${version}";
++  version = "0.12.7";
 +
 +  src = fetchPypi {
-+    inherit version pname;
-+    sha256 = "a5eaa8e78853dcecaa46345812e4fabe9cd3b96330ebf0809f640a4a0556d72e";
++    inherit pname version;
++    sha256 = "2c42c95bf1a418c758dbff8446b4f5e5fc72ac10ea5da4e6b5010067396d0880";
 +  };
 +
-+  propagatedBuildInputs = [ numpy pandas ];
++  disabled = isPyPy;
 +
-+  # Circular test dependency on bokeh
-+  doCheck = false;
++  # Some test that uses tornado fails
++#   doCheck = false;
++
++  checkInputs = [ mock pytest pillow selenium ];
++
++  propagatedBuildInputs = [
++    flask
++    jinja2
++    markupsafe
++    werkzeug
++    itsdangerous
++    dateutil
++    requests
++    six
++    pygments
++    pystache
++    markdown
++    pyyaml
++    pyzmq
++    tornado
++    colorama
++    bkcharts
++  ]
++  ++ lib.optionals ( !isPy3k ) [ futures ]
++  ++ lib.optionals ( !isPy3k && !isPyPy ) [ websocket_client ]
++  ++ lib.optionals ( !isPyPy ) [ numpy pandas greenlet ];
++
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover -s bokeh/tests
++  '';
 +
 +  meta = {
-+    description = "High level chart types built on top of Bokeh";
-+    homepage = http://github.com/bokeh/bkcharts;
++    description = "Statistical and novel interactive HTML plots for Python";
++    homepage = "http://github.com/bokeh/bokeh";
 +    license = lib.licenses.bsd3;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a23c668d07e7..22a1b8e35314 100644
+index 22a1b8e35314..759a9ed22501 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2109,6 +2109,7 @@ in {
-   bokeh = buildPythonPackage rec {
-     name = "bokeh-${version}";
-     version = "0.12.3";
-+  bkcharts = callPackage ../development/python-modules/bkcharts { };
+@@ -2106,55 +2106,9 @@ in {
+     };
+   };
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/b/bokeh/${name}.tar.gz";
+-  bokeh = buildPythonPackage rec {
+-    name = "bokeh-${version}";
+-    version = "0.12.3";
+   bkcharts = callPackage ../development/python-modules/bkcharts { };
+ 
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/b/bokeh/${name}.tar.gz";
+-      sha256 = "e138941b62f59bc48bc5b8d249e90c03fed31c1d5abe47ab2ce9e4c83202f73c";
+-    };
+-
+-    disabled = isPyPy;
+-
+-    # Some test that uses tornado fails
+-    doCheck = false;
+-
+-    buildInputs = with self; [ mock pytest ];
+-
+-    propagatedBuildInputs = with self; [
+-      flask
+-      jinja2
+-      markupsafe
+-      werkzeug
+-      itsdangerous
+-      dateutil
+-      requests
+-      six
+-      pygments
+-      pystache
+-      markdown
+-      pyyaml
+-      pyzmq
+-      tornado
+-      colorama
+-      ]
+-      ++ optionals ( !isPy3k ) [ futures ]
+-      ++ optionals ( isPy26 ) [ argparse ]
+-      ++ optionals ( !isPy3k && !isPyPy ) [ websocket_client ]
+-      ++ optionals ( !isPyPy ) [ numpy pandas greenlet ];
+-
+-    checkPhase = ''
+-      ${python.interpreter} -m unittest discover -s bokeh/tests
+-    '';
+-
+-    meta = {
+-      description = "Statistical and novel interactive HTML plots for Python";
+-      homepage = "http://github.com/bokeh/bokeh";
+-      license = licenses.bsd3;
+-    };
+-  };
++  bokeh = callPackage ../development/python-modules/bokeh { };
+ 
+   boto = buildPythonPackage rec {
+     name = "boto-${version}";
