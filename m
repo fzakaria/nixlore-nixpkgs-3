@@ -1,90 +1,84 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/64] python.pkgs.flask-restful: 0.3.5 -> 0.3.6
-Date: Sat, 02 Sep 2017 08:46:48 +0000
-Message-ID: <28884.patch.bfabc3a78c90@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/64] python.pkgs.flask-restplus_0_8: remove
+Date: Sat, 02 Sep 2017 08:46:49 +0000
+Message-ID: <28884.patch.4050ec5836fc@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/bfabc3a78c909a6f6f0ea88dc2d34deba61c16d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/4050ec5836fc55fc259f1e7c3fdc5e36b8081c1a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-restful/default.nix  | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +--------------
- 2 files changed, 30 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/flask-restful/default.nix
+ .../python-modules/flask-restplus/0.8.nix     | 42 -------------------
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 1 insertion(+), 45 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/flask-restplus/0.8.nix
 
-diff --git a/pkgs/development/python-modules/flask-restful/default.nix b/pkgs/development/python-modules/flask-restful/default.nix
-new file mode 100644
-index 000000000000..c54c015af123
---- /dev/null
-+++ b/pkgs/development/python-modules/flask-restful/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k
-+, nose, mock, blinker
-+, flask, six, pytz, aniso8601, pycrypto
-+}:
-+
-+buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "Flask-RESTful";
-+  version = "0.3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "01rlvl2iq074ciyn4schmjip7cyplkwkysbb8f610zil06am35ap";
-+  };
-+
-+# TypeError: Only byte strings can be passed to C code
-+  patchPhase = if isPy3k then ''
-+    rm tests/test_crypto.py tests/test_paging.py
-+    '' else null;
-+  buildInputs = [ nose mock blinker ];
-+  propagatedBuildInputs = [ flask six pytz aniso8601 pycrypto ];
-+  PYTHON_EGG_CACHE = "`pwd`/.egg-cache";
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://flask-restful.readthedocs.io/";
-+    description = "REST API building blocks for Flask";
-+    license = licenses.bsd3;
-+  };
-+}
+diff --git a/pkgs/development/python-modules/flask-restplus/0.8.nix b/pkgs/development/python-modules/flask-restplus/0.8.nix
+deleted file mode 100644
+index 2c415ec47e38..000000000000
+--- a/pkgs/development/python-modules/flask-restplus/0.8.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, nose
+-, blinker
+-, tzlocal
+-, mock
+-, rednose
+-, flask
+-, six
+-, jsonschema
+-, pytz
+-, aniso8601
+-, flask-restful
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "flask-restplus";
+-  version = "0.8.6";
+-  name = "${pname}-${version}";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "3bb76cc156b9a09da62396d82b29fa31e4f27cccf79528538fe7155cf2785593";
+-  };
+-
+-  checkInputs = [ nose blinker tzlocal mock rednose ];
+-  propagatedBuildInputs = [ flask six jsonschema pytz aniso8601 flask-restful ];
+-
+-  # RuntimeError: Working outside of application context.
+-  doCheck = false;
+-
+-  checkPhase = ''
+-    nosetests
+-  '';
+-
+-  meta = {
+-    homepage = https://github.com/noirbizarre/flask-restplus;
+-    description = "Fast, easy and documented API development with Flask";
+-    license = lib.licenses.mit;
+-  };
+-}
+\ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f07657796139..bed6a47c78dc 100644
+index bed6a47c78dc..f8f5d00a0696 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9671,29 +9671,7 @@ in {
+@@ -9673,9 +9673,7 @@ in {
  
-   flask-pymongo = callPackage ../development/python-modules/Flask-PyMongo { };
+   flask-restful = callPackage ../development/python-modules/flask-restful { };
  
--  flask-restful = buildPythonPackage rec {
--    name = "Flask-RESTful-${version}";
--    version = "0.3.5";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/F/Flask-RESTful/${name}.tar.gz";
--      sha256 = "cce4aeff959b571136b5af098bebe7d3deeca7eb1411c4e722ff2c5356ab4c42";
--    };
--
--    # TypeError: Only byte strings can be passed to C code
--    patchPhase = if isPy3k then ''
--      rm tests/test_crypto.py tests/test_paging.py
--    '' else null;
--    buildInputs = with self; [ nose mock blinker ];
--    propagatedBuildInputs = with self; [ flask six pytz aniso8601 pycrypto ];
--    PYTHON_EGG_CACHE = "`pwd`/.egg-cache";
--
--    meta = {
--      homepage = "http://flask-restful.readthedocs.io/";
--      description = "REST API building blocks for Flask";
--      license = licenses.bsd3;
--    };
--  };
-+  flask-restful = callPackage ../development/python-modules/flask-restful { };
+-  flask-restplus = callPackage ../development/python-modules/flask-restplus/default.nix { };
+-  # Exactly 0.8.6 is required by flexget
+-  flask-restplus_0_8 = callPackage ../development/python-modules/flask-restplus/0.8.nix { };
++  flask-restplus = callPackage ../development/python-modules/flask-restplus { };
  
-   flask-restplus = callPackage ../development/python-modules/flask-restplus/default.nix { };
-   # Exactly 0.8.6 is required by flexget
+   flask_script = buildPythonPackage rec {
+     name = "Flask-Script-${version}";
