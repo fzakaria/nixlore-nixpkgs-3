@@ -1,95 +1,53 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/64] python.pkgs.service-identity: move expression
-Date: Sat, 02 Sep 2017 08:47:11 +0000
-Message-ID: <28884.patch.f1796b8be047@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/64] python.pkgs.twisted: add the tls extras
+Date: Sat, 02 Sep 2017 08:47:12 +0000
+Message-ID: <28884.patch.8521ea97a76c@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/f1796b8be0472e6e790a07a18e5b4c02907dffe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/8521ea97a76c1ce3c45c0e4040a0b14a4ee6d088
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With setuptools it is possible to define optional sets of packages.
+Sometimes packages may require a dependency with such extras. In that
+case we could now add e.g. twisted.extras.tls to the
+propagatedBuildInputs.
 ---
- .../service_identity/default.nix              | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-----------
- 2 files changed, 36 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/service_identity/default.nix
+ .../python-modules/twisted/default.nix           | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/service_identity/default.nix b/pkgs/development/python-modules/service_identity/default.nix
-new file mode 100644
-index 000000000000..69f9d7bf3f5c
---- /dev/null
-+++ b/pkgs/development/python-modules/service_identity/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index 66a6022802fb..8acbfc91a41b 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -1,5 +1,15 @@
+-{ stdenv, buildPythonPackage, fetchurl, python,
+-  zope_interface, incremental, automat, constantly, hyperlink
++{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, characteristic
-+, pyasn1
-+, pyasn1-modules
++, fetchurl
++, python
++, zope_interface
++, incremental
++, automat
++, constantly
++, hyperlink
 +, pyopenssl
++, service-identity
 +, idna
-+, attrs
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "service_identity";
-+  version = "16.0.0";
-+  name = "${pname}-${version}";
-+
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0dih7i7d36nbllcxgfkvbnaj1wlzhwfnpr4b97dz74czylif4c06";
-+  };
-+
-+  propagatedBuildInputs = [
-+    characteristic pyasn1 pyasn1-modules pyopenssl idna attrs
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+  ];
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6798d63602a..a165531365ca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -25585,27 +25585,7 @@ EOF
+ }:
+ buildPythonPackage rec {
+   pname = "Twisted";
+@@ -13,6 +23,8 @@ buildPythonPackage rec {
  
-   };
+   propagatedBuildInputs = [ zope_interface incremental automat constantly hyperlink ];
  
--  service-identity = buildPythonPackage rec {
--    name = "service-identity-${version}";
--    version = "16.0.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/service_identity/service_identity-${version}.tar.gz";
--      sha256 = "0dih7i7d36nbllcxgfkvbnaj1wlzhwfnpr4b97dz74czylif4c06";
--    };
--
--    propagatedBuildInputs = with self; [
--      characteristic pyasn1 pyasn1-modules pyopenssl idna attrs
--    ];
--
--    buildInputs = with self; [
--      pytest
--    ];
--
--    checkPhase = ''
--      py.test
--    '';
--  };
-+  service-identity = callPackage ../development/python-modules/service_identity { };
- 
-   signedjson = buildPythonPackage rec {
-     name = "signedjson-${version}";
++  passthru.extras.tls = [ pyopenssl service-identity idna ];
++
+   # Patch t.p._inotify to point to libc. Without this,
+   # twisted.python.runtime.platform.supportsINotify() == False
+   patchPhase = stdenv.lib.optionalString stdenv.isLinux ''
