@@ -1,36 +1,31 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fontconfig: fix substitutions option
-Date: Sat, 02 Sep 2017 15:53:55 +0000
-Message-ID: <28895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fontconfig: fix substitutions option
+Date: Sat, 02 Sep 2017 15:53:56 +0000
+Message-ID: <28895.patch.abdd83af0bb3@nixpkgs.nixlore.dev>
+In-Reply-To: <28895@nixpkgs.nixlore.dev>
+References: <28895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28895/commits/abdd83af0bb3420ef97c425084607b4b17b0b16b
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes https://github.com/NixOS/nixpkgs/issues/27014
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/fonts/fontconfig-ultimate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28895
-base-commit: 2c301b1b48f7443a8346301162de24bfcb30dc1d
+diff --git a/nixos/modules/config/fonts/fontconfig-ultimate.nix b/nixos/modules/config/fonts/fontconfig-ultimate.nix
+index 1bf9fdb19845..c7654ca78c3a 100644
+--- a/nixos/modules/config/fonts/fontconfig-ultimate.nix
++++ b/nixos/modules/config/fonts/fontconfig-ultimate.nix
+@@ -53,7 +53,7 @@ in
+           };
+ 
+           substitutions = mkOption {
+-            type = types.nullOr (types.enum ["free" "combi" "ms"]);
++            type = types.enum ["free" "combi" "ms" "none"];
+             default = "free";
+             description = ''
+               Font substitutions to replace common Type 1 fonts with nicer
