@@ -1,79 +1,113 @@
 From: "Gabriel Adomnicai" <gabesoft@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Package for mmake
-Date: Sat, 02 Sep 2017 19:30:52 +0000
-Message-ID: <28904.patch.74041fad50ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Package for mmake - build from sources
+Date: Sat, 02 Sep 2017 19:30:53 +0000
+Message-ID: <28904.patch.d6017bb09940@nixpkgs.nixlore.dev>
 In-Reply-To: <28904@nixpkgs.nixlore.dev>
 References: <28904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28904/commits/74041fad50baef0a2e520b117193f134ea265457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28904/commits/d6017bb09940e06e87635f00a37e158a28b33872
 X-GitHub-Login: gabesoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/mmake/default.nix | 40 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/tools/misc/mmake/default.nix
+ pkgs/tools/misc/mmake/default.nix | 40 ++++++++++---------------------
+ pkgs/tools/misc/mmake/deps.nix    | 30 +++++++++++++++++++++++
+ 2 files changed, 42 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/tools/misc/mmake/deps.nix
 
 diff --git a/pkgs/tools/misc/mmake/default.nix b/pkgs/tools/misc/mmake/default.nix
-new file mode 100644
-index 000000000000..6577a5a82c00
---- /dev/null
+index 6577a5a82c00..1da6184e1410 100644
+--- a/pkgs/tools/misc/mmake/default.nix
 +++ b/pkgs/tools/misc/mmake/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "mmake-${version}";
-+  version = "1.2.0";
-+  baseurl = "https://github.com/tj/mmake/releases/download/v${version}";
-+
-+  src = if stdenv.system == "i686-linux" then fetchurl {
-+    url = "${baseurl}/mmake_linux_386";
-+    sha256 = "1sa1ilfjb4c6vbqc45l5qibvizkzp0sq41s4fj1r4gj9yw1sknf3";
-+  } else if stdenv.system == "x86_64-linux" then fetchurl {
-+    url = "${baseurl}/mmake_linux_amd64";
-+    sha256 = "15gnzir4lckm24m8k8ssw51a9sfmqawh4qh9gkcx1h9zdwc9xxcz";
-+  } else if stdenv.system == "i686-darwin" then fetchurl {
-+    url = "${baseurl}/mmake_darwin_386";
-+    sha256 = "0lg92dkdcbc0nf34qaw42n7rvhw8zqmbnjxdchrvnz6nlrwki0ix";
-+  } else if stdenv.system == "x86_64-darwin" then fetchurl {
-+    url = "${baseurl}/mmake_darwin_amd64";
-+    sha256 = "1g569mqqw6m9488mx6mmj5mxcc29nyqb22r935aj4kbbxijf2asc";
-+  } else if stdenv.system == "i686-openbsd" then fetchurl {
-+    url = "${baseurl}/mmake_openbsd_386";
-+    sha256 = "186k7f6mylkr210nsvsdsfq7x99wsvm9yy8awdp2in2z2bpd1nsm";
-+  } else if stdenv.system == "x86_64-openbsd" then fetchurl {
-+    url = "${baseurl}/mmake_openbsd_amd64";
-+    sha256 = "1g3yyrh2k5ifay293brin79zvshnl0ky1gxw5lwz8ivwzvhlwi3f";
-+  } else throw "platform ${stdenv.system} not supported!";
-+
-+  installPhase = ''
-+    install -D $src $out/bin/mmake
-+  '';
-+
-+  phases = [ "installPhase" ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/tj/mmake;
-+    description = "Mmake is a small program which wraps make to provide additional functionality, such as user-friendly help output, remote includes, and eventually more. It otherwise acts as a pass-through to standard make.";
-+    license = licenses.mit;
-+    platforms = [ "i686-openbsd" "x86_64-darwin" "i686-darwin" "x86_64-linux" "i686-linux" "x86_64-openbsd" ];
+@@ -1,40 +1,24 @@
+-{ stdenv, fetchurl }:
++{ stdenv, buildGoPackage, fetchFromGitHub, fetchhg, fetchbzr, fetchsvn }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "mmake-${version}";
++buildGoPackage rec {
++  name = "mmake-unstable-${version}";
+   version = "1.2.0";
+-  baseurl = "https://github.com/tj/mmake/releases/download/v${version}";
+ 
+-  src = if stdenv.system == "i686-linux" then fetchurl {
+-    url = "${baseurl}/mmake_linux_386";
+-    sha256 = "1sa1ilfjb4c6vbqc45l5qibvizkzp0sq41s4fj1r4gj9yw1sknf3";
+-  } else if stdenv.system == "x86_64-linux" then fetchurl {
+-    url = "${baseurl}/mmake_linux_amd64";
+-    sha256 = "15gnzir4lckm24m8k8ssw51a9sfmqawh4qh9gkcx1h9zdwc9xxcz";
+-  } else if stdenv.system == "i686-darwin" then fetchurl {
+-    url = "${baseurl}/mmake_darwin_386";
+-    sha256 = "0lg92dkdcbc0nf34qaw42n7rvhw8zqmbnjxdchrvnz6nlrwki0ix";
+-  } else if stdenv.system == "x86_64-darwin" then fetchurl {
+-    url = "${baseurl}/mmake_darwin_amd64";
+-    sha256 = "1g569mqqw6m9488mx6mmj5mxcc29nyqb22r935aj4kbbxijf2asc";
+-  } else if stdenv.system == "i686-openbsd" then fetchurl {
+-    url = "${baseurl}/mmake_openbsd_386";
+-    sha256 = "186k7f6mylkr210nsvsdsfq7x99wsvm9yy8awdp2in2z2bpd1nsm";
+-  } else if stdenv.system == "x86_64-openbsd" then fetchurl {
+-    url = "${baseurl}/mmake_openbsd_amd64";
+-    sha256 = "1g3yyrh2k5ifay293brin79zvshnl0ky1gxw5lwz8ivwzvhlwi3f";
+-  } else throw "platform ${stdenv.system} not supported!";
++  goPackagePath = "github.com/tj/mmake";
+ 
+-  installPhase = ''
+-    install -D $src $out/bin/mmake
+-  '';
++  src = fetchFromGitHub {
++    owner = "tj";
++    repo = "mmake";
++    rev = "v${version}";
++    sha256 = "1pyqgk04v0f7a28cwq9c40bd2cgrkrv4wqcijdzpgn4bqhrqab4f";
 +  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 38f874e62f43..6f807140adec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3275,6 +3275,8 @@ with pkgs;
  
-   mktorrent = callPackage ../tools/misc/mktorrent { };
+-  phases = [ "installPhase" ];
++  goDeps = ./deps.nix;
  
-+  mmake = callPackage ../tools/misc/mmake { };
-+
-   modemmanager = callPackage ../tools/networking/modemmanager {};
- 
-   modsecurity_standalone = callPackage ../tools/security/modsecurity { };
+   meta = with stdenv.lib; {
+     homepage = https://github.com/tj/mmake;
+     description = "Mmake is a small program which wraps make to provide additional functionality, such as user-friendly help output, remote includes, and eventually more. It otherwise acts as a pass-through to standard make.";
+     license = licenses.mit;
+-    platforms = [ "i686-openbsd" "x86_64-darwin" "i686-darwin" "x86_64-linux" "i686-linux" "x86_64-openbsd" ];
++    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/tools/misc/mmake/deps.nix b/pkgs/tools/misc/mmake/deps.nix
+new file mode 100644
+index 000000000000..0721ad0af608
+--- /dev/null
++++ b/pkgs/tools/misc/mmake/deps.nix
+@@ -0,0 +1,30 @@
++# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
++[
++  {
++    goPackagePath = "github.com/apex/log";
++    fetch = {
++      type = "git";
++      url = "https://github.com/apex/log";
++      rev = "0296d6eb16bb28f8a0c55668affcf4876dc269be";
++      sha256 = "067px84y73h60bai1yy6xqf2l05gq6zsp64fn58d4fwzk04aa16v";
++    };
++  }
++  {
++    goPackagePath = "github.com/pkg/errors";
++    fetch = {
++      type = "git";
++      url = "https://github.com/pkg/errors";
++      rev = "c605e284fe17294bda444b34710735b29d1a9d90";
++      sha256 = "1izjk4msnc6wn1mclg0ypa6i31zfwb1r3032k8q4jfbd57hp0bz6";
++    };
++  }
++  {
++    goPackagePath = "github.com/segmentio/go-env";
++    fetch = {
++      type = "git";
++      url = "https://github.com/segmentio/go-env";
++      rev = "ea0600a7760cd15ccca9057be4a87d68e95ee876";
++      sha256 = "0rgclbi0na5042cirr52lriwyb5a2rdpqx211zfwyrrvc3zq4lwq";
++    };
++  }
++]
