@@ -1,102 +1,75 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/64] python.pkgs.urrlib3: 1.20 -> 1.22
-Date: Sat, 02 Sep 2017 08:46:44 +0000
-Message-ID: <28884.patch.f3400b5ca929@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/64] python.pkgs.chardet: 2.3.0 -> 3.0.4
+Date: Sat, 02 Sep 2017 08:46:45 +0000
+Message-ID: <28884.patch.b4dbd7fdb8dd@nixpkgs.nixlore.dev>
 In-Reply-To: <28884@nixpkgs.nixlore.dev>
 References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/f3400b5ca9298ae0bb6bab25219debcccac41567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884/commits/b4dbd7fdb8ddb1d9dc00fc24bb616173ce6f801b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/urllib3/default.nix        | 32 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 33 +------------------
- 2 files changed, 33 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/development/python-modules/urllib3/default.nix
+ .../python-modules/chardet/default.nix        | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-------------
+ 2 files changed, 23 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/chardet/default.nix
 
-diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
+diff --git a/pkgs/development/python-modules/chardet/default.nix b/pkgs/development/python-modules/chardet/default.nix
 new file mode 100644
-index 000000000000..a23ae0f0b74e
+index 000000000000..7e50dca40660
 --- /dev/null
-+++ b/pkgs/development/python-modules/urllib3/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/chardet/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, coverage, tornado, mock, nose, psutil, pysocks }:
++, pytest, pytestrunner, hypothesis }:
 +
 +buildPythonPackage rec {
-+  pname = "urllib3";
-+  version = "1.22";
 +  name = "${pname}-${version}";
++  pname = "chardet";
++  version = "3.0.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0kyvc9zdlxr5r96bng5rhm9a6sfqidrbvvkz64s76qs5267dli6c";
++    sha256 = "1bpalpia6r5x1kknbk11p1fzph56fmmnp405ds8icksd3knr5aw4";
 +  };
 +
-+  NOSE_EXCLUDE = stdenv.lib.concatStringsSep "," [
-+    "test_headers" "test_headerdict" "test_can_validate_ip_san" "test_delayed_body_read_timeout"
-+    "test_timeout_errors_cause_retries" "test_select_multiple_interrupts_with_event"
-+  ];
-+
-+  checkPhase = ''
-+    nosetests -v --cover-min-percentage 1
-+  '';
-+
-+  doCheck = false;
-+
-+  buildInputs = [ coverage tornado mock nose psutil pysocks ];
++  buildInputs = [ pytest pytestrunner hypothesis ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A Python library for Dropbox's HTTP-based Core and Datastore APIs";
-+    homepage = https://www.dropbox.com/developers/core/docs;
-+    license = licenses.mit;
++    homepage = https://github.com/chardet/chardet;
++    description = "Universal encoding detector";
++    license = licenses.lgpl2;
++    maintainers = with maintainers; [ domenkozar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 97265230beb9..bcdcb07e5dc2 100644
+index bcdcb07e5dc2..aa3d8d438a3d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5347,38 +5347,7 @@ in {
+@@ -8713,21 +8713,7 @@ in {
      };
    };
  
--  urllib3 = let
--    disabled_tests = [
--      "test_headers" "test_headerdict" "test_can_validate_ip_san" "test_delayed_body_read_timeout"
--      "test_timeout_errors_cause_retries" "test_select_multiple_interrupts_with_event"
--    ];
--  in buildPythonPackage rec {
--    pname = "urllib3";
--    version = "1.20";
--    name = "${pname}-${version}";
+-  chardet = buildPythonPackage rec {
+-    name = "chardet-2.3.0";
 -
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "0bx76if7shzlyykmaj4fhjkir5bswc4fdx5r4q0lrn3q51p2pvwp";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/c/chardet/${name}.tar.gz";
+-      sha256 = "e53e38b3a4afe6d1132de62b7400a4ac363452dc5dfcf8d88e8e0cce663c68aa";
 -    };
--
--    NOSE_EXCLUDE=concatStringsSep "," disabled_tests;
--
--    checkPhase = ''
--      nosetests -v --cover-min-percentage 1
--    '';
--
--    doCheck = false;
--
--    buildInputs = with self; [ coverage tornado mock nose psutil pysocks ];
 -
 -    meta = {
--      description = "A Python library for Dropbox's HTTP-based Core and Datastore APIs";
--      homepage = https://www.dropbox.com/developers/core/docs;
--      license = licenses.mit;
+-      homepage = https://github.com/chardet/chardet;
+-      description = "Universal encoding detector";
+-      license = licenses.lgpl2;
+-      maintainers = with maintainers; [ domenkozar ];
 -    };
 -  };
--
-+  urllib3 = callPackage ../development/python-modules/urllib3 {};
++  chardet = callPackage ../development/python-modules/chardet { };
  
-   dropbox = buildPythonPackage rec {
-     name = "dropbox-${version}";
+   django = self.django_1_11;
+ 
