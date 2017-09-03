@@ -1,27 +1,37 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] secretstorage init at version 2.3.1
-Date: Sun, 03 Sep 2017 03:01:20 +0000
-Message-ID: <28916.rc136707277@nixpkgs.nixlore.dev>
-In-Reply-To: <28916.patch.ab2881a4754e@nixpkgs.nixlore.dev>
-References: <28916@nixpkgs.nixlore.dev> <28916.patch.ab2881a4754e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] photivo: fixes build with gcc6
+Date: Sun, 03 Sep 2017 03:02:23 +0000
+Message-ID: <28917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28916#discussion_r136707277
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28917
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    sha256 = "1xs35ywqxxriwhm79kvivad0hszcm4ah29v34vbshlqvc66qr171";
-> +  };
-> +
-> +  postPatch = "patchShebangs .";
-> +  propagatedBuildInputs = [ dbus-python cryptography ];
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
+###### Motivation for this change
+fixes build
 
-Did you want to add yourself as maintainer?
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28917
+base-commit: 35f89413e288f91837c625d38ac63eca9c2714b8
