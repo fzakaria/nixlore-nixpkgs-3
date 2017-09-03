@@ -1,15 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 1.8.3 -> 1.9.0
-Date: Sun, 03 Sep 2017 07:52:26 +0000
-Message-ID: <28909.merged.1504425146@nixpkgs.nixlore.dev>
-In-Reply-To: <28909@nixpkgs.nixlore.dev>
-References: <28909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.bayespy: init at 0.5.10
+Date: Sun, 03 Sep 2017 07:58:49 +0000
+Message-ID: <28919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28909
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28919
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca12bd7a3f50296bffa052040afb3e7a65474687.
+###### Motivation for this change
+
+Add BayesPy Python package.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28919
+base-commit: 0529e4d90885b4e911162e8f8be077ae22322eba
