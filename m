@@ -1,33 +1,37 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caps: fix build with gcc6
-Date: Sun, 03 Sep 2017 16:27:48 +0000
-Message-ID: <28941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caps: fix build with gcc6
+Date: Sun, 03 Sep 2017 16:27:49 +0000
+Message-ID: <28941.patch.3fb80a162348@nixpkgs.nixlore.dev>
+In-Reply-To: <28941@nixpkgs.nixlore.dev>
+References: <28941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28941/commits/3fb80a16234896a82dc782e5cb48e62cdbee7d15
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix build with gcc6, related to https://github.com/NixOS/nixpkgs/issues/28643
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/caps/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28941
-base-commit: 1791b436911339d5d95cf70d6a725beeae446492
+diff --git a/pkgs/applications/audio/caps/default.nix b/pkgs/applications/audio/caps/default.nix
+index b50042912715..27724bc28e99 100644
+--- a/pkgs/applications/audio/caps/default.nix
++++ b/pkgs/applications/audio/caps/default.nix
+@@ -6,6 +6,14 @@ stdenv.mkDerivation rec {
+     url = "http://www.quitte.de/dsp/caps_${version}.tar.bz2";
+     sha256 = "081zx0i2ysw5nmy03j60q9j11zdlg1fxws81kwanncdgayxgwipp";
+   };
++
++  patches = [
++    (fetchurl {
++      url = "https://anonscm.debian.org/cgit/pkg-multimedia/caps.git/plain/debian/patches/0001-Avoid-ambiguity-in-div-invocation.patch";
++      sha256 = "1b1pb5yfskiw8zi1lkj572l2ajpirh4amq538vggwvlpv1fqfway";
++    })
++  ];
++
+   configurePhase = ''
+     echo "PREFIX = $out" > defines.make
+   '';
