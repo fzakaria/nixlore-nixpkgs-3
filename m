@@ -1,26 +1,37 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-install ignores command line flags depending on order
-Date: Sun, 03 Sep 2017 00:49:17 +0000
-Message-ID: <28913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jigdo: fix gcc build failures
+Date: Sun, 03 Sep 2017 00:50:37 +0000
+Message-ID: <28914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28913
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28914
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+renames a constant in a source file because SIZE_WIDTH is a gcc 6 macro.
 
-I tried to run from a live CD: `nixos-install --chroot --root /mnt/nixos` to chroot into an existing nixos installation, as described in [here](https://nixos.org/nix-dev/2014-December/015248.html).
+Related to #28643
 
-It complained `installation not finished; cannot chroot into installation directory`.
+###### Things done
 
-After some code reading I figured that this is because the order of command line flags matters: There is a `break` in [this code](https://github.com/NixOS/nixpkgs/blob/eef209569f7fa735ee45f0d37f2694bfe9c7aa0b/nixos/modules/installer/tools/nixos-install.sh#L60-L65) that ignores all arguments past `--chroot`.
-
-Running `nixos-install --root /mnt/nixos --chroot` instead (with `--chroot` being the _last_ argument) works.
-
-I suspect that `break` is wrong.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28913
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28914
+base-commit: 35f89413e288f91837c625d38ac63eca9c2714b8
