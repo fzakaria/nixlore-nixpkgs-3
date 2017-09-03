@@ -1,41 +1,64 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] secretstorage init at version 2.3.1
-Date: Sun, 03 Sep 2017 02:52:13 +0000
-Message-ID: <28916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Adds secretstorage python module
+Date: Sun, 03 Sep 2017 02:52:14 +0000
+Message-ID: <28916.patch.4fabbcef1354@nixpkgs.nixlore.dev>
+In-Reply-To: <28916@nixpkgs.nixlore.dev>
+References: <28916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28916/commits/4fabbcef13540b0a45bc39e662c04c6a6603e90c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A program I use (i3pystatus) has modules depending on this python module (via the keyring python module).
-https://pypi.python.org/pypi/SecretStorage
-
-I've tested it through:
-`nix-shell -p python36Packages.keyring -p python36Packages.secretstorage -I ~/nixpkgs --command "keyring set gmail password"`
-This is my first PR to nixpkgs so this might need more work. I'll try to look into the sandboxing thing.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/secretstorage/default.nix  | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/secretstorage/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28916
-base-commit: fefdc00c525e8da8f4edadd5caabbb086c1d5e69
+diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
+new file mode 100644
+index 000000000000..5144efe16657
+--- /dev/null
++++ b/pkgs/development/python-modules/secretstorage/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, lib, pkgs, buildPythonPackage, dbus-python, python, cryptography }:
++
++buildPythonPackage rec {
++  pname = "secretstorage";
++  version = "2.3.1";
++  name = "${pname}-${version}";
++
++  src = pkgs.fetchFromGitHub {
++    owner = "mitya57";
++    repo = "secretstorage";
++    rev = "2636a47b45aff51a21dfaf1cbd9f1f3c1347f7f4";
++    sha256 = "1xs35ywqxxriwhm79kvivad0hszcm4ah29v34vbshlqvc66qr171";
++  };
++
++  postPatch = "patchShebangs .";
++  propagatedBuildInputs = [ dbus-python cryptography ];
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/mitya57/secretstorage";
++    description = "Python bindings to FreeDesktop.org Secret Service API";
++    license = lib.licenses.bsdOriginal;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0d89d6bd8d76..6049cbd35e9a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -21364,6 +21364,8 @@ in {
+     };
+   };
+ 
++  secretstorage = callPackage ../development/python-modules/secretstorage { };
++
+   semantic = buildPythonPackage rec {
+     name = "semantic-1.0.3";
+ 
