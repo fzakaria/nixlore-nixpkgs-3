@@ -1,68 +1,64 @@
 From: "Josef Kemetmueller" <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] pythonPackages.click-plugins: init at 1.0.3
-Date: Sun, 03 Sep 2017 21:11:01 +0000
-Message-ID: <28953.patch.d25edeb3ee26@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] pythonPackages.cligq: init at 0.4.0
+Date: Sun, 03 Sep 2017 21:11:02 +0000
+Message-ID: <28953.patch.4d70d536183c@nixpkgs.nixlore.dev>
 In-Reply-To: <28953@nixpkgs.nixlore.dev>
 References: <28953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28953/commits/d25edeb3ee26d8bab17ede29555f23ee92f559da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28953/commits/4d70d536183c01a54b083db0309157ce522ea86a
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/click-plugins/default.nix  | 29 +++++++++++++++++++
+ .../python-modules/cligj/default.nix          | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/click-plugins/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cligj/default.nix
 
-diff --git a/pkgs/development/python-modules/click-plugins/default.nix b/pkgs/development/python-modules/click-plugins/default.nix
+diff --git a/pkgs/development/python-modules/cligj/default.nix b/pkgs/development/python-modules/cligj/default.nix
 new file mode 100644
-index 000000000000..3ae8537c6c09
+index 000000000000..12b597f36984
 --- /dev/null
-+++ b/pkgs/development/python-modules/click-plugins/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/cligj/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv, buildPythonPackage, fetchPypi,
-+  click, pytest
++  click
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "click-plugins";
-+  version = "1.0.3";
++  pname = "cligj";
++  version = "0.4.0";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1ifphgaw5mmcdnqd0qfnmrbm62q3k6p573aff4cxgpyjxmz5xk3s";
++    sha256 = "0m1zic66nay2rymfa9krd3jfpyajxjnbmzw7c2q764aw9ychgb8j";
 +  };
 +
 +  propagatedBuildInputs = [
 +    click
 +  ];
 +
-+  checkInputs = [
-+    pytest
-+  ];
-+
 +  meta = with stdenv.lib; {
-+    description = "An extension module for click to enable registering CLI commands";
-+    homepage = https://github.com/click-contrib/click-plugins;
++    description = "Click params for commmand line interfaces to GeoJSON";
++    homepage = https://github.com/mapbox/cligj;
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ knedlsepp ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d37c7bef7e1b..f9599beddc25 100644
+index f9599beddc25..eaad744c8bf2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3042,6 +3042,8 @@ in {
+@@ -3071,6 +3071,8 @@ in {
      };
    };
  
-+  click-plugins = callPackage ../development/python-modules/click-plugins {};
++  cligj = callPackage ../development/python-modules/cligj { };
 +
-   click-threading = buildPythonPackage rec {
-     version = "0.4.2";
-     name = "click-threading-${version}";
+   clepy = buildPythonPackage rec {
+     name = "clepy-0.3.20";
+ 
