@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gitlab: 8.17.6 -> 9.4.5
-Date: Sat, 02 Sep 2017 21:33:56 +0000
-Message-ID: <27159.c326770528@nixpkgs.nixlore.dev>
-In-Reply-To: <27159@nixpkgs.nixlore.dev>
-References: <27159@nixpkgs.nixlore.dev>
+Subject: Re: emacsWithPackages uses dependencies from wrong package set
+Date: Sun, 03 Sep 2017 08:15:45 +0000
+Message-ID: <27083.c326791035@nixpkgs.nixlore.dev>
+In-Reply-To: <27083@nixpkgs.nixlore.dev>
+References: <27083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27159#issuecomment-326770528
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27083#issuecomment-326791035
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged in eedffc52777d9ff6c5a7fce2f07fa41916c569ca and fixed by downgrading bundler to 1.14, cc @peterhoeg, @cstrahan, @manveru, @zimbatm
+This isn't specific to ```counsel-projetile``` - I have noticed that a number of other packages also pull in the wrong dependencies causing emacs to add both stable and unstable versions to the load path which obviously gives a range of fun to troubleshoot errors when the wrong version is being loaded.
