@@ -1,56 +1,50 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python.pkgs.secretstorage: nitpicks
-Date: Sun, 03 Sep 2017 02:52:15 +0000
-Message-ID: <28916.patch.1e22b70ab7a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Added myself as a maintainer
+Date: Sun, 03 Sep 2017 02:52:16 +0000
+Message-ID: <28916.patch.ab2881a4754e@nixpkgs.nixlore.dev>
 In-Reply-To: <28916@nixpkgs.nixlore.dev>
 References: <28916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28916/commits/1e22b70ab7a218d7554ee6a62575778800ba55ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28916/commits/ab2881a4754e29edfbc1ea1e907b6ad216f70b74
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/secretstorage/default.nix       | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ lib/maintainers.nix                                       | 1 +
+ pkgs/development/python-modules/secretstorage/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index ea1cff03fe2e..e2ee441d9ddf 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -577,6 +577,7 @@
+   tavyc = "Octavian Cerna <octavian.cerna@gmail.com>";
+   ltavard = "Laure Tavard <laure.tavard@univ-grenoble-alpes.fr>";
+   teh = "Tom Hunger <tehunger@gmail.com>";
++  teto = "Matthieu Coudron <mcoudron@hotmail.com>";
+   telotortium = "Robert Irelan <rirelan@gmail.com>";
+   thall = "Niclas Thall <niclas.thall@gmail.com>";
+   thammers = "Tobias Hammerschmidt <jawr@gmx.de>";
 diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
-index 5144efe16657..a4ac688c0435 100644
+index a4ac688c0435..e37e87f7d88e 100644
 --- a/pkgs/development/python-modules/secretstorage/default.nix
 +++ b/pkgs/development/python-modules/secretstorage/default.nix
-@@ -1,25 +1,27 @@
--{ stdenv, lib, pkgs, buildPythonPackage, dbus-python, python, cryptography }:
-+{ stdenv, fetchFromGitHub, buildPythonPackage
-+, dbus-python, cryptography }:
- 
- buildPythonPackage rec {
-   pname = "secretstorage";
-   version = "2.3.1";
-   name = "${pname}-${version}";
- 
--  src = pkgs.fetchFromGitHub {
-+  src = fetchFromGitHub {
-     owner = "mitya57";
-     repo = "secretstorage";
--    rev = "2636a47b45aff51a21dfaf1cbd9f1f3c1347f7f4";
--    sha256 = "1xs35ywqxxriwhm79kvivad0hszcm4ah29v34vbshlqvc66qr171";
-+    rev = version;
-+    sha256 = "1sjd2jjbxgkkxyrfwx89x0hsnn39w2cr2qkxbg1iz52znr4sqism";
+@@ -13,7 +13,6 @@ buildPythonPackage rec {
+     sha256 = "1sjd2jjbxgkkxyrfwx89x0hsnn39w2cr2qkxbg1iz52znr4sqism";
    };
  
-   postPatch = "patchShebangs .";
+-  postPatch = "patchShebangs .";
    propagatedBuildInputs = [ dbus-python cryptography ];
--  doCheck = false;
-+
-+  doCheck = false; # requires dbus session
  
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/mitya57/secretstorage";
+   doCheck = false; # requires dbus session
+@@ -23,5 +22,6 @@ buildPythonPackage rec {
      description = "Python bindings to FreeDesktop.org Secret Service API";
--    license = lib.licenses.bsdOriginal;
-+    license = licenses.bsdOriginal;
+     license = licenses.bsdOriginal;
      platforms = platforms.linux;
++    maintainer = with maintainers; [ teto ];
    };
  }
