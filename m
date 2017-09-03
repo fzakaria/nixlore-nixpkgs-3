@@ -1,36 +1,43 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jfbview: 0.5.3 -> 0.5.4
-Date: Sun, 03 Sep 2017 00:04:18 +0000
-Message-ID: <28912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jfbview: 0.5.3 -> 0.5.4
+Date: Sun, 03 Sep 2017 00:04:19 +0000
+Message-ID: <28912.patch.2fdb8f9b8f55@nixpkgs.nixlore.dev>
+In-Reply-To: <28912@nixpkgs.nixlore.dev>
+References: <28912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28912/commits/2fdb8f9b8f5511b117b8c2396c056a7ecfd275e4
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes build for gcc6 for jfbview and jfbpdf
-
-related to #28643
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/jfbview/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28912
-base-commit: 35f89413e288f91837c625d38ac63eca9c2714b8
+diff --git a/pkgs/os-specific/linux/jfbview/default.nix b/pkgs/os-specific/linux/jfbview/default.nix
+index 6a0706106625..310cdbd1eee8 100644
+--- a/pkgs/os-specific/linux/jfbview/default.nix
++++ b/pkgs/os-specific/linux/jfbview/default.nix
+@@ -15,15 +15,17 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "${package}-${version}";
+-  version = "0.5.3";
++  version = "0.5.4";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "18iyvisslqp5ibhix00j4y7q8fmf2a79chflimc78xf52x4m2p5q";
+-    rev = version;
+     repo = "JFBView";
+     owner = "jichu4n";
++    rev = version;
++    sha256 = "0p12b5n07yfkmfswjdb3a4c5c50jcphl030n3i71djcq4jjvrxlw";
+   };
+ 
++  hardeningDisable = [ "format" ];
++
+   buildInputs = [
+     freetype harfbuzz jbig2dec libjpeg libX11 mujs mupdf ncurses openjpeg
+     openssl
