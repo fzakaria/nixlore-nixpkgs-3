@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.bayespy: init at 0.5.10
-Date: Sun, 03 Sep 2017 08:21:26 +0000
-Message-ID: <28919.c326791281@nixpkgs.nixlore.dev>
-In-Reply-To: <28919@nixpkgs.nixlore.dev>
-References: <28919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Desmume: fix gcc6
+Date: Sun, 03 Sep 2017 08:21:49 +0000
+Message-ID: <28667.c326791303@nixpkgs.nixlore.dev>
+In-Reply-To: <28667@nixpkgs.nixlore.dev>
+References: <28667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28919#issuecomment-326791281
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28667#issuecomment-326791303
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there something wrong with running the tests on the source package? It seemed to fix image dimension problems as well.
+Maybe call it something containing 0.9.11 so that 0.10 is later recongnized as a fresher version? (also, does it work now?)
