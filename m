@@ -1,45 +1,36 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.nginx.virtualHosts: invalid example
-Date: Sun, 03 Sep 2017 10:55:35 +0000
-Message-ID: <28926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logkeys module: init
+Date: Sun, 03 Sep 2017 10:56:48 +0000
+Message-ID: <28927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28926
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28927
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The example given for services.nginx.virtualHosts seems to conflict with with the assertion:
-```
-          {
-            "hydra.example.com" = {
-              addSSL = true;
-              forceSSL = true;
-              enableACME = true;
-              locations."/" = {
-                proxyPass = "http://localhost:3000";
-              };
-            };
-          };
-```
-```
-        assertion = all (conf: with conf;
-          !(addSSL && (onlySSL || enableSSL)) &&
-          !(forceSSL && (onlySSL || enableSSL)) &&
-          !(addSSL && forceSSL)
-        ) (attrValues virtualHosts);
-        message = ''
-          Options services.nginx.service.virtualHosts.<name>.addSSL,
-          services.nginx.virtualHosts.<name>.onlySSL and services.nginx.virtualHosts.<name>.forceSSL
-          are mutually exclusive.
-        '';
-```
-The example combines addSSL with forceSSL which will not pass the assertion.
-Additionally I was unable to find the reason behind this changed behavior (and did not expect a commit titled "nginx module: clean up SSL/listen handling" to introduce breaking changes ;) ).
+###### Motivation for this change
 
-Ping @globin
+Global keylogging
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28926
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28927
+base-commit: 7889758c12bfddd36cc9b385df3dc9fe4386b2bb
