@@ -1,25 +1,37 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emscripten package should have a setup hook to set EMSCRIPTEN_ROOT_PATH and EMSCRIPTEN
-Date: Sun, 03 Sep 2017 12:21:11 +0000
-Message-ID: <28929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nestopia: 1.46.2 -> 1.47
+Date: Sun, 03 Sep 2017 12:24:24 +0000
+Message-ID: <28930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28929
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28930
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Emscripten makes use of these 2 variables when integrating with cmake, it's easy to set it up now:
+###### Motivation for this change
+fixes build with gcc6.
 
-```
-EMSCRIPTEN_ROOT_PATH='${emscripten}/share/emscripten'
-EMSCRIPTEN='${emscripten}/share/emscripten'
-```
+related to #28643
 
-https://github.com/kripken/emscripten/search?utf8=%E2%9C%93&q=EMSCRIPTEN_ROOT_PATH&type=
+###### Things done
 
-I would create a PR, but I'm not fully sure how to write setup hooks atm.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/28929
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28930
+base-commit: 97a2cd07481beef15f3e286f64a8a40b918e30de
