@@ -1,72 +1,94 @@
 From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] adms: init at 2.3.6
-Date: Sun, 03 Sep 2017 18:23:40 +0000
-Message-ID: <28948.patch.df1d5a482736@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qucs: 0.0.18 -> 0.0.19
+Date: Sun, 03 Sep 2017 18:23:41 +0000
+Message-ID: <28948.patch.00753e078d3a@nixpkgs.nixlore.dev>
 In-Reply-To: <28948@nixpkgs.nixlore.dev>
 References: <28948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28948/commits/df1d5a482736a96075eced4a936a1c6774bad128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28948/commits/00753e078d3ae073fdefb6130df0be7519e20576
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/electronics/adms/default.nix      | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 +++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/science/electronics/adms/default.nix
+ .../science/electronics/qucs/cmakelists.patch | 34 +++++++++++++++++++
+ .../science/electronics/qucs/default.nix      | 19 +++++++----
+ 2 files changed, 47 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/applications/science/electronics/qucs/cmakelists.patch
 
-diff --git a/pkgs/applications/science/electronics/adms/default.nix b/pkgs/applications/science/electronics/adms/default.nix
+diff --git a/pkgs/applications/science/electronics/qucs/cmakelists.patch b/pkgs/applications/science/electronics/qucs/cmakelists.patch
 new file mode 100644
-index 000000000000..d4ec974007cf
+index 000000000000..27066f09c84e
 --- /dev/null
-+++ b/pkgs/applications/science/electronics/adms/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, libtool, autoreconfHook, flex, bison, gperf,
-+  libxml2, perl, perlPackages, gd }:
-+
-+stdenv.mkDerivation rec {
-+  version = "2.3.6";
-+  name = "adms-${version}";
-+
++++ b/pkgs/applications/science/electronics/qucs/cmakelists.patch
+@@ -0,0 +1,34 @@
++diff --git i/qucs-core/CMakeLists.txt w/qucs-core/CMakeLists.txt
++index 2dbbd41..d174b50 100644
++--- i/qucs-core/CMakeLists.txt
+++++ w/qucs-core/CMakeLists.txt
++@@ -158,26 +158,9 @@ ENDIF()
++ 
++ #
++ # Need Bison
++-#
++-# This is a HACK to get arround a PATH issue with Qt Creator on OSX.
++-# It seams impossible to pass a custom PATH to Qt Creator on OSX, ie, cannot prepend `/usr/local/bin/` for intance.
++-# The FIND_PACKAGE fails. For now we provide a fallback with a custom FIND_PROGRAM. The variable BISON_DIR is also available.
++-IF(WIN32)
++-  FIND_PACKAGE(BISON 2.4 REQUIRED)
++-  IF(BISON_FOUND)
++-    #MESSAGE(STATUS "Found bison: ${BISON_EXECUTABLE} / Version: ${BISON_VERSION}" )
++-  ENDIF()
++-ELSE()  # Linux, OSX
++-  # use -DBISON_DIR=/path/ to provide the path to bison
++-  FIND_PROGRAM( BISON_EXECUTABLE bison
++-    PATHS /usr/local/bin/ /opt/local/bin/ /usr/bin ${BISON_DIR}
++-    DOC "bison path"
++-    NO_DEFAULT_PATH )
++-  IF(BISON_EXECUTABLE )
++-    MESSAGE(STATUS "Found bison: " ${BISON_EXECUTABLE})
++-  ELSE()
++-	  MESSAGE(FATAL_ERROR "Unable to find bison. Try to provide -DBISON_DIR=[path]")
++-  ENDIF()
+++FIND_PACKAGE(BISON 2.4 REQUIRED)
+++IF(BISON_FOUND)
+++  #MESSAGE(STATUS "Found bison: ${BISON_EXECUTABLE} / Version: ${BISON_VERSION}" )
++ ENDIF()
++ 
++ #
+diff --git a/pkgs/applications/science/electronics/qucs/default.nix b/pkgs/applications/science/electronics/qucs/default.nix
+index 6d89d9e52715..1a5fbf90d10b 100644
+--- a/pkgs/applications/science/electronics/qucs/default.nix
++++ b/pkgs/applications/science/electronics/qucs/default.nix
+@@ -1,16 +1,23 @@
+-{stdenv, fetchurl, flex, bison, qt4, libX11 }:
++{stdenv, fetchFromGitHub, flex, bison, qt4, libX11, cmake, gperf, adms }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "qucs-0.0.18";
++  version = "0.0.19";
++  name = "qucs-${version}";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/qucs/${name}.tar.gz";
+-    sha256 = "3609a18b57485dc9f19886ac6694667f3251702175bd1cbbbea37981b2c482a7";
 +  src = fetchFromGitHub {
 +    owner = "Qucs";
-+    repo = "adms";
-+    rev = "release-${version}";
-+    sha256 = "1pcwq5khzdq4x33lid9hq967gv78dr5i4f2sk8m8rwkfqb9vdzrg";
-+  };
++    repo = "qucs";
++    rev = "qucs-${version}";
++    sha256 = "106h3kjyg7c0hkmzkin7h8fcl32n60835121b2qqih8ixi6r5id6";
+   };
+ 
+   QTDIR=qt4;
+ 
+-  buildInputs = [ flex bison qt4 libX11 ];
++  patches = [
++    ./cmakelists.patch
++  ];
 +
-+  buildInputs = [ autoreconfHook flex bison gperf libxml2 perl gd perlPackages.XMLLibXML ];
-+  configureFlags = [ "--enable-maintainer-mode" ];
-+
-+  meta = {
-+    description = "automatic device model synthesizer";
-+    homepage = https://github.com/Qucs/adms;
-+    license = stdenv.lib.licenses.gpl3;
-+    maintainers = with stdenv.lib.maintainers; [disassembler];
-+    platforms = with stdenv.lib.platforms; linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 05663bb8977b..ce1177c2facb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18409,6 +18409,8 @@ with pkgs;
++  buildInputs = [ flex bison qt4 libX11 cmake gperf adms ];
  
-   ### SCIENCE / ELECTRONICS
- 
-+  adms = callPackage ../applications/science/electronics/adms { };
-+
-   eagle = callPackage ../applications/science/electronics/eagle { };
- 
-   caneda = callPackage ../applications/science/electronics/caneda { };
-@@ -18432,6 +18434,7 @@ with pkgs;
- 
-   qucs = callPackage ../applications/science/electronics/qucs { };
- 
-+
-   xoscope = callPackage ../applications/science/electronics/xoscope { };
- 
- 
+   meta = {
+     description = "Integrated circuit simulator";
