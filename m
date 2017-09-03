@@ -1,15 +1,36 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: 0.34pre -> 0.91
-Date: Sun, 03 Sep 2017 18:46:30 +0000
-Message-ID: <28950.c326823461@nixpkgs.nixlore.dev>
-In-Reply-To: <28950@nixpkgs.nixlore.dev>
-References: <28950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ardour: fix desktop file icon path
+Date: Sun, 03 Sep 2017 18:47:30 +0000
+Message-ID: <28951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28950#issuecomment-326823461
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28951
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couldn't test `qrenderdoc` since it apparently insists on building against Qt 5.9.0 whereas KDE plasma is using 5.9.1 and it claims those are not compatible. If someone knows how to work around that, any help is very appreciated.
+###### Motivation for this change
+
+Currently the desktop file has no icon as the path where they are stored changed.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28951
+base-commit: c23654b2ed827986a7efe16f50f0653256628b24
