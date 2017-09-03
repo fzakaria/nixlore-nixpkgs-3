@@ -1,36 +1,42 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "The Admin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker module: add overlay to kernelModule if overlay is storage driver
-Date: Sun, 03 Sep 2017 10:38:37 +0000
-Message-ID: <28924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker module: add overlay to kernelModule if overlay is storage driver
+Date: Sun, 03 Sep 2017 10:38:38 +0000
+Message-ID: <28924.patch.f09b92947232@nixpkgs.nixlore.dev>
+In-Reply-To: <28924@nixpkgs.nixlore.dev>
+References: <28924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28924/commits/f09b929472329d3f2f89e2e9ae28e48e225d0c4b
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add overlay to kernel modules by default if user chooses overlay or overlay2 docker storage driver.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/docker.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28924
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index 5a8a0e27436f..f5ed2909ef97 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -170,7 +170,6 @@ in
+         };
+       };
+ 
+-
+       systemd.services.docker-prune = {
+         description = "Prune docker resources";
+ 
+@@ -185,6 +184,11 @@ in
+ 
+         startAt = optional cfg.autoPrune.enable cfg.autoPrune.dates;
+       };
++
++      boot.kernelModules =
++        (optional (
++          cfg.storageDriver == "overlay" || cfg.storageDriver == "overlay2"
++        ) "overlay");
+     }
+   ]);
+ 
