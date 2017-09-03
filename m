@@ -1,27 +1,20 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.geopandas: init at 0.3.0
-Date: Sun, 03 Sep 2017 21:21:59 +0000
-Message-ID: <28953.rc136726625@nixpkgs.nixlore.dev>
-In-Reply-To: <28953.rc136726609@nixpkgs.nixlore.dev>
-References: <28953@nixpkgs.nixlore.dev> <28953.rc136726609@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 17.09
+Date: Sun, 03 Sep 2017 22:09:48 +0000
+Message-ID: <28643.c326834421@nixpkgs.nixlore.dev>
+In-Reply-To: <28643@nixpkgs.nixlore.dev>
+References: <28643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28953#discussion_r136726625
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28643#issuecomment-326834421
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    pandas
-> +    shapely
-> +    fiona
-> +    descartes
-> +    pyproj
-> +  ];
-> +
-> +  meta = {
+Working on it... Tried upgrading to 4.x which compiled but broke other
+packages. I'll add a gtkhtml4 library tonight...
 
-Uh yeah. I'll do that!
+I also have a new xiphos build I haven't pushed yet that builds from latest
+GitHub release that needs some more deps. I'll try to get it pushed
+tomorrow.
