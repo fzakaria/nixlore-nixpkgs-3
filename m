@@ -1,36 +1,61 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "The Admin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logkeys module: init
-Date: Sun, 03 Sep 2017 10:56:48 +0000
-Message-ID: <28927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logkeys module: init
+Date: Sun, 03 Sep 2017 10:56:49 +0000
+Message-ID: <28927.patch.cdb003805266@nixpkgs.nixlore.dev>
+In-Reply-To: <28927@nixpkgs.nixlore.dev>
+References: <28927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28927/commits/cdb0038052662731a8fa25058ae8a3d6fd72999d
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Global keylogging
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix           |  1 +
+ nixos/modules/services/misc/logkeys.nix | 23 +++++++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 nixos/modules/services/misc/logkeys.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28927
-base-commit: 7889758c12bfddd36cc9b385df3dc9fe4386b2bb
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index adb21f7b7d95..04d25c371e66 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -304,6 +304,7 @@
+   #./services/misc/ihaskell.nix
+   ./services/misc/irkerd.nix
+   ./services/misc/jackett.nix
++  ./services/misc/logkeys.nix
+   ./services/misc/leaps.nix
+   ./services/misc/mantisbt.nix
+   ./services/misc/mathics.nix
+diff --git a/nixos/modules/services/misc/logkeys.nix b/nixos/modules/services/misc/logkeys.nix
+new file mode 100644
+index 000000000000..6051c884465d
+--- /dev/null
++++ b/nixos/modules/services/misc/logkeys.nix
+@@ -0,0 +1,23 @@
++{ config, lib, ... }:
++
++with lib;
++
++let
++  cfg = config.services.logkeys;
++in {
++  options.services.logkeys = {
++    enable = mkEnableOption "logkeys service";
++  };
++
++  config = mkIf cfg.enable {
++    systemd.services.logkeys = {
++      description = "LogKeys Keylogger Daemon";
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        ExecStart = "${pkgs.logkeys}/bin/logkeys -s";
++        ExecStop = "${pkgs.logkeys}/bin/logkeys -k";
++        Type = "forking";
++      };
++    };
++  };
++}
