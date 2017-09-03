@@ -1,33 +1,37 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mps: 1.115.0 -> 1.116.0
-Date: Sun, 03 Sep 2017 16:33:11 +0000
-Message-ID: <28942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mps: 1.115.0 -> 1.116.0
+Date: Sun, 03 Sep 2017 16:33:12 +0000
+Message-ID: <28942.patch.e3a76bedca5a@nixpkgs.nixlore.dev>
+In-Reply-To: <28942@nixpkgs.nixlore.dev>
+References: <28942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28942/commits/e3a76bedca5ac6b49c75dccf6f6d95c6941c0328
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to most recent upstream release, 1.115.0 doesn't build with gcc6. Related to https://github.com/NixOS/nixpkgs/issues/28643.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+1.115.0 doesn't build with gcc6
 ---
+ pkgs/development/libraries/mps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28942
-base-commit: c23654b2ed827986a7efe16f50f0653256628b24
+diff --git a/pkgs/development/libraries/mps/default.nix b/pkgs/development/libraries/mps/default.nix
+index d99544cb2abe..852946e7e40f 100644
+--- a/pkgs/development/libraries/mps/default.nix
++++ b/pkgs/development/libraries/mps/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mps-${version}";
+-  version = "1.115.0";
++  version = "1.116.0";
+ 
+   src = fetchurl {
+     url    = "http://www.ravenbrook.com/project/mps/release/${version}/mps-kit-${version}.tar.gz";
+-    sha256 = "156xdl16r44nn8svnrgfaklwrgpc3y0rxzqyp0jbdp55c6rlfl6l";
++    sha256 = "1k7vnanpgawnj84x2xs6md57pfib9p7c3acngqzkl3c2aqw8qay0";
+   };
+ 
+   buildInputs = [ autoreconfHook sqlite ];
