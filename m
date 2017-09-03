@@ -1,80 +1,67 @@
 From: "Josef Kemetmueller" <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] pythonPackages.fiona: init at 1.7.9
-Date: Sun, 03 Sep 2017 21:11:04 +0000
-Message-ID: <28953.patch.aad9a691ab89@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] pythonPackages.geopandas: init at 0.3.0
+Date: Sun, 03 Sep 2017 21:11:05 +0000
+Message-ID: <28953.patch.05ac3f95209e@nixpkgs.nixlore.dev>
 In-Reply-To: <28953@nixpkgs.nixlore.dev>
 References: <28953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28953/commits/aad9a691ab8905031c499f6cabd7284e596a079d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28953/commits/05ac3f95209ed3b233191c9ffe6123c542726259
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fiona/default.nix          | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/fiona/default.nix
+ .../python-modules/geopandas/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/geopandas/default.nix
 
-diff --git a/pkgs/development/python-modules/fiona/default.nix b/pkgs/development/python-modules/fiona/default.nix
+diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
 new file mode 100644
-index 000000000000..42e8e423bdda
+index 000000000000..c048f9d01ed6
 --- /dev/null
-+++ b/pkgs/development/python-modules/fiona/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/geopandas/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv, buildPythonPackage, fetchPypi,
-+  six, cligj, munch, click-plugins, enum34, pytest, nose,
-+  gdal
-+}:
++  pandas, shapely, fiona, descartes, pyproj }:
 +
 +buildPythonPackage rec {
-+  pname = "Fiona";
-+  version = "1.7.9";
++  pname = "geopandas";
++  version = "0.3.0";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1fmdgpfnifaqfqwkfiwkpk19wmpi9avmh8a7jqylqi578jvp3fwi";
++    sha256 = "02wj58aqyq1nr0axz2vci72zvpkmalrj570lrndqqvai7qmb6fz6";
 +  };
 +
-+  buildInputs = [
-+    gdal
-+  ];
-+
 +  propagatedBuildInputs = [
-+    six
-+    cligj
-+    munch
-+    click-plugins
-+    enum34
++    pandas
++    shapely
++    fiona
++    descartes
++    pyproj
 +  ];
-+
-+  checkInputs = [
-+    pytest
-+    nose
-+  ];
-+
-+  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "OGR's neat, nimble, no-nonsense API for Python";
-+    homepage = http://toblerity.org/fiona/;
++    description = "Python geospatial data analysis framework";
++    homepage = https://geopandas.org;
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ knedlsepp ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ea0527d8cc22..80dcfa5662f5 100644
+index 80dcfa5662f5..1b7c2746830a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9917,6 +9917,8 @@ in {
-     };
+@@ -10725,6 +10725,8 @@ in {
+ 
    };
  
-+  fiona = callPackage ../development/python-modules/fiona { gdal = pkgs.gdal; };
++  geopandas = callPackage ../development/python-modules/geopandas { };
 +
-   flake8 = callPackage ../development/python-modules/flake8 { };
+   gevent-websocket = buildPythonPackage rec {
+     name = "gevent-websocket-0.9.3";
  
-   flake8-blind-except = callPackage ../development/python-modules/flake8-blind-except { };
