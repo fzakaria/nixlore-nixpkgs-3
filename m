@@ -1,26 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker module: add overlay to kernelModule if overlay is storage driver
-Date: Sun, 03 Sep 2017 14:52:52 +0000
-Message-ID: <28924.rc136718579@nixpkgs.nixlore.dev>
-In-Reply-To: <28924.patch.f09b92947232@nixpkgs.nixlore.dev>
-References: <28924@nixpkgs.nixlore.dev> <28924.patch.f09b92947232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-cursor-theme: init at 2016011
+Date: Sun, 03 Sep 2017 14:54:32 +0000
+Message-ID: <28923.merged.1504450472@nixpkgs.nixlore.dev>
+In-Reply-To: <28923@nixpkgs.nixlore.dev>
+References: <28923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28924#discussion_r136718579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28923
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -185,6 +184,11 @@ in
->  
->          startAt = optional cfg.autoPrune.enable cfg.autoPrune.dates;
->        };
-> +
-> +      boot.kernelModules =
-> +        (optional (
-> +          cfg.storageDriver == "overlay" || cfg.storageDriver == "overlay2"
-> +        ) "overlay");
-
-Should this not be automatically loaded, if `mount -t overlay` is used?
+Merged into master as c5880c08ab332e2d12617db55a4800d492cdf0e8.
