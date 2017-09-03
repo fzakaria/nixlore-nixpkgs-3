@@ -1,36 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renderdoc: 0.34pre -> 0.91
-Date: Sun, 03 Sep 2017 18:45:13 +0000
-Message-ID: <28950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: 0.34pre -> 0.91
+Date: Sun, 03 Sep 2017 18:45:14 +0000
+Message-ID: <28950.c326823390@nixpkgs.nixlore.dev>
+In-Reply-To: <28950@nixpkgs.nixlore.dev>
+References: <28950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28950
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28950#issuecomment-326823390
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream got updated.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28950
-base-commit: c23654b2ed827986a7efe16f50f0653256628b24
+@jansol, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ttuegel to be a potential reviewer.
