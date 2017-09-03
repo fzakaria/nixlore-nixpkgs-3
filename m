@@ -1,60 +1,52 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nestopia: fix icon theme
-Date: Sun, 03 Sep 2017 12:24:26 +0000
-Message-ID: <28930.patch.4b10de818280@nixpkgs.nixlore.dev>
-In-Reply-To: <28930@nixpkgs.nixlore.dev>
-References: <28930@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[Discussion]_On_updating_Leksah_=E2=80=94_and_packages_that_def?= =?utf-8?q?ine_nontrivial_default.nix_in_their_repo?=
+Date: Sun, 03 Sep 2017 12:27:27 +0000
+Message-ID: <28931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28930/commits/4b10de818280f0d8feeafeaf4c150fcbacefba17
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28931
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/nestopia/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+## Issue description
 
-diff --git a/pkgs/misc/emulators/nestopia/default.nix b/pkgs/misc/emulators/nestopia/default.nix
-index 1da4b040a75b..ef4485ef33fa 100644
---- a/pkgs/misc/emulators/nestopia/default.nix
-+++ b/pkgs/misc/emulators/nestopia/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, SDL2, alsaLib, gtk3, mesa_glu,
--  makeWrapper, mesa, libarchive, libao, unzip, xdg_utils, gsettings_desktop_schemas,
--  epoxy, gdk_pixbuf
-+{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, SDL2, alsaLib, gtk3, mesa_glu
-+, makeWrapper, mesa, libarchive, libao, unzip, xdg_utils, gsettings_desktop_schemas
-+, epoxy, gdk_pixbuf, gnome3, wrapGAppsHook
- }:
- 
- stdenv.mkDerivation rec {
-@@ -20,7 +20,6 @@ stdenv.mkDerivation rec {
-   hardeningDisable = [ "format" ];
- 
-   buildInputs = [
--    pkgconfig
-     SDL2
-     alsaLib
-     epoxy
-@@ -28,12 +27,17 @@ stdenv.mkDerivation rec {
-     gdk_pixbuf
-     mesa_glu
-     mesa
--    makeWrapper
-     libarchive
-     libao
-     unzip
-     xdg_utils
--    gsettings_desktop_schemas
-+    gnome3.adwaita-icon-theme
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+    makeWrapper
-+    wrapGAppsHook
-   ];
- 
-   installPhase = ''
+Nixpkgs’ Leksah definition is broken.
+
+In Leksah itself, we’ve got a non-trivial `default.nix`, which you can see here:
+
+* https://github.com/leksah/leksah/blob/8ed4ea9ff78218c9fad5c3fd27d6632a125e5379/default.nix
+* https://github.com/leksah/leksah/blob/8ed4ea9ff78218c9fad5c3fd27d6632a125e5379/shell.nix
+
+There, `nix-build` run from the root directory works well, providing a working `bin/leksah`.
+
+Now, for example, in _my_ `configuration.nix` I do:
+
+```nix
+{
+  environment.systemPackages = with pkgs; [
+    # Leksah
+    (import (fetchFromGitHub {
+      owner = "leksah";
+      repo = "leksah";
+      rev = "8ed4ea9ff78218c9fad5c3fd27d6632a125e5379";
+      sha256 = "0wh7gx3gqjbvj15zs5n9v033zd33zl466w787pyfrzzz16jaxy8k";
+      fetchSubmodules = true;
+    }) {})
+  ];
+}
+```
+
+And this works well — for _my_ desktop machine.
+
+Nixpkgs don’t want to allow “import-from-derivation”, cf.
+* @peti in https://github.com/NixOS/nixpkgs/pull/24853#issuecomment-293992238,
+* @shlevy in https://github.com/shlevy/rfcs/blob/6d3bc9f9f960079e2120030376f50c35cf783e88/rfcs/0008-readonly-recursive-nix.md#alternatives.
+
+So my question is: what to do here?
+
+_Copy-pasting_ Leksah’s `default.nix` to Nixpkgs each time it changes seems a rather… bad idea?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28931
