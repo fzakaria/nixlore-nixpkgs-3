@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv-setup: fix substituteAll with set -eu
-Date: Sun, 03 Sep 2017 14:26:46 +0000
-Message-ID: <28799.c326808234@nixpkgs.nixlore.dev>
-In-Reply-To: <28799@nixpkgs.nixlore.dev>
-References: <28799@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[Discussion]_On_updating_Leksah_=E2=80=94_and_packages_that?= =?utf-8?q?_define_nontrivial_default.nix_in_their_repo?=
+Date: Sun, 03 Sep 2017 14:36:03 +0000
+Message-ID: <28931.c326808742@nixpkgs.nixlore.dev>
+In-Reply-To: <28931@nixpkgs.nixlore.dev>
+References: <28931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28799#issuecomment-326808234
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28931#issuecomment-326808742
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @orivej!
+Why is Nixpkgs's auto-generated definition for leksah broken?
