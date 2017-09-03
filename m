@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Higan: 103 -> 104
-Date: Sun, 03 Sep 2017 16:04:03 +0000
-Message-ID: <28940.c326813770@nixpkgs.nixlore.dev>
-In-Reply-To: <28940@nixpkgs.nixlore.dev>
-References: <28940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nestopia: 1.46.2 -> 1.47
+Date: Sun, 03 Sep 2017 16:13:25 +0000
+Message-ID: <28930.merged.1504455205@nixpkgs.nixlore.dev>
+In-Reply-To: <28930@nixpkgs.nixlore.dev>
+References: <28930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28940#issuecomment-326813770
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28930
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @vcunat and @aske to be potential reviewers.
+Merged into master as 52c99ad6164907c8d235030663de1c5d1ed40478.
