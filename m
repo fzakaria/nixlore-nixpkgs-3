@@ -1,15 +1,26 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfbview: 0.5.3 -> 0.5.4
-Date: Sun, 03 Sep 2017 00:04:20 +0000
-Message-ID: <28912.c326775915@nixpkgs.nixlore.dev>
-In-Reply-To: <28912@nixpkgs.nixlore.dev>
-References: <28912@nixpkgs.nixlore.dev>
+Subject: nixos-install ignores command line flags depending on order
+Date: Sun, 03 Sep 2017 00:49:17 +0000
+Message-ID: <28913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28912#issuecomment-326775915
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28913
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@disassembler, thanks for your PR! By analyzing the history of the files in this pull request, we identified @nckx, @joachifm and @vrthra to be potential reviewers.
+## Issue description
+
+I tried to run from a live CD: `nixos-install --chroot --root /mnt/nixos` to chroot into an existing nixos installation, as described in [here](https://nixos.org/nix-dev/2014-December/015248.html).
+
+It complained `installation not finished; cannot chroot into installation directory`.
+
+After some code reading I figured that this is because the order of command line flags matters: There is a `break` in [this code](https://github.com/NixOS/nixpkgs/blob/eef209569f7fa735ee45f0d37f2694bfe9c7aa0b/nixos/modules/installer/tools/nixos-install.sh#L60-L65) that ignores all arguments past `--chroot`.
+
+Running `nixos-install --root /mnt/nixos --chroot` instead (with `--chroot` being the _last_ argument) works.
+
+I suspect that `break` is wrong.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28913
