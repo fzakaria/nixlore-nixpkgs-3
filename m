@@ -1,15 +1,23 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffoscope: 77 -> 85
-Date: Mon, 04 Sep 2017 03:01:38 +0000
-Message-ID: <28785.c326855838@nixpkgs.nixlore.dev>
-In-Reply-To: <28785@nixpkgs.nixlore.dev>
-References: <28785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rawtherapee: 5.0-r1 -> 5.2
+Date: Mon, 04 Sep 2017 05:39:06 +0000
+Message-ID: <28920.rc136746957@nixpkgs.nixlore.dev>
+In-Reply-To: <28920.rc136712642@nixpkgs.nixlore.dev>
+References: <28920@nixpkgs.nixlore.dev> <28920.rc136712642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28785#issuecomment-326855838
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28920#discussion_r136746957
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI I bisected the breakage of the test in `libarchive-c`; it's caused by f9f9749fd2a7b75bea9660a60634965de98bac88, so cc @fpletz.
+> diff --git a/pkgs/applications/graphics/rawtherapee/default.nix b/pkgs/applications/graphics/rawtherapee/default.nix
+> @@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
+>  
+>    cmakeFlags = [
+>      "-DPROC_TARGET_NUMBER=2"
+> +    "-DCACHE_NAME_SUFFIX=\"\""
+> +    "-DCMAKE_BUILD_TYPE=\"release\""
+
+Will fix it this evening, thanks!
