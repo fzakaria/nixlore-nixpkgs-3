@@ -1,37 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networking.wireguard.interfaces.<name>.peers.*.allowedIPs shouldn't create routes
-Date: Mon, 04 Sep 2017 21:28:16 +0000
-Message-ID: <29001@nixpkgs.nixlore.dev>
+Subject: Re: building GHC with nix-shell errors on macOS 10.12
+Date: Mon, 04 Sep 2017 21:30:27 +0000
+Message-ID: <28997.c327030340@nixpkgs.nixlore.dev>
+In-Reply-To: <28997@nixpkgs.nixlore.dev>
+References: <28997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29001
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28997#issuecomment-327030340
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+It's a tool suitable for various purposes &ndash; with `-A` or with `-p` or with custom `shell.nix`, for example.
 
-The option `networking.wireguard.interfaces.<name>.peers.*.allowedIPs` defines which source addresses a peer may deliver traffic from. NixOS currently creates routes from these allowedIPs entries.
-
-Adding a route is problematic when the interface just provides a transfer network to other networks. Setting `AllowedIPs` to `0.0.0.0/0` will for example get you a default device route, which messes with other default routes and breaks internet connectivity.
-
-### Steps to reproduce
-
-1. Set `allowedIPs` to `[ "0.0.0.0/0" "::/0" ];`
-2. Spot the default routes in the main table:
-```
-# ip -4 r | grep wg-foobar
-default dev wg-foobar scope link
-# ip -6 r | grep wg-foobar
-default dev wg-foobar metric 1024 pref medium
-```
-## Technical details
-
-* System: 18.03-pre114421.799435b7ca (Impala)
-* Nix version: 1.11.4
-* Nixpkgs version: 18.03pre114421.799435b7ca
-* Sandboxing enabled: yes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29001
+Most of the differences from the real build are just conscious choices, as you don't want to be in an isolated temporary directory, you don't want to unpack the source or other phases ran automatically, you may want your `$PATH` or not (`--pure`), etc.   Occasionally I think I saw an unintentional difference, i.e. probably a bug.
