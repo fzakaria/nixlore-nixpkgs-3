@@ -1,40 +1,36 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] py3status: 3.0 -> 3.6
-Date: Mon, 04 Sep 2017 14:49:52 +0000
-Message-ID: <28976.patch.36ee9dcf7028@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] i3: 4.13 -> 4.14
+Date: Mon, 04 Sep 2017 14:49:53 +0000
+Message-ID: <28976.patch.ce3872516273@nixpkgs.nixlore.dev>
 In-Reply-To: <28976@nixpkgs.nixlore.dev>
 References: <28976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28976/commits/36ee9dcf7028f567ac26cafe627ed9ce70899d75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28976/commits/ce38725162733952611de7bfb5b9eb8ebdf19c1c
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/window-managers/i3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc3faa099efd..f3c3e310a918 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8352,14 +8352,15 @@ in {
+diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
+index df7ba69c5c5f..1de1fb46d6d9 100644
+--- a/pkgs/applications/window-managers/i3/default.nix
++++ b/pkgs/applications/window-managers/i3/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "i3-${version}";
+-  version = "4.13";
++  version = "4.14";
+ 
+   src = fetchurl {
+     url = "http://i3wm.org/downloads/${name}.tar.bz2";
+-    sha256 = "12ngz32swh9n85xy0cz1lq16aqi9ys5hq19v589q9a97wn1k3hcl";
++    sha256 = "1mm5jazwv4dz3k8vl1lfrcw86agpws5k9lmav1ly51qvmzivsfmf";
    };
  
-   py3status = buildPythonPackage rec {
--    version = "3.0";
-+    version = "3.6";
-     name = "py3status-${version}";
-     src = pkgs.fetchFromGitHub {
-       owner = "ultrabug";
-       repo = "py3status";
-       rev = version;
--      sha256 = "1mnl0rfbnimcpp7q9hva0x9jfa58j4nc27r9kvaii8869kzssw48";
-+      sha256 = "01qvrwgkphb0lr7g9dm0hncbxcds05kg4qgbsrvnc7d5j2vhfdkr";
-     };
-+    doCheck = false;
-     propagatedBuildInputs = with self; [ requests ];
-     prePatch = ''
-       sed -i -e "s|\[\"acpi\"|\[\"${pkgs.acpi}/bin/acpi\"|" py3status/modules/battery_level.py
+   nativeBuildInputs = [ which pkgconfig makeWrapper ];
