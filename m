@@ -1,31 +1,15 @@
-From: "Frank Doepper" <woffs@woffs.de>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] circumvent hdaps name clash
-Date: Mon, 04 Sep 2017 07:45:40 +0000
-Message-ID: <28962.patch.a54009510cf9@nixpkgs.nixlore.dev>
-In-Reply-To: <28962@nixpkgs.nixlore.dev>
-References: <28962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update homepage link of Mumble
+Date: Mon, 04 Sep 2017 08:31:43 +0000
+Message-ID: <28956.merged.1504513903@nixpkgs.nixlore.dev>
+In-Reply-To: <28956@nixpkgs.nixlore.dev>
+References: <28956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28962/commits/a54009510cf91e36b9d198959081cdc2d923df5a
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28956
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/tp_smapi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/tp_smapi/default.nix b/pkgs/os-specific/linux/tp_smapi/default.nix
-index 2da828888040..4fc14a04eeab 100644
---- a/pkgs/os-specific/linux/tp_smapi/default.nix
-+++ b/pkgs/os-specific/linux/tp_smapi/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     install -v -D -m 644 thinkpad_ec.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/firmware/thinkpad_ec.ko"
-     install -v -D -m 644 tp_smapi.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/firmware/tp_smapi.ko"
--    install -v -D -m 644 hdaps.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/firmware/hdaps.ko"
-+    install -v -D -m 644 hdaps.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/firmware/hdapsd.ko"
-   '';
- 
-   dontStrip = true;
+Merged into master as 65e6a7e0ec99524b1d1f778c3dc87259c8ea5b2c.
