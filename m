@@ -1,15 +1,17 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: fix desktop file icon path
-Date: Mon, 04 Sep 2017 11:08:53 +0000
-Message-ID: <28951.merged.1504523333@nixpkgs.nixlore.dev>
-In-Reply-To: <28951@nixpkgs.nixlore.dev>
-References: <28951@nixpkgs.nixlore.dev>
+Subject: Re: How to install NixOS through Nix (from other GNU/Linux) ?
+Date: Mon, 04 Sep 2017 13:20:53 +0000
+Message-ID: <28928.c326962039@nixpkgs.nixlore.dev>
+In-Reply-To: <28928@nixpkgs.nixlore.dev>
+References: <28928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28951
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28928#issuecomment-326962039
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da3640ec56d2466144844ff14d07c81ebcb15349.
+You may be interested in these instructions:
+https://github.com/elitak/nixos-infect/blob/master/nixos-infect#L193
+But personally, I've never tried to install nixos-install on non-nixos.
