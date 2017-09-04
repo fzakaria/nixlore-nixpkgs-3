@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix eval
-Date: Mon, 04 Sep 2017 15:38:29 +0000
-Message-ID: <28978.merged.1504539509@nixpkgs.nixlore.dev>
-In-Reply-To: <28978@nixpkgs.nixlore.dev>
-References: <28978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proggyfonts: fix output hash
+Date: Mon, 04 Sep 2017 15:46:43 +0000
+Message-ID: <28979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28978
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28979
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7483832263c60d01a38dc506cc3bbe2364c6666d.
+See PR #28960 for details about the problem. There is some
+non-determinism surrounding copies of the Speedy/Speedy11 font, so
+deleting one makes it deterministic again without losing anything.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28979
+base-commit: 967077537b42fffca3a81a3af3a228d1864fd61e
