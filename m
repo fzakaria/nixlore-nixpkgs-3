@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libctemplate: remove 2.2
-Date: Mon, 04 Sep 2017 13:16:16 +0000
-Message-ID: <28971.c326961061@nixpkgs.nixlore.dev>
-In-Reply-To: <28971@nixpkgs.nixlore.dev>
-References: <28971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfpx: fix build with gcc6
+Date: Mon, 04 Sep 2017 13:25:11 +0000
+Message-ID: <28972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28971#issuecomment-326961061
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28972
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@disassembler, thanks for your PR! By analyzing the history of the files in this pull request, we identified @lethalman and @dezgeg to be potential reviewers.
+###### Motivation for this change
+uses gentoo patch for gcc6 fixes.
+
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28972
+base-commit: 52341c03e80a594f49ddeaf86e78da6e834c6bb7
