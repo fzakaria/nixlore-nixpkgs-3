@@ -1,55 +1,74 @@
 From: "SLNOS" <anonymous@wired>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] firefoxPackages: add `extraMakeFlags` to common builder, fix official branding handling
-Date: Mon, 04 Sep 2017 20:29:26 +0000
-Message-ID: <28999.patch.a681afb8f1ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] firefoxPackages: tor-browser: reorganize expression
+Date: Mon, 04 Sep 2017 20:29:27 +0000
+Message-ID: <28999.patch.513341434c35@nixpkgs.nixlore.dev>
 In-Reply-To: <28999@nixpkgs.nixlore.dev>
 References: <28999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28999/commits/a681afb8f1ab80e6c7a3fb587d49b15c2d3739c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28999/commits/513341434c3573c4c18ec4340d90b5a087d64aee
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/firefox/common.nix         | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ .../networking/browsers/firefox/packages.nix  | 36 +++++++++++--------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index be24dd4a3762..de19e6118511 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -1,5 +1,5 @@
- { pname, version, updateScript ? null
--, src, patches ? [], extraConfigureFlags ? [], overrides ? {}, meta
-+, src, patches ? [], extraConfigureFlags ? [], extraMakeFlags ? [], overrides ? {}, meta
- , isTorBrowserLike ? false }:
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index fa34b18ee49c..20874ee030c1 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -45,20 +45,9 @@ rec {
+     };
+   } {};
  
- { lib, stdenv, pkgconfig, pango, perl, python, zip, libIDL
-@@ -43,7 +43,7 @@
- # option. However, in Firefox's case, those binaries may not be
- # distributed without permission from the Mozilla Foundation, see
- # http://www.mozilla.org/foundation/trademarks/.
--, enableOfficialBranding ? false
-+, enableOfficialBranding ? isTorBrowserLike
- }:
+-  tor-browser = common rec {
+-    pname = "tor-browser";
+-    version = "6.5.2";
+-    isTorBrowserLike = true;
+-    extraConfigureFlags = [ "--disable-loop" ];
+-
+-    # FIXME: fetchFromGitHub is not ideal, unpacked source is >900Mb
+-    src = fetchFromGitHub {
+-      owner = "SLNOS";
+-      repo  = "tor-browser";
+-      rev   = "tor-browser-45.8.0esr-6.5-2";
+-      sha256 = "0vbcp1qlxjlph0dqibylsyvb8iah3lnzdxc56hllpvbn51vrp39j";
+-    };
++} // (let
  
- assert stdenv.cc ? libc && stdenv.cc.libc != null;
-@@ -158,6 +158,16 @@ stdenv.mkDerivation (rec {
-   ++ lib.optional enableOfficialBranding "--enable-official-branding"
-   ++ extraConfigureFlags;
- 
-+  preBuild = lib.optionalString (enableOfficialBranding && isTorBrowserLike) ''
-+    buildFlagsArray=("MOZ_APP_DISPLAYNAME=Tor Browser")
-+  '';
++  commonAttrs = {
+     overrides = {
+       unpackPhase = ''
+         # fetchFromGitHub produces ro sources, root dir gets a name that
+@@ -102,9 +91,26 @@ rec {
+       homepage = https://www.torproject.org/projects/torbrowser.html;
+       platforms = lib.platforms.linux;
+     };
+-  } {
++  };
 +
-+  makeFlags = lib.optionals enableOfficialBranding [
-+    "MOZILLA_OFFICIAL=1"
-+    "BUILD_OFFICIAL=1"
-+  ]
-+  ++ extraMakeFlags;
++in rec {
 +
-   enableParallelBuilding = true;
++  tor-browser = common (rec {
++    pname = "tor-browser";
++    version = "6.5.2";
++    isTorBrowserLike = true;
++    extraConfigureFlags = [ "--disable-loop" ];
++
++    # FIXME: fetchFromGitHub is not ideal, unpacked source is >900Mb
++    src = fetchFromGitHub {
++      owner = "SLNOS";
++      repo  = "tor-browser";
++      rev   = "tor-browser-45.8.0esr-6.5-2";
++      sha256 = "0vbcp1qlxjlph0dqibylsyvb8iah3lnzdxc56hllpvbn51vrp39j";
++    };
++  } // commonAttrs) {
+     stdenv = overrideCC stdenv gcc5;
+     ffmpegSupport = false;
+   };
  
-   preInstall = ''
+-}
++})
