@@ -1,51 +1,32 @@
-From: "Gabriel Gonzalez" <Gabriel439@gmail.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Statically link `dhall-*` executables
-Date: Mon, 04 Sep 2017 04:59:54 +0000
-Message-ID: <28961.patch.a66fdbec3ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <28961@nixpkgs.nixlore.dev>
-References: <28961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tp_smapi with hdaps
+Date: Mon, 04 Sep 2017 07:45:38 +0000
+Message-ID: <28962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28961/commits/a66fdbec3ba95a65c6dda20c07daa49bb6d428cc
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28962
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change statically links the `dhall-*` family of executables so that
-they start up more quickly on NixOS.  This also updates the `dhallToNix`
-utility to use the statically linked `dhall-to-nix` executable
----
- pkgs/top-level/all-packages.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Motivation for this change
+To get hdapsd working, the hdaps kernel module is needed.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ea23c44b76b5..95b4c0f80a4e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -94,7 +94,7 @@ with pkgs;
-   cmark = callPackage ../development/libraries/cmark { };
- 
-   dhallToNix = callPackage ../build-support/dhall-to-nix.nix {
--    inherit (haskellPackages) dhall-nix;
-+    inherit dhall-nix;
-   };
- 
-   diffPlugins = (callPackage ../build-support/plugins.nix {}).diffPlugins;
-@@ -6210,6 +6210,16 @@ with pkgs;
- 
-   clooj = callPackage ../development/interpreters/clojure/clooj.nix { };
- 
-+  dhall = haskell.lib.justStaticExecutables haskellPackages.dhall;
-+
-+  dhall-nix = haskell.lib.justStaticExecutables haskellPackages.dhall-nix;
-+
-+  dhall-bash = haskell.lib.justStaticExecutables haskellPackages.dhall-bash;
-+
-+  dhall-json = haskell.lib.justStaticExecutables haskellPackages.dhall-json;
-+
-+  dhall-text = haskell.lib.justStaticExecutables haskellPackages.dhall-text;
-+
-   beam = callPackage ./beam-packages.nix { };
- 
-   inherit (beam.interpreters)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28962
+base-commit: 601bd604031790c7f623d738072bed38ee7724ea
