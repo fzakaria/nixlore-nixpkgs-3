@@ -1,15 +1,15 @@
-From: "mjhoy" <mjhoy@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building GHC with nix-shell errors on macOS 10.12
-Date: Mon, 04 Sep 2017 20:35:56 +0000
-Message-ID: <28997.c327025264@nixpkgs.nixlore.dev>
-In-Reply-To: <28997@nixpkgs.nixlore.dev>
-References: <28997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: fix on Darwin
+Date: Mon, 04 Sep 2017 20:41:48 +0000
+Message-ID: <28980.c327025785@nixpkgs.nixlore.dev>
+In-Reply-To: <28980@nixpkgs.nixlore.dev>
+References: <28980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28997#issuecomment-327025264
-X-GitHub-Login: mjhoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28980#issuecomment-327025785
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Hmm, I might just not understand the purpose of nix-shell.
+10.13 works too
