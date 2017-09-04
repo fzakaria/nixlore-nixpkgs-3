@@ -1,15 +1,15 @@
-From: "nc6" <nc6@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Enable multiple outputs for haskell packages.
-Date: Mon, 04 Sep 2017 11:37:51 +0000
-Message-ID: <27209.c326940971@nixpkgs.nixlore.dev>
-In-Reply-To: <27209@nixpkgs.nixlore.dev>
-References: <27209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: make listen addresses configurable
+Date: Mon, 04 Sep 2017 12:21:59 +0000
+Message-ID: <27403.c326949660@nixpkgs.nixlore.dev>
+In-Reply-To: <27403@nixpkgs.nixlore.dev>
+References: <27403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27209#issuecomment-326940971
-X-GitHub-Login: nc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27403#issuecomment-326949660
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Nothing failing to build (that I can see) due to problems introduced by this PR.
+Killing `virtualHosts.port` in favor of `virtualHost.listen` deserves a release-note entry and possible a renamedOption entry as it breaks module compatibility with 17.03
