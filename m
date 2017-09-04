@@ -1,33 +1,31 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreutils: fix on Darwin
-Date: Mon, 04 Sep 2017 18:17:27 +0000
-Message-ID: <28991.patch.4951f1f01c30@nixpkgs.nixlore.dev>
-In-Reply-To: <28991@nixpkgs.nixlore.dev>
-References: <28991@nixpkgs.nixlore.dev>
+Subject: Re: Enabling networking.networkmanager introduces 5s pause during boot
+Date: Mon, 04 Sep 2017 18:46:00 +0000
+Message-ID: <28987.c327014212@nixpkgs.nixlore.dev>
+In-Reply-To: <28987@nixpkgs.nixlore.dev>
+References: <28987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28991/commits/4951f1f01c30d57e535efa2c7991d5181434794f
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28987#issuecomment-327014212
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch doesn't apply because it's already applied upstream
----
- pkgs/tools/misc/coreutils/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+It seems it's dbus that's hanging when trying to talk to nscd. The same issue gets triggered with hardware.pulseaudio.enable and here's what shows up in strace of dbus-daemon:
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 142859e7f55c..3960fd155c77 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -24,8 +24,7 @@ stdenv.mkDerivation rec {
-   # FIXME needs gcc 4.9 in bootstrap tools
-   hardeningDisable = [ "stackprotector" ];
- 
--  patches = optional hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch
--    ++ optional hostPlatform.isDarwin stdenv.secure-format-patch;
-+  patches = optional hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
- 
-   # The test tends to fail on btrfs and maybe other unusual filesystems.
-   postPatch = optionalString (!hostPlatform.isDarwin) ''
+```
+577   18:24:18.802532 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 6
+577   18:24:18.802560 connect(6, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = 0
+577   18:24:18.802580 sendto(6, "\2\0\0\0\0\0\0\0\6\0\0\0pulse\0", 18, MSG_NOSIGNAL, NULL, 0) = 18
+577   18:24:18.802602 poll([{fd=6, events=POLLIN|POLLERR|POLLHUP}], 1, 5000) = 0 (Timeout)
+577   18:24:23.807822 close(6)          = 0
+```
+
+I'm guessing that's somehow related to:
+
+```
+Unknown username "pulse" in message bus configuration file
+```
+
+message that appears in journalctl right after the pause.
