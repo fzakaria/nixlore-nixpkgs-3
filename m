@@ -1,32 +1,31 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhall: add a static top-level executable for dhall
-Date: Mon, 04 Sep 2017 19:59:54 +0000
-Message-ID: <28994.patch.4df9f6de9719@nixpkgs.nixlore.dev>
-In-Reply-To: <28994@nixpkgs.nixlore.dev>
-References: <28994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: add Kerberos support
+Date: Mon, 04 Sep 2017 20:00:47 +0000
+Message-ID: <28995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28994/commits/4df9f6de9719591c5c7fac1e990050a72265c7d3
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28995
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Gabriel439
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75554d82d95b..9a05d224a811 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -93,6 +93,8 @@ with pkgs;
- 
-   cmark = callPackage ../development/libraries/cmark { };
- 
-+  dhall = haskell.lib.justStaticExecutables haskellPackages.dhall;
-+
-   dhallToNix = callPackage ../build-support/dhall-to-nix.nix {
-     inherit (haskellPackages) dhall-nix;
-   };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28995
+base-commit: f01f86c5ca1b78244af9a1385282c0e7c5f6d2ad
