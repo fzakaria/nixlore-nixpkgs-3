@@ -1,38 +1,51 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Gabriel Gonzalez" <Gabriel439@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Statically link `dhall-*` executables
-Date: Mon, 04 Sep 2017 04:59:53 +0000
-Message-ID: <28961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Statically link `dhall-*` executables
+Date: Mon, 04 Sep 2017 04:59:54 +0000
+Message-ID: <28961.patch.a66fdbec3ba9@nixpkgs.nixlore.dev>
+In-Reply-To: <28961@nixpkgs.nixlore.dev>
+References: <28961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28961/commits/a66fdbec3ba95a65c6dda20c07daa49bb6d428cc
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This change statically links the `dhall-*` family of executables so that
 they start up more quickly on NixOS.  This also updates the `dhallToNix`
 utility to use the statically linked `dhall-to-nix` executable
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28961
-base-commit: ebce795c5c6d5d156783cff389194ab6e6c7eba5
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea23c44b76b5..95b4c0f80a4e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -94,7 +94,7 @@ with pkgs;
+   cmark = callPackage ../development/libraries/cmark { };
+ 
+   dhallToNix = callPackage ../build-support/dhall-to-nix.nix {
+-    inherit (haskellPackages) dhall-nix;
++    inherit dhall-nix;
+   };
+ 
+   diffPlugins = (callPackage ../build-support/plugins.nix {}).diffPlugins;
+@@ -6210,6 +6210,16 @@ with pkgs;
+ 
+   clooj = callPackage ../development/interpreters/clojure/clooj.nix { };
+ 
++  dhall = haskell.lib.justStaticExecutables haskellPackages.dhall;
++
++  dhall-nix = haskell.lib.justStaticExecutables haskellPackages.dhall-nix;
++
++  dhall-bash = haskell.lib.justStaticExecutables haskellPackages.dhall-bash;
++
++  dhall-json = haskell.lib.justStaticExecutables haskellPackages.dhall-json;
++
++  dhall-text = haskell.lib.justStaticExecutables haskellPackages.dhall-text;
++
+   beam = callPackage ./beam-packages.nix { };
+ 
+   inherit (beam.interpreters)
