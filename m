@@ -1,21 +1,39 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Slic3r: 1.2.9 -> 1.3.0-dev
-Date: Mon, 04 Sep 2017 01:28:03 +0000
-Message-ID: <28958.c326846708@nixpkgs.nixlore.dev>
-In-Reply-To: <28958@nixpkgs.nixlore.dev>
-References: <28958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-pomodoro: Update for compatibility with GNOME 3.24
+Date: Mon, 04 Sep 2017 03:04:44 +0000
+Message-ID: <28959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28958#issuecomment-326846708
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28959
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CI build fails because of a dependency (Boost::Geometry::Utils) that cannot be built.  This actually seems to be the same error that I had to fix in the Slic3r package, but I don't know how to fix it for Boost::Geometry::Utils.
+The app itself works fine. The extension does not load due to missing schemas, even though they are listed in dconf-editor:
+```
+$ journalctl | tail
+Extension "pomodoro@arun.codito.in" had error: Schema org.gnome.pomodoro.preferences could not be found for extension pomodoro@arun.codito.in. Please check your installation.
+```
+In order to fix this you must add the package to `services.xserver.desktopManager.gnome3.sessionPath` like other extensions.
 
-The problem is that the final linking step of the perl xs stuff is performed with "ld" instead of "g++" or "gcc". I fixed it in this PR for slic3r by manually exporting LD="g++", but it seems to be a general problem.
+###### Things done
 
-The symptom is a compilation error with "undefined reference to __dso_handle".
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Edit**: This has been addressed in c24820db93afe3dbffba2d9031c0c496029e363d
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28959
+base-commit: 6972a3083367e1e45cbcacea19b4bc43b46b10db
