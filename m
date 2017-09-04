@@ -1,27 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.geopandas: init at 0.3.0
-Date: Mon, 04 Sep 2017 07:23:10 +0000
-Message-ID: <28953.rc136757773@nixpkgs.nixlore.dev>
-In-Reply-To: <28953.rc136753701@nixpkgs.nixlore.dev>
-References: <28953@nixpkgs.nixlore.dev> <28953.rc136753701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix magic-wormhole
+Date: Mon, 04 Sep 2017 07:27:15 +0000
+Message-ID: <28947.c326886209@nixpkgs.nixlore.dev>
+In-Reply-To: <28947@nixpkgs.nixlore.dev>
+References: <28947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28953#discussion_r136757773
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28947#issuecomment-326886209
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -21672,8 +21682,12 @@ in {
->        export LANG="en_US.UTF-8";
->      '';
->  
-> -    patchPhase = ''
-> -      sed -i "s|_lgeos = load_dll('geos_c', fallbacks=.*)|_lgeos = load_dll('geos_c', fallbacks=['${pkgs.geos}/lib/libgeos_c.so'])|" shapely/geos.py
-> +    patchPhase = let
-> +      libgeos = if stdenv.isDarwin then "libgeos_c.dylib" else "libgeos_c.so";
+Thanks for the feedback, I'll make those fixes.
 
-I initially wanted to do it like that. However I realized that it can only be applied to the `libgeos_c` case, since for `libc` we actually need to link against the `libc.so.6` version, as `libc.so` is a linker ASCII text file which `load_dll` cannot deal with.
-So I decided to be consistent and bind both `libgeos` and `libc`.
-If you prefer to use `sharedLibraryExtension` in the libgeos-case, I can change it to that.
+About the package upgrades, I understand you, but I don't think that's a good approach. I believe it makes the total workload much greater for everybody. Now I have a problem that I can't test my changes to package X because some package Y is in a broken state. And when I try to fix Y, I can't do it because some other package Z is also broken. I think it would be much less work for everybody if the person writing the package upgrade also made sure it worked (to some extent at least). If someone doesn't have time for that, perhaps he/she can ask others. For instance, the actual package maintainer probably and if none of those, some other group of general package maintainers. Or if there's a lot packages to upgrade, perhaps some call for that: one issue listing everything that should be upgraded and then pinging everyone that's a potential volunteer and then the work can be shared in that issue. Or something better. Anyway, I deeply appreciate your significant efforts for nixpkgs.
