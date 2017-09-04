@@ -1,34 +1,33 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmatheval: use guile 2.0
-Date: Mon, 04 Sep 2017 13:39:42 +0000
-Message-ID: <28973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmatheval: use guile 2.0
+Date: Mon, 04 Sep 2017 13:39:43 +0000
+Message-ID: <28973.patch.66edcdc7342f@nixpkgs.nixlore.dev>
+In-Reply-To: <28973@nixpkgs.nixlore.dev>
+References: <28973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28973/commits/66edcdc7342f1f32134c9c48588bdfd8f29acb26
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-uses guile 2.0 for build.
-
-Related to #28643
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28973
-base-commit: da3640ec56d2466144844ff14d07c81ebcb15349
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2f342294929..b6a69320e67f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9109,7 +9109,9 @@ with pkgs;
+ 
+   libmatchbox = callPackage ../development/libraries/libmatchbox { };
+ 
+-  libmatheval = callPackage ../development/libraries/libmatheval { };
++  libmatheval = callPackage ../development/libraries/libmatheval {
++    guile = guile_2_0;
++  };
+ 
+   libmatthew_java = callPackage ../development/libraries/java/libmatthew-java { };
+ 
