@@ -1,36 +1,27 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] i3: 4.13 -> 4.14
-Date: Mon, 04 Sep 2017 14:49:53 +0000
-Message-ID: <28976.patch.ce3872516273@nixpkgs.nixlore.dev>
-In-Reply-To: <28976@nixpkgs.nixlore.dev>
-References: <28976@nixpkgs.nixlore.dev>
+Subject: Support for Zulu on AArch64
+Date: Mon, 04 Sep 2017 14:57:50 +0000
+Message-ID: <28977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28976/commits/ce38725162733952611de7bfb5b9eb8ebdf19c1c
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28977
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+Now that NixOS supports AArch64 (IE on the Raspberry Pi 3) I'd like to use Zulu. However, the existing derivation only supports x86 based systems. 
 
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index df7ba69c5c5f..1de1fb46d6d9 100644
---- a/pkgs/applications/window-managers/i3/default.nix
-+++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "i3-${version}";
--  version = "4.13";
-+  version = "4.14";
- 
-   src = fetchurl {
-     url = "http://i3wm.org/downloads/${name}.tar.bz2";
--    sha256 = "12ngz32swh9n85xy0cz1lq16aqi9ys5hq19v589q9a97wn1k3hcl";
-+    sha256 = "1mm5jazwv4dz3k8vl1lfrcw86agpws5k9lmav1ly51qvmzivsfmf";
-   };
- 
-   nativeBuildInputs = [ which pkgconfig makeWrapper ];
+### Steps to reproduce
+`nix-env -i zulu` on a AArch64 bit system. 
+
+
+## Technical details
+
+I've managed to make the package install by changing and hardcoding some values in the existing derivation (https://github.com/NixOS/nixpkgs/blob/740d76371e6c1c76bae4801fc5b736a796c1ebbe/pkgs/development/compilers/zulu/default.nix#L80) however I'm not proficient enough in the Nix language to build a solution for all existing platforms. 
+
+Zulu supports Arm 32bit with hard and soft float as well as aarch64 (see https://www.azul.com/downloads/zulu-embedded/) however I'm not sure how to change the existing derivation to detect the arch properly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/28977
