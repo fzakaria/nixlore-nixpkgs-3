@@ -1,39 +1,35 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "timor" <timor.dd@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Slic3r: 1.2.9 -> 1.3.0-dev
-Date: Mon, 04 Sep 2017 00:47:28 +0000
-Message-ID: <28958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] perl-ExtUtils-ParseXS: 3.24 -> 3.35
+Date: Mon, 04 Sep 2017 00:47:29 +0000
+Message-ID: <28958.patch.831dcbe05603@nixpkgs.nixlore.dev>
+In-Reply-To: <28958@nixpkgs.nixlore.dev>
+References: <28958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28958/commits/831dcbe0560315518df5562babea0dd6d3289d84
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Slic3r to a recent version.  Should also fix one item from #28643
-
-###### Things done
-
-Upated relevant perl packages, updated build instructions for a recent development build of version 1.3.0, which is suggested over the old version 1.2.9
-
-cc @bjornfor, @the-kenny
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/28958
-base-commit: c3a0c3c9f1bd6a6f60016dc947446f22abb1e52d
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 475d456eb237..0a53cccef3f6 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5159,10 +5159,10 @@ let self = _self // overrides; _self = with self; {
+   };
+ 
+   ExtUtilsParseXS = buildPerlPackage rec {
+-    name = "ExtUtils-ParseXS-3.24";
++    name = "ExtUtils-ParseXS-3.35";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/S/SM/SMUELLER/${name}.tar.gz";
+-      sha256 = "07ipa2ssflw3ais8gbjdk4l8z2k1p65nfjwkxm37g6zw1210pdih";
++      sha256 = "077fqiyabydm8j34wxzxwxskyidh8nmwq9gskaxai8kq298z1pj1";
+     };
+   };
+ 
