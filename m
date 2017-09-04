@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proggyfonts: fix output hash
-Date: Mon, 04 Sep 2017 15:48:37 +0000
-Message-ID: <28960.c326991697@nixpkgs.nixlore.dev>
-In-Reply-To: <28960@nixpkgs.nixlore.dev>
-References: <28960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coreutils: fix on Darwin
+Date: Mon, 04 Sep 2017 16:07:19 +0000
+Message-ID: <28980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28960#issuecomment-326991697
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28980
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your patch worked for me. Unfortunately, this doesn't actually address the underlying cause of this kind of non-determinism.
+This should fix coreutils after it got upgraded to 8.28. Needs porting to 17.09.
+
+I'm currently running a bootstrap build on 10.12 and 10.13 so don't merge until this is known to work on both, but I don't expect anything to break.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/28980
+base-commit: 7483832263c60d01a38dc506cc3bbe2364c6666d
