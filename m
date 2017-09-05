@@ -1,27 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.geopandas: init at 0.3.0
-Date: Tue, 05 Sep 2017 07:08:25 +0000
-Message-ID: <28953.rc136908830@nixpkgs.nixlore.dev>
-In-Reply-To: <28953.rc136908578@nixpkgs.nixlore.dev>
-References: <28953@nixpkgs.nixlore.dev> <28953.rc136908578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] WIP: flexget: 2.10.40 -> 2.10.82
+Date: Tue, 05 Sep 2017 07:09:23 +0000
+Message-ID: <28615.c327090455@nixpkgs.nixlore.dev>
+In-Reply-To: <28615@nixpkgs.nixlore.dev>
+References: <28615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28953#discussion_r136908830
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28615#issuecomment-327090455
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -21672,8 +21682,11 @@ in {
-> [...]
->      '';
->  
-> -    patchPhase = ''
-> -      sed -i "s|_lgeos = load_dll('geos_c', fallbacks=.*)|_lgeos = load_dll('geos_c', fallbacks=['${pkgs.geos}/lib/libgeos_c.so'])|" shapely/geos.py
-> +    patchPhase = let
-> +      libc = if stdenv.isDarwin then "libc.dylib" else "libc.so.6";
-> +    in ''
-> +      sed -i "s|_lgeos = load_dll('geos_c', fallbacks=.*)|_lgeos = load_dll('geos_c', fallbacks=['${pkgs.geos}/lib/libgeos_c.${sharedLibraryExtension}'])|" shapely/geos.py
-
-Currently the build is still breaking on Linux.
+I got 
+```
+Collecting zxcvbn-python==4.4.15 (from FlexGet==2.10.82)
+  Could not find a version that satisfies the requirement zxcvbn-python==4.4.15 (from FlexGet==2.10.82) (from versions: )
+No matching distribution found for zxcvbn-python==4.4.15 (from FlexGet==2.10.82)
+builder for ‘/nix/store/xns31jky1gw4vrdy56q2dgq59lwrhz5l-FlexGet-2.10.82.drv’ failed with exit code 1
+```
+with  #28884.
