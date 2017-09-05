@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 4.3.2 -> 4.4.3
-Date: Tue, 05 Sep 2017 22:05:36 +0000
-Message-ID: <29027.merged.1504649136@nixpkgs.nixlore.dev>
-In-Reply-To: <29027@nixpkgs.nixlore.dev>
-References: <29027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] misc pkgs: Reorganize dependencies ahead of #26805
+Date: Tue, 05 Sep 2017 22:10:33 +0000
+Message-ID: <29023.merged.1504649433@nixpkgs.nixlore.dev>
+In-Reply-To: <29023@nixpkgs.nixlore.dev>
+References: <29023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29027
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29023
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 333eacaf8bdbd796ea574a61b966a753c12bec5c.
+Merged into staging as 40e917d35d0c2227de46484213858eb3268aebb7.
