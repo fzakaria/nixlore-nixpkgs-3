@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mjhoy" <mjhoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libctemplate: remove 2.2
-Date: Tue, 05 Sep 2017 15:44:18 +0000
-Message-ID: <28971.merged.1504626258@nixpkgs.nixlore.dev>
-In-Reply-To: <28971@nixpkgs.nixlore.dev>
-References: <28971@nixpkgs.nixlore.dev>
+Subject: Re: building GHC with nix-shell errors on macOS 10.12
+Date: Tue, 05 Sep 2017 15:45:19 +0000
+Message-ID: <28997.c327217456@nixpkgs.nixlore.dev>
+In-Reply-To: <28997@nixpkgs.nixlore.dev>
+References: <28997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28971
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28997#issuecomment-327217456
+X-GitHub-Login: mjhoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2df594e0440200a2c3b127506d3fc1861542b29b.
+So is this behavior considered a bug? (e.g. nix-shell should be able to build any given package?) By the way, `--pure` fails the configure step due to missing git -- I assume that's due to differences building in a git repository vs getting the `.tar.gz` sources. I assume that's *not* a bug because nix doesn't guarantee building works in the source control repository checkout.
