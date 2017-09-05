@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 4.3.2 -> 4.4.3
-Date: Tue, 05 Sep 2017 18:22:37 +0000
-Message-ID: <29027.c327260898@nixpkgs.nixlore.dev>
-In-Reply-To: <29027@nixpkgs.nixlore.dev>
-References: <29027@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Add_package:_Skanlite_=E2=80=93_KDE_image_scanning_applicat?= =?utf-8?q?ion?=
+Date: Tue, 05 Sep 2017 19:02:14 +0000
+Message-ID: <29005.c327271812@nixpkgs.nixlore.dev>
+In-Reply-To: <29005@nixpkgs.nixlore.dev>
+References: <29005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29027#issuecomment-327260898
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29005#issuecomment-327271812
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bug fixes are also integrated in `4.4.3`. You can always use `packageOverrides` to get newer versions.
+Sounds fair and good to know, so I don’t spam here. It won’t hurt me to try write some packages again :)
