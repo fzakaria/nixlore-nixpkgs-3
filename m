@@ -1,33 +1,39 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] libnotify: gobject-introspection should be a buid-time dep
-Date: Tue, 05 Sep 2017 22:37:28 +0000
-Message-ID: <29039.patch.f1562a4c04fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] audiofile: move alsaLib from nativeBuildInputs to buildInputs
+Date: Tue, 05 Sep 2017 22:37:29 +0000
+Message-ID: <29039.patch.20ba83a19625@nixpkgs.nixlore.dev>
 In-Reply-To: <29039@nixpkgs.nixlore.dev>
 References: <29039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29039/commits/f1562a4c04feb7c5afe660faafe7b657fc97e5ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29039/commits/20ba83a19625a2d1e899bc20b24308a1110b63b3
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libnotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/audiofile/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libnotify/default.nix b/pkgs/development/libraries/libnotify/default.nix
-index 41a9cf518e4c..fbde49a54d08 100644
---- a/pkgs/development/libraries/libnotify/default.nix
-+++ b/pkgs/development/libraries/libnotify/default.nix
-@@ -14,8 +14,8 @@ stdenv.mkDerivation rec {
-   # disable tests as we don't need to depend on gtk+(2/3)
-   configureFlags = [ "--disable-tests" ];
+diff --git a/pkgs/development/libraries/audiofile/default.nix b/pkgs/development/libraries/audiofile/default.nix
+index 78867881dc32..a7576e07f2dd 100644
+--- a/pkgs/development/libraries/audiofile/default.nix
++++ b/pkgs/development/libraries/audiofile/default.nix
+@@ -3,10 +3,12 @@
+ stdenv.mkDerivation rec {
+   name = "audiofile-0.3.6";
  
--  nativeBuildInputs = [ pkgconfig autoreconfHook ];
--  buildInputs = [ glib gdk_pixbuf gobjectIntrospection ];
-+  nativeBuildInputs = [ pkgconfig autoreconfHook gobjectIntrospection ];
-+  buildInputs = [ glib gdk_pixbuf ];
+-  nativeBuildInputs = stdenv.lib.optional stdenv.isLinux alsaLib;
+-
+-  buildInputs = (stdenv.lib.optional stdenv.isDarwin CoreServices) ++
+-                (stdenv.lib.optional stdenv.isDarwin AudioUnit);
++  buildInputs =
++    stdenv.lib.optionals stdenv.isLinux [
++      alsaLib
++    ] ++ stdenv.lib.optionals stdenv.isDarwin [
++      CoreServices AudioUnit
++    ];
  
-   meta = {
-     homepage = https://developer.gnome.org/notification-spec/;
+   src = fetchurl {
+     url = "http://audiofile.68k.org/${name}.tar.gz";
