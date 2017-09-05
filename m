@@ -1,30 +1,33 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Slic3r: 1.2.9 -> 1.3.0-dev
-Date: Tue, 05 Sep 2017 09:31:40 +0000
-Message-ID: <28958.rc136938273@nixpkgs.nixlore.dev>
-In-Reply-To: <28958.patch.55cf4394f6a3@nixpkgs.nixlore.dev>
-References: <28958@nixpkgs.nixlore.dev> <28958.patch.55cf4394f6a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/59] Python: several fixes (2)
+Date: Tue, 05 Sep 2017 09:32:40 +0000
+Message-ID: <29009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28958#discussion_r136938273
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29009
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/slic3r/default.nix b/pkgs/applications/misc/slic3r/default.nix
-> @@ -30,11 +33,16 @@ stdenv.mkDerivation rec {
->    };
->  
->    buildPhase = ''
-> +    export BOOST_INCLUDEPATH="${boost.dev}/include"
-> +    export BOOST_LIBRARYPATH="${boost}/lib"
->      export SLIC3R_NO_AUTO=true
->      export PERL5LIB="./xs/blib/arch/:./xs/blib/lib:$PERL5LIB"
-> +    export LD=g++
+###### Motivation for this change
 
-I would propose to change this line to:
-``export LD=$CXX``
-or 
-``unset LD``
-both should work :)
+Continuation of https://github.com/NixOS/nixpkgs/pull/28884. These fixes will also need to be backported to 17.09.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29009
+base-commit: b1ca0f465f60a9ab087a30075b260c6b76ccabef
