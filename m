@@ -1,15 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Add_package:_Skanlite_=E2=80=93_KDE_image_scanning_applicat?= =?utf-8?q?ion?=
-Date: Tue, 05 Sep 2017 10:23:00 +0000
-Message-ID: <29005.c327135209@nixpkgs.nixlore.dev>
-In-Reply-To: <29005@nixpkgs.nixlore.dev>
-References: <29005@nixpkgs.nixlore.dev>
+Subject: Statically link executables for haskell packages by default
+Date: Tue, 05 Sep 2017 10:29:18 +0000
+Message-ID: <29011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29005#issuecomment-327135209
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29011
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@silverhook it is indeed not a place for package requests.
+Since the merge of multiple outputs PRs (https://github.com/NixOS/nixpkgs/pull/27196 and https://github.com/NixOS/nixpkgs/pull/27209) we have a separate `bin` output.
+
+Meanwhile we have more and more packages in `all-packages.nix` that build with `justStaticExecutables`.
+
+Since we also have dead code elimination for darwin and linux, could we now default to static executables so that runtime closure is really minimal?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29011
