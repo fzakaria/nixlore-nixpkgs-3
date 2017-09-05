@@ -1,48 +1,35 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] systemd: Use some nativeBuildInputs
-Date: Tue, 05 Sep 2017 22:37:21 +0000
-Message-ID: <29039.patch.bac21681a16a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] polkit: Recategorize some dependencies
+Date: Tue, 05 Sep 2017 22:37:22 +0000
+Message-ID: <29039.patch.abec0e764571@nixpkgs.nixlore.dev>
 In-Reply-To: <29039@nixpkgs.nixlore.dev>
 References: <29039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29039/commits/bac21681a16ac71bf21f69697783b5d2b259305d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29039/commits/abec0e764571b99b85745335f7669666f8a43a28
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I erred on the side of caution when changing these.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/polkit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index fdd5ada19cba..7c8ffef86eec 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -21,16 +21,19 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+index 804bca5f8a5e..aef627f8f1fe 100644
+--- a/pkgs/development/libraries/polkit/default.nix
++++ b/pkgs/development/libraries/polkit/default.nix
+@@ -42,10 +42,10 @@ stdenv.mkDerivation rec {
+   outputs = [ "bin" "dev" "out" ]; # small man pages in $bin
  
-   outputs = [ "out" "lib" "man" "dev" ];
+   nativeBuildInputs =
+-    [ gtk_doc pkgconfig autoreconfHook ]
++    [ gtk_doc pkgconfig autoreconfHook intltool gobjectIntrospection ]
+     ++ [ libxslt docbook_xsl docbook_xml_dtd_412 ]; # man pages
+   buildInputs =
+-    [ glib expat pam intltool spidermonkey_17 gobjectIntrospection ]
++    [ glib expat pam spidermonkey_17 gobjectIntrospection ]
+     ++ stdenv.lib.optional useSystemd systemd;
  
--  buildInputs =
--    [ linuxHeaders pkgconfig intltool gperf libcap kmod xz pam acl
--      /* cryptsetup */ libuuid m4 glib libxslt libgcrypt libgpgerror
--      libmicrohttpd kexectools libseccomp libffi audit lz4 libapparmor
--      iptables gnu-efi
-+  nativeBuildInputs =
-+    [ pkgconfig intltool gperf libxslt
-       /* FIXME: we may be able to prevent the following dependencies
-          by generating an autoconf'd tarball, but that's probably not
-          worth it. */
-       autoreconfHook gettext docbook_xsl docbook_xml_dtd_42 docbook_xml_dtd_45
-     ];
-+  buildInputs =
-+    [ linuxHeaders libcap kmod xz pam acl
-+      /* cryptsetup */ libuuid m4 glib libgcrypt libgpgerror
-+      libmicrohttpd kexectools libseccomp libffi audit lz4 libapparmor
-+      iptables gnu-efi
-+    ];
- 
-   configureFlags =
-     [ "--localstatedir=/var"
+   # Ugly hack to overwrite hardcoded directories
