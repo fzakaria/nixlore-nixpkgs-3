@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Add_package:_Skanlite_=E2=80=93_KDE_image_scanning_applicat?= =?utf-8?q?ion?=
-Date: Tue, 05 Sep 2017 07:02:13 +0000
-Message-ID: <29005.closed.1504594933@nixpkgs.nixlore.dev>
-In-Reply-To: <29005@nixpkgs.nixlore.dev>
-References: <29005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skrooge: 2.8.1 -> 2.9.0
+Date: Tue, 05 Sep 2017 07:22:11 +0000
+Message-ID: <29000.merged.1504596131@nixpkgs.nixlore.dev>
+In-Reply-To: <29000@nixpkgs.nixlore.dev>
+References: <29000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29005
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29000
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 51f26c16c76db7507681eaf3c1443316c16c7337.
