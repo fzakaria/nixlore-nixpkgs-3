@@ -1,17 +1,16 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nginx_service:_enable_websocket_proxy_support_w?= =?utf-8?q?ith_recommendedProxySe=E2=80=A6?=
-Date: Tue, 05 Sep 2017 17:25:42 +0000
-Message-ID: <28981.r60680404@nixpkgs.nixlore.dev>
-In-Reply-To: <28981@nixpkgs.nixlore.dev>
-References: <28981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 4.3.2 -> 4.4.3
+Date: Tue, 05 Sep 2017 17:28:55 +0000
+Message-ID: <29027.c327247584@nixpkgs.nixlore.dev>
+In-Reply-To: <29027@nixpkgs.nixlore.dev>
+References: <29027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28981#pullrequestreview-60680404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29027#issuecomment-327247584
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Unless there is an important bug fixed by this update, I would prefer an upgrade to `4.4.3` first.
+I suppose the final version of grafana will be released soon.
