@@ -1,15 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] misc pkgs: Reorganize dependencies ahead of #26805
-Date: Tue, 05 Sep 2017 22:10:33 +0000
-Message-ID: <29023.merged.1504649433@nixpkgs.nixlore.dev>
-In-Reply-To: <29023@nixpkgs.nixlore.dev>
-References: <29023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Factorio version
+Date: Tue, 05 Sep 2017 22:18:23 +0000
+Message-ID: <29038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29023
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29038
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 40e917d35d0c2227de46484213858eb3268aebb7.
+###### Motivation for this change
+The upstream devs maintain 3 release branches across 2 architectures that are rarely simultaneously the same version. I tried to simplify the expression of the cases, by reducing each to its `sha256sum` and distinctions from the default case.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29038
+base-commit: 333eacaf8bdbd796ea574a61b966a753c12bec5c
