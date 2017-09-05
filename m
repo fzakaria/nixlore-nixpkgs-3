@@ -1,33 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] misc pkgs: Clean up cross
-Date: Tue, 05 Sep 2017 17:47:19 +0000
-Message-ID: <29028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zile: help2man is no longer likely to cause problems
+Date: Tue, 05 Sep 2017 17:47:20 +0000
+Message-ID: <29028.patch.0825f30fd2b7@nixpkgs.nixlore.dev>
+In-Reply-To: <29028@nixpkgs.nixlore.dev>
+References: <29028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29028/commits/0825f30fd2b76ded554221630d9a0439ff6514cb
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Clean up a few of these packages ahead of #26805 fixing cross-compilation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/zile/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29028
-base-commit: abdd0bbf4e0b0fdb83b46e12275c03b5d0b97f9d
+diff --git a/pkgs/applications/editors/zile/default.nix b/pkgs/applications/editors/zile/default.nix
+index 58971b3199bf..936cde61ee85 100644
+--- a/pkgs/applications/editors/zile/default.nix
++++ b/pkgs/applications/editors/zile/default.nix
+@@ -11,9 +11,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [ pkgconfig ncurses boehmgc ];
+   nativeBuildInputs = [ help2man perl ];
+ 
+-  # `help2man' wants to run Zile, which fails when cross-compiling.
+-  crossAttrs.nativeBuildInputs = [];
+-
+   # Tests can't be run because most of them rely on the ability to
+   # fiddle with the terminal.
+   doCheck = false;
