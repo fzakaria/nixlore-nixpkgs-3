@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Tue, 05 Sep 2017 22:54:51 +0000
-Message-ID: <26805.c327326145@nixpkgs.nixlore.dev>
-In-Reply-To: <26805@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: 1.3.3 -> 2016.12
+Date: Tue, 05 Sep 2017 23:22:31 +0000
+Message-ID: <26680.c327330404@nixpkgs.nixlore.dev>
+In-Reply-To: <26680@nixpkgs.nixlore.dev>
+References: <26680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-327326145
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26680#issuecomment-327330404
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/29039 I deal with the  some of the fallout, namely fixing the use of pkg-config. Hopefully requiring that isn't too much of a breaking change.
+> Do you have another tip of how I can set QT_QPA_PLATFORM_PLUGIN_PATH correctly?
+
+That variable should not need to be set, but you also cannot run Qt 5 packages from `nix-shell` or store paths. Is it installed into a profile somewhere?
