@@ -1,79 +1,63 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/59] python.pkgs.secretstorage: init at 2.3.1
-Date: Tue, 05 Sep 2017 09:32:45 +0000
-Message-ID: <29009.patch.f31c6c150a71@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/59] pythonPackages.aioamqp: init at 0.10.0
+Date: Tue, 05 Sep 2017 09:32:46 +0000
+Message-ID: <29009.patch.712942dea39c@nixpkgs.nixlore.dev>
 In-Reply-To: <29009@nixpkgs.nixlore.dev>
 References: <29009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29009/commits/f31c6c150a714f4ceb7bc27b416f0c104ab560ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29009/commits/712942dea39cb4e4c5f316a9847c0f08c5af2239
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                           |  1 +
- .../python-modules/secretstorage/default.nix  | 27 +++++++++++++++++++
+ .../python-modules/aioamqp/default.nix        | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/secretstorage/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioamqp/default.nix
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index ea1cff03fe2e..e2ee441d9ddf 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -577,6 +577,7 @@
-   tavyc = "Octavian Cerna <octavian.cerna@gmail.com>";
-   ltavard = "Laure Tavard <laure.tavard@univ-grenoble-alpes.fr>";
-   teh = "Tom Hunger <tehunger@gmail.com>";
-+  teto = "Matthieu Coudron <mcoudron@hotmail.com>";
-   telotortium = "Robert Irelan <rirelan@gmail.com>";
-   thall = "Niclas Thall <niclas.thall@gmail.com>";
-   thammers = "Tobias Hammerschmidt <jawr@gmx.de>";
-diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
+diff --git a/pkgs/development/python-modules/aioamqp/default.nix b/pkgs/development/python-modules/aioamqp/default.nix
 new file mode 100644
-index 000000000000..e37e87f7d88e
+index 000000000000..10a1d8991576
 --- /dev/null
-+++ b/pkgs/development/python-modules/secretstorage/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, buildPythonPackage
-+, dbus-python, cryptography }:
++++ b/pkgs/development/python-modules/aioamqp/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, isPy33, pythonOlder,
++  asyncio
++}:
 +
 +buildPythonPackage rec {
-+  pname = "secretstorage";
-+  version = "2.3.1";
++  pname = "aioamqp";
 +  name = "${pname}-${version}";
++  version = "0.10.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "mitya57";
-+    repo = "secretstorage";
-+    rev = version;
-+    sha256 = "1sjd2jjbxgkkxyrfwx89x0hsnn39w2cr2qkxbg1iz52znr4sqism";
++  meta = {
++    homepage = https://github.com/polyconseil/aioamqp;
++    description = "AMQP implementation using asyncio";
++    license = lib.licenses.bsd3;
 +  };
 +
-+  propagatedBuildInputs = [ dbus-python cryptography ];
-+
-+  doCheck = false; # requires dbus session
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/mitya57/secretstorage";
-+    description = "Python bindings to FreeDesktop.org Secret Service API";
-+    license = licenses.bsdOriginal;
-+    platforms = platforms.linux;
-+    maintainer = with maintainers; [ teto ];
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0132921yy31ijb8w439zcz1gla4hiws4hx8zf6la4hjr01nsy666";
 +  };
++
++  buildInputs = lib.optionals isPy33 [ asyncio ];
++
++  disabled = pythonOlder "3.3";
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a6aeea3a158a..37e4e5065615 100644
+index 37e4e5065615..b3fef4311645 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20905,6 +20905,8 @@ in {
-     };
-   };
+@@ -117,6 +117,8 @@ in {
  
-+  secretstorage = callPackage ../development/python-modules/secretstorage { };
+   agate-sql = callPackage ../development/python-modules/agate-sql { };
+ 
++  aioamqp = callPackage ../development/python-modules/aioamqp { };
 +
-   semantic = buildPythonPackage rec {
-     name = "semantic-1.0.3";
+   ansicolor = callPackage ../development/python-modules/ansicolor { };
  
+   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
