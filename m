@@ -1,19 +1,23 @@
-From: "SquircleSpace" <SquircleSpace@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Overhaul quicklisp-to-nix
-Date: Tue, 05 Sep 2017 15:01:03 +0000
-Message-ID: <28810.c327203460@nixpkgs.nixlore.dev>
-In-Reply-To: <28810@nixpkgs.nixlore.dev>
-References: <28810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] misc pkgs: Adjust Perl dependencies
+Date: Tue, 05 Sep 2017 15:13:44 +0000
+Message-ID: <28769.rc137018873@nixpkgs.nixlore.dev>
+In-Reply-To: <28769.patch.04df64cf4114@nixpkgs.nixlore.dev>
+References: <28769@nixpkgs.nixlore.dev> <28769.patch.04df64cf4114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28810#issuecomment-327203460
-X-GitHub-Login: SquircleSpace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28769#discussion_r137018873
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not know about that quoting behavior. Thanks!
+> diff --git a/pkgs/development/tools/misc/autoconf/2.13.nix b/pkgs/development/tools/misc/autoconf/2.13.nix
+> @@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "07krzl4czczdsgzrrw9fiqx35xcf32naf751khg821g5pqv12qgh";
+>    };
+>  
+> -  buildInputs = [m4 perl lzma];
+> +  nativebuildInputs = [ lzma ];
 
-I don’t know why I didn’t think to use basename. Brain fart. Sorry about that.
-
-Correct. Skipping Rhee build is now the default. I suppose I should have removed the unnecessary overrides.
+typo
