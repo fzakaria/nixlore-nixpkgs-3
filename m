@@ -1,28 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: gmime3: init at 3.0.1
-Date: Tue, 05 Sep 2017 14:20:20 +0000
-Message-ID: <28796.c327190313@nixpkgs.nixlore.dev>
-In-Reply-To: <28796@nixpkgs.nixlore.dev>
-References: <28796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicityBackup module: init at v1.3.0
+Date: Tue, 05 Sep 2017 14:21:04 +0000
+Message-ID: <28850.r60273834@nixpkgs.nixlore.dev>
+In-Reply-To: <28850@nixpkgs.nixlore.dev>
+References: <28850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28796#issuecomment-327190313
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28850#pullrequestreview-60273834
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems we did some duplicate work here (I came here from notmuch ML
-discussion).
-
-Notable differences I see from my expression
-
-- I dropped `libgpgerror` from the `buildInputs` as there were no
-  references to it in the source.
-
-- I left `gobjectIntrospection` in `nativeBuildInputs` in my expression.
-  I'm not sure about which is the correct way.
-
-Also, I think changes to `notmuch` should be in a separate PR. My
-changes there are much bigger (all the tests pass!) but I'm not
-satisfied with them yet (see discussion in notmuch ML).
+Changes requested.
