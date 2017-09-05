@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 17.09
-Date: Tue, 05 Sep 2017 12:48:38 +0000
-Message-ID: <28643.c327164962@nixpkgs.nixlore.dev>
-In-Reply-To: <28643@nixpkgs.nixlore.dev>
-References: <28643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herqq: 1.0.0 -> 2.1.0
+Date: Tue, 05 Sep 2017 13:15:49 +0000
+Message-ID: <28894.merged.1504617349@nixpkgs.nixlore.dev>
+In-Reply-To: <28894@nixpkgs.nixlore.dev>
+References: <28894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28643#issuecomment-327164962
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28894
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the build for `py3status` in #28976 but apparently the package is not really working to begin with...
+Merged into master as 4151e2f57962a35b91424e7dd7add0b652aaf467.
