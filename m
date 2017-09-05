@@ -1,35 +1,34 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpm-tools: fix misleading-indentation error
-Date: Tue, 05 Sep 2017 09:42:59 +0000
-Message-ID: <29010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm-tools: fix misleading-indentation error
+Date: Tue, 05 Sep 2017 09:43:00 +0000
+Message-ID: <29010.patch.a6d08a32acd8@nixpkgs.nixlore.dev>
+In-Reply-To: <29010@nixpkgs.nixlore.dev>
+References: <29010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29010/commits/a6d08a32acd8f9a5a8d72537615f94090da5c7d3
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 disabling the warning fixes:
-```
-tpm_present.c:358:5: error: this 'if' clause does not guard... [-Werror=misleading-indentation]
-```
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+  tpm_present.c:358:5: error: this 'if' clause does not guard... [-Werror=misleading-indentation]
 ---
+ pkgs/tools/security/tpm-tools/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Related to #28643 even though it is already marked as fixed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29010
-base-commit: 1357268b9078b761a4de1e2cd76be1a87d229120
+diff --git a/pkgs/tools/security/tpm-tools/default.nix b/pkgs/tools/security/tpm-tools/default.nix
+index 8c68787db25f..62adf7f293c2 100644
+--- a/pkgs/tools/security/tpm-tools/default.nix
++++ b/pkgs/tools/security/tpm-tools/default.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ perl ];
+   buildInputs = [ trousers openssl opencryptoki ];
+ 
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=misleading-indentation" ];
++
+   meta = with stdenv.lib; {
+     description = "Management tools for TPM hardware";
+     longDescription = ''
