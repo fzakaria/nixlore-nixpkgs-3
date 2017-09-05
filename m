@@ -1,15 +1,19 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3: 4.13 -> 4.14
-Date: Tue, 05 Sep 2017 15:06:49 +0000
-Message-ID: <28976.c327205243@nixpkgs.nixlore.dev>
-In-Reply-To: <28976@nixpkgs.nixlore.dev>
-References: <28976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stunt rally: fixing build with gcc6
+Date: Tue, 05 Sep 2017 15:18:09 +0000
+Message-ID: <29022.r60635903@nixpkgs.nixlore.dev>
+In-Reply-To: <29022@nixpkgs.nixlore.dev>
+References: <29022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28976#issuecomment-327205243
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29022#pullrequestreview-60635903
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto I think we can solve that in a separate PR, I am not sure how involved that would be.
+Approved.
+
+Work for me.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
