@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Support High Sierra on Darwin
-Date: Mon, 04 Sep 2017 15:33:15 +0000
-Message-ID: <27318.c326988922@nixpkgs.nixlore.dev>
-In-Reply-To: <27318@nixpkgs.nixlore.dev>
-References: <27318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Enable multiple outputs for haskell packages.
+Date: Tue, 05 Sep 2017 07:11:10 +0000
+Message-ID: <27209.r60511139@nixpkgs.nixlore.dev>
+In-Reply-To: <27209@nixpkgs.nixlore.dev>
+References: <27209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27318#issuecomment-326988922
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27209#pullrequestreview-60511139
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we merged from staging too eagerly :) I do not have a Darwin machine handy, so somebody else will need to take a look at it :(
+Approved.
+
+Reviewed-by: peti <peti@users.noreply.github.com>
