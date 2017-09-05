@@ -1,44 +1,35 @@
-From: "Eric Litak" <elitak@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] factorio: 0.15.33 -> 0.15.34
-Date: Tue, 05 Sep 2017 22:18:25 +0000
-Message-ID: <29038.patch.2164c01a53aa@nixpkgs.nixlore.dev>
-In-Reply-To: <29038@nixpkgs.nixlore.dev>
-References: <29038@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] treewide: Properly depend on autoreconfHook and pkg-config
+Date: Tue, 05 Sep 2017 22:37:12 +0000
+Message-ID: <29039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29038/commits/2164c01a53aa892fb11350d0d8ba3a5a8238e286
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29039
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index af3d30a27158..e10d97a047b4 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -16,9 +16,9 @@ let
-   #    where the ultimate "_" (before the version) is changed to a "-".
-   binDists = {
-     x86_64-linux = let bdist = bdistForArch { inUrl = "linux64"; inTar = "x64"; }; in {
--      alpha    = bdist { sha256 = "1m2r0n99ngqq47s9fzr09d347i15an6x9v1qlij8yf8w7lyrdy4z"; fetcher = authenticatedFetch; };
--      headless = bdist { sha256 = "17x0dlmfd7jwmpmn5i8wag28rl01iysqz3ri6g6msxjnvj5l6byn"; };
--      demo     = bdist { sha256 = "03nwn4838yhqq0r76pf2m4wxi32rsq0knsxmq3qq4ycji89q1dyc"; };
-+      alpha    = bdist { sha256 = "0phikwv00mbwpz4207wm6gz6blarm0b9p1f013ha2w5g7c2dxq4s"; fetcher = authenticatedFetch; };
-+      headless = bdist { sha256 = "1m170cl8ji6k3d3jm6n48wx3b7xfsxp4wkaixh0qszaqzafsglp0"; };
-+      demo     = bdist { sha256 = "03nwn4838yhqq0r76pf2m4wxi32rsq0knsxmq3qq4ycji89q1dyc"; version = "0.15.33"; };
-     };
-     i686-linux = let bdist = bdistForArch { inUrl = "linux32"; inTar = "i386"; }; in {
-       alpha    = bdist { sha256 = "0nnfkxxqnywx1z05xnndgh71gp4izmwdk026nnjih74m2k5j086l"; version = "0.14.23"; nameMut = asGz; };
-@@ -29,7 +29,7 @@ let
-   actual = binDists.${stdenv.system}.${releaseType};
- 
-   bdistForArch = arch: { sha256 ? null
--                       , version ? "0.15.33"
-+                       , version ? "0.15.34"
-                        , fetcher ? fetchurl
-                        , nameMut ? x: x
-                        }:
+pkg-config and `autoreconfHook` should always be a `nativeBuildInputs` rather than `buildInputs`. This big PR makes it so in most cases (when grep doesn't fail me). Additionally, we can get rid of the cross hacks to attempt to categorize them, now that it is fixed properly. Post-https://github.com/NixOS/nixpkgs/pull/26805 this *may* actually be necessary to keep the build from failing, too.
+
+###### Things done
+
+https://hydra.mayflower.de/jobset/mayflower/hydra-jobs-cross-rewrite built some of this on linux.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built stdenv on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29039
+base-commit: 4e22e88b914ffb63393449c5e20fe8843a7ce93b
