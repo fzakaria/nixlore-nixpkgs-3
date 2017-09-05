@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.py3status: 3.0 -> 3.5
-Date: Tue, 05 Sep 2017 16:23:46 +0000
-Message-ID: <26965.closed.1504628626@nixpkgs.nixlore.dev>
-In-Reply-To: <26965@nixpkgs.nixlore.dev>
-References: <26965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: 1.3.3 -> 2016.12
+Date: Tue, 05 Sep 2017 18:29:00 +0000
+Message-ID: <26680.c327262700@nixpkgs.nixlore.dev>
+In-Reply-To: <26680@nixpkgs.nixlore.dev>
+References: <26680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26965
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26680#issuecomment-327262700
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ttuegel Short ping because Meshlab 2016 is pretty useful
