@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "polendri" <polendri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do I write a Nix expression for new Lua packages?
-Date: Tue, 05 Sep 2017 02:15:55 +0000
-Message-ID: <25926.c327054024@nixpkgs.nixlore.dev>
-In-Reply-To: <25926@nixpkgs.nixlore.dev>
-References: <25926@nixpkgs.nixlore.dev>
+Subject: Re: Steam doesn't run ("libGL error: failed to load driver: swrast")
+Date: Tue, 05 Sep 2017 21:35:31 +0000
+Message-ID: <25957.c327310444@nixpkgs.nixlore.dev>
+In-Reply-To: <25957@nixpkgs.nixlore.dev>
+References: <25957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25926#issuecomment-327054024
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25957#issuecomment-327310444
+X-GitHub-Login: polendri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can have a look at https://nixos.org/nixpkgs/manual/#sec-language-lua.
-The best solution would be to import luarocks available packages into nixos.
+Add one more to the list of people for whom @qrvaelet's suggestion worked like a charm after a reboot; I was getting a "Pins potentially out-of-date, rebuilding..." message followed by some "read only filesystem" errors as Steam tried to modify a Nix store path. This is on an XPS 13 2-in-1 i5-7Y54.
