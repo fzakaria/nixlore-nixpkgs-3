@@ -1,17 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling networking.networkmanager introduces 5s pause during boot
-Date: Tue, 05 Sep 2017 19:45:37 +0000
-Message-ID: <28987.c327282765@nixpkgs.nixlore.dev>
-In-Reply-To: <28987@nixpkgs.nixlore.dev>
-References: <28987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfpx: fix build with gcc6
+Date: Tue, 05 Sep 2017 19:45:43 +0000
+Message-ID: <28972.c327282787@nixpkgs.nixlore.dev>
+In-Reply-To: <28972@nixpkgs.nixlore.dev>
+References: <28972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28987#issuecomment-327282765
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28972#issuecomment-327282787
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe `nscd.service` needs to be ordered before dbus-daemon?
-
-Or do we somehow end up with a dependency cycle of nss-systemd inside the nscd process trying to talk to something else over dbus? Would be interesting to see an strace of nscd as well.
+Cherry-picked into release-17.09 in 1134b9e2d03cc87df36693ea5d27bfd09dac9cf5.
