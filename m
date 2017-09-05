@@ -1,32 +1,17 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Add_package:_Skanlite_=E2=80=93_KDE_image_scanning_application?=
-Date: Tue, 05 Sep 2017 01:00:09 +0000
-Message-ID: <29005@nixpkgs.nixlore.dev>
+Subject: Re: tigervnc references /usr/bin/ssh for launching tunnel
+Date: Tue, 05 Sep 2017 01:02:20 +0000
+Message-ID: <29003.c327045599@nixpkgs.nixlore.dev>
+In-Reply-To: <29003@nixpkgs.nixlore.dev>
+References: <29003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29005
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29003#issuecomment-327045599
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I see, where is that documented?
 
-[Skanlite](https://www.kde.org/applications/graphics/skanlite/) package is missing in NixOS.
-
-This package provides KDE’s frontend to SANE and therefore a nice app to scan images. I propose to include it.
-
-### Steps to reproduce
-
-1. Search for Skanlite or try to install it.
-2. Fail
-
-## Technical details
-
-* System: NixOS: 17.09beta43.0fd7ef61b2 (Hummingbird)
-* Nix version: 1.11.14
-* Nixpkgs version: 17.09beta43.0fd7ef61b2
-* Sandboxing enabled: false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29005
+The reason I asked that is because it seemed like `/usr/bin/ssh` was set as a default parameter value [here](https://github.com/TigerVNC/tigervnc/blob/82e753d4e1928342c82cc7b82e854aa2666d1145/java/com/tigervnc/vncviewer/Parameters.java#L232), so I thought this could just be patched in nixpkgs.
