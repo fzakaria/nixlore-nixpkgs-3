@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x2goclient: 4.0.5.1 -> 4.1.0.0
-Date: Tue, 05 Sep 2017 14:23:47 +0000
-Message-ID: <28983.merged.1504621427@nixpkgs.nixlore.dev>
-In-Reply-To: <28983@nixpkgs.nixlore.dev>
-References: <28983@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs-unstable is broken on Debian 9
+Date: Tue, 05 Sep 2017 14:24:27 +0000
+Message-ID: <29014.c327191636@nixpkgs.nixlore.dev>
+In-Reply-To: <29014@nixpkgs.nixlore.dev>
+References: <29014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28983
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29014#issuecomment-327191636
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e342715f3e31e6d2f40444adcff663c23e7a67e8.
+Never use `ldd` from the system on nix binaries, use the one from nixpkgs: `$(nix-build --no-out-link -A glibc.bin)/bin/ldd`.
+
+Also check that `LD_LIBRARY_PATH` is unset.
