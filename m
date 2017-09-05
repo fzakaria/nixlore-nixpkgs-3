@@ -1,15 +1,17 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] Python: several fixes (2)
-Date: Tue, 05 Sep 2017 11:36:30 +0000
-Message-ID: <29009.c327149838@nixpkgs.nixlore.dev>
-In-Reply-To: <29009@nixpkgs.nixlore.dev>
-References: <29009@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Add_package:_Skanlite_=E2=80=93_KDE_image_scanning_applicat?= =?utf-8?q?ion?=
+Date: Tue, 05 Sep 2017 11:41:36 +0000
+Message-ID: <29005.c327150849@nixpkgs.nixlore.dev>
+In-Reply-To: <29005@nixpkgs.nixlore.dev>
+References: <29005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29009#issuecomment-327149838
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29005#issuecomment-327150849
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on @Mic92 's review, I checked which package is only required for checkPhase, and just force updated my two commits at sifmelcara/nixpkgs@e64128542267fae00bff60096de402947772975c
+@FRidh Ah, good to know. I apologise then.
+
+Is there any place for package requests at all or is it all on a PR-or-get-out basis? ;)
