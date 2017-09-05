@@ -1,41 +1,46 @@
-From: "Michel Kuhlmann" <michel.kuhlmann@tkconsult.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saga: 2.3.1 -> 5.0.0
-Date: Tue, 05 Sep 2017 10:44:11 +0000
-Message-ID: <29013.patch.7a96ec95bfd8@nixpkgs.nixlore.dev>
-In-Reply-To: <29013@nixpkgs.nixlore.dev>
-References: <29013@nixpkgs.nixlore.dev>
+Subject: nixpkgs-unstable is broken on Debian 9
+Date: Tue, 05 Sep 2017 10:54:30 +0000
+Message-ID: <29014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29013/commits/7a96ec95bfd84653ad63fb3bb428b23c2fc67d39
-X-GitHub-Login: michelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29014
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/saga/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/gis/saga/default.nix b/pkgs/applications/gis/saga/default.nix
-index 83f725622d7a..4d229450a4a7 100644
---- a/pkgs/applications/gis/saga/default.nix
-+++ b/pkgs/applications/gis/saga/default.nix
-@@ -2,15 +2,15 @@
-   libharu, opencv, vigra, postgresql }:
- 
- stdenv.mkDerivation rec {
--  name = "saga-2.3.1";
-+  name = "saga-5.0.0";
- 
-   buildInputs = [ gdal wxGTK30 proj libharu opencv vigra postgresql libiodbc lzma jasper ];
- 
-   enableParallelBuilding = true;
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/project/saga-gis/SAGA%20-%202.3/SAGA%202.3.1/saga_2.3.1.tar.gz";
--    sha256 = "1h4zkfid9z02mqm1f8az9j0pzmm95f83ra57c4r7bvrrz21w3xaq";
-+    url = "mirror://sourceforge/project/saga-gis/SAGA%20-%205/SAGA%20-%205.0.0/saga-5.0.0.tar.gz";
-+    sha256 = "9be997209737e80262d9f13fd9b9797194a9f2facb10e5b9bd756d8cda675089";
-   };
- 
-   meta = {
+Perhaps on other distros too.
+
+### Steps to reproduce
+
+Some packages doing patchelf, e.g. Atom. Try to use ldd on patched binary.
+```
+./result/share/atom/atom: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.25' not found (required by /nix/store/5323vmjkq57551lrwsb8ipdx9b2c3h62-expat-2.2.4/lib/libexpat.so.1)
+./result/share/atom/atom: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.25' not found (required by /nix/store/m4840if5vnjmx4vc07wfwzbw2chh5b6b-util-linux-2.30/lib/libmount.so.1)
+./result/share/atom/atom: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.25' not found (required by /nix/store/m4840if5vnjmx4vc07wfwzbw2chh5b6b-util-linux-2.30/lib/libblkid.so.1)
+./result/share/atom/atom: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.25' not found (required by /nix/store/m4840if5vnjmx4vc07wfwzbw2chh5b6b-util-linux-2.30/lib/libuuid.so.1)
+./result/share/atom/atom: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.25' not found (required by /nix/store/v6j300hb2ib9lxi88k81h8xi2w49p53y-gnutls-3.5.14/lib/libgnutls.so.30)
+./result/share/atom/atom: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.25' not found (required by /nix/store/sgjc1147vi5hd57ck9xgck5xjkydg5lz-glibc-2.25/lib/libcrypt.so.1)
+```
+Some libraries are not looked in /nix/store
+```
+$ ldd ./result/share/atom/atom | grep -v "/nix"
+	linux-vdso.so.1 (0x00007ffcd8121000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007ff468d4c000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007ff464938000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007ff462e27000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ff462578000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ff461fc2000)
+```
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+* Nix version: (run `nix-env --version`)
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29014
