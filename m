@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages: new and updates
-Date: Tue, 05 Sep 2017 12:55:24 +0000
-Message-ID: <29017.c327166552@nixpkgs.nixlore.dev>
-In-Reply-To: <29017@nixpkgs.nixlore.dev>
-References: <29017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyper: 1.3.3 -> 1.4.3
+Date: Tue, 05 Sep 2017 12:58:24 +0000
+Message-ID: <29018.rc136980210@nixpkgs.nixlore.dev>
+In-Reply-To: <29018.rc136977330@nixpkgs.nixlore.dev>
+References: <29018@nixpkgs.nixlore.dev> <29018.rc136977330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29017#issuecomment-327166552
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29018#discussion_r136980210
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will eventually add your PR to #29009.
+> diff --git a/pkgs/applications/misc/hyper/default.nix b/pkgs/applications/misc/hyper/default.nix
+> @@ -1,21 +1,22 @@
+> [...]
+>  stdenv.mkDerivation rec {
+> -  version = "1.3.3";
+> +  version = "1.4.3";
+>    name = "hyper-${version}";
+>    src = fetchurl {
+> -    url = "https://github.com/zeit/hyper/releases/download/${version}/hyper_${version}.deb";
+> -    sha256 = "1i68n77yv1g4dfx4xfmcb06mfpwhf0gnb3wmldg2gxkhs0fn19zg";
+> +    url = "https://github.com/zeit/hyper/releases/download/${version}/hyper_${version}_amd64.deb";
+
+You are right, on the last hyper release, only 64bit is supported.
