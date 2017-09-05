@@ -1,85 +1,106 @@
 From: "SLNOS" <anonymous@wired>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pythonPackages: pafy: 0.5.2 -> 0.5.3.1-20170711
-Date: Tue, 05 Sep 2017 11:35:06 +0000
-Message-ID: <29017.patch.85b9d8cf5e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pythonPackages: mps-youtube: 0.2.7.1 -> 0.2.7.1-20170828
+Date: Tue, 05 Sep 2017 11:35:07 +0000
+Message-ID: <29017.patch.845f6fbf7aa3@nixpkgs.nixlore.dev>
 In-Reply-To: <29017@nixpkgs.nixlore.dev>
 References: <29017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29017/commits/85b9d8cf5e71cf1be8f741f84fd4e434bb82f24b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29017/commits/845f6fbf7aa37594dec4bdc7a474c569030b55cb
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating to development revision because YouTube broke 0.5.3.1.
+Updating to development revision because YouTube broke 0.2.7.1.
 ---
- .../python-modules/pafy/default.nix           | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +---------------
- 2 files changed, 26 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/pafy/default.nix
+ .../video/mps-youtube/default.nix             | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 34 +------------------
+ 2 files changed, 35 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/applications/video/mps-youtube/default.nix
 
-diff --git a/pkgs/development/python-modules/pafy/default.nix b/pkgs/development/python-modules/pafy/default.nix
+diff --git a/pkgs/applications/video/mps-youtube/default.nix b/pkgs/applications/video/mps-youtube/default.nix
 new file mode 100644
-index 000000000000..018f9c6a13ef
+index 000000000000..96266c8fb32b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pafy/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, youtube-dl }:
++++ b/pkgs/applications/video/mps-youtube/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, buildPythonPackage, isPy3k, fetchFromGitHub, pafy, pyperclip }:
 +
 +buildPythonPackage rec {
-+  name = "pafy-${version}";
-+  version = "0.5.3.1-20170711";
++  name = "mps-youtube-${version}";
++  version = "0.2.7.1-20170828";
++
++  disabled = !isPy3k;
 +
 +  src = fetchFromGitHub {
 +    owner = "mps-youtube";
-+    repo = "pafy";
-+    rev = "7db06bd9e11eb80e4d3eb31528f8bd3de9360d2c";
-+    sha256 = "11d36h274cvwgncmmshr6p8mys8n3wg1jzb8z9r165sh3zrzxxh4";
++    repo = "mps-youtube";
++    rev = "6b03b67685165790a5fb238d82a16421cf81458a";
++    sha256 = "0dqwj1dzbzgkqqhvia2r5jkgaa7r3vdcxb8jmp70rbliv1ylz56q";
 +  };
 +
-+  propagatedBuildInputs = [ youtube-dl ];
++  propagatedBuildInputs = [ pafy pyperclip ];
 +
-+  # No tests included in archive
++  # before check create a directory and redirect XDG_CONFIG_HOME to it
++  preCheck = ''
++    mkdir -p check-phase
++    export XDG_CONFIG_HOME=$(pwd)/check-phase
++  '';
++
++  # disabled due to error in loading unittest
++  # don't know how to make test from: <mps_youtube. ...>
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A library to download YouTube content and retrieve metadata";
++    description = "Terminal based YouTube player and downloader";
 +    homepage = src.meta.homepage;
-+    license = licenses.lgpl3Plus;
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ odi ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc7a12e875e2..320de24c9a55 100644
+index 320de24c9a55..c565ab95fd86 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -26677,27 +26677,7 @@ EOF
+@@ -26763,39 +26763,7 @@ EOF
      };
    };
  
--  pafy = buildPythonPackage rec {
--    name = "pafy-${version}";
--    version = "0.5.2";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pafy/${name}.tar.gz";
--      sha256 = "1ckvrypyvb7jbqlgwdz0y337ajagjv7dgxyns326nqwypn1wpq0i";
--    };
+-  mps-youtube = buildPythonPackage rec {
+-    name = "mps-youtube-${version}";
+-    version = "0.2.7.1";
 -
--    # No tests included in archive
+-    disabled = (!isPy3k);
+-
+-    # disabled due to error in loading unittest
+-    # don't know how to make test from: <mps_youtube. ...>
 -    doCheck = false;
 -
--    propagatedBuildInputs = with self; [ youtube-dl ];
+-    # before check create a directory and redirect XDG_CONFIG_HOME to it
+-    preCheck = ''
+-      mkdir -p check-phase
+-      export XDG_CONFIG_HOME=$(pwd)/check-phase
+-    '';
+-
+-    src = pkgs.fetchFromGitHub {
+-      owner = "mps-youtube";
+-      repo = "mps-youtube";
+-      rev = "v${version}";
+-      sha256 = "16zn5gwb3568w95lr21b88zkqlay61p1541sa9c3x69zpi8v0pys";
+-    };
+-
+-    propagatedBuildInputs = with self; [ pafy ];
 -
 -    meta = with stdenv.lib; {
--      description = "A library to download YouTube content and retrieve metadata";
--      homepage = http://np1.github.io/pafy/;
--      license = licenses.lgpl3Plus;
+-      description = "Terminal based YouTube player and downloader";
+-      homepage = http://github.com/np1/mps-youtube;
+-      license = licenses.gpl3;
 -      maintainers = with maintainers; [ odi ];
 -    };
 -  };
-+  pafy = callPackage ../development/python-modules/pafy { };
++  mps-youtube = callPackage ../applications/video/mps-youtube { };
  
-   suds = buildPythonPackage rec {
-     name = "suds-0.4";
+   d2to1 = buildPythonPackage rec {
+     name = "d2to1-${version}";
