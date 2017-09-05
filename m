@@ -1,37 +1,54 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/59] python.pkgs.passlib: 1.6.5 -> 1.7.1
-Date: Tue, 05 Sep 2017 09:33:34 +0000
-Message-ID: <29009.patch.a4129e7b9e59@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/59] python.pkgs.ftfy: disable Python 2
+Date: Tue, 05 Sep 2017 09:33:35 +0000
+Message-ID: <29009.patch.a2b8f39d636d@nixpkgs.nixlore.dev>
 In-Reply-To: <29009@nixpkgs.nixlore.dev>
 References: <29009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29009/commits/a4129e7b9e598389f0cbf5b3fbdb29de062b89bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29009/commits/a2b8f39d636dfc3b4411aa4bc8dd42cb07d128b8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/passlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ftfy/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/passlib/default.nix b/pkgs/development/python-modules/passlib/default.nix
-index bdf51461355d..c269a414f82d 100644
---- a/pkgs/development/python-modules/passlib/default.nix
-+++ b/pkgs/development/python-modules/passlib/default.nix
-@@ -7,12 +7,12 @@
- 
+diff --git a/pkgs/development/python-modules/ftfy/default.nix b/pkgs/development/python-modules/ftfy/default.nix
+index e53358677029..f5d25626bcf1 100644
+--- a/pkgs/development/python-modules/ftfy/default.nix
++++ b/pkgs/development/python-modules/ftfy/default.nix
+@@ -5,6 +5,7 @@
+ , wcwidth
+ , nose
+ , python
++, isPy3k
+ }:
  buildPythonPackage rec {
-   pname = "passlib";
--  version = "1.6.5";
-+  version = "1.7.1";
-   name    = "${pname}-${version}";
+   name = "${pname}-${version}";
+@@ -18,14 +19,21 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1z27wdxs5rj5xhhqfzvzn3yg682irkxw6dcs5jj7mcf97psk8gd8";
-+    sha256 = "3d948f64138c25633613f303bcc471126eae67c04d5e3f6b7b8ce6242f8653e0";
-   };
+   propagatedBuildInputs = [ html5lib wcwidth];
  
-   checkInputs = [ nose ];
+-  buildInputs = [
++  checkInputs = [
+     nose
+   ];
+ 
+   checkPhase = ''
+-    nosetests -v
++    nosetests -v tests
+   '';
+ 
++  # Several tests fail with
++  # FileNotFoundError: [Errno 2] No such file or directory: 'ftfy'
++  doCheck = false;
++
++  # "this version of ftfy is no longer written for Python 2"
++  disabled = !isPy3k;
++
+   meta = with stdenv.lib; {
+     description = "Given Unicode text, make its representation consistent and possibly less broken.";
+     homepage = https://github.com/LuminosoInsight/python-ftfy/tree/master/tests;
