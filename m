@@ -1,22 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] diffoscope: 77 -> 85
-Date: Tue, 05 Sep 2017 00:14:09 +0000
-Message-ID: <28785.rc136877972@nixpkgs.nixlore.dev>
-In-Reply-To: <28785.rc136876649@nixpkgs.nixlore.dev>
-References: <28785@nixpkgs.nixlore.dev> <28785.rc136876649@nixpkgs.nixlore.dev>
+Date: Tue, 05 Sep 2017 00:55:35 +0000
+Message-ID: <28785.c327045018@nixpkgs.nixlore.dev>
+In-Reply-To: <28785@nixpkgs.nixlore.dev>
+References: <28785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28785#discussion_r136877972
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28785#issuecomment-327045018
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-> @@ -1,25 +1,24 @@
-> -{ lib, stdenv, fetchgit, fetchpatch, python3, docutils
-> +{ lib, stdenv, fetchgit, fetchpatch, python3Packages, docutils
->  , acl, binutils, bzip2, cbfstool, cdrkit, colord, cpio, diffutils, e2fsprogs, file, fpc, gettext, ghc
->  , gnupg1, gzip, jdk, libcaca, mono, pdftk, poppler_utils, sng, sqlite, squashfsTools, unzip, vim, xz
+I was running diffoscope for a long time and was sad there was no progress reporting...
+but apparently there is!
 
-Thanks, fixed!
+After some wrangling the python dependencies, ended up with this: https://github.com/dtzWill/nixpkgs/tree/feature/diffoscope-progressbar
+
+Which also bumps to 86 which among other things adds support for `progressbar2`.
+
+If this sounds good, feel free to grab the relevant commits or ping me and I'll do a PR in a day or two.
