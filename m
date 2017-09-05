@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: 10.0 -> 11.0
-Date: Tue, 05 Sep 2017 23:20:25 +0000
-Message-ID: <29041.c327330100@nixpkgs.nixlore.dev>
-In-Reply-To: <29041@nixpkgs.nixlore.dev>
-References: <29041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: 1.2.0 -> 1.3.0
+Date: Tue, 05 Sep 2017 23:23:32 +0000
+Message-ID: <29036.merged.1504653812@nixpkgs.nixlore.dev>
+In-Reply-To: <29036@nixpkgs.nixlore.dev>
+References: <29036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29041#issuecomment-327330100
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29036
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MP2E, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @edolstra and @lovek323 to be potential reviewers.
+Merged into master as 8e37e744d2c24d9eb733718786d33ec57613a05b.
