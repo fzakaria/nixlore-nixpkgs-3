@@ -1,17 +1,15 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Add_package:_Skanlite_=E2=80=93_KDE_image_scanning_applicat?= =?utf-8?q?ion?=
-Date: Tue, 05 Sep 2017 11:41:36 +0000
-Message-ID: <29005.c327150849@nixpkgs.nixlore.dev>
-In-Reply-To: <29005@nixpkgs.nixlore.dev>
-References: <29005@nixpkgs.nixlore.dev>
+Subject: Re: networking.wireguard.interfaces.<name>.peers.*.allowedIPs shouldn't create routes
+Date: Tue, 05 Sep 2017 11:42:39 +0000
+Message-ID: <29001.c327151038@nixpkgs.nixlore.dev>
+In-Reply-To: <29001@nixpkgs.nixlore.dev>
+References: <29001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29005#issuecomment-327150849
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29001#issuecomment-327151038
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Ah, good to know. I apologise then.
-
-Is there any place for package requests at all or is it all on a PR-or-get-out basis? ;)
+Requires an option to skip adding routes, if the user wants to use dynamic routing protocols instead.
