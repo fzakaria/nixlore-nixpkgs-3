@@ -1,17 +1,34 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs-unstable is broken on Debian 9
-Date: Tue, 05 Sep 2017 14:24:27 +0000
-Message-ID: <29014.c327191636@nixpkgs.nixlore.dev>
-In-Reply-To: <29014@nixpkgs.nixlore.dev>
-References: <29014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stunt rally: fixing build with gcc6
+Date: Tue, 05 Sep 2017 14:30:34 +0000
+Message-ID: <29022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29014#issuecomment-327191636
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29022
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never use `ldd` from the system on nix binaries, use the one from nixpkgs: `$(nix-build --no-out-link -A glibc.bin)/bin/ldd`.
+###### Motivation for this change
+fixes build with gcc6.
 
-Also check that `LD_LIBRARY_PATH` is unset.
+Related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29022
+base-commit: e342715f3e31e6d2f40444adcff663c23e7a67e8
