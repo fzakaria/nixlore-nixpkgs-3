@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herqq: 1.0.0 -> 2.1.0
-Date: Tue, 05 Sep 2017 13:15:49 +0000
-Message-ID: <28894.merged.1504617349@nixpkgs.nixlore.dev>
-In-Reply-To: <28894@nixpkgs.nixlore.dev>
-References: <28894@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[Discussion]_On_updating_Leksah_=E2=80=94_and_packages_that?= =?utf-8?q?_define_nontrivial_default.nix_in_their_repo?=
+Date: Tue, 05 Sep 2017 13:29:39 +0000
+Message-ID: <28931.c327175366@nixpkgs.nixlore.dev>
+In-Reply-To: <28931@nixpkgs.nixlore.dev>
+References: <28931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28894
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28931#issuecomment-327175366
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4151e2f57962a35b91424e7dd7add0b652aaf467.
+`fetchTarball` with a hash works well for this. I use that for some of my own packages, where I keep a `default.nix` in the source tree, and then `fetchTarball` that tree.
