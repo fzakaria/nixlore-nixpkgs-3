@@ -1,22 +1,32 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add basic kernel tests
-Date: Tue, 05 Sep 2017 16:11:24 +0000
-Message-ID: <28988.rc137035848@nixpkgs.nixlore.dev>
-In-Reply-To: <28988.rc137027595@nixpkgs.nixlore.dev>
-References: <28988@nixpkgs.nixlore.dev> <28988.rc137027595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seafile-client: add optional Shibboleth support
+Date: Tue, 05 Sep 2017 16:15:20 +0000
+Message-ID: <29025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28988#discussion_r137035848
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29025
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-> @@ -91,6 +91,9 @@ in rec {
->          (all nixos.tests.keymap.neo)
->          (all nixos.tests.keymap.qwertz)
->          (all nixos.tests.plasma5)
-> +        (all nixos.tests.kernel-copperhead)
+###### Motivation for this change
+This is used by some universities.
 
-I will take it back out - I do think we should somehow define what is "release-critical" and write tests for all these things... I just started putting out tests for stuff I use yesterday, more to come :)
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @Calrama
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29025
+base-commit: abdd0bbf4e0b0fdb83b46e12275c03b5d0b97f9d
