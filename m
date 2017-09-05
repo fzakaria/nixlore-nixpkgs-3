@@ -1,33 +1,57 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana: 4.3.2 -> 4.4.3
-Date: Tue, 05 Sep 2017 17:04:39 +0000
-Message-ID: <29027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana: 4.3.2 -> 4.4.3
+Date: Tue, 05 Sep 2017 17:04:40 +0000
+Message-ID: <29027.patch.226a20117d7c@nixpkgs.nixlore.dev>
+In-Reply-To: <29027@nixpkgs.nixlore.dev>
+References: <29027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29027/commits/226a20117d7caee746916c54c3b0318215c5ea03
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-**outdated:** Mostly the new ace-editor integration:
-https://community.grafana.com/t/release-notes-for-grafana-v4-5-0/2573-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested grafana with the new features on my machine
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/grafana/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29027
-base-commit: 84ec7ef6c3f616e6cba2d44ee625c28275787049
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 56d2f854654c..ccf5e7fea0a9 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
+ 
+ buildGoPackage rec {
+-  version = "4.3.2";
++  version = "4.4.3";
+   name = "grafana-v${version}";
+   goPackagePath = "github.com/grafana/grafana";
+ 
+@@ -9,12 +9,12 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "0hz323favjm0gz4s2112rl8ygw7dy2pz808yhraplq8nljqh4h11";
++    sha256 = "04cm8h7if8yvczcwd83drbfzgr1spfspzg5im8lb540ks9x55dz4";
+   };
+ 
+   srcStatic = fetchurl {
+     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-x64.tar.gz";
+-    sha256 = "0vk668ibayx0hqlam9jns5c7pggdh83yy54hnz5l7fnws4lm50qc";
++    sha256 = "1p36hniay2y3mwg300b7n3sl3vv7l5jq5ddcnmpmznwyd8zwbl4h";
+   };
+ 
+   preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
+@@ -28,8 +28,8 @@ buildGoPackage rec {
+   meta = with lib; {
+     description = "Gorgeous metric viz, dashboards & editors for Graphite, InfluxDB & OpenTSDB";
+     license = licenses.asl20;
+-    homepage = http://grafana.org/;
+-    maintainers = with maintainers; [ offline fpletz ];
++    homepage = https://grafana.org/;
++    maintainers = with maintainers; [ offline fpletz willibutz ];
+     platforms = platforms.linux;
+   };
+ }
