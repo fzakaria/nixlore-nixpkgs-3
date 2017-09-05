@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "vitiral" <vitiral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install --chroot ignored
-Date: Mon, 04 Sep 2017 22:11:34 +0000
-Message-ID: <28251.c327033697@nixpkgs.nixlore.dev>
-In-Reply-To: <28251@nixpkgs.nixlore.dev>
-References: <28251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (rustc, cargo): (1.17.0, 0.18.0) -> (1.19.0, 0.20.0)
+Date: Tue, 05 Sep 2017 04:10:10 +0000
+Message-ID: <28459.c327066492@nixpkgs.nixlore.dev>
+In-Reply-To: <28459@nixpkgs.nixlore.dev>
+References: <28459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28251#issuecomment-327033697
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28459#issuecomment-327066492
+X-GitHub-Login: vitiral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that on Arch Linux, `nixos-install` and `nixos-install --chroot` are two separate tools, `pacstrap` and `arch-chroot`, which would at least make it easier to test this skipping all that mount point checking, as well as more flexible. And it would also prevent the confusion on what `--chroot` does in the first place. 😉
+might as well do rustc to 1.20 at this point, since that was [announced a few days ago](https://blog.rust-lang.org/2017/08/31/Rust-1.20.html)
