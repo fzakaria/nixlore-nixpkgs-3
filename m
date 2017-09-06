@@ -1,15 +1,17 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introducing mkRustCrate
-Date: Wed, 06 Sep 2017 08:53:36 +0000
-Message-ID: <24991.c327419597@nixpkgs.nixlore.dev>
-In-Reply-To: <24991@nixpkgs.nixlore.dev>
-References: <24991@nixpkgs.nixlore.dev>
+Subject: Re: Link to libraries through absolute paths?
+Date: Wed, 06 Sep 2017 17:12:33 +0000
+Message-ID: <24844.c327551707@nixpkgs.nixlore.dev>
+In-Reply-To: <24844@nixpkgs.nixlore.dev>
+References: <24844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991#issuecomment-327419597
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-327551707
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vitiral there was a problem with nest.pijul.com @P-E-Meunier has resolved it. See my amended comment above.
+Somewhat relatedly, I patched cctools in https://github.com/tpoechtrager/cctools-port/pull/34 as a step towards better solving the sierra linking problems. If we likewise patch binutils, then ld-wrapper can leverage ld to resolve libraries rather than fake it on its own. 
+
+CC @orivej
