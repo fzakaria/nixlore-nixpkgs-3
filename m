@@ -1,45 +1,36 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] glusterfs: 3.10.2 -> 3.12.0
-Date: Wed, 06 Sep 2017 23:23:38 +0000
-Message-ID: <29062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] glusterfs service: Don't make it a prerequisite of network-online.target.
+Date: Wed, 06 Sep 2017 23:23:39 +0000
+Message-ID: <29062.patch.5e2815dfb733@nixpkgs.nixlore.dev>
+In-Reply-To: <29062@nixpkgs.nixlore.dev>
+References: <29062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29062/commits/5e2815dfb733ea042cd64188cd91158356ca1a11
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glusterfs 3.12 is the latest stable release.
+This introduces dependency cycles.
 
-Changes to the nix files:
+A network file system to be running is not required for a network
+connection to be available.
 
-* The patch `glusterfs-fix-unsubstituted-autoconf-macros` was deleted
-  because the issue was fixed upstream:
-  https://bugzilla.redhat.com/show_bug.cgi?id=1450588
-* The `glusterd-ganesha.c` part of `glusterfs-use-PATH-instead-of-hardcodes`
-  was detleted because `glusterd-ganesha.c` was removed upstream
-  without replacement that has the relevant hardcoded paths.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/commit/19759cfeab0b749666dafdf52a0aad79123a2126#commitcomment-22044519
 ---
+ nixos/modules/services/network-filesystems/glusterfs.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-I have also tested this upgrade with my own glusterfs-on-nixos cluster setup, an open-source equivalent of which is available at https://github.com/nh2/nixops-gluster-example/.
-Normal 3-cluster replicated operation and geo-replication seem to work as expected and as in 3.10.2.
-
-CC @bachp @7c6f434c @fduraffourg @Mic92 @FRidh @wkennington @proger (other committers to glusterfs on nix)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29062
-base-commit: ae259ff83b6f1f10358dee72428712aba17dbb89
+diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
+index e7f52bc4a7d1..518ae74ee5ab 100644
+--- a/nixos/modules/services/network-filesystems/glusterfs.nix
++++ b/nixos/modules/services/network-filesystems/glusterfs.nix
+@@ -106,7 +106,6 @@ in
+ 
+       requires = [ "rpcbind.service" ];
+       after = [ "rpcbind.service" "network.target" "local-fs.target" ];
+-      before = [ "network-online.target" ];
+ 
+       preStart = ''
+         install -m 0755 -d /var/log/glusterfs
