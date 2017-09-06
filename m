@@ -1,15 +1,17 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dropbox: fix build dependencies
-Date: Wed, 06 Sep 2017 10:39:16 +0000
-Message-ID: <29049.c327445303@nixpkgs.nixlore.dev>
-In-Reply-To: <29049@nixpkgs.nixlore.dev>
-References: <29049@nixpkgs.nixlore.dev>
+Subject: Re: diffoscope is broken
+Date: Wed, 06 Sep 2017 12:14:17 +0000
+Message-ID: <29037.c327464545@nixpkgs.nixlore.dev>
+In-Reply-To: <29037@nixpkgs.nixlore.dev>
+References: <29037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29049#issuecomment-327445303
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29037#issuecomment-327464545
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-have to be ported to `release-17.09` once accepted.
+The release branch has a workaround for this: 22d4630e683b9e0fddf34fdc276fc08014e4ae61
+
+Didn't test diffoscope though.
