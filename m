@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django: 1.11.4 -> 1.11.5
-Date: Wed, 06 Sep 2017 14:01:43 +0000
-Message-ID: <29051.closed.1504706503@nixpkgs.nixlore.dev>
-In-Reply-To: <29051@nixpkgs.nixlore.dev>
-References: <29051@nixpkgs.nixlore.dev>
+Subject: Re: Multiple packages fail to build due to tests using locks
+Date: Wed, 06 Sep 2017 14:14:27 +0000
+Message-ID: <28974.c327496620@nixpkgs.nixlore.dev>
+In-Reply-To: <28974@nixpkgs.nixlore.dev>
+References: <28974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29051
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28974#issuecomment-327496620
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I can reproduce it reliably.
+If there's any additional information that might be of use to address this let me know.
