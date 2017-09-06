@@ -1,17 +1,16 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] avr-*: split avr-gcc-libc into separate packages
-Date: Wed, 06 Sep 2017 10:19:25 +0000
-Message-ID: <29007.c327441049@nixpkgs.nixlore.dev>
-In-Reply-To: <29007@nixpkgs.nixlore.dev>
-References: <29007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xiphos: 4.0.3 -> 4.0.6
+Date: Wed, 06 Sep 2017 10:33:21 +0000
+Message-ID: <28969.c327444055@nixpkgs.nixlore.dev>
+In-Reply-To: <28969@nixpkgs.nixlore.dev>
+References: <28969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29007#issuecomment-327441049
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28969#issuecomment-327444055
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danielfullmer Thanks for testing!
-
-Let's see whether we can figure out how to get this `avr4`, `avr5` etc. stuff right.
+Status until now: I am compiling that monster called webkit. 
+If anything, I will return later.
