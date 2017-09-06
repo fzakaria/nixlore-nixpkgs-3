@@ -1,22 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] misc pkgs: Clean up cross
-Date: Wed, 06 Sep 2017 03:31:48 +0000
-Message-ID: <29028.rc137164392@nixpkgs.nixlore.dev>
-In-Reply-To: <29028.rc137151772@nixpkgs.nixlore.dev>
-References: <29028@nixpkgs.nixlore.dev> <29028.rc137151772@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_pinentry-mac:_no_=E2=80=98fill_plist=E2=80=99_stuff?=
+Date: Wed, 06 Sep 2017 03:37:16 +0000
+Message-ID: <29045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29028#discussion_r137164392
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29045
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
-> @@ -100,8 +102,10 @@ stdenv.mkDerivation rec {
->      rm -rf ffmpeg
->    '';
->  
-> +  depsBuildBuild = [ buildPackages.stdenv.cc ];
+fixes #26774
 
-That is my mistake. This is an API I intended to add, but hadn't yet. This change was not supposed to make this PR. It didn't affect the native build so I didn't notice.
+###### Motivation for this change
+
+The "Fill Plist.info" stuff was only really needed for versioning pinentry. Everything seems to work fine with it disabled, so I've done that on [matthewbauer/pinentry-mac](https://github.com/matthewbauer/pinentry-mac).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29045
+base-commit: 8e37e744d2c24d9eb733718786d33ec57613a05b
