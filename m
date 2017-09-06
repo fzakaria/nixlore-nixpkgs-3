@@ -1,78 +1,71 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] glusterfs service: Add settings to disable rpcbind and the events daemon.
-Date: Wed, 06 Sep 2017 23:23:40 +0000
-Message-ID: <29062.patch.bd54b7267689@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] glusterfs service: Add killMode and stopKillTimeout options
+Date: Wed, 06 Sep 2017 23:23:41 +0000
+Message-ID: <29062.patch.e233a518bdd7@nixpkgs.nixlore.dev>
 In-Reply-To: <29062@nixpkgs.nixlore.dev>
 References: <29062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29062/commits/bd54b72676893d1519b217b23b3b868c8421d04a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29062/commits/e233a518bdd72ec2c8783faa6d8bddef1e47c0bd
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/pull/22225#pullrequestreview-26459886
 ---
- .../network-filesystems/glusterfs.nix         | 27 ++++++++++++++++---
- 1 file changed, 23 insertions(+), 4 deletions(-)
+ .../network-filesystems/glusterfs.nix         | 35 ++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
-index 518ae74ee5ab..a697bb25da51 100644
+index a697bb25da51..f888ae36d98e 100644
 --- a/nixos/modules/services/network-filesystems/glusterfs.nix
 +++ b/nixos/modules/services/network-filesystems/glusterfs.nix
-@@ -41,6 +41,25 @@ in
-         default = "INFO";
+@@ -60,6 +60,38 @@ in
+         default = true;
        };
  
-+      useRpcbind = mkOption {
-+        type = types.bool;
++      killMode = mkOption {
++        type = types.enum ["control-group" "process" "mixed" "none"];
 +        description = ''
-+          Enable use of rpcbind. This is required for Gluster's NFS functionality.
++          The systemd KillMode to use for glusterd.
 +
-+          You may want to turn it off to reduce the attack surface for DDoS reflection attacks.
-+
-+          See https://davelozier.com/glusterfs-and-rpcbind-portmap-ddos-reflection-attacks/
-+          and https://bugzilla.redhat.com/show_bug.cgi?id=1426842 for details.
++          glusterd spawns other daemons like gsyncd.
++          If you want these to stop when glusterd is stopped (e.g. to ensure
++          that NixOS config changes are reflected even for these sub-daemons),
++          set this to 'control-group'.
++          If however you want running volume processes (glusterfsd) and thus
++          gluster mounts not be interrupted when glusterd is restarted
++          (for example, when you want to restart them manually at a later time),
++          set this to 'process'.
 +        '';
-+        default = true;
++        default = "process";
 +      };
 +
-+      enableGlustereventsd = mkOption {
-+        type = types.bool;
-+        description = "Whether to enable the GlusterFS Events Daemon";
-+        default = true;
++      stopKillTimeout = mkOption {
++        type = types.str;
++        description = ''
++          The systemd TimeoutStopSec to use.
++
++          After this time after having been asked to shut down, glusterd
++          (and depending on the killMode setting also its child processes)
++          are killed by systemd.
++
++          The default is set low because GlusterFS (as of 3.10) is known to
++          not tell its children (like gsyncd) to terminate at all.
++        '';
++        default = "5s";
 +      };
 +
        extraFlags = mkOption {
          type = types.listOf types.str;
          description = "Extra flags passed to the GlusterFS daemon";
-@@ -89,7 +108,7 @@ in
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ pkgs.glusterfs ];
- 
--    services.rpcbind.enable = true;
-+    services.rpcbind.enable = cfg.useRpcbind;
- 
-     environment.etc = mkIf (cfg.tlsSettings != null) {
-       "ssl/glusterfs.pem".source = cfg.tlsSettings.tlsPem;
-@@ -104,8 +123,8 @@ in
- 
-       wantedBy = [ "multi-user.target" ];
- 
--      requires = [ "rpcbind.service" ];
--      after = [ "rpcbind.service" "network.target" "local-fs.target" ];
-+      requires = lib.optional cfg.useRpcbind "rpcbind.service";
-+      after = [ "network.target" "local-fs.target" ] ++ lib.optional cfg.useRpcbind [ "rpcbind.service" ];
- 
-       preStart = ''
-         install -m 0755 -d /var/log/glusterfs
-@@ -133,7 +152,7 @@ in
+@@ -148,7 +180,8 @@ in
+         PIDFile="/run/glusterd.pid";
+         LimitNOFILE=65536;
+         ExecStart="${glusterfs}/sbin/glusterd -p /run/glusterd.pid --log-level=${cfg.logLevel} ${toString cfg.extraFlags}";
+-        KillMode="process";
++        KillMode=cfg.killMode;
++        TimeoutStopSec=cfg.stopKillTimeout;
        };
      };
  
--    systemd.services.glustereventsd = {
-+    systemd.services.glustereventsd = mkIf cfg.enableGlustereventsd {
-       inherit restartTriggers;
- 
-       description = "Gluster Events Notifier";
