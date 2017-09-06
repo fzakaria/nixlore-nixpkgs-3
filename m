@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 17.09
-Date: Wed, 06 Sep 2017 16:02:58 +0000
-Message-ID: <28643.c327531804@nixpkgs.nixlore.dev>
-In-Reply-To: <28643@nixpkgs.nixlore.dev>
-References: <28643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffoscope: 77 -> 85
+Date: Wed, 06 Sep 2017 16:12:11 +0000
+Message-ID: <28785.c327534620@nixpkgs.nixlore.dev>
+In-Reply-To: <28785@nixpkgs.nixlore.dev>
+References: <28785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28643#issuecomment-327531804
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28785#issuecomment-327534620
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a fix for ```pywbem``` but it needs a little more testing before merging.
+Thanks!
