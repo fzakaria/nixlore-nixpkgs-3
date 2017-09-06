@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] avr-*: split avr-gcc-libc into separate packages
-Date: Wed, 06 Sep 2017 05:24:14 +0000
-Message-ID: <29007.r60804900@nixpkgs.nixlore.dev>
-In-Reply-To: <29007@nixpkgs.nixlore.dev>
-References: <29007@nixpkgs.nixlore.dev>
+Subject: Re: diffoscope is broken
+Date: Wed, 06 Sep 2017 05:38:22 +0000
+Message-ID: <29037.c327380091@nixpkgs.nixlore.dev>
+In-Reply-To: <29037@nixpkgs.nixlore.dev>
+References: <29037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29007#pullrequestreview-60804900
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29037#issuecomment-327380091
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I hope that once I'm done, we can get rid of this and just use normal gcc + avr libc. Until then, though, this is definitely an improvement. Thanks!
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+We have some WIP on this - #28785 as well as work done by @dtzWill so it will be fixed RealSoonNow(tm).
