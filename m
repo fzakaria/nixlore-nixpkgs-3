@@ -1,15 +1,21 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawtherapee: 5.0-r1 -> 5.2
-Date: Wed, 06 Sep 2017 17:43:20 +0000
-Message-ID: <28920.c327560116@nixpkgs.nixlore.dev>
-In-Reply-To: <28920@nixpkgs.nixlore.dev>
-References: <28920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Python: several fixes
+Date: Wed, 06 Sep 2017 18:13:01 +0000
+Message-ID: <28884.c327568657@nixpkgs.nixlore.dev>
+In-Reply-To: <28884@nixpkgs.nixlore.dev>
+References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28920#issuecomment-327560116
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884#issuecomment-327568657
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also cherry-picked to 17.09 in 58ed8fa77a96ba6097fe67a991723ba07633ed86.
+This PR introduces evaluation errors into Nixpkgs: 
+
+~~~
+$ nix-env -qaP --xml --meta 2>&1 >/dev/null
+derivation ‘python2.7-pytest-warnings-0.3.0’ has invalid meta attribute ‘homepage’
+derivation ‘python3.6-pytest-warnings-0.3.0’ has invalid meta attribute ‘homepage’
+~~~
