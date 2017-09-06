@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple packages fail to build due to tests using locks
-Date: Wed, 06 Sep 2017 15:37:50 +0000
-Message-ID: <28974.c327523943@nixpkgs.nixlore.dev>
-In-Reply-To: <28974@nixpkgs.nixlore.dev>
-References: <28974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-wrapper module: fix permissions and options
+Date: Wed, 06 Sep 2017 15:44:05 +0000
+Message-ID: <29050.merged.1504712645@nixpkgs.nixlore.dev>
+In-Reply-To: <29050@nixpkgs.nixlore.dev>
+References: <29050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28974#issuecomment-327523943
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29050
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have lots of cores? https://debbugs.gnu.org/cgi/bugreport.cgi?bug=26441
+Merged into master as 9bb400573c5c5839f6418b7574e985d711ab922b.
