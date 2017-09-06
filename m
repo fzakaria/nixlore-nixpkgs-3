@@ -1,16 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-completion
-Date: Thu, 24 Aug 2017 17:28:39 +0000
-Message-ID: <21443.c324702670@nixpkgs.nixlore.dev>
-In-Reply-To: <21443@nixpkgs.nixlore.dev>
-References: <21443@nixpkgs.nixlore.dev>
+Subject: Re: systemd user-units can't be easily enabled/disabled per user
+Date: Wed, 06 Sep 2017 18:30:31 +0000
+Message-ID: <21460.c327573632@nixpkgs.nixlore.dev>
+In-Reply-To: <21460@nixpkgs.nixlore.dev>
+References: <21460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21443#issuecomment-324702670
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21460#issuecomment-327573632
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would suggest the default to be something like `ZSH_CACHE_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh` or `ZSH_CACHE_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/zsh`? I believe this would be according to the XDG spec:
-> $XDG_CACHE_HOME defines the base directory relative to which user specific non-essential data files should be stored. If $XDG_CACHE_HOME is either not set or empty, a default equal to $HOME/.cache should be used.
+I recently tried sddm and this issue bit me.  All user services started for the sddm user, and continued to run even after I logged in.  This kept the same services from starting for my user account due to `DISPLAY` (compton) and ports already in use (mpd), etc.
+
+Can we create systemd user target that is started when "real" users log in and have all NixOS user services use `partOf` to depend on this new target?
