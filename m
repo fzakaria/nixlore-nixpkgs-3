@@ -1,17 +1,19 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] treewide: Properly depend on autoreconfHook and pkg-config
-Date: Wed, 06 Sep 2017 04:00:17 +0000
-Message-ID: <29039.c327367954@nixpkgs.nixlore.dev>
-In-Reply-To: <29039@nixpkgs.nixlore.dev>
-References: <29039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] misc pkgs: Clean up cross
+Date: Wed, 06 Sep 2017 04:06:37 +0000
+Message-ID: <29028.c327368678@nixpkgs.nixlore.dev>
+In-Reply-To: <29028@nixpkgs.nixlore.dev>
+References: <29028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29039#issuecomment-327367954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29028#issuecomment-327368678
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disagree for the reasons I said above. To elaborate, large refactors that churn a lot of code but are highly unlikely to break anything are best done before releases, so later cherry-picks from master to stable do work. It would be ideal to do this before the fork-off for ease and simpler history, but I don't mind the extra work recreating this on master, and there's many other things already making the history complex.
+> Why was there the need to pick any of this to 17.09?
 
-Additionally, it is likely this will be needed for https://github.com/NixOS/nixpkgs/pull/26805. I have talked extensively with our release managers, @globin and @fpletz on landing that by 17.09---while there is a still a fair amount of code motion, build-time breakage will be easy to detect and run-time breakage is highly unlikely as no versions are changing.
+My goal is to land https://github.com/NixOS/nixpkgs/pull/26805 for 17.09. I've been merging many PRs that page its way but are themselves far more minor changes. See https://github.com/NixOS/nixpkgs/projects/8 for my full road-map recently.
+
+That said, @dezgeg, I'd like to apologize for this PR. While we've disagreed on various strategy for improving cross compilation, you just caught a bunch of changes that were plain mistakes in both our eyes.
