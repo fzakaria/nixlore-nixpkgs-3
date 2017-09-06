@@ -1,25 +1,21 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsWithPackages uses dependencies from wrong package set
-Date: Tue, 05 Sep 2017 23:19:44 +0000
-Message-ID: <27083.c327330002@nixpkgs.nixlore.dev>
-In-Reply-To: <27083@nixpkgs.nixlore.dev>
-References: <27083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Enable multiple outputs for haskell packages.
+Date: Wed, 06 Sep 2017 07:31:51 +0000
+Message-ID: <27209.c327400094@nixpkgs.nixlore.dev>
+In-Reply-To: <27209@nixpkgs.nixlore.dev>
+References: <27209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27083#issuecomment-327330002
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27209#issuecomment-327400094
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The rest of nixpkgs does overriding with overrides. Having a way to do it another way can be useful (e.g. "use flags" are very useful, despite being rejected from the official nixpkgs). Not properly supporting overrides, however, is plain surprising.
+Um, did anyone test whether a `ghcWithPackages` environment constructed in this branch actually works? Because it certainly looks like it does not:
 
-The Haskell package sets in Nixpkgs have the same problem and use the same solution.
-
-> I fail to see how that would help with the above points.
-
-It makes the bad override scenario in the original post impossible to construct.
-
-> I think there should be an option to simply write ... (when it doesn't break anything) instead of overriding the whole set.
-
-I would be happy to merge that PR.
+~~~
+nix-shell -p "haskellPackages.ghcWithPackages (ps: [ps.mtl])" --run "ghc-pkg list mtl"
+/nix/store/szz84j5k1dy3jdashis6ws28d8l8zxxb-ghc-8.0.2-with-packages/lib/ghc-8.0.2/package.conf.d
+    (no packages)
+~~~
