@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling networking.networkmanager introduces 5s pause during boot
-Date: Wed, 06 Sep 2017 15:47:03 +0000
-Message-ID: <28987.c327526853@nixpkgs.nixlore.dev>
-In-Reply-To: <28987@nixpkgs.nixlore.dev>
-References: <28987@nixpkgs.nixlore.dev>
+Subject: Re: Multiple packages fail to build due to tests using locks
+Date: Wed, 06 Sep 2017 16:09:04 +0000
+Message-ID: <28974.c327533669@nixpkgs.nixlore.dev>
+In-Reply-To: <28974@nixpkgs.nixlore.dev>
+References: <28974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28987#issuecomment-327526853
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28974#issuecomment-327533669
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dbus configuration file still mentions the user (and also mentions it is not used for user instances), so we really need to create the user unconditionally.
+8 cores only, but might be related if there's some sort of race condition in the test that can deadlock.
