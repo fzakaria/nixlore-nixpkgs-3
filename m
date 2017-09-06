@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "polendri" <polendri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix git subcommands reach out to $PATH with great impurity!
-Date: Wed, 06 Sep 2017 21:54:01 +0000
-Message-ID: <28986.c327622870@nixpkgs.nixlore.dev>
-In-Reply-To: <28986@nixpkgs.nixlore.dev>
-References: <28986@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Add_package:_Skanlite_=E2=80=93_KDE_image_scanning_applicat?= =?utf-8?q?ion?=
+Date: Wed, 06 Sep 2017 22:34:48 +0000
+Message-ID: <29005.c327630787@nixpkgs.nixlore.dev>
+In-Reply-To: <29005@nixpkgs.nixlore.dev>
+References: <29005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28986#issuecomment-327622870
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29005#issuecomment-327630787
+X-GitHub-Login: polendri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg are you on a Mac host or something else? The former is explicitly allowed in the EULA and you should just be able to fire up VMWare Fusion, Parallels, or VirtualBox and install macOS inside it using the normal procedure (pointed at the OS installer app; the process will vary a little depending on the hypervisor). I do it with VMWare Fusion. If instead you're on a different host machine, people have it working under qemu with e.g., https://github.com/kholia/OSX-KVM or https://www.contrib.andrew.cmu.edu/~somlo/OSXKVM/
+I was looking for skanlite too this afternoon, and I tried my hand at packaging it up. See #29060 
+
+@silverhook I don't actually have access to a scanner right now so it'd be a huge help if you could try out the package and make sure everything's working. All I was able to confirm was that it launches 😛
