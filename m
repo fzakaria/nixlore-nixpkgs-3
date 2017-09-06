@@ -1,19 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling networking.networkmanager introduces 5s pause during boot
-Date: Wed, 06 Sep 2017 09:48:55 +0000
-Message-ID: <28987.c327433828@nixpkgs.nixlore.dev>
-In-Reply-To: <28987@nixpkgs.nixlore.dev>
-References: <28987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] avr-*: split avr-gcc-libc into separate packages
+Date: Wed, 06 Sep 2017 10:19:25 +0000
+Message-ID: <29007.c327441049@nixpkgs.nixlore.dev>
+In-Reply-To: <29007@nixpkgs.nixlore.dev>
+References: <29007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28987#issuecomment-327433828
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29007#issuecomment-327441049
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan Can you get the strace from nscd also? Does the problem goes away, when you disable nscd?
+@danielfullmer Thanks for testing!
 
-```
-services.nscd.enable = false;
-```
+Let's see whether we can figure out how to get this `avr4`, `avr5` etc. stuff right.
