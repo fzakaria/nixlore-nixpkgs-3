@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] Python: several fixes
-Date: Wed, 06 Sep 2017 18:19:41 +0000
-Message-ID: <28884.c327570560@nixpkgs.nixlore.dev>
-In-Reply-To: <28884@nixpkgs.nixlore.dev>
-References: <28884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Qucs: version update and adms dependency
+Date: Wed, 06 Sep 2017 18:24:56 +0000
+Message-ID: <28948.merged.1504722296@nixpkgs.nixlore.dev>
+In-Reply-To: <28948@nixpkgs.nixlore.dev>
+References: <28948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884#issuecomment-327570560
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28948
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, thanks. The fix https://github.com/NixOS/nixpkgs/commit/dcbf59d8a780c6d73b1bac10e61ef9d7582c77d7
-is in master, staging, and release-17.09 now.
+Merged into master as 37392454f33d5472d1877fe41c017057618169cc.
