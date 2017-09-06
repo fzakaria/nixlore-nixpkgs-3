@@ -1,17 +1,23 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] avr-*: split avr-gcc-libc into separate packages
-Date: Wed, 06 Sep 2017 00:30:16 +0000
-Message-ID: <29007.c327340136@nixpkgs.nixlore.dev>
-In-Reply-To: <29007@nixpkgs.nixlore.dev>
-References: <29007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] misc pkgs: Clean up cross
+Date: Wed, 06 Sep 2017 01:12:37 +0000
+Message-ID: <29028.rc137151711@nixpkgs.nixlore.dev>
+In-Reply-To: <29028.patch.0825f30fd2b7@nixpkgs.nixlore.dev>
+References: <29028@nixpkgs.nixlore.dev> <29028.patch.0825f30fd2b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29007#issuecomment-327340136
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29028#discussion_r137151711
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that my own project at [danielfullmer/tmk_keyboard](https://github.com/danielfullmer/tmk_keyboard) builds with this PR---with the addition of the mcu-specific CFLAGS as described in 6a458c1. I agree, it would be much more convenient if avr-gcc can just figure out the correct includes as it seemed to do previously.
+> diff --git a/pkgs/applications/editors/zile/default.nix b/pkgs/applications/editors/zile/default.nix
+> @@ -11,9 +11,6 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ pkgconfig ncurses boehmgc ];
+>    nativeBuildInputs = [ help2man perl ];
+>  
+> -  # `help2man' wants to run Zile, which fails when cross-compiling.
+> -  crossAttrs.nativeBuildInputs = [];
 
-Also, is this going to change again when @Ericson2314 's  cross-compilation PRs are all merged? It would be nice if whatever interface we expose can remain constant for downstream derivations. For instance, would it be valuable to keep `avrgcclibc` as a convenience wrapper around the individual packages? My cross-compilation knowledge is severely lacking, so I'd be interested in comments on the proper direction for this stuff.
+Did you actually test that? IIRC coreutils suffers from the same problem, that to build a manpage for `foo`, it needs to execute `foo --help` piped to `help2man` which isn't obviously going to work when cross-compiling (and omitting help2man "helps" in the way that manpages aren't built and installed at all).
