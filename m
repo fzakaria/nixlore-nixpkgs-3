@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Coq 8.7 beta1
-Date: Wed, 06 Sep 2017 19:19:04 +0000
-Message-ID: <29052.c327586521@nixpkgs.nixlore.dev>
-In-Reply-To: <29052@nixpkgs.nixlore.dev>
-References: <29052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: fixed-output derivation to avoid rebuilds
+Date: Wed, 06 Sep 2017 21:21:03 +0000
+Message-ID: <29030.c327615943@nixpkgs.nixlore.dev>
+In-Reply-To: <29030@nixpkgs.nixlore.dev>
+References: <29030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29052#issuecomment-327586521
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29030#issuecomment-327615943
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the clarification. There is no hurry to add a `coqPackages_8_7` attribute.
+This pattern adds a second hash that needs to be updated on version bumps. How much rebuilding is "saved"? Is it worth it?
