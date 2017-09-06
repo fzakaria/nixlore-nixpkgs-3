@@ -1,58 +1,139 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "dermetfan" <dermetfan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling networking.networkmanager introduces 5s pause during boot
-Date: Wed, 06 Sep 2017 15:18:23 +0000
-Message-ID: <28987.c327517504@nixpkgs.nixlore.dev>
-In-Reply-To: <28987@nixpkgs.nixlore.dev>
-References: <28987@nixpkgs.nixlore.dev>
+Subject: xflux-gui is broken
+Date: Wed, 06 Sep 2017 15:21:35 +0000
+Message-ID: <29055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28987#issuecomment-327517504
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29055
+X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, disabling nscd clears the issue. Managed to get a trace of nscd and it looks like @dezgeg is right in that dbus and nscd deadlock for 5 seconds because of nss-systemd and a non-existent user. The rough sequence of events seems to be:
-
-- dbus starts up and sees "pulse" user in its configuration files
-- dbus tries to get information about the user and reaches out to nscd
-- the user doesn't exist on the system so the lookup eventually falls back to nss-systemd
-- nss-systemd tries to lookup the dynamic user over dbus which hasn't fully started yet and is waiting for nscd
-
-Excerpted from nscd trace:
+### Steps to reproduce
 ```
-[pid   575] 14:14:33.950871 read(14, "\2\0\0\0\0\0\0\0\6\0\0\0", 12) = 12
-[pid   575] 14:14:33.950882 read(14, "pulse\0", 6) = 6
-[pid   575] 14:14:33.950895 open("/etc/passwd", O_RDONLY|O_CLOEXEC) = 15
+❯ nix-build '<nixpkgs>' -A xflux-gui
+these derivations will be built:
+  /nix/store/ph0ih2k0igbfwai2j1xrm4kxndmhdxkj-xflux-gui-2016-09-21.drv
+building path(s) ‘/nix/store/yaq9qydskkfli67v3a3ba4c6g7sairss-xflux-gui-2016-09-21’
+unpacking sources
+unpacking source archive /nix/store/jdwpr0lx4i3l35jzwhmklmy0bbqmkplz-xflux-gui-0b56204477494b473a390e8b0db043437ec14f32-src
+source root is xflux-gui-0b56204477494b473a390e8b0db043437ec14f32-src
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file xflux-gui-0b56204477494b473a390e8b0db043437ec14f32-src/src/fluxgui/xfluxcontroller.py
+patching sources
+configuring
+building
+WARNING: if you are running 'python setup.py' manually, and not as
+part of Debian package creation, then you need to install the 'xflux'
+binary separately. You can do this by running
 
-...
+    python ./download-xflux.py
 
-[pid   575] 14:14:33.951079 open("/sys/fs/kdbus/0-system/bus", O_RDWR|O_NOCTTY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-[pid   575] 14:14:33.951096 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 15
-[pid   575] 14:14:33.951110 getsockopt(15, SOL_SOCKET, SO_RCVBUF, [212992], [4]) = 0
-[pid   575] 14:14:33.951122 setsockopt(15, SOL_SOCKET, SO_RCVBUFFORCE, [8388608], 4) = -1 EPERM (Operation not permitted)
-[pid   575] 14:14:33.951133 setsockopt(15, SOL_SOCKET, SO_RCVBUF, [8388608], 4) = 0
-[pid   575] 14:14:33.951143 getsockopt(15, SOL_SOCKET, SO_SNDBUF, [212992], [4]) = 0
-[pid   575] 14:14:33.951153 setsockopt(15, SOL_SOCKET, SO_SNDBUFFORCE, [8388608], 4) = -1 EPERM (Operation not permitted)
-[pid   575] 14:14:33.951163 setsockopt(15, SOL_SOCKET, SO_SNDBUF, [8388608], 4) = 0
-[pid   575] 14:14:33.951173 connect(15, {sa_family=AF_UNIX, sun_path="/var/run/dbus/system_bus_socket"}, 33) = 0
-[pid   575] 14:14:33.951189 getsockopt(15, SOL_SOCKET, SO_PEERCRED, {pid=1, uid=0, gid=0}, [12]) = 0
-[pid   575] 14:14:33.951205 fstat(15, {st_dev=makedev(0, 8), st_ino=12855, st_mode=S_IFSOCK|0777, st_nlink=1, st_uid=499, st_gid=65534, st_blksize=4096, st_blocks=0, st_size=0, st_atime=0, st_atime_nsec=0, st_m
-time=0, st_mtime_nsec=0, st_ctime=0, st_ctime_nsec=0}) = 0
-[pid   575] 14:14:33.951218 getsockopt(15, SOL_SOCKET, SO_ACCEPTCONN, [0], [4]) = 0
-[pid   575] 14:14:33.951228 getsockname(15, {sa_family=AF_UNIX}, [128->2]) = 0
-[pid   575] 14:14:33.951239 geteuid()   = 499
-[pid   575] 14:14:33.951249 sendmsg(15, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\0AUTH EXTERNAL ", iov_len=15}, {iov_base="343939", iov_len=6}, {iov_base="\r\nNEGOTIATE_UNIX_FD\r\nBEGIN\r\n", iov_len
-=28}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 49
+before running 'setup.py'.
+running bdist_wheel
+running build
+running build_py
+creating build
+creating build/lib
+creating build/lib/fluxgui
+copying src/fluxgui/xfluxcontroller.py -> build/lib/fluxgui
+copying src/fluxgui/settings.py -> build/lib/fluxgui
+copying src/fluxgui/fluxcontroller.py -> build/lib/fluxgui
+copying src/fluxgui/fluxapp.py -> build/lib/fluxgui
+copying src/fluxgui/exceptions.py -> build/lib/fluxgui
+copying src/fluxgui/__init__.py -> build/lib/fluxgui
+copying src/fluxgui/preferences.glade -> build/lib/fluxgui
+running build_scripts
+creating build/scripts-2.7
+copying and adjusting fluxgui -> build/scripts-2.7
+changing mode of build/scripts-2.7/fluxgui from 644 to 755
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/fluxgui
+copying build/lib/fluxgui/preferences.glade -> build/bdist.linux-x86_64/wheel/fluxgui
+copying build/lib/fluxgui/__init__.py -> build/bdist.linux-x86_64/wheel/fluxgui
+copying build/lib/fluxgui/exceptions.py -> build/bdist.linux-x86_64/wheel/fluxgui
+copying build/lib/fluxgui/fluxapp.py -> build/bdist.linux-x86_64/wheel/fluxgui
+copying build/lib/fluxgui/fluxcontroller.py -> build/bdist.linux-x86_64/wheel/fluxgui
+copying build/lib/fluxgui/settings.py -> build/bdist.linux-x86_64/wheel/fluxgui
+copying build/lib/fluxgui/xfluxcontroller.py -> build/bdist.linux-x86_64/wheel/fluxgui
+running install_data
+creating build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data
+creating build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data
+creating build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data/share
+creating build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data/share/icons
+creating build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data/share/icons/hicolor
+creating build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data/share/icons/hicolor/scalable
+creating build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data/share/icons/hicolor/scalable/apps
+copying fluxgui.svg -> build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data/share/icons/hicolor/scalable/apps
+copying fluxgui-light.svg -> build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data/share/icons/hicolor/scalable/apps
+copying fluxgui-dark.svg -> build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data/share/icons/hicolor/scalable/apps
+creating build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data/share/applications
+copying desktop/fluxgui.desktop -> build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/data/share/applications
+running install_egg_info
+running egg_info
+creating f.lux_indicator_applet.egg-info
+writing f.lux_indicator_applet.egg-info/PKG-INFO
+writing top-level names to f.lux_indicator_applet.egg-info/top_level.txt
+writing dependency_links to f.lux_indicator_applet.egg-info/dependency_links.txt
+writing manifest file 'f.lux_indicator_applet.egg-info/SOURCES.txt'
+reading manifest file 'f.lux_indicator_applet.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching 'COPYING'
+warning: no files found matching 'MANIFEST'
+warning: no files found matching 'README'
+warning: no files found matching 'xflux'
+warning: no files found matching '*.desktop' under directory '*.svg'
+warning: no files found matching '*.glade' under directory '*.py'
+writing manifest file 'f.lux_indicator_applet.egg-info/SOURCES.txt'
+Copying f.lux_indicator_applet.egg-info to build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8-py2.7.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/scripts
+copying build/scripts-2.7/fluxgui -> build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/scripts
+changing mode of build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.data/scripts/fluxgui to 755
+creating build/bdist.linux-x86_64/wheel/f.lux_indicator_applet-1.1.8.dist-info/WHEEL
+glibPreInstallPhase
+installing
+/tmp/nix-build-xflux-gui-2016-09-21.drv-0/xflux-gui-0b56204477494b473a390e8b0db043437ec14f32-src/dist /tmp/nix-build-xflux-gui-2016-09-21.drv-0/xflux-gui-0b56204477494b473a390e8b0db043437ec14f32-src
+Processing ./f.lux_indicator_applet-1.1.8-py2-none-any.whl
+Installing collected packages: f.lux-indicator-applet
+Successfully installed f.lux-indicator-applet-1.1.8
+/tmp/nix-build-xflux-gui-2016-09-21.drv-0/xflux-gui-0b56204477494b473a390e8b0db043437ec14f32-src
+glibPreFixupPhase
+post-installation fixup
+Wrapping program /nix/store/yaq9qydskkfli67v3a3ba4c6g7sairss-xflux-gui-2016-09-21/bin/fluxgui
+shrinking RPATHs of ELF executables and libraries in /nix/store/yaq9qydskkfli67v3a3ba4c6g7sairss-xflux-gui-2016-09-21
+stripping (with flags -S) in /nix/store/yaq9qydskkfli67v3a3ba4c6g7sairss-xflux-gui-2016-09-21/lib  /nix/store/yaq9qydskkfli67v3a3ba4c6g7sairss-xflux-gui-2016-09-21/bin 
+patching script interpreter paths in /nix/store/yaq9qydskkfli67v3a3ba4c6g7sairss-xflux-gui-2016-09-21
+checking for references to /tmp/nix-build-xflux-gui-2016-09-21.drv-0 in /nix/store/yaq9qydskkfli67v3a3ba4c6g7sairss-xflux-gui-2016-09-21...
+wrapping `/nix/store/yaq9qydskkfli67v3a3ba4c6g7sairss-xflux-gui-2016-09-21/bin/.fluxgui-wrapped'...
+wrapping `/nix/store/yaq9qydskkfli67v3a3ba4c6g7sairss-xflux-gui-2016-09-21/bin/..fluxgui-wrapped-wrapped'...
 
-....
+Builder called die: makeWrapper doesn't understand the arg GI_TYPELIB_PATH
+Backtrace:
+99 makeWrapper /nix/store/1j8pmifn0v81w57imf8ai2rc5k0v1zsp-hook/nix-support/setup-hook
+143 wrapProgram /nix/store/1j8pmifn0v81w57imf8ai2rc5k0v1zsp-hook/nix-support/setup-hook
+100 wrapPythonProgramsIn /nix/store/zkzvyywmpxb8hrb26i474kqvpzmpavdx-hook/nix-support/setup-hook
+4 wrapPythonPrograms /nix/store/zkzvyywmpxb8hrb26i474kqvpzmpavdx-hook/nix-support/setup-hook
+102 _callImplicitHook /nix/store/r071pbl8rdb65cjlv55h67ds24pllank-stdenv/setup
+113 _eval /nix/store/r071pbl8rdb65cjlv55h67ds24pllank-stdenv/setup
+40 runHook /nix/store/r071pbl8rdb65cjlv55h67ds24pllank-stdenv/setup
+940 fixupPhase /nix/store/r071pbl8rdb65cjlv55h67ds24pllank-stdenv/setup
+1048 genericBuild /nix/store/r071pbl8rdb65cjlv55h67ds24pllank-stdenv/setup
+2 main /nix/store/9krlzvny65gdc8s7kpb6lkx8cd02c25b-default-builder.sh
 
-[pid   575] 14:14:33.951390 ppoll([{fd=15, events=POLLIN}], 1, {tv_sec=24, tv_nsec=999814000}, NULL, 8 <unfinished ...>                                                                                          
-[pid   575] 14:14:38.973394 <... ppoll resumed> ) = 1 ([{fd=15, revents=POLLIN}], left {tv_sec=19, tv_nsec=977822165})                                                                                           
-[pid   575] 14:14:38.973407 getpid()    = 558                                                                                                                                                                    
-[pid   575] 14:14:38.973418 recvmsg(15, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="OK 1795af28e45ada84bca0560059b002ce\r\nAGREE_UNIX_FD\r\n", iov_len=256}], msg_iovlen=1, msg_controllen=0, msg_flags=MSG_CMSG_CLOEXEC}, MSG_DONTWAIT|MSG_NOSIGNAL|MSG_CMSG_CLOEXEC) = 52
-
-...
-
-[pid   575] 14:14:38.974607 sendmsg(15, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="l\1\0\1\n\0\0\0\2\0\0\0\247\0\0\0\1\1o\0\31\0\0\0/org/freedesktop/systemd1\0\0\0\0\0\0\0\3\1s\0\27\0\0\0LookupDynamicUserByName\0\2\1s\0 \0\0\0org.freedesktop.systemd1.Manager\0\0\0\0\0\0\0\0\6\1s\0\30\0\0\0org.freedesktop.systemd1\0\0\0\0\0\0\0\0\10\1g\0\1s\0\0", iov_len=184}, {iov_base="\5\0\0\0pulse\0", iov_len=10}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, MSG_DONTWAIT|MSG_NOSIGNAL) = 194
+builder for ‘/nix/store/ph0ih2k0igbfwai2j1xrm4kxndmhdxkj-xflux-gui-2016-09-21.drv’ failed with exit code 1
+error: build of ‘/nix/store/ph0ih2k0igbfwai2j1xrm4kxndmhdxkj-xflux-gui-2016-09-21.drv’ failed
 ```
+## Technical details
+
+* System: `18.03pre114421.799435b7ca (Impala)`
+* Nix version: `1.11.14`
+* Nixpkgs version: `18.03pre114421.799435b7ca`
+* Sandboxing enabled: no
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29055
