@@ -1,66 +1,68 @@
 From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tools/system/supervise: init at 1.0.0
-Date: Thu, 07 Sep 2017 20:33:46 +0000
-Message-ID: <29091.patch.909bbe8881d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.supervise_api: init at 0.1.5
+Date: Thu, 07 Sep 2017 20:33:47 +0000
+Message-ID: <29091.patch.371a7874bc4b@nixpkgs.nixlore.dev>
 In-Reply-To: <29091@nixpkgs.nixlore.dev>
 References: <29091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29091/commits/909bbe8881d8d86f7d6370e6c0d2a659114f46f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29091/commits/371a7874bc4b31c8bbd176a1e97ae35929e69107
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/supervise/default.nix | 27 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/system/supervise/default.nix
+ .../python-modules/supervise_api/default.nix  | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/supervise_api/default.nix
 
-diff --git a/pkgs/tools/system/supervise/default.nix b/pkgs/tools/system/supervise/default.nix
+diff --git a/pkgs/development/python-modules/supervise_api/default.nix b/pkgs/development/python-modules/supervise_api/default.nix
 new file mode 100644
-index 000000000000..838663c30720
+index 000000000000..7184542e7c25
 --- /dev/null
-+++ b/pkgs/tools/system/supervise/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub }:
++++ b/pkgs/development/python-modules/supervise_api/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, supervise
++}:
 +
-+stdenv.mkDerivation rec {
++buildPythonPackage rec {
++  pname = "supervise_api";
++  version = "0.1.5";
 +
-+  name = "supervise-${version}";
-+  version = "1.0.0";
++  name = "${pname}-${version}";
 +
-+  src = fetchFromGitHub {
-+    owner = "catern";
-+    repo = "supervise";
-+    rev = "v${version}";
-+    sha256 = "1cjdxgns3gh2ir4kcmjdmc480w8sm49inws0ihhjmnisjy4100lg";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1pqqlw80cjdgrlpvdmydkyhsrr4s531mn6bfkshm68j9gk4kq6px";
 +  };
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp supervise unlinkwait -t $out/bin
-+  '';
++  propagatedBuildInputs = [ supervise ];
 +
-+  meta = with stdenv.lib; {
++  # no tests
++  doCheck = false;
++
++  meta = {
++    description = "An API for running processes safely and securely";
 +    homepage = https://github.com/catern/supervise;
-+    description = "A minimal unprivileged process supervisor making use of modern Linux features";
-+    platforms = platforms.linux;
-+    license = licenses.gpl3;
++    license = lib.licenses.lgpl3;
 +    maintainers = with stdenv.lib.maintainers; [ catern ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 751aaf73216b..9b33b65d1692 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11736,6 +11736,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b3269b5230c6..43184f63d839 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -291,6 +291,8 @@ in {
  
-   s6-rc = callPackage ../tools/system/s6-rc { };
+   sip = callPackage ../development/python-modules/sip { };
  
-+  supervise = callPackage ../tools/system/supervise { };
++  supervise_api = callPackage ../development/python-modules/supervise_api { };
 +
-   spamassassin = callPackage ../servers/mail/spamassassin {
-     inherit (perlPackages) HTMLParser NetDNS NetAddrIP DBFile
-       HTTPDate MailDKIM LWP IOSocketSSL;
+   tables = callPackage ../development/python-modules/tables {
+     hdf5 = pkgs.hdf5.override { zlib = pkgs.zlib; };
+   };
