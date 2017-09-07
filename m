@@ -1,32 +1,33 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Discussion] To better support polyglot packages, expose language-specific builders as bash functions
-Date: Thu, 07 Sep 2017 17:43:58 +0000
-Message-ID: <29086@nixpkgs.nixlore.dev>
+Subject: Resurrect Nix Darwin sandbox
+Date: Thu, 07 Sep 2017 17:58:49 +0000
+Message-ID: <29087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29087
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g., `buildRust` or `buildOcaml` would first be a bash function, and then our standard builders would be simple `mkDerivation` wrappers around that core logic. I want this because there are occasional polyglot packages that are a pain to package in Nix because you either start from scratch (from `stdenv.mkDerivation`) or you get a nicely factored language-specific builder.
+This is a combined Nix + Nixpkgs issue, because the relevant work spans both repositories. This used to work, but broke a while ago and nobody's had the time to fix it.
 
-Examples that come to mind:
+The end result of this work should be:
 
-- Go
-- Ocaml
-- Rust
-- cmake is weird, but adding it as a buildInput gives you a hook that magically builds cmake stuff. Things get painful if you have cmake coexisting with something else or in a subdirectory.
-- Haskell
-- Python
+- [ ] Most of nixpkgs (definitely all major packages) should build with sandbox enabled on Darwin
+- [ ] All Darwin Hydra builders have it enabled
+- [ ] The mechanism is reasonably safe by default (i.e., packages can't just specify arbitrary sandbox profiles to break out)
+- [ ] Nix defaults to `sandbox=true` on Darwin because the default Darwin channel builds fine on it
 
-Here are a couple of polyglot packages that could benefit from this:
+This is a fair amount of work but should hopefully be fairly mechanical.
 
-- pants: a python build tool with a rust core. I currently pull in the rust core as a prebuilt artifact from the outside because it's painful to compile here, although I have some WIP work for doing the rust build in Nix
-- xhyve (and docker-machine bindings to it): C, some OCaml, and possibly some Go if using docker
+@edolstra for testing progress on this issue, is there a way to create a single Hydra jobset that enables the sandbox? That would allow us to improve things without affecting mainline builds.
 
-It would also be nice to start standardizing what it means to be a language-specific builder, but even if we don't, just having a basic expectation that there's a bash function to invoke (even if they all have slightly different interfaces) would make this sort of thing possible or even pleasant.
+Some relevant PRs (I'll edit to add more as I put them up):
+
+- https://github.com/NixOS/nix/pull/1616
+
+cc @LnL7 @domenkozar @pikajude
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29086
+GitHub: https://github.com/NixOS/nixpkgs/issues/29087
