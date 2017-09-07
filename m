@@ -1,36 +1,92 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python.pkgs.statsmodels: disable tests
-Date: Thu, 07 Sep 2017 08:50:39 +0000
-Message-ID: <29072.patch.a75dd64338b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python.pkgs.logfury: fix build
+Date: Thu, 07 Sep 2017 08:50:40 +0000
+Message-ID: <29072.patch.b690856b629b@nixpkgs.nixlore.dev>
 In-Reply-To: <29072@nixpkgs.nixlore.dev>
 References: <29072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29072/commits/a75dd64338b655fca673808359ba563ae8e1986a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29072/commits/b690856b629bb6ba9ac5f0a3b6abb0de9c1566d1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/statsmodels/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/logfury/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +------------
+ 2 files changed, 33 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/logfury/default.nix
 
-diff --git a/pkgs/development/python-modules/statsmodels/default.nix b/pkgs/development/python-modules/statsmodels/default.nix
-index 2ef294d8d9f9..f4c74cfccf81 100644
---- a/pkgs/development/python-modules/statsmodels/default.nix
-+++ b/pkgs/development/python-modules/statsmodels/default.nix
-@@ -21,9 +21,12 @@ buildPythonPackage rec {
-     sha256 = "26431ab706fbae896db7870a0892743bfbb9f5c83231644692166a31d2d86048";
-   };
- 
--  buildInputs = with self; [ nose ];
-+  checkInputs = with self; [ nose ];
-   propagatedBuildInputs = with self; [numpy scipy pandas patsy cython matplotlib];
- 
-+  # Huge test suites with several test failures
+diff --git a/pkgs/development/python-modules/logfury/default.nix b/pkgs/development/python-modules/logfury/default.nix
+new file mode 100644
+index 000000000000..d9ce51eed1ee
+--- /dev/null
++++ b/pkgs/development/python-modules/logfury/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, funcsigs
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "logfury";
++  name = "${pname}-${version}";
++  version = "0.1.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1lywirv3d1lw691mc4mfpz7ak6r49klri43bbfgdnvsfppxminj2";
++  };
++
++  propagatedBuildInputs = [
++    funcsigs
++    six
++  ];
++
++  # No tests
 +  doCheck = false;
 +
-   meta = {
-     description = "Statistical computations and models for use with SciPy";
-     homepage = https://www.github.com/statsmodels/statsmodels;
++  meta = {
++    description = "Logfury is for python library maintainers. It allows for responsible, low-boilerplate logging of method calls.";
++    homepage = "https://github.com/ppolewicz/logfury";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ jwiegley ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4d029cbf7add..b9e7dca0528d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7005,27 +7005,7 @@ in {
+     };
+   };
+ 
+-  logfury = buildPythonPackage rec {
+-    name = "logfury-${version}";
+-    version = "0.1.2";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/l/logfury/${name}.tar.gz";
+-      sha256 = "1lywirv3d1lw691mc4mfpz7ak6r49klri43bbfgdnvsfppxminj2";
+-    };
+-
+-    buildInputs =
+-      [ self.funcsigs
+-        self.six
+-      ];
+-
+-    meta = with pkgs.stdenv.lib; {
+-      description = "Logfury is for python library maintainers. It allows for responsible, low-boilerplate logging of method calls.";
+-      homepage = "https://github.com/ppolewicz/logfury";
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ jwiegley ];
+-    };
+-  };
++  logfury = callPackage ../development/python-modules/logfury { };
+ 
+   ndg-httpsclient = buildPythonPackage rec {
+     version = "0.4.2";
