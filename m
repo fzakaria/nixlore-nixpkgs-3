@@ -1,50 +1,40 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: php-packages.imagick doesn't build on 17.03
-Date: Thu, 07 Sep 2017 08:42:12 +0000
-Message-ID: <29070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] glusterfs service: Ensure dirs needed by `glusterfind` exist
+Date: Thu, 07 Sep 2017 08:42:36 +0000
+Message-ID: <29071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29070
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29071
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The `imagick` PHP extension has been broken for the past couple of `17.03` releases, but it is fixed in `master` and the current `17.09` branch. I was able to trace this back to https://github.com/NixOS/nixpkgs/commit/d33b18c57b5ae727ad45ac3fd68248d9b6014e44.
+###### Motivation for this change
 
-### Steps to reproduce
-
-I used `git bisect` as follows:
-```bash
-[me@nixos:~/repos/nixpkgs]$ git checkout channels/nixos-17.03
-[me@nixos:~/repos/nixpkgs]$ cat <<EOF > script.sh
-> #!/bin/env bash
-> nix-build --no-out-link -E "with (import ./default.nix {}); (pkgs.callPackage ./pkgs/top-level/php-packages.nix {}).imagick"
-> EOF
-
-[me@nixos:~/repos/nixpkgs]$ chmod +x script.sh
-[me@nixos:~/repos/nixpkgs]$ git bisect start HEAD 1b57bf274ae5c76e91b2b264d8aa8bfcecb72102
-[me@nixos:~/repos/nixpkgs]$ git bisect run ./script.sh
-(lots of output...)
-d33b18c57b5ae727ad45ac3fd68248d9b6014e44 is the first bad commit
-commit d33b18c57b5ae727ad45ac3fd68248d9b6014e44
-Author: Tim Steinbach <tim@nequissimus.com>
-Date:   Sat Jul 29 13:40:13 2017 -0400
-
-    ImageMagick: 6.9.9-0 -> 6.9.9-3
-    
-    (cherry picked from commit bde8a15019a21fff28cac8ad82a39c5f30964717)
-
-:040000 040000 134cbb5faa98b0ac393931ccb29e36d72ffb61c6 96b111627efb9720635944ce42ffad9bc3d55a49 M      pkgs
-bisect run success
+Without these dirs, `glusterfind` errors like this:
 ```
-## Technical details
+# glusterfind create test1 myvol
+Failed to copy public key to /var/lib/glusterd/glusterfind/.keys: [Errno 2] No such file or directory: '/var/lib/glusterd/glusterfind/.keys/test1_myvol_secret.pem.pub'
+```
+###### Things done
 
-* System: `17.03.1810.6c8b819c99 (Gorilla)`
-* Nix version: `nix-env (Nix) 1.11.14`
-* Nixpkgs version: `6c8b819c99a85276f9d3ebdefdb039235321c646`
-* Sandboxing enabled: no
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+FYI @bachp who's another user of this service.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29070
+
+I would also like to have this change in 17.09, please let me know if I need to open a separate PR for that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29071
+base-commit: aabadda0c2e316f8c2cda35cba11be214472f1b8
