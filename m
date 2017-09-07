@@ -1,63 +1,48 @@
 From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] freewheeling: UNSTABLE -> 0.6.2
-Date: Thu, 07 Sep 2017 10:31:49 +0000
-Message-ID: <29074.patch.16bdd60576f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] glmark2: 2016-05-11 -> 2017-09-01
+Date: Thu, 07 Sep 2017 10:31:50 +0000
+Message-ID: <29074.patch.75704617f9df@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/16bdd60576f41ba76534c62ccc486b23988aae61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/75704617f9dfee5783f4fbce34953f932d695ad6
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 232c6a00ce415b6ca7e07dd7d71335ae41ed4450)
+(cherry picked from commit 917a0e3e778813e1e1b052ccc6818223a3d89f0f)
 ---
- .../audio/freewheeling/default.nix             | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/tools/graphics/glmark2/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/freewheeling/default.nix b/pkgs/applications/audio/freewheeling/default.nix
-index f37b44f92317..25704d262801 100644
---- a/pkgs/applications/audio/freewheeling/default.nix
-+++ b/pkgs/applications/audio/freewheeling/default.nix
-@@ -1,20 +1,23 @@
--{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, gnutls, freetype
-+{ lib, stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, gnutls, freetype
- , SDL, SDL_gfx, SDL_ttf, liblo, libxml2, alsaLib, libjack2, libvorbis
--, libSM, libsndfile, libogg
-+, libSM, libsndfile, libogg, libtool
- }:
-+let
-+  makeSDLFlags = map (p: "-I${lib.getDev p}/include/SDL");
-+in
+diff --git a/pkgs/tools/graphics/glmark2/default.nix b/pkgs/tools/graphics/glmark2/default.nix
+index b794d7ffbef2..e37ebb50bf73 100644
+--- a/pkgs/tools/graphics/glmark2/default.nix
++++ b/pkgs/tools/graphics/glmark2/default.nix
+@@ -1,18 +1,19 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, libjpeg, libpng, xorg, libX11, mesa, libdrm, python27, wayland }:
++{ stdenv, fetchFromGitHub, pkgconfig, libjpeg, libpng, xorg, libX11, mesa, libdrm,
++  python27, wayland, libudev }:
  
  stdenv.mkDerivation rec {
-   name = "freewheeling-${version}";
--  version = "2016-11-15";
-+  version = "0.6.2";
+   name = "glmark2-${version}";
+-  version = "2015-06-11";
++  version = "2017-09-01";
  
    src = fetchFromGitHub {
-     owner = "free-wheeling";
-     repo = "freewheeling";
--    rev = "05ef3bf150fa6ba1b1d437b1fd70ef363289742f";
--    sha256 = "19plf7r0sq4271ln5bya95mp4i1j30x8hsxxga2kla27z953n9ih";
-+    rev = "v${version}";
-+    sha256 = "01hmp0jxzxpb5sl0x91hdlwmbw9n4yffrpra4f89s4n8cixrz3d9";
+     owner = "glmark2";
+     repo = "glmark2";
+-    rev = "fa71af2dfab711fac87b9504b6fc9862f44bf72a";
+-    sha256 = "1razwrmwk94wf8y7rnqpas9520gidixzcwa65pg946n823105znw";
++    rev = "7265e8e6c77c4f60302507eca0e18560b1117a86";
++    sha256 = "076l75rfl6pnp1wgiwlaihy1vg2advg1z8bi0x84kk259kldgvwn";
    };
  
--  nativeBuildInputs = [ pkgconfig autoreconfHook ];
-+  nativeBuildInputs = [ pkgconfig autoreconfHook libtool ];
    buildInputs = [
-     freetype SDL SDL_gfx SDL_ttf
-     liblo libxml2 libjack2 alsaLib libvorbis libsndfile libogg libSM
-@@ -22,8 +25,7 @@ stdenv.mkDerivation rec {
-       configureFlags = oldAttrs.configureFlags ++ [ "--enable-openssl-compatibility" ];
-     }))
+-    pkgconfig libjpeg libpng xorg.libxcb libX11 mesa libdrm python27 wayland
++    pkgconfig libjpeg libpng xorg.libxcb libX11 mesa libdrm python27 wayland libudev
    ];
--
--  patches = [ ./am_path_sdl.patch ./xml.patch ];
-+  NIX_CFLAGS_COMPILE = makeSDLFlags [ SDL SDL_ttf SDL_gfx ] ++ [ "-I${libxml2.dev}/include/libxml2" ];
  
-   hardeningDisable = [ "format" ];
- 
+   buildPhase = ''
