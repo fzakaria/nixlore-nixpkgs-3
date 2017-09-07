@@ -1,33 +1,64 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.linuxfd: init at 1.4.4
-Date: Thu, 07 Sep 2017 19:55:52 +0000
-Message-ID: <29090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.linuxfd: init at 1.4.4
+Date: Thu, 07 Sep 2017 19:55:53 +0000
+Message-ID: <29090.patch.4978b204e374@nixpkgs.nixlore.dev>
+In-Reply-To: <29090@nixpkgs.nixlore.dev>
+References: <29090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29090/commits/4978b204e3740ca8efa796a70c2bd0f1eb426700
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add linuxfd package
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/linuxfd/default.nix        | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/linuxfd/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29090
-base-commit: 94036cabda974cdbefeac0821d022480b9009fa2
+diff --git a/pkgs/development/python-modules/linuxfd/default.nix b/pkgs/development/python-modules/linuxfd/default.nix
+new file mode 100644
+index 000000000000..16a397136726
+--- /dev/null
++++ b/pkgs/development/python-modules/linuxfd/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "linuxfd";
++  version = "1.4.4";
++
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "b8bf6847b5c8e50e0842024d2911bfc1048db9abf37582a310cd57070971d692";
++  };
++
++  # no tests
++  doCheck = false;
++
++  meta = {
++    description = "Python bindings for the Linux eventfd/signalfd/timerfd/inotify syscalls";
++    homepage = https://github.com/FrankAbelbeck/linuxfd;
++    license = with lib.licenses; [ lgpl3 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 53f3cd82c3d6..2f8f488af7eb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4529,6 +4529,8 @@ in {
+ 
+   libtmux = callPackage ../development/python-modules/libtmux { };
+ 
++  linuxfd = callPackage ../development/python-modules/linuxfd { };
++
+   locket = buildPythonPackage rec {
+     name = "locket-${version}";
+     version = "0.2.0";
