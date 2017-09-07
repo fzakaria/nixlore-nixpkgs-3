@@ -1,24 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hschaeidt" <hschaeidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: add Profpatsch to various paths
-Date: Thu, 07 Sep 2017 11:06:53 +0000
-Message-ID: <29061.rc137509433@nixpkgs.nixlore.dev>
-In-Reply-To: <29061.rc137498411@nixpkgs.nixlore.dev>
-References: <29061@nixpkgs.nixlore.dev> <29061.rc137498411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.ionic: init at 3.9.2
+Date: Thu, 07 Sep 2017 11:18:25 +0000
+Message-ID: <29075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29061#discussion_r137509433
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29075
+X-GitHub-Login: hschaeidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -7,15 +7,26 @@
->  # For documentation on this file, see https://help.github.com/articles/about-codeowners/
->  # Mentioned users will get code review requests.
->  
-> +# Boostraping and core infra
-> +pkgs/stdenv/	@Ericson2314
-> +pkgs/build-support/cc-wrapper/	@Ericson2314
+###### Motivation for this change
 
-Yes, they consider it that way, but so far in nixpkgs there doesn't seem much interest in strict code ownership.  We might explicitly document our intentions at the top of the file, though it's a little risky deviating too much from the semantics envisioned by github.
+add ionic cli for cross-platform app development with the ionic framework: http://ionicframework.com/getting-started/
+```
+nix-env -f . -iA nodePackages.ionic nodePackages.cordova
+ionic start myApp tabs
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29075
+base-commit: 24646266bb2b7d513a1d94178e0761a1712b73dd
