@@ -1,22 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.buildEnv: install out and lib outputs
-Date: Thu, 07 Sep 2017 14:43:19 +0000
-Message-ID: <29079.c327821289@nixpkgs.nixlore.dev>
-In-Reply-To: <29079@nixpkgs.nixlore.dev>
-References: <29079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: add Profpatsch to various paths
+Date: Thu, 07 Sep 2017 14:50:05 +0000
+Message-ID: <29061.rc137561216@nixpkgs.nixlore.dev>
+In-Reply-To: <29061.rc137498411@nixpkgs.nixlore.dev>
+References: <29061@nixpkgs.nixlore.dev> <29061.rc137498411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29079#issuecomment-327821289
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29061#discussion_r137561216
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Python libraries we do not use multiple outputs. 
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -7,15 +7,26 @@
+>  # For documentation on this file, see https://help.github.com/articles/about-codeowners/
+>  # Mentioned users will get code review requests.
+>  
+> +# Boostraping and core infra
+> +pkgs/stdenv/	@Ericson2314
+> +pkgs/build-support/cc-wrapper/	@Ericson2314
 
-Caffe is not a Python library. How about we stick to the `buildEnv` behaviour, that is, 
-```
-extraOutputsToInstall ? []
-```
-
-What is needed long-term is a "higher-level" `buildEnv` that is aware of how to building Python envs, and Haskell envs, and Perls envs, and ...., all together in one env.
+All I wanted was notifications. I don't view it as my fief.
