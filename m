@@ -1,98 +1,158 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] Include date and NixOS version in systemd-boot entries
-Date: Thu, 07 Sep 2017 10:32:27 +0000
-Message-ID: <29074.patch.c38f87d36eed@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] treewide: purge explicit usage of gcc6
+Date: Thu, 07 Sep 2017 10:32:28 +0000
+Message-ID: <29074.patch.8e9a7cc7a7c2@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/c38f87d36eed36b69fc3c1541101afe16171303b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/8e9a7cc7a7c289027892c9db88a43d27f3d16c09
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Grub configs include the NixOS version and date they were built, now
-systemd can have fun too:
+It's now the default. /cc #19456
+This makes a real build simplification, because in our current
+bootstrapping+aliases, `gcc6` attribute is not the default compiler
+but a derivation *built by* the default compiler.
 
-    version Generation 99 NixOS 17.03.1700.51a83266d1, Linux Kernel 4.9.43, Built on 2017-08-30
-    version Generation 100 NixOS 17.03.1700.51a83266d1, Linux Kernel 4.9.43, Built on 2017-08-30
-    version Generation 101 NixOS 17.03.1700.51a83266d1, Linux Kernel 4.9.43, Built on 2017-08-31
-    version Generation 102 NixOS 17.03.1700.51a83266d1, Linux Kernel 4.9.43, Built on 2017-09-01
-    version Generation 103 NixOS 17.03.1700.51a83266d1, Linux Kernel 4.9.43, Built on 2017-09-02
-    version Generation 104 NixOS 17.09beta41.1b8c7786ee, Linux Kernel 4.9.46, Built on 2017-09-02
-    version Generation 105 NixOS 17.09.git.1b8c778, Linux Kernel 4.9.46, Built on 2017-09-02
+nix-exec didn't build before this commit already
 
-(cherry picked from commit 62652be1118a9b8dfc8657f53cc16252c31dc979)
+(cherry picked from commit 53998f5036f98a2f4928eb328c1678966fa8bea4)
 ---
- .../systemd-boot/systemd-boot-builder.py      | 29 +++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/freepv/default.nix          | 4 ++--
+ pkgs/development/interpreters/nix-exec/default.nix     | 4 ++--
+ pkgs/development/libraries/audio/suil/default.nix      | 4 ++--
+ pkgs/development/libraries/libjson-rpc-cpp/default.nix | 6 +++---
+ pkgs/development/pure-modules/octave/default.nix       | 4 ++--
+ pkgs/top-level/all-packages.nix                        | 3 +--
+ 6 files changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 779005c0df52..3333569c36be 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -12,6 +12,9 @@ import warnings
- import ctypes
- libc = ctypes.CDLL("libc.so.6")
- import re
-+import datetime
-+import glob
-+import os.path
+diff --git a/pkgs/applications/graphics/freepv/default.nix b/pkgs/applications/graphics/freepv/default.nix
+index 6d82db4bac1a..e6d8a06a5193 100644
+--- a/pkgs/applications/graphics/freepv/default.nix
++++ b/pkgs/applications/graphics/freepv/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, libjpeg, mesa, freeglut, zlib, cmake, libX11, libxml2, libpng,
+-  libXxf86vm, gcc6 }:
++  libXxf86vm }:
  
- def copy_if_not_exists(source, dest):
-     if not os.path.exists(dest):
-@@ -24,7 +27,7 @@ def system_dir(profile, generation):
-         return "/nix/var/nix/profiles/system-%d-link" % (generation)
+ stdenv.mkDerivation {
+   name = "freepv-0.3.0";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+   };
  
- BOOT_ENTRY = """title NixOS{profile}
--version Generation {generation}
-+version Generation {generation} {description}
- linux {kernel}
- initrd {initrd}
- options {kernel_params}
-@@ -54,6 +57,26 @@ def copy_from_profile(profile, generation, name, dry_run=False):
-         copy_if_not_exists(store_file_path, "@efiSysMountPoint@%s" % (efi_file_path))
-     return efi_file_path
+   buildInputs = [ libjpeg mesa freeglut zlib cmake libX11 libxml2 libpng
+-    libXxf86vm gcc6 ];
++    libXxf86vm ];
  
-+def describe_generation(generation_dir):
-+    try:
-+        with open("%s/nixos-version" % generation_dir) as f:
-+            nixos_version = f.read()
-+    except IOError:
-+        nixos_version = "Unknown"
-+
-+    kernel_dir = os.path.dirname(os.path.realpath("%s/kernel" % generation_dir))
-+    module_dir = glob.glob("%s/lib/modules/*" % kernel_dir)[0]
-+    kernel_version = os.path.basename(module_dir)
-+
-+    build_time = int(os.path.getctime(generation_dir))
-+    build_date = datetime.datetime.fromtimestamp(build_time).strftime('%F')
-+
-+    description = "NixOS {}, Linux Kernel {}, Built on {}".format(
-+        nixos_version, kernel_version, build_date
-+    )
-+
-+    return description
-+
- def write_entry(profile, generation, machine_id):
-     kernel = copy_from_profile(profile, generation, "kernel")
-     initrd = copy_from_profile(profile, generation, "initrd")
-@@ -69,6 +92,7 @@ def write_entry(profile, generation, machine_id):
-     generation_dir = os.readlink(system_dir(profile, generation))
-     tmp_path = "%s.tmp" % (entry_file)
-     kernel_params = "systemConfig=%s init=%s/init " % (generation_dir, generation_dir)
-+
-     with open("%s/kernel-params" % (generation_dir)) as params_file:
-         kernel_params = kernel_params + params_file.read()
-     with open(tmp_path, 'w') as f:
-@@ -76,7 +100,8 @@ def write_entry(profile, generation, machine_id):
-                     generation=generation,
-                     kernel=kernel,
-                     initrd=initrd,
--                    kernel_params=kernel_params))
-+                    kernel_params=kernel_params,
-+                    description=describe_generation(generation_dir)))
-         if machine_id is not None:
-             f.write("machine-id %s\n" % machine_id)
-     os.rename(tmp_path, entry_file)
+   postPatch = ''
+     sed -i -e '/GECKO/d' CMakeLists.txt
+diff --git a/pkgs/development/interpreters/nix-exec/default.nix b/pkgs/development/interpreters/nix-exec/default.nix
+index 78eb04601cd8..dea3f6ec633a 100644
+--- a/pkgs/development/interpreters/nix-exec/default.nix
++++ b/pkgs/development/interpreters/nix-exec/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, nix, git, gcc6 }: let
++{ stdenv, fetchurl, pkgconfig, nix, git }: let
+   version = "4.1.6";
+ in stdenv.mkDerivation {
+   name = "nix-exec-${version}";
+@@ -8,7 +8,7 @@ in stdenv.mkDerivation {
+     sha256 = "0slpsnzzzdkf5d9za7j4kr15jr4mn1k9klfsxibzy47b2bx1vkar";
+   };
+ 
+-  buildInputs = [ pkgconfig nix git gcc6 ];
++  buildInputs = [ pkgconfig nix git ];
+ 
+   NIX_CFLAGS_COMPILE = "-std=c++1y";
+ 
+diff --git a/pkgs/development/libraries/audio/suil/default.nix b/pkgs/development/libraries/audio/suil/default.nix
+index f0dbdcc7daf6..8864d710174a 100644
+--- a/pkgs/development/libraries/audio/suil/default.nix
++++ b/pkgs/development/libraries/audio/suil/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, gtk2, lv2, pkgconfig, python, serd, sord, sratom, gcc6
++{ stdenv, lib, fetchurl, gtk2, lv2, pkgconfig, python, serd, sord, sratom
+ , withQt4 ? true, qt4 ? null
+ , withQt5 ? false, qt5 ? null }:
+ 
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1kji3lhha26qr6xm9j8ic5c40zbrrb5qnwm2qxzmsfxgmrz29wkf";
+   };
+ 
+-  buildInputs = [ gtk2 lv2 pkgconfig python serd sord sratom gcc6 ]
++  buildInputs = [ gtk2 lv2 pkgconfig python serd sord sratom ]
+     ++ (lib.optionals withQt4 [ qt4 ])
+     ++ (lib.optionals withQt5 (with qt5; [ qtbase qttools ]));
+ 
+diff --git a/pkgs/development/libraries/libjson-rpc-cpp/default.nix b/pkgs/development/libraries/libjson-rpc-cpp/default.nix
+index 6487e9267bee..7c0bc358ea9c 100644
+--- a/pkgs/development/libraries/libjson-rpc-cpp/default.nix
++++ b/pkgs/development/libraries/libjson-rpc-cpp/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, cmake, jsoncpp, argtable, curl, libmicrohttpd
+-, doxygen, catch, pkgconfig, git, gcc6
++, doxygen, catch, pkgconfig, git
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+ 
+     function fixRunPath {
+       p=$(patchelf --print-rpath $1)
+-      q="$p:${stdenv.lib.makeLibraryPath [ gcc6 jsoncpp argtable libmicrohttpd curl ]}:$out/lib"
++      q="$p:${stdenv.lib.makeLibraryPath [ jsoncpp argtable libmicrohttpd curl ]}:$out/lib"
+       patchelf --set-rpath $q $1
+     }
+ 
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+     cp -r Install/* $out
+   '';
+ 
+-  nativeBuildInputs = [ pkgconfig gcc6 ];
++  nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ cmake jsoncpp argtable curl libmicrohttpd doxygen catch ];
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/development/pure-modules/octave/default.nix b/pkgs/development/pure-modules/octave/default.nix
+index f1a54eb50aed..8fbb1dac320d 100644
+--- a/pkgs/development/pure-modules/octave/default.nix
++++ b/pkgs/development/pure-modules/octave/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, pure, octave, gcc6 }:
++{ stdenv, fetchurl, pkgconfig, pure, octave }:
+ 
+ stdenv.mkDerivation rec {
+   baseName = "octave";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0l1mvmi3rpabzjcrk6p04rdn922mvdm9x67zby3dha5iiccc47q0";
+   };
+ 
+-  buildInputs = [ pkgconfig gcc6 ];
++  nativeBuildInputs = [ pkgconfig ];
+   propagatedBuildInputs = [ pure octave ];
+   makeFlags = "libdir=$(out)/lib prefix=$(out)/";
+   setupHook = ../generic-setup-hook.sh;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3bc566d3446..5efab2c8a99e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8411,7 +8411,7 @@ with pkgs;
+ 
+   hwloc = callPackage ../development/libraries/hwloc {};
+ 
+-  hydra = callPackage ../development/tools/misc/hydra { stdenv = overrideCC stdenv gcc6; };
++  hydra = callPackage ../development/tools/misc/hydra { };
+ 
+   hydraAntLogger = callPackage ../development/libraries/java/hydra-ant-logger { };
+ 
+@@ -16348,7 +16348,6 @@ with pkgs;
+ 
+   tdesktop = qt5.callPackage ../applications/networking/instant-messengers/telegram/tdesktop {
+     inherit (pythonPackages) gyp;
+-    gcc = gcc6;
+   };
+ 
+   telegram-cli = callPackage ../applications/networking/instant-messengers/telegram/telegram-cli { };
