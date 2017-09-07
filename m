@@ -1,87 +1,86 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python.pkgs.django-multiselectfield: 0.1.3 -> 0.1.8
-Date: Thu, 07 Sep 2017 08:50:43 +0000
-Message-ID: <29072.patch.85e2083aafc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python.pkgs.fixtures: fix build
+Date: Thu, 07 Sep 2017 08:50:44 +0000
+Message-ID: <29072.patch.b7eb4a4f9055@nixpkgs.nixlore.dev>
 In-Reply-To: <29072@nixpkgs.nixlore.dev>
 References: <29072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29072/commits/85e2083aafc91328e475720e7b0e37b615206e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29072/commits/b7eb4a4f9055d1d0b6891e555b25912d413028a0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-multiselectfield/default.nix       | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +--------------
- 2 files changed, 28 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/django-multiselectfield/default.nix
+ .../python-modules/fixtures/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +---------
+ 2 files changed, 32 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/fixtures/default.nix
 
-diff --git a/pkgs/development/python-modules/django-multiselectfield/default.nix b/pkgs/development/python-modules/django-multiselectfield/default.nix
+diff --git a/pkgs/development/python-modules/fixtures/default.nix b/pkgs/development/python-modules/fixtures/default.nix
 new file mode 100644
-index 000000000000..af7af221b9b6
+index 000000000000..c13eec1baf03
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-multiselectfield/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/fixtures/default.nix
+@@ -0,0 +1,31 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, django
++, pbr
++, testtools
++, mock
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-multiselectfield";
++  pname = "fixtures";
++  version = "1.4.0";
 +  name = "${pname}-${version}";
-+  version = "0.1.8";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "52483d23aecbf6b502f9e6806e97da9288d5d7f2a3f99f736390763de68c8fd7";
++    sha256 = "0djxvdwm8s60dbfn7bhf40x6g818p3b3mlwijm1c3bqg7msn271y";
 +  };
 +
-+  propagatedBuildInputs = [ django ];
++  propagatedBuildInputs = [ pbr testtools mock ];
 +
-+  # No tests
-+  doCheck = false;
++  checkPhase = ''
++    ${python.interpreter} -m testtools.run fixtures.test_suite
++  '';
 +
 +  meta = {
-+    description = "django-multiselectfield";
-+    homepage = "https://github.com/goinnn/django-multiselectfield";
-+    license = lib.licenses.lgpl3;
++    description = "Reusable state for writing clean tests and more";
++    homepage = "https://pypi.python.org/pypi/fixtures";
++    license = lib.licenses.asl20;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3b307a423132..1069d60c6882 100644
+index 1069d60c6882..6312fb25f4b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19253,27 +19253,7 @@ in {
-     };
-   };
+@@ -15757,22 +15757,7 @@ in {
  
--  django-multiselectfield = buildPythonPackage rec {
--    name = "django-multiselectfield-${version}";
--    version = "0.1.3";
+   pbr = callPackage ../development/python-modules/pbr { };
+ 
+-  fixtures = buildPythonPackage rec {
+-    name = "fixtures-1.4.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/django-multiselectfield/django-multiselectfield-${version}.tar.gz";
--      sha256 = "0v7wf82f8688srdsym9ajv1j54bxfxwvydypc03f8xyl4c1raziv";
+-      url = "mirror://pypi/f/fixtures/${name}.tar.gz";
+-      sha256 = "0djxvdwm8s60dbfn7bhf40x6g818p3b3mlwijm1c3bqg7msn271y";
 -    };
 -
--    propagatedBuildInputs = with self; [
+-    buildInputs = with self; [ pbr testtools mock ];
 -
--    ];
--    buildInputs = with self; [
--
--    ];
--
--    meta = with stdenv.lib; {
--      description = "django-multiselectfield";
--      homepage = "https://github.com/goinnn/django-multiselectfield";
+-    meta = {
+-      description = "Reusable state for writing clean tests and more";
+-      homepage = "https://pypi.python.org/pypi/fixtures";
+-      license = licenses.asl20;
 -    };
 -  };
-+  django-multiselectfield = callPackage ../development/python-modules/django-multiselectfield { };
++  fixtures = callPackage ../development/python-modules/fixtures { };
  
-   reviewboard = buildPythonPackage rec {
-     name = "ReviewBoard-2.5.1.1";
+   pelican = callPackage ../development/python-modules/pelican {
+     inherit (pkgs) glibcLocales pandoc git;
