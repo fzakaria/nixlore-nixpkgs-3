@@ -1,38 +1,49 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rr: 4.5.0 -> 5.0.0
-Date: Thu, 07 Sep 2017 17:31:14 +0000
-Message-ID: <29085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rr: 4.5.0 -> 5.0.0
+Date: Thu, 07 Sep 2017 17:31:15 +0000
+Message-ID: <29085.patch.b95dc6f7d6c4@nixpkgs.nixlore.dev>
+In-Reply-To: <29085@nixpkgs.nixlore.dev>
+References: <29085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29085/commits/b95dc6f7d6c4233cce2f8135d492236e023f4c2d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-http://robert.ocallahan.org/2017/09/rr-50-released.html
-
-Not mentioned there, and important to me and at least a few other NixOS users I know,
-is that this adds support for Kaby Lake processors:
-
-http://robert.ocallahan.org/2017/09/rr-50-released.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/rr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29085
-base-commit: 56c56fb414861636ad7faf5dcf9e80142a46db2b
+diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+index 27d7cb306582..e9d7f4ea1941 100644
+--- a/pkgs/development/tools/analysis/rr/default.nix
++++ b/pkgs/development/tools/analysis/rr/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchFromGitHub, cmake, libpfm, zlib, pkgconfig, python2Packages, which, procps, gdb }:
++{ stdenv, fetchFromGitHub, cmake, libpfm, zlib, pkgconfig, python2Packages, which, procps, gdb, capnproto }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.5.0";
++  version = "5.0.0";
+   name = "rr-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "rr";
+     rev = version;
+-    sha256 = "114g1yhpjfyxcn0fkvnfi03lhrs11pj0a1945j2j8z90hx4dwba8";
++    sha256 = "1cc1dbq129qlmrysk7cmaihcd9c93csi79dv3kqsnnprbz480z9i";
+   };
+ 
+   postPatch = ''
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   buildInputs = [
+-    cmake libpfm zlib python2Packages.python pkgconfig python2Packages.pexpect which procps gdb
++    cmake libpfm zlib python2Packages.python pkgconfig python2Packages.pexpect which procps gdb capnproto
+   ];
+   cmakeFlags = [
+     "-DCMAKE_C_FLAGS_RELEASE:STRING="
