@@ -1,34 +1,86 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mfi-controller: remove
-Date: Thu, 07 Sep 2017 09:07:03 +0000
-Message-ID: <29073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mongodb248: remove
+Date: Thu, 07 Sep 2017 09:07:04 +0000
+Message-ID: <29073.patch.382afe8c6222@nixpkgs.nixlore.dev>
+In-Reply-To: <29073@nixpkgs.nixlore.dev>
+References: <29073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29073/commits/382afe8c62221851486cbfb0f2f3e596a3883367
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 reason: build fails in hydra
-Do still need and want to maintain this @elitak?
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Do still need this and want to maintain this @elitak?
 ---
+ pkgs/servers/nosql/mongodb/2.4.8.nix | 45 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 --
+ 2 files changed, 47 deletions(-)
+ delete mode 100644 pkgs/servers/nosql/mongodb/2.4.8.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29073
-base-commit: 7dad10d2ef2709e4316f7529b09f2c834685188a
+diff --git a/pkgs/servers/nosql/mongodb/2.4.8.nix b/pkgs/servers/nosql/mongodb/2.4.8.nix
+deleted file mode 100644
+index ccd64da3c6a8..000000000000
+--- a/pkgs/servers/nosql/mongodb/2.4.8.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-# This derivation was resurrected from 4c8ec5e12e187347fd97b1a1a9a43eb19e009ed0
+-# by elitak for use with the Ubiquiti mFi Controller package, which breaks at
+-# runtime on mongodb3+ and jre8+. We will need to pull in sufficiently old
+-# versions of boost and v8 to build this, as well.
+-{ stdenv, fetchurl, scons, boost155, v8_3_14, gperftools, pcre-cpp, snappy }:
+-with stdenv.lib;
+-let
+-  version = "2.4.8";
+-in
+-stdenv.mkDerivation rec {
+-  name = "mongodb-${version}";
+-
+-  src = fetchurl {
+-    url = "http://downloads.mongodb.org/src/mongodb-src-r${version}.tar.gz";
+-    sha256 = "1p6gnharypglfp39halp72fig96fqjhakyy7m76a1prxwpjkqw7x";
+-  };
+-
+-  nativeBuildInputs = [ scons boost155 v8_3_14 gperftools pcre-cpp snappy ];
+-
+-  postPatch = ''
+-    substituteInPlace SConstruct \
+-        --replace "Environment( BUILD_DIR" "Environment( ENV = os.environ, BUILD_DIR" \
+-        --replace 'CCFLAGS=["-Werror", "-pipe"]' 'CCFLAGS=["-pipe"]'
+-  '';
+-
+-  NIX_CFLAGS_COMPILE = "-Wno-unused-local-typedefs";
+-
+-  buildPhase = ''
+-    export SCONSFLAGS="-j$NIX_BUILD_CORES"
+-    scons all --use-system-all
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/lib
+-    scons install --use-system-all --full --prefix=$out
+-  '';
+-
+-  meta = {
+-    description = "A scalable, high-performance, open source NoSQL database";
+-    homepage = http://www.mongodb.org;
+-    license = licenses.agpl3;
+-    maintainers = with maintainers; [ bluescreen303 elitak ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4324e76b668a..4087896d1230 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11479,8 +11479,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+-  mongodb248 = callPackage ../servers/nosql/mongodb/2.4.8.nix { };
+-
+   percona-server56 = callPackage ../servers/sql/percona/5.6.x.nix { };
+   percona-server = percona-server56;
+ 
