@@ -1,22 +1,17 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cc-wrapper: More intelligent sierra hack
-Date: Thu, 07 Sep 2017 23:47:37 +0000
-Message-ID: <29096.rc137682149@nixpkgs.nixlore.dev>
-In-Reply-To: <29096.patch.c5b655a3252f@nixpkgs.nixlore.dev>
-References: <29096@nixpkgs.nixlore.dev> <29096.patch.c5b655a3252f@nixpkgs.nixlore.dev>
+Date: Thu, 07 Sep 2017 23:52:42 +0000
+Message-ID: <29096.r61382503@nixpkgs.nixlore.dev>
+In-Reply-To: <29096@nixpkgs.nixlore.dev>
+References: <29096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29096#discussion_r137682149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29096#pullrequestreview-61382503
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/macos-sierra-reexport-hack.bash b/pkgs/build-support/cc-wrapper/macos-sierra-reexport-hack.bash
-> @@ -2,67 +2,113 @@
->  
->  set -eu -o pipefail
->  
-> +# For cmd | while; read; do ...; done
+Approved.
 
-?
+Reviewed-by: shlevy <shlevy@users.noreply.github.com>
