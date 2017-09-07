@@ -1,48 +1,40 @@
-From: "Samuel Leathers" <sam@appliedtrust.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] glmark2: 2016-05-11 -> 2017-09-01
-Date: Thu, 07 Sep 2017 10:31:50 +0000
-Message-ID: <29074.patch.75704617f9df@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] pytools: 2016.2.1 -> 2017.4
+Date: Thu, 07 Sep 2017 10:31:51 +0000
+Message-ID: <29074.patch.8c1526e414e2@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/75704617f9dfee5783f4fbce34953f932d695ad6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/8c1526e414e2e8d82205cca606d99e5b59fa549b
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 917a0e3e778813e1e1b052ccc6818223a3d89f0f)
+(cherry picked from commit 10e8214b93a3e9a02e2e909a91f97230d7f577b7)
 ---
- pkgs/tools/graphics/glmark2/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/graphics/glmark2/default.nix b/pkgs/tools/graphics/glmark2/default.nix
-index b794d7ffbef2..e37ebb50bf73 100644
---- a/pkgs/tools/graphics/glmark2/default.nix
-+++ b/pkgs/tools/graphics/glmark2/default.nix
-@@ -1,18 +1,19 @@
--{ stdenv, fetchFromGitHub, pkgconfig, libjpeg, libpng, xorg, libX11, mesa, libdrm, python27, wayland }:
-+{ stdenv, fetchFromGitHub, pkgconfig, libjpeg, libpng, xorg, libX11, mesa, libdrm,
-+  python27, wayland, libudev }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0964646bab9a..77ca11dbfda1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8051,13 +8051,13 @@ in {
  
- stdenv.mkDerivation rec {
-   name = "glmark2-${version}";
--  version = "2015-06-11";
-+  version = "2017-09-01";
+   pytools = buildPythonPackage rec {
+     name = "pytools-${version}";
+-    version = "2016.2.1";
++    version = "2017.4";
  
-   src = fetchFromGitHub {
-     owner = "glmark2";
-     repo = "glmark2";
--    rev = "fa71af2dfab711fac87b9504b6fc9862f44bf72a";
--    sha256 = "1razwrmwk94wf8y7rnqpas9520gidixzcwa65pg946n823105znw";
-+    rev = "7265e8e6c77c4f60302507eca0e18560b1117a86";
-+    sha256 = "076l75rfl6pnp1wgiwlaihy1vg2advg1z8bi0x84kk259kldgvwn";
-   };
+     src = pkgs.fetchFromGitHub {
+       owner = "inducer";
+       repo = "pytools";
+-      rev = "e357a9de14d0ff5131284f369d220d8b439a7906";
+-      sha256 = "0g5w1cira1bl9f2ji11cbr9daj947nrfydydymjp4bbxbpl2jnaq";
++      rev = "8078e74265bb5a3c9676c698595ab5450cd2bfe7";
++      sha256 = "17q61l79fcxkj5jxg3fnymi652sdjp5s6kpsabgxp22kma9crr28";
+     };
  
-   buildInputs = [
--    pkgconfig libjpeg libpng xorg.libxcb libX11 mesa libdrm python27 wayland
-+    pkgconfig libjpeg libpng xorg.libxcb libX11 mesa libdrm python27 wayland libudev
-   ];
- 
-   buildPhase = ''
+     buildInputs = with self; [
