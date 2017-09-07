@@ -1,31 +1,32 @@
 From: "jascase901" <jascase901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: grass: compile with libBLAS
-Date: Thu, 07 Sep 2017 15:54:36 +0000
-Message-ID: <29081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grass: compiles with libLAS
+Date: Thu, 07 Sep 2017 16:23:54 +0000
+Message-ID: <29082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29082
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-some functions related to working with lidar data require blas support
-### Steps to reproduce
-I am using qgis to run grass functions.
+###### Motivation for this change
+this option lets grass work with lidar data. See issue #29081
 
-nix-shell -p qgis grass python --run qgis
-ctrl-alt-t
-search for r.in.lidar
-run r.in.lidar with input .las file
+###### Things done
 
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29081
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29082
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
