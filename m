@@ -1,44 +1,117 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] keyring: 8.4.1 -> 10.4.0
-Date: Thu, 07 Sep 2017 08:18:34 +0000
-Message-ID: <29069.patch.a8dca7bf8aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python.pkgs.keyring: move out of python-packages.nix
+Date: Thu, 07 Sep 2017 08:18:35 +0000
+Message-ID: <29069.patch.37d3a4425e21@nixpkgs.nixlore.dev>
 In-Reply-To: <29069@nixpkgs.nixlore.dev>
 References: <29069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29069/commits/a8dca7bf8aeb8e803fe2305ce0f9b493fcfefdde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29069/commits/37d3a4425e21d5734a37ca93ad2a0a7dfdc29c08
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/keyring/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 31 ++--------------
+ 2 files changed, 38 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/keyring/default.nix
 
+diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
+new file mode 100644
+index 000000000000..35bfd603f413
+--- /dev/null
++++ b/pkgs/development/python-modules/keyring/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, secretstorage
++, fs, gdata, python_keyczar, pyasn1, pycrypto, six, setuptools_scm
++, mock, pytest_28, pytestrunner }:
++
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "keyring";
++  version = "10.4.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "09iv50c14mdmdk7sjd6bb47yg7347gymh6r8c0q4gfnzs173y6lh";
++  };
++
++  buildInputs = [
++    fs gdata python_keyczar pyasn1 pycrypto six setuptools_scm
++  ];
++
++  checkInputs = [ mock pytest_28 pytestrunner ];
++
++  propagatedBuildInputs = [ secretstorage ];
++
++  checkPhase = ''
++    py.test $out
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Store and access your passwords safely";
++    homepage    = "https://pypi.python.org/pypi/keyring";
++    license     = licenses.psfl;
++    maintainers = with maintainers; [ lovek323 ];
++    platforms   = platforms.unix;
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4d029cbf7add..803e8fcfe328 100644
+index 803e8fcfe328..5ab25a2cbb17 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11191,16 +11191,19 @@ in {
+@@ -11190,32 +11190,7 @@ in {
+     };
    };
  
-   keyring = buildPythonPackage rec {
--    name = "keyring-8.4.1";
-+    name = "keyring-${version}";
-+    version = "10.4.0";
+-  keyring = buildPythonPackage rec {
+-    name = "keyring-${version}";
+-    version = "10.4.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/k/keyring/${name}.tar.gz";
+-      sha256 = "09iv50c14mdmdk7sjd6bb47yg7347gymh6r8c0q4gfnzs173y6lh";
+-    };
+-
+-    buildInputs = with self;
+-      [ fs gdata python_keyczar mock pyasn1 pycrypto pytest_28 six setuptools_scm pytestrunner ];
+-
+-    propagatedBuildInputs = [ self.secretstorage ];
+-
+-    checkPhase = ''
+-      py.test $out
+-    '';
+-
+-    meta = {
+-      description = "Store and access your passwords safely";
+-      homepage    = "https://pypi.python.org/pypi/keyring";
+-      license     = licenses.psfl;
+-      maintainers = with maintainers; [ lovek323 ];
+-      platforms   = platforms.unix;
+-    };
+-  };
++  keyring = callPackage ../development/python-modules/keyring { };
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/k/keyring/${name}.tar.gz";
--      sha256 = "1286sh5g53168qxbl4g5bmns9ci0ld0jl3h44b7h8is5nw1421ar";
-+      sha256 = "09iv50c14mdmdk7sjd6bb47yg7347gymh6r8c0q4gfnzs173y6lh";
-     };
+   klaus = buildPythonPackage rec {
+     version = "0.9.1";
+@@ -27487,7 +27462,7 @@ EOF
  
-     buildInputs = with self;
-       [ fs gdata python_keyczar mock pyasn1 pycrypto pytest_28 six setuptools_scm pytestrunner ];
+   preshed = callPackage ../development/python-modules/preshed { };
  
-+    propagatedBuildInputs = [ self.secretstorage ];
+-  backports_weakref = callPackage ../development/python-modules/backports_weakref { }; 
++  backports_weakref = callPackage ../development/python-modules/backports_weakref { };
+ 
+   thinc = callPackage ../development/python-modules/thinc { };
+ 
+@@ -27496,7 +27471,7 @@ EOF
+   behave = callPackage ../development/python-modules/behave { };
+ 
+   pyhamcrest = callPackage ../development/python-modules/pyhamcrest { };
+- 
 +
-     checkPhase = ''
-       py.test $out
-     '';
+   parse = callPackage ../development/python-modules/parse { };
+ 
+   parse-type = callPackage ../development/python-modules/parse-type { };
