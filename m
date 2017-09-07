@@ -1,15 +1,15 @@
-From: "tasmo" <tasmo@users.noreply.github.com>
+From: "ksallberg" <ksallberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mixxx does not build on unstable after an upgrade
-Date: Thu, 07 Sep 2017 08:30:52 +0000
-Message-ID: <27763.c327729646@nixpkgs.nixlore.dev>
-In-Reply-To: <27763@nixpkgs.nixlore.dev>
-References: <27763@nixpkgs.nixlore.dev>
+Subject: Re: Curl fails with a connection error when running nixos-install
+Date: Thu, 07 Sep 2017 19:16:07 +0000
+Message-ID: <27581.c327896922@nixpkgs.nixlore.dev>
+In-Reply-To: <27581@nixpkgs.nixlore.dev>
+References: <27581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27763#issuecomment-327729646
-X-GitHub-Login: tasmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27581#issuecomment-327896922
+X-GitHub-Login: ksallberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon Got the same error while trying to install sqlite. Unstable works fine now. Thank you!
+I encountered this yesterday. Today I tried the nixos-install program when my computer was connected to another network, and everything worked. Too low timeout on curl? Or on something
