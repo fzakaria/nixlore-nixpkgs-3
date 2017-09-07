@@ -1,47 +1,49 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] inkscape: 0.92.1 -> 0.92.2
-Date: Thu, 07 Sep 2017 10:33:08 +0000
-Message-ID: <29074.patch.23c59df2a8e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] cc-wrapper: Remove redundant hardening
+Date: Thu, 07 Sep 2017 10:33:09 +0000
+Message-ID: <29074.patch.432c4f83348f@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/23c59df2a8e12cfc8886d1b72d5e970728df1108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/432c4f83348f3373b5413e23f7eb884fd40afe0d
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 95a4c03c7d17bff956313c3eb51df91262bec11f)
----
- pkgs/applications/graphics/inkscape/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+GCC just passes `-z ...` flags to ld unaltered, and they are already
+passed to LD anyways. On the other hand, `-pie` affects gcc behavior
+too.
 
-diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-index a3a58bc87ee4..678ee79459be 100644
---- a/pkgs/applications/graphics/inkscape/default.nix
-+++ b/pkgs/applications/graphics/inkscape/default.nix
-@@ -10,11 +10,11 @@ let
- in
+(cherry picked from commit 822a8d01481e4cb2bab7e82a01637eceddaba5a2)
+---
+ pkgs/build-support/cc-wrapper/add-hardening.sh | 1 +
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh    | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
+index aa8eb720486c..af98ea03e529 100644
+--- a/pkgs/build-support/cc-wrapper/add-hardening.sh
++++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
+@@ -43,6 +43,7 @@ if [[ -z "${hardeningDisableMap[all]:-}" ]]; then
+           hardeningCFlags+=('-fPIE')
+           if [[ ! ("$*" =~ " -shared " || "$*" =~ " -static ") ]]; then
+             if [[ -n "${NIX_DEBUG:-}" ]]; then echo HARDENING: enabling LDFlags -pie >&2; fi
++            hardeningCFlags+=('-pie')
+             hardeningLDFlags+=('-pie')
+           fi
+           ;;
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index 1c654ea47567..6099535600c7 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -138,7 +138,7 @@ if [ "$dontLink" != 1 ]; then
  
- stdenv.mkDerivation rec {
--  name = "inkscape-0.92.1";
-+  name = "inkscape-0.92.2";
+     # Add the flags that should only be passed to the compiler when
+     # linking.
+-    extraAfter+=($NIX_@infixSalt@_CFLAGS_LINK "${hardeningLDFlags[@]}")
++    extraAfter+=($NIX_@infixSalt@_CFLAGS_LINK)
  
-   src = fetchurl {
--    url = "https://media.inkscape.org/dl/resources/file/${name}.tar_XlpI7qT.bz2";
--    sha256 = "01chr3vh728dkg7l7lilwgmh5nrp784khdhjgpqjbq9dh2zhax15";
-+    url = "https://media.inkscape.org/dl/resources/file/${name}.tar.bz2";
-+    sha256 = "1lyghk6yarcv9nwkh6k366p6hb7rfilqcvbyji09hki59khd0a56";
-   };
- 
-   unpackPhase = ''
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     license = "GPL";
--    homepage = http://www.inkscape.org;
-+    homepage = https://www.inkscape.org;
-     description = "Vector graphics editor";
-     platforms = platforms.all;
-     longDescription = ''
+     # Add the flags that should be passed to the linker (and prevent
+     # `ld-wrapper' from adding NIX_@infixSalt@_LDFLAGS again).
