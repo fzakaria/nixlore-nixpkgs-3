@@ -1,24 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "tsaeger" <tsaeger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: add Profpatsch to various paths
-Date: Thu, 07 Sep 2017 14:50:05 +0000
-Message-ID: <29061.rc137561216@nixpkgs.nixlore.dev>
-In-Reply-To: <29061.rc137498411@nixpkgs.nixlore.dev>
-References: <29061@nixpkgs.nixlore.dev> <29061.rc137498411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.dotfiles: 0.6.3 -> 0.6.4
+Date: Thu, 07 Sep 2017 14:58:48 +0000
+Message-ID: <29066.c327826117@nixpkgs.nixlore.dev>
+In-Reply-To: <29066@nixpkgs.nixlore.dev>
+References: <29066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29061#discussion_r137561216
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29066#issuecomment-327826117
+X-GitHub-Login: tsaeger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -7,15 +7,26 @@
->  # For documentation on this file, see https://help.github.com/articles/about-codeowners/
->  # Mentioned users will get code review requests.
->  
-> +# Boostraping and core infra
-> +pkgs/stdenv/	@Ericson2314
-> +pkgs/build-support/cc-wrapper/	@Ericson2314
+Ok - moved 'dotfiles' out of pythonPackages as requested.
 
-All I wanted was notifications. I don't view it as my fief.
+Kept the version update as separate commit.
