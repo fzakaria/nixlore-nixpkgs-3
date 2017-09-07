@@ -1,32 +1,39 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] irods-icommands: fixed version mismatch
-Date: Thu, 07 Sep 2017 10:31:43 +0000
-Message-ID: <29074@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] chromium: try to hack around Hydra problems
+Date: Thu, 07 Sep 2017 10:31:44 +0000
+Message-ID: <29074.patch.551b4063afb1@nixpkgs.nixlore.dev>
+In-Reply-To: <29074@nixpkgs.nixlore.dev>
+References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/551b4063afb17b3048dca1bff28ec2111ea55ad6
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Should fix build (https://hydra.nixos.org/build/59950343/nixlog/9)
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Discussion: https://github.com/NixOS/nixpkgs/commit/e8f1ddcbd1d
 ---
+ pkgs/applications/networking/browsers/chromium/common.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29074
-base-commit: e480b4baeefadeb39c1a9fdcbbebd3808cfe41bc
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 7802e1bf1b56..33b8ee220ba2 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -228,9 +228,14 @@ let
+     '';
+ 
+     buildPhase = let
++      # Build paralelism: on Hydra the build was frequently running into memory
++      # exhaustion, and even other users might be running into similar issues.
++      # -j is halved to avoid memory problems, and -l is slightly increased
++      # so that the build gets slight preference before others
++      # (it will often be on "critical path" and at risk of timing out)
+       buildCommand = target: ''
+         ninja -C "${buildPath}"  \
+-          -j$NIX_BUILD_CORES -l$NIX_BUILD_CORES \
++          -j$(( ($NIX_BUILD_CORES+1) / 2 )) -l$(( $NIX_BUILD_CORES+1 )) \
+           "${target}"
+       '' + optionalString (target == "mksnapshot" || target == "chrome") ''
+         paxmark m "${buildPath}/${target}"
