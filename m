@@ -1,69 +1,46 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] documentation: fix some spelling
-Date: Thu, 07 Sep 2017 10:32:10 +0000
-Message-ID: <29074.patch.86318964c3f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] documentation: use modern Firefox version in example
+Date: Thu, 07 Sep 2017 10:32:11 +0000
+Message-ID: <29074.patch.3e353717894a@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/86318964c3f4a74ad3ca03e7c4e5d9c5fbeb91f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/3e353717894af98f0aede49112e17e794b50fdb0
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 26068822d801b348fd6d96e730625d394eb56974)
+(cherry picked from commit b6a1e439e14b50874b5bc42207ed666862771eee)
 ---
- doc/coding-conventions.xml         | 4 ++--
- doc/languages-frameworks/python.md | 2 +-
- doc/languages-frameworks/rust.md   | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+ .github/CONTRIBUTING.md    | 2 +-
+ doc/submitting-changes.xml | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/coding-conventions.xml b/doc/coding-conventions.xml
-index 0457018f7d00..0776e70f14e1 100644
---- a/doc/coding-conventions.xml
-+++ b/doc/coding-conventions.xml
-@@ -365,7 +365,7 @@ splitting up an existing category.</para>
-   <varlistentry>
-     <term>If it’s a (set of) <emphasis>tool(s)</emphasis>:</term>
-     <listitem>
--      <para>(A tool is a relatively small program, especially one intented
-+      <para>(A tool is a relatively small program, especially one intended
-       to be used non-interactively.)</para>
-       <variablelist>
-         <varlistentry>
-@@ -608,7 +608,7 @@ evaluate correctly.</para>
- </section>
- <section xml:id="sec-sources"><title>Fetching Sources</title>
-   <para>There are multiple ways to fetch a package source in nixpkgs. The
--    general guidline is that you should package sources with a high degree of
-+    general guideline is that you should package sources with a high degree of
-     availability. Right now there is only one fetcher which has mirroring
-     support and that is <literal>fetchurl</literal>. Note that you should also
-     prefer protocols which have a corresponding proxy environment variable.
-diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
-index bacb7a865573..298da8f9f0d2 100644
---- a/doc/languages-frameworks/python.md
-+++ b/doc/languages-frameworks/python.md
-@@ -590,7 +590,7 @@ By default tests are run because `doCheck = true`. Test dependencies, like
- e.g. the test runner, should be added to `buildInputs`.
+diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
+index b77ca7eefb9f..f7fac647f412 100644
+--- a/.github/CONTRIBUTING.md
++++ b/.github/CONTRIBUTING.md
+@@ -23,7 +23,7 @@ under the terms of [COPYING](../COPYING), which is an MIT-like license.
+   Examples:
  
- By default `meta.platforms` is set to the same value
--as the interpreter unless overriden otherwise.
-+as the interpreter unless overridden otherwise.
+   * nginx: init at 2.0.1
+-  * firefox: 3.0 -> 3.1.1
++  * firefox: 54.0.1 -> 55.0
+   * nixos/hydra: add bazBaz option
+   
+     Dual baz behavior is needed to do foo.
+diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
+index c8742a083c39..342941a442a7 100644
+--- a/doc/submitting-changes.xml
++++ b/doc/submitting-changes.xml
+@@ -78,7 +78,7 @@ Additional information.
  
- ##### `buildPythonPackage` parameters
+ <listitem>
+ <para>
+-<command>firefox: 3.0 -> 3.1.1</command>
++<command>firefox: 54.0.1 -> 55.0</command>
+ </para>
+ </listitem>
  
-diff --git a/doc/languages-frameworks/rust.md b/doc/languages-frameworks/rust.md
-index ef6ebc392b33..481b76fb78f2 100644
---- a/doc/languages-frameworks/rust.md
-+++ b/doc/languages-frameworks/rust.md
-@@ -17,7 +17,7 @@ into the `environment.systemPackages` or bring them into scope with
- `nix-shell -p rustStable.rustc -p rustStable.cargo`.
- 
- There are also `rustBeta` and `rustNightly` package sets available.
--These are not updated very regulary. For daily builds use either rustup from
-+These are not updated very regularly. For daily builds use either rustup from
- nixpkgs or use the [Rust nightlies overlay](#using-the-rust-nightlies-overlay).
- 
- ## Packaging Rust applications
