@@ -1,15 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] nixos/postfix: undo deprecation of extraConfig, extraMasterConf
-Date: Thu, 07 Sep 2017 19:41:30 +0000
-Message-ID: <28883.merged.1504813290@nixpkgs.nixlore.dev>
-In-Reply-To: <28883@nixpkgs.nixlore.dev>
-References: <28883@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 17.09
+Date: Thu, 07 Sep 2017 21:25:39 +0000
+Message-ID: <28643.c327931652@nixpkgs.nixlore.dev>
+In-Reply-To: <28643@nixpkgs.nixlore.dev>
+References: <28643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28883
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28643#issuecomment-327931652
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eed14baec3db43df7294d3b549045c7298044eb4.
+After a few hours of bisecting it seems the failure in `vapoursynth` is caused by the gcc 6 update.
+Do you know anything about this error?
+```
+C++ compiler does not understand std::mutex (a C++11 feature)
+```
