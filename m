@@ -1,40 +1,32 @@
 From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] pytools: 2016.2.1 -> 2017.4
-Date: Thu, 07 Sep 2017 10:31:51 +0000
-Message-ID: <29074.patch.8c1526e414e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] pybitmessage: add numpy + pyopencl to propagatedBuildInputs
+Date: Thu, 07 Sep 2017 10:31:52 +0000
+Message-ID: <29074.patch.39ee84f9d8ee@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/8c1526e414e2e8d82205cca606d99e5b59fa549b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/39ee84f9d8ee77d965e5261523e621aa0adcb2df
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10e8214b93a3e9a02e2e909a91f97230d7f577b7)
+(cherry picked from commit 235b63d96c8e1c46035c0614d9dc4abb926fc1ba)
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/pybitmessage/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0964646bab9a..77ca11dbfda1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8051,13 +8051,13 @@ in {
+diff --git a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
+index 78f0a9c31fc8..0e052e847ccb 100644
+--- a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
+@@ -12,7 +12,7 @@ pythonPackages.buildPythonApplication rec {
+     sha256 = "04sgns9qczzw2152gqdr6bjyy4fmgs26cz8n3qck94l0j51rxhz8";
+   };
  
-   pytools = buildPythonPackage rec {
-     name = "pytools-${version}";
--    version = "2016.2.1";
-+    version = "2017.4";
+-  propagatedBuildInputs = with pythonPackages; [ msgpack pyqt4 ] ++ [ openssl ];
++  propagatedBuildInputs = with pythonPackages; [ msgpack pyqt4 numpy pyopencl ] ++ [ openssl ];
  
-     src = pkgs.fetchFromGitHub {
-       owner = "inducer";
-       repo = "pytools";
--      rev = "e357a9de14d0ff5131284f369d220d8b439a7906";
--      sha256 = "0g5w1cira1bl9f2ji11cbr9daj947nrfydydymjp4bbxbpl2jnaq";
-+      rev = "8078e74265bb5a3c9676c698595ab5450cd2bfe7";
-+      sha256 = "17q61l79fcxkj5jxg3fnymi652sdjp5s6kpsabgxp22kma9crr28";
-     };
- 
-     buildInputs = with self; [
+   preConfigure = ''
+     # Remove interaction and misleading output
