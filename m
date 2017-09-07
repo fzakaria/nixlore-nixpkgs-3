@@ -1,33 +1,37 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] nixos/chromium-suid-sandbox: remove reference to grsecurity
-Date: Thu, 07 Sep 2017 10:32:51 +0000
-Message-ID: <29074.patch.33725839f46a@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] emby: 3.2.28.0 -> 3.2.30.0
+Date: Thu, 07 Sep 2017 10:32:52 +0000
+Message-ID: <29074.patch.cdbc5f5655e3@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/33725839f46a387276145cc541ece1408a607215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/cdbc5f5655e399622945fe9cf4d78f85dc2a65b0
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb036a327cca6601900991f70daaf82152de243c)
+(cherry picked from commit 0ca6c58d26f64377a324da8b05019bef237a4603)
 ---
- nixos/modules/security/chromium-suid-sandbox.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/servers/emby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/security/chromium-suid-sandbox.nix b/nixos/modules/security/chromium-suid-sandbox.nix
-index 0458ffb6c46c..be6acb3f1f53 100644
---- a/nixos/modules/security/chromium-suid-sandbox.nix
-+++ b/nixos/modules/security/chromium-suid-sandbox.nix
-@@ -19,9 +19,6 @@ in
+diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+index 2ba0146520a4..5b749b92c037 100644
+--- a/pkgs/servers/emby/default.nix
++++ b/pkgs/servers/emby/default.nix
+@@ -2,11 +2,11 @@
  
-       Also, if the URL chrome://sandbox tells you that "You are not adequately
-       sandboxed!", turning this on might resolve the issue.
--
--      Finally, if you have <option>security.grsecurity</option> enabled and you
--      use Chromium, you probably need this.
-     '';
+ stdenv.mkDerivation rec {
+   name = "emby-${version}";
+-  version = "3.2.28.0";
++  version = "3.2.30.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/MediaBrowser/Emby/releases/download/${version}/Emby.Mono.zip";
+-    sha256 = "0bv0wj7rny3gh4d6qdyd8widd549ap3fl35sz3q6w9x8sqhw5nfi";
++    sha256 = "1aqal7n4a9dvy97zw4aah9a8jm4l2v1qgjgs5kvskrvir2dbid27";
    };
  
+   buildInputs = with pkgs; [
