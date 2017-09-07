@@ -1,10 +1,12 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "timor" <timor.dd@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] physlock: 0.5 -> 11-dev
-Date: Thu, 07 Sep 2017 16:54:22 +0000
-Message-ID: <29083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] physlock: 0.5 -> 11-dev
+Date: Thu, 07 Sep 2017 16:54:23 +0000
+Message-ID: <29083.patch.ae87a30a8343@nixpkgs.nixlore.dev>
+In-Reply-To: <29083@nixpkgs.nixlore.dev>
+References: <29083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29083/commits/ae87a30a8343053f3e4b5217dab222f2a1e4a0b9
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +16,58 @@ Update physlock to a more current version which supports PAM and
 systemd-logind.  Amongst others, this should work now with the slim
 login manager without any additional configuration, because it does
 not rely on the utmp mechanism anymore.
-
-###### Motivation for this change
-The old physlock version did not support PAM, and relied on the session manager
-creating utmp entries.  This version supports getting the necessary information via
-systemd-logind, so that it works from X as well as the terminals out of the box.
-
-###### Things done
-
-Updated Package source to new version.
-Changed service file to add the corresponding PAM service
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/security/physlock.nix |  2 ++
+ pkgs/misc/screensavers/physlock/default.nix  | 14 +++++++++-----
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29083
-base-commit: 4d101993bfed0a40caf5e1aaa19cc085f2c7192a
+diff --git a/nixos/modules/services/security/physlock.nix b/nixos/modules/services/security/physlock.nix
+index 0881483967c6..30224d7fc6ba 100644
+--- a/nixos/modules/services/security/physlock.nix
++++ b/nixos/modules/services/security/physlock.nix
+@@ -99,6 +99,8 @@ in
+       '';
+     };
+ 
++    security.pam.services.physlock = {};
++
+   };
+ 
+ }
+diff --git a/pkgs/misc/screensavers/physlock/default.nix b/pkgs/misc/screensavers/physlock/default.nix
+index e580c9efea82..14c2e178e923 100644
+--- a/pkgs/misc/screensavers/physlock/default.nix
++++ b/pkgs/misc/screensavers/physlock/default.nix
+@@ -1,23 +1,27 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, pam, systemd }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.5";
++  version = "11-dev";
+   name = "physlock-v${version}";
+   src = fetchFromGitHub {
+     owner = "muennich";
+     repo = "physlock";
+-    rev = "v${version}";
+-    sha256 = "102kdixrf7xxsxr69lbz73i1ss7959716cmdf8d5kbnhmk6argv7";
++    rev = "31cc383afc661d44b6adb13a7a5470169753608f";
++    sha256 = "0j6v8li3vw9y7vwh9q9mk1n1cnwlcy3bgr1jgw5gcv2am2yi4vx3";
+   };
+ 
++  buildInputs = [ pam systemd ];
++
+   preConfigure = ''
+     substituteInPlace Makefile \
+       --replace /usr/local $out \
+       --replace "-m 4755 -o root -g root" ""
+   '';
+ 
++  makeFlags = "SESSION=systemd";
++
+   meta = with stdenv.lib; {
+-    description = "A secure suspend/hibernate-friendly alternative to `vlock -an` without PAM support";
++    description = "A secure suspend/hibernate-friendly alternative to `vlock -an`";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+   };
