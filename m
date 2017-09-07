@@ -1,40 +1,34 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] nixos/deluge: Fix last wrong package attribute
-Date: Thu, 07 Sep 2017 10:32:44 +0000
-Message-ID: <29074.patch.6dae22b3f4c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] freetalk: set guile version to 2.0
+Date: Thu, 07 Sep 2017 10:32:45 +0000
+Message-ID: <29074.patch.fa74d9a73c6b@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/6dae22b3f4c630d71ee0807b39120f3ca2067954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/fa74d9a73c6b37798f2e095edb1118fd2c58b4f5
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I missed this in 799435b7cab97a39893a104999b3bc589e1172b1.
-
-This time I used "git grep -F pythonPackages.deluge" just to be sure :-)
-
-Thanks a lot to @roconnor for spotting this.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-Reported-by: @roconnor
-(cherry picked from commit 880a0409e8cc03b4aa5e69d041bf5e293c71da3f)
+(cherry picked from commit 08fe8eacd9c35cffbedcb4f51b84cadbe9d5b957)
 ---
- nixos/modules/services/torrent/deluge.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
-index 1ea6bf88d7ae..ec1e97f4125e 100644
---- a/nixos/modules/services/torrent/deluge.nix
-+++ b/nixos/modules/services/torrent/deluge.nix
-@@ -57,7 +57,7 @@ in {
-       after = [ "network.target" ];
-       description = "Deluge BitTorrent WebUI";
-       wantedBy = [ "multi-user.target" ];
--      path = [ pkgs.pythonPackages.deluge ];
-+      path = [ pkgs.deluge ];
-       serviceConfig.ExecStart = "${pkgs.deluge}/bin/deluge --ui web";
-       serviceConfig.User = "deluge";
-       serviceConfig.Group = "deluge";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b835bc44f5d8..5475e98d6113 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2045,7 +2045,9 @@ with pkgs;
+ 
+   freeipmi = callPackage ../tools/system/freeipmi {};
+ 
+-  freetalk = callPackage ../applications/networking/instant-messengers/freetalk { };
++  freetalk = callPackage ../applications/networking/instant-messengers/freetalk {
++    guile = guile_2_0;
++  };
+ 
+   freetds = callPackage ../development/libraries/freetds { };
+ 
