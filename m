@@ -1,33 +1,31 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Resurrect Nix Darwin sandbox
-Date: Thu, 07 Sep 2017 17:58:49 +0000
-Message-ID: <29087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rambox: 0.5.10 -> 0.5.12
+Date: Thu, 07 Sep 2017 18:13:52 +0000
+Message-ID: <29088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29087
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29088
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a combined Nix + Nixpkgs issue, because the relevant work spans both repositories. This used to work, but broke a while ago and nobody's had the time to fix it.
+###### Motivation for this change
 
-The end result of this work should be:
+###### Things done
 
-- [ ] Most of nixpkgs (definitely all major packages) should build with sandbox enabled on Darwin
-- [ ] All Darwin Hydra builders have it enabled
-- [ ] The mechanism is reasonably safe by default (i.e., packages can't just specify arbitrary sandbox profiles to break out)
-- [ ] Nix defaults to `sandbox=true` on Darwin because the default Darwin channel builds fine on it
-
-This is a fair amount of work but should hopefully be fairly mechanical.
-
-@edolstra for testing progress on this issue, is there a way to create a single Hydra jobset that enables the sandbox? That would allow us to improve things without affecting mainline builds.
-
-Some relevant PRs (I'll edit to add more as I put them up):
-
-- https://github.com/NixOS/nix/pull/1616
-
-cc @LnL7 @domenkozar @pikajude
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29087
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29088
+base-commit: 56c56fb414861636ad7faf5dcf9e80142a46db2b
