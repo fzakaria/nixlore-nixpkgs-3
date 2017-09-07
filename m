@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] Python: several fixes (2)
-Date: Thu, 07 Sep 2017 07:29:20 +0000
-Message-ID: <29009.merged.1504769360@nixpkgs.nixlore.dev>
-In-Reply-To: <29009@nixpkgs.nixlore.dev>
-References: <29009@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Add_package:_Skanlite_=E2=80=93_KDE_image_scanning_applicat?= =?utf-8?q?ion?=
+Date: Thu, 07 Sep 2017 07:58:54 +0000
+Message-ID: <29005.c327720862@nixpkgs.nixlore.dev>
+In-Reply-To: <29005@nixpkgs.nixlore.dev>
+References: <29005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29009
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29005#issuecomment-327720862
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aabadda0c2e316f8c2cda35cba11be214472f1b8.
+@pshendry Very happy to! I hope to take it for a spin this week, probably sooner than later.
