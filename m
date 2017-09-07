@@ -1,41 +1,38 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] sbt: 1.0.0 -> 1.0.1
-Date: Thu, 07 Sep 2017 10:32:25 +0000
-Message-ID: <29074.patch.1e1b444df856@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] coreutils: 8.27 -> 8.28
+Date: Thu, 07 Sep 2017 10:32:26 +0000
+Message-ID: <29074.patch.93d71f8afc52@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/1e1b444df856a0374e5ebad2ba57e911b8b158a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/93d71f8afc52df2e0912d02b06529f70998c99d4
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa598653339337b08f8418841d4059930661a30d)
+(cherry picked from commit 1c45fd01aaaf09fd3f17fff4a91488b2f177e167)
+Fixes CVE-2017-7476.
 ---
- pkgs/development/tools/build-managers/sbt/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/coreutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index 4627a6bd312a..6d49b81bd611 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -2,14 +2,15 @@
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 48bcf143bb6f..142859e7f55c 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -14,11 +14,11 @@ assert selinuxSupport -> libselinux != null && libsepol != null;
+ with lib;
  
  stdenv.mkDerivation rec {
-   name = "sbt-${version}";
--  version = "1.0.0";
-+  version = "1.0.1";
+-  name = "coreutils-8.27";
++  name = "coreutils-8.28";
  
    src = fetchurl {
-     urls = [
-       "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${name}.tgz"
-       "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
-+      "https://cocl.us/sbt-${version}.tgz"
-     ];
--    sha256 = "0njwch97g69vzxfqhlaibjwbif2vka68dssddk2jlpqlf94lzq4s";
-+    sha256 = "0nhf7fksgaa8snrhfaac4n6gf29bbv59lfyiv7pr2jhbi5m9js2v";
+     url = "mirror://gnu/coreutils/${name}.tar.xz";
+-    sha256 = "0sv547572iq8ayy8klir4hnngnx92a9nsazmf1wgzfc7xr4x74c8";
++    sha256 = "0r8c1bgm68kl70j1lgd0rv12iykw6143k4m9a56xip9rc2hv25qi";
    };
  
-   patchPhase = ''
+   # FIXME needs gcc 4.9 in bootstrap tools
