@@ -1,32 +1,44 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keyring: 8.4.1 -> 10.4.0
-Date: Thu, 07 Sep 2017 08:18:33 +0000
-Message-ID: <29069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keyring: 8.4.1 -> 10.4.0
+Date: Thu, 07 Sep 2017 08:18:34 +0000
+Message-ID: <29069.patch.a8dca7bf8aeb@nixpkgs.nixlore.dev>
+In-Reply-To: <29069@nixpkgs.nixlore.dev>
+References: <29069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29069/commits/a8dca7bf8aeb8e803fe2305ce0f9b493fcfefdde
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bumped the library thinking it would fix an offlineimap bug but it didn't. Rather than losing the bump I send it here.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29069
-base-commit: aabadda0c2e316f8c2cda35cba11be214472f1b8
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4d029cbf7add..803e8fcfe328 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11191,16 +11191,19 @@ in {
+   };
+ 
+   keyring = buildPythonPackage rec {
+-    name = "keyring-8.4.1";
++    name = "keyring-${version}";
++    version = "10.4.0";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/k/keyring/${name}.tar.gz";
+-      sha256 = "1286sh5g53168qxbl4g5bmns9ci0ld0jl3h44b7h8is5nw1421ar";
++      sha256 = "09iv50c14mdmdk7sjd6bb47yg7347gymh6r8c0q4gfnzs173y6lh";
+     };
+ 
+     buildInputs = with self;
+       [ fs gdata python_keyczar mock pyasn1 pycrypto pytest_28 six setuptools_scm pytestrunner ];
+ 
++    propagatedBuildInputs = [ self.secretstorage ];
++
+     checkPhase = ''
+       py.test $out
+     '';
