@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] calligra: 2.9.11 -> 3.0.1
-Date: Thu, 07 Sep 2017 05:39:02 +0000
-Message-ID: <29068.c327692486@nixpkgs.nixlore.dev>
-In-Reply-To: <29068@nixpkgs.nixlore.dev>
-References: <29068@nixpkgs.nixlore.dev>
+Subject: Re: Out of Date: julia-0.6.0-dev-2016-11-25
+Date: Thu, 07 Sep 2017 06:02:00 +0000
+Message-ID: <29067.c327696001@nixpkgs.nixlore.dev>
+In-Reply-To: <29067@nixpkgs.nixlore.dev>
+References: <29067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29068#issuecomment-327692486
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29067#issuecomment-327696001
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zraexy, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @urkud and @ttuegel to be potential reviewers.
+The real issue is that I fail to make either 0.5 or 0.6 build.
