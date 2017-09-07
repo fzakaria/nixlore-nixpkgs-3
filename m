@@ -1,108 +1,34 @@
-From: "Samuel Leathers" <sam@appliedtrust.com>
+From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] i-score: 1.0.0-a67 -> 1.0.0-b31
-Date: Thu, 07 Sep 2017 10:32:19 +0000
-Message-ID: <29074.patch.2e60bbae9d01@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] pokerth: fix build error which was probably due to a changing C++ dependency (boost/g++?)
+Date: Thu, 07 Sep 2017 10:32:20 +0000
+Message-ID: <29074.patch.c91b4fe9891d@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/2e60bbae9d017f61b887d2f01d01688be87a8584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/c91b4fe9891d0d02265246790bf6870cf989c4b7
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5c342c657105495d74198c5cd5fc668509b7dd1)
----
- pkgs/applications/audio/i-score/default.nix | 34 ++++++++++++---------
- 1 file changed, 19 insertions(+), 15 deletions(-)
+Ticks one box in #28643
 
-diff --git a/pkgs/applications/audio/i-score/default.nix b/pkgs/applications/audio/i-score/default.nix
-index eb2b2ca0702a..69fc4b419c06 100644
---- a/pkgs/applications/audio/i-score/default.nix
-+++ b/pkgs/applications/audio/i-score/default.nix
-@@ -1,8 +1,9 @@
- {
-+  alsaLib,
-   boost,
-   cln,
-   cmake,
--  fetchgit,
-+  fetchFromGitHub,
-   gcc,
-   ginac,
-   jamomacore,
-@@ -10,9 +11,13 @@
-   libsndfile,
-   ninja,
-   portaudio,
-+  portmidi,
-   qtbase,
-   qtdeclarative,
-   qtimageformats,
-+  qtmultimedia,
-+  qtquickcontrols2,
-+  qtserialport,
-   qtsvg,
-   qttools,
-   qtwebsockets,
-@@ -21,18 +26,19 @@
- }:
+(cherry picked from commit 5b943136fc6c4d5aedbcd466b6edb5f9c088b8a8)
+---
+ pkgs/games/pokerth/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/pokerth/default.nix b/pkgs/games/pokerth/default.nix
+index 24a0281a874b..122ce3f6e2fa 100644
+--- a/pkgs/games/pokerth/default.nix
++++ b/pkgs/games/pokerth/default.nix
+@@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  version = "1.0.0-a67";
-+  version = "1.0.0-b31";
-   name = "i-score-${version}";
+   outputs = [ "out" "server" ];
  
--  src = fetchgit {
--    url = "https://github.com/OSSIA/i-score.git";
--    rev = "ede2453b139346ae46702b5e2643c5488f8c89fb";
--    sha256 = "0cl9vdmxkshdacgpp7s2rg40b7xbsjrzw916jds9i3rpq1pcy5pj";
--    leaveDotGit = true;
--    deepClone = true;
-+  src = fetchFromGitHub {
-+    owner = "OSSIA";
-+    repo = "i-score";
-+    rev = "v${version}";
-+    sha256 = "0g7s6n11w3wflrv5i2047dxx56lryms7xj0mznnlk5bii7g8dxzb";
-+    fetchSubmodules = true;
-   };
+-  qmakeFlags = [ "pokerth.pro" ];
++  qmakeFlags = [ "pokerth.pro" "DEFINES+=_WEBSOCKETPP_NOEXCEPT_TOKEN_=noexcept" ];
  
-   buildInputs = [
-+    alsaLib
-     boost
-     cln
-     cmake
-@@ -43,9 +49,13 @@ stdenv.mkDerivation rec {
-     libsndfile
-     ninja
-     portaudio
-+    portmidi
-     qtbase
-     qtdeclarative
-     qtimageformats
-+    qtmultimedia
-+    qtquickcontrols2
-+    qtserialport
-     qtsvg
-     qttools
-     qtwebsockets
-@@ -59,17 +69,11 @@ stdenv.mkDerivation rec {
-     "-DISCORE_BUILD_FOR_PACKAGE_MANAGER=True"
-   ];
+   NIX_CFLAGS_COMPILE = [ "-I${SDL.dev}/include/SDL" ];
  
--  patchPhase = ''
--    sed -e '77d' -i CMake/modules/GetGitRevisionDescription.cmake
--  '';
--
-   preConfigure = ''
-     export CMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH:$(echo "${jamomacore}/jamoma/share/cmake/Jamoma")"
-   '';
- 
--  installPhase = ''
--    cmake --build . --target install
--  '';
-+  postInstall = ''rm $out/bin/i-score.sh'';
- 
-   meta = {
-     description = "An interactive sequencer for the intermedia arts";
