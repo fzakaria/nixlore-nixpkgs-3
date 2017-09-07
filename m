@@ -1,86 +1,201 @@
 From: "zraexy" <zraexy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] kexi: init at 3.0.2
-Date: Thu, 07 Sep 2017 05:38:55 +0000
-Message-ID: <29068.patch.eb903ccc31d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] calligra: 2.9.11 -> 3.0.1
+Date: Thu, 07 Sep 2017 05:38:56 +0000
+Message-ID: <29068.patch.3f2a3d299bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <29068@nixpkgs.nixlore.dev>
 References: <29068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29068/commits/eb903ccc31d0ac99153893ab8d6483858a9fba8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29068/commits/3f2a3d299bf47ec49e19e079e394438129b1c6c5
 X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/kexi/default.nix | 47 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/applications/office/kexi/default.nix
+ pkgs/applications/office/calligra/2.nix       | 55 ++++++++++++++++
+ pkgs/applications/office/calligra/default.nix | 66 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  7 +-
+ 3 files changed, 99 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/applications/office/calligra/2.nix
 
-diff --git a/pkgs/applications/office/kexi/default.nix b/pkgs/applications/office/kexi/default.nix
+diff --git a/pkgs/applications/office/calligra/2.nix b/pkgs/applications/office/calligra/2.nix
 new file mode 100644
-index 000000000000..66aee6bd9628
+index 000000000000..76027f29a707
 --- /dev/null
-+++ b/pkgs/applications/office/kexi/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  mkDerivation, lib, fetchurl, extra-cmake-modules, kdoctools,
-+  boost, qttools, qtwebkit,
-+  breeze-icons, karchive, kcodecs, kcompletion, kconfig, kconfigwidgets, kcoreaddons,
-+  kcrash, kguiaddons, ki18n, kiconthemes, kitemviews, kio, ktexteditor, ktextwidgets,
-+  kwidgetsaddons, kxmlgui,
-+  kdb, kproperty, kreport, lcms2, libmysql, marble, postgresql
++++ b/pkgs/applications/office/calligra/2.nix
+@@ -0,0 +1,55 @@
++{ stdenv, fetchurl, automoc4, cmake, perl, pkgconfig, kdelibs4, lcms2, libpng, eigen
++, exiv2, boost, sqlite, icu, vc, shared_mime_info, librevenge, libodfgen, libwpg
++, libwpd, poppler_qt4, ilmbase, gsl, qca2, marble, libvisio, libmysql, postgresql
++, freetds, fftw, glew, libkdcraw, pstoedit, opencolorio, kdepimlibs
++, kactivities, okular, git, oxygen-icons5, makeWrapper
++# TODO: not found
++#, xbase, openjpeg
++# TODO: package libWPS, Spnav, m2mml, LibEtonyek
 +}:
 +
-+mkDerivation rec {
-+  pname = "kexi";
-+  version = "3.0.2";
-+  name = "${pname}-${version}";
++stdenv.mkDerivation rec {
++  name = "calligra-2.9.11";
 +
 +  src = fetchurl {
-+    url = "mirror://kde/stable/${pname}/src/${name}.tar.xz";
-+    sha256 = "1fjvjifi5ygx5gs2lzfg22j0x3r7kl4wk5jll09r8gc3dfxaiblf";
++    url = "mirror://kde/stable/${name}/${name}.tar.xz";
++    sha256 = "02gaahp7a7m53n0hvrp3868s8w37b457isxir0z7b4mwhw7jv3di";
 +  };
 +
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  nativeBuildInputs = [ automoc4 cmake perl pkgconfig makeWrapper ];
 +
 +  buildInputs = [
-+    boost qttools qtwebkit
-+    breeze-icons karchive kcodecs kcompletion kconfig kconfigwidgets kcoreaddons
-+    kcrash kguiaddons ki18n kiconthemes kitemviews kio ktexteditor ktextwidgets
-+    kwidgetsaddons kxmlgui
-+    kdb kproperty kreport lcms2 libmysql marble postgresql
++    kdelibs4 lcms2 libpng eigen
++    exiv2 boost sqlite icu vc shared_mime_info librevenge libodfgen libwpg
++    libwpd poppler_qt4 ilmbase gsl qca2 marble libvisio libmysql postgresql
++    freetds fftw glew libkdcraw opencolorio kdepimlibs
++    kactivities okular git
 +  ];
 +
-+  propagatedUserEnvPkgs = [ kproperty ];
++  enableParallelBuilding = true;
 +
-+  meta = with lib; {
-+    description = "A open source visual database applications creator, a long-awaited competitor for programs like MS Access or Filemaker";
++  postInstall = ''
++    for i in $out/bin/*; do
++      wrapProgram $i \
++        --prefix PATH ':' "${pstoedit.out}/bin" \
++        --prefix XDG_DATA_DIRS ':' "${oxygen-icons5}/share"
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A suite of productivity applications";
 +    longDescription = ''
-+      Kexi is a visual database applications creator.
-+      It can be used for creating database schemas,
-+      inserting data, performing queries, and processing data.
-+      Forms can be created to provide a custom interface to your data.
-+      All database objects - tables, queries and forms - are stored in the database,
-+      making it easy to share data and design.
++      Calligra Suite is a set of applications written to help
++      you to accomplish your work. Calligra includes efficient
++      and capable office components: Words for text processing,
++      Sheets for computations, Stage for presentations, Plan for
++      planning, Flow for flowcharts, Kexi for database creation,
++      Krita for painting and raster drawing, and Karbon for
++      vector graphics.
 +    '';
-+    homepage = http://kexi-project.org/;
-+    maintainers = with maintainers; [ zraexy ];
-+    platforms = platforms.linux;
-+    license = with licenses; [ gpl2 lgpl2 ];
++    homepage = http://calligra.org;
++    maintainers = with maintainers; [ phreedom ebzzry ];
++    inherit (kdelibs4.meta) platforms;
++    license = licenses.gpl2;
 +  };
 +}
+diff --git a/pkgs/applications/office/calligra/default.nix b/pkgs/applications/office/calligra/default.nix
+index 76027f29a707..bec19d675cb0 100644
+--- a/pkgs/applications/office/calligra/default.nix
++++ b/pkgs/applications/office/calligra/default.nix
+@@ -1,55 +1,65 @@
+-{ stdenv, fetchurl, automoc4, cmake, perl, pkgconfig, kdelibs4, lcms2, libpng, eigen
+-, exiv2, boost, sqlite, icu, vc, shared_mime_info, librevenge, libodfgen, libwpg
+-, libwpd, poppler_qt4, ilmbase, gsl, qca2, marble, libvisio, libmysql, postgresql
+-, freetds, fftw, glew, libkdcraw, pstoedit, opencolorio, kdepimlibs
+-, kactivities, okular, git, oxygen-icons5, makeWrapper
+-# TODO: not found
+-#, xbase, openjpeg
+-# TODO: package libWPS, Spnav, m2mml, LibEtonyek
++{
++  mkDerivation, lib, fetchurl, extra-cmake-modules, kdoctools, makeWrapper,
++  boost, qtwebkit, qtx11extras, shared_mime_info,
++  breeze-icons, kactivities, karchive, kcodecs, kcompletion, kconfig, kconfigwidgets,
++  kcoreaddons, kdbusaddons, kdiagram, kguiaddons, khtml, ki18n,
++  kiconthemes, kitemviews, kjobwidgets, kcmutils, kdelibs4support, kio, kross,
++  knotifications, knotifyconfig, kparts, ktextwidgets, kwallet, kwidgetsaddons,
++  kwindowsystem, kxmlgui, sonnet, threadweaver,
++  kcontacts, akonadi, akonadi-calendar, akonadi-contacts,
++  eigen, git, gsl, ilmbase, kproperty, kreport, lcms2, marble, libgit2, libodfgen,
++  librevenge, libvisio, libwpd, libwpg, libwps, okular, openexr, openjpeg, phonon,
++  poppler, pstoedit, qca-qt5, vc
++# TODO: package Spnav, m2mml LibEtonyek, Libqgit2
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "calligra-2.9.11";
++mkDerivation rec {
++  pname = "calligra";
++  version = "3.0.1";
++  name = "${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://kde/stable/${name}/${name}.tar.xz";
+-    sha256 = "02gaahp7a7m53n0hvrp3868s8w37b457isxir0z7b4mwhw7jv3di";
++    url = "mirror://kde/stable/${pname}/${version}/${name}.tar.xz";
++    sha256 = "1cjdd7sx1zhas6lhw0dzhrnki790jkf93f88wn6z9yrww32dsas5";
+   };
+ 
+-  nativeBuildInputs = [ automoc4 cmake perl pkgconfig makeWrapper ];
++  nativeBuildInputs = [ extra-cmake-modules kdoctools makeWrapper ];
+ 
+   buildInputs = [
+-    kdelibs4 lcms2 libpng eigen
+-    exiv2 boost sqlite icu vc shared_mime_info librevenge libodfgen libwpg
+-    libwpd poppler_qt4 ilmbase gsl qca2 marble libvisio libmysql postgresql
+-    freetds fftw glew libkdcraw opencolorio kdepimlibs
+-    kactivities okular git
++    boost qtwebkit qtx11extras shared_mime_info
++    kactivities karchive kcodecs kcompletion kconfig kconfigwidgets kcoreaddons
++    kdbusaddons kdiagram kguiaddons khtml ki18n kiconthemes kitemviews
++    kjobwidgets kcmutils kdelibs4support kio kross knotifications knotifyconfig kparts
++    ktextwidgets kwallet kwidgetsaddons kwindowsystem kxmlgui sonnet threadweaver
++    kcontacts akonadi akonadi-calendar akonadi-contacts
++    eigen git gsl ilmbase kproperty kreport lcms2 marble libgit2 libodfgen librevenge
++    libvisio libwpd libwpg libwps okular openexr openjpeg phonon poppler qca-qt5 vc
+   ];
+ 
+-  enableParallelBuilding = true;
++  propagatedUserEnvPkgs = [ kproperty ];
++
++  NIX_CFLAGS_COMPILE = "-I${ilmbase.dev}/include/OpenEXR";
+ 
+   postInstall = ''
+     for i in $out/bin/*; do
+       wrapProgram $i \
+         --prefix PATH ':' "${pstoedit.out}/bin" \
+-        --prefix XDG_DATA_DIRS ':' "${oxygen-icons5}/share"
++        --prefix XDG_DATA_DIRS ':' "${breeze-icons}/share"
+     done
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "A suite of productivity applications";
+     longDescription = ''
+       Calligra Suite is a set of applications written to help
+       you to accomplish your work. Calligra includes efficient
+       and capable office components: Words for text processing,
+-      Sheets for computations, Stage for presentations, Plan for
+-      planning, Flow for flowcharts, Kexi for database creation,
+-      Krita for painting and raster drawing, and Karbon for
++      Sheets for computations, Plan for planning, and Karbon for
+       vector graphics.
+     '';
+-    homepage = http://calligra.org;
+-    maintainers = with maintainers; [ phreedom ebzzry ];
+-    inherit (kdelibs4.meta) platforms;
+-    license = licenses.gpl2;
++    homepage = https://www.calligra.org/;
++    maintainers = with maintainers; [ phreedom ebzzry zraexy ];
++    platforms = platforms.linux;
++    license = with licenses; [ gpl2 lgpl2 ];
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84ffd2026699..31ff47663db2 100644
+index 31ff47663db2..6d4e514328ad 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15019,6 +15019,8 @@ with pkgs;
+@@ -13674,10 +13674,15 @@ with pkgs;
  
-   kermit = callPackage ../tools/misc/kermit { };
+   calibre = libsForQt5.callPackage ../applications/misc/calibre { };
  
-+  kexi = libsForQt5.callPackage ../applications/office/kexi { };
+-  calligra = kde4.callPackage ../applications/office/calligra {
++  calligra2 = kde4.callPackage ../applications/office/calligra/2.nix {
+     vc = vc_0_7;
+   };
+ 
++  calligra = libsForQt5.callPackage ../applications/office/calligra {
++    inherit (kdeApplications) akonadi-calendar akonadi-contacts;
++    openjpeg = openjpeg_1;
++  };
 +
-   keyfinder = libsForQt5.callPackage ../applications/audio/keyfinder { };
+   camlistore = callPackage ../applications/misc/camlistore { };
  
-   keyfinder-cli = libsForQt5.callPackage ../applications/audio/keyfinder-cli { };
+   canto-curses = callPackage ../applications/networking/feedreaders/canto-curses { };
