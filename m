@@ -1,65 +1,47 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] nixos/piwik: fix nginx submodule's ssl defaults previous mkDefault did not work as expected, as it did not overwrite the original submodule's defaults when the user did not specify any custom options at all.
-Date: Thu, 07 Sep 2017 10:32:00 +0000
-Message-ID: <29074.patch.9a0e05ddecac@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] openmw: 0.41 -> 0.42
+Date: Thu, 07 Sep 2017 10:32:01 +0000
+Message-ID: <29074.patch.cba5d9243fe9@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/9a0e05ddecace77357596597756d090395b4b4d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/cba5d9243fe91e736ee154b5cba9f65910c5bef5
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 786e9711f5b3a9c27840c260354f0ea774d5f826)
+(cherry picked from commit a2794ee5f613c7296a9cef5286cdb071c984b102)
 ---
- nixos/modules/services/web-apps/piwik.nix | 26 +++++++++++++++--------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ pkgs/games/openmw/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/piwik.nix b/nixos/modules/services/web-apps/piwik.nix
-index d59f800cf367..ce86c6873dd4 100644
---- a/nixos/modules/services/web-apps/piwik.nix
-+++ b/nixos/modules/services/web-apps/piwik.nix
-@@ -60,9 +60,17 @@ in {
-       };
+diff --git a/pkgs/games/openmw/default.nix b/pkgs/games/openmw/default.nix
+index c09790e0c66c..b15406b1e3d1 100644
+--- a/pkgs/games/openmw/default.nix
++++ b/pkgs/games/openmw/default.nix
+@@ -6,19 +6,19 @@ let
+     src = fetchFromGitHub {
+       owner = "OpenMW";
+       repo = "osg";
+-      rev = "c0adcc0b43f37931ccb70e3e2b4227c4a86cfaaf";
+-      sha256 = "12nrpayms0jl2knkv4kax93si1510hjyl1g3i1b73ydnzhvr3x02";
++      rev = "35f1a459a4ab6da9d70427e6539bdf4faae4cc91";
++      sha256 = "1s3a9dpbcc6v8d05pqin4xfv36i2031xpdja1vl8x11cw05fln91";
+     };
+   });
+ in stdenv.mkDerivation rec {
+-  version = "0.41.0";
++  version = "0.42.0";
+   name = "openmw-${version}";
  
-       nginx = mkOption {
--        type = types.nullOr (types.submodule (import ../web-servers/nginx/vhost-options.nix {
--          inherit config lib;
--        }));
-+        type = types.nullOr (types.submodule (
-+          recursiveUpdate
-+            (import ../web-servers/nginx/vhost-options.nix { inherit config lib; })
-+            {
-+              # enable encryption by default,
-+              # as sensitive login and piwik data should not be transmitted in clear text.
-+              options.forceSSL.default = true;
-+              options.enableACME.default = true;
-+            }
-+        )
-+        );
-         default = null;
-         example = {
-           serverName = "stats.$\{config.networking.hostName\}";
-@@ -168,14 +176,14 @@ in {
-       # https://fralef.me/piwik-hardening-with-nginx-and-php-fpm.html
-       # https://github.com/perusio/piwik-nginx
-       "${user}.${config.networking.hostName}" = mkMerge [ cfg.nginx {
--        # don't allow to override root, as it will almost certainly break piwik
-+        # don't allow to override the root easily, as it will almost certainly break piwik.
-+        # disadvantage: not shown as default in docs.
-         root = mkForce "${pkgs.piwik}/share";
+   src = fetchFromGitHub {
+     owner = "OpenMW";
+     repo = "openmw";
+     rev = name;
+-    sha256 = "1qay278965i7ja2rjllhcqfq7zpbapd7w57xly02apniadyfg0yz";
++    sha256 = "0lj8v81hk807dy0wcdhfp0iyn4l5yag53hx1a6xm44gh2dpyil43";
+   };
  
--        # allow to override SSL settings if necessary, i.e. when using another method than ACME
--        # but enable them by default, as sensitive login and piwik data should not be transmitted in clear text.
--        forceSSL = mkDefault true;
--        enableACME = mkDefault true;
--
-+        # define locations here instead of as the submodule option's default
-+        # so that they can easily be extended with additional locations if required
-+        # without needing to redefine the piwik ones.
-+        # disadvantage: not shown as default in docs.
-         locations."/" = {
-           index = "index.php";
-         };
+   enableParallelBuilding = true;
