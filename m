@@ -1,15 +1,15 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Add_package:_Skanlite_=E2=80=93_KDE_image_scanning_applicat?= =?utf-8?q?ion?=
-Date: Thu, 07 Sep 2017 07:58:54 +0000
-Message-ID: <29005.c327720862@nixpkgs.nixlore.dev>
-In-Reply-To: <29005@nixpkgs.nixlore.dev>
-References: <29005@nixpkgs.nixlore.dev>
+Subject: Re: diffoscope is broken
+Date: Thu, 07 Sep 2017 08:49:44 +0000
+Message-ID: <29037.c327734718@nixpkgs.nixlore.dev>
+In-Reply-To: <29037@nixpkgs.nixlore.dev>
+References: <29037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29005#issuecomment-327720862
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29037#issuecomment-327734718
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pshendry Very happy to! I hope to take it for a spin this week, probably sooner than later.
+diffoscope is now fixed on master and release-17.09
