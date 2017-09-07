@@ -1,23 +1,30 @@
-From: "dermetfan" <dermetfan@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Wed, 06 Sep 2017 21:09:52 +0000
-Message-ID: <24711.c327613595@nixpkgs.nixlore.dev>
+Date: Thu, 07 Sep 2017 11:34:58 +0000
+Message-ID: <24711.c327773675@nixpkgs.nixlore.dev>
 In-Reply-To: <24711@nixpkgs.nixlore.dev>
 References: <24711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-327613595
-X-GitHub-Login: dermetfan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-327773675
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann With @tilpner's workaround I can start X but the GPU stays turned on. My guess is that the systemd service starts and turns off the GPU. Then we turn it back on to start X but without stopping the service so its state doesn't match the card's state anymore (should be service on = card off). To turn the dedicated card back off you need to stop and restart the service (`systemctl start bumblebeed` won't do because it's already started).
+You could also just leave it running and run something silly like `primusrun glxinfo`, so bumblebee loads the driver and once glxinfo has completed it notices that nothing's using the discrete graphics anymore and turns them off.
 
-To circumvent this I used:
+Alternatively, you can leave bumblebee out of it and just talk to bbswitch directly like when turning the card on beforehand (which is probably more efficient), something like (untested)
 
+```nix
+{
+systemd.services.turn-card-off-after-dm = {
+  wantedBy = [ "display-manager.service" ];
+  after = [ "display-manager.service" ];
+  serviceConfig.type = "oneshot";
+  serviceConfig.ExecStart = "${config.boot.kernelPackages.bbswitch}/bin/discrete_vga_poweroff";
+};
+}
 ```
-systemd.services.bumblebeed.after = [ "display-manager.service" ];
-```
 
-but the problem persists, so I'm pretty much stumped. My only idea is that the service somehow starts too soon after X. My solution starts it much later, maybe that's why it works, but that is a wild guess. I'm ok with this since I've been constantly powering the dedicated card on this laptop for two years, while rendering on the onboard chip...
+In any case, I don't think stopping and starting bumblebee should really be necessary.
