@@ -1,33 +1,50 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminology: 1.1.0 -> 1.1.1
-Date: Thu, 07 Sep 2017 12:03:02 +0000
-Message-ID: <29076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminology: 1.1.0 -> 1.1.1
+Date: Thu, 07 Sep 2017 12:03:03 +0000
+Message-ID: <29076.patch.6d04ea6ff8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <29076@nixpkgs.nixlore.dev>
+References: <29076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29076/commits/6d04ea6ff8b5f22f63d34bf23e9fbbb81858d380
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version 1.1.1.
-
-[News](https://www.enlightenment.org/news/terminology_1_1_1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29076
-base-commit: 24646266bb2b7d513a1d94178e0761a1712b73dd
+ pkgs/desktops/enlightenment/terminology.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/terminology.nix b/pkgs/desktops/enlightenment/terminology.nix
+index 71d92f6f3cbd..935546efa869 100644
+--- a/pkgs/desktops/enlightenment/terminology.nix
++++ b/pkgs/desktops/enlightenment/terminology.nix
+@@ -2,16 +2,23 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "terminology-${version}";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/apps/terminology/${name}.tar.xz";
+-    sha256 = "13rl1k22yf8qrpzdm5nh6ij641fibadr2ww1r7rnz7mbhzj3d4gb";
++    sha256 = "05ncxvzb9rzkyjvd95hzn8lswqdwr8cix6rd54nqn9559jibh4ns";
+   };
+ 
+-  nativeBuildInputs = [ (pkgconfig.override { vanilla = true; }) makeWrapper ];
++  nativeBuildInputs = [
++    (pkgconfig.override { vanilla = true; })
++    makeWrapper
++  ];
+ 
+-  buildInputs = [ efl pcre curl ];
++  buildInputs = [
++    efl
++    pcre
++    curl
++  ];
+ 
+   postInstall = ''
+     for f in $out/bin/*; do
