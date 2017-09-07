@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pinentry-mac fails to build (doesn't finish 'Fill Info.plist')
-Date: Wed, 06 Sep 2017 19:11:19 +0000
-Message-ID: <26774.closed.1504725079@nixpkgs.nixlore.dev>
-In-Reply-To: <26774@nixpkgs.nixlore.dev>
-References: <26774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Make cross compilation elegant
+Date: Thu, 07 Sep 2017 07:14:58 +0000
+Message-ID: <26805.c327709672@nixpkgs.nixlore.dev>
+In-Reply-To: <26805@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26774
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-327709672
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@vcunat I just did a bad job of aborting them---unchanged jobs in later evals were also aborted. I really need to sleep so if you could fix that would be much appreciated.
