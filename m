@@ -1,92 +1,76 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python.pkgs.logfury: fix build
-Date: Thu, 07 Sep 2017 08:50:40 +0000
-Message-ID: <29072.patch.b690856b629b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python.pkgs.readme_renderer: init at 17.2
+Date: Thu, 07 Sep 2017 08:50:41 +0000
+Message-ID: <29072.patch.69435dfba5e5@nixpkgs.nixlore.dev>
 In-Reply-To: <29072@nixpkgs.nixlore.dev>
 References: <29072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29072/commits/b690856b629bb6ba9ac5f0a3b6abb0de9c1566d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29072/commits/69435dfba5e5d8094ba4a8826b4b444f67329287
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/logfury/default.nix        | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +------------
- 2 files changed, 33 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/logfury/default.nix
+ .../readme_renderer/default.nix               | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/readme_renderer/default.nix
 
-diff --git a/pkgs/development/python-modules/logfury/default.nix b/pkgs/development/python-modules/logfury/default.nix
+diff --git a/pkgs/development/python-modules/readme_renderer/default.nix b/pkgs/development/python-modules/readme_renderer/default.nix
 new file mode 100644
-index 000000000000..d9ce51eed1ee
+index 000000000000..af0b64fc3404
 --- /dev/null
-+++ b/pkgs/development/python-modules/logfury/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/readme_renderer/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, funcsigs
++, pytest
++, bleach
++, docutils
++, pygments
 +, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "logfury";
++  pname = "readme_renderer";
++  version = "17.2";
 +  name = "${pname}-${version}";
-+  version = "0.1.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1lywirv3d1lw691mc4mfpz7ak6r49klri43bbfgdnvsfppxminj2";
++    sha256 = "9deab442963a63a71ab494bf581b1c844473995a2357f4b3228a1df1c8cba8da";
 +  };
 +
++  checkInputs = [ pytest ];
++
 +  propagatedBuildInputs = [
-+    funcsigs
-+    six
++    bleach docutils pygments six
 +  ];
 +
-+  # No tests
-+  doCheck = false;
++  checkPhase = ''
++    py.test
++  '';
 +
 +  meta = {
-+    description = "Logfury is for python library maintainers. It allows for responsible, low-boilerplate logging of method calls.";
-+    homepage = "https://github.com/ppolewicz/logfury";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ jwiegley ];
++    description = "readme_renderer is a library for rendering readme descriptions for Warehouse";
++    homepage = https://github.com/pypa/readme_renderer;
++    license = lib.licenses.asl20;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4d029cbf7add..b9e7dca0528d 100644
+index b9e7dca0528d..30732a7bd64c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7005,27 +7005,7 @@ in {
+@@ -19189,6 +19189,8 @@ in {
      };
    };
  
--  logfury = buildPythonPackage rec {
--    name = "logfury-${version}";
--    version = "0.1.2";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/l/logfury/${name}.tar.gz";
--      sha256 = "1lywirv3d1lw691mc4mfpz7ak6r49klri43bbfgdnvsfppxminj2";
--    };
--
--    buildInputs =
--      [ self.funcsigs
--        self.six
--      ];
--
--    meta = with pkgs.stdenv.lib; {
--      description = "Logfury is for python library maintainers. It allows for responsible, low-boilerplate logging of method calls.";
--      homepage = "https://github.com/ppolewicz/logfury";
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ jwiegley ];
--    };
--  };
-+  logfury = callPackage ../development/python-modules/logfury { };
++  readme_renderer = callPackage ../development/python-modules/readme_renderer { };
++
+   rjsmin = callPackage ../development/python-modules/rjsmin { };
  
-   ndg-httpsclient = buildPythonPackage rec {
-     version = "0.4.2";
+   pysolr = buildPythonPackage rec {
