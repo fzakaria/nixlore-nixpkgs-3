@@ -1,93 +1,69 @@
-From: "romildo" <malaquias@gmail.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] uget: 2.0.8 -> 2.0.10
-Date: Thu, 07 Sep 2017 10:32:09 +0000
-Message-ID: <29074.patch.3d9d532c64e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] documentation: fix some spelling
+Date: Thu, 07 Sep 2017 10:32:10 +0000
+Message-ID: <29074.patch.86318964c3f4@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/3d9d532c64e327c68f3c99eb484eaec34a3b932a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/86318964c3f4a74ad3ca03e7c4e5d9c5fbeb91f0
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update to version 2.0.10
-- Use wrapGAppsHook to wrap binaries
-- Use gstreamer-1.0
-- Add dependence on libappindicator
-
-(cherry picked from commit 1f48ad86991832d71792c1bf85d481a40dfa2619)
+(cherry picked from commit 26068822d801b348fd6d96e730625d394eb56974)
 ---
- pkgs/tools/networking/uget/default.nix | 39 +++++++++++++++-----------
- 1 file changed, 22 insertions(+), 17 deletions(-)
+ doc/coding-conventions.xml         | 4 ++--
+ doc/languages-frameworks/python.md | 2 +-
+ doc/languages-frameworks/rust.md   | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/uget/default.nix b/pkgs/tools/networking/uget/default.nix
-index d38772604502..7d3e4ba1c61b 100644
---- a/pkgs/tools/networking/uget/default.nix
-+++ b/pkgs/tools/networking/uget/default.nix
-@@ -1,32 +1,37 @@
--{ stdenv, fetchurl, pkgconfig, intltool, openssl, curl, libnotify, gstreamer,
--  gst-plugins-base, gst-plugins-good, gnome3, makeWrapper, aria2 ? null }:
-+{ stdenv, fetchurl, pkgconfig, intltool, openssl, curl, libnotify,
-+  libappindicator-gtk3, gst_all_1, gnome3, wrapGAppsHook, aria2 ? null
-+}:
+diff --git a/doc/coding-conventions.xml b/doc/coding-conventions.xml
+index 0457018f7d00..0776e70f14e1 100644
+--- a/doc/coding-conventions.xml
++++ b/doc/coding-conventions.xml
+@@ -365,7 +365,7 @@ splitting up an existing category.</para>
+   <varlistentry>
+     <term>If it’s a (set of) <emphasis>tool(s)</emphasis>:</term>
+     <listitem>
+-      <para>(A tool is a relatively small program, especially one intented
++      <para>(A tool is a relatively small program, especially one intended
+       to be used non-interactively.)</para>
+       <variablelist>
+         <varlistentry>
+@@ -608,7 +608,7 @@ evaluate correctly.</para>
+ </section>
+ <section xml:id="sec-sources"><title>Fetching Sources</title>
+   <para>There are multiple ways to fetch a package source in nixpkgs. The
+-    general guidline is that you should package sources with a high degree of
++    general guideline is that you should package sources with a high degree of
+     availability. Right now there is only one fetcher which has mirroring
+     support and that is <literal>fetchurl</literal>. Note that you should also
+     prefer protocols which have a corresponding proxy environment variable.
+diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
+index bacb7a865573..298da8f9f0d2 100644
+--- a/doc/languages-frameworks/python.md
++++ b/doc/languages-frameworks/python.md
+@@ -590,7 +590,7 @@ By default tests are run because `doCheck = true`. Test dependencies, like
+ e.g. the test runner, should be added to `buildInputs`.
  
- stdenv.mkDerivation rec {
-   name = "uget-${version}";
--  version = "2.0.8";
-+  version = "2.0.10";
+ By default `meta.platforms` is set to the same value
+-as the interpreter unless overriden otherwise.
++as the interpreter unless overridden otherwise.
  
-   src = fetchurl {
-     url = "mirror://sourceforge/urlget/${name}.tar.gz";
--    sha256 = "0919cf7lfk1djdl003cahqjvafdliv7v2l8r5wg95n4isqggdk75";
-+    sha256 = "1zldsiy83xxpm8jdh1i9h7zrh8ak52srgy38fiyszysfapl8nx8a";
-   };
+ ##### `buildPythonPackage` parameters
  
--  nativeBuildInputs = [ pkgconfig intltool makeWrapper ];
-+  nativeBuildInputs = [
-+    pkgconfig
-+    intltool
-+    wrapGAppsHook
-+  ];
-   
-   buildInputs = [
--    openssl curl libnotify gstreamer gst-plugins-base gst-plugins-good
--    gnome3.gtk (stdenv.lib.getLib gnome3.dconf)
-+    openssl
-+    curl
-+    libnotify
-+    libappindicator-gtk3
-+    gnome3.gtk
-+    (stdenv.lib.getLib gnome3.dconf)
-   ]
-+  ++ (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good ])
-   ++ (stdenv.lib.optional (aria2 != null) aria2);
+diff --git a/doc/languages-frameworks/rust.md b/doc/languages-frameworks/rust.md
+index ef6ebc392b33..481b76fb78f2 100644
+--- a/doc/languages-frameworks/rust.md
++++ b/doc/languages-frameworks/rust.md
+@@ -17,7 +17,7 @@ into the `environment.systemPackages` or bring them into scope with
+ `nix-shell -p rustStable.rustc -p rustStable.cargo`.
  
-   enableParallelBuilding = true;
--  
--  preFixup = ''
--    wrapProgram $out/bin/uget-gtk \
--      ${stdenv.lib.optionalString (aria2 != null) ''--suffix PATH : "${aria2}/bin"''} \
--      --prefix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH" \
--      --prefix GST_PLUGIN_SYSTEM_PATH : "$GST_PLUGIN_SYSTEM_PATH" \
--      --prefix GIO_EXTRA_MODULES : "${stdenv.lib.getLib gnome3.dconf}/lib/gio/modules"
--  '';
-+
-+  preFixup = stdenv.lib.optionalString (aria2 != null)
-+               ''gappsWrapperArgs+=(--suffix PATH : "${aria2}/bin")'';
+ There are also `rustBeta` and `rustNightly` package sets available.
+-These are not updated very regulary. For daily builds use either rustup from
++These are not updated very regularly. For daily builds use either rustup from
+ nixpkgs or use the [Rust nightlies overlay](#using-the-rust-nightlies-overlay).
  
-   meta = with stdenv.lib; {
-     description = "Download manager using gtk+ and libcurl";
-@@ -37,9 +42,9 @@ stdenv.mkDerivation rec {
-       thinking that it "might be too powerful" because remember power is good
-       and lightweight power is uGet!
-     '';
--    license = licenses.lgpl21;
-     homepage = http://www.ugetdm.com;
--    maintainers = with maintainers; [ romildo ];
-+    license = licenses.lgpl21;
-     platforms = platforms.unix;
-+    maintainers = with maintainers; [ romildo ];
-   };
- }
+ ## Packaging Rust applications
