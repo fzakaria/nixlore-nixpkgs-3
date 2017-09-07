@@ -1,31 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libredirect on non-NixOS
-Date: Thu, 07 Sep 2017 00:15:28 +0000
-Message-ID: <29064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scitools: init at 0.9.0
+Date: Thu, 07 Sep 2017 01:31:39 +0000
+Message-ID: <29059.rc137429323@nixpkgs.nixlore.dev>
+In-Reply-To: <29059.patch.36cf99b6a8bb@nixpkgs.nixlore.dev>
+References: <29059@nixpkgs.nixlore.dev> <29059.patch.36cf99b6a8bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29064
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29059#discussion_r137429323
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/scitools/default.nix b/pkgs/development/python-modules/scitools/default.nix
+> @@ -0,0 +1,20 @@
+> +{lib, fetchurl, python, buildPythonPackage, numpy, matplotlib}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "scitools";
+> +  version = "0.9.0";
+> +  name = "${pname}-${version}";
+> +
+> +  src = fetchurl {
 
-### Steps to reproduce
+This can be 'simplified' by using `fetchFromGitHub` instead:
 
-When using libredirect on non-NixOS distro, e.g. Debian 9, LD_PRELOAD is propagated, so if wrapped application runs some system binary, there is an error:
+``` nix
+{
+  src = fetchFromGitHub {
+    owner = "hplgit";
+    repo = "scitools";
+    rev = "${name}";
+    sha256 = "...";
+  };
+}
 ```
-sh: relocation error: /nix/store/sgjc1147vi5hd57ck9xgck5xjkydg5lz-glibc-2.25/lib/libdl.so.2: symbol _dl_catch_error, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference
-```
-Is there a way to fix that?
 
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29064
+Just run `nix-prefetch-url --unpack 'https://github.com/hplgit/scitools/archive/scitools-0.9.0.tar.gz'` to get the sha256 (if it's different).
