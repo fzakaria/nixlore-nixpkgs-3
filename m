@@ -1,66 +1,32 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] mkDerivation: fix hardening flags check
-Date: Thu, 07 Sep 2017 10:33:13 +0000
-Message-ID: <29074.patch.d38289a5d9e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] ruby_2_0_0: fix eval due to nested list
+Date: Thu, 07 Sep 2017 10:33:14 +0000
+Message-ID: <29074.patch.596ac37833f6@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/d38289a5d9e8a57cb58a566ee22a4676e205adc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/596ac37833f6e7e98383ce320d496f3c3cbb3ba9
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- allow "all" in hardeningDisable
-- fix busybox flags
-- print detailed error message
-
-Discussed at https://github.com/NixOS/nixpkgs/pull/28555#issuecomment-326413032
-
-(cherry picked from commit d70006c6d95d581db203492514ea3fc82d61113b)
+(cherry picked from commit fc8fc63b67989b0516859f7388ff89a1abf97c48)
 ---
- pkgs/os-specific/linux/busybox/default.nix |  2 +-
- pkgs/stdenv/generic/make-derivation.nix    | 15 +++++++--------
- 2 files changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/interpreters/ruby/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index ee897fc37813..6c9c43e4e5a9 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1pv3vs2w4l2wnw5qb0rkbpvjjdd1fwjv87miavqq0r0ynqbfajwx";
-   };
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index f3d4ae4bb00e..60076455dae0 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -83,7 +83,7 @@ let
  
--  hardeningDisable = [ "format" ] ++ lib.optional enableStatic [ "fortify" ];
-+  hardeningDisable = [ "format" ] ++ lib.optionals enableStatic [ "fortify" ];
+         enableParallelBuilding = true;
  
-   patches = [ ./busybox-in-store.patch ];
+-        hardeningDisable = lib.optional isRuby20 [ "format" ];
++        hardeningDisable = lib.optional isRuby20 "format";
  
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index b9d8b2d31175..c2f4f1c7b281 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -47,15 +47,14 @@ rec {
-     , ... } @ attrs:
- 
-     # TODO(@Ericson2314): Make this more modular, and not O(n^2).
--    let allHardeningFlags = [
--      "fortify" "stackprotector" "pie" "pic" "strictoverflow" "format" "relro"
--      "bindnow"
--    ];
--    in assert lib.all
--      (flag: lib.elem flag allHardeningFlags)
--      (hardeningEnable ++ hardeningDisable);
--
-     let
-+      supportedHardeningFlags = [ "fortify" "stackprotector" "pie" "pic" "strictoverflow" "format" "relro" "bindnow" ];
-+      erroneousHardeningFlags = lib.subtractLists supportedHardeningFlags (hardeningEnable ++ lib.remove "all" hardeningDisable);
-+    in if builtins.length erroneousHardeningFlags != 0
-+    then abort ("mkDerivation was called with unsupported hardening flags: " + lib.generators.toPretty {} {
-+      inherit erroneousHardeningFlags hardeningDisable hardeningEnable supportedHardeningFlags;
-+    })
-+    else let
-       dependencies = map lib.chooseDevOutputs [
-         (map (drv: drv.nativeDrv or drv) nativeBuildInputs
-            ++ lib.optional separateDebugInfo ../../build-support/setup-hooks/separate-debug-info.sh
+         patches =
+           (import ./patchsets.nix {
