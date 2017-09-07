@@ -1,50 +1,33 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] gitlab module: fix permissions and path
-Date: Thu, 07 Sep 2017 10:32:56 +0000
-Message-ID: <29074.patch.d3550fb5c1a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] libvirt: fix build on darwin
+Date: Thu, 07 Sep 2017 10:32:57 +0000
+Message-ID: <29074.patch.2378db028d50@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/d3550fb5c1a2902b5c3581bd0d8bc20333d231a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/2378db028d50d7ff45159be1d56e5af8af170853
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eedffc52777d9ff6c5a7fce2f07fa41916c569ca)
+(cherry picked from commit 4ee717d2d34576a95266a1e73063bf7e938c47cb)
 ---
- nixos/modules/services/misc/gitlab.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libvirt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 7624c707aa68..330c0b92f734 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -124,7 +124,7 @@ let
-       makeWrapper ${cfg.packages.gitlab.env}/bin/bundle $out/bin/gitlab-bundle \
-           ${concatStrings (mapAttrsToList (name: value: "--set ${name} '${value}' ") gitlabEnv)} \
-           --set GITLAB_CONFIG_PATH '${cfg.statePath}/config' \
--          --set PATH '${lib.makeBinPath [ pkgs.nodejs pkgs.gzip config.services.postgresql.package ]}:$PATH' \
-+          --set PATH '${lib.makeBinPath [ pkgs.nodejs pkgs.gzip pkgs.git pkgs.gnutar config.services.postgresql.package ]}:$PATH' \
-           --set RAKEOPT '-f ${cfg.packages.gitlab}/share/gitlab/Rakefile' \
-           --run 'cd ${cfg.packages.gitlab}/share/gitlab'
-       makeWrapper $out/bin/gitlab-bundle $out/bin/gitlab-rake \
-@@ -508,7 +508,6 @@ in {
-         mkdir -p ${gitlabEnv.HOME}/.ssh
-         touch ${gitlabEnv.HOME}/.ssh/authorized_keys
-         chown -R ${cfg.user}:${cfg.group} ${gitlabEnv.HOME}/
--        chmod -R u+rwX,go-rwx+X ${gitlabEnv.HOME}/
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index b3066c4eed82..a625399cc63c 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -85,8 +85,8 @@ stdenv.mkDerivation rec {
+     sed -e "/gettext\.sh/a \\\n# Added in nixpkgs:\ngettext() { \"${gettext}/bin/gettext\" \"\$@\"; }" \
+         -i "$out/libexec/libvirt-guests.sh"
  
-         cp -rf ${cfg.packages.gitlab}/share/gitlab/config.dist/* ${cfg.statePath}/config
-         ${optionalString cfg.smtp.enable ''
-@@ -556,7 +555,8 @@ in {
-         # Change permissions in the last step because some of the
-         # intermediary scripts like to create directories as root.
-         chown -R ${cfg.user}:${cfg.group} ${cfg.statePath}
--        chmod -R u+rwX,go-rwx+X ${cfg.statePath}
-+        chmod -R ug+rwX,o-rwx+X ${cfg.statePath}
-+        chmod -R u+rwX,go-rwx+X ${gitlabEnv.HOME}
-       '';
- 
-       serviceConfig = {
+-    substituteInPlace $out/lib/systemd/system/libvirtd.service --replace /bin/kill ${coreutils}/bin/kill
+   '' + optionalString stdenv.isLinux ''
++    substituteInPlace $out/lib/systemd/system/libvirtd.service --replace /bin/kill ${coreutils}/bin/kill
+     rm $out/lib/systemd/system/{virtlockd,virtlogd}.*
+     wrapProgram $out/sbin/libvirtd \
+       --prefix PATH : ${makeBinPath [ iptables iproute pmutils numad numactl ]}
