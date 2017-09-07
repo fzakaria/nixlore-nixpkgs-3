@@ -1,37 +1,63 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python.pkgs.fixtures: 1.4.0 -> 3.0.0
-Date: Thu, 07 Sep 2017 08:50:45 +0000
-Message-ID: <29072.patch.52932fade011@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python.pkgs.setuptools: upgrade to 36.4.0
+Date: Thu, 07 Sep 2017 08:50:46 +0000
+Message-ID: <29072.patch.a26ae760e2eb@nixpkgs.nixlore.dev>
 In-Reply-To: <29072@nixpkgs.nixlore.dev>
 References: <29072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29072/commits/52932fade011f9761266d04c98aa3550c8f96faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29072/commits/a26ae760e2ebacc5780ebb2906a4c3cc467747c2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fixtures/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/bootstrapped-pip/default.nix | 6 +++---
+ pkgs/development/python-modules/setuptools/default.nix      | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fixtures/default.nix b/pkgs/development/python-modules/fixtures/default.nix
-index c13eec1baf03..62741a787099 100644
---- a/pkgs/development/python-modules/fixtures/default.nix
-+++ b/pkgs/development/python-modules/fixtures/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+index 3e07806986b1..26db071cad54 100644
+--- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
++++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+@@ -9,16 +9,16 @@ let
+   };
+   setuptools_source = fetchPypi {
+     pname = "setuptools";
+-    version = "36.0.1";
++    version = "36.4.0";
+     format = "wheel";
+-    sha256 = "f2900e560efc479938a219433c48f15a4ff4ecfe575a65de385eeb44f2425587";
++    sha256 = "4d54c0bfee283e78609169213f9c075827d5837086f58b588b417b093c23464b";
+   };
  
- buildPythonPackage rec {
-   pname = "fixtures";
--  version = "1.4.0";
-+  version = "3.0.0";
-   name = "${pname}-${version}";
+   # TODO: Shouldn't be necessary anymore for pip > 9.0.1!
+   # https://github.com/NixOS/nixpkgs/issues/26392
+   # https://github.com/pypa/setuptools/issues/885
+   pkg_resources = fetchurl {
+-    url = https://raw.githubusercontent.com/pypa/setuptools/v36.0.1/pkg_resources/__init__.py;
++    url = "https://raw.githubusercontent.com/pypa/setuptools/v36.4.0/pkg_resources/__init__.py";
+     sha256 = "1wdnq3mammk75mifkdmmjx7yhnpydvnvi804na8ym4mj934l2jkv";
+   };
+ 
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index b6bf629e7467..1c6fb414a73b 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -8,13 +8,13 @@
+ # Should use buildPythonPackage here somehow
+ stdenv.mkDerivation rec {
+   pname = "setuptools";
+-  version = "36.2.7";
++  version = "36.4.0";
+   name = "${python.libPrefix}-${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0djxvdwm8s60dbfn7bhf40x6g818p3b3mlwijm1c3bqg7msn271y";
-+    sha256 = "fcf0d60234f1544da717a9738325812de1f42c2fa085e2d9252d8fff5712b2ef";
+     extension = "zip";
+-    sha256 = "b0fe5d432d922df595e918577c51458d63f245115d141b309ac32ecfca329df5";
++    sha256 = "2758b0270fe8ceec42f336ee5b411e60dc8579febc27bb3ba9b794dc7f0239ae";
    };
  
-   propagatedBuildInputs = [ pbr testtools mock ];
+   buildInputs = [ python wrapPython unzip ];
