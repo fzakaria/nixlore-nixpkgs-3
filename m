@@ -1,42 +1,68 @@
-From: "Servilio Afre Puentes" <afrepues@sharcnet.ca>
+From: "Simon Lackerbauer" <simon@lackerbauer.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] gmime: updated home and description
-Date: Thu, 07 Sep 2017 10:31:55 +0000
-Message-ID: <29074.patch.1e17186b027b@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] rstudio: 1.1.216 -> 1.1.351
+Date: Thu, 07 Sep 2017 10:31:56 +0000
+Message-ID: <29074.patch.e3278a4dc9bc@nixpkgs.nixlore.dev>
 In-Reply-To: <29074@nixpkgs.nixlore.dev>
 References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/1e17186b027b5f64e98e860ed45087dcf23b9447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074/commits/e3278a4dc9bc995225c2e357a1632b06978f1821
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GMime home has moved to Github as the list of commits clearly shows,
-i.e.:
-
-  https://github.com/jstedfast/gmime/commit/b5cbc68a67956643862d894f0e9c95a0eb803f3b
-
-The description is updated as well to be closer to the one used there
-and over at gnome.org.
-
-(cherry picked from commit ddaa696a4e5c29b22ea26efeb9e69ee8cdf5bf5b)
+(cherry picked from commit 40cbf908619514cfe504536a1eb95c9cf7453bc8)
 ---
- pkgs/development/libraries/gmime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/rstudio/default.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/gmime/default.nix b/pkgs/development/libraries/gmime/default.nix
-index e908c9b5b134..a01f3890453c 100644
---- a/pkgs/development/libraries/gmime/default.nix
-+++ b/pkgs/development/libraries/gmime/default.nix
-@@ -17,8 +17,8 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+index efb0a6f624d8..930a18e39a62 100644
+--- a/pkgs/applications/editors/rstudio/default.nix
++++ b/pkgs/applications/editors/rstudio/default.nix
+@@ -1,24 +1,30 @@
+-{ stdenv, fetchurl, makeDesktopItem, cmake, boost163, zlib, openssl,
++{ stdenv, fetchurl, fetchpatch, makeDesktopItem, cmake, boost163, zlib, openssl,
+ R, qt5, libuuid, hunspellDicts, unzip, ant, jdk, gnumake, makeWrapper, pandoc
+ }:
  
-   meta = {
--    homepage = http://spruce.sourceforge.net/gmime/;
--    description = "A C/C++ library for manipulating MIME messages";
-+    homepage = https://github.com/jstedfast/gmime/;
-+    description = "A C/C++ library for creating, editing and parsing MIME messages and structures";
-     maintainers = [ stdenv.lib.maintainers.chaoflow ];
-     platforms = stdenv.lib.platforms.unix;
+ let
+-  version = "1.1.216";
++  version = "1.1.351";
+   ginVer = "1.5";
+   gwtVer = "2.7.0";
+ in
+ stdenv.mkDerivation rec {
+   name = "RStudio-${version}";
+ 
+-  buildInputs = [ cmake boost163 zlib openssl R qt5.full qt5.qtwebkit libuuid unzip ant jdk makeWrapper pandoc ];
++  buildInputs = [ cmake boost163 zlib openssl R qt5.full qt5.qtwebkit qt5.qtwebchannel libuuid unzip ant jdk makeWrapper pandoc ];
+ 
+   src = fetchurl {
+     url = "https://github.com/rstudio/rstudio/archive/v${version}.tar.gz";
+-    sha256 = "07lp2ybvj7ippdrp7fv7j54dp0mm6k19j1vqdvjdk95acg3xgcjf";
++    sha256 = "0dpzmkq7jkdndidmmgdcr849q33ypmzkqwx22fraaqcy7w4f0pcn";
    };
+ 
+   # Hack RStudio to only use the input R.
+-  patches = [ ./r-location.patch ];
++  patches = [ 
++    ./r-location.patch 
++    (fetchpatch {
++      url = https://aur.archlinux.org/cgit/aur.git/plain/socketproxy-openssl.patch?h=rstudio-desktop-git;
++      sha256 = "0ywq9rk14s5961l6hvd3cw70jsm73r16h0bsh4yp52vams7cwy9d";
++    })
++  ];
+   postPatch = "substituteInPlace src/cpp/core/r_util/REnvironmentPosix.cpp --replace '@R@' ${R}";
+ 
+   inherit ginVer;
+@@ -115,7 +121,7 @@ stdenv.mkDerivation rec {
+     { description = "Set of integrated tools for the R language";
+       homepage = http://www.rstudio.com/;
+       license = licenses.agpl3;
+-      maintainers = [ maintainers.ehmry maintainers.changlinli ];
++      maintainers = with maintainers; [ ehmry changlinli ciil ];
+       platforms = platforms.linux;
+     };
+ }
