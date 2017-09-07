@@ -1,19 +1,15 @@
-From: "tsaeger" <tsaeger@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: 6.0 -> 6.0-20170729
-Date: Thu, 07 Sep 2017 03:31:18 +0000
-Message-ID: <28334.c327674000@nixpkgs.nixlore.dev>
-In-Reply-To: <28334@nixpkgs.nixlore.dev>
-References: <28334@nixpkgs.nixlore.dev>
+Subject: Re: QtPass not prompting for gpg password
+Date: Thu, 07 Sep 2017 06:35:01 +0000
+Message-ID: <28335.c327701154@nixpkgs.nixlore.dev>
+In-Reply-To: <28335@nixpkgs.nixlore.dev>
+References: <28335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28334#issuecomment-327674000
-X-GitHub-Login: tsaeger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28335#issuecomment-327701154
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed after the upgrade to 6.0-20170729, tig used in a zsh session with TERM=xterm-256color has display problems.  No crash, just that the graph is visually off.
-
-Downgrading ncurses back 6.0 or upgrading to 20170902 fixed the issue I experienced.
-
-I will submit a pr.
+Still not working in current unstable.
