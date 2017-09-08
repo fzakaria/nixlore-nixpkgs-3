@@ -1,64 +1,59 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] mpd: fix i686-linux build
-Date: Fri, 08 Sep 2017 16:05:40 +0000
-Message-ID: <29124.patch.6b9a2f6e8c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] awesomewm: 4.0 -> 4.1
+Date: Fri, 08 Sep 2017 16:05:41 +0000
+Message-ID: <29124.patch.9b2970fc3008@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/6b9a2f6e8c9d6b8653fe92ad6a594bbca4c51398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/9b2970fc30089c668d8c9c27380ca93c69f02e32
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See upstream https://github.com/MaxKellermann/MPD/pull/24, not clear if
-this will be merged upstream as the author has been quite uncooperative.
-
-Github patch URL (https://github.com/MaxKellermann/MPD/pull/24.patch)
-sadly does not work for this.
-
-(cherry picked from commit d6e2366b1cd97d4cdcc5c84a361bc8533dd6c063)
+(cherry picked from commit 6a851cde94194abddf5d9ccfaa1b596e22fc8dd4)
 ---
- pkgs/servers/mpd/default.nix |  4 +++-
- pkgs/servers/mpd/x86.patch   | 12 ++++++++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/servers/mpd/x86.patch
+ .../window-managers/awesome/default.nix         | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index e3938ec71a84..1883764e24ff 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
+diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+index 0421edbc81de..5b66cf6c8007 100644
+--- a/pkgs/applications/window-managers/awesome/default.nix
++++ b/pkgs/applications/window-managers/awesome/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, glib, systemd, boost, darwin
-+{ stdenv, fetchurl, fetchpatch, pkgconfig, glib, systemd, boost, darwin
- , alsaSupport ? true, alsaLib
- , avahiSupport ? true, avahi, dbus
- , flacSupport ? true, flac
-@@ -42,6 +42,8 @@ in stdenv.mkDerivation rec {
-     sha256 = "0isbpa79m7zf09w3s1ry638cw96rxasy1ch66zl01k75i48mw1gl";
+-{ stdenv, fetchurl, luaPackages, cairo, cmake, imagemagick, pkgconfig, gdk_pixbuf
++{ stdenv, fetchurl, fetchFromGitHub, luaPackages, cairo, cmake, imagemagick, pkgconfig, gdk_pixbuf
+ , xorg, libstartup_notification, libxdg_basedir, libpthreadstubs
+ , xcb-util-cursor, makeWrapper, pango, gobjectIntrospection, unclutter
+ , compton, procps, iproute, coreutils, curl, alsaUtils, findutils, xterm
+@@ -9,10 +9,13 @@
+ 
+ with luaPackages; stdenv.mkDerivation rec {
+   name = "awesome-${version}";
+-  version = "4.0";
+-  src = fetchurl {
+-    url    = "http://github.com/awesomeWM/awesome-releases/raw/master/${name}.tar.xz";
+-    sha256 = "0czkcz67sab63gf5m2p2pgg05yinjx60hfb9rfyzdkkg28q9f02w";
++  version = "4.1";
++
++  src = fetchFromGitHub {
++    owner = "awesomewm";
++    repo = "awesome";
++    rev = "v${version}";
++    sha256 = "1qik8h5nwjq4535lpdpal85vas1k7am3s6l5r763kpdzxhfcyyaj";
    };
  
-+  patches = [ ./x86.patch ];
+   nativeBuildInputs = [
+@@ -22,8 +25,10 @@ with luaPackages; stdenv.mkDerivation rec {
+     imagemagick
+     makeWrapper
+     pkgconfig
+-    xmlto docbook_xml_dtd_45 docbook_xsl findXMLCatalogs
++    xmlto docbook_xml_dtd_45
++    docbook_xsl findXMLCatalogs
+   ];
 +
-   buildInputs = [ pkgconfig glib boost ]
-     ++ opt stdenv.isDarwin darwin.apple_sdk.frameworks.CoreAudioKit
-     ++ opt stdenv.isLinux systemd
-diff --git a/pkgs/servers/mpd/x86.patch b/pkgs/servers/mpd/x86.patch
-new file mode 100644
-index 000000000000..3e4c036418d2
---- /dev/null
-+++ b/pkgs/servers/mpd/x86.patch
-@@ -0,0 +1,12 @@
-+--- a/src/decoder/plugins/FfmpegDecoderPlugin.cxx
-++++ b/src/decoder/plugins/FfmpegDecoderPlugin.cxx
-+@@ -20,8 +20,8 @@
-+ /* necessary because libavutil/common.h uses UINT64_C */
-+ #define __STDC_CONSTANT_MACROS
-+ 
-+-#include "lib/ffmpeg/Time.hxx"
-+ #include "config.h"
-++#include "lib/ffmpeg/Time.hxx"
-+ #include "FfmpegDecoderPlugin.hxx"
-+ #include "lib/ffmpeg/Domain.hxx"
-+ #include "lib/ffmpeg/Error.hxx"
+   propagatedUserEnvPkgs = [ hicolor_icon_theme ];
+   buildInputs = [ cairo dbus gdk_pixbuf gobjectIntrospection
+                   git lgi libpthreadstubs libstartup_notification
