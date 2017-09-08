@@ -1,27 +1,43 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: re-enable --chroot option
-Date: Fri, 08 Sep 2017 16:43:52 +0000
-Message-ID: <28777.rc137836873@nixpkgs.nixlore.dev>
-In-Reply-To: <28777.rc137579265@nixpkgs.nixlore.dev>
-References: <28777@nixpkgs.nixlore.dev> <28777.rc137579265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Python: several fixes
+Date: Fri, 08 Sep 2017 17:02:14 +0000
+Message-ID: <28884.c328159525@nixpkgs.nixlore.dev>
+In-Reply-To: <28884@nixpkgs.nixlore.dev>
+References: <28884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28777#discussion_r137836873
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28884#issuecomment-328159525
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -102,16 +102,37 @@ fi
-> [...]
->  unset NIXOS_CONFIG
->  
-> -# TODO: do I need to set NIX_SUBSTITUTERS here or is the --option binary-caches above enough?
-> -
-> +# Set up some bind mounts we'll want regardless of chroot or not
-> +mount --rbind /dev "$mountPoint/dev"
-> +mount --rbind /proc "$mountPoint/proc"
-> +mount --rbind /sys "$mountPoint/sys"
+As usual: other package upgrades. Someone should go through the whole Oslo
+thing if they want to keep it alive.
 
-Oh, good point, sorry for being dense 😄  I'll push up a fix later
+On Sep 8, 2017 18:35, "Daniel Peebles" <notifications@github.com> wrote:
+
+> *@copumpkin* commented on this pull request.
+> ------------------------------
+>
+> In pkgs/development/python-modules/oslo-config/default.nix
+> <https://github.com/NixOS/nixpkgs/pull/28884#discussion_r137835234>:
+>
+> > @@ -19,4 +19,7 @@ buildPythonPackage rec {
+>    postPatch = ''
+>      substituteInPlace requirements.txt --replace "argparse" ""
+>    '';
+> +
+> +  # Requires a bunch of new packages
+> +  meta.broken = true;
+>
+> How did this one become broken when it worked before?
+>
+> —
+> You are receiving this because you modified the open/close state.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/28884#pullrequestreview-61558487>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/ACB873shQKdMMoooDAt-0WGCckWHPv-5ks5sgWzugaJpZM4PK192>
+> .
+>
