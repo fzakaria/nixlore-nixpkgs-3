@@ -1,44 +1,44 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] electrum: 2.8.1 -> 2.8.2
-Date: Fri, 08 Sep 2017 16:05:23 +0000
-Message-ID: <29124.patch.a78916e790dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] gpa: 0.9.9 -> 0.9.10
+Date: Fri, 08 Sep 2017 16:05:24 +0000
+Message-ID: <29124.patch.73a85de298a0@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/a78916e790dc16d0fe4a9869917745567d6a0557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/73a85de298a090620fd01fbbeb3a3c16288e3ca6
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release 2.8.2
-  * show paid invoices in history tab
-  * improve CPFP dialog
-  * fixes for trezor, keepkey
-  * other minor bugfixes
-https://github.com/spesmilo/electrum/blob/master/RELEASE-NOTES
+(cherry picked from commit 2477196fb1f4693d85844a63b714ddeb5b0453ee)
 
-(cherry picked from commit c6322a28d410eb5f4f5c0fc4da15acf168ebe514)
+Bug fixes
 ---
- pkgs/applications/misc/electrum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/gpa/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 0fde5c8644eb..a2d39f2d486b 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/misc/gpa/default.nix b/pkgs/applications/misc/gpa/default.nix
+index 600a54931217..ef805a31567a 100644
+--- a/pkgs/applications/misc/gpa/default.nix
++++ b/pkgs/applications/misc/gpa/default.nix
+@@ -1,14 +1,15 @@
+ { stdenv, fetchurl, intltool, pkgconfig, gtk2, gpgme, libgpgerror, libassuan }:
  
- python2Packages.buildPythonApplication rec {
-   name = "electrum-${version}";
--  version = "2.8.1";
-+  version = "2.8.2";
+ stdenv.mkDerivation rec {
+-  name = "gpa-0.9.9";
++  name = "gpa-0.9.10";
  
    src = fetchurl {
-     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
--    sha256 = "1398s9d8j04is24il2xjb6xkj666pj21bsr90xglpsmfa1js9z7g";
-+    sha256 = "01xphbi7lx64s9380zjfakz5h8blqmxp0ryqlll7px66qpmjn5fq";
+     url = "mirror://gnupg/gpa/${name}.tar.bz2";
+-    sha256 = "0d235hcqai7m3qb7m9kvr2r4qg4714f87j9fdplwrlz1p4wdfa38";
++    sha256 = "09xphbi2456qynwqq5n0yh0zdmdi2ggrj3wk4hsyh5lrzlvcrff3";
    };
  
-   propagatedBuildInputs = with python2Packages; [
+-  buildInputs = [ intltool pkgconfig gtk2 gpgme libgpgerror libassuan ];
++  nativeBuildInputs = [ intltool pkgconfig ];
++  buildInputs = [ gtk2 gpgme libgpgerror libassuan ];
+ 
+   meta = with stdenv.lib; {
+     description = "Graphical user interface for the GnuPG";
