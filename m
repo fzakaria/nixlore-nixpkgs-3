@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.15.1 -> 1.16.0
-Date: Fri, 08 Sep 2017 16:20:55 +0000
-Message-ID: <29127.c328149456@nixpkgs.nixlore.dev>
-In-Reply-To: <29127@nixpkgs.nixlore.dev>
-References: <29127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcrl2: 201409 -> 201707
+Date: Fri, 08 Sep 2017 16:26:26 +0000
+Message-ID: <29121.merged.1504887986@nixpkgs.nixlore.dev>
+In-Reply-To: <29121@nixpkgs.nixlore.dev>
+References: <29121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29127#issuecomment-328149456
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29121
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @benley, @jgillich and @uralbash to be potential reviewers.
+Merged into master as edd94f5fcd077a9e7eb80102cc076a8f8bfe3524.
