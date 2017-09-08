@@ -1,62 +1,69 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] nixos/plasma5: also test SDDM theme
-Date: Fri, 08 Sep 2017 16:05:55 +0000
-Message-ID: <29124.patch.ccc1042f7698@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] sddm: fix wrapper
+Date: Fri, 08 Sep 2017 16:05:56 +0000
+Message-ID: <29124.patch.60c9bf91e113@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/ccc1042f7698e0d7fda07d6f11c6245acc7bfb5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/60c9bf91e1130188eb5c87d673ff970482781938
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+When I reduced the closure size, I broke the built-in theme. When I reverted
+that fix, the built-in theme worked but the Plasma theme was broken. Now the
+wrapper is fixed so that both themes work.
 ---
- nixos/tests/plasma5.nix | 26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ .../display-managers/sddm/default.nix         | 24 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
-index ca787e9c7b9b..f561fc8c3c4c 100644
---- a/nixos/tests/plasma5.nix
-+++ b/nixos/tests/plasma5.nix
-@@ -8,25 +8,27 @@ import ./make-test.nix ({ pkgs, ...} :
+diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+index 9fd56a49b5f5..f675febafb56 100644
+--- a/pkgs/applications/display-managers/sddm/default.nix
++++ b/pkgs/applications/display-managers/sddm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, makeQtWrapper, fetchFromGitHub, fetchpatch
++{ stdenv, lib, makeQtWrapper, fetchFromGitHub, fetchpatch
+ , cmake, extra-cmake-modules, pkgconfig, libxcb, libpthreadstubs, lndir
+ , libXdmcp, libXau, qtbase, qtdeclarative, qttools, pam, systemd
+ , themes
+@@ -28,10 +28,12 @@ let
+     nativeBuildInputs = [ cmake extra-cmake-modules pkgconfig qttools ];
  
-   machine = { lib, ... }: {
-     imports = [ ./common/user-account.nix ];
--    virtualisation.memorySize = 1024;
-     services.xserver.enable = true;
--    services.xserver.displayManager.sddm = {
--      enable = true;
--      autoLogin = {
--        enable = true;
--        user = "alice";
--      };
--    };
-+    services.xserver.displayManager.sddm.enable = true;
-     services.xserver.desktopManager.plasma5.enable = true;
-     services.xserver.desktopManager.default = "plasma5";
--    virtualisation.writableStore = false; # FIXME
-+    virtualisation.memorySize = 1024;
-   };
+     buildInputs = [
+-      libxcb libpthreadstubs libXdmcp libXau qtbase pam systemd
++      libxcb libpthreadstubs libXdmcp libXau pam systemd
+     ];
  
--  testScript = { nodes, ... }:
--  let xdo = "${pkgs.xdotool}/bin/xdotool"; in
--   ''
-+  enableOCR = true;
+-    propagatedBuildInputs = [ qtdeclarative ];
++    propagatedBuildInputs = [
++      qtbase qtdeclarative
++    ];
+ 
+     cmakeFlags = [
+       "-DCONFIG_FILE=/etc/sddm.conf"
+@@ -80,6 +82,22 @@ stdenv.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
++    propagated=
++    for i in $unwrapped $themes; do
++      findInputs $i propagated propagated-user-env-packages
++      if [ -z "$crossConfig" ]; then
++          findInputs $i propagated propagated-native-build-inputs
++      else
++          findInputs $i propagated propagated-build-inputs
++      fi
++    done
 +
-+  testScript = { nodes, ... }: let
-+    user = nodes.machine.config.users.extraUsers.alice;
-+    xdo = "${pkgs.xdotool}/bin/xdotool";
-+  in ''
-     startAll;
- 
-+    # Wait for display manager to start
-+    $machine->waitForText(qr/${user.description}/);
-+    $machine->screenshot("sddm");
++    for pkg in $propagated; do
++      addToSearchPath RUNTIME_XDG_DATA_DIRS "$pkg/share"
++      addToSearchPath RUNTIME_XDG_CONFIG_DIRS "$pkg/etc/xdg"
++    done
 +
-+    # Log in
-+    $machine->sendChars("${user.password}\n");
-     $machine->waitForFile("/home/alice/.Xauthority");
-     $machine->succeed("xauth merge ~alice/.Xauthority");
++    mkdir -p "$out/bin"
+     makeQtWrapper "$unwrapped/bin/sddm" "$out/bin/sddm"
  
+     mkdir -p "$out/share/sddm"
