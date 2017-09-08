@@ -1,27 +1,32 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: revamp the providers list
-Date: Fri, 08 Sep 2017 00:23:21 +0000
-Message-ID: <29097.rc137686367@nixpkgs.nixlore.dev>
-In-Reply-To: <29097.patch.0bd7b211f31f@nixpkgs.nixlore.dev>
-References: <29097@nixpkgs.nixlore.dev> <29097.patch.0bd7b211f31f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minikube: 0.21.0 -> 0.22.0
+Date: Fri, 08 Sep 2017 00:23:28 +0000
+Message-ID: <29098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29097#discussion_r137686367
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29098
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform/providers/default.nix b/pkgs/applications/networking/cluster/terraform/providers/default.nix
-> @@ -1,12 +1,18 @@
-> [...]
-> +
-> +  importDirs = importer: path:
-> +    let
-> +      files = builtins.readDir path;
-> +      dirs = lib.filterAttrs (k: v: v == "directory") files;
-> +      importDir = dir: _: { name = builtins.baseNameOf dir; value = importer (path + "/${dir}"); };
-> +    in
-> +      lib.mapAttrs' importDir dirs;
+###### Motivation for this change
+Update
 
-@copumpkin what do you think of this method of importing a bunch of derivations? the `importer` could also be a `callPackage`
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29098
+base-commit: 00829717e86c2923bb57d5f5b8de8e257995a3fe
