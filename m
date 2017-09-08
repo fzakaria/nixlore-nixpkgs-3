@@ -1,61 +1,37 @@
-From: "Robin Gloster" <mail@glob.in>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] security-wrapper: link old wrapper dir to new one
-Date: Fri, 08 Sep 2017 16:05:33 +0000
-Message-ID: <29124.patch.1394a0c0a28f@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] knot-dns: maintenance 2.4.1 -> 2.4.2
+Date: Fri, 08 Sep 2017 16:05:34 +0000
+Message-ID: <29124.patch.61e3a5827451@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/1394a0c0a28f712344032ddea3f900a49cf9cfe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/61e3a582745113dabe728635fa6f0bd7f83698a8
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes setuid wrappers not fail after upgrading.
-
-references #23641, #22914, #19862, #16654
-
-(cherry picked from commit e82baf043e25abbb354c7ab4415a40a4155df398)
+(cherry picked from commit 070ae18422a2aeb3da20b0cc715bf7bfe8daa825)
 ---
- nixos/modules/security/wrappers/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/servers/dns/knot-dns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index 65d875c3a375..c051b7d49e3f 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -179,21 +179,31 @@ in
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index 94d5ee9f5c71..1174f5badba0 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -7,11 +7,11 @@ with { inherit (stdenv.lib) optional optionals; };
+ # Note: ATM only the libraries have been tested in nixpkgs.
+ stdenv.mkDerivation rec {
+   name = "knot-dns-${version}";
+-  version = "2.4.1";
++  version = "2.4.2";
  
-           # Remove the old /var/setuid-wrappers path from the system...
-           #
--          # TODO: this is only necessary for ugprades 16.09 => 17.x;
-+          # TODO: this is only necessary for upgrades 16.09 => 17.x;
-           # this conditional removal block needs to be removed after
-           # the release.
-           if [ -d /var/setuid-wrappers ]; then
-             rm -rf /var/setuid-wrappers
-+            ln -s /run/wrappers/bin /var/setuid-wrappers
-           fi
+   src = fetchurl {
+     url = "http://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "c064ddf99bf5fc24dd3c6a3a523394760357e204c8b69f0e691e49bc0d9b704c";
++    sha256 = "37da7fcf1f194bd6376c63d8c4fa28a21899b56a3f3b63dba7095740a5752c52";
+   };
  
-           # Remove the old /run/setuid-wrappers-dir path from the
-           # system as well...
-           #
--          # TODO: this is only necessary for ugprades 16.09 => 17.x;
-+          # TODO: this is only necessary for upgrades 16.09 => 17.x;
-           # this conditional removal block needs to be removed after
-           # the release.
-           if [ -d /run/setuid-wrapper-dirs ]; then
-             rm -rf /run/setuid-wrapper-dirs
-+            ln -s /run/wrappers/bin /run/setuid-wrapper-dirs
-+          fi
-+
-+          # TODO: this is only necessary for upgrades 16.09 => 17.x;
-+          # this conditional removal block needs to be removed after
-+          # the release.
-+          if readlink -f /run/booted-system | grep nixos-17 > /dev/null; then
-+            rm -rf /run/setuid-wrapper-dirs
-+            rm -rf /var/setuid-wrappers
-           fi
- 
-           # We want to place the tmpdirs for the wrappers to the parent dir.
+   outputs = [ "bin" "out" "dev" ];
