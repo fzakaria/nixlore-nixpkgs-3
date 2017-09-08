@@ -1,35 +1,102 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] tribler: fixup revision
-Date: Fri, 08 Sep 2017 16:05:30 +0000
-Message-ID: <29124.patch.587030466a6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] grub module: fix useOSProber when installing grub as EFI
+Date: Fri, 08 Sep 2017 16:05:31 +0000
+Message-ID: <29124.patch.b51de57928fd@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/587030466a6d5124f7b9b2e95ac7ae0149e33754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/b51de57928fdb229e77ce629f98cb63728a7a268
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `rev = "v${revision}"` results in a "bad reference" error;
-use the plain revision instead.
-
-(cherry picked from commit a49df2a8942b1ccb3a8280a8887e8c76436525f0)
+(cherry picked from commit a6665adde8242162d94ef69b8d387fae9c6b1b14)
 ---
- pkgs/applications/networking/p2p/tribler/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../system/boot/loader/grub/install-grub.pl   | 62 ++++++++++---------
+ 1 file changed, 32 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
-index a8d360c41564..8e99d5159f87 100644
---- a/pkgs/applications/networking/p2p/tribler/default.nix
-+++ b/pkgs/applications/networking/p2p/tribler/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index c7559cd634a2..5fcac5c8c6a4 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -443,9 +443,40 @@ my $confFile = $grubVersion == 1 ? "$bootPath/grub/menu.lst" : "$bootPath/grub/g
+ my $tmpFile = $confFile . ".tmp";
+ writeFile($tmpFile, $conf);
  
-   src = fetchgit {
-     url = "https://github.com/Tribler/tribler";
--    rev = "v${revision}";
-+    rev = revision;
-     sha256 = "16mk76qgg7fgca11yvpygicxqbkc0kn6r82x73fly2310pagd845";
-     fetchSubmodules = true;
-   };
++
++# check whether to install GRUB EFI or not
++sub getEfiTarget {
++    if ($grubVersion == 1) {
++        return "no"
++    } elsif (($grub ne "") && ($grubEfi ne "")) {
++        # EFI can only be installed when target is set;
++        # A target is also required then for non-EFI grub
++        if (($grubTarget eq "") || ($grubTargetEfi eq "")) { die }
++        else { return "both" }
++    } elsif (($grub ne "") && ($grubEfi eq "")) {
++        # TODO: It would be safer to disallow non-EFI grub installation if no taget is given.
++        #       If no target is given, then grub auto-detects the target which can lead to errors.
++        #       E.g. it seems as if grub would auto-detect a EFI target based on the availability
++        #       of a EFI partition.
++        #       However, it seems as auto-detection is currently relied on for non-x86_64 and non-i386
++        #       architectures in NixOS. That would have to be fixed in the nixos modules first.
++        return "no"
++    } elsif (($grub eq "") && ($grubEfi ne "")) {
++        # EFI can only be installed when target is set;
++        if ($grubTargetEfi eq "") { die }
++        else {return "only" }
++    } else {
++        # prevent an installation if neither grub nor grubEfi is given
++        return "neither"
++    }
++}
++
++my $efiTarget = getEfiTarget();
++
+ # Append entries detected by os-prober
+ if (get("useOSProber") eq "true") {
+-    system(get("shell"), "-c", "pkgdatadir=$grub/share/grub $grub/etc/grub.d/30_os-prober >> $tmpFile");
++    my $targetpackage = ($efiTarget eq "no") ? $grub : $grubEfi;
++    system(get("shell"), "-c", "pkgdatadir=$targetpackage/share/grub $targetpackage/etc/grub.d/30_os-prober >> $tmpFile");
+ }
+ 
+ # Atomically switch to the new config
+@@ -498,36 +529,7 @@ sub getDeviceTargets {
+     }
+     return @devices;
+ }
+-
+-# check whether to install GRUB EFI or not
+-sub getEfiTarget {
+-    if ($grubVersion == 1) {
+-        return "no"
+-    } elsif (($grub ne "") && ($grubEfi ne "")) {
+-        # EFI can only be installed when target is set;
+-        # A target is also required then for non-EFI grub
+-        if (($grubTarget eq "") || ($grubTargetEfi eq "")) { die }
+-        else { return "both" }
+-    } elsif (($grub ne "") && ($grubEfi eq "")) {
+-        # TODO: It would be safer to disallow non-EFI grub installation if no taget is given.
+-        #       If no target is given, then grub auto-detects the target which can lead to errors.
+-        #       E.g. it seems as if grub would auto-detect a EFI target based on the availability
+-        #       of a EFI partition.
+-        #       However, it seems as auto-detection is currently relied on for non-x86_64 and non-i386
+-        #       architectures in NixOS. That would have to be fixed in the nixos modules first.
+-        return "no"
+-    } elsif (($grub eq "") && ($grubEfi ne "")) {
+-        # EFI can only be installed when target is set;
+-        if ($grubTargetEfi eq "") { die }
+-        else {return "only" }
+-    } else {
+-        # prevent an installation if neither grub nor grubEfi is given
+-        return "neither"
+-    }
+-}
+-
+ my @deviceTargets = getDeviceTargets();
+-my $efiTarget = getEfiTarget();
+ my $prevGrubState = readGrubState();
+ my @prevDeviceTargets = split/,/, $prevGrubState->devices;
+ 
