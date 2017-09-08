@@ -1,77 +1,17 @@
-From: "PanAeon" <vitalii.voloshyn@gmail.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] update skypeforlinux to 5.4.0.1; Fix autologin issue
-Date: Fri, 08 Sep 2017 15:54:33 +0000
-Message-ID: <29122.patch.711796ebc55d@nixpkgs.nixlore.dev>
-In-Reply-To: <29122@nixpkgs.nixlore.dev>
-References: <29122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Skypeforlinux september updates
+Date: Fri, 08 Sep 2017 15:55:52 +0000
+Message-ID: <29119.c328143019@nixpkgs.nixlore.dev>
+In-Reply-To: <29119@nixpkgs.nixlore.dev>
+References: <29119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29122/commits/711796ebc55dbd24cbd28bb553bcdaa069ca03d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29119#issuecomment-328143019
 X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../skypeforlinux/default.nix                 | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-index d476b9b35c49..37bbfef65bba 100644
---- a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchurl, dpkg, makeWrapper
--, alsaLib, atk, cairo, cups, curl, dbus, expat, fontconfig, freetype, glib, gnome2
--, libnotify, nspr, nss, systemd, xorg }:
-+, alsaLib, atk, cairo, cups, curl, dbus, expat, fontconfig, freetype, glib, glibc, gnome2, libsecret
-+, libnotify, nspr, nss, systemd, xorg, libv4l, libstdcxx5 }:
- 
- let
- 
--  version = "5.3.0.1";
-+  version = "5.4.0.1";
- 
-   rpath = stdenv.lib.makeLibraryPath [
-     alsaLib
-@@ -17,6 +17,9 @@ let
-     fontconfig
-     freetype
-     glib
-+    libsecret
-+    glibc
-+    libstdcxx5
- 
-     gnome2.GConf
-     gnome2.gdk_pixbuf
-@@ -30,6 +33,7 @@ let
-     nss
-     stdenv.cc.cc
-     systemd
-+    libv4l
- 
-     xorg.libxkbfile
-     xorg.libX11
-@@ -50,7 +54,7 @@ let
-     if stdenv.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb";
--        sha256 = "08sf9nqnznsydw4965w7ixwwba54hjc02ga7vcnz9vpx5hln3nrz";
-+        sha256 = "1idjgmn0kym7jml30xq6zrcp8qinx64kgnxlw8m0ys4z6zlw0c8z";
-       }
-     else
-       throw "Skype for linux is not supported on ${stdenv.system}";
-@@ -77,9 +81,10 @@ in stdenv.mkDerivation {
-   '';
- 
-   postFixup = ''
--     patchelf \
--      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--      --set-rpath "$out/share/skypeforlinux:${rpath}" "$out/share/skypeforlinux/skypeforlinux"
-+    for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* -or -name \*.node\* \) ); do
-+                patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
-+                patchelf --set-rpath ${rpath}:$out/share/skypeforlinux $file || true
-+    done
- 
-     ln -s "$out/share/skypeforlinux/skypeforlinux" "$out/bin/skypeforlinux"
- 
+@Mic92 
+Here's pull request with the update only. https://github.com/NixOS/nixpkgs/pull/29122
+I will open another pull request for the preview.
