@@ -1,13 +1,13 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-install: re-enable --chroot option
-Date: Fri, 08 Sep 2017 15:17:49 +0000
-Message-ID: <28777.rc137816852@nixpkgs.nixlore.dev>
+Date: Fri, 08 Sep 2017 16:32:34 +0000
+Message-ID: <28777.rc137834618@nixpkgs.nixlore.dev>
 In-Reply-To: <28777.rc137579265@nixpkgs.nixlore.dev>
 References: <28777@nixpkgs.nixlore.dev> <28777.rc137579265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28777#discussion_r137816852
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28777#discussion_r137834618
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +mount --rbind /proc "$mountPoint/proc"
 > +mount --rbind /sys "$mountPoint/sys"
 
-@pbogdan that's why I consider this option to be pretty awkward, but my understanding is that you're only expected to run `--chroot` on an "installed" (i.e., you've already run install on it once at some point in the past) `$mountPoint`. It really doesn't feel to me like this functionality belongs in the installer itself, but rather in an adjoining tool that's called something like "poke-around-post-install.sh", but I didn't want to break the existing interface so that's why it's here.
-
-So at that point, `$mountPoint` has the folders. I think?
+Yes, for `--chroot` the assumption is that you have an existing install somewhere and all of those are present. I'm only trying to point out that as is this change would break the use case of using the installer as, well, installer 😆.
+And I agree that it seems like somewhat strange functionality to be included, and recall initially being a bit confused as to what purpose it was supposed to serve in context of an installer.
