@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.buildEnv: install out and lib outputs
-Date: Fri, 08 Sep 2017 14:57:27 +0000
-Message-ID: <29079.c328126305@nixpkgs.nixlore.dev>
-In-Reply-To: <29079@nixpkgs.nixlore.dev>
-References: <29079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yEd: 3.17 -> 3.17.1
+Date: Fri, 08 Sep 2017 15:01:08 +0000
+Message-ID: <29118.merged.1504882868@nixpkgs.nixlore.dev>
+In-Reply-To: <29118@nixpkgs.nixlore.dev>
+References: <29118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29079#issuecomment-328126305
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29118
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I see why this is a good approach. Should we then add `extraOutputsToInstall`?
-
-I still don't like that people will ask questions like "I made a Python environment with Theano and it doesn't work, what's the matter?" but I don't see any better way to do it (apart from making Theano not use multiple outputs but I don't like it...).
+Merged into master as d70e64ceffa1bce9a0d6829cf713a39a30f6c12a.
