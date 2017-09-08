@@ -1,41 +1,36 @@
-From: "Tom Hunger" <tehunger@gmail.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] altair: fix testing.
-Date: Fri, 08 Sep 2017 22:05:51 +0000
-Message-ID: <29136.patch.96cf5f91eccf@nixpkgs.nixlore.dev>
-In-Reply-To: <29136@nixpkgs.nixlore.dev>
-References: <29136@nixpkgs.nixlore.dev>
+Subject: Nautilus/pcmanfm without DE can't use GVFS
+Date: Fri, 08 Sep 2017 22:09:30 +0000
+Message-ID: <29137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29136/commits/96cf5f91eccf7963a8c322a80c75bd4a1bd4081b
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29137
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/altair/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/altair/default.nix b/pkgs/development/python-modules/altair/default.nix
-index a0504de4fb81..cea4cc2b30e4 100644
---- a/pkgs/development/python-modules/altair/default.nix
-+++ b/pkgs/development/python-modules/altair/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi
-+{ stdenv, buildPythonPackage, fetchPypi, isPy36
- , pytest, vega, pandas, ipython, traitlets }:
- 
- buildPythonPackage rec {
-@@ -13,9 +13,11 @@ buildPythonPackage rec {
- 
-   buildInputs = [ pytest ];
- 
-+  doCheck = !(isPy36);
-+
-   checkPhase = ''
-     export LANG=en_US.UTF-8
--    py.test altair --doctest-modules
-+    py.test altair --doctest-modules -k "not test_schema"
-   '';
- 
-   propagatedBuildInputs = [ vega pandas ipython traitlets ];
+If you install just nautilus/pcmanfm/probably others without a full DE, auto-mounting via GVFS doesn't work.
+
+### Steps to reproduce
+
+1. Enable gvfs and udisks2 services (`services.{gnome3.gvfs,udisks2}.enable = true;`)
+2. Install nautilus or pcmanfm
+3. Insert a removable device
+4. Notice that the device doesn't show up in the file manager
+
+## Technical details
+
+The file managers need the environment variable `GIO_EXTRA_MODULES` to include `${pkgs.gvfs}/lib/gio/modules` for gvfs integration. This variable is set correctly only if you get the full desktop environment:
+
+ https://github.com/NixOS/nixpkgs/blob/2e7105467b22292eca1fc37c2c8019e6aacc7051/nixos/modules/services/x11/desktop-managers/lxqt.nix#L62
+https://github.com/NixOS/nixpkgs/blob/710973e354cc0f1c18a2d201f631d54420c6084a/nixos/modules/services/x11/desktop-managers/xfce.nix#L126
+https://github.com/NixOS/nixpkgs/blob/bd545892332ede39cd5c1c0ba26e7101b0d2c971/nixos/modules/services/x11/desktop-managers/gnome3.nix#L181
+
+* System: NixOS unstable 
+* Sandboxing enabled: no
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29137
