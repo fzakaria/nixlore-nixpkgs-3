@@ -1,60 +1,35 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] qt5.qtwebengine: add proprietary codecs support
-Date: Fri, 08 Sep 2017 16:05:29 +0000
-Message-ID: <29124.patch.30c7678e8f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] tribler: fixup revision
+Date: Fri, 08 Sep 2017 16:05:30 +0000
+Message-ID: <29124.patch.587030466a6d@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/30c7678e8f6f65f16ef91fff744cfc361117a54d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/587030466a6d5124f7b9b2e95ac7ae0149e33754
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a948e6b07707c93e3cbf57e8679d89ade2546a5)
----
- .../libraries/qt-5/5.7/qtwebengine/default.nix     | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+Using `rev = "v${revision}"` results in a "bad reference" error;
+use the plain revision instead.
 
-diff --git a/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix b/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
-index ef03361f8b3b..3ce7db5a9321 100644
---- a/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
-@@ -12,8 +12,9 @@
- , bison, flex, git, which, gperf
- , coreutils
- , pkgconfig, python2
-+, enableProprietaryCodecs ? true
+(cherry picked from commit a49df2a8942b1ccb3a8280a8887e8c76436525f0)
+---
+ pkgs/applications/networking/p2p/tribler/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
+index a8d360c41564..8e99d5159f87 100644
+--- a/pkgs/applications/networking/p2p/tribler/default.nix
++++ b/pkgs/applications/networking/p2p/tribler/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
  
--, stdenv # lib.optional, needsPax
-+, lib, stdenv # lib.optional, needsPax
- }:
- 
- qtSubmodule {
-@@ -46,13 +47,10 @@ qtSubmodule {
- 
-     sed -i -e '/libpci_loader.*Load/s!"\(libpci\.so\)!"${pciutils}/lib/\1!' \
-       src/3rdparty/chromium/gpu/config/gpu_info_collector_linux.cc
--
--    configureFlags+="\
--        -plugindir $out/lib/qt5/plugins \
--        -importdir $out/lib/qt5/imports \
--        -qmldir $out/lib/qt5/qml \
--        -docdir $out/share/doc/qt5"
-   '';
-+
-+  qmakeFlags = lib.optional enableProprietaryCodecs "WEBENGINE_CONFIG+=use_proprietary_codecs";
-+
-   propagatedBuildInputs = [
-     dbus zlib minizip alsaLib snappy nss protobuf jsoncpp libevent
- 
-@@ -75,7 +73,7 @@ qtSubmodule {
-     libcap
-     pciutils
-   ];
--  patches = stdenv.lib.optional stdenv.needsPax ./qtwebengine-paxmark-mksnapshot.patch;
-+  patches = lib.optional stdenv.needsPax ./qtwebengine-paxmark-mksnapshot.patch;
-   postInstall = ''
-     cat > $out/libexec/qt.conf <<EOF
-     [Paths]
+   src = fetchgit {
+     url = "https://github.com/Tribler/tribler";
+-    rev = "v${revision}";
++    rev = revision;
+     sha256 = "16mk76qgg7fgca11yvpygicxqbkc0kn6r82x73fly2310pagd845";
+     fetchSubmodules = true;
+   };
