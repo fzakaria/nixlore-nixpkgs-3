@@ -1,17 +1,25 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.buildEnv: install out and lib outputs
-Date: Fri, 08 Sep 2017 06:31:35 +0000
-Message-ID: <29079.c328012123@nixpkgs.nixlore.dev>
-In-Reply-To: <29079@nixpkgs.nixlore.dev>
-References: <29079@nixpkgs.nixlore.dev>
+Subject: Python: failures due to distutils.cfg
+Date: Fri, 08 Sep 2017 06:53:03 +0000
+Message-ID: <29103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29079#issuecomment-328012123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29103
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just saw you added the bindings to `python-packages.nix`. 
+## Issue description
 
-In any case, I still think we should not deviate from `buildEnv` by installing more outputs.
+b73e3bfafd42dbc9caca2eae918ce936c9471c23 reintroduced `distutils.cfg` to prevent impurities during build when not using a sandbox.
+
+This affected the build/testing of certain packages, like e.g. `mccabe` in #29037.
+
+## Technical details
+
+- master at 56c56fb414861636ad7faf5dcf9e80142a46db2b
+- 17.09 at 32f2eadbe498644342fff95ac3aa1b6326667173
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29103
