@@ -1,46 +1,37 @@
 From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nginx with nginxModules.lua is broken
-Date: Fri, 08 Sep 2017 07:26:58 +0000
-Message-ID: <29104@nixpkgs.nixlore.dev>
+Subject: Re: nginx with nginxModules.lua is broken
+Date: Fri, 08 Sep 2017 07:34:39 +0000
+Message-ID: <29104.c328025127@nixpkgs.nixlore.dev>
+In-Reply-To: <29104@nixpkgs.nixlore.dev>
+References: <29104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29104#issuecomment-328025127
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Looking at the linked commit, I tried cargo-culting this patch and rebuilding:
 
-The following derivation is broken on `master` and `nixos-17.09`:
-
-```nix
-{ callPackage, nginxModules }:
-
-let stable = import ./pkgs/servers/http/nginx/stable.nix;
-in callPackage stable { modules = [ nginxModules.lua ]; }
-
+```diff
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 98141c13c0..ac7afd2115 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -73,6 +73,13 @@
+       sha256 = "0wz5j4kqa6hk7ar42bkxp0hd74psjy6sfsldh1a6p93z349iz4v5";
+     };
+     inputs = [ pkgs.luajit ];
++
++    # needed since luajit-2.1.0-beta3
++    NIX_CFLAGS_COMPILE = [
++      "-DluaL_reg=luaL_Reg"
++      "-DluaL_getn(L,i)=((int)lua_objlen(L,i))"
++    ];
++
+     preConfigure = ''
+       export LUAJIT_LIB="${pkgs.luajit}/lib"
+       export LUAJIT_INC="${pkgs.luajit}/include/luajit-2.0"
 ```
-I did some bisecting and traced this back to https://github.com/NixOS/nixpkgs/commit/d7501b986a5d0f5a6ebe020d5f8bbb7c9d65b1ca.
-
-
-
-
-
-### Steps to reproduce
-Save the above derivation as `nginx.nix` in the root of `nixpkgs` and run
-
-```sh
-nix-build --no-out-link -E 'with (import ./default.nix {}); pkgs.callPackage ./nginx.nix {}'
-```
-
-
-## Technical details
-
-* System: `17.03.1810.6c8b819c99 (Gorilla)`
-* Nix version: `nix-env (Nix) 1.11.14`
-* Nixpkgs version: "18.03pre-git"
-* Sandboxing enabled: no
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29104
+but this did not seem to make a difference.
