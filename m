@@ -1,44 +1,46 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] gpa: 0.9.9 -> 0.9.10
-Date: Fri, 08 Sep 2017 16:05:24 +0000
-Message-ID: <29124.patch.73a85de298a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] qt5.qtwebengine: patch more library paths
+Date: Fri, 08 Sep 2017 16:05:25 +0000
+Message-ID: <29124.patch.9cc4b2f8d8da@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/73a85de298a090620fd01fbbeb3a3c16288e3ca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/9cc4b2f8d8da6651a3ce2c0138e78fdd7a778f1c
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2477196fb1f4693d85844a63b714ddeb5b0453ee)
+Adapted from chromium derivation. Fixes qutebrowser crash.
 
-Bug fixes
+(cherry picked from commit a7a858aa52636971ea03164020104d295a72e4ce)
 ---
- pkgs/applications/misc/gpa/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../development/libraries/qt-5/5.7/qtwebengine/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/misc/gpa/default.nix b/pkgs/applications/misc/gpa/default.nix
-index 600a54931217..ef805a31567a 100644
---- a/pkgs/applications/misc/gpa/default.nix
-+++ b/pkgs/applications/misc/gpa/default.nix
-@@ -1,14 +1,15 @@
- { stdenv, fetchurl, intltool, pkgconfig, gtk2, gpgme, libgpgerror, libassuan }:
+diff --git a/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix b/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
+index a42dda1b36cb..3966840c5d26 100644
+--- a/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
++++ b/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
+@@ -6,6 +6,7 @@
+ , alsaLib
+ , libcap
+ , pciutils
++, systemd
  
- stdenv.mkDerivation rec {
--  name = "gpa-0.9.9";
-+  name = "gpa-0.9.10";
+ , bison, flex, git, which, gperf
+ , coreutils
+@@ -42,6 +43,12 @@ qtSubmodule {
+       -e "s,QLibraryInfo::location(QLibraryInfo::LibraryExecutablesPath),QLatin1String(\"$out/libexec\"),g" \
+       src/core/web_engine_library_info.cpp
  
-   src = fetchurl {
-     url = "mirror://gnupg/gpa/${name}.tar.bz2";
--    sha256 = "0d235hcqai7m3qb7m9kvr2r4qg4714f87j9fdplwrlz1p4wdfa38";
-+    sha256 = "09xphbi2456qynwqq5n0yh0zdmdi2ggrj3wk4hsyh5lrzlvcrff3";
-   };
- 
--  buildInputs = [ intltool pkgconfig gtk2 gpgme libgpgerror libassuan ];
-+  nativeBuildInputs = [ intltool pkgconfig ];
-+  buildInputs = [ gtk2 gpgme libgpgerror libassuan ];
- 
-   meta = with stdenv.lib; {
-     description = "Graphical user interface for the GnuPG";
++    sed -i -e '/lib_loader.*Load/s!"\(libudev\.so\)!"${systemd.lib}/lib/\1!' \
++      src/3rdparty/chromium/device/udev_linux/udev?_loader.cc
++
++    sed -i -e '/libpci_loader.*Load/s!"\(libpci\.so\)!"${pciutils}/lib/\1!' \
++      src/3rdparty/chromium/gpu/config/gpu_info_collector_linux.cc
++
+     configureFlags+="\
+         -plugindir $out/lib/qt5/plugins \
+         -importdir $out/lib/qt5/imports \
