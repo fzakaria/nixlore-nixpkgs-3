@@ -1,22 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pitivi: fix path to gst-python
-Date: Fri, 08 Sep 2017 17:50:39 +0000
-Message-ID: <29126.rc137850775@nixpkgs.nixlore.dev>
-In-Reply-To: <29126.patch.016b643ccf6b@nixpkgs.nixlore.dev>
-References: <29126@nixpkgs.nixlore.dev> <29126.patch.016b643ccf6b@nixpkgs.nixlore.dev>
+Subject: Re: grass: compile with libBLAS
+Date: Fri, 08 Sep 2017 17:51:20 +0000
+Message-ID: <29081.c328171120@nixpkgs.nixlore.dev>
+In-Reply-To: <29081@nixpkgs.nixlore.dev>
+References: <29081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29126#discussion_r137850775
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29081#issuecomment-328171120
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/pitivi/default.nix b/pkgs/applications/video/pitivi/default.nix
-> @@ -46,6 +46,8 @@ in stdenv.mkDerivation rec {
->      dbus-python
->    ]);
->  
-> +  PYTHONPATH = "${python3Packages.gst-python}/lib/${python3Packages.python.sitePackages}";
+Thank you.
 
-I first wondered what this change fixed, but saw that `CONFIGURED_PYTHONPATH` changed within the wrapped python script pick it up, which is part of the meson buildsystem: https://github.com/GNOME/pitivi/blob/master/meson.build#L28
+Did you test that? It seems that `grass` in `nixpkgs` has been broken for a while. Any hint about how to fix it is welcome.
