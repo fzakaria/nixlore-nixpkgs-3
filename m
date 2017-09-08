@@ -1,15 +1,15 @@
-From: "ciil" <ciil@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freebayes: 1.1.0 -> 2017-08-23
-Date: Fri, 08 Sep 2017 13:13:41 +0000
-Message-ID: <28866.c328099740@nixpkgs.nixlore.dev>
-In-Reply-To: <28866@nixpkgs.nixlore.dev>
-References: <28866@nixpkgs.nixlore.dev>
+Subject: Re: quasselcore doesn't work because qt5 libs don't have sqlite plugin enabled
+Date: Fri, 08 Sep 2017 14:16:49 +0000
+Message-ID: <28911.c328115185@nixpkgs.nixlore.dev>
+In-Reply-To: <28911@nixpkgs.nixlore.dev>
+References: <28911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28866#issuecomment-328099740
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28911#issuecomment-328115185
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 for the dated version. Don't think we can expect a bump before the 17.09 release and the current HEAD seems to build alright.
+Does the Quassel service actually install the daemon into the system environment, or does just put an absolute store path in `ExecPath=` for the service? If the latter, it (unfortunately) should not be expected to work. If the former, we are probably assuming something is set in the environment that systemd doesn't do.
