@@ -1,60 +1,87 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] pythonPackages.pyaes: init at 1.6.0
-Date: Fri, 08 Sep 2017 16:05:21 +0000
-Message-ID: <29124.patch.5d7139bc332b@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] electrum: 2.7.18 -> 2.8.1
+Date: Fri, 08 Sep 2017 16:05:22 +0000
+Message-ID: <29124.patch.c88b34519347@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/5d7139bc332b09ae43a599abac23818145e86d87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/c88b34519347411088c05f093d4ee970be054940
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 617d8af325bc427178f9022b57478eac9d726d52)
+See https://github.com/spesmilo/electrum/blob/master/RELEASE-NOTES
 
-For electrum
+Also
+- patch .desktop file to include full path to electrum
+- add dep on pysocks
+- remove dep on pyasn; per the changelog, it has not been used since v2.1
+- replace dep on slowaes with pyaes
+
+(cherry picked from commit d575efc5f05080834019ce0abebde4f47b1657cf)
 ---
- pkgs/development/python-modules/pyaes.nix | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix        |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyaes.nix
+ pkgs/applications/misc/electrum/default.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyaes.nix b/pkgs/development/python-modules/pyaes.nix
-new file mode 100644
-index 000000000000..c2feb2e239c7
---- /dev/null
-+++ b/pkgs/development/python-modules/pyaes.nix
-@@ -0,0 +1,18 @@
-+{ lib, fetchPypi, buildPythonPackage }:
-+
-+buildPythonPackage rec {
-+  pname = "pyaes";
-+  version = "1.6.0";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0bp9bjqy1n6ij1zb86wz9lqa1dhla8qr1d7w2kxyn7jbj56sbmcw";
-+  };
-+
-+  meta = {
-+    description = "Pure-Python AES";
-+    license = lib.licenses.mit;
-+    homepage = https://github.com/ricmoo/pyaes;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d7d853776af7..1939f7124e6d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -287,6 +287,8 @@ in {
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index 28b5f02e813a..0fde5c8644eb 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -2,11 +2,11 @@
  
-   plantuml = callPackage ../tools/misc/plantuml { };
+ python2Packages.buildPythonApplication rec {
+   name = "electrum-${version}";
+-  version = "2.7.18";
++  version = "2.8.1";
  
-+  pyaes = callPackage ../development/python-modules/pyaes.nix { };
+   src = fetchurl {
+     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
+-    sha256 = "1l9krc7hqhqrm5bwp999bpykkcq4958qwvx8v0l5mxcxw8k7fkab";
++    sha256 = "1398s9d8j04is24il2xjb6xkj666pj21bsr90xglpsmfa1js9z7g";
+   };
+ 
+   propagatedBuildInputs = with python2Packages; [
+@@ -15,22 +15,22 @@ python2Packages.buildPythonApplication rec {
+     jsonrpclib
+     pbkdf2
+     protobuf3_0
+-    pyasn1
+-    pyasn1-modules
++    pyaes
+     pycrypto
+     pyqt4
++    pysocks
+     qrcode
+     requests
+-    slowaes
+     tlslite
+ 
+     # plugins
+-    trezor
+     keepkey
++    trezor
 +
-   pyatspi = if isPy3k then callPackage ../development/python-modules/pyatspi { } else throw "pyatspi not supported for interpreter ${python.executable}";
+     # TODO plugins
+-    # matplotlib
+-    # btchip
+     # amodem
++    # btchip
++    # matplotlib
+   ];
  
-   pycairo = callPackage ../development/python-modules/pycairo { };
+   preBuild = ''
+@@ -43,8 +43,11 @@ python2Packages.buildPythonApplication rec {
+   postInstall = ''
+     # Despite setting usr_share above, these files are installed under
+     # $out/nix ...
+-    mv $out/lib/python2.7/site-packages/nix/store/*/share $out
++    mv $out/lib/python2.7/site-packages/nix/store"/"*/share $out
+     rm -rf $out/lib/python2.7/site-packages/nix
++
++    substituteInPlace $out/share/applications/electrum.desktop \
++      --replace "Exec=electrum %u" "Exec=$out/bin/electrum %u"
+   '';
+ 
+   doInstallCheck = true;
