@@ -1,76 +1,41 @@
-From: "Eric Litak" <elitak@gmail.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ipfs: autoMount working without root
-Date: Fri, 08 Sep 2017 20:43:05 +0000
-Message-ID: <29133.patch.1a15c5d8c63c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tests: ipfs: enable autoMount tests
+Date: Fri, 08 Sep 2017 20:43:06 +0000
+Message-ID: <29133.patch.44475cae27d7@nixpkgs.nixlore.dev>
 In-Reply-To: <29133@nixpkgs.nixlore.dev>
 References: <29133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29133/commits/1a15c5d8c63c0169497699a8b8784e600af34458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29133/commits/44475cae27d7f39355d7a8fd65b52d0ba42b0174
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/network-filesystems/ipfs.nix     | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ nixos/tests/ipfs.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-index 1f8ed156a8ee..36e5efecf431 100644
---- a/nixos/modules/services/network-filesystems/ipfs.nix
-+++ b/nixos/modules/services/network-filesystems/ipfs.nix
-@@ -6,7 +6,7 @@ let
-   cfg = config.services.ipfs;
- 
-   ipfsFlags = toString ([
--    #(optionalString  cfg.autoMount                   "--mount")
-+    (optionalString  cfg.autoMount                   "--mount")
-     (optionalString  cfg.autoMigrate                 "--migrate")
-     (optionalString  cfg.enableGC                    "--enable-gc")
-     (optionalString (cfg.serviceFdlimit != null)     "--manage-fdlimit=false")
-@@ -40,7 +40,7 @@ let
-       ipfs repo fsck # workaround for BUG #4212 (https://github.com/ipfs/go-ipfs/issues/4214)
-       ipfs --local config Addresses.API ${cfg.apiAddress}
-       ipfs --local config Addresses.Gateway ${cfg.gatewayAddress}
--    '' + optionalString false/*cfg.autoMount*/ ''
-+    '' + optionalString cfg.autoMount ''
-       ipfs --local config Mounts.FuseAllowOther --json true
-       ipfs --local config Mounts.IPFS ${cfg.ipfsMountDir}
-       ipfs --local config Mounts.IPNS ${cfg.ipnsMountDir}
-@@ -103,11 +103,11 @@ in {
-         description = "Whether IPFS should try to migrate the file system automatically";
+diff --git a/nixos/tests/ipfs.nix b/nixos/tests/ipfs.nix
+index a93f8f175c55..c6bc61545245 100644
+--- a/nixos/tests/ipfs.nix
++++ b/nixos/tests/ipfs.nix
+@@ -23,8 +23,7 @@ import ./make-test.nix ({ pkgs, ...} : {
+         services.ipfs = {
+           enable = true;
+           defaultMode = "norouting";
+-          # not yet. See #28621
+-          #autoMount = true;
++          autoMount = true;
+         };
+         networking.firewall.allowedTCPPorts = [ 4001 ];
        };
+@@ -51,7 +50,6 @@ import ./make-test.nix ({ pkgs, ...} : {
  
--      #autoMount = mkOption {
--      #  type = types.bool;
--      #  default = false;
--      #  description = "Whether IPFS should try to mount /ipfs and /ipns at startup.";
--      #};
-+      autoMount = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = "Whether IPFS should try to mount /ipfs and /ipns at startup.";
-+      };
- 
-       ipfsMountDir = mkOption {
-         type = types.str;
-@@ -185,6 +185,9 @@ in {
- 
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ wrapped ];
-+    environment.etc."fuse.conf" = mkIf cfg.autoMount { text = ''
-+      user_allow_other
-+    ''; };
- 
-     users.extraUsers = mkIf (cfg.user == "ipfs") {
-       ipfs = {
-@@ -208,7 +211,7 @@ in {
- 
-       preStart = ''
-         install -m 0755 -o ${cfg.user} -g ${cfg.group} -d ${cfg.dataDir}
--      '' + optionalString false/*cfg.autoMount*/ ''
-+      '' + optionalString cfg.autoMount ''
-         install -m 0755 -o ${cfg.user} -g ${cfg.group} -d ${cfg.ipfsMountDir}
-         install -m 0755 -o ${cfg.user} -g ${cfg.group} -d ${cfg.ipnsMountDir}
-       '';
+     $getter->mustSucceed("ipfs --api /ip4/127.0.0.1/tcp/5001 swarm connect /ip4/$addrIp/tcp/4001/ipfs/$addrId");
+     $getter->mustSucceed("[ -n \"\$(ipfs --api /ip4/127.0.0.1/tcp/5001 cat /ipfs/$ipfsHash | grep fnord)\" ]");
+-    # not yet. See #28621
+-    # $getter->mustSucceed("[ -n \"$(cat /ipfs/$ipfsHash | grep fnord)\" ]");
++    $getter->mustSucceed("[ -n \"$(cat /ipfs/$ipfsHash | grep fnord)\" ]");
+     '';
+ })
