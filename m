@@ -1,31 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] makeQtWrapper: fix eval
-Date: Fri, 08 Sep 2017 16:05:48 +0000
-Message-ID: <29124.patch.d8f297d4d46e@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] wrapGAppsHook: fix eval
+Date: Fri, 08 Sep 2017 16:05:49 +0000
+Message-ID: <29124.patch.3a368d762901@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/d8f297d4d46eb2b6ab5c06e923daa260a01454b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/3a368d762901246c9f18187bdf1452eb4e8e5697
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/5.7/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.7/default.nix b/pkgs/development/libraries/qt-5/5.7/default.nix
-index b8d26638ab2e..46a1b1cc0507 100644
---- a/pkgs/development/libraries/qt-5/5.7/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.7/default.nix
-@@ -107,7 +107,7 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c512f4ba4f02..ec82f3eb6698 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -317,7 +317,7 @@ with pkgs;
+   findXMLCatalogs = makeSetupHook { } ../build-support/setup-hooks/find-xml-catalogs.sh;
  
-       makeQtWrapper =
-         makeSetupHook
--        { deps = [ makeWrapper dconf.lib gtk ]; }
-+        { deps = [ makeWrapper dconf gtk3 ]; }
-         ../make-qt-wrapper.sh;
+   wrapGAppsHook = makeSetupHook {
+-    deps = [ gnome3.dconf.lib gnome3.gtk makeWrapper ];
++    deps = [ gnome3.dconf gnome3.gtk makeWrapper ];
+   } ../build-support/setup-hooks/wrap-gapps-hook.sh;
  
-       qmakeHook =
+   separateDebugInfo = makeSetupHook { } ../build-support/setup-hooks/separate-debug-info.sh;
