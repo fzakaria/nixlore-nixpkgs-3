@@ -1,17 +1,17 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "ixxie" <ixxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd user-units can't be easily enabled/disabled per user
-Date: Wed, 06 Sep 2017 18:30:31 +0000
-Message-ID: <21460.c327573632@nixpkgs.nixlore.dev>
-In-Reply-To: <21460@nixpkgs.nixlore.dev>
-References: <21460@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch/test issue with GNOME
+Date: Fri, 08 Sep 2017 21:07:40 +0000
+Message-ID: <21439.c328214120@nixpkgs.nixlore.dev>
+In-Reply-To: <21439@nixpkgs.nixlore.dev>
+References: <21439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21460#issuecomment-327573632
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21439#issuecomment-328214120
+X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently tried sddm and this issue bit me.  All user services started for the sddm user, and continued to run even after I logged in.  This kept the same services from starting for my user account due to `DISPLAY` (compton) and ports already in use (mpd), etc.
+I have been experiencing this issue for months now in 17.03; didn't know I could access the virtual terminals, I once accidentally hard-reset the machine due to the issue and corrupted my boot partition. 
 
-Can we create systemd user target that is started when "real" users log in and have all NixOS user services use `partOf` to depend on this new target?
+Here are [some logs from my latest crash](https://pastebin.com/raw/SQxjQK74).
