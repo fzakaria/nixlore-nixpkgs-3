@@ -1,45 +1,37 @@
-From: "c74d" <8573dd@gmail.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] google-compute-image: copy store paths with rsync
-Date: Fri, 08 Sep 2017 16:05:50 +0000
-Message-ID: <29124.patch.d370e5fa226a@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] Revert "gdm module: only make xserver args overrideable"
+Date: Fri, 08 Sep 2017 16:05:51 +0000
+Message-ID: <29124.patch.f83f09411c75@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/d370e5fa226abe4f8ad660d8daca9ecfc483e7fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/f83f09411c75649819b13899299be1d79a879cad
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In `nixos/modules/virtualisation/google-compute-image.nix`, copy store
-paths with `rsync -a` rather than `cp -prd`, because `rsync` seems
-better able to handle the hard-links that may be present in the store,
-whereas `cp` may fail to copy them.
+This reverts commit a5aa9269027d638b80fe1f23bcf8887ca80d034b.
 
-I have tested that the Google Compute Engine image builds successfully
-for me with this patch, whereas it did not without this patch.
+This allows gdm to run again, the test is still failing.
 
-This is the same fix applied for Azure images in commit
-097ef6e435d5b3fcde92e67abbaaaaaf05c0723d.
-
-Fixes #23973.
-
-(cherry picked from commit e0e520a5191542ba6b204f1226bf97299b85b286)
+(cherry picked from commit 4e57e7f7c6db9a9c00f527eff80cb37890ba516d)
 ---
- nixos/modules/virtualisation/google-compute-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/x11/display-managers/gdm.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
-index 556454c6b5f8..a03c45bfeff0 100644
---- a/nixos/modules/virtualisation/google-compute-image.nix
-+++ b/nixos/modules/virtualisation/google-compute-image.nix
-@@ -62,7 +62,7 @@ in
- 
-           mkdir -p /mnt/nix/store
-           echo "copying everything (will take a while)..."
--          cp -prd $storePaths /mnt/nix/store/
-+          ${pkgs.rsync}/bin/rsync -a $storePaths /mnt/nix/store/
- 
-           # Register the paths in the Nix database.
-           printRegistration=1 perl ${pkgs.pathsFromGraph} /tmp/xchg/closure | \
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index 6c63fede857f..1bf4fd3c089e 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -99,8 +99,7 @@ in
+     services.xserver.displayManager.job =
+       {
+         environment = {
+-          GDM_X_SERVER_EXTRA_ARGS = toString
+-            (filter (arg: arg != "-terminate") cfg.xserverArgs);
++          GDM_X_SERVER = "${cfg.xserverBin} ${toString cfg.xserverArgs}";
+           GDM_SESSIONS_DIR = "${cfg.session.desktops}";
+           # Find the mouse
+           XCURSOR_PATH = "~/.icons:${config.system.path}/share/icons";
