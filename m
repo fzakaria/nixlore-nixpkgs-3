@@ -1,37 +1,82 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] Revert "gdm module: only make xserver args overrideable"
-Date: Fri, 08 Sep 2017 16:05:51 +0000
-Message-ID: <29124.patch.f83f09411c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] kodi: 17.0 -> 17.1
+Date: Fri, 08 Sep 2017 16:05:52 +0000
+Message-ID: <29124.patch.d1619fefcb57@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/f83f09411c75649819b13899299be1d79a879cad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/d1619fefcb5786f729014ad1a37a1094532e8d83
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a5aa9269027d638b80fe1f23bcf8887ca80d034b.
-
-This allows gdm to run again, the test is still failing.
-
-(cherry picked from commit 4e57e7f7c6db9a9c00f527eff80cb37890ba516d)
+(cherry picked from commit 7833436098a341c1296faba17a7839690aa0702a)
 ---
- nixos/modules/services/x11/display-managers/gdm.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/video/kodi/default.nix | 25 +++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 6c63fede857f..1bf4fd3c089e 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -99,8 +99,7 @@ in
-     services.xserver.displayManager.job =
-       {
-         environment = {
--          GDM_X_SERVER_EXTRA_ARGS = toString
--            (filter (arg: arg != "-terminate") cfg.xserverArgs);
-+          GDM_X_SERVER = "${cfg.xserverBin} ${toString cfg.xserverArgs}";
-           GDM_SESSIONS_DIR = "${cfg.session.desktops}";
-           # Find the mouse
-           XCURSOR_PATH = "~/.icons:${config.system.path}/share/icons";
+diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+index d7625b8ebacc..9c421e0c8280 100644
+--- a/pkgs/applications/video/kodi/default.nix
++++ b/pkgs/applications/video/kodi/default.nix
+@@ -44,12 +44,12 @@ let
+     sha256 = "14jicb26s20nr3qmfpazszpc892yjwjn81zbsb8szy3a5xs19y81";
+   };
+ in stdenv.mkDerivation rec {
+-    name = "kodi-" + version;
+-    version = "17.0";
++    name = "kodi-${version}";
++    version = "17.1";
+ 
+     src = fetchurl {
+       url = "https://github.com/xbmc/xbmc/archive/${version}-${rel}.tar.gz";
+-      sha256 = "0ib59x733yf8ivsw82qlsq43jn5214n668nrn5df2flpjcjgmzsb";
++      sha256 = "1vmvrq0qdjnphw34yils2b5jnm05cmsg777hc4lwqz5mrc1kjgrh";
+     };
+ 
+     buildInputs = [
+@@ -97,9 +97,18 @@ in stdenv.mkDerivation rec {
+     '';
+ 
+     preConfigure = ''
++      patchShebangs .
+       ./bootstrap
++      # tests here fail
++      sed -i '/TestSystemInfo.cpp/d' xbmc/utils/test/{Makefile,CMakeLists.txt}
++      # tests here trigger a segfault in kodi.bin
++      sed -i '/TestWebServer.cpp/d'  xbmc/network/test/{Makefile,CMakeLists.txt}
+     '';
+ 
++    enableParallelBuild = true;
++
++    doCheck = true;
++
+     configureFlags = [ "--enable-libcec" ]
+     ++ lib.optional (!sambaSupport) "--disable-samba"
+     ++ lib.optional vdpauSupport "--enable-vdpau"
+@@ -110,19 +119,17 @@ in stdenv.mkDerivation rec {
+     postInstall = ''
+       for p in $(ls $out/bin/) ; do
+         wrapProgram $out/bin/$p \
+-          --prefix PATH ":" "${python2}/bin" \
+-          --prefix PATH ":" "${glxinfo}/bin" \
+-          --prefix PATH ":" "${xdpyinfo}/bin" \
++          --prefix PATH ":" "${lib.makeBinPath
++              [ python2 glxinfo xdpyinfo ]}" \
+           --prefix LD_LIBRARY_PATH ":" "${lib.makeLibraryPath
+-              [ curl systemd libmad libvdpau libcec libcec_platform rtmpdump libass SDL2 ]
+-            }"
++              [ curl systemd libmad libvdpau libcec libcec_platform rtmpdump libass SDL2 ]}"
+       done
+     '';
+ 
+     meta = with stdenv.lib; {
+       homepage = http://kodi.tv/;
+       description = "Media center";
+-      license = stdenv.lib.licenses.gpl2;
++      license = licenses.gpl2;
+       platforms = platforms.linux;
+       maintainers = with maintainers; [ domenkozar titanous edwtjo ];
+     };
