@@ -1,32 +1,57 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firehol: init at 3.1.4, iprange: init at 1.0.3
-Date: Fri, 08 Sep 2017 16:14:16 +0000
-Message-ID: <29125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] iprange: init at 1.0.3
+Date: Fri, 08 Sep 2017 16:14:17 +0000
+Message-ID: <29125.patch.5e2545914432@nixpkgs.nixlore.dev>
+In-Reply-To: <29125@nixpkgs.nixlore.dev>
+References: <29125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29125/commits/5e25459144320f867fccc64f63f1f16b4db10c24
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This commit adds the [FireHOL-software](https://firehol.org/) (v3.1.4) and it's dependency [iprange](https://github.com/firehol/iprange) (v1.0.3). The FireHOL-package also contains FireQOS, which is a human-friendly `tc`-wrapper. A NixOS-module to interact with FireQOS was also provided.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/firehol/iprange.nix             | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix                |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/applications/networking/firehol/iprange.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29125
-base-commit: cc7b771fcfd13a78c858e68c78d58029c01fc2a3
+diff --git a/pkgs/applications/networking/firehol/iprange.nix b/pkgs/applications/networking/firehol/iprange.nix
+new file mode 100644
+index 000000000000..d1f3ad696879
+--- /dev/null
++++ b/pkgs/applications/networking/firehol/iprange.nix
+@@ -0,0 +1,18 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "iprange-${version}";
++  version = "1.0.3";
++
++  src = fetchurl {
++    url = "https://github.com/firehol/iprange/releases/download/v${version}/iprange-${version}.tar.xz";
++    sha256 = "0lwgl5ybrhsv43llq3kgdjpvgyfl43f3nxm0g8a8cd7zmn754bg2";
++  };
++
++  meta = with stdenv.lib; {
++    description = "manage IP ranges";
++    homepage = https://github.com/firehol/iprange;
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ geistesk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c089cc71e6b2..1afd427359a5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1982,6 +1982,8 @@ with pkgs;
+ 
+   finger_bsd = callPackage ../tools/networking/bsd-finger { };
+ 
++  iprange = callPackage ../applications/networking/firehol/iprange.nix {};
++
+   fio = callPackage ../tools/system/fio { };
+ 
+   flamerobin = callPackage ../applications/misc/flamerobin { };
