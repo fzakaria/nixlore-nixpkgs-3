@@ -1,46 +1,34 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] qt5.qtwebengine: patch more library paths
-Date: Fri, 08 Sep 2017 16:05:25 +0000
-Message-ID: <29124.patch.9cc4b2f8d8da@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] nss: propagate nspr
+Date: Fri, 08 Sep 2017 16:05:26 +0000
+Message-ID: <29124.patch.64d459302bab@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/9cc4b2f8d8da6651a3ce2c0138e78fdd7a778f1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/64d459302bab8debdad3943cf27624d611519583
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adapted from chromium derivation. Fixes qutebrowser crash.
-
-(cherry picked from commit a7a858aa52636971ea03164020104d295a72e4ce)
+(cherry picked from commit 1715e3643bc6224eb0a60332635d17fd932188d5)
 ---
- .../development/libraries/qt-5/5.7/qtwebengine/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/nss/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix b/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
-index a42dda1b36cb..3966840c5d26 100644
---- a/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
-@@ -6,6 +6,7 @@
- , alsaLib
- , libcap
- , pciutils
-+, systemd
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 294371dde7ad..e378c5b8a8aa 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -16,7 +16,9 @@ in stdenv.mkDerivation rec {
+     sha256 = "1wrx2ig6yvgywjs25hzy4szgml21hwhd7ds0ghyfybhkiq7lyg6x";
+   };
  
- , bison, flex, git, which, gperf
- , coreutils
-@@ -42,6 +43,12 @@ qtSubmodule {
-       -e "s,QLibraryInfo::location(QLibraryInfo::LibraryExecutablesPath),QLatin1String(\"$out/libexec\"),g" \
-       src/core/web_engine_library_info.cpp
+-  buildInputs = [ nspr perl zlib sqlite ];
++  buildInputs = [ perl zlib sqlite ];
++
++  propagatedBuildInputs = [ nspr ];
  
-+    sed -i -e '/lib_loader.*Load/s!"\(libudev\.so\)!"${systemd.lib}/lib/\1!' \
-+      src/3rdparty/chromium/device/udev_linux/udev?_loader.cc
-+
-+    sed -i -e '/libpci_loader.*Load/s!"\(libpci\.so\)!"${pciutils}/lib/\1!' \
-+      src/3rdparty/chromium/gpu/config/gpu_info_collector_linux.cc
-+
-     configureFlags+="\
-         -plugindir $out/lib/qt5/plugins \
-         -importdir $out/lib/qt5/imports \
+   prePatch = ''
+     xz -d < ${nssPEM} | patch -p1
