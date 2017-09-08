@@ -1,15 +1,33 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Resurrect Nix Darwin sandbox
-Date: Fri, 08 Sep 2017 15:19:55 +0000
-Message-ID: <29087.c328133133@nixpkgs.nixlore.dev>
-In-Reply-To: <29087@nixpkgs.nixlore.dev>
-References: <29087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] centerim: 4.22.10 -> 5.0.1
+Date: Fri, 08 Sep 2017 15:32:10 +0000
+Message-ID: <29120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29087#issuecomment-328133133
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29120
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra that could work, if we can stop that builder from being used everywhere else. Otherwise normal builds will all fail on that builder 😦
+###### Motivation for this change
+
+fixes build with GCC6
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29120
+base-commit: 9897303cd61e5183bfa60dcd0360832235154d01
