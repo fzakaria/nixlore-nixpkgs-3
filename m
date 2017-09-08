@@ -1,34 +1,34 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] system-config-printer: Strip binaries in $out/etc
-Date: Fri, 08 Sep 2017 16:04:52 +0000
-Message-ID: <29124.patch.b04847975865@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] php: Strip modules
+Date: Fri, 08 Sep 2017 16:04:53 +0000
+Message-ID: <29124.patch.f056e4e67cb1@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/b0484797586570f11d73c7c0e3d092531324891c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/f056e4e67cb18564c928daf6f27a018703aec9c0
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces its closure size from 484 to 281 MiB.
+This reduces the closure size from 566 to 438 MiB.
 
-(cherry picked from commit 6dd5846f1bdd759b25a754b5d47d2d495b8bf39b)
+(cherry picked from commit 3ff08d6f135b670e657d913404896e75109ded27)
 ---
- pkgs/tools/misc/system-config-printer/default.nix | 2 ++
+ pkgs/development/interpreters/php/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/misc/system-config-printer/default.nix b/pkgs/tools/misc/system-config-printer/default.nix
-index fc4a24ec355b..a828a5fc43c0 100644
---- a/pkgs/tools/misc/system-config-printer/default.nix
-+++ b/pkgs/tools/misc/system-config-printer/default.nix
-@@ -35,6 +35,8 @@ in stdenv.mkDerivation rec {
-       "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-     ];
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 116d4adf204d..7b1379ae6d7c 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -306,6 +306,8 @@ let
+         substituteInPlace configure --replace "-lstdc++" "-lc++"
+       '';
  
-+  stripDebugList = "bin lib etc/udev";
++      stripDebugList = "bin sbin lib modules";
 +
-   postInstall =
-     let
-       giTypelibPath = stdenv.lib.makeSearchPath "lib/girepository-1.0" [ gdk_pixbuf.out gtk3.out pango.out atk.out libnotify.out ];
+     });
+ 
+ in {
