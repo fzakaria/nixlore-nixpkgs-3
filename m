@@ -1,38 +1,63 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "timor" <timor.dd@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages: undefine LD per default in builder
-Date: Fri, 08 Sep 2017 16:47:28 +0000
-Message-ID: <29128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages: undefine LD per default in builder
+Date: Fri, 08 Sep 2017 16:47:29 +0000
+Message-ID: <29128.patch.fc96a80cdc72@nixpkgs.nixlore.dev>
+In-Reply-To: <29128@nixpkgs.nixlore.dev>
+References: <29128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29128/commits/fc96a80cdc72c3fb9df91e83e0a6b3ee9012ac1d
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Since CC Wrapper defines LD as 'ld', it interferes with MakeMaker
-which wants to set LD to $CC, but cannot.  This PR ensures that the Value
+which wants to set LD to CC, but cannot.  This ensures that the Value
 which is defined by the perl package itself takes precedence.
-
-###### Motivation for this change
-Several perl packages only build when setting LD to $CC or unsetting LD to let the perl build mechanism take care of figuring out the linker.
-
-###### Things done
-
-I tested a couple of perl packages locally, which wouldn't build before.  It is unclear to me, however, how to test this completely, since it seems that perl packages are not very stable and regularly built by Hydra.  It takes a long time to build all of them, and some fail due to other reasons as far as I can tell.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/perl-modules/generic/builder.sh | 2 ++
+ pkgs/top-level/perl-packages.nix                 | 3 ---
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29128
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/development/perl-modules/generic/builder.sh b/pkgs/development/perl-modules/generic/builder.sh
+index 9ee8be87c028..8e2d2f8d7cfd 100644
+--- a/pkgs/development/perl-modules/generic/builder.sh
++++ b/pkgs/development/perl-modules/generic/builder.sh
+@@ -39,6 +39,8 @@ postFixup() {
+     fi
+ }
+ 
++unset LD
++
+ if test -n "$perlPreHook"; then
+     eval "$perlPreHook"
+ fi
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 475d456eb237..5be0d843c3c0 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -746,7 +746,6 @@ let self = _self // overrides; _self = with self; {
+       # Fix out of memory error on Perl 5.19.4 and later.
+       ../development/perl-modules/boost-geometry-utils-fix-oom.patch
+     ];
+-    perlPreHook = "export LD=$CC";
+   };
+ 
+   BusinessHours = buildPerlPackage rec {
+@@ -5128,7 +5127,6 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/authors/id/A/AM/AMBS/${name}.tar.gz";
+       sha256 = "1lmmfcjxvsvhn4f3v2lyylgr8dzcf5j7mnd1pkq3jc75dph724f5";
+     };
+-    perlPreHook = "export LD=$CC";
+     meta = {
+       description = "A tool to build C libraries";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+@@ -14231,7 +14229,6 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/authors/id/A/AM/AMBS/${name}.tar.gz";
+       sha256 = "0dig1zlglm8rwm8fhnz087lx6gixj9jx10kxn1fx3swdkfblhsmf";
+     };
+-    perlPreHook = "export LD=$CC";
+     meta = {
+       description = "Interface to read and parse BibTeX files";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
