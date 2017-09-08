@@ -1,40 +1,39 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] tnef: 1.4.12 - > 1.4.14; Advisory X41-2017-004
-Date: Fri, 08 Sep 2017 16:04:33 +0000
-Message-ID: <29124.patch.9b6a6cff6c8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] qt5.qtwebengine: fix library paths
+Date: Fri, 08 Sep 2017 16:04:34 +0000
+Message-ID: <29124.patch.844c4fac3fb0@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/9b6a6cff6c8a479d04042e628487c77bfede09dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/844c4fac3fb0ba8bf8e4acd7fcb7d62ba9059599
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 41abf78fc04215a44675a7b2c992ce4027d716ae)
----
- pkgs/applications/misc/tnef/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Without this it would try to find files in qtbase.
 
-diff --git a/pkgs/applications/misc/tnef/default.nix b/pkgs/applications/misc/tnef/default.nix
-index 9e3cf011316a..604c9f59e601 100644
---- a/pkgs/applications/misc/tnef/default.nix
-+++ b/pkgs/applications/misc/tnef/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, lib, autoreconfHook }:
+(cherry picked from commit 7eb9a85b906adca731afdb96bd766cd38f8a71b1)
+---
+ .../development/libraries/qt-5/5.7/qtwebengine/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix b/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
+index ec3f9061f795..a42dda1b36cb 100644
+--- a/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
++++ b/pkgs/development/libraries/qt-5/5.7/qtwebengine/default.nix
+@@ -35,6 +35,13 @@ qtSubmodule {
+     # fix default SSL bundle location
+     sed -i -e 's,/cert.pem,/certs/ca-bundle.crt,' src/3rdparty/chromium/third_party/boringssl/src/crypto/x509/x509_def.c
  
- stdenv.mkDerivation rec {
--  version = "1.4.12";
-+  version = "1.4.14";
-   name = "tnef-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "verdammelt";
-     repo = "tnef";
-     rev = "${version}";
--    sha256 = "02hwdaaa3yk0lbzb40fgxlkyhc1wicl6ncajpvfcz888z6yxps2c";
-+    sha256 = "0p7yji5hqq7k4pcba1cnv4jkl0fkg7jd77c1q164wk0vwinpmsc2";
-   };
- 
-   doCheck = true;
++    # Fix library paths
++    sed -i \
++      -e "s,QLibraryInfo::location(QLibraryInfo::DataPath),QLatin1String(\"$out\"),g" \
++      -e "s,QLibraryInfo::location(QLibraryInfo::TranslationsPath),QLatin1String(\"$out/translations\"),g" \
++      -e "s,QLibraryInfo::location(QLibraryInfo::LibraryExecutablesPath),QLatin1String(\"$out/libexec\"),g" \
++      src/core/web_engine_library_info.cpp
++
+     configureFlags+="\
+         -plugindir $out/lib/qt5/plugins \
+         -importdir $out/lib/qt5/imports \
