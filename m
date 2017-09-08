@@ -1,90 +1,80 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] pythonPackages.trezor: 0.7.4 -> 0.7.12
-Date: Fri, 08 Sep 2017 16:05:19 +0000
-Message-ID: <29124.patch.040b9f4aaeb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] pythonPackages.mnemonic: 0.12 -> 0.17
+Date: Fri, 08 Sep 2017 16:05:20 +0000
+Message-ID: <29124.patch.1a1d365351ea@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/040b9f4aaeb63f4b56373c05c0c94418c9ff4fde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/1a1d365351eab72e2f2a95f30efeff786dbdf9cb
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10a0f1c2afcaa593d2cc491cee8a7bc889903874)
+(cherry picked from commit 9cc2083daca4e712f2e759afccd855894b8d1b53)
 
 For electrum
 ---
- pkgs/development/python-modules/trezor.nix | 26 ++++++++++++++++++++++
- pkgs/top-level/python-packages.nix         | 24 +-------------------
- 2 files changed, 27 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/trezor.nix
+ pkgs/development/python-modules/mnemonic.nix | 21 ++++++++++++++++++++
+ pkgs/top-level/python-packages.nix           | 19 +-----------------
+ 2 files changed, 22 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mnemonic.nix
 
-diff --git a/pkgs/development/python-modules/trezor.nix b/pkgs/development/python-modules/trezor.nix
+diff --git a/pkgs/development/python-modules/mnemonic.nix b/pkgs/development/python-modules/mnemonic.nix
 new file mode 100644
-index 000000000000..36bf0c15de25
+index 000000000000..9f71fdb8e741
 --- /dev/null
-+++ b/pkgs/development/python-modules/trezor.nix
-@@ -0,0 +1,26 @@
-+{ lib, fetchurl, buildPythonPackage, protobuf3_0, hidapi, ecdsa, mnemonic }:
++++ b/pkgs/development/python-modules/mnemonic.nix
+@@ -0,0 +1,21 @@
++{ lib, fetchurl, buildPythonPackage, pbkdf2 }:
 +
 +buildPythonPackage rec {
-+  pname = "trezor";
-+  version = "0.7.12";
++  pname = "mnemonic";
++  version = "0.17";
 +  name = "${pname}-${version}";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/t/${pname}/${name}.tar.gz";
-+    sha256 = "0ryqdk13x60qq5s68i9dfc1na4dka66kdxqycxignzg9k9ykaa8g";
++    url = "mirror://pypi/m/${pname}/${name}.tar.gz";
++    sha256 = "1hq6xb47jagfqf65iwcrh0065mj3521d2mxmahg7vfraihqyqdjn";
 +  };
 +
-+  propagatedBuildInputs = [ protobuf3_0 hidapi ];
-+
-+  buildInputs = [ ecdsa mnemonic ];
-+
-+  # There are no actual tests: "ImportError: No module named tests"
-+  doCheck = false;
++  propagatedBuildInputs = [ pbkdf2 ];
 +
 +  meta = {
-+    description = "Python library for communicating with TREZOR Bitcoin Hardware Wallet";
-+    homepage = https://github.com/trezor/python-trezor;
-+    license = lib.licenses.gpl3;
++    description = "Implementation of Bitcoin BIP-0039";
++    homepage = https://github.com/trezor/python-mnemonic;
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ np ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 970b1b572dfa..066eb5a3fd27 100644
+index 066eb5a3fd27..d7d853776af7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -30847,29 +30847,7 @@ EOF
+@@ -30828,24 +30828,7 @@ EOF
      };
    };
  
--  trezor = buildPythonPackage rec{
--    version = "0.7.4";
--    name = "trezor-${version}";
+-  mnemonic = buildPythonPackage rec{
+-    version = "0.12";
+-    name = "mnemonic-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/trezor/${name}.tar.gz";
--      sha256 = "18nr76jkdg24sb3r8cfbiq12b95gnh0amc0r1wx9mmg3pwq6jx6y";
+-      url = "mirror://pypi/m/mnemonic/${name}.tar.gz";
+-      sha256 = "0j5jm4v54135qqw455fw4ix2mhxhzjqvxji9gqkpxagk31cvbnj4";
 -    };
 -
--    propagatedBuildInputs = with self; [ protobuf3_0 hidapi ];
--
--    buildInputs = with self; [ ecdsa mnemonic ];
--
--    # There are no actual tests: "ImportError: No module named tests"
--    doCheck = false;
+-    propagatedBuildInputs = with self; [ pbkdf2 ];
 -
 -    meta = {
--      description = "Python library for communicating with TREZOR Bitcoin Hardware Wallet";
--      homepage = https://github.com/trezor/python-trezor;
--      license = licenses.gpl3;
+-      description = "Implementation of Bitcoin BIP-0039";
+-      homepage = https://github.com/trezor/python-mnemonic;
+-      license = licenses.mit;
 -      maintainers = with maintainers; [ np ];
 -    };
 -  };
-+  trezor = callPackage ../development/python-modules/trezor.nix { };
++  mnemonic = callPackage ../development/python-modules/mnemonic.nix { };
  
-   keepkey = buildPythonPackage rec{
-     version = "0.7.3";
+   trezor = callPackage ../development/python-modules/trezor.nix { };
+ 
