@@ -1,46 +1,37 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] nixos: Use xkbDir consistently so it has an effect
-Date: Fri, 08 Sep 2017 16:05:37 +0000
-Message-ID: <29124.patch.be6d5c672b2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] awesome: menubar should take XDG_HOME_DIR and XDG_DATA_DIRS into account
+Date: Fri, 08 Sep 2017 16:05:38 +0000
+Message-ID: <29124.patch.9f8df216358d@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/be6d5c672b2f8dadeb0dbf030ffa41bfe22cbca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/9f8df216358de26ff0b2795a217d6819837262ec
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b79c28495213ce8b8038d7b85ac5ba850b378dc6)
+(cherry picked from commit b1a9bcfb161043297a63d9c6b5887b92debfcf3b)
 ---
- nixos/modules/services/x11/desktop-managers/enlightenment.nix | 2 +-
- nixos/modules/services/x11/desktop-managers/plasma5.nix       | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/window-managers/awesome/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/enlightenment.nix b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-index 38e24e9b709a..b02eaf861a0d 100644
---- a/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-+++ b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-@@ -64,7 +64,7 @@ in
-     security.wrappers.e_freqset.source = "${e.enlightenment.out}/bin/e_freqset";
+diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+index 0a1256d67a48..0421edbc81de 100644
+--- a/pkgs/applications/window-managers/awesome/default.nix
++++ b/pkgs/applications/window-managers/awesome/default.nix
+@@ -33,6 +33,13 @@ with luaPackages; stdenv.mkDerivation rec {
+                   xorg.xcbutilrenderutil xorg.xcbutilwm libxkbcommon
+                   xcbutilxrm ];
  
-     environment.etc = singleton
--      { source = "${pkgs.xkeyboard_config}/etc/X11/xkb";
-+      { source = xcfg.xkbDir;
-         target = "X11/xkb";
-       };
++  patches = [
++    (fetchurl {
++      url = "https://patch-diff.githubusercontent.com/raw/awesomeWM/awesome/pull/1639.patch";
++      sha256 = "00piynmbxajd2xbg960gmf0zlqn7m489f4ww482y49ravfy1jhsj";
++    })
++  ];
++
+   #cmakeFlags = "-DGENERATE_MANPAGES=ON";
  
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index c2c57a50e8b7..d8b972dfabae 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -176,7 +176,7 @@ in
-       environment.pathsToLink = [ "/share" ];
- 
-       environment.etc = singleton {
--        source = "${pkgs.xkeyboard_config}/etc/X11/xkb";
-+        source = xcfg.xkbDir;
-         target = "X11/xkb";
-       };
- 
+   LD_LIBRARY_PATH = "${stdenv.lib.makeLibraryPath [ cairo pango gobjectIntrospection ]}";
