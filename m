@@ -1,37 +1,17 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yEd: 3.17 -> 3.17.1
-Date: Fri, 08 Sep 2017 14:52:43 +0000
-Message-ID: <29118.patch.e8f79a11204e@nixpkgs.nixlore.dev>
-In-Reply-To: <29118@nixpkgs.nixlore.dev>
-References: <29118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.buildEnv: install out and lib outputs
+Date: Fri, 08 Sep 2017 14:57:27 +0000
+Message-ID: <29079.c328126305@nixpkgs.nixlore.dev>
+In-Reply-To: <29079@nixpkgs.nixlore.dev>
+References: <29079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29118/commits/e8f79a11204eb88a93b00c3b4b2a9ed436cfb989
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29079#issuecomment-328126305
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/yed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah, I see why this is a good approach. Should we then add `extraOutputsToInstall`?
 
-diff --git a/pkgs/applications/graphics/yed/default.nix b/pkgs/applications/graphics/yed/default.nix
-index fa85d44a4980..dcb7c512ddef 100644
---- a/pkgs/applications/graphics/yed/default.nix
-+++ b/pkgs/applications/graphics/yed/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "yEd-${version}";
--  version = "3.17";
-+  version = "3.17.1";
- 
-   src = requireFile {
-     name = "${name}.zip";
-     url = "https://www.yworks.com/en/products/yfiles/yed/";
--    sha256 = "1wk58cql90y3i5l7jlxqfjjgf26i0zrv5cn0p9npgagaw6aiw2za";
-+    sha256 = "0fk1gai7yghfmfvx1rfzdnpwihbq6hqzncyk6zkpqdrf6zz576nl";
-   };
- 
-   nativeBuildInputs = [ unzip makeWrapper ];
+I still don't like that people will ask questions like "I made a Python environment with Theano and it doesn't work, what's the matter?" but I don't see any better way to do it (apart from making Theano not use multiple outputs but I don't like it...).
