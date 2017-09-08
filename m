@@ -1,31 +1,34 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Python fixes
-Date: Fri, 08 Sep 2017 22:05:48 +0000
-Message-ID: <29136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mccabe: fix testing.
+Date: Fri, 08 Sep 2017 22:05:49 +0000
+Message-ID: <29136.patch.6485ed4b9ff7@nixpkgs.nixlore.dev>
+In-Reply-To: <29136@nixpkgs.nixlore.dev>
+References: <29136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29136/commits/6485ed4b9ff7f1ee4a0d299554746e06d50d24b3
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See https://github.com/NixOS/nixpkgs/issues/28643
 ---
+ pkgs/development/python-modules/mccabe/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29136
-base-commit: 25f74ecc8bbb46284db08ce407feb0d77f5180f8
+diff --git a/pkgs/development/python-modules/mccabe/default.nix b/pkgs/development/python-modules/mccabe/default.nix
+index 63625b3e3b4a..0ddd5852ed52 100644
+--- a/pkgs/development/python-modules/mccabe/default.nix
++++ b/pkgs/development/python-modules/mccabe/default.nix
+@@ -10,6 +10,10 @@ buildPythonPackage rec {
+     sha256 = "07w3p1qm44hgxf3vvwz84kswpsx6s7kvaibzrsx5dzm0hli1i3fx";
+   };
+ 
++  checkPhase = ''
++    py.test test_mccabe.py
++  '';
++
+   buildInputs = [ pytest pytestrunner ];
+ 
+   meta = with stdenv.lib; {
