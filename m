@@ -1,15 +1,17 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: 10.0 -> 11.0
-Date: Fri, 08 Sep 2017 20:31:56 +0000
-Message-ID: <29041.closed.1504902716@nixpkgs.nixlore.dev>
-In-Reply-To: <29041@nixpkgs.nixlore.dev>
-References: <29041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Factorio version
+Date: Fri, 08 Sep 2017 22:04:37 +0000
+Message-ID: <29038.c328224619@nixpkgs.nixlore.dev>
+In-Reply-To: <29038@nixpkgs.nixlore.dev>
+References: <29038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29041
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29038#issuecomment-328224619
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@seanparsons Not up to me and I'm not even sure whom to ask.
+
+You meant 17.09 probably?
