@@ -1,118 +1,90 @@
 From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] firehol: init at 3.1.4
-Date: Fri, 08 Sep 2017 16:14:18 +0000
-Message-ID: <29125.patch.f84a8fb6050c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/fireqos: add service
+Date: Fri, 08 Sep 2017 16:14:19 +0000
+Message-ID: <29125.patch.2316f16ac0dc@nixpkgs.nixlore.dev>
 In-Reply-To: <29125@nixpkgs.nixlore.dev>
 References: <29125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29125/commits/f84a8fb6050ce60dcc8c1e5ec49b726a07c6b739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29125/commits/2316f16ac0dc9ae0a384ab25a5f5b5337e8d705e
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/firehol/default.nix            | 79 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/applications/networking/firehol/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/networking/fireqos.nix | 52 +++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 nixos/modules/services/networking/fireqos.nix
 
-diff --git a/pkgs/applications/networking/firehol/default.nix b/pkgs/applications/networking/firehol/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a46448b94378..fd45418a80a0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -429,6 +429,7 @@
+   ./services/networking/fakeroute.nix
+   ./services/networking/ferm.nix
+   ./services/networking/firefox/sync-server.nix
++  ./services/networking/fireqos.nix
+   ./services/networking/firewall.nix
+   ./services/networking/flannel.nix
+   ./services/networking/flashpolicyd.nix
+diff --git a/nixos/modules/services/networking/fireqos.nix b/nixos/modules/services/networking/fireqos.nix
 new file mode 100644
-index 000000000000..0f1928fff2b2
+index 000000000000..0b34f0b6b8b4
 --- /dev/null
-+++ b/pkgs/applications/networking/firehol/default.nix
-@@ -0,0 +1,79 @@
-+{ stdenv, lib, fetchFromGitHub, pkgs
-+, autoconf, automake, curl, iprange, iproute, ipset, iptables, iputils
-+, kmod, nettools, procps, tcpdump, traceroute, utillinux, whois
++++ b/nixos/modules/services/networking/fireqos.nix
+@@ -0,0 +1,52 @@
++{ config, lib, pkgs, ... }:
 +
-+# Just install FireQOS without FireHOL
-+, onlyQOS ? true
-+}:
++with lib;
 +
-+stdenv.mkDerivation rec {
-+  name = "firehol-${version}";
-+  version = "3.1.4";
++let
++  cfg = config.services.fireqos;
++  fireqosConfig = pkgs.writeText "fireqos.conf" "${cfg.config}";
++in {
++  options.services.fireqos = {
++    enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        If enabled, FireQOS will be launched with the specified
++        configuration given in `config`.
++      '';
++    };
 +
-+  src = fetchFromGitHub {
-+    owner = "firehol";
-+    repo = "firehol";
-+    rev = "v${version}";
-+    sha256 = "121kjq5149r11k58lr9mkqns2k8jbdbjg2k93v8v7axhng6js7s9";
++    config = mkOption {
++      type = types.str;
++      default = "";
++      example = ''
++        interface wlp3s0 world-in input rate 10mbit ethernet
++          class web commit 50kbit
++            match tcp ports 80,443
++
++        interface wlp3s0 world-out input rate 10mbit ethernet
++          class web commit 50kbit
++            match tcp ports 80,443
++      '';
++      description = ''
++        The FireQOS configuration goes here.
++      '';
++    };
 +  };
 +
-+  patches = [
-+    # configure tries to determine if `ping6` or the newer, combined
-+    # `ping` is installed by using `ping -6` which would fail.
-+    (pkgs.writeText "firehol-ping6.patch"
-+      ''
-+      --- a/m4/ax_check_ping_ipv6.m4
-+      +++ b/m4/ax_check_ping_ipv6.m4
-+      @@ -42,16 +42,16 @@ AC_DEFUN([AX_CHECK_PING_IPV6],
-+
-+           AC_CACHE_CHECK([whether ]PING[ has working -6 option], [ac_cv_ping_6_opt],
-+           [
-+      -        ac_cv_ping_6_opt=no
-+      -        if test -n "$PING"; then
-+      -            echo "Trying '$PING -6 -c 1 ::1'" >&AS_MESSAGE_LOG_FD
-+      -            $PING -6 -c 1 ::1 > conftest.out 2>&1
-+      -            if test "$?" = 0; then
-+      -                ac_cv_ping_6_opt=yes
-+      -            fi
-+      -            cat conftest.out >&AS_MESSAGE_LOG_FD
-+      -            rm -f conftest.out
-+      -        fi
-+      +        ac_cv_ping_6_opt=yes
-+      +        #if test -n "$PING"; then
-+      +        #    echo "Trying '$PING -6 -c 1 ::1'" >&AS_MESSAGE_LOG_FD
-+      +        #    $PING -6 -c 1 ::1 > conftest.out 2>&1
-+      +        #    if test "$?" = 0; then
-+      +        #        ac_cv_ping_6_opt=yes
-+      +        #    fi
-+      +        #    cat conftest.out >&AS_MESSAGE_LOG_FD
-+      +        #    rm -f conftest.out
-+      +        #fi
-+           ])
-+
-+           AS_IF([test "x$ac_cv_ping_6_opt" = "xyes"],[
-+      '')
-+  ];
-+  
-+  nativeBuildInputs = [ autoconf automake ];
-+  buildInputs = [
-+    curl iprange iproute ipset iptables iputils kmod
-+    nettools procps tcpdump traceroute utillinux whois
-+  ];
-+
-+  preConfigure = "./autogen.sh";
-+  configureFlags = [ "--localstatedir=/var"
-+                     "--disable-doc" "--disable-man" ] ++
-+                   lib.optional onlyQOS [ "--disable-firehol" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A firewall for humans";
-+    longDescription = ''
-+      FireHOL, an iptables stateful packet filtering firewall for humans!
-+      FireQOS, a TC based bandwidth shaper for humans!
-+    '';
-+    homepage = http://firehol.org/;
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ geistesk ];
-+    platforms = platforms.linux;
++  config = mkIf cfg.enable {
++    systemd.services.fireqos = {
++      description = "FireQOS";
++      after = [ "network.target" ];
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++        ExecStart = "${pkgs.firehol}/bin/fireqos start ${fireqosConfig}";
++        ExecStop = [
++          "${pkgs.firehol}/bin/fireqos stop"
++          "${pkgs.firehol}/bin/fireqos clear_all_qos"
++        ];
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1afd427359a5..c394edfbdcd1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1984,6 +1984,8 @@ with pkgs;
- 
-   iprange = callPackage ../applications/networking/firehol/iprange.nix {};
- 
-+  firehol = callPackage ../applications/networking/firehol {};
-+
-   fio = callPackage ../tools/system/fio { };
- 
-   flamerobin = callPackage ../applications/misc/flamerobin { };
