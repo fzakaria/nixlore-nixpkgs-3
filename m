@@ -1,39 +1,35 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] matrix-synapse: 0.19.2 -> 0.19.3
-Date: Fri, 08 Sep 2017 16:05:01 +0000
-Message-ID: <29124.patch.05b0d31e978c@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] nixos-container: don't use host's $NIXOS_CONFIG
+Date: Fri, 08 Sep 2017 16:05:02 +0000
+Message-ID: <29124.patch.26db09a5f0aa@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/05b0d31e978c4f96804e7a962812d628bdd2166e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/26db09a5f0aa7c51659bbe061a21f621407ac7fa
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 28a4c998faaf979189c261d0dee70131a11ced64)
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fixes #22948
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 863f7afd159f..2d5ad9e2742c 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -24,13 +24,13 @@ let
-   };
- in pythonPackages.buildPythonApplication rec {
-   name = "matrix-synapse-${version}";
--  version = "0.19.2";
-+  version = "0.19.3";
+(cherry picked from commit 9b9416cca48bb47488717cac4ae25e550a38e6d7)
+---
+ pkgs/tools/virtualization/nixos-container/nixos-container.pl | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+index 754715cddd0b..677abdb8bc71 100755
+--- a/pkgs/tools/virtualization/nixos-container/nixos-container.pl
++++ b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+@@ -14,6 +14,9 @@ my $su = "@su@";
+ # Ensure a consistent umask.
+ umask 0022;
  
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    sha256 = "03gnz7rb7yncykqy0irl1y5lhk1cs0b4snpas8s1c9r0vsw1bmhr";
-+    sha256 = "0dnlv2rgda94zlgwkpryjsypcf995l7zdp19d2xiq7zpd13x6yag";
-   };
++# Ensure $NIXOS_CONFIG is not set.
++$ENV{"NIXOS_CONFIG"} = "";
++
+ # Parse the command line.
  
-   patches = [ ./matrix-synapse.patch ];
+ sub showHelp {
