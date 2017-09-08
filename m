@@ -1,80 +1,60 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] pythonPackages.mnemonic: 0.12 -> 0.17
-Date: Fri, 08 Sep 2017 16:05:20 +0000
-Message-ID: <29124.patch.1a1d365351ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] pythonPackages.pyaes: init at 1.6.0
+Date: Fri, 08 Sep 2017 16:05:21 +0000
+Message-ID: <29124.patch.5d7139bc332b@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/1a1d365351eab72e2f2a95f30efeff786dbdf9cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/5d7139bc332b09ae43a599abac23818145e86d87
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9cc2083daca4e712f2e759afccd855894b8d1b53)
+(cherry picked from commit 617d8af325bc427178f9022b57478eac9d726d52)
 
 For electrum
 ---
- pkgs/development/python-modules/mnemonic.nix | 21 ++++++++++++++++++++
- pkgs/top-level/python-packages.nix           | 19 +-----------------
- 2 files changed, 22 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/mnemonic.nix
+ pkgs/development/python-modules/pyaes.nix | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix        |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyaes.nix
 
-diff --git a/pkgs/development/python-modules/mnemonic.nix b/pkgs/development/python-modules/mnemonic.nix
+diff --git a/pkgs/development/python-modules/pyaes.nix b/pkgs/development/python-modules/pyaes.nix
 new file mode 100644
-index 000000000000..9f71fdb8e741
+index 000000000000..c2feb2e239c7
 --- /dev/null
-+++ b/pkgs/development/python-modules/mnemonic.nix
-@@ -0,0 +1,21 @@
-+{ lib, fetchurl, buildPythonPackage, pbkdf2 }:
++++ b/pkgs/development/python-modules/pyaes.nix
+@@ -0,0 +1,18 @@
++{ lib, fetchPypi, buildPythonPackage }:
 +
 +buildPythonPackage rec {
-+  pname = "mnemonic";
-+  version = "0.17";
++  pname = "pyaes";
++  version = "1.6.0";
 +  name = "${pname}-${version}";
 +
-+  src = fetchurl {
-+    url = "mirror://pypi/m/${pname}/${name}.tar.gz";
-+    sha256 = "1hq6xb47jagfqf65iwcrh0065mj3521d2mxmahg7vfraihqyqdjn";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0bp9bjqy1n6ij1zb86wz9lqa1dhla8qr1d7w2kxyn7jbj56sbmcw";
 +  };
 +
-+  propagatedBuildInputs = [ pbkdf2 ];
-+
 +  meta = {
-+    description = "Implementation of Bitcoin BIP-0039";
-+    homepage = https://github.com/trezor/python-mnemonic;
++    description = "Pure-Python AES";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ np ];
++    homepage = https://github.com/ricmoo/pyaes;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 066eb5a3fd27..d7d853776af7 100644
+index d7d853776af7..1939f7124e6d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -30828,24 +30828,7 @@ EOF
-     };
-   };
+@@ -287,6 +287,8 @@ in {
  
--  mnemonic = buildPythonPackage rec{
--    version = "0.12";
--    name = "mnemonic-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/mnemonic/${name}.tar.gz";
--      sha256 = "0j5jm4v54135qqw455fw4ix2mhxhzjqvxji9gqkpxagk31cvbnj4";
--    };
--
--    propagatedBuildInputs = with self; [ pbkdf2 ];
--
--    meta = {
--      description = "Implementation of Bitcoin BIP-0039";
--      homepage = https://github.com/trezor/python-mnemonic;
--      license = licenses.mit;
--      maintainers = with maintainers; [ np ];
--    };
--  };
-+  mnemonic = callPackage ../development/python-modules/mnemonic.nix { };
+   plantuml = callPackage ../tools/misc/plantuml { };
  
-   trezor = callPackage ../development/python-modules/trezor.nix { };
++  pyaes = callPackage ../development/python-modules/pyaes.nix { };
++
+   pyatspi = if isPy3k then callPackage ../development/python-modules/pyatspi { } else throw "pyatspi not supported for interpreter ${python.executable}";
  
+   pycairo = callPackage ../development/python-modules/pycairo { };
