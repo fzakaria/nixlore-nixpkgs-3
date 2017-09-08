@@ -1,35 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firehol: init at 3.1.4, iprange: init at 1.0.3
-Date: Fri, 08 Sep 2017 18:07:44 +0000
-Message-ID: <29125.rc137854547@nixpkgs.nixlore.dev>
-In-Reply-To: <29125.patch.2316f16ac0dc@nixpkgs.nixlore.dev>
-References: <29125@nixpkgs.nixlore.dev> <29125.patch.2316f16ac0dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Moe: init at 1.9
+Date: Fri, 08 Sep 2017 18:10:58 +0000
+Message-ID: <29114.rc137855200@nixpkgs.nixlore.dev>
+In-Reply-To: <29114.rc137846509@nixpkgs.nixlore.dev>
+References: <29114@nixpkgs.nixlore.dev> <29114.rc137846509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29125#discussion_r137854547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29114#discussion_r137855200
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/fireqos.nix b/nixos/modules/services/networking/fireqos.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/applications/editors/moe/default.nix b/pkgs/applications/editors/moe/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    systemd.services.fireqos = {
-> +      description = "FireQOS";
-> +      after = [ "network.target" ];
-> +      serviceConfig = {
-> +        Type = "oneshot";
-> +        RemainAfterExit = true;
-> +        ExecStart = "${pkgs.firehol}/bin/fireqos start ${fireqosConfig}";
-> +        ExecStop = "${pkgs.firehol}/bin/fireqos stop; ${pkgs.firehol}/bin/fireqos clear_all_qos";
+> +      once), block operations, automatic indentation, word wrapping, file name
+> +      completion, directory browser, duplicate removal from prompt histories,
+> +      delimiter matching, text conversion from/to UTF-8, romanization, etc.
+> +    '';
+> +    homepage = http://www.gnu.org/software/moe/;
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ AndersonTorres ];
+> +    platforms = platforms.unix;
 
-This is not a shell. you can not run two commands by using `;`.
-Try something like:
-
-```
-ExecStop = [
-  "${pkgs.firehol}/bin/fireqos stop" 
-  "${pkgs.firehol}/bin/fireqos clear_all_qos"
-];
-```
+Either that or this code is not compiled on Linux.
