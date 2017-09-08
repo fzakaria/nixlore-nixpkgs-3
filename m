@@ -1,117 +1,64 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] linux: drop 3.12 and 4.1
-Date: Fri, 08 Sep 2017 16:05:39 +0000
-Message-ID: <29124.patch.2ae4257b0b8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] mpd: fix i686-linux build
+Date: Fri, 08 Sep 2017 16:05:40 +0000
+Message-ID: <29124.patch.6b9a2f6e8c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/2ae4257b0b8bbcc18ccc15013f462265e2f535e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/6b9a2f6e8c9d6b8653fe92ad6a594bbca4c51398
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support ends before 17.09 is released:
-https://www.kernel.org/category/releases.html
+See upstream https://github.com/MaxKellermann/MPD/pull/24, not clear if
+this will be merged upstream as the author has been quite uncooperative.
 
-(cherry picked from commit 37f7470269f14cf7d368bcbd80017b0511413966)
+Github patch URL (https://github.com/MaxKellermann/MPD/pull/24.patch)
+sadly does not work for this.
+
+(cherry picked from commit d6e2366b1cd97d4cdcc5c84a361bc8533dd6c063)
 ---
- pkgs/os-specific/linux/kernel/linux-3.12.nix | 18 --------------
- pkgs/os-specific/linux/kernel/linux-4.1.nix  | 18 --------------
- pkgs/top-level/all-packages.nix              | 25 --------------------
- 3 files changed, 61 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/kernel/linux-3.12.nix
- delete mode 100644 pkgs/os-specific/linux/kernel/linux-4.1.nix
+ pkgs/servers/mpd/default.nix |  4 +++-
+ pkgs/servers/mpd/x86.patch   | 12 ++++++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/mpd/x86.patch
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.12.nix b/pkgs/os-specific/linux/kernel/linux-3.12.nix
-deleted file mode 100644
-index f82eb073de9a..000000000000
---- a/pkgs/os-specific/linux/kernel/linux-3.12.nix
-+++ /dev/null
-@@ -1,18 +0,0 @@
--{ stdenv, fetchurl, perl, buildLinux, ... } @ args:
--
--import ./generic.nix (args // rec {
--  version = "3.12.71";
--  extraMeta.branch = "3.12";
--
--  src = fetchurl {
--    url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "11wmrj2zqb3x2az22q7ggdp6ibhqmlngy7v01fm8vrhz7f6lwf87";
--  };
--
--  kernelPatches = args.kernelPatches;
--
--  features.iwlwifi = true;
--  features.efiBootStub = true;
--  features.needsCifsUtils = true;
--  features.netfilterRPFilter = true;
--})
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.1.nix b/pkgs/os-specific/linux/kernel/linux-4.1.nix
-deleted file mode 100644
-index 30c5ce7e569b..000000000000
---- a/pkgs/os-specific/linux/kernel/linux-4.1.nix
-+++ /dev/null
-@@ -1,18 +0,0 @@
--{ stdenv, fetchurl, perl, buildLinux, ... } @ args:
--
--import ./generic.nix (args // rec {
--  version = "4.1.39";
--  extraMeta.branch = "4.1";
--
--  src = fetchurl {
--    url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0m48slb13ipnjnw4inhyb74xxpla94344wbc2y5lzb402n5jrs58";
--  };
--
--  kernelPatches = args.kernelPatches;
--
--  features.iwlwifi = true;
--  features.efiBootStub = true;
--  features.needsCifsUtils = true;
--  features.netfilterRPFilter = true;
--} // (args.argsOverride or {}))
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d99a1852c2f..2fca784ee983 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11377,29 +11377,6 @@ with pkgs;
-       ];
+diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+index e3938ec71a84..1883764e24ff 100644
+--- a/pkgs/servers/mpd/default.nix
++++ b/pkgs/servers/mpd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, glib, systemd, boost, darwin
++{ stdenv, fetchurl, fetchpatch, pkgconfig, glib, systemd, boost, darwin
+ , alsaSupport ? true, alsaLib
+ , avahiSupport ? true, avahi, dbus
+ , flacSupport ? true, flac
+@@ -42,6 +42,8 @@ in stdenv.mkDerivation rec {
+     sha256 = "0isbpa79m7zf09w3s1ry638cw96rxasy1ch66zl01k75i48mw1gl";
    };
  
--  linux_3_12 = callPackage ../os-specific/linux/kernel/linux-3.12.nix {
--    kernelPatches = with kernelPatches;
--      [ bridge_stp_helper
--      ]
--      ++ lib.optionals ((platform.kernelArch or null) == "mips")
--      [ kernelPatches.mips_fpureg_emu
--        kernelPatches.mips_fpu_sigill
--        kernelPatches.mips_ext3_n32
--      ];
--  };
--
--  linux_4_1 = callPackage ../os-specific/linux/kernel/linux-4.1.nix {
--    kernelPatches =
--      [ kernelPatches.bridge_stp_helper
--        kernelPatches.DCCP_double_free_vulnerability_CVE-2017-6074
--      ]
--      ++ lib.optionals ((platform.kernelArch or null) == "mips")
--      [ kernelPatches.mips_fpureg_emu
--        kernelPatches.mips_fpu_sigill
--        kernelPatches.mips_ext3_n32
--      ];
--  };
--
-   linux_4_4 = callPackage ../os-specific/linux/kernel/linux-4.4.nix {
-     kernelPatches =
-       [ kernelPatches.bridge_stp_helper
-@@ -11627,8 +11604,6 @@ with pkgs;
-   linuxPackages_mptcp = linuxPackagesFor pkgs.linux_mptcp;
-   linuxPackages_rpi = linuxPackagesFor pkgs.linux_rpi;
-   linuxPackages_3_10 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_10);
--  linuxPackages_3_12 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_12);
--  linuxPackages_4_1 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_1);
-   linuxPackages_4_4 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_4);
-   linuxPackages_4_9 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_9);
-   linuxPackages_4_10 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_10);
++  patches = [ ./x86.patch ];
++
+   buildInputs = [ pkgconfig glib boost ]
+     ++ opt stdenv.isDarwin darwin.apple_sdk.frameworks.CoreAudioKit
+     ++ opt stdenv.isLinux systemd
+diff --git a/pkgs/servers/mpd/x86.patch b/pkgs/servers/mpd/x86.patch
+new file mode 100644
+index 000000000000..3e4c036418d2
+--- /dev/null
++++ b/pkgs/servers/mpd/x86.patch
+@@ -0,0 +1,12 @@
++--- a/src/decoder/plugins/FfmpegDecoderPlugin.cxx
+++++ b/src/decoder/plugins/FfmpegDecoderPlugin.cxx
++@@ -20,8 +20,8 @@
++ /* necessary because libavutil/common.h uses UINT64_C */
++ #define __STDC_CONSTANT_MACROS
++ 
++-#include "lib/ffmpeg/Time.hxx"
++ #include "config.h"
+++#include "lib/ffmpeg/Time.hxx"
++ #include "FfmpegDecoderPlugin.hxx"
++ #include "lib/ffmpeg/Domain.hxx"
++ #include "lib/ffmpeg/Error.hxx"
