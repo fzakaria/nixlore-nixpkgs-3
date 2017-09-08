@@ -1,46 +1,55 @@
-From: "NWDD" <nwdd+nixos@no.team>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] gitkraken: 2.1.0 -> 2.2.0
-Date: Fri, 08 Sep 2017 16:06:08 +0000
-Message-ID: <29124.patch.7b5ef78f189a@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] gitkraken: clean-up
+Date: Fri, 08 Sep 2017 16:06:09 +0000
+Message-ID: <29124.patch.2f1f9b121303@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/7b5ef78f189ab743afa3fc833ffd2a7360da2c25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/2f1f9b1213033ef7dcc593674425f596b62fd17a
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also added myself as a maintainer
-(cherry picked from commit a8f269d014dde1eb60d81d0153602a204f95ff28)
+(cherry picked from commit 4f9e590c06feb71ee08920d3e17ac62fee7f1780)
 ---
- pkgs/applications/version-management/gitkraken/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/gitkraken/default.nix     | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-index 70ca7a74b236..28d89fb32d04 100644
+index 28d89fb32d04..baf7bd9af93a 100644
 --- a/pkgs/applications/version-management/gitkraken/default.nix
 +++ b/pkgs/applications/version-management/gitkraken/default.nix
-@@ -6,11 +6,11 @@
+@@ -1,7 +1,7 @@
+-{stdenv, lib, libXcomposite, libgnome_keyring, makeWrapper, udev, curl, alsaLib
+-  ,libXfixes, atk, gtk2, libXrender, pango, gnome2, cairo, freetype, fontconfig
+-  ,libX11, libXi, libXext, libXcursor, glib, libXScrnSaver, libxkbfile, libXtst
+-  ,nss, nspr, cups, fetchurl, expat, gdk_pixbuf, libXdamage, libXrandr, dbus
++{ stdenv, lib, libXcomposite, libgnome_keyring, makeWrapper, udev, curl, alsaLib
++, libXfixes, atk, gtk2, libXrender, pango, gnome2, cairo, freetype, fontconfig
++, libX11, libXi, libXext, libXcursor, glib, libXScrnSaver, libxkbfile, libXtst
++, nss, nspr, cups, fetchurl, expat, gdk_pixbuf, libXdamage, libXrandr, dbus
+ }:
  
  stdenv.mkDerivation rec {
-   name = "gitkraken-${version}";
--  version = "2.1.0";
-+  version = "2.2.0";
+@@ -47,14 +47,16 @@ stdenv.mkDerivation rec {
+     libgnome_keyring
+   ];
  
-   src = fetchurl {
-     url = "https://release.gitkraken.com/linux/v${version}.tar.gz";
--    sha256 = "56b5657f5c13fa1d8f6b7b9331194cbc8c48c0b913e5f0fb561d0e9af82f7999";
-+    sha256 = "0a3ed917e6e937af4dd180144fbb4ad8b99b35b5d8c1f0684a55de38189a812d";
-   };
+-  phases = [ "unpackPhase" "installPhase" ];
++  nativeBuildInputs = [ makeWrapper ];
  
-   libPath = stdenv.lib.makeLibraryPath [
-@@ -69,6 +69,6 @@ stdenv.mkDerivation rec {
-     description = "The downright luxurious and most popular Git client for Windows, Mac & Linux";
-     license = licenses.unfree;
-     platforms = platforms.linux;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ xnwdd ];
-   };
- }
+-  buildInputs = [ makeWrapper ];
++  dontBuild = true;
+ 
+   installPhase = ''
+     mkdir -p "$out/opt/gitkraken"
+     cp -r ./* "$out/opt/gitkraken"
+-    fixupPhase
++  '';
++
++  postFixup = ''
+     patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+              --set-rpath "$libPath:$out/opt/gitkraken" "$out/opt/gitkraken/gitkraken"
+     wrapProgram $out/opt/gitkraken/gitkraken \
