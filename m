@@ -1,37 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: re-enable --chroot option
-Date: Fri, 08 Sep 2017 14:35:22 +0000
-Message-ID: <28777.rc137806405@nixpkgs.nixlore.dev>
-In-Reply-To: <28777.rc137579265@nixpkgs.nixlore.dev>
-References: <28777@nixpkgs.nixlore.dev> <28777.rc137579265@nixpkgs.nixlore.dev>
+Subject: Re: quasselcore doesn't work because qt5 libs don't have sqlite plugin enabled
+Date: Fri, 08 Sep 2017 14:37:48 +0000
+Message-ID: <28911.c328120680@nixpkgs.nixlore.dev>
+In-Reply-To: <28911@nixpkgs.nixlore.dev>
+References: <28911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28777#discussion_r137806405
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28911#issuecomment-328120680
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -102,16 +102,37 @@ fi
-> [...]
->  unset NIXOS_CONFIG
->  
-> -# TODO: do I need to set NIX_SUBSTITUTERS here or is the --option binary-caches above enough?
-> -
-> +# Set up some bind mounts we'll want regardless of chroot or not
-> +mount --rbind /dev "$mountPoint/dev"
-> +mount --rbind /proc "$mountPoint/proc"
-> +mount --rbind /sys "$mountPoint/sys"
-
-AFAICT those don't exist until `nixos-prepare-root` is ran later on in the installer, and installation starts off with more or less empty `$mountPoint`:
-```
-$ nix-build "nixos/release-combined.nix" -A nixos.tests.installer.simple.x86_64-linux
-# bunch of noise omitted
-machine: must succeed: nixos-install < /dev/null >&2
-machine# > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > mount: /mnt/dev: mount point does not exist.
-machine: exit status 32
-machine: output:
-error: command `nixos-install < /dev/null >&2' did not succeed (exit code 32)
-command `nixos-install < /dev/null >&2' did not succeed (exit code 32)
-```
+Quassel puts its store path in `ExecPath=`. I guess that https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/display-managers/sddm.nix is a good example of a Qt service.
