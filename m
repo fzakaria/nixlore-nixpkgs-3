@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Moe: init at 1.9
-Date: Fri, 08 Sep 2017 18:10:58 +0000
-Message-ID: <29114.rc137855200@nixpkgs.nixlore.dev>
-In-Reply-To: <29114.rc137846509@nixpkgs.nixlore.dev>
-References: <29114@nixpkgs.nixlore.dev> <29114.rc137846509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sddm: 0.14.0 -> 0.15.0
+Date: Fri, 08 Sep 2017 18:11:18 +0000
+Message-ID: <29129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29114#discussion_r137855200
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29129
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/moe/default.nix b/pkgs/applications/editors/moe/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +      once), block operations, automatic indentation, word wrapping, file name
-> +      completion, directory browser, duplicate removal from prompt histories,
-> +      delimiter matching, text conversion from/to UTF-8, romanization, etc.
-> +    '';
-> +    homepage = http://www.gnu.org/software/moe/;
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ AndersonTorres ];
-> +    platforms = platforms.unix;
+###### Motivation for this change
 
-Either that or this code is not compiled on Linux.
+Upstream update
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29129
+base-commit: 5dcf5d6d050ae1f155573631aa0305f34284118b
