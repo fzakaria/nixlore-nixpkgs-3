@@ -1,42 +1,47 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slock: adds ability to add custom patches
-Date: Fri, 08 Sep 2017 09:02:17 +0000
-Message-ID: <29108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slock: adds ability to add custom patches
+Date: Fri, 08 Sep 2017 09:02:18 +0000
+Message-ID: <29108.patch.67120e231d86@nixpkgs.nixlore.dev>
+In-Reply-To: <29108@nixpkgs.nixlore.dev>
+References: <29108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29108/commits/67120e231d8609e71879c0b6d132c1f1ccaecfa7
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I needed to add patches to slock so I added the patches argument.
-Usage:
-```nix
-{
-  nixpkgs.config.packageOverrides = pkgs: {
-    slock = pkgs.slock.override {
-      patches = [ ./patch.diff ];
-    };
-  };
-}
-```
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/screensavers/slock/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix          | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29108
-base-commit: 7d98316a9745ae6538f90dc580b0873074dfd5e5
+diff --git a/pkgs/misc/screensavers/slock/default.nix b/pkgs/misc/screensavers/slock/default.nix
+index 55765a520da2..6b310236de42 100644
+--- a/pkgs/misc/screensavers/slock/default.nix
++++ b/pkgs/misc/screensavers/slock/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = "DESTDIR=\${out} PREFIX=";
+ 
+-  patchPhase = "sed -i '/chmod u+s/d' Makefile";
++  postPatch = "sed -i '/chmod u+s/d' Makefile";
+ 
+   preBuild = optionalString (conf != null) ''
+     cp ${writeText "config.def.h" conf} config.def.h
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5418ddc002f8..14a260664201 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19065,7 +19065,9 @@ with pkgs;
+ 
+   seafile-shared = callPackage ../misc/seafile-shared { };
+ 
+-  slock = callPackage ../misc/screensavers/slock { };
++  slock = callPackage ../misc/screensavers/slock {
++    conf = config.slock.conf or null;
++  };
+ 
+   smokeping = callPackage ../tools/networking/smokeping {
+     inherit fping rrdtool;
