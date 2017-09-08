@@ -1,39 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] geogebra: 5-0-338-0 -> 5-0-346-0
-Date: Fri, 08 Sep 2017 16:06:05 +0000
-Message-ID: <29124.patch.81830064433f@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] zenity: fix for non-GNOME 3
+Date: Fri, 08 Sep 2017 16:06:06 +0000
+Message-ID: <29124.patch.39326c645da3@nixpkgs.nixlore.dev>
 In-Reply-To: <29124@nixpkgs.nixlore.dev>
 References: <29124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/81830064433f3d07ffa27c7482fb6c978206cb40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124/commits/39326c645da3e093d50e8de441565fbf75ae932b
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9787b2b808bb7255f78bc628b5314d1fb3609082)
+(cherry picked from commit a381ee89cda19dc074753cee2d2c940c657c958d)
 ---
- pkgs/applications/science/math/geogebra/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/3.22/core/zenity/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
-index aee4831034d8..916f0dc360f3 100644
---- a/pkgs/applications/science/math/geogebra/default.nix
-+++ b/pkgs/applications/science/math/geogebra/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/desktops/gnome-3/3.22/core/zenity/default.nix b/pkgs/desktops/gnome-3/3.22/core/zenity/default.nix
+index 8f525945a6af..80f2dde534ec 100644
+--- a/pkgs/desktops/gnome-3/3.22/core/zenity/default.nix
++++ b/pkgs/desktops/gnome-3/3.22/core/zenity/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, cairo, libxml2, libxslt, gnome3, pango
+-, gnome_doc_utils, intltool, libX11, which, itstool }:
++, gnome_doc_utils, intltool, libX11, which, itstool, wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
-   name = "geogebra-${version}";
--  version = "5-0-338-0";
-+  version = "5-0-346-0";
+   inherit (import ./src.nix fetchurl) name src;
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
  
-   preferLocalBuild = true;
+   buildInputs = [ gnome3.gtk libxml2 libxslt libX11 itstool ];
  
-   src = fetchurl {
-     url = "http://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2";
--    sha256 = "1namwib3912zjizgl9swan0fwgmq9kvfq5k5y8lz818vh4lv88kx";
-+    sha256 = "13yiksdk5qwa7c5zp5l0h3czqq31qlf04ncgrh8mn7z70ng1f3l4";
-   };
+-  nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which ];
++  nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which wrapGAppsHook ];
  
-   srcIcon = fetchurl {
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
