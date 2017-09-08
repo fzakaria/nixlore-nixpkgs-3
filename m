@@ -1,15 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] FireHOL: init at 3.1.4
-Date: Fri, 08 Sep 2017 16:15:08 +0000
-Message-ID: <29124.c328148048@nixpkgs.nixlore.dev>
-In-Reply-To: <29124@nixpkgs.nixlore.dev>
-References: <29124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] centerim: 4.22.10 -> 5.0.1
+Date: Fri, 08 Sep 2017 16:17:53 +0000
+Message-ID: <29120.merged.1504887473@nixpkgs.nixlore.dev>
+In-Reply-To: <29120@nixpkgs.nixlore.dev>
+References: <29120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29124#issuecomment-328148048
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29120
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reopened this PR as #29125. Please excuse the mess.
+Merged into master as 6f292e925042b71198fb8813d34319eb8877da6e.
