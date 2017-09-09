@@ -1,33 +1,22 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uwsgi: enable plugins by default
-Date: Sat, 09 Sep 2017 10:21:47 +0000
-Message-ID: <29145.patch.9790a2d9cfcc@nixpkgs.nixlore.dev>
-In-Reply-To: <29145@nixpkgs.nixlore.dev>
-References: <29145@nixpkgs.nixlore.dev>
+Subject: Systemd user services are not reloaded on nix-rebuild
+Date: Sat, 09 Sep 2017 10:43:21 +0000
+Message-ID: <29146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29145/commits/9790a2d9cfccf25ea852996c577663fc97802f8c
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29146
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plugins are just shared libraries. Enabling all supported plugins
-makes it easier to use uwsgi without needing to recompile it.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+I manage a couple of user services using `systemd.user.services` configuration variable. Turns out, I need to manually issue `systemctl --user daemon-reload` after successful `nixos-rebuild switch` in order to apply changes I made to my services.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33532908ceb8..654bf648222b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4698,7 +4698,7 @@ with pkgs;
-   usbmuxd = callPackage ../tools/misc/usbmuxd {};
- 
-   uwsgi = callPackage ../servers/uwsgi {
--    plugins = [];
-+    plugins = [ "cgi" "php" "python2" "python3" "rack" ];
-     withPAM = stdenv.isLinux;
-     withSystemd = stdenv.isLinux;
-   };
+## Technical details
+
+* System: nixos-17.09
+* Nix version:1.11.14
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29146
