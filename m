@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glusterfs service: Ensure dirs needed by `glusterfind` exist
-Date: Sat, 09 Sep 2017 20:56:50 +0000
-Message-ID: <29071.c328303003@nixpkgs.nixlore.dev>
-In-Reply-To: <29071@nixpkgs.nixlore.dev>
-References: <29071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glusterfs glusterfind fixes cherry-pick for 17.09
+Date: Sat, 09 Sep 2017 20:58:09 +0000
+Message-ID: <29160.c328303066@nixpkgs.nixlore.dev>
+In-Reply-To: <29160@nixpkgs.nixlore.dev>
+References: <29160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29071#issuecomment-328303003
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29160#issuecomment-328303066
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Thanks! Cherry-pick PR at #29160.
+Thank you. Please use `git cherry-pick -x` to preserve the link to the original commits.
