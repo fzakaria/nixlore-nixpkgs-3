@@ -1,17 +1,15 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "polendri" <polendri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] skanlite: init at 2.0.1
-Date: Sat, 09 Sep 2017 23:33:07 +0000
-Message-ID: <29060.c328309694@nixpkgs.nixlore.dev>
+Date: Sat, 09 Sep 2017 23:48:05 +0000
+Message-ID: <29060.c328310251@nixpkgs.nixlore.dev>
 In-Reply-To: <29060@nixpkgs.nixlore.dev>
 References: <29060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29060#issuecomment-328309694
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29060#issuecomment-328310251
+X-GitHub-Login: polendri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pshendry, I didn’t try. TBH, I’m fairly new to actually running NixOS (even though I’ve been following it for ages), so it very much might be that I messed something up.
-
-I also uninstalled the packages from your repo in the mean time. But does Skanlite actually depend on the new verison of sane-backends, or was that just a completely separate change?
+@silverhook I'm new to packaging, so I may be misunderstanding something as well. There's no hard requirement on libsane 1.0.27, that was just a drive-by upgrade while I was doing this, so if it comes down to it we can drop that commit.
