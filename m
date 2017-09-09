@@ -1,48 +1,38 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "rrnewton" <rrnewton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Opening luks devices fails when all have keyfiles set
-Date: Sat, 09 Sep 2017 06:33:20 +0000
-Message-ID: <29142@nixpkgs.nixlore.dev>
+Subject: command-not-found executable is not available
+Date: Sat, 09 Sep 2017 07:22:04 +0000
+Message-ID: <29143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29142
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29143
+X-GitHub-Login: rrnewton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Opening a luks device with a keyfile via fileSystems.*.encrypted.enable fails at boot (and the corresponding systemd task hangs) when no non-keyfile luks devices are configured, as cryptsetup is missing from the initrd.
+I see various discussion of `command-not-found` (#1751, #12044, #11996) discussing how to fix its database, etc, but I have the much more basic problem that I don't have a `command-not-found` binary on my NixOS system.
 
-It seems that cryptsetup is only added to the initrd when boot.initrd.luks.devices has entries.
+I can see [where the source is](https://github.com/NixOS/nixpkgs/blob/48a3e1a88d0ab4e154a7b0a649136605eaefd32c/nixos/modules/programs/command-not-found/command-not-found.nix), and I can see that in `modules-list.nix` it is referenced, so [this commit](https://github.com/NixOS/nixpkgs/commit/dc7e32e618bbc962ddbdd03b596966a1deac5fb4) disabling it must no longer apply.
 
-https://github.com/NixOS/nixpkgs/blob/6b5150d29dada2f8366e0e1c1220dd8736f51aea/nixos/modules/system/boot/luksroot.nix#L420
+I don't see it [listed in the configuration options](https://nixos.org/nixos/manual/options.html).  I tried adding this to my `configuration.nix` but I got an error:
 
-But when fileSystems.*.encrypted.keyFile is set, the device is unlocked "manually".
-
-https://github.com/NixOS/nixpkgs/blob/75b3113a4dc90cf1565c167ee510f6f892405889/nixos/modules/tasks/encrypted-devices.nix#L65-L67
+```
+config.programs.command-not-found.enable = true;
+```
 
 ### Steps to reproduce
 
-Add a fileSystems entry with encrypted.keyFile set, and no other luks devices. E.g. something like (not actually tested)
-
-```
-fileSystems."/foo" = {
-  device = "/dev/foo";
-  fsType = "ext4";
-  encrypted.enable = true;
-  encrypted.blkDev = "/dev/bar";
-  encrypted.label = "luks";
-  encrypted.keyFile = "/keyfile";
-};
-```
+Fresh install of nixos and then upgrade to unstable channel, `18.03pre114421.799435b7ca (Impala)`.
+Attempt to run `command-not-found`.
 
 ## Technical details
 
-* System: 17.03.1814.46fc14b6b2 (Gorilla)
+* System: 18.03pre114421.799435b7ca (Impala)
 * Nix version: nix-env (Nix) 1.11.14
-* Nixpkgs version: "17.03.1814.46fc14b6b2"
-* Sandboxing enabled: no
+* Nixpkgs version: "18.03pre114421.799435b7ca"
+* Sandboxing enabled: true
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29142
+GitHub: https://github.com/NixOS/nixpkgs/issues/29143
