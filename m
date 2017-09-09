@@ -1,40 +1,39 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.osprofiler: remove argparse from requirements
-Date: Sat, 09 Sep 2017 20:34:03 +0000
-Message-ID: <29158.patch.e7ddd5e4760f@nixpkgs.nixlore.dev>
-In-Reply-To: <29158@nixpkgs.nixlore.dev>
-References: <29158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coin3d: include fix for newer compilers
+Date: Sat, 09 Sep 2017 20:43:45 +0000
+Message-ID: <29159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29158/commits/e7ddd5e4760f96e491dadb06186f69e25a7b0ba3
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29159
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since argparse module is now part of python stdlib.
----
- pkgs/top-level/python-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This manifests as a segfault in any applications that use the library.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e927d709d487..e575c913f4c4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15014,7 +15014,7 @@ in {
-     };
- 
-     propagatedBuildInputs = with self; [
--      pbr argparse six webob
-+      pbr six webob
-     ];
-     buildInputs = with self; [
-       oslosphinx coverage mock subunit testrepository testtools
-@@ -15022,6 +15022,7 @@ in {
- 
-     patchPhase = ''
-       sed -i 's@python@${python.interpreter}@' .testr.conf
-+      substituteInPlace requirements.txt --replace "argparse" ""
-     '';
-   };
- 
+###### Motivation for this change
+Without this, FreeCAD just segfaults when started.  Thus, this is somehow also related to #28643, since FreeCAD builds, but does not run correctly without this.
+
+###### Things done
+
+Created a patch that fixes this issue.  See the comments in the commit for references.
+
+1. Built FreeCAD without this patch and run -> segfault
+2. Built FreeCAD and coin3d with this patch -> no segfault
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29159
+base-commit: 4ff9e9e3330dc974f8ee935468d281881faa8dca
