@@ -1,15 +1,32 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glusterfs service: Ensure dirs needed by `glusterfind` exist
-Date: Sat, 09 Sep 2017 14:49:51 +0000
-Message-ID: <29071.c328281837@nixpkgs.nixlore.dev>
-In-Reply-To: <29071@nixpkgs.nixlore.dev>
-References: <29071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl-File-Modified: 0.07 -> 0.10
+Date: Sat, 09 Sep 2017 14:59:08 +0000
+Message-ID: <29153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29071#issuecomment-328281837
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29153
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 you can open a PR with cherry-picked commits against release-17.09 if you like. I can also do the cherry-picks directly if you prefer, but pushing the green button is less work for me :)
+###### Motivation for this change
+Build-time tests were failing.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29153
+base-commit: 8aa0618cf0a0fe2ae12fe463b57243d13028a6e8
