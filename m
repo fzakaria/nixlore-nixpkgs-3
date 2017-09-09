@@ -1,33 +1,35 @@
-From: "izuk" <izuk@users.noreply.github.com>
+From: "Itai Zukerman" <zukerman@math-hat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plex: 1.7.5 -> 1.8.4
-Date: Sat, 09 Sep 2017 22:49:46 +0000
-Message-ID: <29163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plex: 1.7.5 -> 1.8.4
+Date: Sat, 09 Sep 2017 22:49:47 +0000
+Message-ID: <29163.patch.21bac5cbfb3b@nixpkgs.nixlore.dev>
+In-Reply-To: <29163@nixpkgs.nixlore.dev>
+References: <29163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29163/commits/21bac5cbfb3b622cb689e81d5b372b8cccb0fad5
 X-GitHub-Login: izuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade to the latest Plex server.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/plex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29163
-base-commit: 2317a07fbb6254e11851f0137d65bc48fab4e6c3
+diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
+index 0e5cb3e697f5..9b2278fe3667 100644
+--- a/pkgs/servers/plex/default.nix
++++ b/pkgs/servers/plex/default.nix
+@@ -6,9 +6,9 @@
+ let
+   plexPass = throw "Plex pass has been removed at upstream's request; please unset nixpkgs.config.plex.pass";
+   plexpkg = if enablePlexPass then plexPass else {
+-    version = "1.7.5.4035";
+-    vsnHash = "313f93718";
+-    sha256 = "89b8585e561046a8422d520ebcdae784f5dc3c895aac8d313c435cc6b58795b8";
++    version = "1.8.4.4249";
++    vsnHash = "3497d6779";
++    sha256 = "ca3db297f4dbc73a5a405ac032ff250e5df97b84da6dcac55165b13e6445ca80";
+   };
+ 
+ in stdenv.mkDerivation rec {
