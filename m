@@ -1,19 +1,46 @@
-From: "rrnewton" <rrnewton@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: command-not-found executable is not available
-Date: Sat, 09 Sep 2017 15:27:07 +0000
-Message-ID: <29143.c328284064@nixpkgs.nixlore.dev>
-In-Reply-To: <29143@nixpkgs.nixlore.dev>
-References: <29143@nixpkgs.nixlore.dev>
+Subject: ctypes.util.find_library() is broken on Python 3.4, 3.5
+Date: Sat, 09 Sep 2017 15:33:09 +0000
+Message-ID: <29154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29143#issuecomment-328284064
-X-GitHub-Login: rrnewton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29154
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!  That does the trick.  I wonder why it wasn't on by default.
+## Issue description
 
-I can't see from where I should have learned that.  (It feels like one small example of the oft-discussed discoverability and UX issues, as described in https://github.com/NixfiOS/nix/issues/684 .)
+`ctypes.util.find_library()` doesn't return anything on Python 3.4 and 3.5. This breaks `python35.pkgs.cffi` which is needed for TensorFlow on Python 3 (prebuilt TensorFlow doesn't support Python 3.6).
 
-The "Appendix A" does not define this command-not-found option.  Should I send a documentation PR that adds it to that appendix?
+### Steps to reproduce
+```
+ nixpkgs git:(master) ✗ nix-build -A python3 
+/nix/store/g8prw6jy2yvrww8kfmsdyzja66dbm0sl-python3-3.6.2
+ nixpkgs git:(master) ✗ result/bin/python
+Python 3.6.2 (default, Jul 17 2017, 03:45:41) 
+[GCC 6.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import ctypes.util
+>>> ctypes.util.find_library("m")
+'libm.so.6'
+>>> 
+ nixpkgs git:(master) ✗ nix-build -A python35
+/nix/store/8lh4pxhhi4cx00pp1zxpz9pqyy44kjm6-python3-3.5.4
+ nixpkgs git:(master) ✗ result/bin/python
+Python 3.5.4 (default, Aug  7 2017, 08:13:11) 
+[GCC 6.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import ctypes.util
+>>> ctypes.util.find_library("m")
+>>> 
+```
+## Technical details
+
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`) e960eb0bf579b1e5afc58a207539d46bf21b7416
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29154
