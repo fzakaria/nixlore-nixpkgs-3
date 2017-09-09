@@ -1,36 +1,15 @@
-From: "timor" <timor.dd@googlemail.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl-Filter-Simple: 0.91 -> 0.94
-Date: Sat, 09 Sep 2017 14:48:39 +0000
-Message-ID: <29152.patch.6e74d6d31951@nixpkgs.nixlore.dev>
-In-Reply-To: <29152@nixpkgs.nixlore.dev>
-References: <29152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glusterfs service: Ensure dirs needed by `glusterfind` exist
+Date: Sat, 09 Sep 2017 14:49:51 +0000
+Message-ID: <29071.c328281837@nixpkgs.nixlore.dev>
+In-Reply-To: <29071@nixpkgs.nixlore.dev>
+References: <29071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29152/commits/6e74d6d31951e55eaecc6b460b9cc7fe6679b2b8
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29071#issuecomment-328281837
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b6ee864e1155..176a88f34f1b 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -5755,10 +5755,10 @@ let self = _self // overrides; _self = with self; {
-   };
- 
-   FilterSimple = buildPerlPackage {
--    name = "Filter-Simple-0.91";
-+    name = "Filter-Simple-0.94";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/S/SM/SMUELLER/Filter-Simple-0.91.tar.gz;
--      sha256 = "c75a4945e94ecfe97e1409f49df036700d2e072e288497e205c4d319a80f694d";
-+      url = mirror://cpan/authors/id/S/SM/SMUELLER/Filter-Simple-0.94.tar.gz;
-+      sha256 = "1lkrgsqaxf595ha1y29gxqqf4kf8cpm5yzr4gg7zngbq1nb0pz6g";
-     };
-     meta = {
-       description = "Simplified source filtering";
+@nh2 you can open a PR with cherry-picked commits against release-17.09 if you like. I can also do the cherry-picks directly if you prefer, but pushing the green button is less work for me :)
