@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] KdeApplications: 17.08.0 --> 17.08.1
-Date: Sat, 09 Sep 2017 16:19:57 +0000
-Message-ID: <29117.r61665921@nixpkgs.nixlore.dev>
-In-Reply-To: <29117@nixpkgs.nixlore.dev>
-References: <29117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupen64plus: 1.5 -> 2.5
+Date: Sat, 09 Sep 2017 16:22:28 +0000
+Message-ID: <29150.c328287478@nixpkgs.nixlore.dev>
+In-Reply-To: <29150@nixpkgs.nixlore.dev>
+References: <29150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29117#pullrequestreview-61665921
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29150#issuecomment-328287478
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Everything looks good, but please retitle your commit to match convention, i.e. `kdeApplications: 17.08.0 -> 17.08.1`.
+I will not test it, but update `meta.homepage` attribute to `http://www.mupen64plus.org/`.
