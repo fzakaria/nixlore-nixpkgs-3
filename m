@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.7.5 -> 1.8.4
-Date: Sat, 09 Sep 2017 22:49:49 +0000
-Message-ID: <29163.c328308067@nixpkgs.nixlore.dev>
-In-Reply-To: <29163@nixpkgs.nixlore.dev>
-References: <29163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] skanlite: init at 2.0.1
+Date: Sat, 09 Sep 2017 23:33:07 +0000
+Message-ID: <29060.c328309694@nixpkgs.nixlore.dev>
+In-Reply-To: <29060@nixpkgs.nixlore.dev>
+References: <29060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29163#issuecomment-328308067
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29060#issuecomment-328309694
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@izuk, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Forkk, @colemickens and @dezgeg to be potential reviewers.
+@pshendry, I didn’t try. TBH, I’m fairly new to actually running NixOS (even though I’ve been following it for ages), so it very much might be that I messed something up.
+
+I also uninstalled the packages from your repo in the mean time. But does Skanlite actually depend on the new verison of sane-backends, or was that just a completely separate change?
