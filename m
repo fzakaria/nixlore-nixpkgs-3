@@ -1,35 +1,46 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "Ruben Maher" <r@rkm.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/transmission: make it possible to use a different home directory
-Date: Sat, 09 Sep 2017 04:36:48 +0000
-Message-ID: <29138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transmission.nix: make it possible to use a different home directory
+Date: Sat, 09 Sep 2017 04:36:49 +0000
+Message-ID: <29138.patch.36dfc7bceb59@nixpkgs.nixlore.dev>
+In-Reply-To: <29138@nixpkgs.nixlore.dev>
+References: <29138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29138/commits/36dfc7bceb59a4c0351f20f24bb00ba33f89f787
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted transmission to put its home dir elsewhere, but currently it's hardcoded as "/var/lib/transmission".
-
-While it's possible to override the user transmission's home dir by something like `users.users.transmission.home = lib.mkForce "/mnt/whatever";` the ExecStart script would still try to create directories at the path specified in this file (`/var/lib/transmission`).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/torrent/transmission.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29138
-base-commit: 6e009edc41e1503efec391e9ee3421b8433c3811
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index 1f319df794b5..dd6b585b7e23 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -6,7 +6,7 @@ let
+   cfg = config.services.transmission;
+   apparmor = config.security.apparmor.enable;
+ 
+-  homeDir = "/var/lib/transmission";
++  homeDir = cfg.home;
+   downloadDir = "${homeDir}/Downloads";
+   incompleteDir = "${homeDir}/.incomplete";
+ 
+@@ -69,6 +69,14 @@ in
+         default = 9091;
+         description = "TCP port number to run the RPC/web interface.";
+       };
++
++      home = mkOption {
++        type = types.path;
++        default = "/var/lib/transmission";
++        description = ''
++          The directory where transmission will create files.
++        '';
++      };
+     };
+   };
+ 
