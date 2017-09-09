@@ -1,27 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firehol: init at 3.1.4, iprange: init at 1.0.3
-Date: Sat, 09 Sep 2017 10:55:10 +0000
-Message-ID: <29125.rc137923793@nixpkgs.nixlore.dev>
-In-Reply-To: <29125.rc137853689@nixpkgs.nixlore.dev>
-References: <29125@nixpkgs.nixlore.dev> <29125.rc137853689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update protobuf and remove old versions
+Date: Sat, 09 Sep 2017 11:38:50 +0000
+Message-ID: <29134.c328271801@nixpkgs.nixlore.dev>
+In-Reply-To: <29134@nixpkgs.nixlore.dev>
+References: <29134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29125#discussion_r137923793
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29134#issuecomment-328271801
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/firehol/default.nix b/pkgs/applications/networking/firehol/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +      +        #        ac_cv_ping_6_opt=yes
-> +      +        #    fi
-> +      +        #    cat conftest.out >&AS_MESSAGE_LOG_FD
-> +      +        #    rm -f conftest.out
-> +      +        #fi
-> +           ])
-> +
-> +           AS_IF([test "x$ac_cv_ping_6_opt" = "xyes"],[
-
-Well, afaik `fireqos` won't start unless you run it as root. So I don't see a problem there.
+Hm, if we backport at least the addition I can then also backport new TensorFlow, maybe along with my other ML-related commits (current packages are somewhat outdated). Not sure about the default (but it'd make backporting other things easier).
