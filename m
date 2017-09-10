@@ -1,40 +1,34 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] syncthing012: update go tags argument
-Date: Sun, 10 Sep 2017 07:31:09 +0000
-Message-ID: <29173.patch.24f5edaebbcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] cockroachdb: build with go1.8 until the next release
+Date: Sun, 10 Sep 2017 07:31:10 +0000
+Message-ID: <29173.patch.29d93f97abf9@nixpkgs.nixlore.dev>
 In-Reply-To: <29173@nixpkgs.nixlore.dev>
 References: <29173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29173/commits/24f5edaebbcc98644d9bf8699343568ffd60aadc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29173/commits/29d93f97abf9c8e87bafde102a1deee326c0fd6e
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/syncthing012/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/syncthing012/default.nix b/pkgs/applications/networking/syncthing012/default.nix
-index 5735dd68bcd2..4b5359555f4a 100644
---- a/pkgs/applications/networking/syncthing012/default.nix
-+++ b/pkgs/applications/networking/syncthing012/default.nix
-@@ -5,8 +5,6 @@ buildGoPackage rec {
-   version = "0.12.15";
-   rev = "v${version}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9eae0c7ecf2d..56eda39f2525 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12008,7 +12008,10 @@ with pkgs;
  
--  buildFlags = "--tags noupgrade,release";
--  
-   goPackagePath = "github.com/syncthing/syncthing";
+   cifs-utils = callPackage ../os-specific/linux/cifs-utils { };
  
-   src = fetchFromGitHub {
-@@ -22,4 +20,8 @@ buildGoPackage rec {
-     # Mostly a cosmetic change
-     sed -i 's,unknown-dev,${version},g' cmd/syncthing/main.go
-   '';
-+
-+  preBuild = ''
-+    export buildFlagsArray+=("-tags" "noupgrade release")
-+  '';
- }
+-  cockroachdb = callPackage ../servers/sql/cockroachdb { };
++  cockroachdb = callPackage ../servers/sql/cockroachdb {
++    # Go 1.9 build fails with "go1.8.* required (see CONTRIBUTING.md)".
++    buildGoPackage = buildGo18Package;
++  };
+ 
+   conky = callPackage ../os-specific/linux/conky ({
+     lua = lua5_1; # conky can use 5.2, but toluapp can not
