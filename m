@@ -1,67 +1,92 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] mfi: remove
-Date: Sun, 10 Sep 2017 13:45:29 +0000
-Message-ID: <29205.patch.6b6ffd5b2165@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] lispPackages.clsql-sqlite3: init
+Date: Sun, 10 Sep 2017 13:45:30 +0000
+Message-ID: <29205.patch.8343a6c7a534@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/6b6ffd5b216553c03e6e650644e3cb2f8539b752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/8343a6c7a534a7ac537cf35923ddd0a7e78936e2
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mfi/default.nix    | 28 ----------------------------
- pkgs/top-level/all-packages.nix |  2 --
- 2 files changed, 30 deletions(-)
- delete mode 100644 pkgs/servers/mfi/default.nix
+ .../quicklisp-to-nix-output/clsql-sqlite3.nix | 31 +++++++++++++++++++
+ .../lisp-modules/quicklisp-to-nix-systems.txt |  1 +
+ .../lisp-modules/quicklisp-to-nix.nix         | 11 +++++++
+ 3 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-sqlite3.nix
 
-diff --git a/pkgs/servers/mfi/default.nix b/pkgs/servers/mfi/default.nix
-deleted file mode 100644
-index e431ca993a90..000000000000
---- a/pkgs/servers/mfi/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ stdenv, fetchurl, unzip }:
--
--stdenv.mkDerivation rec {
--  name = "mfi-controller-${version}";
--  version = "2.1.11";
--
--  src = fetchurl {
--    url = "https://dl.ubnt.com/mfi/${version}/mFi.unix.zip";
--    sha256 = "0b9q6025zf9zjzq8dcmcyai8rslx67g52j41gacxsk9i5dspmw90";
--  };
--
--  buildInputs = [ unzip ];
--
--  dontBuild = true;
--
--  installPhase = ''
--    mkdir -p $out
--    cp -ar conf data dl lib webapps $out
--  '';
--
--  meta = with stdenv.lib; {
--    homepage = http://www.ubnt.com/;
--    description = "Controller for Ubiquiti mFi devices";
--    license = licenses.unfree;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ elitak ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c047f40fef04..85248611fc75 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11332,8 +11332,6 @@ with pkgs;
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-sqlite3.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-sqlite3.nix
+new file mode 100644
+index 000000000000..653adb3d12b3
+--- /dev/null
++++ b/pkgs/development/lisp-modules/quicklisp-to-nix-output/clsql-sqlite3.nix
+@@ -0,0 +1,31 @@
++args @ { fetchurl, ... }:
++rec {
++  baseName = ''clsql-sqlite3'';
++  version = ''clsql-20160208-git'';
++
++  description = ''Common Lisp Sqlite3 Driver'';
++
++  deps = [ args."clsql" args."clsql-uffi" args."uffi" ];
++
++  src = fetchurl {
++    url = ''http://beta.quicklisp.org/archive/clsql/2016-02-08/clsql-20160208-git.tgz'';
++    sha256 = ''0hc97rlfpanp6c1ziis47mrq2fgxbk0h51bhczn8k9xin2qbhhgn'';
++  };
++
++  packageName = "clsql-sqlite3";
++
++  asdFilesToKeep = ["clsql-sqlite3.asd"];
++  overrides = x: x;
++}
++/* (SYSTEM clsql-sqlite3 DESCRIPTION Common Lisp Sqlite3 Driver SHA256
++    0hc97rlfpanp6c1ziis47mrq2fgxbk0h51bhczn8k9xin2qbhhgn URL
++    http://beta.quicklisp.org/archive/clsql/2016-02-08/clsql-20160208-git.tgz
++    MD5 d1da7688361337a7de4fe7452c225a06 NAME clsql-sqlite3 FILENAME
++    clsql-sqlite3 DEPS
++    ((NAME clsql FILENAME clsql) (NAME clsql-uffi FILENAME clsql-uffi)
++     (NAME uffi FILENAME uffi))
++    DEPENDENCIES (clsql clsql-uffi uffi) VERSION clsql-20160208-git SIBLINGS
++    (clsql-aodbc clsql-cffi clsql-mysql clsql-odbc clsql-postgresql-socket
++     clsql-postgresql-socket3 clsql-postgresql clsql-sqlite clsql-tests
++     clsql-uffi clsql)
++    PARASITES NIL) */
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt b/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
+index fab5f2f50488..32ef6367e27a 100644
+--- a/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
++++ b/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
+@@ -38,6 +38,7 @@ cl-smtp
+ clsql
+ clsql-postgresql
+ clsql-postgresql-socket
++clsql-sqlite3
+ clss
+ cl+ssl
+ cl-syntax-annot
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix.nix b/pkgs/development/lisp-modules/quicklisp-to-nix.nix
+index 1047b60f1fcd..22b58895747d 100644
+--- a/pkgs/development/lisp-modules/quicklisp-to-nix.nix
++++ b/pkgs/development/lisp-modules/quicklisp-to-nix.nix
+@@ -1941,6 +1941,17 @@ let quicklisp-to-nix-packages = rec {
+        }));
  
-   meteor = callPackage ../servers/meteor/default.nix { };
  
--  mfi = callPackage ../servers/mfi { };
--
-   minio = callPackage ../servers/minio { };
- 
-   # Backwards compatibility.
++  "clsql-sqlite3" = buildLispPackage
++    ((f: x: (x // (f x)))
++       (qlOverrides."clsql-sqlite3" or (x: {}))
++       (import ./quicklisp-to-nix-output/clsql-sqlite3.nix {
++         inherit fetchurl;
++           "clsql" = quicklisp-to-nix-packages."clsql";
++           "clsql-uffi" = quicklisp-to-nix-packages."clsql-uffi";
++           "uffi" = quicklisp-to-nix-packages."uffi";
++       }));
++
++
+   "clsql-postgresql-socket" = buildLispPackage
+     ((f: x: (x // (f x)))
+        (qlOverrides."clsql-postgresql-socket" or (x: {}))
