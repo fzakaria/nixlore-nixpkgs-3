@@ -1,83 +1,56 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopherclient: init at 2016-10-02
-Date: Sun, 10 Sep 2017 03:05:31 +0000
-Message-ID: <29168.patch.e47543f1be8c@nixpkgs.nixlore.dev>
-In-Reply-To: <29168@nixpkgs.nixlore.dev>
-References: <29168@nixpkgs.nixlore.dev>
+Subject: yubikey-manager tests fail with "dictionary size changed during iteration"
+Date: Sun, 10 Sep 2017 03:06:28 +0000
+Message-ID: <29169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29168/commits/e47543f1be8c33a52fc42e56e008844293ac68be
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29169
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gopher/gopherclient/default.nix           | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/applications/networking/gopher/gopherclient/default.nix
+This appears to have started recently: https://hydra.nixos.org/job/nixpkgs/trunk/yubikey-manager.x86_64-linux
 
-diff --git a/pkgs/applications/networking/gopher/gopherclient/default.nix b/pkgs/applications/networking/gopher/gopherclient/default.nix
-new file mode 100644
-index 000000000000..b233ca4ab475
---- /dev/null
-+++ b/pkgs/applications/networking/gopher/gopherclient/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, buildGoPackage, fetchgit, makeWrapper, pkgconfig, qtbase, qtdeclarative, qtwebengine }:
-+
-+buildGoPackage rec {
-+  name = "gopherclient-${version}";
-+  version = "2016-10-02";
-+  rev = "91c41b5542d08001636708e2a5054521a6004702";
-+
-+  goPackagePath = "github.com/prologic/gopherclient";
-+
-+  src = fetchgit {
-+    inherit rev;
-+    url = "https://github.com/prologic/gopherclient";
-+    sha256 = "0b1gvxhv4zg930hvric9mmbfp0lnww0sqlkkfbzfkif3wz9ni5y9";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper pkgconfig ];
-+
-+  buildInputs = [ qtbase qtdeclarative qtwebengine ];
-+
-+  preBuild = ''
-+    # Generate gopherclient resources with genqrc.
-+    ln -s ${goPackagePath}/vendor/gopkg.in go/src/
-+    GOBIN="$(pwd)" go install -v gopkg.in/qml.v1/cmd/genqrc
-+    PATH="$(pwd):$PATH" go generate ${goPackagePath}
-+  '';
-+
-+  NIX_CFLAGS_COMPILE = [
-+    # go-qml needs private Qt headers.
-+    "-I${qtbase.dev}/include/QtCore/${qtbase.version}"
-+  ];
-+
-+  postInstall = ''
-+    # https://github.com/prologic/gopherclient/#usage
-+    wrapProgram $bin/bin/gopherclient --prefix GODEBUG , cgocheck=0
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/prologic/gopherclient;
-+    description = "Gopher Qt GUI client";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ orivej ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c92cb0ea627..61fa564770ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14321,6 +14321,8 @@ with pkgs;
- 
-   gopher = callPackage ../applications/networking/gopher/gopher { };
- 
-+  gopherclient = libsForQt5.callPackage ../applications/networking/gopher/gopherclient { };
-+
-   gpa = callPackage ../applications/misc/gpa { };
- 
-   gpicview = callPackage ../applications/graphics/gpicview {
+I'm disabling the tests for now but I'm guessing something changed in the python infrastructure that would have caused that.
+```
+  File "nix_run_setup.py", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 63, in <module>
+    'Topic :: Utilities'
+  File "/private/var/folders/6j/566zczg137j_zbvhjh2zcpr80000gn/T/nix-build-python2.7-yubikey-manager-0.4.0.drv-2/yubikey-manager-0.4.0/ykman/yubicommon/setup/__init__.py", line 124, in setup
+    return _setup(**kwargs)
+  File "/nix/store/w8zld7z4gq4b36z0szgrh6yv5zi30915-python-2.7.13/lib/python2.7/distutils/core.py", line 151, in setup
+    dist.run_commands()
+  File "/nix/store/w8zld7z4gq4b36z0szgrh6yv5zi30915-python-2.7.13/lib/python2.7/distutils/dist.py", line 953, in run_commands
+    self.run_command(cmd)
+  File "/nix/store/w8zld7z4gq4b36z0szgrh6yv5zi30915-python-2.7.13/lib/python2.7/distutils/dist.py", line 972, in run_command
+    cmd_obj.run()
+  File "/nix/store/j6mdcbimr51ac4an2isad9f3y1xl0hi5-python2.7-bootstrapped-pip-9.0.1/lib/python2.7/site-packages/setuptools/command/test.py", line 215, in run
+    self.run_tests()
+  File "/nix/store/j6mdcbimr51ac4an2isad9f3y1xl0hi5-python2.7-bootstrapped-pip-9.0.1/lib/python2.7/site-packages/setuptools/command/test.py", line 238, in run_tests
+    **exit_kwarg
+  File "/nix/store/w8zld7z4gq4b36z0szgrh6yv5zi30915-python-2.7.13/lib/python2.7/unittest/main.py", line 94, in __init__
+    self.parseArgs(argv)
+  File "/nix/store/w8zld7z4gq4b36z0szgrh6yv5zi30915-python-2.7.13/lib/python2.7/unittest/main.py", line 149, in parseArgs
+    self.createTests()
+  File "/nix/store/w8zld7z4gq4b36z0szgrh6yv5zi30915-python-2.7.13/lib/python2.7/unittest/main.py", line 158, in createTests
+    self.module)
+  File "/nix/store/w8zld7z4gq4b36z0szgrh6yv5zi30915-python-2.7.13/lib/python2.7/unittest/loader.py", line 130, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+  File "/nix/store/w8zld7z4gq4b36z0szgrh6yv5zi30915-python-2.7.13/lib/python2.7/unittest/loader.py", line 103, in loadTestsFromName
+    return self.loadTestsFromModule(obj)
+  File "/nix/store/j6mdcbimr51ac4an2isad9f3y1xl0hi5-python2.7-bootstrapped-pip-9.0.1/lib/python2.7/site-packages/setuptools/command/test.py", line 43, in loadTestsFromModule
+    tests.append(self.loadTestsFromName(submodule))
+  File "/nix/store/w8zld7z4gq4b36z0szgrh6yv5zi30915-python-2.7.13/lib/python2.7/unittest/loader.py", line 91, in loadTestsFromName
+    module = __import__('.'.join(parts_copy))
+  File "/nix/store/w8zld7z4gq4b36z0szgrh6yv5zi30915-python-2.7.13/lib/python2.7/test/regrtest.py", line 184, in <module>
+    for module in sys.modules.itervalues():
+RuntimeError: dictionary changed size during iteration
+```
+cc @benley @FRidh
+
+Edit: the `doCheck = false` is in https://github.com/NixOS/nixpkgs/commit/15502421c72de368f23ee13f1df56ebb1f424935
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29169
