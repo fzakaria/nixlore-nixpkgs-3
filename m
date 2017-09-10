@@ -1,45 +1,33 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "gwitmond" <gwitmond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: llvmPackages_39.stdenv cannot find libstdc++
-Date: Sun, 10 Sep 2017 13:42:24 +0000
-Message-ID: <29204@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Silently ignored networking.nameservers setting #29202
+Date: Sun, 10 Sep 2017 13:44:19 +0000
+Message-ID: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29204
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205
+X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+It's better to break with a comment than to silently ignore a user's setting.
 
-In Nixpkgs 17.09, `clang++` 3.9 cannot find libstdc++ headers:
-```
-$ nix-build -E 'with import <nixpkgs> {}; llvmPackages_39.stdenv.mkDerivation { name = "foo"; buildCommand = "echo \"#include <vector>\" > foo.cc; clang++ -c foo.cc -o $out"; }' -I nixpkgs=channel:nixos-17.09
-these derivations will be built:
-  /nix/store/m6cngdi7krryn25cm7bvgildpkjmi7bv-foo.drv
-building path(s) '/nix/store/9c9dpbpdbkvpn1m8f6pgqzpygsxacw2j-foo'
-building '/nix/store/m6cngdi7krryn25cm7bvgildpkjmi7bv-foo.drv'...
-foo.cc:1:10: fatal error: 'vector' file not found
-#include <vector>
-         ^
-1 error generated.
-builder for '/nix/store/m6cngdi7krryn25cm7bvgildpkjmi7bv-foo.drv' failed with exit code 1
-error: build of '/nix/store/m6cngdi7krryn25cm7bvgildpkjmi7bv-foo.drv' failed
-```
-This does work correctly with Clang 4.0 in 17.09, or Clang 3.9 in 17.03.
+###### Motivation for this change
 
-Setting `NIX_DEBUG=1` shows that the cc-wrapper is not adding the appropriate `-B` flags pointing to libstdc++ in gcc.
+The networking configuration set the resolver configuration (/etc/resolv.conf) to use 127.0.0.1 as the nameserver when the services.bind.enable is set to true. Or when services.dnsmasq.resolveLocalQueries is enabled.
 
-### Steps to reproduce
+This PR adds an assertion to verify if the user set the networking.nameservers options when either service is enabled. This makes it clear that the user cannot set the nameservers for the resolver.
 
-See above.
 
-## Technical details
+###### Things done
 
-* System: NixOS 17.03
-* Nix version: 1.12pre
-* Nixpkgs version: 17.09beta285.b50193f0ca
-* Sandboxing enabled: no
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+
+- [ ] Tested according to 'steps to reproduce' in issue #29202.`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29204
+GitHub: https://github.com/NixOS/nixpkgs/pull/29205
+base-commit: 07425e43edc92ee20cd72ba363c742a169cc440a
