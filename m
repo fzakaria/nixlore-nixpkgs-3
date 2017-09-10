@@ -1,34 +1,61 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "timor" <timor.dd@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpich2: 1.4 -> 3.2
-Date: Sun, 10 Sep 2017 12:07:16 +0000
-Message-ID: <29196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpich2: 1.4 -> 3.2
+Date: Sun, 10 Sep 2017 12:07:17 +0000
+Message-ID: <29196.patch.362c84227332@nixpkgs.nixlore.dev>
+In-Reply-To: <29196@nixpkgs.nixlore.dev>
+References: <29196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29196/commits/362c84227332dddf536238e75acb7fd1c646714a
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Encountered this as a dependency while trying to upgrade ParaView to a newer version.
-
-###### Things done
-
-Built locally.  Did not test any of the existing packages which might depend on that.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mpich2/default.nix | 26 ++++---------------
+ 1 file changed, 5 insertions(+), 21 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29196
-base-commit: decaa2e7bf88b27fbebeda72e69c032533afb0a8
+diff --git a/pkgs/development/libraries/mpich2/default.nix b/pkgs/development/libraries/mpich2/default.nix
+index b80d549931c6..d400712a6f9b 100644
+--- a/pkgs/development/libraries/mpich2/default.nix
++++ b/pkgs/development/libraries/mpich2/default.nix
+@@ -1,33 +1,17 @@
+ { stdenv, fetchurl, python, perl, gfortran }:
+ 
+-let version = "1.4"; in
+-stdenv.mkDerivation {
+-  name = "mpich2-${version}";
++stdenv.mkDerivation  rec {
++  name = "mpich-${version}";
++  version = "3.2";
+ 
+   src = fetchurl {
+-    url = "http://www.mcs.anl.gov/research/projects/mpich2/downloads/tarballs/${version}/mpich2-${version}.tar.gz";
++    url = "http://www.mpich.org/static/downloads/3.2/mpich-3.2.tar.gz";
+     sha256 = "0bvvk4n9g4rmrncrgs9jnkcfh142i65wli5qp1akn9kwab1q80z6";
+   };
+ 
+   configureFlags = "--enable-shared --enable-sharedlib";
+ 
+-  buildInputs = [ python perl gfortran ];
+-  propagatedBuildInputs = stdenv.lib.optional (stdenv ? glibc) stdenv.glibc;
+-
+-  patchPhase =
+-    '' for i in $(find -type f -not -name Makefile.\*)
+-       do
+-         if grep -q /usr/bin/env "$i"
+-         then
+-             interpreter="$(cat $i | grep /usr/bin/env | sed -'es|^.*/usr/bin/env \([^ ]\+\).*$|\1|g')"
+-             echo "file \`$i' -> interpreter \`$interpreter'"
+-             path="$(type -P $interpreter)"
+-             echo "\`/usr/bin/env $interpreter' -> \`$path' in \`$i'..."
+-             sed -i "$i" -e "s|/usr/bin/env $interpreter|$path|g"
+-         fi
+-       done
+-       true
+-    '';
++  buildInputs = [ perl gfortran ];
+ 
+   meta = {
+     description = "Implementation of the Message Passing Interface (MPI) standard";
