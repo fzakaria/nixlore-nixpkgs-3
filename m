@@ -1,31 +1,46 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python.pkgs.jsonnet: disable for Python 3
-Date: Sun, 10 Sep 2017 13:44:58 +0000
-Message-ID: <29205.patch.785d7f234964@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python.pkgs.koji: fix build
+Date: Sun, 10 Sep 2017 13:44:59 +0000
+Message-ID: <29205.patch.c7299ea37b13@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/785d7f2349642f8130b185bbc86c3c3f4ce7ecc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/c7299ea37b13192808f265524b127f7139c56277
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/koji/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 77c43d6f3d20..23c53798e178 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11146,6 +11146,8 @@ in {
+diff --git a/pkgs/development/python-modules/koji/default.nix b/pkgs/development/python-modules/koji/default.nix
+index d43e56781a7b..5c14fa05af67 100644
+--- a/pkgs/development/python-modules/koji/default.nix
++++ b/pkgs/development/python-modules/koji/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, buildPythonPackage, pycurl }:
++{ stdenv, fetchurl, buildPythonPackage, pycurl, isPy3k }:
  
-   jsonnet = buildPythonPackage {
-     inherit (pkgs.jsonnet) name src;
-+    # Python 3 is not yet supported https://github.com/google/jsonnet/pull/335
-+    disabled = isPy3k;
+ buildPythonPackage rec {
+   pname = "koji";
+@@ -7,12 +7,15 @@ buildPythonPackage rec {
+   format = "other";
+ 
+   src = fetchurl {
+-    url = "https://fedorahosted.org/released/koji/koji-1.8.0.tar.bz2";
+-    sha256 = "10dph209h4jgajb5jmbjhqy4z4hd22i7s2d93vm3ikdf01i8iwf1";
++    url = "https://github.com/koji-project/koji/archive/koji-1.8.0.tar.gz";
++    sha256 = "17rkipdxccdccbbb70f9wx91cq9713psmq23j7lgb4mlnwan926h";
    };
  
-   jupyter_client = callPackage ../development/python-modules/jupyter_client { };
+   propagatedBuildInputs = [ pycurl ];
+ 
++  # Judging from SyntaxError
++  disabled = isPy3k;
++
+   makeFlags = "DESTDIR=$(out)";
+ 
+   postInstall = ''
