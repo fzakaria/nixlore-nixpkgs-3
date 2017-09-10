@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.ghcWithPackages fails to add ghc packages
-Date: Sun, 10 Sep 2017 18:38:21 +0000
-Message-ID: <29164.closed.1505068701@nixpkgs.nixlore.dev>
-In-Reply-To: <29164@nixpkgs.nixlore.dev>
-References: <29164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: introduce failOnAllWarnings
+Date: Sun, 10 Sep 2017 18:39:30 +0000
+Message-ID: <29194.merged.1505068770@nixpkgs.nixlore.dev>
+In-Reply-To: <29194@nixpkgs.nixlore.dev>
+References: <29194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29194
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as b60fca2edbccb4b31e478b91b748502f62cd9080.
