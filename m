@@ -1,73 +1,50 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] mitmproxy: fix build
-Date: Sun, 10 Sep 2017 13:45:04 +0000
-Message-ID: <29205.patch.a3e524054fcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] toot: 0.8.0 -> 0.13.0
+Date: Sun, 10 Sep 2017 13:45:05 +0000
+Message-ID: <29205.patch.5e64cc6cf0d0@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/a3e524054fcb129a71c4bf35cffba67e983fe1af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/5e64cc6cf0d077499b10dd40b6bd9918ebf352e2
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-which was broken after the cryptography bump to 2.x.
-
-cc maintainer @fpletz
 ---
- pkgs/tools/networking/mitmproxy/default.nix | 29 ++++++++++++++++++---
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/toot/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/mitmproxy/default.nix b/pkgs/tools/networking/mitmproxy/default.nix
-index 2d24a2973f28..db01b012a14d 100644
---- a/pkgs/tools/networking/mitmproxy/default.nix
-+++ b/pkgs/tools/networking/mitmproxy/default.nix
-@@ -1,6 +1,27 @@
--{ stdenv, fetchpatch, fetchFromGitHub, python3Packages, glibcLocales }:
-+{ stdenv, fetchpatch, fetchFromGitHub, python3, glibcLocales }:
+diff --git a/pkgs/applications/misc/toot/default.nix b/pkgs/applications/misc/toot/default.nix
+index 4f66d7167e10..0342722c7f7c 100644
+--- a/pkgs/applications/misc/toot/default.nix
++++ b/pkgs/applications/misc/toot/default.nix
+@@ -1,19 +1,25 @@
+ { stdenv, fetchFromGitHub, pythonPackages }:
  
--python3Packages.buildPythonPackage rec {
-+let
-+  p = python3.override {
-+    packageOverrides = self: super: {
-+      cryptography = super.cryptography.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.8.2";
-+        name = "${oldAttrs.pname}-${version}";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "8e88ebac371a388024dab3ccf393bf3c1790d21bc3c299d5a6f9f83fb823beda";
-+        };
-+      });
-+      cryptography_vectors = super.cryptography_vectors.overridePythonAttrs (oldAttrs: rec {
-+        version = self.cryptography.version;
-+        name = "${oldAttrs.pname}-${version}";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "00daa04c9870345f56605d91d7d4897bc1b16f6fff7c74cb602b08ef16c0fb43";
-+        };
-+      });
-+    };
-+  };
-+in p.pkgs.buildPythonPackage rec {
-   baseName = "mitmproxy";
-   name = "${baseName}-${version}";
-   version = "2.0.2";
-@@ -33,7 +54,7 @@ python3Packages.buildPythonPackage rec {
-     LC_CTYPE=en_US.UTF-8 pytest -k 'not test_echo'
-   '';
+ pythonPackages.buildPythonApplication rec {
+-  version = "0.8.0";
++  version = "0.13.0";
+   name    = "toot-${version}";
  
--  propagatedBuildInputs = with python3Packages; [
-+  propagatedBuildInputs = with p.pkgs; [
-     blinker click certifi construct cryptography
-     cssutils editorconfig h2 html2text hyperframe
-     jsbeautifier kaitaistruct passlib pyasn1 pyopenssl
-@@ -41,7 +62,7 @@ python3Packages.buildPythonPackage rec {
-     urwid watchdog brotlipy sortedcontainers
-   ];
+   src = fetchFromGitHub {
+     owner  = "ihabunek";
+     repo   = "toot";
+     rev    = "${version}";
+-    sha256 = "1y1jz4f53njq94zab0icf7jhd4jp10ywm508l4lw6spb69wr7rdy";
++    sha256 = "0gbsq43qv5qg4avx7czs57k40m8lzh8f1z5yizqqc7r02p2sacnc";
+   };
  
--  buildInputs = with python3Packages; [
-+  buildInputs = with p.pkgs; [
-     beautifulsoup4 flask pytz pytest pytestrunner protobuf3_2 glibcLocales
-   ];
++  checkInputs = with pythonPackages; [ pytest ];
++
+   propagatedBuildInputs = with pythonPackages;
+     [ requests beautifulsoup4 future ];
  
++  checkPhase = ''
++    py.test
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Mastodon CLI interface";
+     homepage    = "https://github.com/ihabunek/toot";
