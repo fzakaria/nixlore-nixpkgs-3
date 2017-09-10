@@ -1,22 +1,15 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] znc: open firewall with configured port
-Date: Sun, 10 Sep 2017 10:43:28 +0000
-Message-ID: <29171.rc137946110@nixpkgs.nixlore.dev>
-In-Reply-To: <29171.rc137942989@nixpkgs.nixlore.dev>
-References: <29171@nixpkgs.nixlore.dev> <29171.rc137942989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: 2.1.2 -> 2.1.3
+Date: Sun, 10 Sep 2017 10:44:16 +0000
+Message-ID: <29179.c328334469@nixpkgs.nixlore.dev>
+In-Reply-To: <29179@nixpkgs.nixlore.dev>
+References: <29179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29171#discussion_r137946110
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29179#issuecomment-328334469
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
-> @@ -350,6 +350,8 @@ in
->  
->    config = mkIf cfg.enable {
->  
-> +    networking.firewall.allowedTCPPorts = [ cfg.port ];
-
-That makes sense. I've added an `openFirewall` option like the one in the Redis configuration.
+Okay, with these changes applied my build is running now. Although I had to remove the patch as mentioned earlier. Will push my changes for you to review as soon as my build succeeded! Thanks for your suggestions!
