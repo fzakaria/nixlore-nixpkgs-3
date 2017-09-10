@@ -1,45 +1,27 @@
-From: "Markus Mueller" <john.subscriber@markus.institute>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] desmume: fix build with gcc6 by adding debian patch
-Date: Sun, 10 Sep 2017 14:56:15 +0000
-Message-ID: <29207.patch.55b5a94d845f@nixpkgs.nixlore.dev>
-In-Reply-To: <29207@nixpkgs.nixlore.dev>
-References: <29207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NixOS Manual: document assertions and warnings
+Date: Sun, 10 Sep 2017 14:56:55 +0000
+Message-ID: <29206.rc137951513@nixpkgs.nixlore.dev>
+In-Reply-To: <29206.patch.d18081e2e921@nixpkgs.nixlore.dev>
+References: <29206@nixpkgs.nixlore.dev> <29206.patch.d18081e2e921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29207/commits/55b5a94d845ff46d7d03ccdc08557c6cce048c8e
-X-GitHub-Login: markus2342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29206#discussion_r137951513
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian also removed the package in testing when building
-with gcc7.
----
- pkgs/misc/emulators/desmume/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/development/assertions.xml b/nixos/doc/manual/development/assertions.xml
+> @@ -0,0 +1,81 @@
+> [...]
+> +<programlisting>
+> +<![CDATA[
+> +{
+> +  config.warnings = [
+> +        "Importing <nixpkgs/nixos/modules/programs/virtualbox.nix> is "
+> +      + "deprecated, please use `virtualisation.virtualbox.host.enable = true' "
+> +      + "instead." ];
+> +  config.virtualisation.virtualbox.host.enable = true;
 
-diff --git a/pkgs/misc/emulators/desmume/default.nix b/pkgs/misc/emulators/desmume/default.nix
-index 02964d0232f5..3e7b033b5788 100644
---- a/pkgs/misc/emulators/desmume/default.nix
-+++ b/pkgs/misc/emulators/desmume/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl
-+{ stdenv, fetchurl, fetchpatch
- , pkgconfig, libtool, intltool
- , libXmu
- , lua
-@@ -18,6 +18,14 @@ stdenv.mkDerivation rec {
-     sha256 = "15l8wdw3q61fniy3h93d84dnm6s4pyadvh95a0j6d580rjk4pcrs";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "gcc6_fixes.patch";
-+      url = "https://anonscm.debian.org/viewvc/pkg-games/packages/trunk/desmume/debian/patches/gcc6_fixes.patch?revision=15925";
-+      sha256 = "0j3fmxz0mfb3f4biks03pyz8f9hy958ks6qplisl60rzq9v9qpks";
-+     })
-+  ];
-+
-   buildInputs =
-   [ pkgconfig libtool intltool libXmu lua agg alsaLib soundtouch
-     openal desktop_file_utils gtk2 gtkglext libglade pangox_compat
+Even though this is example is very concise, having the same structure here as below for assertions would be more clearer I think.
