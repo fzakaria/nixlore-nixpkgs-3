@@ -1,30 +1,32 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] haskell-aeson-compat: use latest version when building with ghc 8.2.x
-Date: Sun, 10 Sep 2017 13:45:48 +0000
-Message-ID: <29205.patch.e1c5e81b9074@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] haskell-aws: jailbreak when building with ghc-8.2.x
+Date: Sun, 10 Sep 2017 13:45:49 +0000
+Message-ID: <29205.patch.e8826a9ac485@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/e1c5e81b9074d76f85bb9111f792cb95da82dbdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/e8826a9ac4856bc4f29fa4b535749d2797ad2d69
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, disable test suite to avoid depending on QuickCheck 2.10.*.
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-index fc0c34f03971..ddc32b74ec62 100644
+index ddc32b74ec62..a3337bbb3519 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-@@ -67,5 +67,6 @@ self: super: {
+@@ -63,6 +63,9 @@ self: super: {
+   protolude = doJailbreak super.protolude;
+   quickcheck-instances = doJailbreak super.quickcheck-instances;
+ 
++  # https://github.com/aristidb/aws/issues/238
++  aws = doJailbreak super.aws;
++
+   # LTS-9 versions do not compile.
    path = dontCheck super.path;
    path-io = super.path-io_1_3_3;
-   trifecta = super.trifecta_1_7_1_1;
-+  aeson-compat = dontCheck super.aeson-compat_0_3_7_1;  # test suite needs QuickCheck 2.10.*
- 
- }
