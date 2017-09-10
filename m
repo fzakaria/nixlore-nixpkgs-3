@@ -1,59 +1,70 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] dict: enable the default upstream server so the client works out of the box
-Date: Sun, 10 Sep 2017 13:45:26 +0000
-Message-ID: <29205.patch.41e7e1304ea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] v8: remove 3.14.5.10
+Date: Sun, 10 Sep 2017 13:45:27 +0000
+Message-ID: <29205.patch.9ee572745994@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/41e7e1304ea61e9bd4948e3f4a299c85522a15b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/9ee572745994723447ceacffb87113753b616ab9
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+was only used by mongodb248
 ---
- pkgs/servers/dict/default.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/v8/3.14.nix | 28 --------------------------
+ pkgs/top-level/all-packages.nix        |  4 ----
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/development/libraries/v8/3.14.nix
 
-diff --git a/pkgs/servers/dict/default.nix b/pkgs/servers/dict/default.nix
-index ee0477734c2f..0e6c39ec9245 100644
---- a/pkgs/servers/dict/default.nix
-+++ b/pkgs/servers/dict/default.nix
-@@ -1,22 +1,31 @@
- { stdenv, fetchurl, which, bison, flex, libmaa, zlib, libtool }:
+diff --git a/pkgs/development/libraries/v8/3.14.nix b/pkgs/development/libraries/v8/3.14.nix
+deleted file mode 100644
+index fee0f868ea92..000000000000
+--- a/pkgs/development/libraries/v8/3.14.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ stdenv, callPackage, fetchFromGitHub, python, ... } @ args:
+-with stdenv.lib;
+-let
+-  version = "3.14.5.10";
+-  sha256 = "08vhl84166x13b3cbx8y0g99yqx772zd33gawsa1nxqkyrykql6k";
+-in
+-(callPackage ./generic.nix (args // {
+-  inherit version sha256;
+-})).overrideDerivation (oldAttrs:{
+-  patchPhase = [
+-    oldAttrs.patchPhase
+-    "sed -i 's,#!/usr/bin/python,#!${python}/bin/python,' build/gyp_v8"
+-  ];
+-
+-  # http://code.google.com/p/v8/issues/detail?id=2149
+-  NIX_CFLAGS_COMPILE = concatStringsSep " " [
+-    oldAttrs.NIX_CFLAGS_COMPILE
+-    "-Wno-unused-local-typedefs"
+-    "-Wno-aggressive-loop-optimizations"
+-  ];
+-
+-  src = fetchFromGitHub {
+-    owner = "v8";
+-    repo = "v8";
+-    rev = "${version}";
+-    inherit sha256;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4087896d1230..c047f40fef04 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10630,10 +10630,6 @@ with pkgs;
+     gnutls = gnutls;
+   });
  
- stdenv.mkDerivation rec {
--  version = "1.12.1";
-   name = "dictd-${version}";
-+  version = "1.12.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/dict/dictd-${version}.tar.gz";
-     sha256 = "0min6v60b6z5mrymyjfwzx8nv6rdm8pd8phlwl6v2jl5vkngcdx2";
-   };
- 
--  buildInputs = [ flex bison which libmaa zlib libtool ];
-+  buildInputs = [ libmaa zlib ];
-+
-+  nativeBuildInputs = [ bison flex libtool which ];
-+
-+  enableParallelBuilding = true;
- 
-   patchPhase = "patch -p0 < ${./buildfix.diff}";
--  configureFlags = "--datadir=/var/run/current-system/share/dictd";
-+  configureFlags = [
-+    "--enable-dictorg"
-+    "--datadir=/run/current-system/share/dictd"
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "Dict protocol server and client";
--    maintainers = [ maintainers.mornfall ];
--    platforms = platforms.linux;
-+    homepage    = http://www.dict.org;
-+    license     = licenses.gpl2;
-+    maintainers = with maintainers; [ mornfall ];
-+    platforms   = platforms.linux;
-   };
- }
+-  v8_3_14 = callPackage ../development/libraries/v8/3.14.nix {
+-    inherit (python2Packages) python gyp;
+-  };
+-
+   v8_3_16_14 = callPackage ../development/libraries/v8/3.16.14.nix {
+     inherit (python2Packages) python gyp;
+     cctools = darwin.cctools;
