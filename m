@@ -1,37 +1,30 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "Thomas Bach" <hacking@babibo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Minor fixes plus rework of submodule section
-Date: Sun, 10 Sep 2017 01:16:40 +0000
-Message-ID: <29166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] manual: `name' is not an argument for `mkOption'
+Date: Sun, 10 Sep 2017 01:16:41 +0000
+Message-ID: <29166.patch.98792037c772@nixpkgs.nixlore.dev>
+In-Reply-To: <29166@nixpkgs.nixlore.dev>
+References: <29166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29166/commits/98792037c772b89f328d2e405136cc96e4a48ab1
 X-GitHub-Login: fuzzy-id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The minor fixes should be sefl-explanatory.
-
-The submodule section was a bit awkward to read. (See comment to commit 48a4.) I also tried to correct the use of literal submodule, i.e. wrapping it into `<submodule>` tags when it referred to the submodule type and not the submodule concept. Not sure if I got that completely right, though.
-
-I had to edit the first two examples. Please review them carefully.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/development/option-types.xml | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29166
-base-commit: 6a17c5a46c933deb6c856be8602ea9f5d6560e98
+diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
+index 441393c98276..b8e3ea774a71 100644
+--- a/nixos/doc/manual/development/option-types.xml
++++ b/nixos/doc/manual/development/option-types.xml
+@@ -175,7 +175,6 @@
+ <example xml:id='ex-submodule-direct'><title>Directly defined submodule</title>
+ <screen>
+ options.mod = mkOption {
+-  name = "mod";
+   description = "submodule example";
+   type = with types; listOf (submodule {
+     options = {
