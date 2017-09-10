@@ -1,62 +1,62 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] pythonPackages.pyjwkest: init at 1.3.2
-Date: Sun, 10 Sep 2017 13:44:23 +0000
-Message-ID: <29205.patch.3909871991bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] pythonPackages.django-ipware: init at 1.1.6
+Date: Sun, 10 Sep 2017 13:44:24 +0000
+Message-ID: <29205.patch.c7031704f53c@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/3909871991bb346fe659846a077d779b1be6b2f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/c7031704f53c68e2f4b4afeb3cd6eb373a7949d0
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyjwkest/default.nix       | 23 +++++++++++++++++++
+ .../python-modules/django-ipware/default.nix  | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyjwkest/default.nix
+ create mode 100644 pkgs/development/python-modules/django-ipware/default.nix
 
-diff --git a/pkgs/development/python-modules/pyjwkest/default.nix b/pkgs/development/python-modules/pyjwkest/default.nix
+diff --git a/pkgs/development/python-modules/django-ipware/default.nix b/pkgs/development/python-modules/django-ipware/default.nix
 new file mode 100644
-index 000000000000..03cea021be8c
+index 000000000000..c4d993ac03ba
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyjwkest/default.nix
++++ b/pkgs/development/python-modules/django-ipware/default.nix
 @@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi,
-+  future, pycryptodomex, pytest, requests, six
-+}:
++{ lib, buildPythonPackage, fetchPypi, django }:
 +
 +buildPythonPackage rec {
-+  pname = "pyjwkest";
++  pname = "django-ipware";
 +  name = "${pname}-${version}";
-+  version = "1.3.2";
++  version = "1.1.6";
 +
 +  meta = {
-+    description = "Implementation of JWT, JWS, JWE and JWK";
-+    homepage = https://github.com/rohe/pyjwkest;
-+    license = lib.licenses.asl20;
++    description = "A Django application to retrieve user's IP address";
++    homepage = https://github.com/un33k/django-ipware;
++    license = lib.licenses.mit;
 +  };
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "11rrswsmma3wzi2qnmq929323yc6i9fkjsv8zr7b3vajd72yr49d";
++    sha256 = "00zah4g2h93nbsijz556j97v9qkn9sxcia1a2wrwdwnav2fhzack";
 +  };
 +
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ future pycryptodomex requests six ];
++  propagatedBuildInputs = [ django ];
++
++  # django.core.exceptions.ImproperlyConfigured: Requested setting IPWARE_TRUSTED_PROXY_LIST, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
++  doCheck = false;
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c663ca4f957e..a477991d9617 100644
+index a477991d9617..e4e3cd5261f6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -251,6 +251,8 @@ in {
-     libglade = pkgs.gnome2.libglade;
-   };
+@@ -8634,6 +8634,8 @@ in {
  
-+  pyjwkest = callPackage ../development/python-modules/pyjwkest { };
+   django_guardian = callPackage ../development/python-modules/django_guardian.nix { };
+ 
++  django-ipware = callPackage ../development/python-modules/django-ipware { };
 +
-   pyqt4 = callPackage ../development/python-modules/pyqt/4.x.nix {
-     pythonPackages = self;
-   };
+   django_polymorphic = callPackage ../development/python-modules/django-polymorphic { };
+ 
+   django_tagging = callPackage ../development/python-modules/django_tagging { };
