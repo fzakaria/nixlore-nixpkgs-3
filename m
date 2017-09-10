@@ -1,33 +1,37 @@
-From: "markus2342" <markus2342@users.noreply.github.com>
+From: "Markus Mueller" <john.subscriber@markus.institute>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] oprofile: 1.1.0 -> 1.2.0
-Date: Sun, 10 Sep 2017 09:35:25 +0000
-Message-ID: <29185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] oprofile: 1.1.0 -> 1.2.0
+Date: Sun, 10 Sep 2017 09:35:26 +0000
+Message-ID: <29185.patch.79f13f19f076@nixpkgs.nixlore.dev>
+In-Reply-To: <29185@nixpkgs.nixlore.dev>
+References: <29185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29185/commits/79f13f19f076df4b3f8e1d31b42449ee2c481353
 X-GitHub-Login: markus2342
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The build failed for release 17.09 . The newer version includes bug fixes when compiling with newer gcc version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes build with newer gcc versions.
 ---
+ pkgs/development/tools/profiling/oprofile/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29185
-base-commit: 5dcf5d6d050ae1f155573631aa0305f34284118b
+diff --git a/pkgs/development/tools/profiling/oprofile/default.nix b/pkgs/development/tools/profiling/oprofile/default.nix
+index 063b0375fc7d..4c2a7b241b7f 100644
+--- a/pkgs/development/tools/profiling/oprofile/default.nix
++++ b/pkgs/development/tools/profiling/oprofile/default.nix
+@@ -5,11 +5,11 @@
+ assert withGUI -> qt4 != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "oprofile-1.1.0";
++  name = "oprofile-1.2.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/oprofile/${name}.tar.gz";
+-    sha256 = "0v1nn38h227bgxjwqf22rjp2iqgjm4ls3gckzifks0x6w5nrlxfg";
++    sha256 = "0zd5ih6gmm1pkqavd9laa93iff7qv5jkbfjznhlyxl5p826gk5gb";
+   };
+ 
+   buildInputs = [ binutils zlib popt pkgconfig linuxHeaders libiberty_static ]
