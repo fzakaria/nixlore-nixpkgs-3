@@ -1,66 +1,60 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] pythonPackages.marshmallow: init at 2.13.5
-Date: Sun, 10 Sep 2017 13:44:35 +0000
-Message-ID: <29205.patch.b696d6c90db5@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] pythonPackages.fn: init at 0.4.3
+Date: Sun, 10 Sep 2017 13:44:36 +0000
+Message-ID: <29205.patch.7a337231552d@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/b696d6c90db5ebb40cd4b9a9d58f2cadd4441267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/7a337231552d90c6c91ac4bc1edd4950b5d8c5ef
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/marshmallow/default.nix    | 27 +++++++++++++++++++
+ .../development/python-modules/fn/default.nix | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/marshmallow/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fn/default.nix
 
-diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
+diff --git a/pkgs/development/python-modules/fn/default.nix b/pkgs/development/python-modules/fn/default.nix
 new file mode 100644
-index 000000000000..17325d3204d0
+index 000000000000..d286459b1377
 --- /dev/null
-+++ b/pkgs/development/python-modules/marshmallow/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchPypi,
-+  dateutil, simplejson
-+}:
++++ b/pkgs/development/python-modules/fn/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "marshmallow";
++  pname = "fn";
 +  name = "${pname}-${version}";
-+  version = "2.13.5";
++  version = "0.4.3";
 +
 +  meta = {
-+    homepage = "https://github.com/marshmallow-code/marshmallow";
 +    description = ''
-+      A lightweight library for converting complex objects to and from
-+      simple Python datatypes.
++      Functional programming in Python: implementation of missing
++      features to enjoy FP
 +    '';
-+    license = lib.licenses.mit;
++    homepage = https://github.com/kachayev/fn.py;
++    license = lib.licenses.asl20;
 +  };
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "048rzdkvnais51xdiy27nail5vxjb4ggw3vd60prn1q11lf16wig";
++    sha256 = "1nmsjmn8jb4gp22ksx0j0hhdf4y0zm8rjykyy2i6flzimg6q1kgq";
 +  };
-+
-+  propagatedBuildInputs = [ dateutil simplejson ];
-+
-+  doCheck = false;
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 87a530973f0e..7f5e5af363a9 100644
+index 7f5e5af363a9..d08a9f2fbe33 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11907,6 +11907,8 @@ in {
+@@ -9739,6 +9739,8 @@ in {
      };
-   };
+   });
  
-+  marshmallow = callPackage ../development/python-modules/marshmallow { };
++  fn = callPackage ../development/python-modules/fn { };
 +
-   manuel = buildPythonPackage rec {
-     name = "manuel-${version}";
-     version = "1.8.0";
+   folium = callPackage ../development/python-modules/folium { };
+ 
+   fontforge = pkgs.fontforge.override {
