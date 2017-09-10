@@ -1,15 +1,21 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namecoin: 0.3.80 -> nc0.13.0rc1
-Date: Sun, 10 Sep 2017 10:08:32 +0000
-Message-ID: <29175.c328332690@nixpkgs.nixlore.dev>
-In-Reply-To: <29175@nixpkgs.nixlore.dev>
-References: <29175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.wai-secure-cookies: Fixed build
+Date: Sun, 10 Sep 2017 10:10:53 +0000
+Message-ID: <29189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29175#issuecomment-328332690
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29189
+X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-theoretically 0.12.0 is also working, but there is a big warning: "URGENT: Alert key compromised, upgrade required". And I thought maybe stick with the master until a new stable version is released.
+###### Motivation for this change
+`wai-secure-cookies`' cabal file requires `cryptonite ==0.24.*, protolude ==0.2.*`. These versions are already packaged, so the derivation just needs to be instructed to use these versions.
+
+###### Things done
+`nix-build -A haskellPackages.wai-secure-cookies`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29189
+base-commit: dc9c2c7bac65f0138994a05f81b685867a792db5
