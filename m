@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "gwitmond" <gwitmond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: phantomjs2 is broken
-Date: Sun, 10 Sep 2017 15:55:55 +0000
-Message-ID: <29144.c328351757@nixpkgs.nixlore.dev>
-In-Reply-To: <29144@nixpkgs.nixlore.dev>
-References: <29144@nixpkgs.nixlore.dev>
+Subject: Re: silently ignored networking.nameservers setting
+Date: Sun, 10 Sep 2017 15:56:46 +0000
+Message-ID: <29202.c328351826@nixpkgs.nixlore.dev>
+In-Reply-To: <29202@nixpkgs.nixlore.dev>
+References: <29202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29144#issuecomment-328351757
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29202#issuecomment-328351826
+X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A upstream PhantomJS doesn't have a maintainer, as the last one has stepped down after the official release of Headless Chrome with Chrome Driver…
+I dove deeper and found a neater solution.
+
+The hasLocalResolver variable in networking.nix is now set as:
+> hasLocalResolver = **cfg.nameservers == [] && (** config.services.bind.enable || dnsmasqResolve **)**;
+
+This lets the user specify the networking.nameserves attribute even when there is a bind or dnsmask service enabled.
