@@ -1,16 +1,25 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Predictable interface names changed in Qemu VMs
-Date: Sun, 10 Sep 2017 15:09:27 +0000
-Message-ID: <29197.c328348827@nixpkgs.nixlore.dev>
-In-Reply-To: <29197@nixpkgs.nixlore.dev>
-References: <29197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tensorflow for python3.6
+Date: Sun, 10 Sep 2017 15:10:50 +0000
+Message-ID: <29209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29197#issuecomment-328348827
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29209
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do interface names starting with "enp" still exist with the newer systemd?
-If not we could (in addition to the big fat warning) implement an assertion stopping users from bricking their systems (we all know that not every one studies the release notes as carefully as they should ;) )
+###### Motivation for this change
+Right now tensorflow is unusable in release-17.09 due to #29154, why not to support default python36 then?
+
+###### Things done
+
+- Built on platform(s)
+   - [X] NixOS
+- [X ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29209
+base-commit: cf9c0199dc8624081525baf8a51b58e78255bc49
