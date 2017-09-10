@@ -1,29 +1,39 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustRegistry: 2017-08-27 -> 2017-09-10
-Date: Sun, 10 Sep 2017 19:48:32 +0000
-Message-ID: <29218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustRegistry: 2017-08-27 -> 2017-09-10
+Date: Sun, 10 Sep 2017 19:48:33 +0000
+Message-ID: <29218.patch.aea9ed4bcb48@nixpkgs.nixlore.dev>
+In-Reply-To: <29218@nixpkgs.nixlore.dev>
+References: <29218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29218/commits/aea9ed4bcb480faf9be018ac15f7509db7883d01
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/rust-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29218
-base-commit: 4d101993bfed0a40caf5e1aaa19cc085f2c7192a
+diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
+index 2bc4ea967054..6c39d865ac21 100644
+--- a/pkgs/top-level/rust-packages.nix
++++ b/pkgs/top-level/rust-packages.nix
+@@ -7,13 +7,13 @@
+ { stdenv, fetchFromGitHub, git }:
+ 
+ stdenv.mkDerivation {
+-  name = "rustRegistry-2017-08-27";
++  name = "rustRegistry-2017-09-10";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "crates.io-index";
+-    rev = "2f344732d240aaa8b5090f0c280ea05382a1c8cb";
+-    sha256 = "19h8znbmq2skcrzmc0rcn1c6m3qqb58v8qfh8svkvmihhzpkmhmv";
++    rev = "2e573cbbb2db591ff9d46339910f21e35b21339f";
++    sha256 = "0sgpc2aygmvyjb3kinzh83bj4j92ny18159alqb1x8w26wqmisfq";
+   };
+   phases = [ "unpackPhase" "installPhase" ];
+   installPhase = ''
