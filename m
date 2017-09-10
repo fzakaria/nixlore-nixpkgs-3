@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: introduce failOnAllWarnings
-Date: Sun, 10 Sep 2017 11:13:54 +0000
-Message-ID: <29194.c328335930@nixpkgs.nixlore.dev>
-In-Reply-To: <29194@nixpkgs.nixlore.dev>
-References: <29194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: 2.1.2 -> 2.1.3
+Date: Sun, 10 Sep 2017 11:14:08 +0000
+Message-ID: <29179.c328335941@nixpkgs.nixlore.dev>
+In-Reply-To: <29179@nixpkgs.nixlore.dev>
+References: <29179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29194#issuecomment-328335930
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29179#issuecomment-328335941
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @alexeymuranov and @mboes to be potential reviewers.
+LGTM. Squashing would be nice, thanks in advance!
