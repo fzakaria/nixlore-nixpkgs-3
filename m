@@ -1,46 +1,73 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python.pkgs.flask: disable tests
-Date: Sun, 10 Sep 2017 13:45:03 +0000
-Message-ID: <29205.patch.6d3f5cb40906@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] mitmproxy: fix build
+Date: Sun, 10 Sep 2017 13:45:04 +0000
+Message-ID: <29205.patch.a3e524054fcb@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/6d3f5cb40906b46e9bc1ebac6b6f959a8f4f3b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/a3e524054fcb129a71c4bf35cffba67e983fe1af
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+which was broken after the cryptography bump to 2.x.
 
-diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
-index b16dc08a5e16..5e77de84fed1 100644
---- a/pkgs/development/python-modules/flask/default.nix
-+++ b/pkgs/development/python-modules/flask/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, buildPythonPackage, fetchPypi
--, itsdangerous, click, werkzeug, jinja2 }:
-+, itsdangerous, click, werkzeug, jinja2, pytest }:
+cc maintainer @fpletz
+---
+ pkgs/tools/networking/mitmproxy/default.nix | 29 ++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/mitmproxy/default.nix b/pkgs/tools/networking/mitmproxy/default.nix
+index 2d24a2973f28..db01b012a14d 100644
+--- a/pkgs/tools/networking/mitmproxy/default.nix
++++ b/pkgs/tools/networking/mitmproxy/default.nix
+@@ -1,6 +1,27 @@
+-{ stdenv, fetchpatch, fetchFromGitHub, python3Packages, glibcLocales }:
++{ stdenv, fetchpatch, fetchFromGitHub, python3, glibcLocales }:
  
- buildPythonPackage rec {
-   name = "${pname}-${version}";
-@@ -11,8 +11,16 @@ buildPythonPackage rec {
-     sha256 = "1hfs2jr2m5lr51xd4gblb28rncd0xrpycz6c07cyqsbv4dhl9x29";
-   };
+-python3Packages.buildPythonPackage rec {
++let
++  p = python3.override {
++    packageOverrides = self: super: {
++      cryptography = super.cryptography.overridePythonAttrs (oldAttrs: rec {
++        version = "1.8.2";
++        name = "${oldAttrs.pname}-${version}";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "8e88ebac371a388024dab3ccf393bf3c1790d21bc3c299d5a6f9f83fb823beda";
++        };
++      });
++      cryptography_vectors = super.cryptography_vectors.overridePythonAttrs (oldAttrs: rec {
++        version = self.cryptography.version;
++        name = "${oldAttrs.pname}-${version}";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "00daa04c9870345f56605d91d7d4897bc1b16f6fff7c74cb602b08ef16c0fb43";
++        };
++      });
++    };
++  };
++in p.pkgs.buildPythonPackage rec {
+   baseName = "mitmproxy";
+   name = "${baseName}-${version}";
+   version = "2.0.2";
+@@ -33,7 +54,7 @@ python3Packages.buildPythonPackage rec {
+     LC_CTYPE=en_US.UTF-8 pytest -k 'not test_echo'
+   '';
  
-+  checkInputs = [ pytest ];
-   propagatedBuildInputs = [ itsdangerous click werkzeug jinja2 ];
+-  propagatedBuildInputs = with python3Packages; [
++  propagatedBuildInputs = with p.pkgs; [
+     blinker click certifi construct cryptography
+     cssutils editorconfig h2 html2text hyperframe
+     jsbeautifier kaitaistruct passlib pyasn1 pyopenssl
+@@ -41,7 +62,7 @@ python3Packages.buildPythonPackage rec {
+     urwid watchdog brotlipy sortedcontainers
+   ];
  
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  # Tests require extra dependencies
-+  doCheck = false;
-+
-   meta = with stdenv.lib; {
-     homepage = http://flask.pocoo.org/;
-     description = "A microframework based on Werkzeug, Jinja 2, and good intentions";
+-  buildInputs = with python3Packages; [
++  buildInputs = with p.pkgs; [
+     beautifulsoup4 flask pytz pytest pytestrunner protobuf3_2 glibcLocales
+   ];
+ 
