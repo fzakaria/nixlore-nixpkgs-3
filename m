@@ -1,54 +1,37 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] Revert "python.pkgs.backports_weakref: init at 1.0rc1"
-Date: Sun, 10 Sep 2017 13:45:45 +0000
-Message-ID: <29205.patch.2df59769ab1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] linux: 4.12.10 -> 4.12.11
+Date: Sun, 10 Sep 2017 13:45:46 +0000
+Message-ID: <29205.patch.a1912c9eb42c@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/2df59769ab1e6585fd61a98534194d95d8e5c213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/a1912c9eb42c21966bb4653278b8c88e8d16f34e
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c3b9eca87621f9102eba844c2f89ff4c34944202.
-
-It's already in the tree on master. For some reason nox-review hasn't caught that.
 ---
- pkgs/top-level/python-packages.nix | 22 ----------------------
- 1 file changed, 22 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.12.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 50f7311e7cc5..0068e3454645 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1222,28 +1222,6 @@ in {
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.12.nix b/pkgs/os-specific/linux/kernel/linux-4.12.nix
+index ca9ed265799a..4bcbca4dacce 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.12.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.12.nix
+@@ -1,12 +1,12 @@
+ { stdenv, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
  
-   backports_unittest-mock = callPackage ../development/python-modules/backports_unittest-mock {};
+ import ./generic.nix (args // rec {
+-  version = "4.12.10";
++  version = "4.12.11";
+   extraMeta.branch = "4.12";
  
--  backports_weakref = buildPythonPackage rec {
--    name = "backports.weakref-${version}";
--    version = "1.0rc1";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/b/backports.weakref/${name}.tar.gz";
--      sha256 = "14i8m3lspykdfpzf50grij3z286j9q8f32f2bnwdicv659qvy4w8";
--    };
--
--    buildInputs = with self; [ setuptools_scm ];
--
--    checkPhase = ''
--      ${python.interpreter} -m unittest discover
--    '';
--
--    meta = {
--      homepage = "https://github.com/pjdelport/backports.weakref";
--      license = licenses.psfl;
--      description = "Backport of new features in Python's weakref module";
--    };
--  };
--
-   babelfish = buildPythonPackage rec {
-     version = "0.5.5";
-     name = "babelfish-${version}";
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1156ly1lmsr3l8ad8z80agsl026yk86nyypw67ksc66mznvzgyy0";
++    sha256 = "015kyh0v9lkk4a6sa7ysddi7dm639z5p45v2sh2kswsih4sf7kxf";
+   };
+ 
+   kernelPatches = args.kernelPatches;
