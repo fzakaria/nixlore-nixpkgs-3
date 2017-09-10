@@ -1,36 +1,24 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] riot-web: 1.12.2 -> 1.12.3
-Date: Sun, 10 Sep 2017 09:12:31 +0000
-Message-ID: <29181.patch.44ec317a13c2@nixpkgs.nixlore.dev>
-In-Reply-To: <29181@nixpkgs.nixlore.dev>
-References: <29181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.ghc-proofs: Disable hydra builds for ghc<8.2
+Date: Sun, 10 Sep 2017 09:14:49 +0000
+Message-ID: <29182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29181/commits/44ec317a13c23e0196a234b4373ceaf1d2b84a63
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29182
+X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+`haskellPackages.ghc-proofs` requires ghc between `8.2` and `8.4`. Building them for any other version of ghc is senseless
 
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-index ea6ec1676ec8..c57fd4136897 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name= "riot-web-${version}";
--  version = "0.12.2";
-+  version = "0.12.3";
- 
-   src = fetchurl {
-     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
--    sha256 = "0zyddpnng1vjli12hn1hd0w99g6sfsk80dn2ll5h9276nc677pnh";
-+    sha256 = "1v9k9rna9rziis5ld4x4lw3rhgm504cnnafiwk175jpjbbd8h4b3";
-   };
- 
-   installPhase = ''
+###### Things done
+
+Built several versions using `nix-build`. The ghc 8.2 version compiles. The others still don't, but at least they shouldn't cause failures in hydra.
+
+https://github.com/NixOS/nixpkgs/issues/28643
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29182
+base-commit: 0d206c0b6cb0c175c57c377aba4af8e92e660ff8
