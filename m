@@ -1,44 +1,86 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] keyring: 8.4.1 -> 10.4.0
-Date: Sun, 10 Sep 2017 13:45:19 +0000
-Message-ID: <29205.patch.a8dca7bf8aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python.pkgs.fixtures: fix build
+Date: Sun, 10 Sep 2017 13:45:20 +0000
+Message-ID: <29205.patch.b7eb4a4f9055@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/a8dca7bf8aeb8e803fe2305ce0f9b493fcfefdde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/b7eb4a4f9055d1d0b6891e555b25912d413028a0
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/fixtures/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +---------
+ 2 files changed, 32 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/fixtures/default.nix
 
+diff --git a/pkgs/development/python-modules/fixtures/default.nix b/pkgs/development/python-modules/fixtures/default.nix
+new file mode 100644
+index 000000000000..c13eec1baf03
+--- /dev/null
++++ b/pkgs/development/python-modules/fixtures/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pbr
++, testtools
++, mock
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "fixtures";
++  version = "1.4.0";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0djxvdwm8s60dbfn7bhf40x6g818p3b3mlwijm1c3bqg7msn271y";
++  };
++
++  propagatedBuildInputs = [ pbr testtools mock ];
++
++  checkPhase = ''
++    ${python.interpreter} -m testtools.run fixtures.test_suite
++  '';
++
++  meta = {
++    description = "Reusable state for writing clean tests and more";
++    homepage = "https://pypi.python.org/pypi/fixtures";
++    license = lib.licenses.asl20;
++  };
++}
+\ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4d029cbf7add..803e8fcfe328 100644
+index 1069d60c6882..6312fb25f4b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11191,16 +11191,19 @@ in {
-   };
+@@ -15757,22 +15757,7 @@ in {
  
-   keyring = buildPythonPackage rec {
--    name = "keyring-8.4.1";
-+    name = "keyring-${version}";
-+    version = "10.4.0";
+   pbr = callPackage ../development/python-modules/pbr { };
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/k/keyring/${name}.tar.gz";
--      sha256 = "1286sh5g53168qxbl4g5bmns9ci0ld0jl3h44b7h8is5nw1421ar";
-+      sha256 = "09iv50c14mdmdk7sjd6bb47yg7347gymh6r8c0q4gfnzs173y6lh";
-     };
+-  fixtures = buildPythonPackage rec {
+-    name = "fixtures-1.4.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/f/fixtures/${name}.tar.gz";
+-      sha256 = "0djxvdwm8s60dbfn7bhf40x6g818p3b3mlwijm1c3bqg7msn271y";
+-    };
+-
+-    buildInputs = with self; [ pbr testtools mock ];
+-
+-    meta = {
+-      description = "Reusable state for writing clean tests and more";
+-      homepage = "https://pypi.python.org/pypi/fixtures";
+-      license = licenses.asl20;
+-    };
+-  };
++  fixtures = callPackage ../development/python-modules/fixtures { };
  
-     buildInputs = with self;
-       [ fs gdata python_keyczar mock pyasn1 pycrypto pytest_28 six setuptools_scm pytestrunner ];
- 
-+    propagatedBuildInputs = [ self.secretstorage ];
-+
-     checkPhase = ''
-       py.test $out
-     '';
+   pelican = callPackage ../development/python-modules/pelican {
+     inherit (pkgs) glibcLocales pandoc git;
