@@ -1,37 +1,43 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python.pkgs.fixtures: 1.4.0 -> 3.0.0
-Date: Sun, 10 Sep 2017 13:45:21 +0000
-Message-ID: <29205.patch.52932fade011@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] glusterfs service: Ensure dirs needed by `glusterfind` exist
+Date: Sun, 10 Sep 2017 13:45:22 +0000
+Message-ID: <29205.patch.5bc38fc0893e@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/52932fade011f9761266d04c98aa3550c8f96faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/5bc38fc0893e6d04d09ccb3722cdd5edb3bd57ec
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fixtures/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../modules/services/network-filesystems/glusterfs.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/fixtures/default.nix b/pkgs/development/python-modules/fixtures/default.nix
-index c13eec1baf03..62741a787099 100644
---- a/pkgs/development/python-modules/fixtures/default.nix
-+++ b/pkgs/development/python-modules/fixtures/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
+index f7fed793066a..7454eeef803f 100644
+--- a/nixos/modules/services/network-filesystems/glusterfs.nix
++++ b/nixos/modules/services/network-filesystems/glusterfs.nix
+@@ -50,11 +50,19 @@ in
+       after = [ "rpcbind.service" "network.target" "local-fs.target" ];
+       before = [ "network-online.target" ];
  
- buildPythonPackage rec {
-   pname = "fixtures";
--  version = "1.4.0";
-+  version = "3.0.0";
-   name = "${pname}-${version}";
+-      # The copying of hooks is due to upstream bug https://bugzilla.redhat.com/show_bug.cgi?id=1452761
+       preStart = ''
+         install -m 0755 -d /var/log/glusterfs
++      ''
++      # The copying of hooks is due to upstream bug https://bugzilla.redhat.com/show_bug.cgi?id=1452761
++      + ''
+         mkdir -p /var/lib/glusterd/hooks/
+         ${rsync}/bin/rsync -a ${glusterfs}/var/lib/glusterd/hooks/ /var/lib/glusterd/hooks/
++      ''
++      # `glusterfind` needs dirs that upstream installs at `make install` phase
++      # https://github.com/gluster/glusterfs/blob/v3.10.2/tools/glusterfind/Makefile.am#L16-L17
++      + ''
++        mkdir -p /var/lib/glusterd/glusterfind/.keys
++        mkdir -p /var/lib/glusterd/hooks/1/delete/post/
+       '';
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0djxvdwm8s60dbfn7bhf40x6g818p3b3mlwijm1c3bqg7msn271y";
-+    sha256 = "fcf0d60234f1544da717a9738325812de1f42c2fa085e2d9252d8fff5712b2ef";
-   };
- 
-   propagatedBuildInputs = [ pbr testtools mock ];
+       serviceConfig = {
