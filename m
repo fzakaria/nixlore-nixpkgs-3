@@ -1,65 +1,71 @@
-From: "betaboon" <betaboon@0x80.ninja>
+From: "Alex Brandt" <alunduil@alunduil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] pythonPackages.serpy: init at 0.1.1
-Date: Sun, 10 Sep 2017 13:44:41 +0000
-Message-ID: <29205.patch.7e7f91d23abc@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] pythonPackages.parse: init at 1.6.6
+Date: Sun, 10 Sep 2017 13:44:42 +0000
+Message-ID: <29205.patch.4934a4d55384@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/7e7f91d23abc690753b834cac4119841cbfa60ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/4934a4d553843c1fb2bef1fb9075c0e7d86d455c
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/serpy/default.nix          | 26 +++++++++++++++++++
+ .../python-modules/parse/default.nix          | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/serpy/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/parse/default.nix
 
-diff --git a/pkgs/development/python-modules/serpy/default.nix b/pkgs/development/python-modules/serpy/default.nix
+diff --git a/pkgs/development/python-modules/parse/default.nix b/pkgs/development/python-modules/parse/default.nix
 new file mode 100644
-index 000000000000..e2ecbdcb67ae
+index 000000000000..eaca200e2bff
 --- /dev/null
-+++ b/pkgs/development/python-modules/serpy/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchPypi,
-+  flake8, py, pyflakes, six, tox
++++ b/pkgs/development/python-modules/parse/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchPypi, fetchpatch
++, buildPythonPackage, python
 +}:
-+
 +buildPythonPackage rec {
-+  pname = "serpy";
++  pname = "parse";
++  version = "1.6.6";
 +  name = "${pname}-${version}";
-+  version = "0.1.1";
-+
-+  meta = {
-+    description = "ridiculously fast object serialization";
-+    homepage = https://github.com/clarkduvall/serpy;
-+    license = lib.licenses.mit;
-+  };
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0r9wn99x9nbqxfancnq9jh3cn83i1b6gc79xj0ipnxixp661yj5i";
++    sha256 = "71435aaac494e08cec76de646de2aab8392c114e56fe3f81c565ecc7eb886178";
 +  };
 +
-+  buildInputs = [ flake8 py pyflakes tox ];
-+  propagatedBuildInputs = [ six ];
++  patches = [
++    (fetchpatch {
++      name = "python-3.5-tests-compat.patch";
++      url = "https://github.com/r1chardj0n3s/parse/pull/34.patch";
++      sha256 = "16iicgkf3lwivmdnp3xkq4n87wjmr3nb77z8mwz67b7by9nnp3jg";
++    })
++  ];
 +
-+  # ImportError: No module named 'tests
-+  doCheck = false;
++  checkPhase = ''
++    ${python.interpreter} test_parse.py
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/r1chardj0n3s/parse;
++    description = "parse() is the opposite of format()";
++    license = licenses.bsdOriginal;
++    maintainers = with maintainers; [ alunduil ];
++  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 03db39d94efd..49c1d9339769 100644
+index 49c1d9339769..40afe46c3b71 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20206,6 +20206,8 @@ in {
-     '';
-   };
+@@ -27574,6 +27574,8 @@ EOF
+   thinc = callPackage ../development/python-modules/thinc { };
  
-+  serpy = callPackage ../development/python-modules/serpy { };
-+
-   setuptools_scm = callPackage ../development/python-modules/setuptools_scm { };
+   spacy = callPackage ../development/python-modules/spacy { };
++ 
++  parse = callPackage ../development/python-modules/parse { };
+ });
  
-   setuptoolsDarcs = buildPythonPackage rec {
+ in fix' (extends overrides packages)
