@@ -1,37 +1,30 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] linux: 4.9.47 -> 4.9.48
-Date: Sun, 10 Sep 2017 13:45:47 +0000
-Message-ID: <29205.patch.dc8b228a89d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] haskell-aeson-compat: use latest version when building with ghc 8.2.x
+Date: Sun, 10 Sep 2017 13:45:48 +0000
+Message-ID: <29205.patch.e1c5e81b9074@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/dc8b228a89d62ba5754b35b816d376d3e4c0b3d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/e1c5e81b9074d76f85bb9111f792cb95da82dbdd
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also, disable test suite to avoid depending on QuickCheck 2.10.*.
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index faa61372fef1..81f4f2a95775 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,12 +1,12 @@
- { stdenv, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
+index fc0c34f03971..ddc32b74ec62 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
+@@ -67,5 +67,6 @@ self: super: {
+   path = dontCheck super.path;
+   path-io = super.path-io_1_3_3;
+   trifecta = super.trifecta_1_7_1_1;
++  aeson-compat = dontCheck super.aeson-compat_0_3_7_1;  # test suite needs QuickCheck 2.10.*
  
- import ./generic.nix (args // rec {
--  version = "4.9.47";
-+  version = "4.9.48";
-   extraMeta.branch = "4.9";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1ja14l9gy7cpj94zwacr3gi4vqzfv2k78556fxga8q4lsrwrdgkm";
-+    sha256 = "0y3s5xbh5axdvsx9iwz7sinbm7v6j2dvmj8dz46zj1mziwicagwq";
-   };
- 
-   kernelPatches = args.kernelPatches;
+ }
