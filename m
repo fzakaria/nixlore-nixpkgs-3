@@ -1,66 +1,81 @@
 From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] protobuf: add 3.3
-Date: Sun, 10 Sep 2017 13:44:52 +0000
-Message-ID: <29205.patch.2489a0aca7ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] cudnn: add 6.0
+Date: Sun, 10 Sep 2017 13:44:53 +0000
+Message-ID: <29205.patch.d51bd3664652@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/2489a0aca7efde1f2c983cf7a0cab81c01f6cda6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/d51bd3664652d7614a42b1747cab4577a65b703c
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/protobuf/3.3.nix | 6 ++++++
- pkgs/top-level/all-packages.nix             | 3 +--
- pkgs/top-level/python-packages.nix          | 6 +++++-
- 3 files changed, 12 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/libraries/protobuf/3.3.nix
+ .../science/math/cudnn/8.0-6.0/default.nix    | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/math/cudnn/8.0-6.0/default.nix
 
-diff --git a/pkgs/development/libraries/protobuf/3.3.nix b/pkgs/development/libraries/protobuf/3.3.nix
+diff --git a/pkgs/development/libraries/science/math/cudnn/8.0-6.0/default.nix b/pkgs/development/libraries/science/math/cudnn/8.0-6.0/default.nix
 new file mode 100644
-index 000000000000..e6a8f05cc18d
+index 000000000000..21efe5b59576
 --- /dev/null
-+++ b/pkgs/development/libraries/protobuf/3.3.nix
-@@ -0,0 +1,6 @@
-+{ callPackage, lib, ... }:
++++ b/pkgs/development/libraries/science/math/cudnn/8.0-6.0/default.nix
+@@ -0,0 +1,40 @@
++{ stdenv
++, requireFile
++, cudatoolkit
++, fetchurl
++}:
 +
-+lib.overrideDerivation (callPackage ./generic-v3.nix {
-+  version = "3.3.0";
-+  sha256 = "1258yz9flyyaswh3izv227kwnhwcxn4nwavdz9iznqmh24qmi59w";
-+}) (attrs: { NIX_CFLAGS_COMPILE = "-Wno-error"; })
++stdenv.mkDerivation rec {
++  version = "6.0";
++  cudatoolkit_version = "8.0";
++
++  name = "cudatoolkit-${cudatoolkit_version}-cudnn-${version}";
++
++  src = fetchurl {
++    url = "http://developer.download.nvidia.com/compute/redist/cudnn/v6.0/cudnn-8.0-linux-x64-v6.0.tgz";
++    sha256 = "173zpgrk55ri8if7s5yngsc89ajd6hz4pss4cdxlv6lcyh5122cv";
++  };
++
++  installPhase = ''
++    function fixRunPath {
++      p=$(patchelf --print-rpath $1)
++      patchelf --set-rpath "$p:${stdenv.lib.makeLibraryPath [ stdenv.cc.cc ]}" $1
++    }
++    fixRunPath lib64/libcudnn.so
++
++    mkdir -p $out
++    cp -a include $out/include
++    cp -a lib64 $out/lib64
++  '';
++
++  propagatedBuildInputs = [
++    cudatoolkit
++  ];
++
++  meta = with stdenv.lib; {
++    description = "NVIDIA CUDA Deep Neural Network library (cuDNN)";
++    homepage = https://developer.nvidia.com/cudnn;
++    license = stdenv.lib.licenses.unfree;
++    maintainers = with maintainers; [ jpbernardy ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d30e7f1fab3..3f8f8793db1f 100644
+index 3f8f8793db1f..a1fecd1b0877 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9983,10 +9983,9 @@ with pkgs;
+@@ -1565,6 +1565,10 @@ with pkgs;
+     cudatoolkit = cudatoolkit8;
+   };
  
-   protobuf = protobuf2_6;
-   protobuf3_0 = lowPrio (callPackage ../development/libraries/protobuf/3.0.nix { });
--  # 3.0.0-beta-2 is only introduced for tensorflow. remove this version when tensorflow is moved to 3.0.
--  protobuf3_0_0b2 = lowPrio (callPackage ../development/libraries/protobuf/3.0.0-beta-2.nix { });
-   protobuf3_1 = callPackage ../development/libraries/protobuf/3.1.nix { };
-   protobuf3_2 = callPackage ../development/libraries/protobuf/3.2.nix { };
-+  protobuf3_3 = callPackage ../development/libraries/protobuf/3.3.nix { };
-   protobuf2_6 = callPackage ../development/libraries/protobuf/2.6.nix { };
-   protobuf2_5 = callPackage ../development/libraries/protobuf/2.5.nix { };
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 796bd1cb428e..69a1e4200b25 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16478,7 +16478,11 @@ in {
-   });
- 
-   protobuf = self.protobuf2_6;
--  # only required by tensorflow
-+  protobuf3_3 = callPackage ../development/python-modules/protobuf.nix {
-+    disabled = isPyPy;
-+    doCheck = !isPy3k;
-+    protobuf = pkgs.protobuf3_3;
++  cudnn60_cudatoolkit80 = callPackage ../development/libraries/science/math/cudnn/8.0-6.0 {
++    cudatoolkit = cudatoolkit8;
 +  };
-   protobuf3_2 = callPackage ../development/python-modules/protobuf.nix {
-     disabled = isPyPy;
-     doCheck = !isPy3k;
++
+   curlFull = curl.override {
+     idnSupport = true;
+     ldapSupport = true;
