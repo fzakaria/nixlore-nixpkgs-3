@@ -1,32 +1,40 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.nilearn: 0.2.5 -> 0.3.1
-Date: Sun, 10 Sep 2017 08:43:40 +0000
-Message-ID: <29178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.nilearn: 0.2.5 -> 0.3.1
+Date: Sun, 10 Sep 2017 08:43:41 +0000
+Message-ID: <29178.patch.cdfd830e5e34@nixpkgs.nixlore.dev>
+In-Reply-To: <29178@nixpkgs.nixlore.dev>
+References: <29178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29178/commits/cdfd830e5e3445805e50bfc73f4b51eaace71679
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Zero hydra failures #28643
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29178
-base-commit: 79c7d103bc9de24db11e959c985bc2cb9c732308
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index abd2de9ae405..228c58b84138 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13288,7 +13288,7 @@ in {
+   };
+ 
+   nilearn = buildPythonPackage rec {
+-    version = "0.2.5";
++    version = "0.3.1";
+     name = "nilearn-${version}";
+ 
+     # package seems to attempt Python 3 compatibility, but throws UnicodeDecodeError when building:
+@@ -13296,7 +13296,7 @@ in {
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/n/nilearn/${name}.tar.gz";
+-      sha256 = "1lmkrzr5x2yp129v2fvckrbdzf2kpcivdg9cacl519l3mb0acdv9";
++      sha256 = "0kkarh5cdcd2czs0bf0s1g51qas84mfxfq0dzd7k5h5l0qr4zy06";
+     };
+ 
+     checkPhase = "nosetests --exclude with_expand_user nilearn/tests";
