@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: Get rid of newStdcpp option, always on
-Date: Sun, 10 Sep 2017 09:01:45 +0000
-Message-ID: <29180.c328329412@nixpkgs.nixlore.dev>
-In-Reply-To: <29180@nixpkgs.nixlore.dev>
-References: <29180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-web: 1.12.2 -> 1.12.3
+Date: Sun, 10 Sep 2017 09:12:30 +0000
+Message-ID: <29181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29180#issuecomment-328329412
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29181
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @svanderburg and @the-kenny to be potential reviewers.
+###### Motivation for this change
+
+Update to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29181
+base-commit: 0d206c0b6cb0c175c57c377aba4af8e92e660ff8
