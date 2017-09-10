@@ -1,15 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: phantomjs2 is broken
-Date: Sun, 10 Sep 2017 16:03:34 +0000
-Message-ID: <29144.c328352287@nixpkgs.nixlore.dev>
-In-Reply-To: <29144@nixpkgs.nixlore.dev>
-References: <29144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prometheus-collectd-exporter service: init module
+Date: Sun, 10 Sep 2017 16:06:30 +0000
+Message-ID: <29212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29144#issuecomment-328352287
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29212
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround, adding the `qt5.qtbase` package's `/bin/` subdirectory to `$PATH` seems to help here.
+###### Motivation for this change
+
+Allow easy configuration of the collectd exporter
+
+Supports JSON and binary (optional) protocol
+of collectd.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29212
+base-commit: f717af03ad85119f24cafc6eeef9ac2120602ab4
