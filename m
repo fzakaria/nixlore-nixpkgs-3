@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namecoin: 0.3.80 -> nc0.13.0rc1
-Date: Sun, 10 Sep 2017 10:20:43 +0000
-Message-ID: <29175.c328333308@nixpkgs.nixlore.dev>
-In-Reply-To: <29175@nixpkgs.nixlore.dev>
-References: <29175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: fix build of LambdaHack
+Date: Sun, 10 Sep 2017 10:28:04 +0000
+Message-ID: <29190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29175#issuecomment-328333308
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29190
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I found a more recent release. will update the PR accordingly.
+@peti this fixes: https://hydra.nixos.org/build/60677201
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29190
+base-commit: bcd382f032a5e380ffc0956e0a4539cf9cefe967
