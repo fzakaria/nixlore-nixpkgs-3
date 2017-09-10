@@ -1,41 +1,40 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] gcsfuse: 0.19.0 -> 0.23.0
-Date: Sun, 10 Sep 2017 07:31:08 +0000
-Message-ID: <29173.patch.ad3efa3b54d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] syncthing012: update go tags argument
+Date: Sun, 10 Sep 2017 07:31:09 +0000
+Message-ID: <29173.patch.24f5edaebbcc@nixpkgs.nixlore.dev>
 In-Reply-To: <29173@nixpkgs.nixlore.dev>
 References: <29173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29173/commits/ad3efa3b54d59f0cefbd0345c38af70417ea0b5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29173/commits/24f5edaebbcc98644d9bf8699343568ffd60aadc
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/gcsfuse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/syncthing012/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/gcsfuse/default.nix b/pkgs/tools/filesystems/gcsfuse/default.nix
-index 086f0e0f790c..215f02ccdd4e 100644
---- a/pkgs/tools/filesystems/gcsfuse/default.nix
-+++ b/pkgs/tools/filesystems/gcsfuse/default.nix
-@@ -3,15 +3,15 @@
+diff --git a/pkgs/applications/networking/syncthing012/default.nix b/pkgs/applications/networking/syncthing012/default.nix
+index 5735dd68bcd2..4b5359555f4a 100644
+--- a/pkgs/applications/networking/syncthing012/default.nix
++++ b/pkgs/applications/networking/syncthing012/default.nix
+@@ -5,8 +5,6 @@ buildGoPackage rec {
+   version = "0.12.15";
+   rev = "v${version}";
  
- buildGoPackage rec {
-   name = "gcsfuse-${version}";
--  version = "v0.19.0";
--  rev = "81281027c0093e3f916a6e611a128ec5c3a12ece";
-+  version = "0.23.0";
-+  rev = "v${version}";
+-  buildFlags = "--tags noupgrade,release";
+-  
+   goPackagePath = "github.com/syncthing/syncthing";
  
-   goPackagePath = "github.com/googlecloudplatform/gcsfuse";
- 
-   src = fetchgit {
-     inherit rev;
-     url = "https://github.com/googlecloudplatform/gcsfuse";
--    sha256 = "1lj9czippsgkhr8y3r7vwxgc8i952v76v1shdv10p43gsxwyyi9a";
-+    sha256 = "1qxbpsmz22l5w4b7wbgfdq4v85cfc9ka9i8h4c56nals1x5lcsnx";
-   };
- 
-   meta = {
+   src = fetchFromGitHub {
+@@ -22,4 +20,8 @@ buildGoPackage rec {
+     # Mostly a cosmetic change
+     sed -i 's,unknown-dev,${version},g' cmd/syncthing/main.go
+   '';
++
++  preBuild = ''
++    export buildFlagsArray+=("-tags" "noupgrade release")
++  '';
+ }
