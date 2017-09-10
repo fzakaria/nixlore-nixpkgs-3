@@ -1,32 +1,23 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: 0.14.0 -> 0.15.0
-Date: Sun, 10 Sep 2017 09:43:43 +0000
-Message-ID: <29129.rc137945056@nixpkgs.nixlore.dev>
-In-Reply-To: <29129.rc137924733@nixpkgs.nixlore.dev>
-References: <29129@nixpkgs.nixlore.dev> <29129.rc137924733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: 2.1.2 -> 2.1.3
+Date: Sun, 10 Sep 2017 09:46:49 +0000
+Message-ID: <29179.c328331677@nixpkgs.nixlore.dev>
+In-Reply-To: <29179@nixpkgs.nixlore.dev>
+References: <29179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29129#discussion_r137945056
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29179#issuecomment-328331677
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
-> @@ -20,13 +14,9 @@ in mkDerivation rec {
-> [...]
->      repo = "sddm";
->      rev = "v${version}";
-> -    sha256 = "0wwid23kw0725zpw67zchalg9mmharr7sn4yzhijq7wqpsczjfxj";
-> +    sha256 = "1wissgl7wd7fblq8ghz8n2fr6wqip7h88p9fiarfpvi1918fgng8";
->    };
->  
-> -  patches =
-> -    copyPathsToStore (lib.readPathsFromFile ./. ./series)
+Removing the second patch gets me to
 
-I stand corrected:
+```
+configure: error: You requested using the local libraries for FFMPEG but they are not available
+builder for ‘/nix/store/bk1k7jksqb9mc764glk89yy50c5yk9gf-audacity-2.1.3.drv’ failed with exit code 1
+error: build of ‘/nix/store/bk1k7jksqb9mc764glk89yy50c5yk9gf-audacity-2.1.3.drv’ failed
+```
 
-* `patchFixUserAvatars` has indeed been accepted upstream
-* `sddm-ignore-config-mtime.patch` is still needed
-
-I have fixed it, tested it and rebased the PR to the current master.
+which seems to be one step closer if I interpret that correctly? Not sure.
