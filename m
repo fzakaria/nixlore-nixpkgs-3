@@ -1,32 +1,51 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] caffe: don't use CUDA by default
-Date: Sun, 10 Sep 2017 13:45:42 +0000
-Message-ID: <29205.patch.f1f944f23b88@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python.pkgs.backports_weakref: init at 1.0rc1
+Date: Sun, 10 Sep 2017 13:45:43 +0000
+Message-ID: <29205.patch.c3b9eca87621@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/f1f944f23b88b715f8e95844bea8451fcea83776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/c3b9eca87621f9102eba844c2f89ff4c34944202
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CUDA currently requires old GCC. Also, this way Caffe is usable without proprietary blobs.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4d2adb19c70..72b0d08b7671 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18457,7 +18457,7 @@ with pkgs;
-   ### SCIENCE / MATH
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0068e3454645..50f7311e7cc5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1222,6 +1222,28 @@ in {
  
-   caffe = callPackage ../applications/science/math/caffe rec {
--    cudaSupport = config.caffe.cudaSupport or config.cudaSupport or true;
-+    cudaSupport = config.caffe.cudaSupport or config.cudaSupport or false;
-     # CUDA 8 doesn't support GCC 6.
-     stdenv = if cudaSupport then overrideCC pkgs.stdenv gcc5 else pkgs.stdenv;
-   };
+   backports_unittest-mock = callPackage ../development/python-modules/backports_unittest-mock {};
+ 
++  backports_weakref = buildPythonPackage rec {
++    name = "backports.weakref-${version}";
++    version = "1.0rc1";
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/b/backports.weakref/${name}.tar.gz";
++      sha256 = "14i8m3lspykdfpzf50grij3z286j9q8f32f2bnwdicv659qvy4w8";
++    };
++
++    buildInputs = with self; [ setuptools_scm ];
++
++    checkPhase = ''
++      ${python.interpreter} -m unittest discover
++    '';
++
++    meta = {
++      homepage = "https://github.com/pjdelport/backports.weakref";
++      license = licenses.psfl;
++      description = "Backport of new features in Python's weakref module";
++    };
++  };
++
+   babelfish = buildPythonPackage rec {
+     version = "0.5.5";
+     name = "babelfish-${version}";
