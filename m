@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/elk: Fixed failing build on i686.
-Date: Sun, 10 Sep 2017 10:47:39 +0000
-Message-ID: <29191.c328334644@nixpkgs.nixlore.dev>
-In-Reply-To: <29191@nixpkgs.nixlore.dev>
-References: <29191@nixpkgs.nixlore.dev>
+Subject: Re: ctypes.util.find_library() is broken on Python 3.4, 3.5
+Date: Sun, 10 Sep 2017 10:48:05 +0000
+Message-ID: <29154.c328334666@nixpkgs.nixlore.dev>
+In-Reply-To: <29154@nixpkgs.nixlore.dev>
+References: <29154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29191#issuecomment-328334644
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29154#issuecomment-328334666
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FPtje, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @aszlig and @peti to be potential reviewers.
+I have tried adding LD_LIBRARY_PATH to the cffi derivation, to no avail.
+
+Also, reverting commit e960eb0bf579b1e5afc58a207539d46bf21b7416 does not change the test failures in cffi. My revert was on top of fbe46c7a2419.
