@@ -1,105 +1,70 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python.pkgs.pylint: use fetchPypi
-Date: Sun, 10 Sep 2017 13:45:01 +0000
-Message-ID: <29205.patch.c4ec44e4d72d@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] conan: 0.21.2 -> 0.26.2, and fix build
+Date: Sun, 10 Sep 2017 13:45:02 +0000
+Message-ID: <29205.patch.b1504b444bc7@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/c4ec44e4d72d7a5a4c6670a4feb59de4df8516d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/b1504b444bc72db3414b0ca095d76789f68ebcd3
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylint/default.nix         | 80 +++++++++----------
- 1 file changed, 40 insertions(+), 40 deletions(-)
+ .../tools/build-managers/conan/default.nix    | 35 +++++++++++++++----
+ 1 file changed, 29 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 8c82cb52910a..8c0fd1b7a8fe 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -1,42 +1,42 @@
--{ stdenv, fetchurl, buildPythonPackage, python, astroid, isort,
-+{ stdenv, buildPythonPackage, fetchPypi, python, astroid, isort,
-   pytest, pytestrunner,  mccabe, configparser, backports_functools_lru_cache }:
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index 69cc2db3ff28..1558772ed601 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -1,18 +1,41 @@
+-{ stdenv, pythonPackages }:
++{ stdenv, python }:
  
--  buildPythonPackage rec {
--    name = "${pname}-${version}";
--    pname = "pylint";
--    version = "1.7.2";
--
--    src = fetchurl {
--      url = "mirror://pypi/p/${pname}/${name}.tar.gz";
--      sha256 = "ea6afb93a9ed810cf52ff3838eb3a15e2bf6a81b80de0eaede1ce442caa5ca69";
--    };
--
--    buildInputs = [ pytest pytestrunner mccabe configparser backports_functools_lru_cache ];
--
--    propagatedBuildInputs = [ astroid configparser isort ];
--
--    postPatch = ''
--      # Remove broken darwin tests
--      sed -i -e '/test_parallel_execution/,+2d' pylint/test/test_self.py
--      sed -i -e '/test_py3k_jobs_option/,+4d' pylint/test/test_self.py
--      rm -vf pylint/test/test_functional.py
--    '';
--
--    checkPhase = ''
--      cd pylint/test
--      ${python.interpreter} -m unittest discover -p "*test*"
--    '';
--
--    postInstall = ''
--      mkdir -p $out/share/emacs/site-lisp
--      cp "elisp/"*.el $out/share/emacs/site-lisp/
--    '';
--
--    meta = with stdenv.lib; {
--      homepage = http://www.logilab.org/project/pylint;
--      description = "A bug and style checker for Python";
--      platforms = platforms.all;
--      license = licenses.gpl1Plus;
--      maintainers = with maintainers; [ nand0p ];
--    };
--  }
-+buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "pylint";
-+  version = "1.7.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "ea6afb93a9ed810cf52ff3838eb3a15e2bf6a81b80de0eaede1ce442caa5ca69";
+-pythonPackages.buildPythonApplication rec {
++let
++  p = python.override {
++    packageOverrides = self: super: {
++      astroid = super.astroid.overridePythonAttrs (oldAttrs: rec {
++        version = "1.4.9";
++        name = "${oldAttrs.pname}-${version}";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "a483e7891ce3a06dadfc6cb9095b0938aca58940d43576d72e4502b480c085d7";
++        };
++      });
++      pylint = super.pylint.overridePythonAttrs (oldAttrs: rec {
++        version = "1.6.5";
++        name = "${oldAttrs.pname}-${version}";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "a673984a8dd78e4a8b8cfdee5359a1309d833cf38405008f4a249994a8456719";
++        };
++      });
++    };
 +  };
 +
-+  buildInputs = [ pytest pytestrunner mccabe configparser backports_functools_lru_cache ];
-+
-+  propagatedBuildInputs = [ astroid configparser isort ];
-+
-+  postPatch = ''
-+    # Remove broken darwin tests
-+    sed -i -e '/test_parallel_execution/,+2d' pylint/test/test_self.py
-+    sed -i -e '/test_py3k_jobs_option/,+4d' pylint/test/test_self.py
-+    rm -vf pylint/test/test_functional.py
-+  '';
-+
-+  checkPhase = ''
-+    cd pylint/test
-+    ${python.interpreter} -m unittest discover -p "*test*"
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/share/emacs/site-lisp
-+    cp "elisp/"*.el $out/share/emacs/site-lisp/
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://www.logilab.org/project/pylint;
-+    description = "A bug and style checker for Python";
-+    platforms = platforms.all;
-+    license = licenses.gpl1Plus;
-+    maintainers = with maintainers; [ nand0p ];
-+  };
-+}
++in p.pkgs.buildPythonApplication rec {
+   name = "${pname}-${version}";
+-  version = "0.21.2";
++  version = "0.26.1";
+   pname = "conan";
+ 
+-  src = pythonPackages.fetchPypi {
++  src = p.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "0x9s5h81d885xdrjw5x99q18lhmj11kalrs6xnjy2phrr8qzil8c";
++    sha256 = "2da5a140a74d912d5561698b8cc5a5e5583b9dbe36623c59b4ce4be586476e7c";
+   };
+ 
+-  propagatedBuildInputs = with pythonPackages; [
++  propagatedBuildInputs = with p.pkgs; [
+     requests fasteners pyyaml pyjwt colorama patch
+     bottle pluginbase six distro pylint node-semver
++    future pygments mccabe
+   ];
+ 
+   # enable tests once all of these pythonPackages available:
