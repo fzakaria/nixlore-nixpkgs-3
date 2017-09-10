@@ -1,43 +1,33 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] factorio: use `throw` instead of `abort`
-Date: Sun, 10 Sep 2017 13:45:59 +0000
-Message-ID: <29205.patch.f9ea527a0277@nixpkgs.nixlore.dev>
-In-Reply-To: <29205@nixpkgs.nixlore.dev>
-References: <29205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] NixOS Manual: document assertions and warnings
+Date: Sun, 10 Sep 2017 13:47:07 +0000
+Message-ID: <29206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/f9ea527a02773b33967bde2fe9675fb4d4d3c2e9
-X-GitHub-Login: gwitmond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29206
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise if you try to listing all available packages, you will get a
-hard error on platforms not supported by this package.  Consequently the
-tarball job was broken.
----
- pkgs/games/factorio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index e10d97a047b4..5ca699c33176 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -26,7 +26,7 @@ let
-       demo     = bdist { };
-     };
-   };
--  actual = binDists.${stdenv.system}.${releaseType};
-+  actual = binDists.${stdenv.system}.${releaseType} or throw "Factorio: unsupported platform";
- 
-   bdistForArch = arch: { sha256 ? null
-                        , version ? "0.15.34"
-@@ -34,7 +34,7 @@ let
-                        , nameMut ? x: x
-                        }:
-     if sha256 == null then
--      abort "Factorio ${releaseType}-${arch.inTar} binaries are not (and were never?) available to download"
-+      throw "Factorio ${releaseType}-${arch.inTar} binaries are not (and were never?) available to download"
-     else {
-       inherit version arch;
-       src = fetcher {
+assertions and warnings in NixOS modules were not documented yet.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29206
+base-commit: 4d101993bfed0a40caf5e1aaa19cc085f2c7192a
