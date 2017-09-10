@@ -1,57 +1,30 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python.pkgs.cgkit: remove old and broken package
-Date: Sun, 10 Sep 2017 13:44:54 +0000
-Message-ID: <29205.patch.49ce901f119d@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] gmvault: fix build
+Date: Sun, 10 Sep 2017 13:44:55 +0000
+Message-ID: <29205.patch.b00be43cdfa3@nixpkgs.nixlore.dev>
 In-Reply-To: <29205@nixpkgs.nixlore.dev>
 References: <29205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/49ce901f119db06a237a9bad36a1d45d82949b98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29205/commits/b00be43cdfa323bb52ca1b7a0271bcdd7bc2e272
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 28 ----------------------------
- 1 file changed, 28 deletions(-)
+ pkgs/tools/networking/gmvault/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 69a1e4200b25..c1386fea6f6d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2644,34 +2644,6 @@ in {
+diff --git a/pkgs/tools/networking/gmvault/default.nix b/pkgs/tools/networking/gmvault/default.nix
+index ba22d1d679c9..06eb196c7a7e 100644
+--- a/pkgs/tools/networking/gmvault/default.nix
++++ b/pkgs/tools/networking/gmvault/default.nix
+@@ -21,6 +21,7 @@ pythonPackages.buildPythonApplication rec {
+     cat ${startScript} > etc/scripts/gmvault
+     chmod +x etc/scripts/gmvault
+     substituteInPlace setup.py --replace "==" ">="
++    substituteInPlace setup.py --replace "argparse" ""
+   '';
  
-   characteristic = callPackage ../development/python-modules/characteristic { };
- 
--  # This package is no longer actively maintained and can be removed if it becomes broken.
--  cgkit = buildPythonPackage rec {
--    version = "2.0.0";
--    name = "cgkit-${version}";
--    disabled = isPy3k;
--
--    src = pkgs.fetchurl {
--      url = "mirror://sourceforge/project/cgkit/cgkit/cgkit-${version}/cgkit-${version}-py2k.tar.gz";
--      sha256 = "0vvllc42mdyma3c7yqhahs4bfxymm2kvmc4va7dxqr5x0rzh6rd6";
--    };
--
--    patches = [ ../development/python-modules/cgkit/scons-env.patch ];
--
--    buildInputs = with pkgs; [ scons boost mesa ];
--
--    preBuild = ''
--      cd supportlib
--      scons
--      cd -
--    '';
--
--    meta = {
--      homepage = http://cgkit.sourceforge.net;
--      description = "Python Computer Graphics Kit";
--      maintainers = with maintainers; [ expipiplus1 ];
--    };
--  };
--
-   cheetah = buildPythonPackage rec {
-     version = "2.4.4";
-     name = "cheetah-${version}";
+   meta = {
