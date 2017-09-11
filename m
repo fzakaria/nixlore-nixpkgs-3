@@ -1,31 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-collectd-exporter service: init module
-Date: Mon, 11 Sep 2017 13:37:41 +0000
-Message-ID: <29212.rc138071306@nixpkgs.nixlore.dev>
-In-Reply-To: <29212.patch.c0a474d9b832@nixpkgs.nixlore.dev>
-References: <29212@nixpkgs.nixlore.dev> <29212.patch.c0a474d9b832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl-Data-Dumper: 2.154 -> 2.161 + build fix
+Date: Mon, 11 Sep 2017 13:43:22 +0000
+Message-ID: <29237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29212#discussion_r138071306
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29237
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix b/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +          Open port in firewall for incoming connections.
-> +        '';
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    networking.firewall.allowedTCPPorts = [ (optional cfg.openFirewall cfg.port) (optional (cfg.openFirewall && cfg.collectdBinary.enable) cfg.collectdBinary.port) ];
+###### Motivation for this change
+package is broken in 17.03, current 17.09, and master
 
-Throws an error if `openFirewall` is false (default):
+###### Things done
+removed the devdoc output, updated to latest version from CPAN
 
-```
-error: The option value `networking.firewall.allowedTCPPorts.[definition 1-entry 1]' in `/home/joerg/git/nixpkgs/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix' is not a integer
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29237
+base-commit: e61022ac5553b2d62aa4c82517b2ca0f203533da
