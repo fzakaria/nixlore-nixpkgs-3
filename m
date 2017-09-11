@@ -1,44 +1,30 @@
-From: "adelbertc" <adelbertc@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Running pdfpc on macOS gives "Could not acquire DBus bus"
-Date: Mon, 11 Sep 2017 01:58:31 +0000
-Message-ID: <29224@nixpkgs.nixlore.dev>
+Subject: haskell: package.env is broken for nix-shell
+Date: Mon, 11 Sep 2017 03:35:01 +0000
+Message-ID: <29225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29224
-X-GitHub-Login: adelbertc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29225
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Running pdfpc on a Beamer slideshow on macOS gives "Could not acquire DBus bus" message and hangs.
+I've tried dozens of configurations, but simply put `nix-shell` around a `package.env` isn't working (`ghc-pkg list` shows boot packages only).
 
 ### Steps to reproduce
+```bash
+nix-shell -E '(import <nixpkgs> {}).haskellPackages.stack.env' --run 'ghc-pkg list'
+```
+shows boot packages only.
 
-macOS Sierra v10.12.6. pdfpc installed with
-```
-$ nix-env -i /nix/store/ff21n3kzzfbng4j9z8cdmxgqrmpp0a2h-pdfpc-4.0.7
-```
-Store path taken from https://hydra.nixos.org/build/59076430#tabs-details which is the last stable build of pdfpc on Darwin.
+I've confirmed that older versions of `nixpkgs` don't have this problem.
 
-Run `pdfpc` on a Beamer slideshow.
-```
-$ pdfpc slides.pdf
-```
 ## Technical details
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-macOS Sierra v10.12.6
-
-* Nix version: (run `nix-env --version`)
-nix-env (Nix) 1.11.13
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-18.03pre114739.d0d905668c
-
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-false
+Commit d0d905668c
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29224
+GitHub: https://github.com/NixOS/nixpkgs/issues/29225
