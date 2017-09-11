@@ -1,43 +1,32 @@
-From: "Josef Kemetmueller" <josef.kemetmueller@gmail.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.audiotools: Fix darwin build
-Date: Mon, 11 Sep 2017 22:40:49 +0000
-Message-ID: <29253.patch.6d760d970fc4@nixpkgs.nixlore.dev>
-In-Reply-To: <29253@nixpkgs.nixlore.dev>
-References: <29253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] valgrind: Fix darwin build
+Date: Mon, 11 Sep 2017 23:00:20 +0000
+Message-ID: <29254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29253/commits/6d760d970fc43d596f2f6b6255b5fbf43d18e613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29254
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Fix the darwin build of valgrind and valgrind-light as part of #29221
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e6ca96a1520a..bc4826e12025 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -668,6 +668,12 @@ in {
-     name = "audiotools-${version}";
-     version = "3.1.1";
- 
-+    buildInputs = optionals stdenv.isDarwin (with pkgs.darwin.apple_sdk.frameworks; [
-+      AudioToolbox
-+      AudioUnit
-+      CoreServices
-+    ]);
-+
-     src = pkgs.fetchurl {
-       url = "https://github.com/tuffy/python-audio-tools/archive/v${version}.tar.gz";
-       sha256 = "0ymlxvqkqhzk4q088qwir3dq0zgwqlrrdfnq7f0iq97g05qshm2c";
-@@ -676,7 +682,6 @@ in {
-     meta = {
-       description = "Utilities and Python modules for handling audio";
-       homepage = "http://audiotools.sourceforge.net/";
--      platforms = platforms.linux;
-       license = licenses.gpl2Plus;
-     };
-   };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29254
+base-commit: 2edb7e9b2d8ff5db64beb49353353887610d83fb
