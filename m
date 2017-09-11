@@ -1,15 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl-Data-Dumper: 2.154 -> 2.161 + build fix
-Date: Mon, 11 Sep 2017 16:45:19 +0000
-Message-ID: <29237.c328588305@nixpkgs.nixlore.dev>
-In-Reply-To: <29237@nixpkgs.nixlore.dev>
-References: <29237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-collectd-exporter service: init module
+Date: Mon, 11 Sep 2017 16:45:49 +0000
+Message-ID: <29212.rc138126526@nixpkgs.nixlore.dev>
+In-Reply-To: <29212.patch.c0a474d9b832@nixpkgs.nixlore.dev>
+References: <29212@nixpkgs.nixlore.dev> <29212.patch.c0a474d9b832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29237#issuecomment-328588305
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29212#discussion_r138126526
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 17.03 and 17.09 now.
+> diff --git a/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix b/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +    networking.firewall.allowedTCPPorts = (optional cfg.openFirewall cfg.port) ++ (optional (cfg.openFirewall && cfg.collectdBinary.enable) cfg.collectdBinary.port);
+> +
+> +    systemd.services.prometheus-collectd-exporter = {
+> +      description = "Prometheus exporter for Collectd metrics";
+> +      unitConfig.Documentation = "https://github.com/prometheus/collectd_exporter";
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        User = "nobody";
+
+How about using `DynamicUser` , which we have in systemd since some versions?
