@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greybird: 3.22.4 -> 3.22.5
-Date: Mon, 11 Sep 2017 17:51:37 +0000
-Message-ID: <29223.merged.1505152297@nixpkgs.nixlore.dev>
-In-Reply-To: <29223@nixpkgs.nixlore.dev>
-References: <29223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-collectd-exporter service: init module
+Date: Mon, 11 Sep 2017 17:53:12 +0000
+Message-ID: <29212.rc138143678@nixpkgs.nixlore.dev>
+In-Reply-To: <29212.rc138126526@nixpkgs.nixlore.dev>
+References: <29212@nixpkgs.nixlore.dev> <29212.rc138126526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29212#discussion_r138143678
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08fa70d104c038978f0a368b3fc306c316e9c771.
+> diff --git a/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix b/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +    networking.firewall.allowedTCPPorts = (optional cfg.openFirewall cfg.port) ++ (optional (cfg.openFirewall && cfg.collectdBinary.enable) cfg.collectdBinary.port);
+> +
+> +    systemd.services.prometheus-collectd-exporter = {
+> +      description = "Prometheus exporter for Collectd metrics";
+> +      unitConfig.Documentation = "https://github.com/prometheus/collectd_exporter";
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        User = "nobody";
+
+Many services have persistent data, so that DynamicUser is not applicable. Also DynamicUser is still not well known and new.
