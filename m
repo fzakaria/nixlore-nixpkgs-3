@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ctypes.util.find_library() is broken on Python 3.4, 3.5
-Date: Mon, 11 Sep 2017 12:48:40 +0000
-Message-ID: <29154.c328518625@nixpkgs.nixlore.dev>
-In-Reply-To: <29154@nixpkgs.nixlore.dev>
-References: <29154@nixpkgs.nixlore.dev>
+Subject: Re: Top-level nixpkgs-headless package set
+Date: Mon, 11 Sep 2017 12:49:53 +0000
+Message-ID: <29135.c328518916@nixpkgs.nixlore.dev>
+In-Reply-To: <29135@nixpkgs.nixlore.dev>
+References: <29135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29154#issuecomment-328518625
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29135#issuecomment-328518916
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I'm going to have a look at this, but likely not until Wednesday.
+Yeah, that's it.
