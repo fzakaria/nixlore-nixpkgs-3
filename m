@@ -1,43 +1,34 @@
-From: "timor" <timor.dd@googlemail.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl-Devel-NYTProf: init at 6.04
-Date: Mon, 11 Sep 2017 14:11:14 +0000
-Message-ID: <29239.patch.fdaaaea31edc@nixpkgs.nixlore.dev>
-In-Reply-To: <29239@nixpkgs.nixlore.dev>
-References: <29239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl-Devel-DProf: deprecated, remove
+Date: Mon, 11 Sep 2017 14:26:43 +0000
+Message-ID: <29240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29239/commits/fdaaaea31edc66ee3038d3af9cd1db44bf6bb4e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29240
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+###### Motivation for this change
+does not build
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 55f543e68baf..78d980094a8e 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4005,6 +4005,20 @@ let self = _self // overrides; _self = with self; {
-     };
-   };
- 
-+  DevelNYTProf = buildPerlPackage rec {
-+    name = "Devel-NYTProf-6.04";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TI/TIMB/${name}.tar.gz";
-+      sha256 = "c04c9f03663b7e4e9cc159f30bcdc0bab5652889c88c425ec157e831318d4891";
-+    };
-+    propagatedBuildInputs = [ FileWhich JSONMaybeXS TestDifferences ];
-+    meta = {
-+      homepage = https://code.google.com/p/perl-devel-nytprof/;
-+      description = "Powerful fast feature-rich Perl source code profiler";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   DevelPartialDump = buildPerlPackage {
-     name = "Devel-PartialDump-0.15";
-     src = fetchurl {
+package is marked deprecated upstream, recommended replacement see #29239
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29240
+base-commit: e61022ac5553b2d62aa4c82517b2ca0f203533da
