@@ -1,33 +1,36 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "hiberno (Christian Lask)" <christian@hiberno.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tasksh: Add readline support.
-Date: Mon, 11 Sep 2017 09:28:38 +0000
-Message-ID: <29230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tasksh: Add readline support.
+Date: Mon, 11 Sep 2017 09:28:39 +0000
+Message-ID: <29230.patch.38563d613004@nixpkgs.nixlore.dev>
+In-Reply-To: <29230@nixpkgs.nixlore.dev>
+References: <29230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29230/commits/38563d61300406b2f4031c8cec77a753fa891836
 X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-tasksh is more useful with readline support.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/tasksh/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29230
-base-commit: 90b3d2db91cc604f57e304cc9765988c64a71eda
+diff --git a/pkgs/applications/misc/tasksh/default.nix b/pkgs/applications/misc/tasksh/default.nix
+index 8c7bd107c8ae..11bc76203689 100644
+--- a/pkgs/applications/misc/tasksh/default.nix
++++ b/pkgs/applications/misc/tasksh/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, libuuid, gnutls }:
++{ stdenv, fetchurl, cmake, libuuid, gnutls, readline }:
+ 
+ stdenv.mkDerivation rec {
+   name = "tasksh-${version}";
+@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1z8zw8lld62fjafjvy248dncjk0i4fwygw0ahzjdvyyppx4zjhkf";
+   };
+ 
++  buildInputs = [ readline ];
+   nativeBuildInputs = [ cmake ];
+ 
+   meta = with stdenv.lib; {
