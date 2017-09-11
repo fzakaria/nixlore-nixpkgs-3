@@ -1,35 +1,31 @@
 From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitolite: add RequiresMountsFor unit option
-Date: Mon, 11 Sep 2017 19:10:34 +0000
-Message-ID: <29247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.gitolite: Add RequiresMountsFor unit option ...
+Date: Mon, 11 Sep 2017 19:10:35 +0000
+Message-ID: <29247.patch.4c4f73c0ebff@nixpkgs.nixlore.dev>
+In-Reply-To: <29247@nixpkgs.nixlore.dev>
+References: <29247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29247/commits/4c4f73c0ebffdf5b4b81b4c4b0ad861281d4222a
 X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed to ensure that the filesystem where `dataDir` resides is mounted when we do initialization or upgrade.
-
-###### Motivation for this change
-
-Resolution for #29195.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+... to ensure that the filesystem where `dataDir` resides is mounted when we do initialization or upgrade.
 ---
+ nixos/modules/services/misc/gitolite.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29247
-base-commit: f3ecd570ed68a801ff7f1522319d4fa5caf774c5
+diff --git a/nixos/modules/services/misc/gitolite.nix b/nixos/modules/services/misc/gitolite.nix
+index 5012bed0c422..3b65bbab571c 100644
+--- a/nixos/modules/services/misc/gitolite.nix
++++ b/nixos/modules/services/misc/gitolite.nix
+@@ -70,6 +70,7 @@ in
+     systemd.services."gitolite-init" = {
+       description = "Gitolite initialization";
+       wantedBy    = [ "multi-user.target" ];
++      unitConfig.RequiresMountsFor = cfg.dataDir;
+ 
+       serviceConfig.User = "${cfg.user}";
+       serviceConfig.Type = "oneshot";
