@@ -1,27 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-collectd-exporter service: init module
-Date: Mon, 11 Sep 2017 16:52:46 +0000
-Message-ID: <29212.rc138128170@nixpkgs.nixlore.dev>
-In-Reply-To: <29212.rc138126526@nixpkgs.nixlore.dev>
-References: <29212@nixpkgs.nixlore.dev> <29212.rc138126526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yabar: minor derivation improvements
+Date: Mon, 11 Sep 2017 17:00:10 +0000
+Message-ID: <29184.rc138130167@nixpkgs.nixlore.dev>
+In-Reply-To: <29184.patch.178251001a65@nixpkgs.nixlore.dev>
+References: <29184@nixpkgs.nixlore.dev> <29184.patch.178251001a65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29212#discussion_r138128170
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29184#discussion_r138130167
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix b/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix
-> @@ -0,0 +1,134 @@
+> diff --git a/pkgs/applications/window-managers/yabar/default.nix b/pkgs/applications/window-managers/yabar/default.nix
+> @@ -1,38 +1,8 @@
 > [...]
-> +    networking.firewall.allowedTCPPorts = (optional cfg.openFirewall cfg.port) ++ (optional (cfg.openFirewall && cfg.collectdBinary.enable) cfg.collectdBinary.port);
-> +
-> +    systemd.services.prometheus-collectd-exporter = {
-> +      description = "Prometheus exporter for Collectd metrics";
-> +      unitConfig.Documentation = "https://github.com/prometheus/collectd_exporter";
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        User = "nobody";
+> -  meta = with stdenv.lib; {
+> -    description = "A modern and lightweight status bar for X window managers";
+> -    homepage    = "https://github.com/geommer/yabar";
+> -    license     = licenses.mit;
+> -    platforms   = platforms.linux;
+> -  };
+> -}
+> +  rev = "d3934344ba27f5bdf122bf74daacee6d49284dab";
 
-Seems like this would be the first module in nixpkgs using `DynamicUser`.
+Are you sure you want the same `rev` for 0.4.0 and unstable?
