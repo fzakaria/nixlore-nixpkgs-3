@@ -1,38 +1,44 @@
-From: "romildo" <malaquias@gmail.com>
+From: "adelbertc" <adelbertc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greybird: 3.22.4 -> 3.22.5
-Date: Mon, 11 Sep 2017 01:07:08 +0000
-Message-ID: <29223.patch.3c02edc29018@nixpkgs.nixlore.dev>
-In-Reply-To: <29223@nixpkgs.nixlore.dev>
-References: <29223@nixpkgs.nixlore.dev>
+Subject: Running pdfpc on macOS gives "Could not acquire DBus bus"
+Date: Mon, 11 Sep 2017 01:58:31 +0000
+Message-ID: <29224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29223/commits/3c02edc29018df557b334b12d0c007e4b085c91c
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29224
+X-GitHub-Login: adelbertc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/greybird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/misc/themes/greybird/default.nix b/pkgs/misc/themes/greybird/default.nix
-index b1e104b7c3ef..5800bd5c0459 100644
---- a/pkgs/misc/themes/greybird/default.nix
-+++ b/pkgs/misc/themes/greybird/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "greybird";
--  version = "3.22.4";
-+  version = "3.22.5";
- 
-   src = fetchFromGitHub {
-     owner = "shimmerproject";
-     repo = "${pname}";
-     rev = "v${version}";
--    sha256 = "1xh6vi4rmxmkrgy9qskcl8q6014qnsn19xjjwbmwf8n6yr07scl3";
-+    sha256 = "0l107q9fcbgp73r4p4fmyy3a7pmc4mi4km5hgp67fm2a4dna7rkd";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook sass glib libxml2 gdk_pixbuf librsvg ];
+Running pdfpc on a Beamer slideshow on macOS gives "Could not acquire DBus bus" message and hangs.
+
+### Steps to reproduce
+
+macOS Sierra v10.12.6. pdfpc installed with
+```
+$ nix-env -i /nix/store/ff21n3kzzfbng4j9z8cdmxgqrmpp0a2h-pdfpc-4.0.7
+```
+Store path taken from https://hydra.nixos.org/build/59076430#tabs-details which is the last stable build of pdfpc on Darwin.
+
+Run `pdfpc` on a Beamer slideshow.
+```
+$ pdfpc slides.pdf
+```
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+macOS Sierra v10.12.6
+
+* Nix version: (run `nix-env --version`)
+nix-env (Nix) 1.11.13
+
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+18.03pre114739.d0d905668c
+
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29224
