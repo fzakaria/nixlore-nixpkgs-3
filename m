@@ -1,75 +1,65 @@
 From: "Hamish Hutchings" <moredhel@aoeu.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Traefik init at 1.3.8
-Date: Mon, 11 Sep 2017 17:21:31 +0000
-Message-ID: <29243.patch.e0b81b9c3ceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Change to using source files to build traefik
+Date: Mon, 11 Sep 2017 17:21:32 +0000
+Message-ID: <29243.patch.0cc4cb96bb53@nixpkgs.nixlore.dev>
 In-Reply-To: <29243@nixpkgs.nixlore.dev>
 References: <29243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29243/commits/e0b81b9c3cebf46f6b3f7da1760fd60597f12ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29243/commits/0cc4cb96bb53a1bf5192e292148e4a8c4d6ebf8c
 X-GitHub-Login: moredhel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix              |  1 +
- pkgs/servers/traefik/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  1 +
- 3 files changed, 26 insertions(+)
- create mode 100644 pkgs/servers/traefik/default.nix
+ pkgs/servers/traefik/default.nix | 32 ++++++++++++++++++++++++--------
+ 1 file changed, 24 insertions(+), 8 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index e2ee441d9ddf..03b442f0b217 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -237,6 +237,7 @@
-   guillaumekoenig = "Guillaume Koenig <guillaume.edward.koenig@gmail.com>";
-   guyonvarch = "Joris Guyonvarch <joris@guyonvarch.me>";
-   hakuch = "Jesse Haber-Kucharsky <hakuch@gmail.com>";
-+  hamhut1066 = "Hamish Hutchings <github@hamhut1066.com>";
-   havvy = "Ryan Scheel <ryan.havvy@gmail.com>";
-   hbunke = "Hendrik Bunke <bunke.hendrik@gmail.com>";
-   hce = "Hans-Christian Esperer <hc@hcesperer.org>";
 diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-new file mode 100644
-index 000000000000..0f10dcf744a7
---- /dev/null
+index 0f10dcf744a7..6bfe9d32a4a8 100644
+--- a/pkgs/servers/traefik/default.nix
 +++ b/pkgs/servers/traefik/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchurl }:
+@@ -1,18 +1,34 @@
+-{ stdenv, fetchurl }:
++{ stdenv, buildGoPackage, fetchurl, bash, go-bindata}:
+ 
+-stdenv.mkDerivation rec {
++buildGoPackage rec {
+   name = "traefik-${version}";
+   version = "v1.3.8";
+ 
++  goPackagePath = "github.com/containous/traefik";
 +
-+stdenv.mkDerivation rec {
-+  name = "traefik-${version}";
-+  version = "v1.3.8";
-+
-+  src = fetchurl {
-+    url = "https://github.com/containous/traefik/releases/download/${version}/traefik";
-+    sha256 = "09m8svkqdrvayw871azzcb05dnbhbgb3c2380dw0v4wpcd0rqr9h";
-+  };
-+
-+  buildCommand = ''
-+    mkdir -p $out/bin
-+    cp $src $out/bin/traefik
-+    chmod +x $out/bin/traefik
+   src = fetchurl {
+-    url = "https://github.com/containous/traefik/releases/download/${version}/traefik";
+-    sha256 = "09m8svkqdrvayw871azzcb05dnbhbgb3c2380dw0v4wpcd0rqr9h";
++    url = "https://github.com/containous/traefik/releases/download/${version}/traefik-${version}.src.tar.gz";
++    sha256 = "6fce36dd30bb5ae5f91e69f2950f22fe7a74b920e80c6b441a0721122f6a6174";
+   };
+ 
+-  buildCommand = ''
+-    mkdir -p $out/bin
+-    cp $src $out/bin/traefik
+-    chmod +x $out/bin/traefik
++  buildInputs = [ go-bindata ];
++  sourceRoot = ".";
++  postUnpack = ''
++  files=`ls`
++  mkdir traefik
++  mv $files traefik/
++  export sourceRoot="traefik"
 +  '';
 +
-+  meta = with stdenv.lib; {
-+    homepage = https://traefik.io;
-+    description = "Træfik, a modern reverse proxy";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hamhut1066 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 95b9db6ba70a..e75085dcba67 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -820,6 +820,7 @@ with pkgs;
-   });
++  buildPhase = ''
++  cd go/src/github.com/containous/traefik
++  ${bash}/bin/bash ./script/make.sh generate
++  CGO_ENABLED=0 GOGC=off go build -v -ldflags "-s -w" -a -installsuffix nocgo -o dist/traefik ./cmd/traefik
++  '';
++
++  installPhase = ''
++  mkdir -p $bin/bin
++  cp ./dist/traefik $bin/bin/
+   '';
  
-   caddy = callPackage ../servers/caddy { };
-+  traefik = callPackage ../servers/traefik { };
- 
-   capstone = callPackage ../development/libraries/capstone { };
- 
+   meta = with stdenv.lib; {
