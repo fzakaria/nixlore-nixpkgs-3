@@ -1,16 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nilearn: 0.2.5 -> 0.3.1
-Date: Mon, 11 Sep 2017 13:58:01 +0000
-Message-ID: <29178.c328537387@nixpkgs.nixlore.dev>
-In-Reply-To: <29178@nixpkgs.nixlore.dev>
-References: <29178@nixpkgs.nixlore.dev>
+Subject: Re: services.gitolite may fail to initialize if dataDir is on non-root filesystem
+Date: Mon, 11 Sep 2017 14:01:10 +0000
+Message-ID: <29195.c328538307@nixpkgs.nixlore.dev>
+In-Reply-To: <29195@nixpkgs.nixlore.dev>
+References: <29195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29178#issuecomment-328537387
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29195#issuecomment-328538307
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test fails on Darwin and I can't debug it. Could I disable it for darwin?
-`disable = stdenv.isDarwin`
+Yes, I suppose. (Provided that we can't or don't want to delay `basic.target` until all filesystems are ready - this would be a generic, and thus preferred, solution.)
+
+I'm going to prepare a PR to address this issue for gitolite.
