@@ -1,27 +1,40 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-collectd-exporter service: init module
-Date: Mon, 11 Sep 2017 15:59:57 +0000
-Message-ID: <29212.rc138114730@nixpkgs.nixlore.dev>
-In-Reply-To: <29212.rc138071306@nixpkgs.nixlore.dev>
-References: <29212@nixpkgs.nixlore.dev> <29212.rc138071306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Cleaning Openstack image builders
+Date: Mon, 11 Sep 2017 16:07:28 +0000
+Message-ID: <29242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29212#discussion_r138114730
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29242
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix b/nixos/modules/services/monitoring/prometheus/collectd-exporter.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +          Open port in firewall for incoming connections.
-> +        '';
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    networking.firewall.allowedTCPPorts = [ (optional cfg.openFirewall cfg.port) (optional (cfg.openFirewall && cfg.collectdBinary.enable) cfg.collectdBinary.port) ];
+There are currently two ways to build Openstack image. This just picks
+best of both, to keep only one!
 
-I will give it a try. I now also figured out why I didn't catch the issue. I have the firewall disabled on my dev machine.
+- Image is resizable
+- Cloudinit is enable
+- Password authentication is disable by default
+- Use the same layer than other image builders (ec2, gce...)
+
+###### Motivation for this change
+
+###### Things done
+I built an image, upload it and successfully run it on an openstack cloud.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29242
+base-commit: 58ad01ab706e3a3b4b05fdc86a8edec518b005f8
