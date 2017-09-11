@@ -1,15 +1,31 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yabar: minor derivation improvements
-Date: Mon, 11 Sep 2017 12:26:22 +0000
-Message-ID: <29184.c328513232@nixpkgs.nixlore.dev>
-In-Reply-To: <29184@nixpkgs.nixlore.dev>
-References: <29184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildbot: 0.9.9post2 -> 0.9.11
+Date: Mon, 11 Sep 2017 12:26:52 +0000
+Message-ID: <29235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29184#issuecomment-328513232
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29235
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good now :-) The final thing would be to amend the "yabar: update to 2017-09-09" commit to something like "yabar: cleanup package" and remove the `version = "2017-09-09";` change (since it is now actually done in the "yabar: add `unstable` package" commit.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29235
+base-commit: c7a152e5d05f14638fb67e34f341501e49094125
