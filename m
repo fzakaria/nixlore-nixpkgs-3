@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tensorflow 1.1 -> 1.3
-Date: Mon, 11 Sep 2017 09:26:09 +0000
-Message-ID: <29229.c328472956@nixpkgs.nixlore.dev>
-In-Reply-To: <29229@nixpkgs.nixlore.dev>
-References: <29229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tasksh: Add readline support.
+Date: Mon, 11 Sep 2017 09:28:38 +0000
+Message-ID: <29230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29229#issuecomment-328472956
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29230
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jyp, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edwtjo, @FRidh and @abbradar to be potential reviewers.
+###### Motivation for this change
+
+tasksh is more useful with readline support.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29230
+base-commit: 90b3d2db91cc604f57e304cc9765988c64a71eda
