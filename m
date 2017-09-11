@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firehol: init at 3.1.4, iprange: init at 1.0.3
-Date: Mon, 11 Sep 2017 19:09:39 +0000
-Message-ID: <29125.rc138163411@nixpkgs.nixlore.dev>
-In-Reply-To: <29125.rc137853689@nixpkgs.nixlore.dev>
-References: <29125@nixpkgs.nixlore.dev> <29125.rc137853689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitolite: add RequiresMountsFor unit option
+Date: Mon, 11 Sep 2017 19:10:34 +0000
+Message-ID: <29247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29125#discussion_r138163411
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29247
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/firehol/default.nix b/pkgs/applications/networking/firehol/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +      +        #        ac_cv_ping_6_opt=yes
-> +      +        #    fi
-> +      +        #    cat conftest.out >&AS_MESSAGE_LOG_FD
-> +      +        #    rm -f conftest.out
-> +      +        #fi
-> +           ])
-> +
-> +           AS_IF([test "x$ac_cv_ping_6_opt" = "xyes"],[
+Needed to ensure that the filesystem where `dataDir` resides is mounted when we do initialization or upgrade.
 
-I would hard-code ping6 path here, because otherwise the service will not find the binary later in the service.
+###### Motivation for this change
+
+Resolution for #29195.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29247
+base-commit: f3ecd570ed68a801ff7f1522319d4fa5caf774c5
