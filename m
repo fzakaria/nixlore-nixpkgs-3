@@ -1,23 +1,32 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trouble rendering fonts in IntelliJ when using OpenJDK from nixpkgs
-Date: Mon, 11 Sep 2017 13:49:17 +0000
-Message-ID: <29151.c328534701@nixpkgs.nixlore.dev>
-In-Reply-To: <29151@nixpkgs.nixlore.dev>
-References: <29151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl-Class-Autouse: 1.99_02 -> 2.01
+Date: Mon, 11 Sep 2017 13:54:46 +0000
+Message-ID: <29238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29151#issuecomment-328534701
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29238
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar @NeQuissimus @obadz (sorry if I'm pinging the wrong guys) I tried a [different OpenJDK](https://www.azul.com/downloads/zulu/zulu-linux/) build than the one packaged with nix in the same environment, and it resolved the issue, further leading support to the idea that something in the OpenJDK build included in nixpkgs is causing the problem.
+###### Motivation for this change
+fixes broken build
 
-Steps to reproduce "fix": 
+###### Things done
 
-1. Download Zulu JDK .deb file linked above and install (e.g. in docker as root)
-2. Make sure idea.sh (e.g. ` /nix/store/cdrsg5p3nv7ybp1xn50z61fyp76kyc2n-idea-ultimate-2017.2.2/idea-ultimate-2017.2.2/bin/idea.sh`) has `JDK` set to the new JDK correctly - I hacked idea.sh in the container to guarantee this, setting `JDK=/usr/lib/jvm/zulu-8-amd64`.
-3. run `idea-ultimate` as the normal user from `nix-shell` as above. Run `ps -ga` from another terminal to verify the right `java` is being used.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I'll plan to move ahead with my work using this workaround for now, but will note the commit that describes this issue in the above repo is [2302d4cf0a7d78c46c891548467bf8e03c9956a7](https://github.com/CornellCAC/docker-nix-intellij/tree/2302d4cf0a7d78c46c891548467bf8e03c9956a7).
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29238
+base-commit: e61022ac5553b2d62aa4c82517b2ca0f203533da
