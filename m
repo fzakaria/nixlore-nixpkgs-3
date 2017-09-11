@@ -1,18 +1,19 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] petsc: init at 3.7.6
-Date: Mon, 11 Sep 2017 07:38:04 +0000
-Message-ID: <28368.c328444209@nixpkgs.nixlore.dev>
-In-Reply-To: <28368@nixpkgs.nixlore.dev>
-References: <28368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] fuse3: init at 3.1.1
+Date: Mon, 11 Sep 2017 12:48:18 +0000
+Message-ID: <28409.c328518522@nixpkgs.nixlore.dev>
+In-Reply-To: <28409@nixpkgs.nixlore.dev>
+References: <28409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28368#issuecomment-328444209
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28409#issuecomment-328518522
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, yes. Do you want to make this PR? My WIP is now very similar to your's and my time is over for this two days on this topic.
-Here's what I currently have working: https://github.com/Gricad/nixpkgs/commit/ee78e6d3f5c16b027d99cb8d8953b823a6c0df4a
+I've just updated the PR (sorry for the delay, got a cold...).
 
-I think that you can simply add the `fftw` stuff and add my `petscmpiexec` patch (and no more remove it in postinstall)
+Now all files provided by libfuse 2 and 3 should come from libfuse 3 as recommended (just in case). I've also added `fuse-common` (might be useful for udev) but I couldn't figure out a good way to use it for `fuse` and `fuse3` (since the latter would obviously cause an infinite recursion or I would have to use another approach with other disadvantages). Imho replacing the shared files from libfuse 2 with the ones from libfuse 3 / fuse-common and using priorities to avoid collision warnings was the best idea, but it isn't perfect... - Any suggestions to improve this are welcome :smile:
+
+But at least this way should be backwards compatible. If it looks ok I'd run some final tests and merge it.
