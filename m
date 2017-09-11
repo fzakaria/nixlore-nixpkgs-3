@@ -1,17 +1,31 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.gitolite may fail to initialize if dataDir is on non-root filesystem
-Date: Mon, 11 Sep 2017 14:01:10 +0000
-Message-ID: <29195.c328538307@nixpkgs.nixlore.dev>
-In-Reply-To: <29195@nixpkgs.nixlore.dev>
-References: <29195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl-Devel-NYTProf: init at 6.04
+Date: Mon, 11 Sep 2017 14:11:13 +0000
+Message-ID: <29239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29195#issuecomment-328538307
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29239
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I suppose. (Provided that we can't or don't want to delay `basic.target` until all filesystems are ready - this would be a generic, and thus preferred, solution.)
+###### Motivation for this change
 
-I'm going to prepare a PR to address this issue for gitolite.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29239
+base-commit: e61022ac5553b2d62aa4c82517b2ca0f203533da
