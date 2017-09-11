@@ -1,19 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clang-stdenv: move libstdcxxHook to cc-wrapper
-Date: Mon, 11 Sep 2017 19:09:02 +0000
-Message-ID: <29246.r61923556@nixpkgs.nixlore.dev>
-In-Reply-To: <29246@nixpkgs.nixlore.dev>
-References: <29246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firehol: init at 3.1.4, iprange: init at 1.0.3
+Date: Mon, 11 Sep 2017 19:09:39 +0000
+Message-ID: <29125.rc138163411@nixpkgs.nixlore.dev>
+In-Reply-To: <29125.rc137853689@nixpkgs.nixlore.dev>
+References: <29125@nixpkgs.nixlore.dev> <29125.rc137853689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29246#pullrequestreview-61923556
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29125#discussion_r138163411
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/firehol/default.nix b/pkgs/applications/networking/firehol/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +      +        #        ac_cv_ping_6_opt=yes
+> +      +        #    fi
+> +      +        #    cat conftest.out >&AS_MESSAGE_LOG_FD
+> +      +        #    rm -f conftest.out
+> +      +        #fi
+> +           ])
+> +
+> +           AS_IF([test "x$ac_cv_ping_6_opt" = "xyes"],[
 
-LGTM!
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+I would hard-code ping6 path here, because otherwise the service will not find the binary later in the service.
