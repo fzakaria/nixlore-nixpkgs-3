@@ -1,17 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib, treewide: Add `*Platform.extensions` and use it where possible
-Date: Tue, 12 Sep 2017 21:07:20 +0000
-Message-ID: <29282.r62266500@nixpkgs.nixlore.dev>
-In-Reply-To: <29282@nixpkgs.nixlore.dev>
-References: <29282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: 25.2 -> 25.3
+Date: Tue, 12 Sep 2017 21:13:43 +0000
+Message-ID: <29261.c328986169@nixpkgs.nixlore.dev>
+In-Reply-To: <29261@nixpkgs.nixlore.dev>
+References: <29261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29282#pullrequestreview-62266500
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29261#issuecomment-328986169
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: globin <globin@users.noreply.github.com>
+Ref: #29287
