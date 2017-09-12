@@ -1,25 +1,33 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add new top-level package set for headless packages
-Date: Tue, 12 Sep 2017 20:31:00 +0000
-Message-ID: <29283.rc138457241@nixpkgs.nixlore.dev>
-In-Reply-To: <29283.rc138455184@nixpkgs.nixlore.dev>
-References: <29283@nixpkgs.nixlore.dev> <29283.rc138455184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] node-exporter service: fix documentation for enabledCollectors
+Date: Tue, 12 Sep 2017 20:39:23 +0000
+Message-ID: <29285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29283#discussion_r138457241
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29285
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -355,6 +355,10 @@ with pkgs;
->  
->    iconConvTools = callPackage ../build-support/icon-conv-tools {};
->  
-> +  ### OVERLAYS (n.b.: don't add to these without consulting the community; they can be expensive)
-> +
-> +  headless-overlay = import ./headless.nix;
-> +  headless = lib.lowPrioSet (recurseIntoAttrs (import path { overlays = [ headless-overlay ]; }));
+###### Motivation for this change
 
-Merging it is proving rather ugly, since the stuff I can pass in at the top level isn't what I get inside all-packages.nix anymore. @Ericson2314 any ideas? I want to be able to put `@args` by the argument list at the top of all-packages.nix and then `import pkgs.path (args // overlay-junk)` but they don't match up.
+The previous documentation was wrong.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29285
+base-commit: 3c14ef0c4ae4811d2321714adf81662646ff971e
