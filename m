@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.7.1308 -> 0.8.151
-Date: Tue, 12 Sep 2017 08:50:06 +0000
-Message-ID: <29032.merged.1505206206@nixpkgs.nixlore.dev>
-In-Reply-To: <29032@nixpkgs.nixlore.dev>
-References: <29032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Slic3r: 1.2.9 -> 1.3.0-dev
+Date: Tue, 12 Sep 2017 08:57:26 +0000
+Message-ID: <28958.c328788771@nixpkgs.nixlore.dev>
+In-Reply-To: <28958@nixpkgs.nixlore.dev>
+References: <28958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29032
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28958#issuecomment-328788771
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58c2967c46e18d937c0c1798dfd2671a3ea289ee.
+According to upstream, Slic3r 1.3.0 is due Q4 2017, shall I create a new pull request then?
