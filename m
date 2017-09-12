@@ -1,35 +1,43 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Perl Package: Spreadsheet::Read{,SXC}
-Date: Tue, 12 Sep 2017 08:18:11 +0000
-Message-ID: <29265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.SpreadsheetRead: init at 0.74
+Date: Tue, 12 Sep 2017 08:18:12 +0000
+Message-ID: <29265.patch.4ae6a184148f@nixpkgs.nixlore.dev>
+In-Reply-To: <29265@nixpkgs.nixlore.dev>
+References: <29265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29265/commits/4ae6a184148fbca3b08297e09f5021f5cf74ca96
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I need these two modules for the build process of the codebase I work on in my masters thesis, so why not submitting them to nixpkgs? :smile:
-
-I left out the maintainer for the packages because I am no perl guy and I will probably not need them anymore in half a year...
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29265
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 3d8f7622d030..45dc93fcdcb1 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12048,6 +12048,20 @@ let self = _self // overrides; _self = with self; {
+     };
+   };
+ 
++  SpreadsheetRead = buildPerlPackage rec {
++    name = "Spreadsheet-Read-0.74";
++    src = fetchFromGitHub {
++      owner = "Tux";
++      repo = "Spreadsheet-Read";
++      rev = "0.74";
++      sha256 = "0bx03r4yliv1vgmcxw21v900xxhcj0sqqj3cx28g8rfsb82jf9iz";
++    };
++    propagatedBuildInputs = [ TestNoWarnings ];
++    meta = {
++      description = "Read the data from a spreadsheet";
++    };
++  };
++
+   SQLAbstract = buildPerlPackage rec {
+     name = "SQL-Abstract-1.81";
+     src = fetchurl {
