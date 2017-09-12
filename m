@@ -1,18 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulseaudio: enable by default in NixOS if sound is enabled
-Date: Tue, 12 Sep 2017 09:31:44 +0000
-Message-ID: <29250.c328797863@nixpkgs.nixlore.dev>
-In-Reply-To: <29250@nixpkgs.nixlore.dev>
-References: <29250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitolite: use group 'gitolite' instead of 'nogroup'
+Date: Tue, 12 Sep 2017 09:36:17 +0000
+Message-ID: <29267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29250#issuecomment-328797863
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29267
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: Firefox — I think ALSA sound output works fine (and might continue 
-to work for some time even without maintenance), but audio capture for
-WebRTC via ALSA has already degraded from slightly fiddly to either
-broken or really tricky to configure.
+###### Motivation for this change
+Having files (git repositories) owned by 'nogroup' is a bad idea.
+
+###### Things done
+
+I built a NixOS system with this patch applied. /var/lib/gitolite is now owned by "gitolite" instead of "nogroup".
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29267
+base-commit: fc2c9949919b3053b9983fa3b6d8e337c5acff5b
