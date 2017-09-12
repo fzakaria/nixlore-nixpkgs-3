@@ -1,19 +1,15 @@
-From: "other-mickk" <other-mickk@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sphinx dependency interferes with local, non-installed sphinxcontrib packages
-Date: Tue, 12 Sep 2017 22:37:19 +0000
-Message-ID: <29260.c329003874@nixpkgs.nixlore.dev>
-In-Reply-To: <29260@nixpkgs.nixlore.dev>
-References: <29260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aseprite: 0.9.5 -> 1.1.7
+Date: Tue, 12 Sep 2017 22:37:22 +0000
+Message-ID: <29255.merged.1505255842@nixpkgs.nixlore.dev>
+In-Reply-To: <29255@nixpkgs.nixlore.dev>
+References: <29255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29260#issuecomment-329003874
-X-GitHub-Login: other-mickk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29255
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you agree?
-
-Honestly there are too many moving parts for me to confidently assert anything. I would wait until someone in the setuptools project addresses the issue before deciding on anything: if they choose to tackle it, then presumably it's all good.
-
-On the other hand if they kick the can then it's more complicated as I suppose the burden would fall next on Sphinx devs *and* third-party devs of the Sphinx ecosystem. (I expect the CPython folks will abide by PEP 420.) That's a lot of code and many maintainers, which could be time consuming.
+Merged into master as ddd8dc072e68394d05748ffab91871b45d16b2b2.
