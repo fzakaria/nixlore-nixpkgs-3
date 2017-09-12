@@ -1,41 +1,31 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perlPackages.SpreadsheetReadSXC: init at 0.20
-Date: Tue, 12 Sep 2017 08:18:13 +0000
-Message-ID: <29265.patch.082bd37ca958@nixpkgs.nixlore.dev>
-In-Reply-To: <29265@nixpkgs.nixlore.dev>
-References: <29265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make my maintainer handle match my github username
+Date: Tue, 12 Sep 2017 08:27:08 +0000
+Message-ID: <29263.c328780553@nixpkgs.nixlore.dev>
+In-Reply-To: <29263@nixpkgs.nixlore.dev>
+References: <29263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29265/commits/082bd37ca9584fd568fb532b309dfd6f0642d957
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29263#issuecomment-328780553
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Please also update the following files:
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 45dc93fcdcb1..a14013da6ec8 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -12062,6 +12062,18 @@ let self = _self // overrides; _self = with self; {
-     };
-   };
- 
-+  SpreadsheetReadSXC = buildPerlPackage rec {
-+    name = "Spreadsheet-ReadSXC-0.20";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TE/TERHECHTE/${name}.tar.gz";
-+      sha256 = "1dimnb1a1jjkrfbvy63qxa13i3b8x9ly1j2bpr23hfs58qfdvr5j";
-+    };
-+    propagatedBuildInputs = [ TestMore XMLParser ArchiveZip ];
-+    meta = {
-+      description = "Extract OpenOffice 1.x spreadsheet data";
-+    };
-+  };
-+
-   SQLAbstract = buildPerlPackage rec {
-     name = "SQL-Abstract-1.81";
-     src = fetchurl {
+```console
+$ ag jpbernardy
+pkgs/development/libraries/science/math/cudnn/8.0-6.0/default.nix
+38:    maintainers = with maintainers; [ jpbernardy ];
+pkgs/development/python-modules/bz2file/default.nix
+23:    maintainers = with lib.maintainers; [ jpbernardy ];
+pkgs/development/python-modules/tensorflow/default.nix
+122:    maintainers = with maintainers; [ jpbernardy ];
+pkgs/development/python-modules/gensim/default.nix
+41:    maintainers = with lib.maintainers; [ jpbernardy ];
+pkgs/development/python-modules/smart_open/default.nix
+26:    maintainers = with lib.maintainers; [ jpbernardy ];
+pkgs/development/python-modules/backports_weakref/default.nix
+31:    maintainers = with maintainers; [ jpbernardy ];
+```
