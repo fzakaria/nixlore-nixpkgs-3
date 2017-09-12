@@ -1,38 +1,53 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unexpected EOF reading a line
-Date: Tue, 12 Sep 2017 01:43:58 +0000
-Message-ID: <29257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulseaudio: enable by default in NixOS if sound is enabled
+Date: Tue, 12 Sep 2017 01:47:34 +0000
+Message-ID: <29250.c328707338@nixpkgs.nixlore.dev>
+In-Reply-To: <29250@nixpkgs.nixlore.dev>
+References: <29250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29257
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29250#issuecomment-328707338
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Whatever I want to (un)install, I get "error: unexpected EOF reading a line" which is annoying since I can't fix anything anymore. For instance:
-```
-nix-env -e nix-1.12pre5511_c94f3d55                    
-uninstalling ‘nix-1.12pre5511_c94f3d55’
-building path(s) ‘/nix/store/7x8g8mc5vj24ncvrzr34fadb2h8jcakd-user-environment’
-error: unexpected EOF reading a line
-builder for ‘/nix/store/l1gvrx43c4am364m972habdf2srhciym-user-environment.drv’ failed with exit code 1
-error: build of ‘/nix/store/l1gvrx43c4am364m972habdf2srhciym-user-environment.drv’ failed
-```
-I've played quite a bit with channels, using nixpkgs master (to contribute & use up to date packages) than following IRC advice I've switched back to nixpkgs-unstable so I don't claim a super "clean" system. Yet I would like to "save" my system. I wonder if the problem didn't start when I installed 1.12pre5511_c94f3d55 (to test the embedded repl) but now I can't remove it :/
+Definitely don't want this laggy piece of shit at all on any of my
+systems.
 
-I tried to run older generations but the problem persists.
+This was discussed multiple times and rejected. Just search the issues.
 
-### Steps to reproduce
-Not sure.
+TL;DR You don't want PulseAudio by default too.
 
-## Technical details
+ALSA requires _NO SETUP_ on systems with one sound card.
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...) 18.03.git.d0d9056 (Impala)
-* Nix version: (run `nix-env --version`)  nix-env (Nix) 1.12pre5511_c94f3d55
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`) 18.03.git.d0d905668c
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`) build-use-sandbox = false
+Placing
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29257
+~~~~
+defaults.pcm.card "name"
+defaults.ctl.card "name"
+~~~~
+
+(see `aplay -l` for names) into /etc/asound.conf solves it for the rest
+99%.
+
+If your sound card needs special setup default ALSA configs don't
+provide PulseAudio will need you to configure it too since it, surprise,
+will play audio _USING ALSA_.
+
+See `/nix/store/*-alsa-lib-*/share/alsa` if you want more features (like
+device remapping, rate resample and any other stuff you will never ever
+actually use for more than a day) or just want to know how it works and
+what it can do (fun fact: ALSA has a LISP interpreter inside, you can do
+almost anything you want with it).
+
+The only legit thing you can't make it do with any config or LISP code
+is dynamic input/output switching without application restart. That's a
+library API limit. But this is only useful for pro audio setup you
+perform on. And you want to use JACK for that, not PulseAudio,
+PulseAudio will eat your frames.
+
+Also, ALSA doesn't listen on any network interfaces (which is a good
+thing). This is the only use case for PulseAudio I know of: sound over
+network. You can use JACK for that too, but sound other network will lag
+anyway, so PulseAudio is probably ok for that.
