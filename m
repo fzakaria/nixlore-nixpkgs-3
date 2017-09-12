@@ -1,33 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: Fix darwin build
-Date: Tue, 12 Sep 2017 18:07:31 +0000
-Message-ID: <29254.c328935682@nixpkgs.nixlore.dev>
-In-Reply-To: <29254@nixpkgs.nixlore.dev>
-References: <29254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trollius 1.0.4 -> 2.1
+Date: Tue, 12 Sep 2017 18:25:18 +0000
+Message-ID: <29281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29254#issuecomment-328935682
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29281
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still seeing an issue with the build
+Also restricts the set of supported Python versions to the list as supplied on trollius' homepage.
 
-```
-clang -DHAVE_CONFIG_H -I. -I..  -I.. -I../include -I../include -I../VEX/pub -I../VEX/pub -DVGA_amd64=1 -DVGO_darwin=1 -DVGP_amd64_darwin=1 -DVGPV_amd64_darwin_vanilla=1 -I../coregrind -DVG_LIBDIR="\"/nix/store/kmrrafjalnj4mbc4b0ykxmbppp6f84cv-valgrind-3.13.0/lib/valgrind"\" -DVG_PLATFORM="\"amd64-darwin\""    -O2 -g -std=gnu99 -Wall -Wmissing-prototypes -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-declarations -Wcast-align -Wcast-qual -Wwrite-strings -Wempty-body -Wformat -Wformat-security -Wignored-qualifiers -fno-stack-protector -fno-strict-aliasing -fno-builtin -Wno-cast-align -Wno-self-assign -Wno-tautological-compare -mmacosx-version-min=10.6 -fno-stack-protector   -c -o m_syswrap/libcoregrind_amd64_darwin_a-syswrap-linux.o `test -f 'm_syswrap/syswrap-linux.c' || echo './'`m_syswrap/syswrap-linux.c
-clang -DHAVE_CONFIG_H -I. -I..  -I.. -I../include -I../include -I../VEX/pub -I../VEX/pub -DVGA_amd64=1 -DVGO_darwin=1 -DVGP_amd64_darwin=1 -DVGPV_amd64_darwin_vanilla=1 -I../coregrind -DVG_LIBDIR="\"/nix/store/kmrrafjalnj4mbc4b0ykxmbppp6f84cv-valgrind-3.13.0/lib/valgrind"\" -DVG_PLATFORM="\"amd64-darwin\""    -O2 -g -std=gnu99 -Wall -Wmissing-prototypes -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-declarations -Wcast-align -Wcast-qual -Wwrite-strings -Wempty-body -Wformat -Wformat-security -Wignored-qualifiers -fno-stack-protector -fno-strict-aliasing -fno-builtin -Wno-cast-align -Wno-self-assign -Wno-tautological-compare -mmacosx-version-min=10.6 -fno-stack-protector   -c -o m_syswrap/libcoregrind_amd64_darwin_a-syswrap-linux-variants.o `test -f 'm_syswrap/syswrap-linux-variants.c' || echo './'`m_syswrap/syswrap-linux-variants.c
-clang -DHAVE_CONFIG_H -I. -I..  -I.. -I../include -I../include -I../VEX/pub -I../VEX/pub -DVGA_amd64=1 -DVGO_darwin=1 -DVGP_amd64_darwin=1 -DVGPV_amd64_darwin_vanilla=1 -I../coregrind -DVG_LIBDIR="\"/nix/store/kmrrafjalnj4mbc4b0ykxmbppp6f84cv-valgrind-3.13.0/lib/valgrind"\" -DVG_PLATFORM="\"amd64-darwin\""    -O2 -g -std=gnu99 -Wall -Wmissing-prototypes -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-declarations -Wcast-align -Wcast-qual -Wwrite-strings -Wempty-body -Wformat -Wformat-security -Wignored-qualifiers -fno-stack-protector -fno-strict-aliasing -fno-builtin -Wno-cast-align -Wno-self-assign -Wno-tautological-compare -mmacosx-version-min=10.6 -fno-stack-protector   -c -o m_syswrap/libcoregrind_amd64_darwin_a-syswrap-darwin.o `test -f 'm_syswrap/syswrap-darwin.c' || echo './'`m_syswrap/syswrap-darwin.c
-m_syswrap/syswrap-darwin.c:9869:8: error: unknown type name 'dyld_kernel_image_info_t'
-       dyld_kernel_image_info_t dyld_cache_image;
-       ^
-1 error generated.
-make[3]: *** [Makefile:5666: m_syswrap/libcoregrind_amd64_darwin_a-syswrap-darwin.o] Error 1
-make[3]: Leaving directory '/private/tmp/nix-build-valgrind-3.13.0.drv-0/valgrind-3.13.0/coregrind'
-make[2]: *** [Makefile:1827: all] Error 2
-make[2]: Leaving directory '/private/tmp/nix-build-valgrind-3.13.0.drv-0/valgrind-3.13.0/coregrind'
-make[1]: *** [Makefile:829: all-recursive] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-valgrind-3.13.0.drv-0/valgrind-3.13.0'
-make: *** [Makefile:698: all] Error 2
-builder for ‘/nix/store/c0x9gb1bknxnfhwl1b9f6b4sqgvvk2dr-valgrind-3.13.0.drv’ failed with exit code 2
-```
+See #29208
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29281
+base-commit: cd286d4d28883ee676815d6f5465432009f66dd4
