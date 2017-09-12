@@ -1,15 +1,33 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `dockerTools.pullImage` fails to pull image when behind corporate proxy
-Date: Tue, 12 Sep 2017 14:49:21 +0000
-Message-ID: <29271.c328876673@nixpkgs.nixlore.dev>
-In-Reply-To: <29271@nixpkgs.nixlore.dev>
-References: <29271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdeFrameworks: 5.37 -> 5.38
+Date: Tue, 12 Sep 2017 14:51:42 +0000
+Message-ID: <29277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29271#issuecomment-328876673
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29277
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also: A test would be nice to have once implemented, I hope I am not asking too much :)
+###### Motivation for this change
+Nox-review is still running.
+@ttuegel
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29277
+base-commit: 7786aab1736a7feb5c206a2c259efe83893b8ccd
