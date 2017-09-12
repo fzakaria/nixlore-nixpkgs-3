@@ -1,15 +1,15 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: package.env is broken for nix-shell
-Date: Tue, 12 Sep 2017 04:03:27 +0000
-Message-ID: <29225.closed.1505189007@nixpkgs.nixlore.dev>
-In-Reply-To: <29225@nixpkgs.nixlore.dev>
-References: <29225@nixpkgs.nixlore.dev>
+Subject: Re: unexpected EOF reading a line
+Date: Tue, 12 Sep 2017 04:45:09 +0000
+Message-ID: <29257.c328734505@nixpkgs.nixlore.dev>
+In-Reply-To: <29257@nixpkgs.nixlore.dev>
+References: <29257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29225
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29257#issuecomment-328734505
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+seems like it was indeed nix, I found the magical command `nix-env --rollback` which got me back to a working state.
