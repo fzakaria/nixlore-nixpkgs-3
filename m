@@ -1,22 +1,41 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC/RDY] kernelmptcp: 0.91.3 -> 0.92.1
-Date: Tue, 12 Sep 2017 12:40:53 +0000
-Message-ID: <29226.c328840380@nixpkgs.nixlore.dev>
-In-Reply-To: <29226@nixpkgs.nixlore.dev>
-References: <29226@nixpkgs.nixlore.dev>
+Subject: `dockerTools.pullImage` fails to pull image when behind corporate proxy
+Date: Tue, 12 Sep 2017 12:42:52 +0000
+Message-ID: <29271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#issuecomment-328840380
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29271
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @teto,
+## Issue description
 
-Thank you for pinging me. I lost interest on this because seemingly nobody was using it. I am glad to be wrong :-).
+Git repository with problem to reproduce is [here](https://github.com/kuznero/monitor/blob/36ff55e85bd649b5ae0992ebd50636489e11a7c9/docker.nix).
+`nix-build docker.nix` fails to `dockerTools.pullImage` and gives the following error:
 
-To update the mptcp kernel, you need to mimic the corresponding kernel in nixpkgs. linux 4.4 was recently removed, so you have to copy it from git history at https://github.com/NixOS/nixpkgs/blob/991745046f51d95411436b02822e0daabf5246cc/pkgs/top-level/all-packages.nix?utf8=%E2%9C%93#L12089-L12100 and also resurrect the related patches.
-In this case, mptcp 92.1 is a 4.4.83 kernel as per https://github.com/multipath-tcp/mptcp/blob/v0.92.1/Makefile#L1-L3. You also need to update the `modDirVersion` and `branch` accordingly.
+```
+WARN[0013] Error getting v2 registry: Get https://registry-1.docker.io/v2/: proxyconnect tcp: dial tcp 127.0.0.1:3128: getsockopt: connection refused
+INFO[0013] Attempting next endpoint for pull after error: Get https://registry-1.docker.io/v2/: proxyconnect tcp: dial tcp 127.0.0.1:3128: getsockopt: connection refused
+ERRO[0013] Handler for POST /v1.30/images/create returned error: Get https://registry-1.docker.io/v2/: proxyconnect tcp: dial tcp 127.0.0.1:3128: getsockopt: connection refused
+Error response from daemon: Get https://registry-1.docker.io/v2/: proxyconnect tcp: dial tcp 127.0.0.1:3128: getsockopt: connection refused
+[   29.472194] reboot: Power down
+builder for ‘/nix/store/1yzv58ac9cdrc28ic81fj4d34g5v9jjx-docker-image-alpine-3.3.tar.drv’ failed with exit code 1
+```
 
-In your case I guess the meta.branch attribute was missing. That one is used in picking the right config options in https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/common-config.nix.
+## Technical details
+
+My developer OS setup is behind corporate proxy (I am using Cntlm for that), thus occurencies of `127.0.0.1:3128`.
+
+I have recently switched to channel 17.09.
+
+Might be related to recent change done to [pull.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/docker/pull.nix).
+
+* System: 17.09beta484.64a563f15b (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.14
+* Nixpkgs version: "17.09beta484.64a563f15b"
+* Sandboxing enabled: build-use-sandbox = false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29271
