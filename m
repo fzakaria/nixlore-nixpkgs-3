@@ -1,46 +1,33 @@
-From: "shosti" <shosti@users.noreply.github.com>
+From: "winniequinn" <winniequinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.locate.pruneNames appears to have no effect
-Date: Tue, 12 Sep 2017 16:06:08 +0000
-Message-ID: <29279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aspcud: add darwin platform support
+Date: Tue, 12 Sep 2017 16:51:43 +0000
+Message-ID: <29280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29279
-X-GitHub-Login: shosti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29280
+X-GitHub-Login: winniequinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This works because `gringo` now builds on Darwin.
 
-It seems that `services.locate.pruneNames` has no effect, even when using `mlocate`.
+###### Motivation for this change
 
-### Steps to reproduce
+See #29251 for information on `aspcud` and its relation to `opam` on Darwin. I will follow up with the applicable OPAM changes after this PR Is merged.
 
-1. Add the following to /etc/nixos/configuration.nix and `nixos-rebuild switch`:
-```
-  services.locate = {
-    enable = true;
-    localuser = null;
-    locate = pkgs.mlocate;
-    pruneNames = [ ".git" ];
-  };
-```
-2. Run `# systemctl start update-locatedb.service` to rebuild locatedb
-3. `locate nixpkgs | grep '\.git'` (assuming you have the nixpkgs repo somewher)
+###### Things done
 
-**Expected:** Files in `.git` directories are pruned.
-**Actual:** Files in `.git` directories are present in the result.
-
-I was able to work around the issue by using `extraFlags = [ "-n '.git'" ]` instead of using `pruneNames`; that seems to work as expected.
-
-From brief experiments running `updatedb` directly, it seems that the `PRUNENAMES` env var doesn't do anything (contrary to the documentation), so this may be an upstream bug.
-
-## Technical details
-
-* System: 17.03.1820.a0e6a891ee (Gorilla)
-* Nix version: nix-env (Nix) 1.11.14
-* Nixpkgs version: "17.03.1820.a0e6a891ee"
-* Sandboxing enabled: false
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29279
+GitHub: https://github.com/NixOS/nixpkgs/pull/29280
+base-commit: 7786aab1736a7feb5c206a2c259efe83893b8ccd
