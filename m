@@ -1,16 +1,19 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `dockerTools.pullImage` fails to pull image when behind corporate proxy
-Date: Tue, 12 Sep 2017 18:44:44 +0000
-Message-ID: <29271.c328945297@nixpkgs.nixlore.dev>
-In-Reply-To: <29271@nixpkgs.nixlore.dev>
-References: <29271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulseaudio: enable by default in NixOS if sound is enabled
+Date: Tue, 12 Sep 2017 19:12:38 +0000
+Message-ID: <29250.c328952920@nixpkgs.nixlore.dev>
+In-Reply-To: <29250@nixpkgs.nixlore.dev>
+References: <29250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29271#issuecomment-328945297
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29250#issuecomment-328952920
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just went through downgrading from 17.09 (beta) to latest 17.03 and tried again - all works as expected.
-`nixos-version` emits `17.03.1820.a0e6a891ee (Gorilla)` this time around. Hope that can help, @grahamc.
+Pulseaudio also supports some other things that ALSA doesn't, like Bluetooth Audio support (not sure how well that works right now, been a while since I've had a Bluetooth headset), and I've generally had the impression that it's better supported by applications nowadays - like @7c6f434c alludes to.
+
+And dynamic source/sink switching is not an exotic feature at all.
+
+Besides, @oxij - this PR is only about changing the default, nothing would prevent you from disabling it.
