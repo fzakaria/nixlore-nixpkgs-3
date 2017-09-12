@@ -1,38 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btfs: 2.13 -> 2.17
-Date: Tue, 12 Sep 2017 12:13:06 +0000
-Message-ID: <29270.patch.b9dc49e847dd@nixpkgs.nixlore.dev>
-In-Reply-To: <29270@nixpkgs.nixlore.dev>
-References: <29270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC/RDY] kernelmptcp: 0.91.3 -> 0.92.1
+Date: Tue, 12 Sep 2017 12:40:53 +0000
+Message-ID: <29226.c328840380@nixpkgs.nixlore.dev>
+In-Reply-To: <29226@nixpkgs.nixlore.dev>
+References: <29226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29270/commits/b9dc49e847ddd34a4d7c2859b28197b855c12af2
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#issuecomment-328840380
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/btfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi @teto,
 
-diff --git a/pkgs/os-specific/linux/btfs/default.nix b/pkgs/os-specific/linux/btfs/default.nix
-index 28efa6fcea8d..e51cc582ccf6 100644
---- a/pkgs/os-specific/linux/btfs/default.nix
-+++ b/pkgs/os-specific/linux/btfs/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "btfs-${version}";
--  version = "2.13";
-+  version = "2.17";
- 
-   src = fetchFromGitHub {
-     owner  = "johang";
-     repo   = "btfs";
-     rev    = "v${version}";
--    sha256 = "1nd021xbxrikd8p0w9816xjwlrs9m1nc6954q23qxfw2jbmszlk2";
-+    sha256 = "0v0mypwnx832f7vg52wmiw0lyz7rrkhqsgi7zc261ak1gfaw4nwd";
-   };
- 
-   buildInputs = [
+Thank you for pinging me. I lost interest on this because seemingly nobody was using it. I am glad to be wrong :-).
+
+To update the mptcp kernel, you need to mimic the corresponding kernel in nixpkgs. linux 4.4 was recently removed, so you have to copy it from git history at https://github.com/NixOS/nixpkgs/blob/991745046f51d95411436b02822e0daabf5246cc/pkgs/top-level/all-packages.nix?utf8=%E2%9C%93#L12089-L12100 and also resurrect the related patches.
+In this case, mptcp 92.1 is a 4.4.83 kernel as per https://github.com/multipath-tcp/mptcp/blob/v0.92.1/Makefile#L1-L3. You also need to update the `modDirVersion` and `branch` accordingly.
+
+In your case I guess the meta.branch attribute was missing. That one is used in picking the right config options in https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/common-config.nix.
