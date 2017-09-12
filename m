@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib, treewide: Add `*Platform.extensions` and use it where possible
-Date: Tue, 12 Sep 2017 19:52:03 +0000
-Message-ID: <29282.c328965671@nixpkgs.nixlore.dev>
-In-Reply-To: <29282@nixpkgs.nixlore.dev>
-References: <29282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yabar: minor derivation improvements
+Date: Tue, 12 Sep 2017 19:53:25 +0000
+Message-ID: <29184.rc138448919@nixpkgs.nixlore.dev>
+In-Reply-To: <29184.rc138130167@nixpkgs.nixlore.dev>
+References: <29184@nixpkgs.nixlore.dev> <29184.rc138130167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29282#issuecomment-328965671
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29184#discussion_r138448919
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let it go :-)
+> diff --git a/pkgs/applications/window-managers/yabar/default.nix b/pkgs/applications/window-managers/yabar/default.nix
+> @@ -1,38 +1,8 @@
+> [...]
+> -  meta = with stdenv.lib; {
+> -    description = "A modern and lightweight status bar for X window managers";
+> -    homepage    = "https://github.com/geommer/yabar";
+> -    license     = licenses.mit;
+> -    platforms   = platforms.linux;
+> -  };
+> -}
+> +  rev = "d3934344ba27f5bdf122bf74daacee6d49284dab";
+
+I think you want `rev = version;`.
