@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib, treewide: Add `*Platform.extensions` and use it where possible
-Date: Tue, 12 Sep 2017 19:43:26 +0000
-Message-ID: <29282.c328963446@nixpkgs.nixlore.dev>
-In-Reply-To: <29282@nixpkgs.nixlore.dev>
-References: <29282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Test opening encrypted filesystem with keyfile
+Date: Tue, 12 Sep 2017 19:45:58 +0000
+Message-ID: <29269.c328964053@nixpkgs.nixlore.dev>
+In-Reply-To: <29269@nixpkgs.nixlore.dev>
+References: <29269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29282#issuecomment-328963446
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29269#issuecomment-328964053
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/mpc/default.nix#L21 taunts me for something more over-engineered.
+@Moredread I'm also not too familiar with the testing system, but as your test is kind of related to the looksroot, I think it makes sense to put it there.
+
+BTW do you already have an ETA for your fix PR? I just ran into the same issue.
