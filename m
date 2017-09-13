@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sublime3:_3126_=E2=86=92_3143?=
-Date: Wed, 13 Sep 2017 21:07:44 +0000
-Message-ID: <29325.merged.1505336864@nixpkgs.nixlore.dev>
-In-Reply-To: <29325@nixpkgs.nixlore.dev>
-References: <29325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] updating jetbrains channels; made unknown channel error non-fatal
+Date: Wed, 13 Sep 2017 21:12:55 +0000
+Message-ID: <29312.rc138741125@nixpkgs.nixlore.dev>
+In-Reply-To: <29312.patch.0cb16ded8b9f@nixpkgs.nixlore.dev>
+References: <29312@nixpkgs.nixlore.dev> <29312.patch.0cb16ded8b9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29312#discussion_r138741125
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c188741eb2851b663dfb4250425ef30d2b7117c3.
+> diff --git a/pkgs/applications/editors/jetbrains/update.pl b/pkgs/applications/editors/jetbrains/update.pl
+> @@ -27,43 +27,57 @@ sub get_latest_versions {
+> [...]
+> -      $block =~ s#version\s*=\s*"([^"]+)".+$#version = "$latest_versions{$channel}"; /* updated by script */#m;
+> -      $block =~ s#sha256\s*=\s*"([^"]+)".+$#sha256 = "$sha256"; /* updated by script */#m;
+> +    if ($latest_versions{$channel}) {
+> +      my ($version) = $block =~ /version\s*=\s*"([^"]+)"/;
+> +      die "no version in $block" unless $version;
+> +      if ($version eq $latest_versions{$channel}) {
+> +	print("$channel is up to date at $version\n");
+> +      } else {
+
+Did you mix spaces and tabs here?
