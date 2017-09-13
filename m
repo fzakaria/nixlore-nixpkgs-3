@@ -1,31 +1,54 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] include-what-you-use: 0.6 -> 0.8
-Date: Wed, 13 Sep 2017 22:09:57 +0000
-Message-ID: <29333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] include-what-you-use: 0.6 -> 0.8
+Date: Wed, 13 Sep 2017 22:09:58 +0000
+Message-ID: <29333.patch.a4a187fe5f41@nixpkgs.nixlore.dev>
+In-Reply-To: <29333@nixpkgs.nixlore.dev>
+References: <29333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29333/commits/a4a187fe5f41e1eb7416b0ae7d6f9381e5863942
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`clang` has to be replaced with `clang-unwrapped` after https://github.com/NixOS/nixpkgs/commit/907222098acbbf68d3c565c6cbd9bad36e0255a8 which introduced `libstdc++-hook.sh` incompatible with gcc. (CC @LnL7)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29333
-base-commit: 0c368ef02f40fdc01641959be0d6a3ee8c1df5ff
+ .../tools/analysis/include-what-you-use/default.nix         | 6 +++---
+ pkgs/top-level/all-packages.nix                             | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+index bd3f33d169a1..7f34ec0fd630 100644
+--- a/pkgs/development/tools/analysis/include-what-you-use/default.nix
++++ b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+@@ -3,14 +3,14 @@
+ stdenv.mkDerivation rec {
+   name = "include-what-you-use-${version}";
+   # Also bump llvmPackages in all-packages.nix to the supported version!
+-  version = "0.6";
++  version = "0.8";
+ 
+   src = fetchurl {
+-    sha256 = "0n3z4pfbby0rl338irbs4yvcmjfnza82xg9a8r9amyl0bkfasbxb";
++    sha256 = "0r6n5gqicl0f9c8jrphq40kc2cis952gmnkm3643m3jwad0mn33d";
+     url = "${meta.homepage}/downloads/${name}.src.tar.gz";
+   };
+ 
+-  buildInputs = with llvmPackages; [ clang llvm ];
++  buildInputs = with llvmPackages; [ clang-unwrapped llvm ];
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [ "-DIWYU_LLVM_ROOT_PATH=${llvmPackages.clang-unwrapped}" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7d4b467a3e3e..3301c5b51648 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7131,7 +7131,7 @@ with pkgs;
+   };
+ 
+   include-what-you-use = callPackage ../development/tools/analysis/include-what-you-use {
+-    llvmPackages = llvmPackages_38;
++    llvmPackages = llvmPackages_4;
+   };
+ 
+   indent = callPackage ../development/tools/misc/indent { };
