@@ -1,50 +1,27 @@
-From: "Ryan Bernstein" <ryanbernstein1@gmail.com>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pomegranate: now fetching from PyPi
-Date: Wed, 13 Sep 2017 23:10:45 +0000
-Message-ID: <29338.patch.58af526c962a@nixpkgs.nixlore.dev>
-In-Reply-To: <29338@nixpkgs.nixlore.dev>
-References: <29338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools.pullImage: use skopeo to pull the image
+Date: Wed, 13 Sep 2017 23:11:50 +0000
+Message-ID: <29302.rc138762912@nixpkgs.nixlore.dev>
+In-Reply-To: <29302.rc138626374@nixpkgs.nixlore.dev>
+References: <29302@nixpkgs.nixlore.dev> <29302.rc138626374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29338/commits/58af526c962a7e43649675046eafbb7f0de1d03f
-X-GitHub-Login: rybern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29302#discussion_r138762912
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pomegranate/default.nix       | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -30,7 +30,20 @@ rec {
+> [...]
+>  
+> -  pullImage = callPackage ./pull.nix {};
+> +  pullImage =
+> +    let
+> +      nameReplace = name: builtins.replaceStrings ["/" ":"] ["-" "-"] name;
+> +    in
+> +      # For simplicity we only support sha256.
+> +      { imageName, imageTag ? "latest", imageId ? "${imageName}:${imageTag}"
 
-diff --git a/pkgs/development/python-modules/pomegranate/default.nix b/pkgs/development/python-modules/pomegranate/default.nix
-index ba9340863278..94c3295f029c 100644
---- a/pkgs/development/python-modules/pomegranate/default.nix
-+++ b/pkgs/development/python-modules/pomegranate/default.nix
-@@ -1,20 +1,18 @@
--{ stdenv, pythonPackages, fetchFromGitHub }:
-+{ stdenv, buildPythonPackage, fetchPypi, numpy, scipy, cython, networkx, joblib, nose }:
- 
--pythonPackages.buildPythonPackage rec {
-+buildPythonPackage rec {
-   pname = "pomegranate";
-   version = "0.7.7";
-   name  = "${pname}-${version}";
- 
--  src = fetchFromGitHub {
--    repo = "pomegranate";
--    owner = "jmschrei";
--    rev = version;
--    sha256 = "07zkg9jxjql00ppmkc4wsm2xidx58xnkmbbqaqv8jmh67y80yx75";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "b5b7a6256778fc4097ee77caec28ec845ec1fee3d701f3f26f83860b2d45c453";
-   };
- 
--  propagatedBuildInputs = with pythonPackages; [ numpy scipy cython networkx joblib ];
-+  propagatedBuildInputs = [ numpy scipy cython networkx joblib ];
- 
--  buildInputs = [ pythonPackages.nose ];
-+  checkInputs = [ nose ];
- 
-   meta = with stdenv.lib; {
-     description = "Probabilistic and graphical models for Python, implemented in cython for speed";
+Being able to pull by the image digest, previously called `imageId` in `dockerTools`, is what my team has been using. The change earlier this year repurposed `imageId` to what it is now, which is not nearly as useful and has prevented us from updating `nixpkgs` on our projects. I am in favor of changing `imageId` back to what it meant before the change use a VM.
