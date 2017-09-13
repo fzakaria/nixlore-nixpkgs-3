@@ -1,47 +1,55 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "Savanni D'Gerinel" <savanni@luminescent-dreams.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.statgrab: fix #29297 system library dependency failure
-Date: Wed, 13 Sep 2017 16:01:26 +0000
-Message-ID: <29318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.statgrab: fix #29297 system library dependency failure
+Date: Wed, 13 Sep 2017 16:01:27 +0000
+Message-ID: <29318.patch.92ebaf5d7c80@nixpkgs.nixlore.dev>
+In-Reply-To: <29318@nixpkgs.nixlore.dev>
+References: <29318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29318/commits/92ebaf5d7c80481220b85e3bea70d1f55ba6ea2c
 X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+statgrab depends on a system library named statgrab. In the nixpkgs
+namespaces, this is actually nixpkgs.libstatgrab. However, that was not
+being passed in to the statgrab package. Instead, a `statgrab` parameter
+was being passed in and used as the system library dependency, but was
+also being nulled out.
 
-Attempting to install `haskellPackages.statgrab` results in a compile time failure because the underlying statgrab C library was not found:
-```
-Setup: Missing dependency on a foreign library:
-* Missing (or bad) header file: statgrab.h
-* Missing C library: statgrab
-This problem can usually be solved by installing the system package that
-provides this library (you may need the "-dev" version). If the library is
-already installed but in a non-standard location then you can use the flags
---extra-include-dirs= and --extra-lib-dirs= to specify where it is.
-If the header file does exist, it may contain errors that are caught by the C
-compiler at the preprocessing stage. In this case you can re-run configure
-with the verbosity flag -v3 to see the error messages.
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on Nix
-OS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https
-://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`) -- no binary executables generated from this
-package
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @peti
-
+I changed the parameter to libstatgrab for clarity and to avoid
+collisions with the haskell package, and removed the nulling out of the
+statgrab parameter.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29318
-base-commit: 86c879d3befb0f6dba26018194d7c4423f520ae7
+ pkgs/development/haskell-modules/hackage-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index d3b406831989..4a227436d086 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -178206,7 +178206,7 @@ self: {
+      }) {applicative = null;};
+ 
+   "statgrab" = callPackage
+-    ({ mkDerivation, async, base, bytestring, statgrab, time
++    ({ mkDerivation, async, base, bytestring, libstatgrab, time
+      , transformers
+      }:
+      mkDerivation {
+@@ -178216,12 +178216,12 @@ self: {
+        libraryHaskellDepends = [
+          async base bytestring time transformers
+        ];
+-       librarySystemDepends = [ statgrab ];
++       librarySystemDepends = [ libstatgrab ];
+        homepage = "http://github.com/brendanhay/statgrab";
+        description = "Collect system level metrics and statistics";
+        license = "unknown";
+        hydraPlatforms = stdenv.lib.platforms.none;
+-     }) {statgrab = null;};
++     }) {};
+ 
+   "static-canvas" = callPackage
+     ({ mkDerivation, base, double-conversion, free, mtl, text }:
