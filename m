@@ -1,32 +1,33 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Updated afewmail homepage
-Date: Wed, 13 Sep 2017 14:20:55 +0000
-Message-ID: <29313.patch.187d688705bf@nixpkgs.nixlore.dev>
-In-Reply-To: <29313@nixpkgs.nixlore.dev>
-References: <29313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools.pullImage: use skopeo to pull the image
+Date: Wed, 13 Sep 2017 14:26:32 +0000
+Message-ID: <29302.rc138635732@nixpkgs.nixlore.dev>
+In-Reply-To: <29302.rc138626374@nixpkgs.nixlore.dev>
+References: <29302@nixpkgs.nixlore.dev> <29302.rc138626374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29313/commits/187d688705bfa8df4f6247b2e407ec02206799a9
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29302#discussion_r138635732
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The project moved a while ago.
----
- pkgs/development/python-modules/afew/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -30,7 +30,20 @@ rec {
+> [...]
+>  
+> -  pullImage = callPackage ./pull.nix {};
+> +  pullImage =
+> +    let
+> +      nameReplace = name: builtins.replaceStrings ["/" ":"] ["-" "-"] name;
+> +    in
+> +      # For simplicity we only support sha256.
+> +      { imageName, imageTag ? "latest", imageId ? "${imageName}:${imageTag}"
 
-diff --git a/pkgs/development/python-modules/afew/default.nix b/pkgs/development/python-modules/afew/default.nix
-index 4a2d4a0f7224..39c921eb7bcd 100644
---- a/pkgs/development/python-modules/afew/default.nix
-+++ b/pkgs/development/python-modules/afew/default.nix
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/teythoon/afew;
-+    homepage = https://github.com/afewmail/afew;
-     description = "An initial tagging script for notmuch mail";
-     maintainers = with maintainers; [ garbas ];
-   };
+I fully agree with you.
+Since this PR will be backported into 17.09, maybe it would be better to minimize changes.
+
+So I could open another PR to remove the default "latest" value and go further. 
+It's possible to pull image by using the image digest (immutable):
+https://docs.docker.com/engine/reference/commandline/pull/#pull-an-image-by-digest-immutable-identifier
+Moreover, this is supported by Skopeo. So maybe we could add a `digest` argument and print a warning if the user uses the tag. I'm not sure that removing the tag argument is a good idea because it's not easy to find the digest of an image (I was not able to find it on the docker hub...).
