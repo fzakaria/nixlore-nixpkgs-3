@@ -1,15 +1,15 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.statgrab fails with an underlying library dependency failure
-Date: Wed, 13 Sep 2017 04:56:45 +0000
-Message-ID: <29297.c329059015@nixpkgs.nixlore.dev>
-In-Reply-To: <29297@nixpkgs.nixlore.dev>
-References: <29297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
+Date: Wed, 13 Sep 2017 05:59:45 +0000
+Message-ID: <29295.c329067460@nixpkgs.nixlore.dev>
+In-Reply-To: <29295@nixpkgs.nixlore.dev>
+References: <29295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29297#issuecomment-329059015
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#issuecomment-329067460
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a fix for this that I have tested locally, but have not walked through the entire contributions process.
+I suggested/added the "nixos/\<thing\>" to CONTRIBUTING.md some weeks ago. I didn't know that information was also in the manual :-/ The manual should be updated.
