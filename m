@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: Get rid of newStdcpp option, always on
-Date: Wed, 13 Sep 2017 21:04:14 +0000
-Message-ID: <29180.merged.1505336654@nixpkgs.nixlore.dev>
-In-Reply-To: <29180@nixpkgs.nixlore.dev>
-References: <29180@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sublime3:_3126_=E2=86=92_3143?=
+Date: Wed, 13 Sep 2017 21:07:44 +0000
+Message-ID: <29325.merged.1505336864@nixpkgs.nixlore.dev>
+In-Reply-To: <29325@nixpkgs.nixlore.dev>
+References: <29325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29325
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc04948a49a240196bc30d547240461642c23827.
+Merged into master as c188741eb2851b663dfb4250425ef30d2b7117c3.
