@@ -1,22 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-doc-utils: fix build for store paths containing '+' character
-Date: Wed, 13 Sep 2017 17:45:06 +0000
-Message-ID: <29293.rc138690456@nixpkgs.nixlore.dev>
-In-Reply-To: <29293.rc138683095@nixpkgs.nixlore.dev>
-References: <29293@nixpkgs.nixlore.dev> <29293.rc138683095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib, treewide: Add `*Platform.extensions` and use it where possible
+Date: Wed, 13 Sep 2017 17:45:43 +0000
+Message-ID: <29282.rc138690660@nixpkgs.nixlore.dev>
+In-Reply-To: <29282.patch.5aec3f96a268@nixpkgs.nixlore.dev>
+References: <29282@nixpkgs.nixlore.dev> <29282.patch.5aec3f96a268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29293#discussion_r138690456
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29282#discussion_r138690660
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/gnome-doc-utils/default.nix b/pkgs/development/tools/documentation/gnome-doc-utils/default.nix
-> @@ -10,7 +10,14 @@ python2Packages.buildPythonApplication {
->      sha256 = "19n4x25ndzngaciiyd8dd6s2mf9gv6nv3wv27ggns2smm7zkj1nb";
->    };
+> diff --git a/pkgs/applications/networking/cluster/mesos/default.nix b/pkgs/applications/networking/cluster/mesos/default.nix
+> @@ -193,7 +192,7 @@ in stdenv.mkDerivation rec {
+>      mkdir -p $out/share/java
+>      cp src/java/target/mesos-*.jar $out/share/java
 >  
-> +  buildInputs = [ libxslt pkgconfig ];
+> -    MESOS_NATIVE_JAVA_LIBRARY=$out/lib/libmesos.${soext}
+> +    MESOS_NATIVE_JAVA_LIBRARY=$out/lib/libmesos${stdenv.hostPlatform.extensions.sharedLibrary}
 
-Sorry, my bad, I was not attentive.
+pfft, I prefered `.soext` 😝
