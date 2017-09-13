@@ -1,39 +1,31 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] bean-add: 2017-04-16 -> 2017-09-13
-Date: Wed, 13 Sep 2017 16:35:34 +0000
-Message-ID: <29319.patch.ca6cdec21e6a@nixpkgs.nixlore.dev>
-In-Reply-To: <29319@nixpkgs.nixlore.dev>
-References: <29319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.27 -> 0.27.1
+Date: Wed, 13 Sep 2017 16:36:00 +0000
+Message-ID: <29320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29319/commits/ca6cdec21e6aa3a3c3b3a759f14f6c917662f5ca
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29320
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/beancount/bean-add.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/beancount/bean-add.nix b/pkgs/applications/office/beancount/bean-add.nix
-index 667c159838a0..0a93efd3990d 100644
---- a/pkgs/applications/office/beancount/bean-add.nix
-+++ b/pkgs/applications/office/beancount/bean-add.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, python3Packages }:
- 
- stdenv.mkDerivation rec {
--  name = "bean-add-2017-04-06";
-+  name = "bean-add-2017-09-13";
- 
-   src = fetchFromGitHub {
-     owner = "simon-v";
-     repo = "bean-add";
--    rev = "67c3cd345dc370f8cd967a31549c1d0b86b07024";
--    sha256 = "0902lvwmf7k1h6gn3ilwzk20pxphbxsa3rn68jfhhfqpr6xpqf93";
-+    rev = "035f07a9e48a9dd23b49a27ba9c070ee9ddc4cc7";
-+    sha256 = "0lj8940bn2h8541am4x0sfqpfk5xfnyfdnf3jpajfgx6wyjm2frg";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [ python ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29320
+base-commit: aff74b6af7140d743dfeeb5e98dd024daf09e531
