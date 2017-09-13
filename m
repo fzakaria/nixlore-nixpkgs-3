@@ -1,25 +1,23 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add new top-level package set for headless packages
-Date: Wed, 13 Sep 2017 15:34:58 +0000
-Message-ID: <29283.rc138656827@nixpkgs.nixlore.dev>
-In-Reply-To: <29283.rc138455184@nixpkgs.nixlore.dev>
-References: <29283@nixpkgs.nixlore.dev> <29283.rc138455184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
+Date: Wed, 13 Sep 2017 15:36:23 +0000
+Message-ID: <29295.rc138657211@nixpkgs.nixlore.dev>
+In-Reply-To: <29295.patch.d6e496abe932@nixpkgs.nixlore.dev>
+References: <29295@nixpkgs.nixlore.dev> <29295.patch.d6e496abe932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29283#discussion_r138656827
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#discussion_r138657211
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -355,6 +355,10 @@ with pkgs;
+> diff --git a/nixos/modules/services/misc/gitolite.nix b/nixos/modules/services/misc/gitolite.nix
+> @@ -49,6 +62,17 @@ in
+>          '';
+>        };
 >  
->    iconConvTools = callPackage ../build-support/icon-conv-tools {};
->  
-> +  ### OVERLAYS (n.b.: don't add to these without consulting the community; they can be expensive)
-> +
-> +  headless-overlay = import ./headless.nix;
-> +  headless = lib.lowPrioSet (recurseIntoAttrs (import path { overlays = [ headless-overlay ]; }));
+> +      extraGitoliteRc = mkOption {
+> +        type = types.str;
 
-Ooh, I didn't know about that one! I guess I'll put together an RFC though.
+If it makes sense that extraGitoliteRc can be set in multiple modules, better change from types.str to types.lines so that multiple definitision can be merged.
