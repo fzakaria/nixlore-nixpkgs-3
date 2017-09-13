@@ -1,30 +1,20 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Thu, 07 Sep 2017 11:34:58 +0000
-Message-ID: <24711.c327773675@nixpkgs.nixlore.dev>
-In-Reply-To: <24711@nixpkgs.nixlore.dev>
-References: <24711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Introducing mkRustCrate
+Date: Wed, 13 Sep 2017 09:44:25 +0000
+Message-ID: <24991.c329115908@nixpkgs.nixlore.dev>
+In-Reply-To: <24991@nixpkgs.nixlore.dev>
+References: <24991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-327773675
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991#issuecomment-329115908
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could also just leave it running and run something silly like `primusrun glxinfo`, so bumblebee loads the driver and once glxinfo has completed it notices that nothing's using the discrete graphics anymore and turns them off.
+@P-E-Meunier is there an associated change for `generate-nix-pkg` rust code? It would seem you've managed to run an executable that has a crate with `build-dependencies`. I'm *probably* getting similar issues as your `backtrace-sys` crate when running a binary that has the `libsqlite3-sys` crate.
 
-Alternatively, you can leave bumblebee out of it and just talk to bbswitch directly like when turning the card on beforehand (which is probably more efficient), something like (untested)
-
-```nix
-{
-systemd.services.turn-card-off-after-dm = {
-  wantedBy = [ "display-manager.service" ];
-  after = [ "display-manager.service" ];
-  serviceConfig.type = "oneshot";
-  serviceConfig.ExecStart = "${config.boot.kernelPackages.bbswitch}/bin/discrete_vga_poweroff";
-};
-}
+namely:
 ```
-
-In any case, I don't think stopping and starting bumblebee should really be necessary.
+thread '<unnamed>' panicked at 'cannot load: Error { repr: Custom(Custom { kind: Other, error: StringError("/nix/store/r471jgziyzl63sjmw3ghps1610isg0ya-rs_sqlite_get/lib/libagent.so: undefined symbol: sqlite3_bind_int64") }) }', /checkout/src/libcore/result.rs:906:4
+```
