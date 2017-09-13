@@ -1,22 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
-Date: Wed, 13 Sep 2017 18:50:20 +0000
-Message-ID: <29295.rc138707433@nixpkgs.nixlore.dev>
-In-Reply-To: <29295.rc138680025@nixpkgs.nixlore.dev>
-References: <29295@nixpkgs.nixlore.dev> <29295.rc138680025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python-kivy: init at 1.10.0
+Date: Wed, 13 Sep 2017 19:04:23 +0000
+Message-ID: <29305.rc138710819@nixpkgs.nixlore.dev>
+In-Reply-To: <29305.rc138566329@nixpkgs.nixlore.dev>
+References: <29305@nixpkgs.nixlore.dev> <29305.rc138566329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#discussion_r138707433
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29305#discussion_r138710819
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitolite.nix b/nixos/modules/services/misc/gitolite.nix
-> @@ -81,6 +104,12 @@ in
->        script = ''
->          cd ${cfg.dataDir}
->          mkdir -p .gitolite/logs
-> +        >.gitolite.rc gitolite print-default-rc
+> diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    # canonical linux configuration the answer is probably opencv. SDL2 for
+> +    # image provider qualifies as "canonical", though it is my impression that
+> +    # ffpyplayer has wider and better format support."
+> +    ];
+> +
+> +  propagatedBuildInputs = with self; [
+> +    pillow
+> +    pkgs.mtdev
 
-Do you mind changing the IO redirect to the end of the line? My guess is that having it at end-of-line is more common and people reading the code won't have to stop and think about what the code does if it looks more familiar. (At least that's how I feel.)
+This is a mistake; I thought that would be helpful, but the actual fix was found later (https://groups.google.com/forum/#!topic/nix-devel/CPQKpM3u1EY), and I never downgraded to non-propagated. Will fix.
