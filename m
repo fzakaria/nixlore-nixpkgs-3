@@ -1,40 +1,23 @@
-From: "Yann Hodique" <hodiquey@vmware.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.27 -> 0.27.1
-Date: Wed, 13 Sep 2017 16:36:01 +0000
-Message-ID: <29320.patch.4af63dc6ba05@nixpkgs.nixlore.dev>
-In-Reply-To: <29320@nixpkgs.nixlore.dev>
-References: <29320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
+Date: Wed, 13 Sep 2017 16:55:47 +0000
+Message-ID: <29295.rc138678220@nixpkgs.nixlore.dev>
+In-Reply-To: <29295.rc138657211@nixpkgs.nixlore.dev>
+References: <29295@nixpkgs.nixlore.dev> <29295.rc138657211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29320/commits/4af63dc6ba05b6726ef6eae4c17f2f38af11ee0e
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#discussion_r138678220
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/gitolite.nix b/nixos/modules/services/misc/gitolite.nix
+> @@ -49,6 +62,17 @@ in
+>          '';
+>        };
+>  
+> +      extraGitoliteRc = mkOption {
+> +        type = types.str;
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 872bfc72bd81..c69bb5bea3bd 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "hugo-${version}";
--  version = "0.27";
-+  version = "0.27.1";
- 
-   goPackagePath = "github.com/gohugoio/hugo";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "gohugoio";
-     repo = "hugo";
-     rev = "v${version}";
--    sha256 = "1r64pwk5g50gwriawmsgza6j8m4jymg8mwgwh1rplpsdfxqdfrbx";
-+    sha256 = "0vxzjwm9dsan314cz0gnj4spssg4w8y6ywsak8n9c6w0l45xf07p";
-   };
- 
-   goDeps = ./deps.nix;
+If it works with types.lines I think we should do it. You never know when someone would like to modularize their configuration. (For instance, I have my samba smb.conf defined in two modules.)
