@@ -1,27 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python-kivy: init at 1.10.0
-Date: Wed, 13 Sep 2017 09:19:41 +0000
-Message-ID: <29305.rc138566723@nixpkgs.nixlore.dev>
-In-Reply-To: <29305.patch.fa37afb6e908@nixpkgs.nixlore.dev>
-References: <29305@nixpkgs.nixlore.dev> <29305.patch.fa37afb6e908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add new top-level package set for headless packages
+Date: Wed, 13 Sep 2017 09:19:50 +0000
+Message-ID: <29283.c329109509@nixpkgs.nixlore.dev>
+In-Reply-To: <29283@nixpkgs.nixlore.dev>
+References: <29283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29305#discussion_r138566723
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29283#issuecomment-329109509
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +assert stdenv.lib.versionAtLeast self.cython.version "0.23";
-> +
-> +# Rather than depending on a specific older version of Cython, we accept the
-> +# off-chance of breakage:
-> +# assert stdenv.lib.versionOlder self.cython.version "0.25.3";
-> +
-> +buildPythonPackage rec {
-> +  name = "Kivy-1.10.0";
+Branch name 👻  ... I didn't know there were more Nicks.
 
-can you include `pname`, `version`, and `${pname}-${version}` as is now more commonly done.
+My script didn't detect this triggering any new Hydra builds at all, but it might be buggy (the script).
