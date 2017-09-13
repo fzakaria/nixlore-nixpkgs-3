@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: Fix darwin build
-Date: Wed, 13 Sep 2017 08:23:31 +0000
-Message-ID: <29254.c329095164@nixpkgs.nixlore.dev>
-In-Reply-To: <29254@nixpkgs.nixlore.dev>
-References: <29254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] jupyter_console: 5.0.0 -> 5.1.0
+Date: Wed, 13 Sep 2017 08:25:52 +0000
+Message-ID: <29303.c329095767@nixpkgs.nixlore.dev>
+In-Reply-To: <29303@nixpkgs.nixlore.dev>
+References: <29303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29254#issuecomment-329095164
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29303#issuecomment-329095767
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell the patch was  merged in: https://sourceware.org/git/?p=valgrind.git;a=commitdiff;h=f6d7adf7e983dea468c8cf337630acce902934e3
+Thanks for reporting. I pushed https://github.com/NixOS/nixpkgs/commit/8d4e37710f0b0a69984347b0c0f830df9dfe0ef6 which seems to solve the issue and will also push this to 17.09.
