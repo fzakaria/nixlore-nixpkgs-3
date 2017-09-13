@@ -1,66 +1,60 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] pythonPackages.clld-cffi: init at 0.1.4
-Date: Wed, 13 Sep 2017 22:44:35 +0000
-Message-ID: <29334.patch.d851b95d636b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] pythonPackages.ijson: init at 2.3
+Date: Wed, 13 Sep 2017 22:44:36 +0000
+Message-ID: <29334.patch.c5d1218336d7@nixpkgs.nixlore.dev>
 In-Reply-To: <29334@nixpkgs.nixlore.dev>
 References: <29334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29334/commits/d851b95d636b4afab9caec61a32a10c7cfdacb51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29334/commits/c5d1218336d7961b9e13e9c24ac9c1ee593fcd51
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cld2-cffi/default.nix      | 27 +++++++++++++++++++
+ .../python-modules/ijson/default.nix          | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/cld2-cffi/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ijson/default.nix
 
-diff --git a/pkgs/development/python-modules/cld2-cffi/default.nix b/pkgs/development/python-modules/cld2-cffi/default.nix
+diff --git a/pkgs/development/python-modules/ijson/default.nix b/pkgs/development/python-modules/ijson/default.nix
 new file mode 100644
-index 000000000000..fd5b27d00e4d
+index 000000000000..f70cc9d69452
 --- /dev/null
-+++ b/pkgs/development/python-modules/cld2-cffi/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, buildPythonPackage, fetchPypi, six, cffi, nose }:
++++ b/pkgs/development/python-modules/ijson/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "cld2-cffi";
-+  version = "0.1.4";
++  pname = "ijson";
++  version = "2.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0rvcdx4fdh5yk4d2nlddq1q1r2r0xqp86hpmbdn447pdcj1r8a9s";
++    sha256 = "0x7l9k2dvxzd5mjgiq15nl9b0sxcqy1cqaz744bjwkz4z5mrypzg";
 +  };
 +
-+  propagatedBuildInputs = [ six cffi ];
-+  checkInputs = [ nose ];
-+
-+  # gcc doesn't approve of this code, so disable -Werror
-+  NIX_CFLAGS_COMPILE = "-w";
-+
-+  checkPhase = "nosetests -v";
++  doCheck = false; # something about yajl
 +
 +  meta = with stdenv.lib; {
-+    description = "CFFI bindings around Google Chromium's embedded compact language detection library (CLD2)";
-+    homepage = "https://github.com/GregBowyer/cld2-cffi";
-+    license = licenses.asl20;
++    description = "Iterative JSON parser with a standard Python iterator interface";
++    homepage = "https://github.com/isagalaev/ijson";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ rvl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f8ae7a610ddd..5c4a4e49cbc8 100644
+index 5c4a4e49cbc8..d650f4025200 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2696,6 +2696,8 @@ in {
+@@ -6323,6 +6323,8 @@ in {
      };
    };
  
-+  cld2-cffi = callPackage ../development/python-modules/cld2-cffi {};
++  ijson = callPackage ../development/python-modules/ijson/default.nix {};
 +
-   clf = buildPythonPackage rec {
-     name = "clf-${version}";
-     version = "0.5.2";
+   imagesize = buildPythonPackage rec {
+     name = "imagesize-${version}";
+     version = "0.7.0";
