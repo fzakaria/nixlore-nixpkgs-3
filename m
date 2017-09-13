@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix gogs service in the absence of any passwords
-Date: Wed, 13 Sep 2017 00:19:52 +0000
-Message-ID: <27950.c329021189@nixpkgs.nixlore.dev>
-In-Reply-To: <27950@nixpkgs.nixlore.dev>
-References: <27950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add test for ACME
+Date: Wed, 13 Sep 2017 21:33:11 +0000
+Message-ID: <27683.c329303371@nixpkgs.nixlore.dev>
+In-Reply-To: <27683@nixpkgs.nixlore.dev>
+References: <27683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27950#issuecomment-329021189
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27683#issuecomment-329303371
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz I have pushed the commit b5dedfa to fix this. Could you please merge to master and 17.09?.
+Merged in 62711f426536c2a1e2b80947fa352a0f8a5a127f.
