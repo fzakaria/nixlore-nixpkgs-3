@@ -1,19 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python-kivy: init at 1.10.0
-Date: Wed, 13 Sep 2017 19:43:48 +0000
-Message-ID: <29305.rc138719671@nixpkgs.nixlore.dev>
-In-Reply-To: <29305.patch.fa37afb6e908@nixpkgs.nixlore.dev>
-References: <29305@nixpkgs.nixlore.dev> <29305.patch.fa37afb6e908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networking.defaultMailServer.authPassFile: allow types.path
+Date: Wed, 13 Sep 2017 19:47:36 +0000
+Message-ID: <29298.rc138720453@nixpkgs.nixlore.dev>
+In-Reply-To: <29298.rc138534797@nixpkgs.nixlore.dev>
+References: <29298@nixpkgs.nixlore.dev> <29298.rc138534797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29305#discussion_r138719671
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29298#discussion_r138720453
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
-> @@ -0,0 +1,101 @@
-> +{ stdenv, buildPythonPackage, fetchPypi, maintainers, platforms, licenses, pkgs, self }:
+> diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
+> @@ -103,9 +103,9 @@ in
+>        };
+>  
+>        authPassFile = mkOption {
+> -        type = types.nullOr types.str;
+> +        type = types.nullOr (types.either types.str types.path);
+>          default = null;
+> -        example = "/run/keys/ssmtp-authpass";
+> +        example = /run/keys/ssmtp-authpass;
 
-parameters are supposed to be individual functions or derivations, and not sets. Exceptions are `stdenv` or `lib`.
+Per https://github.com/NixOS/nixpkgs/blob/master/lib/types.nix#L167, `types.path` is just a `str` that must begin with a forward slash.
+
+I think it's generally hard to enforce stuff not being copied into the store via module options because nix probably will have evaluated the value (and hence copied stuff into the store) before it gets a chance to do the type-check. So if we added, say, `types.keyPath` with the proviso that the value could not point into the store, nix might still copy the file into the Store despite module eval ultimately failing type-check.
