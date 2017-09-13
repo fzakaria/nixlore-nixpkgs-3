@@ -1,43 +1,82 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pythonPackages.textacy: init at 0.4.1
-Date: Wed, 13 Sep 2017 22:44:29 +0000
-Message-ID: <29334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] pythonPackages.unidecode: 0.04.18 -> 0.04.21
+Date: Wed, 13 Sep 2017 22:44:30 +0000
+Message-ID: <29334.patch.151d0fde1979@nixpkgs.nixlore.dev>
+In-Reply-To: <29334@nixpkgs.nixlore.dev>
+References: <29334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29334/commits/151d0fde1979216caf21d5e96131ca6fd4f663e8
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Natural language processing with Python under Nix.
-
-* This change adds the textacy python package and its dependencies.
-* Versions have been tweaked on some dependencies where necessary.
-* Finally, this change also adds python package derivations for the language model datasets required for many NLP functions.
-
-###### Datasets
-
-The language data models can't be downloaded in the way described by the spaCy docs because their download script is a wrapper around `pip install`. The data files total a couple GB and need enough `/tmp` space to assemble. I'm assuming that because the derivations exist under an attrset, they won't be automatically built by Hydra (good).
-
-#### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` -- didn't use nox but have tested build of `mopidy-gmusic`, but not the "oslo" packages because they are already marked broken.
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Higher version is a requirement of textacy.
 ---
+ .../python-modules/unidecode/default.nix      | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +----------------
+ 2 files changed, 24 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/unidecode/default.nix
 
-/cc @sdll
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29334
-base-commit: 7af36040e80c500679a58ff0549a1b582cc740fa
+diff --git a/pkgs/development/python-modules/unidecode/default.nix b/pkgs/development/python-modules/unidecode/default.nix
+new file mode 100644
+index 000000000000..1a5da395ee34
+--- /dev/null
++++ b/pkgs/development/python-modules/unidecode/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, glibcLocales }:
++
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "Unidecode";
++  version = "0.04.21";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0lfhp9c5xrbpjvbpr12ji52g1lx04404bzzdg6pvabhzisw6l2i8";
++  };
++
++  LC_ALL="en_US.UTF-8";
++
++  buildInputs = [ glibcLocales ];
++
++  meta = with stdenv.lib; {
++    homepage = http://pypi.python.org/pypi/Unidecode/;
++    description = "ASCII transliterations of Unicode text";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ domenkozar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9edf6571a527..19899264a7bb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -24149,26 +24149,7 @@ EOF
+   };
+ 
+ 
+-  unidecode = buildPythonPackage rec {
+-    name = "Unidecode-0.04.18";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/U/Unidecode/${name}.tar.gz";
+-      sha256 = "12hhblqy1ajvidm38im4171x4arg83pfmziyn53nizp29p3m14gi";
+-    };
+-
+-    LC_ALL="en_US.UTF-8";
+-
+-    buildInputs = [ pkgs.glibcLocales ];
+-
+-    meta = {
+-      homepage = http://pypi.python.org/pypi/Unidecode/;
+-      description = "ASCII transliterations of Unicode text";
+-      license = licenses.gpl2;
+-      maintainers = with maintainers; [ domenkozar ];
+-    };
+-  };
+-
++  unidecode = callPackage ../development/python-modules/unidecode {};
+ 
+   pyusb = buildPythonPackage rec {
+     name = "pyusb-1.0.0";
