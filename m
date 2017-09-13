@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib, treewide: Add `*Platform.extensions` and use it where possible
-Date: Wed, 13 Sep 2017 18:24:19 +0000
-Message-ID: <29282.rc138700730@nixpkgs.nixlore.dev>
+Date: Wed, 13 Sep 2017 18:24:55 +0000
+Message-ID: <29282.rc138700935@nixpkgs.nixlore.dev>
 In-Reply-To: <29282.rc138695349@nixpkgs.nixlore.dev>
 References: <29282@nixpkgs.nixlore.dev> <29282.rc138695349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29282#discussion_r138700730
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29282#discussion_r138700935
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  soext = stdenv.hostPlatform.extensions.sharedLibrary;
 > +  magick_wand_library = "${imagemagick}/lib/libMagickWand-6.Q16${soext}";
 
-soext does have a dot.
+Oh sorry!
