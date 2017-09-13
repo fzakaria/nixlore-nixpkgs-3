@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyopenssl: 17.0.0 -> 17.2.0
-Date: Wed, 13 Sep 2017 07:47:41 +0000
-Message-ID: <29266.closed.1505288861@nixpkgs.nixlore.dev>
-In-Reply-To: <29266@nixpkgs.nixlore.dev>
-References: <29266@nixpkgs.nixlore.dev>
+Subject: Re: `dockerTools.pullImage` fails to pull image when behind corporate proxy
+Date: Wed, 13 Sep 2017 07:49:12 +0000
+Message-ID: <29271.c329087271@nixpkgs.nixlore.dev>
+In-Reply-To: <29271@nixpkgs.nixlore.dev>
+References: <29271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29266
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29271#issuecomment-329087271
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@kuznero I'm on it.
