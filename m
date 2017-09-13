@@ -1,25 +1,39 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add new top-level package set for headless packages
-Date: Wed, 13 Sep 2017 08:54:00 +0000
-Message-ID: <29283.rc138560528@nixpkgs.nixlore.dev>
-In-Reply-To: <29283.rc138455184@nixpkgs.nixlore.dev>
-References: <29283@nixpkgs.nixlore.dev> <29283.rc138455184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Python-kivy: init at 1.10.0
+Date: Wed, 13 Sep 2017 09:12:44 +0000
+Message-ID: <29305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29283#discussion_r138560528
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29305
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -355,6 +355,10 @@ with pkgs;
->  
->    iconConvTools = callPackage ../build-support/icon-conv-tools {};
->  
-> +  ### OVERLAYS (n.b.: don't add to these without consulting the community; they can be expensive)
-> +
-> +  headless-overlay = import ./headless.nix;
-> +  headless = lib.lowPrioSet (recurseIntoAttrs (import path { overlays = [ headless-overlay ]; }));
+###### Motivation for this change
 
-Adding another class of things (namely overlays) to `all-packages.nix` is really an RFC topic.
+Kivy is an Open source Python library for rapid development of applications
+that make use of innovative user interfaces, such as multi-touch apps.
+
+Most of Kivy's dependencies are optional, so defining a good "default" set of useful dependencies was a bit of a challenge. The present set of dependencies works well for me, but more dependencies, or even options for configuring the package, may be required in the future.
+
+There is also some discussion at https://github.com/kivy/kivy/issues/5367
+
+###### Things done
+
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29305
+base-commit: 8d4e37710f0b0a69984347b0c0f830df9dfe0ef6
