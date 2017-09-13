@@ -1,15 +1,18 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-doc-utils: fix build for store paths containing '+' character
-Date: Wed, 13 Sep 2017 17:50:31 +0000
-Message-ID: <29293.c329245721@nixpkgs.nixlore.dev>
-In-Reply-To: <29293@nixpkgs.nixlore.dev>
-References: <29293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove Profpatsch from the CODEOWNERS file
+Date: Wed, 13 Sep 2017 17:56:00 +0000
+Message-ID: <29323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29293#issuecomment-329245721
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29323
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's a large rebuild, sure. I'm not familiar with this package at all.
+Since CODEOWNERS shall be interpreted as actual ownership (and not just a
+mentionbot replacement), I will remove myself again.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29323
+base-commit: f47ab6c2fe17dbc0ce87317905af948ac227c75b
