@@ -1,33 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
-Date: Wed, 13 Sep 2017 18:46:01 +0000
-Message-ID: <29295.c329260877@nixpkgs.nixlore.dev>
-In-Reply-To: <29295@nixpkgs.nixlore.dev>
-References: <29295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add new top-level package set for headless packages
+Date: Wed, 13 Sep 2017 18:46:19 +0000
+Message-ID: <29283.rc138706457@nixpkgs.nixlore.dev>
+In-Reply-To: <29283.rc138455184@nixpkgs.nixlore.dev>
+References: <29283@nixpkgs.nixlore.dev> <29283.rc138455184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#issuecomment-329260877
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29283#discussion_r138706457
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good!
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -355,6 +355,10 @@ with pkgs;
+>  
+>    iconConvTools = callPackage ../build-support/icon-conv-tools {};
+>  
+> +  ### OVERLAYS (n.b.: don't add to these without consulting the community; they can be expensive)
+> +
+> +  headless-overlay = import ./headless.nix;
+> +  headless = lib.lowPrioSet (recurseIntoAttrs (import path { overlays = [ headless-overlay ]; }));
 
-You can make a gitolite.rc file in the Nix store like this:
-```
-with import <nixpkgs> {};
-
-runCommand "gitolite.rc" {}
-  ''
-    export HOME=gitolite-home
-    mkdir -p gitolite-home/.gitolite/logs
-    ${gitolite}/bin/gitolite print-default-rc > "$out"
-
-    cat << EOF >> "$out"
-
-    # extraGitoliteRc stuff
-    EOF
-  ''
-```
-If gitolite works with .gitolite.rc being a symlink to this nix store file, I think that's preferable. It gives a much stronger signal that the file is managed declaratively.
+It feels like perhaps something between impure.nix and all-packages.nix could include both this and all-packages.nix, as well as other things like "NixOS VM images" and other stuff that is painful to get at today.
