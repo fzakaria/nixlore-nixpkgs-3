@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde_workspace: Adds missing buildInputs
-Date: Wed, 13 Sep 2017 02:44:52 +0000
-Message-ID: <29219.c329041404@nixpkgs.nixlore.dev>
-In-Reply-To: <29219@nixpkgs.nixlore.dev>
-References: <29219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: More intelligent sierra hack
+Date: Wed, 13 Sep 2017 02:44:55 +0000
+Message-ID: <29096.c329041416@nixpkgs.nixlore.dev>
+In-Reply-To: <29096@nixpkgs.nixlore.dev>
+References: <29096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29219#issuecomment-329041404
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29096#issuecomment-329041416
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think @ttuegel is planning on removing all KDE4 bits.
+Ok! I tested this on a big haskell project ;) and with my existing C test. It passes!
