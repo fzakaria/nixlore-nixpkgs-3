@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ctypes.util.find_library() is broken on Python 3.4, 3.5
-Date: Wed, 13 Sep 2017 16:20:52 +0000
-Message-ID: <29154.c329220732@nixpkgs.nixlore.dev>
-In-Reply-To: <29154@nixpkgs.nixlore.dev>
-References: <29154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 26.0.0.151 -> 27.0.0.130 [Critical security fixes]
+Date: Wed, 13 Sep 2017 16:25:14 +0000
+Message-ID: <29308.merged.1505319914@nixpkgs.nixlore.dev>
+In-Reply-To: <29308@nixpkgs.nixlore.dev>
+References: <29308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29154#issuecomment-329220732
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29308
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that on Darwin it does not check for `DYLD_LIBRARY_PATH`. We may in the future choose to support this.
+Merged into master as 35f38bfc4609af20ca6e95543b4743335551c815.
