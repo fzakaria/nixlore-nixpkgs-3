@@ -1,45 +1,39 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] ctodo: 1.2 -> 1.3
-Date: Wed, 13 Sep 2017 16:35:31 +0000
-Message-ID: <29319.patch.b31e25fccb6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] mdp: 1.0.9 -> 1.0.10
+Date: Wed, 13 Sep 2017 16:35:32 +0000
+Message-ID: <29319.patch.9d9b6b0ab95f@nixpkgs.nixlore.dev>
 In-Reply-To: <29319@nixpkgs.nixlore.dev>
 References: <29319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29319/commits/b31e25fccb6a07fc470c2fdcfe6a6eda955b603e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29319/commits/9d9b6b0ab95fbafc6a94c117bb0fff59c5fa2b69
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ctodo/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/mdp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/ctodo/default.nix b/pkgs/applications/misc/ctodo/default.nix
-index fefa45760d5c..0123e0c38d74 100644
---- a/pkgs/applications/misc/ctodo/default.nix
-+++ b/pkgs/applications/misc/ctodo/default.nix
-@@ -1,17 +1,15 @@
--{ stdenv, cmake, fetchurl, ncurses }:
-+{ stdenv, cmake, fetchurl, ncurses, readline }:
+diff --git a/pkgs/applications/misc/mdp/default.nix b/pkgs/applications/misc/mdp/default.nix
+index 5206feb215c9..f627a3cda22f 100644
+--- a/pkgs/applications/misc/mdp/default.nix
++++ b/pkgs/applications/misc/mdp/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, ncurses }:
  
--let
--  version = "1.2";
--in
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   name = "ctodo-${version}";
-+  version = "1.3";
+ stdenv.mkDerivation rec {
+-  version = "1.0.9";
++  version = "1.0.10";
+   name = "mdp-${version}";
  
-   src = fetchurl {
-     url = "https://github.com/Acolarh/ctodo/archive/v${version}.tar.gz";
--    sha256 = "0kjd84q8aw238z09yz9n1p732fh08vijaf8bk1xqlx544cgyfcjm";
-+    sha256 = "1k3raigcgpwa0h8zkv5x9rycnn2iqkb9qim4q9ydqy9wbv3m32jb";
+   src = fetchFromGitHub {
+     owner = "visit1985";
+     repo = "mdp";
+     rev = version;
+-    sha256 = "183flp52zfady4f8f3vgapr5f5k6cvanmj2hw293v6pw71qnafmd";
++    sha256 = "1swp1hqryai84c8dpzsvjpgg5rz2vnn2vrp0dhwy8r0qgpmby2nn";
    };
  
--  buildInputs = [ stdenv cmake ncurses ];
-+  buildInputs = [ stdenv cmake ncurses readline ];
- 
-   configurePhase = ''
-     cmake -DCMAKE_INSTALL_PREFIX=$out .
+   makeFlags = [ "PREFIX=$(out)" ];
