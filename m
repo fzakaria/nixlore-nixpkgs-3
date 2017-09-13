@@ -1,33 +1,25 @@
-From: "Richard Yang" <richard.yang@dingji.info>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add the .nsapwn suffix to container settings files
-Date: Wed, 13 Sep 2017 01:23:32 +0000
-Message-ID: <29294.patch.570485e4b3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <29294@nixpkgs.nixlore.dev>
-References: <29294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add new top-level package set for headless packages
+Date: Wed, 13 Sep 2017 02:02:50 +0000
+Message-ID: <29283.rc138509449@nixpkgs.nixlore.dev>
+In-Reply-To: <29283.rc138455184@nixpkgs.nixlore.dev>
+References: <29283@nixpkgs.nixlore.dev> <29283.rc138455184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29294/commits/570485e4b3c83a587cd769a801322fd234bd989f
-X-GitHub-Login: rdjy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29283#discussion_r138509449
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The suffix is required for the files to take effect,
-see: man systemd.nspawn
----
- nixos/modules/system/boot/systemd-nspawn.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -355,6 +355,10 @@ with pkgs;
+>  
+>    iconConvTools = callPackage ../build-support/icon-conv-tools {};
+>  
+> +  ### OVERLAYS (n.b.: don't add to these without consulting the community; they can be expensive)
+> +
+> +  headless-overlay = import ./headless.nix;
+> +  headless = lib.lowPrioSet (recurseIntoAttrs (import path { overlays = [ headless-overlay ]; }));
 
-diff --git a/nixos/modules/system/boot/systemd-nspawn.nix b/nixos/modules/system/boot/systemd-nspawn.nix
-index 8fa9f8b795e5..5f856d62bf83 100644
---- a/nixos/modules/system/boot/systemd-nspawn.nix
-+++ b/nixos/modules/system/boot/systemd-nspawn.nix
-@@ -110,7 +110,7 @@ in {
- 
-   config =
-     let
--      units = mapAttrs' (n: v: nameValuePair "${n}.nspawn" (instanceToUnit n v)) cfg;
-+      units = mapAttrs' (n: v: nameValuePair "${n}.nspawn" (instanceToUnit "${n}.nspawn" v)) cfg;
-     in mkIf (cfg != {}) {
- 
-       environment.etc."systemd/nspawn".source = generateUnits "nspawn" units [] [];
+@Ericson2314 where would you put it? I'm looking for an easy way for people to interface with it, and the top-level all-packages.nix is generally the entry point into everything. We could change that, but I don't know what I'd change it to.
