@@ -1,34 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networking.defaultMailServer.authPassFile: allow types.path
-Date: Wed, 13 Sep 2017 06:16:27 +0000
-Message-ID: <29298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networking.defaultMailServer.authPassFile: allow types.path
+Date: Wed, 13 Sep 2017 06:16:28 +0000
+Message-ID: <29298.patch.da15b5f056e1@nixpkgs.nixlore.dev>
+In-Reply-To: <29298@nixpkgs.nixlore.dev>
+References: <29298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29298/commits/da15b5f056e1aab36f6bc318d6aa19959065ab38
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`types.path` is semantically correct when providing file path values.
-However `networking.defaultMailServer.authPassFile` only allows strings and null ATM.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/ssmtp.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29298
-base-commit: 204a15ec42abe0c23fc29c7a1ee67d945cad1e90
+diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
+index 44756171b74c..94b19219e078 100644
+--- a/nixos/modules/programs/ssmtp.nix
++++ b/nixos/modules/programs/ssmtp.nix
+@@ -103,9 +103,9 @@ in
+       };
+ 
+       authPassFile = mkOption {
+-        type = types.nullOr types.str;
++        type = types.nullOr (types.either types.str types.path);
+         default = null;
+-        example = "/run/keys/ssmtp-authpass";
++        example = /home/user/locally-stored-pass-file;
+         description = ''
+           Path to a file that contains the password used for SMTP auth. The file
+           should not contain a trailing newline, if the password does not contain one.
