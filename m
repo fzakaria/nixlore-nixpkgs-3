@@ -1,17 +1,17 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
-Date: Wed, 13 Sep 2017 03:00:56 +0000
-Message-ID: <29295.c329044126@nixpkgs.nixlore.dev>
-In-Reply-To: <29295@nixpkgs.nixlore.dev>
-References: <29295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: More intelligent sierra hack
+Date: Wed, 13 Sep 2017 03:07:15 +0000
+Message-ID: <29096.c329045162@nixpkgs.nixlore.dev>
+In-Reply-To: <29096@nixpkgs.nixlore.dev>
+References: <29096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#issuecomment-329044126
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29096#issuecomment-329045162
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm somewhat confused about the desired commit topic format. https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md says I should use `nixos/gitolite: <description>`, whereas https://nixos.org/nixpkgs/manual says I should use `gitolite service: <description>`. Or maybe the commit topic should be different from the pull request topic?
+This now needs to be ported to master and 17.09, which I will do shortly. Also, we can try deploying it by default (for just Haskell or even all of Darawin) / get rid of the existing half-measures.
 
-I'd love to see some clarification to this. :)
+CC @globin @fpletz
