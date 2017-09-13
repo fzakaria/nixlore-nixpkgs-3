@@ -1,35 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dkalinkin@bnl.gov>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-doc-utils: fix build for store paths containing '+' character
-Date: Wed, 13 Sep 2017 01:02:52 +0000
-Message-ID: <29293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-doc-utils: fix build for stores containing '+' character
+Date: Wed, 13 Sep 2017 01:02:53 +0000
+Message-ID: <29293.patch.c66656a18c6e@nixpkgs.nixlore.dev>
+In-Reply-To: <29293@nixpkgs.nixlore.dev>
+References: <29293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29293/commits/c66656a18c6e428412b6bc6ce5f847bac4721386
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://bugzilla.gnome.org/show_bug.cgi?id=787606
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/documentation/gnome-doc-utils/default.nix    | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-this is a mass-rebuild
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29293
-base-commit: 8559b6db82e91963a8805aa01e9b4ef234ad38db
+diff --git a/pkgs/development/tools/documentation/gnome-doc-utils/default.nix b/pkgs/development/tools/documentation/gnome-doc-utils/default.nix
+index 5f0b6b628cb2..f6920a83e09c 100644
+--- a/pkgs/development/tools/documentation/gnome-doc-utils/default.nix
++++ b/pkgs/development/tools/documentation/gnome-doc-utils/default.nix
+@@ -10,8 +10,14 @@ python2Packages.buildPythonApplication {
+     sha256 = "19n4x25ndzngaciiyd8dd6s2mf9gv6nv3wv27ggns2smm7zkj1nb";
+   };
+ 
++  nativeBuildInputs = [ intltool pkgconfig ];
++  buildInputs = [ libxslt ];
++
+   configureFlags = "--disable-scrollkeeper";
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ libxslt intltool ];
++
++  preBuild = ''
++    substituteInPlace xml2po/xml2po/Makefile --replace '-e "s+^#!.*python.*+#!$(PYTHON)+"' '-e "s\"^#!.*python.*\"#!$(PYTHON)\""'
++  '';
++
+   propagatedBuildInputs = [ libxml2Python ];
+ }
