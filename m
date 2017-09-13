@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] networking.defaultMailServer.authPassFile: allow types.path
-Date: Wed, 13 Sep 2017 19:31:04 +0000
-Message-ID: <29298.rc138716850@nixpkgs.nixlore.dev>
+Date: Wed, 13 Sep 2017 19:41:00 +0000
+Message-ID: <29298.rc138719095@nixpkgs.nixlore.dev>
 In-Reply-To: <29298.rc138534797@nixpkgs.nixlore.dev>
 References: <29298@nixpkgs.nixlore.dev> <29298.rc138534797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29298#discussion_r138716850
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29298#discussion_r138719095
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -        example = "/run/keys/ssmtp-authpass";
 > +        example = /run/keys/ssmtp-authpass;
 
-I believe what @bjornfor means is that nix might copy the named file into the store while evaluating the example value, whereas when it is quoted it is treated as a string literal.
+Exactly what I meant. Also, if this reasoning is correct, using types.str ensures that one cannot define the option with a value that allows nix to copy the file into the store at eval/build time. So it acts as a safeguard against accidentally leaking the file into the store. (Please correct me if I'm wrong.)
