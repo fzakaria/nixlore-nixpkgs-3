@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeFrameworks: 5.37 -> 5.38
-Date: Wed, 13 Sep 2017 13:57:30 +0000
-Message-ID: <29277.merged.1505311050@nixpkgs.nixlore.dev>
-In-Reply-To: <29277@nixpkgs.nixlore.dev>
-References: <29277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] irods-icommands: fixed version mismatch
+Date: Wed, 13 Sep 2017 13:57:55 +0000
+Message-ID: <29074.c329176155@nixpkgs.nixlore.dev>
+In-Reply-To: <29074@nixpkgs.nixlore.dev>
+References: <29074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29277
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074#issuecomment-329176155
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54f2db5d4e1f07356a2d6fe0b449b47e961418cc.
+Well, actually, it seems that this PR is obsolete: https://github.com/NixOS/nixpkgs/commit/5fb93524b3802ccdca7a560c232a1efb0056ba7f
