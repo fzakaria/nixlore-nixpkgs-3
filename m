@@ -1,37 +1,32 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_meson:_0.41.2_=E2=86=92_0.42.1?=
-Date: Wed, 13 Sep 2017 20:50:36 +0000
-Message-ID: <29327.patch.ad8e4c272ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <29327@nixpkgs.nixlore.dev>
-References: <29327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.tldr: fix build, add as a top-level package
+Date: Wed, 13 Sep 2017 20:52:07 +0000
+Message-ID: <29328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29327/commits/ad8e4c272ad45850e3be8bafeb685210b41a2c2a
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29328
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/meson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The package previously did not work (on any platform)
 
-diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-index 1f38ad584532..114913403577 100644
---- a/pkgs/development/tools/build-managers/meson/default.nix
-+++ b/pkgs/development/tools/build-managers/meson/default.nix
-@@ -1,12 +1,12 @@
- { lib, python3Packages }:
- python3Packages.buildPythonApplication rec {
--  version = "0.41.2";
-+  version = "0.42.1";
-   pname = "meson";
-   name = "${pname}-${version}";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "0p69hir68ar3nzrjn0zjsnyzq181b0kq6arrcmxqpzl7g5qhf5xd";
-+    sha256 = "1phf1xpwm8m85qiiirkqhrf5aigx7ajaw0l59d6lzadf1fmgfx5v";
-   };
- 
-   postFixup = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29328
+base-commit: 42f243922871d7fd2d261ba39379c7d9ecaae39f
