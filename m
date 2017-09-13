@@ -1,15 +1,25 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] irods-icommands: fixed version mismatch
-Date: Wed, 13 Sep 2017 13:57:55 +0000
-Message-ID: <29074.c329176155@nixpkgs.nixlore.dev>
-In-Reply-To: <29074@nixpkgs.nixlore.dev>
-References: <29074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add new top-level package set for headless packages
+Date: Wed, 13 Sep 2017 14:00:11 +0000
+Message-ID: <29283.rc138627866@nixpkgs.nixlore.dev>
+In-Reply-To: <29283.rc138455184@nixpkgs.nixlore.dev>
+References: <29283@nixpkgs.nixlore.dev> <29283.rc138455184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29074#issuecomment-329176155
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29283#discussion_r138627866
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, actually, it seems that this PR is obsolete: https://github.com/NixOS/nixpkgs/commit/5fb93524b3802ccdca7a560c232a1efb0056ba7f
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -355,6 +355,10 @@ with pkgs;
+>  
+>    iconConvTools = callPackage ../build-support/icon-conv-tools {};
+>  
+> +  ### OVERLAYS (n.b.: don't add to these without consulting the community; they can be expensive)
+> +
+> +  headless-overlay = import ./headless.nix;
+> +  headless = lib.lowPrioSet (recurseIntoAttrs (import path { overlays = [ headless-overlay ]; }));
+
+@copumpkin: it should work to use `recurseForRelease` instead of  `recurseForDerivations`.  (unused yet)
