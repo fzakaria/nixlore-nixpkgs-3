@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib, treewide: Add `*Platform.extensions` and use it where possible
-Date: Wed, 13 Sep 2017 14:57:35 +0000
-Message-ID: <29282.c329194930@nixpkgs.nixlore.dev>
-In-Reply-To: <29282@nixpkgs.nixlore.dev>
-References: <29282@nixpkgs.nixlore.dev>
+Subject: Re: Setting -u in stdenv to catch invalid variables
+Date: Wed, 13 Sep 2017 15:15:01 +0000
+Message-ID: <29296.c329200467@nixpkgs.nixlore.dev>
+In-Reply-To: <29296@nixpkgs.nixlore.dev>
+References: <29296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29282#issuecomment-329194930
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29296#issuecomment-329200467
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Yes it is. `stdenv.{build,host,target}Platform.extensions.sharedLibrary` are all defined and meaningful.
+@Ericson2314 ah, that's the one I was thinking of, I hadn't noticed it ended up being merged, so much has happened with stdenv lately :)
