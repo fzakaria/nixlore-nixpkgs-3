@@ -1,29 +1,20 @@
-From: "akamaus" <akamaus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tensorflow 1.1 -> 1.3
-Date: Thu, 14 Sep 2017 07:31:55 +0000
-Message-ID: <29229.c329398583@nixpkgs.nixlore.dev>
-In-Reply-To: <29229@nixpkgs.nixlore.dev>
-References: <29229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.textacy: init at 0.4.1
+Date: Thu, 14 Sep 2017 07:34:04 +0000
+Message-ID: <29334.rc138816874@nixpkgs.nixlore.dev>
+In-Reply-To: <29334.patch.18161a5b6f9c@nixpkgs.nixlore.dev>
+References: <29334@nixpkgs.nixlore.dev> <29334.patch.18161a5b6f9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29229#issuecomment-329398583
-X-GitHub-Login: akamaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29334#discussion_r138816874
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, I see now, https://github.com/tensorflow/tensorboard/blob/master/tensorboard/pip_package/setup.py
+> diff --git a/pkgs/development/python-modules/pyemd/default.nix b/pkgs/development/python-modules/pyemd/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv
+> +, pkgs
 
-At first I thought we should file issue there... But look,  nixpkgs (I looked at 17.09) have weird version too
-```
-  html5lib = buildPythonPackage (rec {
-    version = "0.999999999";
-    name = "html5lib-${version}";
-
-    src = pkgs.fetchurl {
-      url = "http://github.com/html5lib/html5lib-python/archive/${version}.tar.gz";
-      sha256 = "09j6194f5mlnd5xwbavwvnndwl1x91jw74shxl6hcxjp4fxg3h05";
-    };
-```
-Please, note, there are different number of nines ;)
-I have no experience with python packaging, so I can't comment on this practice.
+no pkgs
