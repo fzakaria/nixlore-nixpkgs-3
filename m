@@ -1,49 +1,35 @@
-From: "Samuel Leathers" <sam@appliedtrust.com>
+From: "01mf02" <01mf02@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] PyWebDAV: Fix src url
-Date: Thu, 14 Sep 2017 17:27:14 +0000
-Message-ID: <29383.patch.1f1546d1f09e@nixpkgs.nixlore.dev>
-In-Reply-To: <29383@nixpkgs.nixlore.dev>
-References: <29383@nixpkgs.nixlore.dev>
+Subject: Video thumbnails in Dolphin (KDE) not shown
+Date: Thu, 14 Sep 2017 17:30:48 +0000
+Message-ID: <29384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29383/commits/1f1546d1f09e28237c6fcfcd7d97b9ba0e59d9c3
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29384
+X-GitHub-Login: 01mf02
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pywebdav/default.nix          | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/pywebdav/default.nix b/pkgs/development/python-modules/pywebdav/default.nix
-index a69c8568aca6..c228e44f893f 100644
---- a/pkgs/development/python-modules/pywebdav/default.nix
-+++ b/pkgs/development/python-modules/pywebdav/default.nix
-@@ -1,18 +1,18 @@
--{ lib, fetchurl, buildPythonPackage, isPy3k }:
-+{ stdenv, fetchPypi, buildPythonPackage, isPy3k }:
- 
- buildPythonPackage rec {
--  pname = "pywebdav";
--  name = "${pname}-${version}";
-+  pname = "PyWebDAV";
-   version = "0.9.8";
-+  name = "${pname}-${version}";
-   disabled = isPy3k;
--  src = fetchurl {
--    url = "mirror://pypi/p/pywebdav/${name}.tar.gz";
-+  src = fetchPypi {
-+    inherit pname version;
-     sha256 = "1v10vg79h85milnq8w7yd75qq5z6297ywkn9b2kxajldzwqxn3ji";
-   };
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://code.google.com/p/pywebdav/;
-     description = "WebDAV library including a standalone server for python";
--    maintainers = with lib.maintainers; [ johbo ];
--    license = lib.licenses.gpl2Plus;
-+    maintainers = with maintainers; [ johbo ];
-+    license = licenses.gpl2Plus;
-   };
- }
+When using Dolphin to browse a folder with videos, the video thumbnails are not shown.
+On the other hand, image thumbnails are correctly shown. Manually creating video thumbnails with ffmpegthumbnailer also works.
+
+### Steps to reproduce
+
+* Set `services.xserver.desktopManager.plasma5.enable = true;` in configuration.nix
+* Start Plasma.
+* `wget http://www.engr.colostate.edu/me/facil/dynamics/files/flame.avi`
+* `dolphin`
+* Enable "Preview" option in Dolphin
+* Observe that no thumbnail for `flame.avi` is shown
+
+## Technical details
+
+* System: NixOS: 17.03
+* Nix version: 1.11.14
+* Nixpkgs version: "17.03.1825.df7e518568"
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29384
