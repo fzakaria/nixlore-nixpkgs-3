@@ -1,24 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk+: 3.22.19 -> 3.22.21
-Date: Thu, 14 Sep 2017 09:05:02 +0000
-Message-ID: <29352.r62683675@nixpkgs.nixlore.dev>
-In-Reply-To: <29352@nixpkgs.nixlore.dev>
-References: <29352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
+Date: Thu, 14 Sep 2017 09:08:32 +0000
+Message-ID: <29295.c329421642@nixpkgs.nixlore.dev>
+In-Reply-To: <29295@nixpkgs.nixlore.dev>
+References: <29295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29352#pullrequestreview-62683675
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#issuecomment-329421642
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-NEWS seems safe, and it builds on x86_64-linux.  Probably good for master directly (and 17.09).
-```
-Estimating rebuild amount by counting changed Hydra jobs.
-     67 x86_64-darwin
-   1459 x86_64-linux
-```
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+What is the proper procedure for changing the pull request? Should I just add another commit to the branch, or replace/amend the commit and force-push the branch?
