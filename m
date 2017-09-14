@@ -1,23 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mwlib: fix build using older odfpy
-Date: Thu, 14 Sep 2017 09:39:04 +0000
-Message-ID: <29361.rc138844175@nixpkgs.nixlore.dev>
-In-Reply-To: <29361.patch.8cb696fa90a4@nixpkgs.nixlore.dev>
-References: <29361@nixpkgs.nixlore.dev> <29361.patch.8cb696fa90a4@nixpkgs.nixlore.dev>
+Subject: upgrade network manager from 1.6.2 to 1.8
+Date: Thu, 14 Sep 2017 09:45:42 +0000
+Message-ID: <29362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29361#discussion_r138844175
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29362
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mwlib/default.nix b/pkgs/development/python-modules/mwlib/default.nix
-> @@ -0,0 +1,80 @@
-> +{ stdenv, buildPythonPackage, fetchurl, fetchPypi, isPy3k, apipkg, bottle, gevent
-> +, lxml, pillow, py, pyPdf, qserve, roman, simplejson, sqlite3dbm, timelib, pytest }:
-> +
-> +let
-> +  pyparsing = buildPythonPackage rec {
+## Issue description
+I've trouble connecting to an L2TP VPN. A colleague of mine on fedora told me that upgrading to the latest network manager fixed his problems so I wonder if that could be my case too.
 
-We can't have multiple versions sneak into a closure.
+My hopes are also that it fixes some problems when multihoming (some items are present in https://cgit.freedesktop.org/NetworkManager/NetworkManager/tree/NEWS?h=1.8.2).
+
+I am also looking for any tutorial about L2TP VPN configuration. The wiki vpn page being pretty empty.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29362
