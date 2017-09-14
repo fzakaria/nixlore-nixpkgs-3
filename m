@@ -1,92 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/40] nixos/tracker-miners: init
-Date: Thu, 14 Sep 2017 19:57:16 +0000
-Message-ID: <29392.patch.6e0fc275d652@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/40] gnome3.libgit2_glib: move pkgconfig requires to propagatedBuildInputs
+Date: Thu, 14 Sep 2017 19:57:17 +0000
+Message-ID: <29392.patch.a6ada0c427c0@nixpkgs.nixlore.dev>
 In-Reply-To: <29392@nixpkgs.nixlore.dev>
 References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392/commits/6e0fc275d6526c3f21105e2448e3047b40f048cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392/commits/a6ada0c427c0ad05ce7f3530ddec07dc9b22241e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../desktops/gnome3/tracker-miners.nix        | 41 +++++++++++++++++++
- .../services/x11/desktop-managers/gnome3.nix  |  1 +
- 3 files changed, 43 insertions(+)
- create mode 100644 nixos/modules/services/desktops/gnome3/tracker-miners.nix
+ pkgs/desktops/gnome-3/misc/libgit2-glib/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 11f3245e58c1..46e5d282f03f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -210,6 +210,7 @@
-   ./services/desktops/gnome3/seahorse.nix
-   ./services/desktops/gnome3/sushi.nix
-   ./services/desktops/gnome3/tracker.nix
-+  ./services/desktops/gnome3/tracker-miners.nix
-   ./services/desktops/profile-sync-daemon.nix
-   ./services/desktops/telepathy.nix
-   ./services/development/hoogle.nix
-diff --git a/nixos/modules/services/desktops/gnome3/tracker-miners.nix b/nixos/modules/services/desktops/gnome3/tracker-miners.nix
-new file mode 100644
-index 000000000000..20154fc2fed3
---- /dev/null
-+++ b/nixos/modules/services/desktops/gnome3/tracker-miners.nix
-@@ -0,0 +1,41 @@
-+# Tracker Miners daemons.
+diff --git a/pkgs/desktops/gnome-3/misc/libgit2-glib/default.nix b/pkgs/desktops/gnome-3/misc/libgit2-glib/default.nix
+index 36feb09d7eef..3c9652de4990 100644
+--- a/pkgs/desktops/gnome-3/misc/libgit2-glib/default.nix
++++ b/pkgs/desktops/gnome-3/misc/libgit2-glib/default.nix
+@@ -8,7 +8,12 @@ stdenv.mkDerivation rec {
+     gnome3.gnome_common libtool pkgconfig vala gtk_doc gobjectIntrospection
+   ];
+ 
+-  buildInputs = [ libssh2 libgit2 glib ];
++  propagatedBuildInputs = [
++    # Required by libgit2-glib-1.0.pc
++    libgit2 glib
++  ];
 +
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+
-+{
-+
-+  ###### interface
-+
-+  options = {
-+
-+    services.gnome3.tracker-miners = {
-+
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to enable Tracker miners, indexing services for Tracker
-+          search engine and metadata storage system.
-+        '';
-+      };
-+
-+    };
-+
-+  };
-+
-+
-+  ###### implementation
-+
-+  config = mkIf config.services.gnome3.tracker-miners.enable {
-+
-+    environment.systemPackages = [ pkgs.gnome3.tracker-miners ];
-+
-+    services.dbus.packages = [ pkgs.gnome3.tracker-miners ];
-+
-+    systemd.packages = [ pkgs.gnome3.tracker-miners ];
-+
-+  };
-+
-+}
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index e5a79496c7a5..8a87be97db0b 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -108,6 +108,7 @@ in {
-     services.gnome3.seahorse.enable = mkDefault true;
-     services.gnome3.sushi.enable = mkDefault true;
-     services.gnome3.tracker.enable = mkDefault true;
-+    services.gnome3.tracker-miners.enable = mkDefault true;
-     hardware.pulseaudio.enable = mkDefault true;
-     services.telepathy.enable = mkDefault true;
-     networking.networkmanager.enable = mkDefault true;
++  buildInputs = [ libssh2 ];
+ 
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
