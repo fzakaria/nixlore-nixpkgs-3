@@ -1,34 +1,49 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] PyWebDAV: Fix src url
-Date: Thu, 14 Sep 2017 17:27:13 +0000
-Message-ID: <29383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] PyWebDAV: Fix src url
+Date: Thu, 14 Sep 2017 17:27:14 +0000
+Message-ID: <29383.patch.1f1546d1f09e@nixpkgs.nixlore.dev>
+In-Reply-To: <29383@nixpkgs.nixlore.dev>
+References: <29383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29383/commits/1f1546d1f09e28237c6fcfcd7d97b9ba0e59d9c3
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes build.
-
-Related to #28643
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pywebdav/default.nix          | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29383
-base-commit: 3161790ed2469f15194b00afb7be7e66fb6f3822
+diff --git a/pkgs/development/python-modules/pywebdav/default.nix b/pkgs/development/python-modules/pywebdav/default.nix
+index a69c8568aca6..c228e44f893f 100644
+--- a/pkgs/development/python-modules/pywebdav/default.nix
++++ b/pkgs/development/python-modules/pywebdav/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, fetchurl, buildPythonPackage, isPy3k }:
++{ stdenv, fetchPypi, buildPythonPackage, isPy3k }:
+ 
+ buildPythonPackage rec {
+-  pname = "pywebdav";
+-  name = "${pname}-${version}";
++  pname = "PyWebDAV";
+   version = "0.9.8";
++  name = "${pname}-${version}";
+   disabled = isPy3k;
+-  src = fetchurl {
+-    url = "mirror://pypi/p/pywebdav/${name}.tar.gz";
++  src = fetchPypi {
++    inherit pname version;
+     sha256 = "1v10vg79h85milnq8w7yd75qq5z6297ywkn9b2kxajldzwqxn3ji";
+   };
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://code.google.com/p/pywebdav/;
+     description = "WebDAV library including a standalone server for python";
+-    maintainers = with lib.maintainers; [ johbo ];
+-    license = lib.licenses.gpl2Plus;
++    maintainers = with maintainers; [ johbo ];
++    license = licenses.gpl2Plus;
+   };
+ }
