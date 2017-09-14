@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk+: 3.22.19 -> 3.22.21
-Date: Thu, 14 Sep 2017 15:39:14 +0000
-Message-ID: <29352.merged.1505403554@nixpkgs.nixlore.dev>
-In-Reply-To: <29352@nixpkgs.nixlore.dev>
-References: <29352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eve: 0.6.1 -> 0.7.4
+Date: Thu, 14 Sep 2017 15:53:32 +0000
+Message-ID: <29342.c329526669@nixpkgs.nixlore.dev>
+In-Reply-To: <29342@nixpkgs.nixlore.dev>
+References: <29342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29352
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29342#issuecomment-329526669
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f70241e21554eae0be8bf4175dea0a9097b0d40.
+I was able to run eve helloworld demo with this patch.
