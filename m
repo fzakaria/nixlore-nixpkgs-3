@@ -1,45 +1,29 @@
-From: "zraexy" <zraexy@gmail.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamlink: 0.7.0 -> 0.8.1
-Date: Thu, 14 Sep 2017 08:17:20 +0000
-Message-ID: <29356.patch.e87a72caef69@nixpkgs.nixlore.dev>
-In-Reply-To: <29356@nixpkgs.nixlore.dev>
-References: <29356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] (pass): Add tomb plugin
+Date: Thu, 14 Sep 2017 08:17:41 +0000
+Message-ID: <29307.rc138825576@nixpkgs.nixlore.dev>
+In-Reply-To: <29307.rc138747803@nixpkgs.nixlore.dev>
+References: <29307@nixpkgs.nixlore.dev> <29307.rc138747803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29356/commits/e87a72caef69a99e0340b87d946c5d01e86ebf15
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29307#discussion_r138825576
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/streamlink/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
+> @@ -18,8 +19,12 @@ let
+> [...]
+> -    { name = "import"; rev = "491935bd275f29ceac2b876b3a288011d1ce31e7"; sha256 = "02mbh05ab8h7kc30hz718d1d1vkjz43b96c7p0xnd92610d2q66q"; }
+> -    { name = "update"; rev = "cf576c9036fd18efb9ed29e0e9f811207b556fde"; sha256 = "1hhbrg6a2walrvla6q4cd3pgrqbcrf9brzjkb748735shxfn52hd"; }
+> +    { name = "import";
+> +      rev = "491935bd275f29ceac2b876b3a288011d1ce31e7"; sha256 = "02mbh05ab8h7kc30hz718d1d1vkjz43b96c7p0xnd92610d2q66q"; }
+> +    { name = "update";
+> +      rev = "cf576c9036fd18efb9ed29e0e9f811207b556fde"; sha256 = "1hhbrg6a2walrvla6q4cd3pgrqbcrf9brzjkb748735shxfn52hd"; }
+> +    { name = "tomb";
+> +      rev = "3368134898a42c1b758fabac625ec240e125c6be"; sha256 = "0qqmxfg4w3r088qhlkhs44036mya82vjflsjjhw2hk8y0wd2i6ds"; }
 
-diff --git a/pkgs/applications/video/streamlink/default.nix b/pkgs/applications/video/streamlink/default.nix
-index 1c92d66bcfcc..f8d983b1a682 100644
---- a/pkgs/applications/video/streamlink/default.nix
-+++ b/pkgs/applications/video/streamlink/default.nix
-@@ -1,19 +1,19 @@
- { stdenv, pythonPackages, fetchFromGitHub, rtmpdump, ffmpeg }:
- 
- pythonPackages.buildPythonApplication rec {
--  version = "0.7.0";
-+  version = "0.8.1";
-   name = "streamlink-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "streamlink";
-     repo = "streamlink";
-     rev = "${version}";
--    sha256 = "0knh7lw6bv1vix3p40hjp5lc0z9pavvx6rncviw5h095rzcw5287";
-+    sha256 = "0l09vp108dw6d9d9rri2xwlr49mr5nkrlxbivr4kk5jbaczjp9xm";
-   };
- 
-   buildInputs = with pythonPackages; [ pytest mock ];
- 
--  propagatedBuildInputs = (with pythonPackages; [ pycryptodome requests iso-639 iso3166 ]) ++ [ rtmpdump ffmpeg ];
-+  propagatedBuildInputs = (with pythonPackages; [ pycryptodome requests iso-639 iso3166 websocket_client ]) ++ [ rtmpdump ffmpeg ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://github.com/streamlink/streamlink;
+I agree that all those plugins will probably not be used by everyone but, as there is already 2 plugins in the package, I thought that adding a third one will not hurt. Also, correct me if I am wrong, but it seems that it is not possible to add plugin afterwards, so it has to be in the pass package.
+
+Maybe we can add an option to the package for the the user to selected the wanted plugins?
