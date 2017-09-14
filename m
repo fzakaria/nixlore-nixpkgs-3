@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/40] glib: recognize NIX_GSETTINGS_OVERRIDES_DIR variable
-Date: Thu, 14 Sep 2017 19:57:24 +0000
-Message-ID: <29392.patch.4920d4fff259@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/40] nixos/gnome3: override schemas using env variable
+Date: Thu, 14 Sep 2017 19:57:25 +0000
+Message-ID: <29392.patch.1566de20c765@nixpkgs.nixlore.dev>
 In-Reply-To: <29392@nixpkgs.nixlore.dev>
 References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392/commits/4920d4fff25984d96c39281114108df035d3f3d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392/commits/1566de20c7658d327b1a7e777bf7a6ae13851a87
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,40 +22,19 @@ was introduced. It has greater priority than XDG_DATA_DIRS but lower
 than GSETTINGS_SCHEMA_DIR. A separate variable was chosen in order not
 to block the built-in one for users.
 ---
- pkgs/development/libraries/glib/default.nix          |  3 ++-
- .../libraries/glib/schema-override-variable.patch    | 12 ++++++++++++
- 2 files changed, 14 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/glib/schema-override-variable.patch
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index b82fd5f1e299..e270cd5ea7ba 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -55,7 +55,8 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 8a87be97db0b..d2c856fc9332 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -153,7 +153,7 @@ in {
+           export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${mimeAppsList}/share
  
-   patches = optional stdenv.isDarwin ./darwin-compilation.patch
--    ++ optional doCheck ./skip-timer-test.patch;
-+    ++ optional doCheck ./skip-timer-test.patch
-+    ++ [ ./schema-override-variable.patch ];
+           # Override gsettings-desktop-schema
+-          export XDG_DATA_DIRS=${nixos-gsettings-desktop-schemas}/share/gsettings-schemas/nixos-gsettings-overrides''${XDG_DATA_DIRS:+:}$XDG_DATA_DIRS
++          export NIX_GSETTINGS_OVERRIDES_DIR=${nixos-gsettings-desktop-schemas}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
-diff --git a/pkgs/development/libraries/glib/schema-override-variable.patch b/pkgs/development/libraries/glib/schema-override-variable.patch
-new file mode 100644
-index 000000000000..1cb5a730351b
---- /dev/null
-+++ b/pkgs/development/libraries/glib/schema-override-variable.patch
-@@ -0,0 +1,12 @@
-+--- a/gio/gsettingsschema.c
-++++ b/gio/gsettingsschema.c
-+@@ -352,6 +352,9 @@
-+ 
-+       try_prepend_data_dir (g_get_user_data_dir ());
-+ 
-++      if ((path = g_getenv ("NIX_GSETTINGS_OVERRIDES_DIR")) != NULL)
-++        try_prepend_dir (path);
-++
-+       if ((path = g_getenv ("GSETTINGS_SCHEMA_DIR")) != NULL)
-+         try_prepend_dir (path);
-+ 
+           # Let nautilus find extensions
+           export NAUTILUS_EXTENSION_DIR=${config.system.path}/lib/nautilus/extensions-3.0/
