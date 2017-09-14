@@ -1,33 +1,44 @@
-From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fileSystems: Better example path for encrypted.keyFile option
-Date: Thu, 14 Sep 2017 03:12:36 +0000
-Message-ID: <29343.patch.e31ba6a4f935@nixpkgs.nixlore.dev>
-In-Reply-To: <29343@nixpkgs.nixlore.dev>
-References: <29343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fileystems: Fix boot fails with encrypted fs
+Date: Thu, 14 Sep 2017 03:15:22 +0000
+Message-ID: <29344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29343/commits/e31ba6a4f935721fda85f33867495677e20d910a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29344
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The root filesystem is mounted to /mnt-root, not /root during Stage 1,
-so the patch in the old example - /root - normally doesn't exist.
----
- nixos/modules/tasks/encrypted-devices.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/encrypted-devices.nix b/nixos/modules/tasks/encrypted-devices.nix
-index b1a7711ddcb4..14660e256d48 100644
---- a/nixos/modules/tasks/encrypted-devices.nix
-+++ b/nixos/modules/tasks/encrypted-devices.nix
-@@ -36,7 +36,7 @@ let
- 
-       keyFile = mkOption {
-         default = null;
--        example = "/root/.swapkey";
-+        example = "/mnt-root/.swapkey";
-         type = types.nullOr types.str;
-         description = "File system location of keyfile. This unlocks the drive after the root has been mounted to <literal>/mnt-root</literal>.";
-       };
+Also see issue #29142.
+
+Boot fails when a keyfile is configured for all encrypted filesystems
+and no other luks devices are configured. This is because luks support is only
+enabled in the initrd, when boot.initrd.luks.devices has entries. When a
+fileystem has a keyfile configured though, it is setup by a custom
+command, not by boot.initrd.luks.
+
+This commit adds an internal config flag to enable luks support in the
+initrd file, even if there are no luks devices configured.
+
+A test for this issue is available via PR #29269. Without this PR applied the test fails, with it it succeeds.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29344
+base-commit: a7637b37955f1beacfe6c0b153fb11e086bb4762
