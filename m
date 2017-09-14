@@ -1,22 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.textacy: init at 0.4.1
-Date: Thu, 14 Sep 2017 07:39:56 +0000
-Message-ID: <29334.rc138818027@nixpkgs.nixlore.dev>
-In-Reply-To: <29334.patch.fdb90edc6cc2@nixpkgs.nixlore.dev>
-References: <29334@nixpkgs.nixlore.dev> <29334.patch.fdb90edc6cc2@nixpkgs.nixlore.dev>
+Subject: ncurses apps get displayed incorrectly
+Date: Thu, 14 Sep 2017 07:40:25 +0000
+Message-ID: <29355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29334#discussion_r138818027
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29355
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -27308,6 +27322,12 @@ EOF
->  
->    spacy = callPackage ../development/python-modules/spacy { };
->  
-> +  spacy_models = callPackage ../development/python-modules/spacy/models.nix { };
+## Issue description
 
-Might be nicer to add this to `passthru.models` of `spacy`. No need though.
+Since my latest update, unstable: 01c3847b9c -> 1b1fc65505 curses apps get displayed incorrectly. This affects `mutt`, `bmon`, `ranger` but (strangely) not `tig`.
+
+I could provide screenshots if required.
+
+### Steps to reproduce
+
+I don't know. Maybe it is enough to use these apps on 1b1fc65505
+
+## Technical details
+
+* System: 18.03pre115166.1b1fc65505 (Impala)
+* Nix version: nix-env (Nix) 1.11.14
+* Nixpkgs version: "18.03pre115166.1b1fc65505"
+* Sandboxing enabled: build-use-sandbox = true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29355
