@@ -1,37 +1,38 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_40/40]_gnome3.libgames-support:_1.2.1_=E2=86=92_1.2.3?=
-Date: Thu, 14 Sep 2017 19:57:28 +0000
-Message-ID: <29392.patch.e69a3248f7c8@nixpkgs.nixlore.dev>
-In-Reply-To: <29392@nixpkgs.nixlore.dev>
-References: <29392@nixpkgs.nixlore.dev>
+Subject: Re: cache.nixos.org is down
+Date: Thu, 14 Sep 2017 20:00:23 +0000
+Message-ID: <29389.c329592509@nixpkgs.nixlore.dev>
+In-Reply-To: <29389@nixpkgs.nixlore.dev>
+References: <29389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392/commits/e69a3248f7c8308b0d583941e8f1bb1a99a431a7
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29389#issuecomment-329592509
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/misc/libgames-support/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The cache is in multiple regions.  Europe seems OK to me, though I'm not sure if it will help to try cross-region downloads.  FWIW:
+```
+$ dig cache.nixos.org +short
+d3m36hgdyp4koz.cloudfront.net.
+13.32.121.5
+13.32.121.15
+13.32.121.41
+13.32.121.49
+13.32.121.89
+13.32.121.95
+13.32.121.175
+13.32.121.233
 
-diff --git a/pkgs/desktops/gnome-3/misc/libgames-support/default.nix b/pkgs/desktops/gnome-3/misc/libgames-support/default.nix
-index 90ee658fd096..107200d0895b 100644
---- a/pkgs/desktops/gnome-3/misc/libgames-support/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/libgames-support/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkgconfig, glib, gtk3, libgee, intltool }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2.1";
-+  version = "1.2.3";
-   name = "libgnome-games-support-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/libgnome-games-support/1.2/${name}.tar.xz";
--    sha256 = "1rsyf5hbjim7zpk1yar3gv65g1nmw6zbbc0smrmxsfk0f9n3j9m6";
-+    sha256 = "1vwad7kqy7yd6wqyr71nq0blh7m53r3lz6ya16dmh942kd0w48v1";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+$ dig cache.nixos.org +short AAAA
+d3m36hgdyp4koz.cloudfront.net.
+2600:9000:20ac:1e00:10:dfa4:b0c0:93a1
+2600:9000:20ac:2800:10:dfa4:b0c0:93a1
+2600:9000:20ac:2c00:10:dfa4:b0c0:93a1
+2600:9000:20ac:6c00:10:dfa4:b0c0:93a1
+2600:9000:20ac:7400:10:dfa4:b0c0:93a1
+2600:9000:20ac:ba00:10:dfa4:b0c0:93a1
+2600:9000:20ac:ea00:10:dfa4:b0c0:93a1
+2600:9000:20ac:fc00:10:dfa4:b0c0:93a1
+```
