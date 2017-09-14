@@ -1,39 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua-nginx-module: 0.10.5 -> 0.10.10
-Date: Thu, 14 Sep 2017 20:24:50 +0000
-Message-ID: <29393.patch.d0aa64a8e21f@nixpkgs.nixlore.dev>
-In-Reply-To: <29393@nixpkgs.nixlore.dev>
-References: <29393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsMacport: emacs-25.2 => 25.3, macport-6.3 => 6.7
+Date: Thu, 14 Sep 2017 20:27:14 +0000
+Message-ID: <29394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29393/commits/d0aa64a8e21f0a18a2bffecb99c3675e142cc1b1
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29394
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Emacs 25.3 was a security release, so users of `emacsMacport` should update to this sooner rather than later.
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 98141c13c01a..74187dcac554 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -1,4 +1,4 @@
--{ fetchFromGitHub, pkgs }:
-+{ fetchFromGitHub, fetchpatch, pkgs }:
- 
- {
-   brotli = {
-@@ -69,8 +69,8 @@
-     src = fetchFromGitHub {
-       owner = "openresty";
-       repo = "lua-nginx-module";
--      rev = "v0.10.5";
--      sha256 = "0wz5j4kqa6hk7ar42bkxp0hd74psjy6sfsldh1a6p93z349iz4v5";
-+      rev = "v0.10.10";
-+      sha256 = "1dlqnlkpn3pnhk2m09jdx3iw3m6xk31pw2m5xrpcmqk3bll68mw6";
-     };
-     inputs = [ pkgs.luajit ];
-     preConfigure = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29394
+base-commit: d1260ea6aaa63dae88029fa6597d182fee969b90
