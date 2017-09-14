@@ -1,24 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Does setting cryptoModules in tasks/encrypted-devices.nix make sense?
-Date: Thu, 14 Sep 2017 03:24:39 +0000
-Message-ID: <29346@nixpkgs.nixlore.dev>
+Subject: Re: Setting -u in stdenv to catch invalid variables
+Date: Thu, 14 Sep 2017 04:29:23 +0000
+Message-ID: <29296.c329367903@nixpkgs.nixlore.dev>
+In-Reply-To: <29296@nixpkgs.nixlore.dev>
+References: <29296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29346
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29296#issuecomment-329367903
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-While working on nixos/modules/tasks/encrypted-devices.nix I noticed, that it sets boot.initrd.cryptoModules
-
-https://github.com/NixOS/nixpkgs/blob/a7637b37955f1beacfe6c0b153fb11e086bb4762/nixos/modules/tasks/encrypted-devices.nix#L63
-
-But this value already has a sensible default, and I can only imagine, that a reduced set of algorithms will confuse a user, when they don't set their own value. Or is it just joined with the default set?
-
-Should this line be removed?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29346
+A few from memory: `configureFlags`, `nativeBuildInputs`, `buildInputs` when empty; `dontConfigure` `dontBuild` `doCheck`, `doInstallCheck` when false.
