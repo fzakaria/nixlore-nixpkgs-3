@@ -1,110 +1,33 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: Track owners and followers
-Date: Thu, 14 Sep 2017 21:28:32 +0000
-Message-ID: <29399.patch.9d1ec33a54ef@nixpkgs.nixlore.dev>
-In-Reply-To: <29399@nixpkgs.nixlore.dev>
-References: <29399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinc_pre: 1.1pre14 -> 1.1pre15
+Date: Thu, 14 Sep 2017 21:32:25 +0000
+Message-ID: <29400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29399/commits/9d1ec33a54efd1d06de4d622558390c0129641b7
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29400
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 69 +++++++++++++++++++++++++---------------------
- 1 file changed, 38 insertions(+), 31 deletions(-)
+Remove an obsolete patch
+Add lassulus to maintainers
+Supply the build with the correct version number an changelog
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 4d0a4c5a61c1..9bf013b7296d 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -1,49 +1,56 @@
- # CODEOWNERS file
- #
--# This file is used to describe who owns what in this repository. This file does not
--# replace `meta.maintainers` but is instead used for other things than derivations
--# and modules, like documentation, package sets, and other assets.
-+# This file is used to track who follows what in this repository. This file does
-+# not replace `meta.maintainers` but is instead used for other things than
-+# derivations and modules, like documentation, package sets, and other assets or
-+# infrastructure.
- #
--# For documentation on this file, see https://help.github.com/articles/about-codeowners/
--# Mentioned users will get code review requests.
-+# While the name of this file implies "ownership", we use to both denote that
-+# and allow others to subscribe to notifications. See the rough columns below to
-+# separate owners from followers.
-+#
-+# For documentation on this file, see
-+# https://help.github.com/articles/about-codeowners/ Mentioned users will get
-+# code review requests.
- 
--# This file
--.github/CODEOWNERS @edolstra
-+# This file                                                 Owners                        Followers
-+.github/CODEOWNERS                                          @edolstra
- 
- # Boostraping and core infra
--pkgs/stdenv/    @edolstra
--pkgs/build-support/cc-wrapper/  @edolstra
-+pkgs/stdenv/                                                @edolstra                     @Ericson2314
-+pkgs/build-support/cc-wrapper/                              @edolstra                     @Ericson2314
-+pkgs/build-support/setup-hooks                                                            @Ericson2314
- 
- # Libraries
--lib/  @edolstra
-+lib/                                                        @edolstra
- 
- # Python-related code and docs
--pkgs/top-level/python-packages.nix      @FRidh
--pkgs/development/interpreters/python/*  @FRidh
--pkgs/development/python-modules/*       @FRidh
--doc/languages-frameworks/python.md      @FRidh
-+pkgs/top-level/python-packages.nix                          @FRidh
-+pkgs/development/interpreters/python/*                      @FRidh
-+pkgs/development/python-modules/*                           @FRidh
-+doc/languages-frameworks/python.md                          @FRidh
- 
- # Haskell
--pkgs/development/compilers/ghc                       @peti
--pkgs/development/haskell-modules                     @peti
--pkgs/development/haskell-modules/default.nix         @peti
--pkgs/development/haskell-modules/generic-builder.nix @peti
--pkgs/development/haskell-modules/hoogle.nix          @peti
-+pkgs/development/compilers/ghc                              @peti
-+pkgs/development/haskell-modules                            @peti
-+pkgs/development/haskell-modules/default.nix                @peti                         @Profpatsch
-+pkgs/development/haskell-modules/generic-builder.nix        @peti                         @Profpatsch @Ericson2314
-+pkgs/development/haskell-modules/hoogle.nix                 @peti                         @Profpatsch
- 
- # R
--pkgs/applications/science/math/R @peti
--pkgs/development/r-modules       @peti
-+pkgs/applications/science/math/R                            @peti
-+pkgs/development/r-modules                                  @peti
- 
- # Darwin-related
--pkgs/stdenv/darwin/*    @copumpkin @LnL7
--pkgs/os-specific/darwin/*       @LnL7
--pkgs/os-specific/darwin/apple-source-releases/* @copumpkin
-+pkgs/stdenv/darwin/*                                        @copumpkin @LnL7              @Ericson2314
-+pkgs/os-specific/darwin/*                                   @LnL7
-+pkgs/os-specific/darwin/apple-source-releases/*             @copumpkin
- 
- # Beam-related (Erlang, Elixir, LFE, etc)
--pkgs/development/beam-modules/*	@gleber
--pkgs/development/interpreters/erlang/*	@gleber
--pkgs/development/interpreters/lfe/*	@gleber
--pkgs/development/interpreters/elixir/*	@gleber
--pkgs/development/tools/build-managers/rebar/*	@gleber
--pkgs/development/tools/build-managers/rebar3/*	@gleber
--pkgs/development/tools/erlang/*	@gleber
-+pkgs/development/beam-modules/*                             @gleber
-+pkgs/development/interpreters/erlang/*                      @gleber
-+pkgs/development/interpreters/lfe/*                         @gleber
-+pkgs/development/interpreters/elixir/*                      @gleber
-+pkgs/development/tools/build-managers/rebar/*               @gleber
-+pkgs/development/tools/build-managers/rebar3/*              @gleber
-+pkgs/development/tools/erlang/*                             @gleber
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29400
+base-commit: 6dad1f70ce5a7788bfd1487c8ecbc0036a34ddf8
