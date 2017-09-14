@@ -1,15 +1,33 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "sauyon" <sauyon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud-client: miscellaneous fixes
-Date: Thu, 14 Sep 2017 23:30:19 +0000
-Message-ID: <29256.c329636254@nixpkgs.nixlore.dev>
-In-Reply-To: <29256@nixpkgs.nixlore.dev>
-References: <29256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] quodlibet: 2.6.3 -> 3.9.1
+Date: Thu, 14 Sep 2017 23:42:45 +0000
+Message-ID: <29404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29256#issuecomment-329636254
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29404
+X-GitHub-Login: sauyon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor thank you!
+###### Motivation for this change
+
+Quod Libet 2.6.3 is ancient
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29404
+base-commit: 4a3e7564b0ef0b887919c0ac4d06c55a107d4397
