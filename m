@@ -1,40 +1,36 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk+: 3.22.19 -> 3.22.21
-Date: Thu, 14 Sep 2017 07:03:22 +0000
-Message-ID: <29352.patch.2f70241e2155@nixpkgs.nixlore.dev>
-In-Reply-To: <29352@nixpkgs.nixlore.dev>
-References: <29352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgpdump: disable tests
+Date: Thu, 14 Sep 2017 07:16:45 +0000
+Message-ID: <29353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29352/commits/2f70241e21554eae0be8bf4175dea0a9097b0d40
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29353
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk+/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixes build. Missing file in tarball upstream so need to disable checks.
 
-diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index bc5b6a363398..f5d75177963a 100644
---- a/pkgs/development/libraries/gtk+/3.x.nix
-+++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -13,7 +13,7 @@ with stdenv.lib;
- 
- let
-   ver_maj = "3.22";
--  ver_min = "19";
-+  ver_min = "21";
-   version = "${ver_maj}.${ver_min}";
- in
- stdenv.mkDerivation rec {
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/${ver_maj}/gtk+-${version}.tar.xz";
--    sha256 = "9883d3ca5244f9b3168ce660e87d52900e141d0f7147dea0640bdd6fe8e5166c";
-+    sha256 = "1bd3c1a85cfb4db112cabb5379abb05a1a94fe43052d309d573493fca00e6b87";
-   };
- 
-   outputs = [ "out" "dev" ];
+Related to #28643
+
+In attempting to fix the problem, I switched to use fetchPypi which is cleaner, so left it in.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29353
+base-commit: addfb83852a752a678627a74125b06f216979835
