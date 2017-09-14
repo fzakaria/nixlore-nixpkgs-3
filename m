@@ -1,34 +1,45 @@
-From: "zraexy" <zraexy@users.noreply.github.com>
+From: "zraexy" <zraexy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamlink: 0.7.0 -> 0.8.1
-Date: Thu, 14 Sep 2017 08:17:19 +0000
-Message-ID: <29356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamlink: 0.7.0 -> 0.8.1
+Date: Thu, 14 Sep 2017 08:17:20 +0000
+Message-ID: <29356.patch.e87a72caef69@nixpkgs.nixlore.dev>
+In-Reply-To: <29356@nixpkgs.nixlore.dev>
+References: <29356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29356/commits/e87a72caef69a99e0340b87d946c5d01e86ebf15
 X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version
-Now requires `websocket_client`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/streamlink/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29356
-base-commit: 693de5b8c6006e4481ea169507cca1f72f4cede7
+diff --git a/pkgs/applications/video/streamlink/default.nix b/pkgs/applications/video/streamlink/default.nix
+index 1c92d66bcfcc..f8d983b1a682 100644
+--- a/pkgs/applications/video/streamlink/default.nix
++++ b/pkgs/applications/video/streamlink/default.nix
+@@ -1,19 +1,19 @@
+ { stdenv, pythonPackages, fetchFromGitHub, rtmpdump, ffmpeg }:
+ 
+ pythonPackages.buildPythonApplication rec {
+-  version = "0.7.0";
++  version = "0.8.1";
+   name = "streamlink-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "streamlink";
+     repo = "streamlink";
+     rev = "${version}";
+-    sha256 = "0knh7lw6bv1vix3p40hjp5lc0z9pavvx6rncviw5h095rzcw5287";
++    sha256 = "0l09vp108dw6d9d9rri2xwlr49mr5nkrlxbivr4kk5jbaczjp9xm";
+   };
+ 
+   buildInputs = with pythonPackages; [ pytest mock ];
+ 
+-  propagatedBuildInputs = (with pythonPackages; [ pycryptodome requests iso-639 iso3166 ]) ++ [ rtmpdump ffmpeg ];
++  propagatedBuildInputs = (with pythonPackages; [ pycryptodome requests iso-639 iso3166 websocket_client ]) ++ [ rtmpdump ffmpeg ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/streamlink/streamlink;
