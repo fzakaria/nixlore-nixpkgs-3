@@ -1,50 +1,17 @@
-From: "bengcooper" <bengcooper@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GitLab cannot upload group/project avatar
-Date: Thu, 14 Sep 2017 15:21:22 +0000
-Message-ID: <29377@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixcloud.email:_a_simple_yet_powerful_abstracti?= =?utf-8?q?on_for_a_basic_mailser=E2=80=A6?=
+Date: Thu, 14 Sep 2017 15:24:51 +0000
+Message-ID: <29366.r62789010@nixpkgs.nixlore.dev>
+In-Reply-To: <29366@nixpkgs.nixlore.dev>
+References: <29366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29377
-X-GitHub-Login: bengcooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29366#pullrequestreview-62789010
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I have mixed feelings about this PR. On one hand, it is clearly useful. On the other hand, I'd rather see the modules of the services this ties together improved to the point where having such an integration module is no longer necessary. It feels like this code is adding complexity to Nixpkgs rather than reducing it, i.e. changes to postfix etc. now have the potential to break the installation of users of this code in ways that the person making the change cannot easily foresee. 
 
-GitLab returns a 500 error when uploading a group/avatar image.
-
-The log reveals that GitLab is attempting to write to `share/gitlab/tmp/` in the store:
-
-    Errno::EROFS (Read-only file system @ dir_s_mkdir - /nix/store/h3d3ws1fipkphczdmzhd7nxk1638y1vn-gitlab-9.5.2/share/gitlab/tmp/1505401963-2016-0001-6237):
-      app/services/groups/update_service.rb:17:in `execute'
-      app/controllers/groups_controller.rb:92:in `update'
-      lib/gitlab/i18n.rb:46:in `with_locale'
-      lib/gitlab/i18n.rb:52:in `with_user_locale'
-      app/controllers/application_controller.rb:326:in `set_locale'
-      lib/gitlab/middleware/multipart.rb:98:in `block in call'
-      lib/gitlab/middleware/multipart.rb:53:in `with_open_files'
-      lib/gitlab/middleware/multipart.rb:97:in `call'
-      lib/gitlab/request_profiler/middleware.rb:14:in `call'
-      lib/gitlab/middleware/go.rb:16:in `call'
-      lib/gitlab/etag_caching/middleware.rb:11:in `call'
-      lib/gitlab/request_context.rb:18:in `call'
-      lib/gitlab/metrics/requests_rack_middleware.rb:27:in `call'
-
-Is it possible to get GitLab to respect the `GITLAB_UPLOADS_PATH` variable in this case?
-
-### Steps to reproduce
-
-1. Create group
-2. Go to group settings
-3. Attempt to upload an image as the group avatar 
-
-## Technical details
-
-* System: 18.03pre115166.1b1fc65505
-* Nix version: 1.11.14
-* Nixpkgs version: 18.03pre115166.1b1fc65505
-* Sandboxing enabled: false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29377
+Anyhow, this is a difficult topic and I'm undecided about whether to merge this PR or not.
