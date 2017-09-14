@@ -1,19 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting -u in stdenv to catch invalid variables
-Date: Thu, 14 Sep 2017 00:20:55 +0000
-Message-ID: <29296.c329333375@nixpkgs.nixlore.dev>
-In-Reply-To: <29296@nixpkgs.nixlore.dev>
-References: <29296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC/RDY] kernelmptcp: 0.91.3 -> 0.92.1
+Date: Thu, 14 Sep 2017 00:39:21 +0000
+Message-ID: <29226.c329335800@nixpkgs.nixlore.dev>
+In-Reply-To: <29226@nixpkgs.nixlore.dev>
+References: <29226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29296#issuecomment-329333375
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#issuecomment-329335800
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wasn't aware of the earlier PR.
-
-> This is probably best paired with Nix defining env vars (it doesn't right now), so that more variables are always defined.
-
-Such as?
+I booted it and it worked. I've rebased and updated the PR. Thanks for your help.
