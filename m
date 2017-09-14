@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra fails fetching libsigsev
-Date: Thu, 14 Sep 2017 11:08:08 +0000
-Message-ID: <28461.closed.1505387288@nixpkgs.nixlore.dev>
-In-Reply-To: <28461@nixpkgs.nixlore.dev>
-References: <28461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openshift: 1.5.0 -> 3.6.0
+Date: Thu, 14 Sep 2017 19:36:58 +0000
+Message-ID: <28345.merged.1505417818@nixpkgs.nixlore.dev>
+In-Reply-To: <28345@nixpkgs.nixlore.dev>
+References: <28345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28461
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28345
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9366d013f07cc15389ae9b6bb340c06c37aabfc5.
