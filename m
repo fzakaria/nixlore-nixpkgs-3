@@ -1,38 +1,34 @@
-From: "romildo" <malaquias@gmail.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adapta-gtk-theme: 3.91.2.10 -> 3.91.2.147
-Date: Thu, 14 Sep 2017 09:51:08 +0000
-Message-ID: <29363.patch.e1336b39c315@nixpkgs.nixlore.dev>
-In-Reply-To: <29363@nixpkgs.nixlore.dev>
-References: <29363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dovecot2: added quota, changed pop3 default
+Date: Thu, 14 Sep 2017 09:55:12 +0000
+Message-ID: <29364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29363/commits/e1336b39c3155ff3ed9ced95d3445be4642bd1fd
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29364
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/adapta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+the `nixcloud.email` abstraction requires some changes and in this case we need to embrace imap over pop3 default. as well as quotas.
 
-diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
-index a86cfd48d54a..bfbae3396c8b 100644
---- a/pkgs/misc/themes/adapta/default.nix
-+++ b/pkgs/misc/themes/adapta/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "adapta-gtk-theme-${version}";
--  version = "3.91.2.10";
-+  version = "3.91.2.147";
- 
-   src = fetchFromGitHub {
-     owner = "tista500";
-     repo = "Adapta";
-     rev = version;
--    sha256 = "0bp5fnxgrrrs0ajqw2lbhbarbpvzvajnvcjip6fkl9aa76gz9czy";
-+    sha256 = "1sv4s8rcc40v4lanapdqanlqf1l60rbc5wd7h73l5cigbqxxgda9";
-   };
- 
-   preferLocalBuild = true;
+this PR is related to https://github.com/NixOS/nixpkgs/pull/29366
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29364
+base-commit: a3a8887b7f0cc17683100d1e98482f92f14440bf
