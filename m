@@ -1,47 +1,67 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_07/40]_pantheon.pantheon=5Fterminal:_0.3.1.3_=E2=86=92_0?= =?utf-8?q?.4.3?=
-Date: Thu, 14 Sep 2017 19:56:55 +0000
-Message-ID: <29392.patch.f9c9c0816595@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/40]_deepin-terminal:_2.3.3_=E2=86=92_2.6.1?=
+Date: Thu, 14 Sep 2017 19:56:56 +0000
+Message-ID: <29392.patch.5fae4f32fdfb@nixpkgs.nixlore.dev>
 In-Reply-To: <29392@nixpkgs.nixlore.dev>
 References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392/commits/f9c9c0816595ba8ed3ba35ad1c37281a7bb9cf5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392/commits/5fae4f32fdfba5df5eec2fd300b17bbad89196b2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/pantheon-terminal/default.nix       | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/deepin-terminal/default.nix | 11 ++++++-----
+ pkgs/top-level/all-packages.nix                    |  4 ++--
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix b/pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix
-index d91f06e0c3a1..b7c27ec3d0a9 100644
---- a/pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix
-+++ b/pkgs/desktops/pantheon/apps/pantheon-terminal/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, fetchurl, perl, cmake, vala_0_23, pkgconfig, glib, gtk3, granite, gnome3, libnotify, gettext, makeWrapper }:
-+{ stdenv, fetchurl, perl, cmake, vala_0_38, pkgconfig, glib, gtk3, granite, gnome3, libnotify, gettext, makeWrapper }:
+diff --git a/pkgs/applications/misc/deepin-terminal/default.nix b/pkgs/applications/misc/deepin-terminal/default.nix
+index 0ee52b740f24..7f38e801c4cb 100644
+--- a/pkgs/applications/misc/deepin-terminal/default.nix
++++ b/pkgs/applications/misc/deepin-terminal/default.nix
+@@ -1,21 +1,22 @@
+-{ stdenv, unzip, fetchFromGitHub, pkgconfig, gtk3, vala, cmake, vte, gee, wnck, gettext, libsecret, json_glib }:
++{ stdenv, unzip, fetchFromGitHub, pkgconfig, gtk3, vala, cmake, vte, libgee, wnck, gettext, libsecret, json_glib }:
  
  stdenv.mkDerivation rec {
--  majorVersion = "0.3";
--  minorVersion = "1.3";
-+  majorVersion = "0.4";
-+  minorVersion = "3";
-   name = "pantheon-terminal-${majorVersion}.${minorVersion}";
-   src = fetchurl {
-     url = "https://launchpad.net/pantheon-terminal/${majorVersion}.x/${majorVersion}.${minorVersion}/+download/${name}.tgz";
-@@ -20,9 +20,10 @@ stdenv.mkDerivation rec {
-     done
-   '';
+   name = "deepin-terminal-${version}";
+-  version = "2.3.3";
++  version = "2.6.1";
  
-+  nativeBuildInputs = [ perl cmake vala_0_38 pkgconfig makeWrapper ];
-   buildInputs = with gnome3; [
--    perl cmake vala_0_23 pkgconfig glib gtk3 granite libnotify gettext makeWrapper
--    vte_290 libgee gsettings_desktop_schemas defaultIconTheme
-+    glib gtk3 granite libnotify gettext vte_290 libgee
-+    gsettings_desktop_schemas defaultIconTheme
-   ];
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = "deepin-terminal";
+     rev = version;
+-    sha256 = "0qam34g1rannv8kvw1zbps763a9ii9vbrkxyxxdk737hlpxdzg8h";
++    sha256 = "11lylkrv69k2jvwparnxymr7z3x9cs82q9p0lr2wrfr48hnfwp8b";
+   };
+ 
+   patchPhase = ''
+   substituteInPlace project_path.c --replace __FILE__ \"$out/share/deepin-terminal/\"
+   '';
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ unzip gtk3 vala cmake vte gee wnck gettext libsecret json_glib ];
++
++  nativeBuildInputs = [ pkgconfig vala cmake gettext unzip ];
++  buildInputs = [ gtk3 vte libgee wnck libsecret json_glib ];
+ 
    meta = {
-     description = "Elementary OS's terminal";
+     description = "The default terminal emulation for Deepin";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61036ae4f827..5fdfd7e2afbe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16844,9 +16844,9 @@ with pkgs;
+   };
+ 
+   deepin-terminal = callPackage ../applications/misc/deepin-terminal {
+-    vte = gnome3.vte;
++    inherit (gnome3) libgee vte;
+     wnck = libwnck3;
+-    gee = libgee_0_8;
++    vala = vala_0_34;
+   };
+ 
+   termite = callPackage ../applications/misc/termite {
