@@ -1,32 +1,39 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua-nginx-module: 0.10.5 -> 0.10.10
-Date: Thu, 14 Sep 2017 20:24:49 +0000
-Message-ID: <29393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua-nginx-module: 0.10.5 -> 0.10.10
+Date: Thu, 14 Sep 2017 20:24:50 +0000
+Message-ID: <29393.patch.d0aa64a8e21f@nixpkgs.nixlore.dev>
+In-Reply-To: <29393@nixpkgs.nixlore.dev>
+References: <29393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29393/commits/d0aa64a8e21f0a18a2bffecb99c3675e142cc1b1
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #29104
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
-- [x] Tested compilation of all pkgs that depend on this change (none apparently)
-- [ ] Tested execution of all binary files
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/modules.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29393
-base-commit: 3c70ed9577ae99a1b99293c49ac63c9743c8220f
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 98141c13c01a..74187dcac554 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -1,4 +1,4 @@
+-{ fetchFromGitHub, pkgs }:
++{ fetchFromGitHub, fetchpatch, pkgs }:
+ 
+ {
+   brotli = {
+@@ -69,8 +69,8 @@
+     src = fetchFromGitHub {
+       owner = "openresty";
+       repo = "lua-nginx-module";
+-      rev = "v0.10.5";
+-      sha256 = "0wz5j4kqa6hk7ar42bkxp0hd74psjy6sfsldh1a6p93z349iz4v5";
++      rev = "v0.10.10";
++      sha256 = "1dlqnlkpn3pnhk2m09jdx3iw3m6xk31pw2m5xrpcmqk3bll68mw6";
+     };
+     inputs = [ pkgs.luajit ];
+     preConfigure = ''
