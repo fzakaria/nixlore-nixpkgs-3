@@ -1,15 +1,31 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chromium: 60.0.3112.90 -> 61.0.3163.79 [security]
-Date: Thu, 14 Sep 2017 18:17:59 +0000
-Message-ID: <29335.c329566486@nixpkgs.nixlore.dev>
-In-Reply-To: <29335@nixpkgs.nixlore.dev>
-References: <29335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport] pythonPackages.pyscard: 1.9.4 -> 1.9.6
+Date: Thu, 14 Sep 2017 18:20:23 +0000
+Message-ID: <29386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29335#issuecomment-329566486
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29386
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force pushed with another patch, necessary for building. Build at 80% now.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/29092
+
+###### Things done
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
+- [ ] Tested compilation of all pkgs that depend on this change using (evaluation error)
+- [x] Tested execution of all binary files (none)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29386
+base-commit: 446f18562614775495403e99216455a688dd760e
