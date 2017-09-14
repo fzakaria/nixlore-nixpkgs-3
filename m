@@ -1,31 +1,33 @@
-From: "Samuel Leathers" <sam@appliedtrust.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cram: fix ignored tests causing failures
-Date: Thu, 14 Sep 2017 08:36:43 +0000
-Message-ID: <29358.patch.6d31db5789f6@nixpkgs.nixlore.dev>
-In-Reply-To: <29358@nixpkgs.nixlore.dev>
-References: <29358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.19.0 -> 0.19.1
+Date: Thu, 14 Sep 2017 08:38:54 +0000
+Message-ID: <29359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29358/commits/6d31db5789f63930625f2c3feacdb1fd0e142d3b
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29359
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cram/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/cram/default.nix b/pkgs/development/python-modules/cram/default.nix
-index 4db709769a6e..c0fc5b177e0a 100644
---- a/pkgs/development/python-modules/cram/default.nix
-+++ b/pkgs/development/python-modules/cram/default.nix
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     #COVERAGE=${coverage}/bin/coverage $out/bin/cram tests
-     #${coverage}/bin/coverage report --fail-under=100
-     COVERAGE=coverage $out/bin/cram tests
--    coverage report --fail-under=100 --omit="*/_encoding.py"
-+    coverage report --fail-under=100 --omit="*/_encoding.py,*/__main__.py"
-   '';
- 
-   meta = {
+https://github.com/ponylang/ponyc/issues/2226
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29359
+base-commit: 3c30b5dc3d4a8f1ccd150fe3b548a4620bdb5f1e
