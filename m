@@ -1,35 +1,55 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux-headers: 2 cleanups removing dead/almost-dead code
-Date: Thu, 14 Sep 2017 23:29:58 +0000
-Message-ID: <29403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux-headers: Remove dead old version
+Date: Thu, 14 Sep 2017 23:29:59 +0000
+Message-ID: <29403.patch.fb5d7b218d94@nixpkgs.nixlore.dev>
+In-Reply-To: <29403@nixpkgs.nixlore.dev>
+References: <29403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29403/commits/fb5d7b218d940e99e5cf86c5940175ea02dcc065
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@dezgeg Sorry I misunderstood https://github.com/NixOS/nixpkgs/pull/28519#discussion_r135029460. You were right, it should indeed go.
-
-###### Things done
-
-Hash is unchanged.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This sat around unused for who knows how long
 ---
+ .../linux/kernel-headers/default.nix          | 29 -------------------
+ 1 file changed, 29 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/kernel-headers/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29403
-base-commit: 0d12d040e7d3bf35cb6ef428148968c184b4f9c7
+diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+deleted file mode 100644
+index da67747b8b24..000000000000
+--- a/pkgs/os-specific/linux/kernel-headers/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ stdenv, kernel, perl
+-, hostPlatform
+-}:
+-
+-let
+-  baseBuildFlags = [ "INSTALL_HDR_PATH=$(out)" "headers_install" ];
+-in stdenv.mkDerivation {
+-  name = "linux-headers-${kernel.version}";
+-
+-  inherit (kernel) src patches;
+-
+-  nativeBuildInputs = [ perl ];
+-
+-  buildFlags = [ "ARCH=${stdenv.platform.kernelArch}" ] ++ baseBuildFlags;
+-
+-  crossAttrs = {
+-    inherit (kernel.crossDrv) src patches;
+-    buildFlags = [ "ARCH=${hostPlatform.platform.kernelArch}" ] ++ baseBuildFlags;
+-  };
+-
+-  installPhase = ''
+-    find $out \( -name ..install.cmd -o -name .install \) -print0 | xargs -0 rm
+-  '';
+-
+-  # Headers shouldn't reference anything else
+-  allowedReferences = [];
+-
+-  meta.platforms = stdenv.lib.platforms.linux;
+-}
