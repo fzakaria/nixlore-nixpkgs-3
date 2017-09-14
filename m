@@ -1,15 +1,34 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Do not limit hardenging because gcc 4.9 in bootstrap
-Date: Thu, 14 Sep 2017 08:35:33 +0000
-Message-ID: <29349.c329413531@nixpkgs.nixlore.dev>
-In-Reply-To: <29349@nixpkgs.nixlore.dev>
-References: <29349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cram: fix ignored tests causing failures
+Date: Thu, 14 Sep 2017 08:36:42 +0000
+Message-ID: <29358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29349#issuecomment-329413531
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29358
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is showing a merge conflict in coreutils. Other than that looks good.
+###### Motivation for this change
+fixes tests
+
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29358
+base-commit: 3c30b5dc3d4a8f1ccd150fe3b548a4620bdb5f1e
