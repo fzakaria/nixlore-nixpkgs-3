@@ -1,34 +1,36 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] colanderalchemy: fixes tests
-Date: Thu, 14 Sep 2017 07:22:51 +0000
-Message-ID: <29354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] colanderalchemy: fixes tests
+Date: Thu, 14 Sep 2017 07:22:52 +0000
+Message-ID: <29354.patch.746f20fc7f13@nixpkgs.nixlore.dev>
+In-Reply-To: <29354@nixpkgs.nixlore.dev>
+References: <29354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29354/commits/746f20fc7f1346ac9c24a9b98d777ec85ffc1321
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes tests using patch from upstream
-
-related to #28643
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29354
-base-commit: addfb83852a752a678627a74125b06f216979835
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9edf6571a527..cd32040517a6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3063,6 +3063,13 @@ in {
+       sha256 = "11wcni2xmfmy001rj62q2pwf305vvngkrfm5c4zlwvgbvlsrvnnw";
+     };
+ 
++    patches = [
++      (pkgs.fetchpatch {
++          url = "https://github.com/stefanofontanelli/ColanderAlchemy/commit/b45fe35f2936a5ccb705e9344075191e550af6c9.patch";
++          sha256 = "1kf278wjq49zd6fhpp55vdcawzdd107767shzfck522sv8gr6qvx";
++      })
++    ];
++
+     buildInputs = with self; [ unittest2 ];
+     propagatedBuildInputs = with self; [ colander sqlalchemy ];
+ 
