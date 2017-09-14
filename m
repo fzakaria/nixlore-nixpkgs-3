@@ -1,27 +1,33 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "konimex" <konimex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] updating jetbrains channels; made unknown channel error non-fatal
-Date: Thu, 14 Sep 2017 12:46:35 +0000
-Message-ID: <29312.rc138882433@nixpkgs.nixlore.dev>
-In-Reply-To: <29312.rc138741125@nixpkgs.nixlore.dev>
-References: <29312@nixpkgs.nixlore.dev> <29312.rc138741125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] neofetch: 3.2.0 -> 3.3.0
+Date: Thu, 14 Sep 2017 12:59:41 +0000
+Message-ID: <29372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29312#discussion_r138882433
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29372
+X-GitHub-Login: konimex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/update.pl b/pkgs/applications/editors/jetbrains/update.pl
-> @@ -27,43 +27,57 @@ sub get_latest_versions {
-> [...]
-> -      $block =~ s#version\s*=\s*"([^"]+)".+$#version = "$latest_versions{$channel}"; /* updated by script */#m;
-> -      $block =~ s#sha256\s*=\s*"([^"]+)".+$#sha256 = "$sha256"; /* updated by script */#m;
-> +    if ($latest_versions{$channel}) {
-> +      my ($version) = $block =~ /version\s*=\s*"([^"]+)"/;
-> +      die "no version in $block" unless $version;
-> +      if ($version eq $latest_versions{$channel}) {
-> +	print("$channel is up to date at $version\n");
-> +      } else {
+###### Motivation for this change
 
-:+1: removing tabs now
+Also included: Maintainer email change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29372
+base-commit: 14b833e5604fe8c60a0095fe2cbd632d0a61c0c0
