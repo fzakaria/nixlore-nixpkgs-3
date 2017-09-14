@@ -1,34 +1,31 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arelle: add py3to2 as a buildInput
-Date: Thu, 14 Sep 2017 18:30:23 +0000
-Message-ID: <29388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] 3to2: rename py3to2 to work with callPackage
+Date: Thu, 14 Sep 2017 18:30:24 +0000
+Message-ID: <29388.patch.fad96f62d038@nixpkgs.nixlore.dev>
+In-Reply-To: <29388@nixpkgs.nixlore.dev>
+References: <29388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29388/commits/fad96f62d0380336856bcf8a6328ad905e96dbef
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-adds py3to2 as buildInput so build works.
-
-related to #28643
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29388
-base-commit: d1260ea6aaa63dae88029fa6597d182fee969b90
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 73e4e79a4bcf..e1685dc8339a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -99,6 +99,8 @@ in {
+ 
+   acoustics = callPackage ../development/python-modules/acoustics { };
+ 
++  py3to2 = callPackage ../development/python-modules/3to2 { };
++  # Left for backwards compatibility
+   "3to2" = callPackage ../development/python-modules/3to2 { };
+ 
+   aenum = callPackage ../development/python-modules/aenum { };
