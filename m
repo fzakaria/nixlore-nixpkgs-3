@@ -1,112 +1,102 @@
 From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gevent: 1.1.2 -> 1.2.2
-Date: Thu, 14 Sep 2017 03:16:11 +0000
-Message-ID: <29345.patch.f93c928d3ac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] locustio: 0.7.2 -> 0.7.5
+Date: Thu, 14 Sep 2017 03:16:12 +0000
+Message-ID: <29345.patch.cb9ce4039755@nixpkgs.nixlore.dev>
 In-Reply-To: <29345@nixpkgs.nixlore.dev>
 References: <29345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29345/commits/f93c928d3ac743ac810d464352ed2b53b0ff44ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29345/commits/cb9ce4039755c88905394a8d335c96efb52810d3
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gevent/default.nix         | 31 ++++++++++++++++
- pkgs/top-level/python-packages.nix            | 37 +------------------
- 2 files changed, 33 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/development/python-modules/gevent/default.nix
+ .../python-modules/locustio/default.nix       | 27 +++++++++++++++++++
+ .../python-modules/locustio/gevent.patch      | 13 +++++++++
+ pkgs/top-level/python-packages.nix            | 17 +-----------
+ 3 files changed, 41 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/locustio/default.nix
+ create mode 100644 pkgs/development/python-modules/locustio/gevent.patch
 
-diff --git a/pkgs/development/python-modules/gevent/default.nix b/pkgs/development/python-modules/gevent/default.nix
+diff --git a/pkgs/development/python-modules/locustio/default.nix b/pkgs/development/python-modules/locustio/default.nix
 new file mode 100644
-index 000000000000..e3084aebf5ba
+index 000000000000..066f33b72f89
 --- /dev/null
-+++ b/pkgs/development/python-modules/gevent/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, buildPythonPackage, fetchPypi, python, libev, isPyPy, greenlet }:
++++ b/pkgs/development/python-modules/locustio/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, buildPythonPackage, fetchPypi, msgpack, requests, flask, gevent
++, pyzmq, mock, unittest2 }:
 +
 +buildPythonPackage rec {
-+  pname = "gevent";
-+  version = "1.2.2";
++  pname = "locustio";
++  version = "0.7.5";
 +  name  = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0bbbjvi423y9k9xagrcsimnayaqymg6f2dj76m9z3mjpkjpci4a7";
++    sha256 = "1ln7n3mx38syh6302nkg1klncyjh68xndjrfdalnkvqvflidmpg6";
 +  };
++  patches = [
++    ./gevent.patch
++  ];
 +
-+  buildInputs = [ libev ];
-+  propagatedBuildInputs = stdenv.lib.optionals (!isPyPy) [ greenlet ];
-+
-+  checkPhase = ''
-+    cd greentest
-+    ${python.interpreter} testrunner.py
-+  '';
-+
-+  # Bunch of failures.
++  propagatedBuildInputs = [ msgpack requests flask gevent pyzmq ];
++  buildInputs = [ mock unittest2 ];
++  # Build test fails due to newer flask version than test suite allows.
++  # See: https://github.com/locustio/locust/issues/637
 +  doCheck = false;
 +
-+  meta = with stdenv.lib; {
-+    description = "Coroutine-based networking library";
-+    homepage = http://www.gevent.org/;
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ bjornfor ];
++  meta = {
++    homepage = http://locust.io/;
++    description = "A load testing tool";
 +  };
 +}
+diff --git a/pkgs/development/python-modules/locustio/gevent.patch b/pkgs/development/python-modules/locustio/gevent.patch
+new file mode 100644
+index 000000000000..ece11b893233
+--- /dev/null
++++ b/pkgs/development/python-modules/locustio/gevent.patch
+@@ -0,0 +1,13 @@
++diff --git i/setup.py w/setup.py
++index 6ff3608..01fb13c 100644
++--- i/setup.py
+++++ w/setup.py
++@@ -53,7 +53,7 @@ setup(
++     packages=find_packages(exclude=['ez_setup', 'examples', 'tests']),
++     include_package_data=True,
++     zip_safe=False,
++-    install_requires=["gevent==1.1.1", "flask>=0.10.1", "requests>=2.9.1", "msgpack-python>=0.4.2"],
+++    install_requires=["gevent==1.2.2", "flask>=0.10.1", "requests>=2.9.1", "msgpack-python>=0.4.2"],
++     tests_require=['unittest2', 'mock', 'pyzmq'],
++     entry_points={
++         'console_scripts': [
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9edf6571a527..d8e20043b784 100644
+index d8e20043b784..5e19813fc2ea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9878,40 +9878,7 @@ in {
+@@ -11482,22 +11482,7 @@ in {
      };
    };
  
--  gevent = buildPythonPackage rec {
--    name = "gevent-1.1.2";
+-  locustio = buildPythonPackage rec {
+-    name = "locustio-0.7.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/g/gevent/${name}.tar.gz";
--      sha256 = "cb15cf73d69a2eeefed330858f09634e2c50bf46da9f9e7635730fcfb872c02c";
+-      url = "mirror://pypi/l/locustio/${name}.tar.gz";
+-      sha256 = "c9ca6fdfe6a6fb187a3d54ddf9b1518196348e8f20537f0a14ca81a264ffafa2";
 -    };
 -
--    # Why do we have this patch?
--    postPatch = ''
--      substituteInPlace libev/ev.c --replace \
--        "ecb_inline void ecb_unreachable (void) ecb_noreturn" \
--        "ecb_inline ecb_noreturn void ecb_unreachable (void)"
--    '';
--
--    buildInputs = with self; [ pkgs.libev ];
--    propagatedBuildInputs = with self; optionals (!isPyPy) [ greenlet ];
--
--    checkPhase = ''
--      cd greentest
--      ${python.interpreter} testrunner.py
--    '';
--
--    # Bunch of failures.
--    doCheck = false;
+-    propagatedBuildInputs = [ self.msgpack self.requests self.flask self.gevent_1_2_2 self.pyzmq ];
+-    buildInputs = [ self.mock self.unittest2 ];
 -
 -    meta = {
--      description = "Coroutine-based networking library";
--      homepage = http://www.gevent.org/;
--      license = licenses.mit;
--      platforms = platforms.unix;
--      maintainers = with maintainers; [ bjornfor ];
+-      homepage = http://locust.io/;
+-      description = "A load testing tool";
 -    };
 -  };
-+  gevent = callPackage ../development/python-modules/gevent {};
++  locustio = callPackage ../development/python-modules/locustio {};
  
-   geventhttpclient = buildPythonPackage rec {
-     name = "geventhttpclient-${version}";
-@@ -11523,7 +11490,7 @@ in {
-       sha256 = "c9ca6fdfe6a6fb187a3d54ddf9b1518196348e8f20537f0a14ca81a264ffafa2";
-     };
+   llvmlite = callPackage ../development/python-modules/llvmlite {llvm=pkgs.llvm_4;};
  
--    propagatedBuildInputs = [ self.msgpack self.requests self.flask self.gevent self.pyzmq ];
-+    propagatedBuildInputs = [ self.msgpack self.requests self.flask self.gevent_1_2_2 self.pyzmq ];
-     buildInputs = [ self.mock self.unittest2 ];
- 
-     meta = {
