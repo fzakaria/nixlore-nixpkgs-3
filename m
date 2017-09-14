@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/telepresence: init at 0.65
-Date: Thu, 14 Sep 2017 15:33:30 +0000
-Message-ID: <29315.c329520278@nixpkgs.nixlore.dev>
-In-Reply-To: <29315@nixpkgs.nixlore.dev>
-References: <29315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk+: 3.22.19 -> 3.22.21
+Date: Thu, 14 Sep 2017 15:39:14 +0000
+Message-ID: <29352.merged.1505403554@nixpkgs.nixlore.dev>
+In-Reply-To: <29352@nixpkgs.nixlore.dev>
+References: <29352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29315#issuecomment-329520278
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29352
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed
+Merged into master as 2f70241e21554eae0be8bf4175dea0a9097b0d40.
