@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colanderalchemy: fixes tests
-Date: Thu, 14 Sep 2017 07:31:10 +0000
-Message-ID: <29354.c329398409@nixpkgs.nixlore.dev>
-In-Reply-To: <29354@nixpkgs.nixlore.dev>
-References: <29354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC/RDY] kernelmptcp: 0.91.3 -> 0.92.1
+Date: Thu, 14 Sep 2017 07:31:38 +0000
+Message-ID: <29226.r62661264@nixpkgs.nixlore.dev>
+In-Reply-To: <29226@nixpkgs.nixlore.dev>
+References: <29226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29354#issuecomment-329398409
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#pullrequestreview-62661264
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Can't say anything about this change. Not sure why my review was requested.
