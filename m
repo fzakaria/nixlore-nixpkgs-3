@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixcloud.email:_a_simple_yet_powerful_abstracti?= =?utf-8?q?on_for_a_basic_mailser=E2=80=A6?=
-Date: Thu, 14 Sep 2017 15:24:51 +0000
-Message-ID: <29366.r62789010@nixpkgs.nixlore.dev>
-In-Reply-To: <29366@nixpkgs.nixlore.dev>
-References: <29366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eve: 0.6.1 -> 0.7.4
+Date: Thu, 14 Sep 2017 15:30:31 +0000
+Message-ID: <29342.c329519359@nixpkgs.nixlore.dev>
+In-Reply-To: <29342@nixpkgs.nixlore.dev>
+References: <29342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29366#pullrequestreview-62789010
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29342#issuecomment-329519359
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have mixed feelings about this PR. On one hand, it is clearly useful. On the other hand, I'd rather see the modules of the services this ties together improved to the point where having such an integration module is no longer necessary. It feels like this code is adding complexity to Nixpkgs rather than reducing it, i.e. changes to postfix etc. now have the potential to break the installation of users of this code in ways that the person making the change cannot easily foresee. 
-
-Anyhow, this is a difficult topic and I'm undecided about whether to merge this PR or not.
+I've reached out to eve project on IRC to see if there's a technical reason `setup.py` requires older versions. If there's not, I can patch `setup.py`. If there is, I agree, lets mark as broken and move on! Users can always use pypi2nix to use this module with the required python libraries if needed.
