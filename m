@@ -1,32 +1,36 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linuxPackages.lttng-modules: broken on kernels >4.11
-Date: Fri, 15 Sep 2017 11:37:46 +0000
-Message-ID: <29416.patch.440d204b6140@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lttng-tools: 2.9.5 -> 2.10.1
+Date: Fri, 15 Sep 2017 11:37:47 +0000
+Message-ID: <29416.patch.c4cfc601aeb6@nixpkgs.nixlore.dev>
 In-Reply-To: <29416@nixpkgs.nixlore.dev>
 References: <29416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29416/commits/440d204b61404126e8878fda6e424b1e1deb0ca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29416/commits/c4cfc601aeb63f66c278dd7c8bf9a4742bd6c2d6
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/lttng-modules/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/lttng-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
-index a9aa76cd0c5d..435a11f15990 100644
---- a/pkgs/os-specific/linux/lttng-modules/default.nix
-+++ b/pkgs/os-specific/linux/lttng-modules/default.nix
-@@ -29,7 +29,8 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ lgpl21 gpl2 mit ];
-     platforms = platforms.linux;
-     maintainers = [ maintainers.bjornfor ];
--    broken = builtins.compareVersions kernel.version "3.18" == -1;
-+    broken = builtins.compareVersions kernel.version "3.18" == -1
-+      || builtins.compareVersions kernel.version "4.11" == 1;
+diff --git a/pkgs/development/tools/misc/lttng-tools/default.nix b/pkgs/development/tools/misc/lttng-tools/default.nix
+index 9e29487a2f3c..3591cdc0f529 100644
+--- a/pkgs/development/tools/misc/lttng-tools/default.nix
++++ b/pkgs/development/tools/misc/lttng-tools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lttng-tools-${version}";
+-  version = "2.9.5";
++  version = "2.10.1";
+ 
+   src = fetchurl {
+     url = "https://lttng.org/files/lttng-tools/${name}.tar.bz2";
+-    sha256 = "073kzfiwgvz7c10hihjwn1p53hh1jwvdkkway0jj2rbczjv9x0vp";
++    sha256 = "005axllajfbxh73vh1cacbapdvbxjsi3pkzq40giih4ps9x4pg10";
    };
  
- }
+   nativeBuildInputs = [ pkgconfig ];
