@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Improved makeOverridable
-Date: Fri, 15 Sep 2017 15:15:32 +0000
-Message-ID: <27319.c329812281@nixpkgs.nixlore.dev>
-In-Reply-To: <27319@nixpkgs.nixlore.dev>
-References: <27319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Installer changes
+Date: Fri, 15 Sep 2017 15:19:12 +0000
+Message-ID: <27342.merged.1505488752@nixpkgs.nixlore.dev>
+In-Reply-To: <27342@nixpkgs.nixlore.dev>
+References: <27342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-329812281
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27342
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, this is oversimplified but the ultimate theoretical justification for this change is the same as the justification for `protected` class members: We have details we want to encapsulate from consumers of our interface but make available to extenders of it.
+Merged into master as 7d5633ea7a3846166ea5cc40d3ea701aef86aad8.
