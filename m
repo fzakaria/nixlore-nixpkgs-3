@@ -1,29 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zfs: import encrypted datasets by default for zfsUnstable
-Date: Fri, 15 Sep 2017 16:13:41 +0000
-Message-ID: <29426.c329828549@nixpkgs.nixlore.dev>
-In-Reply-To: <29426@nixpkgs.nixlore.dev>
-References: <29426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpi4py: disabling tests
+Date: Fri, 15 Sep 2017 16:13:46 +0000
+Message-ID: <29427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29426#issuecomment-329828549
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29427
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the mean-time, these are the commands, I used to get a bootable encrypted zfs:
+###### Motivation for this change
+disabling tests. Timing out because mpi processes can't communicate with each other.
 
-```bash
-zfs create -o encryption=aes-256-gcm -o keyformat=passphrase -o mountpoint=none zroot/root
-zfs create -o mountpoint=legacy -o sync=disabled zroot/root/tmp
-zfs create -o mountpoint=legacy -o com.sun:auto-snapshot=true zroot/root/home
-zfs create -o mountpoint=legacy -o com.sun:auto-snapshot=true zroot/root/nixos
-mount -t zfs zroot/root/nixos /mnt
-mkdir /mnt/{home,tmp,boot}
-mount /dev/sda1 /mnt/boot/
-mount -t zfs zroot/root/home /mnt/home/
-mount -t zfs zroot/root/tmp /mnt/tmp/
-nixos-generate-config  --root /mnt
-nixos-install
-```
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29427
+base-commit: 21e135c8bd13af0bac0077364bed91d9a759edc2
