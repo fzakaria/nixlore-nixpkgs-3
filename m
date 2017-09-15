@@ -1,226 +1,280 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos: initrd/luks: cleanup and generalize common shell expressions
-Date: Fri, 15 Sep 2017 22:06:47 +0000
-Message-ID: <29441.patch.12e6907f33b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos: initrd/luks: change passphrases handling
+Date: Fri, 15 Sep 2017 22:06:48 +0000
+Message-ID: <29441.patch.a9d69a74d6ed@nixpkgs.nixlore.dev>
 In-Reply-To: <29441@nixpkgs.nixlore.dev>
 References: <29441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441/commits/12e6907f33b79bb74d2b1502f4d8ff09c5ad56d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441/commits/a9d69a74d6edb6bcca29b1189d4bc3b203ecaf25
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix Yubikey timeout handling mess.
+Also reuse common cryptsetup invocation subexpressions.
+
+- Passphrase reading is done via the shell now, not by cryptsetup.
+  This way the same passphrase can be reused between cryptsetup
+  invocations, which this module now tries to do by default (can be
+  disabled).
+- Number of retries is now infinity, it makes no sense to make users
+  reboot when they fail to type in their passphrase.
 ---
- nixos/modules/system/boot/luksroot.nix | 112 ++++++++++++++-----------
- 1 file changed, 61 insertions(+), 51 deletions(-)
+ nixos/modules/system/boot/luksroot.nix | 175 ++++++++++++++++++-------
+ 1 file changed, 130 insertions(+), 45 deletions(-)
 
 diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 401c3cc69919..8cdb3981d534 100644
+index 8cdb3981d534..ea6d189d9907 100644
 --- a/nixos/modules/system/boot/luksroot.nix
 +++ b/nixos/modules/system/boot/luksroot.nix
-@@ -5,39 +5,79 @@ with lib;
- let
-   luks = config.boot.initrd.luks;
+@@ -67,7 +67,25 @@ let
+     }
+   '';
  
 -  openCommand = name': { name, device, header, keyFile, keyFileSize, keyFileOffset, allowDiscards, yubikey, fallbackToPassword, ... }: assert name' == name; ''
-+  commonFunctions = ''
-+    die() {
-+      echo "$@" >&2
-+      exit 1
-+    }
- 
--    # Wait for a target (e.g. device, keyFile, header, ...) to appear.
-     wait_target() {
-         local name="$1"
-         local target="$2"
-+        local secs="''${3:-10}"
-+        local desc="''${4:-$name $target to appear}"
- 
-         if [ ! -e $target ]; then
--            echo -n "Waiting 10 seconds for $name $target to appear"
-+            echo -n "Waiting $secs seconds for $desc..."
-             local success=false;
--            for try in $(seq 10); do
-+            for try in $(seq $secs); do
-                 echo -n "."
-                 sleep 1
--                if [ -e $target ]; then success=true break; fi
-+                if [ -e $target ]; then
-+                    success=true
-+                    break
-+                fi
-             done
--            if [ $success = true ]; then
-+            if [ $success == true ]; then
-                 echo " - success";
-+                return 0
-             else
-                 echo " - failure";
-+                return 1
-             fi
-         fi
-+        return 0
-     }
- 
-+    wait_yubikey() {
-+      local secs="''${1:-10}"
++  preCommands = ''
++    # A place to store crypto things
 +
-+      ykinfo -v 1>/dev/null 2>&1
-+      if [ $? != 0 ]; then
-+          echo -n "Waiting $secs seconds for Yubikey to appear..."
-+          local success=false
-+          for try in $(seq $secs); do
-+              echo -n .
-+              sleep 1
-+              ykinfo -v 1>/dev/null 2>&1
-+              if [ $? == 0 ]; then
-+                  success=true
-+                  break
-+              fi
-+          done
-+          if [ $success == true ]; then
-+              echo " - success";
-+              return 0
-+          else
-+              echo " - failure";
-+              return 1
-+          fi
-+      fi
-+      return 0
-+    }
++    # A ramfs is used here to ensure that the file used to update
++    # the key slot with cryptsetup will never get swapped out.
++    # Warning: Do NOT replace with tmpfs!
++    mkdir -p /crypt-ramfs
++    mount -t ramfs none /crypt-ramfs
 +  '';
 +
-+  openCommand = name': { name, device, header, keyFile, keyFileSize, keyFileOffset, allowDiscards, yubikey, fallbackToPassword, ... }: assert name' == name; ''
++  postCommands = ''
++    umount /crypt-ramfs 2>/dev/null
++  '';
++
++  openCommand = name': { name, device, header, keyFile, keyFileSize, keyFileOffset, allowDiscards, yubikey, fallbackToPassword, ... }: assert name' == name;
++  let
++    csopen   = "cryptsetup luksOpen ${device} ${name} ${optionalString allowDiscards "--allow-discards"} ${optionalString (header != null) "--header=${header}"}";
++    cschange = "cryptsetup luksChangeKey ${device} ${optionalString (header != null) "--header=${header}"}";
++  in ''
      # Wait for luksRoot (and optionally keyFile and/or header) to appear, e.g.
      # if on a USB drive.
--    wait_target "device" ${device}
-+    wait_target "device" ${device} || die "${device} is unavailable"
+     wait_target "device" ${device} || die "${device} is unavailable"
+@@ -76,31 +94,72 @@ let
+       wait_target "header" ${header} || die "${header} is unavailable"
+     ''}
  
 -    ${optionalString (keyFile != null) ''
--      wait_target "key file" ${keyFile}
-+    ${optionalString (header != null) ''
-+      wait_target "header" ${header} || die "${header} is unavailable"
-     ''}
+-      wait_target "key file" ${keyFile} || die "${keyFile} is unavailable"
+-    ''}
++    do_open_passphrase() {
++        local passphrase
++
++        while true; do
++            echo -n "Passphrase for ${device}: "
++            passphrase=
++            while true; do
++                if [ -e /crypt-ramfs/passphrase ]; then
++                    echo "reused"
++                    passphrase=$(cat /crypt-ramfs/passphrase)
++                    break
++                else
++                    # ask cryptsetup-askpass
++                    echo -n "${device}" > /crypt-ramfs/device
++
++                    # and try reading it from /dev/console
++                    IFS= read -t 1 -rs passphrase
++                    if [ -n "$passphrase" ]; then
++                       ${if luks.reusePassphrases then ''
++                         # remember it for the next device
++                         echo -n "$passphrase" > /crypt-ramfs/passphrase
++                       '' else ''
++                         # Don't save it to ramfs. We are very paranoid
++                       ''}
++                       echo
++                       break
++                    fi
++                fi
++            done
++            echo -n "Verifiying passphrase for ${device}..."
++            echo -n "$passphrase" | ${csopen} --key-file=-
++            if [ $? == 0 ]; then
++                echo " - success"
++                ${if luks.reusePassphrases then ''
++                  # we don't rm here because we might reuse it for the next device
++                '' else ''
++                  rm -f /crypt-ramfs/passphrase
++                ''}
++                break
++            else
++                echo " - failure"
++                # ask for a different one
++                rm -f /crypt-ramfs/passphrase
++            fi
++        done
++    }
  
--    ${optionalString (header != null) ''
--      wait_target "header" ${header}
-+    ${optionalString (keyFile != null) ''
-+      wait_target "key file" ${keyFile} || die "${keyFile} is unavailable"
-     ''}
- 
++    # LUKS
      open_normally() {
-@@ -70,7 +110,6 @@ let
+-        echo luksOpen ${device} ${name} ${optionalString allowDiscards "--allow-discards"} \
+-          ${optionalString (header != null) "--header=${header}"} \
+-          > /.luksopen_args
+-        ${optionalString (keyFile != null) ''
+-        ${optionalString fallbackToPassword "if [ -e ${keyFile} ]; then"}
+-            echo " --key-file=${keyFile} ${optionalString (keyFileSize != null) "--keyfile-size=${toString keyFileSize}"}" \
+-                 "${optionalString (keyFileOffset != null) "--keyfile-offset=${toString keyFileOffset}"}" \
+-                 >> /.luksopen_args
+-        ${optionalString fallbackToPassword ''
++        ${if (keyFile != null) then ''
++        if wait_target "key file" ${keyFile}; then
++            ${csopen} --key-file=${keyFile} \
++              ${optionalString (keyFileSize != null) "--keyfile-size=${toString keyFileSize}"} \
++              ${optionalString (keyFileOffset != null) "--keyfile-offset=${toString keyFileOffset}"}
+         else
+-            echo "keyfile ${keyFile} not found -- fallback to interactive unlocking"
++            ${if fallbackToPassword then "echo" else "die"} "${keyFile} is unavailable"
++            echo " - failing back to interactive password prompt"
++            do_open_passphrase
+         fi
++        '' else ''
++        do_open_passphrase
+         ''}
+-        ''}
+-        cryptsetup-askpass
+-        rm /.luksopen_args
      }
  
-     open_yubikey() {
+-    ${optionalString (luks.yubikeySupport && (yubikey != null)) ''
 -
++    ${if luks.yubikeySupport && (yubikey != null) then ''
++    # Yubikey
+     rbtohex() {
+         ( od -An -vtx1 | tr -d ' \n' )
+     }
+@@ -109,7 +168,7 @@ let
+         ( tr '[:lower:]' '[:upper:]' | sed -e 's/\([0-9A-F]\{2\}\)/\\\\\\x\1/gI' | xargs printf )
+     }
+ 
+-    open_yubikey() {
++    do_open_yubikey() {
          # Make all of these local to this function
          # to prevent their values being leaked
          local salt
-@@ -95,10 +134,9 @@ let
-         response="$(ykchalresp -${toString yubikey.slot} -x $challenge 2>/dev/null)"
+@@ -146,7 +205,7 @@ let
+                 k_luks="$(echo | pbkdf2-sha512 ${toString yubikey.keyLength} $iterations $response | rbtohex)"
+             fi
  
-         for try in $(seq 3); do
--
-             ${optionalString yubikey.twoFactor ''
-             echo -n "Enter two-factor passphrase: "
--            read -s k_user
-+            read -rs k_user
-             echo
-             ''}
+-            echo -n "$k_luks" | hextorb | cryptsetup luksOpen ${device} ${name} ${optionalString allowDiscards "--allow-discards"} --key-file=-
++            echo -n "$k_luks" | hextorb | ${csopen} --key-file=-
  
-@@ -110,7 +148,7 @@ let
- 
-             echo -n "$k_luks" | hextorb | cryptsetup luksOpen ${device} ${name} ${optionalString allowDiscards "--allow-discards"} --key-file=-
- 
--            if [ $? == "0" ]; then
-+            if [ $? == 0 ]; then
+             if [ $? == 0 ]; then
                  opened=true
-                 break
-             else
-@@ -121,8 +159,7 @@ let
+@@ -192,7 +251,7 @@ let
+         mount -t ramfs none ${yubikey.ramfsMountPoint}
  
-         if [ "$opened" == false ]; then
-             umount ${yubikey.storage.mountPoint}
--            echo "Maximum authentication errors reached"
--            exit 1
-+            die "Maximum authentication errors reached"
-         fi
- 
-         echo -n "Gathering entropy for new salt (please enter random keys to generate entropy if this blocks for long)..."
-@@ -157,7 +194,7 @@ let
          echo -n "$new_k_luks" | hextorb > ${yubikey.ramfsMountPoint}/new_key
-         echo -n "$k_luks" | hextorb | cryptsetup luksChangeKey ${device} --key-file=- ${yubikey.ramfsMountPoint}/new_key
+-        echo -n "$k_luks" | hextorb | cryptsetup luksChangeKey ${device} --key-file=- ${yubikey.ramfsMountPoint}/new_key
++        echo -n "$k_luks" | hextorb | ${cschange} --key-file=- ${yubikey.ramfsMountPoint}/new_key
  
--        if [ $? == "0" ]; then
-+        if [ $? == 0 ]; then
+         if [ $? == 0 ]; then
              echo -ne "$new_salt\n$new_iterations" > ${yubikey.storage.mountPoint}${yubikey.storage.path}
-         else
-             echo "Warning: Could not update LUKS key, current challenge persists!"
-@@ -170,38 +207,11 @@ let
+@@ -207,20 +266,39 @@ let
          umount ${yubikey.storage.mountPoint}
      }
  
--    ${optionalString (yubikey.gracePeriod > 0) ''
--    echo -n "Waiting ${toString yubikey.gracePeriod} seconds as grace..."
--    for i in $(seq ${toString yubikey.gracePeriod}); do
--        sleep 1
--        echo -n .
--    done
--    echo "ok"
--    ''}
--
--    yubikey_missing=true
--    ykinfo -v 1>/dev/null 2>&1
--    if [ $? != "0" ]; then
--        echo -n "waiting 10 seconds for yubikey to appear..."
--        for try in $(seq 10); do
--            sleep 1
--            ykinfo -v 1>/dev/null 2>&1
--            if [ $? == "0" ]; then
--                yubikey_missing=false
--                break
--            fi
--            echo -n .
--        done
--        echo "ok"
-+    if wait_yubikey ${toString yubikey.gracePeriod}; then
-+        open_yubikey
-     else
--        yubikey_missing=false
--    fi
--
--    if [ "$yubikey_missing" == true ]; then
-         echo "no yubikey found, falling back to non-yubikey open procedure"
-         open_normally
--    else
+-    if wait_yubikey ${toString yubikey.gracePeriod}; then
 -        open_yubikey
-     fi
+-    else
+-        echo "no yubikey found, falling back to non-yubikey open procedure"
+-        open_normally
+-    fi
+-    ''}
++    open_yubikey() {
++        if wait_yubikey ${toString yubikey.gracePeriod}; then
++            do_open_yubikey
++        else
++            echo "No yubikey found, falling back to non-yubikey open procedure"
++            open_normally
++        fi
++    }
+ 
+-    # open luksRoot and scan for logical volumes
+-    ${optionalString ((!luks.yubikeySupport) || (yubikey == null)) ''
++    open_yubikey
++    '' else ''
+     open_normally
      ''}
+   '';
  
-@@ -397,9 +407,9 @@ in
-                 };
++  askPass = pkgs.writeScriptBin "cryptsetup-askpass" ''
++    #!/bin/sh
++
++    ${commonFunctions}
++
++    while true; do
++        wait_target "luks" /crypt-ramfs/device 10 "LUKS to request a passphrase" || die "Passphrase is not requested now"
++        device=$(cat /crypt-ramfs/device)
++
++        echo -n "Passphrase for $device: "
++        IFS= read -rs passphrase
++        echo
++
++        rm /crypt-ramfs/device
++        echo -n "$passphrase" > /crypt-ramfs/passphrase
++    done
++  '';
++
+   preLVM = filterAttrs (n: v: v.preLVM) luks.devices;
+   postLVM = filterAttrs (n: v: !v.preLVM) luks.devices;
  
-                 gracePeriod = mkOption {
--                  default = 2;
-+                  default = 10;
-                   type = types.int;
--                  description = "Time in seconds to wait before attempting to find the Yubikey.";
-+                  description = "Time in seconds to wait for the Yubikey.";
-                 };
+@@ -266,6 +344,22 @@ in
+       '';
+     };
  
-                 ramfsMountPoint = mkOption {
-@@ -520,8 +530,8 @@ in
++    boot.initrd.luks.reusePassphrases = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        When opening a new LUKS device try reusing last successful
++        passphrase.
++
++        Useful for mounting a number of devices that use the same
++        passphrase without retyping it several times.
++
++        Such setup can be useful if you use <command>cryptsetup
++        luksSuspend</command>. Different LUKS devices will still have
++        different master keys even when using the same passphrase.
++      '';
++    };
++
+     boot.initrd.luks.devices = mkOption {
+       default = { };
+       example = { "luksroot".device = "/dev/disk/by-uuid/430e9eff-d852-4f68-aa3b-2fa3599ebe08"; };
+@@ -487,18 +581,8 @@ in
+     # copy the cryptsetup binary and it's dependencies
+     boot.initrd.extraUtilsCommands = ''
+       copy_bin_and_libs ${pkgs.cryptsetup}/bin/cryptsetup
+-
+-      cat > $out/bin/cryptsetup-askpass <<EOF
+-      #!$out/bin/sh -e
+-      if [ -e /.luksopen_args ]; then
+-        cryptsetup \$(cat /.luksopen_args)
+-        killall -q cryptsetup
+-      else
+-        echo "Passphrase is not requested now"
+-        exit 1
+-      fi
+-      EOF
+-      chmod +x $out/bin/cryptsetup-askpass
++      copy_bin_and_libs ${askPass}/bin/cryptsetup-askpass
++      sed -i s,/bin/sh,$out/bin/sh, $out/bin/cryptsetup-askpass
+ 
+       ${optionalString luks.yubikeySupport ''
+         copy_bin_and_libs ${pkgs.yubikey-personalization}/bin/ykchalresp
+@@ -530,8 +614,9 @@ in
        ''}
      '';
  
--    boot.initrd.preLVMCommands = concatStrings (mapAttrsToList openCommand preLVM);
--    boot.initrd.postDeviceCommands = concatStrings (mapAttrsToList openCommand postLVM);
-+    boot.initrd.preLVMCommands = commonFunctions + concatStrings (mapAttrsToList openCommand preLVM);
-+    boot.initrd.postDeviceCommands = commonFunctions + concatStrings (mapAttrsToList openCommand postLVM);
+-    boot.initrd.preLVMCommands = commonFunctions + concatStrings (mapAttrsToList openCommand preLVM);
+-    boot.initrd.postDeviceCommands = commonFunctions + concatStrings (mapAttrsToList openCommand postLVM);
++    boot.initrd.preFailCommands = postCommands;
++    boot.initrd.preLVMCommands = commonFunctions + preCommands + concatStrings (mapAttrsToList openCommand preLVM) + postCommands;
++    boot.initrd.postDeviceCommands = commonFunctions + preCommands + concatStrings (mapAttrsToList openCommand postLVM) + postCommands;
  
      environment.systemPackages = [ pkgs.cryptsetup ];
    };
