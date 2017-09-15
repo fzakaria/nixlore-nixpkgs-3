@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ncurses apps get displayed incorrectly
-Date: Fri, 15 Sep 2017 07:44:38 +0000
-Message-ID: <29355.c329707660@nixpkgs.nixlore.dev>
-In-Reply-To: <29355@nixpkgs.nixlore.dev>
-References: <29355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clearlooks-phenix: 5.0.7 -> 7.0.1
+Date: Fri, 15 Sep 2017 07:55:54 +0000
+Message-ID: <29378.c329710005@nixpkgs.nixlore.dev>
+In-Reply-To: <29378@nixpkgs.nixlore.dev>
+References: <29378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29355#issuecomment-329707660
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29378#issuecomment-329710005
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We did some ncurses bumps to unreleased versions recently, so I'd expect that to be related, but some terminals are OK with it (e.g. xterm).
+Rebased to master in 17c3599ee384f41091312955d6af8fb6da9efb97. Thanks!
