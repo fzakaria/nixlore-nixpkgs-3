@@ -1,25 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mbrock" <mbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
-Date: Fri, 15 Sep 2017 06:33:52 +0000
-Message-ID: <29396.rc139072984@nixpkgs.nixlore.dev>
-In-Reply-To: <29396.rc139041858@nixpkgs.nixlore.dev>
-References: <29396@nixpkgs.nixlore.dev> <29396.rc139041858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-ethereum: v1.6.7 -> v1.7.0
+Date: Fri, 15 Sep 2017 06:44:34 +0000
+Message-ID: <29410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#discussion_r139072984
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29410
+X-GitHub-Login: mbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-> @@ -63,6 +63,21 @@ fi
->  
->  extraAfter+=($NIX_@infixSalt@_LDFLAGS_AFTER)
->  
-> +# Choose 32-bit dynamic linker if needed
-> +if [ -e @out@/nix-support/dynamic-linker-m32 ]; then
-> +    prev=
-> +    for p in ${params+"${params[@]}"}; do
+###### Motivation for this change
+New major version with e.g. protocol upgrades for the upcoming hard fork.
 
-Good idea!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29410
+base-commit: 0d12d040e7d3bf35cb6ef428148968c184b4f9c7
