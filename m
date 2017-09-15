@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpi4py: disabling tests
-Date: Fri, 15 Sep 2017 16:18:23 +0000
-Message-ID: <29427.c329829684@nixpkgs.nixlore.dev>
-In-Reply-To: <29427@nixpkgs.nixlore.dev>
-References: <29427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zfs: import encrypted datasets by default for zfsUnstable
+Date: Fri, 15 Sep 2017 16:22:12 +0000
+Message-ID: <29426.c329830601@nixpkgs.nixlore.dev>
+In-Reply-To: <29426@nixpkgs.nixlore.dev>
+References: <29426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29427#issuecomment-329829684
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29426#issuecomment-329830601
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also fixes h5py
+Also an article why you want fs-encryption over luks: https://sockpuppet.org/blog/2014/04/30/you-dont-want-xts/
