@@ -1,26 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: Fix darwin build
-Date: Fri, 15 Sep 2017 19:28:02 +0000
-Message-ID: <29254.rc139231644@nixpkgs.nixlore.dev>
-In-Reply-To: <29254.patch.c71fd768225b@nixpkgs.nixlore.dev>
-References: <29254@nixpkgs.nixlore.dev> <29254.patch.c71fd768225b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chromium: 60.0.3112.90 -> 61.0.3163.79 [security]
+Date: Fri, 15 Sep 2017 19:31:10 +0000
+Message-ID: <29335.rc139232191@nixpkgs.nixlore.dev>
+In-Reply-To: <29335.rc139208730@nixpkgs.nixlore.dev>
+References: <29335@nixpkgs.nixlore.dev> <29335.rc139208730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29254#discussion_r139231644
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29335#discussion_r139232191
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-> @@ -18,7 +18,15 @@ stdenv.mkDerivation rec {
-> 
->    enableParallelBuilding = true;
-> 
-> -  patches = stdenv.lib.optionals (stdenv.isDarwin) [ ./valgrind-bzero.patch ];
-> +  preConfigure = stdenv.lib.optionalString stdenv.isDarwin (
-> +    let OSRELEASE = ''
-> +      $(awk -F '"' '/#define OSRELEASE/{ print $2 }' \
-> +      <${xnu}/Library/Frameworks/Kernel.framework/Headers/libkern/version.h)'';
+> diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+> @@ -12,11 +12,10 @@ mkChromiumDerivation (base: rec {
+>    sandboxExecutableName = "__chromium-suid-sandbox";
+>  
+>    installPhase = ''
+> -    mkdir -p "$libExecPath/swiftshader"
+> +    mkdir -p "$libExecPath/chromium"
 
-we should add something for this to the xnu drv
+you're right, I probably interpreted the build error wrong, and it actually broke because of the spurious ` `, I had left in before: https://github.com/NixOS/nixpkgs/pull/29335/commits/209b9e88df6c9802185cfe004d821dfcaf1992ad#diff-69a3af1d07b37077e7dd11ccc8f9b61eR15
