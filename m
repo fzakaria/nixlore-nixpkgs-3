@@ -1,15 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Installer changes
-Date: Fri, 15 Sep 2017 08:10:46 +0000
-Message-ID: <27342.c329713084@nixpkgs.nixlore.dev>
-In-Reply-To: <27342@nixpkgs.nixlore.dev>
-References: <27342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Improved makeOverridable
+Date: Fri, 15 Sep 2017 09:58:38 +0000
+Message-ID: <27319.c329738261@nixpkgs.nixlore.dev>
+In-Reply-To: <27319@nixpkgs.nixlore.dev>
+References: <27319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27342#issuecomment-329713084
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-329738261
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like a plan to me, will it happen? :D
+As I mentioned before, if this does not belong in Nixpkgs, then this can go in an overlay [1], where you are free to do anything, and where this will not add burden to maintain Nixpkgs.
+
+[1] https://github.com/mozilla/nixpkgs-mozilla/blob/master/lib-overlay.nix
