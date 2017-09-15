@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsMacport: emacs-25.2 => 25.3, macport-6.3 => 6.7
-Date: Fri, 15 Sep 2017 16:37:36 +0000
-Message-ID: <29394.merged.1505493456@nixpkgs.nixlore.dev>
-In-Reply-To: <29394@nixpkgs.nixlore.dev>
-References: <29394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell infra, ghc: Slight cleanup
+Date: Fri, 15 Sep 2017 16:39:48 +0000
+Message-ID: <29424.c329834927@nixpkgs.nixlore.dev>
+In-Reply-To: <29424@nixpkgs.nixlore.dev>
+References: <29424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29394
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29424#issuecomment-329834927
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 666f60bdb016e4ce0a308eb342e41a8585180798.
+@Ericson2314, what are you doing? I cannot review those changes in less than an hour!
