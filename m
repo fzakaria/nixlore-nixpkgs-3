@@ -1,26 +1,27 @@
-From: "bernadinm" <bernadinm@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix 1.11.15 Not Installing on Ubuntu 16.04 LTS on Azure
-Date: Fri, 15 Sep 2017 19:13:25 +0000
-Message-ID: <29433.c329874581@nixpkgs.nixlore.dev>
-In-Reply-To: <29433@nixpkgs.nixlore.dev>
-References: <29433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chromium: 60.0.3112.90 -> 61.0.3163.79 [security]
+Date: Fri, 15 Sep 2017 19:13:36 +0000
+Message-ID: <29335.rc139228974@nixpkgs.nixlore.dev>
+In-Reply-To: <29335.rc139208909@nixpkgs.nixlore.dev>
+References: <29335@nixpkgs.nixlore.dev> <29335.rc139208909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29433#issuecomment-329874581
-X-GitHub-Login: bernadinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29335#discussion_r139228974
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages already exist on the machine:
-```bash
-$ sudo find / -name 'libz*'
-/lib/x86_64-linux-gnu/libz.so.1
-/lib/x86_64-linux-gnu/libz.so.1.2.8
-/usr/src/linux-headers-4.4.0-28/zfs/lib/libzfs_core
-/usr/src/linux-headers-4.4.0-28/zfs/lib/libzfs
-/usr/src/linux-headers-4.4.0-28/zfs/lib/libzpool
-/usr/lib32/libz.so.1
-/usr/lib32/libz.so.1.2.8
-...
-```
+> diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+> @@ -12,11 +12,10 @@ mkChromiumDerivation (base: rec {
+> [...]
+>  
+>    installPhase = ''
+> -    mkdir -p "$libExecPath/swiftshader"
+> +    mkdir -p "$libExecPath/chromium"
+>      cp -v "$buildPath/"*.pak "$buildPath/"*.bin "$libExecPath/"
+>      cp -v "$buildPath/icudtl.dat" "$libExecPath/"
+>      cp -vLR "$buildPath/locales" "$buildPath/resources" "$libExecPath/"
+> -    cp -v "$buildPath/swiftshader/"*.so "$libExecPath/swiftshader/"
+
+yeah, that `cp` broke the build (because the source folder was empty), so I removed it. in research, I found that thing about swiftshader being integrated and it figured. I'll try WebGL, as soon as the build finishes.
