@@ -1,25 +1,36 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.tldr: fix build, add as a top-level package
-Date: Fri, 15 Sep 2017 16:33:08 +0000
-Message-ID: <29328.rc139194601@nixpkgs.nixlore.dev>
-In-Reply-To: <29328.rc139124590@nixpkgs.nixlore.dev>
-References: <29328@nixpkgs.nixlore.dev> <29328.rc139124590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awesome-slugify: fixes tests
+Date: Fri, 15 Sep 2017 16:33:26 +0000
+Message-ID: <29428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29328#discussion_r139194601
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29428
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -104,6 +104,10 @@ self: super: {
->    # Fix test trying to access /home directory
->    shell-conduit = (overrideCabal super.shell-conduit (drv: {
->      postPatch = "sed -i s/home/tmp/ test/Spec.hs";
-> +
-> +    # the tests for shell-conduit on Darwin illegitimatey assume non-GNU echo
-> +    # see: https://github.com/psibi/shell-conduit/issues/12
-> +    doCheck = !pkgs.stdenv.hostPlatform.isDarwin;
+###### Motivation for this change
+unidecode was fixed in 151d0fde19
 
-The problem is the reverse: because GNU echo is on the path, the tests don't find the behavior they expect on Darwin with Nix.
+Updated PR to just fix awesome-slugify tests that break because of newer unidecode version in #29334
+
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29428
+base-commit: 21e135c8bd13af0bac0077364bed91d9a759edc2
