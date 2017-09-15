@@ -1,33 +1,61 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/zfs: import encrypted datasets by default for zfsUnstable
-Date: Fri, 15 Sep 2017 16:05:57 +0000
-Message-ID: <29426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/zfs: import encrypted datasets by default for zfsUnstable
+Date: Fri, 15 Sep 2017 16:05:58 +0000
+Message-ID: <29426.patch.9164517c18bc@nixpkgs.nixlore.dev>
+In-Reply-To: <29426@nixpkgs.nixlore.dev>
+References: <29426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29426/commits/9164517c18bce89df5ffbfd662b8f7e051de0820
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Already works like a charm but needs more documentation.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/filesystems/zfs.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29426
-base-commit: b303aa0155af78753ae2e285868788bb6c55c22c
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 145fae432c65..7fee99115329 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -140,6 +140,17 @@ in
+           this once.
+         '';
+       };
++
++      requestEncryptionCredentials = mkOption {
++        type = types.bool;
++        default = config.boot.zfs.enableUnstable;
++        description = ''
++          Request encryption keys or passwords for all encrypted datasets on import.
++
++          Dataset encryption is only supported in zfsUnstable at the moment.
++        '';
++      };
++
+     };
+ 
+     services.zfs.autoSnapshot = {
+@@ -263,6 +274,10 @@ in
+           assertion = !cfgZfs.forceImportAll || cfgZfs.forceImportRoot;
+           message = "If you enable boot.zfs.forceImportAll, you must also enable boot.zfs.forceImportRoot";
+         }
++        {
++          assertion = cfgZfs.requestEncryptionCredentials -> cfgZfs.enableUnstable;
++          message = "This feature is only available for zfs unstable. Set the NixOS option boot.zfs.enableUnstable.";
++        }
+       ];
+ 
+       boot = {
+@@ -306,6 +321,9 @@ in
+             done
+             echo
+             if [[ -n "$msg" ]]; then echo "$msg"; fi
++            ${lib.optionalString cfgZfs.requestEncryptionCredentials ''
++              zfs load-key -a
++            ''}
+         '') rootPools));
+       };
+ 
