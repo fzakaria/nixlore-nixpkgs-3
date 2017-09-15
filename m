@@ -1,15 +1,15 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can a binary that link to hard-code path libraries be wrap/patch to make it able to run?
-Date: Fri, 15 Sep 2017 07:31:25 +0000
-Message-ID: <28745.closed.1505460685@nixpkgs.nixlore.dev>
-In-Reply-To: <28745@nixpkgs.nixlore.dev>
-References: <28745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init ldc at 1.3.0, fix bootstrap dmd build, fix dtools test, run dmd-testsuite in checkPhase and fix Foundation framework
+Date: Fri, 15 Sep 2017 09:32:11 +0000
+Message-ID: <28635.merged.1505467931@nixpkgs.nixlore.dev>
+In-Reply-To: <28635@nixpkgs.nixlore.dev>
+References: <28635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28745
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28635
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 419869269df75806f8fedc18cac4c3d49a565181.
