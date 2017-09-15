@@ -1,15 +1,31 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] updating jetbrains channels; made unknown channel error non-fatal
-Date: Fri, 15 Sep 2017 17:59:01 +0000
-Message-ID: <29312.c329855041@nixpkgs.nixlore.dev>
-In-Reply-To: <29312@nixpkgs.nixlore.dev>
-References: <29312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: 0.14.0 -> 0.15.0
+Date: Fri, 15 Sep 2017 18:28:17 +0000
+Message-ID: <29432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29312#issuecomment-329855041
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29432
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Not sure I follow on how exactly you want the commits done, as there are already multiple commits - do you mean you to squash them into one update for this PR?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29432
+base-commit: 6b7a9376f17deb2adb2b010e8022bea5e43042e9
