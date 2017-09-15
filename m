@@ -1,31 +1,38 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "Russell O'Connor" <roconnor@theorem.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcoin: 0.14.0 -> 0.15.0
-Date: Fri, 15 Sep 2017 18:28:17 +0000
-Message-ID: <29432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcoin: 0.14.0 -> 0.15.0
+Date: Fri, 15 Sep 2017 18:28:18 +0000
+Message-ID: <29432.patch.bd39bad02423@nixpkgs.nixlore.dev>
+In-Reply-To: <29432@nixpkgs.nixlore.dev>
+References: <29432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29432/commits/bd39bad024231a82a35726fcab73cb488ebcb576
 X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/bitcoin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29432
-base-commit: 6b7a9376f17deb2adb2b010e8022bea5e43042e9
+diff --git a/pkgs/applications/altcoins/bitcoin.nix b/pkgs/applications/altcoins/bitcoin.nix
+index 9fb7df9fecdc..d2083f4ecfb2 100644
+--- a/pkgs/applications/altcoins/bitcoin.nix
++++ b/pkgs/applications/altcoins/bitcoin.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec{
+   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-" + version;
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchurl {
+     urls = [ "https://bitcoin.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
+              "mirror://sourceforge/bitcoin/Bitcoin/bitcoin-${version}/bitcoin-${version}.tar.gz"
+            ];
+-    sha256 = "07k4i9r033dsvkp5ii5g3hykidm8b19c8c0mz1bi8k0dda3d8hyp";
++    sha256 = "18gj5gdscarv2a1hdgjps50czwi4hrmrrmhssaag55ysh94zbdjl";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
