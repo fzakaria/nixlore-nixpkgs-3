@@ -1,19 +1,21 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update GNU Emacs to version 25.3 to fix a serious security vulnerability
-Date: Fri, 15 Sep 2017 16:08:50 +0000
-Message-ID: <29287.c329827269@nixpkgs.nixlore.dev>
-In-Reply-To: <29287@nixpkgs.nixlore.dev>
-References: <29287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: declarative users & databases
+Date: Fri, 15 Sep 2017 16:09:21 +0000
+Message-ID: <29387.r63090730@nixpkgs.nixlore.dev>
+In-Reply-To: <29387@nixpkgs.nixlore.dev>
+References: <29387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29287#issuecomment-329827269
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29387#pullrequestreview-63090730
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the upgrade.
+Approved.
 
-FYI the issue was assigned the following CVE:
+LGTM
+~~I did not yet test it on a system with existing DBs and users but will try to to that later today.~~
+Works exactly as expected :+1:
 
-[CVE-2017-14482](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-14482)
+Reviewed-by: fadenb <fadenb@users.noreply.github.com>
