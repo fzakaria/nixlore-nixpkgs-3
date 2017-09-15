@@ -1,15 +1,31 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nilearn: 0.2.5 -> 0.3.1
-Date: Fri, 15 Sep 2017 20:56:10 +0000
-Message-ID: <29178.c329899294@nixpkgs.nixlore.dev>
-In-Reply-To: <29178@nixpkgs.nixlore.dev>
-References: <29178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] namecoin service: fix typo
+Date: Fri, 15 Sep 2017 21:09:36 +0000
+Message-ID: <29436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29178#issuecomment-329899294
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29436
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't see someone had already started working on this. I did pretty much the same thing and tests pass for python 3.6 as well now. https://github.com/NixOS/nixpkgs/compare/master...disassembler:nilearn
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29436
+base-commit: c8e7aab0c8bae8a49ec5bd87ace65b237c8e3d18
