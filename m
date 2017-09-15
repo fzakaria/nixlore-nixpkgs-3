@@ -1,17 +1,42 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: Fix darwin build
-Date: Fri, 15 Sep 2017 19:52:12 +0000
-Message-ID: <29254.c329884212@nixpkgs.nixlore.dev>
-In-Reply-To: <29254@nixpkgs.nixlore.dev>
-References: <29254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arelle: 2017-06-01 -> 2017-08-24
+Date: Fri, 15 Sep 2017 20:05:24 +0000
+Message-ID: <29435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29254#issuecomment-329884212
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29435
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp Indeed, using the same versions of the sources is important for reproducibility and compatibility. We still support 10.10, even tho all of the hydra.org macs are running a more recent version. That's why we define [`MACOSX_DEPLOYMENT_TARGET=10.10`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/darwin/default.nix#L33) in the stdenv.
+###### Motivation for this change
+fixes tests for python 3.6.
 
-Getting rid of the impurity that looks at the kernel version of the build host is definitely the preferred solution. But we could bump the version of xnu if that doesn't break things for older versions of OSX.
+Remove \m from regex (not supported anymore)
+
+Also, implicitly specify from arelle import in Cntlr in CntlrProfiler.py
+
+arelle released a new release for RedHat on 2017-08-24, so I'm considering code from that date a stable release.
+
+tests break on headless expecting tkinter library, so tests are only ran on when gui == true.
+
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29435
+base-commit: 08229bba30f5fd4d1056b229bc62f024913eee3d
