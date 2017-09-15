@@ -1,21 +1,17 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "Taahir Ahmed" <ahmed.taahir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrapGAppsHook: Correct `wrapProgram` invocations
-Date: Fri, 15 Sep 2017 12:22:10 +0000
-Message-ID: <29419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrapGAppsHook: Correct `wrapProgram` invocations
+Date: Fri, 15 Sep 2017 12:22:11 +0000
+Message-ID: <29419.patch.48786c19fe83@nixpkgs.nixlore.dev>
+In-Reply-To: <29419@nixpkgs.nixlore.dev>
+References: <29419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29419/commits/48786c19fe8304fff5b3f099c0bf53f104786ca7
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked from 2cd342cfb361cfa6413e6612028997079c2fa9ed
-###### Motivation for this change
-fixes issue #25756 for 17.03, which has not been backported yet
-
-original commit message below
------------------------------------------
 This change fixes several defects in the way `wrapGAppsHook` selected
 the executable to wrap.
 
@@ -25,23 +21,32 @@ files.  In addition, it failed to wrap files in subdirectories.
 
 Now, it uses `find` to iterate over these directory hierarchies,
 selecting only executable files for wrapping.
-
-###### Things done
-
-Cherry-picked commit, built emacs and tried out hexl-mode, which workds now.  ~Have not tested any other build~. Also built a firefox, seemed to work fine.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/setup-hooks/wrap-gapps-hook.sh | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29419
-base-commit: 88604ee33acf393ae110fde3593da092c671f4ec
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+index 3cad1838d260..9891128a6231 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+@@ -35,10 +35,16 @@ wrapGAppsHook() {
+     gappsWrapperArgs+=(--prefix $v : "$dummy")
+   done
+ 
+-  if [ -z "$dontWrapGApps" ]; then
+-    for i in $prefix/bin/* $prefix/libexec/*; do
+-      echo "Wrapping app $i"
+-      wrapProgram "$i" "${gappsWrapperArgs[@]}"
++  if [[ -z "$dontWrapGApps" ]]; then
++    targetDirs=( "${prefix}/bin" "${prefix}/libexec" )
++    for targetDir in "${targetDirs[@]}"; do
++      if [[ -d "${targetDir}" ]]; then
++        find "${targetDir}" -type f -executable -print0 \
++          | while IFS= read -r -d '' file; do
++          echo "Wrapping program ${file}"
++          wrapProgram "${file}" "${gappsWrapperArgs[@]}"
++        done
++      fi
+     done
+   fi
+ }
