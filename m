@@ -1,15 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inconsistent kernel versions: 4.12.10
-Date: Fri, 15 Sep 2017 11:59:22 +0000
-Message-ID: <29409.c329761644@nixpkgs.nixlore.dev>
-In-Reply-To: <29409@nixpkgs.nixlore.dev>
-References: <29409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby: 2.4.1 -> 2.4.2
+Date: Fri, 15 Sep 2017 12:04:05 +0000
+Message-ID: <29417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29409#issuecomment-329761644
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29417
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could also try to refer to it as `config.boot.kernelPackages.nvidia_x11`, that ensures they'll remain in sync if you later decide to change `boot.kernelPackages`.
+###### Motivation for this change
+
+Fixes several security issues: https://www.ruby-lang.org/en/news/2017/09/14/ruby-2-4-2-released/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29417
+base-commit: 33b09c0f0eb068904776a6b339406a608526d4f9
