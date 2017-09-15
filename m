@@ -1,17 +1,19 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No documentation in manuals on using overlays for nixos
-Date: Fri, 15 Sep 2017 21:21:18 +0000
-Message-ID: <28558.c329907138@nixpkgs.nixlore.dev>
-In-Reply-To: <28558@nixpkgs.nixlore.dev>
-References: <28558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init ldc at 1.3.0, fix bootstrap dmd build, fix dtools test, run dmd-testsuite in checkPhase and fix Foundation framework
+Date: Fri, 15 Sep 2017 21:26:52 +0000
+Message-ID: <28635.c329908203@nixpkgs.nixlore.dev>
+In-Reply-To: <28635@nixpkgs.nixlore.dev>
+References: <28635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28558#issuecomment-329907138
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28635#issuecomment-329908203
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to mention that the initial intent of not adding overlay documentation in the Nixpkgs documentation was deliberate, because the Nixpkgs documentation deals with Nixpkgs and not NixOS.
+I highly doubt that because getpwnam_r would fail for a non existing username and the assert output would be "~root". (See https://github.com/dlang/phobos/blob/v2.067.1/std/path.d#L3086)
+The build on Darwin works too but that has a different configuration for sure.
+ (https://hydra.nixos.org/build/61092059)
 
-If we want to add NixOS specific documentation for overlays, we should probably do it as part of the documentation for `nixos/modules/misc/nixpkgs.nix` module.
+I also have nix.useSandbox = true in my /etc/nixos/configuration.nix and that should enable the sandboxing if I build with nix-build no?
