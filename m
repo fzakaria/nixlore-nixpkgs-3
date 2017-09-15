@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 4.4.3 -> 4.5.0
-Date: Fri, 15 Sep 2017 12:30:53 +0000
-Message-ID: <29406.c329769047@nixpkgs.nixlore.dev>
-In-Reply-To: <29406@nixpkgs.nixlore.dev>
-References: <29406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jedi: disable tests
+Date: Fri, 15 Sep 2017 12:31:58 +0000
+Message-ID: <29405.c329769344@nixpkgs.nixlore.dev>
+In-Reply-To: <29405@nixpkgs.nixlore.dev>
+References: <29405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29406#issuecomment-329769047
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29405#issuecomment-329769344
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @fpletz @offlinehacker
+nox-review passes, all dependencies fixed. This also fixes elpy.
