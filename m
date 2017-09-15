@@ -1,31 +1,33 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namecoin service: fix typo
-Date: Fri, 15 Sep 2017 21:09:37 +0000
-Message-ID: <29436.patch.fea9e081a926@nixpkgs.nixlore.dev>
-In-Reply-To: <29436@nixpkgs.nixlore.dev>
-References: <29436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poezio-git: init at 0.11-44-gc88459c
+Date: Fri, 15 Sep 2017 21:32:02 +0000
+Message-ID: <29437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29436/commits/fea9e081a92683affd9731601c0bd12b59bbeeb0
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29437
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/namecoind.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/namecoind.nix b/nixos/modules/services/networking/namecoind.nix
-index 9df9f67cde83..11f7d7e5caef 100644
---- a/nixos/modules/services/networking/namecoind.nix
-+++ b/nixos/modules/services/networking/namecoind.nix
-@@ -173,7 +173,7 @@ in
- 
-       serviceConfig = {
-         User  = "namecoin";
--        Griup = "namecoin";
-+        Group = "namecoin";
-         ExecStart  = "${pkgs.altcoins.namecoind}/bin/namecoind -conf=${configFile} -datadir=${dataDir} -printtoconsole";
-         ExecStop   = "${pkgs.coreutils}/bin/kill -KILL $MAINPID";
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+make a more recent version of poezio available
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29437
+base-commit: c8e7aab0c8bae8a49ec5bd87ace65b237c8e3d18
