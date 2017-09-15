@@ -1,17 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ncurses apps get displayed incorrectly
-Date: Fri, 15 Sep 2017 16:27:13 +0000
-Message-ID: <29355.c329831827@nixpkgs.nixlore.dev>
-In-Reply-To: <29355@nixpkgs.nixlore.dev>
-References: <29355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.tldr: fix build, add as a top-level package
+Date: Fri, 15 Sep 2017 16:33:08 +0000
+Message-ID: <29328.rc139194601@nixpkgs.nixlore.dev>
+In-Reply-To: <29328.rc139124590@nixpkgs.nixlore.dev>
+References: <29328@nixpkgs.nixlore.dev> <29328.rc139124590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29355#issuecomment-329831827
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29328#discussion_r139194601
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get this as well with the pass program which uses ncurses to prompt for a password over an ssh connection. I'm connecting to my NixOS box from a Windows program called MobaXterm over ssh.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -104,6 +104,10 @@ self: super: {
+>    # Fix test trying to access /home directory
+>    shell-conduit = (overrideCabal super.shell-conduit (drv: {
+>      postPatch = "sed -i s/home/tmp/ test/Spec.hs";
+> +
+> +    # the tests for shell-conduit on Darwin illegitimatey assume non-GNU echo
+> +    # see: https://github.com/psibi/shell-conduit/issues/12
+> +    doCheck = !pkgs.stdenv.hostPlatform.isDarwin;
 
-Running current NixOS 17.09 beta.
+The problem is the reverse: because GNU echo is on the path, the tests don't find the behavior they expect on Darwin with Nix.
