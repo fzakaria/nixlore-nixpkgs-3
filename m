@@ -1,32 +1,57 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon: just use the default gcc
-Date: Fri, 15 Sep 2017 21:36:16 +0000
-Message-ID: <29438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: just use the default gcc
+Date: Fri, 15 Sep 2017 21:36:17 +0000
+Message-ID: <29438.patch.31ddab9b0d2d@nixpkgs.nixlore.dev>
+In-Reply-To: <29438@nixpkgs.nixlore.dev>
+References: <29438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29438/commits/31ddab9b0d2d680fe690f97aea768d375bb40497
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Because the expression looked crazy.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                            | 5 +----
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29438
-base-commit: c8e7aab0c8bae8a49ec5bd87ace65b237c8e3d18
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index bd841ba8110f..b967777883cd 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -5,7 +5,7 @@
+ , gtk2, hunspell, icu, libevent, libjpeg, libnotify
+ , libstartup_notification, libvpx, makeWrapper, mesa
+ , nspr, nss, pango, perl, python, libpulseaudio, sqlite
+-, unzip, xlibs, which, yasm, zip, zlib, gcc
++, unzip, xlibs, which, yasm, zip, zlib
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+     gst-plugins-base gstreamer gst_all_1.gst-plugins-base gtk2
+     hunspell icu libevent libjpeg libnotify libstartup_notification
+     libvpx makeWrapper mesa nspr nss pango perl pkgconfig python
+-    libpulseaudio sqlite unzip which yasm zip zlib gcc
++    libpulseaudio sqlite unzip which yasm zip zlib
+   ] ++ (with xlibs; [
+     libX11 libXext libXft libXi libXrender libXScrnSaver
+     libXt pixman scrnsaverproto xextproto
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 162fb993290e..f7381ace11ad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15657,10 +15657,7 @@ with pkgs;
+ 
+   osquery = callPackage ../tools/system/osquery { };
+ 
+-  palemoon = callPackage ../applications/networking/browsers/palemoon {
+-    # https://forum.palemoon.org/viewtopic.php?f=57&t=15296#p111146
+-    stdenv = overrideCC stdenv gcc49;
+-  };
++  palemoon = callPackage ../applications/networking/browsers/palemoon { };
+ 
+   pamix = callPackage ../applications/audio/pamix { };
+ 
