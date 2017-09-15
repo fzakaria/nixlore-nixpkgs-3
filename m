@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] network-manager: 1.6.2 -> 1.8.2
-Date: Fri, 15 Sep 2017 00:43:46 +0000
-Message-ID: <29375.c329645974@nixpkgs.nixlore.dev>
-In-Reply-To: <29375@nixpkgs.nixlore.dev>
-References: <29375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jedi: disable tests
+Date: Fri, 15 Sep 2017 00:51:28 +0000
+Message-ID: <29405.c329646938@nixpkgs.nixlore.dev>
+In-Reply-To: <29405@nixpkgs.nixlore.dev>
+References: <29405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29375#issuecomment-329645974
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29405#issuecomment-329646938
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the patch. Tested with wifi/wired connections, works well here <3
+A lot of nox failures are broken already. Going through the list and fixing them as well in this PR.
