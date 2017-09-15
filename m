@@ -1,23 +1,17 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_opendkim:_automated_key_generation_(no_manual_c?= =?utf-8?q?hanges_for_service_ini=E2=80=A6?=
-Date: Fri, 15 Sep 2017 16:51:52 +0000
-Message-ID: <29365.rc139198515@nixpkgs.nixlore.dev>
-In-Reply-To: <29365.rc139188061@nixpkgs.nixlore.dev>
-References: <29365@nixpkgs.nixlore.dev> <29365.rc139188061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.tldr: fix build, add as a top-level package
+Date: Fri, 15 Sep 2017 16:54:26 +0000
+Message-ID: <29328.c329838492@nixpkgs.nixlore.dev>
+In-Reply-To: <29328@nixpkgs.nixlore.dev>
+References: <29328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29365#discussion_r139198515
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29328#issuecomment-329838492
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/opendkim.nix b/nixos/modules/services/mail/opendkim.nix
-> @@ -57,9 +59,13 @@ in {
->          '';
->        };
->  
-> -      keyFile = mkOption {
-> +      keyPath = mkOption {
+Thanks for your review! I've fixed it up now.
 
-ok, will fix that, thanks for pointing out!
+J/w: besides making the code look better (simpler and more consistent), which is definitely worth something, are there additional benefits of using the `addBuiltTool` function here?
