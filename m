@@ -1,104 +1,29 @@
-From: "Samuel Leathers" <sam@appliedtrust.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyxapi: disable for python 3.x
-Date: Fri, 15 Sep 2017 22:27:15 +0000
-Message-ID: <29442.patch.1b35a41d1ef5@nixpkgs.nixlore.dev>
-In-Reply-To: <29442@nixpkgs.nixlore.dev>
-References: <29442@nixpkgs.nixlore.dev>
+Subject: Home directory for user root on Hydra/Linux seems to be /build
+Date: Fri, 15 Sep 2017 22:28:30 +0000
+Message-ID: <29443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29442/commits/1b35a41d1ef56fdb48730c587353f3b05ba9a945
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29443
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyxapi/default.nix         | 29 ++++++++++++++
- pkgs/top-level/python-packages.nix            | 38 +------------------
- 2 files changed, 30 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyxapi/default.nix
+## Issue description
 
-diff --git a/pkgs/development/python-modules/pyxapi/default.nix b/pkgs/development/python-modules/pyxapi/default.nix
-new file mode 100644
-index 000000000000..41186baad148
---- /dev/null
-+++ b/pkgs/development/python-modules/pyxapi/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, buildPythonPackage, fetchurl, isPy3k }:
-+
-+buildPythonPackage rec {
-+  name = "PyXAPI-0.1";
-+  disabled = isPy3k; # Module is only for Python2
-+
-+  src = fetchurl {
-+    url = "http://www.pps.univ-paris-diderot.fr/~ylg/PyXAPI/${name}.tar.gz";
-+    sha256 = "19lblwfq24bgsgfy7hhqkxdf4bxl40chcxdlpma7a0wfa0ngbn26";
-+  };
-+  configurePhase = "./configure";
-+
-+  meta = with stdenv.lib; {
-+    description = "Python socket module extension & RFC3542 IPv6 Advanced Sockets API";
-+    longDescription = ''
-+        PyXAPI consists of two modules: `socket_ext' and `rfc3542'.
-+        `socket_ext' extends the Python module `socket'. `socket' objects have
-+        two new methods: `recvmsg' and `sendmsg'. It defines `ancillary data'
-+        objects and some functions related to. `socket_ext' module also provides
-+        functions to manage interfaces indexes defined in RFC3494 and not
-+        available from standard Python module `socket'.
-+        `rfc3542' is a full implementation of RFC3542 (Advanced Sockets
-+        Application Program Interface (API) for IPv6).
-+    '';
-+    homepage = http://www.pps.univ-paris-diderot.fr/~ylg/PyXAPI/;
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ nckx ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bc55c414aa05..bd3639021965 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18478,43 +18478,7 @@ in {
- 
-   pywinrm = callPackage ../development/python-modules/pywinrm { };
- 
--  PyXAPI = stdenv.mkDerivation rec {
--    name = "PyXAPI-0.1";
--
--    src = pkgs.fetchurl {
--      url = "http://www.pps.univ-paris-diderot.fr/~ylg/PyXAPI/${name}.tar.gz";
--      sha256 = "19lblwfq24bgsgfy7hhqkxdf4bxl40chcxdlpma7a0wfa0ngbn26";
--    };
--
--    buildInputs = [ self.python ];
--
--    installPhase = ''
--      mkdir -p "$out/lib/${python.libPrefix}/site-packages"
--
--      export PYTHONPATH="$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
--
--      ${python}/bin/${python.executable} setup.py install \
--        --install-lib=$out/lib/${python.libPrefix}/site-packages \
--        --prefix="$out"
--    '';
--
--    meta = with stdenv.lib; {
--      description = "Python socket module extension & RFC3542 IPv6 Advanced Sockets API";
--      longDescription = ''
--        PyXAPI consists of two modules: `socket_ext' and `rfc3542'.
--        `socket_ext' extends the Python module `socket'. `socket' objects have
--        two new methods: `recvmsg' and `sendmsg'. It defines `ancillary data'
--        objects and some functions related to. `socket_ext' module also provides
--        functions to manage interfaces indexes defined in RFC3494 and not
--        available from standard Python module `socket'.
--        `rfc3542' is a full implementation of RFC3542 (Advanced Sockets
--        Application Program Interface (API) for IPv6).
--      '';
--      homepage = http://www.pps.univ-paris-diderot.fr/~ylg/PyXAPI/;
--      license = licenses.gpl2Plus;
--      maintainers = with maintainers; [ nckx ];
--    };
--  };
-+  PyXAPI = callPackage ../development/python-modules/pyxapi {};
- 
-   pyxattr = buildPythonPackage (rec {
-     name = "pyxattr-0.5.1";
+While analyzing why the dmd bootstrap package still doesn't build on Hydra/Linux but everywhere else (https://github.com/NixOS/nixpkgs/pull/28635#issuecomment-329889053) I came to the realization that the user configuration for _root_ on Hydra/Linux seems to be _/build_ instead of _/root_.
+The Unittest of dmd/phobos expects _/root_ and fails. (https://hydra.nixos.org/build/61091111)
+
+Can someone with access to Hydra/Linux verify that the home dir for user root is indeed _/build_ via something like _echo ~root_ .
+And is it possible to change it to the standard configuration _/root_?
+
+### Steps to reproduce
+
+The problem can be reproduced on other machines if the home directory for user root is changed to something different. e.g.: `usermod -m -d /build root`
+And the build for dmd from nixpkgs/Master (Commit 3b5245f0c4bab768cb69b72553def28d0a426720) is started: `nix-build -A dmd`
+
+CC @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29443
