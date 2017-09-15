@@ -1,22 +1,33 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.textacy: init at 0.4.1
-Date: Fri, 15 Sep 2017 05:45:35 +0000
-Message-ID: <29334.rc139068107@nixpkgs.nixlore.dev>
-In-Reply-To: <29334.rc138818027@nixpkgs.nixlore.dev>
-References: <29334@nixpkgs.nixlore.dev> <29334.rc138818027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
+Date: Fri, 15 Sep 2017 06:06:04 +0000
+Message-ID: <29295.rc139070026@nixpkgs.nixlore.dev>
+In-Reply-To: <29295.patch.d6e496abe932@nixpkgs.nixlore.dev>
+References: <29295@nixpkgs.nixlore.dev> <29295.patch.d6e496abe932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29334#discussion_r139068107
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#discussion_r139070026
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -27308,6 +27322,12 @@ EOF
->  
->    spacy = callPackage ../development/python-modules/spacy { };
->  
-> +  spacy_models = callPackage ../development/python-modules/spacy/models.nix { };
+> diff --git a/nixos/modules/services/misc/gitolite.nix b/nixos/modules/services/misc/gitolite.nix
+> @@ -49,6 +49,30 @@ in
+> [...]
+> +        '';
+> +      };
+> +
+> +      extraGitoliteRc = mkOption {
+> +        type = types.lines;
+> +        default = "";
+> +        example = literalExample ''
+> +          push( @{$RC{ENABLE}}, 'Kindergarten' );
 
-I think I will pass on this because the data model packages have dependencies on spacy.
+Would you mind adding this line to the example?
+
+```
+$RC{UMASK} = 0027;
+```
+
+(To help out complete Perl dummies like me.)
