@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix coturn to also come properly up if dhcpcd is used.
-Date: Fri, 15 Sep 2017 10:15:11 +0000
-Message-ID: <29415.c329741871@nixpkgs.nixlore.dev>
-In-Reply-To: <29415@nixpkgs.nixlore.dev>
-References: <29415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jedi: disable tests
+Date: Fri, 15 Sep 2017 10:16:12 +0000
+Message-ID: <29405.merged.1505470572@nixpkgs.nixlore.dev>
+In-Reply-To: <29405@nixpkgs.nixlore.dev>
+References: <29405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29415#issuecomment-329741871
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29405
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eskimor, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Ralith and @jazmit to be potential reviewers.
+Merged into master as f5ea99f195bebc1b64106bb91cf6d4cc0f4d655a.
