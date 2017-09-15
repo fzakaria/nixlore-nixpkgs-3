@@ -1,17 +1,17 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS managing ZFS data sets with spaces in the name
-Date: Fri, 15 Sep 2017 16:22:42 +0000
-Message-ID: <29273.c329830728@nixpkgs.nixlore.dev>
-In-Reply-To: <29273@nixpkgs.nixlore.dev>
-References: <29273@nixpkgs.nixlore.dev>
+Subject: Re: ncurses apps get displayed incorrectly
+Date: Fri, 15 Sep 2017 16:27:13 +0000
+Message-ID: <29355.c329831827@nixpkgs.nixlore.dev>
+In-Reply-To: <29355@nixpkgs.nixlore.dev>
+References: <29355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29273#issuecomment-329830728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29355#issuecomment-329831827
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I simply renamed the data set to remove the space and everything worked properly. I had experimented around with a few different ways of escaping text and nothing seemed to work. I'm guessing code needs to be written for additional checks on what NixOS generates for an /etc/fstab or whatever.
+I get this as well with the pass program which uses ncurses to prompt for a password over an ssh connection. I'm connecting to my NixOS box from a Windows program called MobaXterm over ssh.
 
-Sorry I couldn't be of more help.
+Running current NixOS 17.09 beta.
