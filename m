@@ -1,15 +1,15 @@
-From: "mbrock" <mbrock@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: v1.6.7 -> v1.7.0
-Date: Fri, 15 Sep 2017 06:59:27 +0000
-Message-ID: <29410.closed.1505458767@nixpkgs.nixlore.dev>
-In-Reply-To: <29410@nixpkgs.nixlore.dev>
-References: <29410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chromium: 60.0.3112.90 -> 61.0.3163.79 [security]
+Date: Fri, 15 Sep 2017 07:00:57 +0000
+Message-ID: <29335.c329699360@nixpkgs.nixlore.dev>
+In-Reply-To: <29335@nixpkgs.nixlore.dev>
+References: <29335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29410
-X-GitHub-Login: mbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29335#issuecomment-329699360
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+swiftshader apparently got integrated recently. trying a build without swiftshader, as per latest patch ...
