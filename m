@@ -1,25 +1,34 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
-Date: Fri, 15 Sep 2017 00:30:35 +0000
-Message-ID: <29396.rc139041858@nixpkgs.nixlore.dev>
-In-Reply-To: <29396.patch.8e557ed2c58e@nixpkgs.nixlore.dev>
-References: <29396@nixpkgs.nixlore.dev> <29396.patch.8e557ed2c58e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cx_Freeze: 4.3.4 -> 5.3.2
+Date: Fri, 15 Sep 2017 00:32:13 +0000
+Message-ID: <29407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#discussion_r139041858
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29407
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-> @@ -63,6 +63,21 @@ fi
->  
->  extraAfter+=($NIX_@infixSalt@_LDFLAGS_AFTER)
->  
-> +# Choose 32-bit dynamic linker if needed
-> +if [ -e @out@/nix-support/dynamic-linker-m32 ]; then
-> +    prev=
-> +    for p in ${params+"${params[@]}"}; do
+###### Motivation for this change
+fixes build failures.
 
-It was determined to be valuable not to iterate over params more times than necessary. Could you merge this loop into the next one? (It has already merged two cases, `[ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ]` and `[ "$NIX_@infixSalt@_SET_BUILD_ID" = 1 ]`.)
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29407
+base-commit: 0d12d040e7d3bf35cb6ef428148968c184b4f9c7
