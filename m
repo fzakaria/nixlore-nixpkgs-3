@@ -1,31 +1,27 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tinydns: default data to empty string
-Date: Sat, 16 Sep 2017 01:48:37 +0000
-Message-ID: <29450.patch.735b41c34f78@nixpkgs.nixlore.dev>
-In-Reply-To: <29450@nixpkgs.nixlore.dev>
-References: <29450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] client-ip-echo: init at 0.1.0.1
+Date: Sat, 16 Sep 2017 01:50:32 +0000
+Message-ID: <29451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29450/commits/735b41c34f78dc7781cd85d0be6636239af78c4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29451
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(not strictly required to start the service)
----
- nixos/modules/services/networking/tinydns.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Things done
 
-diff --git a/nixos/modules/services/networking/tinydns.nix b/nixos/modules/services/networking/tinydns.nix
-index a60a820a09e5..184888ef05da 100644
---- a/nixos/modules/services/networking/tinydns.nix
-+++ b/nixos/modules/services/networking/tinydns.nix
-@@ -15,6 +15,7 @@ with lib;
- 
-       data = mkOption {
-         type = types.lines;
-+        default = "";
-         description = "The DNS data to serve, in the format described by tinydns-data(8)";
-       };
- 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29451
+base-commit: 222e18698a5a6b92085d7ed1b307e74878a00c8e
