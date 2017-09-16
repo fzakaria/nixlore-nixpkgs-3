@@ -1,107 +1,34 @@
-From: "Samuel Leathers" <sam@appliedtrust.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] internetarchive: 0.8.3 -> 1.7.2
-Date: Sat, 16 Sep 2017 23:26:49 +0000
-Message-ID: <29484.patch.80625b601263@nixpkgs.nixlore.dev>
-In-Reply-To: <29484@nixpkgs.nixlore.dev>
-References: <29484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] interruptingcow: 0.6 -> 0.7
+Date: Sat, 16 Sep 2017 23:36:48 +0000
+Message-ID: <29485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29484/commits/80625b6012637544a1a11567b13c8361d4bb9266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29485
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../internetarchive/default.nix               | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +--------
- 2 files changed, 49 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/internetarchive/default.nix
+###### Motivation for this change
+fixes build.
 
-diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
-new file mode 100644
-index 000000000000..ff077bd1b01e
---- /dev/null
-+++ b/pkgs/development/python-modules/internetarchive/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, pytest, six, clint, pyyaml, docopt
-+, requests, jsonpatch, args, schema, responses, backports_csv }:
-+
-+buildPythonPackage rec {
-+
-+  pname = "internetarchive";
-+  version = "1.7.2";
-+  name = "${pname}-${version}";
-+
-+  # Can't use pypi, data files for tests missing
-+  src = fetchFromGitHub {
-+    owner = "jjjake";
-+    repo = "internetarchive";
-+    rev = "v${version}";
-+    sha256 = "1cijagy22qi8ydrvizqmi1whnc3qr94yk0910lwgpxjywcygggir";
-+  };
-+    # It is hardcoded to specific versions, I don't know why.
-+    preConfigure = ''
-+        sed "s/schema>=.*/schema>=0.4.0',/" -i setup.py
-+        sed "/backports.csv/d" -i setup.py
-+    '';
-+
-+    #phases = [ "unpackPhase" "configurePhase" "installPhase" "fixupPhase" "installCheckPhase" ];
-+    buildInputs = [ pytest responses ];
-+    propagatedBuildInputs = [
-+      six
-+      clint
-+      pyyaml
-+      docopt
-+      requests
-+      jsonpatch
-+      args
-+      schema
-+      backports_csv
-+    ];
-+
-+    # Tests disabled because ia binary doesn't exist when tests run
-+    doCheck = false;
-+
-+    checkPhase = "pytest tests";
-+
-+
-+  meta = with stdenv.lib; {
-+      description = "A python wrapper for the various Internet Archive APIs";
-+    homepage = https://github.com/jjjake/internetarchive;
-+    license = licenses.agpl3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99175c0c66c9..0c2505842cdd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6380,27 +6380,7 @@ in {
-     };
-   };
- 
--  internetarchive = let ver = "0.8.3"; in buildPythonPackage rec {
--    name = "internetarchive-${ver}";
--
--    src = pkgs.fetchurl {
--      url = "https://github.com/jjjake/internetarchive/archive/v${ver}.tar.gz";
--      sha256 = "0j3l13zvbx50j66l6pnf8y8y8m6gk1sc3yssvfd2scvmv4gnmm8n";
--    };
--
--    # It is hardcoded to specific versions, I don't know why.
--    preConfigure = ''
--        sed 's/==/>=/' -i setup.py
--    '';
--
--    buildInputs = with self; [ pytest ];
--    propagatedBuildInputs = with self; [ six clint pyyaml docopt requests jsonpatch args ];
--
--    meta = with stdenv.lib; {
--      description = "A python wrapper for the various Internet Archive APIs";
--      homepage = "https://github.com/jjjake/internetarchive";
--    };
--  };
-+  internetarchive = callPackage ../development/python-modules/internetarchive {};
- 
-   jsbeautifier = callPackage ../development/python-modules/jsbeautifier {};
- 
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29485
+base-commit: 222e18698a5a6b92085d7ed1b307e74878a00c8e
