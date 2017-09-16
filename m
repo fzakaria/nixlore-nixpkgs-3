@@ -1,38 +1,60 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] internetarchive: 0.8.3 -> 1.7.2
-Date: Sat, 16 Sep 2017 23:26:46 +0000
-Message-ID: <29484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] schema: init at 0.6.6
+Date: Sat, 16 Sep 2017 23:26:47 +0000
+Message-ID: <29484.patch.c8f55331df05@nixpkgs.nixlore.dev>
+In-Reply-To: <29484@nixpkgs.nixlore.dev>
+References: <29484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29484/commits/c8f55331df053170885b62d92d03dca0d09aeabe
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes build failures.
-
-Tests are disabled because they fail when trying to Popen the `ia` binary that's installed. If I disable tests, I can manually run the `ia` binary without any issues. Happy to enable tests if someone can point me in the right direction to make the binary exist when the tests run.
-
-Adds backports.csv and schema modules from pypi as dependencies.
-
-related to #28643
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/schema/default.nix         | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/schema/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29484
-base-commit: 222e18698a5a6b92085d7ed1b307e74878a00c8e
+diff --git a/pkgs/development/python-modules/schema/default.nix b/pkgs/development/python-modules/schema/default.nix
+new file mode 100644
+index 000000000000..2c57ce295825
+--- /dev/null
++++ b/pkgs/development/python-modules/schema/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchPypi, pytest }:
++
++buildPythonPackage rec {
++
++  pname = "schema";
++  version = "0.6.6";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1lw28j9w9vxyigg7vkfkvi6ic9lgjkdnfvnxdr7pklslqvzmk2vm";
++  };
++
++  checkInputs = [ pytest ];
++
++  meta = with stdenv.lib; {
++    description = "Library for validating Python data structures";
++    homepage = https://github.com/keleshev/schema;
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1d16a39d2650..0adde3c5589e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8044,6 +8044,8 @@ in {
+     };
+   };
+ 
++  schema = callPackage ../development/python-modules/schema {};
++
+   svg-path = buildPythonPackage rec {
+     name = "svg.path-${version}";
+     version = "2.0b1";
