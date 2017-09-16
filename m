@@ -1,15 +1,32 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gmime3: init; notmuch: use gmime3
-Date: Sat, 16 Sep 2017 10:16:01 +0000
-Message-ID: <29439.c329959652@nixpkgs.nixlore.dev>
-In-Reply-To: <29439@nixpkgs.nixlore.dev>
-References: <29439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeswitch: fix build
+Date: Sat, 16 Sep 2017 10:17:37 +0000
+Message-ID: <29463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29439#issuecomment-329959652
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29463
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+###### Motivation for this change
+
+The latest build seems to be picking up `as` instead of `yasm`for its assembler
+Forcing it to use `yasm` fixes the build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29463
+base-commit: 2d3886262ec6970e40d82286b2675c45d2e5b7ae
