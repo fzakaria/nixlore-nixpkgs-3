@@ -1,31 +1,37 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "Georges Dubus" <georges.dubus@soundcloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nox: 0.0.5 -> 0.0.6
-Date: Sat, 16 Sep 2017 18:33:57 +0000
-Message-ID: <29477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nox: 0.0.5 -> 0.0.6
+Date: Sat, 16 Sep 2017 18:33:58 +0000
+Message-ID: <29477.patch.ccb3cd9ee545@nixpkgs.nixlore.dev>
+In-Reply-To: <29477@nixpkgs.nixlore.dev>
+References: <29477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29477/commits/ccb3cd9ee5456aedf2f46db7433e21a0fc920e62
 X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29477
-base-commit: 818008573373c8c0a8118b7b024346e9aa2232a0
+diff --git a/pkgs/tools/package-management/nox/default.nix b/pkgs/tools/package-management/nox/default.nix
+index bba7c3d7fa69..f12af074d412 100644
+--- a/pkgs/tools/package-management/nox/default.nix
++++ b/pkgs/tools/package-management/nox/default.nix
+@@ -2,12 +2,12 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   name = "nox-${version}";
+-  version = "0.0.5";
++  version = "0.0.6";
+   namePrefix = "";
+ 
+   src = fetchurl {
+     url = "mirror://pypi/n/nix-nox/nix-nox-${version}.tar.gz";
+-    sha256 = "1kwrkp7njxn2sqmmzy5d33d07gawbw2ab2bmfjz0y1r23z9iadf2";
++    sha256 = "1qcbhdnhdhhv7q6cqdgv0q55ic8fk18526zn2yb12x9r1s0lfp9z";
+   };
+ 
+   buildInputs = [ pythonPackages.pbr git ];
