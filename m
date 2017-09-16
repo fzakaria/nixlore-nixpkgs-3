@@ -1,15 +1,34 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ixgbevf: Suspected impurity
-Date: Sat, 16 Sep 2017 01:34:04 +0000
-Message-ID: <29448.c329936397@nixpkgs.nixlore.dev>
-In-Reply-To: <29448@nixpkgs.nixlore.dev>
-References: <29448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discogs_client: 2.0.2 -> 2.2.0
+Date: Sat, 16 Sep 2017 01:46:53 +0000
+Message-ID: <29449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29448#issuecomment-329936397
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29449
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And I suspect that what it's doing is some kind of autodetection, for what installed kernels it has to configure itself or something like that.
+###### Motivation for this change
+fixes build for discogs_client.
+
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29449
+base-commit: eb2f321e11a48eb2041fe7aabd150ca98360d6a6
