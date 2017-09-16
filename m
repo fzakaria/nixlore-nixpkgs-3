@@ -1,31 +1,19 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb: fixup postStart script to handle TLS
-Date: Sat, 16 Sep 2017 16:10:28 +0000
-Message-ID: <29475.patch.f2d835d7d74d@nixpkgs.nixlore.dev>
-In-Reply-To: <29475@nixpkgs.nixlore.dev>
-References: <29475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests: move kernel-params & sysctl test to misc
+Date: Sat, 16 Sep 2017 16:15:06 +0000
+Message-ID: <29462.r63206728@nixpkgs.nixlore.dev>
+In-Reply-To: <29462@nixpkgs.nixlore.dev>
+References: <29462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29475/commits/f2d835d7d74dc932f38764ce4b7e2e43e92e7c23
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29462#pullrequestreview-63206728
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/influxdb.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/databases/influxdb.nix b/nixos/modules/services/databases/influxdb.nix
-index 9ffe9fdea2ce..eeab33309fda 100644
---- a/nixos/modules/services/databases/influxdb.nix
-+++ b/nixos/modules/services/databases/influxdb.nix
-@@ -171,7 +171,7 @@ in
-         if [ "$(id -u)" = 0 ]; then chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}; fi
-       '';
-       postStart = mkBefore ''
--        until ${pkgs.curl.bin}/bin/curl -s -o /dev/null 'http://127.0.0.1${toString configOptions.http.bind-address}'/ping; do
-+        until ${pkgs.curl.bin}/bin/curl -s -o /dev/null ${if configOptions.http.https-enabled then "-k https" else "http"}://127.0.0.1${toString configOptions.http.bind-address}/ping; do
-           sleep 1;
-         done
-       '';
+Much better, thanks!
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
