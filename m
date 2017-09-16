@@ -1,35 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
-Date: Sat, 16 Sep 2017 22:58:34 +0000
-Message-ID: <29392.c329999871@nixpkgs.nixlore.dev>
-In-Reply-To: <29392@nixpkgs.nixlore.dev>
-References: <29392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] internetarchive: 0.8.3 -> 1.7.2
+Date: Sat, 16 Sep 2017 23:26:46 +0000
+Message-ID: <29484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-329999871
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29484
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried wrapping polari but for some reason it tries to find the library in `$out/lib` instead of `$out/lib/polari` where it is stored:
-```
- $ result/bin/polari 
+###### Motivation for this change
+fixes build failures.
 
-** (.:12632): WARNING **: Failed to load shared library '/nix/store/mlfxkrkkw8kxp9kr4qmf99dmd5mrcfnz-polari-3.26.0/lib/libpolari-1.0.so' referenced by the typelib: /nix/store/mlfxkrkkw8kxp9kr4qmf99dmd5mrcfnz-polari-3.26.0/lib/libpolari-1.0.so: cannot open shared object file: No such file or directory
+Tests are disabled because they fail when trying to Popen the `ia` binary that's installed. If I disable tests, I can manually run the `ia` binary without any issues. Happy to enable tests if someone can point me in the right direction to make the binary exist when the tests run.
 
-(.:12632): Gjs-WARNING **: JS ERROR: Error: Unsupported type void, deriving from fundamental void
-@resource:///org/gnome/Polari/js/mainWindow.js:117:1
-@resource:///org/gnome/Polari/js/application.js:12:7
-@resource:///org/gnome/Polari/js/main.js:18:7
-start@resource:///org/gnome/gjs/modules/package.js:205:5
-@<main>:1:1
+Adds backports.csv and schema modules from pypi as dependencies.
 
-** Message: Execution of start() threw exception: JS_EvaluateScript() failed
-```
-Edit: I am running the following code to make sure there are no libraries missing from rpath:
-```fish
-for elf in result/bin/.*-wrapped result/libexec/.*-wrapped result/lib/**.so
-    ldd -r "$elf" | grep 'not found'
-end
-```
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29484
+base-commit: 222e18698a5a6b92085d7ed1b307e74878a00c8e
