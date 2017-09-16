@@ -1,22 +1,27 @@
-From: "mattcode55" <mattcode55@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: 0.10.3.1 -> 0.11.0.0
-Date: Sat, 16 Sep 2017 11:25:58 +0000
-Message-ID: <29464.rc139284474@nixpkgs.nixlore.dev>
-In-Reply-To: <29464.patch.4a24a2ba93a3@nixpkgs.nixlore.dev>
-References: <29464@nixpkgs.nixlore.dev> <29464.patch.4a24a2ba93a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add modules for tinydns and dnscache from djbdns
+Date: Sat, 16 Sep 2017 11:27:32 +0000
+Message-ID: <29450.rc139284498@nixpkgs.nixlore.dev>
+In-Reply-To: <29450.patch.a80ef5b88a20@nixpkgs.nixlore.dev>
+References: <29450@nixpkgs.nixlore.dev> <29450.patch.a80ef5b88a20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29464#discussion_r139284474
-X-GitHub-Login: mattcode55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29450#discussion_r139284498
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/monero/default.nix b/pkgs/applications/misc/monero/default.nix
-> @@ -30,7 +30,6 @@ stdenv.mkDerivation {
->          bin/monerod \
->          bin/monero-blockchain-export \
->          bin/monero-blockchain-import \
-> -        bin/monero-utils-deserialize \
+> diff --git a/pkgs/tools/networking/djbdns/default.nix b/pkgs/tools/networking/djbdns/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    cd $out;
+> +    tar xzvf ${manSrc};
+> +    for n in 1 5 8; do
+> +      mkdir -p man/man$n;
+> +      mv -iv djbdns-man/*.$n man/man$n;
+> +    done;
+> +    rm -rv djbdns-man;
+> +  '';
 
-Just to justify removing this line, `monero-utils-deserialize` isn't built by default after monero-project/monero@71e2876033e0a5a814f464cad4b1f2459f3ec395.
+What about `meta`? Do you want to maintain this package?
