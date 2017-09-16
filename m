@@ -1,17 +1,16 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spamassassin: sa-learn command does not work
-Date: Sat, 16 Sep 2017 16:27:44 +0000
-Message-ID: <29414.c329978902@nixpkgs.nixlore.dev>
-In-Reply-To: <29414@nixpkgs.nixlore.dev>
-References: <29414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmd & ldc: Fix bootstrap dmd to build with sandboxing of nixUnstable and fix dmd to build on Darwin; Disable check phases of dmd and ldc because of sandboxing problem
+Date: Sat, 16 Sep 2017 16:43:14 +0000
+Message-ID: <29469.c329979905@nixpkgs.nixlore.dev>
+In-Reply-To: <29469@nixpkgs.nixlore.dev>
+References: <29469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29414#issuecomment-329978902
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29469#issuecomment-329979905
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti the more i think about your problem the more i think we should link to the `environment` used in `spamd` from /etc/spamassassin so you can just use that. it will also be consistent with what you had been using up to now.
-
-so what solution would you prefer?
+I don't see how I install nixUnstable the most comfortable way.
+I cloned the Nix repository and currently building from source but I doubt that this is the way to go.
