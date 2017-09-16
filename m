@@ -1,15 +1,26 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Important CVE regarding bluethooth exploit
-Date: Sat, 16 Sep 2017 04:56:25 +0000
-Message-ID: <29289.c329945919@nixpkgs.nixlore.dev>
-In-Reply-To: <29289@nixpkgs.nixlore.dev>
-References: <29289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
+Date: Sat, 16 Sep 2017 05:06:48 +0000
+Message-ID: <29396.rc139278694@nixpkgs.nixlore.dev>
+In-Reply-To: <29396@nixpkgs.nixlore.dev>
+References: <29396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29289#issuecomment-329945919
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#discussion_r139278694
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is anyone on this one?
+> diff --git a/pkgs/build-support/binutils-wrapper/ld-wrapper.sh b/pkgs/build-support/binutils-wrapper/ld-wrapper.sh
+> @@ -67,8 +67,16 @@ declare -a libDirs
+>  declare -A libs
+>  relocatable=
+>  
+> -# Find all -L... switches for rpath, and relocatable flags for build id.
+> -if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ] || [ "$NIX_@infixSalt@_SET_BUILD_ID" = 1 ]; then
+> +# Two tasks:
+> +#
+> +#   1. Find all -L... switches for rpath, and relocatable flags for build id.
+
+These cases are not related, so if you enumerate the cases, these should be 1 and 2.
