@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aspellWithDicts: use a single env
-Date: Sat, 16 Sep 2017 11:07:10 +0000
-Message-ID: <29465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aspellWithDicts: use a single env
+Date: Sat, 16 Sep 2017 11:07:11 +0000
+Message-ID: <29465.patch.91f7042aa09e@nixpkgs.nixlore.dev>
+In-Reply-To: <29465@nixpkgs.nixlore.dev>
+References: <29465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29465/commits/91f7042aa09eb7488267a01a68c46bab05d8515e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +26,61 @@ single tree of symbolic references to both the binary and the
 dictionaries so that its possible to find the dictionaries with the API.
 Furthermore, the binary is wrapped so it can still find the dictionaries
 as well.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/aspell/aspell-with-dicts.nix    | 37 +++++++++----------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29465
-base-commit: cfbac1beb4a4dc56e64c02608e2ef074682b397a
+diff --git a/pkgs/development/libraries/aspell/aspell-with-dicts.nix b/pkgs/development/libraries/aspell/aspell-with-dicts.nix
+index 96acfe6c2a88..0739ad333df3 100644
+--- a/pkgs/development/libraries/aspell/aspell-with-dicts.nix
++++ b/pkgs/development/libraries/aspell/aspell-with-dicts.nix
+@@ -4,8 +4,7 @@
+ { aspell
+ , aspellDicts
+ , makeWrapper
+-, symlinkJoin
+-, runCommand
++, buildEnv
+ }:
+ 
+ f:
+@@ -14,22 +13,20 @@ let
+   # Dictionaries we want
+   dicts = f aspellDicts;
+ 
+-  # A tree containing the dictionaries
+-  dictEnv = symlinkJoin {
+-    name = "aspell-dicts";
+-    paths = dicts;
+-  };
+-
+-in runCommand "aspell-env" {
++in buildEnv {
++  name = "aspell-env";
+   buildInputs = [ makeWrapper ];
+-} ''
+-  # Construct wrappers in /bin
+-  mkdir -p $out/bin
+-  pushd "${aspell}/bin"
+-  for prg in *; do
+-    if [ -f "$prg" ]; then
+-      makeWrapper "${aspell}/bin/$prg" "$out/bin/$prg" --set ASPELL_CONF "dict-dir ${dictEnv}/lib/aspell"
+-    fi
+-  done
+-  popd
+-''
++  paths = [ aspell ] ++ dicts;
++  postBuild = ''
++    # Construct wrappers in /bin
++    unlink "$out/bin"
++    mkdir -p "$out/bin"
++    pushd "${aspell}/bin"
++    for prg in *; do
++      if [ -f "$prg" ]; then
++        makeWrapper "${aspell}/bin/$prg" "$out/bin/$prg" --set ASPELL_CONF "dict-dir $out/lib/aspell"
++      fi
++    done
++    popd
++  '';
++}
+\ No newline at end of file
