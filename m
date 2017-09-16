@@ -1,32 +1,27 @@
-From: "Thomas Mader" <thomas.mader@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ldc: Disable check phase because some tests are not working if build has sandboxing enabled
-Date: Sat, 16 Sep 2017 12:32:09 +0000
-Message-ID: <29469.patch.59cdc2564cec@nixpkgs.nixlore.dev>
-In-Reply-To: <29469@nixpkgs.nixlore.dev>
-References: <29469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trollius: fix tests
+Date: Sat, 16 Sep 2017 12:33:37 +0000
+Message-ID: <29444.rc139285603@nixpkgs.nixlore.dev>
+In-Reply-To: <29444.patch.720bfb85603e@nixpkgs.nixlore.dev>
+References: <29444@nixpkgs.nixlore.dev> <29444.patch.720bfb85603e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29469/commits/59cdc2564cec4b5f681a5c625aa951350244315b
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29444#discussion_r139285603
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ldc/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/trollius/default.nix b/pkgs/development/python-modules/trollius/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +  # Some of the tests fail on darwin with `error: AF_UNIX path too long'
+> +  # because of the *long* path names for sockets
+> +  patchPhase = lib.optionalString stdenv.isDarwin ''
+> +      sed -i -e "s|test_create_ssl_unix_connection|skip_test_create_ssl_unix_connection|" tests/test_events.py
+> +      sed -i -e "s|test_create_unix_connection|skip_test_create_unix_connection|" tests/test_events.py
+> +      sed -i -e "s|test_create_unix_connection|skip_test_create_unix_connection|" tests/test_events.py
+> +      sed -i -e "s|test_create_unix_connection|skip_test_create_unix_connection|" tests/test_events.py
 
-diff --git a/pkgs/development/compilers/ldc/default.nix b/pkgs/development/compilers/ldc/default.nix
-index 22d2923897cd..4be275318887 100644
---- a/pkgs/development/compilers/ldc/default.nix
-+++ b/pkgs/development/compilers/ldc/default.nix
-@@ -81,7 +81,8 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "DMD=$DMD" ];
- 
--  doCheck = true;
-+  # disable check phase because some tests are not working with sandboxing
-+  doCheck = false;
- 
-   checkPhase = ''
-       ctest -j $NIX_BUILD_CORES -V DMD=$DMD
+why are those lines repeated?
