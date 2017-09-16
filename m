@@ -1,17 +1,36 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update GNU Emacs to version 25.3 to fix a serious security vulnerability
-Date: Sat, 16 Sep 2017 21:55:50 +0000
-Message-ID: <29287.c329997177@nixpkgs.nixlore.dev>
-In-Reply-To: <29287@nixpkgs.nixlore.dev>
-References: <29287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: allow compilers to specify unsupported hardening modes
+Date: Sat, 16 Sep 2017 22:02:25 +0000
+Message-ID: <29483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29287#issuecomment-329997177
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29483
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm, it may be worth to add the following labels to this issuse:
-* `1.severity: security`
-* `9.needs: port to stable`
+Fixes: 0fd7ef61b2 ('clang_34: Disable hardening bits (#28543)')
+Fixes #28543
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @abbradar @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29483
+base-commit: 2c557e1663edeaa685e6e292f7acf71f510fffb9
