@@ -1,84 +1,79 @@
 From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] urlgrabber: 3.9.1 -> 3.10.2
-Date: Sat, 16 Sep 2017 04:17:12 +0000
-Message-ID: <29455.patch.5f6a20f2918d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python_fedora: 0.5.5 -> 0.9.0
+Date: Sat, 16 Sep 2017 04:17:13 +0000
+Message-ID: <29455.patch.3693aa614179@nixpkgs.nixlore.dev>
 In-Reply-To: <29455@nixpkgs.nixlore.dev>
 References: <29455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29455/commits/5f6a20f2918d9bcde87fc720b3e00a501835970b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29455/commits/3693aa614179a228c5e5fe366f9a6d379ad3ab2e
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/urlgrabber/default.nix     | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +-----------------
- 2 files changed, 25 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/urlgrabber/default.nix
+ .../python-modules/python_fedora/default.nix  | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +--------------
+ 2 files changed, 24 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python_fedora/default.nix
 
-diff --git a/pkgs/development/python-modules/urlgrabber/default.nix b/pkgs/development/python-modules/urlgrabber/default.nix
+diff --git a/pkgs/development/python-modules/python_fedora/default.nix b/pkgs/development/python-modules/python_fedora/default.nix
 new file mode 100644
-index 000000000000..f399f4d426ee
+index 000000000000..7ab698ecd084
 --- /dev/null
-+++ b/pkgs/development/python-modules/urlgrabber/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pycurl, isPy3k }:
++++ b/pkgs/development/python-modules/python_fedora/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, kitchen, requests, bunch, paver
++, six, munch, urllib3, beautifulsoup4, openidc-client, lockfile }:
 +
 +buildPythonPackage rec {
-+  pname = "urlgrabber";
-+  version = "3.10.2";
-+  name  = "${pname}-${version}";
-+
-+  disabled = isPy3k;
++  pname = "python-fedora";
++  version = "0.9.0";
++  name = "python-fedora-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0w1h7hlsq406bxfy2pn4i9bd003bwl0q9b7p03z3g6yl0d21ddq5";
++    sha256 = "0sf468scw52sw9pzxrnmqs54rix9c4fp1mi2r5k5n7mgjrmf6j0x";
 +  };
-+
-+  propagatedBuildInputs = [ pycurl ];
++  propagatedBuildInputs = [ kitchen requests bunch paver lockfile
++    six munch urllib3 beautifulsoup4 openidc-client ];
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = "urlgrabber.baseurl.org";
-+    license = licenses.lgpl2Plus;
-+    description = "Python module for downloading files";
-+    maintainers = with maintainers; [ qknight ];
++    description = "Python Fedora Module";
++    homepage = https://github.com/fedora-infra/python-fedora;
++    license = licenses.lgpl2;
++    maintainers = with maintainers; [ mornfall ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f5fa56f829a4..362c0d2c7a37 100644
+index 362c0d2c7a37..668c64a57e17 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22523,28 +22523,7 @@ in {
+@@ -17695,24 +17695,7 @@ in {
      };
    };
  
--  urlgrabber =  buildPythonPackage rec {
--    name = "urlgrabber-3.9.1";
--    disabled = isPy3k;
+-  python_fedora = buildPythonPackage (rec {
+-    version = "0.5.5";
+-    name = "python-fedora-${version}";
+-    meta.maintainers = with maintainers; [ mornfall ];
 -
 -    src = pkgs.fetchurl {
--      url = "http://urlgrabber.baseurl.org/download/${name}.tar.gz";
--      sha256 = "4437076c8708e5754ea04540e46c7f4f233734ee3590bb8a96389264fb0650d0";
+-      url = "mirror://pypi/p/python-fedora/${name}.tar.gz";
+-      sha256 = "15m8lvbb5q4rg508i4ah8my872qrq5xjwgcgca4d3kzjv2x6fhim";
 -    };
--
--    # error: invalid command 'test'
+-    propagatedBuildInputs = with self; [ kitchen requests bunch paver six munch urllib3
+-      beautifulsoup4 ];
 -    doCheck = false;
 -
--    propagatedBuildInputs = with self; [ pycurl ];
--
--    meta = {
--      homepage = "urlgrabber.baseurl.org";
--      license = licenses.lgpl2Plus;
--      description = "Python module for downloading files";
--      maintainers = with maintainers; [ qknight ];
--    };
--  };
--
-+  urlgrabber = callPackage ../development/python-modules/urlgrabber {};
+-    # https://github.com/fedora-infra/python-fedora/issues/140
+-    preBuild = ''
+-      sed -i '4,15d' setup.py
+-    '';
+-  });
++  python_fedora = callPackage ../development/python-modules/python_fedora/default.nix {};
  
-   urwid = buildPythonPackage (rec {
-     name = "urwid-1.3.1";
+   python-simple-hipchat = callPackage ../development/python-modules/python-simple-hipchat {};
+   python_simple_hipchat = self.python-simple-hipchat;
