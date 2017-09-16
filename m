@@ -1,27 +1,26 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim module: allow to set global vimrc
-Date: Sat, 16 Sep 2017 04:06:17 +0000
-Message-ID: <28925.rc139277640@nixpkgs.nixlore.dev>
-In-Reply-To: <28925.rc136718537@nixpkgs.nixlore.dev>
-References: <28925@nixpkgs.nixlore.dev> <28925.rc136718537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker module: add overlay to kernelModule if overlay is storage driver
+Date: Sat, 16 Sep 2017 04:07:32 +0000
+Message-ID: <28924.rc139277659@nixpkgs.nixlore.dev>
+In-Reply-To: <28924.rc136718579@nixpkgs.nixlore.dev>
+References: <28924@nixpkgs.nixlore.dev> <28924.rc136718579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28925#discussion_r139277640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28924#discussion_r139277659
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
-> @@ -12,12 +12,25 @@ in {
-> [...]
-> +      default = "";
-> +      description = ''
-> +        Global vimrc configuration
->        '';
->      };
->    };
+> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+> @@ -185,6 +184,11 @@ in
 >  
->    config = mkIf cfg.defaultEditor {
+>          startAt = optional cfg.autoPrune.enable cfg.autoPrune.dates;
+>        };
+> +
+> +      boot.kernelModules =
+> +        (optional (
+> +          cfg.storageDriver == "overlay" || cfg.storageDriver == "overlay2"
+> +        ) "overlay");
 
-Good point, will fix that.
+Hmm It did not work for me, I should check again.
