@@ -1,17 +1,15 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X Windows freezes on launch since upgrading to 17.03
-Date: Sat, 16 Sep 2017 06:27:33 +0000
-Message-ID: <29290.c329949554@nixpkgs.nixlore.dev>
-In-Reply-To: <29290@nixpkgs.nixlore.dev>
-References: <29290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namecoin service: fix typo
+Date: Sat, 16 Sep 2017 06:38:22 +0000
+Message-ID: <29436.merged.1505543902@nixpkgs.nixlore.dev>
+In-Reply-To: <29436@nixpkgs.nixlore.dev>
+References: <29436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29290#issuecomment-329949554
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29436
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thought so. :confused:
-
-Anyway, by the way, are you sure that `/path/to/.Xmodmap` exists? Because if not, it may just be that the `displayManager.sessionCommands` are not being completed. But then if that was the case, xterm should not be starting.. so I'm unfortunately out of ideas of what it could be, sorry. :disappointed:
+Merged into master as 7af36040e80c500679a58ff0549a1b582cc740fa.
