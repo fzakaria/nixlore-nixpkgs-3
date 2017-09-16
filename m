@@ -1,15 +1,15 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 17.09
-Date: Sat, 16 Sep 2017 10:18:59 +0000
-Message-ID: <28643.c329959778@nixpkgs.nixlore.dev>
-In-Reply-To: <28643@nixpkgs.nixlore.dev>
-References: <28643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterbridge, modules/matterbridge: init at 1.1.0
+Date: Sat, 16 Sep 2017 12:43:36 +0000
+Message-ID: <28892.merged.1505565816@nixpkgs.nixlore.dev>
+In-Reply-To: <28892@nixpkgs.nixlore.dev>
+References: <28892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28643#issuecomment-329959778
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28892
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-freeswitch will be fixed by #29463
+Merged into master as c0616a323401a8b1c9d8a1581a20494a96fd11f4.
