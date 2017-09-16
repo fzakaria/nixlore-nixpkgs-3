@@ -1,19 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enchant fails to find aspellWithDicts dictionaries
-Date: Sat, 16 Sep 2017 14:20:31 +0000
-Message-ID: <29429.c329971303@nixpkgs.nixlore.dev>
-In-Reply-To: <29429@nixpkgs.nixlore.dev>
-References: <29429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-cffi: fix test failures when using clang
+Date: Sat, 16 Sep 2017 14:35:23 +0000
+Message-ID: <29471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29429#issuecomment-329971303
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29471
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@01mf02 you can pass 
-```
-nixos-rebuild switch -I nixpkgs=https://github.com/FRidh/nixpkgs/archive/aspell.tar.gz)
-```
- with your original config; no need to import.
+###### Motivation for this change
+
+Should unblock nixpkgs-unstable, since nox depends on cffi.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29471
+base-commit: 1adaad1371658a91257be287aa0fbeebf7f6020a
