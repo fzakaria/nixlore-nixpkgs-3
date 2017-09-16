@@ -1,39 +1,60 @@
 From: "mingchuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] opencc: build shared library and programs
-Date: Sat, 16 Sep 2017 09:23:11 +0000
-Message-ID: <29460.patch.ccdccf146098@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] marisa: init at 0.2.4
+Date: Sat, 16 Sep 2017 09:23:12 +0000
+Message-ID: <29460.patch.2ab2b885c5c0@nixpkgs.nixlore.dev>
 In-Reply-To: <29460@nixpkgs.nixlore.dev>
 References: <29460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29460/commits/ccdccf14609877885c33ae46534b519dcb7c16d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29460/commits/2ab2b885c5c0655f41d65362067f89d45bd85e03
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/opencc/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/marisa/default.nix | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/libraries/marisa/default.nix
 
-diff --git a/pkgs/tools/text/opencc/default.nix b/pkgs/tools/text/opencc/default.nix
-index 62206c6c7914..b0805b4f768a 100644
---- a/pkgs/tools/text/opencc/default.nix
-+++ b/pkgs/tools/text/opencc/default.nix
-@@ -9,10 +9,14 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ cmake python ];
- 
--  cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=OFF"
-+  makeFlags = [
-+    # let intermediate tools find intermediate library
-+    "LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$(CURDIR)/src"
-   ];
- 
-+  # Parallel building occasionaly fails with: Error copying file "/tmp/nix-build-opencc-1.0.5.drv-0/OpenCC-ver.1.0.5/build/src/libopencc.so.1.0.0" to "/tmp/nix-build-opencc-1.0.5.drv-0/OpenCC-ver.1.0.5/build/src/tools".
-+  enableParallelBuilding = false;
+diff --git a/pkgs/development/libraries/marisa/default.nix b/pkgs/development/libraries/marisa/default.nix
+new file mode 100644
+index 000000000000..5e4de2b4e1ca
+--- /dev/null
++++ b/pkgs/development/libraries/marisa/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl }:
 +
-   meta = with stdenv.lib; {
-     homepage = https://github.com/BYVoid/OpenCC;
-     license = licenses.asl20;
++stdenv.mkDerivation rec {
++  name = "marisa-${version}";
++  version = "0.2.4";
++
++  src = fetchurl {
++    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/marisa-trie/marisa-${version}.tar.gz";
++    sha256 = "1cwzf8hr348zihkiy0qckx0n6rxg7sy113xhbslb1irw1pvs99v7";
++  };
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    homepage    = https://code.google.com/p/marisa-trie/;
++    description = "Static and space-efficient trie data structure library";
++    license     = licenses.bsd3;
++    maintainers = with maintainers; [ mingchuan ];
++    platforms   = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1c930a769f1..8c89a23e37dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9748,6 +9748,8 @@ with pkgs;
+ 
+   mapnik = callPackage ../development/libraries/mapnik { };
+ 
++  marisa = callPackage ../development/libraries/marisa {};
++
+   matio = callPackage ../development/libraries/matio { };
+ 
+   mbedtls = callPackage ../development/libraries/mbedtls { };
