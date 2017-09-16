@@ -1,33 +1,37 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idea-community: 2017.2.2 -> 2017.2.4
-Date: Sat, 16 Sep 2017 14:54:37 +0000
-Message-ID: <29473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idea-community: 2017.2.2 -> 2017.2.4
+Date: Sat, 16 Sep 2017 14:54:38 +0000
+Message-ID: <29473.patch.7d1ac07e9b97@nixpkgs.nixlore.dev>
+In-Reply-To: <29473@nixpkgs.nixlore.dev>
+References: <29473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29473/commits/7d1ac07e9b9782b8da65ecf8ff97d60380015f40
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I've been using 2017.2.4 for the last three days and I did not notice any problems or regressions.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29473
-base-commit: 21e135c8bd13af0bac0077364bed91d9a759edc2
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 95f3c0801d2a..35cb482110a6 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -268,12 +268,12 @@ in
+ 
+   idea-community = buildIdea rec {
+     name = "idea-community-${version}";
+-    version = "2017.2.2"; /* updated by script */
++    version = "2017.2.4";
+     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
+     license = stdenv.lib.licenses.asl20;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
+-      sha256 = "c719af3d538bef23d061ef62d4acbf503198ff62322a3c0c5b3c38ab7ac36c4f"; /* updated by script */
++      sha256 = "179nqzgbb76pyr48faca6k69v32m5kvx66i2apih95g54sd1xgva";
+     };
+     wmClass = "jetbrains-idea-ce";
+     update-channel = "IDEA_Release";
