@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostapd/wpa_supplicant: update urls
-Date: Sat, 16 Sep 2017 11:16:17 +0000
-Message-ID: <29467.c329962344@nixpkgs.nixlore.dev>
-In-Reply-To: <29467@nixpkgs.nixlore.dev>
-References: <29467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jscoverage: fix build with gcc6
+Date: Sat, 16 Sep 2017 11:20:39 +0000
+Message-ID: <29423.merged.1505560839@nixpkgs.nixlore.dev>
+In-Reply-To: <29423@nixpkgs.nixlore.dev>
+References: <29423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29467#issuecomment-329962344
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29423
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mguentner, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Krofek, @bluescreen303 and @wkennington to be potential reviewers.
+Merged into master as 7ffea453b80ea1f221db2bcad148d252cb7f8767.
