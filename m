@@ -1,36 +1,35 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tinc: Fix tinc cli wrapper for tinc 1.0
-Date: Sat, 16 Sep 2017 20:28:53 +0000
-Message-ID: <29479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tinc: Fix tinc cli wrapper for tinc 1.0. tinc prior to 1.1 doesn't have the `tinc` executable, and `tincd` isn't of any use while the daemon already runs.
+Date: Sat, 16 Sep 2017 20:28:54 +0000
+Message-ID: <29479.patch.8cea87c1eb10@nixpkgs.nixlore.dev>
+In-Reply-To: <29479@nixpkgs.nixlore.dev>
+References: <29479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29479/commits/8cea87c1eb10fef013dbcea3d1fcb938b6ee5a8f
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tinc 1.0 only has the `tincd` executable, while tinc 1.1 has `tinc`.
-
-###### Motivation for this change
-When using stable tinc instead of the (default) pre-release, the nixos/tinc module currently breaks on master as well as the 17.09 branch. I try to fix that with this patch. The issue was introduced in 00512470ec241949148b61e1c120fa76d685cf9a
-
-@volth Could you take a look?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/tinc.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29479
-base-commit: a2a9b53e772b65d20a7a8cf767ca59afcf6c44d2
+diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
+index 7a786b54ccbb..d5db328310c1 100644
+--- a/nixos/modules/services/networking/tinc.nix
++++ b/nixos/modules/services/networking/tinc.nix
+@@ -199,8 +199,10 @@ in
+         buildInputs = [ pkgs.makeWrapper ];
+         buildCommand = ''
+           mkdir -p $out/bin
+-          ${concatStringsSep "\n" (mapAttrsToList (network: data: ''
+-              makeWrapper ${data.package}/bin/tinc "$out/bin/tinc.${network}" --add-flags "--pidfile=/run/tinc.${network}.pid"
++          ${concatStringsSep "\n" (mapAttrsToList (network: data:
++            optionalString (versionAtLeast data.package.version "1.1pre") ''
++              makeWrapper ${data.package}/bin/tinc "$out/bin/tinc.${network}" \
++                --add-flags "--pidfile=/run/tinc.${network}.pid"
+             '') cfg.networks)}
+         '';
+       };
