@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cache.nixos.org is down
-Date: Sat, 16 Sep 2017 08:56:06 +0000
-Message-ID: <29389.c329955937@nixpkgs.nixlore.dev>
-In-Reply-To: <29389@nixpkgs.nixlore.dev>
-References: <29389@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
+Date: Sat, 16 Sep 2017 08:58:06 +0000
+Message-ID: <29392.c329956048@nixpkgs.nixlore.dev>
+In-Reply-To: <29392@nixpkgs.nixlore.dev>
+References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29389#issuecomment-329955937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-329956048
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The link I posted is a complete implementation that has been tested, I believe, though it's *not* merged in the official nix repository.  [Here we discussed](https://github.com/NixIPFS/infrastructure/issues/1#issuecomment-300299468) approximate sizes of the channels (I have no numbers first-hand).
+Do they not support building without meson anymore?  (until we find a real solution for meson)
