@@ -1,15 +1,21 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chromium: 60.0.3112.90 -> 61.0.3163.79 [security]
-Date: Sat, 16 Sep 2017 09:58:40 +0000
-Message-ID: <29335.c329958833@nixpkgs.nixlore.dev>
-In-Reply-To: <29335@nixpkgs.nixlore.dev>
-References: <29335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/tests: move kernel-params & sysctl test to misc
+Date: Sat, 16 Sep 2017 10:01:11 +0000
+Message-ID: <29462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29335#issuecomment-329958833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29462
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice :)
+###### Motivation for this change
+
+I believe this gives basically the same coverage as before (now also exercising mutable sysctl) while avoiding the fairly expensive vm runs.
+
+cc @NeQuissimus @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29462
+base-commit: 03fa6965ad7738bec6bb606deebf3a337f6ab291
