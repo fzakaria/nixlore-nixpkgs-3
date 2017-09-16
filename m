@@ -1,15 +1,17 @@
-From: "eskimor" <eskimor@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix coturn to also come properly up if dhcpcd is used.
-Date: Sat, 16 Sep 2017 09:18:44 +0000
-Message-ID: <29415.c329956980@nixpkgs.nixlore.dev>
-In-Reply-To: <29415@nixpkgs.nixlore.dev>
-References: <29415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo: 1.14.10 -> 1.15.8
+Date: Sat, 16 Sep 2017 09:20:18 +0000
+Message-ID: <29458.c329957043@nixpkgs.nixlore.dev>
+In-Reply-To: <29458@nixpkgs.nixlore.dev>
+References: <29458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29415#issuecomment-329956980
-X-GitHub-Login: eskimor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29458#issuecomment-329957043
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The docs only say, not to use it to liberally in order for not delaying the boot. If coturn just won't work correctly otherwise, I would not say that's to liberal.
+Oh I didn't know that, but I guess that explains why they seem to have two sets of releases. That's fair enough, but I'm curious is there any particular reason for keeping it on the stable 1.14.x, other than just stability? This latest release brings emoji (color glyph) support so I felt that feature was significant enough for an immediate update.
+
+Closing in favour of waiting for a 1.14.x release.
