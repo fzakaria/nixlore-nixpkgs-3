@@ -1,60 +1,60 @@
 From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] schema: init at 0.6.6
-Date: Sat, 16 Sep 2017 23:26:47 +0000
-Message-ID: <29484.patch.c8f55331df05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] backports.csv: init at 1.0.5
+Date: Sat, 16 Sep 2017 23:26:48 +0000
+Message-ID: <29484.patch.d8848c0202e0@nixpkgs.nixlore.dev>
 In-Reply-To: <29484@nixpkgs.nixlore.dev>
 References: <29484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29484/commits/c8f55331df053170885b62d92d03dca0d09aeabe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29484/commits/d8848c0202e06b23953754446d900fd021fd6080
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/schema/default.nix         | 21 +++++++++++++++++++
+ .../python-modules/backports_csv/default.nix  | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/schema/default.nix
+ create mode 100644 pkgs/development/python-modules/backports_csv/default.nix
 
-diff --git a/pkgs/development/python-modules/schema/default.nix b/pkgs/development/python-modules/schema/default.nix
+diff --git a/pkgs/development/python-modules/backports_csv/default.nix b/pkgs/development/python-modules/backports_csv/default.nix
 new file mode 100644
-index 000000000000..2c57ce295825
+index 000000000000..5f2e90e50b8d
 --- /dev/null
-+++ b/pkgs/development/python-modules/schema/default.nix
++++ b/pkgs/development/python-modules/backports_csv/default.nix
 @@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pytest }:
++{ stdenv, buildPythonPackage, fetchPypi, future }:
 +
 +buildPythonPackage rec {
 +
-+  pname = "schema";
-+  version = "0.6.6";
++  pname = "backports.csv";
++  version = "1.0.5";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1lw28j9w9vxyigg7vkfkvi6ic9lgjkdnfvnxdr7pklslqvzmk2vm";
++    sha256 = "1imzbrradkfn8s2m1qcimyn74dn1mz2p3j381jljn166rf2i6hlc";
 +  };
 +
-+  checkInputs = [ pytest ];
++  propogatedBuildInputs = [ future ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Library for validating Python data structures";
-+    homepage = https://github.com/keleshev/schema;
-+    license = licenses.mit;
++    description = "Backport of Python 3 csv module";
++    homepage = https://github.com/ryanhiebert;
++    license = licenses.psfl;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1d16a39d2650..0adde3c5589e 100644
+index 0adde3c5589e..99175c0c66c9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8044,6 +8044,8 @@ in {
-     };
-   };
+@@ -133,6 +133,8 @@ in {
  
-+  schema = callPackage ../development/python-modules/schema {};
+   # packages defined elsewhere
+ 
++  backports_csv = callPackage ../development/python-modules/backports_csv {};
 +
-   svg-path = buildPythonPackage rec {
-     name = "svg.path-${version}";
-     version = "2.0b1";
+   bap = callPackage ../development/python-modules/bap {
+     bap = pkgs.ocamlPackages_4_02.bap;
+   };
