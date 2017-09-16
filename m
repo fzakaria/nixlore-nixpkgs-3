@@ -1,23 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jirkadanek" <jirkadanek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-cffi: fix test failures when using clang
-Date: Sat, 16 Sep 2017 14:45:05 +0000
-Message-ID: <29471.rc139288124@nixpkgs.nixlore.dev>
-In-Reply-To: <29471.rc139288067@nixpkgs.nixlore.dev>
-References: <29471@nixpkgs.nixlore.dev> <29471.rc139288067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idea-community: 2017.2.2 -> 2017.2.4
+Date: Sat, 16 Sep 2017 14:54:37 +0000
+Message-ID: <29473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29471#discussion_r139288124
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29473
+X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
-> @@ -13,15 +13,14 @@ if isPyPy then null else buildPythonPackage rec {
->    propagatedBuildInputs = [ libffi pycparser ];
->    buildInputs = [ pytest ];
->  
-> -  patchPhase = ''
-> -    substituteInPlace testing/cffi0/test_ownlib.py --replace "gcc" "cc"
+###### Motivation for this change
 
-even when optional? Hmm, yea I think you're right.
+I've been using 2017.2.4 for the last three days and I did not notice any problems or regressions.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29473
+base-commit: 21e135c8bd13af0bac0077364bed91d9a759edc2
