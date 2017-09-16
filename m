@@ -1,38 +1,35 @@
-From: "Samuel Leathers" <sam@appliedtrust.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] marionette-harness: disable for python 3
-Date: Sat, 16 Sep 2017 20:45:41 +0000
-Message-ID: <29480.patch.af21ae3e2f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <29480@nixpkgs.nixlore.dev>
-References: <29480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spideroak: fix crash due to zlib version mismatch
+Date: Sat, 16 Sep 2017 21:01:33 +0000
+Message-ID: <29481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29480/commits/af21ae3e2f2c7b261d2a2c3107116eadfa6c0fc6
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29481
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/marionette-harness/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Fixes #23960
 
-diff --git a/pkgs/development/python-modules/marionette-harness/default.nix b/pkgs/development/python-modules/marionette-harness/default.nix
-index da8949f9f6e4..fbdd13a7f385 100644
---- a/pkgs/development/python-modules/marionette-harness/default.nix
-+++ b/pkgs/development/python-modules/marionette-harness/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , buildPythonPackage
- , fetchPypi
-+, isPy3k
- , mozprofile
- , mozversion
- , moztest
-@@ -15,6 +16,7 @@ buildPythonPackage rec {
-   pname = "marionette-harness";
-   version = "4.1.0";
-   name = "${pname}-${version}";
-+  disabled = isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
+###### Motivation for this change
+
+spideroak crashes on startup
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29481
+base-commit: afc0218ecdefc905cd034c5bdfd369739fa5bc80
