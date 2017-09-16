@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeswitch: fix build
-Date: Sat, 16 Sep 2017 10:17:39 +0000
-Message-ID: <29463.c329959715@nixpkgs.nixlore.dev>
-In-Reply-To: <29463@nixpkgs.nixlore.dev>
-References: <29463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] network-manager: 1.6.2 -> 1.8.2
+Date: Sat, 16 Sep 2017 10:20:29 +0000
+Message-ID: <29375.c329959850@nixpkgs.nixlore.dev>
+In-Reply-To: <29375@nixpkgs.nixlore.dev>
+References: <29375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29463#issuecomment-329959715
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29375#issuecomment-329959850
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@womfoo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vcunat, @globin and @viric to be potential reviewers.
+Thanks, I wasn't sure what to do about that!
