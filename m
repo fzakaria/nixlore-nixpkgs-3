@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quodlibet: 2.6.3 -> 3.9.1
-Date: Sun, 17 Sep 2017 07:10:18 +0000
-Message-ID: <29404.rc139303482@nixpkgs.nixlore.dev>
+Date: Sun, 17 Sep 2017 07:11:13 +0000
+Message-ID: <29404.rc139303502@nixpkgs.nixlore.dev>
 In-Reply-To: <29404.rc139303457@nixpkgs.nixlore.dev>
 References: <29404@nixpkgs.nixlore.dev> <29404.rc139303457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29404#discussion_r139303482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29404#discussion_r139303502
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "A bridge between the Python and Objective-C programming languages";
 > +    license = stdenv.lib.licenses.mit;
 
-That's irrelevant. I got this evaluation error on NixOS. `stdenv` is not passed in.
+Yea, its a common error. Happens to me as well.
