@@ -1,12 +1,12 @@
 From: "sauyon" <sauyon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quodlibet: 2.6.3 -> 3.9.1
-Date: Sun, 17 Sep 2017 07:09:08 +0000
-Message-ID: <29404.rc139303470@nixpkgs.nixlore.dev>
+Date: Sun, 17 Sep 2017 07:09:43 +0000
+Message-ID: <29404.rc139303475@nixpkgs.nixlore.dev>
 In-Reply-To: <29404.rc139303457@nixpkgs.nixlore.dev>
 References: <29404@nixpkgs.nixlore.dev> <29404.rc139303457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29404#discussion_r139303470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29404#discussion_r139303475
 X-GitHub-Login: sauyon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "A bridge between the Python and Objective-C programming languages";
 > +    license = stdenv.lib.licenses.mit;
 
-can't, don't have a mac :/
+actually I could've caught that... added licenses after building, whoops.
