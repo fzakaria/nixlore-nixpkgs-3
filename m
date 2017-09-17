@@ -1,17 +1,50 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt applications fail due to xcb plugin mismatch
-Date: Sun, 10 Sep 2017 15:25:03 +0000
-Message-ID: <24256.c328349797@nixpkgs.nixlore.dev>
-In-Reply-To: <24256@nixpkgs.nixlore.dev>
-References: <24256@nixpkgs.nixlore.dev>
+Subject: Re: LUKS single-password unlock
+Date: Sun, 17 Sep 2017 00:11:34 +0000
+Message-ID: <24386.c330002928@nixpkgs.nixlore.dev>
+In-Reply-To: <24386@nixpkgs.nixlore.dev>
+References: <24386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24256#issuecomment-328349797
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24386#issuecomment-330002928
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was running it as ./result/bin/tribler (so not installed at all).
+@CMCDragonkai @mickours you might be able to do something like this:
 
-Unfortunately, that is not expected to work. I don't know how to make programs work from the store while also integrating correctly into desktop environments like KDE or LXDE. (This is a really terrible trade-off and I will entertain any suggestion to fix it.) A work-around is to set `QT_QPA_PLATFORM_PLUGIN_PATH` in `shellHook` so that at least `nix-shell` will work.
+```
+boot.initrd.luks.devices = [
+  {
+    name = "root";
+    device = "/dev/disk/by-uuid/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
+  }
+  {
+    name = "crypto_zfs_00";
+    device = "/dev/disk/by-uuid/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
+    keyFile = "/mnt-root/root/tank.keyfile";
+  }
+  {
+    name = "crypto_zfs_01";
+    device = "/dev/disk/by-uuid/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
+    keyFile = "/mnt-root/root/tank.keyfile";
+  }
+];
+
+systemd.generator-packages = [
+  pkgs.systemd-cryptsetup-generator
+];
+
+environment.etc = {
+  "crypttab" = {
+    enable = true;
+    text = ''
+      crypto_zfs_00 UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx /mnt-root/root/tank.keyfile luks
+      crypto_zfs_01 UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx /mnt-root/root/tank.keyfile luks
+    '';
+  };
+};
+```
+
+I only realised that `/mnt-root` was a thing after reading this: https://github.com/NixOS/nixpkgs/pull/29343
