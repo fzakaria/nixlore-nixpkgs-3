@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "moaxcp" <moaxcp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_client: 3.1.4 -> 3.1.6
-Date: Sun, 17 Sep 2017 15:59:58 +0000
-Message-ID: <29500.c330058525@nixpkgs.nixlore.dev>
-In-Reply-To: <29500@nixpkgs.nixlore.dev>
-References: <29500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obnam: 1.21 -> 1.22
+Date: Sun, 17 Sep 2017 16:06:27 +0000
+Message-ID: <29501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29500#issuecomment-330058525
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29501
+X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bkchr, thanks for your PR! By analyzing the history of the files in this pull request, we identified @nathanielbaxter, @domenkozar and @edolstra to be potential reviewers.
+###### Motivation for this change
+
+Update to latest version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29501
+base-commit: ea1d5e9c7a054eb4ec2660e144133bdbb58a0ae0
