@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matterbridge, modules/matterbridge: init at 1.1.0
-Date: Sun, 17 Sep 2017 13:17:56 +0000
-Message-ID: <28892.c330043323@nixpkgs.nixlore.dev>
-In-Reply-To: <28892@nixpkgs.nixlore.dev>
-References: <28892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: gmime3: init at 3.0.1
+Date: Sun, 17 Sep 2017 17:49:50 +0000
+Message-ID: <28796.c330065479@nixpkgs.nixlore.dev>
+In-Reply-To: <28796@nixpkgs.nixlore.dev>
+References: <28796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28892#issuecomment-330043323
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28796#issuecomment-330065479
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have built it successfully a few days ago, but then I've collected garbage. @ryantm, if you still have an archive that hashes to the old hash, it would be interesting to see.
+Has been merged elsewhere
