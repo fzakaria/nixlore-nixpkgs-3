@@ -1,15 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-nginx-module: 0.10.5 -> 0.10.10
-Date: Sun, 17 Sep 2017 09:50:00 +0000
-Message-ID: <29393.merged.1505641800@nixpkgs.nixlore.dev>
-In-Reply-To: <29393@nixpkgs.nixlore.dev>
-References: <29393@nixpkgs.nixlore.dev>
+Subject: Re: Enchant fails to find aspellWithDicts dictionaries
+Date: Sun, 17 Sep 2017 09:50:06 +0000
+Message-ID: <29429.c330032894@nixpkgs.nixlore.dev>
+In-Reply-To: <29429@nixpkgs.nixlore.dev>
+References: <29429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29393
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29429#issuecomment-330032894
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6437b1c00e61265beb23034fb936dc7973a4b039.
+> Out of curiosity, is it possible to integrate single packages like I wanted to do with import in configuration.nix?
+
+You can indeed import Nix expressions, however, if you want to import packages from say another Nixpkgs version/tree, then you best import that Nixpkgs, and then the correct attribute from that set.
+
+Fixed with #29465 so closing.
