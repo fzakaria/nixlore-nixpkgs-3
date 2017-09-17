@@ -1,34 +1,68 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python pies: remove packages
-Date: Sun, 17 Sep 2017 01:39:04 +0000
-Message-ID: <29487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python pies: remove packages
+Date: Sun, 17 Sep 2017 01:39:05 +0000
+Message-ID: <29487.patch.0f0aeed803b2@nixpkgs.nixlore.dev>
+In-Reply-To: <29487@nixpkgs.nixlore.dev>
+References: <29487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29487/commits/0f0aeed803b296278c675b09653450af6f0ee733
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pies python package: https://pypi.python.org/pypi/pies/ has been deprecated by it's owner (renamed github repo to deprecated.pies) I don't see any dependencies in nixos on it, so we should just remove it.
-
-related to #28643
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 39 ------------------------------
+ 1 file changed, 39 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29487
-base-commit: 222e18698a5a6b92085d7ed1b307e74878a00c8e
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1d16a39d2650..de2b6e4bc730 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7155,45 +7155,6 @@ in {
+ 
+   phpserialize = callPackage ../development/python-modules/phpserialize { };
+ 
+-  pies = buildPythonPackage rec {
+-    name = "pies-2.6.5";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pies/${name}.tar.gz";
+-      sha256 = "d8d6ae4faa0a7da5d634ad8c6ca4bb22b70ad53bb7ecd91af23d490fcd2a88e8";
+-    };
+-
+-    deps = if !isPy3k then [ self.pies2overrides self.enum34 ]
+-           else if isPy33 then [ self.enum34 ]
+-           else [];
+-
+-    propagatedBuildInputs = deps;
+-
+-    meta = {
+-      description = "The simplest way to write one program that runs on both Python 2 and Python 3";
+-      homepage = https://github.com/timothycrosley/pies;
+-      license = licenses.mit;
+-    };
+-  };
+-
+-  pies2overrides = buildPythonPackage rec {
+-    name = "pies2overrides-2.6.5";
+-    disabled = isPy3k;
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pies2overrides/${name}.tar.gz";
+-      sha256 = "2a91445afc7f692bdbabfbf00d3defb1d47ad7825eb568a6464359758ab35763";
+-    };
+-
+-    propagatedBuildInputs = with self; [ ipaddress ];
+-
+-    meta = {
+-      description = "Defines override classes that should be included with pies only if running on Python2";
+-      homepage = https://github.com/timothycrosley/pies;
+-      license = licenses.mit;
+-    };
+-  };
+-
+   plotly = callPackage ../development/python-modules/plotly { };
+ 
+   podcastparser = callPackage ../development/python-modules/podcastparser { };
