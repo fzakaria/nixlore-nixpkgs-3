@@ -1,27 +1,31 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roswell: init at version 17.9.10.82
-Date: Sun, 17 Sep 2017 17:30:14 +0000
-Message-ID: <29478.rc139316312@nixpkgs.nixlore.dev>
-In-Reply-To: <29478.rc139316067@nixpkgs.nixlore.dev>
-References: <29478@nixpkgs.nixlore.dev> <29478.rc139316067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abcm2ps: init at 8.13.15
+Date: Sun, 17 Sep 2017 17:40:33 +0000
+Message-ID: <29502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29478#discussion_r139316312
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29502
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/roswell/default.nix b/pkgs/development/tools/misc/roswell/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    sha256 = "1064lj5hy70j7nkf46h7pg5yvksgaj3k9aha7gp09hd826857q4m";
-> +  };
-> +
-> +  preConfigure = ''
-> +    sh bootstrap
-> +  '';
-> +
-> +  nativeBuildInputs = [ autoconf automake curl ];
+###### Motivation for this change
 
-Probably, if it is referenced at runtime. Now, it won't actually matter unless build and host platform differ (and are incompatible, in which case curl would crash when invoked on the host machine).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29502
+base-commit: 64d8f4f97241992c96e38514ee453fb42195a5e1
