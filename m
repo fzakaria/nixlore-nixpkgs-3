@@ -1,10 +1,12 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awesome: specify version
-Date: Sun, 17 Sep 2017 23:10:46 +0000
-Message-ID: <29510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awesome: specify version
+Date: Sun, 17 Sep 2017 23:10:47 +0000
+Message-ID: <29510.patch.824b30a7158e@nixpkgs.nixlore.dev>
+In-Reply-To: <29510@nixpkgs.nixlore.dev>
+References: <29510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29510/commits/824b30a7158e7ada6b3018859c1d9ed17e2bc8e8
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,21 +21,19 @@ out what features they can use.
 
 This change overrides the version for the build from the
 derivations' `version` attribute.
-
-###### Motivation for this change
-
-See above. The first occurrence of an extension that depended on
-awesome's version detection: https://github.com/deficient/calendar/pull/3
-
-###### Things done
-
-- Built on platform(s)
-   - [x] NixOS
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @ndowens
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29510
-base-commit: 018a5ae2f4e01c0e7ccd63a58c308082387fc73b
+ pkgs/applications/window-managers/awesome/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+index a441de5ed19f..ec73150a5069 100644
+--- a/pkgs/applications/window-managers/awesome/default.nix
++++ b/pkgs/applications/window-managers/awesome/default.nix
+@@ -39,6 +39,7 @@ with luaPackages; stdenv.mkDerivation rec {
+                   xcbutilxrm ];
+ 
+   #cmakeFlags = "-DGENERATE_MANPAGES=ON";
++  cmakeFlags = "-DOVERRIDE_VERSION=${version}";
+ 
+   LD_LIBRARY_PATH = "${stdenv.lib.makeLibraryPath [ cairo pango gobjectIntrospection ]}";
+   GI_TYPELIB_PATH = "${pango.out}/lib/girepository-1.0";
