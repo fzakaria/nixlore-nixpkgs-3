@@ -1,27 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add modules for tinydns and dnscache from djbdns
-Date: Sun, 17 Sep 2017 09:31:30 +0000
-Message-ID: <29450.rc139306050@nixpkgs.nixlore.dev>
-In-Reply-To: <29450.patch.735b41c34f78@nixpkgs.nixlore.dev>
-References: <29450@nixpkgs.nixlore.dev> <29450.patch.735b41c34f78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pfix-srsd: add module
+Date: Sun, 17 Sep 2017 09:34:04 +0000
+Message-ID: <29452.rc139306087@nixpkgs.nixlore.dev>
+In-Reply-To: <29452.patch.0ece5fc50933@nixpkgs.nixlore.dev>
+References: <29452@nixpkgs.nixlore.dev> <29452.patch.0ece5fc50933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29450#discussion_r139306050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29452#discussion_r139306087
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tinydns.nix b/nixos/modules/services/networking/tinydns.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/nixos/modules/services/mail/pfix-srsd.nix b/nixos/modules/services/mail/pfix-srsd.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +    };
+> +      };
 > +
-> +    systemd.services.tinydns = {
-> +      description = "djbdns tinydns server";
-> +      wantedBy = [ "multi-user.target" ];
-> +      path = with pkgs; [ daemontools djbdns ];
-> +      preStart = ''
-> +        rm -rf /var/lib/tinydns;
+> +      domain = mkOption {
+> +        description = "The domain for which to enable srs";
+> +      };
+> +
+> +      secret = mkOption {
+> +        description = "The secret data used to encode the SRS address";
 
-If the data is nuked on every startup, is there a benefit to allocating a static uid?
+How important is it that this remains secret? If at all, consider not copying it into the store.
