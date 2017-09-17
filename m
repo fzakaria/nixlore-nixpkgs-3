@@ -1,27 +1,36 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add modules for tinydns and dnscache from djbdns
-Date: Sun, 17 Sep 2017 00:57:59 +0000
-Message-ID: <29450.rc139298874@nixpkgs.nixlore.dev>
-In-Reply-To: <29450.rc139284498@nixpkgs.nixlore.dev>
-References: <29450@nixpkgs.nixlore.dev> <29450.rc139284498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] logilab_common: 0.63.2 -> 1.4.1
+Date: Sun, 17 Sep 2017 01:16:34 +0000
+Message-ID: <29486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29450#discussion_r139298874
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29486
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/djbdns/default.nix b/pkgs/tools/networking/djbdns/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    cd $out;
-> +    tar xzvf ${manSrc};
-> +    for n in 1 5 8; do
-> +      mkdir -p man/man$n;
-> +      mv -iv djbdns-man/*.$n man/man$n;
-> +    done;
-> +    rm -rv djbdns-man;
-> +  '';
+###### Motivation for this change
+fixes logilab_constraint build.
 
-Sorry, forgot to add that -- fixed in new commits!
+related to #28643
+
+Attempted to get tests working, but tests require a library not in nixos that hasn't been updated for python 3.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29486
+base-commit: 222e18698a5a6b92085d7ed1b307e74878a00c8e
