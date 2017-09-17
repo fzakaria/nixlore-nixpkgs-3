@@ -1,15 +1,28 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZHF for darwin 17.09
-Date: Sun, 17 Sep 2017 19:33:13 +0000
-Message-ID: <29221.c330077560@nixpkgs.nixlore.dev>
-In-Reply-To: <29221@nixpkgs.nixlore.dev>
-References: <29221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools.pullImage: use skopeo to pull the image
+Date: Sun, 17 Sep 2017 19:38:09 +0000
+Message-ID: <29302.rc139319312@nixpkgs.nixlore.dev>
+In-Reply-To: <29302.rc138626374@nixpkgs.nixlore.dev>
+References: <29302@nixpkgs.nixlore.dev> <29302.rc138626374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29221#issuecomment-330077560
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29302#discussion_r139319312
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, I forgot about hydraPlatforms.
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -30,7 +30,20 @@ rec {
+> [...]
+>  
+> -  pullImage = callPackage ./pull.nix {};
+> +  pullImage =
+> +    let
+> +      nameReplace = name: builtins.replaceStrings ["/" ":"] ["-" "-"] name;
+> +    in
+> +      # For simplicity we only support sha256.
+> +      { imageName, imageTag ? "latest", imageId ? "${imageName}:${imageTag}"
+
+Thanks.
+And I've open #29505 to continue the discussion :)
