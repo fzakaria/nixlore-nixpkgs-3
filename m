@@ -1,15 +1,17 @@
-From: "alicebob" <alicebob@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add buildGo19Package and use as default
-Date: Sun, 17 Sep 2017 11:39:14 +0000
-Message-ID: <29411.closed.1505648354@nixpkgs.nixlore.dev>
-In-Reply-To: <29411@nixpkgs.nixlore.dev>
-References: <29411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostapd/wpa_supplicant: update urls
+Date: Sun, 17 Sep 2017 11:40:13 +0000
+Message-ID: <29467.c330038016@nixpkgs.nixlore.dev>
+In-Reply-To: <29467@nixpkgs.nixlore.dev>
+References: <29467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29411
-X-GitHub-Login: alicebob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29467#issuecomment-330038016
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(Redirects in my browser :) 
+
+It's nice to use https when it is available, seeing as you're updating the urls anyway.
