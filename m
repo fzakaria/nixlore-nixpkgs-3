@@ -1,17 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clashes between Python 2 and Python 3 packages in `nix-shell`
-Date: Sun, 17 Sep 2017 13:29:37 +0000
-Message-ID: <29496.c330044293@nixpkgs.nixlore.dev>
-In-Reply-To: <29496@nixpkgs.nixlore.dev>
-References: <29496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add modules for tinydns and dnscache from djbdns
+Date: Sun, 17 Sep 2017 13:35:01 +0000
+Message-ID: <29450.rc139310647@nixpkgs.nixlore.dev>
+In-Reply-To: <29450.rc139306050@nixpkgs.nixlore.dev>
+References: <29450@nixpkgs.nixlore.dev> <29450.rc139306050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29496#issuecomment-330044293
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29450#discussion_r139310647
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suspect it is because of how nix-shell is manipulating the PYTHONPATH. 
+> diff --git a/nixos/modules/services/networking/tinydns.nix b/nixos/modules/services/networking/tinydns.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    };
+> +
+> +    systemd.services.tinydns = {
+> +      description = "djbdns tinydns server";
+> +      wantedBy = [ "multi-user.target" ];
+> +      path = with pkgs; [ daemontools djbdns ];
+> +      preStart = ''
+> +        rm -rf /var/lib/tinydns;
 
-Which is why the use of `nix-shell` like that is no longer recommended. The manual also shows examples on how to use `python.withPackages`. I recommend you use that instead.
+I think not, but I didn't realize until I saw @Mic92's commits that it was even _possible_ to _not_ allocate a static uid.  :)  Will look into it.
