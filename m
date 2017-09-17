@@ -1,17 +1,52 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "01mf02" <01mf02@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixcloud.email:_a_simple_yet_powerful_abstracti?= =?utf-8?q?on_for_a_basic_mailser=E2=80=A6?=
-Date: Sun, 17 Sep 2017 10:41:07 +0000
-Message-ID: <29366.c330035079@nixpkgs.nixlore.dev>
-In-Reply-To: <29366@nixpkgs.nixlore.dev>
-References: <29366@nixpkgs.nixlore.dev>
+Subject: Aspell returns an empty dictionary list
+Date: Sun, 17 Sep 2017 10:49:20 +0000
+Message-ID: <29492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29366#issuecomment-330035079
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29492
+X-GitHub-Login: 01mf02
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting email right is extremely hard, and the solution will not be in improving the separate pieces as these were not designed as a whole but are scattered everywhere. As an accomplished user, I find having a reproducible integrated solution in NixOS that embodies all best practices would be an extremely valuable building block. I just got a mail from someone asking me literally today. 
+## Issue description
 
-Using a namespace other than services.email does makes sens, so that people can educate themselves of the risk of this being abandoned at some point - but it is open source, so anyone can pick it up. I'd love this to be part of the NixOS experience of users as soon as possible in the most easy shape and form, because this is such a basic need of everyone. Look forward as well to see more features added by @qknight and @r-raymond, and willing to betatest and contribute.
+When requesting a list of available dictionaries from the aspell API, it searches for its dictionaries in the path where aspell was built, but not where the dictionaries actually are, thus always returning the empty list.
+The API unfortunately also seems to ignore the ASPELL_CONF environment variable when building the list of available dictionaries (see #29429).
+Note that it seems that the dictionaries are still found when requested explicitly. Therefore, I'm not sure whether this is not a bug in aspell. One workaround might be to build aspell with `dict-dir` being set to `/run/current-system/sw/lib/aspell`, but this might be a kind of hacky solution (and possibly only work with aspell-with-dicts?).
+
+This also impacts programs that depend on aspell, such as enchant and Claws Mail.
+
+### Steps to reproduce
+
+* Put something like `(aspellWithDicts (ps : with ps; [ cs de en fr it ]))` into your `systemPackages` (in `configuration.nix`).
+* Download and unpack [spell-test.tar.gz](https://github.com/NixOS/nixpkgs/files/1308989/spell-test.tar.gz).
+* Run `nix-build` in the `spell-test` directory.
+* Run `result/aspell-test` to see what happens when you use the default API -- no dictionaries should be found.
+* Run `result/aspell-test fix` to see what happens when you set the right dictionary path (via the aspell API) before using the default API -- more than zero dictionaries should be found.
+
+On my system, the output is:
+
+~~~
+[michi@nixos:~/spell-test]$ export | grep ASPELL_CONF
+declare -x ASPELL_CONF="dict-dir /run/current-system/sw/lib/aspell"
+
+[michi@nixos:~/spell-test]$ result/aspell-test 
+dict-dir = /nix/store/qhb8mq3cl1r6w5pvsr8p9zawkwl538bn-aspell-0.60.6.1/lib/aspell
+Dicts: 0
+
+[michi@nixos:~/spell-test]$ result/aspell-test fix
+Fixing dict-dir ...
+dict-dir = /run/current-system/sw/lib/aspell
+Dicts: 54
+~~~
+
+## Technical details
+
+System: NixOS: 17.09beta647.20e1833914 (Hummingbird)
+Nix version: 1.11.14
+Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29492
