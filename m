@@ -1,31 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gollum service: init
-Date: Sun, 17 Sep 2017 11:05:34 +0000
-Message-ID: <29476.rc139307745@nixpkgs.nixlore.dev>
-In-Reply-To: <29476.patch.16d4877396af@nixpkgs.nixlore.dev>
-References: <29476@nixpkgs.nixlore.dev> <29476.patch.16d4877396af@nixpkgs.nixlore.dev>
+Subject: Re: Aspell returns an empty dictionary list
+Date: Sun, 17 Sep 2017 11:08:23 +0000
+Message-ID: <29492.c330036296@nixpkgs.nixlore.dev>
+In-Reply-To: <29492@nixpkgs.nixlore.dev>
+References: <29492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29476#discussion_r139307745
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29492#issuecomment-330036296
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +
-> +    users.users.gollum = {
-> +      group = config.users.users.gollum.name;
-> +      description = "Gollum user";
-> +      createHome = false;
-> +    };
-> +
-> +    users.groups.gollum.name = config.users.users.gollum.name;
+~I thought it was fixed with 20e1833914b0594e53a1e59c8f4ed2d86ac544f6?~
 
-You can also do simply
-```nix
-let # for syntax hl, ignore
-users.groups.gollum = { };
-```
+OK, will have a look at this later.
