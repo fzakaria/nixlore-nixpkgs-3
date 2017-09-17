@@ -1,33 +1,36 @@
-From: "moaxcp" <moaxcp@users.noreply.github.com>
+From: "John Mercier" <moaxcp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obnam: 1.21 -> 1.22
-Date: Sun, 17 Sep 2017 16:06:27 +0000
-Message-ID: <29501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obnam: 1.21 -> 1.22
+Date: Sun, 17 Sep 2017 16:06:28 +0000
+Message-ID: <29501.patch.90e572f40adf@nixpkgs.nixlore.dev>
+In-Reply-To: <29501@nixpkgs.nixlore.dev>
+References: <29501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29501/commits/90e572f40adf8358531ed5888a902200b05f15da
 X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/obnam/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29501
-base-commit: ea1d5e9c7a054eb4ec2660e144133bdbb58a0ae0
+diff --git a/pkgs/tools/backup/obnam/default.nix b/pkgs/tools/backup/obnam/default.nix
+index 06c44aa2cd96..5e1d1ab30687 100644
+--- a/pkgs/tools/backup/obnam/default.nix
++++ b/pkgs/tools/backup/obnam/default.nix
+@@ -2,11 +2,11 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   name = "obnam-${version}";
+-  version = "1.21";
++  version = "1.22";
+ 
+   src = fetchurl rec {
+     url = "http://code.liw.fi/debian/pool/main/o/obnam/obnam_${version}.orig.tar.xz";
+-    sha256 = "0qlipsq50hca71zc0dp1mg9zs12qm0sbblw7qfzl0hj6mk2rv1by";
++    sha256 = "0z3absbcpdk8zmmi6n3vwmwyv0pnzy7lp1rcsymb292p04alcn3x";
+   };
+ 
+   buildInputs = [ pythonPackages.sphinx attr ];
