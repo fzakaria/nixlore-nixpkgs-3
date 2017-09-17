@@ -1,32 +1,41 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] logilab_common: 0.63.2 -> 1.4.1
-Date: Sun, 17 Sep 2017 13:56:09 +0000
-Message-ID: <29486.c330046838@nixpkgs.nixlore.dev>
-In-Reply-To: <29486@nixpkgs.nixlore.dev>
-References: <29486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] falkon: init at 2.1.2.1
+Date: Sun, 17 Sep 2017 13:57:02 +0000
+Message-ID: <29499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29486#issuecomment-330046838
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29499
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pylint definitely does. I ran it against some local python code and it
-output a bunch of stuff I was doing wrong :) As for astroid, I'm not that
-familiar with it but I was able to open python and `import astroid` after
-running nix-shell -p python36Packages.astroid -I nixpkgs=./
+###### Motivation for this change
 
-On Sun, Sep 17, 2017 at 3:05 AM Frederik Rietdijk <notifications@github.com>
-wrote:
+Falkon is the new name for ```qupzilla```.
 
-> Astroid and pylint still function?
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/29486#issuecomment-330025565>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAnvxcfggj-aJTRV4UuRK8FF5KOHotTaks5sjMSdgaJpZM4PaAM7>
-> .
->
+The version here is QupZila 2.1.2 + a few more commits from upstream that turn it into Falkon.
+
+Please note that there is an issue with qtwebengine and nouveau causing it to crash when using nouveau:
+https://bugs.launchpad.net/oxide/+bug/1499419 but it works with intel graphics.
+
+This is not falkon/qupzilla related!
+
+Further to #29488, @disassembler
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29499
+base-commit: 3db9841d3469ce08886f013c3d6a1827c04055de
