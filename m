@@ -1,23 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fcitx-engines.rime: init at 0.3.2
-Date: Sun, 17 Sep 2017 22:01:09 +0000
-Message-ID: <29460.rc139322350@nixpkgs.nixlore.dev>
-In-Reply-To: <29460.patch.d6b8ac6ca855@nixpkgs.nixlore.dev>
-References: <29460@nixpkgs.nixlore.dev> <29460.patch.d6b8ac6ca855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tcllib: 1.15 -> 1.18
+Date: Sun, 17 Sep 2017 22:07:48 +0000
+Message-ID: <29508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29460#discussion_r139322350
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29508
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
-> @@ -0,0 +1,23 @@
-> +{ stdenv, fetchurl, cmake, boost, glog, leveldb, marisa, opencc,
-> +  libyamlcpp, gmock }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "librime";
+###### Motivation for this change
 
-The `version` needs to be part of `name`.
+Update minor version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29508
+base-commit: 018a5ae2f4e01c0e7ccd63a58c308082387fc73b
