@@ -1,13 +1,13 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glusterfs service: add support for TLS communication
-Date: Sun, 17 Sep 2017 16:10:18 +0000
-Message-ID: <27340.rc139314369@nixpkgs.nixlore.dev>
+Date: Sun, 17 Sep 2017 16:12:02 +0000
+Message-ID: <27340.rc139314400@nixpkgs.nixlore.dev>
 In-Reply-To: <27340.rc139310975@nixpkgs.nixlore.dev>
 References: <27340@nixpkgs.nixlore.dev> <27340.rc139310975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27340#discussion_r139314369
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27340#discussion_r139314400
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,15 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      "ssl/glusterfs.key".source = cfg.tlsSettings.tlsKey;
 > +      "ssl/glusterfs.ca".source = cfg.tlsSettings.caCert;
 
-The original entry I have in my `configuration.nix`:
-
-```
-  services.glusterfs = {
-    enable = true;
-    tlsSettings = {
-      tlsKey = /home/pascal/ca/cleopatra-key.pem;
-      tlsPem = /home/pascal/ca/cleopatra.pem;
-      caCert = /home/pascal/ca/ca.pem; 
-    };
-  };
-```
+What if you enclose the paths in quotes, so they're treated as string literals and not paths (which will be added to the store on eval)?
