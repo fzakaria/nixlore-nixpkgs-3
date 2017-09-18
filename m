@@ -1,56 +1,65 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mesos test: fix python handling
-Date: Mon, 18 Sep 2017 03:33:39 +0000
-Message-ID: <29515.patch.30d09f717aa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] statically link protobuf (breaks build)
+Date: Mon, 18 Sep 2017 03:33:40 +0000
+Message-ID: <29515.patch.3fd496c1a2e0@nixpkgs.nixlore.dev>
 In-Reply-To: <29515@nixpkgs.nixlore.dev>
 References: <29515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29515/commits/30d09f717aa94a78105bff22da548b904887b394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29515/commits/3fd496c1a2e0965b31ba4b2a76c0a5425245bf8e
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still does not succeed but advances further
 ---
- nixos/tests/mesos.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../applications/networking/cluster/mesos/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/nixos/tests/mesos.nix b/nixos/tests/mesos.nix
-index 6e9af126f032..34671df047c8 100644
---- a/nixos/tests/mesos.nix
-+++ b/nixos/tests/mesos.nix
-@@ -56,9 +56,7 @@ import ./make-test.nix ({ pkgs, ...} : rec {
-     src = ./mesos_test.py;
-     phases = [ "installPhase" "fixupPhase" ];
-     installPhase = ''
--      mkdir $out
--      cp $src $out/mesos_test.py
--      chmod +x $out/mesos_test.py
-+      install -Dvm 0755 $src $out/bin/mesos_test.py
+diff --git a/pkgs/applications/networking/cluster/mesos/default.nix b/pkgs/applications/networking/cluster/mesos/default.nix
+index 712b1376845b..5d0f7a766218 100644
+--- a/pkgs/applications/networking/cluster/mesos/default.nix
++++ b/pkgs/applications/networking/cluster/mesos/default.nix
+@@ -54,6 +54,10 @@ in stdenv.mkDerivation rec {
+   propagatedBuildInputs = [
+     pythonProtobuf
+   ];
++
++  # note that we *must* statically link libprotobuf.
++  # if we dynamically link the lib, we get these errors:
++  # https://github.com/NixOS/nixpkgs/pull/19064#issuecomment-255082684
+   preConfigure = ''
+     # https://issues.apache.org/jira/browse/MESOS-6616
+     configureFlagsArray+=(
+@@ -64,10 +68,13 @@ in stdenv.mkDerivation rec {
+     # <sys/types.h> instead of <sys/sysmacros.h>
+     sed 1i'#include <sys/sysmacros.h>' -i src/linux/fs.cpp
+     sed 1i'#include <sys/sysmacros.h>' -i src/slave/containerizer/mesos/isolators/gpu/isolator.cpp
++
+     substituteInPlace 3rdparty/stout/include/stout/os/posix/chown.hpp \
+       --subst-var-by chown ${coreutils}/bin/chown
  
-       echo "done" > test.result
-       tar czf $out/test.tar.gz test.result
-@@ -74,18 +72,18 @@ import ./make-test.nix ({ pkgs, ...} : rec {
-       $master->waitForOpenPort(5050);
-       $slave->waitForOpenPort(5051);
+     substituteInPlace 3rdparty/stout/Makefile.am \
++      --replace "-lprotobuf" \
++                "${pythonProtobuf.protobuf}/lib/libprotobuf.so"
  
--      # is slave registred? 
-+      # is slave registered?
-       $master->waitUntilSucceeds("curl -s --fail http://master:5050/master/slaves".
-                                  " | grep -q \"\\\"hostname\\\":\\\"slave\\\"\"");
+     substituteInPlace 3rdparty/stout/include/stout/os/posix/fork.hpp \
+       --subst-var-by sh ${bash}/bin/bash
+@@ -94,6 +101,8 @@ in stdenv.mkDerivation rec {
+       --subst-var-by mesos-resolve $out/bin/mesos-resolve
  
--      # try to run docker image 
-+      # try to run docker image
-       $master->succeed("${pkgs.mesos}/bin/mesos-execute --master=master:5050".
-                        " --resources=\"cpus:0.1;mem:32\" --name=simple-docker".
-                        " --containerizer=mesos --docker_image=echo:latest".
-                        " --shell=true --command=\"echo done\" | grep -q TASK_FINISHED");
+     substituteInPlace src/python/native_common/ext_modules.py.in \
++      --replace "-lprotobuf" \
++                "${pythonProtobuf.protobuf}/lib/libprotobuf.so"
  
-       # simple command with .tar.gz uri
--      $master->succeed("${testFramework}/mesos_test.py master ".
-+      $master->succeed("${testFramework}/bin/mesos_test.py master ".
-                        "${testFramework}/test.tar.gz");
-     '';
- })
+     substituteInPlace src/slave/containerizer/mesos/isolators/gpu/volume.cpp \
+       --subst-var-by cp    ${coreutils}/bin/cp \
+@@ -117,6 +126,8 @@ in stdenv.mkDerivation rec {
+ 
+     substituteInPlace src/Makefile.am \
+       --subst-var-by mavenRepo ${mavenRepo} \
++      --replace "-lprotobuf" \
++                "${pythonProtobuf.protobuf}/lib/libprotobuf.so"
+ 
+   '' + lib.optionalString stdenv.isLinux ''
+ 
