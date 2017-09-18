@@ -1,15 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "sivteck" <sivteck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZHF for darwin 17.09
-Date: Mon, 18 Sep 2017 15:41:59 +0000
-Message-ID: <29221.c330264146@nixpkgs.nixlore.dev>
-In-Reply-To: <29221@nixpkgs.nixlore.dev>
-References: <29221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vcstool: init at 0.1.31
+Date: Mon, 18 Sep 2017 15:42:12 +0000
+Message-ID: <29533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29221#issuecomment-330264146
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29533
+X-GitHub-Login: sivteck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, let's use `hydraPlatforms`, so users can still optionally build them.
+Adds vcstool application. Initial work to get ROS2 packages on
+Nix
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29533
+base-commit: daf833316a3cfa2fe9bb41bd12b78fdedc45be4d
