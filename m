@@ -1,16 +1,17 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ipfs: workaround for upstream bug; other small fixes
-Date: Mon, 18 Sep 2017 00:52:39 +0000
-Message-ID: <29133.c330106554@nixpkgs.nixlore.dev>
-In-Reply-To: <29133@nixpkgs.nixlore.dev>
-References: <29133@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
+Date: Mon, 18 Sep 2017 01:21:05 +0000
+Message-ID: <29392.c330108352@nixpkgs.nixlore.dev>
+In-Reply-To: <29392@nixpkgs.nixlore.dev>
+References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29133#issuecomment-330106554
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-330108352
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me now (it appears that you force pushed). Software is just great that depends on terminating newlines ;)
-Could you please fetch and merge https://github.com/mguentner/nixpkgs/tree/ipfs_test_new into this PR?
+I finished fixing the meson build for the rest of the apps except for epiphany gnome-shell and gnome-tweak-tool, which depend on webkitgtk unconditionally (directly or via gnome-online-accounts). Will let build it overnight.
+
+I also had some troubles with totem, which requires a debian specific [pycompile script](https://packages.debian.org/source/sid/python-defaults), for now I am skipping the python compilation.
