@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Aarch64 (ARM64) support
-Date: Thu, 07 Sep 2017 11:09:59 +0000
-Message-ID: <22117.c327768706@nixpkgs.nixlore.dev>
-In-Reply-To: <22117@nixpkgs.nixlore.dev>
-References: <22117@nixpkgs.nixlore.dev>
+Subject: Re: Protect users when disabling users.mutableUsers
+Date: Mon, 18 Sep 2017 20:46:00 +0000
+Message-ID: <22082.c330350944@nixpkgs.nixlore.dev>
+In-Reply-To: <22082@nixpkgs.nixlore.dev>
+References: <22082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22117#issuecomment-327768706
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22082#issuecomment-330350944
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, better postpone that after ZHF #28643.  I don't think we need to promise "zero failures" on all platforms, though the errors might be annoying if they are too many inside the same jobset.
-
-EDIT: to be clear, I don't expect to use `aarch64` soon *myself*.  (I only plan some 32-bit ARM.)
+Would someone mind adding this to a milestone and prioritizing it? This seems important.
