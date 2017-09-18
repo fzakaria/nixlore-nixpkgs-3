@@ -1,17 +1,23 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 3.2.9 -> 4.0.1
-Date: Mon, 18 Sep 2017 10:19:49 +0000
-Message-ID: <29516.c330179710@nixpkgs.nixlore.dev>
-In-Reply-To: <29516@nixpkgs.nixlore.dev>
-References: <29516@nixpkgs.nixlore.dev>
+Subject: Re: erlang without X dependencies
+Date: Mon, 18 Sep 2017 10:52:17 +0000
+Message-ID: <29518.c330185772@nixpkgs.nixlore.dev>
+In-Reply-To: <29518@nixpkgs.nixlore.dev>
+References: <29518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29516#issuecomment-330179710
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29518#issuecomment-330185772
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 4.x release doesn't break anything except that one change in the clustering protocol so I'm not sure that an attribute for redis3 is necessary.
+I simply extrapolated from a sample size of 1 (myself) to conclude that nobody else needs it! ;-)
 
-I have already deployed some projects on Redis 4 without any hiccups or code changes.
+So in all seriousness, there are two issues:
+
+a) Should we have separate derivation where X support differs from the main derivation, and
+
+b) Assuming A is yes, then should X or no-X be default
+
+Any thoughts?
