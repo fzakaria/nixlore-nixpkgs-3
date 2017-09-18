@@ -1,38 +1,47 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esptool: 1.3 -> 2.1
-Date: Mon, 18 Sep 2017 00:45:53 +0000
-Message-ID: <29512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esptool: 1.3 -> 2.1
+Date: Mon, 18 Sep 2017 00:45:54 +0000
+Message-ID: <29512.patch.1f7ec3d0578a@nixpkgs.nixlore.dev>
+In-Reply-To: <29512@nixpkgs.nixlore.dev>
+References: <29512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29512/commits/1f7ec3d0578ad0f70650d540ee242de5a9c979c4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New version available which adds support for the ESP32.
-Now, the tests using `flake8` are also enabled.
-I even tested the upload of some binaries to a real-world ESP8266.
-
-If you want, I can also refactor the derivation to use `fetchPypi` and call it in `python-packages.nix` instead of `all-packages.nix`. Just let me know if that's desired.
-
-@dezgeg
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/esptool/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29512
-base-commit: e29f6bef6f4fe29c807aafc3f977bc44e218ebe5
+diff --git a/pkgs/tools/misc/esptool/default.nix b/pkgs/tools/misc/esptool/default.nix
+index 04ba5788cd91..427ddea2f36e 100644
+--- a/pkgs/tools/misc/esptool/default.nix
++++ b/pkgs/tools/misc/esptool/default.nix
+@@ -1,19 +1,18 @@
+-{ stdenv, fetchFromGitHub, python3 }:
++{ stdenv, fetchFromGitHub, python3, openssl }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   name = "esptool-${version}";
+-  version = "1.3";
++  version = "2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "espressif";
+     repo = "esptool";
+     rev = "v${version}";
+-    sha256 = "0112fybkz4259gyvhcs18wa6938jp6w7clk66kpd0d1dg70lz1h6";
++    sha256 = "137p0kcscly95qpjzgx1yxm8k2wf5y9v3srvlhp2ajniirgv8ijv";
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs; [ pyserial ];
+-
+-  doCheck = false; # FIXME: requires packaging some new deps
++  buildInputs = with python3.pkgs; [ flake8 ];
++  propagatedBuildInputs = with python3.pkgs; [ pyserial pyaes ecdsa openssl ];
+ 
+   meta = with stdenv.lib; {
+     description = "ESP8266 and ESP32 serial bootloader utility";
