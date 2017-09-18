@@ -1,15 +1,37 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Important CVE regarding bluethooth exploit
-Date: Mon, 18 Sep 2017 19:57:15 +0000
-Message-ID: <29289.closed.1505764635@nixpkgs.nixlore.dev>
-In-Reply-To: <29289@nixpkgs.nixlore.dev>
-References: <29289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm: init 5.0
+Date: Mon, 18 Sep 2017 20:25:36 +0000
+Message-ID: <29541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29289
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29541
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+New stable LLVM!
+
+This does not change the default version anywhere, just makes the new version available.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This should (and will be) squashed, postponing that until testing sorts out things like Darwin fixes that will require re-squashing anyway.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29541
+base-commit: 1a681a6ecb51c4dc80ab9a6065870323ba3aa549
