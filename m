@@ -1,46 +1,50 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.fuzzyfinder: init at 1.0.0
-Date: Mon, 18 Sep 2017 09:12:27 +0000
-Message-ID: <29524.patch.43ffe9f569f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.hsjon: init at 3.0.0
+Date: Mon, 18 Sep 2017 09:12:28 +0000
+Message-ID: <29524.patch.ca7c3ecb438f@nixpkgs.nixlore.dev>
 In-Reply-To: <29524@nixpkgs.nixlore.dev>
 References: <29524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29524/commits/43ffe9f569f52737588203facbfc29e654655038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29524/commits/ca7c3ecb438fba8eea634e2a8c9668823981520f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bc55c414aa05..43c4815d043c 100644
+index 43c4815d043c..94312b6d40ce 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -558,6 +558,23 @@ in {
+@@ -181,6 +181,27 @@ in {
+     hdf5 = pkgs.hdf5-mpi;
+   };
  
-   funcsigs = callPackage ../development/python-modules/funcsigs { };
- 
-+  fuzzyfinder = buildPythonPackage rec {
-+    name = "fuzzyfinder-${version}";
-+    version = "1.0.0";
++  hjson = buildPythonPackage rec {
++    name = "hjson-${version}";
++    version = "3.0.0";
++    disabled = pythonOlder "2.6";
 +
 +    src = fetchurl {
-+      url = "mirror://pypi/f/fuzzyfinder/${name}.tar.gz";
-+      sha256 = "11w0kha42a9kya4rv6amrhdhh4m26kzxrvg43mm3c7wiz3i4h7k9";
++      url = "mirror://pypi/h/hjson/${name}.tar.gz";
++      sha256 = "1mwxz70387x08risv1aq3cqdqzbyfcayp5x40ppi6z5pj9ib7y4w";
 +    };
 +
-+    buildInputs = with pythonPackages; [ simplejson ];
++    buildInputs = with pkgs.pythonPackages; [ simplejson ];
 +
-+    meta = with lib; {
-+      homepage = https://github.com/amjith/fuzzyfinder;
-+      license = licenses.BSD;
++    doCheck = false;
++
++    meta = {
++      homepage = http://github.com/hjson/hjson-py;
++      description = "a user interface for JSON";
++      license = licenses.MIT;
 +    };
 +  };
 +
-   APScheduler = callPackage ../development/python-modules/APScheduler { };
+   intelhex = callPackage ../development/python-modules/intelhex { };
  
-   args = callPackage ../development/python-modules/args { };
+   mpi4py = callPackage ../development/python-modules/mpi4py {
