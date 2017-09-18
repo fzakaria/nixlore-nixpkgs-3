@@ -1,33 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
-Date: Mon, 18 Sep 2017 20:41:15 +0000
-Message-ID: <29295.rc139534332@nixpkgs.nixlore.dev>
-In-Reply-To: <29295.rc139312023@nixpkgs.nixlore.dev>
-References: <29295@nixpkgs.nixlore.dev> <29295.rc139312023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl-Term-Animation: init at 2.6
+Date: Mon, 18 Sep 2017 20:47:53 +0000
+Message-ID: <29536.rc139535997@nixpkgs.nixlore.dev>
+In-Reply-To: <29536.patch.a797d8936569@nixpkgs.nixlore.dev>
+References: <29536@nixpkgs.nixlore.dev> <29536.patch.a797d8936569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#discussion_r139534332
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29536#discussion_r139535997
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitolite.nix b/nixos/modules/services/misc/gitolite.nix
-> @@ -77,21 +159,57 @@ in
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -13101,6 +13101,19 @@ let self = _self // overrides; _self = with self; {
 > [...]
-> +          GITOLITE_RC=.gitolite.rc
-> +          GITOLITE_RC_DEFAULT=${rcDir}/gitolite.rc.default
-> +          if ( [[ ! -e "$GITOLITE_RC" ]] && [[ ! -L "$GITOLITE_RC" ]] ) ||
-> +             ( [[ -f "$GITOLITE_RC" ]] && diff -q "$GITOLITE_RC" "$GITOLITE_RC_DEFAULT" >/dev/null ) ||
-> +             ( [[ -L "$GITOLITE_RC" ]] && [[ "$(readlink "$GITOLITE_RC")" =~ ^/nix/store/ ]] )
-> +          then
-> +        '' + rcSetupScriptIfDefaultFileOrStoreSymlink +
-> +        ''
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/K/KB/KBAUCOM/${name}.tar.gz";
+> +      sha256 = "7d5c3c2d4f9b657a8b1dce7f5e2cbbe02ada2e97c72f3a0304bf3c99d084b045";
+> +    };
+> +    propagatedBuildInputs = [ Curses ];
+> +    meta = {
+> +      description = "ASCII sprite animation framework";
+> +      license = stdenv.lib.licenses.unknown;
 
-> Does this mean "exit with error", or just "write journal message with loglevel 3 instead of 4"?
-
-Both :-)
-
-> [...] Does this look better?
-
-IDK. I think both look kind of verbose. But I'm okay with either. (I would probably have written ```printf -- '%s' '${cfg.extraGitoliteRc}' >> "$out"```.)
+Should be
+```
+license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+```
+based on the [README](https://st.aticpan.org/source/KBAUCOM/Term-Animation-2.6/README).
