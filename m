@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "lpaulmp" <lpaulmp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xorg.libX11 - runtime dependency on xorg.libXcursor?
-Date: Sun, 17 Sep 2017 23:15:18 +0000
-Message-ID: <24137.closed.1505690118@nixpkgs.nixlore.dev>
-In-Reply-To: <24137@nixpkgs.nixlore.dev>
-References: <24137@nixpkgs.nixlore.dev>
+Subject: Re: gdm crash on unstable
+Date: Mon, 18 Sep 2017 03:16:09 +0000
+Message-ID: <24172.c330121154@nixpkgs.nixlore.dev>
+In-Reply-To: <24172@nixpkgs.nixlore.dev>
+References: <24172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24137
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-330121154
+X-GitHub-Login: lpaulmp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Confirm that adding this work around `systemd.targets."multi-user".conflicts = [ "getty@tty1.service" ]` fixes gdm.
