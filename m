@@ -1,29 +1,33 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_travis-ci:_don=E2=80=99t_merge_prs?=
-Date: Mon, 18 Sep 2017 06:28:46 +0000
-Message-ID: <29506.c330137534@nixpkgs.nixlore.dev>
-In-Reply-To: <29506@nixpkgs.nixlore.dev>
-References: <29506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teamspeak_client: Adds missing dependency
+Date: Mon, 18 Sep 2017 06:54:41 +0000
+Message-ID: <29520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29506#issuecomment-330137534
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29520
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We're pretty much confined to how Travis works. As soon as a commit is pushed to a either a branch or an open PR, it starts a 50 minute timer that we get to build something. Travis basically sets these rules and we have to follow them. One thing you can do, though, is set up Travis for your Nixpkgs fork and get better response times because Travis sets quotas per-repo.
+###### Motivation for this change
+I updated the teamspeak_client in the following pr https://github.com/NixOS/nixpkgs/pull/29500.
+Today, I observed that the program is missing a dependency, this patch adds the dependency.
 
-https://blog.travis-ci.com/2013-08-21-abort-mission-cancel-running-builds/ says it's possible via their console client.
-Something like the following should be possible I think but I just skipped over their API and don't have any experience with Travis. (https://docs.travis-ci.com/api/#builds)
+###### Things done
 
-- A new commit is pushed as PR and it is checked if there are already waiting PR builds
-- If so the job isn't gonna be created but stored in unknownPlaceQueue (The question is where)
-  If there is another build in unknownPlaceQueue with the same PR number the old one is replaced by the new one.
-- The next time a push comes in the check releases/starts the oldest PRs from the unknownPlaceQueue till there is one waiting PR build on Travis
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This is very rough but should be sufficient to get the idea.
+---
 
-Update:
-
-Ok that's exactly what Auto Cancellation is doing. Thanks for activating it. :+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29520
+base-commit: 700b0945b1375a4f658d22aa5476ebe7a077246d
