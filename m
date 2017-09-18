@@ -1,31 +1,21 @@
-From: "sheenobu" <sheenobu@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xflux-gui: 2016-09-21 -> 1.1.10
-Date: Mon, 18 Sep 2017 00:33:01 +0000
-Message-ID: <29015.c330105448@nixpkgs.nixlore.dev>
-In-Reply-To: <29015@nixpkgs.nixlore.dev>
-References: <29015@nixpkgs.nixlore.dev>
+Subject: Re: Statically link executables for haskell packages by default
+Date: Mon, 18 Sep 2017 11:15:53 +0000
+Message-ID: <29011.c330190347@nixpkgs.nixlore.dev>
+In-Reply-To: <29011@nixpkgs.nixlore.dev>
+References: <29011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29015#issuecomment-330105448
-X-GitHub-Login: sheenobu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29011#issuecomment-330190347
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 yes you'll need gconf and *maybe* dbus to run the fluxgui. Not the full gnome environment, though.
+My argument about 300 dependencies comes from experience that you quickly depend on `lens`, etc and without any effort you have 100 deps. Then those just double doing anything web related.
 
-This part:
-```
-Traceback (most recent call last):
-  File "/nix/store/ydagh41zyqadj1idch4vhhn7kqfnyjcm-xflux-gui-1.1.10/bin/...fluxgui-wrapped-wrapped-wrapped", line 22, in <module>
-    main()
-  File "/nix/store/ydagh41zyqadj1idch4vhhn7kqfnyjcm-xflux-gui-1.1.10/lib/python2.7/site-packages/fluxgui/fluxapp.py", line 213, in main
-    try:
-  File "/nix/store/ydagh41zyqadj1idch4vhhn7kqfnyjcm-xflux-gui-1.1.10/lib/python2.7/site-packages/fluxgui/fluxapp.py", line 28, in __init__
-    print "Critical error. Exiting."
-  File "/nix/store/ydagh41zyqadj1idch4vhhn7kqfnyjcm-xflux-gui-1.1.10/lib/python2.7/site-packages/fluxgui/fluxapp.py", line 43, in exit
-    try:
-AttributeError: 'FluxGUI' object has no attribute 'xflux_controller'
-Exception AttributeError: AttributeError("'FluxGUI' object has no attribute 'xflux_controller'",) in <bound method FluxGUI.__del__ of <fluxgui.fluxapp.FluxGUI object at 0x7fde31009990>> ignored
-```
-is just bad cleanup code in the fluxgui code.
+Usually one wouldn't have more than a couple haskell executables on server - in most common sense.
+
+Stack for example does the same: dynamic linking for libraries (to support TH) and static for executables (so they are relocatable on their own).
+
+Another reason to try this is to fix packages closure like https://github.com/NixOS/nixpkgs/issues/29011
