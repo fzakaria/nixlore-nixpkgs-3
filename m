@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "CarlOlson" <CarlOlson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: specify version
-Date: Sun, 17 Sep 2017 23:24:40 +0000
-Message-ID: <29510.merged.1505690680@nixpkgs.nixlore.dev>
-In-Reply-To: <29510@nixpkgs.nixlore.dev>
-References: <29510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roswell: init at version 17.9.10.82
+Date: Mon, 18 Sep 2017 00:11:09 +0000
+Message-ID: <29478.rc139325326@nixpkgs.nixlore.dev>
+In-Reply-To: <29478.rc139316067@nixpkgs.nixlore.dev>
+References: <29478@nixpkgs.nixlore.dev> <29478.rc139316067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29510
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29478#discussion_r139325326
+X-GitHub-Login: CarlOlson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e29f6bef6f4fe29c807aafc3f977bc44e218ebe5.
+> diff --git a/pkgs/development/tools/misc/roswell/default.nix b/pkgs/development/tools/misc/roswell/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    sha256 = "1064lj5hy70j7nkf46h7pg5yvksgaj3k9aha7gp09hd826857q4m";
+> +  };
+> +
+> +  preConfigure = ''
+> +    sh bootstrap
+> +  '';
+> +
+> +  nativeBuildInputs = [ autoconf automake curl ];
+
+I've moved it, but haven't pushed my WIP yet.
