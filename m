@@ -1,37 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cc-wrapper: Two trivial changes affecting cross compilation
-Date: Mon, 18 Sep 2017 23:32:27 +0000
-Message-ID: <29548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cc-wrapper: Remove obsolete assertion
+Date: Mon, 18 Sep 2017 23:32:28 +0000
+Message-ID: <29548.patch.a44bbc72e6b3@nixpkgs.nixlore.dev>
+In-Reply-To: <29548@nixpkgs.nixlore.dev>
+References: <29548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29548/commits/a44bbc72e6b3d7c3e9619e5c74de6b6261a8e4c8
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1. Remove obsolete assert with unbound identifier. It served no purpose other than to break cross evals.
-
-2. Fix dynamic loader for non-x86_64 Darwin. [Though plenty of other things prevent pure cross-compilation for that.]
-
-###### Things done
-
-No hashes should be changed.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This was just causing evaluation problems on cross.
 ---
+ pkgs/build-support/cc-wrapper/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29548
-base-commit: 807d8cec97cd0c85a343ffea61a44f299805c3f3
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 0114170b8ebc..4bbd6c205e5a 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -21,8 +21,6 @@ assert !nativeTools ->
+ assert !(nativeLibc && noLibc);
+ assert (noLibc || nativeLibc) == (libc == null);
+ 
+-assert stdenv.targetPlatform != stdenv.hostPlatform -> runCommand != null;
+-
+ # For ghdl (the vhdl language provider to gcc) we need zlib in the wrapper.
+ assert cc.langVhdl or false -> zlib != null;
+ 
