@@ -1,37 +1,22 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fcitx-engines.rime: init at 0.3.2
-Date: Mon, 18 Sep 2017 05:16:16 +0000
-Message-ID: <29460.rc139338158@nixpkgs.nixlore.dev>
-In-Reply-To: <29460.patch.d6b8ac6ca855@nixpkgs.nixlore.dev>
-References: <29460@nixpkgs.nixlore.dev> <29460.patch.d6b8ac6ca855@nixpkgs.nixlore.dev>
+Subject: erlang without X dependencies
+Date: Mon, 18 Sep 2017 05:23:01 +0000
+Message-ID: <29518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29460#discussion_r139338158
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29518
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
-> @@ -0,0 +1,23 @@
-> +{ stdenv, fetchurl, cmake, boost, glog, leveldb, marisa, opencc,
-> +  libyamlcpp, gmock }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "librime";
-> +  version = "1.2.9";
-> +
-> +  src = fetchurl {
+## Issue description
 
-You can use `fetchFromGitHub` here:
+We are already building a lot of variations of erlang (different versions, different bits compiled in). Would it be acceptable to add yet another one - without X dependencies? 
 
-``` nix
-{
-  src = fetchFromGitHub {
-    owner = "rime";
-    repo = "librime";
-    rev = "rime-${version}";
-    sha256 = "...";
-  };
-}
-```
+My guess is that most people don't actually need the X deps, so we could probably remove the X deps from the base version and then have a separate derivation with X support.
+
+Cc:  @the-kenny @sjmackenzie @couchemar @gleber
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29518
