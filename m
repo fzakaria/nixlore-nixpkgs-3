@@ -1,41 +1,29 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gocode: 20170530 -> 20170903
-Date: Mon, 18 Sep 2017 15:58:26 +0000
-Message-ID: <29534.patch.0eb1fdc50a57@nixpkgs.nixlore.dev>
-In-Reply-To: <29534@nixpkgs.nixlore.dev>
-References: <29534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale_infcloud: init
+Date: Mon, 18 Sep 2017 16:08:30 +0000
+Message-ID: <29525.rc139467529@nixpkgs.nixlore.dev>
+In-Reply-To: <29525.rc139407160@nixpkgs.nixlore.dev>
+References: <29525@nixpkgs.nixlore.dev> <29525.rc139407160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29534/commits/0eb1fdc50a57e5c87dfbfd68bdd4f11971281e54
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29525#discussion_r139467529
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gocode/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/radicale_infcloud/default.nix b/pkgs/development/python-modules/radicale_infcloud/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Unrud";
+> +    repo = "RadicaleInfCloud";
+> +    rev = version;
+> +    sha256 = "1c9ql9nv8kwi791akwzd19dcqzd916i7yxzbnrismzw4f5bhgzsk";
+> +  };
+> +
+> +  doCheck = false; # Tries to import radicale, circular dependency
 
-diff --git a/pkgs/development/tools/gocode/default.nix b/pkgs/development/tools/gocode/default.nix
-index fe6bfc711e63..2501c36dd5cd 100644
---- a/pkgs/development/tools/gocode/default.nix
-+++ b/pkgs/development/tools/gocode/default.nix
-@@ -2,8 +2,8 @@
- 
- buildGoPackage rec {
-   name = "gocode-${version}";
--  version = "20170530-${stdenv.lib.strings.substring 0 7 rev}";
--  rev = "f1eef9a6ba005abb145d7b58fdd225e83a3c6a05";
-+  version = "20170903-${stdenv.lib.strings.substring 0 7 rev}";
-+  rev = "c7fddb39ecbc9ebd1ebe7d2a3af473ed0fffffa1";
- 
-   goPackagePath = "github.com/nsf/gocode";
- 
-@@ -15,6 +15,6 @@ buildGoPackage rec {
-   src = fetchgit {
-     inherit rev;
-     url = "https://github.com/nsf/gocode";
--    sha256 = "1hkr46ikrprx203i2yr6xds1bzxggblh7bg026m2cda6dxgpnsgw";
-+    sha256 = "0qx8pq38faig41xkl1a4hrgp3ziyjyn6g53vn5wj7cdgm5kk67nb";
-   };
- }
+This is a plugin for radicale, so I haven't enabled it for default but `radicale_infcloud` would normally be added as a dependency for `radicale`, which would cause the circular dependency.
+
+Also there don't seem to actually be any tests in the repository, so I don't think this is really missing anything.
