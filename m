@@ -1,15 +1,27 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libevent: Make OpenSSL dependency optional
-Date: Mon, 18 Sep 2017 12:58:40 +0000
-Message-ID: <29522.c330211448@nixpkgs.nixlore.dev>
-In-Reply-To: <29522@nixpkgs.nixlore.dev>
-References: <29522@nixpkgs.nixlore.dev>
+Date: Mon, 18 Sep 2017 12:59:25 +0000
+Message-ID: <29522.rc139414473@nixpkgs.nixlore.dev>
+In-Reply-To: <29522.patch.42a8ac1b711e@nixpkgs.nixlore.dev>
+References: <29522@nixpkgs.nixlore.dev> <29522.patch.42a8ac1b711e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29522#issuecomment-330211448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29522#discussion_r139414473
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 But this change shouldn't change the hash of libevent?
+> diff --git a/pkgs/development/libraries/libevent/default.nix b/pkgs/development/libraries/libevent/default.nix
+> @@ -11,13 +16,20 @@ stdenv.mkDerivation rec {
+> [...]
+> -  propagatedBuildOutputs = [ "out" "openssl" ];
+> +  propagatedBuildOutputs = [ "out" ]
+> +    ++ stdenv.lib.optional enableOpenssl "openssl"
+> +    ;
+>  
+> -  buildInputs = [ openssl ] ++ stdenv.lib.optional stdenv.isCygwin findutils;
+> +  buildInputs = []
+> +    ++ stdenv.lib.optional enableOpenssl "openssl"
+
+openssl shouldn't be a string here but the reference to the package. :wink:
