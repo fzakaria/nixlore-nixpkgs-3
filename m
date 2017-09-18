@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "gwitmond" <gwitmond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin stdenv: cctools override needs to go away when targetPlatform changes
-Date: Mon, 18 Sep 2017 18:41:46 +0000
-Message-ID: <29517.c330318070@nixpkgs.nixlore.dev>
-In-Reply-To: <29517@nixpkgs.nixlore.dev>
-References: <29517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix the automatic override for networking.nameservers when services.bind is enabled.
+Date: Mon, 18 Sep 2017 18:57:27 +0000
+Message-ID: <29503.c330322424@nixpkgs.nixlore.dev>
+In-Reply-To: <29503@nixpkgs.nixlore.dev>
+References: <29503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29517#issuecomment-330318070
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29503#issuecomment-330322424
+X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I pushed again just to fix an indentation problem.)
+@fpletz indeed, my first contribution to Nixos. 
+
+Does this get merged with master later or do I need to submit a PR against master as well?
