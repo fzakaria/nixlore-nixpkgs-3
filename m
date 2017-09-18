@@ -1,35 +1,46 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.{hsjon-to-gantt, hjson, fuzzyfinder}
-Date: Mon, 18 Sep 2017 09:12:26 +0000
-Message-ID: <29524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.fuzzyfinder: init at 1.0.0
+Date: Mon, 18 Sep 2017 09:12:27 +0000
+Message-ID: <29524.patch.43ffe9f569f5@nixpkgs.nixlore.dev>
+In-Reply-To: <29524@nixpkgs.nixlore.dev>
+References: <29524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29524/commits/43ffe9f569f52737588203facbfc29e654655038
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Wanted to script gantt diagrams for my thesis, but packaging did not work out because the script wasn't able to find fuzzyfinder import.
-
-Maybe some of you can help and I can finish packaging this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29524
-base-commit: 700b0945b1375a4f658d22aa5476ebe7a077246d
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bc55c414aa05..43c4815d043c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -558,6 +558,23 @@ in {
+ 
+   funcsigs = callPackage ../development/python-modules/funcsigs { };
+ 
++  fuzzyfinder = buildPythonPackage rec {
++    name = "fuzzyfinder-${version}";
++    version = "1.0.0";
++
++    src = fetchurl {
++      url = "mirror://pypi/f/fuzzyfinder/${name}.tar.gz";
++      sha256 = "11w0kha42a9kya4rv6amrhdhh4m26kzxrvg43mm3c7wiz3i4h7k9";
++    };
++
++    buildInputs = with pythonPackages; [ simplejson ];
++
++    meta = with lib; {
++      homepage = https://github.com/amjith/fuzzyfinder;
++      license = licenses.BSD;
++    };
++  };
++
+   APScheduler = callPackage ../development/python-modules/APScheduler { };
+ 
+   args = callPackage ../development/python-modules/args { };
