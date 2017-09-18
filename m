@@ -1,34 +1,30 @@
-From: "sivteck" <sivteck@users.noreply.github.com>
+From: "Sivaram Balakrishnan" <sivaram@iyangi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vcstool: init at 0.1.31
-Date: Mon, 18 Sep 2017 15:42:12 +0000
-Message-ID: <29533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add sivteck to maintainers list
+Date: Mon, 18 Sep 2017 15:42:13 +0000
+Message-ID: <29533.patch.1908e5efa4f3@nixpkgs.nixlore.dev>
+In-Reply-To: <29533@nixpkgs.nixlore.dev>
+References: <29533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29533/commits/1908e5efa4f3bb80d4447da594e4a68063e2d67b
 X-GitHub-Login: sivteck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds vcstool application. Initial work to get ROS2 packages on
-Nix
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29533
-base-commit: daf833316a3cfa2fe9bb41bd12b78fdedc45be4d
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 9f4c31a3e4d7..2d4eaddc5337 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -541,6 +541,7 @@
+   siddharthist = "Langston Barrett <langston.barrett@gmail.com>";
+   sigma = "Yann Hodique <yann.hodique@gmail.com>";
+   simonvandel = "Simon Vandel Sillesen <simon.vandel@gmail.com>";
++  sivteck = "Sivaram Balakrishnan <sivaram1992@gmail.com>";
+   sjagoe = "Simon Jagoe <simon@simonjagoe.com>";
+   sjmackenzie = "Stewart Mackenzie <setori88@gmail.com>";
+   sjourdois = "Stéphane ‘kwisatz’ Jourdois <sjourdois@gmail.com>";
