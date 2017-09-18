@@ -1,57 +1,32 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libevent: Make OpenSSL dependency optional
-Date: Mon, 18 Sep 2017 09:07:46 +0000
-Message-ID: <29522.patch.42a8ac1b711e@nixpkgs.nixlore.dev>
-In-Reply-To: <29522@nixpkgs.nixlore.dev>
-References: <29522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audit: Remove openldap dependency
+Date: Mon, 18 Sep 2017 09:09:56 +0000
+Message-ID: <29523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29522/commits/42a8ac1b711ea4a371811f1c935e7203ddae32b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29523
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libevent/default.nix            | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libevent/default.nix b/pkgs/development/libraries/libevent/default.nix
-index 6fa0caa97e91..e14f4cbf5d63 100644
---- a/pkgs/development/libraries/libevent/default.nix
-+++ b/pkgs/development/libraries/libevent/default.nix
-@@ -1,4 +1,8 @@
--{ stdenv, fetchurl, openssl, findutils }:
-+{ stdenv, fetchurl, findutils
-+, sslSupport? true, openssl
-+}:
-+
-+assert sslSupport -> openssl != null;
- 
- stdenv.mkDerivation rec {
-   name = "libevent-${version}";
-@@ -11,13 +15,20 @@ stdenv.mkDerivation rec {
- 
-   # libevent_openssl is moved into its own output, so that openssl isn't present
-   # in the default closure.
--  outputs = [ "out" "dev" "openssl" ];
-+  outputs = [ "out" "dev" ]
-+    ++ stdenv.lib.optional sslSupport "openssl"
-+    ;
-   outputBin = "dev";
--  propagatedBuildOutputs = [ "out" "openssl" ];
-+  propagatedBuildOutputs = [ "out" ]
-+    ++ stdenv.lib.optional sslSupport "openssl"
-+    ;
- 
--  buildInputs = [ openssl ] ++ stdenv.lib.optional stdenv.isCygwin findutils;
-+  buildInputs = []
-+    ++ stdenv.lib.optional sslSupport openssl
-+    ++ stdenv.lib.optional stdenv.isCygwin findutils
-+    ;
- 
--  postInstall = ''
-+  postInstall = stdenv.lib.optionalString sslSupport ''
-     moveToOutput "lib/libevent_openssl*" "$openssl"
-     substituteInPlace "$dev/lib/pkgconfig/libevent_openssl.pc" \
-       --replace "$out" "$openssl"
+The openldap dependency is only used for the audisp z/OS plugin.
+This is not useful on Linux, so always disable this.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29523
+base-commit: c88fa59559317dba2ca31c0f98a1adfe42f35016
