@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlsec: enable deprecated headers required by lasso
-Date: Mon, 18 Sep 2017 21:07:44 +0000
-Message-ID: <29535.merged.1505768864@nixpkgs.nixlore.dev>
-In-Reply-To: <29535@nixpkgs.nixlore.dev>
-References: <29535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocode: 20170530 -> 20170903
+Date: Mon, 18 Sep 2017 21:10:52 +0000
+Message-ID: <29534.merged.1505769052@nixpkgs.nixlore.dev>
+In-Reply-To: <29534@nixpkgs.nixlore.dev>
+References: <29534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29534
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caa79ba50cf75cb3a02747d30c50fd3564cac80a.
+Merged into master as 8a401881fe40dbaa72e2934b56d25c2b100e5e7d.
