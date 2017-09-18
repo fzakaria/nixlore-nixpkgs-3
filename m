@@ -1,18 +1,15 @@
-From: "lpaulmp" <lpaulmp@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-compose suddenly needs sudo
-Date: Sun, 17 Sep 2017 20:23:39 +0000
-Message-ID: <26023.c330080654@nixpkgs.nixlore.dev>
-In-Reply-To: <26023@nixpkgs.nixlore.dev>
-References: <26023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluez: 5.43 -> 5.45
+Date: Mon, 18 Sep 2017 20:59:00 +0000
+Message-ID: <26019.c330354424@nixpkgs.nixlore.dev>
+In-Reply-To: <26019@nixpkgs.nixlore.dev>
+References: <26019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26023#issuecomment-330080654
-X-GitHub-Login: lpaulmp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26019#issuecomment-330354424
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same symptomas my computer run out of battery, it seems docker doesn't allow to save power in sleep mode or hibernate mode. 
-## Technical details  
-- 17.03.1602.040921d3da (Gorilla)
-- nix-env (Nix) 1.11.11
+Obsolete due to dadb16a57f6b13393d5f34d0e009ec0c2e50079b.
