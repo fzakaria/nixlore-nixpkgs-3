@@ -1,31 +1,64 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: add grafana test
-Date: Mon, 18 Sep 2017 14:55:46 +0000
-Message-ID: <29531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests: add grafana test
+Date: Mon, 18 Sep 2017 14:55:47 +0000
+Message-ID: <29531.patch.9b031ce9f01e@nixpkgs.nixlore.dev>
+In-Reply-To: <29531@nixpkgs.nixlore.dev>
+References: <29531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29531/commits/9b031ce9f01ea675acc520e2c681debe97d5ac0e
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 add a basic grafana testcase
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/release.nix       |  1 +
+ nixos/tests/grafana.nix | 25 +++++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 nixos/tests/grafana.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29531
-base-commit: c9d11b8a1d8d1f3bff230027496e90d0fb963d8b
+diff --git a/nixos/release.nix b/nixos/release.nix
+index cbb566af7863..d7b42c53b99c 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -254,6 +254,7 @@ in rec {
+   tests.gocd-server = callTest tests/gocd-server.nix {};
+   tests.gnome3 = callTest tests/gnome3.nix {};
+   tests.gnome3-gdm = callTest tests/gnome3-gdm.nix {};
++  tests.grafama = callTest tests/grafana.nix {};
+   tests.hardened = callTest tests/hardened.nix { };
+   tests.hibernate = callTest tests/hibernate.nix {};
+   tests.hound = callTest tests/hound.nix {};
+diff --git a/nixos/tests/grafana.nix b/nixos/tests/grafana.nix
+new file mode 100644
+index 000000000000..16b8181498a6
+--- /dev/null
++++ b/nixos/tests/grafana.nix
+@@ -0,0 +1,25 @@
++import ./make-test.nix ({ lib, ... }:
++{
++  name = "grafana";
++
++  meta = with lib.maintainers; {
++    maintainers = [ willibutz ];
++  };
++
++  machine = { config, pkgs, ... }: {
++    services.grafana = {
++      enable = true;
++      addr = "localhost";
++      analytics.reporting.enable = false;
++      domain = "localhost";
++      security.adminUser = "testusername";
++    };
++  };
++
++  testScript = ''
++    $machine->start;
++    $machine->waitForUnit("grafana.service");
++    $machine->waitForOpenPort(3000);
++    $machine->succeed("curl -sS http://127.0.0.1:3000/");
++  '';
++})
