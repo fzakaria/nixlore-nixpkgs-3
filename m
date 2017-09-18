@@ -1,15 +1,43 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pydub 0.16.7 -> 0.20.0
-Date: Mon, 18 Sep 2017 22:00:11 +0000
-Message-ID: <29351.merged.1505772011@nixpkgs.nixlore.dev>
-In-Reply-To: <29351@nixpkgs.nixlore.dev>
-References: <29351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] updating jetbrains channels; made unknown channel error non-fatal
+Date: Mon, 18 Sep 2017 22:03:07 +0000
+Message-ID: <29312.c330369265@nixpkgs.nixlore.dev>
+In-Reply-To: <29312@nixpkgs.nixlore.dev>
+References: <29312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29351
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29312#issuecomment-330369265
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bef916338d66f15a6691e1eb34d96460505688bc.
+Ah, I see. Normally I'd say yes but I'm super busy this week with some work
+deadlines and won't get a chance - please feel free to do this. I just used
+a local intelliJ derivation in my nix-env as a failsafe to get something
+going in my nix environment.
+
+On Fri, Sep 15, 2017 at 3:02 PM, Jörg Thalheim <notifications@github.com>
+wrote:
+
+> You can use git-reset to undo the commits and then add one commit per
+> package update, with commit messages in the following style:
+>
+>    - clion: 2017.2.1 -> 2017.2.2
+>    - gogland: 172.3757.46 -> 172.3968.45
+>
+> The perl script update can be just one commit. And then just do git-push
+> force.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/29312#issuecomment-329871973>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AA37jmre6AB3q8mW8aBl9IVE-9KuzKZkks5sisnLgaJpZM4PWIFX>
+> .
+>
+
+--
+Brandon Barker
+brandon.barker@gmail.com
