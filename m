@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: Remove openldap dependency
-Date: Mon, 18 Sep 2017 09:09:58 +0000
-Message-ID: <29523.c330165210@nixpkgs.nixlore.dev>
-In-Reply-To: <29523@nixpkgs.nixlore.dev>
-References: <29523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.{hsjon-to-gantt, hjson, fuzzyfinder}
+Date: Mon, 18 Sep 2017 09:12:26 +0000
+Message-ID: <29524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29523#issuecomment-330165210
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29524
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @wkennington and @globin to be potential reviewers.
+###### Motivation for this change
+
+Wanted to script gantt diagrams for my thesis, but packaging did not work out because the script wasn't able to find fuzzyfinder import.
+
+Maybe some of you can help and I can finish packaging this.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29524
+base-commit: 700b0945b1375a4f658d22aa5476ebe7a077246d
