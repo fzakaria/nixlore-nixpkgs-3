@@ -1,12 +1,12 @@
 From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libevent: Make OpenSSL dependency optional
-Date: Mon, 18 Sep 2017 14:24:52 +0000
-Message-ID: <29522.rc139437439@nixpkgs.nixlore.dev>
+Date: Mon, 18 Sep 2017 14:27:44 +0000
+Message-ID: <29522.rc139438315@nixpkgs.nixlore.dev>
 In-Reply-To: <29522.patch.42a8ac1b711e@nixpkgs.nixlore.dev>
 References: <29522@nixpkgs.nixlore.dev> <29522.patch.42a8ac1b711e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29522#discussion_r139437439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29522#discussion_r139438315
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,9 +17,6 @@ Content-Transfer-Encoding: 8bit
 > -{ stdenv, fetchurl, openssl, findutils }:
 > +{
 > +  stdenv, fetchurl, findutils,
+> +  enableOpenssl? true, openssl
 
-This formatting is a bit unusual. Typically the comma is at the beginning of the line. Something like
-```
-{ stdenv, fetchurl, findutils
-, enableOpenssl ? true, openssl
-}:
+It seems that `sslSupport` is more commonly used in Nixpkgs. So I would suggest to use `sslSupport ? true` here.
