@@ -1,19 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix the automatic override for networking.nameservers when services.bind is enabled.
-Date: Mon, 18 Sep 2017 11:25:33 +0000
-Message-ID: <29503.c330192215@nixpkgs.nixlore.dev>
-In-Reply-To: <29503@nixpkgs.nixlore.dev>
-References: <29503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ipfs: workaround for upstream bug; other small fixes
+Date: Mon, 18 Sep 2017 11:26:40 +0000
+Message-ID: <29133.merged.1505734000@nixpkgs.nixlore.dev>
+In-Reply-To: <29133@nixpkgs.nixlore.dev>
+References: <29133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29503#issuecomment-330192215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29133
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Merged and squashed your commits into one.
-
-In future PRs, please try to make commits self-contained and remove/squash commits whose code was removed or are merely small fixes to previous commits.
-
-Oh, and just noticed this is your contribution! Welcome on bord! :wave:
+Merged into master as decaa2e7bf88b27fbebeda72e69c032533afb0a8.
