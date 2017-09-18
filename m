@@ -1,68 +1,32 @@
-From: "Sivaram Balakrishnan" <sivaram@iyangi.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vcstool: init at 0.1.31
-Date: Mon, 18 Sep 2017 15:42:14 +0000
-Message-ID: <29533.patch.62a884e0c70e@nixpkgs.nixlore.dev>
-In-Reply-To: <29533@nixpkgs.nixlore.dev>
-References: <29533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gocode: 20170530 -> 20170903
+Date: Mon, 18 Sep 2017 15:58:25 +0000
+Message-ID: <29534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29533/commits/62a884e0c70e437ce4d914493fcaeb8358944fc0
-X-GitHub-Login: sivteck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29534
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds vcstool application. Initial work to get ROS2 packages on Nix.
----
- pkgs/development/tools/vcstool/default.nix | 28 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/tools/vcstool/default.nix
+###### Motivation for this change
+Updated the software to the latest version to get around this issue: https://github.com/nsf/gocode/issues/466
 
-diff --git a/pkgs/development/tools/vcstool/default.nix b/pkgs/development/tools/vcstool/default.nix
-new file mode 100644
-index 000000000000..fae0ca88124f
---- /dev/null
-+++ b/pkgs/development/tools/vcstool/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, python3Packages
-+, git, bazaar, subversion }:
-+
-+with python3Packages;
-+
-+buildPythonApplication rec {
-+  name = "${pname}-${version}";
-+  pname = "vcstool";
-+  version = "0.1.31";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0n2zkvy2km9ky9lljf1mq5nqyqi5qqzfy2a6sgkjg2grvsk7abxc";
-+  };
-+
-+  propagatedBuildInputs = [ pyyaml ];
-+
-+  makeWrapperArgs = ["--prefix" "PATH" ":" "${stdenv.lib.makeBinPath [ git bazaar subversion ]}"];
-+
-+  doCheck = false; # requires network
-+
-+  meta = with stdenv.lib; {
-+    description = "Provides a command line tool to invoke vcs commands on multiple repositories";
-+    homepage = https://github.com/dirk-thomas/vcstool;
-+    license = licenses.asl20;
-+    maintainer = with maintainers; [ sivteck ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4474b098c03..149026c8e9af 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4744,6 +4744,8 @@ with pkgs;
-     inherit (perlPackages) ShellCommand TestMost;
-   };
- 
-+  vcstool = callPackage ../development/tools/vcstool { };
-+
-   verilator = callPackage ../applications/science/electronics/verilator {};
- 
-   verilog = callPackage ../applications/science/electronics/verilog {};
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29534
+base-commit: ede0ecdc691f6b22db9a50e43b543e5f5ca10281
