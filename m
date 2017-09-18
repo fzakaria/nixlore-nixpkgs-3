@@ -1,38 +1,37 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis: 3.2.9 -> 4.0.1
-Date: Mon, 18 Sep 2017 03:38:50 +0000
-Message-ID: <29516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 3.2.9 -> 4.0.1
+Date: Mon, 18 Sep 2017 03:38:51 +0000
+Message-ID: <29516.patch.ed2f7f509ec8@nixpkgs.nixlore.dev>
+In-Reply-To: <29516@nixpkgs.nixlore.dev>
+References: <29516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29516/commits/ed2f7f509ec829a33f4adff4a5eafceb1d25745d
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Redis 4.0 has been out for a while now and brings some nice additions:
-- Modules system
-- Better replication
-- Non blocking deletions
-- Compatibility with NAT setups
-
-Sadly the NAT feature brings an incompatible change to the Redis Cluster protocol so an existing cluster has to be mass-rebooted.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nosql/redis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29516
-base-commit: 3dc65ee2e8320ac658f13d0c5262dd060f2ab9b0
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 2666ddc5a43e..436023428ff5 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, lua }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.2.9";
++  version = "4.0.1";
+   name = "redis-${version}";
+ 
+   src = fetchurl {
+     url = "http://download.redis.io/releases/${name}.tar.gz";
+-    sha256 = "09pzb468jfps1w7bx2xpsvalj5r3q8hav7l3s10f91xjhflwzakf";
++    sha256 = "14bm8lkhylc93r4dgl7kkzzpw2xq7gr6w6h80n3jazqnx5mcsj90";
+   };
+ 
+   buildInputs = [ lua ];
