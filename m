@@ -1,32 +1,33 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lenmus: removing custom cmakeFlags
-Date: Tue, 19 Sep 2017 20:08:55 +0000
-Message-ID: <29573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lenmus: removing custom cmakeFlags
+Date: Tue, 19 Sep 2017 20:08:56 +0000
+Message-ID: <29573.patch.2c2252247c5a@nixpkgs.nixlore.dev>
+In-Reply-To: <29573@nixpkgs.nixlore.dev>
+References: <29573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29573/commits/2c2252247c5af86cdd6a7d19f27ce6017c69c63d
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-lenmus had a typo'd cmake flag setting prefix. Un-needed because cmake build input automatically puts that in there, and since it was typo'd it does nothing.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/lenmus/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29573
-base-commit: 6950da832df90684c2cd164961f9de8bd45aba4e
+diff --git a/pkgs/applications/misc/lenmus/default.nix b/pkgs/applications/misc/lenmus/default.nix
+index 4ac0dc2eb944..b78a226b6145 100644
+--- a/pkgs/applications/misc/lenmus/default.nix
++++ b/pkgs/applications/misc/lenmus/default.nix
+@@ -16,10 +16,6 @@ stdenv.mkDerivation rec {
+     sha256 = "1n639xr1qxx6rhqs0c6sjxp3bv8cwkmw1vfk1cji7514gj2a9v3p";
+   };
+ 
+-  cmakeFlags = [
+-    "-DCMAKE_INSALL_PREFIX=$out"
+-  ];
+-
+   enableParallelBuilding = true;
+ 
+   patches = [
