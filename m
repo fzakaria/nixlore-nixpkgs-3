@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keybase: 1.0.22 -> 1.0.27-20170726114412.8169d66
-Date: Tue, 19 Sep 2017 13:26:02 +0000
-Message-ID: <27936.closed.1505827562@nixpkgs.nixlore.dev>
-In-Reply-To: <27936@nixpkgs.nixlore.dev>
-References: <27936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Convert libs to a fixed-point
+Date: Tue, 19 Sep 2017 14:52:16 +0000
+Message-ID: <27797.merged.1505832736@nixpkgs.nixlore.dev>
+In-Reply-To: <27797@nixpkgs.nixlore.dev>
+References: <27797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27936
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27797
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as bc9f47199762a38555b38999060534790b96d364.
