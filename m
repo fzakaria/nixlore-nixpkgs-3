@@ -1,21 +1,24 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
-Date: Tue, 19 Sep 2017 08:19:13 +0000
-Message-ID: <29295.c330465359@nixpkgs.nixlore.dev>
-In-Reply-To: <29295@nixpkgs.nixlore.dev>
-References: <29295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale_infcloud: init
+Date: Tue, 19 Sep 2017 08:23:40 +0000
+Message-ID: <29525.rc139626022@nixpkgs.nixlore.dev>
+In-Reply-To: <29525.patch.a9f8207f9f0b@nixpkgs.nixlore.dev>
+References: <29525@nixpkgs.nixlore.dev> <29525.patch.a9f8207f9f0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#issuecomment-330465359
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29525#discussion_r139626022
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Sorry, I still don't understand the upgrade strategy you have in mind.
+> diff --git a/pkgs/development/python-modules/radicale_infcloud/default.nix b/pkgs/development/python-modules/radicale_infcloud/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, fetchFromGitHub, buildPythonPackage }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "radicale_infcloud";
+> +  name = "${pname}-${version}";
+> +  version = "972757bf4c6be8b966ee063e3741ced29ba8169f";
 
-1. Don't do a breaking change now, and do it on 18.03 instead? To me, this looks just as unacceptable as doing a breaking change now. (Users are not guaranteed to notice the new options/functionality until a breaking change is made. Also, users can upgrade right from 17.03 to 18.03.)
-
-2. Don't set `manageGitoliteRc` to true by default now, and do it on 18.03 instead, while keeping (now and in the future) the current "soft" (warning-only) reaction to conflict between user's `.gitolite.rc` and `manageGitoliteRc=true`? I don't see what good can be achieved this way.
-
-3. Something other?
+We prefer date of commit here, since it is human readable and can be sorted by `nix-env`.
