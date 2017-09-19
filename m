@@ -1,39 +1,27 @@
-From: "Russell O'Connor" <roconnor@theorem.ca>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoin: 0.15.0 -> 0.15.0.1
-Date: Tue, 19 Sep 2017 20:26:22 +0000
-Message-ID: <29574.patch.e04d03964204@nixpkgs.nixlore.dev>
-In-Reply-To: <29574@nixpkgs.nixlore.dev>
-References: <29574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alacritty: Install desktop icon
+Date: Tue, 19 Sep 2017 20:47:52 +0000
+Message-ID: <29572.rc139813424@nixpkgs.nixlore.dev>
+In-Reply-To: <29572.patch.5052909e533a@nixpkgs.nixlore.dev>
+References: <29572@nixpkgs.nixlore.dev> <29572.patch.5052909e533a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29574/commits/e04d03964204c59a50177c1ef6616f96864b3c18
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29572#discussion_r139813424
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/bitcoin.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+> @@ -47,16 +47,27 @@ buildRustPackage rec {
+> [...]
+>    patchPhase = ''
+> +    runHook prePatch
+> +
+>      substituteInPlace copypasta/src/x11.rs \
+>        --replace Command::new\(\"xclip\"\) Command::new\(\"${xclip}/bin/xclip\"\)
+> +
+> +    runHook postPatch
+>    '';
 
-diff --git a/pkgs/applications/altcoins/bitcoin.nix b/pkgs/applications/altcoins/bitcoin.nix
-index d2083f4ecfb2..23c9ffe3a09c 100644
---- a/pkgs/applications/altcoins/bitcoin.nix
-+++ b/pkgs/applications/altcoins/bitcoin.nix
-@@ -5,13 +5,11 @@
- with stdenv.lib;
- stdenv.mkDerivation rec{
-   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-" + version;
--  version = "0.15.0";
-+  version = "0.15.0.1";
- 
-   src = fetchurl {
--    urls = [ "https://bitcoin.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
--             "mirror://sourceforge/bitcoin/Bitcoin/bitcoin-${version}/bitcoin-${version}.tar.gz"
--           ];
--    sha256 = "18gj5gdscarv2a1hdgjps50czwi4hrmrrmhssaag55ysh94zbdjl";
-+    url = "https://bitcoin.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz";
-+    sha256 = "16si3skhm6jhw1pkniv2b9y1kkdhjmhj392palphir0qc1srwzmm";
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+I would also put this command into `postPatch` so `patches = []` still works.
