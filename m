@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] traefik: init at 1.3.8
-Date: Tue, 19 Sep 2017 07:19:33 +0000
-Message-ID: <29243.c330452165@nixpkgs.nixlore.dev>
-In-Reply-To: <29243@nixpkgs.nixlore.dev>
-References: <29243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] updating jetbrains channels; made unknown channel error non-fatal
+Date: Tue, 19 Sep 2017 07:25:15 +0000
+Message-ID: <29312.c330453341@nixpkgs.nixlore.dev>
+In-Reply-To: <29312@nixpkgs.nixlore.dev>
+References: <29312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29243#issuecomment-330452165
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29312#issuecomment-330453341
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reworked the package. Should be less hacky now.
+@volth that stuff gets merged without proper vetting, or by slip up, isn't an excuse for not doing the right thing when called upon. Neither is it psychologically pleasant to argue silly stuff like hash bases with contributors.
