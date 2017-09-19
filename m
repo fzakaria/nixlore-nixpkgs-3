@@ -1,55 +1,39 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Restarting systemd-logind kills x server
-Date: Tue, 19 Sep 2017 21:55:09 +0000
-Message-ID: <29579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] stdenv: Provide a way for full `set -x` debugging
+Date: Tue, 19 Sep 2017 23:19:51 +0000
+Message-ID: <29580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29579
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29580
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When I restart systemd-logind, my X server dies. logind is restarted on system upgrades.
+###### Motivation for this change
 
+I need `set -x` all the time, and have been resorting to fairly ugly hacks to get it. @domenkozar needs it to. Re-purposing `NIX_DEBUG` as a "log-level"-style debugger seemed like a pretty non-intrusive way to achieve this.
 
-### Steps to reproduce
-- Start a x session from a display manager that supports passing file descriptors (for example gdm)
-- Open console and run `systemctl restart systemd-logind` 
+###### Things done
 
-### systemd changelog
-https://github.com/systemd/systemd/blob/master/NEWS#L103-L112
-```
-          systemd-logind may now be restarted without losing state. It stores
-          the file descriptors for devices it manages in the system manager
-          using the FDSTORE= mechanism. Please note that further changes in
-          other components may be required to make use of this (for example
-          Xorg has code to listen for stops of systemd-logind and terminate
-          itself when logind is stopped or restarted, in order to avoid using
-          stale file descriptors for graphical devices, which is now
-          counterproductive and must be reverted in order for restarts of
-          systemd-logind to be safe. See
-          https://cgit.freedesktop.org/xorg/xserver/commit/?id=dc48bd653c7e101.)
-```
+I won't bother rebuilding the world just for this. But I'll be rebasing my https://github.com/NixOS/nixpkgs/pull/26805 on top of it.
 
-## Technical details
-
-* System: (NixOS: 17.09)
-* systemd: v234
-* gdm: 3.24.2
-
-### Journal
-```
-/nix/store/rhngsh1xfczlwyx2zgpk487c5cdi3qnz-gdm-3.24.2/libexec/gdm-x-session[4414]: Fatal server error:
-/nix/store/rhngsh1xfczlwyx2zgpk487c5cdi3qnz-gdm-3.24.2/libexec/gdm-x-session[4414]: (EE) systemd-logind disappeared (stopped/restarted?)
-/nix/store/rhngsh1xfczlwyx2zgpk487c5cdi3qnz-gdm-3.24.2/libexec/gdm-x-session[4414]: (EE)
-/nix/store/rhngsh1xfczlwyx2zgpk487c5cdi3qnz-gdm-3.24.2/libexec/gdm-x-session[4414]: Please consult the The X.Org Foundation support
-/nix/store/rhngsh1xfczlwyx2zgpk487c5cdi3qnz-gdm-3.24.2/libexec/gdm-x-session[4414]:          at http://wiki.x.org
-/nix/store/rhngsh1xfczlwyx2zgpk487c5cdi3qnz-gdm-3.24.2/libexec/gdm-x-session[4414]:  for help.
-/nix/store/rhngsh1xfczlwyx2zgpk487c5cdi3qnz-gdm-3.24.2/libexec/gdm-x-session[4414]: (EE) Please also check the log file at "/dev/null" f
-/nix/store/rhngsh1xfczlwyx2zgpk487c5cdi3qnz-gdm-3.24.2/libexec/gdm-x-session[4414]: (EE)
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29579
+
+N.B. I often rebase my PRs on top of each other---they either depend or it's easier to chain rebase if the history is already linear-- \-and this one landed on https://github.com/NixOS/nixpkgs/pull/29610. Just look the last 4 commits.
+
+CC @orivej
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29580
+base-commit: 332dc7c719f805812eb5f33ab3e4670bb5b10d69
