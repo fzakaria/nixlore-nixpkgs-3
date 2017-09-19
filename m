@@ -1,70 +1,115 @@
 From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] icinga2: init at 2.7.0
-Date: Tue, 19 Sep 2017 21:13:00 +0000
-Message-ID: <29577.patch.00593d25f501@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nixos/icinga2: add service module
+Date: Tue, 19 Sep 2017 21:13:01 +0000
+Message-ID: <29577.patch.c37979331559@nixpkgs.nixlore.dev>
 In-Reply-To: <29577@nixpkgs.nixlore.dev>
 References: <29577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29577/commits/00593d25f501c1e726b5d921bca769b6ae00acbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29577/commits/c379793315597db585326ad0a3e1b115466e3b2a
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/icinga2/default.nix | 31 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/servers/monitoring/icinga2/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/monitoring/icinga2.nix | 77 +++++++++++++++++++
+ 2 files changed, 78 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/icinga2.nix
 
-diff --git a/pkgs/servers/monitoring/icinga2/default.nix b/pkgs/servers/monitoring/icinga2/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ce6fea445c38..1d1fc2eaf99e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -359,6 +359,7 @@
+   ./services/monitoring/graphite.nix
+   ./services/monitoring/hdaps.nix
+   ./services/monitoring/heapster.nix
++  ./services/monitoring/icinga2.nix
+   ./services/monitoring/longview.nix
+   ./services/monitoring/monit.nix
+   ./services/monitoring/munin.nix
+diff --git a/nixos/modules/services/monitoring/icinga2.nix b/nixos/modules/services/monitoring/icinga2.nix
 new file mode 100644
-index 000000000000..d994512f56d1
+index 000000000000..4cfbde21534c
 --- /dev/null
-+++ b/pkgs/servers/monitoring/icinga2/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, cmake, boost, yajl, openssl, flex, mysql, postgresql
-+, bison }:
++++ b/nixos/modules/services/monitoring/icinga2.nix
+@@ -0,0 +1,77 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "icinga2-${version}";
-+  version = "2.7.0";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "icinga";
-+    repo = "icinga2";
-+    rev = "v${version}";
-+    sha256 = "1ilgwld1qg9nam0l3rx2ja1rnyamv90q76n4ndw9b51vsnff8qz9";
-+  };
-+  cmakeFlags = [
-+     "-DICINGA2_PLUGINDIR=plugins"
-+  ];
-+
-+  preConfigure = ''
-+    export MYSQL_INCLUDE_DIR=${mysql}/include/mysql
++let
++  cfg = config.services.icinga2;
++  environment = pkgs.writeText "icinga-env" ''
++    DAEMON=${pkgs.icinga2}/sbin/icinga2
++    ICINGA2_CONFIG_FILE=/etc/icinga2/icinga2.conf
++    ICINGA2_RUN_DIR=/var/run
++    ICINGA2_STATE_DIR=/var/icinga2
++    ICINGA2_PID_FILE=$ICINGA2_RUN_DIR/icinga2/icinga2.pid
++    ICINGA2_ERROR_LOG=
++    ICINGA2_STARTUP_LOG=
++    ICINGA2_LOG=
++    ICINGA2_USER=${cfg.user}
++    ICINGA2_GROUP=${cfg.group}
++    ICINGA2_COMMAND_GROUP=${cfg.cmdgroup}
 +  '';
++in {
++  ###### interface
 +
-+  buildInputs = [ cmake boost yajl openssl flex bison mysql postgresql ];
++  options = {
 +
-+  meta = with stdenv.lib; {
-+    description = "Open source monitoring system";
-+    homepage    = http://www.icinga.org;
-+    license     = licenses.gpl2;
-+    platforms   = platforms.linux;
-+    maintainers = with maintainers; [ disassembler ];
++    services.icinga2 = {
++      enable = mkEnableOption "icinga2";
++      user = mkOption {
++        type = types.str;
++        default = "icinga";
++        description = "User account under which icinga2 runs.";
++      };
++      group = mkOption {
++        type = types.str;
++        default = "icinga";
++        description = "group under which icinga2 runs.";
++      };
++      cmdgroup = mkOption {
++        type = types.str;
++        default = "icingacmd";
++        description = "Command group for icinga2";
++      };
++    };
++  };
++
++
++  ###### implementation
++
++  config = mkIf cfg.enable {
++
++
++    users.extraUsers.icinga2 = {
++      name = cfg.user;
++      description = "icinga2 service user";
++    };
++    users.groups.icinga2 = {
++      name = cfg.group;
++    };
++    users.groups.icingacmd = {
++      name = cfg.cmdgroup;
++    };
++
++    systemd.services.icinga2 = {
++      description = "icinga2 service";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "forking";
++        EnvironmentFile = environment;
++        ExecStart = "${pkgs.icinga2}/bin/icinga2 daemon -d";
++        ExecReload = "${pkgs.icinga2}/lib/icinga2/safe-reload ${environment}";
++        PIDFile = "/var/run/icinga2/icinga2.pid";
++        TimeoutStartSec="30m";
++        User = cfg.user;
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7ad1b54dd5cb..a5b1f5a979af 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11581,6 +11581,8 @@ with pkgs;
-     erlang = erlang_basho_R16B02;
-   };
- 
-+  icinga2 = callPackage ../servers/monitoring/icinga2 { };
-+
-   influxdb = callPackage ../servers/nosql/influxdb { };
- 
-   mysql55 = callPackage ../servers/sql/mysql/5.5.x.nix {
