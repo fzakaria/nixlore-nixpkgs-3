@@ -1,32 +1,27 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudatoolkit: Split output breaks inflexible build systems (TensorFlow)
-Date: Tue, 19 Sep 2017 20:59:57 +0000
-Message-ID: <29575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd-vconsole-setup: remove workaround
+Date: Tue, 19 Sep 2017 21:08:45 +0000
+Message-ID: <29576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29575
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29576
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+It's no longer needed since systemd-vconsole-setup enumerates all ttys until it finds a suitable one since systemd v234. The workaround did not work with gdm.
 
-bb1c9b027d343f2ce263496582d6b56af8af92e6 moved `libcudart.so` into a separate derivation output. This is troublesome for inflexible build systems that expect to find CUDA artifacts relative to a single path (typically the `nvcc` install path). Specifically, TensorFlow's rather arcane build system expects to be fed a single `CUDA_HOME` environment variable, and locates all CUDA artifacts from there.
+Should fix #22470
 
-I'd imagine such a predicament isn't unique to the CUDA ecosystem and might occur with multiple-output derivations in general. As a crude workaround my TensorFlow derivation has something like the following:
+CC @abbradar 
 
-```
-let unsplit_cudatoolkit = cudatoolkit.overrideAttrs (a : rec
-    {
-        outputs = ["out" "doc"];
-        installPhase = ''
-            export lib=$out
-        '' + a.installPhase;
-    });
-```
-
-Is there a more idiomatic way to "reunify" multiple-output derivations? Or are derivations downstream expected to be sufficiently flexible to deal with such things?
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [x] Tested whether running `systemd-vconsole-setup` without any arguments works with gdm
+---
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29575
+GitHub: https://github.com/NixOS/nixpkgs/pull/29576
+base-commit: 6c74ee68b9d985a9a5b26eb9e6ee1bfc06283bee
