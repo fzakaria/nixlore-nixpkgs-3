@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nouveau loaded with nvidia
-Date: Tue, 19 Sep 2017 04:05:52 +0000
-Message-ID: <29514.c330423311@nixpkgs.nixlore.dev>
-In-Reply-To: <29514@nixpkgs.nixlore.dev>
-References: <29514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocode: 20170530 -> 20170903
+Date: Tue, 19 Sep 2017 05:26:28 +0000
+Message-ID: <29534.c330433171@nixpkgs.nixlore.dev>
+In-Reply-To: <29534@nixpkgs.nixlore.dev>
+References: <29534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29514#issuecomment-330423311
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29534#issuecomment-330433171
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know - I don't have any optimus hardware.
+Yay, thanks 😄
