@@ -1,10 +1,12 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreutils: remove conflicting _FORTIFY_SOURCE definition
-Date: Tue, 19 Sep 2017 05:41:15 +0000
-Message-ID: <29554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreutils: remove conflicting _FORTIFY_SOURCE definition
+Date: Tue, 19 Sep 2017 05:41:16 +0000
+Message-ID: <29554.patch.5ae744553022@nixpkgs.nixlore.dev>
+In-Reply-To: <29554@nixpkgs.nixlore.dev>
+References: <29554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29554/commits/5ae74455302260a38ab46eea7f96eff43de7392f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,21 +21,20 @@ Originally this was introduced in 055e646b ('coreutils: Guard against compiler n
     #define _FORTIFY_SOURCE 0
             ^
     1 warning generated.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] macOS
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/coreutils/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29554
-base-commit: d403ffecdd745935c4d2e40ead8ac4f758aa44f0
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index c3f4863fe6f5..9a422a96d703 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -76,8 +76,6 @@ stdenv.mkDerivation rec {
+   NIX_LDFLAGS = optionalString selinuxSupport "-lsepol";
+   FORCE_UNSAFE_CONFIGURE = optionalString hostPlatform.isSunOS "1";
+ 
+-  makeFlags = optionalString hostPlatform.isDarwin "CFLAGS=-D_FORTIFY_SOURCE=0";
+-
+   # Works around a bug with 8.26:
+   # Makefile:3440: *** Recursive variable 'INSTALL' references itself (eventually).  Stop.
+   preInstall = optionalString (hostPlatform != buildPlatform) ''
