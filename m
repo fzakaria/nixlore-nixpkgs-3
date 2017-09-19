@@ -1,34 +1,51 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tshark: init at 2.4.0
-Date: Tue, 19 Sep 2017 06:08:18 +0000
-Message-ID: <29557.patch.bfd6d20c3e87@nixpkgs.nixlore.dev>
-In-Reply-To: <29557@nixpkgs.nixlore.dev>
-References: <29557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [RDY] fcitx: fix keyboard not found
+Date: Tue, 19 Sep 2017 06:20:40 +0000
+Message-ID: <29558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29557/commits/bfd6d20c3e87960e37f087a93e3ca0fe197289cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29558
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as an alias to wireshark-cli
----
- pkgs/top-level/all-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 175b3a98df13..802ab019d8a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14364,6 +14364,10 @@ with pkgs;
-     withGtk = false;
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices SystemConfiguration;
-   };
-+
-+  # the cli binary is actually called tshark and often packaged under this name
-+  tshark = wireshark-cli;
-+
-   # The GTK UI is deprecated by upstream. You probably want the QT version.
-   wireshark-gtk = wireshark-cli.override { withGtk = true; };
-   wireshark-qt = wireshark-cli.override { withQt = true; };
+NixOs defeats the fcitx discovery function responsible for finding evdev.xml & co. See https://groups.google.com/forum/#!topic/nix-devel/-_yLnqkMVj0 and
+https://github.com/fcitx/fcitx/issues/357
+Fcitx author kindly patched his project to make the discovery more reliable.
+
+###### Things done
+xkeyboard_config is now a mandatory nativeBuildInput so I enabled that. There is no new release yet so I changed the version to master (I should pin it to a specific revision else the sha is going to be outdated).
+
+I opened the PR so that people can get a fix for fcitx but right now I am puzzled because while
+`nix-shell -A fcitx '<nixpkgs>'` followed by a genericBuild compiles just fine, when it is done via
+`sudo LANG=C nixos-rebuild switch` then I have this error:
+```
+:71:5: warning: ignoring return value of 'write', declared with attribute warn_unused_result [-Wunused-result]
+     write(ofd, &wcount, sizeof(uint32_t));
+     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 64%] Linking C executable comp-spell-dict
+[ 64%] Built target comp-spell-dict
+Scanning dependencies of target spell-en-download
+CMake Error at /dev/stdin:1 (le):
+  Unknown CMake command "le".
+```
+I am not sure how to debug that.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29558
+base-commit: 8ecadc12502d59fc8117ca0ed41ede010448fca4
