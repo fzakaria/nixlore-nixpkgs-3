@@ -1,97 +1,45 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cc-wrapper: Add `set -x` tracing for NIX_DEBUG >= 7
-Date: Tue, 19 Sep 2017 23:19:55 +0000
-Message-ID: <29580.patch.0d3d2a01d20d@nixpkgs.nixlore.dev>
-In-Reply-To: <29580@nixpkgs.nixlore.dev>
-References: <29580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nfs: allow setting the path to krb5.keytab
+Date: Tue, 19 Sep 2017 23:26:42 +0000
+Message-ID: <29581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29580/commits/0d3d2a01d20d88dde3696ead43c557c1f3043ee7
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29581
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/cc-wrapper/cc-wrapper.sh         | 4 ++++
- pkgs/build-support/cc-wrapper/gnat-wrapper.sh       | 4 ++++
- pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh   | 4 ++++
- pkgs/build-support/cc-wrapper/ld-solaris-wrapper.sh | 4 ++++
- pkgs/build-support/cc-wrapper/ld-wrapper.sh         | 4 ++++
- 5 files changed, 20 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index f5bcfc9f9851..e6f5a5a9f7d8 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -2,6 +2,10 @@
- set -eu -o pipefail
- shopt -s nullglob
- 
-+if (( "${NIX_DEBUG:-0}" >= 7 )); then
-+    set -x
-+fi
-+
- path_backup="$PATH"
- 
- # That @-vars are substituted separately from bash evaluation makes
-diff --git a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
-index 42df660211b9..b15f1e461e5f 100644
---- a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
-@@ -2,6 +2,10 @@
- set -eu -o pipefail
- shopt -s nullglob
- 
-+if (( "${NIX_DEBUG:-0}" >= 7 )); then
-+    set -x
-+fi
-+
- # N.B. Gnat is not used during bootstrapping, so we don't need to
- # worry about the old bash empty array `set -u` workarounds.
- 
-diff --git a/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh b/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh
-index b0615731b282..88e644dc54dc 100644
---- a/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh
-@@ -2,6 +2,10 @@
- set -eu -o pipefail
- shopt -s nullglob
- 
-+if (( "${NIX_DEBUG:-0}" >= 7 )); then
-+    set -x
-+fi
-+
- # N.B. Gnat is not used during bootstrapping, so we don't need to
- # worry about the old bash empty array `set -u` workarounds.
- 
-diff --git a/pkgs/build-support/cc-wrapper/ld-solaris-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-solaris-wrapper.sh
-index 72c999ff8bc8..5d81e34a047f 100755
---- a/pkgs/build-support/cc-wrapper/ld-solaris-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/ld-solaris-wrapper.sh
-@@ -2,6 +2,10 @@
- set -eu -o pipefail
- shopt -s nullglob
- 
-+if (( "${NIX_DEBUG:-0}" >= 7 )); then
-+    set -x
-+fi
-+
- declare -a args=("$@")
- # I've also tried adding -z direct and -z lazyload, but it gave too many problems with C++ exceptions :'(
- # Also made sure libgcc would not be lazy-loaded, as suggested here: https://www.illumos.org/issues/2534#note-3
-diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-index a849df86ef0e..355ea8818981 100644
---- a/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-@@ -2,6 +2,10 @@
- set -eu -o pipefail
- shopt -s nullglob
- 
-+if (( "${NIX_DEBUG:-0}" >= 7 )); then
-+    set -x
-+fi
-+
- path_backup="$PATH"
- 
- # phase separation makes this look useless
+Currently the `rpc-gssd.service` has a `ConditionPathExists` clause that can
+never be met, because it's looking for stateful data inside `/nix/store`.
+
+`auth-rpcgss-module.service` also only starts if this file exists.
+
+Fixes NixOS/nixpkgs#29509.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+- Added an argument `keytabPath` to the `nfs-utils` expression, which defaults to `/etc/krb5.keytab` (the path that nfs-utils uses by default)
+- Added a `keytabPath` configuration option at `services.nfs.keytabPath` which is passed to the `nfs-utils` expression.
+
+At first I tried setting `systemd.services.rpc-gssd.unitConfig.ConditionPathExists = /etc/krb5.keytab;`, but it didn't work.
+
+I'm not sure this is the best way to do it but it seems to work for me.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29581
+base-commit: 55c58c0826cd8ac01fecf3233175c642cc948067
