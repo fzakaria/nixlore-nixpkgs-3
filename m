@@ -1,25 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] cc-wrapper, cc-wrapper-old: Simplify shell logic
-Date: Tue, 19 Sep 2017 05:47:26 +0000
-Message-ID: <29550.rc139601623@nixpkgs.nixlore.dev>
-In-Reply-To: <29550@nixpkgs.nixlore.dev>
-References: <29550@nixpkgs.nixlore.dev>
+Subject: nginx with nginxModules.echo is broken on nixos-17.09
+Date: Tue, 19 Sep 2017 05:48:15 +0000
+Message-ID: <29555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29550#discussion_r139601623
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29555
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/gcc-wrapper-old/default.nix b/pkgs/build-support/gcc-wrapper-old/default.nix
-> @@ -56,15 +56,9 @@ stdenv.mkDerivation {
->    langAda = if nativeTools then false else gcc ? langAda && gcc.langAda;
->    langVhdl = if nativeTools then false else gcc ? langVhdl && gcc.langVhdl;
->    zlib = if gcc != null && gcc ? langVhdl then zlib else null;
-> -  shell = if shell == "" then stdenv.shell else
-> -    if builtins.isAttrs shell then (shell + shell.shellPath)
-> -    else shell;
-> +  shell = shell + lib.optionalString (stdenv ? shellPath) stdenv.shellPath;
+## Issue description
+As per the title, `nginx` with `nginxModules.echo` is broken on revision `670b4e29adc16e0a29aa5b4c126703dcca56aeb6`
 
-Maybe ```shell = shell + (stdenv.shellPath or "");```?
+### Steps to reproduce
+```
+git clone https://github.com/NixOS/nixpkgs-channels
+cd nixpkgs-channels
+git checkout 670b4e29adc16e0a29aa5b4c126703dcca56aeb6
+nix-build -I nixpkgs=. -E "with import <nixpkgs> {}; let stable = import <nixpkgs/pkgs/servers/http/nginx/stable.nix>; in pkgs.callPackage stable { modules = [nginxModules.echo]; }"
+```
+## Technical details
+
+* System: 17.03.1820.a0e6a891ee
+* Nix version: nix-env (Nix) 1.11.14
+* Nixpkgs version: `670b4e29adc16e0a29aa5b4c126703dcca56aeb6`
+* Sandboxing enabled: no
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29555
