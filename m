@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
-Date: Tue, 19 Sep 2017 21:06:49 +0000
-Message-ID: <29392.c330673696@nixpkgs.nixlore.dev>
-In-Reply-To: <29392@nixpkgs.nixlore.dev>
-References: <29392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: init 5.0
+Date: Tue, 19 Sep 2017 21:10:48 +0000
+Message-ID: <29541.rc139819045@nixpkgs.nixlore.dev>
+In-Reply-To: <29541.rc139627249@nixpkgs.nixlore.dev>
+References: <29541@nixpkgs.nixlore.dev> <29541.rc139627249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-330673696
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29541#discussion_r139819045
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in case, so you don't do the same again, I have [some simpler updates](https://github.com/NixOS/nixpkgs/compare/staging...vcunat:p/staging-2), often related to GTK+.  I plan to stage them as soon as I get to run my system on it.
+> diff --git a/pkgs/development/compilers/llvm/5/llvm.nix b/pkgs/development/compilers/llvm/5/llvm.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +    paxmark m unittests/ExecutionEngine/MCJIT/MCJITTests
+> +    paxmark m unittests/ExecutionEngine/Orc/OrcJITTests
+> +    paxmark m unittests/Support/SupportTests
+> +    paxmark m bin/lli-child-target
+> +  '';
+> +
+> +  preCheck = ''
+> +    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/lib
+
+Because there is a symlink to `$out/lib` added and removed.
