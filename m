@@ -1,29 +1,42 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fd: 3.0.0 -> 3.1.0
-Date: Tue, 19 Sep 2017 09:03:34 +0000
-Message-ID: <29561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fd: 3.0.0 -> 3.1.0
+Date: Tue, 19 Sep 2017 09:03:35 +0000
+Message-ID: <29561.patch.72129c2cb4dc@nixpkgs.nixlore.dev>
+In-Reply-To: <29561@nixpkgs.nixlore.dev>
+References: <29561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29561/commits/72129c2cb4dc4e59b7e0c1fd58dc2658d3c9df01
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/fd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29561
-base-commit: add7faf539a4bff2e8071000831b02bbb8742c11
+diff --git a/pkgs/tools/misc/fd/default.nix b/pkgs/tools/misc/fd/default.nix
+index 047840c5a18d..c46566aeabe5 100644
+--- a/pkgs/tools/misc/fd/default.nix
++++ b/pkgs/tools/misc/fd/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "fd-${version}";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sharkdp";
+     repo = "fd";
+     rev = "v${version}";
+-    sha256 = "0d6xfcsz2xxggk4k7xsjhhzrkd5lj6h36h97krwdxpj4n0w6py93";
++    sha256 = "0sv7iwl44a86n92i3mib2vlzd44q9ncif34yh1s0vqffai5s1rr6";
+   };
+ 
+-  depsSha256 = "1icfv3v2s4wgpnp2n74ws6xl449ilgdm08balxb0m1cq9ypy744f";
++  depsSha256 = "1irfx78k899qphzj8i8vr34pb6zaf9p5nx5c4zpgsrbknvn0ag5l";
+ 
+   meta = {
+     description = "A simple, fast and user-friendly alternative to find";
