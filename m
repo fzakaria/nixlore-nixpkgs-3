@@ -1,25 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lprndn" <lprndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Clean up dynamic linking with x86 multilib
-Date: Tue, 19 Sep 2017 15:45:22 +0000
-Message-ID: <29568.rc139733789@nixpkgs.nixlore.dev>
-In-Reply-To: <29568.patch.fdbda216b186@nixpkgs.nixlore.dev>
-References: <29568@nixpkgs.nixlore.dev> <29568.patch.fdbda216b186@nixpkgs.nixlore.dev>
+Subject: Orange Pi One - ARM install.
+Date: Tue, 19 Sep 2017 15:56:23 +0000
+Message-ID: <29569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29568#discussion_r139733789
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29569
+X-GitHub-Login: lprndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-> @@ -83,6 +93,12 @@ if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ] || [ "$NIX_@infixSalt@_SET_BUILD_I
->              -l)
->                  libs["lib${p}.so"]=1
->                  ;;
-> +            -m)
-> +                case "$p" in
-> +                    elf_i386) link32=1;;
-> +                    *)        link32=0;;
+Hello,
 
-I assume only the last `-m` flag matters.
+Currently, I'm trying to install Nixos on an ARM board, an Orange Pi One exactly, but I'm having trouble with the ethernet port. I'm using it headless so it's kind of complicated to know where exactly it's not working so I'm searching for eventual hints.
+
+I'm using the sd-image-armv7l-multiplatform image available thanks to dezgeg and as far as I know it should actually work for Allwiner boards but despite multiple tries, my ethernet port seems to be unavailable. During by best attempts, it blinks during what I suppose is the boot process before shutting down a few seconds and finally staying full light on. When looking at the sd card afterward, the image seems to work as the NIXOS_SD partition is populated.
+
+I saw somewhere @samueldr made it work on a Orange Pi PC. What was your magic word? Maybe @dezgeg has a idea?
+
+Thank you,
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29569
