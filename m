@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] updating jetbrains channels; made unknown channel error non-fatal
-Date: Tue, 19 Sep 2017 07:25:15 +0000
-Message-ID: <29312.c330453341@nixpkgs.nixlore.dev>
-In-Reply-To: <29312@nixpkgs.nixlore.dev>
-References: <29312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: 0.0.20170810 -> 0.0.20170918
+Date: Tue, 19 Sep 2017 07:34:03 +0000
+Message-ID: <29551.c330455178@nixpkgs.nixlore.dev>
+In-Reply-To: <29551@nixpkgs.nixlore.dev>
+References: <29551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29312#issuecomment-330453341
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29551#issuecomment-330455178
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth that stuff gets merged without proper vetting, or by slip up, isn't an excuse for not doing the right thing when called upon. Neither is it psychologically pleasant to argue silly stuff like hash bases with contributors.
+Should we not go straight to https://git.zx2c4.com/WireGuard/commit/?id=2072075f89295edf523b43fe87a600625693892b ? Sounds like an important change. Correct me, if I am wrong.
