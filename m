@@ -1,17 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Predictable interface names changed in Qemu VMs
-Date: Tue, 19 Sep 2017 15:21:13 +0000
-Message-ID: <29197.c330574684@nixpkgs.nixlore.dev>
-In-Reply-To: <29197@nixpkgs.nixlore.dev>
-References: <29197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tensorflow 1.1 -> 1.3
+Date: Tue, 19 Sep 2017 15:21:38 +0000
+Message-ID: <29229.c330574828@nixpkgs.nixlore.dev>
+In-Reply-To: <29229@nixpkgs.nixlore.dev>
+References: <29229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29197#issuecomment-330574684
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29229#issuecomment-330574828
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably caused by  https://github.com/NixOS/nixpkgs/commit/5ac00265a8ef7dd2f3e1bd00aa1b17b5779b8633 
-
-According to https://github.com/systemd/systemd/blob/master/src/udev/udev-builtin-net_id.c#L41-L42 the naming is based on `hotplug slot index number`.
+@jyp Notice that currently this PR is broken because of commit adding Python 3.5 support on master! You have `py3` and `py36` attributes with `py36` being old TensorFlow.
