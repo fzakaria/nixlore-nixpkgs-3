@@ -1,36 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github results arrive before the actual manual in Google results
-Date: Tue, 19 Sep 2017 02:55:22 +0000
-Message-ID: <29553.c330413853@nixpkgs.nixlore.dev>
-In-Reply-To: <29553@nixpkgs.nixlore.dev>
-References: <29553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
+Date: Tue, 19 Sep 2017 03:38:05 +0000
+Message-ID: <29396.rc139590922@nixpkgs.nixlore.dev>
+In-Reply-To: <29396.rc139278694@nixpkgs.nixlore.dev>
+References: <29396@nixpkgs.nixlore.dev> <29396.rc139278694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29553#issuecomment-330413853
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#discussion_r139590922
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well there are not so many resource about nixos and while you can't decide
-the order of google results, not having the manual appear at all is kinda
-awkward as it's supposed to be among the best source available. Sadly I
-can't give any advice on SEO :(
+> diff --git a/pkgs/build-support/binutils-wrapper/ld-wrapper.sh b/pkgs/build-support/binutils-wrapper/ld-wrapper.sh
+> @@ -67,8 +67,16 @@ declare -a libDirs
+>  declare -A libs
+>  relocatable=
+>  
+> -# Find all -L... switches for rpath, and relocatable flags for build id.
+> -if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ] || [ "$NIX_@infixSalt@_SET_BUILD_ID" = 1 ]; then
+> +# Two tasks:
+> +#
+> +#   1. Find all -L... switches for rpath, and relocatable flags for build id.
 
-2017-09-19 11:52 GMT+09:00 vyp <notifications@github.com>:
-
-> Yeah I understand that but I guess people who google "nixos" probably want
-> information about it, and what it is, rather than bring up the manual
-> straight away.
->
-> But maybe you're right, maybe there's some seo stuff one can do to improve
-> the manual's rankings, so I'm not necessarily disagreeing with you.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/29553#issuecomment-330413487>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AA2FOjsHXDD6q9idEYChsQ6Qe2tA6yOVks5sjyx6gaJpZM4Pbxeg>
-> .
->
+Done
