@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
-Date: Tue, 19 Sep 2017 06:27:58 +0000
-Message-ID: <29295.r63559660@nixpkgs.nixlore.dev>
-In-Reply-To: <29295@nixpkgs.nixlore.dev>
-References: <29295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: Fix darwin build
+Date: Tue, 19 Sep 2017 06:38:30 +0000
+Message-ID: <29254.c330444082@nixpkgs.nixlore.dev>
+In-Reply-To: <29254@nixpkgs.nixlore.dev>
+References: <29254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#pullrequestreview-63559660
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29254#issuecomment-330444082
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Make manageGitoliteRc default to false (option default can be changed in next release, but for now be gentle). Update  text that is affected by that change. Adding release note entry is optional if doing it this way, since there is no breaking change.
-
-UPDATE: Oops, I meant "Make manageGitoliteRc default to FALSE" obviously.
+Hm. While this is unfortunate, I suppose it's quite likely that my patch wasn't that helpful after all. Valgrind probably has good reasons to do things differently for 10.12. I guess instead I should have tried bumping the xnu version as this is something I could actually test on my 10.11 system
