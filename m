@@ -1,15 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
-Date: Tue, 19 Sep 2017 08:30:14 +0000
-Message-ID: <29392.c330468058@nixpkgs.nixlore.dev>
-In-Reply-To: <29392@nixpkgs.nixlore.dev>
-References: <29392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: init 5.0
+Date: Tue, 19 Sep 2017 08:31:00 +0000
+Message-ID: <29541.rc139627613@nixpkgs.nixlore.dev>
+In-Reply-To: <29541.patch.fb7ebf3c93f3@nixpkgs.nixlore.dev>
+References: <29541@nixpkgs.nixlore.dev> <29541.patch.fb7ebf3c93f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-330468058
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29541#discussion_r139627613
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to get hydra to build this branch so that users could test this more easily?
+> diff --git a/pkgs/development/compilers/llvm/5/llvm-outputs.patch b/pkgs/development/compilers/llvm/5/llvm-outputs.patch
+> @@ -0,0 +1,26 @@
+> +diff --git a/tools/llvm-config/llvm-config.cpp b/tools/llvm-config/llvm-config.cpp
+> +index 94d426b..37f7794 100644
+> +--- a/tools/llvm-config/llvm-config.cpp
+> ++++ b/tools/llvm-config/llvm-config.cpp
+> +@@ -333,6 +333,21 @@ int main(int argc, char **argv) {
+> +     ActiveIncludeOption = "-I" + ActiveIncludeDir;
+> +   }
+> +
+
+Btw is the output of `llvm-config` sane in this release? (Shows shared library correctly etc).
