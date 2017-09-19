@@ -1,27 +1,41 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] traefik: init at 1.3.8
-Date: Tue, 19 Sep 2017 01:40:48 +0000
-Message-ID: <29243.rc139580454@nixpkgs.nixlore.dev>
-In-Reply-To: <29243.patch.ad2004afd37f@nixpkgs.nixlore.dev>
-References: <29243@nixpkgs.nixlore.dev> <29243.patch.ad2004afd37f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] cc-wrapper, cc-wrapper-old: Simplify shell logic
+Date: Tue, 19 Sep 2017 01:42:14 +0000
+Message-ID: <29550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29243#discussion_r139580454
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29550
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  installPhase = ''
-> +  mkdir -p $bin/bin
-> +  cp ./dist/traefik $bin/bin/
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://traefik.io;
-> +    description = "Træfik, a modern reverse proxy";
+###### Motivation for this change
 
-The description should not start with the package name, so just "A modern reverse proxy" is good.
+1. `crossDrv` is now the default so we don't need to worry about that in build != host builds.
+
+2. shell is the build time shell, so `wrapCCCross` doesn't need to worry, as build == host.
+
+3. `shell.shellPath` will always be appended where useful.
+
+4. Complicated `shell == ""` logic served no purpose.
+
+###### Things done
+
+Not everything relevant builds currently, but I don't think any hashes in practice changed either (though hypothetical overrides would for the better).
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29550
+base-commit: 6c74ee68b9d985a9a5b26eb9e6ee1bfc06283bee
