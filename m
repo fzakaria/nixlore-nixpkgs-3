@@ -1,15 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudatoolkit: Split output breaks inflexible build systems (TensorFlow)
-Date: Tue, 19 Sep 2017 21:29:42 +0000
-Message-ID: <29575.c330679267@nixpkgs.nixlore.dev>
-In-Reply-To: <29575@nixpkgs.nixlore.dev>
-References: <29575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openfortivpn: 1.2.0 -> 1.5.0
+Date: Tue, 19 Sep 2017 21:42:52 +0000
+Message-ID: <29578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29575#issuecomment-330679267
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29578
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about merging the different outputs together with [`symlinkJoin`](https://github.com/NixOS/nixpkgs/blob/ad16a82b83555bb73acc899d9dd66a9241ce5f05/pkgs/build-support/trivial-builders.nix#L76)?
+Use latest version: 1.5.0
+
+###### Motivation for this change
+
+current version 1.2.0 is from Sep 27, 2016 
+
+###### Things done
+
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29578
+base-commit: 4935d5f3768e50d59c2cade9fb4453e821437bc6
