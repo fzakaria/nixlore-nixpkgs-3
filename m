@@ -1,31 +1,27 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nginx with nginxModules.echo is broken on nixos-17.09
-Date: Tue, 19 Sep 2017 05:48:15 +0000
-Message-ID: <29555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vcstool: init at 0.1.31
+Date: Tue, 19 Sep 2017 05:49:04 +0000
+Message-ID: <29533.rc139601762@nixpkgs.nixlore.dev>
+In-Reply-To: <29533.rc139577464@nixpkgs.nixlore.dev>
+References: <29533@nixpkgs.nixlore.dev> <29533.rc139577464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29555
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29533#discussion_r139601762
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-As per the title, `nginx` with `nginxModules.echo` is broken on revision `670b4e29adc16e0a29aa5b4c126703dcca56aeb6`
+> diff --git a/pkgs/development/tools/vcstool/default.nix b/pkgs/development/tools/vcstool/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +
+> +    propagatedBuildInputs = with python35Packages; [ pyyaml ];
+> +    src = fetchurl {
+> +        url = "mirror://pypi/v/vcstool/${name}-${version}.tar.gz";
+> +        sha256 = "0n2zkvy2km9ky9lljf1mq5nqyqi5qqzfy2a6sgkjg2grvsk7abxc";
+> +    };
+> +
+> +    meta = with stdenv.lib; {
 
-### Steps to reproduce
-```
-git clone https://github.com/NixOS/nixpkgs-channels
-cd nixpkgs-channels
-git checkout 670b4e29adc16e0a29aa5b4c126703dcca56aeb6
-nix-build -I nixpkgs=. -E "with import <nixpkgs> {}; let stable = import <nixpkgs/pkgs/servers/http/nginx/stable.nix>; in pkgs.callPackage stable { modules = [nginxModules.echo]; }"
-```
-## Technical details
-
-* System: 17.03.1820.a0e6a891ee
-* Nix version: nix-env (Nix) 1.11.14
-* Nixpkgs version: `670b4e29adc16e0a29aa5b4c126703dcca56aeb6`
-* Sandboxing enabled: no
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29555
+Yep, I see that you've already done it. :+1:
