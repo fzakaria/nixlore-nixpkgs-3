@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell -p pandoc fails with circular dependency on Mac
-Date: Tue, 19 Sep 2017 07:01:07 +0000
-Message-ID: <29527.closed.1505804467@nixpkgs.nixlore.dev>
-In-Reply-To: <29527@nixpkgs.nixlore.dev>
-References: <29527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] traefik: init at 1.3.8
+Date: Tue, 19 Sep 2017 07:19:33 +0000
+Message-ID: <29243.c330452165@nixpkgs.nixlore.dev>
+In-Reply-To: <29243@nixpkgs.nixlore.dev>
+References: <29243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29527
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29243#issuecomment-330452165
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I reworked the package. Should be less hacky now.
