@@ -1,27 +1,15 @@
-From: "sivteck" <sivteck@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vcstool: init at 0.1.31
-Date: Tue, 19 Sep 2017 04:01:12 +0000
-Message-ID: <29533.rc139592956@nixpkgs.nixlore.dev>
-In-Reply-To: <29533.rc139577464@nixpkgs.nixlore.dev>
-References: <29533@nixpkgs.nixlore.dev> <29533.rc139577464@nixpkgs.nixlore.dev>
+Subject: Re: nouveau loaded with nvidia
+Date: Tue, 19 Sep 2017 04:05:52 +0000
+Message-ID: <29514.c330423311@nixpkgs.nixlore.dev>
+In-Reply-To: <29514@nixpkgs.nixlore.dev>
+References: <29514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29533#discussion_r139592956
-X-GitHub-Login: sivteck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29514#issuecomment-330423311
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vcstool/default.nix b/pkgs/development/tools/vcstool/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +
-> +    propagatedBuildInputs = with python35Packages; [ pyyaml ];
-> +    src = fetchurl {
-> +        url = "mirror://pypi/v/vcstool/${name}-${version}.tar.gz";
-> +        sha256 = "0n2zkvy2km9ky9lljf1mq5nqyqi5qqzfy2a6sgkjg2grvsk7abxc";
-> +    };
-> +
-> +    meta = with stdenv.lib; {
-
-sure, can I update the PR?
+I don't know - I don't have any optimus hardware.
