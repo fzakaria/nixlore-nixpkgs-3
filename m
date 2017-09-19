@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vcstool: init at 0.1.31
-Date: Tue, 19 Sep 2017 09:29:51 +0000
-Message-ID: <29533.rc139641190@nixpkgs.nixlore.dev>
-In-Reply-To: <29533.patch.62a884e0c70e@nixpkgs.nixlore.dev>
-References: <29533@nixpkgs.nixlore.dev> <29533.patch.62a884e0c70e@nixpkgs.nixlore.dev>
+Date: Tue, 19 Sep 2017 09:31:22 +0000
+Message-ID: <29533.rc139641530@nixpkgs.nixlore.dev>
+In-Reply-To: <29533.rc139641190@nixpkgs.nixlore.dev>
+References: <29533@nixpkgs.nixlore.dev> <29533.rc139641190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29533#discussion_r139641190
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29533#discussion_r139641530
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    propagatedBuildInputs = with python35Packages; [ pyyaml ];
 > +    src = fetchurl {
 
-fetchPypi
+I switched to `fetchFromGithub` in my patch above to download the tests.
