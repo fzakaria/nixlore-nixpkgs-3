@@ -1,15 +1,15 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slock: adds ability to add custom patches
-Date: Tue, 19 Sep 2017 08:06:16 +0000
-Message-ID: <29108.c330462408@nixpkgs.nixlore.dev>
-In-Reply-To: <29108@nixpkgs.nixlore.dev>
-References: <29108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] updating jetbrains channels; made unknown channel error non-fatal
+Date: Tue, 19 Sep 2017 08:09:34 +0000
+Message-ID: <29312.c330463127@nixpkgs.nixlore.dev>
+In-Reply-To: <29312@nixpkgs.nixlore.dev>
+References: <29312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29108#issuecomment-330462408
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29312#issuecomment-330463127
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't see the difference why this ( https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/window-managers/dwm/default.nix ) is okay, but here it isn't
+~Using base16 has the advantage, that we have the right checksum before downloading.~
