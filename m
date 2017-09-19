@@ -1,36 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tshark: init at version 2.4.0
-Date: Tue, 19 Sep 2017 06:08:17 +0000
-Message-ID: <29557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tshark: init at 2.4.0
+Date: Tue, 19 Sep 2017 06:08:18 +0000
+Message-ID: <29557.patch.bfd6d20c3e87@nixpkgs.nixlore.dev>
+In-Reply-To: <29557@nixpkgs.nixlore.dev>
+References: <29557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29557/commits/bfd6d20c3e87960e37f087a93e3ca0fe197289cc
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I am used to the name "tshark" for the cli usage of wireshark. I was able to find out "wireshark-cli" but tshark is the true name.
-Also when I install wireshark-cli, I don't want to recompile Qt + wireshark Qt UI but just the cli binary.  
-
-###### Things done
-- alias `tshark` to `wireshark-cli`
-- when using `wireshark-cli`, build only the cli component (aka "tshark") and not the Qt interface
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+as an alias to wireshark-cli
 ---
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29557
-base-commit: 84bfe7ed78069ec667be483a2dfcd44ad215e854
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 175b3a98df13..802ab019d8a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14364,6 +14364,10 @@ with pkgs;
+     withGtk = false;
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices SystemConfiguration;
+   };
++
++  # the cli binary is actually called tshark and often packaged under this name
++  tshark = wireshark-cli;
++
+   # The GTK UI is deprecated by upstream. You probably want the QT version.
+   wireshark-gtk = wireshark-cli.override { withGtk = true; };
+   wireshark-qt = wireshark-cli.override { withQt = true; };
