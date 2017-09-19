@@ -1,35 +1,39 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runc: 1.0.0-rc3 -> 1.0.0-rc4
-Date: Tue, 19 Sep 2017 10:05:12 +0000
-Message-ID: <29563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runc: 1.0.0-rc3 -> 1.0.0-rc4
+Date: Tue, 19 Sep 2017 10:05:13 +0000
+Message-ID: <29563.patch.19ba982b40b3@nixpkgs.nixlore.dev>
+In-Reply-To: <29563@nixpkgs.nixlore.dev>
+References: <29563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29563/commits/19ba982b40b3874caaf5e0bfe93218f77c798381
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
-
-###### Motivation for this change
-
-Update to latest tag.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/runc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29563
-base-commit: add7faf539a4bff2e8071000831b02bbb8742c11
+diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
+index 3c7480e51812..f1d850cd62cd 100644
+--- a/pkgs/applications/virtualization/runc/default.nix
++++ b/pkgs/applications/virtualization/runc/default.nix
+@@ -5,13 +5,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "runc-${version}";
+-  version = "1.0.0-rc3";
++  version = "1.0.0-rc4";
+ 
+   src = fetchFromGitHub {
+     owner = "opencontainers";
+     repo = "runc";
+     rev = "v${version}";
+-    sha256 = "14hdhnni0rz3g0bhcaq95zn2zrhyds0mq2pm2padbamg4bgq4r1c";
++    sha256 = "0dh24x0zw90hs7618pnqvjhd2nx8dpz3b5jwc1vbs8dawj8prir2";
+   };
+ 
+   outputs = [ "out" "man" ];
