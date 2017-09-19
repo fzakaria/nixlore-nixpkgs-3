@@ -1,49 +1,32 @@
-From: "Alexander Ried" <ried@mytum.de>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "kbd service: use /dev/tty1 for systemd-vconsole-setup"
-Date: Tue, 19 Sep 2017 21:08:46 +0000
-Message-ID: <29576.patch.c8a8c87a06b5@nixpkgs.nixlore.dev>
-In-Reply-To: <29576@nixpkgs.nixlore.dev>
-References: <29576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [WIP] icinga2: init at 2.7.0
+Date: Tue, 19 Sep 2017 21:12:59 +0000
+Message-ID: <29577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29576/commits/c8a8c87a06b56418c9e85b165d159e17044beb5a
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29577
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0c81594a29d99d9ee9c9c88c680340d56823cfb2.
+###### Motivation for this change
+working on adding icinga client and server to nixos.
 
-It's no longer needed since systemd-vconsole-setup enumerates all ttys
-until it finds a suitable one since systemd v234.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/tasks/kbd.nix | 11 -----------
- 1 file changed, 11 deletions(-)
 
-diff --git a/nixos/modules/tasks/kbd.nix b/nixos/modules/tasks/kbd.nix
-index 3975dd5b0ffd..a01f35fea037 100644
---- a/nixos/modules/tasks/kbd.nix
-+++ b/nixos/modules/tasks/kbd.nix
-@@ -98,22 +98,11 @@ in
-           '') config.i18n.consoleColors}
-         '';
- 
--        /* XXX: systemd-vconsole-setup needs a "main" terminal. By default
--         * /dev/tty0 is used which wouldn't work when the service is restarted
--         * from X11. We set this to /dev/tty1; not ideal because it may also be
--         * owned by X11 or something else.
--         *
--         * See #22470.
--         */
-         systemd.services."systemd-vconsole-setup" =
-           { wantedBy = [ "sysinit.target" ];
-             before = [ "display-manager.service" ];
-             after = [ "systemd-udev-settle.service" ];
-             restartTriggers = [ vconsoleConf kbdEnv ];
--            serviceConfig.ExecStart = [
--              ""
--              "${pkgs.systemd}/lib/systemd/systemd-vconsole-setup /dev/tty1"
--            ];
-           };
-       }
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29577
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
