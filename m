@@ -1,36 +1,48 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alacritty: Install desktop icon
-Date: Tue, 19 Sep 2017 19:23:53 +0000
-Message-ID: <29572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alacritty: respect pre- and post-hooks of overridden phases
+Date: Tue, 19 Sep 2017 19:23:54 +0000
+Message-ID: <29572.patch.7174ac2897e7@nixpkgs.nixlore.dev>
+In-Reply-To: <29572@nixpkgs.nixlore.dev>
+References: <29572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29572/commits/7174ac2897e72dcbac52a80c2c33e822eac345a9
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation
-
-Two unrelated changes:
-
-- Install the `.desktop` file provided by alacritty
-- Run the pre- and post-hooks for overridden phases. (This is a little pedantic on my part. There are obscure errors one can get from missing hooks. None of them affect alacritty yet. I'm not sure they ever will, but I figured better to deal with it while I'm already looking at it.)
-
-### Testing
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Failing to `runHook` when overriding phases can have unpredictable results.
 ---
+ pkgs/applications/misc/alacritty/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29572
-base-commit: 28a53c8a08a1f72b89bc93825dfbfd92a9777c01
+diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+index 2316ce5ab298..bfd8730d2540 100644
+--- a/pkgs/applications/misc/alacritty/default.nix
++++ b/pkgs/applications/misc/alacritty/default.nix
+@@ -47,16 +47,24 @@ buildRustPackage rec {
+   ] ++ rpathLibs;
+ 
+   patchPhase = ''
++    runHook prePatch
++
+     substituteInPlace copypasta/src/x11.rs \
+       --replace Command::new\(\"xclip\"\) Command::new\(\"${xclip}/bin/xclip\"\)
++
++    runHook postPatch
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+     for f in $(find target/release -maxdepth 1 -type f); do
+       cp $f $out/bin
+     done;
+     patchelf --set-rpath "${stdenv.lib.makeLibraryPath rpathLibs}" $out/bin/alacritty
++
++    runHook postInstall
+   '';
+ 
+   dontPatchELF = true;
