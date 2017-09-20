@@ -1,15 +1,22 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: introduce "no X" variation
-Date: Wed, 20 Sep 2017 14:58:50 +0000
-Message-ID: <29603.c330879073@nixpkgs.nixlore.dev>
-In-Reply-To: <29603@nixpkgs.nixlore.dev>
-References: <29603@nixpkgs.nixlore.dev>
+Subject: question: should lib.cleanSource remove cmake cache files ?
+Date: Wed, 20 Sep 2017 15:19:42 +0000
+Message-ID: <29605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29603#issuecomment-330879073
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29605
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, thanks for your PR! By analyzing the history of the files in this pull request, we identified @gleber, @LnL7 and @ankhers to be potential reviewers.
+## Issue description
+I've got a wireshark-custom overlay with `src = super.lib.cleanSource ~/wireshark;`
+So I compile my program with `nix-shell -A wireshark-custom '<nixpkgs>'` but then, when I want to install it via `nix-env -iA wireshark-custom` I get this error:
+
+`CMake Error: The current CMakeCache.txt directory /tmp/nix-build-wireshark-dev.drv-0/wireshark/build/CMakeCache.txt is different than the directory /home/teto/wireshark/build where CMakeCache.txt was created. This may result in binaries being created in the wrong place. If you are not sure, reedit the CMakeCache.txt`
+
+I wonder if `super.lib.cleanSource` shouldn't ignore the "build" directory during the unpackPhase (potentially harmful) or at least remove CMakeCache.txt/CMakeFiles ? I can send a PR if that's the case.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29605
