@@ -1,15 +1,34 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] top-level: Remove useless abstractions
-Date: Wed, 20 Sep 2017 05:25:03 +0000
-Message-ID: <29584.merged.1505885103@nixpkgs.nixlore.dev>
-In-Reply-To: <29584@nixpkgs.nixlore.dev>
-References: <29584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: 2.2.0 -> 2.2.1
+Date: Wed, 20 Sep 2017 07:50:56 +0000
+Message-ID: <29585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29584
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29585
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19e3c580ad60319596cab44e1ed75640b69c09d4.
+See http://lists.gnu.org/archive/html/info-gnu/2017-09/msg00010.html
+for release information
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29585
+base-commit: 1e9deaad6612c0f60fd9a9af795d9e8a95463cd6
