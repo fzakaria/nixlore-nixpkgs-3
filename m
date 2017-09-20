@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ants: bump version and fix sandboxed build
-Date: Wed, 20 Sep 2017 22:44:28 +0000
-Message-ID: <29538.c331001745@nixpkgs.nixlore.dev>
-In-Reply-To: <29538@nixpkgs.nixlore.dev>
-References: <29538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texworks: init at 0.6.2
+Date: Wed, 20 Sep 2017 22:59:49 +0000
+Message-ID: <29545.c331004380@nixpkgs.nixlore.dev>
+In-Reply-To: <29545@nixpkgs.nixlore.dev>
+References: <29545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29538#issuecomment-331001745
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29545#issuecomment-331004380
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz  Should be fixed now, sorry.
+Okay, you can merge it now
