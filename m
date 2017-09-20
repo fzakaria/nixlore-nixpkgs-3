@@ -1,22 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: nvidia drivers do not build
-Date: Tue, 12 Sep 2017 09:03:01 +0000
-Message-ID: <23219.c328790304@nixpkgs.nixlore.dev>
-In-Reply-To: <23219@nixpkgs.nixlore.dev>
-References: <23219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] idea.*: remove old versions
+Date: Wed, 20 Sep 2017 08:50:26 +0000
+Message-ID: <23297.c330788070@nixpkgs.nixlore.dev>
+In-Reply-To: <23297@nixpkgs.nixlore.dev>
+References: <23297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23219#issuecomment-328790304
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23297#issuecomment-330788070
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bruinxiong: I tried building `cudatoolkit8` on some nixpkgs versions, without such a problem.  The real kernel you run shouldn't make a difference for the build AFAIK;  I suspect some impurity is leaking due to you not using sandboxing.  I would try that in your place, even though it's slightly harder to set up on non-nixos.
+Closed via 5a6939fefb880ccc50563efa5755069072574405 352855e77818202f279e77664457f0d80d1e90cb 88de0e44f68a70e9d61cb834f01a3062db754249 e1cab6b4c5f1317c65f07955fd887b1c1e60b553
 
-Working lines in `/etc/nix/nix.conf` may look like
-```
-build-use-sandbox = true
-build-sandbox-paths =  /bin/sh=/nix/store/h6nsi6jms2lamlsycc8xlm69arp3bdl7-bash-4.4-p12/bin/bash /nix/store/h6nsi6jms2lamlsycc8xlm69arp3bdl7-bash-4.4-p12 /nix/store/y5ycmvacbhlrk4521hg3x04il2jbgnb3-glibc-2.25-49
-```
-but you need to use some versions that you have &ndash; e.g. just build bash and glibc to see the paths...
+Thanks!
