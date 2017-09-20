@@ -1,27 +1,27 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nfs: allow setting the path to krb5.keytab
-Date: Wed, 20 Sep 2017 03:46:56 +0000
-Message-ID: <29581.rc139869673@nixpkgs.nixlore.dev>
-In-Reply-To: <29581.rc139857193@nixpkgs.nixlore.dev>
-References: <29581@nixpkgs.nixlore.dev> <29581.rc139857193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] top-level: Remove useless abstractions
+Date: Wed, 20 Sep 2017 05:24:19 +0000
+Message-ID: <29584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29581#discussion_r139869673
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29584
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
-> @@ -64,6 +65,13 @@ in stdenv.mkDerivation rec {
-> [...]
->          $out/etc/systemd/system/*
-> +
-> +      # Fix path to keytab, the existence of which is used to determine whether
-> +      # or not rpc-gssd.service and auth-rpcgss-module.service should be
-> +      # started.
-> +      sed -i -E "s,($out)?/etc/krb5.keytab,${keytabPath},g" \
-> +        $out/etc/systemd/system/rpc-gssd.service \
-> +        $out/etc/systemd/system/auth-rpcgss-module.service \
+###### Motivation for this change
 
-@Mic92 thanks, I'll give that a try!
+1. `forcedNativePackages` is not needed if splicing and `buildPackages` is used correctly.
+
+2. `wrapCCCross` is not needed now that `gcc-cross-wrapper` has been removed in lieu of a generalized `cc-wrapper`.
+
+The vim change is good practice, and needed to get the perfect hash diff :).
+
+###### Things done
+
+All tested native and cross hashes are preserved. (!)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29584
+base-commit: c1de354a3db238ddd1c125a77fd931566b2dda47
