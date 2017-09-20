@@ -1,13 +1,13 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
-Date: Wed, 20 Sep 2017 16:34:28 +0000
-Message-ID: <29396.rc140023808@nixpkgs.nixlore.dev>
-In-Reply-To: <29396.patch.91ca46f6934c@nixpkgs.nixlore.dev>
-References: <29396@nixpkgs.nixlore.dev> <29396.patch.91ca46f6934c@nixpkgs.nixlore.dev>
+Date: Wed, 20 Sep 2017 16:43:29 +0000
+Message-ID: <29396.rc140026080@nixpkgs.nixlore.dev>
+In-Reply-To: <29396.rc140023808@nixpkgs.nixlore.dev>
+References: <29396@nixpkgs.nixlore.dev> <29396.rc140023808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#discussion_r140023808
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#discussion_r140026080
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        Binutils Wrapper's setup hook causes any <filename>lib</filename> and <filename>lib64</filename> subdirectories to <envar>NIX_LDFLAGS</envar>.
 > +        Sine CC Wrapper and Binutils Wrapper use the same strategy, most of the Binutils Wrapper code is sparsely commented and refers to CC Wrapper.
 
-"Sine" is a typo.
+Thanks!
