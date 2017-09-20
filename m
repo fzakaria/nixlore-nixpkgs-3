@@ -1,22 +1,29 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: question: should lib.cleanSource remove cmake cache files ?
-Date: Wed, 20 Sep 2017 15:19:42 +0000
-Message-ID: <29605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlfuse: 2.7-3 -> 2.7.1cvs5
+Date: Wed, 20 Sep 2017 15:33:04 +0000
+Message-ID: <29606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29605
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29606
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I've got a wireshark-custom overlay with `src = super.lib.cleanSource ~/wireshark;`
-So I compile my program with `nix-shell -A wireshark-custom '<nixpkgs>'` but then, when I want to install it via `nix-env -iA wireshark-custom` I get this error:
+###### Motivation for this change
 
-`CMake Error: The current CMakeCache.txt directory /tmp/nix-build-wireshark-dev.drv-0/wireshark/build/CMakeCache.txt is different than the directory /home/teto/wireshark/build where CMakeCache.txt was created. This may result in binaries being created in the wrong place. If you are not sure, reedit the CMakeCache.txt`
+###### Things done
 
-I wonder if `super.lib.cleanSource` shouldn't ignore the "build" directory during the unpackPhase (potentially harmful) or at least remove CMakeCache.txt/CMakeFiles ? I can send a PR if that's the case.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29605
+GitHub: https://github.com/NixOS/nixpkgs/pull/29606
+base-commit: 6558f81bc9dd240804c16432767614a21d6d53e3
