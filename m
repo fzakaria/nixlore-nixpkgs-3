@@ -1,21 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] top-level: Remove useless abstractions
-Date: Wed, 20 Sep 2017 14:18:53 +0000
-Message-ID: <29584.c330866219@nixpkgs.nixlore.dev>
-In-Reply-To: <29584@nixpkgs.nixlore.dev>
-References: <29584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flat-plat: 20170605 -> 20170917
+Date: Wed, 20 Sep 2017 14:27:24 +0000
+Message-ID: <29600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29584#issuecomment-330866219
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29600
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eh, the benefits are minor, but I prefer doing that to just pushing directly in order to
+###### Motivation for this change
 
-1. Give people that watch a retroactive notification
+Update to version [20170917](https://github.com/nana-4/Flat-Plat/releases)
 
-2. Be able to label the change (e.g. cross-compilation) as I did above.
+###### Things done
 
-3. Keep the history more uniform as people without privileges have to go through PR.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29600
+base-commit: 55c58c0826cd8ac01fecf3233175c642cc948067
