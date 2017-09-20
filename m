@@ -1,33 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "lambdafu" <lambdafu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nifticlib: use mirror for sourceforge
-Date: Wed, 20 Sep 2017 21:06:54 +0000
-Message-ID: <29613.patch.aab8f8df4bd2@nixpkgs.nixlore.dev>
-In-Reply-To: <29613@nixpkgs.nixlore.dev>
-References: <29613@nixpkgs.nixlore.dev>
+Subject: kdenlive: can't find frei0r-plugins (and other missing dependencies)
+Date: Wed, 20 Sep 2017 21:07:14 +0000
+Message-ID: <29614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29613/commits/aab8f8df4bd294794659ab5762d0bf1c90dc55b8
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29614
+X-GitHub-Login: lambdafu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/biology/nifticlib/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/science/biology/nifticlib/default.nix b/pkgs/development/libraries/science/biology/nifticlib/default.nix
-index d421a65e23d1..ae916b84ea33 100644
---- a/pkgs/development/libraries/science/biology/nifticlib/default.nix
-+++ b/pkgs/development/libraries/science/biology/nifticlib/default.nix
-@@ -6,8 +6,8 @@ stdenv.mkDerivation rec {
-   name  = "${pname}-${pversion}";
- 
-   src = fetchurl {
--    url    = "https://downloads.sourceforge.net/project/niftilib/${pname}/${pname}_2_0_0/${name}.tar.gz";
--    sha256 = "a3e988e6a32ec57833056f6b09f940c69e79829028da121ff2c5c6f7f94a7f88";
-+    url    = "mirror://sourceforge/project/niftilib/${pname}/${pname}_2_0_0/${name}.tar.gz";
-+    sha256 = "123z9bwzgin5y8gi5ni8j217k7n683whjsvg0lrpii9flgk8isd3";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+kdenlive can't find the frei0r-plugins for effects.  The effects menu is empty.  I am using kdenlive without KDE using the following package list:
+
+```
+    kdenlive kinit frei0r breeze-icons dvdauthor vlc cdrkit 
+```
+
+You can also check under Settings->Run Config Wizard.
+
+The kinit package is needed to be able to add video clips (otherwise you get an error about klauncher). The config wizard complains about the missing breeze icons, dvdauthor, vlc and cdrkit, but at least installing them seems to work.  For frei0r, I could not find a workaround (even munging LD_LIBRARY_PATH didn't do anything for me).
+
+## Technical details
+
+* System: 18.03.git.799435b (Impala)
+* Nix version: nix-env (Nix) 1.11.14
+* Nixpkgs version: 18.03.git.799435b7ca
+* Sandboxing enabled: build-use-sandbox = false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29614
