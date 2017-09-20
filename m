@@ -1,37 +1,15 @@
-From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't override stdenv phases with empty strings
-Date: Wed, 20 Sep 2017 00:45:11 +0000
-Message-ID: <29583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv: Provide a way for full `set -x` debugging
+Date: Wed, 20 Sep 2017 01:07:44 +0000
+Message-ID: <29580.c330715949@nixpkgs.nixlore.dev>
+In-Reply-To: <29580@nixpkgs.nixlore.dev>
+References: <29580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29583
-X-GitHub-Login: LisannaAtHome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29580#issuecomment-330715949
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Likely because the stdenv derivation phases are controlled by environment variables, they can't be overridden by empty strings.  So doing something like:
-
-`stdenv.mkDerivation {
-    fixupPhase = "";
-}`
-
-still runs the default fixupPhase, but:
-
-`stdenv.mkDerivation {
-    fixupPhase = "echo not fixing";
-}`
-
-will not.  This is not what a user would likely be expecting.  This limitation should either be documented or fixed.
-
-## Technical details
-
-* System: 17.03.1825.df7e518568 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.14
-* Nixpkgs version: "17.03.1825.df7e518568"
-* Sandboxing enabled: true
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29583
+@orivej I didn't know of either of those. Thanks, they look quite useful! There's still a need to debug the code before any the phases (say with all my changes to `findInputs` in https://github.com/NixOS/nixpkgs/pull/26805), though, and for this I think `set -x` is still useful. The two you mention are definitely better for debugging packages most of the time, however :).
