@@ -1,31 +1,34 @@
-From: "Raphael Das Gupta" <raphael.das.gupta@hsr.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xonsh: fix typo ("xnosh") in "enable" description
-Date: Wed, 20 Sep 2017 22:52:57 +0000
-Message-ID: <29618.patch.42d6e933d619@nixpkgs.nixlore.dev>
-In-Reply-To: <29618@nixpkgs.nixlore.dev>
-References: <29618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.py3status: add file as a dependency
+Date: Wed, 20 Sep 2017 22:55:40 +0000
+Message-ID: <29619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29618/commits/42d6e933d6190461ecd5b2be585008d9807a6258
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29619
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/xonsh.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Without this change, py3status doesn't start if `file` is not in your `PATH`.
 
-diff --git a/nixos/modules/programs/xonsh.nix b/nixos/modules/programs/xonsh.nix
-index c0be2d8884b3..49cc4906e038 100644
---- a/nixos/modules/programs/xonsh.nix
-+++ b/nixos/modules/programs/xonsh.nix
-@@ -21,7 +21,7 @@ in
-       enable = mkOption {
-         default = false;
-         description = ''
--          Whether to configure xnosh as an interactive shell.
-+          Whether to configure xonsh as an interactive shell.
-         '';
-         type = types.bool;
-       };
+@garbas
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29619
+base-commit: 29c1888a57242ef83c65cd7810545c2b2efb8fdf
