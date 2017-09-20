@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: fix typo ("xnosh") in "enable" description
-Date: Wed, 20 Sep 2017 22:56:40 +0000
-Message-ID: <29618.c331003863@nixpkgs.nixlore.dev>
-In-Reply-To: <29618@nixpkgs.nixlore.dev>
-References: <29618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nfs: allow setting the path to krb5.keytab
+Date: Wed, 20 Sep 2017 22:58:54 +0000
+Message-ID: <29581.rc140113685@nixpkgs.nixlore.dev>
+In-Reply-To: <29581.rc139988473@nixpkgs.nixlore.dev>
+References: <29581@nixpkgs.nixlore.dev> <29581.rc139988473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29618#issuecomment-331003863
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29581#discussion_r140113685
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/nixos/modules/tasks/filesystems/nfs.nix b/nixos/modules/tasks/filesystems/nfs.nix
+> @@ -85,8 +85,14 @@ in
+> [...]
+> +    systemd.services.auth-rpcgss-module =
+> +      {
+> +        unitConfig.ConditionPathExists = [ "" "/etc/krb5.keytab" ];
+> +      };
+> +
+>      systemd.services.rpc-gssd =
+>        { restartTriggers = [ nfsConfFile ];
+> +        unitConfig.ConditionPathExists = [ "" "/etc/krb5.keytab" ];
+
+That doesn't explain why it's not failing for you though. 😬
