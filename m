@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
-Date: Wed, 20 Sep 2017 18:41:30 +0000
-Message-ID: <29295.c330943864@nixpkgs.nixlore.dev>
-In-Reply-To: <29295@nixpkgs.nixlore.dev>
-References: <29295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mattermost: 4.1.0 -> 4.2.0
+Date: Wed, 20 Sep 2017 19:49:04 +0000
+Message-ID: <29546.c330961011@nixpkgs.nixlore.dev>
+In-Reply-To: <29546@nixpkgs.nixlore.dev>
+References: <29546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#issuecomment-330943864
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29546#issuecomment-330961011
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, please remove manageGitoliterc option for now.
+IIRC there were issues building the frontend assets because it needed lots of NodeJS dependencies. Will take a look soon. Thank you both!
