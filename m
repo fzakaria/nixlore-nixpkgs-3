@@ -1,34 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.py3status: add file as a dependency
-Date: Wed, 20 Sep 2017 22:55:40 +0000
-Message-ID: <29619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.py3status: add file as a dependency
+Date: Wed, 20 Sep 2017 22:55:41 +0000
+Message-ID: <29619.patch.0acf07ce0353@nixpkgs.nixlore.dev>
+In-Reply-To: <29619@nixpkgs.nixlore.dev>
+References: <29619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29619/commits/0acf07ce0353899095651852ba7a58edffa68533
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Without this change, py3status doesn't start if `file` is not in your `PATH`.
-
-@garbas
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29619
-base-commit: 29c1888a57242ef83c65cd7810545c2b2efb8fdf
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9be73753cb6b..f519e182d3ea 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7748,7 +7748,9 @@ in {
+     };
+     doCheck = false;
+     propagatedBuildInputs = with self; [ requests ];
++    buildInputs = with pkgs; [ file ];
+     prePatch = ''
++      sed -i -e "s|'file|'${pkgs.file}/bin/file|" py3status/parse_config.py
+       sed -i -e "s|\[\"acpi\"|\[\"${pkgs.acpi}/bin/acpi\"|" py3status/modules/battery_level.py
+       sed -i -e "s|notify-send|${pkgs.libnotify}/bin/notify-send|" py3status/modules/battery_level.py
+       sed -i -e "s|/usr/bin/whoami|${pkgs.coreutils}/bin/whoami|" py3status/modules/external_script.py
