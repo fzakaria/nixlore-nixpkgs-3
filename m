@@ -1,17 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Tue, 19 Sep 2017 23:51:22 +0000
-Message-ID: <26805.c330705457@nixpkgs.nixlore.dev>
+Date: Wed, 20 Sep 2017 14:52:44 +0000
+Message-ID: <26805.c330877063@nixpkgs.nixlore.dev>
 In-Reply-To: <26805@nixpkgs.nixlore.dev>
 References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-330705457
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-330877063
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 I would greatly appreciate it if you describe the way you test cross compilation. How do you quickly check after a new edit that cross compilation works? How to perform a more thorough check? What derivations do you prefer to cross compile to run on a different machine or in an emulator, and how do you copy and run them? What cross platforms do you test (e.g. Linux → macOS, Linux amd64 → Linux arm64, Linux → Windows)?
+@orivej I mainly just ensure that things build, not that they run well. See also http://hydra.nixos.org/jobset/nixpkgs/cross-trunk and  http://hydra.nixos.org/jobset/nixpkgs/ericson2314-cross-trunk. Before I started, many of those were technically succeeding, but in fact were native builds in disguise, so at least I'm not the only one to care more about building than running :).
 
-(The only documentation about cross compilation that I know of is at https://nixos.org/nixpkgs/manual/#chap-cross and https://web.archive.org/web/20160911070230/https://nixos.org/wiki/CrossCompiling )
+When I got rid of my temporary sed hacks on `cc-wrapper` (after getting rid of `gcc-cross-wrapper`), those tests regressed majorly, as there was no way to properly tell `cc-wrapper` it's role (though at least it is fully capable of doing the right thing once told). I was hoping I'd soon merge this after fixing everything, but it still unfortunately breaks lots of things, and stuff like the revert of https://github.com/NixOS/nixpkgs/pull/28557 slowed things down a bit too.
+
+Documentation-wise, this adds a bunch of stuff to the stdenv section on specifying dependencies.
