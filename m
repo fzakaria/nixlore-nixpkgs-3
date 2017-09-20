@@ -1,41 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] khal: use fetchPypi
-Date: Wed, 20 Sep 2017 11:04:52 +0000
-Message-ID: <29590.patch.d5b46fdd803e@nixpkgs.nixlore.dev>
-In-Reply-To: <29590@nixpkgs.nixlore.dev>
-References: <29590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Update jetbrains packages
+Date: Wed, 20 Sep 2017 11:44:07 +0000
+Message-ID: <29591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29590/commits/d5b46fdd803e115051adf3fb0e52a1104290aac8
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29591
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/khal/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
-index 1864c754a26f..1334f2317b9d 100644
---- a/pkgs/applications/misc/khal/default.nix
-+++ b/pkgs/applications/misc/khal/default.nix
-@@ -1,13 +1,14 @@
--{ stdenv, fetchurl, pkgs, python3Packages }:
-+{ stdenv, pkgs, python3Packages }:
- 
- with python3Packages;
- 
- buildPythonApplication rec {
-+  name = "${pname}-${version}";
-+  pname = "khal";
-   version = "0.9.7";
--  name = "khal-${version}";
- 
--  src = fetchurl {
--    url = "mirror://pypi/k/khal/khal-${version}.tar.gz";
-+  src = fetchPypi {
-+    inherit pname version;
-     sha256 = "0x1p62ff7ggb172rjr6sbdrjh1gl3ck3bwxsqlsix8i5wycwvnmv";
-   };
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29591
+base-commit: e3141bc1b16a140e22c9af5d729bd4239ac8e4be
