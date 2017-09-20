@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjsHEAD: bump ghcjs shims
-Date: Wed, 20 Sep 2017 09:01:08 +0000
-Message-ID: <29586.c330790884@nixpkgs.nixlore.dev>
-In-Reply-To: <29586@nixpkgs.nixlore.dev>
-References: <29586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] top-level: Remove useless abstractions
+Date: Wed, 20 Sep 2017 09:19:20 +0000
+Message-ID: <29584.c330795418@nixpkgs.nixlore.dev>
+In-Reply-To: <29584@nixpkgs.nixlore.dev>
+References: <29584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29586#issuecomment-330790884
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29584#issuecomment-330795418
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cocreature, thanks for your PR! By analyzing the history of the files in this pull request, we identified @TravisWhitaker to be a potential reviewer.
+Hm, what's the point of doing a pull request if you merge it yourself a minute later?
