@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] top-level: Remove useless abstractions
-Date: Wed, 20 Sep 2017 09:19:20 +0000
-Message-ID: <29584.c330795418@nixpkgs.nixlore.dev>
-In-Reply-To: <29584@nixpkgs.nixlore.dev>
-References: <29584@nixpkgs.nixlore.dev>
+Subject: Re: cudatoolkit: Split output breaks inflexible build systems (TensorFlow)
+Date: Wed, 20 Sep 2017 09:31:16 +0000
+Message-ID: <29575.c330798466@nixpkgs.nixlore.dev>
+In-Reply-To: <29575@nixpkgs.nixlore.dev>
+References: <29575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29584#issuecomment-330795418
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29575#issuecomment-330798466
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, what's the point of doing a pull request if you merge it yourself a minute later?
+@vcunat, is there any "preferred" method for unifying outputs?
