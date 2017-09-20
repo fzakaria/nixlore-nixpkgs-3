@@ -1,31 +1,50 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-drive-ocamlfuse: 0.6.17 -> 0.6.21
-Date: Wed, 20 Sep 2017 14:58:43 +0000
-Message-ID: <29604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-drive-ocamlfuse: 0.6.17 -> 0.6.21
+Date: Wed, 20 Sep 2017 14:58:44 +0000
+Message-ID: <29604.patch.068dfdcaf1ca@nixpkgs.nixlore.dev>
+In-Reply-To: <29604@nixpkgs.nixlore.dev>
+References: <29604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29604/commits/068dfdcaf1caa202e8f29719f8e52915a453663e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.6.21](https://github.com/astrada/google-drive-ocamlfuse/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29604
-base-commit: 2c2cd34b54733d788fdace2c90d29c5ada32913f
+ .../google-drive-ocamlfuse/default.nix         | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+index 674cf60161db..ddc9df759996 100644
+--- a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
++++ b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+@@ -1,16 +1,20 @@
+-{ stdenv, fetchurl, zlib
++{ stdenv, fetchFromGitHub, zlib
+ , ocaml, ocamlbuild, ocamlfuse, findlib, gapi_ocaml, ocaml_sqlite3, camlidl }:
+ 
+ stdenv.mkDerivation rec {
+-  name    = "google-drive-ocamlfuse-${version}";
+-  version = "0.6.17";
++  name = "google-drive-ocamlfuse-${version}";
++  version = "0.6.21";
+ 
+-  src = fetchurl {
+-    url = "https://forge.ocamlcore.org/frs/download.php/1674/${name}.tar.gz";
+-    sha256 = "1ldja7080pnjaibrbdvfqwakp4mac8yw1lkb95f7lgldmy96lxas";
++  src = fetchFromGitHub {
++    owner = "astrada";
++    repo = "google-drive-ocamlfuse";
++    rev = "v${version}";
++    sha256 = "14qvhz18pzxdgxk5vcs024ajbkxccfwc9p3z5r6vfkc9mm851v59";
+   };
+ 
+-  buildInputs = [ zlib ocaml ocamlbuild ocamlfuse findlib gapi_ocaml ocaml_sqlite3 camlidl];
++  nativeBuildInputs = [ ocamlbuild ];
++
++  buildInputs = [ zlib ocaml ocamlfuse findlib gapi_ocaml ocaml_sqlite3 camlidl ];
+ 
+   configurePhase = "ocaml setup.ml -configure --prefix \"$out\"";
+   buildPhase = "ocaml setup.ml -build";
