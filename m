@@ -1,44 +1,33 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme-square: 2016-11-23 -> 17-09-13
-Date: Wed, 20 Sep 2017 13:12:07 +0000
-Message-ID: <29598.patch.79941a3bf4dd@nixpkgs.nixlore.dev>
-In-Reply-To: <29598@nixpkgs.nixlore.dev>
-References: <29598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: 1.11.917.39-1 -> 1.12.955.36-1
+Date: Wed, 20 Sep 2017 14:18:32 +0000
+Message-ID: <29599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29598/commits/79941a3bf4dd3aa403865afee0562f4fdccd6d3a
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29599
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme-square/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/data/icons/numix-icon-theme-square/default.nix b/pkgs/data/icons/numix-icon-theme-square/default.nix
-index 4485351b9c39..90040c8fc286 100644
---- a/pkgs/data/icons/numix-icon-theme-square/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme-square/default.nix
-@@ -1,17 +1,15 @@
- { stdenv, fetchFromGitHub, numix-icon-theme }:
- 
- stdenv.mkDerivation rec {
--  version = "2016-11-23";
--
--  package-name = "numix-icon-theme-square";
--
-   name = "${package-name}-${version}";
-+  package-name = "numix-icon-theme-square";
-+  version = "17-09-13";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = package-name;
--    rev = "1c30eb02aea3d95c49f95c212702b56e93ac9043";
--    sha256 = "1d2car4dsh1dnim9jlakm035ydqd1f115cagm6zm8gwa5w9annag";
-+    rev = version;
-+    sha256 = "1grpm902hiid561fbp9y1rb9z21y8d1krjgxgs7j8qnpx380sd5x";
-   };
- 
-   buildInputs = [ numix-icon-theme ];
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29599
+base-commit: e200cfbae1bbcf6b1687aae213eff24bc5f12e4a
