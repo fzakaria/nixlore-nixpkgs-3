@@ -1,29 +1,37 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] khal: 0.9.5 -> 0.9.7
-Date: Wed, 20 Sep 2017 11:04:50 +0000
-Message-ID: <29590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] khal: 0.9.5 -> 0.9.7
+Date: Wed, 20 Sep 2017 11:04:51 +0000
+Message-ID: <29590.patch.d697403303fa@nixpkgs.nixlore.dev>
+In-Reply-To: <29590@nixpkgs.nixlore.dev>
+References: <29590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29590/commits/d697403303faccc4349da1a248b2dd9ef16dd023
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/khal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29590
-base-commit: 1b71376cf2c2e73ea4760da4beb71f7b8037c443
+diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+index 98dbb0cbf911..1864c754a26f 100644
+--- a/pkgs/applications/misc/khal/default.nix
++++ b/pkgs/applications/misc/khal/default.nix
+@@ -3,12 +3,12 @@
+ with python3Packages;
+ 
+ buildPythonApplication rec {
+-  version = "0.9.5";
++  version = "0.9.7";
+   name = "khal-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://pypi/k/khal/khal-${version}.tar.gz";
+-    sha256 = "0fvv0kjym9q8v20zbpr5m8ig65b8hva4p0c935qsdvgdni68jidr";
++    sha256 = "0x1p62ff7ggb172rjr6sbdrjh1gl3ck3bwxsqlsix8i5wycwvnmv";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
