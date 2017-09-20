@@ -1,75 +1,41 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] keystoneauth1: enable tests
-Date: Wed, 20 Sep 2017 14:45:05 +0000
-Message-ID: <29602.patch.97644a9f4f16@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] sqlalchemy-migrate: re-enable tests
+Date: Wed, 20 Sep 2017 14:45:06 +0000
+Message-ID: <29602.patch.42edc6f35e81@nixpkgs.nixlore.dev>
 In-Reply-To: <29602@nixpkgs.nixlore.dev>
 References: <29602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29602/commits/97644a9f4f160e4a5eba77e462701f516a46b5ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29602/commits/42edc6f35e817b4995530779f0f82ba37a76cb03
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-requires a later version of betamax, bumped to 0.8.0
 ---
- .../python-modules/keystoneauth1/default.nix    | 17 +++++++++++++----
- pkgs/top-level/python-packages.nix              |  4 ++--
- 2 files changed, 15 insertions(+), 6 deletions(-)
+ .../python-modules/sqlalchemy-migrate/default.nix            | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keystoneauth1/default.nix b/pkgs/development/python-modules/keystoneauth1/default.nix
-index 130671360488..7405f7f74cd5 100644
---- a/pkgs/development/python-modules/keystoneauth1/default.nix
-+++ b/pkgs/development/python-modules/keystoneauth1/default.nix
-@@ -2,6 +2,7 @@
- , pbr, testtools, testresources, testrepository, mock
- , pep8, fixtures, mox3, requests-mock
- , iso8601, requests, six, stevedore, webob, oslo-config
-+, pyyaml, betamax, oauthlib
- }:
- 
- buildPythonPackage rec {
-@@ -15,12 +16,20 @@ buildPythonPackage rec {
-     sha256 = "0rg3harfyvai34lrjiqnl1crmvswjvj8nsviasnz4b9pcvp3d03n";
+diff --git a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+index 9b431f29acb8..ec63bc3c71e1 100644
+--- a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+     sha256 = "0ld2bihp9kmf57ykgzrfgxs4j9kxlw79sgdj9sfn47snw3izb2p6";
    };
  
--  buildInputs = [ pbr testtools testresources testrepository mock
--                  pep8 fixtures mox3 requests-mock ];
-+  buildInputs = [ pbr  ];
-+  checkInputs = [ pyyaml betamax oauthlib testtools testresources
-+                  testrepository mock pep8 fixtures mox3 requests-mock ];
-   propagatedBuildInputs = [ iso8601 requests six stevedore webob ];
+-  checkInputs = [ unittest2 scripttest pytz pylint  mock testtools ];
++  checkInputs = [ unittest2 scripttest pytz pylint mock testtools tempest-lib ];
+   propagatedBuildInputs = [ pbr tempita decorator sqlalchemy six sqlparse ];
  
--  # oslo_config is required but would create a circular dependency
+   checkPhase = ''
+@@ -27,8 +27,7 @@ buildPythonPackage rec {
+     ${python.interpreter} setup.py test
+   '';
+ 
+-  # Tests require tempest-lib which requires the broken oslo-config
 -  doCheck = false;
 +  doCheck = true;
-+  # 1. oslo-config
-+  # 2. oslo-utils
-+  # 3. requests-kerberos
-+  preCheck = ''
-+    rm keystoneauth1/tests/unit/loading/test_{session,conf,adapter}.py
-+    rm keystoneauth1/tests/unit/access/test_v{2,3}_access.py
-+    rm keystoneauth1/tests/unit/extras/kerberos/test_fedkerb_loading.py
-+  '';
-   postPatch = ''
-     sed -i 's@python@${python.interpreter}@' .testr.conf
-     substituteInPlace requirements.txt --replace "argparse" ""
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d055af91fe45..09365ce14239 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1313,11 +1313,11 @@ in {
-   };
  
-   betamax = buildPythonPackage rec {
--    name = "betamax-0.6.0";
-+    name = "betamax-0.8.0";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/b/betamax/${name}.tar.gz";
--      sha256 = "0vw4d53jbbb2kdl7l891h8iyxklqcd6ldvgcyhw9hl40ljdhv1wz";
-+      sha256 = "18f8v5gng3j773jlbbzx4rg1i4y2zw3m2l1zpmbvp8bh5a2q1i42";
-     };
- 
-     propagatedBuildInputs = [ self.requests ];
+   meta = with stdenv.lib; {
+     homepage = http://code.google.com/p/sqlalchemy-migrate/;
