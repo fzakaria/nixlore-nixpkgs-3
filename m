@@ -1,24 +1,15 @@
-From: "roastiek" <roastiek@users.noreply.github.com>
+From: "groxxda" <groxxda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gdm crash on unstable
-Date: Mon, 18 Sep 2017 19:44:51 +0000
-Message-ID: <24172.c330334844@nixpkgs.nixlore.dev>
+Date: Wed, 20 Sep 2017 12:29:02 +0000
+Message-ID: <24172.c330836143@nixpkgs.nixlore.dev>
 In-Reply-To: <24172@nixpkgs.nixlore.dev>
 References: <24172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-330334844
-X-GitHub-Login: roastiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-330836143
+X-GitHub-Login: groxxda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the best solution is to start GDM on tty7 like any other display manager.
-Something like this should do the work for testing:
-```
-  nixpkgs.config.packageOverrides = pkgs:
-  {
-    gnome3 = pkgs.gnome3 // { gdm = pkgs.gnome3.gdm.overrideAttrs ( oldAttrs: {
-      configureFlags = oldAttrs.configureFlags ++ [ "--with-initial-vt=7" ];
-    });};
-  };
-```
+I would like to help fixing this blocker, but it's unclear which problems are tracked in this issue. Can somebody clearify?
