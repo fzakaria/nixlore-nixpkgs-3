@@ -1,19 +1,32 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] linuxkit-builder
-Date: Thu, 21 Sep 2017 08:26:46 +0000
-Message-ID: <29628.rc140178269@nixpkgs.nixlore.dev>
-In-Reply-To: <29628.rc140168214@nixpkgs.nixlore.dev>
-References: <29628@nixpkgs.nixlore.dev> <29628.rc140168214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oil: 0.0.0 -> 0.1.0
+Date: Thu, 21 Sep 2017 08:30:15 +0000
+Message-ID: <29632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29628#discussion_r140178269
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29632
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/hyperkit/dtrace.h b/pkgs/applications/virtualization/hyperkit/dtrace.h
-> @@ -0,0 +1,209 @@
-> +/*
+###### Motivation for this change
+New upstream version
 
-@copumpkin you probably know most about what it'd take to package dtrace. Do you think it'd be possible?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29632
+base-commit: 116c34a748599334555896c32ace86056607d6c4
