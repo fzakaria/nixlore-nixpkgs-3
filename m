@@ -1,32 +1,37 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gradle: 4.1 -> 4.2
-Date: Thu, 21 Sep 2017 11:57:23 +0000
-Message-ID: <29639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gradle: 4.1 -> 4.2
+Date: Thu, 21 Sep 2017 11:57:24 +0000
+Message-ID: <29639.patch.b39077331032@nixpkgs.nixlore.dev>
+In-Reply-To: <29639@nixpkgs.nixlore.dev>
+References: <29639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29639/commits/b390773310323be16befa3c30edd94d7d5924b6e
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29639
-base-commit: 521a8018636ea56f65b2bf1b7fde9240dab1cf94
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 45a4d8a8358b..e5eda9c1956d 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -52,12 +52,12 @@ rec {
+   };
+ 
+   gradle_latest = gradleGen rec {
+-    name = "gradle-4.1";
++    name = "gradle-4.2";
+     nativeVersion = "0.14";
+ 
+     src = fetchurl {
+       url = "http://services.gradle.org/distributions/${name}-bin.zip";
+-      sha256 = "0hzdz5cy5dmyqz73qy80q74aiy87jl5vnxcy3imahgaszffglpfm";
++      sha256 = "1bifb3smmdxkfk94li2l63g2jxcl1bjca2bqcq2rqnp568yxcpai";
+     };
+   };
+ 
