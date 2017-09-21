@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nfs: allow setting the path to krb5.keytab
-Date: Thu, 21 Sep 2017 00:06:35 +0000
-Message-ID: <29581.rc140122630@nixpkgs.nixlore.dev>
+Date: Thu, 21 Sep 2017 00:07:14 +0000
+Message-ID: <29581.rc140122702@nixpkgs.nixlore.dev>
 In-Reply-To: <29581.rc139988473@nixpkgs.nixlore.dev>
 References: <29581@nixpkgs.nixlore.dev> <29581.rc139988473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29581#discussion_r140122630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29581#discussion_r140122702
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        { restartTriggers = [ nfsConfFile ];
 > +        unitConfig.ConditionPathExists = [ "" "/etc/krb5.keytab" ];
 
-So I am on ccfce4b95831cb3ba2c67c8cb33b67b639aadefa
+I am not aware of systemd module changes since then.
