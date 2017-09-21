@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: 1.6.5 -> 1.6.6
-Date: Thu, 21 Sep 2017 19:13:17 +0000
-Message-ID: <29612.merged.1506021197@nixpkgs.nixlore.dev>
-In-Reply-To: <29612@nixpkgs.nixlore.dev>
-References: <29612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] stdenv cross adapter: Misc changes
+Date: Thu, 21 Sep 2017 19:17:45 +0000
+Message-ID: <29646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29612
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29646
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c41af35c04c06b99bff9701cc1c6dd1d91c0d8e9.
+###### Motivation for this change
+
+1. Update gnu-config on non-Linux Aarch64 too
+2. Throw out invalidated extra run-time deps.
+3. Add optional overrides parameter
+
+###### Things done
+
+Only cross compiled, non-Linux, Aarch64 packages have changed hashes---that's nothing that works today. All Nix expression interfaces are preserved, too.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29646
+base-commit: a68eea3cb0d946d210b5428616dd8e835fd787a9
