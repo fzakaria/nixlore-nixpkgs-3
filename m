@@ -1,17 +1,33 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "Nick Novitski" <github@nicknovitski.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gemconfig: add curb
-Date: Thu, 21 Sep 2017 06:56:11 +0000
-Message-ID: <29629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gemconfig: add curb
+Date: Thu, 21 Sep 2017 06:56:12 +0000
+Message-ID: <29629.patch.5ddfcc774c48@nixpkgs.nixlore.dev>
+In-Reply-To: <29629@nixpkgs.nixlore.dev>
+References: <29629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29629/commits/5ddfcc774c483c803bd43240bacc6c872a8e17ec
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Curb is a binding to libcurl and won't build without it.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29629
-base-commit: 6558f81bc9dd240804c16432767614a21d6d53e3
+ pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index bf1f9d14b776..6647d71bd006 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -67,6 +67,10 @@ in
+   charlock_holmes = attrs: {
+     buildInputs = [ which icu zlib ];
+   };
++  
++  curb = attrs: {
++    buildInputs = [ curl ];
++  };
+ 
+   dep-selector-libgecode = attrs: {
+     USE_SYSTEM_GECODE = true;
