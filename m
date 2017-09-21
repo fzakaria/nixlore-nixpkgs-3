@@ -1,22 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nixpkgs: poor mans doc blocks wip / rfc / etc
-Date: Wed, 20 Sep 2017 14:42:23 +0000
-Message-ID: <27394.c330873724@nixpkgs.nixlore.dev>
-In-Reply-To: <27394@nixpkgs.nixlore.dev>
-References: <27394@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome-beta: fails to run due to missing libgtk-3.so.0
+Date: Thu, 21 Sep 2017 10:47:53 +0000
+Message-ID: <27241.closed.1505990873@nixpkgs.nixlore.dev>
+In-Reply-To: <27241@nixpkgs.nixlore.dev>
+References: <27241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27394#issuecomment-330873724
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27241
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if there is a type notation that could be closer to nix code
-```
-lists.findSingle =
-  pred: # (a -> Bool)
-  default: # a
-  multiple: # a
-  ; #=> a
-```
+Closed.
