@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitolite: customize .gitolite.rc declaratively
-Date: Thu, 21 Sep 2017 19:04:16 +0000
-Message-ID: <29295.c331251493@nixpkgs.nixlore.dev>
-In-Reply-To: <29295@nixpkgs.nixlore.dev>
-References: <29295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultenv: init at 0.5.0
+Date: Thu, 21 Sep 2017 19:13:45 +0000
+Message-ID: <29089.r64392955@nixpkgs.nixlore.dev>
+In-Reply-To: <29089@nixpkgs.nixlore.dev>
+References: <29089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29295#issuecomment-331251493
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29089#pullrequestreview-64392955
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or maybe **someone** else? (I'll show myself out...)
+Approved.
+
+Reviewed-by: peti <peti@users.noreply.github.com>
