@@ -1,36 +1,47 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] piwik: 3.1.0 -> 3.1.1
-Date: Thu, 21 Sep 2017 07:08:19 +0000
-Message-ID: <29630.patch.6aea372e2861@nixpkgs.nixlore.dev>
-In-Reply-To: <29630@nixpkgs.nixlore.dev>
-References: <29630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] linuxkit-builder
+Date: Thu, 21 Sep 2017 07:32:09 +0000
+Message-ID: <29628.rc140167516@nixpkgs.nixlore.dev>
+In-Reply-To: <29628.patch.0d07dbe6a1de@nixpkgs.nixlore.dev>
+References: <29628@nixpkgs.nixlore.dev> <29628.patch.0d07dbe6a1de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29630/commits/6aea372e28615c3c8cee5ca0ac904d7f5acea7a6
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29628#discussion_r140167516
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/piwik/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/vm/linuxkit-builder/default.nix b/pkgs/build-support/vm/linuxkit-builder/default.nix
+> @@ -0,0 +1,289 @@
+> [...]
+> +    #!/usr/bin/env bash
+> +    if [[ \$EUID -ne 0 ]]; then
+> +      echo "This script should be executed as root." 1>&2
+> +      exit 1
+> +    fi
+> +    chown root $HOME/.nixpkgs/linuxkit-builder/key
+> +    ssh-keygen -R '[localhost]:${hostPort}'
+> +    ssh-keyscan -t ecdsa-sha2-nistp256 -p ${hostPort} localhost >> /var/root/.ssh/known_hosts
 
-diff --git a/pkgs/servers/web-apps/piwik/default.nix b/pkgs/servers/web-apps/piwik/default.nix
-index 3981a5eeb14c..091391166d7b 100644
---- a/pkgs/servers/web-apps/piwik/default.nix
-+++ b/pkgs/servers/web-apps/piwik/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "piwik-${version}";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchurl {
-     url = "https://builds.piwik.org/${name}.tar.gz";
--    sha512 = "175300ibf0lg4xnyn5v47czi3vd6i7yqf1im3br4975f6k7w8q22m2mk2mi006795js5q52x48g4sc7wb47wac7wbla8wp98al48gfb";
-+    sha512 = "2mqzk12959j9xqb9cqz8np35zcs1313zjx9pikbjw9z9mfcqgv0ccvrnl2ymmwll333drr9qaxs54n0mkk66xbhz04nmzmib0kp9k8h";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+On nixos this returns nothing:
+```
+$ ssh-keyscan -t ecdsa-sha2-nistp256 localhost
+# localhost:22 SSH-2.0-OpenSSH_7.5
+```
+
+while 
+
+```console
+$ ssh-keyscan -t ed25519 localhost
+# localhost:22 SSH-2.0-OpenSSH_7.5
+localhost ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDIWYJWReBSOb7XZ+taCH7UlshY8Fysubm9PNGzAiGS/8NpRSZcdLaWxroJ0dF6EpSw1o8eeO6by3DkduYxVFnQwwhGvOmYfaGTqYDxSBnBr0L9hgOBSd4HEIdDgs9pFoWVQaXMy+lueV5AiK8dtmtwXs8C8O/hvz80P15MtMCYRu1UhJW3u40zR5TWbVxXDNkAd3kBvuTRznd1fVJTJAp2S1/yR8Rhx15x+w0ty7X9he5C99kAcPJi5ofe/M2xWkWB66iprvljSSl7wEVSOSKbl0uFbsy8d7utLilIAN4yBQ01aErJkpTpteRakSU6G0D+MR1NPqXIoieu4weKcQ7aXbnBe8YOOxWooAdjQ6oSqqyWvAOI3I69N0rlelzcm800w14pk6c+K4bKq+Ds/NHYbu6HEkTluvhtP3aRkEtPBis6H+wV6lREXI9ko3uCi+Bydyg+pDl8ti0LWKRECHKTJ9fu7pabE+CSBSRrNUFuC43UQWMjLHs1R1ec6TW1+McyOvOxaQF4KoBnLYzRMcq+muno6kS66R/oJnpflKH7xrG0wnk1hxGmhiMroExTINMcwt7EzvON4rwT1Jwmsxm2M+0Kpj0iGCQIQ34z1d5nwK3QOXD9hbqdqkFFPn7fBZgHhjWOotk9evxq9nHKh+xS50mqBoyrmv+xsE/txRbemQ==
+# localhost:22 SSH-2.0-OpenSSH_7.5
+# localhost:22 SSH-2.0-OpenSSH_7.5
+localhost ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM0sA09EdzAF25+oVGyMamLmsXrl4oIx6/endHqZ9lBa
+$ ssh-keyscan -t ed25519 localhost
+# localhost:22 SSH-2.0-OpenSSH_7.5
+localhost ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM0sA09EdzAF25+oVGyMamLmsXrl4oIx6/endHqZ9lBa
+```
+
+So apple is still on nist ciphers by default here?
