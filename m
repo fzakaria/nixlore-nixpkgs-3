@@ -1,27 +1,35 @@
-From: "gabesoft" <gabesoft@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bcolz init at 1.1.2
-Date: Thu, 21 Sep 2017 15:03:57 +0000
-Message-ID: <29627.rc140268995@nixpkgs.nixlore.dev>
-In-Reply-To: <29627.rc140158865@nixpkgs.nixlore.dev>
-References: <29627@nixpkgs.nixlore.dev> <29627.rc140158865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mba6x_bl: 2016-04-22 -> 2016-12-08
+Date: Thu, 21 Sep 2017 15:14:53 +0000
+Message-ID: <29644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29627#discussion_r140268995
-X-GitHub-Login: gabesoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29644
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -3677,6 +3677,24 @@ in {
-> [...]
-> +      sha256 = "0ws0b9p1r4gcxic7fm8clm2q2ily3bd6i4giczw4s6gv5ilk7ds2";
-> +    };
-> +
-> +    propagatedBuildInputs = with self; [ numpy mock ];
-> +    buildInputs = with self; [ numpy ];
-> +
-> +    meta = {
-> +      description = "A columnar data container that can be compressed.";
+###### Motivation for this change
 
-Removed the period
+New version of `mba6x_bl` module demotes errors that are always present on system boot on some MacBook Air laptops: https://github.com/patjak/mba6x_bl/commit/055d50de05cbfee6f215ad6c1aba8e4ff4308429
+
+The module doesn't have any releases, only master branch commits.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29644
+base-commit: 61fbdb47a69f78998f55207e64122a0798047b5d
