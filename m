@@ -1,24 +1,32 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "gabesoft" <gabesoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlfuse: 2.7-3 -> 2.7.1cvs5
-Date: Thu, 21 Sep 2017 02:46:12 +0000
-Message-ID: <29606.rc140138641@nixpkgs.nixlore.dev>
-In-Reply-To: <29606.rc140090800@nixpkgs.nixlore.dev>
-References: <29606@nixpkgs.nixlore.dev> <29606.rc140090800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bcolz init at 1.1.2
+Date: Thu, 21 Sep 2017 03:35:18 +0000
+Message-ID: <29627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29606#discussion_r140138641
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29627
+X-GitHub-Login: gabesoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocamlfuse/default.nix b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
-> @@ -1,12 +1,13 @@
->  { stdenv, fetchFromGitHub, ocaml, camlidl, fuse, findlib }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "ocamlfuse-2.7-3";
-> +  name = "ocamlfuse-${version}";
-> +  version = "2.7.1_cvs5";
+###### Motivation for this change
+Added the [bcolz](https://github.com/Blosc/bcolz) package
 
-Where can the rules for the name and version of packages be found?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29627
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
