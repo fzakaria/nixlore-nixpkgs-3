@@ -1,15 +1,15 @@
-From: "sjagoe" <sjagoe@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Important CVE regarding bluethooth exploit
-Date: Thu, 21 Sep 2017 09:46:32 +0000
-Message-ID: <29289.c331107691@nixpkgs.nixlore.dev>
-In-Reply-To: <29289@nixpkgs.nixlore.dev>
-References: <29289@nixpkgs.nixlore.dev>
+Subject: Re: nginx with nginxModules.echo is broken on nixos-17.09
+Date: Thu, 21 Sep 2017 11:02:36 +0000
+Message-ID: <29555.closed.1505991756@nixpkgs.nixlore.dev>
+In-Reply-To: <29555@nixpkgs.nixlore.dev>
+References: <29555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29289#issuecomment-331107691
-X-GitHub-Login: sjagoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29555
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this planned to be backported to 17.03?
+Closed.
