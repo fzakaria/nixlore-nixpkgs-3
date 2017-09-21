@@ -1,37 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlfuse: 2.7-3 -> 2.7.1cvs5
-Date: Thu, 21 Sep 2017 08:47:02 +0000
-Message-ID: <29606.rc140182483@nixpkgs.nixlore.dev>
-In-Reply-To: <29606.rc140090800@nixpkgs.nixlore.dev>
-References: <29606@nixpkgs.nixlore.dev> <29606.rc140090800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetbrains-jdk
+Date: Thu, 21 Sep 2017 08:57:24 +0000
+Message-ID: <29634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29606#discussion_r140182483
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29634
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocamlfuse/default.nix b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
-> @@ -1,12 +1,13 @@
->  { stdenv, fetchFromGitHub, ocaml, camlidl, fuse, findlib }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "ocamlfuse-2.7-3";
-> +  name = "ocamlfuse-${version}";
-> +  version = "2.7.1_cvs5";
+###### Motivation for this change
 
-I think I was wrong in this case:
-```console
-$ nix-repl
-nix-repl> :l <nixpkgs>
-nix-repl> lib.getVersion "ocamlfuse-2.7.1_cvs5"
-"2.7.1_cvs5"
-nix-repl> lib.getVersion "ocamlfuse-2.7.1cvs5"
-"2.7.1cvs5"
-nix-repl> builtins.compareVersions "ocamlfuse-2.7.1cvs5" "ocamlfuse-2.7.2"
--1
-nix-repl> builtins.compareVersions "ocamlfuse-2.7.1_cvs5" "ocamlfuse-2.7.2"
--1
-```
-both works.
+Adds Jetbrains OpenJDK fork with patches aimed for a better experience when using Jetbrains's products. Original commit is the jbsdk expression from @matklad (your handle is a funny spelling of foodlover in Swedish :) from Issue #23115 and then I've added another with some minor style fixes. This PR also changes the default JDK for the jetbrains attrset and as such fixes #29151.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29634
+base-commit: 116c34a748599334555896c32ace86056607d6c4
