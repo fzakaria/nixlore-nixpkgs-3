@@ -1,64 +1,300 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] linuxkit-builder
-Date: Thu, 21 Sep 2017 06:10:20 +0000
-Message-ID: <29628@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] hyperkit: init at 3e31617a
+Date: Thu, 21 Sep 2017 06:10:21 +0000
+Message-ID: <29628.patch.6be5821b9312@nixpkgs.nixlore.dev>
+In-Reply-To: <29628@nixpkgs.nixlore.dev>
+References: <29628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29628/commits/6be5821b9312fd89fc57be8a546f0aab193d9395
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[My team](https://marketplace.atlassian.com/) has recently shipped all of our production systems using Docker via nixpkg's dockerTools. There's a few people on the team who also use NixOS but most of my team uses macOS. Last week Atlassian had me spend some time on this project to allow my team to easily build our production systems from their macOS systems.
-
-## Easy Linux remote builder for macOS
-
-Running `linuxkit-builder` will start up a small LinuxKit VM. Using LinuxKit has a few benefits over things like QEMU:
-
-1. HyperKit uses Hypervisor.framework, for hardware accelerated virtualisation
-2. VPNKit, which supports networking without any privileges, additional network devices or IP addresses
-
-The new multi-user support on Darwin makes things a bit tricky because nix-daemon needs to have environment variables configured if we want to configure a remote builder. For now I have worked around this by requiring builds to not use the daemon. I've put this all into a few scripts which get printed when the VM is executed:
-
-```
-======================================================================                                                               
-Remote builder has started.      
-
-If this is a fresh VM you need to run the following on the host:  
-    sudo ~/.nixpkgs/linuxkit-builder/root-init.sh                 
-
-Then you can use the following to build x86_64-linux derivations: 
-    sudo $(cat ~/.nixpkgs/linuxkit-builder/env) nix-build         
-
-Exit this VM by running:         
-    kill $(cat ~/.nixpkgs/linuxkit-builder/nix-state/hyperkit.pid)
-======================================================================                                                               
-```
-
-If you are using Nix Darwin I would really appreciate some help with testing this. I have uploaded a closure of this command:
-
-```
-curl https://brianmckenna.org/files/linuxkit-builder.closure.xz | xzcat | sudo nix-store --import
-```
-
-Please try following the instructions displayed after executing `linuxkit-builder`. An example expression to build is:
-
-```
-with ((import ./. { }).forceSystem "x86_64-linux" "x86_64");
-
-dockerTools.buildImage {
-  name = "hello-example";
-  contents = [ hello ];
-}
-```
-
-```
-sudo $(cat ~/.nixpkgs/linuxkit-builder/env) nix-build example.nix
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29628
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+ .../virtualization/hyperkit/default.nix       |  40 ++++
+ .../virtualization/hyperkit/dtrace.h          | 209 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   6 +
+ 3 files changed, 255 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/hyperkit/default.nix
+ create mode 100644 pkgs/applications/virtualization/hyperkit/dtrace.h
+
+diff --git a/pkgs/applications/virtualization/hyperkit/default.nix b/pkgs/applications/virtualization/hyperkit/default.nix
+new file mode 100644
+index 000000000000..1474ab90959e
+--- /dev/null
++++ b/pkgs/applications/virtualization/hyperkit/default.nix
+@@ -0,0 +1,40 @@
++{ stdenv, lib, fetchFromGitHub, Hypervisor, vmnet, xpc, libobjc }:
++
++let
++  rev = "3e31617ae866c93925e2b3bc5d8006b60985e920";
++in
++stdenv.mkDerivation rec {
++  name    = "hyperkit-${version}";
++  version = lib.strings.substring 0 7 rev;
++
++  src = fetchFromGitHub {
++    owner = "moby";
++    repo = "hyperkit";
++    inherit rev;
++    sha256 = "1ndl6dj2qbwns2dcp43xhp5k9zcjmxl5y0rz46d8b3zwm7ixf2xr";
++  };
++
++  buildInputs = [ Hypervisor vmnet xpc libobjc ];
++
++  # Don't use git to determine version
++  prePatch = ''
++    substituteInPlace Makefile \
++      --replace 'shell git describe --abbrev=6 --dirty --always --tags' "$version" \
++      --replace 'shell git rev-parse HEAD' "${rev}" \
++      --replace 'PHONY: clean' 'PHONY:'
++    cp ${./dtrace.h} src/include/xhyve/dtrace.h
++  '';
++
++  makeFlags = [ "CFLAGS+=-Wno-shift-sign-overflow" ''CFLAGS+=-DVERSION=\"${version}\"'' ''CFLAGS+=-DVERSION_SHA1=\"${rev}\"'' ];
++  installPhase = ''
++    mkdir -p $out/bin
++    cp build/hyperkit $out/bin
++  '';
++
++  meta = {
++    description = "Lightweight Virtualization on OS X Based on bhyve";
++    homepage = "https://github.com/mist64/xhyve";
++    maintainers = [ lib.maintainers.lnl7 ];
++    platforms = lib.platforms.darwin;
++  };
++}
+diff --git a/pkgs/applications/virtualization/hyperkit/dtrace.h b/pkgs/applications/virtualization/hyperkit/dtrace.h
+new file mode 100644
+index 000000000000..c29b4e173866
+--- /dev/null
++++ b/pkgs/applications/virtualization/hyperkit/dtrace.h
+@@ -0,0 +1,209 @@
++/*
++ * Generated by dtrace(1M).
++ */
++
++#ifndef	_DTRACE_H
++#define	_DTRACE_H
++
++#include <unistd.h>
++
++#ifdef	__cplusplus
++extern "C" {
++#endif
++
++#define HYPERKIT_STABILITY "___dtrace_stability$hyperkit$v1$1_1_0_1_1_0_1_1_0_1_1_0_1_1_0"
++
++#define HYPERKIT_TYPEDEFS "___dtrace_typedefs$hyperkit$v2$6f66665f74"
++
++#if !defined(DTRACE_PROBES_DISABLED) || !DTRACE_PROBES_DISABLED
++
++#define	HYPERKIT_BLOCK_DELETE(arg0, arg1) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$block__delete$v1$6f66665f74$6f66665f74(arg0, arg1); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_BLOCK_DELETE_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$block__delete$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++#define	HYPERKIT_BLOCK_DELETE_DONE(arg0, arg1) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$block__delete__done$v1$6f66665f74$6f66665f74(arg0, arg1); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_BLOCK_DELETE_DONE_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$block__delete__done$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++#define	HYPERKIT_BLOCK_PREADV(arg0, arg1) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$block__preadv$v1$6f66665f74$73697a655f74(arg0, arg1); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_BLOCK_PREADV_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$block__preadv$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++#define	HYPERKIT_BLOCK_PREADV_DONE(arg0, arg1) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$block__preadv__done$v1$6f66665f74$7373697a655f74(arg0, arg1); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_BLOCK_PREADV_DONE_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$block__preadv__done$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++#define	HYPERKIT_BLOCK_PWRITEV(arg0, arg1) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$block__pwritev$v1$6f66665f74$73697a655f74(arg0, arg1); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_BLOCK_PWRITEV_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$block__pwritev$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++#define	HYPERKIT_BLOCK_PWRITEV_DONE(arg0, arg1) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$block__pwritev__done$v1$6f66665f74$7373697a655f74(arg0, arg1); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_BLOCK_PWRITEV_DONE_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$block__pwritev__done$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++#define	HYPERKIT_VMX_EPT_FAULT(arg0, arg1, arg2) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$vmx__ept__fault$v1$696e74$756e7369676e6564206c6f6e67$756e7369676e6564206c6f6e67(arg0, arg1, arg2); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_VMX_EPT_FAULT_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$vmx__ept__fault$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++#define	HYPERKIT_VMX_EXIT(arg0, arg1) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$vmx__exit$v1$696e74$756e7369676e656420696e74(arg0, arg1); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_VMX_EXIT_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$vmx__exit$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++#define	HYPERKIT_VMX_INJECT_VIRQ(arg0, arg1) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$vmx__inject__virq$v1$696e74$696e74(arg0, arg1); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_VMX_INJECT_VIRQ_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$vmx__inject__virq$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++#define	HYPERKIT_VMX_READ_MSR(arg0, arg1, arg2) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$vmx__read__msr$v1$696e74$756e7369676e656420696e74$756e7369676e6564206c6f6e67(arg0, arg1, arg2); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_VMX_READ_MSR_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$vmx__read__msr$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++#define	HYPERKIT_VMX_WRITE_MSR(arg0, arg1, arg2) \
++do { \
++	__asm__ volatile(".reference " HYPERKIT_TYPEDEFS); \
++	__dtrace_probe$hyperkit$vmx__write__msr$v1$696e74$756e7369676e656420696e74$756e7369676e6564206c6f6e67(arg0, arg1, arg2); \
++	__asm__ volatile(".reference " HYPERKIT_STABILITY); \
++} while (0)
++#define	HYPERKIT_VMX_WRITE_MSR_ENABLED() \
++	({ int _r = __dtrace_isenabled$hyperkit$vmx__write__msr$v1(); \
++		__asm__ volatile(""); \
++		_r; })
++
++
++extern void __dtrace_probe$hyperkit$block__delete$v1$6f66665f74$6f66665f74(off_t, off_t);
++extern int __dtrace_isenabled$hyperkit$block__delete$v1(void);
++extern void __dtrace_probe$hyperkit$block__delete__done$v1$6f66665f74$6f66665f74(off_t, off_t);
++extern int __dtrace_isenabled$hyperkit$block__delete__done$v1(void);
++extern void __dtrace_probe$hyperkit$block__preadv$v1$6f66665f74$73697a655f74(off_t, size_t);
++extern int __dtrace_isenabled$hyperkit$block__preadv$v1(void);
++extern void __dtrace_probe$hyperkit$block__preadv__done$v1$6f66665f74$7373697a655f74(off_t, ssize_t);
++extern int __dtrace_isenabled$hyperkit$block__preadv__done$v1(void);
++extern void __dtrace_probe$hyperkit$block__pwritev$v1$6f66665f74$73697a655f74(off_t, size_t);
++extern int __dtrace_isenabled$hyperkit$block__pwritev$v1(void);
++extern void __dtrace_probe$hyperkit$block__pwritev__done$v1$6f66665f74$7373697a655f74(off_t, ssize_t);
++extern int __dtrace_isenabled$hyperkit$block__pwritev__done$v1(void);
++extern void __dtrace_probe$hyperkit$vmx__ept__fault$v1$696e74$756e7369676e6564206c6f6e67$756e7369676e6564206c6f6e67(int, unsigned long, unsigned long);
++extern int __dtrace_isenabled$hyperkit$vmx__ept__fault$v1(void);
++extern void __dtrace_probe$hyperkit$vmx__exit$v1$696e74$756e7369676e656420696e74(int, unsigned int);
++extern int __dtrace_isenabled$hyperkit$vmx__exit$v1(void);
++extern void __dtrace_probe$hyperkit$vmx__inject__virq$v1$696e74$696e74(int, int);
++extern int __dtrace_isenabled$hyperkit$vmx__inject__virq$v1(void);
++extern void __dtrace_probe$hyperkit$vmx__read__msr$v1$696e74$756e7369676e656420696e74$756e7369676e6564206c6f6e67(int, unsigned int, unsigned long);
++extern int __dtrace_isenabled$hyperkit$vmx__read__msr$v1(void);
++extern void __dtrace_probe$hyperkit$vmx__write__msr$v1$696e74$756e7369676e656420696e74$756e7369676e6564206c6f6e67(int, unsigned int, unsigned long);
++extern int __dtrace_isenabled$hyperkit$vmx__write__msr$v1(void);
++
++#else
++
++#define	HYPERKIT_BLOCK_DELETE(arg0, arg1) \
++do { \
++	} while (0)
++#define	HYPERKIT_BLOCK_DELETE_ENABLED() (0)
++#define	HYPERKIT_BLOCK_DELETE_DONE(arg0, arg1) \
++do { \
++	} while (0)
++#define	HYPERKIT_BLOCK_DELETE_DONE_ENABLED() (0)
++#define	HYPERKIT_BLOCK_PREADV(arg0, arg1) \
++do { \
++	} while (0)
++#define	HYPERKIT_BLOCK_PREADV_ENABLED() (0)
++#define	HYPERKIT_BLOCK_PREADV_DONE(arg0, arg1) \
++do { \
++	} while (0)
++#define	HYPERKIT_BLOCK_PREADV_DONE_ENABLED() (0)
++#define	HYPERKIT_BLOCK_PWRITEV(arg0, arg1) \
++do { \
++	} while (0)
++#define	HYPERKIT_BLOCK_PWRITEV_ENABLED() (0)
++#define	HYPERKIT_BLOCK_PWRITEV_DONE(arg0, arg1) \
++do { \
++	} while (0)
++#define	HYPERKIT_BLOCK_PWRITEV_DONE_ENABLED() (0)
++#define	HYPERKIT_VMX_EPT_FAULT(arg0, arg1, arg2) \
++do { \
++	} while (0)
++#define	HYPERKIT_VMX_EPT_FAULT_ENABLED() (0)
++#define	HYPERKIT_VMX_EXIT(arg0, arg1) \
++do { \
++	} while (0)
++#define	HYPERKIT_VMX_EXIT_ENABLED() (0)
++#define	HYPERKIT_VMX_INJECT_VIRQ(arg0, arg1) \
++do { \
++	} while (0)
++#define	HYPERKIT_VMX_INJECT_VIRQ_ENABLED() (0)
++#define	HYPERKIT_VMX_READ_MSR(arg0, arg1, arg2) \
++do { \
++	} while (0)
++#define	HYPERKIT_VMX_READ_MSR_ENABLED() (0)
++#define	HYPERKIT_VMX_WRITE_MSR(arg0, arg1, arg2) \
++do { \
++	} while (0)
++#define	HYPERKIT_VMX_WRITE_MSR_ENABLED() (0)
++
++#endif /* !defined(DTRACE_PROBES_DISABLED) || !DTRACE_PROBES_DISABLED */
++
++
++#ifdef	__cplusplus
++}
++#endif
++
++#endif	/* _DTRACE_H */
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 068fa3230d63..d651303bf92e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19288,6 +19288,12 @@ with pkgs;
+     inherit (darwin) libobjc;
+   };
+ 
++  hyperkit = callPackage ../applications/virtualization/hyperkit {
++    inherit (darwin.apple_sdk.frameworks) Hypervisor vmnet;
++    inherit (darwin.apple_sdk.libs) xpc;
++    inherit (darwin) libobjc;
++  };
++
+   xinput_calibrator = callPackage ../tools/X11/xinput_calibrator { };
+ 
+   xmagnify = callPackage ../tools/X11/xmagnify { };
