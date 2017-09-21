@@ -1,27 +1,34 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] oslo-config: fix build
-Date: Thu, 21 Sep 2017 13:16:08 +0000
-Message-ID: <29602.rc140237201@nixpkgs.nixlore.dev>
-In-Reply-To: <29602.rc140027497@nixpkgs.nixlore.dev>
-References: <29602@nixpkgs.nixlore.dev> <29602.rc140027497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update CompCert
+Date: Thu, 21 Sep 2017 13:32:53 +0000
+Message-ID: <29642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29602#discussion_r140237201
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29642
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -18722,6 +18725,31 @@ in {
-> [...]
-> +  requestsexceptions = buildPythonPackage rec {
-> +    pname = "requestsexceptions";
-> +    version = "1.3.0";
-> +    name = "${pname}-${version}";
-> +
-> +    propagatedBuildInputs = with self; [ pbr ];
-> +
-> +    # upstream hacking package is not required for testing
+###### Motivation for this change
 
-@nlewo as described in https://pypi.python.org/pypi/hacking/ the project is only for checking the openstack styleguide. These tests however are not of functional nature and therefore can be omitted. I think we should not start hot-fixing style-issues in packages for the sake of pleasing the pedantic style checker.
+This update allows to unpin the version of Coq (3.0.1 required exactly 8.6).
+See commit messages for details.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- ~~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~~ (N/A)
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29642
+base-commit: 182dd6a9d69a380d8a3f76ad6130a4dede3a0a52
