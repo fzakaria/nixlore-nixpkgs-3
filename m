@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] top-level: No `gccCrossStageFinal` needed anymore
-Date: Thu, 21 Sep 2017 22:56:44 +0000
-Message-ID: <29610.c331304142@nixpkgs.nixlore.dev>
-In-Reply-To: <29610@nixpkgs.nixlore.dev>
-References: <29610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piwik: 3.1.0 -> 3.1.1
+Date: Thu, 21 Sep 2017 22:56:58 +0000
+Message-ID: <29630.c331304180@nixpkgs.nixlore.dev>
+In-Reply-To: <29630@nixpkgs.nixlore.dev>
+References: <29630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29610#issuecomment-331304142
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29630#issuecomment-331304180
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, this only made @edolstra a code owner because of the one-word change in `pkgs/stdenv/cross/default.nix`, a file I wrote. I think there's enough more interesting/controversial PRs of mine needing his attention, so I'm just going to merge now that @dezgeg, the other cross compilation person besides me, has signed off.
+also in 17.09 now.
