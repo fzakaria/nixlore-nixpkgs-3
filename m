@@ -1,27 +1,37 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nfs: allow setting the path to krb5.keytab
-Date: Thu, 21 Sep 2017 00:47:59 +0000
-Message-ID: <29581.rc140127428@nixpkgs.nixlore.dev>
-In-Reply-To: <29581.rc139988473@nixpkgs.nixlore.dev>
-References: <29581@nixpkgs.nixlore.dev> <29581.rc139988473@nixpkgs.nixlore.dev>
+Subject: HAProxy and Lua integration not working quite right
+Date: Thu, 21 Sep 2017 01:02:37 +0000
+Message-ID: <29624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29581#discussion_r140127428
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29624
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/nfs.nix b/nixos/modules/tasks/filesystems/nfs.nix
-> @@ -85,8 +85,14 @@ in
-> [...]
-> +    systemd.services.auth-rpcgss-module =
-> +      {
-> +        unitConfig.ConditionPathExists = [ "" "/etc/krb5.keytab" ];
-> +      };
-> +
->      systemd.services.rpc-gssd =
->        { restartTriggers = [ nfsConfFile ];
-> +        unitConfig.ConditionPathExists = [ "" "/etc/krb5.keytab" ];
+I'm working on getting HAProxy and Lua working together with a script which adds a Zipkin trace ID. I have a script that another team is using successfully on an Ubuntu system, but I can't seem to get it to work. The problem I'm encountering is that core libraries don't seem to be available. The code it's failing on is the ID generation
 
-@Mic92 thanks, I'll investigate your fork as soon as I get a chance.
+```
+-- Generate a random number of "bits" bits long                                                                                                                               
+function zipkin_gen_random(bits)                                                                                                                                              
+  local max_value = math.pow(2,bits) - 1                                                                                                                                      
+   return math.random(max_value)                                                                                                                                               
+end  
+
+-- Generate a Trace/Span ID                                                                                                                                                   
+function zipkin_gen_id()                                                                                                                                                      
+  return string.format("%x%x",zipkin_gen_random(32), zipkin_gen_random(32))                                                                                                   
+end 
+```
+
+The failure is when trying to call `math.pow`
+
+```
+haproxy_1  | local0.err: Sep 21 00:54:33 haproxy[20]: Lua function 'zipkin_request': runtime error: /usr/share/haproxy/zipkin.lua:10: attempt to call a nil value (field 'pow').
+```
+
+The fact that it gets that far means that the HAProxy Lua API is working. It just seems like core libraries may not be. Is there a path environment variable or something that needs to be added?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29624
