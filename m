@@ -1,15 +1,22 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `dockerTools.buildImage` fails
-Date: Thu, 21 Sep 2017 11:21:02 +0000
-Message-ID: <29636.c331127848@nixpkgs.nixlore.dev>
-In-Reply-To: <29636@nixpkgs.nixlore.dev>
-References: <29636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] oslo-config: fix build
+Date: Thu, 21 Sep 2017 11:21:37 +0000
+Message-ID: <29602.rc140214090@nixpkgs.nixlore.dev>
+In-Reply-To: <29602.rc140027143@nixpkgs.nixlore.dev>
+References: <29602@nixpkgs.nixlore.dev> <29602.rc140027143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29636#issuecomment-331127848
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29602#discussion_r140214090
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo @grahamc Should then this be labeled as blocker for 17.09 release?
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -18722,6 +18725,31 @@ in {
+>        maintainer = maintainers.fridh;
+>      };
+>    };
+> +  requestsexceptions = buildPythonPackage rec {
+
+an specific reason not to keep it in python-packages ? it is in fact only a build dependency for `os-client-config`.
