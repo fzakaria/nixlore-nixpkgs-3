@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: introduce "no X" variation
-Date: Thu, 21 Sep 2017 19:39:57 +0000
-Message-ID: <29603.c331260126@nixpkgs.nixlore.dev>
-In-Reply-To: <29603@nixpkgs.nixlore.dev>
-References: <29603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-drive-ocamlfuse: 0.6.17 -> 0.6.21
+Date: Thu, 21 Sep 2017 19:43:36 +0000
+Message-ID: <29604.merged.1506023016@nixpkgs.nixlore.dev>
+In-Reply-To: <29604@nixpkgs.nixlore.dev>
+References: <29604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29603#issuecomment-331260126
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29604
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg I re-applied the changes, it probably got lost with a merge or something.
+Merged into master as 2bbef7658afa2b83f2e1bc01cf2cf9182fc913f8.
