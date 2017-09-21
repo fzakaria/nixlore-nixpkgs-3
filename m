@@ -1,35 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vlc + vaapi?
-Date: Thu, 21 Sep 2017 12:48:04 +0000
-Message-ID: <29641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] oslo-config: fix build
+Date: Thu, 21 Sep 2017 13:06:55 +0000
+Message-ID: <29602.rc140234907@nixpkgs.nixlore.dev>
+In-Reply-To: <29602.rc140027143@nixpkgs.nixlore.dev>
+References: <29602@nixpkgs.nixlore.dev> <29602.rc140027143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29641
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29602#discussion_r140234907
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -18722,6 +18725,31 @@ in {
+>        maintainer = maintainers.fridh;
+>      };
+>    };
+> +  requestsexceptions = buildPythonPackage rec {
 
-Does videolan + vaapi works for anyone? What configuration do you use?
-This is what I use for mpv and it works
-```
-hardware.opengl.extraPackages = [ pkgs.vaapiIntel ];
-mpv --hwdec=vaapi
-```
-I wasn't able to enable vaapi in vlc. Here's the test videos:
-https://www.base-n.de/webm/outc.webm
-http://4kmedia.org/lg-nasa-hdr-4k-demo/ HVEC 10-bit, 709Mb
-
-### Steps to reproduce
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29641
+okay, i will rewrite the commit and put requestsexceptions into a separate file
