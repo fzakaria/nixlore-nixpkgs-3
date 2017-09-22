@@ -1,37 +1,32 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] nmap: patch vendored libz for darwin
-Date: Fri, 22 Sep 2017 15:05:25 +0000
-Message-ID: <29669.patch.17c6710100f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] gperftools: fix darwin build
+Date: Fri, 22 Sep 2017 15:05:26 +0000
+Message-ID: <29669.patch.c7957215e0ed@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/17c6710100f37a91ed69970bbd8cbfc22e481314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/c7957215e0edd3df95ebb61914545c11cce98728
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b7e103870a2bbbf98a3cee92e06433868e4a1c3)
+(cherry picked from commit 69bf06ad6cfcda7003aa829caa89755bf19976be)
 ---
- pkgs/tools/security/nmap/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/gperftools/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/security/nmap/default.nix b/pkgs/tools/security/nmap/default.nix
-index cce737af9c1e..b3c1a32f22be 100644
---- a/pkgs/tools/security/nmap/default.nix
-+++ b/pkgs/tools/security/nmap/default.nix
-@@ -28,6 +28,13 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+index 47c6134dd201..e6d1fd3b6403 100644
+--- a/pkgs/development/libraries/gperftools/default.nix
++++ b/pkgs/development/libraries/gperftools/default.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+     substituteInPlace libtool --replace stdc++ c++
+   '';
  
-   patches = ./zenmap.patch;
- 
-+  prePatch = optionalString stdenv.isDarwin ''
-+    substituteInPlace libz/configure \
-+        --replace /usr/bin/libtool ar \
-+        --replace 'AR="libtool"' 'AR="ar"' \
-+        --replace 'ARFLAGS="-o"' 'ARFLAGS="-r"'
-+  '';
++  NIX_CFLAGS_COMPILE = stdenv.lib.optional stdenv.isDarwin "-D_XOPEN_SOURCE";
 +
-   configureFlags = []
-     ++ optional (!pythonSupport) "--without-ndiff"
-     ++ optional (!graphicalSupport) "--without-zenmap"
+   # some packages want to link to the static tcmalloc_minimal
+   # to drop the runtime dependency on gperftools
+   dontDisableStatic = true;
