@@ -1,63 +1,36 @@
 From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] radicale: Add extraArgs option to assist in data migration
-Date: Fri, 22 Sep 2017 15:06:21 +0000
-Message-ID: <29669.patch.3e9f43b6f37a@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] radicale: 2.1.2 -> 2.1.6
+Date: Fri, 22 Sep 2017 15:06:22 +0000
+Message-ID: <29669.patch.e6d5a7828f39@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/3e9f43b6f37a64735d84d37a0eb81e9053a4399b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/e6d5a7828f39d62d8380dbc7f2d7ac89f09ca3d7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fcd590d116e22c01092808d9a533cf28a2bebedb)
----
- nixos/doc/manual/release-notes/rl-1709.xml     |  2 +-
- nixos/modules/services/networking/radicale.nix | 12 +++++++++++-
- 2 files changed, 12 insertions(+), 2 deletions(-)
+Radicale 2.1.5 is the first to support the `--verify-storage` option.
 
-diff --git a/nixos/doc/manual/release-notes/rl-1709.xml b/nixos/doc/manual/release-notes/rl-1709.xml
-index f271451970a2..35534af1f1dc 100644
---- a/nixos/doc/manual/release-notes/rl-1709.xml
-+++ b/nixos/doc/manual/release-notes/rl-1709.xml
-@@ -107,7 +107,7 @@ rmdir /var/lib/ipfs/.ipfs
-       The <literal>mysql</literal> default <literal>dataDir</literal> has changed from <literal>/var/mysql</literal> to <literal>/var/lib/mysql</literal>.
-     </para>
-     <para>
--      Radicale's default package has changed from 1.x to 2.x. Instructions to migrate can be found <link xlink:href="http://radicale.org/1to2/"> here </link>. It is also possible to use the newer version by setting the <literal>package</literal> to <literal>radicale2</literal>, which is done automatically when <literal>stateVersion</literal> is 17.09 or higher.
-+      Radicale's default package has changed from 1.x to 2.x. Instructions to migrate can be found <link xlink:href="http://radicale.org/1to2/"> here </link>. It is also possible to use the newer version by setting the <literal>package</literal> to <literal>radicale2</literal>, which is done automatically when <literal>stateVersion</literal> is 17.09 or higher. The <literal>extraArgs</literal> option has been added to allow passing the data migration arguments specified in the instructions.
-     </para>
-   </listitem>
-   <listitem>
-diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
-index f1b8edf43713..56f2e976cff5 100644
---- a/nixos/modules/services/networking/radicale.nix
-+++ b/nixos/modules/services/networking/radicale.nix
-@@ -48,6 +48,12 @@ in
-         configuration file.
-       '';
-     };
-+
-+    services.radicale.extraArgs = mkOption {
-+      type = types.listOf types.string;
-+      default = [];
-+      description = "Extra arguments passed to the Radicale daemon.";
-+    };
-   };
+(cherry picked from commit 61de150aa8c2b6dab46cf0a3344f5df641bdc5eb)
+---
+ pkgs/servers/radicale/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/radicale/default.nix b/pkgs/servers/radicale/default.nix
+index ee38783a899e..9c8ad94f61cb 100644
+--- a/pkgs/servers/radicale/default.nix
++++ b/pkgs/servers/radicale/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchFromGitHub, python3Packages }:
  
-   config = mkIf cfg.enable {
-@@ -71,7 +77,11 @@ in
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
--        ExecStart = "${cfg.package}/bin/radicale -C ${confFile} -f";
-+        ExecStart = concatStringsSep " " ([
-+          "${cfg.package}/bin/radicale" "-C" confFile
-+        ] ++ (
-+          map escapeShellArg cfg.extraArgs
-+        ));
-         User = "radicale";
-         Group = "radicale";
-       };
+ let
+-  version = "2.1.2";
+-  sha256 = "0gmbnvm17j0ilcnci1k2jh0vkbz5g8xlk9lgia5mlx790048hlm8";
++  version = "2.1.6";
++  sha256 = "1x76nvxjhjpagniyh075hqia4sl06972alnhi7628cjrq3pr4v9i";
+ in
+ 
+ python3Packages.buildPythonApplication {
