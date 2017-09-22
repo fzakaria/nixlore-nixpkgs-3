@@ -1,38 +1,33 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] filezilla: 3.27.0.1 -> 3.27.1
-Date: Fri, 22 Sep 2017 22:45:11 +0000
-Message-ID: <29681.patch.ece5c1482b5f@nixpkgs.nixlore.dev>
-In-Reply-To: <29681@nixpkgs.nixlore.dev>
-References: <29681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] singular: use gcc5 to fix build
+Date: Fri, 22 Sep 2017 23:25:44 +0000
+Message-ID: <29682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29681/commits/ece5c1482b5f180e1c0e1c13a569db5e9510f5a5
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29682
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ftp/filezilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
-index 6643f385074b..a7d324949128 100644
---- a/pkgs/applications/networking/ftp/filezilla/default.nix
-+++ b/pkgs/applications/networking/ftp/filezilla/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, dbus, gnutls, wxGTK30, libidn, tinyxml, gettext
- , pkgconfig, xdg_utils, gtk2, sqlite, pugixml, libfilezilla, nettle }:
- 
--let version = "3.27.0.1"; in
-+let version = "3.27.1"; in
- stdenv.mkDerivation {
-   name = "filezilla-${version}";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/filezilla/FileZilla_Client/${version}/FileZilla_${version}_src.tar.bz2";
--    sha256 = "1yis3lk23ymgqzvad7rhdcgipnh1nw98pk0kd7a01rlm7b9b6q90";
-+    sha256 = "14lsplbp9fy7lk6cpwi3aj6jskz4j82h67x0fik82z1bns0zm2a3";
-   };
- 
-   configureFlags = [
+#28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29682
+base-commit: 21cadbb8f4c569e396bf02fe91dfc58be4d13d36
