@@ -1,33 +1,36 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] filezilla: 3.27.0.1 -> 3.27.1
-Date: Fri, 22 Sep 2017 22:45:09 +0000
-Message-ID: <29681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfilezilla: 0.10.0 -> 0.10.1
+Date: Fri, 22 Sep 2017 22:45:10 +0000
+Message-ID: <29681.patch.00bdbcd99e5d@nixpkgs.nixlore.dev>
+In-Reply-To: <29681@nixpkgs.nixlore.dev>
+References: <29681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29681/commits/00bdbcd99e5d38c681dc6595db92903a5a7c38b7
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update libfilezilla and filezilla to last versions
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29681
-base-commit: 21cadbb8f4c569e396bf02fe91dfc58be4d13d36
+diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+index 679f6ba79026..3981f94a47d8 100644
+--- a/pkgs/development/libraries/libfilezilla/default.nix
++++ b/pkgs/development/libraries/libfilezilla/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libfilezilla-${version}";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchurl {
+     url = "http://download.filezilla-project.org/libfilezilla/${name}.tar.bz2";
+-    sha256 = "10ik96s4r8kbgc5z4z5mqk8w1p3plakqavf6j86a48gl8in1f45x";
++    sha256 = "1yi9db0hpxh3giyjhkbz7ajmf95qw27xdvh3xvw208zri5k575x0";
+   };
+ 
+   meta = with stdenv.lib; {
