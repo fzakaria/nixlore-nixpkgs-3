@@ -1,32 +1,32 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "Jonathan Rudenberg" <jonathan@titanous.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] linuxPackages.mxu11x0: Mark broken on >= 4.13
-Date: Fri, 22 Sep 2017 15:05:30 +0000
-Message-ID: <29669.patch.f5daefbef66d@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] kodiPlugins: fix path for shared object links
+Date: Fri, 22 Sep 2017 15:05:31 +0000
+Message-ID: <29669.patch.4197ff7086f6@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/f5daefbef66d620e6ac8c0e1ccb58112ee1e803c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/4197ff7086f620f2306fc9c2794b4419dcc436d6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/61465503
-(cherry picked from commit 779aea8868bfee566243cf16f890c7e907fc9ac0)
+Signed-off-by: Jonathan Rudenberg <jonathan@titanous.com>
 ---
- pkgs/os-specific/linux/mxu11x0/default.nix | 2 +-
+ pkgs/applications/video/kodi/commons.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/mxu11x0/default.nix b/pkgs/os-specific/linux/mxu11x0/default.nix
-index d21bed7cbe4a..1bf7c8467326 100644
---- a/pkgs/os-specific/linux/mxu11x0/default.nix
-+++ b/pkgs/os-specific/linux/mxu11x0/default.nix
-@@ -34,6 +34,6 @@ stdenv.mkDerivation {
-     license = licenses.gpl1;
-     maintainers = with maintainers; [ uralbash ];
-     platforms = platforms.linux;
--    broken = (versionOlder kernel.version "4.9");
-+    broken = versionOlder kernel.version "4.9" || !versionOlder kernel.version "4.13";
+diff --git a/pkgs/applications/video/kodi/commons.nix b/pkgs/applications/video/kodi/commons.nix
+index 7e3446d51dbf..734229eac938 100644
+--- a/pkgs/applications/video/kodi/commons.nix
++++ b/pkgs/applications/video/kodi/commons.nix
+@@ -77,7 +77,7 @@ rec {
+     # them. Symlinking .so, as setting LD_LIBRARY_PATH is of no use
+     installPhase = let n = namespace; in ''
+       make install
+-      ln -s $out/lib/addons/${n}/${n}.so.${version} $out/${pluginDir}/${n}.so
++      ln -s $out/lib/addons/${n}/${n}.so.${version} $out/${pluginDir}/${n}/${n}.so.${version}
+     '';
+ 
    };
- }
