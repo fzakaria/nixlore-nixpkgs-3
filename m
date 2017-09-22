@@ -1,37 +1,239 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hplip: 3.16.11 -> 3.17.9
-Date: Fri, 22 Sep 2017 12:44:59 +0000
-Message-ID: <29666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hplip: remove 3.15.9
+Date: Fri, 22 Sep 2017 12:45:00 +0000
+Message-ID: <29666.patch.4c09acad5c1f@nixpkgs.nixlore.dev>
+In-Reply-To: <29666@nixpkgs.nixlore.dev>
+References: <29666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29666/commits/4c09acad5c1fbae2ebe3ccb3fbf0115d61b3806b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation
-
-- Remove hplip-3.15.9 (broken)
-- Update hplip-3.16.11 (kept as `hplip_3_16_11`) to hplip-3.17.9
-- Remove @nckx from HPLIP maintainers per conversation on #29616
-
-I have tested the binary plugin driver and the Postscript driver.
-
-### Testing
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+hplip-3.15.9 has not been buildable in some time due to changes in CUPS.
 ---
+ pkgs/misc/drivers/hplip/3.15.9.nix | 197 -----------------------------
+ pkgs/top-level/all-packages.nix    |   4 -
+ 2 files changed, 201 deletions(-)
+ delete mode 100644 pkgs/misc/drivers/hplip/3.15.9.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29666
-base-commit: e4a859a95d0087cd6e2e9ad5939b067cda51ab18
+diff --git a/pkgs/misc/drivers/hplip/3.15.9.nix b/pkgs/misc/drivers/hplip/3.15.9.nix
+deleted file mode 100644
+index ae96a946e79d..000000000000
+--- a/pkgs/misc/drivers/hplip/3.15.9.nix
++++ /dev/null
+@@ -1,197 +0,0 @@
+-{ stdenv, fetchurl, substituteAll
+-, pkgconfig
+-, cups, zlib, libjpeg, libusb1, pythonPackages, sane-backends, dbus, usbutils
+-, net_snmp, polkit
+-, bash, coreutils, utillinux
+-, qtSupport ? true, qt4
+-, withPlugin ? false
+-}:
+-
+-let
+-
+-  name = "hplip-${version}";
+-  version = "3.15.9";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/hplip/${name}.tar.gz";
+-    sha256 = "0vcxz3gsqcamlzx61xm77h7c769ya8kdhzwafa9w2wvkf3l8zxd1";
+-  };
+-
+-  plugin = fetchurl {
+-    url = "http://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/${name}-plugin.run";
+-    sha256 = "1ahalw83xm8x0h6hljhnkknry1hny9flkrlzcymv8nmwgic0kjgs";
+-  };
+-
+-  hplipState =
+-    substituteAll
+-      {
+-        inherit version;
+-        src = ./hplip.state;
+-      };
+-
+-  hplipPlatforms =
+-    {
+-      "i686-linux"   = "x86_32";
+-      "x86_64-linux" = "x86_64";
+-      "armv6l-linux" = "arm32";
+-      "armv7l-linux" = "arm32";
+-    };
+-
+-  hplipArch = hplipPlatforms."${stdenv.system}"
+-    or (throw "HPLIP not supported on ${stdenv.system}");
+-
+-  pluginArches = [ "x86_32" "x86_64" ];
+-
+-in
+-
+-assert withPlugin -> builtins.elem hplipArch pluginArches
+-  || throw "HPLIP plugin not supported on ${stdenv.system}";
+-
+-stdenv.mkDerivation {
+-  inherit name src version;
+-
+-  buildInputs = [
+-    libjpeg
+-    cups
+-    libusb1
+-    pythonPackages.python
+-    pythonPackages.wrapPython
+-    sane-backends
+-    dbus
+-    net_snmp
+-  ] ++ stdenv.lib.optionals qtSupport [
+-    qt4
+-  ];
+-
+-  nativeBuildInputs = [
+-    pkgconfig
+-  ];
+-
+-  pythonPath = with pythonPackages; [
+-    dbus
+-    pillow
+-    pygobject2
+-    recursivePthLoader
+-    reportlab
+-    usbutils
+-  ] ++ stdenv.lib.optionals qtSupport [
+-    pyqt4
+-  ];
+-
+-  prePatch = ''
+-    # HPLIP hardcodes absolute paths everywhere. Nuke from orbit.
+-    find . -type f -exec sed -i \
+-      -e s,/etc/hp,$out/etc/hp, \
+-      -e s,/etc/sane.d,$out/etc/sane.d, \
+-      -e s,/usr/include/libusb-1.0,${libusb1.dev}/include/libusb-1.0, \
+-      -e s,/usr/share/hal/fdi/preprobe/10osvendor,$out/share/hal/fdi/preprobe/10osvendor, \
+-      -e s,/usr/lib/systemd/system,$out/lib/systemd/system, \
+-      -e s,/var/lib/hp,$out/var/lib/hp, \
+-      {} +
+-  '';
+-
+-  preConfigure = ''
+-    export configureFlags="$configureFlags
+-      --with-cupsfilterdir=$out/lib/cups/filter
+-      --with-cupsbackenddir=$out/lib/cups/backend
+-      --with-icondir=$out/share/applications
+-      --with-systraydir=$out/xdg/autostart
+-      --with-mimedir=$out/etc/cups
+-      --enable-policykit
+-    "
+-
+-    export makeFlags="
+-      halpredir=$out/share/hal/fdi/preprobe/10osvendor
+-      rulesdir=$out/etc/udev/rules.d
+-      policykit_dir=$out/share/polkit-1/actions
+-      policykit_dbus_etcdir=$out/etc/dbus-1/system.d
+-      policykit_dbus_sharedir=$out/share/dbus-1/system-services
+-      hplip_confdir=$out/etc/hp
+-      hplip_statedir=$out/var/lib/hp
+-    "
+-  '';
+-
+-  enableParallelBuilding = true;
+-
+-  postInstall = stdenv.lib.optionalString withPlugin ''
+-    sh ${plugin} --noexec --keep
+-    cd plugin_tmp
+-
+-    cp plugin.spec $out/share/hplip/
+-
+-    mkdir -p $out/share/hplip/data/firmware
+-    cp *.fw.gz $out/share/hplip/data/firmware
+-
+-    mkdir -p $out/share/hplip/data/plugins
+-    cp license.txt $out/share/hplip/data/plugins
+-
+-    mkdir -p $out/share/hplip/prnt/plugins
+-    for plugin in lj hbpl1; do
+-      cp $plugin-${hplipArch}.so $out/share/hplip/prnt/plugins
+-      ln -s $out/share/hplip/prnt/plugins/$plugin-${hplipArch}.so \
+-        $out/share/hplip/prnt/plugins/$plugin.so
+-    done
+-
+-    mkdir -p $out/share/hplip/scan/plugins
+-    for plugin in bb_soap bb_marvell bb_soapht fax_marvell; do
+-      cp $plugin-${hplipArch}.so $out/share/hplip/scan/plugins
+-      ln -s $out/share/hplip/scan/plugins/$plugin-${hplipArch}.so \
+-        $out/share/hplip/scan/plugins/$plugin.so
+-    done
+-
+-    mkdir -p $out/var/lib/hp
+-    cp ${hplipState} $out/var/lib/hp/hplip.state
+-
+-    mkdir -p $out/etc/sane.d/dll.d
+-    mv $out/etc/sane.d/dll.conf $out/etc/sane.d/dll.d/hpaio.conf
+-
+-    rm $out/etc/udev/rules.d/56-hpmud.rules
+-  '';
+-
+-  fixupPhase = ''
+-    # Wrap the user-facing Python scripts in $out/bin without turning the
+-    # ones in $out /share into shell scripts (they need to be importable).
+-    # Note that $out/bin contains only symlinks to $out/share.
+-    for bin in $out/bin/*; do
+-      py=`readlink -m $bin`
+-      rm $bin
+-      cp $py $bin
+-      wrapPythonProgramsIn $bin "$out $pythonPath"
+-      sed -i "s@$(dirname $bin)/[^ ]*@$py@g" $bin
+-    done
+-
+-    # Remove originals. Knows a little too much about wrapPythonProgramsIn.
+-    rm -f $out/bin/.*-wrapped
+-
+-    # Merely patching shebangs in $out/share does not cause trouble.
+-    for i in $out/share/hplip{,/*}/*.py; do
+-      substituteInPlace $i \
+-        --replace /usr/bin/python \
+-        ${pythonPackages.python}/bin/${pythonPackages.python.executable} \
+-        --replace "/usr/bin/env python" \
+-        ${pythonPackages.python}/bin/${pythonPackages.python.executable}
+-    done
+-
+-    wrapPythonProgramsIn $out/lib "$out $pythonPath"
+-
+-    substituteInPlace $out/etc/hp/hplip.conf --replace /usr $out
+-  '' + stdenv.lib.optionalString (!withPlugin) ''
+-    # A udev rule to notify users that they need the binary plugin.
+-    # Needs a lot of patching but might save someone a bit of confusion:
+-    substituteInPlace $out/etc/udev/rules.d/56-hpmud.rules \
+-      --replace {,${bash}}/bin/sh \
+-      --replace {/usr,${coreutils}}/bin/nohup \
+-      --replace {,${utillinux}/bin/}logger \
+-      --replace {/usr,$out}/bin
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Print, scan and fax HP drivers for Linux";
+-    homepage = http://hplipopensource.com/;
+-    license = if withPlugin
+-      then licenses.unfree
+-      else with licenses; [ mit bsd2 gpl2Plus ];
+-    platforms = [ "i686-linux" "x86_64-linux" "armv6l-linux" "armv7l-linux" ];
+-    maintainers = with maintainers; [ jgeerds nckx ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 924a5e8d7e0d..1af674b1892a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18853,10 +18853,6 @@ with pkgs;
+ 
+   hplipWithPlugin = hplip.override { withPlugin = true; };
+ 
+-  hplip_3_15_9 = callPackage ../misc/drivers/hplip/3.15.9.nix { };
+-
+-  hplipWithPlugin_3_15_9 = hplip_3_15_9.override { withPlugin = true; };
+-
+   epkowa = callPackage ../misc/drivers/epkowa { };
+ 
+   illum = callPackage ../tools/system/illum { };
