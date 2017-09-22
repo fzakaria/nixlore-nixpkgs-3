@@ -1,40 +1,57 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] gtkmm3: maintenance 3.22.0 -> 3.22.2
-Date: Fri, 22 Sep 2017 15:05:01 +0000
-Message-ID: <29669.patch.90b1a1ad37b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] xmlsec: 1.2.23 -> 1.2.25; enable nss (for LO)
+Date: Fri, 22 Sep 2017 15:05:02 +0000
+Message-ID: <29669.patch.ab526141b067@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/90b1a1ad37b8be4493f1a366ec24b9b12df0b72c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/ab526141b0677d5a2668487ccb752ed011de5947
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 222e18698a5a6b92085d7ed1b307e74878a00c8e)
+(cherry picked from commit 44db65d61c0748cf698d9db8277dc19ad1f46c09)
 ---
- pkgs/development/libraries/gtkmm/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/xmlsec/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtkmm/3.x.nix b/pkgs/development/libraries/gtkmm/3.x.nix
-index 89230fab6581..7845143ebeb5 100644
---- a/pkgs/development/libraries/gtkmm/3.x.nix
-+++ b/pkgs/development/libraries/gtkmm/3.x.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/libraries/xmlsec/default.nix b/pkgs/development/libraries/xmlsec/default.nix
+index 468ab25fb11e..a0df28edb9b5 100644
+--- a/pkgs/development/libraries/xmlsec/default.nix
++++ b/pkgs/development/libraries/xmlsec/default.nix
+@@ -1,18 +1,18 @@
+ { stdenv, fetchurl, libxml2, gnutls, libxslt, pkgconfig, libgcrypt, libtool
+-, openssl, makeWrapper }:
++, openssl, nss, makeWrapper }:
  
  let
-   ver_maj = "3.22";
--  ver_min = "0";
-+  ver_min = "2";
+-  version = "1.2.23";
++  version = "1.2.25";
  in
  stdenv.mkDerivation rec {
-   name = "gtkmm-${ver_maj}.${ver_min}";
+   name = "xmlsec-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtkmm/${ver_maj}/${name}.tar.xz";
--    sha256 = "05da4d4b628fb20c8384630ddf478a3b5562952b2d6181fe28d58f6cbc0514f5";
-+    sha256 = "91afd98a31519536f5f397c2d79696e3d53143b80b75778521ca7b48cb280090";
+     url = "http://www.aleksey.com/xmlsec/download/xmlsec1-${version}.tar.gz";
+-    sha256 = "17qfw5crkqn4v6xbkjxrjvcccfc00dy053892wrwv54qdk8n7m21";
++    sha256 = "1lpwj8dxwhha54sby0v5axjk79h56jnhjjiwiasbbk15vwzahz4n";
    };
  
-   outputs = [ "out" "dev" ];
+-  buildInputs = [ makeWrapper libxml2 gnutls libxslt pkgconfig libgcrypt libtool openssl ];
++  buildInputs = [ makeWrapper libxml2 gnutls libxslt pkgconfig libgcrypt libtool openssl nss ];
+   enableParallelBuilding = true;
+   doCheck = true;
+ 
+@@ -25,8 +25,10 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     homepage = http://www.aleksey.com/xmlsec;
++    downloadPage = https://www.aleksey.com/xmlsec/download.html;
+     description = "XML Security Library in C based on libxml2";
+     license = stdenv.lib.licenses.mit;
+     platforms = with stdenv.lib.platforms; linux ++ darwin;
++    updateWalker = true;
+   };
+ }
