@@ -1,45 +1,60 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] opencollada: 1.3 -> 1.6.59
-Date: Fri, 22 Sep 2017 15:04:58 +0000
-Message-ID: <29669.patch.e7114a503f0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] cudatoolkit: Move libcudart to a separate output
+Date: Fri, 22 Sep 2017 15:04:59 +0000
+Message-ID: <29669.patch.43e2f2087ce9@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/e7114a503f0a726f3bc3398882b5f783013834c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/43e2f2087ce92895a1acec154c147651d3c5d3d8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63f3b35204c68b8e2090fef85fc0dbc8e53bc49b)
----
- pkgs/development/libraries/opencollada/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+This prevents opensubdiv (and thus blender) from having all of
+cudatoolkit in its closure.
 
-diff --git a/pkgs/development/libraries/opencollada/default.nix b/pkgs/development/libraries/opencollada/default.nix
-index eaa90efc1319..160599837c55 100644
---- a/pkgs/development/libraries/opencollada/default.nix
-+++ b/pkgs/development/libraries/opencollada/default.nix
-@@ -1,16 +1,15 @@
- { lib, stdenv, fetchFromGitHub, cmake, pkgconfig, libxml2, pcre }:
+(cherry picked from commit bb1c9b027d343f2ce263496582d6b56af8af92e6)
+---
+ pkgs/development/compilers/cudatoolkit/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
+index 0b219b804471..f6e52a59fe59 100644
+--- a/pkgs/development/compilers/cudatoolkit/default.nix
++++ b/pkgs/development/compilers/cudatoolkit/default.nix
+@@ -22,7 +22,7 @@ let
+           }
+         else throw "cudatoolkit does not support platform ${stdenv.system}";
  
--# The exact revision specified by Blender's install_deps.sh script.
--let rev = "3335ac164e68b2512a40914b14c74db260e6ff7d"; in
-+stdenv.mkDerivation rec {
-+  name = "opencollada-${version}";
+-      outputs = [ "out" "doc" ];
++      outputs = [ "out" "lib" "doc" ];
  
--stdenv.mkDerivation {
--  name = "opencollada-1.3-${rev}";
-+  version = "1.6.59";
+       buildInputs = [ perl ];
  
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenCOLLADA";
--    inherit rev;
--    sha256 = "0s2m8crbg1kf09hpscrplv65a45dlg157b9c20chrv7wy0qizbw5";
-+    rev = "v${version}";
-+    sha256 = "0gpjvzcfyilb96x5ywajxgkw42ipwp4my36z9cq686bd9vpp3q0g";
-   };
+@@ -51,7 +51,11 @@ let
+             patchelf \
+               --set-interpreter "''$(cat $NIX_CC/nix-support/dynamic-linker)" $i
+           fi
+-          rpath2=$rpath:$lib/lib:$out/jre/lib/amd64/jli:$out/lib:$out/lib64:$out/nvvm/lib:$out/nvvm/lib64
++          if [[ $i =~ libcudart ]]; then
++            rpath2=
++          else
++            rpath2=$rpath:$lib/lib:$out/jre/lib/amd64/jli:$out/lib:$out/lib64:$out/nvvm/lib:$out/nvvm/lib64
++          fi
+           patchelf --set-rpath $rpath2 --force-rpath $i
+         done < <(find . -type f -print0)
+       '';
+@@ -80,6 +84,11 @@ let
+         mkdir -p $out/nix-support
+         echo "cmakeFlags+=' -DCUDA_TOOLKIT_ROOT_DIR=$out'" >> $out/nix-support/setup-hook
  
-   buildInputs = [ cmake pkgconfig ];
++        # Move some libraries to the lib output so that programs that
++        # depend on them don't pull in this entire monstrosity.
++        mkdir -p $lib/lib
++        mv -v $out/lib64/libcudart* $lib/lib/
++
+         # Remove OpenCL libraries as they are provided by ocl-icd and driver.
+         rm -f $out/lib64/libOpenCL*
+ 
