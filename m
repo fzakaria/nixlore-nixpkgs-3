@@ -1,87 +1,45 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] pkgs/telepresence: init at 0.65
-Date: Fri, 22 Sep 2017 15:04:53 +0000
-Message-ID: <29669.patch.b677fa83d3bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nixos/tests: move sysctl test to misc
+Date: Fri, 22 Sep 2017 15:04:54 +0000
+Message-ID: <29669.patch.15abcf623718@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/b677fa83d3bda043befcd39e78033f6e8268eb36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/15abcf6237181ee02630c791a2416727727aa50b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 18245fd2226806a268b499c2fa698faec42fb464)
+(cherry picked from commit c85cf60c833b99bc3b84aa0f5f2d20c5d6a39cc3)
 ---
- .../tools/networking/telepresence/default.nix | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/tools/networking/telepresence/default.nix
+ nixos/tests/misc.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/tools/networking/telepresence/default.nix b/pkgs/tools/networking/telepresence/default.nix
-new file mode 100644
-index 000000000000..1f94702e8308
---- /dev/null
-+++ b/pkgs/tools/networking/telepresence/default.nix
-@@ -0,0 +1,47 @@
-+{ lib, stdenv, fetchgit, fetchFromGitHub, makeWrapper, git
-+, python3, sshfs-fuse, torsocks, sshuttle, conntrack_tools }:
-+
-+let
-+  sshuttle-telepresence = lib.overrideDerivation sshuttle (p: {
-+    src = fetchgit {
-+      url = "https://github.com/datawire/sshuttle.git";
-+      rev = "8f881d131a0d5cb203c5a530d233996077f1da1e";
-+      sha256 = "0c760xhblz5mpcn5ddqpvivvgn0ixqbhpjsy50dkhgn6lymrx9bx";
-+      leaveDotGit = true;
-+    };
-+
-+    buildInputs = p.buildInputs ++ [ git ];
-+    postPatch = "rm sshuttle/tests/client/test_methods_nat.py";
-+    postInstall = "mv $out/bin/sshuttle $out/bin/sshuttle-telepresence";
-+  });
-+in stdenv.mkDerivation rec {
-+  pname = "telepresence";
-+  version = "0.65";
-+  name = "${pname}-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "datawire";
-+    repo = "telepresence";
-+    rev = version;
-+    sha256 = "01hwaybhdmfzmyzvwdx19nc5px2grf4k1vbbj9jdmsh5pmzfrby4";
-+  };
-+
-+  buildInputs = [ makeWrapper ];
-+
-+  phases = ["unpackPhase" "installPhase"];
-+
-+  installPhase = ''
-+    mkdir -p $out/libexec $out/bin
-+    cp cli/telepresence $out/libexec/telepresence
-+
-+    makeWrapper $out/libexec/telepresence $out/bin/telepresence \
-+      --prefix PATH : ${lib.makeBinPath [python3 sshfs-fuse torsocks conntrack_tools sshuttle-telepresence]}
-+  '';
-+
-+  meta = {
-+    homepage = https://www.telepresence.io/;
-+    description = "Local development against a remote Kubernetes or OpenShift cluster";
-+    license = with lib.licenses; [ asl20 ];
-+    maintainers = with lib.maintainers; [ offline ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bcf4e28bdc15..1f5e66bd8930 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4522,6 +4522,8 @@ with pkgs;
+diff --git a/nixos/tests/misc.nix b/nixos/tests/misc.nix
+index 1b24551009c9..222b60ab24aa 100644
+--- a/nixos/tests/misc.nix
++++ b/nixos/tests/misc.nix
+@@ -25,6 +25,7 @@ import ./make-test.nix ({ pkgs, ...} : {
+         };
+       users.users.sybil = { isNormalUser = true; group = "wheel"; };
+       security.sudo = { enable = true; wheelNeedsPassword = false; };
++      boot.kernel.sysctl."vm.swappiness" = 1;
+     };
  
-   telegraf = callPackage ../servers/monitoring/telegraf { };
- 
-+  telepresence = callPackage ../tools/networking/telepresence { };
+   testScript =
+@@ -117,5 +118,13 @@ import ./make-test.nix ({ pkgs, ...} : {
+       subtest "sudo", sub {
+           $machine->succeed("su - sybil -c 'sudo true'");
+       };
 +
-   texmacs = callPackage ../applications/editors/texmacs {
-     tex = texlive.combined.scheme-small;
-     extraFonts = true;
++      # Test sysctl
++      subtest "sysctl", sub {
++          $machine->waitForUnit("systemd-sysctl.service");
++          $machine->succeed('[ `sysctl -ne vm.swappiness` = 1 ]');
++          $machine->execute('sysctl vm.swappiness=60');
++          $machine->succeed('[ `sysctl -ne vm.swappiness` = 60 ]');
++      };
+     '';
+ })
