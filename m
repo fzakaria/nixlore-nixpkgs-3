@@ -1,15 +1,19 @@
-From: "mbrock" <mbrock@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into dapphub-hevm
-Date: Fri, 22 Sep 2017 05:21:52 +0000
-Message-ID: <29659.patch.0b8b72081ba4@nixpkgs.nixlore.dev>
-In-Reply-To: <29659@nixpkgs.nixlore.dev>
-References: <29659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: introduce "no X" variation
+Date: Fri, 22 Sep 2017 05:54:06 +0000
+Message-ID: <29603.r64487571@nixpkgs.nixlore.dev>
+In-Reply-To: <29603@nixpkgs.nixlore.dev>
+References: <29603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29659/commits/0b8b72081ba482e4487004ab46ac4c169ebdf461
-X-GitHub-Login: mbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29603#pullrequestreview-64487571
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0b8b72081ba482e4487004ab46ac4c169ebdf461 is a merge and has no patch of its own.]
+Approved.
+
+Looks good to me.
+
+Reviewed-by: gleber <gleber@users.noreply.github.com>
