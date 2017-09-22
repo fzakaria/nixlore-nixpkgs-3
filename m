@@ -1,41 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] matterircd: 0.11.4 -> 0.12.0
-Date: Fri, 22 Sep 2017 15:06:11 +0000
-Message-ID: <29669.patch.1deeb8b7f27a@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] clawsMail: 3.15.0 -> 3.15.1
+Date: Fri, 22 Sep 2017 15:06:12 +0000
+Message-ID: <29669.patch.58f7a2dd410e@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/1deeb8b7f27a93d6b14a62e3f9a28da2a91666b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/58f7a2dd410e5ae44fe52b4e38e3b2b5f7588a81
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version is compatible with our current Mattermost.
-
-(cherry picked from commit 05b1e514bceb01a4957ada65c2e522d0dcf905de)
+(cherry picked from commit a796d692c4883bb01dcb8fdb78c8f25253a2ba42)
 ---
- pkgs/servers/mattermost/matterircd.nix | 4 ++--
+ .../networking/mailreaders/claws-mail/default.nix             | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mattermost/matterircd.nix b/pkgs/servers/mattermost/matterircd.nix
-index 549ec289d6bd..02a4e3bd66f7 100644
---- a/pkgs/servers/mattermost/matterircd.nix
-+++ b/pkgs/servers/mattermost/matterircd.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+index 8d80da2cdfba..01978a4da7e1 100644
+--- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+@@ -32,11 +32,11 @@ with stdenv.lib;
  
- buildGoPackage rec {
-   name = "matterircd-${version}";
--  version = "0.11.4";
-+  version = "0.12.0";
+ stdenv.mkDerivation rec {
+   name = "claws-mail-${version}";
+-  version = "3.15.0";
++  version = "3.15.1";
  
-   src = fetchFromGitHub {
-     owner = "42wim";
-     repo = "matterircd";
-     rev = "v${version}";
--    sha256 = "0mnfay6bh9ls2fi3k96hmw4gr7q11lw4rd466lidi4jyjpc7q42x";
-+    sha256 = "1fgpfyb78l1kl0kja2fjqc4ik1q869cmhx6xdmp9ff2qcqk22cj0";
+   src = fetchurl {
+     url = "http://www.claws-mail.org/download.php?file=releases/claws-mail-${version}.tar.xz";
+-    sha256 = "0bnwd3l04y6j1nw3h861rdy6k6lyjzsi51j04d33vbpq8c6jskaf";
++    sha256 = "0hlm2jipyr4z6izlrpvabpz4ivh49i13avnm848kr1nv68pkq2cd";
    };
  
-   goPackagePath = "github.com/42vim/matterircd";
+   patches = [ ./mime.patch ];
