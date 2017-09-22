@@ -1,37 +1,57 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] clawsMail: 3.15.0 -> 3.15.1
-Date: Fri, 22 Sep 2017 15:06:12 +0000
-Message-ID: <29669.patch.58f7a2dd410e@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] ssh service: add sftpFlags option
+Date: Fri, 22 Sep 2017 15:06:13 +0000
+Message-ID: <29669.patch.a3f35a270aef@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/58f7a2dd410e5ae44fe52b4e38e3b2b5f7588a81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/a3f35a270aef613f97db19a37cd5ae74634229d6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a796d692c4883bb01dcb8fdb78c8f25253a2ba42)
+(cherry picked from commit dc08dcf6e7d8f93de6d0987a0e0afa40266e7f07)
 ---
- .../networking/mailreaders/claws-mail/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/ssh/sshd.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-index 8d80da2cdfba..01978a4da7e1 100644
---- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-@@ -32,11 +32,11 @@ with stdenv.lib;
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index 0f58536b4b73..8828429a8178 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -103,6 +103,15 @@ in
+         '';
+       };
  
- stdenv.mkDerivation rec {
-   name = "claws-mail-${version}";
--  version = "3.15.0";
-+  version = "3.15.1";
++      sftpFlags = mkOption {
++        type = with types; listOf str;
++        default = [];
++        example = [ "-f AUTHPRIV" "-l INFO" ];
++        description = ''
++          Commandline flags to add to sftp-server.
++        '';
++      };
++
+       permitRootLogin = mkOption {
+         default = "prohibit-password";
+         type = types.enum ["yes" "without-password" "prohibit-password" "forced-commands-only" "no"];
+@@ -208,7 +217,7 @@ in
+       };
  
-   src = fetchurl {
-     url = "http://www.claws-mail.org/download.php?file=releases/claws-mail-${version}.tar.xz";
--    sha256 = "0bnwd3l04y6j1nw3h861rdy6k6lyjzsi51j04d33vbpq8c6jskaf";
-+    sha256 = "0hlm2jipyr4z6izlrpvabpz4ivh49i13avnm848kr1nv68pkq2cd";
-   };
+       moduliFile = mkOption {
+-        example = "services.openssh.moduliFile = /etc/my-local-ssh-moduli;";
++        example = "/etc/my-local-ssh-moduli;";
+         type = types.path;
+         description = ''
+           Path to <literal>moduli</literal> file to install in
+@@ -338,7 +347,7 @@ in
+         ''}
  
-   patches = [ ./mime.patch ];
+         ${optionalString cfg.allowSFTP ''
+-          Subsystem sftp ${cfgc.package}/libexec/sftp-server
++          Subsystem sftp ${cfgc.package}/libexec/sftp-server ${concatStringsSep " " cfg.sftpFlags}
+         ''}
+ 
+         PermitRootLogin ${cfg.permitRootLogin}
