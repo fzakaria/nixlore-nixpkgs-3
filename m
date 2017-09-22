@@ -1,34 +1,69 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strongswan: allow configuring enabled plugins
-Date: Fri, 22 Sep 2017 10:41:15 +0000
-Message-ID: <29662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strongswan: allow configuring enabled plugins
+Date: Fri, 22 Sep 2017 10:41:16 +0000
+Message-ID: <29662.patch.886bcc6c1971@nixpkgs.nixlore.dev>
+In-Reply-To: <29662@nixpkgs.nixlore.dev>
+References: <29662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29662/commits/886bcc6c197165d7fff98553988ef2adcb98feb0
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It would be nice to be able to disable unneeded plugins to reduce the attack surface here, like [Algo does][algo].
-
-[algo]: https://github.com/trailofbits/algo/blob/master/roles/vpn/tasks/ipec_configuration.yml#L29-L50
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../services/networking/strongswan.nix        | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29662
-base-commit: b2924389accc533489d74ea9d870b2ca48f74df6
+diff --git a/nixos/modules/services/networking/strongswan.nix b/nixos/modules/services/networking/strongswan.nix
+index b0eb0460b9ba..3a3f64221c42 100644
+--- a/nixos/modules/services/networking/strongswan.nix
++++ b/nixos/modules/services/networking/strongswan.nix
+@@ -32,8 +32,10 @@ let
+       ${caConf}
+     '';
+ 
+-  strongswanConf = {setup, connections, ca, secrets}: toFile "strongswan.conf" ''
++  strongswanConf = {setup, connections, ca, secrets, managePlugins, enabledPlugins}: toFile "strongswan.conf" ''
+     charon {
++      ${if managePlugins then "load_modular = no" else ""}
++      ${if managePlugins then ("load = " + (concatStringsSep " " enabledPlugins)) else ""}
+       plugins {
+         stroke {
+           secrets_file = ${ipsecSecrets secrets}
+@@ -112,6 +114,25 @@ in
+         file.
+       '';
+     };
++
++    managePlugins = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        If set to true, this option will disable automatic plugin loading and
++        then tell strongSwan to enable the plugins specified in the
++        <option>enabledPlugins</option> option.
++      '';
++    };
++
++    enabledPlugins = mkOption {
++      type = types.listOf types.str;
++      default = [];
++      description = ''
++        A list of additional plugins to enable if
++        <option>managePlugins</option> is true.
++      '';
++    };
+   };
+ 
+   config = with cfg; mkIf enable {
+@@ -122,7 +143,7 @@ in
+       wants = [ "keys.target" ];
+       after = [ "network-online.target" "keys.target" ];
+       environment = {
+-        STRONGSWAN_CONF = strongswanConf { inherit setup connections ca secrets; };
++        STRONGSWAN_CONF = strongswanConf { inherit setup connections ca secrets managePlugins enabledPlugins; };
+       };
+       serviceConfig = {
+         ExecStart  = "${pkgs.strongswan}/sbin/ipsec start --nofork";
