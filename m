@@ -1,45 +1,45 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] gcc: add gccStdenv for darwin
-Date: Fri, 22 Sep 2017 15:05:13 +0000
-Message-ID: <29669.patch.3ff962d844ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] Revert "cppunit: 1.14.0"
+Date: Fri, 22 Sep 2017 15:05:14 +0000
+Message-ID: <29669.patch.49c3ca3f056e@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/3ff962d844acd0cd7919c651d8e3e333a5749898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/49c3ca3f056e9f57e877a3e78c8608ec2bafedc1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5168fe4570acaed5ff306789be5d038f4b95662)
+This reverts commit 12f460962b8b73fe0a705cde651ea57a88f6b10d.
 ---
- pkgs/top-level/all-packages.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/libraries/cppunit/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e28e60cafaf0..caca2d50656b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5359,6 +5359,13 @@ with pkgs;
-   gcc = gcc6;
-   gcc-unwrapped = gcc.cc;
+diff --git a/pkgs/development/libraries/cppunit/default.nix b/pkgs/development/libraries/cppunit/default.nix
+index 7b48ffcaccf8..8d2c4bb7dd38 100644
+--- a/pkgs/development/libraries/cppunit/default.nix
++++ b/pkgs/development/libraries/cppunit/default.nix
+@@ -1,16 +1,15 @@
+ {stdenv, fetchurl}:
  
-+  gccStdenv = if (!stdenv.isDarwin) then stdenv else stdenv.override {
-+    allowedRequisites = null;
-+    cc = gcc;
-+    # Include unwrapped binaries like AS, etc. and remove libcxx/libcxxabi
-+    extraBuildInputs = [ stdenv.cc.cc ];
-+  };
-+
-   wrapCCMulti = cc:
-     if system == "x86_64-linux" then lowPrio (
-       let
-@@ -19339,6 +19346,7 @@ with pkgs;
-   # `recurseIntoAttrs` for sake of hydra, not nix-env
-   tests = recurseIntoAttrs {
-     cc-wrapper = callPackage ../test/cc-wrapper { };
-+    cc-wrapper-gcc = callPackage ../test/cc-wrapper { stdenv = gccStdenv; };
-     cc-wrapper-clang = callPackage ../test/cc-wrapper { stdenv = llvmPackages.stdenv; };
-     cc-wrapper-libcxx = callPackage ../test/cc-wrapper { stdenv = llvmPackages.libcxxStdenv; };
-     cc-wrapper-clang-39 = callPackage ../test/cc-wrapper { stdenv = llvmPackages_39.stdenv; };
+-stdenv.mkDerivation rec {
+-  name = "cppunit-${version}";
+-  version = "1.14.0";
++stdenv.mkDerivation {
++  name = "cppunit-1.13.2";
+ 
+   src = fetchurl {
+-    url = "http://dev-www.libreoffice.org/src/${name}.tar.gz";
+-    sha256 = "1027cyfx5gsjkdkaf6c2wnjh68882grw8n672018cj3vs9lrhmix";
++    url = http://dev-www.libreoffice.org/src/cppunit-1.13.2.tar.gz;
++    sha256 = "17s2kzmkw3kfjhpp72rfppyd7syr7bdq5s69syj2nvrlwd3d4irz";
+   };
+ 
+   meta = {
+-    homepage = https://freedesktop.org/wiki/Software/cppunit/;
++    homepage = https://sourceforge.net/apps/mediawiki/cppunit/;
+     description = "C++ unit testing framework";
+     platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
+   };
