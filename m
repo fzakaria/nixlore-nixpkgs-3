@@ -1,37 +1,62 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] tor: 0.3.0.10 -> 0.3.1.7
-Date: Fri, 22 Sep 2017 15:05:36 +0000
-Message-ID: <29669.patch.4a524b55ec3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] dmtcp: fix buffer overflow due to too long ld-linux.so path
+Date: Fri, 22 Sep 2017 15:05:37 +0000
+Message-ID: <29669.patch.fb16e575080c@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/4a524b55ec3f114c2e2f6a6f0f21f41bda5cdbae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/fb16e575080ce9f36e15de2832bc59f0e95c2b1b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ee60e98e2ff13777412de36fd481b313988b622)
----
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fixes #29565
 
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index 62438d1843bd..ad94192d14f5 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -3,11 +3,11 @@
- }:
+(cherry picked from commit 5c18c550621c10d6e8bc3ec56c910fc910182f99)
+---
+ pkgs/os-specific/linux/dmtcp/default.nix              |  5 ++---
+ .../linux/dmtcp/ld-linux-so-buffer-size.patch         | 11 +++++++++++
+ 2 files changed, 13 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/dmtcp/ld-linux-so-buffer-size.patch
+
+diff --git a/pkgs/os-specific/linux/dmtcp/default.nix b/pkgs/os-specific/linux/dmtcp/default.nix
+index cedd5a1cb761..76f9d8c128c3 100644
+--- a/pkgs/os-specific/linux/dmtcp/default.nix
++++ b/pkgs/os-specific/linux/dmtcp/default.nix
+@@ -13,15 +13,14 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  name = "tor-0.3.0.10";
-+  name = "tor-0.3.1.7";
+   dontDisableStatic = true;
  
-   src = fetchurl {
-     url = "https://dist.torproject.org/${name}.tar.gz";
--    sha256 = "1cas30wk4bhcivi6l9dj7wwlz6pc2jj883x1vijax3b8l54nx3ls";
-+    sha256 = "13y0v4zfla0vziy9kkahmhrwylv32ianjikcr46mwbxvji4dvx8x";
-   };
++  patches = [ ./ld-linux-so-buffer-size.patch ];
++
+   postPatch = ''
+     patchShebangs .
  
-   outputs = [ "out" "geoip" ];
+     substituteInPlace configure \
+       --replace '#define ELF_INTERPRETER "$interp"' \
+                 "#define ELF_INTERPRETER \"$(cat $NIX_CC/nix-support/dynamic-linker)\""
+-  '';
+-
+-  preConfigure = ''
+     substituteInPlace src/dmtcp_coordinator.cpp \
+       --replace /bin/bash ${stdenv.shell}
+     substituteInPlace util/gdb-add-symbol-file \
+diff --git a/pkgs/os-specific/linux/dmtcp/ld-linux-so-buffer-size.patch b/pkgs/os-specific/linux/dmtcp/ld-linux-so-buffer-size.patch
+new file mode 100644
+index 000000000000..5a81dad0cc90
+--- /dev/null
++++ b/pkgs/os-specific/linux/dmtcp/ld-linux-so-buffer-size.patch
+@@ -0,0 +1,11 @@
++--- dmtcp-2.5.1-src/src/util_exec.cpp	2017-09-19 13:36:22.947587034 +0200
+++++ dmtcp-2.5.1-src/src/util_exec.cpp	2017-09-19 13:36:32.221313460 +0200
++@@ -178,7 +178,7 @@
++ 
++ static string ld_linux_so_path(int version, bool is32bitElf = false)
++ {
++-  char buf[80];
+++  char buf[128];
++ #if (defined(__x86_64__) || defined(__aarch64__)) && !defined(CONFIG_M32)
++   if (is32bitElf) {
++     sprintf(buf, "/lib/ld-linux.so.%d", version);
