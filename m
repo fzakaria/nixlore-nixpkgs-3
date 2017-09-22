@@ -1,32 +1,29 @@
-From: "romildo" <malaquias@gmail.com>
+From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] gnome-shell-extensions: enable all extensions
-Date: Fri, 22 Sep 2017 15:05:06 +0000
-Message-ID: <29669.patch.5976b3514d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] nginx-modules: remove unused fetchpatch
+Date: Fri, 22 Sep 2017 15:05:07 +0000
+Message-ID: <29669.patch.4d0052dbfb62@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/5976b3514d24046e0955f78959eaa46162d3d34a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/4d0052dbfb6205055474bf22d4d266c6c388f964
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 349782cee4f6e363f1951b384dd602f14796d64c)
+(cherry picked from commit 70eb31c853286aa8cac37aa006a991da0623d2b6)
 ---
- .../gnome-3/3.24/core/gnome-shell-extensions/default.nix        | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/http/nginx/modules.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.24/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/3.24/core/gnome-shell-extensions/default.nix
-index e9eae87f14e3..83305f440b14 100644
---- a/pkgs/desktops/gnome-3/3.24/core/gnome-shell-extensions/default.nix
-+++ b/pkgs/desktops/gnome-3/3.24/core/gnome-shell-extensions/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [ pkgconfig gtk3 glib libgtop intltool itstool
-                   makeWrapper file ];
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 74187dcac554..cf6cc8d69910 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -1,4 +1,4 @@
+-{ fetchFromGitHub, fetchpatch, pkgs }:
++{ fetchFromGitHub, pkgs }:
  
-+  configureFlags = [ "--enable-extensions=all" ];
-+
-   meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/Projects/GnomeShell/Extensions;
-     description = "Modify and extend GNOME Shell functionality and behavior";
+ {
+   brotli = {
