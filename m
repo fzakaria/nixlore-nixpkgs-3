@@ -1,60 +1,90 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] cudatoolkit: Move libcudart to a separate output
-Date: Fri, 22 Sep 2017 15:04:59 +0000
-Message-ID: <29669.patch.43e2f2087ce9@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] blender: Fix CUDA support
+Date: Fri, 22 Sep 2017 15:05:00 +0000
+Message-ID: <29669.patch.96a3fda34ab4@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/43e2f2087ce92895a1acec154c147651d3c5d3d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/96a3fda34ab42280983afe586071aa7abe84bf13
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevents opensubdiv (and thus blender) from having all of
-cudatoolkit in its closure.
+CUDA toolkit 8 doesn't support gcc 6, so we have to build opensubdiv
+and blender with gcc 5.
 
-(cherry picked from commit bb1c9b027d343f2ce263496582d6b56af8af92e6)
+(cherry picked from commit afc0218ecdefc905cd034c5bdfd369739fa5bc80)
 ---
- pkgs/development/compilers/cudatoolkit/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/blender/default.nix        | 8 ++++++--
+ pkgs/development/libraries/opensubdiv/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                   | 2 ++
+ 3 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
-index 0b219b804471..f6e52a59fe59 100644
---- a/pkgs/development/compilers/cudatoolkit/default.nix
-+++ b/pkgs/development/compilers/cudatoolkit/default.nix
-@@ -22,7 +22,7 @@ let
-           }
-         else throw "cudatoolkit does not support platform ${stdenv.system}";
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 26aa025ea62c..86b2ab6eb1ca 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, boost, cmake, ffmpeg, gettext, glew
++{ stdenv, stdenv_gcc5, lib, fetchurl, boost, cmake, ffmpeg, gettext, glew
+ , ilmbase, libXi, libX11, libXext, libXrender
+ , libjpeg, libpng, libsamplerate, libsndfile
+ , libtiff, mesa, openal, opencolorio, openexr, openimageio, openjpeg_1, python
+@@ -10,7 +10,7 @@
  
--      outputs = [ "out" "doc" ];
-+      outputs = [ "out" "lib" "doc" ];
+ with lib;
  
-       buildInputs = [ perl ];
+-stdenv.mkDerivation rec {
++(if cudaSupport then stdenv_gcc5 else stdenv).mkDerivation rec {
+   name = "blender-2.79";
  
-@@ -51,7 +51,11 @@ let
-             patchelf \
-               --set-interpreter "''$(cat $NIX_CC/nix-support/dynamic-linker)" $i
-           fi
--          rpath2=$rpath:$lib/lib:$out/jre/lib/amd64/jli:$out/lib:$out/lib64:$out/nvvm/lib:$out/nvvm/lib64
-+          if [[ $i =~ libcudart ]]; then
-+            rpath2=
-+          else
-+            rpath2=$rpath:$lib/lib:$out/jre/lib/amd64/jli:$out/lib:$out/lib64:$out/nvvm/lib:$out/nvvm/lib64
-+          fi
-           patchelf --set-rpath $rpath2 --force-rpath $i
-         done < <(find . -type f -print0)
-       '';
-@@ -80,6 +84,11 @@ let
-         mkdir -p $out/nix-support
-         echo "cmakeFlags+=' -DCUDA_TOOLKIT_ROOT_DIR=$out'" >> $out/nix-support/setup-hook
+   src = fetchurl {
+@@ -65,6 +65,10 @@ stdenv.mkDerivation rec {
  
-+        # Move some libraries to the lib output so that programs that
-+        # depend on them don't pull in this entire monstrosity.
-+        mkdir -p $lib/lib
-+        mv -v $out/lib64/libcudart* $lib/lib/
+   NIX_CFLAGS_COMPILE = "-I${ilmbase.dev}/include/OpenEXR -I${python}/include/${python.libPrefix}m";
+ 
++  # Since some dependencies are built with gcc 6, we need gcc 6's
++  # libstdc++ in our RPATH. Sigh.
++  NIX_LDFLAGS = optionalString cudaSupport "-rpath ${stdenv.cc.cc.lib}/lib";
 +
-         # Remove OpenCL libraries as they are provided by ocl-icd and driver.
-         rm -f $out/lib64/libOpenCL*
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/development/libraries/opensubdiv/default.nix b/pkgs/development/libraries/opensubdiv/default.nix
+index e91fd0e60ffd..ef979996a475 100644
+--- a/pkgs/development/libraries/opensubdiv/default.nix
++++ b/pkgs/development/libraries/opensubdiv/default.nix
+@@ -1,9 +1,9 @@
+-{ lib, stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, xorg, mesa_glu
++{ lib, stdenv, stdenv_gcc5, fetchurl, fetchFromGitHub, cmake, pkgconfig, xorg, mesa_glu
+ , mesa_noglu, glew, ocl-icd, python3
+ , cudaSupport ? false, cudatoolkit
+ }:
+ 
+-stdenv.mkDerivation rec {
++(if cudaSupport then stdenv_gcc5 else stdenv).mkDerivation rec {
+   name = "opensubdiv-${version}";
+   version = "3.2.0";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f5e66bd8930..57152c0bb14e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9877,6 +9877,7 @@ with pkgs;
+   };
+ 
+   opensubdiv = callPackage ../development/libraries/opensubdiv {
++    stdenv_gcc5 = overrideCC stdenv gcc5;
+     cmake = cmake_2_8;
+   };
+ 
+@@ -13588,6 +13589,7 @@ with pkgs;
+   bleachbit = callPackage ../applications/misc/bleachbit { };
+ 
+   blender = callPackage  ../applications/misc/blender {
++    stdenv_gcc5 = overrideCC stdenv gcc5;
+     python = python35;
+   };
  
