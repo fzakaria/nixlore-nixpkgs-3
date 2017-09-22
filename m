@@ -1,40 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] gd: 2.2.4 -> 2.2.5 for multiple CVEs
-Date: Fri, 22 Sep 2017 15:06:17 +0000
-Message-ID: <29669.patch.09227354cc13@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] newsbeuter: fix CVE-2017-14500
+Date: Fri, 22 Sep 2017 15:06:18 +0000
+Message-ID: <29669.patch.10b71b2a1570@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/09227354cc1306dc195f28c3fde9244a2ad92a4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/10b71b2a15702ab46cbefd0cb91bf8e58b202247
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
-  * CVE-2017-6362
-  * CVE-2017-7890
-(cherry picked from commit 0653abc07acf48d439008c277ef5f9745b21d3b0)
+(cherry picked from commit 38c14d71329c3fa760ea602f09b380b3cd0bdbc2)
 ---
- pkgs/development/libraries/gd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/feedreaders/newsbeuter/default.nix          | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
-index c87e344ae558..77fe948e003a 100644
---- a/pkgs/development/libraries/gd/default.nix
-+++ b/pkgs/development/libraries/gd/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/applications/networking/feedreaders/newsbeuter/default.nix b/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
+index e570a6e7c10e..cf7e4fdcb140 100644
+--- a/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
++++ b/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
+@@ -31,7 +31,12 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/akrennmair/newsbeuter/commit/33577f842d9b74c119f3cebda95ef8652304db81.patch";
+       sha256 = "1kwhp6k14gk1hclgsr9w47qg7hs60p23zsl6f6vw13mczp2naqlb";
+     })
+-  ];
++    # https://github.com/akrennmair/newsbeuter/issues/598 / CVE-2017-14500
++    (fetchpatch {
++      url = "https://github.com/akrennmair/newsbeuter/commit/26f5a4350f3ab5507bb8727051c87bb04660f333.patch";
++      sha256 = "1jjxj4z3s4f1n8rfpwyd42a40gjnziykqas6a26s1lsdkklnbp6q";
++    })
++   ];
  
- stdenv.mkDerivation rec {
-   name = "gd-${version}";
--  version = "2.2.4";
-+  version = "2.2.5";
+   installFlags = [ "DESTDIR=$(out)" "prefix=" ];
  
-   src = fetchurl {
-     url = "https://github.com/libgd/libgd/releases/download/${name}/libgd-${version}.tar.xz";
--    sha256 = "1rp4v7n1dq38b92kl7gkvpvqqkw7nvdfnz6d5kip5klkxfki6zqk";
-+    sha256 = "0lfy5f241sbv8s3splm2zqiaxv7lxrcshh875xryryk7yk5jqc4c";
-   };
- 
-   hardeningDisable = [ "format" ];
