@@ -1,41 +1,57 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] potrace: 1.14 -> 1.15
-Date: Fri, 22 Sep 2017 15:05:21 +0000
-Message-ID: <29669.patch.3dba8b2a29bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] Revert "xmlsec: 1.2.23 -> 1.2.25; enable nss (for LO)"
+Date: Fri, 22 Sep 2017 15:05:22 +0000
+Message-ID: <29669.patch.ee18a31907fb@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/3dba8b2a29bd7873ac3bd89498d8b6cf7dfc2d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/ee18a31907fb8919e0fa0af8f6581a2f664af11b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2017-12067 and other security issues.
-
-Fixes NixOS/security#107.
-
-(cherry picked from commit ede0ecdc691f6b22db9a50e43b543e5f5ca10281)
+This reverts commit ab526141b0677d5a2668487ccb752ed011de5947.
 ---
- pkgs/applications/graphics/potrace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/xmlsec/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/graphics/potrace/default.nix b/pkgs/applications/graphics/potrace/default.nix
-index 82fa4d5ee95b..132136da658b 100644
---- a/pkgs/applications/graphics/potrace/default.nix
-+++ b/pkgs/applications/graphics/potrace/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/xmlsec/default.nix b/pkgs/development/libraries/xmlsec/default.nix
+index a0df28edb9b5..468ab25fb11e 100644
+--- a/pkgs/development/libraries/xmlsec/default.nix
++++ b/pkgs/development/libraries/xmlsec/default.nix
+@@ -1,18 +1,18 @@
+ { stdenv, fetchurl, libxml2, gnutls, libxslt, pkgconfig, libgcrypt, libtool
+-, openssl, nss, makeWrapper }:
++, openssl, makeWrapper }:
  
+ let
+-  version = "1.2.25";
++  version = "1.2.23";
+ in
  stdenv.mkDerivation rec {
-   name = "potrace-${version}";
--  version = "1.14";
-+  version = "1.15";
+   name = "xmlsec-${version}";
  
    src = fetchurl {
-     url = "http://potrace.sourceforge.net/download/${version}/potrace-${version}.tar.gz";
--    sha256 = "0znr9i0ljb818qiwm22zw63g11a4v08gc5xkh0wbdp6g259vcwnv";
-+    sha256 = "17ajildjp14shsy339xarh1lw1p0k60la08ahl638a73mh23kcx9";
+     url = "http://www.aleksey.com/xmlsec/download/xmlsec1-${version}.tar.gz";
+-    sha256 = "1lpwj8dxwhha54sby0v5axjk79h56jnhjjiwiasbbk15vwzahz4n";
++    sha256 = "17qfw5crkqn4v6xbkjxrjvcccfc00dy053892wrwv54qdk8n7m21";
    };
  
-   configureFlags = [ "--with-libpotrace" ];
+-  buildInputs = [ makeWrapper libxml2 gnutls libxslt pkgconfig libgcrypt libtool openssl nss ];
++  buildInputs = [ makeWrapper libxml2 gnutls libxslt pkgconfig libgcrypt libtool openssl ];
+   enableParallelBuilding = true;
+   doCheck = true;
+ 
+@@ -25,10 +25,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     homepage = http://www.aleksey.com/xmlsec;
+-    downloadPage = https://www.aleksey.com/xmlsec/download.html;
+     description = "XML Security Library in C based on libxml2";
+     license = stdenv.lib.licenses.mit;
+     platforms = with stdenv.lib.platforms; linux ++ darwin;
+-    updateWalker = true;
+   };
+ }
