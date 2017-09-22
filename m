@@ -1,37 +1,34 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "volth" <volth@webmaster.ms>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] newsbeuter: fix CVE-2017-14500
-Date: Fri, 22 Sep 2017 15:06:18 +0000
-Message-ID: <29669.patch.10b71b2a1570@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] haxe: 3.4.2 -> 3.4.3
+Date: Fri, 22 Sep 2017 15:06:19 +0000
+Message-ID: <29669.patch.64e3f1f1d3b3@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/10b71b2a15702ab46cbefd0cb91bf8e58b202247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/64e3f1f1d3b37e49b341820be1fcd779e2a54a27
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 38c14d71329c3fa760ea602f09b380b3cd0bdbc2)
+(cherry picked from commit 9efe27ee3b7fbbd8ed858b02e5f810e3e7958281)
 ---
- .../networking/feedreaders/newsbeuter/default.nix          | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/haxe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/feedreaders/newsbeuter/default.nix b/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
-index e570a6e7c10e..cf7e4fdcb140 100644
---- a/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsbeuter/default.nix
-@@ -31,7 +31,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/akrennmair/newsbeuter/commit/33577f842d9b74c119f3cebda95ef8652304db81.patch";
-       sha256 = "1kwhp6k14gk1hclgsr9w47qg7hs60p23zsl6f6vw13mczp2naqlb";
-     })
--  ];
-+    # https://github.com/akrennmair/newsbeuter/issues/598 / CVE-2017-14500
-+    (fetchpatch {
-+      url = "https://github.com/akrennmair/newsbeuter/commit/26f5a4350f3ab5507bb8727051c87bb04660f333.patch";
-+      sha256 = "1jjxj4z3s4f1n8rfpwyd42a40gjnziykqas6a26s1lsdkklnbp6q";
-+    })
-+   ];
- 
-   installFlags = [ "DESTDIR=$(out)" "prefix=" ];
- 
+diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+index ca41545eb451..a937b42c4b59 100644
+--- a/pkgs/development/compilers/haxe/default.nix
++++ b/pkgs/development/compilers/haxe/default.nix
+@@ -72,8 +72,8 @@ in {
+     '';
+   };
+   haxe_3_4 = generic {
+-    version = "3.4.2";
+-    sha256 = "1m5fp183agqv8h3ynhxw4kndkpq2d6arysmirv3zl3vz5crmpwqd";
++    version = "3.4.3";
++    sha256 = "1rrbrc81pilq0d691kp22yjwvvg0kw7q9b9npdghga2ks0hzpr02";
+     prePatch = ''
+       sed -i -e 's|"/usr/lib/haxe/std/";|"'"$out/lib/haxe/std/"'";\n&|g' src/main.ml
+       sed -i -e 's|"neko"|"${neko}/bin/neko"|g' extra/haxelib_src/src/haxelib/client/Main.hx
