@@ -1,62 +1,63 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] dmtcp: fix buffer overflow due to too long ld-linux.so path
-Date: Fri, 22 Sep 2017 15:05:37 +0000
-Message-ID: <29669.patch.fb16e575080c@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] haskell-generic-builder: rename withBenchmarkDepends argument to doBenchmark
+Date: Fri, 22 Sep 2017 15:05:38 +0000
+Message-ID: <29669.patch.db849d3c6642@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/fb16e575080ce9f36e15de2832bc59f0e95c2b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/db849d3c6642046ded5665e71b6ef67b8a5e710a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #29565
+This partially undoes the change from 8788bfe762ab30952b67e09be2c001a9c022e1e3.
+The 'doBenchmark' name is more consistent with the naming scheme used for
+other phases, like 'doCheck', 'doHaddock', etc.
 
-(cherry picked from commit 5c18c550621c10d6e8bc3ec56c910fc910182f99)
+(cherry picked from commit 33e34aa95b38c1e2f1f81f66d41d91f187c845ee)
 ---
- pkgs/os-specific/linux/dmtcp/default.nix              |  5 ++---
- .../linux/dmtcp/ld-linux-so-buffer-size.patch         | 11 +++++++++++
- 2 files changed, 13 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/os-specific/linux/dmtcp/ld-linux-so-buffer-size.patch
+ pkgs/development/haskell-modules/generic-builder.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/dmtcp/default.nix b/pkgs/os-specific/linux/dmtcp/default.nix
-index cedd5a1cb761..76f9d8c128c3 100644
---- a/pkgs/os-specific/linux/dmtcp/default.nix
-+++ b/pkgs/os-specific/linux/dmtcp/default.nix
-@@ -13,15 +13,14 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 60cce56cca02..06903d833588 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -14,7 +14,7 @@ let isCross = (ghc.cross or null) != null; in
+ , configureFlags ? []
+ , description ? ""
+ , doCheck ? !isCross && (stdenv.lib.versionOlder "7.4" ghc.version)
+-, withBenchmarkDepends ? false
++, doBenchmark ? false
+ , doHoogle ? true
+ , editedCabalFile ? null
+ , enableLibraryProfiling ? false
+@@ -150,7 +150,7 @@ let
+   isSystemPkg = x: !isHaskellPkg x;
  
-   dontDisableStatic = true;
+   allPkgconfigDepends = pkgconfigDepends ++ libraryPkgconfigDepends ++ executablePkgconfigDepends ++
+-                        optionals doCheck testPkgconfigDepends ++ optionals withBenchmarkDepends benchmarkPkgconfigDepends;
++                        optionals doCheck testPkgconfigDepends ++ optionals doBenchmark benchmarkPkgconfigDepends;
  
-+  patches = [ ./ld-linux-so-buffer-size.patch ];
-+
-   postPatch = ''
-     patchShebangs .
+   nativeBuildInputs = buildTools ++ libraryToolDepends ++ executableToolDepends ++ [ removeReferencesTo ];
+   propagatedBuildInputs = buildDepends ++ libraryHaskellDepends ++ executableHaskellDepends;
+@@ -159,7 +159,7 @@ let
+                      optionals doCheck (testDepends ++ testHaskellDepends ++ testSystemDepends ++ testToolDepends) ++
+                      # ghcjs's hsc2hs calls out to the native hsc2hs
+                      optional isGhcjs nativeGhc ++
+-                     optionals withBenchmarkDepends (benchmarkDepends ++ benchmarkHaskellDepends ++ benchmarkSystemDepends ++ benchmarkToolDepends);
++                     optionals doBenchmark (benchmarkDepends ++ benchmarkHaskellDepends ++ benchmarkSystemDepends ++ benchmarkToolDepends);
+   allBuildInputs = propagatedBuildInputs ++ otherBuildInputs;
  
-     substituteInPlace configure \
-       --replace '#define ELF_INTERPRETER "$interp"' \
-                 "#define ELF_INTERPRETER \"$(cat $NIX_CC/nix-support/dynamic-linker)\""
--  '';
--
--  preConfigure = ''
-     substituteInPlace src/dmtcp_coordinator.cpp \
-       --replace /bin/bash ${stdenv.shell}
-     substituteInPlace util/gdb-add-symbol-file \
-diff --git a/pkgs/os-specific/linux/dmtcp/ld-linux-so-buffer-size.patch b/pkgs/os-specific/linux/dmtcp/ld-linux-so-buffer-size.patch
-new file mode 100644
-index 000000000000..5a81dad0cc90
---- /dev/null
-+++ b/pkgs/os-specific/linux/dmtcp/ld-linux-so-buffer-size.patch
-@@ -0,0 +1,11 @@
-+--- dmtcp-2.5.1-src/src/util_exec.cpp	2017-09-19 13:36:22.947587034 +0200
-++++ dmtcp-2.5.1-src/src/util_exec.cpp	2017-09-19 13:36:32.221313460 +0200
-+@@ -178,7 +178,7 @@
-+ 
-+ static string ld_linux_so_path(int version, bool is32bitElf = false)
-+ {
-+-  char buf[80];
-++  char buf[128];
-+ #if (defined(__x86_64__) || defined(__aarch64__)) && !defined(CONFIG_M32)
-+   if (is32bitElf) {
-+     sprintf(buf, "/lib/ld-linux.so.%d", version);
+   haskellBuildInputs = stdenv.lib.filter isHaskellPkg allBuildInputs;
+@@ -401,7 +401,7 @@ stdenv.mkDerivation ({
+ // optionalAttrs (preBuild != "")       { inherit preBuild; }
+ // optionalAttrs (postBuild != "")      { inherit postBuild; }
+ // optionalAttrs (doCheck)              { inherit doCheck; }
+-// optionalAttrs (withBenchmarkDepends) { inherit withBenchmarkDepends; }
++// optionalAttrs (doBenchmark)          { inherit doBenchmark; }
+ // optionalAttrs (checkPhase != "")     { inherit checkPhase; }
+ // optionalAttrs (preCheck != "")       { inherit preCheck; }
+ // optionalAttrs (postCheck != "")      { inherit postCheck; }
