@@ -1,32 +1,40 @@
-From: "Jonathan Rudenberg" <jonathan@titanous.com>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] kodiPlugins: fix path for shared object links
-Date: Fri, 22 Sep 2017 15:05:31 +0000
-Message-ID: <29669.patch.4197ff7086f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] keybase: update to 1.0.30
+Date: Fri, 22 Sep 2017 15:05:32 +0000
+Message-ID: <29669.patch.06896f26489d@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/4197ff7086f620f2306fc9c2794b4419dcc436d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/06896f26489d71fee5460556eaea86fb123a8245
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Jonathan Rudenberg <jonathan@titanous.com>
 ---
- pkgs/applications/video/kodi/commons.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/commons.nix b/pkgs/applications/video/kodi/commons.nix
-index 7e3446d51dbf..734229eac938 100644
---- a/pkgs/applications/video/kodi/commons.nix
-+++ b/pkgs/applications/video/kodi/commons.nix
-@@ -77,7 +77,7 @@ rec {
-     # them. Symlinking .so, as setting LD_LIBRARY_PATH is of no use
-     installPhase = let n = namespace; in ''
-       make install
--      ln -s $out/lib/addons/${n}/${n}.so.${version} $out/${pluginDir}/${n}.so
-+      ln -s $out/lib/addons/${n}/${n}.so.${version} $out/${pluginDir}/${n}/${n}.so.${version}
-     '';
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index 5294f32864d1..8f19b2577475 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -2,7 +2,7 @@
  
+ buildGoPackage rec {
+   name = "keybase-${version}";
+-  version = "1.0.28";
++  version = "1.0.30";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/keybase" ];
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner  = "keybase";
+     repo   = "client";
+     rev    = "v${version}";
+-    sha256 = "03ldg7r0d9glccbx2xb3g3xyla82j5hkmmwfvzdqg43740l51mci";
++    sha256 = "0vivc71xfi4y3ydd29b17qxzi10r3a1ppmjjws6vrs0gz58bz1j8";
    };
+ 
+   buildFlags = [ "-tags production" ];
