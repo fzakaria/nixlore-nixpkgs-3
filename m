@@ -1,20 +1,27 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging up CLING (or dealing with multiple external sources in a single package)
-Date: Fri, 22 Sep 2017 08:05:31 +0000
-Message-ID: <29661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] topydo: 0.9 -> 0.13
+Date: Fri, 22 Sep 2017 08:19:13 +0000
+Message-ID: <29649.rc140435843@nixpkgs.nixlore.dev>
+In-Reply-To: <29649.rc140431615@nixpkgs.nixlore.dev>
+References: <29649@nixpkgs.nixlore.dev> <29649.rc140431615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29661
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29649#discussion_r140435843
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you were to try to package up cling independent of the root framework, the manual instructions listed here: https://root.cern.ch/cling-build-instructions indicate multiple git repositories that must be fetched and composed together imperatively.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -25804,29 +25804,7 @@ EOF
+> [...]
+> -
+> -    meta = {
+> -      description = "A cli todo application compatible with the todo.txt format";
+> -      homepage = "https://github.com/bram85/topydo";
+> -      license = licenses.gpl3;
+> -    };
+> -  };
+> +  topydo = throw "python3Packages.topydo was moved to topydo"; # 2017-09-22
 
-How would one write a nix expression to do this?
-
-One way might be to write multiple nix expressions, one for each src url. With the final one imperatively doing symlinks to construct the expected FS structure, and then running cmake. But is there a way to bring in multiple external sources in a single nix expression? How would this relate to the `stdenv.mkDerivation` `src` attribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29661
+@FRidh seems fine to me because 'requests2' is doing the same, what do you say?
