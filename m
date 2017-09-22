@@ -1,48 +1,100 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] esptool: 1.3 -> 2.1
-Date: Fri, 22 Sep 2017 15:06:27 +0000
-Message-ID: <29669.patch.1476291405c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] dyn: 1.5.0 -> 1.6.3
+Date: Fri, 22 Sep 2017 15:06:28 +0000
+Message-ID: <29669.patch.69a76a32779d@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/1476291405c642d832832f56b52754756303717b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/69a76a32779d7f01c00db5e4c04d8414b996de42
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f89abd8201385c9b01db1cd708fb7f1b897b2e7)
+(cherry picked from commit 96bd8daebc4600f415279bf0da1b5b1cb67d9437)
 ---
- pkgs/tools/misc/esptool/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ .../python-modules/dyn/default.nix            | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +--------------
+ 2 files changed, 35 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/dyn/default.nix
 
-diff --git a/pkgs/tools/misc/esptool/default.nix b/pkgs/tools/misc/esptool/default.nix
-index 04ba5788cd91..427ddea2f36e 100644
---- a/pkgs/tools/misc/esptool/default.nix
-+++ b/pkgs/tools/misc/esptool/default.nix
-@@ -1,19 +1,18 @@
--{ stdenv, fetchFromGitHub, python3 }:
-+{ stdenv, fetchFromGitHub, python3, openssl }:
- 
- python3.pkgs.buildPythonApplication rec {
-   name = "esptool-${version}";
--  version = "1.3";
-+  version = "2.1";
- 
-   src = fetchFromGitHub {
-     owner = "espressif";
-     repo = "esptool";
-     rev = "v${version}";
--    sha256 = "0112fybkz4259gyvhcs18wa6938jp6w7clk66kpd0d1dg70lz1h6";
-+    sha256 = "137p0kcscly95qpjzgx1yxm8k2wf5y9v3srvlhp2ajniirgv8ijv";
+diff --git a/pkgs/development/python-modules/dyn/default.nix b/pkgs/development/python-modules/dyn/default.nix
+new file mode 100644
+index 000000000000..e4bbe4e071d9
+--- /dev/null
++++ b/pkgs/development/python-modules/dyn/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, buildPythonPackage, fetchPypi, pytest, pytestcov, mock, pytestpep8
++, pytest_xdist, covCore, glibcLocales }:
++
++buildPythonPackage rec {
++  pname = "dyn";
++  version = "1.6.3";
++  name  = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1xq90fliix5nbv934s3wf2pahmx6m2b9y0kqwn192c76qh7xlzib";
++  };
++
++  buildInputs = [ glibcLocales ];
++
++  checkInputs = [
++    pytest
++    pytestcov
++    mock
++    pytestpep8
++    pytest_xdist
++    covCore
++  ];
++  # Disable checks because they are not stateless and require internet access.
++  doCheck = false;
++
++  LC_ALL="en_US.UTF-8";
++
++  meta = with stdenv.lib; {
++    description = "Dynect dns lib";
++    homepage = "http://dyn.readthedocs.org/en/latest/intro.html";
++    license = licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 51281b733c1d..155df8786919 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5055,33 +5055,7 @@ in {
+     inherit (pkgs) fetchFromGitHub bluez;
    };
  
--  propagatedBuildInputs = with python3.pkgs; [ pyserial ];
+-  dyn = buildPythonPackage rec {
+-    version = "1.5.0";
+-    name = "dyn-${version}";
 -
--  doCheck = false; # FIXME: requires packaging some new deps
-+  buildInputs = with python3.pkgs; [ flake8 ];
-+  propagatedBuildInputs = with python3.pkgs; [ pyserial pyaes ecdsa openssl ];
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/d/dyn/${name}.tar.gz";
+-      sha256 = "dc4b4b2a5d9d26f683230fd822641b39494df5fcbfa716281d126ea6425dd4c3";
+-    };
+-
+-    buildInputs = with self; [
+-      pytest
+-      pytestcov
+-      mock
+-      pytestpep8
+-      pytest_xdist
+-      covCore
+-      pkgs.glibcLocales
+-    ];
+-
+-    LC_ALL="en_US.UTF-8";
+-
+-    meta = {
+-      description = "Dynect dns lib";
+-      homepage = "http://dyn.readthedocs.org/en/latest/intro.html";
+-      license = licenses.bsd3;
+-    };
+-  };
++  dyn = callPackage ../development/python-modules/dyn { };
  
-   meta = with stdenv.lib; {
-     description = "ESP8266 and ESP32 serial bootloader utility";
+   easydict = callPackage ../development/python-modules/easydict { };
+ 
