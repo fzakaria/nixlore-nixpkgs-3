@@ -1,30 +1,33 @@
-From: "xd1le" <elisp.vim@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] CONTRIBUTING.md: license should default to unfree if there is no upstream license
-Date: Fri, 22 Sep 2017 13:27:36 +0000
-Message-ID: <29668.patch.4b25ecc7b814@nixpkgs.nixlore.dev>
-In-Reply-To: <29668@nixpkgs.nixlore.dev>
-References: <29668@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Teiler
+Date: Fri, 22 Sep 2017 15:04:50 +0000
+Message-ID: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29668/commits/4b25ecc7b8142155728422cbab4a68592e63f35d
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CONTRIBUTING.md | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+I want to use this  screengrabber
 
-diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
-index 99c5e0e429b1..41e85bd5ac46 100644
---- a/.github/CONTRIBUTING.md
-+++ b/.github/CONTRIBUTING.md
-@@ -36,6 +36,7 @@ under the terms of [COPYING](../COPYING), which is an MIT-like license.
-   * Not start with the package name.
-   * Not have a period at the end.
- * `meta.license` must be set and fit the upstream license.
-+  * If there is no upstream license, `meta.license` should default to `stdenv.lib.licenses.unfree`.
- * `meta.maintainers` must be set.
- 
- See the nixpkgs manual for more details on [standard meta-attributes](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes) and on how to [submit changes to nixpkgs](https://nixos.org/nixpkgs/manual/#chap-submitting-changes).
+###### Things done
+Patched installer and bash script
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29669
+base-commit: 24bed29809b2021d94a3fd928e32c95c4795f2e3
