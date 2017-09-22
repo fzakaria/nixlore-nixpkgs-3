@@ -1,36 +1,33 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] entr: 3.7 -> 3.8
-Date: Fri, 22 Sep 2017 22:29:13 +0000
-Message-ID: <29677.patch.47974b267030@nixpkgs.nixlore.dev>
-In-Reply-To: <29677@nixpkgs.nixlore.dev>
-References: <29677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] axel: 2.13.1 -> 2.14.1
+Date: Fri, 22 Sep 2017 22:33:23 +0000
+Message-ID: <29678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29677/commits/47974b267030feb3055a245bda8dc1f10d6ac80e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29678
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/entr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/entr/default.nix b/pkgs/tools/misc/entr/default.nix
-index a68e2be6aebe..582e01c6f2fe 100644
---- a/pkgs/tools/misc/entr/default.nix
-+++ b/pkgs/tools/misc/entr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "entr-${version}";
--  version = "3.7";
-+  version = "3.8";
- 
-   src = fetchurl {
-     url = "http://entrproject.org/code/${name}.tar.gz";
--    sha256 = "0bx2ivx9hwixjwmk7aqlx20mwmn3cvryppnmc285d7byiw6dbvwl";
-+    sha256 = "1g969gw92q8pd3zfbx37w14l92xd3nzi24083x47dns8v69ygcgb";
-   };
- 
-   postPatch = ''
+Update axel to last version
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29678
+base-commit: 69e3817eb64c0621703be05cb1bcfcc76d97dd77
