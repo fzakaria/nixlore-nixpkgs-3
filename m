@@ -1,19 +1,37 @@
 From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: (ZSH?) JAVA_HOME isn't set correctly when installed to the system profile
-Date: Fri, 22 Sep 2017 14:09:02 +0000
-Message-ID: <13653.c331457429@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2017 15:09:33 +0000
+Message-ID: <13653.c331474329@nixpkgs.nixlore.dev>
 In-Reply-To: <13653@nixpkgs.nixlore.dev>
 References: <13653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653#issuecomment-331457429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653#issuecomment-331474329
 X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not convinced that nix shouldn't handle environment variables for user profiles, but maybe I could be convinced. A common situation, not unrelated to the current issue, is that apparently `nix-shell` has some downsides for graphical applications (not speaking from personal experience, but [citing someone](https://stackoverflow.com/a/46173041/3096687) who seems to know more about nix than me):
+@roman My solution for now, which may be an OK way to do this: 
 
-> And another nitpick. You'll soon find very incovenient to launch IDE from shell every time. It seems a good idea to specify, that some package is used for development, but nix-shell doesn't work well for non-cli applications. Not to mention occasional problems with Nix GC and nix-shell. You'd better install IDE globally or per-user, it is better long-term solution.
 
-`nix-env` already defines our environment by defining what is effectively in our `PATH`, so why not allow it to define other parts of our environment, rather than having to devise our own solutions on a case-by-case basis? I'm not saying it will work for everything, but I would think it could easily work for common cases such as this.
+I have the following script, `nix-env-dynamic.sh`:
+
+```bash
+#!/bin/bash
+
+export JAVA_HOME=$(readlink -e $(type -p javac) | sed  -e 's/\/bin\/javac//g')
+export IDEA_JDK=/usr/lib/jvm/zulu-8-amd64
+ln -sfT $JAVA_HOME $ENVSDIR/JDK
+```
+
+A couple of extra lines there to make intellij happy - first to give it its own JVM that works well with it, and second, to provide a linked path I can easily fine for the current nix JDK, since IntelliJ doesn't like to use the environment's `JAVA_HOME` to find JDKs.
+
+I have a docker container running nix/nixpkgs that has its entrypoint do some configuration to `.bashrc`; the related part for this is shown next, but I assume most aren't using docker, so just add it to your `.bashrc` normally in that case (e.g. `source $HOME/workspace/nix-env-dynamic.sh`)
+
+```bash
+SET_DYNAMIC_ENV="source $HOME/workspace/nix-env-dynamic.sh"
+grep -q -F "${SET_DYNAMIC_ENV}" $HOME/.bashrc || printf "\n$SET_DYNAMIC_ENV\n" >> $HOME/.bashrc
+```
+
+That said, I'd like to do as little bash/perl programming as possible - I suspect you can relate ;). So, I still think it might be nice for Nix to handle this at some level.
