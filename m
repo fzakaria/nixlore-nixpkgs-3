@@ -1,37 +1,34 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] singular: use gcc5 to fix build
-Date: Fri, 22 Sep 2017 23:25:45 +0000
-Message-ID: <29682.patch.335a4f2a4e24@nixpkgs.nixlore.dev>
-In-Reply-To: <29682@nixpkgs.nixlore.dev>
-References: <29682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: 17.3 -> 17.4
+Date: Fri, 22 Sep 2017 23:59:32 +0000
+Message-ID: <29683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29682/commits/335a4f2a4e24a7a1fd188b4b48ba4d7302787a4b
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29683
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/singular/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+fixes build.
 
-diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
-index b098da060e07..d5f5d662f1cb 100644
---- a/pkgs/applications/science/math/singular/default.nix
-+++ b/pkgs/applications/science/math/singular/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, gmp, bison, perl, autoconf, ncurses, readline, coreutils, pkgconfig
-+{ stdenv, fetchurl, gmp, bison, perl, autoconf, ncurses, readline, coreutils, gcc5, pkgconfig
- , asLibsingular ? false
- }:
- 
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [ gmp perl ncurses readline ];
--  nativeBuildInputs = [ autoconf bison pkgconfig ];
-+  nativeBuildInputs = [ autoconf bison gcc5 pkgconfig ];
- 
-   preConfigure = ''
-     find . -exec sed -e 's@/bin/rm@${coreutils}&@g' -i '{}' ';'
+related to #28643
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29683
+base-commit: 21cadbb8f4c569e396bf02fe91dfc58be4d13d36
