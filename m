@@ -1,36 +1,38 @@
 From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libfilezilla: 0.10.0 -> 0.10.1
-Date: Fri, 22 Sep 2017 22:45:10 +0000
-Message-ID: <29681.patch.00bdbcd99e5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] filezilla: 3.27.0.1 -> 3.27.1
+Date: Fri, 22 Sep 2017 22:45:11 +0000
+Message-ID: <29681.patch.ece5c1482b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <29681@nixpkgs.nixlore.dev>
 References: <29681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29681/commits/00bdbcd99e5d38c681dc6595db92903a5a7c38b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29681/commits/ece5c1482b5f180e1c0e1c13a569db5e9510f5a5
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
+ pkgs/applications/networking/ftp/filezilla/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index 679f6ba79026..3981f94a47d8 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
+index 6643f385074b..a7d324949128 100644
+--- a/pkgs/applications/networking/ftp/filezilla/default.nix
++++ b/pkgs/applications/networking/ftp/filezilla/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, dbus, gnutls, wxGTK30, libidn, tinyxml, gettext
+ , pkgconfig, xdg_utils, gtk2, sqlite, pugixml, libfilezilla, nettle }:
  
- stdenv.mkDerivation rec {
-   name = "libfilezilla-${version}";
--  version = "0.10.0";
-+  version = "0.10.1";
+-let version = "3.27.0.1"; in
++let version = "3.27.1"; in
+ stdenv.mkDerivation {
+   name = "filezilla-${version}";
  
    src = fetchurl {
-     url = "http://download.filezilla-project.org/libfilezilla/${name}.tar.bz2";
--    sha256 = "10ik96s4r8kbgc5z4z5mqk8w1p3plakqavf6j86a48gl8in1f45x";
-+    sha256 = "1yi9db0hpxh3giyjhkbz7ajmf95qw27xdvh3xvw208zri5k575x0";
+     url = "mirror://sourceforge/project/filezilla/FileZilla_Client/${version}/FileZilla_${version}_src.tar.bz2";
+-    sha256 = "1yis3lk23ymgqzvad7rhdcgipnh1nw98pk0kd7a01rlm7b9b6q90";
++    sha256 = "14lsplbp9fy7lk6cpwi3aj6jskz4j82h67x0fik82z1bns0zm2a3";
    };
  
-   meta = with stdenv.lib; {
+   configureFlags = [
