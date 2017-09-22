@@ -1,43 +1,41 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python27: support test/support
-Date: Fri, 22 Sep 2017 15:05:20 +0000
-Message-ID: <29669.patch.9dee43f188e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] potrace: 1.14 -> 1.15
+Date: Fri, 22 Sep 2017 15:05:21 +0000
+Message-ID: <29669.patch.3dba8b2a29bd@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/9dee43f188e6bc4654fc18cfb9860d7ae150d97d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/3dba8b2a29bd7873ac3bd89498d8b6cf7dfc2d81
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the maintenance release bump in
-90059701a836b0d0dbc676e2d1ce417cc5a25bd2 a certain change to /test/ was
-backported from Python 3:
+Fixes CVE-2017-12067 and other security issues.
 
-- bpo-30207: To simplify backports from Python 3, the test.test_support
-  module was converted into a package and renamed to test.support.  The
-  test.script_helper module was moved into the test.support package.
-  Names test.test_support and test.script_helper are left as aliases to
-  test.support and test.support.script_helper.
+Fixes NixOS/security#107.
 
-(cherry picked from commit 96d15eaddb17e0bb9097a04cfe9d1afbe46a1de5)
+(cherry picked from commit ede0ecdc691f6b22db9a50e43b543e5f5ca10281)
 ---
- pkgs/development/interpreters/python/cpython/2.7/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/potrace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index de94ad5430e7..d3eec3c0ae3a 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -161,7 +161,8 @@ in stdenv.mkDerivation {
-         # functionality to 2.x from 3.x
-         for item in $out/lib/python${majorVersion}/test/*; do
-           if [[ "$item" != */test_support.py*
--             && "$item" != */regrtest.py* ]]; then
-+             && "$item" != */test/support
-+             && "$item" != */test/regrtest.py* ]]; then
-             rm -rf "$item"
-           else
-             echo $item
+diff --git a/pkgs/applications/graphics/potrace/default.nix b/pkgs/applications/graphics/potrace/default.nix
+index 82fa4d5ee95b..132136da658b 100644
+--- a/pkgs/applications/graphics/potrace/default.nix
++++ b/pkgs/applications/graphics/potrace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "potrace-${version}";
+-  version = "1.14";
++  version = "1.15";
+ 
+   src = fetchurl {
+     url = "http://potrace.sourceforge.net/download/${version}/potrace-${version}.tar.gz";
+-    sha256 = "0znr9i0ljb818qiwm22zw63g11a4v08gc5xkh0wbdp6g259vcwnv";
++    sha256 = "17ajildjp14shsy339xarh1lw1p0k60la08ahl638a73mh23kcx9";
+   };
+ 
+   configureFlags = [ "--with-libpotrace" ];
