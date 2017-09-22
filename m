@@ -1,76 +1,105 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python27: 2.7.13 -> 2.7.14
-Date: Fri, 22 Sep 2017 15:05:18 +0000
-Message-ID: <29669.patch.e532d32e03d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python.pkgs.subprocess32: 3.2.6 -> 3.2.7
+Date: Fri, 22 Sep 2017 15:05:19 +0000
+Message-ID: <29669.patch.b516a2e4fb37@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/e532d32e03d3eccdccb3a1b04ec78ff527758b18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/b516a2e4fb37f606d9707d84e0f92fb9cf6b9b5c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The enosys patch is not needed anymore since the patch is included in
-this maintenance release.
-
-(cherry picked from commit 90059701a836b0d0dbc676e2d1ce417cc5a25bd2)
+(cherry picked from commit bebdd7ac61ba0cd245cb8cfe852001b5d413c57e)
 ---
- .../interpreters/python/cpython/2.7/default.nix   |  6 ++----
- .../python/cpython/2.7/glibc-2.25-enosys.patch    | 15 ---------------
- 2 files changed, 2 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/development/interpreters/python/cpython/2.7/glibc-2.25-enosys.patch
+ .../python-modules/subprocess32/default.nix   | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +-------------
+ 2 files changed, 39 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/subprocess32/default.nix
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index f601fbc98085..de94ad5430e7 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -29,7 +29,7 @@ with stdenv.lib;
- 
- let
-   majorVersion = "2.7";
--  minorVersion = "13";
-+  minorVersion = "14";
-   minorVersionSuffix = "";
-   pythonVersion = majorVersion;
-   version = "${majorVersion}.${minorVersion}${minorVersionSuffix}";
-@@ -38,7 +38,7 @@ let
- 
-   src = fetchurl {
-     url = "https://www.python.org/ftp/python/${majorVersion}.${minorVersion}/Python-${version}.tar.xz";
--    sha256 = "0cgpk3zk0fgpji59pb4zy9nzljr70qzgv1vpz5hq5xw2d2c47m9m";
-+    sha256 = "0rka541ys16jwzcnnvjp2v12m4cwgd2jp6wj4kj511p715pb5zvi";
+diff --git a/pkgs/development/python-modules/subprocess32/default.nix b/pkgs/development/python-modules/subprocess32/default.nix
+new file mode 100644
+index 000000000000..cb7a6fe2e868
+--- /dev/null
++++ b/pkgs/development/python-modules/subprocess32/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, isPyPy
++, bash
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "subprocess32";
++  version = "3.2.7";
++  name = "${pname}-${version}";
++  disabled = isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1e450a4a4c53bf197ad6402c564b9f7a53539385918ef8f12bdf430a61036590";
++  };
++
++  buildInputs = [ bash ];
++
++  preConfigure = ''
++    substituteInPlace test_subprocess32.py \
++      --replace '/usr/' '${bash}/'
++  '';
++
++  doCheck = !isPyPy;
++  checkPhase = ''
++    ${python.interpreter} test_subprocess32.py
++  '';
++
++  meta = {
++    homepage = https://pypi.python.org/pypi/subprocess32;
++    description = "Backport of the subprocess module from Python 3.2.5 for use on 2.x";
++    maintainers = with lib.maintainers; [ garbas ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8b46a297a83b..fadcfaaa3392 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20930,33 +20930,7 @@ in {
+     };
    };
  
-   hasDistutilsCxxPatch = !(stdenv.cc.isGNU or false);
-@@ -67,8 +67,6 @@ let
-       # libuuid, slowing down program startup a lot).
-       ./no-ldconfig.patch
- 
--      ./glibc-2.25-enosys.patch
+-  subprocess32 = buildPythonPackage rec {
+-    name = "subprocess32-3.2.6";
+-    disabled = isPy3k;
 -
-     ] ++ optionals hostPlatform.isCygwin [
-       ./2.5.2-ctypes-util-find_library.patch
-       ./2.5.2-tkinter-x11.patch
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/glibc-2.25-enosys.patch b/pkgs/development/interpreters/python/cpython/2.7/glibc-2.25-enosys.patch
-deleted file mode 100644
-index 31da78e35f1c..000000000000
---- a/pkgs/development/interpreters/python/cpython/2.7/glibc-2.25-enosys.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--https://bugs.python.org/issue29157
--https://github.com/python/cpython/commit/01bdbad3e951
--diff --git a/Python/random.c b/Python/random.c
--index 2f83b5d..0b775ec 100644
----- a/Python/random.c
--+++ b/Python/random.c
--@@ -98,7 +98,7 @@ win32_urandom(unsigned char *buffer, Py_ssize_t size, int raise)
-- 
-- /* Issue #25003: Don't use getentropy() on Solaris (available since
--  * Solaris 11.3), it is blocking whereas os.urandom() should not block. */
---#elif defined(HAVE_GETENTROPY) && !defined(sun)
--+#elif defined(HAVE_GETENTROPY) && !defined(sun) && !defined(linux)
-- #define PY_GETENTROPY 1
-- 
-- /* Fill buffer with size pseudo-random bytes generated by getentropy().
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/s/subprocess32/${name}.tar.gz";
+-      sha256 = "ddf4d46ed2be2c7e7372dfd00c464cabb6b3e29ca4113d85e26f82b3d2c220f6";
+-    };
+-
+-    buildInputs = [ pkgs.bash ];
+-
+-    preConfigure = ''
+-      substituteInPlace test_subprocess32.py \
+-        --replace '/usr/' '${pkgs.bash}/'
+-    '';
+-
+-    doCheck = !isPyPy;
+-    checkPhase = ''
+-      ${python.interpreter} test_subprocess32.py
+-    '';
+-
+-    meta = {
+-      homepage = https://pypi.python.org/pypi/subprocess32;
+-      description = "Backport of the subprocess module from Python 3.2.5 for use on 2.x";
+-      maintainers = with maintainers; [ garbas ];
+-    };
+-  };
++  subprocess32 = callPackage ../development/python-modules/subprocess32 { };
+ 
+   spark_parser = buildPythonPackage (rec {
+     name = "${pname}-${version}";
