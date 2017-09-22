@@ -1,47 +1,55 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] grafana: 4.5.0 -> 4.5.1
-Date: Fri, 22 Sep 2017 15:06:08 +0000
-Message-ID: <29669.patch.17f97e8c931f@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] bluez: 5.43 -> 5.47 for CVE-2017-1000250
+Date: Fri, 22 Sep 2017 15:06:09 +0000
+Message-ID: <29669.patch.c8b1784ed422@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/17f97e8c931fa6290341ca8bd9361fd32950e062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/c8b1784ed422b20f8d525bc084ff947f8fde870f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8eb3e45f37b90b6a7de5328ea433ea9e46864410)
+Fixes #29289.
+
+(cherry picked from commit dadb16a57f6b13393d5f34d0e009ec0c2e50079b)
 ---
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
+ pkgs/os-specific/linux/bluez/bluez5.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 594c0cfad179..f2df0e4f9c3d 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
+diff --git a/pkgs/os-specific/linux/bluez/bluez5.nix b/pkgs/os-specific/linux/bluez/bluez5.nix
+index 89734b321fc0..f0a59f36e433 100644
+--- a/pkgs/os-specific/linux/bluez/bluez5.nix
++++ b/pkgs/os-specific/linux/bluez/bluez5.nix
+@@ -5,11 +5,11 @@
+ assert stdenv.isLinux;
  
- buildGoPackage rec {
--  version = "4.5.0";
-+  version = "4.5.1";
-   name = "grafana-v${version}";
-   goPackagePath = "github.com/grafana/grafana";
+ stdenv.mkDerivation rec {
+-  name = "bluez-5.43";
++  name = "bluez-5.47";
  
-@@ -9,12 +9,12 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "00n58v3a5amkj9r2nsbzmifbnch9rq1cpcqc5ws0bz3x004z43cs";
-+    sha256 = "0w4ldihs6j508ql7c0v2wsysrlf3n93iikvjwsszj6g5a4bz2f93";
+   src = fetchurl {
+     url = "mirror://kernel/linux/bluetooth/${name}.tar.xz";
+-    sha256 = "05cdnpz0w2lwq2x5ba87q1h2wgb4lfnpbnbh6p7499hx59fw1j8n";
++    sha256 = "1j22hfjz0fp4pgclgz9mfcwjbr4wqgah3gd2qhfg4r6msmybyxfg";
    };
  
-   srcStatic = fetchurl {
-     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-x64.tar.gz";
--    sha256 = "0fm69r1qb2fn8zwfsiwss8vc7nx0ql98pk0a3d2vjgpdyvk5jmw7";
-+    sha256 = "0l96f03ghvadcba7yi22wsx16chff4ffjgnm2g3mcyigbhp57zk2";
-   };
- 
-   preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
+   pythonPath = with pythonPackages;
+@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
+     "--localstatedir=/var"
+     "--enable-library"
+     "--enable-cups"
++    "--enable-pie"
+     "--with-dbusconfdir=$(out)/etc"
+     "--with-dbussystembusdir=$(out)/share/dbus-1/system-services"
+     "--with-dbussessionbusdir=$(out)/share/dbus-1/services"
+@@ -53,7 +54,6 @@ stdenv.mkDerivation rec {
+   # FIXME: Move these into a separate package to prevent Bluez from
+   # depending on Python etc.
+   postInstall = ''
+-    cp ./attrib/gatttool $out/bin/gatttool
+     mkdir -p $test/test
+     cp -a test $test
+     pushd $test/test
