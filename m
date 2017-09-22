@@ -1,95 +1,76 @@
-From: "Josef Kemetmueller" <josef.kemetmueller@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] valgrind: Fix darwin build
-Date: Fri, 22 Sep 2017 15:05:17 +0000
-Message-ID: <29669.patch.f8f126b9a18d@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python27: 2.7.13 -> 2.7.14
+Date: Fri, 22 Sep 2017 15:05:18 +0000
+Message-ID: <29669.patch.e532d32e03d3@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/f8f126b9a18d74e3da07b86773f20ab3ab9ba6dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/e532d32e03d3eccdccb3a1b04ec78ff527758b18
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bzero-patch was merged upstream in
-git-svn-id: svn://svn.valgrind.org/valgrind/trunk@16103, so it does no
-longer apply.
+The enosys patch is not needed anymore since the patch is included in
+this maintenance release.
 
-Additionally - to make the build succeed on darwin systems more recent
-than our nixpkgs.darwin.xnu kernel version - we need to teach the build
-the version of the xnu headers we provide, instead of letting the build
-figure out the actual system version using `uname -r`.
-
-(cherry picked from commit c71fd768225b8db59ab60ee4b0e64c2b771d5fd7)
-(cherry picked from commit cab5d25d3081a6d13773264000a308a7e07938b8)
+(cherry picked from commit 90059701a836b0d0dbc676e2d1ce417cc5a25bd2)
 ---
- .../tools/analysis/valgrind/default.nix       | 10 ++++-
- .../analysis/valgrind/valgrind-bzero.patch    | 37 -------------------
- 2 files changed, 9 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/development/tools/analysis/valgrind/valgrind-bzero.patch
+ .../interpreters/python/cpython/2.7/default.nix   |  6 ++----
+ .../python/cpython/2.7/glibc-2.25-enosys.patch    | 15 ---------------
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/python/cpython/2.7/glibc-2.25-enosys.patch
 
-diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-index 21dba34e8843..875feea84d47 100644
---- a/pkgs/development/tools/analysis/valgrind/default.nix
-+++ b/pkgs/development/tools/analysis/valgrind/default.nix
-@@ -18,7 +18,15 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+index f601fbc98085..de94ad5430e7 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+@@ -29,7 +29,7 @@ with stdenv.lib;
  
-   enableParallelBuilding = true;
+ let
+   majorVersion = "2.7";
+-  minorVersion = "13";
++  minorVersion = "14";
+   minorVersionSuffix = "";
+   pythonVersion = majorVersion;
+   version = "${majorVersion}.${minorVersion}${minorVersionSuffix}";
+@@ -38,7 +38,7 @@ let
  
--  patches = stdenv.lib.optionals (stdenv.isDarwin) [ ./valgrind-bzero.patch ];
-+  preConfigure = stdenv.lib.optionalString stdenv.isDarwin (
-+    let OSRELEASE = ''
-+      $(awk -F '"' '/#define OSRELEASE/{ print $2 }' \
-+      <${xnu}/Library/Frameworks/Kernel.framework/Headers/libkern/version.h)'';
-+    in ''
-+      echo "Don't derive our xnu version using uname -r."
-+      substituteInPlace configure --replace "uname -r" "echo ${OSRELEASE}"
-+    ''
-+  );
+   src = fetchurl {
+     url = "https://www.python.org/ftp/python/${majorVersion}.${minorVersion}/Python-${version}.tar.xz";
+-    sha256 = "0cgpk3zk0fgpji59pb4zy9nzljr70qzgv1vpz5hq5xw2d2c47m9m";
++    sha256 = "0rka541ys16jwzcnnvjp2v12m4cwgd2jp6wj4kj511p715pb5zvi";
+   };
  
-   postPatch = stdenv.lib.optionalString (stdenv.isDarwin)
-     # Apple's GCC doesn't recognize `-arch' (as of version 4.2.1, build 5666).
-diff --git a/pkgs/development/tools/analysis/valgrind/valgrind-bzero.patch b/pkgs/development/tools/analysis/valgrind/valgrind-bzero.patch
-deleted file mode 100644
-index f56a277ad717..000000000000
---- a/pkgs/development/tools/analysis/valgrind/valgrind-bzero.patch
-+++ /dev/null
-@@ -1,37 +0,0 @@
--Index: coregrind/m_main.c
--===================================================================
----- a/coregrind/m_main.c (revision 16102)
--+++ b/coregrind/m_main.c (revision 16103)
--@@ -3489,6 +3489,10 @@
--     // skip check
--   return VG_(memset)(s,c,n);
-- }
--+void __bzero(void* s, UWord n);
--+void __bzero(void* s, UWord n) {
--+    (void)VG_(memset)(s,0,n);
--+}
-- void bzero(void *s, SizeT n);
-- void bzero(void *s, SizeT n) {
--     VG_(memset)(s,0,n);
--@@ -4058,20 +4062,7 @@
-- 
-- #endif
-- 
---#if defined(VGO_darwin) && DARWIN_VERS == DARWIN_10_10
-- 
---/* This might also be needed for > DARWIN_10_10, but I have no way
---   to test for that.  Hence '==' rather than '>=' in the version
---   test above. */
---void __bzero ( void* s, UWord n );
---void __bzero ( void* s, UWord n )
---{
---   (void) VG_(memset)( s, 0, n );
---}
---
---#endif
---
---
-- /*--------------------------------------------------------------------*/
-- /*--- end                                                          ---*/
-- /*--------------------------------------------------------------------*/
+   hasDistutilsCxxPatch = !(stdenv.cc.isGNU or false);
+@@ -67,8 +67,6 @@ let
+       # libuuid, slowing down program startup a lot).
+       ./no-ldconfig.patch
+ 
+-      ./glibc-2.25-enosys.patch
 -
+     ] ++ optionals hostPlatform.isCygwin [
+       ./2.5.2-ctypes-util-find_library.patch
+       ./2.5.2-tkinter-x11.patch
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/glibc-2.25-enosys.patch b/pkgs/development/interpreters/python/cpython/2.7/glibc-2.25-enosys.patch
+deleted file mode 100644
+index 31da78e35f1c..000000000000
+--- a/pkgs/development/interpreters/python/cpython/2.7/glibc-2.25-enosys.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-https://bugs.python.org/issue29157
+-https://github.com/python/cpython/commit/01bdbad3e951
+-diff --git a/Python/random.c b/Python/random.c
+-index 2f83b5d..0b775ec 100644
+---- a/Python/random.c
+-+++ b/Python/random.c
+-@@ -98,7 +98,7 @@ win32_urandom(unsigned char *buffer, Py_ssize_t size, int raise)
+- 
+- /* Issue #25003: Don't use getentropy() on Solaris (available since
+-  * Solaris 11.3), it is blocking whereas os.urandom() should not block. */
+--#elif defined(HAVE_GETENTROPY) && !defined(sun)
+-+#elif defined(HAVE_GETENTROPY) && !defined(sun) && !defined(linux)
+- #define PY_GETENTROPY 1
+- 
+- /* Fill buffer with size pseudo-random bytes generated by getentropy().
