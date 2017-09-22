@@ -1,40 +1,36 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] arangodb: 3.2.2 -> 3.2.3
-Date: Fri, 22 Sep 2017 15:05:47 +0000
-Message-ID: <29669.patch.594b193c7b98@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] freeswitch: fix build
+Date: Fri, 22 Sep 2017 15:05:48 +0000
+Message-ID: <29669.patch.0afa3c0ddbf5@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/594b193c7b985960175a3ea7b5be0de13c13f719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/0afa3c0ddbf5e596ae1eb8a505bb308bfe003a6f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6af8b104fd7969a5387848050e683c1398c2459f)
+(cherry picked from commit 50edaffb0c0126e4bba2209a90c920cb75b9a378)
 ---
- pkgs/servers/nosql/arangodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sip/freeswitch/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
-index c4a616856ad2..786b142c7329 100644
---- a/pkgs/servers/nosql/arangodb/default.nix
-+++ b/pkgs/servers/nosql/arangodb/default.nix
-@@ -3,14 +3,14 @@
- 
- let
- in stdenv.mkDerivation rec {
--  version = "3.2.2";
-+  version = "3.2.3";
-   name    = "arangodb-${version}";
- 
-   src = fetchFromGitHub {
-     repo = "arangodb";
-     owner = "arangodb";
-     rev = "v${version}";
--    sha256 = "0f87r0fr3i09fnmwjqz6q1lwd5k32a2knrls0nv0zhqrma7sdy01";
-+    sha256 = "1ndd7wxw2lz1ywnz3kp0pz1jmby2jakhl00kn8jwghcbipvnx9b5";
+diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+index 97e7a9daf658..9f7e2b297ee3 100644
+--- a/pkgs/servers/sip/freeswitch/default.nix
++++ b/pkgs/servers/sip/freeswitch/default.nix
+@@ -9,7 +9,11 @@ stdenv.mkDerivation rec {
+     url = "http://files.freeswitch.org/freeswitch-releases/${name}.tar.bz2";
+     sha256 = "071g7229shr9srwzspx29fcx3ccj3rwakkydpc4vdf1q3lldd2ld";
    };
+-  postPatch = "patchShebangs libs/libvpx/build/make/rtcd.pl";
++  postPatch = ''
++    patchShebangs     libs/libvpx/build/make/rtcd.pl
++    substituteInPlace libs/libvpx/build/make/configure.sh \
++      --replace AS=\''${AS} AS=yasm
++  '';
  
    buildInputs = [
+     openssl ncurses curl pkgconfig gnutls readline perl libjpeg
