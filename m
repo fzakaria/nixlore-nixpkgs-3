@@ -1,40 +1,47 @@
-From: =?utf-8?q?Maximilian_K=C3=B6nig?= <git@koenigmaximilian.de>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] palemoon: 27.4.1 -> 27.4.2
-Date: Fri, 22 Sep 2017 15:06:07 +0000
-Message-ID: <29669.patch.baf06fd7e66b@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] grafana: 4.5.0 -> 4.5.1
+Date: Fri, 22 Sep 2017 15:06:08 +0000
+Message-ID: <29669.patch.17f97e8c931f@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/baf06fd7e66b8d0b20e9574eb545b25d62c9b7b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/17f97e8c931fa6290341ca8bd9361fd32950e062
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 460cd807299cc6cd8497712f470318248a7bf543)
+(cherry picked from commit 8eb3e45f37b90b6a7de5328ea433ea9e46864410)
 ---
- pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/grafana/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index bd841ba8110f..68f8bb4ade92 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 594c0cfad179..f2df0e4f9c3d 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
  
- stdenv.mkDerivation rec {
-   name = "palemoon-${version}";
--  version = "27.4.1";
-+  version = "27.4.2";
+ buildGoPackage rec {
+-  version = "4.5.0";
++  version = "4.5.1";
+   name = "grafana-v${version}";
+   goPackagePath = "github.com/grafana/grafana";
  
-   src = fetchFromGitHub {
-     name   = "palemoon-src";
-     owner  = "MoonchildProductions";
-     repo   = "Pale-Moon";
-     rev    = version + "_Release";
--    sha256 = "0sgy0iq038pj676w6k5nwbavrdmrznhydjibdpj6irdz5qxxdgjn";
-+    sha256 = "155c1a76kkx9p8cnz9d33xx30asjr32x10cccx0gyq1lm1b9ffbl";
+@@ -9,12 +9,12 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "00n58v3a5amkj9r2nsbzmifbnch9rq1cpcqc5ws0bz3x004z43cs";
++    sha256 = "0w4ldihs6j508ql7c0v2wsysrlf3n93iikvjwsszj6g5a4bz2f93";
    };
  
-   desktopItem = makeDesktopItem {
+   srcStatic = fetchurl {
+     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-x64.tar.gz";
+-    sha256 = "0fm69r1qb2fn8zwfsiwss8vc7nx0ql98pk0a3d2vjgpdyvk5jmw7";
++    sha256 = "0l96f03ghvadcba7yi22wsx16chff4ffjgnm2g3mcyigbhp57zk2";
+   };
+ 
+   preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
