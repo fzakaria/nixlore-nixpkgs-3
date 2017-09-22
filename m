@@ -1,39 +1,106 @@
-From: "Russell O'Connor" <roconnor@theorem.ca>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] bitcoin: 0.14.0 -> 0.15.0
-Date: Fri, 22 Sep 2017 15:05:58 +0000
-Message-ID: <29669.patch.daafea2788a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] nixos/mysql: declarative users & databases using Unix socket authentication, ensured on every rebuild.
+Date: Fri, 22 Sep 2017 15:05:59 +0000
+Message-ID: <29669.patch.ddbec387419f@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/daafea2788a5d1b40849d0d007ba631dc6bf1c81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/ddbec387419feea6d4819f66772659b29ae964d3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 08824d7ae03eae44b59ec1c49cb32421bca24afe)
+(cherry picked from commit 839e3c76662fafb0f16c77d1efcdb67197e57a03)
 ---
- pkgs/applications/altcoins/bitcoin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/mysql.nix | 62 ++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
 
-diff --git a/pkgs/applications/altcoins/bitcoin.nix b/pkgs/applications/altcoins/bitcoin.nix
-index 9fb7df9fecdc..d2083f4ecfb2 100644
---- a/pkgs/applications/altcoins/bitcoin.nix
-+++ b/pkgs/applications/altcoins/bitcoin.nix
-@@ -5,13 +5,13 @@
- with stdenv.lib;
- stdenv.mkDerivation rec{
-   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-" + version;
--  version = "0.14.0";
-+  version = "0.15.0";
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 50766093307d..845e6d4c22ef 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -30,6 +30,10 @@ let
+       master-password = ${cfg.replication.masterPassword}
+       master-port = ${toString cfg.replication.masterPort}
+     ''}
++    ${optionalString (cfg.ensureUsers != [])
++    ''
++      plugin-load-add = auth_socket.so
++    ''}
+     ${cfg.extraOptions}
+   '';
  
-   src = fetchurl {
-     urls = [ "https://bitcoin.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
-              "mirror://sourceforge/bitcoin/Bitcoin/bitcoin-${version}/bitcoin-${version}.tar.gz"
-            ];
--    sha256 = "07k4i9r033dsvkp5ii5g3hykidm8b19c8c0mz1bi8k0dda3d8hyp";
-+    sha256 = "18gj5gdscarv2a1hdgjps50czwi4hrmrrmhssaag55ysh94zbdjl";
-   };
+@@ -123,6 +127,46 @@ in
+         description = "A file containing SQL statements to be executed on the first startup. Can be used for granting certain permissions on the database";
+       };
  
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
++      ensureDatabases = mkOption {
++        default = [];
++        description = ''
++          Ensures that the specified databases exist.
++          This option will never delete existing databases, especially not when the value of this
++          option is changed. This means that databases created once through this option or
++          otherwise have to be removed manually.
++        '';
++        example = [
++          "nextcloud"
++          "piwik"
++        ];
++      };
++
++      ensureUsers = mkOption {
++        default = [];
++        description = ''
++          Ensures that the specified users exist and have at least the ensured permissions.
++          The MySQL users will be identified using Unix socket authentication. This authenticates the Unix user with the
++          same name only, and that without the need for a password.
++          This option will never delete existing users or remove permissions, especially not when the value of this
++          option is changed. This means that users created and permissions assigned once through this option or
++          otherwise have to be removed manually.
++        '';
++        example = [
++          {
++            name = "nextcloud";
++            ensurePermissions = {
++              "nextcloud.*" = "ALL PRIVILEGES";
++            };
++          }
++          {
++            name = "backup";
++            ensurePermissions = {
++              "*.*" = "SELECT, LOCK TABLES";
++            };
++          }
++        ];
++      };
++
+       # FIXME: remove this option; it's a really bad idea.
+       rootPassword = mkOption {
+         default = null;
+@@ -305,6 +349,24 @@ in
+ 
+               rm /tmp/mysql_init
+             fi
++
++            ${optionalString (cfg.ensureDatabases != []) ''
++              (
++              ${concatMapStrings (database: ''
++                echo "CREATE DATABASE IF NOT EXISTS ${database};"
++              '') cfg.ensureDatabases}
++              ) | ${mysql}/bin/mysql -u root -N
++            ''}
++
++            ${concatMapStrings (user:
++              ''
++                ( echo "CREATE USER IF NOT EXISTS '${user.name}'@'localhost' IDENTIFIED WITH ${if mysql == pkgs.mariadb then "unix_socket" else "auth_socket"};"
++                  ${concatStringsSep "\n" (mapAttrsToList (database: permission: ''
++                  echo "GRANT ${permission} ON ${database} TO '${user.name}'@'localhost';"
++                  '') user.ensurePermissions)}
++                ) | ${mysql}/bin/mysql -u root -N
++              '') cfg.ensureUsers}
++
+           ''; # */
+       };
+ 
