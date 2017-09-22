@@ -1,39 +1,33 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: collision between texlive and asymptote
-Date: Fri, 22 Sep 2017 16:22:38 +0000
-Message-ID: <29671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ferm: 2.3.1 -> 2.4.1
+Date: Fri, 22 Sep 2017 16:46:23 +0000
+Message-ID: <29672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29671
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29672
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Having both              `asymptote` and       `texlive.combined.scheme-full` in my `nixpkgs/config.nix` triggers the following error on `nix-env -i all`:
+Updated to newer version.
 
-```
-collision between `/nix/store/jl8fkpzhf1p21mi8yhj08d01d8jf5yz5-texlive-combined-full-2016/share/texmf/tex/latex/asymptote/asymptote.sty' and `/nix/store/1dqwslmjb75n2x3niqs0ajim09ydzwkz-asymptote-2.39/share/texmf/tex/latex/asymptote/asymptote.sty'
-```
+###### Things done
 
-TeXLive itself doesn't provide asymptote: there's no `asy` binary in path.
-
-### Steps to reproduce
-
-Try to install `asymptote` and       `texlive.combined.scheme-full` together.  
-
-This seems to also be the case with the `medium` texlive scheme. I haven't tried with others.
-
-## Technical details
-
-* System: NixOS 17.03.1825.df7e518568 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.14
-* Nixpkgs version: "17.03.1825.df7e518568"
-* Sandboxing enabled: no
-
-Thanks!
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29671
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29672
+base-commit: c73a3813fa0fed7620fda45f1414e56e35a3538d
