@@ -1,81 +1,73 @@
 From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] logilab-constraint: move to python-modules
-Date: Fri, 22 Sep 2017 15:06:24 +0000
-Message-ID: <29669.patch.ccefc740813f@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] logilab_common: 0.63.2 -> 1.4.1
+Date: Fri, 22 Sep 2017 15:06:25 +0000
+Message-ID: <29669.patch.88c71be7485e@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/ccefc740813f0ea8984990a362665512a87e1bef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/88c71be7485e7a193e196879df1d5ba5fd6026c5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4db4f70be6490e0bc185c0662ecbcd44416bf76d)
+(cherry picked from commit dce4276d5eedbcfe34deef5a17405b856e9758d5)
 ---
- .../python-modules/logilab/constraint.nix     | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +---------------
- 2 files changed, 24 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/logilab/constraint.nix
+ .../python-modules/logilab/common.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 11 +--------
+ 2 files changed, 25 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/development/python-modules/logilab/common.nix
 
-diff --git a/pkgs/development/python-modules/logilab/constraint.nix b/pkgs/development/python-modules/logilab/constraint.nix
+diff --git a/pkgs/development/python-modules/logilab/common.nix b/pkgs/development/python-modules/logilab/common.nix
 new file mode 100644
-index 000000000000..952cc03e454e
+index 000000000000..71a383f132e8
 --- /dev/null
-+++ b/pkgs/development/python-modules/logilab/constraint.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchPypi, logilab_common, six }:
++++ b/pkgs/development/python-modules/logilab/common.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchPypi, unittest2, six }:
 +
 +buildPythonPackage rec {
-+  pname = "logilab-constraint";
-+  version = "0.6.0";
++  pname = "logilab-common";
++  version = "1.4.1";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1n0xim4ij1n4yvyqqvyc0wllhjs22szglsd5av0j8k2qmck4njcg";
++    sha256 = "02in5555iak50gzn35bnnha9s85idmh0wwxaxz13v81z5krn077d";
 +  };
 +
-+  propagatedBuildInputs = [
-+    logilab_common six
-+  ];
++  propagatedBuildInputs = [ unittest2 six ];
 +
++  # package supports 3.x but tests require egenix-mx-base which is python 2.x only
++  # and is not currently in nixos
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "logilab-database provides some classes to make unified access to different";
-+    homepage = "http://www.logilab.org/project/logilab-database";
++    description = "Python packages and modules used by Logilab ";
++    homepage = https://www.logilab.org/project/logilab-common;
++    license = licenses.lgpl;
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 56a4b3c9eaae..8e0fdb86217e 100644
+index 8e0fdb86217e..cbdd82af9290 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11384,25 +11384,7 @@ in {
-     propagatedBuildInputs = with self; [ unittest2 six ];
+@@ -11373,16 +11373,7 @@ in {
+     };
    };
  
--  logilab-constraint = buildPythonPackage rec {
--    name = "logilab-constraint-${version}";
--    version = "0.6.0";
+-  logilab_common = buildPythonPackage rec {
+-    name = "logilab-common-0.63.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/l/logilab-constraint/${name}.tar.gz";
--      sha256 = "1n0xim4ij1n4yvyqqvyc0wllhjs22szglsd5av0j8k2qmck4njcg";
+-      url = "mirror://pypi/l/logilab-common/${name}.tar.gz";
+-      sha256 = "1rr81zlmlgdma3s75i5c1l8q2m25v4ac41i9pniik4mhkc6a0fv0";
 -    };
 -
--    propagatedBuildInputs = with self; [
--      logilab_common six
--    ];
--
--    meta = with stdenv.lib; {
--      description = "logilab-database provides some classes to make unified access to different";
--      homepage = "http://www.logilab.org/project/logilab-database";
--    };
+-    propagatedBuildInputs = with self; [ unittest2 six ];
 -  };
--
-+  logilab-constraint = callPackage ../development/python-modules/logilab/constraint.nix {};
++  logilab_common = callPackage ../development/python-modules/logilab/common.nix {};
  
-   lxml = buildPythonPackage ( rec {
-     name = "lxml-3.8.0";
+   logilab-constraint = callPackage ../development/python-modules/logilab/constraint.nix {};
+ 
