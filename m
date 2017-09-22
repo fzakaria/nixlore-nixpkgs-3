@@ -1,17 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fileystems: Fix boot fails with encrypted fs
-Date: Fri, 22 Sep 2017 10:25:26 +0000
-Message-ID: <29344.c331410850@nixpkgs.nixlore.dev>
-In-Reply-To: <29344@nixpkgs.nixlore.dev>
-References: <29344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libuv: 1.14.1 and nodejs 8.5.0
+Date: Fri, 22 Sep 2017 11:21:51 +0000
+Message-ID: <29529.merged.1506079311@nixpkgs.nixlore.dev>
+In-Reply-To: <29529@nixpkgs.nixlore.dev>
+References: <29529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29344#issuecomment-331410850
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29529
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would also be possible, but would add a dependency from the initrd luks module to the fileSystems module.  personally find that less elegant, but it might still be the better solution.
-
-The patch doesn't need additional configuration by the user, the flag is set internally in nixos/modules/system/boot/luksroot.nix
+Merged into master as e17e22d455dfeadac47b38f467ba9d8700a3fcfd.
