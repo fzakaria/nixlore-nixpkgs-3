@@ -1,47 +1,37 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] feh: 2.19.3 -> 2.20
-Date: Fri, 22 Sep 2017 15:05:35 +0000
-Message-ID: <29669.patch.9c9a10650c25@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] tor: 0.3.0.10 -> 0.3.1.7
+Date: Fri, 22 Sep 2017 15:05:36 +0000
+Message-ID: <29669.patch.4a524b55ec3f@nixpkgs.nixlore.dev>
 In-Reply-To: <29669@nixpkgs.nixlore.dev>
 References: <29669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/9c9a10650c2581d930938a4f5b8cd2b4bdc74756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29669/commits/4a524b55ec3f114c2e2f6a6f0f21f41bda5cdbae
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1b261730f262a974a37126004b2df29e5f7f67cd)
+(cherry picked from commit 1ee60e98e2ff13777412de36fd481b313988b622)
 ---
- pkgs/applications/graphics/feh/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/security/tor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index 2b24b93282f1..f1b992bea1a0 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -6,11 +6,11 @@ with stdenv.lib;
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index 62438d1843bd..ad94192d14f5 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -3,11 +3,11 @@
+ }:
  
  stdenv.mkDerivation rec {
-   name = "feh-${version}";
--  version = "2.19.3";
-+  version = "2.20";
+-  name = "tor-0.3.0.10";
++  name = "tor-0.3.1.7";
  
    src = fetchurl {
--    url = "http://feh.finalrewind.org/${name}.tar.bz2";
--    sha256 = "1l3yvv0l0ggwlfyhk84p2g9mrqvzqrg1fgalf88kzppvb9jppjay";
-+    url = "https://feh.finalrewind.org/${name}.tar.bz2";
-+    sha256 = "02vhdv16nf4kjna4inpbfy4k3p40bhl7xpc4kh4xvily14146l2b";
+     url = "https://dist.torproject.org/${name}.tar.gz";
+-    sha256 = "1cas30wk4bhcivi6l9dj7wwlz6pc2jj883x1vijax3b8l54nx3ls";
++    sha256 = "13y0v4zfla0vziy9kkahmhrwylv32ianjikcr46mwbxvji4dvx8x";
    };
  
-   outputs = [ "out" "man" "doc" ];
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "A light-weight image viewer";
--    homepage = https://derf.homelinux.org/projects/feh/;
-+    homepage = "https://feh.finalrewind.org/";
-     license = licenses.mit;
-     maintainers = [ maintainers.viric maintainers.willibutz ];
-     platforms = platforms.unix;
+   outputs = [ "out" "geoip" ];
