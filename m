@@ -1,54 +1,24 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.simanneal: enable tests
-Date: Sat, 23 Sep 2017 02:20:30 +0000
-Message-ID: <29691.patch.dd9959295205@nixpkgs.nixlore.dev>
-In-Reply-To: <29691@nixpkgs.nixlore.dev>
-References: <29691@nixpkgs.nixlore.dev>
+Subject: Re: Suggested nox-review invocation in the PR template doesn't work
+Date: Sat, 23 Sep 2017 02:31:44 +0000
+Message-ID: <29684.c331604911@nixpkgs.nixlore.dev>
+In-Reply-To: <29684@nixpkgs.nixlore.dev>
+References: <29684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29691/commits/dd9959295205489016e1877f96a0f0c83eef5743
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29684#issuecomment-331604911
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/simanneal/default.nix      | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+Had a quick look at the code 5f0a7cded718d0092229ba078cb7f0f7733bf636 should fix it for now. But I don't know why the behaviour suddenly changed, might be a bug in `click`.
 
-diff --git a/pkgs/development/python-modules/simanneal/default.nix b/pkgs/development/python-modules/simanneal/default.nix
-index 66a9628673b3..e3f65b6660c2 100644
---- a/pkgs/development/python-modules/simanneal/default.nix
-+++ b/pkgs/development/python-modules/simanneal/default.nix
-@@ -1,19 +1,24 @@
--{ lib, fetchPypi, buildPythonPackage }:
-+{ stdenv, fetchFromGitHub, buildPythonPackage, pytest }:
- 
- buildPythonPackage rec {
-   pname = "simanneal";
-   version = "0.4.1";
-   name = "${pname}-${version}";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1ib1hv2adq6x25z13nb4s1asci6dqarpyhpdq144y2rqqff2m01x";
-+  src = fetchFromGitHub {
-+    owner = "perrygeo";
-+    repo = "simanneal";
-+    rev = version;
-+    sha256 = "12499wvf7ii7cy8z2f1d472p7q9napg1lj0h9xx8l1mbr1hjlp3q";
-   };
- 
--  meta = {
-+  checkInputs = [ pytest ];
-+  checkPhase = "pytest tests";
-+
-+  meta = with stdenv.lib; {
-     description = "A python implementation of the simulated annealing optimization technique";
-     homepage = https://github.com/perrygeo/simanneal;
--    license = lib.licenses.isc;
--    maintainers = with lib.maintainers; [ veprbl ];
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ veprbl ];
-   };
- }
+From the [documentation](http://click.pocoo.org/6/api/):
+```
+click.command(name=None, cls=None, **attrs)
+[...]
+The name of the command defaults to the name of the function. If you want to change that, you can pass the intended name as the first argument.
+```
+
+And the function is named `wip`.
