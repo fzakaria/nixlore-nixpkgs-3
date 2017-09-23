@@ -1,15 +1,33 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Xinetd
-Date: Sat, 23 Sep 2017 14:20:49 +0000
-Message-ID: <29699.c331638839@nixpkgs.nixlore.dev>
-In-Reply-To: <29699@nixpkgs.nixlore.dev>
-References: <29699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-viewer: init at 3.3.0
+Date: Sat, 23 Sep 2017 14:26:09 +0000
+Message-ID: <29700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29699#issuecomment-331638839
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29700
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, my initial push contained updates to gambit and gerbil that are not to be included in this PR (waiting for gambit release to push something stable). I pushed --force an update with just the xinetd updates.
+###### Motivation for this change
+
+search and play youtube videos from the command line
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29700
+base-commit: 8a1fb4b504d644e8a97394be74a3d3a6298fcbe7
