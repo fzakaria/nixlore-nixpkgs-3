@@ -1,55 +1,15 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] termite: use wrapGAppsHook
-Date: Sat, 23 Sep 2017 16:41:40 +0000
-Message-ID: <29706.patch.4d4c32504a1f@nixpkgs.nixlore.dev>
-In-Reply-To: <29706@nixpkgs.nixlore.dev>
-References: <29706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcjsHEAD: Bump ghcjs and ghcjs-boot revisions
+Date: Sat, 23 Sep 2017 16:59:32 +0000
+Message-ID: <29696.c331651039@nixpkgs.nixlore.dev>
+In-Reply-To: <29696@nixpkgs.nixlore.dev>
+References: <29696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29706/commits/4d4c32504a1fe24c94b9823d0fac018d4ad9c690
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29696#issuecomment-331651039
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/termite/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/misc/termite/default.nix b/pkgs/applications/misc/termite/default.nix
-index 9aba91ba5411..cf99304473c1 100644
---- a/pkgs/applications/misc/termite/default.nix
-+++ b/pkgs/applications/misc/termite/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, fetchgit, pkgconfig, vte, gtk3, ncurses, makeWrapper, symlinkJoin
-+{ stdenv, fetchgit, pkgconfig, vte, gtk3, ncurses, makeWrapper, wrapGAppsHook, symlinkJoin
- , configFile ? null
- }:
- 
--let 
-+let
-   version = "12";
-   termite = stdenv.mkDerivation {
-     name = "termite-${version}";
-@@ -17,9 +17,9 @@ let
- 
-     makeFlags = [ "VERSION=v${version}" "PREFIX=" "DESTDIR=$(out)" ];
- 
--    buildInputs = [ pkgconfig vte gtk3 ncurses ];
-+    buildInputs = [ vte gtk3 ncurses ];
- 
--    nativeBuildInputs = [ makeWrapper ];
-+    nativeBuildInputs = [ wrapGAppsHook pkgconfig ];
- 
-     outputs = [ "out" "terminfo" ];
- 
-@@ -29,9 +29,6 @@ let
- 
-       mkdir -p $out/nix-support
-       echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
--
--      wrapProgram $out/bin/termite \
--        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-     '';
- 
-     meta = with stdenv.lib; {
+I’ve fixed the issue with `old-time` so I consider this ready to be merged.
