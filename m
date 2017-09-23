@@ -1,28 +1,32 @@
-From: "res0nat0r" <res0nat0r@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 2016.11.5 -> 2017.7.1
-Date: Sat, 23 Sep 2017 20:33:52 +0000
-Message-ID: <29626.c331668234@nixpkgs.nixlore.dev>
-In-Reply-To: <29626@nixpkgs.nixlore.dev>
-References: <29626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinc: 1.0.31 -> 1.0.32
+Date: Sat, 23 Sep 2017 21:55:46 +0000
+Message-ID: <29718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29626#issuecomment-331668234
-X-GitHub-Login: res0nat0r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29718
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually it looks like the current version of salt `salt-2016.11.5`  is broken too:
-```bash
-$ salt --version
-salt 2016.11.5 (Carbon)
+###### Motivation for this change
+Mostly bug fixes.
 
-$ salt-unity
-Traceback (most recent call last):
-  File "/nix/store/sr3za0jbchl9f73n5yp68ckqkgld0l1f-salt-2016.11.5/bin/.salt-unity-wrapped", line 8, in <module>
-    from salt.scripts import salt_unity
-ImportError: cannot import name salt_unity
-```
-This is a magic wrapper script to bring all of the other commands together under one command that can be used, I'm guessing that the Nix install / wrapper magic isn't quite working as this script is slightly different than the rest.
+###### Things done
 
-https://github.com/saltstack/salt/blob/v2016.11.5/scripts/salt-unity
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29718
+base-commit: 699231ed78ca41db175579bb1d7790a20beb75c4
