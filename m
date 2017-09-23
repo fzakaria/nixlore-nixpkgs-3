@@ -1,36 +1,37 @@
 From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Suggested nox-review invocation in the PR template doesn't work
-Date: Sat, 23 Sep 2017 00:36:03 +0000
-Message-ID: <29684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager_openvpn: 1.2.8 -> 1.8.0
+Date: Sat, 23 Sep 2017 00:44:36 +0000
+Message-ID: <29685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29685
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-```
-eqyiel@ayanami ~/git/personal/deployments/nixpkgs (git)-[networkmanager_openvpn-1.8.0] % nix-shell -p nox --run "nox-review wip"
-Usage: nox-review [OPTIONS] COMMAND [ARGS]...
+Update `networkmanager_openvpn`.
 
-Error: No such command "wip".
-```
+Depends on https://github.com/NixOS/nixpkgs/pull/29375 (probably).
 
-### Steps to reproduce
+###### Things done
 
-Run that command
+Update `networkmanager_openvpn`.
 
-Probably related to this: https://github.com/NixOS/nixpkgs/issues/26392
-
-## Technical details
-
-* System: 18.03.git.3c2731e865 (Impala)
-* Nix version: nix-env (Nix) 1.11.14
-* Nixpkgs version: 18.03pre-git
-* Sandboxing enabled: false
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29684
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29685
+base-commit: 21cadbb8f4c569e396bf02fe91dfc58be4d13d36
