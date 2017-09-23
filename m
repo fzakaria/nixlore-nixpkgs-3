@@ -1,58 +1,54 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.simanneal: init at 0.4.1
-Date: Sat, 23 Sep 2017 02:20:29 +0000
-Message-ID: <29691.patch.de1480e07997@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python.pkgs.simanneal: enable tests
+Date: Sat, 23 Sep 2017 02:20:30 +0000
+Message-ID: <29691.patch.dd9959295205@nixpkgs.nixlore.dev>
 In-Reply-To: <29691@nixpkgs.nixlore.dev>
 References: <29691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29691/commits/de1480e079974b06d41a5a8c2c3de01320833d16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29691/commits/dd9959295205489016e1877f96a0f0c83eef5743
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/simanneal/default.nix      | 19 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/python-modules/simanneal/default.nix
+ .../python-modules/simanneal/default.nix      | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/simanneal/default.nix b/pkgs/development/python-modules/simanneal/default.nix
-new file mode 100644
-index 000000000000..66a9628673b3
---- /dev/null
+index 66a9628673b3..e3f65b6660c2 100644
+--- a/pkgs/development/python-modules/simanneal/default.nix
 +++ b/pkgs/development/python-modules/simanneal/default.nix
-@@ -0,0 +1,19 @@
-+{ lib, fetchPypi, buildPythonPackage }:
-+
-+buildPythonPackage rec {
-+  pname = "simanneal";
-+  version = "0.4.1";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1ib1hv2adq6x25z13nb4s1asci6dqarpyhpdq144y2rqqff2m01x";
-+  };
-+
-+  meta = {
-+    description = "A python implementation of the simulated annealing optimization technique";
-+    homepage = https://github.com/perrygeo/simanneal;
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ veprbl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fdb65032e7bb..69508d1f5432 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19512,6 +19512,8 @@ in {
-     };
+@@ -1,19 +1,24 @@
+-{ lib, fetchPypi, buildPythonPackage }:
++{ stdenv, fetchFromGitHub, buildPythonPackage, pytest }:
+ 
+ buildPythonPackage rec {
+   pname = "simanneal";
+   version = "0.4.1";
+   name = "${pname}-${version}";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1ib1hv2adq6x25z13nb4s1asci6dqarpyhpdq144y2rqqff2m01x";
++  src = fetchFromGitHub {
++    owner = "perrygeo";
++    repo = "simanneal";
++    rev = version;
++    sha256 = "12499wvf7ii7cy8z2f1d472p7q9napg1lj0h9xx8l1mbr1hjlp3q";
    };
  
-+  simanneal = callPackage ../development/python-modules/simanneal { };
+-  meta = {
++  checkInputs = [ pytest ];
++  checkPhase = "pytest tests";
 +
-   simplebayes = buildPythonPackage rec {
-     name = "simplebayes-${version}";
-     version = "1.5.8";
++  meta = with stdenv.lib; {
+     description = "A python implementation of the simulated annealing optimization technique";
+     homepage = https://github.com/perrygeo/simanneal;
+-    license = lib.licenses.isc;
+-    maintainers = with lib.maintainers; [ veprbl ];
++    license = licenses.isc;
++    maintainers = with maintainers; [ veprbl ];
+   };
+ }
