@@ -1,48 +1,142 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
-Date: Sat, 23 Sep 2017 01:42:24 +0000
-Message-ID: <29688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ghc prebuilt: Clean up derivations ever so slightly
+Date: Sat, 23 Sep 2017 01:42:25 +0000
+Message-ID: <29688.patch.123ec88c77e2@nixpkgs.nixlore.dev>
+In-Reply-To: <29688@nixpkgs.nixlore.dev>
+References: <29688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29688/commits/123ec88c77e2369613d7b12a6d6e54fb1871dfec
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to keep these maintainable, so I slightly tweaked the style to be consistent everywhere. The new ones have relative RPATHs in `ghc-cabal` and other build-time utilities.
-
-@peti I do have some of the formatting fixes that you were unsure about before, as part of that normalizing style and methodology, so definitely waiting on your approval.
-
-Now that they are pretty close, we could make a common helper, too.
-
-Closes #19926
-
-###### Things done
-
-I've currently tested `x86_64-linux` and `x86_64-darwin`. Darwin succeeds everywhere. The new Linux ones however don't succeed with:
-```
-"utils/ghc-cabal/dist-install/build/tmp/ghc-cabal-bindist" copy libraries/ghc-prim dist-install "strip" '' '/nix/store/y1na8avj8q7jxw74nzi9xd5hmqdb65dl-ghc-7.10.3-binary' '/nix/store/y1na8avj8q7jxw74nzi9xd5hmqdb65dl-ghc-7.10.3-binary/lib/ghc-7.10.3' '/nix/store/y1na8avj8q7jxw74nzi9xd5hmqdb65dl-ghc-7.10.3-binary/share/doc/ghc/html/libraries' 'v p dyn'  
-ghc-cabal: Saved package config file body is corrupt. Try re-running the 'configure' command.
-make[1]: *** [ghc.mk:924: install_packages] Error 1
-make: *** [Makefile:24: install] Error 2
-```
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+These changes do break hashes, but are good to have everywhere for
+consistency. Plus, changing the bootstrap causes a Haskell mass rebuild
+anyways.
 ---
+ pkgs/development/compilers/ghc/6.10.2-binary.nix | 13 +++++++++----
+ pkgs/development/compilers/ghc/7.0.4-binary.nix  | 15 ++++++++-------
+ pkgs/development/compilers/ghc/7.4.2-binary.nix  | 15 ++++++++-------
+ 3 files changed, 25 insertions(+), 18 deletions(-)
 
-CC @cleverca22
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29688
-base-commit: 41aa302727b80d2c9d745f4534ed7cb4ce031a95
+diff --git a/pkgs/development/compilers/ghc/6.10.2-binary.nix b/pkgs/development/compilers/ghc/6.10.2-binary.nix
+index 84250c1a6d33..2030e0e5fc29 100644
+--- a/pkgs/development/compilers/ghc/6.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/6.10.2-binary.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   }.${stdenv.hostPlatform.system}
+     or (throw "cannot bootstrap GHC on this platform"));
+ 
+-  buildInputs = [perl];
++  nativeBuildInputs = [ perl ];
+ 
+   postUnpack =
+     # Strip is harmful, see also below. It's important that this happens
+@@ -48,9 +48,11 @@ stdenv.mkDerivation rec {
+       done
+     '';
+ 
+-  configurePhase = ''
+-    ./configure --prefix=$out --with-gmp-libraries=${stdenv.lib.getLib gmp}/lib --with-gmp-includes=${stdenv.lib.getDev gmp}/include
+-  '';
++  configurePlatforms = [ ];
++  configureFlags = [
++    "--with-gmp-libraries=${stdenv.lib.getLib gmp}/lib"
++    "--with-gmp-includes=${stdenv.lib.getDev gmp}/include"
++  ];
+ 
+   # Stripping combined with patchelf breaks the executables (they die
+   # with a segfault or the kernel even refuses the execve). (NIXPKGS-85)
+@@ -63,7 +65,10 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     # bah, the passing gmp doesn't work, so let's add it to the final package.conf in a quick but dirty way
+     sed -i "s@^\(.*pkgName = PackageName \"rts\".*\libraryDirs = \\[\)\(.*\)@\\1\"${gmp.out}/lib\",\2@" $out/lib/ghc-${version}/package.conf
++  '';
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
+     # Sanity check, can ghc create executables?
+     cd $TMP
+     mkdir test-ghc; cd test-ghc
+diff --git a/pkgs/development/compilers/ghc/7.0.4-binary.nix b/pkgs/development/compilers/ghc/7.0.4-binary.nix
+index 394e4239e9a0..918e649f8fe0 100644
+--- a/pkgs/development/compilers/ghc/7.0.4-binary.nix
++++ b/pkgs/development/compilers/ghc/7.0.4-binary.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   }.${stdenv.hostPlatform.system}
+     or (throw "cannot bootstrap GHC on this platform"));
+ 
+-  buildInputs = [perl];
++  nativeBuildInputs = [ perl ];
+ 
+   postUnpack =
+     # GHC has dtrace probes, which causes ld to try to open /usr/lib/libdtrace.dylib
+@@ -87,11 +87,11 @@ stdenv.mkDerivation rec {
+       done
+     '';
+ 
+-  configurePhase = ''
+-    ./configure --prefix=$out \
+-      --with-gmp-libraries=${gmp.out or gmp}/lib --with-gmp-includes=${gmp.dev or gmp}/include \
+-      ${stdenv.lib.optionalString stdenv.isDarwin "--with-gcc=${./gcc-clang-wrapper.sh}"}
+-  '';
++  configurePlatforms = [ ];
++  configureFlags = [
++    "--with-gmp-libraries=${stdenv.lib.getLib gmp}/lib"
++    "--with-gmp-includes=${stdenv.lib.getDev gmp}/include"
++  ] ++ stdenv.lib.optional stdenv.isDarwin "--with-gcc=${./gcc-clang-wrapper.sh}";
+ 
+   # Stripping combined with patchelf breaks the executables (they die
+   # with a segfault or the kernel even refuses the execve). (NIXPKGS-85)
+@@ -101,7 +101,8 @@ stdenv.mkDerivation rec {
+   # calls install-strip ...
+   dontBuild = true;
+ 
+-  postInstall = ''
++  doInstallCheck = true;
++  installCheckPhase = ''
+     # Sanity check, can ghc create executables?
+     cd $TMP
+     mkdir test-ghc; cd test-ghc
+diff --git a/pkgs/development/compilers/ghc/7.4.2-binary.nix b/pkgs/development/compilers/ghc/7.4.2-binary.nix
+index 9d85253f6309..4554d56d2742 100644
+--- a/pkgs/development/compilers/ghc/7.4.2-binary.nix
++++ b/pkgs/development/compilers/ghc/7.4.2-binary.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   }.${stdenv.hostPlatform.system}
+     or (throw "cannot bootstrap GHC on this platform"));
+ 
+-  buildInputs = [perl];
++  nativeBuildInputs = [ perl ];
+ 
+   postUnpack =
+     # GHC has dtrace probes, which causes ld to try to open /usr/lib/libdtrace.dylib
+@@ -92,11 +92,11 @@ stdenv.mkDerivation rec {
+       done
+     '';
+ 
+-  configurePhase = ''
+-    ./configure --prefix=$out \
+-      --with-gmp-libraries=${gmp.out or gmp}/lib --with-gmp-includes=${gmp.dev or gmp}/include \
+-      ${stdenv.lib.optionalString stdenv.isDarwin "--with-gcc=${./gcc-clang-wrapper.sh}"}
+-  '';
++  configurePlatforms = [ ];
++  configureFlags = [
++    "--with-gmp-libraries=${stdenv.lib.getLib gmp}/lib"
++    "--with-gmp-includes=${stdenv.lib.getDev gmp}/include"
++  ] ++ stdenv.lib.optional stdenv.isDarwin "--with-gcc=${./gcc-clang-wrapper.sh}";
+ 
+   # Stripping combined with patchelf breaks the executables (they die
+   # with a segfault or the kernel even refuses the execve). (NIXPKGS-85)
+@@ -114,7 +114,8 @@ stdenv.mkDerivation rec {
+     ln -s ${libiconv}/lib/libiconv.dylib utils/ghc-cabal/dist-install/build/tmp
+   '';
+ 
+-  postInstall = ''
++  doInstallCheck = true;
++  installCheckPhase = ''
+     # Sanity check, can ghc create executables?
+     cd $TMP
+     mkdir test-ghc; cd test-ghc
