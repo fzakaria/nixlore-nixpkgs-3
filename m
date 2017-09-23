@@ -1,15 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varnish: enable Darwin build
-Date: Sat, 23 Sep 2017 19:21:46 +0000
-Message-ID: <29690.merged.1506194506@nixpkgs.nixlore.dev>
-In-Reply-To: <29690@nixpkgs.nixlore.dev>
-References: <29690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] WIP: Docker runv (hypercontainer)
+Date: Sat, 23 Sep 2017 19:38:39 +0000
+Message-ID: <29713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29690
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29713
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18ee8068110e5902492ed4759157a16ceee00dca.
+###### Motivation for this change
+
+Allow to select [runv](https://github.com/hyperhq/runv) as an alternative runtime for docker.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29713
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
