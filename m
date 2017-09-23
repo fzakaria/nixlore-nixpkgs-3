@@ -1,15 +1,15 @@
-From: "cocreature" <cocreature@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjsHEAD: Bump ghcjs and ghcjs-boot revisions
-Date: Sat, 23 Sep 2017 15:46:51 +0000
-Message-ID: <29696.c331643895@nixpkgs.nixlore.dev>
-In-Reply-To: <29696@nixpkgs.nixlore.dev>
-References: <29696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: amdgpu-pro update
+Date: Sat, 23 Sep 2017 16:15:15 +0000
+Message-ID: <29698.c331647360@nixpkgs.nixlore.dev>
+In-Reply-To: <29698@nixpkgs.nixlore.dev>
+References: <29698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29696#issuecomment-331643895
-X-GitHub-Login: cocreature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29698#issuecomment-331647360
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something is broken with `old-time`. Investigating.
+I could verify that vulkan works on 32Bit and 64Bit and opengl works on 32Bit.
