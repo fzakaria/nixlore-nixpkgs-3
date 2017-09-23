@@ -1,15 +1,28 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varnish: enable Darwin build
-Date: Sat, 23 Sep 2017 02:06:40 +0000
-Message-ID: <29690.c331602892@nixpkgs.nixlore.dev>
-In-Reply-To: <29690@nixpkgs.nixlore.dev>
-References: <29690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.simanneal: init at 0.4.1
+Date: Sat, 23 Sep 2017 02:20:28 +0000
+Message-ID: <29691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29690#issuecomment-331602892
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29691
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@therealpxc, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fpletz, @garbas and @ericsagnes to be potential reviewers.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29691
+base-commit: d6879f930a97648113f7b4a03c04c9a4ce17c2d9
