@@ -1,27 +1,32 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wip: amdgpu-pro update
-Date: Sat, 23 Sep 2017 15:06:13 +0000
-Message-ID: <29698.c331641444@nixpkgs.nixlore.dev>
-In-Reply-To: <29698@nixpkgs.nixlore.dev>
-References: <29698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] watson-ruby: init at 1.6.3
+Date: Sat, 23 Sep 2017 15:06:34 +0000
+Message-ID: <29702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29698#issuecomment-331641444
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29702
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An error message I got during installation
-```
-gzipping man pages under /nix/store/mip7237f50sxmqxf78hdc1s228bvwfw1-amdgpu-pro-17.30-4.10.16/share/man/
-stripping (with flags -S) in /nix/store/mip7237f50sxmqxf78hdc1s228bvwfw1-amdgpu-pro-17.30-4.10.16/lib  /nix/store/mip7237f50sxmqxf78hdc1s228bvwfw1-amdgpu-pro-17.30-4.10.16/bin
-patching script interpreter paths in /nix/store/mip7237f50sxmqxf78hdc1s228bvwfw1-amdgpu-pro-17.30-4.10.16
-/nix/store/mip7237f50sxmqxf78hdc1s228bvwfw1-amdgpu-pro-17.30-4.10.16/bin/amdgpu-pro-px: interpreter directive changed from "/bin/bash" to "/nix/store/m2yxakijvp9db943qf8a0qbchyyg3dsn-bash-4.4-p12/bin/bash"
-checking for references to /tmp/nix-build-amdgpu-pro-17.30-4.10.16.drv-0 in /nix/store/mip7237f50sxmqxf78hdc1s228bvwfw1-amdgpu-pro-17.30-4.10.16...
-Can't open /nix/store/mip7237f50sxmqxf78hdc1s228bvwfw1-amdgpu-pro-17.30-4.10.16/lib/libgbm_amdgpu.so.1.0.0: No such file or directory.
-Can't open /nix/store/mip7237f50sxmqxf78hdc1s228bvwfw1-amdgpu-pro-17.30-4.10.16/lib/libkms_amdgpu.so.1.0.0: No such file or directory.
-building path(s) ‘/nix/store/jp05d74byxpdk11b1164zs06xr9gyd8y-firmware’
-```
+###### Motivation for this change
+Package the inline issue manager [Watson](http://goosecode.com/watson/)
 
-I don't know if it's important but I thought I paste it here before rebooting.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29702
+base-commit: b986c8e510e1b21d946b83b8c882d52c0b6b5368
