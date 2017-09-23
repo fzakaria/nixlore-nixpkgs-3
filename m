@@ -1,17 +1,17 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "Sophia-Gold" <Sophia-Gold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: OracleJDK8distro defaults to 141 instead of 144 / Packaging of OracleJDK9distro
-Date: Sat, 23 Sep 2017 05:54:39 +0000
-Message-ID: <29675.c331612990@nixpkgs.nixlore.dev>
+Date: Sat, 23 Sep 2017 06:07:42 +0000
+Message-ID: <29675.c331613523@nixpkgs.nixlore.dev>
 In-Reply-To: <29675@nixpkgs.nixlore.dev>
 References: <29675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29675#issuecomment-331612990
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29675#issuecomment-331613523
+X-GitHub-Login: Sophia-Gold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right I forgot I could just see your configuration.nix at https://github.com/Sophia-Gold/configuration.nix/blob/master/configuration.nix, so just put the `oraclejdk8 = let` part (so up to the `});` line) after [line 71](https://github.com/Sophia-Gold/configuration.nix/blob/5e724805fdd76c21b994806adcec68dabf8a99c9/configuration.nix#L71).
+Right, my question was essentially just whether that was okay. It's worth pointing out that no one ever really learns the Nix language, which most of the time is fine, but every once in a while I get thrown by a line like `super: let self = super.pkgs`. And this especially makes it difficult for me to contribute without handholding after I break tests, for example submitting a PR for OracleJDK9...
 
-Do you see how that works now? Like, your `nixpkgs.config.packageOverrides` should now have a `myHaskellEnv` attribute, and a `oraclejdk8` attribute.
+Anyway, I regret to say `nixos-rebuild switch` still throws the same error. I've tried both `nix-store` and `nix-prefetch-url` with the manually downloaded 144, but it still wants 141.
