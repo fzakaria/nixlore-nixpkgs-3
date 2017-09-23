@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: collision between texlive and asymptote
-Date: Sat, 23 Sep 2017 17:29:27 +0000
-Message-ID: <29671.c331655370@nixpkgs.nixlore.dev>
-In-Reply-To: <29671@nixpkgs.nixlore.dev>
-References: <29671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encrypted devices: add label set assertion
+Date: Sat, 23 Sep 2017 18:01:46 +0000
+Message-ID: <29651.r64744814@nixpkgs.nixlore.dev>
+In-Reply-To: <29651@nixpkgs.nixlore.dev>
+References: <29651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29671#issuecomment-331655370
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29651#pullrequestreview-64744814
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked to release branches, too
+Approved.
+
+LGTM
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
