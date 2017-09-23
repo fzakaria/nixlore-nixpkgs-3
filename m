@@ -1,23 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] oslo-config: fix build
-Date: Sat, 23 Sep 2017 13:26:13 +0000
-Message-ID: <29602.c331635934@nixpkgs.nixlore.dev>
-In-Reply-To: <29602@nixpkgs.nixlore.dev>
-References: <29602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release-notes: MySQL declarative users/databases
+Date: Sat, 23 Sep 2017 13:56:19 +0000
+Message-ID: <29695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29602#issuecomment-331635934
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29695
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@makefu sometimes you need to clear `~/.nox` when that happens. I use my own script, [niff](https://github.com/FRidh/niff), to determine what packages were changed.
+Documents a possible migration step required to use the new options.
 
-You could run e.g. `niff pr 29602` in which case it compares your branch to the branch the PR is made against. Therefore, don't forget to rebase.
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [X] Tested building manual `nix-build nixos/release.nix -A manual.x86_64-linux`
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-To also build the changes
-```
-nix-shell -p niff # its available in unstable and 17.09
-nix-build -k $(niff pr 29602 --output=attrs)
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29695
+base-commit: d6879f930a97648113f7b4a03c04c9a4ce17c2d9
