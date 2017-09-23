@@ -1,17 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
-Date: Sat, 23 Sep 2017 14:11:26 +0000
-Message-ID: <29688.r64740409@nixpkgs.nixlore.dev>
-In-Reply-To: <29688@nixpkgs.nixlore.dev>
-References: <29688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcjsHEAD: bump ghcjs shims
+Date: Sat, 23 Sep 2017 14:15:20 +0000
+Message-ID: <29586.merged.1506176120@nixpkgs.nixlore.dev>
+In-Reply-To: <29586@nixpkgs.nixlore.dev>
+References: <29586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29688#pullrequestreview-64740409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29586
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I am all for adding the new builds, and I am completely against modifying the existing builds.
+Merged into master as fc2c9949919b3053b9983fa3b6d8e337c5acff5b.
