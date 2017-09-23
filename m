@@ -1,33 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] termite: fix fonts in wayland
-Date: Sat, 23 Sep 2017 16:41:38 +0000
-Message-ID: <29706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] termite: fix fonts in wayland
+Date: Sat, 23 Sep 2017 16:41:39 +0000
+Message-ID: <29706.patch.42dcf914d13e@nixpkgs.nixlore.dev>
+In-Reply-To: <29706@nixpkgs.nixlore.dev>
+References: <29706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29706/commits/42dcf914d13e16df9180cf9b270211263c4de88f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fonts in termite are broken when running under wayland. This PR fixes that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/termite/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29706
-base-commit: 08b09fdc5cff4249c9986f2403d2e4cea6e62feb
+diff --git a/pkgs/applications/misc/termite/default.nix b/pkgs/applications/misc/termite/default.nix
+index 837d736d10dd..9aba91ba5411 100644
+--- a/pkgs/applications/misc/termite/default.nix
++++ b/pkgs/applications/misc/termite/default.nix
+@@ -19,6 +19,8 @@ let
+ 
+     buildInputs = [ pkgconfig vte gtk3 ncurses ];
+ 
++    nativeBuildInputs = [ makeWrapper ];
++
+     outputs = [ "out" "terminfo" ];
+ 
+     postInstall = ''
+@@ -27,6 +29,9 @@ let
+ 
+       mkdir -p $out/nix-support
+       echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
++
++      wrapProgram $out/bin/termite \
++        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
+     '';
+ 
+     meta = with stdenv.lib; {
