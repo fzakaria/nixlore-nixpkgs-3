@@ -1,35 +1,43 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Python fixes for release 17.09
-Date: Sat, 23 Sep 2017 15:40:55 +0000
-Message-ID: <29705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bokeh: 0.12.7 -> 0.12.9
+Date: Sat, 23 Sep 2017 15:40:56 +0000
+Message-ID: <29705.patch.dde094f83645@nixpkgs.nixlore.dev>
+In-Reply-To: <29705@nixpkgs.nixlore.dev>
+References: <29705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29705/commits/dde094f8364514b5d94025d9a0af0c558c21e25a
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes for https://github.com/NixOS/nixpkgs/issues/28643
-
-Can also be cherry-picked into master after.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/bokeh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29705
-base-commit: bfbbfa09e129eed37fa07e3c32f223178711e7d4
+diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
+index 43c176a09ec6..a1ae95e6d5d5 100644
+--- a/pkgs/development/python-modules/bokeh/default.nix
++++ b/pkgs/development/python-modules/bokeh/default.nix
+@@ -34,11 +34,11 @@
+ buildPythonPackage rec {
+   pname = "bokeh";
+   name = "${pname}${version}";
+-  version = "0.12.7";
++  version = "0.12.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2c42c95bf1a418c758dbff8446b4f5e5fc72ac10ea5da4e6b5010067396d0880";
++    sha256 = "00jx3yycy6fziihz45hwj1dsh520h3vmypp28mw0877rxpxl2yxg";
+   };
+ 
+   disabled = isPyPy;
+@@ -79,4 +79,4 @@ buildPythonPackage rec {
+     homepage = "http://github.com/bokeh/bokeh";
+     license = lib.licenses.bsd3;
+   };
+-}
+\ No newline at end of file
++}
