@@ -1,46 +1,15 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "Sophia-Gold" <Sophia-Gold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: X Windows freezes on launch since upgrading to 17.03
-Date: Sat, 23 Sep 2017 05:43:12 +0000
-Message-ID: <29290.c331612554@nixpkgs.nixlore.dev>
+Date: Sat, 23 Sep 2017 05:58:34 +0000
+Message-ID: <29290.c331613142@nixpkgs.nixlore.dev>
 In-Reply-To: <29290@nixpkgs.nixlore.dev>
 References: <29290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29290#issuecomment-331612554
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29290#issuecomment-331613142
+X-GitHub-Login: Sophia-Gold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> launch into xterm
-
-I keep getting a bit confused, you mean launched into X right? Because xterm is the terminal emulator. But anyways, so if packagekit is related to gnome, but if the issue still happens with just:
-
-``` nix
-{
-  services.xserver = {
-    enable = true;
-    layout = "us";
-  };
-}
-```
-
-which should not be using gnome at all, then packagekit should not be the cause to your freezing problem.
-
-> Fwiw, the issue I linked to above
-
-Oh right I missed this :see_no_evil:, so packagekit does have a Nix backend. So I guess to disable it you could also try:
-
-``` nix
-{
-  nixpkgs.config.packageOverrides = pkgs: {
-    packagekit = pkgs.packagekitoverride {
-      enableNixBackend = false;
-    };
-  };
-}
-```
-
-> Now that I'm starting to realize commenting things out and then rebuilding often doesn't delete everything they've installed I wonder if that could be it.
-
-I'm assuming you're referring to unused `/nix/store` paths? (i.e. the garbage that can be collected with `nix-collect-garbage`.) That shouldn't be an issue at all. In fact, this not being an issue is like the whole point of declarative configuration. :stuck_out_tongue:
+I was referring to things like how in the issue I linked to about xmonad it appeared to be the config file, ~/.xmonad, hanging around that was causing the problem so it seems like sometimes one does need to manually clean things. At least this is my current hypothesis to explain why the fact that xterm freezes after loading could be due having once built gdm or PackageKit or whatever else. Otherwise, I truly have no idea what's going on here.
