@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/release-notes: MySQL declarative users/databases
-Date: Sat, 23 Sep 2017 13:57:37 +0000
-Message-ID: <29695.rc140634001@nixpkgs.nixlore.dev>
-In-Reply-To: <29695.patch.c2dfe1e87be4@nixpkgs.nixlore.dev>
-References: <29695@nixpkgs.nixlore.dev> <29695.patch.c2dfe1e87be4@nixpkgs.nixlore.dev>
+Date: Sat, 23 Sep 2017 14:07:53 +0000
+Message-ID: <29695.rc140634249@nixpkgs.nixlore.dev>
+In-Reply-To: <29695.rc140634001@nixpkgs.nixlore.dev>
+References: <29695@nixpkgs.nixlore.dev> <29695.rc140634001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29695#discussion_r140634001
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29695#discussion_r140634249
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +<programlisting language="sql">
 > +DROP USER 'root'@'localhost';
 
-FWIW you don't need to drop the localhost user prior to creating the % user.
+Very good point, have updated the text/sql.
