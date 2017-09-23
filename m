@@ -1,16 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error in texlive-combined-2016
-Date: Wed, 20 Sep 2017 16:25:49 +0000
-Message-ID: <25061.c330906497@nixpkgs.nixlore.dev>
-In-Reply-To: <25061@nixpkgs.nixlore.dev>
-References: <25061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
+Date: Sat, 23 Sep 2017 11:03:22 +0000
+Message-ID: <25426.c331626847@nixpkgs.nixlore.dev>
+In-Reply-To: <25426@nixpkgs.nixlore.dev>
+References: <25426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25061#issuecomment-330906497
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#issuecomment-331626847
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sid-kap `texlinks.sh` is in tetex package: https://www.ctan.org/pkg/tetex
-Inherited by scheme-medium from collection-basic.
+ping @matejc, does the e2e test run on your machine?
