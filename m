@@ -1,34 +1,32 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggested nox-review invocation in the PR template doesn't work
-Date: Sat, 23 Sep 2017 02:02:46 +0000
-Message-ID: <29684.c331602406@nixpkgs.nixlore.dev>
-In-Reply-To: <29684@nixpkgs.nixlore.dev>
-References: <29684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] varnish: enable Darwin build
+Date: Sat, 23 Sep 2017 02:06:37 +0000
+Message-ID: <29690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29684#issuecomment-331602406
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29690
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@madjar could that be caused by the last upgrade (#29477)?
+###### Motivation for this change
+I want to use varnish with Nix on Darwin :-)
 
-Seems like `wip` changed to `_` for some reason:
-```bash
-[nix-shell]$ nox-review --help
-Usage: nox-review [OPTIONS] COMMAND [ARGS]...
+###### Things done
 
-  Review a change by building the touched commits
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Options:
-  -k, --keep-going  Keep going in case of failed builds
-  --dry-run         Don't actually build packages, just print the commands
-                    that would have been run
-  --help            Show this message and exit.
+---
 
-Commands:
-  _   difference between working tree and a commit
-  pr  changes in a pull request
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29690
+base-commit: 21cadbb8f4c569e396bf02fe91dfc58be4d13d36
