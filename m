@@ -1,41 +1,33 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] docker service: remove libvirt
-Date: Sat, 23 Sep 2017 19:38:43 +0000
-Message-ID: <29713.patch.bde83ae5b1c5@nixpkgs.nixlore.dev>
-In-Reply-To: <29713@nixpkgs.nixlore.dev>
-References: <29713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-web: 0.12.5 -> 0.12.6
+Date: Sat, 23 Sep 2017 19:41:11 +0000
+Message-ID: <29714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29713/commits/bde83ae5b1c56b01edcadeecf48b2e1eca62c6c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29714
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/docker.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-index 7f2ac5080f3b..d8157fdab31b 100644
---- a/nixos/modules/virtualisation/docker.nix
-+++ b/nixos/modules/virtualisation/docker.nix
-@@ -167,7 +167,7 @@ in
- 
-         driver = mkOption {
-           # See: https://github.com/hyperhq/runv/blob/master/driverloader/driverloader_linux.go
--          type = types.enum [ "libvirt" "kvm" "qemu" ]; #TODO: Implement all drivers
-+          type = types.enum [ "kvm" "qemu" ]; #TODO: Implement all drivers: libvirt, xenpv, xen, kvmtool
-           default = "qemu";
-           description = ''The driver to be used by runv.'';
-         };
-@@ -218,7 +218,8 @@ in
-           ];
-         };
-         path = [ pkgs.kmod ] ++
--               (optional (builtins.any (x: cfg.runtime.runv.driver == x) [ "qemu" "kvm" ]) pkgs.qemu_kvm) ++
-+               (optional (cfg.runtime.runv.driver == "kvm") pkgs.qemu_kvm) ++
-+               (optional (cfg.runtime.runv.driver == "qemu") pkgs.qemu) ++
-                (optional (cfg.storageDriver == "zfs") pkgs.zfs);
-       };
- 
+Another path release from upstream.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29714
+base-commit: 18ee8068110e5902492ed4759157a16ceee00dca
