@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libc++3.7: fix to use with clang 3.9
-Date: Fri, 22 Sep 2017 12:57:56 +0000
-Message-ID: <21541.c331439309@nixpkgs.nixlore.dev>
-In-Reply-To: <21541@nixpkgs.nixlore.dev>
-References: <21541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npm module: add npm module for global npm config
+Date: Sat, 23 Sep 2017 18:35:37 +0000
+Message-ID: <21077.c331661568@nixpkgs.nixlore.dev>
+In-Reply-To: <21077@nixpkgs.nixlore.dev>
+References: <21077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21541#issuecomment-331439309
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21077#issuecomment-331661568
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CMCDragonkai 
-They say you can: https://root.cern.ch/cling
-I have not tried myself though.
+Trailing whitespaces fixed, tnx, i'm merging!
