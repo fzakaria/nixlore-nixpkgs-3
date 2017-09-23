@@ -1,47 +1,37 @@
-From: "berdario" <berdario@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pdftk on Darwin
-Date: Sat, 23 Sep 2017 19:50:31 +0000
-Message-ID: <29715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbfs: 20170429.44efa06 -> 20170922.f76290
+Date: Sat, 23 Sep 2017 20:03:19 +0000
+Message-ID: <29716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29715
-X-GitHub-Login: berdario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29716
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+kbfs was not working with the lastest keybase update
+(https://github.com/NixOS/nixpkgs/commit/ef3cb5cc4750114a90ade7c0ea17f6967d01df39).
 
-This is just to note down a couple of things that I found:
+We should enforce update of keybase/keybase-ui and kbfs (like done here:
+https://github.com/NixOS/nixpkgs/commit/f74a1e6bcb982ad423075bba28fa888f78dfa152)
+all together to avoid API problems.
 
-We are currently shipping GCJ built on GCC 4.9. Updating it to GCC 6.4 makes it build on Darwin.
-The only dependency that truly needs GCJ is Pdftk (Rhino can just run on the OpenJDK).
+###### Things done
 
-The latest version of Pdftk is 2.0.2, its source has been released in July 2013
-
-Reverse deps of Pdftk are Impressive (presentation tool, latest release in 2015), diffoscope (optional dependecy), mwlib (python software to convert from mediawiki to formats like pdf, latest release in 2014)
-
-GCC dropped support for GCJ in GCC7, and thus (even on Linux) we might eventually drop pdftk in a few years, luckily the only actively developed dependency (diffoscope) seems to have it only as an optional dependency.
-
-I attempted to build Pdftk on Darwin, but it's failing due to it being unable to find ecj1 and gcjh.
-
-The former might be the eclipse compiler (but it's not available when building gcj4.9 on Linux, either) and it's not clear if it's truly included with GCC (I'd be surprised). The latter is a binary that would generate header files. To check if it's missing from GCJ6, we should rebuild it on Linux.
-
-[Here's a page](https://stackoverflow.com/questions/32505951/pdftk-server-on-os-x-10-11) with discussion on difficulties (and workarounds and alternatives) with the installation of pdtk on Macos
-
-To get it working on [Homebrew others are relying on](https://github.com/turforlag/homebrew-cervezas/blob/master/pdftk.rb) the prebuilt binary downloaded directly from upstream.
-
-### Steps to reproduce
-
-Once bumped version of gcj
-
-    nix-build -A pdftk
-
-## Technical details
-
-* System: Macos 10.12.6
-* Nix version: 1.11.14
-* Nixpkgs version: f7d7c7bedfa54b97420
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29715
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29716
+base-commit: 09a09c892c117513671f61489fb2ad51336d3966
