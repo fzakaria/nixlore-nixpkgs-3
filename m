@@ -1,15 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-vconsole-setup: remove workaround
-Date: Sat, 23 Sep 2017 12:11:36 +0000
-Message-ID: <29576.c331629964@nixpkgs.nixlore.dev>
-In-Reply-To: <29576@nixpkgs.nixlore.dev>
-References: <29576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testssl.sh: init at 2.9.5-1
+Date: Sat, 23 Sep 2017 12:14:38 +0000
+Message-ID: <29694.rc140632283@nixpkgs.nixlore.dev>
+In-Reply-To: <29694.patch.02d9d40d99d5@nixpkgs.nixlore.dev>
+References: <29694@nixpkgs.nixlore.dev> <29694.patch.02d9d40d99d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29576#issuecomment-331629964
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29694#discussion_r140632283
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not working for me. When I enabled this config my xwindow crashed. When I retried is started flashing.
+> diff --git a/pkgs/applications/networking/testssl/default.nix b/pkgs/applications/networking/testssl/default.nix
+> @@ -0,0 +1,51 @@
+> +{ stdenv, fetchFromGitHub, pkgs, lib }:
+
+Please do not pass all of `pkgs`, instead declare each parameter you need directly. Also note that `lib` is typically accessed via `stdenv.lib`.
