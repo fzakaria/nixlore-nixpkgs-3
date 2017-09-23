@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
-Date: Sat, 23 Sep 2017 14:57:10 +0000
-Message-ID: <29688.r64741457@nixpkgs.nixlore.dev>
-In-Reply-To: <29688@nixpkgs.nixlore.dev>
-References: <29688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: 17.3 -> 17.4
+Date: Sat, 23 Sep 2017 14:59:46 +0000
+Message-ID: <29683.merged.1506178786@nixpkgs.nixlore.dev>
+In-Reply-To: <29683@nixpkgs.nixlore.dev>
+References: <29683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29688#pullrequestreview-64741457
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29683
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: peti <peti@users.noreply.github.com>
+Merged into master as 694e7e08d65d6d66b5e50a02c7a329ecec598f3c.
