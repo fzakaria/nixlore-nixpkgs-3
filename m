@@ -1,15 +1,15 @@
-From: "winniequinn" <winniequinn@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: use aspcud on darwin
-Date: Sat, 23 Sep 2017 22:43:49 +0000
-Message-ID: <29336.c331674512@nixpkgs.nixlore.dev>
-In-Reply-To: <29336@nixpkgs.nixlore.dev>
-References: <29336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesos: 1.1.1 -> 1.4.0
+Date: Sun, 24 Sep 2017 02:11:09 +0000
+Message-ID: <29515.c331681856@nixpkgs.nixlore.dev>
+In-Reply-To: <29515@nixpkgs.nixlore.dev>
+References: <29515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29336#issuecomment-331674512
-X-GitHub-Login: winniequinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29515#issuecomment-331681856
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `csv` issues have been fixed in 1e9deaad661. I will create a new PR.
+Successful Build! Pinging maintainers @cstrahan @kevincox @offlinehacker for testing and review.
