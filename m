@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3: only maintain single GNOME 3 package set
-Date: Sun, 24 Sep 2017 11:16:09 +0000
-Message-ID: <29397.c331703117@nixpkgs.nixlore.dev>
-In-Reply-To: <29397@nixpkgs.nixlore.dev>
-References: <29397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spideroak: 6.0.1 -> 6.1.9
+Date: Sun, 24 Sep 2017 12:36:47 +0000
+Message-ID: <29482.merged.1506256607@nixpkgs.nixlore.dev>
+In-Reply-To: <29482@nixpkgs.nixlore.dev>
+References: <29482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29397#issuecomment-331703117
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29482
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should this be cherry-picked for 17.09? /cc @globin
+Merged into master as 83ff400ac1477d92ceef04f6f8accd5e3e408424.
