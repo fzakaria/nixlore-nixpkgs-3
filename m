@@ -1,44 +1,112 @@
-From: "stesie" <stesie@users.noreply.github.com>
+From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] V8 6.2.414.15
-Date: Sun, 24 Sep 2017 10:02:22 +0000
-Message-ID: <29726@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] gn: init at 0.0.0.20170629
+Date: Sun, 24 Sep 2017 10:02:23 +0000
+Message-ID: <29726.patch.665918c24a33@nixpkgs.nixlore.dev>
+In-Reply-To: <29726@nixpkgs.nixlore.dev>
+References: <29726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29726/commits/665918c24a33d6a9c46d036352ee2b0c85c8d6ac
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Current version of V8 shipped with NixOS 5.4 is pretty old, actually it was published a year ago.
-Since then updating was problematic, since upstream changed from Gyp to GN build system
-
-This pull request packages GN (again, it was included once and then removed) and introduces a new package `v8_6_x` which packages current V8 version from Chromium/V8 beta release channel -- currently version 6.2.414.15
-
-I also added a little `update.sh` shell script that updates the package recipe to latest V8 dependencies so future updates should be way easier
-
-###### Caveats
-
-The reason for me adding a new package and not simply upgrading "v8" was that due to re-packaging currently two features are lost, that the old package had
-* `static` flag, to trigger static compilation & linking
-* macOS support, can't test that as I don't have Mac hardware at hand
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/gn/default.nix       | 73 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/gn/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29726
-base-commit: 6ef8cad2a7683e933411a3ff1c1cb70c4e45032b
+diff --git a/pkgs/development/tools/build-managers/gn/default.nix b/pkgs/development/tools/build-managers/gn/default.nix
+new file mode 100644
+index 000000000000..99215c0818d4
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/gn/default.nix
+@@ -0,0 +1,73 @@
++{ stdenv, lib, fetchgit, fetchurl, libevent, ninja, python }:
++
++let
++  depsGit = {
++    "tools/gn" = fetchgit {
++      url = "https://chromium.googlesource.com/chromium/src/tools/gn";
++      rev = "d0c518db129975ce88ff1de26c857873b0619c4b";
++      sha256 = "0l15vzmjyx6bwlz1qhn3fy7yx3qzzxr3drnkj3l0p0fmyxza52vx";
++    };
++    "base" = fetchgit {
++      url = "https://chromium.googlesource.com/chromium/src/base";
++      rev = "bc6e3ce8ca01b894751e1f7b22b561e3ae2e7f17";
++      sha256 = "1yl49v6nxbrfms52xf7fiwh7d4301m2aj744pa3hzzh989c5j6g5";
++    };
++    "build" = fetchgit {
++      url = "https://chromium.googlesource.com/chromium/src/build";
++      rev = "e934a19ae908081fba13769924e4ea45a7a451ce";
++      sha256 = "0jhy418vaiin7djg9zvk83f8zhasigki4442x5j7gkmgmgmyc4am";
++    };
++    "config" = fetchgit {
++      url = "https://chromium.googlesource.com/chromium/src/build/config";
++      rev = "df16c6a2c070704b0a25efe46ee9af16de1e65b3";
++      sha256 = "1x18syzz1scwhd8lf448hy5lnfpq118l403x9qmwm0np318w09wg";
++    };
++    "testing/gtest" = fetchgit {
++      url = "https://chromium.googlesource.com/chromium/testing/gtest";
++      rev = "585ec31ea716f08233a815e680fc0d4699843938";
++      sha256 = "0csn1cza66851nmxxiw42smsm3422mx67vcyykwn0a71lcjng6rc";
++    };
++  };
++
++in
++  stdenv.mkDerivation rec {
++    name = "gn";
++    version = "0.0.0.20170629";
++    sourceRoot = ".";
++
++    unpackPhase = ''
++      ${lib.concatStringsSep "\n" (
++        lib.mapAttrsToList (n: v: ''
++          mkdir -p $sourceRoot/${n}
++          cp -r ${v}/* $sourceRoot/${n}
++        '') depsGit)}
++    '';
++
++    postPatch = ''
++      # Patch out Chromium-bundled libevent
++      chmod u+w tools/gn/bootstrap tools/gn/bootstrap/bootstrap.py
++      sed -i -e '/static_libraries.*libevent/,/^ *\]\?[})]$/d' \
++          tools/gn/bootstrap/bootstrap.py
++    '';
++
++    NIX_LDFLAGS = "-levent";
++
++    nativeBuildInputs = [ ninja python ];
++    buildInputs = [ libevent ];
++
++    buildPhase = ''
++      python tools/gn/bootstrap/bootstrap.py -s
++    '';
++
++    installPhase = ''
++      install -vD out/Release/gn "$out/bin/gn"
++    '';
++
++    meta = with stdenv.lib; {
++      description = "A meta-build system that generates NinjaBuild files";
++      homepage = https://chromium.googlesource.com/chromium/src/tools/gn;
++      license = licenses.bsd3;
++      platforms = platforms.linux;
++      maintainers = [ maintainers.stesie ];
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2b05d1d345c9..31c5219b0f15 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7283,6 +7283,8 @@ with pkgs;
+ 
+   ninja = callPackage ../development/tools/build-managers/ninja { };
+ 
++  gn = callPackage ../development/tools/build-managers/gn { };
++
+   nixbang = callPackage ../development/tools/misc/nixbang {
+       pythonPackages = python3Packages;
+   };
