@@ -1,32 +1,21 @@
-From: "William Casarin" <jb55@jb55.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swift: remove me as maintainer
-Date: Sun, 24 Sep 2017 19:24:09 +0000
-Message-ID: <29752.patch.cd4eba7c0eeb@nixpkgs.nixlore.dev>
-In-Reply-To: <29752@nixpkgs.nixlore.dev>
-References: <29752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysqlBackup service: Grant privileges to backup user
+Date: Sun, 24 Sep 2017 19:30:32 +0000
+Message-ID: <29703.r64770350@nixpkgs.nixlore.dev>
+In-Reply-To: <29703@nixpkgs.nixlore.dev>
+References: <29703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29752/commits/cd4eba7c0eeb2977270c23bedd9b6e1e707e7ca2
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29703#pullrequestreview-64770350
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use this anymore
----
- pkgs/development/compilers/swift/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Happy to see `ensureUsers` in action! 😄 
 
-diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-index 96b22b630f4f..6cc9f372b978 100644
---- a/pkgs/development/compilers/swift/default.nix
-+++ b/pkgs/development/compilers/swift/default.nix
-@@ -259,7 +259,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "The Swift Programming Language";
-     homepage = https://github.com/apple/swift;
--    maintainers = with maintainers; [ jb55 dtzWill ];
-+    maintainers = with maintainers; [ dtzWill ];
-     license = licenses.asl20;
-     # Swift doesn't support 32bit Linux, unknown on other platforms.
-     platforms = [ "x86_64-linux" ];
+My main concern is that it doesn't make much sense to reduce the permissions of the backup user, which is still set by the script to default to the mysql user – which has, by definition, total control of the database regardless of its mysql permissions.
+
+I'd vote for creating a special backup user by default and use that, and do it now when the script is unbroken for making this a “non-breaking” change. 🤔 This would also have the benefit of being able to allow ssh logins for that backup user to pull the backups to a remote location, without giving them any permissions over the mysql daemon.
+
+I'd also avoid to invest too much time into the cron stuff, as https://github.com/fadenb/nixpkgs/commit/4c90ea324e3b234675ef2cb65ec120f1b0e1ecfe (from #29031) is essentially ready for being merged from my point of view.
