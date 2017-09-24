@@ -1,23 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysqlBackup service: Grant privileges to backup user
-Date: Sun, 24 Sep 2017 15:02:43 +0000
-Message-ID: <29703.rc140658714@nixpkgs.nixlore.dev>
-In-Reply-To: <29703.patch.a44e3b7ec735@nixpkgs.nixlore.dev>
-References: <29703@nixpkgs.nixlore.dev> <29703.patch.a44e3b7ec735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 1.1.22 -> 1.1.23
+Date: Sun, 24 Sep 2017 15:02:55 +0000
+Message-ID: <29729.merged.1506265375@nixpkgs.nixlore.dev>
+In-Reply-To: <29729@nixpkgs.nixlore.dev>
+References: <29729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29703#discussion_r140658714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29729
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/mysql-backup.nix b/nixos/modules/services/backup/mysql-backup.nix
-> @@ -9,7 +9,7 @@ let
->    cfg = config.services.mysqlBackup ;
->    location = cfg.location ;
->    mysqlBackupCron = db : ''
-> -    ${cfg.period} ${cfg.user} ${mysql}/bin/mysqldump ${if cfg.singleTransaction then "--single-transaction" else ""} ${db} | ${gzip}/bin/gzip -c > ${location}/${db}.gz
-> +    ${cfg.period} ${cfg.user} ${mysql}/bin/mysqldump -u ${cfg.user} ${if cfg.singleTransaction then "--single-transaction" else ""} ${db} | ${gzip}/bin/gzip -c > ${location}/${db}.gz
-
-How does authentication works in this case?
+Merged into master as 6a4deb52d1a96675402f09f357d1b965a4ffd1bd.
