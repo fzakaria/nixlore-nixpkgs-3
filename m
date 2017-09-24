@@ -1,36 +1,44 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Dockerfile, which builds docker with nix package manager
-Date: Fri, 01 Sep 2017 02:28:21 +0000
-Message-ID: <4642.c326471433@nixpkgs.nixlore.dev>
-In-Reply-To: <4642@nixpkgs.nixlore.dev>
-References: <4642@nixpkgs.nixlore.dev>
+Subject: Re: `boot.cleanTmpDir=true` removes files in /tmp too late
+Date: Sun, 24 Sep 2017 16:17:53 +0000
+Message-ID: <4825.c331720440@nixpkgs.nixlore.dev>
+In-Reply-To: <4825@nixpkgs.nixlore.dev>
+References: <4825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4642#issuecomment-326471433
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4825#issuecomment-331720440
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using a very simple Dockerfile, I get an error that seems to indicate `/bin/sh` does not exist.
+I have a draft of a possible fix here https://github.com/rvl/nixpkgs/commit/70383fc3d18dd3247e431ae15744dbca6021ce53 but I think we all agree it would be preferable to fix NixOps so that the NixOS systemd patch can be removed.
 
+However I can't reproduce the problem. Here is my deployment:
+```nix
+{
+  network.description = "Test #4825";
 
-```
-FROM offlinehacker/nixos
-COPY *.nix /etc/nixos/
-RUN "nixos-rebuild switch --upgrade"
-```
+  testserver =
+    { config, pkgs, ... }:
+    {
+      deployment.targetEnv = "virtualbox";
+      deployment.virtualbox.memorySize = 1024; # megabytes
+      deployment.virtualbox.headless = true;
+      virtualisation.virtualbox.guest.enable = true;
 
+      # deploy the test key
+      deployment.keys.secret.text = "secret";
+
+      # uses systemd-tmpfiles
+      boot.cleanTmpDir = true;
+
+      # reverses nixos patch to systemd
+      systemd.services = {
+        systemd-tmpfiles-setup.before = [ "sysinit.target" ];
+        systemd-update-utmp.after = [ "systemd-tmpfiles-setup.service" ];
+      };
+    };
+}
 ```
-$ docker build -t nixos:testing0 -f NixOS .                                                                                                                                                                                                                                                                                                                                                                       
-Sending build context to Docker daemon  14.34kB
-Step 1/3 : FROM offlinehacker/nixos
- ---> 65f8b74f4779
-Step 2/3 : COPY *.nix /etc/nixos/
- ---> 4543000ca04b
-Removing intermediate container de86ee1dd67c
-Step 3/3 : RUN "nixos-rebuild switch --upgrade"
- ---> Running in 671ac3ef975d
-container_linux.go:262: starting container process caused "exec: \"/bin/sh\": stat /bin/sh: no such file or directory"
-oci runtime error: container_linux.go:262: starting container process caused "exec: \"/bin/sh\": stat /bin/sh: no such file or directory"
-```
+After deploying this and ssh'ing into testserver, I see that the test key is correctly installed. What would I need to do to trigger the nixops send-keys problem? @edolstra
