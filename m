@@ -1,31 +1,35 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] assertion should check for encrypted.label of the defined fileSystem
-Date: Sun, 24 Sep 2017 23:38:52 +0000
-Message-ID: <29756.patch.68889bdd1de4@nixpkgs.nixlore.dev>
-In-Reply-To: <29756@nixpkgs.nixlore.dev>
-References: <29756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix tests for Sshuttle on Darwin.
+Date: Sun, 24 Sep 2017 23:54:07 +0000
+Message-ID: <29757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29756/commits/68889bdd1de49608dddb8eb2b19ad67d61819d71
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29757
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/encrypted-devices.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/encrypted-devices.nix b/nixos/modules/tasks/encrypted-devices.nix
-index fa0abb43c0ce..6bbf335e7db7 100644
---- a/nixos/modules/tasks/encrypted-devices.nix
-+++ b/nixos/modules/tasks/encrypted-devices.nix
-@@ -57,7 +57,7 @@ in
- 
-   config = mkIf anyEncrypted {
-     assertions = map (dev: {
--      assertion = dev.label != null;
-+      assertion = dev.encrypted.label != null;
-       message = ''
-         The filesystem for ${dev.mountPoint} has encrypted.enable set to true, but no encrypted.label set
-       '';
+Tests for sshuttle are failing: https://hydra.nixos.org/build/60669852
+
+I also opened another PR upstream for it https://github.com/sshuttle/sshuttle/pull/170
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29757
+base-commit: ec075b40ec5127cd1dc42601309e32254c00a993
