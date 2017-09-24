@@ -1,20 +1,15 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] guile-modules: add vyp as maintainer to unmaintained guile modules
-Date: Sun, 24 Sep 2017 13:47:00 +0000
-Message-ID: <29732.rc140656890@nixpkgs.nixlore.dev>
-In-Reply-To: <29732.rc140656705@nixpkgs.nixlore.dev>
-References: <29732@nixpkgs.nixlore.dev> <29732.rc140656705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] termite: fix fonts in wayland
+Date: Sun, 24 Sep 2017 13:48:05 +0000
+Message-ID: <29706.merged.1506260885@nixpkgs.nixlore.dev>
+In-Reply-To: <29706@nixpkgs.nixlore.dev>
+References: <29706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29732#discussion_r140656890
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29706
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6708,18 +6708,18 @@ with pkgs;
->  
->    jython = callPackage ../development/interpreters/jython {};
-
-Nice, didn't know about that. Done.
+Merged into master as 272c0bf88c9c21404d54310c349c887867f847d9.
