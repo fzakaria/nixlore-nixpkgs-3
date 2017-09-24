@@ -1,38 +1,60 @@
-From: "richardipsum" <richardipsum@users.noreply.github.com>
+From: "Richard Ipsum" <richardipsum@fastmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] luxio: init at 13
-Date: Sun, 24 Sep 2017 14:38:59 +0000
-Message-ID: <29742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] luxio: init at 13
+Date: Sun, 24 Sep 2017 14:39:00 +0000
+Message-ID: <29742.patch.d42c06282120@nixpkgs.nixlore.dev>
+In-Reply-To: <29742@nixpkgs.nixlore.dev>
+References: <29742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29742/commits/d42c06282120ac9378717a331493b4ecc5517055
 X-GitHub-Login: richardipsum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Hi!
-
-I would like to package a git network auth package known as [Gitano](https://wiki.gitano.org.uk/)
-Luxio is a dependency of Gitano's, it is a set of lua bindings to POSIX functionality.
-
-I'll be opening separate PRs for each Gitano dependency, since that should make it easier to review.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [] NixOS
-   - [ ] macOS
-   - [X] Linux
-
-I have tested all Gitano dependencies by building and testing Gitano itself using Nix on GNU/Linux.
-I'm also happy to maintain Gitano and all its dependencies for the foreseeable future.
-
-Thanks!
-Richard
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29742
-base-commit: 412fa16bffcb915f796e95b12281bc568be7c1ae
+ pkgs/top-level/lua-packages.nix | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index 91efa306ce4e..929949ab72dd 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -8,7 +8,7 @@
+ { fetchurl, fetchzip, stdenv, lua, callPackage, unzip, zziplib, pkgconfig, libtool
+ , pcre, oniguruma, gnulib, tre, glibc, sqlite, openssl, expat, cairo
+ , perl, gtk2, python, glib, gobjectIntrospection, libevent, zlib, autoreconfHook
+-, fetchFromGitHub, libmpack
++, fetchFromGitHub, libmpack, which
+ }:
+ 
+ let
+@@ -270,6 +270,28 @@ let
+     };
+   };
+ 
++  luxio = buildLuaPackage rec {
++    name = "luxio-${version}";
++    version = "13";
++    src = fetchurl {
++      url = "https://git.gitano.org.uk/luxio.git/snapshot/luxio-luxio-13.tar.bz2";
++      sha256 = "1hvwslc25q7k82rxk461zr1a2041nxg7sn3sw3w0y5jxf0giz2pz";
++    };
++    buildInputs = [ which pkgconfig ];
++    meta = {
++      platforms = stdenv.lib.platforms.unix;
++      license = stdenv.lib.licenses.mit;
++      description = "Lightweight UNIX I/O and POSIX binding for Lua";
++    };
++    preBuild = ''
++      makeFlagsArray=(
++        INST_LIBDIR="$out/lib/lua/${lua.luaversion}"
++        INST_LUADIR="$out/share/lua/${lua.luaversion}"
++        LUA_BINDIR="$out/bin"
++        );
++    '';
++  };
++
+   luazip = buildLuaPackage rec {
+     name = "zip-${version}";
+     version = "1.2.3";
