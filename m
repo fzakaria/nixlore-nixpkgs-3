@@ -1,31 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System Shock 2 on Steam doesn't run
-Date: Sun, 24 Sep 2017 16:46:36 +0000
-Message-ID: <29709.c331722772@nixpkgs.nixlore.dev>
-In-Reply-To: <29709@nixpkgs.nixlore.dev>
-References: <29709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipxe: 20160831 -> 20170922
+Date: Sun, 24 Sep 2017 17:00:08 +0000
+Message-ID: <29744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29709#issuecomment-331722772
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29744
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That symbol used by libGL is from libxcb.  I might be missing something as I haven't looked into it properly, but possibly:
-```diff
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index 0c59821bdd2..c1892762edd 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -53,6 +53,7 @@ in buildFHSUserEnv rec {
-     xlibs.libXext
-     xlibs.libX11
-     xlibs.libXfixes
-+    xlibs.libxcb
- 
-     # Not formally in runtime but needed by some games
-     gst_all_1.gstreamer
-```
+###### Motivation for this change
 
-The strangest thing to me is why libGL in steam seems working for others....
+Update to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29744
+base-commit: eaa0e19a341ec795c3110208c15edd69b1fa08bc
