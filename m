@@ -1,24 +1,33 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: use the directory given in the ACME configuration
-Date: Sun, 24 Sep 2017 01:41:56 +0000
-Message-ID: <29556.rc140645252@nixpkgs.nixlore.dev>
-In-Reply-To: <29556.patch.f01380bf8c59@nixpkgs.nixlore.dev>
-References: <29556@nixpkgs.nixlore.dev> <29556.patch.f01380bf8c59@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update gambit and gerbil scheme
+Date: Sun, 24 Sep 2017 01:51:29 +0000
+Message-ID: <29721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29556#discussion_r140645252
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29721
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -13,8 +13,8 @@ let
->      vhostConfig // {
->        inherit serverName;
->      } // (optionalAttrs vhostConfig.enableACME {
-> -      sslCertificate = "/var/lib/acme/${serverName}/fullchain.pem";
-> -      sslCertificateKey = "/var/lib/acme/${serverName}/key.pem";
-> +      sslCertificate = "${cfg.acmeDir}/${serverName}/fullchain.pem";
+###### Motivation for this change
 
-I haven't tested this, but I think you should be able to use `config.security.acme.directory` directly here instead of making an nginx-specific wrapper option.
+Gambit and Gerbil have improved notably in the last few months. I was hoping for Gambit to be release and Gerbil shortly after it, before I would submit a pull request, but since I don't see Gambit being released, I'm issuing this pull request anyway. Gerbil also improved the way it versions intermediate non-releases, so I'm using that.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29721
+base-commit: 2037f1bbe8cfea60fddd5e369c2bdceaf3abe4e2
