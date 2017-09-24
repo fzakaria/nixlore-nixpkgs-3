@@ -1,61 +1,40 @@
-From: "Stefan Siegl" <stesie@brokenpipe.de>
+From: "Stefan Siegl" <stefan.siegl@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] php71Packages.v8: 0.1.0 -> 0.1.9
-Date: Sun, 24 Sep 2017 10:02:26 +0000
-Message-ID: <29726.patch.676c12356d65@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] v8_6_x: fix hard-coded architecture
+Date: Sun, 24 Sep 2017 10:02:27 +0000
+Message-ID: <29726.patch.e14ac35238c8@nixpkgs.nixlore.dev>
 In-Reply-To: <29726@nixpkgs.nixlore.dev>
 References: <29726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29726/commits/676c12356d65eb1aa2ff4bf55640368d06362f99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29726/commits/e14ac35238c8733add6d785cae64d6e8fbfc469e
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/php-packages.nix | 29 ++++-------------------------
- 1 file changed, 4 insertions(+), 25 deletions(-)
+ pkgs/development/libraries/v8/6_x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 56586cc20e00..4e25e8710a65 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -269,34 +269,13 @@ let
-   };
+diff --git a/pkgs/development/libraries/v8/6_x.nix b/pkgs/development/libraries/v8/6_x.nix
+index 8a48e224530e..384c6d7d9841 100644
+--- a/pkgs/development/libraries/v8/6_x.nix
++++ b/pkgs/development/libraries/v8/6_x.nix
+@@ -140,14 +140,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [ python glib ];
  
-   v8 = assert isPhp7; buildPecl rec {
--    version = "0.1.0";
-+    version = "0.1.9";
-     name = "v8-${version}";
+   buildPhase = ''
+-    ninja -C out.gn/x64.release/
++    ninja -C out.gn/${arch}.release/
+   '';
  
--    src = pkgs.fetchurl {
--      url = "https://github.com/pinepain/php-v8/archive/v${version}.tar.gz";
--      sha256 = "18smnxd34b486f5n8j0wk9z7r5x1w84v89mgf76z0bn7gxdxl0xj";
--    };
--
--    buildInputs = [ pkgs.v8 ];
--    configureFlags = [ "--with-v8=${pkgs.v8}" ];
-+    sha256 = "0bj77dfmld5wfwl4wgqnpa0i4f3mc1mpsp9dmrwqv050gs84m7h1";
+   enableParallelBuilding = true;
  
--    patches = [
--      (builtins.toFile "link-libv8_libbase.patch" ''
--        Index: php-v8/config.m4
--        ===================================================================
--        --- php-v8.orig/config.m4
--        +++ php-v8/config.m4
--        @@ -69,7 +69,7 @@ if test "$PHP_V8" != "no"; then
--               #static_link_extra="libv8_base.a libv8_libbase.a libv8_libplatform.a libv8_snapshot.a"
--               ;;
--             * )
--        -      static_link_extra="libv8_libplatform.a"
--        +      static_link_extra="libv8_libplatform.a libv8_libbase.a"
--               #static_link_extra="libv8_base.a libv8_libbase.a libv8_libplatform.a libv8_snapshot.a"
--               ;;
--           esac
--	''
--      )];
-+    buildInputs = [ pkgs.v8_6_x ];
-+    configureFlags = [ "--with-v8=${pkgs.v8_6_x}" ];
-   };
- 
-   v8js = assert isPhp7; buildPecl rec {
+   installPhase = ''
+-    install -vD out.gn/x64.release/d8 "$out/bin/d8"
+-    install -vD out.gn/x64.release/mksnapshot "$out/bin/mksnapshot"
++    install -vD out.gn/${arch}.release/d8 "$out/bin/d8"
++    install -vD out.gn/${arch}.release/mksnapshot "$out/bin/mksnapshot"
+     mkdir -p "$out/lib"
+     for f in libicui18n.so libicuuc.so libv8_libbase.so libv8_libplatform.so libv8.so; do
+         install -vD out.gn/${arch}.release/$f "$out/lib/$f"
