@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: use aspcud on darwin
-Date: Sat, 23 Sep 2017 22:45:33 +0000
-Message-ID: <29719.c331674589@nixpkgs.nixlore.dev>
-In-Reply-To: <29719@nixpkgs.nixlore.dev>
-References: <29719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xpad: init at 5.0.0
+Date: Sun, 24 Sep 2017 00:12:14 +0000
+Message-ID: <29720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29719#issuecomment-331674589
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29720
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winniequinn, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aske, @hakuch and @henrytill to be potential reviewers.
+###### Motivation for this change
+
+We only have `gnome3.bijiben` which is worse! (ﾉ^_^)ﾉ
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29720
+base-commit: 2037f1bbe8cfea60fddd5e369c2bdceaf3abe4e2
