@@ -1,15 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] influxdb sevice: make postStart test work with non-localhost configurations
-Date: Sun, 24 Sep 2017 11:45:10 +0000
-Message-ID: <29734.c331704601@nixpkgs.nixlore.dev>
-In-Reply-To: <29734@nixpkgs.nixlore.dev>
-References: <29734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpxsee: 4.9 -> 4.14
+Date: Sun, 24 Sep 2017 11:46:58 +0000
+Message-ID: <29737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29734#issuecomment-331704601
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29737
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC maintainers (of influxdb package): @offlinehacker @zimbatm
+###### Motivation for this change
+
+bump to latest upstream
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29737
+base-commit: f069ee7af68ecb6aea4ac9c3cdbd234e714b726e
