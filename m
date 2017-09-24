@@ -1,29 +1,17 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GDM fixes
-Date: Sun, 24 Sep 2017 15:17:49 +0000
-Message-ID: <29697.c331716675@nixpkgs.nixlore.dev>
-In-Reply-To: <29697@nixpkgs.nixlore.dev>
-References: <29697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysqlBackup service: Grant privileges to backup user
+Date: Sun, 24 Sep 2017 15:23:20 +0000
+Message-ID: <29703.c331717028@nixpkgs.nixlore.dev>
+In-Reply-To: <29703@nixpkgs.nixlore.dev>
+References: <29703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29697#issuecomment-331716675
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29703#issuecomment-331717028
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm you might want to be explicit about `true` and `false` because `toString` behaves as follows:
+The `ensureUsers` option comes from #29387 and is on the 17.09 branch as well.
 
-```
-nix-repl> toString true
-"1"
-```
-
-i.e.
-
-```diff
-[daemon]
--      WaylandEnable=${toString cfg.gdm.wayland}
-+      WaylandEnable=${if cfg.gdm.wayland then "true" else "false"}
-       ${optionalString cfg.gdm.autoLogin.enable (
-```
+Actually, I decided I will after all do a basic nixos test which can then be enhanced once this service uses systemd timers.
