@@ -1,20 +1,20 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-dit: Remove me as maintainer
-Date: Sun, 24 Sep 2017 13:34:05 +0000
-Message-ID: <29735.c331710381@nixpkgs.nixlore.dev>
-In-Reply-To: <29735@nixpkgs.nixlore.dev>
-References: <29735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] guile-modules: add vyp as maintainer to unmaintained guile modules
+Date: Sun, 24 Sep 2017 13:38:46 +0000
+Message-ID: <29732.rc140656705@nixpkgs.nixlore.dev>
+In-Reply-To: <29732.patch.d7d33bd17c25@nixpkgs.nixlore.dev>
+References: <29732@nixpkgs.nixlore.dev> <29732.patch.d7d33bd17c25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29735#issuecomment-331710381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29732#discussion_r140656705
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I also explained on the mailinglist:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6708,18 +6708,18 @@ with pkgs;
+>  
+>    jython = callPackage ../development/interpreters/jython {};
 
-You need different phases when applying patches to Cargo.toml.
-An example for both phases can be found in exa: https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/exa/default.nix#L41
-
-It should be possible to add a Cargo.lock file in `cargoUpdateHook`.
+Can you also add aliases for the previous attributes to `pkgs/top-level/aliases.nix`?
