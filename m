@@ -1,17 +1,24 @@
 From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 2016.11.5 -> 2017.7.1
-Date: Sun, 24 Sep 2017 01:10:23 +0000
-Message-ID: <29626.c331679737@nixpkgs.nixlore.dev>
-In-Reply-To: <29626@nixpkgs.nixlore.dev>
-References: <29626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: use the directory given in the ACME configuration
+Date: Sun, 24 Sep 2017 01:41:56 +0000
+Message-ID: <29556.rc140645252@nixpkgs.nixlore.dev>
+In-Reply-To: <29556.patch.f01380bf8c59@nixpkgs.nixlore.dev>
+References: <29556@nixpkgs.nixlore.dev> <29556.patch.f01380bf8c59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29626#issuecomment-331679737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29556#discussion_r140645252
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I never knew about `salt-unity`, it looks like it was mostly added for Windows support so I'm OK leaving it broken for now. Can be fixed in a follow-up if anyone is interested.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -13,8 +13,8 @@ let
+>      vhostConfig // {
+>        inherit serverName;
+>      } // (optionalAttrs vhostConfig.enableACME {
+> -      sslCertificate = "/var/lib/acme/${serverName}/fullchain.pem";
+> -      sslCertificateKey = "/var/lib/acme/${serverName}/key.pem";
+> +      sslCertificate = "${cfg.acmeDir}/${serverName}/fullchain.pem";
 
-I've already reviewed this bit in #29020 (cc @danbst) and have been using an identical patch locally, so this LGTM.
+I haven't tested this, but I think you should be able to use `config.security.acme.directory` directly here instead of making an nginx-specific wrapper option.
