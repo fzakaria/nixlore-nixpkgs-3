@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot Install google-chrome (404).
-Date: Sat, 23 Sep 2017 08:35:03 +0000
-Message-ID: <25880.c331620115@nixpkgs.nixlore.dev>
-In-Reply-To: <25880@nixpkgs.nixlore.dev>
-References: <25880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Passopolis password manager service
+Date: Sun, 24 Sep 2017 18:06:19 +0000
+Message-ID: <25907.c331727989@nixpkgs.nixlore.dev>
+In-Reply-To: <25907@nixpkgs.nixlore.dev>
+References: <25907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25880#issuecomment-331620115
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25907#issuecomment-331727989
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well 17.09 isn't even out, so I don't think it can be closed yet. I'm still rather unhappy with the situation, but maybe the solution is to scratch the itch and become a maintainer for this.
+I'm going to close this out. Hasn't been updated in 2 years. extension no longer builds for me as well. Going to start making the switch to keepassweb
