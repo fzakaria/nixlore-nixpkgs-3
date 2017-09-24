@@ -1,15 +1,24 @@
-From: "Sophia-Gold" <Sophia-Gold@users.noreply.github.com>
+From: "ibor" <ibor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OracleJDK8distro defaults to 141 instead of 144 / Packaging of OracleJDK9distro
-Date: Sun, 24 Sep 2017 23:01:32 +0000
-Message-ID: <29675.c331746339@nixpkgs.nixlore.dev>
-In-Reply-To: <29675@nixpkgs.nixlore.dev>
-References: <29675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] js_of_ocaml: fix jbuild (explicitly call bash)
+Date: Sun, 24 Sep 2017 23:05:11 +0000
+Message-ID: <29749.rc140670392@nixpkgs.nixlore.dev>
+In-Reply-To: <29749.rc140666436@nixpkgs.nixlore.dev>
+References: <29749@nixpkgs.nixlore.dev> <29749.rc140666436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29675#issuecomment-331746339
-X-GitHub-Login: Sophia-Gold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29749#discussion_r140670392
+X-GitHub-Login: ibor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I deleted that weird let binding, which _appears_ to work although I won't know until it actually finishes a build, and moved your snippet back to packageOverrides. I'm now getting an error right after the let bindings in that snippet on the line `in pkgs.oraclejdk8.overrideAttrs (oldAttrs: {` that says `value is a function while a set was expected`. Does that make any sense to you or would a trace help?
+> diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/3.0.nix b/pkgs/development/tools/ocaml/js_of_ocaml/3.0.nix
+> @@ -11,5 +11,7 @@ stdenv.mkDerivation rec {
+>  
+>  	propagatedBuildInputs = [ js_of_ocaml-compiler uchar ];
+>  
+> +  patches = [ ./jbuild.diff ];
+
+Thank you. That works an is indeed much simpler: https://github.com/NixOS/nixpkgs/compare/master...ibor:master
+
+Do you need a new pull request?
