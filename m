@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pyscss: 1.3.4 -> 1.3.5
-Date: Sun, 24 Sep 2017 14:11:34 +0000
-Message-ID: <29701.c331712691@nixpkgs.nixlore.dev>
-In-Reply-To: <29701@nixpkgs.nixlore.dev>
-References: <29701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] guile-modules: add vyp as maintainer to unmaintained guile modules
+Date: Sun, 24 Sep 2017 14:13:32 +0000
+Message-ID: <29732.c331712802@nixpkgs.nixlore.dev>
+In-Reply-To: <29732@nixpkgs.nixlore.dev>
+References: <29732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29701#issuecomment-331712691
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29732#issuecomment-331712802
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done in 40b0653486297e26a87bc881c3cdf0d80b4483fc
+Or could probably just update guile-gnome to 2.16.5 which is apparently compatible with guile 2.2. In any case I'm not maintaining that one, I just changed some of the variables because I didn't know about pkgs/top-level/aliases.nix, and furthermore this PR was just supposed to mainly be for adding me as maintainer. I think there's at least another module that could do with an update, but I wanted to do it separately (in case of complications/build failures).
+
+Although I am willing to maintain guile-gnome as well if I wanted, and/or make a PR to update it to 2.16.5.
