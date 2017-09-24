@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3: only maintain single GNOME 3 package set
-Date: Sun, 24 Sep 2017 09:57:39 +0000
-Message-ID: <29397.c331699566@nixpkgs.nixlore.dev>
-In-Reply-To: <29397@nixpkgs.nixlore.dev>
-References: <29397@nixpkgs.nixlore.dev>
+Subject: Re: Single GNOME 3 version
+Date: Sun, 24 Sep 2017 11:15:51 +0000
+Message-ID: <29329.closed.1506251751@nixpkgs.nixlore.dev>
+In-Reply-To: <29329@nixpkgs.nixlore.dev>
+References: <29329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29397#issuecomment-331699566
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29329
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we move this forward?
+Closed.
