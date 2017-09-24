@@ -1,17 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesos: 1.1.1 -> 1.4.0
-Date: Sun, 24 Sep 2017 13:15:11 +0000
-Message-ID: <29515.c331709385@nixpkgs.nixlore.dev>
-In-Reply-To: <29515@nixpkgs.nixlore.dev>
-References: <29515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add modules for tinydns and dnscache from djbdns
+Date: Sun, 24 Sep 2017 14:21:22 +0000
+Message-ID: <29450.rc140657732@nixpkgs.nixlore.dev>
+In-Reply-To: <29450.rc140655562@nixpkgs.nixlore.dev>
+References: <29450@nixpkgs.nixlore.dev> <29450.rc140655562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29515#issuecomment-331709385
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29450#discussion_r140657732
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just tried running the NixOS test, which failed.. I fixed the python handling in there, which makes it run further but fails with an error we had earlier (https://github.com/NixOS/nixpkgs/pull/19064)
+> diff --git a/nixos/modules/services/networking/dnscache.nix b/nixos/modules/services/networking/dnscache.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  ###### implementation
+> +
+> +  config = mkIf config.services.dnscache.enable {
+> +    environment.systemPackages = [ pkgs.djbdns ];
+> +    users.extraUsers.dnscache = {};
 
-I have no other way to test this..
+It does it itself also because it binds port 53.
