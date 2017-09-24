@@ -1,22 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] js_of_ocaml: fix jbuild (explicitly call bash)
-Date: Sun, 24 Sep 2017 23:38:05 +0000
-Message-ID: <29749.rc140671084@nixpkgs.nixlore.dev>
-In-Reply-To: <29749.rc140666436@nixpkgs.nixlore.dev>
-References: <29749@nixpkgs.nixlore.dev> <29749.rc140666436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] assertion should check for encrypted.label of the defined fileSystem
+Date: Sun, 24 Sep 2017 23:38:51 +0000
+Message-ID: <29756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29749#discussion_r140671084
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29756
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/3.0.nix b/pkgs/development/tools/ocaml/js_of_ocaml/3.0.nix
-> @@ -11,5 +11,7 @@ stdenv.mkDerivation rec {
->  
->  	propagatedBuildInputs = [ js_of_ocaml-compiler uchar ];
->  
-> +  patches = [ ./jbuild.diff ];
+###### Motivation for this change
 
-This pull request is fine (although its individual commits could be squashed together for the better), but I don't have the permission to merge yet. (I hope to get it soon.)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29756
+base-commit: ec075b40ec5127cd1dc42601309e32254c00a993
