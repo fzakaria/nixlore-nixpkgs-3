@@ -1,15 +1,42 @@
-From: "taktoa" <taktoa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] guile-modules: add vyp as maintainer to unmaintained guile modules
-Date: Sun, 24 Sep 2017 11:26:39 +0000
-Message-ID: <29732.c331703630@nixpkgs.nixlore.dev>
-In-Reply-To: <29732@nixpkgs.nixlore.dev>
-References: <29732@nixpkgs.nixlore.dev>
+Subject: fetchFromBitbucket: url split in two when there is a space in rev
+Date: Sun, 24 Sep 2017 11:29:13 +0000
+Message-ID: <29733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29732#issuecomment-331703630
-X-GitHub-Login: taktoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29733
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I no longer use Guile, so I have no qualms with any changes to the Guile Nix packages (in fact, feel free to remove me as a package maintainer if you feel up to the task). Also, I did a bunch of work on packaging Guile libraries around 2 years ago; you may be interested in [what I wrote back then](https://github.com/taktoa/nix-packages/tree/47c751b8bda92821b6934c764772a5aaa6b5d448/guilePackages).
+## Issue description
+I'm currently writing a derivation for QMapShack:
+```
+stdenv.mkDerivation rec {
+  name = "QMapShack-${version}";
+  version = "1.9.1";
+
+  src = fetchFromBitbucket {
+    owner = "maproom";
+    repo = "qmapshack";
+    rev = "V ${version}";
+    sha256 = "1yswdq1s9jjhwb3wfiy3kkiiaqzagw28vjqvl13jxcnmq7y763sr";
+  };
+}
+```
+The important part is that `rev = "V 1.9.1"` (with a space).
+When I try to build this package, two urls are downloaded:
+```
+trying https://bitbucket.org/maproom/qmapshack/get/V
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 
+
+trying 1.9.1.tar.gz
+```
+I tried to find an error in `fetchFromBitbucket`, `fetchzip` and `fetchurl` but I really have no idea where the url is split in two.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29733
