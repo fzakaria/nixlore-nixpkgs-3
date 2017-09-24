@@ -1,43 +1,47 @@
 From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bokeh: 0.12.7 -> 0.12.9
-Date: Sun, 24 Sep 2017 13:46:40 +0000
-Message-ID: <29741.patch.62f4ded8d2ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] flake8-future-import: Add patch to fix tests.
+Date: Sun, 24 Sep 2017 13:46:41 +0000
+Message-ID: <29741.patch.8cc240af22eb@nixpkgs.nixlore.dev>
 In-Reply-To: <29741@nixpkgs.nixlore.dev>
 References: <29741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29741/commits/62f4ded8d2ac537cb9755c390c7526f2933f72c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29741/commits/8cc240af22eb57284df4b5bca3c9f3332aa96025
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bokeh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../flake8-future-import/default.nix               | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
-index 43c176a09ec6..a1ae95e6d5d5 100644
---- a/pkgs/development/python-modules/bokeh/default.nix
-+++ b/pkgs/development/python-modules/bokeh/default.nix
-@@ -34,11 +34,11 @@
+diff --git a/pkgs/development/python-modules/flake8-future-import/default.nix b/pkgs/development/python-modules/flake8-future-import/default.nix
+index f00c1fe21661..2ece8ba85abc 100644
+--- a/pkgs/development/python-modules/flake8-future-import/default.nix
++++ b/pkgs/development/python-modules/flake8-future-import/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, fetchFromGitHub, buildPythonPackage, python, flake8, six }:
++{ lib, fetchFromGitHub, buildPythonPackage, python, flake8, six,
++  fetchurl }:
+ 
  buildPythonPackage rec {
-   pname = "bokeh";
-   name = "${pname}${version}";
--  version = "0.12.7";
-+  version = "0.12.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "2c42c95bf1a418c758dbff8446b4f5e5fc72ac10ea5da4e6b5010067396d0880";
-+    sha256 = "00jx3yycy6fziihz45hwj1dsh520h3vmypp28mw0877rxpxl2yxg";
+   pname = "flake8-future-import";
+@@ -11,6 +12,17 @@ buildPythonPackage rec {
+     rev = version;
+     sha256 = "0622bdcfa588m7g8igag6hf4rhjdwh74yfnrjwlxw4vlqhg344k4";
    };
- 
-   disabled = isPyPy;
-@@ -79,4 +79,4 @@ buildPythonPackage rec {
-     homepage = "http://github.com/bokeh/bokeh";
-     license = lib.licenses.bsd3;
-   };
--}
-\ No newline at end of file
-+}
++
++  patches = [
++    # Tests in 0.4.3 are broken. We can remove this patch after
++    # the next release.
++    (fetchurl {
++      url = "https://github.com/xZise/flake8-future-import/commit/b4f5a06b22c574fb5270574d1420715667768d5c.patch";
++      sha256 = "06n9ggz9p9kiwjb3vmaj44pm5vi4nhgzjfn7i730m85xn67xzmyn";
++    })
++  ];
++
++
+   propagatedBuildInputs = [ flake8 six ];
+   meta = {
+     homepage = https://github.com/xZise/flake8-future-import;
