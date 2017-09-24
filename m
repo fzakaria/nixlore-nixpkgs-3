@@ -1,22 +1,22 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] routino: init at 3.2
-Date: Sun, 24 Sep 2017 23:15:40 +0000
-Message-ID: <29755.rc140670623@nixpkgs.nixlore.dev>
-In-Reply-To: <29755.patch.0395a0d10bd1@nixpkgs.nixlore.dev>
-References: <29755@nixpkgs.nixlore.dev> <29755.patch.0395a0d10bd1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_networking.wireguard:_added_`allowedIpsAsRoutes?= =?utf-8?q?`_boolean_to_control_p=E2=80=A6?=
+Date: Sun, 24 Sep 2017 23:21:23 +0000
+Message-ID: <29753.rc140670750@nixpkgs.nixlore.dev>
+In-Reply-To: <29753.rc140668810@nixpkgs.nixlore.dev>
+References: <29753@nixpkgs.nixlore.dev> <29753.rc140668810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29755#discussion_r140670623
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29753#discussion_r140670750
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/routino/default.nix b/pkgs/tools/misc/routino/default.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenv, fetchsvn, perl, zlib, bzip2 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "Routino-${version}";
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -148,6 +148,15 @@ let
+>          for matching all IPv6 addresses.'';
+>        };
+>  
+> +      allowedIPsAsRoutes = mkOption {
 
-Lowercase routino? (Possible typo?) If not sorry for the noise.
+You can't give an allowed ips of 0.0.0.0/0 to multiple peers on a single interface, so I'm not totally certain what you mean.
