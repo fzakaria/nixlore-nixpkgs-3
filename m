@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesos: 1.1.1 -> 1.4.0
-Date: Sun, 24 Sep 2017 02:11:09 +0000
-Message-ID: <29515.c331681856@nixpkgs.nixlore.dev>
-In-Reply-To: <29515@nixpkgs.nixlore.dev>
-References: <29515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slock: adds ability to add custom patches
+Date: Sun, 24 Sep 2017 09:19:32 +0000
+Message-ID: <29108.merged.1506244772@nixpkgs.nixlore.dev>
+In-Reply-To: <29108@nixpkgs.nixlore.dev>
+References: <29108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29515#issuecomment-331681856
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29108
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successful Build! Pinging maintainers @cstrahan @kevincox @offlinehacker for testing and review.
+Merged into master as a75174ae4cec8e264a28a758d654ab22c25ac24e.
