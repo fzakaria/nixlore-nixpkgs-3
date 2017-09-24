@@ -1,27 +1,15 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] watson-ruby: init at 1.6.3
-Date: Sun, 24 Sep 2017 18:31:30 +0000
-Message-ID: <29702.rc140663951@nixpkgs.nixlore.dev>
-In-Reply-To: <29702.rc140657381@nixpkgs.nixlore.dev>
-References: <29702@nixpkgs.nixlore.dev> <29702.rc140657381@nixpkgs.nixlore.dev>
+Subject: Re: System Shock 2 on Steam doesn't run
+Date: Sun, 24 Sep 2017 18:35:16 +0000
+Message-ID: <29709.c331729834@nixpkgs.nixlore.dev>
+In-Reply-To: <29709@nixpkgs.nixlore.dev>
+References: <29709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29702#discussion_r140663951
-X-GitHub-Login: robertodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29709#issuecomment-331729834
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/watson-ruby/default.nix b/pkgs/development/tools/misc/watson-ruby/default.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +  # expects Gemfile, Gemfile.lock and gemset.nix in the same directory
-> +  gemdir = ./.;
-> +
-> +  meta = with lib; {
-> +    description = "An inline issue manager";
-> +    homepage    = http://goosecode.com/watson/;
-> +    license     = with licenses; mit;
-> +    maintainers = with maintainers; [ robertodr ];
-
-Maintainer declared. I also sorted the list of maintainers.
+Oh, the game indeed does come with its own `libxcb.so.1.1.0`. Do I understand correctly that this problem is then not NixOS-specific? I'll file a bug report with System Shock 2 developers.
