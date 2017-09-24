@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update kubes to 1.7.0
-Date: Sat, 23 Sep 2017 18:47:32 +0000
-Message-ID: <28575.closed.1506192452@nixpkgs.nixlore.dev>
-In-Reply-To: <28575@nixpkgs.nixlore.dev>
-References: <28575@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 17.09
+Date: Sun, 24 Sep 2017 01:32:00 +0000
+Message-ID: <28643.c331680461@nixpkgs.nixlore.dev>
+In-Reply-To: <28643@nixpkgs.nixlore.dev>
+References: <28643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28575
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28643#issuecomment-331680461
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I tested my changes to the radicale tests in #29521 locally when I made the PR and just again now with a fresh master, and `nix-build nixos/tests/radicale.nix` is succeeding for me. Would appreciate some help figuring out why it's failing on Hydra (cc @Infinisil and @pSub as co-maintainers).
+
+I've been testing on Arch Linux with Nix 1.11.15, sandboxing enabled,
