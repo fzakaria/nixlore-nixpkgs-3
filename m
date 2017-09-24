@@ -1,26 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-solarized-gtk-theme: init at 20160919
-Date: Sun, 24 Sep 2017 13:43:22 +0000
-Message-ID: <29712.rc140656809@nixpkgs.nixlore.dev>
-In-Reply-To: <29712.patch.2ceb7ad9f99b@nixpkgs.nixlore.dev>
-References: <29712@nixpkgs.nixlore.dev> <29712.patch.2ceb7ad9f99b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuradio: fix build for gcc6
+Date: Sun, 24 Sep 2017 13:45:10 +0000
+Message-ID: <29740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29712#discussion_r140656809
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29740
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/themes/gtk3/numix-solarized-gtk-theme/default.nix b/pkgs/misc/themes/gtk3/numix-solarized-gtk-theme/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchurl, sass, glib, gdk_pixbuf }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "20160919";
-> +  name = "numix-solarized-gtk-theme-${version}";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/Ferdi265/numix-solarized-gtk-theme/archive/${version}.tar.gz";
+Patch comes via Arch Linux via Fedora. It should hopefully fix the build for gcc7 (in future) as well as gcc6.
 
-`fetchFromGitHub` since github tarballs can change their checksums.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29740
+base-commit: d757d8142e88187388fbea4e884feadb0e33d36f
