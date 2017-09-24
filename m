@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.8.4 -> 1.9.1
-Date: Sun, 24 Sep 2017 03:00:26 +0000
-Message-ID: <29722.c331683473@nixpkgs.nixlore.dev>
-In-Reply-To: <29722@nixpkgs.nixlore.dev>
-References: <29722@nixpkgs.nixlore.dev>
+Subject: Re: Suggested nox-review invocation in the PR template doesn't work
+Date: Sun, 24 Sep 2017 03:20:47 +0000
+Message-ID: <29684.c331684143@nixpkgs.nixlore.dev>
+In-Reply-To: <29684@nixpkgs.nixlore.dev>
+References: <29684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29722#issuecomment-331683473
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29684#issuecomment-331684143
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@izuk, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Forkk, @colemickens and @dezgeg to be potential reviewers.
+@primeos, thanks, it seems like it's working as advertised now!
