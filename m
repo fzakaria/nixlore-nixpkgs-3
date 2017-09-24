@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
-Date: Sun, 24 Sep 2017 21:04:16 +0000
-Message-ID: <29392.c331740090@nixpkgs.nixlore.dev>
-In-Reply-To: <29392@nixpkgs.nixlore.dev>
-References: <29392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] network-manager: 1.6.2 -> 1.8.2
+Date: Sun, 24 Sep 2017 22:56:49 +0000
+Message-ID: <29375.c331746083@nixpkgs.nixlore.dev>
+In-Reply-To: <29375@nixpkgs.nixlore.dev>
+References: <29375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-331740090
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29375#issuecomment-331746083
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I don't think it's possible to override sandboxing simply from the command line (but I didn't check in any way).
+Can we move this forward?
