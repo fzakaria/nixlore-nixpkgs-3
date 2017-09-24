@@ -1,31 +1,44 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicale: fix default version
-Date: Sun, 24 Sep 2017 15:05:51 +0000
-Message-ID: <29743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicale: fix default version
+Date: Sun, 24 Sep 2017 15:05:52 +0000
+Message-ID: <29743.patch.1e1050f16db8@nixpkgs.nixlore.dev>
+In-Reply-To: <29743@nixpkgs.nixlore.dev>
+References: <29743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29743/commits/1e1050f16db85ca650a6d92966938dbdb03fd397
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am quiet ashamed of myself, because in #27826 I mixed up the arguments of `versionAtLeast` and I only noticed now. This should now make the radicale test, which got extended in #29521 by @aneeshusa,  succeed for 17.09. I'm not sure why it worked in master.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/radicale.nix | 2 +-
+ nixos/tests/radicale.nix                       | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29743
-base-commit: 14cbeaa892da1d2f058d186b2d64d8b49e53a6fb
+diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
+index 56f2e976cff5..391f4bdebbab 100644
+--- a/nixos/modules/services/networking/radicale.nix
++++ b/nixos/modules/services/networking/radicale.nix
+@@ -9,7 +9,7 @@ let
+   confFile = pkgs.writeText "radicale.conf" cfg.config;
+ 
+   # This enables us to default to version 2 while still not breaking configurations of people with version 1
+-  defaultPackage = if versionAtLeast "17.09" config.system.stateVersion then {
++  defaultPackage = if versionAtLeast config.system.stateVersion "17.09" then {
+     pkg = pkgs.radicale2;
+     text = "pkgs.radicale2";
+   } else {
+diff --git a/nixos/tests/radicale.nix b/nixos/tests/radicale.nix
+index 2c888469d0a4..f694fc75ef77 100644
+--- a/nixos/tests/radicale.nix
++++ b/nixos/tests/radicale.nix
+@@ -43,6 +43,7 @@ in
+             });
+           })
+         ];
++        system.stateVersion = "17.03";
+       };
+       radicale1_export = lib.recursiveUpdate radicale1 {
+         services.radicale.extraArgs = [
