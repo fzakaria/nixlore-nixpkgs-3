@@ -1,35 +1,58 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] curl: enable Kerberos in non-fetchurl builds
-Date: Mon, 25 Sep 2017 20:15:06 +0000
-Message-ID: <29785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] curl: use the "kerberos" package rather than specifically GNU gss
+Date: Mon, 25 Sep 2017 20:15:07 +0000
+Message-ID: <29785.patch.75353853fce3@nixpkgs.nixlore.dev>
+In-Reply-To: <29785@nixpkgs.nixlore.dev>
+References: <29785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29785/commits/75353853fce3a1bd8559eac8562d9a87baebbbf6
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Kerberos support is needed to authenticate to some webservers and proxies, so libcurl should support it by default.
-
-Arguably libcurl should support it even in fetchurl builds, but that grows the closure by quite a lot...
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This allows a policy decision about which Kerberos to use.
 ---
+ pkgs/tools/networking/curl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29785
-base-commit: 416979f3f77a855b4460fa15cab52445378f660e
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index c01dbbaa3a71..814bc1c5ff36 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -6,7 +6,7 @@
+ , sslSupport ? false, openssl ? null
+ , gnutlsSupport ? false, gnutls ? null
+ , scpSupport ? false, libssh2 ? null
+-, gssSupport ? false, gss ? null
++, gssSupport ? false, kerberos ? null
+ , c-aresSupport ? false, c-ares ? null
+ }:
+ 
+@@ -19,6 +19,7 @@ assert !(gnutlsSupport && sslSupport);
+ assert gnutlsSupport -> gnutls != null;
+ assert scpSupport -> libssh2 != null;
+ assert c-aresSupport -> c-ares != null;
++assert gssSupport -> kerberos != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "curl-7.56.0";
+@@ -43,7 +44,7 @@ stdenv.mkDerivation rec {
+     optional idnSupport libidn ++
+     optional ldapSupport openldap ++
+     optional zlibSupport zlib ++
+-    optional gssSupport gss ++
++    optional gssSupport kerberos ++
+     optional c-aresSupport c-ares ++
+     optional sslSupport openssl ++
+     optional gnutlsSupport gnutls ++
+@@ -66,7 +67,7 @@ stdenv.mkDerivation rec {
+       ( if idnSupport then "--with-libidn=${libidn.dev}" else "--without-libidn" )
+     ]
+     ++ stdenv.lib.optional c-aresSupport "--enable-ares=${c-ares}"
+-    ++ stdenv.lib.optional gssSupport "--with-gssapi=${gss}";
++    ++ stdenv.lib.optional gssSupport "--with-gssapi=${kerberos}";
+ 
+   CXX = "c++";
+   CXXCPP = "c++ -E";
