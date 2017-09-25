@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Passopolis password manager service
-Date: Sun, 24 Sep 2017 18:06:26 +0000
-Message-ID: <25907.closed.1506276386@nixpkgs.nixlore.dev>
-In-Reply-To: <25907@nixpkgs.nixlore.dev>
-References: <25907@nixpkgs.nixlore.dev>
+Subject: Re: cabal2nix: tries to use nix-prefetch-zip which was removed 3 months ago
+Date: Mon, 25 Sep 2017 21:19:10 +0000
+Message-ID: <25776.c332016370@nixpkgs.nixlore.dev>
+In-Reply-To: <25776@nixpkgs.nixlore.dev>
+References: <25776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25907
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25776#issuecomment-332016370
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I still see this using latest unstable.
