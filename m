@@ -1,15 +1,23 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-viewer: init at 3.3.0
-Date: Mon, 25 Sep 2017 11:23:21 +0000
-Message-ID: <29700.c331851957@nixpkgs.nixlore.dev>
-In-Reply-To: <29700@nixpkgs.nixlore.dev>
-References: <29700@nixpkgs.nixlore.dev>
+Subject: Add pgadmin4
+Date: Mon, 25 Sep 2017 11:32:03 +0000
+Message-ID: <29770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29700#issuecomment-331851957
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29770
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @vyp, fixed both description and not-needed version and rebased to master
+A new version of pgadmin has been released. It has a new revamped interface and it is compatible with new releases of postgres.
+
+
+
+
+* System: 17.x
+* Nix version:  1.11.14
+* Nixpkgs version: 17.03.1850.9e228fc2d8
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29770
