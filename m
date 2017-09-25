@@ -1,19 +1,27 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: busybox in bootstrap-tools doesn't work in WSL
-Date: Mon, 25 Sep 2017 09:28:55 +0000
-Message-ID: <24954.c331827257@nixpkgs.nixlore.dev>
-In-Reply-To: <24954@nixpkgs.nixlore.dev>
-References: <24954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Platform normalization
+Date: Mon, 25 Sep 2017 09:54:39 +0000
+Message-ID: <24610.rc140733107@nixpkgs.nixlore.dev>
+In-Reply-To: <24610.rc110948738@nixpkgs.nixlore.dev>
+References: <24610@nixpkgs.nixlore.dev> <24610.rc110948738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24954#issuecomment-331827257
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#discussion_r140733107
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to reference the x86_64 version of busybox in here:
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -2,4 +2,22 @@ rec {
+> [...]
+> +  #
+> +  # `parsed` is inferred from args, both because there are two options with one
+> +  # clearly prefered, and to prevent cycles. A simpler fixed point where the RHS
+> +  # always just used `final.*` would fail on both counts.
+> +  elaborate = args: let
+> +    final = {
+> +      # Prefer to parse `config` as it is strictly more informative.
+> +      parsed = parse.mkSystemFromString (if args ? config then args.config else args.system);
 
-https://github.com/NixOS/nixpkgs/blob/042ca21c812ae3c3fd52f3fdec41699b193dcfbf/pkgs/stdenv/linux/bootstrap-files/x86_64.nix#L6
-
-But http://tarballs.nixos.org/stdenv-linux/x86_64/4907fc9e8d0d82b28b3c56e3a478a2882f1d700f/busybox is giving 404 - is that where it should be?
+ah right. In that case, maybe rename `args` to `compileConfig`?
