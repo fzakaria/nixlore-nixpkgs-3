@@ -1,33 +1,32 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-x11: generate nvidia_icd.json from template
-Date: Mon, 25 Sep 2017 23:36:56 +0000
-Message-ID: <29790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-x11: generate nvidia_icd.json from template
+Date: Mon, 25 Sep 2017 23:36:57 +0000
+Message-ID: <29790.patch.6b1431f7b2a0@nixpkgs.nixlore.dev>
+In-Reply-To: <29790@nixpkgs.nixlore.dev>
+References: <29790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29790/commits/6b1431f7b2a04a546923c031e5b2a5cb78a9a5b5
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Vulkan applications stopped running as nvidia started shipping a template for nvidia_icd.json instead of the final file. This makes them work again (tested with vulkaninfo and sascha willems's vulkan examples).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/nvidia-x11/builder.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29790
-base-commit: b064137b7b1cca141ec9f8fee8bf820ce569a875
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index 99813d38236b..cd7733f43a48 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -46,7 +46,8 @@ installPhase() {
+ 
+     # Install ICDs.
+     install -Dm644 nvidia.icd $out/etc/OpenCL/vendors/nvidia.icd
+-    if [ -e nvidia_icd.json ]; then
++    if [ -e nvidia_icd.json.template ]; then
++        sed "s#__NV_VK_ICD__#libGLX_nvidia.so#" nvidia_icd.json.template > nvidia_icd.json
+         install -Dm644 nvidia_icd.json $out/share/vulkan/icd.d/nvidia.json
+     fi
+     if [ "$useGLVND" = "1" ]; then
