@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcj: use from gcc6
-Date: Mon, 25 Sep 2017 18:17:48 +0000
-Message-ID: <29758.c331967969@nixpkgs.nixlore.dev>
-In-Reply-To: <29758@nixpkgs.nixlore.dev>
-References: <29758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysqlBackup service: Grant privileges to backup user
+Date: Mon, 25 Sep 2017 18:24:58 +0000
+Message-ID: <29703.c331969977@nixpkgs.nixlore.dev>
+In-Reply-To: <29703@nixpkgs.nixlore.dev>
+References: <29703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29758#issuecomment-331967969
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29703#issuecomment-331969977
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, and gcc5 can also survive years, especially if we need it for something.  I don't follow Java, but I suppose free unix* has been moving towards openjdk and related compilers...
+Hi @florianjacob, thanks for the comments.
+1. I do not know why the `-u` option is required, but at least it won't harm anything.
+2. If I understand correctly, the privileges granted to the backup user will be added to what they already have.
+3. I have implemented your suggestion to use a different default user for backups.
+4. I have included @fadenb's systemd timer change and made improvements to the error handling.
