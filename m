@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `dockerTools.buildImage` fails
-Date: Mon, 25 Sep 2017 13:33:47 +0000
-Message-ID: <29636.c331882317@nixpkgs.nixlore.dev>
-In-Reply-To: <29636@nixpkgs.nixlore.dev>
-References: <29636@nixpkgs.nixlore.dev>
+Subject: Re: build during evaluation
+Date: Mon, 25 Sep 2017 13:35:21 +0000
+Message-ID: <29774.c331882827@nixpkgs.nixlore.dev>
+In-Reply-To: <29774@nixpkgs.nixlore.dev>
+References: <29774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29636#issuecomment-331882317
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29774#issuecomment-331882827
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@seppeljordan I can't reproduce without sandboxing Could it be a missing certificate due to the sandbox env?
+Oh, that's very bad...
