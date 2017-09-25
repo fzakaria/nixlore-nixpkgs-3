@@ -1,37 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vim-plugins: document `nix-shell -I` usage for `vim-plugin-names-to-nix` usage
-Date: Mon, 25 Sep 2017 12:32:32 +0000
-Message-ID: <29773.patch.67a42ae2a126@nixpkgs.nixlore.dev>
-In-Reply-To: <29773@nixpkgs.nixlore.dev>
-References: <29773@nixpkgs.nixlore.dev>
+Subject: Re: Add pgadmin4
+Date: Mon, 25 Sep 2017 12:43:11 +0000
+Message-ID: <29770.c331868978@nixpkgs.nixlore.dev>
+In-Reply-To: <29770@nixpkgs.nixlore.dev>
+References: <29770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29773/commits/67a42ae2a12676376c44e0b3134475ca3a2c2443
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29770#issuecomment-331868978
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use my own fork for NixOS development/testing, but `nixos-unstable`
-for my system configuration.
+I tried to build it, and the QT part worked very well, I just run `nix-shell -p qt5.full` and it worked. The python part is kind of problem for me, I have used pypi2nix, but it couldn't build `unittest2` because of the problem in the `unittest2` itself. 
+@periklis I don't understand the problem with the standalone application. Does it have to be a self-contained Qt app? What if we link to qt libs? I looked at amarok for example, and it's linked to kdelibs4 if I'm not mistaken.
 
-Whenever I add a new plugin and I regenerate the expressions I need to
-change the `NIX_PATH` variable to my own fork. As this is something I
-tend to forget I think it's better to document this.
----
- pkgs/misc/vim-plugins/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 7944533c1129..0bfa6c89a152 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -16,7 +16,7 @@ in
- 
- # TL;DR
- # Add your plugin to ./vim-plugin-names
--# Regenerate via `nix-shell -p vimPlugins.pluginnames2nix --command "vim-plugin-names-to-nix"`
-+# Regenerate via `nix-shell -I nixpkgs=/path/to/your/local/fork -p vimPlugins.pluginnames2nix --command "vim-plugin-names-to-nix"`
- # Copy the generated expression(s) into this file.
- # If plugin is complicated then make changes to ./vim2nix/additional-nix-code
- 
+**BTW**
+If there're any problems running QT backend (which packages python interpreter, so we might have a problem with paths/libs, also it is not that useful at all, since it's just a kind of web browser) there's an option to run the app in a server mode.
+In fact I just did that using virtualenv!
