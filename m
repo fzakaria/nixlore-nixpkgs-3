@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: 4.18 -> 4.20
-Date: Mon, 25 Sep 2017 19:08:39 +0000
-Message-ID: <29781.c331981969@nixpkgs.nixlore.dev>
-In-Reply-To: <29781@nixpkgs.nixlore.dev>
-References: <29781@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_networking.wireguard:_added_`allowedIpsAsRoutes?= =?utf-8?q?`_boolean_to_control_p=E2=80=A6?=
+Date: Mon, 25 Sep 2017 19:23:05 +0000
+Message-ID: <29753.rc140873262@nixpkgs.nixlore.dev>
+In-Reply-To: <29753.rc140668810@nixpkgs.nixlore.dev>
+References: <29753@nixpkgs.nixlore.dev> <29753.rc140668810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29781#issuecomment-331981969
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29753#discussion_r140873262
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rick68, thanks for your PR! By analyzing the history of the files in this pull request, we identified @groxxda to be a potential reviewer.
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -148,6 +148,15 @@ let
+>          for matching all IPv6 addresses.'';
+>        };
+>  
+> +      allowedIPsAsRoutes = mkOption {
+
+I think @zx2c4 is right, it might be more straight forward to only enable/disable that on a per-device level. If you plan to manage some very custom setup you can probably just add some additional services or pre/post exec statements.
+I adjusted my PR to do exactly that.
