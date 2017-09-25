@@ -1,63 +1,43 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] libminc: 2.3.00 -> 2.3.01 (develop branch)
-Date: Mon, 25 Sep 2017 19:29:06 +0000
-Message-ID: <29782.patch.27da553b44d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] perlPackages.TextFormat: init at 0.60
+Date: Mon, 25 Sep 2017 19:29:07 +0000
+Message-ID: <29782.patch.8ecd95ef0a41@nixpkgs.nixlore.dev>
 In-Reply-To: <29782@nixpkgs.nixlore.dev>
 References: <29782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782/commits/27da553b44d812ad1288230817b5a6f13d82fcf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782/commits/8ecd95ef0a413452c9e95031f8124a252d7d34e9
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libminc/default.nix | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/libraries/libminc/default.nix b/pkgs/development/libraries/libminc/default.nix
-index 217ce20c6cfb..f2afd776bb94 100644
---- a/pkgs/development/libraries/libminc/default.nix
-+++ b/pkgs/development/libraries/libminc/default.nix
-@@ -1,21 +1,30 @@
--{ stdenv, fetchurl, cmake, zlib, netcdf, hdf5 }:
-+{ stdenv, fetchFromGitHub, cmake, zlib, netcdf, nifticlib, hdf5 }:
- 
- stdenv.mkDerivation rec {
--  _name = "libminc";
--  name  = "${_name}-2.3.00";
-+  pname = "libminc";
-+  name  = "${pname}-2.3.01";
- 
--  src = fetchurl {
--    url = "https://github.com/BIC-MNI/${_name}/archive/${_name}-2-3-00.tar.gz";
--    sha256 = "04ngqx4wkssxs9qqcgq2bvfs1cldcycmpcx587wy3b3m6lwf004c";
-+  # current master significantly ahead of most recent release
-+  src = fetchFromGitHub {
-+    owner  = "BIC-MNI";
-+    repo   = pname;
-+    rev    = "e11c6df9321b4061bf87a7d43171ec55e9e3908f";
-+    sha256 = "0lmd0js3jgni2mw1zfvd4qg6byxiv3ndgv2z3nm7975i83zw48xk";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index ed78f67739e3..bbb3a082c9b6 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14404,6 +14404,20 @@ let self = _self // overrides; _self = with self; {
+     };
    };
  
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ zlib netcdf hdf5 ];
-+  buildInputs = [ zlib netcdf nifticlib hdf5 ];
- 
--  cmakeFlags = [ "-DBUILD_TESTING=${if doCheck then "ON" else "OFF"}"
--                 "-DLIBMINC_MINC1_SUPPORT=ON" ];
-+  cmakeFlags = [ "-DBUILD_TESTING=${if doCheck then "TRUE" else "FALSE"}"
-+                 "-DLIBMINC_MINC1_SUPPORT=TRUE"
-+                 "-DLIBMINC_BUILD_SHARED_LIBS=TRUE"
-+                 "-DLIBMINC_USE_SYSTEM_NIFTI=TRUE" ];
- 
--  checkPhase = "ctest";
++  TextFormat = buildPerlPackage rec {
++    name = "Text-Format-0.60";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
++      sha256 = "664f313570604624ff9e1fc9b26b6d04e06897b3e4eac83089fc0905a692a2b8";
++    };
++    buildInputs = [ ModuleBuild ];
++    meta = {
++      homepage = http://www.shlomifish.org/open-source/projects/Text-Format/;
++      description = "Format text";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
 +
-+  checkPhase = ''
-+    export LD_LIBRARY_PATH="$(pwd)"  # see #22060
-+    ctest -E ezminc_rw_test --output-on-failure   # ezminc_rw_test can't find libminc_io.so.5.2.0
-+  '';
-   doCheck = true;
- 
-   meta = with stdenv.lib; {
+   TextGlob = buildPerlPackage rec {
+     name = "Text-Glob-0.09";
+     src = fetchurl {
