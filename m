@@ -1,15 +1,17 @@
-From: "stesie" <stesie@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] V8 6.2.414.15
-Date: Mon, 25 Sep 2017 17:51:23 +0000
-Message-ID: <29726.c331960389@nixpkgs.nixlore.dev>
-In-Reply-To: <29726@nixpkgs.nixlore.dev>
-References: <29726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcj: use from gcc6
+Date: Mon, 25 Sep 2017 17:56:16 +0000
+Message-ID: <29758.c331961842@nixpkgs.nixlore.dev>
+In-Reply-To: <29758@nixpkgs.nixlore.dev>
+References: <29758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29726#issuecomment-331960389
-X-GitHub-Login: stesie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29758#issuecomment-331961842
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 are you sure it's related to my change? I cannot reproduce that and it errors out building php-7.0.22 and php-7.1.8, which just are a dependency to php-v8.
+Well, if we still have some remainders of GCC4, that means a GCC6 solution could survive a few years…
+
+Maybe by that time there will be a real replacement for `pdftk`. Because right now I don't know any.
