@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: build during evaluation
-Date: Mon, 25 Sep 2017 13:15:12 +0000
-Message-ID: <29774@nixpkgs.nixlore.dev>
+Subject: Re: `dockerTools.buildImage` fails
+Date: Mon, 25 Sep 2017 13:33:47 +0000
+Message-ID: <29636.c331882317@nixpkgs.nixlore.dev>
+In-Reply-To: <29636@nixpkgs.nixlore.dev>
+References: <29636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29774
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29636#issuecomment-331882317
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was recently wondering why each Hydra eval of full nixpkgs now takes rougly one hour, and now I see there are apparently builds done during it.  See https://hydra.nixos.org/jobset/nixos/gcc-7#tabs-errors  (the branch only has a couple lines of changes when compared to master)
-
-- [ ]  find the culprit
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29774
+@seppeljordan I can't reproduce without sandboxing Could it be a missing certificate due to the sandbox env?
