@@ -1,72 +1,71 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] bicpl: init at 2017-09-10
-Date: Mon, 25 Sep 2017 19:29:17 +0000
-Message-ID: <29782.patch.0419655bdfad@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] ezminc: init at 2017-08-29
+Date: Mon, 25 Sep 2017 19:29:18 +0000
+Message-ID: <29782.patch.773b6090b670@nixpkgs.nixlore.dev>
 In-Reply-To: <29782@nixpkgs.nixlore.dev>
 References: <29782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782/commits/0419655bdfaddeef6b493877fa400aee9a13bd1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782/commits/773b6090b670fb9be87a5531021e39db042f5858
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/bicpl/default.nix         | 33 +++++++++++++++++++
+ .../science/biology/EZminc/default.nix        | 32 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/science/biology/bicpl/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/EZminc/default.nix
 
-diff --git a/pkgs/development/libraries/science/biology/bicpl/default.nix b/pkgs/development/libraries/science/biology/bicpl/default.nix
+diff --git a/pkgs/applications/science/biology/EZminc/default.nix b/pkgs/applications/science/biology/EZminc/default.nix
 new file mode 100644
-index 000000000000..d00a74f61e20
+index 000000000000..20d88eb3aafb
 --- /dev/null
-+++ b/pkgs/development/libraries/science/biology/bicpl/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, cmake, libminc, netpbm }:
++++ b/pkgs/applications/science/biology/EZminc/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub, cmake, libminc, bicpl, itk, fftwFloat, gsl }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "bicpl";
-+  name  = "${pname}-2017-09-10";
++stdenv.mkDerivation rec { pname = "EZminc";
++  name  = "${pname}-2017-08-29";
 +
-+  owner = "BIC-MNI";
-+
-+  # current master is significantly ahead of most recent release, so use Git version:
 +  src = fetchFromGitHub {
-+    inherit owner;
++    owner  = "BIC-MNI";
 +    repo   = pname;
-+    rev    = "612a63e740fadb162fcf27ee00da6a18dec4d5a9";
-+    sha256 = "1vv9gi184bkvp3f99v9xmmw1ly63ip5b09y7zdjn39g7kmwzrga7";
++    rev    = "4e017236cb6e7f6e07507446b18b759c584b6fc3";
++    sha256 = "1pg06x42pgsg7zy7dz9wf6ajakkm2n8by64lg9z64qi8qqy82b8v";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ libminc netpbm ];
++  buildInputs = [ itk libminc bicpl fftwFloat gsl ];
 +
-+  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib" "-DBUILD_TESTING=FALSE" ];
++  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/"
++                 "-DEZMINC_BUILD_TOOLS=TRUE"
++                 "-DEZMINC_BUILD_MRFSEG=TRUE"
++                 "-DEZMINC_BUILD_DD=TRUE" ];
 +
-+  checkPhase = "ctest --output-on-failure";
-+  doCheck = false;
-+  # internal_volume_io.h: No such file or directory
++  checkPhase = "ctest --output-on-failure ../tests/";  # but ctest doesn't find the tests ...
++
++  enableParallelBuilding = true;
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/${owner}/${pname}";
-+    description = "Brain Imaging Centre programming library";
++    homepage = "https://github.com/BIC-MNI/${pname}";
++    description = "Collection of Perl and shell scripts for processing MINC files";
 +    maintainers = with maintainers; [ bcdarwin ];
 +    platforms = platforms.unix;
-+    license   = licenses.free;
++    license = licenses.free;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5fcd1e7888d4..a0312665180a 100644
+index a0312665180a..2732cddf737b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7677,6 +7677,8 @@ with pkgs;
+@@ -18063,6 +18063,8 @@ with pkgs;
  
-   belle-sip = callPackage ../development/libraries/belle-sip { };
+   emboss = callPackage ../applications/science/biology/emboss { };
  
-+  bicpl = callPackage ../development/libraries/science/biology/bicpl { };
++  ezminc = callPackage ../applications/science/biology/EZminc { };
 +
-   bobcat = callPackage ../development/libraries/bobcat { };
+   htslib = callPackage ../development/libraries/science/biology/htslib { };
  
-   boehmgc = callPackage ../development/libraries/boehm-gc { };
+   igv = callPackage ../applications/science/biology/igv { };
