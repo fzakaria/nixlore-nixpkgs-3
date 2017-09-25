@@ -1,74 +1,78 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] minc-widgets: init at "1.0.0" (package seems to lack a consistent version)
-Date: Mon, 25 Sep 2017 19:29:12 +0000
-Message-ID: <29782.patch.12ea7301ecdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] n3: init at 1.0.20
+Date: Mon, 25 Sep 2017 19:29:13 +0000
+Message-ID: <29782.patch.1facbf4898a0@nixpkgs.nixlore.dev>
 In-Reply-To: <29782@nixpkgs.nixlore.dev>
 References: <29782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782/commits/12ea7301ecdce09de2d2c64996795fd783a0a363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782/commits/1facbf4898a078dbaa337ae479a15d85f3ba8f2a
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/minc-widgets/default.nix  | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/science/biology/minc-widgets/default.nix
+ .../science/biology/N3/default.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/N3/default.nix
 
-diff --git a/pkgs/applications/science/biology/minc-widgets/default.nix b/pkgs/applications/science/biology/minc-widgets/default.nix
+diff --git a/pkgs/applications/science/biology/N3/default.nix b/pkgs/applications/science/biology/N3/default.nix
 new file mode 100644
-index 000000000000..0474ad1bff07
+index 000000000000..feaea5b15342
 --- /dev/null
-+++ b/pkgs/applications/science/biology/minc-widgets/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/applications/science/biology/N3/default.nix
+@@ -0,0 +1,37 @@
 +{ stdenv, fetchFromGitHub, cmake, makeWrapper,
-+  perl, GetoptTabular, MNI-Perllib,
-+  libminc, octave, coreutils, minc_tools }:
++  perl, MNI-Perllib, GetoptTabular,
++  libminc, EBTKS }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "minc-widgets";
-+  name  = "${pname}-1.0.0";
-+
++  pname = "N3";
++  name  = "${pname}-1.0.20";
 +
 +  src = fetchFromGitHub {
 +    owner  = "BIC-MNI";
 +    repo   = pname;
-+    rev    = "f08b643894c81a1a2e0fbfe595a17a42ba8906db";
-+    sha256 = "1b9g6lf37wpp211ikaji4rf74rl9xcmrlyqcw1zq3z12ji9y33bm";
++    rev    = "2fdd939f0f2b24a4039bc6a8ade4a190a1d8e75d";
++    sha256 = "13z21c4r09hna3q1csvcn4i7ws5ixbdaja6ch421xv6nydjh2w5g";
 +  };
 +
 +  nativeBuildInputs = [ cmake makeWrapper ];
-+  buildInputs = [ libminc ];
-+  propagatedBuildInputs = [ perl GetoptTabular MNI-Perllib octave coreutils minc_tools ];
++  buildInputs = [ libminc EBTKS ];
++  propagatedBuildInputs = [ perl MNI-Perllib GetoptTabular ];
++
++  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/" "-DEBTKS_DIR=${EBTKS}/lib/" ];
++
++  checkPhase = "ctest --output-on-failure";
++  # don't run the tests as they fail at least due to missing program wrappers in this phase ...
 +
 +  postFixup = ''
 +    for p in $out/bin/*; do
-+      wrapProgram $p --prefix PERL5LIB : $PERL5LIB --set PATH "${stdenv.lib.makeBinPath [ coreutils minc_tools ]}";
++      wrapProgram $p --prefix PERL5LIB : $PERL5LIB
 +    done
 +  '';
 +
 +  meta = with stdenv.lib; {
 +    homepage = "https://github.com/BIC-MNI/${pname}";
-+    description = "Collection of Perl and shell scripts for processing MINC files";
++    description = "MRI non-uniformity correction for MINC files";
 +    maintainers = with maintainers; [ bcdarwin ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 19faf31a15d1..adb2dce7ed25 100644
+index adb2dce7ed25..87130d9299d2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18085,6 +18085,10 @@ with pkgs;
-     inherit (perlPackages) TextFormat;
+@@ -18069,6 +18069,10 @@ with pkgs;
+     neuron-version = neuron.version;
    };
  
-+  minc_widgets = callPackage ../applications/science/biology/minc-widgets {
-+    inherit (perlPackages) GetoptTabular MNI-Perllib;
++  n3 = callPackage ../applications/science/biology/N3 {
++    inherit (perlPackages) perl GetoptTabular MNI-Perllib;
 +  };
 +
-   mni_autoreg = callPackage ../applications/science/biology/mni_autoreg {
-     inherit (perlPackages) GetoptTabular MNI-Perllib;
+   neuron = callPackage ../applications/science/biology/neuron {
+     python = null;
    };
