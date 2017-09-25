@@ -1,33 +1,33 @@
-From: "Dario Bertini" <berdario@gmail.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcj: use from gcc6
-Date: Sun, 24 Sep 2017 23:59:55 +0000
-Message-ID: <29758.patch.ab27bfb882b4@nixpkgs.nixlore.dev>
-In-Reply-To: <29758@nixpkgs.nixlore.dev>
-References: <29758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make Rhino not depend on GCJ anymore
+Date: Mon, 25 Sep 2017 00:00:43 +0000
+Message-ID: <29759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29758/commits/ab27bfb882b405aab99799a1ff66670d992948d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29759
 X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3db397447f15..5298cde2a45c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5594,8 +5594,8 @@ with pkgs;
-     profiledCompiler = false;
-   });
- 
--  gcj = gcj49;
--  gcj49 = wrapCC (gcc49.cc.override {
-+  gcj = gcj6;
-+  gcj6 = wrapCC (gcc6.cc.override {
-     name = "gcj";
-     langJava = true;
-     langFortran = false;
+This allows it to build and work on Darwin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29759
+base-commit: ec075b40ec5127cd1dc42601309e32254c00a993
