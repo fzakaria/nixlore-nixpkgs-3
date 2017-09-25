@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When creating a bridge interface, the bridge doesn't appear
-Date: Mon, 25 Sep 2017 12:10:10 +0000
-Message-ID: <16230.closed.1506341410@nixpkgs.nixlore.dev>
-In-Reply-To: <16230@nixpkgs.nixlore.dev>
-References: <16230@nixpkgs.nixlore.dev>
+Subject: Re: wvdial: utils/wvtask.cc:304: static int WvTaskMan::yield(int): Assertion `*current_task->stack_magic == WVTASK_MAGIC' failed.
+Date: Mon, 25 Sep 2017 23:52:45 +0000
+Message-ID: <16113.c332046028@nixpkgs.nixlore.dev>
+In-Reply-To: <16113@nixpkgs.nixlore.dev>
+References: <16113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16230
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16113#issuecomment-332046028
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`wvdial` has been removed for 17.09 as it has not been maintained upstream nor has received care in nixpkgs.
