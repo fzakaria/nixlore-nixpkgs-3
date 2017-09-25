@@ -1,15 +1,27 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ngrok is out-of-date
-Date: Mon, 18 Sep 2017 20:42:11 +0000
-Message-ID: <24612.closed.1505767331@nixpkgs.nixlore.dev>
-In-Reply-To: <24612@nixpkgs.nixlore.dev>
-References: <24612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Platform normalization
+Date: Mon, 25 Sep 2017 06:14:23 +0000
+Message-ID: <24610.rc140695228@nixpkgs.nixlore.dev>
+In-Reply-To: <24610.rc110948738@nixpkgs.nixlore.dev>
+References: <24610@nixpkgs.nixlore.dev> <24610.rc110948738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24612
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#discussion_r140695228
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -2,4 +2,22 @@ rec {
+> [...]
+> +  #
+> +  # `parsed` is inferred from args, both because there are two options with one
+> +  # clearly prefered, and to prevent cycles. A simpler fixed point where the RHS
+> +  # always just used `final.*` would fail on both counts.
+> +  elaborate = args: let
+> +    final = {
+> +      # Prefer to parse `config` as it is strictly more informative.
+> +      parsed = parse.mkSystemFromString (if args ? config then args.config else args.system);
+
+Sadly that wiki page is gone now - Can we not rename this attribute to `llvmTargetConfig`?
