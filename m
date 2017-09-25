@@ -1,27 +1,25 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Platform normalization
-Date: Mon, 25 Sep 2017 09:54:39 +0000
-Message-ID: <24610.rc140733107@nixpkgs.nixlore.dev>
-In-Reply-To: <24610.rc110948738@nixpkgs.nixlore.dev>
-References: <24610@nixpkgs.nixlore.dev> <24610.rc110948738@nixpkgs.nixlore.dev>
+Date: Mon, 25 Sep 2017 15:25:27 +0000
+Message-ID: <24610.rc140809729@nixpkgs.nixlore.dev>
+In-Reply-To: <24610.rc110934683@nixpkgs.nixlore.dev>
+References: <24610@nixpkgs.nixlore.dev> <24610.rc110934683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#discussion_r140733107
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#discussion_r140809729
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -2,4 +2,22 @@ rec {
-> [...]
-> +  #
-> +  # `parsed` is inferred from args, both because there are two options with one
-> +  # clearly prefered, and to prevent cycles. A simpler fixed point where the RHS
-> +  # always just used `final.*` would fail on both counts.
-> +  elaborate = args: let
-> +    final = {
-> +      # Prefer to parse `config` as it is strictly more informative.
-> +      parsed = parse.mkSystemFromString (if args ? config then args.config else args.system);
+> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+> @@ -43,6 +46,11 @@ rec {
+>    pkgs_x86_64_cygwin = allPackages { system = "x86_64-cygwin"; };
+>  
+>  
+> +  assertTrue = bool:
+> +    if bool
+> +    then pkgs.runCommand "evaluated-to-true" {} "touch $out"
+> +    else pkgs.runCommand "evaluated-to-false" {} "false";
 
-ah right. In that case, maybe rename `args` to `compileConfig`?
+Hmm? In a later PR I rewrote the tests the semi-recursive-Nix way.
