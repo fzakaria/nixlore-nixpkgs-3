@@ -1,44 +1,46 @@
 From: "Kranium Gikos Mendoza" <kranium@gikos.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] leatherman: 1.0.0 -> 1.3.0
-Date: Mon, 25 Sep 2017 11:08:15 +0000
-Message-ID: <29769.patch.09c2e243b492@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] facter: 3.7.1 -> 3.9.0
+Date: Mon, 25 Sep 2017 11:08:16 +0000
+Message-ID: <29769.patch.4f598b1b9ad4@nixpkgs.nixlore.dev>
 In-Reply-To: <29769@nixpkgs.nixlore.dev>
 References: <29769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29769/commits/09c2e243b492c1a8e8592941bdb12edd9b5d8611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29769/commits/4f598b1b9ad43c665fa83823eb68fec60f5d4d58
 X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/leatherman/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/system/facter/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
-index a9c7a9b70bb4..be033c3860cf 100644
---- a/pkgs/development/libraries/leatherman/default.nix
-+++ b/pkgs/development/libraries/leatherman/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
+index 56ac33ba23c6..b74f99484184 100644
+--- a/pkgs/tools/system/facter/default.nix
++++ b/pkgs/tools/system/facter/default.nix
+@@ -1,11 +1,11 @@
+-{ stdenv, fetchFromGitHub, boost, cmake, cpp-hocon, curl, leatherman, libyamlcpp, openssl, ruby, utillinux }:
++{ stdenv, fetchFromGitHub, boost, cmake, cpp-hocon, curl, leatherman, libwhereami, libyamlcpp, openssl, ruby, utillinux }:
  
  stdenv.mkDerivation rec {
-   name = "leatherman-${version}";
--  version = "1.0.0";
-+  version = "1.3.0";
+   name = "facter-${version}";
+-  version = "3.7.1";
++  version = "3.9.0";
  
    src = fetchFromGitHub {
--    sha256 = "15kg6vdr1iav5x3pzwvrdsi54lbl8zh2xwqlp03gaq4n3kg5wj3y";
-+    sha256 = "1pcbfgq9khlcvxjsqpdshjskwljzawryzps0ickazwm7l3m7hrln";
+-    sha256 = "0v5g7qlqqixgvc2hf9440a8sfh8jvgzynwk5ipcb505hi00ddq7a";
++    sha256 = "1picxrmvka57ph4zqgwqdsqvz3mqppg41wkj8dx37hscwwlbdw0s";
      rev = version;
-     repo = "leatherman";
+     repo = "facter";
      owner = "puppetlabs";
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   # since we cant expand $out in cmakeFlags
+   preConfigure = "cmakeFlags+=\" -DRUBY_LIB_INSTALL=$out/lib/ruby\"";
  
-   buildInputs = [ boost cmake curl ruby ];
+-  buildInputs = [ boost cmake cpp-hocon curl leatherman libyamlcpp openssl ruby utillinux ];
++  buildInputs = [ boost cmake cpp-hocon curl leatherman libwhereami libyamlcpp openssl ruby utillinux ];
  
-+  enableParallelBuilding = true;
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/puppetlabs/leatherman/;  
-     description = "A collection of C++ and CMake utility libraries";
+   enableParallelBuilding = true;
+ 
