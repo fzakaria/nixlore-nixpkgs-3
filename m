@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "Sophia-Gold" <Sophia-Gold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] network-manager: 1.6.2 -> 1.8.2
-Date: Mon, 25 Sep 2017 07:52:20 +0000
-Message-ID: <29375.merged.1506325940@nixpkgs.nixlore.dev>
-In-Reply-To: <29375@nixpkgs.nixlore.dev>
-References: <29375@nixpkgs.nixlore.dev>
+Subject: Re: X Windows freezes on launch since upgrading to 17.03
+Date: Mon, 25 Sep 2017 08:36:46 +0000
+Message-ID: <29290.c331814122@nixpkgs.nixlore.dev>
+In-Reply-To: <29290@nixpkgs.nixlore.dev>
+References: <29290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29375
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29290#issuecomment-331814122
+X-GitHub-Login: Sophia-Gold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72b46f36310aac7c9cc37a0cbf5da26df16fa0b7.
+The unfree driver breaks X entirely for me. It boots into a tty and the keyboard is glitchy and barely responsive :disappointed:
