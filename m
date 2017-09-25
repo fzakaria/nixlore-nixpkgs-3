@@ -1,15 +1,27 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: fix build for gcc6
-Date: Mon, 25 Sep 2017 03:17:05 +0000
-Message-ID: <29740.c331767296@nixpkgs.nixlore.dev>
-In-Reply-To: <29740@nixpkgs.nixlore.dev>
-References: <29740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwinwrap: init at 4
+Date: Mon, 25 Sep 2017 03:20:53 +0000
+Message-ID: <29761.rc140682779@nixpkgs.nixlore.dev>
+In-Reply-To: <29761.rc140681776@nixpkgs.nixlore.dev>
+References: <29761@nixpkgs.nixlore.dev> <29761.rc140681776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29740#issuecomment-331767296
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29761#discussion_r140682779
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance this could be submitted upstream?
+> diff --git a/pkgs/tools/X11/xwinwrap/default.nix b/pkgs/tools/X11/xwinwrap/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +      Seeing no-one picking it up, I decided to give it a bit of polish last
+> +      weekend by fixing the above problems and also add a few features. And here
+> +      it is, in its new avatar “Shantz XWinWrap”.
+> +    '';
+> +    homepage = https://shantanugoel.com/2008/09/03/shantz-xwinwrap/;
+> +    maintainers = with maintainers; [ infinisil ];
+> +    platforms = platforms.linux;
+
+Here's the spdx page for adding an entry for it: https://spdx.org/licenses/HPND.html
