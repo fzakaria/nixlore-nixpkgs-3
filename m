@@ -1,31 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkd: also load builtin modules
-Date: Mon, 25 Sep 2017 10:28:52 +0000
-Message-ID: <29768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkd: also load builtin modules
+Date: Mon, 25 Sep 2017 10:28:53 +0000
+Message-ID: <29768.patch.d514dc220e9f@nixpkgs.nixlore.dev>
+In-Reply-To: <29768@nixpkgs.nixlore.dev>
+References: <29768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29768/commits/d514dc220e9fad27a46ef329360bb8db2cdf22ea
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/networkd.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29768
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 9d2cea3ad165..b7beff1e3c36 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -649,7 +649,11 @@ let
+   unitFiles = map (name: {
+     target = "systemd/network/${name}";
+     source = "${cfg.units.${name}.unit}/${name}";
+-  }) (attrNames cfg.units);
++  }) (attrNames cfg.units) ++
++  (map (entry: {
++    target = "systemd/network/${entry}";
++    source = "${config.systemd.package}/lib/systemd/network/${entry}";
++  }) (attrNames (builtins.readDir "${config.systemd.package}/lib/systemd/network")));
+ in
+ 
+ {
