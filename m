@@ -1,24 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/haskellPackages: add nativeBuildInputs to shell env
-Date: Sat, 23 Sep 2017 23:04:25 +0000
-Message-ID: <28033.rc140643553@nixpkgs.nixlore.dev>
-In-Reply-To: <28033.rc131835200@nixpkgs.nixlore.dev>
-References: <28033@nixpkgs.nixlore.dev> <28033.rc131835200@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade default gcc to 7.x
+Date: Mon, 25 Sep 2017 09:07:23 +0000
+Message-ID: <27794.c331821633@nixpkgs.nixlore.dev>
+In-Reply-To: <27794@nixpkgs.nixlore.dev>
+References: <27794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28033#discussion_r140643553
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27794#issuecomment-331821633
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -349,7 +349,7 @@ stdenv.mkDerivation ({
->  
->      env = stdenv.mkDerivation {
->        name = "interactive-${pname}-${version}-environment";
-> -      nativeBuildInputs = [ ghcEnv systemBuildInputs ]
-> +      nativeBuildInputs = [ ghcEnv systemBuildInputs nativeBuildInputs ]
-
-In my opinion these workarounds are required because of the flawed requirement that everything has to work outside of a nix shell after it is configured.
-Naturally this breaks most workflows from the get-go.
+[Fedora tests](https://lists.fedoraproject.org/archives/list/devel@lists.fedoraproject.org/thread/7OS7EDKLZDY27C6777O6HE2QMF7YU3X7/) didn't show a mass failure, so it might be easier than the step to 6.x.  I can see a potential catch: some C++ operators change ABI between 6.x and 7.x, so the usual trick of switching some individual packages to older gcc might not always work anymore.
