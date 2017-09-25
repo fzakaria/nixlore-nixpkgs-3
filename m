@@ -1,33 +1,55 @@
-From: "berdario" <berdario@users.noreply.github.com>
+From: "Dario Bertini" <berdario@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Make Rhino not depend on GCJ anymore
-Date: Mon, 25 Sep 2017 00:00:43 +0000
-Message-ID: <29759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Make Rhino not depend on GCJ anymore
+Date: Mon, 25 Sep 2017 00:00:44 +0000
+Message-ID: <29759.patch.2cee8abc00e1@nixpkgs.nixlore.dev>
+In-Reply-To: <29759@nixpkgs.nixlore.dev>
+References: <29759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29759/commits/2cee8abc00e1fb802e10153d90e3cdb176c8f4d4
 X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This allows it to build and work on Darwin
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/java/rhino/default.nix | 3 +--
+ pkgs/top-level/all-packages.nix                   | 4 ++--
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29759
-base-commit: ec075b40ec5127cd1dc42601309e32254c00a993
+diff --git a/pkgs/development/libraries/java/rhino/default.nix b/pkgs/development/libraries/java/rhino/default.nix
+index f106bbe6ebca..c3e80fe87f48 100644
+--- a/pkgs/development/libraries/java/rhino/default.nix
++++ b/pkgs/development/libraries/java/rhino/default.nix
+@@ -2,7 +2,6 @@
+ 
+ let
+   version = "1.7R2";
+-  options = "-Dbuild.compiler=gcj";   # FIXME: We assume GCJ here.
+ 
+   xbeans  = fetchurl {
+     url = "http://archive.apache.org/dist/xmlbeans/binaries/xmlbeans-2.2.0.zip";
+@@ -33,7 +32,7 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ unzip ant javac jvm ];
+ 
+-  buildPhase = "ant ${options} jar";
++  buildPhase = "ant jar";
+   doCheck    = false;
+ 
+   # FIXME: Install javadoc as well.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3db397447f15..a1aa096a6c7e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10371,8 +10371,8 @@ with pkgs;
+   resolv_wrapper = callPackage ../development/libraries/resolv_wrapper { };
+ 
+   rhino = callPackage ../development/libraries/java/rhino {
+-    javac = gcj;
+-    jvm = gcj;
++    javac = jdk;
++    jvm = jre;
+   };
+ 
+   rlog = callPackage ../development/libraries/rlog { };
