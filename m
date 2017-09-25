@@ -1,15 +1,35 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msr-tools: nixos module to avoid CPU throttling
-Date: Mon, 25 Sep 2017 14:22:47 +0000
-Message-ID: <29764.c331897213@nixpkgs.nixlore.dev>
-In-Reply-To: <29764@nixpkgs.nixlore.dev>
-References: <29764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libproxy: 0.4.13 -> 0.4.15
+Date: Mon, 25 Sep 2017 14:23:30 +0000
+Message-ID: <29776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29764#issuecomment-331897213
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29776
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that modules to work around bugs in very specific pieces of hardware might be more appropriate for the https://github.com/NixOS/nixos-hardware repo.
+reduces closure size from ~200mb to ~100mb
+
+fixes #29775
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29776
+base-commit: 799c1218cd31e9d16d3ff36d5ab0208c26250944
