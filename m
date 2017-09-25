@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libproxy and network-manager-applet depend on webkitgtk
-Date: Mon, 25 Sep 2017 13:59:48 +0000
-Message-ID: <29775.c331889966@nixpkgs.nixlore.dev>
-In-Reply-To: <29775@nixpkgs.nixlore.dev>
-References: <29775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msr-tools: nixos module to avoid CPU throttling
+Date: Mon, 25 Sep 2017 14:10:28 +0000
+Message-ID: <29764.c331893324@nixpkgs.nixlore.dev>
+In-Reply-To: <29764@nixpkgs.nixlore.dev>
+References: <29764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29775#issuecomment-331889966
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29764#issuecomment-331893324
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependending on the same version of webkit might be also an improvement.
+I've made it possible to add more hardware in a structured way and emphasized the danger in the description.
