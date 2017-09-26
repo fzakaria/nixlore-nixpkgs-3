@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplip broken in 17.03
-Date: Tue, 26 Sep 2017 07:27:12 +0000
-Message-ID: <27968.closed.1506410832@nixpkgs.nixlore.dev>
-In-Reply-To: <27968@nixpkgs.nixlore.dev>
-References: <27968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-utils: fix build recipe
+Date: Tue, 26 Sep 2017 18:01:46 +0000
+Message-ID: <28007.c332283792@nixpkgs.nixlore.dev>
+In-Reply-To: <28007@nixpkgs.nixlore.dev>
+References: <28007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27968
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28007#issuecomment-332283792
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@alexandergall mostly because my lack of time. I'll help you get it to 17.09. Sorry!
