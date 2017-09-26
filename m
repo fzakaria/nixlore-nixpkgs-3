@@ -1,27 +1,20 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epsxe: init at 2.0.5
-Date: Tue, 26 Sep 2017 18:58:59 +0000
-Message-ID: <29810.rc141152050@nixpkgs.nixlore.dev>
-In-Reply-To: <29810.rc141151773@nixpkgs.nixlore.dev>
-References: <29810@nixpkgs.nixlore.dev> <29810.rc141151773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchFromGitHub: Always add meta.homepage to the derivation
+Date: Tue, 26 Sep 2017 19:04:36 +0000
+Message-ID: <29815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29810#discussion_r141152050
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29815
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/epsxe/default.nix b/pkgs/misc/emulators/epsxe/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    stdenv.cc.cc.lib
-> +    zlib
-> +  ];
-> +
-> +  dontStrip = true;
-> +  
-> +  installPhase = ''
-> +    mv epsxe_* epsxe || true
+> The attribute meta.homepage was only added if "fetchFromGitHub = false"
+which might be unexpected. Now, it will be set unconditionally.
 
-On i686-linux, the executable is already called `epsxe`. I probably could change this to `mv epsxe* epsxe`.
+Not sure if this is a good idea / worth it. Consider it an suggestion (could make it more foolproof https://github.com/NixOS/nixpkgs/commit/a33402b89009094d7c7b43d9f3c542120a8b55d2 :smile:).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29815
+base-commit: 65dd7539120ad1c6a661c479cef7916352b8c500
