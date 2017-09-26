@@ -1,31 +1,31 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] sc2-headless: License is unfree
-Date: Tue, 26 Sep 2017 18:51:36 +0000
-Message-ID: <29814.patch.6e1f864fd079@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] buildFHSEnv: fix NIX_* compiler flags
+Date: Tue, 26 Sep 2017 18:51:37 +0000
+Message-ID: <29814.patch.2a036ca1a5ea@nixpkgs.nixlore.dev>
 In-Reply-To: <29814@nixpkgs.nixlore.dev>
 References: <29814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29814/commits/6e1f864fd079b819cfdc1fd5dc874bedc4b3ca38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29814/commits/2a036ca1a5eafdaed11be14d14a91c3b24508379
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wrongly assumed that was the default when reviewing the PR.
+This is needed now after #27672.
 ---
- .../science/machine-learning/sc2-headless/default.nix            | 1 +
+ pkgs/build-support/build-fhs-userenv/env.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/science/machine-learning/sc2-headless/default.nix b/pkgs/applications/science/machine-learning/sc2-headless/default.nix
-index cf6c3f89920b..c06bfc04e07c 100644
---- a/pkgs/applications/science/machine-learning/sc2-headless/default.nix
-+++ b/pkgs/applications/science/machine-learning/sc2-headless/default.nix
-@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
-     license = {
-       fullName = "BLIZZARD® STARCRAFT® II AI AND MACHINE LEARNING LICENSE";
-       url = "https://blzdistsc2-a.akamaihd.net/AI_AND_MACHINE_LEARNING_LICENSE.html";
-+      free = false;
-     };
-   };
- }
+diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
+index 9c228b391147..da8a86b68f5d 100644
+--- a/pkgs/build-support/build-fhs-userenv/env.nix
++++ b/pkgs/build-support/build-fhs-userenv/env.nix
+@@ -54,6 +54,7 @@ let
+     export PATH='/run/wrappers/bin:/usr/bin:/usr/sbin'
+ 
+     # Force compilers and other tools to look in default search paths
++    export NIX_CC_WRAPPER_${stdenv.cc.infixSalt}_TARGET_HOST=1
+     export NIX_CFLAGS_COMPILE='-idirafter /usr/include'
+     export NIX_LDFLAGS_BEFORE='-L/usr/lib -L/usr/lib32'
+     export PKG_CONFIG_PATH=/usr/lib/pkgconfig
