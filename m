@@ -1,15 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gazeboSim 6 failing on master
-Date: Fri, 15 Sep 2017 10:25:09 +0000
-Message-ID: <14921.closed.1505471109@nixpkgs.nixlore.dev>
-In-Reply-To: <14921@nixpkgs.nixlore.dev>
-References: <14921@nixpkgs.nixlore.dev>
+Subject: Re: Add some simple package checks
+Date: Tue, 26 Sep 2017 22:19:31 +0000
+Message-ID: <15004.c332352833@nixpkgs.nixlore.dev>
+In-Reply-To: <15004@nixpkgs.nixlore.dev>
+References: <15004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14921
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15004#issuecomment-332352833
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Another example could be "`nativeBuildInputs` should always be disallowed requisites".
