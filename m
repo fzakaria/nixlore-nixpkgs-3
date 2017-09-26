@@ -1,26 +1,27 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] oslo-config: fix build
-Date: Tue, 26 Sep 2017 20:38:06 +0000
-Message-ID: <29602.rc141176982@nixpkgs.nixlore.dev>
-In-Reply-To: <29602.rc141113508@nixpkgs.nixlore.dev>
-References: <29602@nixpkgs.nixlore.dev> <29602.rc141113508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysqlBackup service: Grant privileges to backup user
+Date: Tue, 26 Sep 2017 20:39:05 +0000
+Message-ID: <29703.rc141177385@nixpkgs.nixlore.dev>
+In-Reply-To: <29703.rc141021913@nixpkgs.nixlore.dev>
+References: <29703@nixpkgs.nixlore.dev> <29703.rc141021913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29602#discussion_r141176982
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29703#discussion_r141177385
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7333,6 +7350,9 @@ in {
->        webtest
->        zope_component
->        zope_interface
-> +      plaster
-> +      plaster-pastedeploy
-> +      hupper
+> diff --git a/nixos/tests/mysql-backup.nix b/nixos/tests/mysql-backup.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +          inherit user;
+> +        };
+> +      };
+> +  in {
+> +    one   = mkNode { package = pkgs.mysql;   user = "mysqlbackup"; };
+> +    two   = mkNode { package = pkgs.mariadb; user = "mysqlbackup"; };
+> +    three = mkNode { package = pkgs.mysql;   user = "mybackup"; };
+> +    four  = mkNode { package = pkgs.mariadb; user = "mybackup"; };
 
-You are right, they should be included in the propagated buildinputs.  ... should i prepare a PR or can this be done with a direct commit?
-
-Adding hupper and plaster should fix all packages the update broke
+ok. then just remove the tests.
