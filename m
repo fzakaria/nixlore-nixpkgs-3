@@ -1,15 +1,24 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] several MINC additions/updates in separate commits: libminc, minc-tools, minc-widgets, N3, inormalize, EBTKS, mni_autoreg, and some Perl modules
-Date: Tue, 26 Sep 2017 17:24:36 +0000
-Message-ID: <29782.c332272805@nixpkgs.nixlore.dev>
-In-Reply-To: <29782@nixpkgs.nixlore.dev>
-References: <29782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libinput update
+Date: Tue, 26 Sep 2017 17:39:44 +0000
+Message-ID: <29784.rc141129753@nixpkgs.nixlore.dev>
+In-Reply-To: <29784.rc140967278@nixpkgs.nixlore.dev>
+References: <29784@nixpkgs.nixlore.dev> <29784.rc140967278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782#issuecomment-332272805
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29784#discussion_r141129753
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vyp all addressed.
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -18,7 +18,11 @@ python3Packages.buildPythonApplication rec {
+>      popd
+>    '';
+>  
+> -  setupHook = ./setup-hook.sh;
+> +  postPatch = ''
+> +    sed -i -e 's|e.fix_rpath(install_rpath)||' mesonbuild/scripts/meson_install.py
+
+@mic92 it is purely a bug https://github.com/mesonbuild/meson/issues/314
