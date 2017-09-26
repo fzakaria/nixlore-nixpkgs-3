@@ -1,31 +1,21 @@
 From: "thomastjeffery" <thomastjeffery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: No way to install/use a specific package version?
-Date: Tue, 26 Sep 2017 06:14:20 +0000
-Message-ID: <9682.c332096971@nixpkgs.nixlore.dev>
+Date: Tue, 26 Sep 2017 06:27:33 +0000
+Message-ID: <9682.c332099143@nixpkgs.nixlore.dev>
 In-Reply-To: <9682@nixpkgs.nixlore.dev>
 References: <9682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-332096971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-332099143
 X-GitHub-Login: thomastjeffery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So what I want is to have a package's `default.nix` provide one explicit version. This is practically current behavior, I just don't like the current naming scheme.
+The main thing I want to accomplish is to distinguish between the versions *of packages*, and the versions *of derivations*.
 
-The real *change* I want, is for a derivation to be able to specify a range of compatible versions, or even just one specific version for any given dependency.
+A nix-channel is a tree of `.nix` files that define *how to get* packages. The `.nix` derivations themselves can be, and are updated independent of package versions. You can generally consider a nix-channel to correspond with a version of those *derivations*.
 
-> nix doesn't know what hash this corresponds to, nor where to get it.
+...but a nix-channel should *not* explicitly mean *package version*. You should be able to have multiple package versions defined by a channel.
 
-Nix currently knows what hash a package name corresponds to, because it is constrained to the one package that is defined by the channel it is using.
-
-* What I want is to let a channel have several derivations for a package, each with its own version.
-    * This is current behavior.
-* I then want my derivation to depend on a specific package name and version.
-    * Since versions are currently put into some package names, *this is current behavior*, though it would be cleaner to just use separate names.
-* I then want my derivation to pattern match a range of versions.
-    * This is *not* current behavior.
-    * The current channel will provide a package with the greatest version number matched by the range provided that it has defined.
-
-What am I missing?
+One of the great strengths of Nix is the ability to *use* multiple versions of packages in the same system without renaming that package's files! So why are we renaming the packages themselves?
