@@ -1,32 +1,34 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] aiger: fix stupid incorrect download link
-Date: Tue, 26 Sep 2017 18:51:30 +0000
-Message-ID: <29814.patch.cd52a3d53cd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] nixos/tests: unbreak prometheus test
+Date: Tue, 26 Sep 2017 18:51:31 +0000
+Message-ID: <29814.patch.774d05878a9c@nixpkgs.nixlore.dev>
 In-Reply-To: <29814@nixpkgs.nixlore.dev>
 References: <29814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29814/commits/cd52a3d53cd9bd0d23975147c025f9f6b8a58c9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29814/commits/774d05878a9c50400cb6556044dd3ae9d833e2d7
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
+Commit 271d3f7a432f ("prometheus service: globalConfig.labels is obsolete")
+removed globalConfig.labels. Update the test config accordingly.
 ---
- pkgs/applications/science/logic/aiger/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/prometheus.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/aiger/default.nix b/pkgs/applications/science/logic/aiger/default.nix
-index 2b959c72d379..1a60c5e148cc 100644
---- a/pkgs/applications/science/logic/aiger/default.nix
-+++ b/pkgs/applications/science/logic/aiger/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "1.9.9";
- 
-   src = fetchurl {
--    url    = "http://fmv.jku/aiger/${name}.tar.gz";
-+    url    = "http://fmv.jku.at/aiger/${name}.tar.gz";
-     sha256 = "1ish0dw0nf9gyghxsdhpy1jjiy5wp54c993swp85xp7m6vdx6l0y";
-   };
- 
+diff --git a/nixos/tests/prometheus.nix b/nixos/tests/prometheus.nix
+index ade097597bb8..374fb2d634b4 100644
+--- a/nixos/tests/prometheus.nix
++++ b/nixos/tests/prometheus.nix
+@@ -5,9 +5,6 @@ import ./make-test.nix {
+     one = { config, pkgs, ... }: {
+       services.prometheus = {
+         enable = true;
+-        globalConfig = {
+-          labels = { foo = "bar"; };
+-        };
+         scrapeConfigs = [{
+           job_name = "prometheus";
+           static_configs = [{
