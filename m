@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Intel iwlwifi stopped working with kernel 4.13
-Date: Tue, 26 Sep 2017 13:05:14 +0000
-Message-ID: <29806.c332191648@nixpkgs.nixlore.dev>
-In-Reply-To: <29806@nixpkgs.nixlore.dev>
-References: <29806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: correct license (three-clause BSD -> EPLv1.0)
+Date: Tue, 26 Sep 2017 13:10:40 +0000
+Message-ID: <29805.merged.1506431440@nixpkgs.nixlore.dev>
+In-Reply-To: <29805@nixpkgs.nixlore.dev>
+References: <29805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29806#issuecomment-332191648
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29805
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas I totally agree! I just continued making the repository available and merge the firmware repos together like wkennington did.
-
-Do you want to work on this? We need this for 17.09 which we will release in the next few days. :)
+Merged into master as da8fb81dfa1e9028f763493cbd9ad09d2856742a.
