@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sct: fix segfault when DISPLAY is empty, clean up derivation
-Date: Tue, 26 Sep 2017 17:12:07 +0000
-Message-ID: <29801.c332269104@nixpkgs.nixlore.dev>
-In-Reply-To: <29801@nixpkgs.nixlore.dev>
-References: <29801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] several MINC additions/updates in separate commits: libminc, minc-tools, minc-widgets, N3, inormalize, EBTKS, mni_autoreg, and some Perl modules
+Date: Tue, 26 Sep 2017 17:24:36 +0000
+Message-ID: <29782.c332272805@nixpkgs.nixlore.dev>
+In-Reply-To: <29782@nixpkgs.nixlore.dev>
+References: <29782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29801#issuecomment-332269104
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782#issuecomment-332272805
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@vyp all addressed.
