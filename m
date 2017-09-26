@@ -1,91 +1,43 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] boost: make 1.65 the default
-Date: Tue, 26 Sep 2017 18:51:40 +0000
-Message-ID: <29814.patch.b1736511cede@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] rstudio: enable parallel building
+Date: Tue, 26 Sep 2017 18:51:41 +0000
+Message-ID: <29814.patch.e2a7f508fc2e@nixpkgs.nixlore.dev>
 In-Reply-To: <29814@nixpkgs.nixlore.dev>
 References: <29814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29814/commits/b1736511cedee31dbc76bf48da1de9904d4825b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29814/commits/e2a7f508fc2e3ef665ce6a66bd9bc753dfdf13f5
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also cleanup inputs.
 ---
- pkgs/applications/altcoins/default.nix        |  3 +--
- pkgs/applications/editors/rstudio/default.nix |  4 ++--
- pkgs/top-level/all-packages.nix               | 10 +++-------
- 3 files changed, 6 insertions(+), 11 deletions(-)
+ pkgs/applications/editors/rstudio/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
-index 0264ce397762..1a21efc32322 100644
---- a/pkgs/applications/altcoins/default.nix
-+++ b/pkgs/applications/altcoins/default.nix
-@@ -1,4 +1,4 @@
--{ callPackage, boost155, boost162, boost163, openssl_1_1_0, haskellPackages, darwin, libsForQt5 }:
-+{ callPackage, boost155, boost162, openssl_1_1_0, haskellPackages, darwin, libsForQt5 }:
- 
- rec {
- 
-@@ -59,6 +59,5 @@ rec {
-   zcash = callPackage ./zcash {
-     withGui = false;
-     openssl = openssl_1_1_0;
--    boost = boost163;
-   };
- }
 diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-index bf8374fdaaa1..80f020b6c503 100644
+index 80f020b6c503..a5049e4236b3 100644
 --- a/pkgs/applications/editors/rstudio/default.nix
 +++ b/pkgs/applications/editors/rstudio/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, makeDesktopItem, cmake, boost163, zlib, openssl,
-+{ stdenv, fetchurl, fetchpatch, makeDesktopItem, cmake, boost, zlib, openssl,
- R, qt5, libuuid, hunspellDicts, unzip, ant, jdk, gnumake, makeWrapper, pandoc
- }:
- 
-@@ -10,7 +10,7 @@ in
+@@ -10,7 +10,9 @@ in
  stdenv.mkDerivation rec {
    name = "RStudio-${version}";
  
--  buildInputs = [ cmake boost163 zlib openssl R qt5.full qt5.qtwebkit qt5.qtwebchannel libuuid unzip ant jdk makeWrapper pandoc ];
-+  buildInputs = [ cmake boost zlib openssl R qt5.full qt5.qtwebkit qt5.qtwebchannel libuuid unzip ant jdk makeWrapper pandoc ];
+-  buildInputs = [ cmake boost zlib openssl R qt5.full qt5.qtwebkit qt5.qtwebchannel libuuid unzip ant jdk makeWrapper pandoc ];
++  nativeBuildInputs = [ cmake unzip ant jdk makeWrapper pandoc ];
++
++  buildInputs = [ boost zlib openssl R qt5.full qt5.qtwebkit qt5.qtwebchannel libuuid ];
  
    src = fetchurl {
      url = "https://github.com/rstudio/rstudio/archive/v${version}.tar.gz";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bf16b0716849..487b32526d89 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -645,9 +645,7 @@ with pkgs;
-   };
-   aria = aria2;
+@@ -96,6 +98,8 @@ stdenv.mkDerivation rec {
+       cp ${pandoc}/bin/pandoc dependencies/common/pandoc/
+     '';
  
--  aspcud = callPackage ../tools/misc/aspcud {
--    boost = boost163;
--  };
-+  aspcud = callPackage ../tools/misc/aspcud { };
++  enableParallelBuilding = true;
++
+   cmakeFlags = [ "-DRSTUDIO_TARGET=Desktop" "-DQT_QMAKE_EXECUTABLE=$NIX_QT5_TMP/bin/qmake" ];
  
-   at = callPackage ../tools/system/at { };
- 
-@@ -1402,9 +1400,7 @@ with pkgs;
- 
-   citrix_receiver = callPackage ../applications/networking/remote/citrix-receiver { };
- 
--  citra = libsForQt5.callPackage ../misc/emulators/citra {
--    boost = boost163;
--  };
-+  citra = libsForQt5.callPackage ../misc/emulators/citra { };
- 
-   cmst = libsForQt5.callPackage ../tools/networking/cmst { };
- 
-@@ -7826,7 +7822,7 @@ with pkgs;
-   boost164 = callPackage ../development/libraries/boost/1.64.nix { };
-   boost165 = callPackage ../development/libraries/boost/1.65.nix { };
-   boost16x = boost165;
--  boost = boost162;
-+  boost = boost16x;
- 
-   boost_process = callPackage ../development/libraries/boost-process { };
- 
+   desktopItem = makeDesktopItem {
