@@ -1,15 +1,15 @@
-From: "asppsa" <asppsa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 17.09
-Date: Tue, 26 Sep 2017 02:51:30 +0000
-Message-ID: <28643.c332071213@nixpkgs.nixlore.dev>
-In-Reply-To: <28643@nixpkgs.nixlore.dev>
-References: <28643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.at-spi2-core: fix service not found error
+Date: Tue, 26 Sep 2017 07:29:16 +0000
+Message-ID: <28856.c332111061@nixpkgs.nixlore.dev>
+In-Reply-To: <28856@nixpkgs.nixlore.dev>
+References: <28856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28643#issuecomment-332071213
-X-GitHub-Login: asppsa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28856#issuecomment-332111061
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #29763 disable Hydra builds of purePackages.gen.  Not sure if anything else needs to be done with this in terms of this issue.
+This could be also cherry picked to 17.09.
