@@ -1,21 +1,24 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysqlBackup service: Grant privileges to backup user
-Date: Tue, 26 Sep 2017 06:30:19 +0000
-Message-ID: <29703.c332099638@nixpkgs.nixlore.dev>
-In-Reply-To: <29703@nixpkgs.nixlore.dev>
-References: <29703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libinput update
+Date: Tue, 26 Sep 2017 06:33:08 +0000
+Message-ID: <29784.rc140967278@nixpkgs.nixlore.dev>
+In-Reply-To: <29784.patch.259a74a166f0@nixpkgs.nixlore.dev>
+References: <29784@nixpkgs.nixlore.dev> <29784.patch.259a74a166f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29703#issuecomment-332099638
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29784#discussion_r140967278
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK @Mic92, have rebased on latest nixos-unstable channel and squashed.
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -18,7 +18,11 @@ python3Packages.buildPythonApplication rec {
+>      popd
+>    '';
+>  
+> -  setupHook = ./setup-hook.sh;
+> +  postPatch = ''
+> +    sed -i -e 's|e.fix_rpath(install_rpath)||' mesonbuild/scripts/meson_install.py
 
-I also removed usage of the `mysqldump -u` option, and changed the test to use the `mysqlbackup` user.
-
-Two other tangentially related things:
-1. In the next version, we could consider not using a bash script for database backups (shell script mistakes have been known to cause data loss for some people).
-2. I think the `/etc/crontab` issues seen are related to #29031. @Mic92, would you have anything to add about that?
+Can you add a comment why this necessary.
