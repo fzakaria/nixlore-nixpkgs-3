@@ -1,27 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bash-supergenpass: init at 2012-11-02
-Date: Tue, 26 Sep 2017 10:01:32 +0000
-Message-ID: <29797.rc141011766@nixpkgs.nixlore.dev>
-In-Reply-To: <29797.rc140999650@nixpkgs.nixlore.dev>
-References: <29797@nixpkgs.nixlore.dev> <29797.rc140999650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binutils: 2.28.1 -> 2.29.1
+Date: Tue, 26 Sep 2017 10:11:19 +0000
+Message-ID: <29799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29797#discussion_r141011766
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29799
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/bash-supergenpass/default.nix b/pkgs/tools/security/bash-supergenpass/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    wrapProgram "$out/bin/supergenpass" --prefix PATH : "${stdenv.lib.makeBinPath [ openssl coreutils gnugrep ]}"
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Bash shell-script implementation of SuperGenPass password generation";
-> +    longDescription = ''
-> +      Bash shell-script implementation of SuperGenPass password generation
-> +      Usage: ./supergenpass.sh <domain> [ <length> ]
+See the following changelogs:
 
-ok then.
+- binutils: https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=blob_plain;f=binutils/NEWS;hb=refs/tags/binutils-2_29
+- gas: https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=blob_plain;f=gas/NEWS;hb=refs/tags/binutils-2_29
+- ld: https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=blob_plain;f=ld/NEWS;hb=refs/tags/binutils-2_29
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29799
+base-commit: 332dc7c719f805812eb5f33ab3e4670bb5b10d69
