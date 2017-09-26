@@ -1,29 +1,17 @@
-From: "mkocha2" <mkocha2@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Selecting python interpreter in PyCharm is slow
-Date: Tue, 26 Sep 2017 12:07:11 +0000
-Message-ID: <29803@nixpkgs.nixlore.dev>
+Subject: Re: tensorflow cannot find libcusolver.so.8.0
+Date: Tue, 26 Sep 2017 12:09:03 +0000
+Message-ID: <29798.c332177933@nixpkgs.nixlore.dev>
+In-Reply-To: <29798@nixpkgs.nixlore.dev>
+References: <29798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29803
-X-GitHub-Login: mkocha2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29798#issuecomment-332177933
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The dialog box in PyCharm to select a python interpreter is a DoS attack on my computer. Presumably because it tries to display a very large Nix store.
+This bug is caused by bb1c9b027d343f2ce263496582d6b56af8af92e6 : "cudatoolkit: Move libcudart to a separate output". With comment: "This prevents opensubdiv (and thus blender) from having all of cudatoolkit in its closure."
 
-I had to wait around 20 minutes for the listing to complete using a HDD.
-
-This problem doesn't exist on e.g. Debian/Ubuntu.
-
-### Steps to reproduce
-Open a new Python project and try to select an interpreter.
-
-## Technical details
-
-* System: 17.03.1858.3d04a557b7 (Gorilla)
-* Nixpkgs version: 8a1fb4b504d644e8a97394be74a3d3a6298fcbe7
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29803
+@edolstra As the author of that commit, could you let me know how to re-include libcusolver (and perhaps the whole libcudart) in the closure of tensorflow? (In fact, from my naive point of view, it seems that bb1c9b027d343f2ce263496582d6b56af8af92e6 actually breaks cudatoolkit, so the fix may be in cudatoolkit, not tensorflow). Thanks in advance for your help!
