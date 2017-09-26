@@ -1,21 +1,17 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Guake broken
-Date: Thu, 07 Sep 2017 10:38:35 +0000
-Message-ID: <19576.c327762432@nixpkgs.nixlore.dev>
-In-Reply-To: <19576@nixpkgs.nixlore.dev>
-References: <19576@nixpkgs.nixlore.dev>
+Subject: Re: GNOME keyboard shortcuts settings incomplete
+Date: Tue, 26 Sep 2017 13:00:52 +0000
+Message-ID: <19590.c332190454@nixpkgs.nixlore.dev>
+In-Reply-To: <19590@nixpkgs.nixlore.dev>
+References: <19590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19576#issuecomment-327762432
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19590#issuecomment-332190454
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jluttine Hi, I have recently installed fresh nixos and guake installed almost correctly.
-It had stilled complained about missing schema, but the build file explicitly mentions this:
+> Moreover `Super + L` doesn't lock the screen.
 
-> After starting Guake it will give the error message "Guake can not init! Gconf Error. Have you installed  guake.schemas properly?",
-> which will have to be resolved manually, because I have not found a way to automate this, without  being impure.
-
-So I believe this ticket can be closed, except maybe, we can take the risks and actually install the schemas by default (not sure what impact does this have). I wonder how nixos manages (should manage?) the gnome schemas and other impure assets.
+I got that, too. Seems like that might be [due to not using GDM](https://unix.stackexchange.com/q/86221/1612).
