@@ -1,23 +1,27 @@
 From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] several MINC additions/updates in separate commits: libminc, minc-tools, minc-widgets, N3, inormalize, EBTKS, mni_autoreg, and some Perl modules
-Date: Tue, 26 Sep 2017 06:21:22 +0000
-Message-ID: <29782.rc140965850@nixpkgs.nixlore.dev>
-In-Reply-To: <29782.patch.4cf407f32866@nixpkgs.nixlore.dev>
-References: <29782@nixpkgs.nixlore.dev> <29782.patch.4cf407f32866@nixpkgs.nixlore.dev>
+Date: Tue, 26 Sep 2017 06:22:58 +0000
+Message-ID: <29782.rc140966036@nixpkgs.nixlore.dev>
+In-Reply-To: <29782.patch.82a0996beeb9@nixpkgs.nixlore.dev>
+References: <29782@nixpkgs.nixlore.dev> <29782.patch.82a0996beeb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782#discussion_r140965850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782#discussion_r140966036
 X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/biology/EBTKS/default.nix b/pkgs/development/libraries/science/biology/EBTKS/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, fetchFromGitHub, cmake, libminc }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "EBTKS";
-> +  name  = "${pname}-1.6.50";
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -14404,6 +14408,20 @@ let self = _self // overrides; _self = with self; {
+> [...]
+> +      sha256 = "664f313570604624ff9e1fc9b26b6d04e06897b3e4eac83089fc0905a692a2b8";
+> +    };
+> +    buildInputs = [ ModuleBuild ];
+> +    meta = {
+> +      homepage = http://www.shlomifish.org/open-source/projects/Text-Format/;
+> +      description = "Format text";
+> +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+> +    };
 
-Version number doesn't correspond to the git revision.
+Did you want to maintain this package as well?
