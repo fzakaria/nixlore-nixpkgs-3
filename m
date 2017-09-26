@@ -1,21 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra-eval-faliures: Print Dependency failures as well as direct failures and update to Python3
-Date: Tue, 26 Sep 2017 07:48:55 +0000
-Message-ID: <29760.rc140979627@nixpkgs.nixlore.dev>
-In-Reply-To: <29760.patch.4dd5ce70102e@nixpkgs.nixlore.dev>
-References: <29760@nixpkgs.nixlore.dev> <29760.patch.4dd5ce70102e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] gtk-platform: init at 2017-09-25
+Date: Tue, 26 Sep 2017 08:08:18 +0000
+Message-ID: <29793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29760#discussion_r140979627
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29793
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/hydra-eval-failures.py b/maintainers/scripts/hydra-eval-failures.py
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -i python -p pythonFull pythonPackages.requests pythonPackages.pyquery pythonPackages.click
-> +#!nix-shell -i python3 -p python3Full python3Packages.requests python3Packages.pyquery python3Packages.click
+###### Motivation for this change
 
-`python3.withPackages(ps: with ps; [ requests pyquery click ])`
+I though it provides style plugin too, but it's not. So makes no sense to me, not adding. Otherwise expression is ready (except meta).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29793
+base-commit: b303aa0155af78753ae2e285868788bb6c55c22c
