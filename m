@@ -1,21 +1,17 @@
 From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: No way to install/use a specific package version?
-Date: Tue, 26 Sep 2017 07:04:33 +0000
-Message-ID: <9682.c332105980@nixpkgs.nixlore.dev>
+Date: Tue, 26 Sep 2017 07:06:57 +0000
+Message-ID: <9682.c332106486@nixpkgs.nixlore.dev>
 In-Reply-To: <9682@nixpkgs.nixlore.dev>
 References: <9682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-332105980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-332106486
 X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I am writing a derivation, I am probably not explicitly choosing a channel to build it against. Since different channels will provide different versions, I just want whatever is both compatible with my derivation, and available in that channel. Hence, pattern matching.
+> My biggest issue with renaming packages is that the normal-named package is usually older.
 
-Right, but then the build becomes dependent on the 'channel', not on `<nixpkgs>`? Or..? (Also I'm assuming you mean writing a nix expression, I don't think it's common to write derivations by hand?)
-
-> Since we don't use version numbers in derivations, we now have several packages providing the same library with a different version, but instead of having the same name, they are renamed `package-name_1_2_9`.
-
-I don't understand what's being renamed if the package's files are the same name? I think you mean the attributes? But if so, what's the problem with attributes being renamed though? Isn't that avoiding name conflicts by specifying the version number in the attribute, how else would you do it?
+Oh right missed your latest comment! Yep I agree, but this is usually the case in my experience though, the behaviour that you want. But if in your experience it's the opposite, then yes it should probably ideally be changed. I guess it might be dependent/related to the packages themselves and what sort of infrastructure they use, what the most used/popular versions of them currently are, and maybe even the maintainers of the package(s). But so, is there a problem apart from that though?
