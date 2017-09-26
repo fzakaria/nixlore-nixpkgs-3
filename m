@@ -1,25 +1,39 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "stesie" <stesie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msr-tools: nixos module to avoid CPU throttling
-Date: Tue, 26 Sep 2017 08:12:25 +0000
-Message-ID: <29764.c332121088@nixpkgs.nixlore.dev>
-In-Reply-To: <29764@nixpkgs.nixlore.dev>
-References: <29764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: fix build wrt. new postgres.dev build output
+Date: Tue, 26 Sep 2017 08:26:05 +0000
+Message-ID: <29794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29764#issuecomment-332121088
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29794
+X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hardware repo is really for "recommended settings for particular pieces of hardware" which probably makes that repo equally unsuitable for this PR...
+Refs commit b0280f598e4b3f6ebf33ad2115734e4735df443a
 
-We can today configure many aspects of the various pieces hardware supported by NixOS - I think this PR is just one aspect of that. 
+###### Motivation for this change
 
-The questions as I see them:
+Build of PHP is broken due to change b0280f598e4b3f6ebf33ad2115734e4735df443a
 
-1) does this type of PR belong in the main repo?
- a) if not, is it then nixos-hardware?
- b) if not nixos-hardware, where then?
-2) assuming it does belong, are the warnings sufficiently strongly worded?
-3) I did contemplate putting in a remark about running with this option enabled for ~6 months on a machine dedicated to kodi without any problems, but just because it hasn't gone up in smoke doesn't mean it won't.
+pg-config script has been moved to new build output "dev"
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+refs #29726
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29794
+base-commit: c74418a4e67ba242fc416b699ec8825291aa6889
