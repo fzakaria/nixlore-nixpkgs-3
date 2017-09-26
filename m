@@ -1,27 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "mkocha2" <mkocha2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epsxe: init at 2.0.5
-Date: Tue, 26 Sep 2017 16:54:52 +0000
-Message-ID: <29810.rc141117416@nixpkgs.nixlore.dev>
-In-Reply-To: <29810.rc141117180@nixpkgs.nixlore.dev>
-References: <29810@nixpkgs.nixlore.dev> <29810.rc141117180@nixpkgs.nixlore.dev>
+Subject: Re: Selecting python interpreter in PyCharm is slow
+Date: Tue, 26 Sep 2017 16:54:56 +0000
+Message-ID: <29803.c332264291@nixpkgs.nixlore.dev>
+In-Reply-To: <29803@nixpkgs.nixlore.dev>
+References: <29803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29810#discussion_r141117416
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29803#issuecomment-332264291
+X-GitHub-Login: mkocha2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/epsxe/default.nix b/pkgs/misc/emulators/epsxe/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +      --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) \
-> +      --set-rpath ${stdenv.lib.makeLibraryPath buildInputs} \
-> +      $out/bin/epsxe
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = http://epsxe.com/;
-> +    license = licenses.unfree;
-
-Definitely. In a few minutes.
+@FRidh I am using `nix-shell` (and don't use nix-build at all), which doesn't have a `-o` option. What should I do in that case?
