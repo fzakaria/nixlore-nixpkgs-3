@@ -1,17 +1,33 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "umazalakain" <umazalakain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: generate nvidia_icd.json from template
-Date: Tue, 26 Sep 2017 19:32:25 +0000
-Message-ID: <29790.c332310269@nixpkgs.nixlore.dev>
-In-Reply-To: <29790@nixpkgs.nixlore.dev>
-References: <29790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] AgdaStdlib: 0.13 -> 0.14
+Date: Tue, 26 Sep 2017 19:39:42 +0000
+Message-ID: <29818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29790#issuecomment-332310269
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29818
+X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @grahamc @fpletz @globin 
+###### Motivation for this change
 
-Cherry-picking this into 17.09 would probably be a good idea too.
+Update AgdaStdlib. (Currently AgdaStdlib 0.13 doesn't compile on Agda 2.5.3.)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29818
+base-commit: 79d8ccf4f0787b1849153f813cd0a9e6b84d23a1
