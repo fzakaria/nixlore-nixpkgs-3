@@ -1,24 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromBitbucket: url split in two when there is a space in rev
-Date: Tue, 26 Sep 2017 08:32:20 +0000
-Message-ID: <29733.c332126446@nixpkgs.nixlore.dev>
-In-Reply-To: <29733@nixpkgs.nixlore.dev>
-References: <29733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chromium: 61.0.3163.79 -> 61.0.3163.100; fix beta and dev builds
+Date: Tue, 26 Sep 2017 08:48:46 +0000
+Message-ID: <29795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29733#issuecomment-332126446
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29795
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then it should also be quoted at [line 126](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/builder.sh#L126).
-But I'm not sure if that works fine if there are really multiple urls.
-Also, this leads to another error:
-```
-trying  https://bitbucket.org/maproom/qmapshack/get/V 1.9.1.tar.gz
-curl: (1) Protocol " https" not supported or disabled in libcurl
-```
-Because of the line `urls2="$urls2 $url"` the url now seems to contain a space at the front.
+###### Motivation for this change
 
-PS: I've been able to circumvent the problem by using `rev = "V%20${version}";`.
+Stable updates; please backport update commit
+
+CVE-2017-5121
+CVE-2017-5122
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29795
+base-commit: c74418a4e67ba242fc416b699ec8825291aa6889
