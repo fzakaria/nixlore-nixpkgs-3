@@ -1,15 +1,15 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cabal2nix: tries to use nix-prefetch-zip which was removed 3 months ago
-Date: Mon, 25 Sep 2017 21:19:10 +0000
-Message-ID: <25776.c332016370@nixpkgs.nixlore.dev>
-In-Reply-To: <25776@nixpkgs.nixlore.dev>
-References: <25776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Gdm on nvidia
+Date: Tue, 26 Sep 2017 14:02:24 +0000
+Message-ID: <25621.c332208207@nixpkgs.nixlore.dev>
+In-Reply-To: <25621@nixpkgs.nixlore.dev>
+References: <25621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25776#issuecomment-332016370
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25621#issuecomment-332208207
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still see this using latest unstable.
+Superseeded by #29697 with commits from this PR. Thanks!
