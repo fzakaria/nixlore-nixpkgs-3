@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npm module: add npm module for global npm config
-Date: Sat, 23 Sep 2017 18:35:59 +0000
-Message-ID: <21077.merged.1506191759@nixpkgs.nixlore.dev>
-In-Reply-To: <21077@nixpkgs.nixlore.dev>
-References: <21077@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: define firefox settings from about:config declaratively
+Date: Tue, 26 Sep 2017 13:25:48 +0000
+Message-ID: <21244.c332197228@nixpkgs.nixlore.dev>
+In-Reply-To: <21244@nixpkgs.nixlore.dev>
+References: <21244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21077
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21244#issuecomment-332197228
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac775ac6ddba6fb685d5a8ae9f2a74b7f25d7839.
+See the tor browser bundle for an idea of how to do this: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/tor-browser-bundle/default.nix#L134
