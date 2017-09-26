@@ -1,50 +1,29 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "mkocha2" <mkocha2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Intel iwlwifi stopped working with kernel 4.13
-Date: Tue, 26 Sep 2017 12:51:19 +0000
-Message-ID: <29806@nixpkgs.nixlore.dev>
+Subject: PyCharm Python debugger CPython extension fails on NixOS
+Date: Tue, 26 Sep 2017 13:02:19 +0000
+Message-ID: <29807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29806
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29807
+X-GitHub-Login: mkocha2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+Python debugger extension does not work on NixOS.
 
-When booting with a `4.13` kernel, my wifi card (`AC 8265, REV=0x230`) fails to get its firmware loaded:
+![image](https://user-images.githubusercontent.com/30756411/30861475-1bbbcafc-a2cb-11e7-9f76-e9b526775563.png)
 
-```
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: enabling device (0000 -> 0002)
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-33.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-32.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-31.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-30.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-29.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-28.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-27.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-26.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-25.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-24.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-23.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-22.ucode failed with error -2
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: no suitable firmware found!
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: minimum version required: iwlwifi-8265-22
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: maximum version supported: iwlwifi-8265-33
-Sep 26 14:26:54 lenix kernel: iwlwifi 0000:03:00.0: check git://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
-```
-With `4.12`, the firmware load works:
+### Steps to reproduce
+Create a break point, "Debug it" (such that it stops at the break point and displays the above window), and then click on Install, which results in:
 
-```
-Sep 26 14:27:42 lenix kernel: iwlwifi 0000:03:00.0: enabling device (0000 -> 0002)
-Sep 26 14:27:42 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-30.ucode failed with error -2
-Sep 26 14:27:42 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-29.ucode failed with error -2
-Sep 26 14:27:42 lenix kernel: iwlwifi 0000:03:00.0: Direct firmware load for iwlwifi-8265-28.ucode failed with error -2
-Sep 26 14:27:42 lenix kernel: iwlwifi 0000:03:00.0: capa flags index 3 larger than supported by driver
-Sep 26 14:27:42 lenix kernel: iwlwifi 0000:03:00.0: loaded firmware version 27.541033.0 op_mode iwlmvm
-```
+![image](https://user-images.githubusercontent.com/30756411/30861562-629cc566-a2cb-11e7-99d1-166306ab42e1.png)
 
-@fpletz I appreciate your previous work on this. Do you think our build recipe (`pkgs/os-specific/linux/firmware/firmware-linux-nonfree`) could be changed to only depend on upstream sources + patches that we maintain within nixpkgs?
+## Technical details
+
+* System: 17.03.1858.3d04a557b7 (Gorilla)
+* Nixpkgs version:  8a1fb4b504d644e8a97394be74a3d3a6298fcbe7
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29806
+GitHub: https://github.com/NixOS/nixpkgs/issues/29807
