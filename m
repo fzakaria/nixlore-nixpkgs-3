@@ -1,15 +1,29 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QtCreator fails to build
-Date: Tue, 26 Sep 2017 15:38:14 +0000
-Message-ID: <29767.c332239453@nixpkgs.nixlore.dev>
-In-Reply-To: <29767@nixpkgs.nixlore.dev>
-References: <29767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bonfire: init at 0.0.7
+Date: Tue, 26 Sep 2017 15:41:03 +0000
+Message-ID: <29813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29767#issuecomment-332239453
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29813
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build takes a long time but works on my machine. The output is non-deterministic, though...
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29813
+base-commit: b1820155e04ae5210a0ebd1a3df20490c23403c7
