@@ -1,24 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "mboes" <mboes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Policy on checks/logic in stdenv.mkDerivation
-Date: Wed, 27 Sep 2017 13:23:06 +0000
-Message-ID: <29847@nixpkgs.nixlore.dev>
+Subject: Re: Reinstate GHC v8.0.1
+Date: Wed, 27 Sep 2017 13:25:03 +0000
+Message-ID: <29791.c332519472@nixpkgs.nixlore.dev>
+In-Reply-To: <29791@nixpkgs.nixlore.dev>
+References: <29791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29847
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29791#issuecomment-332519472
+X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-243241309 and https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298310989, logic in `mkDerivation` seems discouraged on the basis of increased evaluation time. However, since 17.09 we seem to have grown at least these new ones:
+I don't understand what makes 8.0.1 any different from 6.10.4. Why keep the latter (which is 8 years old) but not the former (just a year old, and something a lot of projects are stuck on if we're to go by the Haskell projects I see at Tweag I/O)? Because 8.0.2 is the latest in the series? But the fact of matter is even minor version bumps introduce incompatibilities, which is why LTS series pin to a specific compiler version.
 
-https://github.com/NixOS/nixpkgs/blob/51179c6e888b03ae3b42f67e2bc85ca0112d7677/pkgs/stdenv/generic/make-derivation.nix#L50-L57
-
-and
-
-https://github.com/NixOS/nixpkgs/blob/51179c6e888b03ae3b42f67e2bc85ca0112d7677/pkgs/stdenv/generic/make-derivation.nix#L114-L121
-
-I don't know if "bloat" in `mkDerivation` is still considered a problem or not, but if it is this probably deserves documenting somewhere and making sure that the policy is applied consistently.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29847
+Was there anything wrong with 8.0.1 support in nixpkgs meanwhile? If it wasn't broken and not causing problems, why not just keep it? It can take hours to build a new GHC. Do we really need to hoist no longer having the benefit of the binary cache onto users at this point? When the GHC devs cleanup their story around PIE (next release), dropping 8.0.1 will be much less problematic.
