@@ -1,36 +1,31 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] xca: Remove unnecessary substituteInPlace
-Date: Wed, 27 Sep 2017 01:02:46 +0000
-Message-ID: <29827.patch.d9f84fd62078@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] kdevelop5: Use makeBinPath
+Date: Wed, 27 Sep 2017 01:02:47 +0000
+Message-ID: <29827.patch.22bb26c7d9ff@nixpkgs.nixlore.dev>
 In-Reply-To: <29827@nixpkgs.nixlore.dev>
 References: <29827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29827/commits/d9f84fd620785e05b1e21ce859b429a03d547bcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29827/commits/22bb26c7d9ffdaba6a3417f513f3ffc8560533dc
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine without.
 ---
- pkgs/applications/misc/xca/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/applications/editors/kdevelop5/kdevelop.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/xca/default.nix b/pkgs/applications/misc/xca/default.nix
-index 80ecbdeba77f..2d2c2e2bff25 100644
---- a/pkgs/applications/misc/xca/default.nix
-+++ b/pkgs/applications/misc/xca/default.nix
-@@ -20,12 +20,6 @@ mkDerivation rec {
+diff --git a/pkgs/applications/editors/kdevelop5/kdevelop.nix b/pkgs/applications/editors/kdevelop5/kdevelop.nix
+index 9efe6a44716f..1a164ec08de9 100644
+--- a/pkgs/applications/editors/kdevelop5/kdevelop.nix
++++ b/pkgs/applications/editors/kdevelop5/kdevelop.nix
+@@ -39,7 +39,7 @@ mkDerivation rec {
  
-   configureFlags = [ "CXXFLAGS=-std=c++11" ];
+   postInstall = ''
+     # The kdevelop! script (shell environment) needs qdbus and kioclient5 in PATH.
+-    wrapProgram "$out/bin/kdevelop!" --prefix PATH ":" "${qttools}/bin:${kde-cli-tools}/bin"
++    wrapProgram "$out/bin/kdevelop!" --prefix PATH ":" "${lib.makeBinPath [ qttools kde-cli-tools ]}"
  
--  preBuild = ''
--    substituteInPlace Local.mak \
--      --replace ${qtbase}/bin/moc ${qtbase.dev}/bin/moc \
--      --replace ${qtbase}/bin/uic ${qtbase.dev}/bin/uic
--  '';
--
-   meta = with lib; {
-     description = "Interface for managing asymetric keys like RSA or DSA";
-     homepage = http://xca.sourceforge.net/;
+     # Fix the (now wrapped) kdevelop! to find things in right places:
+     # - Make KDEV_BASEDIR point to bin directory of kdevplatform.
