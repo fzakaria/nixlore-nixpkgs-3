@@ -1,24 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] glusterfs service: a few fixes and improvements
-Date: Wed, 27 Sep 2017 17:54:16 +0000
-Message-ID: <29868.rc141419876@nixpkgs.nixlore.dev>
-In-Reply-To: <29868.rc141414190@nixpkgs.nixlore.dev>
-References: <29868@nixpkgs.nixlore.dev> <29868.rc141414190@nixpkgs.nixlore.dev>
+Subject: Re: Reconsider exporting LD, AS, STRIP etc. in non-cross builds
+Date: Wed, 27 Sep 2017 18:02:33 +0000
+Message-ID: <29846.c332606334@nixpkgs.nixlore.dev>
+In-Reply-To: <29846@nixpkgs.nixlore.dev>
+References: <29846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29868#discussion_r141419876
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29846#issuecomment-332606334
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
-> @@ -41,6 +41,18 @@ in
->          default = "INFO";
->        };
->  
-> +      useRpcbind = mkOption {
-> +        type = types.bool;
-> +        description = "Enable use of rpcbind. This is required for Gluster's NFS functionality. You may want to turn it off to reduce the attack surface for DDoS reflection attacks. See https://davelozier.com/glusterfs-and-rpcbind-portmap-ddos-reflection-attacks/ and https://bugzilla.redhat.com/show_bug.cgi?id=1426842 for details.";
+👎 on reverting this a day before releasing, that will block us from releasing for a few days.
 
-@globin Done, also for the other commit.
+I definitely think this can be in a release and changed afterwards, I'd personally call this an internal implementation detail prone to change and not something we have to stick for forever. It would be nice to mention it in the release notes but definitely something we can change again.
+
+Apart from that as far as I am aware all issues caused by this have been fixed by now and otherwise would only occur with cross builds which is specifically something I'd say we don't want.. IMHO we should keep the environment and configuration of cross builds as close to the non-cross builds as possible. OTOH we might want to investigate if a cleaner implementation of this is possible somehow.
