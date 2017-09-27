@@ -1,63 +1,24 @@
-From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darcnes: use web.archive.org links, clean up
-Date: Wed, 27 Sep 2017 15:10:19 +0000
-Message-ID: <29854.patch.c93c7752e9a4@nixpkgs.nixlore.dev>
-In-Reply-To: <29854@nixpkgs.nixlore.dev>
-References: <29854@nixpkgs.nixlore.dev>
+Subject: Re: Intel iwlwifi stopped working with kernel 4.13
+Date: Wed, 27 Sep 2017 15:12:12 +0000
+Message-ID: <29806.c332554609@nixpkgs.nixlore.dev>
+In-Reply-To: <29806@nixpkgs.nixlore.dev>
+References: <29806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29854/commits/c93c7752e9a4cf3b90f1c9e0692973ee131b0d6d
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29806#issuecomment-332554609
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/darcnes/default.nix | 28 +++++++++++--------------
- 1 file changed, 12 insertions(+), 16 deletions(-)
+I don't understand why firmware loading fails for you as we have the following firmware files in `firmwareLinuxNonfree`:
 
-diff --git a/pkgs/misc/emulators/darcnes/default.nix b/pkgs/misc/emulators/darcnes/default.nix
-index 12c76c89790a..70e7351e295c 100644
---- a/pkgs/misc/emulators/darcnes/default.nix
-+++ b/pkgs/misc/emulators/darcnes/default.nix
-@@ -1,28 +1,24 @@
--{stdenv, fetchurl, libX11, libXt, libXext, libXaw }:
-+{ stdenv, fetchurl, libX11, libXt, libXext, libXaw }:
- 
--assert stdenv.system == "i686-linux";
-+stdenv.mkDerivation rec {
-+  name = "darcnes-${version}";
-+  version = "9b0401";
- 
--stdenv.mkDerivation {
--  name = "darcnes-9b0401";
-   src = fetchurl {
--    url = http://www.dridus.com/~nyef/darcnes/download/dn9b0401.tgz;
-+    url = "https://web.archive.org/web/20130511081532/http://www.dridus.com/~nyef/darcnes/download/dn${version}.tgz";
-     sha256 = "05a7mh51rg7ydb414m3p5mm05p4nz2bgvspqzwm3bhbj7zz543k3";
-   };
- 
--  buildInputs = [ libX11 libXt libXext libXaw ];
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp darcnes $out/bin
--  '';
--
-   patches = [ ./label.patch ];
- 
-+  buildInputs = [ libX11 libXt libXext libXaw ];
-+  installPhase = "install -Dt $out/bin darcnes";
-+
-   meta = {
--    homepage = http://www.dridus.com/~nyef/darcnes/;
--    description = "Multi-System emulator, specially for NES";
--    /* Prohibited commercial use, credit required. */
-+    homepage = https://web.archive.org/web/20130502171725/http://www.dridus.com/~nyef/darcnes/;
-+    description = "Sega Master System, Game Gear, SG-1000, NES, ColecoVision and Apple II emulator";
-+    # Prohibited commercial use, credit required.
-     license = stdenv.lib.licenses.free;
-+    platforms = [ "i686-linux" ];
-   };
--
- }
+```
+iwlwifi-8265-21.ucode
+iwlwifi-8265-22.ucode
+iwlwifi-8265-27.ucode
+iwlwifi-8265-31.ucode
+```
+
+The revision 27 seems to be loaded by 4.12. There aren't any updates for iwlwifi-8265 in neither linux-firmware nor iwlwifi's linux-firmware. :cry:
