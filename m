@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Wed, 20 Sep 2017 23:01:47 +0000
-Message-ID: <26805.c331004725@nixpkgs.nixlore.dev>
-In-Reply-To: <26805@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev>
+Subject: Re: plasma5.systemsettings can't load: kcm_splashscreen, kcm_desktoptheme, kcm_lookandfeel
+Date: Wed, 27 Sep 2017 16:30:44 +0000
+Message-ID: <27050.c332579436@nixpkgs.nixlore.dev>
+In-Reply-To: <27050@nixpkgs.nixlore.dev>
+References: <27050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-331004725
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27050#issuecomment-332579436
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/projects/8 is up to date. Read the columns left to right, but each column bottom to top (newest PR goes on top). https://hydra.nixos.org/jobset/nixpkgs/ericson2314-cross-trunk also has eval errors fixed.
-
-This PR is still massively complex, and I suspect not all those builds will succeed, but there's some quite low hanging fruit on the road-map that is ready to go.
+This was fixed a while ago. I'm not sure what commit it was though.
