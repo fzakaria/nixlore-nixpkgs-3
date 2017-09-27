@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcoin-abc: init at 0.15.0
-Date: Wed, 27 Sep 2017 15:37:21 +0000
-Message-ID: <29858.rc141383044@nixpkgs.nixlore.dev>
-In-Reply-To: <29858.patch.589cff44bcfc@nixpkgs.nixlore.dev>
-References: <29858@nixpkgs.nixlore.dev> <29858.patch.589cff44bcfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmsh: 2.12.0 -> 3.0.5
+Date: Wed, 27 Sep 2017 15:41:26 +0000
+Message-ID: <29859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29858#discussion_r141383044
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29859
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/bitcoin-abc.nix b/pkgs/applications/altcoins/bitcoin-abc.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ pkgconfig autoreconfHook ];
-> +  buildInputs = [ openssl db48 boost zlib
-> +                  miniupnpc utillinux protobuf libevent ]
-> +                  ++ optionals withGui [ qt4 qrencode ];
-> +
-> +  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
-> +                     ++ optionals withGui [ "--with-gui=qt4" ];
+###### Motivation for this change
 
-does qt5 work here? https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=bitcoin-abc-qt
+This fixes building of the `gmsh` package that was broken on gcc 6 (due to more strict handling of signed vs. unsigned char conversions, I assume).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29859
+base-commit: fc99f0cdcce6c61fcb8d99cb369b797eed108163
