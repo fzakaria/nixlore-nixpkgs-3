@@ -1,24 +1,23 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonfire: init at 0.0.7
-Date: Wed, 27 Sep 2017 12:28:39 +0000
-Message-ID: <29813.rc141326854@nixpkgs.nixlore.dev>
-In-Reply-To: <29813.rc141238224@nixpkgs.nixlore.dev>
-References: <29813@nixpkgs.nixlore.dev> <29813.rc141238224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5, plasma-5: Make 'bin' output the first one
+Date: Wed, 27 Sep 2017 12:29:45 +0000
+Message-ID: <29827.rc141327114@nixpkgs.nixlore.dev>
+In-Reply-To: <29827.rc141314357@nixpkgs.nixlore.dev>
+References: <29827@nixpkgs.nixlore.dev> <29827.rc141314357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29813#discussion_r141326854
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29827#discussion_r141327114
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bonfire/default.nix b/pkgs/tools/misc/bonfire/default.nix
-> @@ -0,0 +1,41 @@
-> +{ stdenv, python3Packages, fetchFromGitHub }:
-> +
-> +with python3Packages;
-> +
-> +buildPythonApplication rec {
-> +  version = "0.0.7-20170119";
+> diff --git a/pkgs/games/qgo/default.nix b/pkgs/games/qgo/default.nix
+> @@ -43,6 +43,6 @@ stdenv.mkDerivation rec {
+>      # libQt5XcbQpa is a platform plugin dependency and doesn't get linked
+>      patchelf --add-needed libQt5XcbQpa.so.5 $out/bin/qgo
+>      wrapProgram $out/bin/qgo \
+> -      --set QT_QPA_PLATFORM_PLUGIN_PATH "${qt56.qtbase}/lib/qt-5.6/plugins/platforms/"
+> +      --set QT_QPA_PLATFORM_PLUGIN_PATH "${stdenv.lib.getLib qt56.qtbase}/lib/qt-5.6/plugins/platforms/"
 
-Thanks for reviewing @vyp . Rebased changes with just 20170119.
+Thanks, fixed & amended.
