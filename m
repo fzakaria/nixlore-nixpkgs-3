@@ -1,44 +1,36 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] qtbase: Make some output references more explicit
-Date: Wed, 27 Sep 2017 01:02:45 +0000
-Message-ID: <29827.patch.988e43876fd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] xca: Remove unnecessary substituteInPlace
+Date: Wed, 27 Sep 2017 01:02:46 +0000
+Message-ID: <29827.patch.d9f84fd62078@nixpkgs.nixlore.dev>
 In-Reply-To: <29827@nixpkgs.nixlore.dev>
 References: <29827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29827/commits/988e43876fd9d6aff5f2ee61dac69ee334236c34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29827/commits/d9f84fd620785e05b1e21ce859b429a03d547bcf
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Builds fine without.
 ---
- pkgs/development/qtcreator/default.nix | 2 +-
- pkgs/games/qgo/default.nix             | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/xca/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/qtcreator/default.nix b/pkgs/development/qtcreator/default.nix
-index 494b5ec30e6e..fdf1745f9f2c 100644
---- a/pkgs/development/qtcreator/default.nix
-+++ b/pkgs/development/qtcreator/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-   installFlags = [ "INSTALL_ROOT=$(out)" ] ++ optional withDocumentation "install_docs";
+diff --git a/pkgs/applications/misc/xca/default.nix b/pkgs/applications/misc/xca/default.nix
+index 80ecbdeba77f..2d2c2e2bff25 100644
+--- a/pkgs/applications/misc/xca/default.nix
++++ b/pkgs/applications/misc/xca/default.nix
+@@ -20,12 +20,6 @@ mkDerivation rec {
  
-   preBuild = optional withDocumentation ''
--    ln -s ${qtbase}/$qtDocPrefix $NIX_QT5_TMP/share
-+    ln -s ${getLib qtbase}/$qtDocPrefix $NIX_QT5_TMP/share
-   '';
+   configureFlags = [ "CXXFLAGS=-std=c++11" ];
  
-   postInstall = ''
-diff --git a/pkgs/games/qgo/default.nix b/pkgs/games/qgo/default.nix
-index dea0fe547da0..4848d1a3e215 100644
---- a/pkgs/games/qgo/default.nix
-+++ b/pkgs/games/qgo/default.nix
-@@ -43,6 +43,6 @@ stdenv.mkDerivation rec {
-     # libQt5XcbQpa is a platform plugin dependency and doesn't get linked
-     patchelf --add-needed libQt5XcbQpa.so.5 $out/bin/qgo
-     wrapProgram $out/bin/qgo \
--      --set QT_QPA_PLATFORM_PLUGIN_PATH "${qt56.qtbase}/lib/qt-5.6/plugins/platforms/"
-+      --set QT_QPA_PLATFORM_PLUGIN_PATH "${stdenv.lib.getBin qt56.qtbase}/lib/qt-5.6/plugins/platforms/"
-   '';
- }
+-  preBuild = ''
+-    substituteInPlace Local.mak \
+-      --replace ${qtbase}/bin/moc ${qtbase.dev}/bin/moc \
+-      --replace ${qtbase}/bin/uic ${qtbase.dev}/bin/uic
+-  '';
+-
+   meta = with lib; {
+     description = "Interface for managing asymetric keys like RSA or DSA";
+     homepage = http://xca.sourceforge.net/;
