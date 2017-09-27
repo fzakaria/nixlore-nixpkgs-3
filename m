@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: Get rid of newStdcpp option, always on
-Date: Wed, 27 Sep 2017 18:13:55 +0000
-Message-ID: <29180.c332609711@nixpkgs.nixlore.dev>
-In-Reply-To: <29180@nixpkgs.nixlore.dev>
-References: <29180@nixpkgs.nixlore.dev>
+Subject: Re: Japanese input no longer works on 17.09 beta whereas it did on 17.03 stable
+Date: Wed, 27 Sep 2017 18:31:15 +0000
+Message-ID: <29275.closed.1506537075@nixpkgs.nixlore.dev>
+In-Reply-To: <29275@nixpkgs.nixlore.dev>
+References: <29275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29180#issuecomment-332609711
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29275
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right.  Replaced the section and added an entry to nixos changelog as well.
+Closed.
