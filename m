@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: enable cgroup accounting
-Date: Wed, 27 Sep 2017 20:17:04 +0000
-Message-ID: <29095.c332642411@nixpkgs.nixlore.dev>
-In-Reply-To: <29095@nixpkgs.nixlore.dev>
-References: <29095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 3.2.9 -> 4.0.1
+Date: Wed, 27 Sep 2017 20:17:10 +0000
+Message-ID: <29516.c332642441@nixpkgs.nixlore.dev>
+In-Reply-To: <29516@nixpkgs.nixlore.dev>
+References: <29516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29095#issuecomment-332642411
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29516#issuecomment-332642441
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will implement it as option, that is enabled by default and for netdata service.
-
-`systemd.enableCgroupAccounting`
+Thanks @globin! Much appreciated.
