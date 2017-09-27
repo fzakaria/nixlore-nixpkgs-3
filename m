@@ -1,35 +1,44 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] trezor-agent: add systemd service
-Date: Wed, 27 Sep 2017 04:12:53 +0000
-Message-ID: <29831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libagent: 0.9.1 -> 0.9.2
+Date: Wed, 27 Sep 2017 04:12:54 +0000
+Message-ID: <29831.patch.0d9cfc5a12b8@nixpkgs.nixlore.dev>
+In-Reply-To: <29831@nixpkgs.nixlore.dev>
+References: <29831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29831/commits/0d9cfc5a12b8c67814411f436c8840cb5085bab3
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Option to enable a [trezor-agent](https://github.com/romanz/trezor-agent) service that allows you to use your Trezor as a GnuPG agent. This builds upon #28656.
-
-Closes #28656
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/libagent/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29831
-base-commit: 0bc5d15aee116b0aa548b0f48890941bc9f7c655
+diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
+index 5318142fe706..77188cfcc9c5 100644
+--- a/pkgs/development/python-modules/libagent/default.nix
++++ b/pkgs/development/python-modules/libagent/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchPypi, buildPythonPackage, ed25519, ecdsa
+-, semver, keepkey, trezor, mnemonic, ledgerblue
++, semver, keepkey, trezor, mnemonic, ledgerblue, unidecode
+ }:
+ 
+ buildPythonPackage rec {
+@@ -9,12 +9,12 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi{
+     inherit pname version;
+-    sha256 = "d6c6dccc0a7693fc966f5962604a69a800e044ac5add3dd030c34cfd4d64311f";
++    sha256 = "07rici6zsk636383vpasmi2f0058d5560qjrdybgr4vn1b6drinn";
+   };
+ 
+   buildInputs = [
+     ed25519 ecdsa semver keepkey
+-    trezor mnemonic ledgerblue
++    trezor mnemonic ledgerblue unidecode
+   ];
+ 
+   meta = with stdenv.lib; {
