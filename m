@@ -1,17 +1,23 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Idea: separate directory for each node package instead of using single `node-packages.nix`
-Date: Wed, 27 Sep 2017 04:24:58 +0000
-Message-ID: <28009.c332405187@nixpkgs.nixlore.dev>
-In-Reply-To: <28009@nixpkgs.nixlore.dev>
-References: <28009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/haskellPackages: add nativeBuildInputs to shell env
+Date: Wed, 27 Sep 2017 10:50:33 +0000
+Message-ID: <28033.rc141308104@nixpkgs.nixlore.dev>
+In-Reply-To: <28033.rc131835200@nixpkgs.nixlore.dev>
+References: <28033@nixpkgs.nixlore.dev> <28033.rc131835200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28009#issuecomment-332405187
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28033#discussion_r141308104
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the thing I had in mind is something along [these lines](https://github.com/NixOS/nixpkgs/issues/13103#issuecomment-186148878) (as cited [here](https://github.com/NixOS/nixpkgs/issues/14532)), where we lose the global nodePackages for libraries, encourage users with their own projects to use`node2nix` or a similar tool to generate their own nodePackages sets. Then end-user Node applications (mostly command-line utilities), I guess, could live in Nixpkgs top-level.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -349,7 +349,7 @@ stdenv.mkDerivation ({
+>  
+>      env = stdenv.mkDerivation {
+>        name = "interactive-${pname}-${version}-environment";
+> -      nativeBuildInputs = [ ghcEnv systemBuildInputs ]
+> +      nativeBuildInputs = [ ghcEnv systemBuildInputs nativeBuildInputs ]
 
-But you'd be right to note that going that route also means giving some things up.
+The requirement that builds work outside of `nix-shell` is essential for everyone who uses long-running IDEs, like Emacs, to develop multiple projects with different kinds of environments without qutting and re-starting the IDE every time.
