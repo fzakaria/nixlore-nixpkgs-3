@@ -1,33 +1,24 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] glusterfs service: Change default killMode to "control-group".
-Date: Wed, 27 Sep 2017 17:26:13 +0000
-Message-ID: <29868.patch.18eecae4b620@nixpkgs.nixlore.dev>
-In-Reply-To: <29868@nixpkgs.nixlore.dev>
-References: <29868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] glusterfs service: a few fixes and improvements
+Date: Wed, 27 Sep 2017 17:32:00 +0000
+Message-ID: <29868.rc141414190@nixpkgs.nixlore.dev>
+In-Reply-To: <29868.patch.18eecae4b620@nixpkgs.nixlore.dev>
+References: <29868@nixpkgs.nixlore.dev> <29868.patch.18eecae4b620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29868/commits/18eecae4b620dc345c10b0af804591d635b4b358
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29868#discussion_r141414190
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a better default for NixOS because it ensures that config
-changes happen fully when NixOS users expect it.
----
- nixos/modules/services/network-filesystems/glusterfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
+> @@ -41,6 +41,18 @@ in
+>          default = "INFO";
+>        };
+>  
+> +      useRpcbind = mkOption {
+> +        type = types.bool;
+> +        description = "Enable use of rpcbind. This is required for Gluster's NFS functionality. You may want to turn it off to reduce the attack surface for DDoS reflection attacks. See https://davelozier.com/glusterfs-and-rpcbind-portmap-ddos-reflection-attacks/ and https://bugzilla.redhat.com/show_bug.cgi?id=1426842 for details.";
 
-diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
-index e7f2de0a2dc7..15777d45f785 100644
---- a/nixos/modules/services/network-filesystems/glusterfs.nix
-+++ b/nixos/modules/services/network-filesystems/glusterfs.nix
-@@ -74,7 +74,7 @@ in
-           (for example, when you want to restart them manually at a later time),
-           set this to 'process'.
-         '';
--        default = "process";
-+        default = "control-group";
-       };
- 
-       stopKillTimeout = mkOption {
+Could you wrap this line?
