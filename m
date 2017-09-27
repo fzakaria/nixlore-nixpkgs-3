@@ -1,27 +1,27 @@
 From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding kafkacat
-Date: Wed, 27 Sep 2017 03:22:41 +0000
-Message-ID: <29792.rc141236636@nixpkgs.nixlore.dev>
-In-Reply-To: <29792.patch.b62012fe2d4a@nixpkgs.nixlore.dev>
-References: <29792@nixpkgs.nixlore.dev> <29792.patch.b62012fe2d4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] several MINC additions/updates in separate commits: libminc, minc-tools, minc-widgets, N3, inormalize, EBTKS, mni_autoreg, and some Perl modules
+Date: Wed, 27 Sep 2017 03:29:11 +0000
+Message-ID: <29782.rc141237211@nixpkgs.nixlore.dev>
+In-Reply-To: <29782.patch.82a0996beeb9@nixpkgs.nixlore.dev>
+References: <29782@nixpkgs.nixlore.dev> <29782.patch.82a0996beeb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29792#discussion_r141236636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782#discussion_r141237211
 X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kafkacat/default.nix b/pkgs/development/tools/kafkacat/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -14404,6 +14408,21 @@ let self = _self // overrides; _self = with self; {
 > [...]
-> +  };
-> +
-> +  buildInputs = [ zlib perl pkgconfig rdkafka yajl ];
-> +
-> +  configureFlags =  "--includedir=${rdkafka}/include/librdkafka";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "generic non-JVM producer and consumer for Apache Kafka";
+> +      sha256 = "664f313570604624ff9e1fc9b26b6d04e06897b3e4eac83089fc0905a692a2b8";
+> +    };
+> +    buildInputs = [ ModuleBuild ];
+> +    meta = {
+> +      homepage = http://www.shlomifish.org/open-source/projects/Text-Format/;
+> +      description = "Format text";
+> +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+> +      maintainer = with maintainers; [ bcdarwin ];
 
-Also capitalize generic.
+`with stdenv.lib.maintainers;`
