@@ -1,27 +1,15 @@
 From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] several MINC additions/updates in separate commits: libminc, minc-tools, minc-widgets, N3, inormalize, EBTKS, mni_autoreg, and some Perl modules
-Date: Wed, 27 Sep 2017 03:29:11 +0000
-Message-ID: <29782.rc141237211@nixpkgs.nixlore.dev>
-In-Reply-To: <29782.patch.82a0996beeb9@nixpkgs.nixlore.dev>
-References: <29782@nixpkgs.nixlore.dev> <29782.patch.82a0996beeb9@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2017 03:30:19 +0000
+Message-ID: <29782.c332398796@nixpkgs.nixlore.dev>
+In-Reply-To: <29782@nixpkgs.nixlore.dev>
+References: <29782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782#discussion_r141237211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782#issuecomment-332398796
 X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -14404,6 +14408,21 @@ let self = _self // overrides; _self = with self; {
-> [...]
-> +      sha256 = "664f313570604624ff9e1fc9b26b6d04e06897b3e4eac83089fc0905a692a2b8";
-> +    };
-> +    buildInputs = [ ModuleBuild ];
-> +    meta = {
-> +      homepage = http://www.shlomifish.org/open-source/projects/Text-Format/;
-> +      description = "Format text";
-> +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-> +      maintainer = with maintainers; [ bcdarwin ];
-
-`with stdenv.lib.maintainers;`
+The EBTKS version number still doesn't correspond to the git revision. Everything else except for the above review comment looks good though, thanks! :+1:
