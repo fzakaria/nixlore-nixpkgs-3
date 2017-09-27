@@ -1,27 +1,32 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt59.qtbase: fix darwin build so qtdeclarative can build
-Date: Wed, 27 Sep 2017 07:43:03 +0000
-Message-ID: <29812.rc141265159@nixpkgs.nixlore.dev>
-In-Reply-To: <29812.patch.9dd335e2bb13@nixpkgs.nixlore.dev>
-References: <29812@nixpkgs.nixlore.dev> <29812.patch.9dd335e2bb13@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: 10.1.25 -> 10.1.26
+Date: Wed, 27 Sep 2017 08:53:32 +0000
+Message-ID: <29834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29812#discussion_r141265159
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29834
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.9/qtbase/default.nix
-> @@ -110,10 +110,10 @@ stdenv.mkDerivation {
-> [...]
-> -      sed -i '3,$d' ./mkspecs/features/mac/default_pre.prf
-> -      sed -i '27,$d' ./mkspecs/features/mac/default_post.prf
-> -      sed -i '1,$d' ./mkspecs/features/mac/sdk.prf
-> -      sed -i 's/QMAKE_LFLAGS_RPATH      = -Wl,-rpath,/QMAKE_LFLAGS_RPATH      =/' ./mkspecs/common/mac.conf
-> +          substituteInPlace ./mkspecs/common/mac.conf \
-> +              --replace "/System/Library/Frameworks/OpenGL.framework/" "${darwin.apple_sdk.frameworks.OpenGL}/Library/Frameworks/OpenGL.framework/"
-> +          substituteInPlace ./mkspecs/common/mac.conf \
-> +              --replace "/System/Library/Frameworks/AGL.framework/" "${darwin.apple_sdk.frameworks.AGL}/Library/Frameworks/AGL.framework/"
+###### Motivation for this change
+Contains security fixes: https://mariadb.com/kb/en/library/mariadb-10126-release-notes/
 
-Why is this not part of the patch file?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29834
+base-commit: 7f3cb3fe712d30e60a3d356d7dfa41f7204bcede
