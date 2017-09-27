@@ -1,18 +1,24 @@
 From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Reconsider exporting LD, AS, STRIP etc. in non-cross builds
-Date: Wed, 27 Sep 2017 13:22:50 +0000
-Message-ID: <29846@nixpkgs.nixlore.dev>
+Subject: Policy on checks/logic in stdenv.mkDerivation
+Date: Wed, 27 Sep 2017 13:23:06 +0000
+Message-ID: <29847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29847
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After 3 months of 093cc00cdd9d8cf31ecce5bc1dd3645c460a1b98 being in and roughly 30 variations of unsetting LD, CPP, AS or `LD=$CC` etc. being committed to Nixpkgs as fallout of that commit, it still seems to be causing problems (e.g. https://github.com/NixOS/nixpkgs/pull/29128). So it sounds to me that doing that isn't very safe for all the random build systems out there. Also some of the failures are very obscure, e.g. c24820db93afe3dbffba2d9031c0c496029e363d...
+According to https://github.com/NixOS/nixpkgs/pull/17886#issuecomment-243241309 and https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298310989, logic in `mkDerivation` seems discouraged on the basis of increased evaluation time. However, since 17.09 we seem to have grown at least these new ones:
 
-@edolstra @Ericson2314
+https://github.com/NixOS/nixpkgs/blob/51179c6e888b03ae3b42f67e2bc85ca0112d7677/pkgs/stdenv/generic/make-derivation.nix#L50-L57
+
+and
+
+https://github.com/NixOS/nixpkgs/blob/51179c6e888b03ae3b42f67e2bc85ca0112d7677/pkgs/stdenv/generic/make-derivation.nix#L114-L121
+
+I don't know if "bloat" in `mkDerivation` is still considered a problem or not, but if it is this probably deserves documenting somewhere and making sure that the policy is applied consistently.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29846
+GitHub: https://github.com/NixOS/nixpkgs/issues/29847
