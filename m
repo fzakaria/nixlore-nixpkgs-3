@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cleanSource now filters cmake cache
-Date: Wed, 27 Sep 2017 02:50:07 +0000
-Message-ID: <29828.c332393632@nixpkgs.nixlore.dev>
-In-Reply-To: <29828@nixpkgs.nixlore.dev>
-References: <29828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adding kafkacat
+Date: Wed, 27 Sep 2017 03:22:41 +0000
+Message-ID: <29792.rc141236636@nixpkgs.nixlore.dev>
+In-Reply-To: <29792.patch.b62012fe2d4a@nixpkgs.nixlore.dev>
+References: <29792@nixpkgs.nixlore.dev> <29792.patch.b62012fe2d4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29828#issuecomment-332393632
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29792#discussion_r141236636
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact I wonder if we should not have a (possibly other) cleaning function that depends on the type of program: obeys (ignores *.pyc for python projets, *.o for C projects),  .gitignore, ignore the "build" folder for CMake based programs etc
+> diff --git a/pkgs/development/tools/kafkacat/default.nix b/pkgs/development/tools/kafkacat/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ zlib perl pkgconfig rdkafka yajl ];
+> +
+> +  configureFlags =  "--includedir=${rdkafka}/include/librdkafka";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "generic non-JVM producer and consumer for Apache Kafka";
+
+Also capitalize generic.
