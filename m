@@ -1,27 +1,35 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] several MINC additions/updates in separate commits: libminc, minc-tools, minc-widgets, N3, inormalize, EBTKS, mni_autoreg, and some Perl modules
-Date: Wed, 27 Sep 2017 03:55:21 +0000
-Message-ID: <29782.rc141239621@nixpkgs.nixlore.dev>
-In-Reply-To: <29782.rc141237211@nixpkgs.nixlore.dev>
-References: <29782@nixpkgs.nixlore.dev> <29782.rc141237211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] trezor-agent: add systemd service
+Date: Wed, 27 Sep 2017 04:12:53 +0000
+Message-ID: <29831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782#discussion_r141239621
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29831
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -14404,6 +14408,21 @@ let self = _self // overrides; _self = with self; {
-> [...]
-> +      sha256 = "664f313570604624ff9e1fc9b26b6d04e06897b3e4eac83089fc0905a692a2b8";
-> +    };
-> +    buildInputs = [ ModuleBuild ];
-> +    meta = {
-> +      homepage = http://www.shlomifish.org/open-source/projects/Text-Format/;
-> +      description = "Format text";
-> +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-> +      maintainer = with maintainers; [ bcdarwin ];
+###### Motivation for this change
 
-My bad, thanks.
+Option to enable a [trezor-agent](https://github.com/romanz/trezor-agent) service that allows you to use your Trezor as a GnuPG agent. This builds upon #28656.
+
+Closes #28656
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29831
+base-commit: 0bc5d15aee116b0aa548b0f48890941bc9f7c655
