@@ -1,100 +1,76 @@
-From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ppsspp: 1.3 -> 1.4.2
-Date: Wed, 27 Sep 2017 14:37:02 +0000
-Message-ID: <29852.patch.3c22ef8c0efe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ppsspp: fix up
+Date: Wed, 27 Sep 2017 14:37:03 +0000
+Message-ID: <29852.patch.77500400bad1@nixpkgs.nixlore.dev>
 In-Reply-To: <29852@nixpkgs.nixlore.dev>
 References: <29852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29852/commits/3c22ef8c0efe03c80a4c99f81fd0f255deda5443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29852/commits/77500400bad1686522588fdcef455ab0ac3f3e34
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/ppsspp/default.nix | 48 ++++++++++++++------------
- pkgs/top-level/all-packages.nix        |  2 +-
- 2 files changed, 27 insertions(+), 23 deletions(-)
+ pkgs/misc/emulators/ppsspp/default.nix | 4 +++-
+ pkgs/top-level/aliases.nix             | 3 ++-
+ pkgs/top-level/all-packages.nix        | 2 +-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
-index ac11b574ca11..4c6093b0ba6f 100644
+index 4c6093b0ba6f..159eefad6662 100644
 --- a/pkgs/misc/emulators/ppsspp/default.nix
 +++ b/pkgs/misc/emulators/ppsspp/default.nix
-@@ -1,37 +1,41 @@
--{ stdenv, fetchgit, zlib, libpng, qt4, qmake4Hook, pkgconfig
--, withGamepads ? true, SDL # SDL is used for gamepad functionality
--}:
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, qtbase, qtmultimedia
-+, glew, libzip, snappy, zlib, withGamepads ? true, SDL2 }:
- 
--assert withGamepads -> (SDL != null);
--
--let
--  version = "1.3";
--  fstat = x: fn: "-D" + fn + "=" + (if x then "ON" else "OFF");
--in
-+assert withGamepads -> (SDL2 != null);
+@@ -5,7 +5,7 @@ assert withGamepads -> (SDL2 != null);
  with stdenv.lib;
--stdenv.mkDerivation rec{
+ 
+ stdenv.mkDerivation rec {
+-  name = "PPSSPP-${version}";
++  name = "ppsspp-${version}";
+   version = "1.4.2";
+ 
+   src = fetchFromGitHub {
+@@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
+     mv assets $out/share/ppsspp
+   '';
+ 
++  enableParallelBuilding = true;
 +
-+stdenv.mkDerivation rec {
-   name = "PPSSPP-${version}";
-+  version = "1.4.2";
- 
--  src = fetchgit {
--    url = "https://github.com/hrydgard/ppsspp.git";
--    rev = "refs/tags/v${version}";
-+  src = fetchFromGitHub {
-+    owner = "hrydgard";
-+    repo = "ppsspp";
-+    rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "0l8vgdlw657r8gv7rz8iqa6zd9zrbzw10pwhcnahzil7w9qrd03g";
-+    sha256 = "0m4qkhx7q496sm7ibg2n7rm3npxzfr93iraxgndk0vhfk8vy8w75";
-   };
- 
--  buildInputs = [ zlib libpng qt4 ]
--                ++ (if withGamepads then [ SDL ] else [ ]);
-+  patchPhase = ''
-+    echo 'const char *PPSSPP_GIT_VERSION = "${src.rev}";' >> git-version.cpp
-+    substituteInPlace UI/NativeApp.cpp --replace /usr/share $out/share
-+  '';
- 
--  nativeBuildInputs = [ pkgconfig qmake4Hook ];
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+  buildInputs = [ qtbase qtmultimedia glew libzip snappy zlib ]
-+    ++ optionals withGamepads [ SDL2 SDL2.dev ];
- 
--  qmakeFlags = [ "PPSSPPQt.pro" ];
-+  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" "-DUSING_QT_UI=ON" ];
- 
--  preConfigure = "cd Qt";
--  installPhase = "mkdir -p $out/bin && cp ppsspp $out/bin";
-+  installPhase = ''
-+    mkdir -p $out/bin $out/share/ppsspp
-+    mv PPSSPPQt $out/bin/ppsspp
-+    mv assets $out/share/ppsspp
-+  '';
- 
    meta = {
--    homepage = http://www.ppsspp.org/;
--    description = "A PSP emulator, the Qt4 version";
-+    homepage = https://www.ppsspp.org/;
-+    description = "A PSP emulator for Android, Windows, Mac and Linux, written in C++";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ fuuzetsu AndersonTorres ];
-     platforms = platforms.linux ++ platforms.darwin ++ platforms.cygwin;
+     homepage = https://www.ppsspp.org/;
+     description = "A PSP emulator for Android, Windows, Mac and Linux, written in C++";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3abaa7402fba..9de635058317 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -25,7 +25,7 @@ in
+ 
+ mapAliases (rec {
+   accounts-qt = libsForQt5.accounts-qt;  # added 2015-12-19
+-  adobeReader = adobe-reader;
++  adobeReader = adobe-reader; # added 2013-11-04
+   aircrackng = aircrack-ng; # added 2016-01-14
+   ammonite-repl = ammonite; # added 2017-05-02
+   arduino_core = arduino-core;  # added 2015-02-04
+@@ -117,6 +117,7 @@ mapAliases (rec {
+   pidgin-with-plugins = pidgin; # added 2016-06
+   pidginlatexSF = pidginlatex; # added 2014-11-02
+   poppler_qt5 = libsForQt5.poppler;  # added 2015-12-19
++  PPSSPP = ppsspp; # added 2017-10-01
+   prometheus-statsd-bridge = prometheus-statsd-exporter;  # added 2017-08-27
+   qca-qt5 = libsForQt5.qca-qt5;  # added 2015-12-19
+   QmidiNet = qmidinet;  # added 2016-05-22
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dcefe7f9ed4b..cffd36ee4122 100644
+index cffd36ee4122..20ed6f43f397 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -19107,7 +19107,7 @@ with pkgs;
  
    pjsip = callPackage ../applications/networking/pjsip { };
  
--  PPSSPP = callPackage ../misc/emulators/ppsspp { SDL = SDL2; };
-+  PPSSPP = libsForQt5.callPackage ../misc/emulators/ppsspp { };
+-  PPSSPP = libsForQt5.callPackage ../misc/emulators/ppsspp { };
++  ppsspp = libsForQt5.callPackage ../misc/emulators/ppsspp { };
  
    pt = callPackage ../applications/misc/pt { };
  
