@@ -1,37 +1,47 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyramid: fix propagated builds
-Date: Wed, 27 Sep 2017 12:36:11 +0000
-Message-ID: <29844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyramid: fix propagated builds
+Date: Wed, 27 Sep 2017 12:36:12 +0000
+Message-ID: <29844.patch.d41190bd7f50@nixpkgs.nixlore.dev>
+In-Reply-To: <29844@nixpkgs.nixlore.dev>
+References: <29844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29844/commits/d41190bd7f50c1c997805b72675a6301cbddda34
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 hupper and plaster need to be propagated to dependent packages
-
-###### Motivation for this change
-
-When updating pyramid upstream packages in #29602 the new dependencies were not propagated and dependent packages failed to build due to the missing hupper dependency (see https://hydra.nixos.org/eval/1396335 ).
-
-This PR fixes this issues described in https://github.com/NixOS/nixpkgs/pull/29602#issuecomment-332256071
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29844
-base-commit: 5357087f46ed2a1c4858d4331d473e3e06191137
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7c6ca4bd1fc9..70c334dda0b8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7346,19 +7346,18 @@ in {
+       sha256 = "0dhbzc4q0vsnv3aihy728aczg56xs6h9s1rmvr096q4lb6yln3w4";
+     };
+ 
+-    buildInputs = with self; [
++    checkInputs = with self; [
+       docutils
+       virtualenv
+       webtest
+       zope_component
+-      zope_interface
+-      plaster
+-      plaster-pastedeploy
+-      hupper
+     ] ++ optional isPy26 unittest2;
+ 
+     propagatedBuildInputs = with self; [
++      hupper
+       PasteDeploy
++      plaster
++      plaster-pastedeploy
+       repoze_lru
+       repoze_sphinx_autointerface
+       translationstring
