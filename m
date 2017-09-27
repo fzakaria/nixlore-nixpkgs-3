@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install --chroot ignored
-Date: Tue, 26 Sep 2017 19:23:20 +0000
-Message-ID: <28251.closed.1506453800@nixpkgs.nixlore.dev>
-In-Reply-To: <28251@nixpkgs.nixlore.dev>
-References: <28251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add Meson/ninja setup hooks
+Date: Wed, 27 Sep 2017 16:08:51 +0000
+Message-ID: <28444.c332573103@nixpkgs.nixlore.dev>
+In-Reply-To: <28444@nixpkgs.nixlore.dev>
+References: <28444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28251
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28444#issuecomment-332573103
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@jtojnar: `checkTarget = "mesontest";`
