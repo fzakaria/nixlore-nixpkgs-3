@@ -1,35 +1,31 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "xd1le" <elisp.vim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus-engines.hangul: add python dependency
-Date: Wed, 27 Sep 2017 10:33:20 +0000
-Message-ID: <29837@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] gwrap: switch maintainer from taktoa to vyp
+Date: Wed, 27 Sep 2017 10:33:21 +0000
+Message-ID: <29836.patch.11e911b61f36@nixpkgs.nixlore.dev>
+In-Reply-To: <29836@nixpkgs.nixlore.dev>
+References: <29836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29837
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29836/commits/11e911b61f36e140a1892526c708e43689215e37
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes build of `ibus-engines.hangul`: https://hydra.nixos.org/build/61681171 . Part of #28643
-
-Needs to be ported to `release-17.09`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/guile/g-wrap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29837
-base-commit: 28299f669adc41e5278372cad952fb1e1165b44b
+diff --git a/pkgs/development/tools/guile/g-wrap/default.nix b/pkgs/development/tools/guile/g-wrap/default.nix
+index 313e089bf104..7839f9e48a28 100644
+--- a/pkgs/development/tools/guile/g-wrap/default.nix
++++ b/pkgs/development/tools/guile/g-wrap/default.nix
+@@ -29,7 +29,7 @@ in stdenv.mkDerivation {
+     '';
+     homepage = "http://www.nongnu.org/g-wrap/";
+     license = licenses.lgpl2Plus;
+-    maintainers = with maintainers; [ taktoa ];
++    maintainers = with maintainers; [ vyp ];
+     platforms = platforms.linux;
+   };
+ }
