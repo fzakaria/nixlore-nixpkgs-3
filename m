@@ -1,15 +1,23 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security.lockKernelModules hides(?) /boot device
-Date: Sun, 24 Sep 2017 21:45:20 +0000
-Message-ID: <29019.c331742408@nixpkgs.nixlore.dev>
-In-Reply-To: <29019@nixpkgs.nixlore.dev>
-References: <29019@nixpkgs.nixlore.dev>
+Subject: Re: services.mysqlBackup: Backup job might break due to garbage collection
+Date: Wed, 27 Sep 2017 05:57:44 +0000
+Message-ID: <29031.c332417092@nixpkgs.nixlore.dev>
+In-Reply-To: <29031@nixpkgs.nixlore.dev>
+References: <29031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29019#issuecomment-331742408
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29031#issuecomment-332417092
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus that's great. Thank you for testing :)
+@fadenb I have merged your systemd-timer config into #29703.
+
+This still leaves the crontab issue, which is of general interest for the release.
+
+If you add
+```
+services.cron.systemCronJobs = [ "* * * * * root true" ];
+```
+to your config, is `/etc/crontab` updated correctly, and what is the result of running `crontab -l` as root?
