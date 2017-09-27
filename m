@@ -1,38 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] i3-gaps: 4.14 -> 4.14.1
-Date: Wed, 27 Sep 2017 11:41:11 +0000
-Message-ID: <29839.patch.bee055fa96ee@nixpkgs.nixlore.dev>
-In-Reply-To: <29839@nixpkgs.nixlore.dev>
-References: <29839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emby: 3.2.30.0 -> 3.2.32.0
+Date: Wed, 27 Sep 2017 11:50:56 +0000
+Message-ID: <29840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29839/commits/bee055fa96ee8a4d855ef20b92aef99a2b9e394d
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29840
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/gaps.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Bugfixes
 
-diff --git a/pkgs/applications/window-managers/i3/gaps.nix b/pkgs/applications/window-managers/i3/gaps.nix
-index 58ab5b1d676b..b322c7da193a 100644
---- a/pkgs/applications/window-managers/i3/gaps.nix
-+++ b/pkgs/applications/window-managers/i3/gaps.nix
-@@ -3,12 +3,12 @@
- i3.overrideDerivation (super : rec {
- 
-   name = "i3-gaps-${version}";
--  version = "4.14";
--  releaseDate = "2017-09-04";
-+  version = "4.14.1";
-+  releaseDate = "2017-09-24";
- 
-   src = fetchurl {
-     url = "https://github.com/Airblader/i3/archive/${version}.tar.gz";
--    sha256 = "08y2m0afcm8mbzb92qz286fd1hnqfya2pvhpxbgv83sgjcsg6hlr";
-+    sha256 = "11fnkg4halplcnannfw3ishzwwbxbnjafmkxsim199jhlyjjd8j7";
-   };
- 
-   nativeBuildInputs = super.nativeBuildInputs ++ [ autoreconfHook ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29840
+base-commit: 0bc5d15aee116b0aa548b0f48890941bc9f7c655
