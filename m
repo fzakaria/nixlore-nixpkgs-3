@@ -1,77 +1,26 @@
-From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snes9x-gtk: 1.53 -> 1.54.1
-Date: Wed, 27 Sep 2017 00:51:31 +0000
-Message-ID: <29826.patch.7cc1cba21170@nixpkgs.nixlore.dev>
-In-Reply-To: <29826@nixpkgs.nixlore.dev>
-References: <29826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] qt5, plasma-5: Make 'bin' output the first one
+Date: Wed, 27 Sep 2017 01:02:43 +0000
+Message-ID: <29827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29826/commits/7cc1cba21170a080a3d2a463ecd7589ee050dbb0
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29827
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/snes9x-gtk/default.nix | 36 +++++++++++-----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+Stay consistent with other multiple output packages.
 
-diff --git a/pkgs/misc/emulators/snes9x-gtk/default.nix b/pkgs/misc/emulators/snes9x-gtk/default.nix
-index c6f4df1e5c06..f2d3abc0de3b 100644
---- a/pkgs/misc/emulators/snes9x-gtk/default.nix
-+++ b/pkgs/misc/emulators/snes9x-gtk/default.nix
-@@ -1,26 +1,26 @@
--{stdenv, fetchurl, nasm, SDL, zlib, libpng, ncurses, mesa, intltool, gtk2, pkgconfig, libxml2, xlibsWrapper, libpulseaudio}:
-+{ stdenv, fetchFromGitHub, autoreconfHook, intltool, pkgconfig
-+, SDL, zlib, gtk2, libxml2, libXv }:
- 
- stdenv.mkDerivation rec {
-   name = "snes9x-gtk-${version}";
--  version = "1.53";
-+  version = "1.54.1";
- 
--  src = fetchurl {
--    url = "http://files.ipherswipsite.com/snes9x/snes9x-${version}-src.tar.bz2";
--    sha256 = "9f7c5d2d0fa3fe753611cf94e8879b73b8bb3c0eab97cdbcb6ab7376efa78dc3";
-+  src = fetchFromGitHub {
-+    owner = "snes9xgit";
-+    repo = "snes9x";
-+    rev = version;
-+    sha256 = "10fqm7lk36zj2gnx0ypps0nlws923f60b0zj4pmq9apawgx8k6rw";
-   };
- 
--  buildInputs = [ nasm SDL zlib libpng ncurses mesa intltool gtk2 pkgconfig libxml2 xlibsWrapper libpulseaudio];
-+  nativeBuildInputs = [ autoreconfHook intltool pkgconfig ];
- 
--  sourceRoot = "snes9x-${version}-src/gtk";
-+  sourceRoot = "snes9x-${version}-src";
-+  preAutoreconf = "cd gtk; intltoolize";  
-+    
-+  buildInputs = [ SDL zlib gtk2 libxml2 libXv ];
-+  installPhase = "install -Dt $out/bin snes9x-gtk";
- 
--  configureFlags = "--prefix=$out/ --with-opengl";
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp snes9x-gtk $out/bin
--  '';
--
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A portable, freeware Super Nintendo Entertainment System (SNES) emulator";
-     longDescription = ''
-       Snes9x is a portable, freeware Super Nintendo Entertainment System (SNES)
-@@ -28,9 +28,9 @@ stdenv.mkDerivation rec {
-       and Super Famicom Nintendo game systems on your PC or Workstation; which
-       includes some real gems that were only ever released in Japan.
-     '';
--    license = stdenv.lib.licenses.lgpl2;
--    maintainers = [ stdenv.lib.maintainers.qknight ];
-+    license = licenses.lgpl2;
-+    maintainers = with maintainers; [ qknight ];
-     homepage = http://www.snes9x.com/;
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
-   };
- }
+This was discussed previously at https://github.com/NixOS/nixpkgs/pull/28470#issuecomment-324688600 and AFAICT this simply does work. Full `nox-review` is still running overnight but `nixos/release.nix  -A tests.plasma5.x86_64-linux` passed.
+
+According to 
+````
+git grep -E '(breeze-qt5|frameworkintegration|kapidox|baloo|bluez-qt|frameworkintegration|kactivities|kapidox|kcmutils|kconfig|kcoreaddons|kdbusaddons|kdeclarative|kdesignerplugin|kemoticons|kfilemetadata|kglobalaccel|khtml|ki18n|kiconthemes|kidletime|kinit|kio|kjobwidgets|kjsembed|kjs|kmediaplayer|knewstuff|knotifications|kpackage|kparts|kpeople|kross|krunner|kservice|ktexteditor|ktextwidgets|kwallet|kwayland|kxmlgui|plasma-framework|solid|sonnet|syntax-highlighting|kinit|kwin|libplist|baloo|kactivities|kcmutils|kdeclarative|kdesignerplugin|kemoticons|kfilemetadata|kglobalaccel|khotkeys|khtml|kiconthemes|kio|kjobwidgets|kjsembed|kjs|kmediaplayer|knewstuff|knotifications|kpackage|kparts|kpeople|kross|krunner|kservice|ktexteditor|ktextwidgets|kwallet|kxmlgui|libksysguard|plasma-framework|baloo|bluez-qt|kactivities|kcmutils|kconfig|kcoreaddons|kdbusaddons|kdeclarative|kdesignerplugin|kemoticons|kfilemetadata|kglobalaccel|khotkeys|khtml|ki18n|kiconthemes|kidletime|kio|kjobwidgets|kjsembed|kjs|kmediaplayer|knewstuff|knotifications|kpackage|kparts|kpeople|kross|krunner|kservice|ktexteditor|ktextwidgets|kwallet|kwayland|kxmlgui|libksysguard|plasma-framework|solid|sonnet|syntax-highlighting|baloo|bluez-qt|kactivities|kcmutils|kconfig|kcoreaddons|kdbusaddons|kdeclarative|kdesignerplugin|kemoticons|kfilemetadata|kglobalaccel|khotkeys|khtml|ki18n|kiconthemes|kidletime|kio|kjobwidgets|kjsembed|kjs|kmediaplayer|knewstuff|knotifications|kpackage|kparts|kpeople|kross|krunner|kservice|ktexteditor|ktextwidgets|kwallet|kwayland|kxmlgui|libksysguard|plasma-framework|solid|sonnet|syntax-highlighting|oxygen|breeze-qt5|khotkeys|kwin|libksysguard|oxygen|plasma-workspace|systemsettings|plasma-workspace|caffe|libplist|caffe|qtbase|qtcharts|qtconnectivity|qtdeclarative|qtlocation|qtmultimedia|qtquickcontrols2|qtsensors|qtsvg|qttools|qtwayland|qtwebchannel|qtwebengine|qtwebsockets|qtbase|qtcharts|qtconnectivity|qtdeclarative|qtlocation|qtmultimedia|qtquickcontrols2|qtsensors|qtsvg|qttools|qtwayland|qtwebchannel|qtwebengine|qtwebsockets|systemsettings)}'
+````
+
+all package references should be fixed as well (all using `getLib` and such).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29827
+base-commit: 9b7bf9cd912541c1fac78eb5f27d6e853ac6808c
