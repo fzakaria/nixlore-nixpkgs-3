@@ -1,19 +1,37 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reconsider exporting LD, AS, STRIP etc. in non-cross builds
-Date: Wed, 27 Sep 2017 18:02:33 +0000
-Message-ID: <29846.c332606334@nixpkgs.nixlore.dev>
-In-Reply-To: <29846@nixpkgs.nixlore.dev>
-References: <29846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] syncserver service: follow-up of #28189
+Date: Wed, 27 Sep 2017 18:10:17 +0000
+Message-ID: <29869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29846#issuecomment-332606334
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29869
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👎 on reverting this a day before releasing, that will block us from releasing for a few days.
+###### Motivation for this change
 
-I definitely think this can be in a release and changed afterwards, I'd personally call this an internal implementation detail prone to change and not something we have to stick for forever. It would be nice to mention it in the release notes but definitely something we can change again.
+https://github.com/NixOS/nixpkgs/pull/28189 still required some changes but I didn't get time to do them all before it was merged.
 
-Apart from that as far as I am aware all issues caused by this have been fixed by now and otherwise would only occur with cross builds which is specifically something I'd say we don't want.. IMHO we should keep the environment and configuration of cross builds as close to the non-cross builds as possible. OTOH we might want to investigate if a cleaner implementation of this is possible somehow.
+###### Things done
+
+- fix the permission problem pointed out by @Mic92
+- remove `user` and `group` options
+- add myself as maintainer
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29869
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
