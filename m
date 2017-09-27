@@ -1,23 +1,31 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reinstate GHC v8.0.1
-Date: Wed, 27 Sep 2017 13:51:45 +0000
-Message-ID: <29791.c332527597@nixpkgs.nixlore.dev>
-In-Reply-To: <29791@nixpkgs.nixlore.dev>
-References: <29791@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] guile-lint: fix build by building with guile 1.8
+Date: Wed, 27 Sep 2017 13:53:31 +0000
+Message-ID: <29850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29791#issuecomment-332527597
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29850
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand what makes 8.0.1 any different from 6.10.4.
+###### Motivation for this change
 
-The latter is different because it is the latest version of the 6.10.x branch, but the former is not the latest version of the 8.0.x branch.
+###### Things done
 
-Anyhow, support for GHC 6.10.x is completely broken in Nixpkgs and it's only a matter of time before someone removes that old compiler, too.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Was there anything wrong with 8.0.1 support in nixpkgs meanwhile?
+---
 
-It was generating maintenance costs that I was unwilling to take on. If you still need the old compiler, then feel free to (a) use an older version of Nixpkgs, such as the 17.09 release branch, or (b) add it to your current package set by means of a local override and perform the necessary maintenance yourself. Please don't expect me to do that for you.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29850
+base-commit: 43b7e69d13de4702f7b27803ce1eb93ffe1e57fe
