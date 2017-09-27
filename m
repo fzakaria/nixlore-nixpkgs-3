@@ -1,38 +1,34 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cleanSource now filters cmake cache
-Date: Wed, 27 Sep 2017 01:34:17 +0000
-Message-ID: <29828.patch.f34f5c4b851b@nixpkgs.nixlore.dev>
-In-Reply-To: <29828@nixpkgs.nixlore.dev>
-References: <29828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc: Add enableBootLibPIC option.
+Date: Wed, 27 Sep 2017 02:00:32 +0000
+Message-ID: <29829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29828/commits/f34f5c4b851b7e5205d21d24f9de5cd15b8b84b2
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29829
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aka it will not fetch
-- CMakeCache.txt
-- CMakeFiles directory
----
- lib/sources.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
+This adds an option called `enableBootLibPIC` to the non-binary GHC derivations. This option simply builds the GHC boot libraries with `-fPIC`. Providing position-independent boot libraries allows one to easily build Haskell code into shared objects that are statically linked against all Haskell dependencies, including the RTS. This is not possible with the default GHC build. This is principally desirable when providing Haskell libraries that are meant to be called from foreign code, since the calling code's linking process doesn't have to know anything about GHC at all.
 
-diff --git a/lib/sources.nix b/lib/sources.nix
-index 0fd56d58ddd2..e4e21f7b1b19 100644
---- a/lib/sources.nix
-+++ b/lib/sources.nix
-@@ -23,7 +23,11 @@ rec {
-     lib.hasSuffix ".o" baseName ||
-     lib.hasSuffix ".so" baseName ||
-     # Filter out nix-build result symlinks
--    (type == "symlink" && lib.hasPrefix "result" baseName)
-+    (type == "symlink" && lib.hasPrefix "result" baseName) ||
-+
-+    # Filter out cmakefile
-+    (type == "regular" && baseName == "CMakeCache.txt") ||
-+    (type == "directory" && baseName == "CMakeFiles")
-   );
- 
-   cleanSource = builtins.filterSource cleanSourceFilter;
+This may be a rather niche use case, although it would be nice to add GHCs with this option set true to the binary cache.
+
+###### Things done
+
+- [ pending ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ pending ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29829
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
