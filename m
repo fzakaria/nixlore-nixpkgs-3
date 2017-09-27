@@ -1,23 +1,23 @@
-From: "thomastjeffery" <thomastjeffery@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: No way to install/use a specific package version?
-Date: Wed, 27 Sep 2017 06:30:53 +0000
-Message-ID: <9682.c332422585@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2017 06:55:15 +0000
+Message-ID: <9682.c332427132@nixpkgs.nixlore.dev>
 In-Reply-To: <9682@nixpkgs.nixlore.dev>
 References: <9682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-332422585
-X-GitHub-Login: thomastjeffery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-332427132
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My mistake.
+I think pinning is more than just git tags. Git tags is like versions (one can change a git tag to point to something else after it is first published, and there's no computational relationship between the git tag and the data/code that it points to). Pinning is making use of a content addressed hash, the result is a cryptographically guaranteed snapshot of the software you're expecting. Because git is a content addressed store. You can then pick and choose any commit hash through out the entire history of nixpkgs to use including even the PRs and other people's forks.
 
-From my understanding, though, channels simply represent nixpkgs git branches. I suppose pinning, then, is more like git tags. Thanks for the explanation.
+One effect of this is that you get reproducibility. Note that this is not binary reproducibility, since it's still possible for the compilation of code to give different resulting binaries. But it is reproducibility within the context of Nix universe.
 
-> Channels is orthogonal and probably a mistake and should be removed.
+Oh and with regards to pinning, take a look at this: http://matrix.ai/2017/03/13/intro-to-nix-channels-and-reproducible-nixos-environment/ I wrote that a while ago regarding the pinning of the OS. And yes you don't get automatic updates. This is by design. Auto updating in nix would not be automatic like the way Chrome updates, it would be a more considered approach, where you choose when you want to update. Also you'll find that reproducibility is something that you will prefer when you're developing things!
 
-That's an interesting point, but since, as you said, channels *are* orthogonal, it would probably be best to have that discussion elsewhere.
+If channels were to be removed, it would be more clearer to everybody including new users, what the real use and power of nix is, and all documentation would go straight to pinning. Then only after understanding this, can people write higher level abstract tools to provide an auto-updating "channel" like interface to the underlying pinning concept.
 
-Still, that doesn't change the limitations I mentioned, or the current situation with package names sometimes containing versions.
+Note that it is not an all-or-nothing concept. Pinning allows you pin just one package. You can actually compose multiple nixpkgs expression sets together.
