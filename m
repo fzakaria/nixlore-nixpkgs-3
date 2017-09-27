@@ -1,41 +1,33 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tinc: remove useless script argument
-Date: Wed, 27 Sep 2017 15:08:13 +0000
-Message-ID: <29853.patch.65232e1e9c08@nixpkgs.nixlore.dev>
-In-Reply-To: <29853@nixpkgs.nixlore.dev>
-References: <29853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darcnes: use web.archive.org links, clean up
+Date: Wed, 27 Sep 2017 15:10:18 +0000
+Message-ID: <29854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29853/commits/65232e1e9c086fc6ba2ebe5d83523512286c4384
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29854
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ExecStart is sufficient and more transparent to the user.
----
- nixos/modules/services/networking/tinc.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
-index 4b80185a649f..0354e76d74fb 100644
---- a/nixos/modules/services/networking/tinc.nix
-+++ b/nixos/modules/services/networking/tinc.nix
-@@ -167,6 +167,7 @@ in
-           Type = "simple";
-           Restart = "always";
-           RestartSec = "3";
-+          ExecStart = "${data.package}/bin/tincd -D -U tinc.${network} -n ${network} ${optionalString (data.chroot) "-R"} --pidfile /run/tinc.${network}.pid -d ${toString data.debugLevel}";
-         };
-         preStart = ''
-           mkdir -p /etc/tinc/${network}/hosts
-@@ -186,9 +187,6 @@ in
-             [ -f "/etc/tinc/${network}/rsa_key.priv" ] || tincd -n ${network} -K 4096
-           fi
-         '';
--        script = ''
--          tincd -D -U tinc.${network} -n ${network} ${optionalString (data.chroot) "-R"} --pidfile /run/tinc.${network}.pid -d ${toString data.debugLevel}
--        '';
-       })
-     );
- 
+Source URL (and homepage) is down, falling back to Web Archive. Description should include list of platforms supported by the emulator. Use `meta.platforms` instead of assertion. `mkdir`, `cp` -> `install`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29854
+base-commit: 37464fd42a2eb87ac106e38f18a921a481dd9a41
