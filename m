@@ -1,30 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: init 5.0
-Date: Tue, 26 Sep 2017 21:37:12 +0000
-Message-ID: <29541.c332343725@nixpkgs.nixlore.dev>
-In-Reply-To: <29541@nixpkgs.nixlore.dev>
-References: <29541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: Get rid of newStdcpp option, always on
+Date: Wed, 27 Sep 2017 00:32:48 +0000
+Message-ID: <29180.c332374241@nixpkgs.nixlore.dev>
+In-Reply-To: <29180@nixpkgs.nixlore.dev>
+References: <29180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29541#issuecomment-332343725
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29180#issuecomment-332374241
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure thing.  Rebuilding after squash+rebase to ensure all is well, will
-push in a bit.
-
-On Tue, Sep 26, 2017 at 4:14 PM, Daiderd Jordan <notifications@github.com>
-wrote:
-
-> @dtzWill <https://github.com/dtzwill> can you squash this
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/29541#issuecomment-332338312>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAx4sjHpE16j360uhmLjhQxXUchCE2FDks5smWlKgaJpZM4PbepQ>
-> .
->
+This breaks backwards compatibility for all people that used this in their config: https://github.com/NixOS/nixpkgs/blob/master/doc/package-notes.xml#L478-L507. This section should probably be removed and a new entry be added to note that this is no longer necessary.
