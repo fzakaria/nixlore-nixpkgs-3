@@ -1,15 +1,33 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] several MINC additions/updates in separate commits: libminc, minc-tools, minc-widgets, N3, inormalize, EBTKS, mni_autoreg, and some Perl modules
-Date: Wed, 27 Sep 2017 15:14:00 +0000
-Message-ID: <29782.c332555217@nixpkgs.nixlore.dev>
-In-Reply-To: <29782@nixpkgs.nixlore.dev>
-References: <29782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mednaffe: 0.8 -> 0.8.6, drop autoreconfHook, drop g_strdup() from patch
+Date: Wed, 27 Sep 2017 15:22:10 +0000
+Message-ID: <29855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782#issuecomment-332555217
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29855
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-travis build is failing for unrelated reasons
+###### Motivation for this change
+
+Hasn't been updated in a while, and `g_strdup()` in patch is not required.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29855
+base-commit: d0435ba032473f89fad8b6425bb3feee3d6fd718
