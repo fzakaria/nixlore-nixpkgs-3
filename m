@@ -1,40 +1,83 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mednafen: 0.9.47 -> 0.9.48, disable PIC, unversioned docs
-Date: Wed, 27 Sep 2017 16:15:32 +0000
-Message-ID: <29863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mednafen: 0.9.47 -> 0.9.48, disable PIC, unversioned docs
+Date: Wed, 27 Sep 2017 16:15:33 +0000
+Message-ID: <29863.patch.5449dd2bb743@nixpkgs.nixlore.dev>
+In-Reply-To: <29863@nixpkgs.nixlore.dev>
+References: <29863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29863/commits/5449dd2bb743b791590647cee4da24699bbbddf8
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump. HTTP -> HTTPS in `meta.homepage`, simpler `postInstall`.
-Mednafen doesn't want to be compiled with PIC, so now it's disabled:
-```
-../../include/mednafen/types.h:28:4: warning: #warning "Compiling with position-independent code generation enabled is not recommended, for performance reasons." [-Wcpp]
-   #warning "Compiling with position-independent code generation enabled is not recommended, for performance reasons."
-    ^~~~~~~
-```
-This also includes using `$out/share` directory that is similar to what other distros use, i.e. no version in the directory name.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/mednafen/default.nix | 42 ++++++++++++++----------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29863
-base-commit: d7d774deea78cec9cc9bb855a073e666405f7465
+diff --git a/pkgs/misc/emulators/mednafen/default.nix b/pkgs/misc/emulators/mednafen/default.nix
+index a03695eed772..1172a89caf32 100644
+--- a/pkgs/misc/emulators/mednafen/default.nix
++++ b/pkgs/misc/emulators/mednafen/default.nix
+@@ -1,36 +1,42 @@
+-{ stdenv, fetchurl, pkgconfig
+-, libX11, mesa, freeglut
+-, libjack2, libcdio, libsndfile, libsamplerate
+-, SDL, SDL_net, zlib
+-}:
++{ stdenv, fetchurl, pkgconfig, freeglut, mesa, libcdio, libjack2
++, libsamplerate, libsndfile, libX11, SDL, SDL_net, zlib }:
+ 
+-with stdenv.lib;
+ stdenv.mkDerivation rec {
+-
+   name = "mednafen-${version}";
+-  version = "0.9.47";
++  version = "0.9.48";
+ 
+   src = fetchurl {
+     url = "https://mednafen.github.io/releases/files/${name}.tar.xz";
+-    sha256 = "0flz6bjkzs9qrw923s4cpqrz4b2dhc2w7pd8mgw0l1xbmrh7w4si";
++    sha256 = "00i12mywhp43274aq466fwavglk5b7d8z8bfdna12ra9iy1hrk6k";
+   };
+ 
+-  buildInputs =
+-  [ pkgconfig libX11 mesa freeglut libjack2 libcdio
+-    libsndfile libsamplerate SDL SDL_net zlib ];
++  nativeBuildInputs = [ pkgconfig ];
++
++  buildInputs = [
++    freeglut
++    mesa
++    libcdio
++    libjack2
++    libsamplerate
++    libsndfile
++    libX11
++    SDL
++    SDL_net
++    zlib
++  ];
++
++  hardeningDisable = [ "pic" ];
+ 
+-  # Install docs
+   postInstall = ''
+-    mkdir -p $out/share/doc/$name
+-    cd Documentation
+-    install -m 644 -t $out/share/doc/$name *.css *.def *.html *.php *.png *.txt
++    mkdir -p $out/share/doc
++    mv Documentation $out/share/doc/mednafen
+   '';
+ 
+   meta = with stdenv.lib; {
+     description = "A portable, CLI-driven, SDL+OpenGL-based, multi-system emulator";
+-    homepage = http://mednafen.github.io/;
++    homepage = https://mednafen.github.io/;
+     license = licenses.gpl2;
+-    maintainers = [ maintainers.AndersonTorres ];
++    maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.linux;
+   };
+ }
