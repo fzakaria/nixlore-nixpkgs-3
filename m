@@ -1,33 +1,31 @@
 From: "xd1le" <elisp.vim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] guile-lint: use https src url
-Date: Wed, 27 Sep 2017 13:53:40 +0000
-Message-ID: <29850.patch.e7e52d4b83aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] guile-lint: patchPhase -> prePatch
+Date: Wed, 27 Sep 2017 13:53:41 +0000
+Message-ID: <29850.patch.ea4adc5f5fa0@nixpkgs.nixlore.dev>
 In-Reply-To: <29850@nixpkgs.nixlore.dev>
 References: <29850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29850/commits/e7e52d4b83aafa62cae374a4f2d7bed7abdc9946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29850/commits/ea4adc5f5fa083b108591b425acf81f32c5fe1a2
 X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/guile/guile-lint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/guile/guile-lint/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/guile/guile-lint/default.nix b/pkgs/development/tools/guile/guile-lint/default.nix
-index 91a7f73434e8..68173083c1dc 100644
+index 68173083c1dc..07eb47799601 100644
 --- a/pkgs/development/tools/guile/guile-lint/default.nix
 +++ b/pkgs/development/tools/guile/guile-lint/default.nix
-@@ -7,8 +7,8 @@ in stdenv.mkDerivation {
-   inherit name;
+@@ -15,7 +15,7 @@ in stdenv.mkDerivation {
  
-   src = fetchurl {
--    url = "http://download.tuxfamily.org/user42/${name}.tar.bz2";
--    sha256 = "5bfcf7a623338b2ef81ac097e3e136eaf32856dd0730b7eeaff3161067b5d0be";
-+    url = "https://download.tuxfamily.org/user42/${name}.tar.bz2";
-+    sha256 = "1gnhnmki05pkmzpbfc07vmb2iwza6vhy75y03bw2x2rk4fkggz2v";
-   };
+   unpackPhase = ''tar xjvf "$src" && sourceRoot="$PWD/${name}"'';
  
-   buildInputs = [ guile ];
+-  patchPhase = ''
++  prePatch = ''
+     cat guile-lint.in |						\
+     sed 's|^exec guile|exec $\{GUILE:-${guile}/bin/guile}|g' > ,,tmp &&	\
+     mv ,,tmp guile-lint.in
