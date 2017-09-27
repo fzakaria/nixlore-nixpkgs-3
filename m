@@ -1,24 +1,27 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonfire: init at 0.0.7
-Date: Wed, 27 Sep 2017 03:40:56 +0000
-Message-ID: <29813.rc141238224@nixpkgs.nixlore.dev>
-In-Reply-To: <29813.patch.11b4512033b0@nixpkgs.nixlore.dev>
-References: <29813@nixpkgs.nixlore.dev> <29813.patch.11b4512033b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] several MINC additions/updates in separate commits: libminc, minc-tools, minc-widgets, N3, inormalize, EBTKS, mni_autoreg, and some Perl modules
+Date: Wed, 27 Sep 2017 03:53:11 +0000
+Message-ID: <29782.rc141239371@nixpkgs.nixlore.dev>
+In-Reply-To: <29782.rc141237211@nixpkgs.nixlore.dev>
+References: <29782@nixpkgs.nixlore.dev> <29782.rc141237211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29813#discussion_r141238224
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29782#discussion_r141239371
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bonfire/default.nix b/pkgs/tools/misc/bonfire/default.nix
-> @@ -0,0 +1,41 @@
-> +{ stdenv, python3Packages, fetchFromGitHub }:
-> +
-> +with python3Packages;
-> +
-> +buildPythonApplication rec {
-> +  version = "0.0.7-20170119";
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -14404,6 +14408,21 @@ let self = _self // overrides; _self = with self; {
+> [...]
+> +      sha256 = "664f313570604624ff9e1fc9b26b6d04e06897b3e4eac83089fc0905a692a2b8";
+> +    };
+> +    buildInputs = [ ModuleBuild ];
+> +    meta = {
+> +      homepage = http://www.shlomifish.org/open-source/projects/Text-Format/;
+> +      description = "Format text";
+> +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+> +      maintainer = with maintainers; [ bcdarwin ];
 
-In this case version should just be `20170119`, unless this versioning scheme is recommended somewhere?
+perl-packages has stdenv.lib.maintainers in scope
