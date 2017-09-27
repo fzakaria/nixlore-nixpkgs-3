@@ -1,23 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5, plasma-5: Make 'bin' output the first one
-Date: Wed, 27 Sep 2017 12:29:45 +0000
-Message-ID: <29827.rc141327114@nixpkgs.nixlore.dev>
-In-Reply-To: <29827.rc141314357@nixpkgs.nixlore.dev>
-References: <29827@nixpkgs.nixlore.dev> <29827.rc141314357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.phonenumbers: 8.8.1 -> 8.8.2
+Date: Wed, 27 Sep 2017 12:32:09 +0000
+Message-ID: <29842.merged.1506515529@nixpkgs.nixlore.dev>
+In-Reply-To: <29842@nixpkgs.nixlore.dev>
+References: <29842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29827#discussion_r141327114
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29842
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/qgo/default.nix b/pkgs/games/qgo/default.nix
-> @@ -43,6 +43,6 @@ stdenv.mkDerivation rec {
->      # libQt5XcbQpa is a platform plugin dependency and doesn't get linked
->      patchelf --add-needed libQt5XcbQpa.so.5 $out/bin/qgo
->      wrapProgram $out/bin/qgo \
-> -      --set QT_QPA_PLATFORM_PLUGIN_PATH "${qt56.qtbase}/lib/qt-5.6/plugins/platforms/"
-> +      --set QT_QPA_PLATFORM_PLUGIN_PATH "${stdenv.lib.getLib qt56.qtbase}/lib/qt-5.6/plugins/platforms/"
-
-Thanks, fixed & amended.
+Merged into master as 5357087f46ed2a1c4858d4331d473e3e06191137.
