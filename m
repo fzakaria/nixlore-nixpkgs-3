@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2017.09.15 -> 2017.09.24
-Date: Wed, 27 Sep 2017 22:32:48 +0000
-Message-ID: <29866.merged.1506551568@nixpkgs.nixlore.dev>
-In-Reply-To: <29866@nixpkgs.nixlore.dev>
-References: <29866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: 5.0.6 -> 5.2.0
+Date: Wed, 27 Sep 2017 22:39:04 +0000
+Message-ID: <29679.c332675839@nixpkgs.nixlore.dev>
+In-Reply-To: <29679@nixpkgs.nixlore.dev>
+References: <29679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29679#issuecomment-332675839
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff15b852c1f5ef5b0436b7611b8fce55491d0234.
+Hash is incorrect for me:
+
+```output path ‘/nix/store/5grq69l1fwgzm2lqlnyvly4f2sj07sy6-gnuplot-5.2.0.tar.gz’ has sha256 hash ‘1grhp5i29v1krrn1m36n68ls6vakvbw4x60im26b7h55rkvx61vs’ when ‘0hqyajcnlk822fk7hyl07sqk6a75n93awbdl3ydk9fd6l4jn9zkx’ was expected```
