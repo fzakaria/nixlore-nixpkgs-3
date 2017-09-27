@@ -1,33 +1,54 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "Pavel Goran" <me@pvgoran.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmsh: 2.12.0 -> 3.0.5
-Date: Wed, 27 Sep 2017 15:41:26 +0000
-Message-ID: <29859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmsh: 2.12.0 -> 3.0.5
+Date: Wed, 27 Sep 2017 15:41:27 +0000
+Message-ID: <29859.patch.e57f8b67f3ab@nixpkgs.nixlore.dev>
+In-Reply-To: <29859@nixpkgs.nixlore.dev>
+References: <29859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29859/commits/e57f8b67f3aba7f94a63826d1ddcf21da6384398
 X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes building of the `gmsh` package that was broken on gcc 6 (due to more strict handling of signed vs. unsigned char conversions, I assume).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/gmsh/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29859
-base-commit: fc99f0cdcce6c61fcb8d99cb369b797eed108163
+diff --git a/pkgs/applications/science/math/gmsh/default.nix b/pkgs/applications/science/math/gmsh/default.nix
+index b55961205922..bb24ac9bd499 100644
+--- a/pkgs/applications/science/math/gmsh/default.nix
++++ b/pkgs/applications/science/math/gmsh/default.nix
+@@ -1,25 +1,27 @@
+-{ stdenv, fetchurl, cmake, blas, liblapack, gfortran, fltk, libjpeg
++{ stdenv, fetchurl, cmake, blas, liblapack, gfortran, gmm, fltk, libjpeg
+ , zlib, mesa, mesa_glu, xorg }:
+ 
+-let version = "2.12.0"; in
++let version = "3.0.5"; in
+ 
+ stdenv.mkDerivation {
+   name = "gmsh-${version}";
+ 
+   src = fetchurl {
+     url = "http://gmsh.info/src/gmsh-${version}-source.tgz";
+-    sha256 = "02cx2mfbxx6m18s54z4yzbk4ybch3v9489z7cr974y8y0z42xgbz";
++    sha256 = "ae39ed81178d94b76990b8c89b69a5ded8910fd8f7426b800044d00373d12a93";
+   };
+ 
+   # The original CMakeLists tries to use some version of the Lapack lib
+   # that is supposed to work without Fortran but didn't for me.
+   patches = [ ./CMakeLists.txt.patch ];
+ 
+-  buildInputs = [ cmake blas liblapack gfortran fltk libjpeg zlib mesa
++  buildInputs = [ cmake blas liblapack gfortran gmm fltk libjpeg zlib mesa
+     mesa_glu xorg.libXrender xorg.libXcursor xorg.libXfixes xorg.libXext
+     xorg.libXft xorg.libXinerama xorg.libX11 xorg.libSM xorg.libICE
+   ];
+ 
++  enableParallelBuilding = true;
++
+   meta = {
+     description = "A three-dimensional finite element mesh generator";
+     homepage = http://gmsh.info/;
