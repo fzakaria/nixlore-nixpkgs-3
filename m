@@ -1,23 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.mysqlBackup: Backup job might break due to garbage collection
-Date: Wed, 27 Sep 2017 05:57:44 +0000
-Message-ID: <29031.c332417092@nixpkgs.nixlore.dev>
-In-Reply-To: <29031@nixpkgs.nixlore.dev>
-References: <29031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] treewide: Properly depend on autoreconfHook and pkg-config
+Date: Wed, 27 Sep 2017 14:36:10 +0000
+Message-ID: <29039.c332542184@nixpkgs.nixlore.dev>
+In-Reply-To: <29039@nixpkgs.nixlore.dev>
+References: <29039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29031#issuecomment-332417092
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29039#issuecomment-332542184
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fadenb I have merged your systemd-timer config into #29703.
-
-This still leaves the crontab issue, which is of general interest for the release.
-
-If you add
-```
-services.cron.systemCronJobs = [ "* * * * * root true" ];
-```
-to your config, is `/etc/crontab` updated correctly, and what is the result of running `crontab -l` as root?
+What is the state of this PR?
