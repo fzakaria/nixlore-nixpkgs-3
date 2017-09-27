@@ -1,15 +1,15 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.hangul: add python dependency
-Date: Wed, 27 Sep 2017 18:41:03 +0000
-Message-ID: <29837.merged.1506537663@nixpkgs.nixlore.dev>
-In-Reply-To: <29837@nixpkgs.nixlore.dev>
-References: <29837@nixpkgs.nixlore.dev>
+Subject: Re: Restarting systemd-logind kills x server
+Date: Wed, 27 Sep 2017 18:52:37 +0000
+Message-ID: <29579.c332620441@nixpkgs.nixlore.dev>
+In-Reply-To: <29579@nixpkgs.nixlore.dev>
+References: <29579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29579#issuecomment-332620441
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f39ead7c748a1a2bed1046f7ff48c53b76af73ef.
+CC @jtojnar, @teh, @zimbatm
