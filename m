@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot2: added quota, changed pop3 default
-Date: Wed, 27 Sep 2017 15:08:39 +0000
-Message-ID: <29364.c332553483@nixpkgs.nixlore.dev>
-In-Reply-To: <29364@nixpkgs.nixlore.dev>
-References: <29364@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
+Date: Wed, 27 Sep 2017 16:09:50 +0000
+Message-ID: <29392.c332573404@nixpkgs.nixlore.dev>
+In-Reply-To: <29392@nixpkgs.nixlore.dev>
+References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29364#issuecomment-332553483
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-332573404
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in f7411b81edeeb13bc86da06d82a78d0d612fde64.
+It might be some "reserved space"; I didn't look what the fixup is trying to do.
