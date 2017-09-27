@@ -1,27 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] trezor-agent: add systemd service
-Date: Wed, 27 Sep 2017 06:56:55 +0000
-Message-ID: <29831.rc141257461@nixpkgs.nixlore.dev>
-In-Reply-To: <29831.patch.3a31f76e0e15@nixpkgs.nixlore.dev>
-References: <29831@nixpkgs.nixlore.dev> <29831.patch.3a31f76e0e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bower2nix: 3.1.1 -> 3.2.0
+Date: Wed, 27 Sep 2017 06:58:38 +0000
+Message-ID: <29833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29831#discussion_r141257461
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29833
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -25802,18 +25802,26 @@ EOF
-> [...]
-> -      sha256 = "1i5cdamlf3c0ym600pjklij74p8ifj9cv7xrpnrfl1b8nkadswbz";
-> -    };
-> +    src = "${pkgs.fetchFromGitHub {
-> +      repo = "trezor-agent";
-> +      owner = "romanz";
-> +      rev = "v${version}";
-> +      sha256 = "1wrmf76016ksx394l1xknnqn08sc5pid5ihri619cd83zsxpkfvk";
-> +    }}/agents/trezor";
+###### Motivation for this change
 
-What's wrong with the pypi package?
+New bug fix release.
+
+/cc @peterhoeg -- if you regen `uchiwa/bower-packages.nix` with this version it will work.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [/] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29833
+base-commit: eba5dd84eff82f01a9867614544c7965736f8a3d
