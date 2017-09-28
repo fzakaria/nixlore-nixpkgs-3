@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/traefik create service
-Date: Thu, 28 Sep 2017 21:09:52 +0000
-Message-ID: <29865.rc141737186@nixpkgs.nixlore.dev>
-In-Reply-To: <29865.patch.3468c9e5cce9@nixpkgs.nixlore.dev>
-References: <29865@nixpkgs.nixlore.dev> <29865.patch.3468c9e5cce9@nixpkgs.nixlore.dev>
+Subject: Re: Adding Clang to the buildInputs breaks G++/GCC linkage step
+Date: Thu, 28 Sep 2017 22:09:47 +0000
+Message-ID: <29877.c332977890@nixpkgs.nixlore.dev>
+In-Reply-To: <29877@nixpkgs.nixlore.dev>
+References: <29877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29865#discussion_r141737186
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29877#issuecomment-332977890
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.traefik = {
-> +      description = "Traefik web server";
-> +      after = [ "network-online.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        ExecStart = ''${cfg.package.bin}/bin/traefik -l debug --configfile=${configFile}'';
+@orivej  Is there a reason to have 2 wrapped compilers in a build environment? (and use both of them)
 
-Is debug a good default for logging?
+When including the clang wrapper `clang` and `clang++` will work as expected, same for builds that use `cc` or `c++`. Otherwise the build probably only links against libclang or something in which case the unwrapped version should be used. (the wrapper doesn't have any libraries)
