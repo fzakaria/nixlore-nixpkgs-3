@@ -1,34 +1,66 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rpl: init at 1.5.6
-Date: Thu, 28 Sep 2017 10:26:08 +0000
-Message-ID: <29894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpl: init at 1.5.6
+Date: Thu, 28 Sep 2017 10:26:09 +0000
+Message-ID: <29894.patch.2a33aab60de1@nixpkgs.nixlore.dev>
+In-Reply-To: <29894@nixpkgs.nixlore.dev>
+References: <29894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29894/commits/2a33aab60de16ac9ff86e89bac6e202c29ad7003
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 A python program that helps replacing string in files.
-
-###### Motivation for this change
-One hell of a program, kinda like "fd". I find it very helpful to replace strings in multiple files. It's packaged in debian too.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/rpl/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  4 ++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/text/rpl/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29894
-base-commit: 990b5a5388b5ef416a06520f5a1ed66d40ad908d
+diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
+new file mode 100644
+index 000000000000..bdbc97124433
+--- /dev/null
++++ b/pkgs/tools/text/rpl/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, pythonPackages }:
++
++pythonPackages.buildPythonApplication rec {
++  name = "${pname}-${version}";
++  pname = "rpl";
++  version = "1.5.7";
++
++  # Tests not included in pip package.
++  doCheck = false;
++
++  src = fetchFromGitHub {
++    owner  = "kcoyner";
++    repo   = "rpl";
++    rev    = "v${version}";
++    sha256 = "1xhpgcmq91ivy9ijfyz5ilg51m7fz8ar2077r7gq246j8gbf8ggr";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Replace strings in files";
++    homepage    = "https://github.com/kcoyner/rpl";
++    license     = licenses.gpl2;
++    maintainers = with maintainers; [ teto ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 751aaf73216b..ad34fdeffe15 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19064,6 +19064,10 @@ with pkgs;
+ 
+   retrofe = callPackage ../misc/emulators/retrofe { };
+ 
++  rpl = callPackage ../tools/text/rpl {
++    pythonPackages = python3Packages;
++  };
++
+   rss-glx = callPackage ../misc/screensavers/rss-glx { };
+ 
+   runit = callPackage ../tools/system/runit { };
