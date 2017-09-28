@@ -1,60 +1,32 @@
-From: "Timo Kaufmann" <eisfreak7@gmail.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sqldeveloper: 17.2 -> 17.3
-Date: Wed, 27 Sep 2017 23:40:36 +0000
-Message-ID: <29882.patch.6591a70812c9@nixpkgs.nixlore.dev>
-In-Reply-To: <29882@nixpkgs.nixlore.dev>
-References: <29882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] TeX Gyre Math Fonts (OTF)
+Date: Thu, 28 Sep 2017 00:19:03 +0000
+Message-ID: <29883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29882/commits/6591a70812c9d8d0702b60c05d9e8d55382ecc09
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29883
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/database/sqldeveloper/default.nix       | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+###### Motivation for this change
+I added #29787, and then figured I'd go ahead and do the rest since a lot of the code would be shared. More math fonts e.g. for use with LuaLaTeX and [unicode-math](https://github.com/wspr/unicode-math).
 
-diff --git a/pkgs/development/tools/database/sqldeveloper/default.nix b/pkgs/development/tools/database/sqldeveloper/default.nix
-index 6895e8b509b4..d5acd487e6b3 100644
---- a/pkgs/development/tools/database/sqldeveloper/default.nix
-+++ b/pkgs/development/tools/database/sqldeveloper/default.nix
-@@ -1,17 +1,25 @@
- { stdenv, makeWrapper, requireFile, unzip, openjdk }:
- 
- stdenv.mkDerivation rec {
--  version = "17.2.0.188.1159";
-+  version = "17.3.0.271.2323";
-   name = "sqldeveloper-${version}";
- 
-   src = requireFile rec {
-     name = "sqldeveloper-${version}-no-jre.zip";
--    url = "http://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/sqldev-downloads-172-3939055.html";
-+    url = "http://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/";
-     message = ''
-       This Nix expression requires that ${name} already be part of the store. To
-       obtain it you need to
- 
-       - navigate to ${url}
-+      - make sure that it says "Version ${version}" above the list of downloads 
-+        - if it does not, click on the "Previous Version" link below the downloads
-+          and repeat until the version is correct. This is necessarry because as the
-+          time of this writing there exists no permanent link for the current version
-+          yet.
-+          Also consider updating this package yourself (you probably just need to
-+          change the `version` variable and update the sha256 to the one of the
-+          new file) or opening an issue at the nixpkgs repo.
-       - accept the license agreement
-       - download the file listed under "Other Platforms"
-       - sign in or create an oracle account if neccessary
-@@ -24,7 +32,8 @@ stdenv.mkDerivation rec {
- 
-         nix-prefetch-url --type sha256 file:///path/to/${name}
-     '';
--    sha256 = "03960705fabc7b3fa98d55a31ee6a17f783b8c8b01462613c6b6a699e8cae4d5";
-+    # obtained by `sha256sum sqldeveloper-${version}-no-jre.zip`
-+    sha256 = "06ba5920544bacbea83425548b1b8f69ab3e9bb279076321aece2c0c6d415dad";
-   };
- 
-   buildInputs = [ makeWrapper unzip ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29883
+base-commit: d0435ba032473f89fad8b6425bb3feee3d6fd718
