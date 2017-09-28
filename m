@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unicode: init at 2.5
-Date: Thu, 28 Sep 2017 09:28:06 +0000
-Message-ID: <29891.c332781410@nixpkgs.nixlore.dev>
-In-Reply-To: <29891@nixpkgs.nixlore.dev>
-References: <29891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] guile-sdl2: 0.1.0 -> 0.2.0
+Date: Thu, 28 Sep 2017 09:36:05 +0000
+Message-ID: <29887.rc141570663@nixpkgs.nixlore.dev>
+In-Reply-To: <29887.patch.8543e31f66af@nixpkgs.nixlore.dev>
+References: <29887@nixpkgs.nixlore.dev> <29887.patch.8543e31f66af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29891#issuecomment-332781410
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29887#discussion_r141570663
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/development/guile-modules/guile-sdl2/default.nix b/pkgs/development/guile-modules/guile-sdl2/default.nix
+> @@ -1,46 +1,38 @@
+> [...]
+> +  configureFlags = [
+> +    "--with-libsdl2-prefix=${SDL2}"
+> +    "--with-libsdl2-image-prefix=${SDL2_image}"
+> +    "--with-libsdl2-ttf-prefix=${SDL2_ttf}"
+> +    "--with-libsdl2-mixer-prefix=${SDL2_mixer}"
+> +  ];
+> +
+> +  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
+
+This does not appear to do anything.
