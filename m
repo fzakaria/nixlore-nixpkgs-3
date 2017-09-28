@@ -1,27 +1,42 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] guile-sdl2: 0.1.0 -> 0.2.0
-Date: Thu, 28 Sep 2017 14:08:33 +0000
-Message-ID: <29887.rc141628138@nixpkgs.nixlore.dev>
-In-Reply-To: <29887.rc141565331@nixpkgs.nixlore.dev>
-References: <29887@nixpkgs.nixlore.dev> <29887.rc141565331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yabause: Qt4 -> Qt5, disable emu-compatibility.com in About menu
+Date: Thu, 28 Sep 2017 14:10:36 +0000
+Message-ID: <29899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29887#discussion_r141628138
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29899
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-sdl2/default.nix b/pkgs/development/guile-modules/guile-sdl2/default.nix
-> @@ -1,46 +1,38 @@
-> [...]
-> +{ stdenv, fetchurl, guile, libtool, pkgconfig
-> +, SDL2, SDL2_image, SDL2_ttf, SDL2_mixer
-> +}:
-> +
-> +let
-> +  name = "${pname}-${version}";
-> +  pname = "guile-sdl2";
-> +  version = "0.2.0";
+###### Motivation for this change
 
-I do not have strong feelings about the `rec` but just so you know:  there is a function called `builtins.parseDrvName` to get version info from derivation name.  Which makes putting version into the derivation a second time not necessary.  Because `parseDrvName` should work with far more derivations than asking for a `version` attribute using the builtin function would be more desirable anyway, at least in my opinion.
+Yabause 0.9.15 requires OpenGL 3.2 or later, and master branch requires OpenGL 3.3 or later. That's too restrictive. See: https://github.com/Yabause/yabause/issues/349
+
+emu-compatibility.com is now defunct and thus should not be in About menu.
+
+Other minor changes:
+* linkage-rwx-linux-elf.diff -> linkage-rwx-linux-elf.patch
+* Mark some inputs as optional
+* Do not build with Doxygen by default: it does not produce any outputs
+* Do not build with OpenAL by default: SDL2 handles sound when present
+* Do not build with FreeGLUT by default: deprecated at upstream
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29899
+base-commit: 37464fd42a2eb87ac106e38f18a921a481dd9a41
