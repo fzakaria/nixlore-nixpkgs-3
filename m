@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] routino: init at 3.2
-Date: Thu, 28 Sep 2017 16:29:07 +0000
-Message-ID: <29755.c332891112@nixpkgs.nixlore.dev>
-In-Reply-To: <29755@nixpkgs.nixlore.dev>
-References: <29755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] TeX Gyre Math Fonts (OTF)
+Date: Thu, 28 Sep 2017 17:03:04 +0000
+Message-ID: <29883.c332900384@nixpkgs.nixlore.dev>
+In-Reply-To: <29883@nixpkgs.nixlore.dev>
+References: <29883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29755#issuecomment-332891112
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29883#issuecomment-332900384
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see the error with the icon anymore. Can you please check if that's the case on your side as well?
-I think the icon is only necessary for the web interface, which cannot be used anyways.
+@vcunat Perhaps oddly, those aren't the same fonts. These are "companion" fonts to those, they complement their character set. The fonts I've packaged contain exclusively characters for typesetting mathematics. The [GUST website](http://www.gust.org.pl/projects/e-foundry/tg-math) contains more information about that.
