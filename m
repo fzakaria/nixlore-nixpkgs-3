@@ -1,25 +1,31 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: add 17.09.0-ce
-Date: Thu, 28 Sep 2017 05:07:05 +0000
-Message-ID: <29843.rc141527044@nixpkgs.nixlore.dev>
-In-Reply-To: <29843.patch.825e417457d8@nixpkgs.nixlore.dev>
-References: <29843@nixpkgs.nixlore.dev> <29843.patch.825e417457d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: fix docker_17_06 build
+Date: Thu, 28 Sep 2017 05:21:21 +0000
+Message-ID: <29888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29843#discussion_r141527044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29888
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -44,6 +44,13 @@ rec {
->          rev = containerdRev;
->          sha256 = containerdSha256;
->        };
-> +
-> +      # This should go into the containerd derivation once 1.0.0 is out
-> +      preBuild = ''
-> +        mkdir $(pwd)/vendor/src
+###### Motivation for this change
 
-This breaks `docker_17_06` which already has `vendor/src`: https://github.com/containerd/containerd/tree/6e23458c129b551d5c9871e5174f6b1b7f6d1170/vendor/src
+https://github.com/NixOS/nixpkgs/pull/29843/files#r141527044
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29888
+base-commit: 0978d59c763bfbf237e321b7df794e463316b447
