@@ -1,27 +1,15 @@
-From: "mbrgm" <mbrgm@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nullmailer: fixes and `remotesFile` option
-Date: Thu, 28 Sep 2017 19:55:22 +0000
-Message-ID: <29890.rc141719844@nixpkgs.nixlore.dev>
-In-Reply-To: <29890.rc141578822@nixpkgs.nixlore.dev>
-References: <29890@nixpkgs.nixlore.dev> <29890.rc141578822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl-Mail-SPF: fix lib path
+Date: Thu, 28 Sep 2017 19:57:05 +0000
+Message-ID: <29904.c332946769@nixpkgs.nixlore.dev>
+In-Reply-To: <29904@nixpkgs.nixlore.dev>
+References: <29904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29890#discussion_r141719844
-X-GitHub-Login: mbrgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29904#issuecomment-332946769
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/nullmailer.nix b/nixos/modules/services/mail/nullmailer.nix
-> @@ -194,18 +194,10 @@ with lib;
-> [...]
-> -                                  else {};
-> -        attrs'  = builtins.filter (attr: (! isNull (getval attr)) && (remotesFilter attr)) attrs;
-> +        validAttrs = filterAttrs (name: value: value != null) cfg.config;
->        in
-> -        (foldl' (as: attr: as // { "nullmailer/${attr}".text = getval attr; }) {} attrs')
-> -        // optionalRemotesFileLink;
-> +        (foldl' (as: name: as // { "nullmailer/${name}".text = validAttrs.${name}; }) {} (attrNames validAttrs))
-> +          // optionalAttrs (cfg.remotesFile != null) { "nullmailer/remotes".source = cfg.remotesFile; };
-
-Yup, everything working.
+Also cherry-picked to 17.09 in e9e037f8718762c5b103e6200bc2cce157d9e2c0.
