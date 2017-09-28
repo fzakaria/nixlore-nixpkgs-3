@@ -1,82 +1,36 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mongodb-tools: fix go references
-Date: Thu, 28 Sep 2017 01:08:08 +0000
-Message-ID: <29884.patch.b1592c5c73f5@nixpkgs.nixlore.dev>
-In-Reply-To: <29884@nixpkgs.nixlore.dev>
-References: <29884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gucharmap: 3.18.2 -> 10.0.1
+Date: Thu, 28 Sep 2017 01:25:26 +0000
+Message-ID: <29885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29884/commits/b1592c5c73f59bd1820e043e4615b17e631a9881
-X-GitHub-Login: evelant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29885
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mongodb-tools/default.nix | 40 +++++++++++------------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/mongodb-tools/default.nix b/pkgs/tools/misc/mongodb-tools/default.nix
-index 313f940c8fef..7e24c955a806 100644
---- a/pkgs/tools/misc/mongodb-tools/default.nix
-+++ b/pkgs/tools/misc/mongodb-tools/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildGoPackage, fetchFromGitHub, openssl_1_0_2, pkgconfig, libpcap }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, openssl_1_0_2, pkgconfig, libpcap }:
- 
- let
-   tools = [
-@@ -6,6 +6,9 @@ let
-     "mongooplog" "mongorestore" "mongostat" "mongotop"
-   ];
- in
-+
-+with stdenv.lib;
-+
- buildGoPackage rec {
-   name = "mongo-tools-${version}";
-   version = "3.5.13";
-@@ -22,28 +25,23 @@ buildGoPackage rec {
-   };
- 
-   goDeps = ./deps.nix;
--  
--  buildInputs = [ pkgconfig openssl_1_0_2 libpcap ];
--  
-- 
--  buildPhase = ''
--    ./go/src/github.com/mongodb/mongo-tools/build.sh ssl
--  '';
--  
--  buildFlags = [ "-tags ssl" ];
--  
--  allowGoReference = true;
--  
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ openssl_1_0_2 libpcap ];
- 
-   # Mongodb incorrectly names all of their binaries main
-   # Let's work around this with our own installer
--  preInstall = ''
--    mkdir -p $bin/bin
--  '' + toString (map (t: ''
--      go install $goPackagePath/${t}/main
--      mv go/bin/main $bin/bin/${t}
--  ''
--  ) tools) + ''  
--    rm -r go/bin
-+  buildPhase = ''
-+    runHook preBuild
-+    ${stdenv.lib.concatMapStrings (t: ''
-+      go build -o "$bin/bin/${t}" -tags ssl -ldflags "-s -w" $goPackagePath/${t}/main
-+    '') tools}
-+    runHook postBuild
-   '';
-+
-+  meta = {
-+    homepage = https://github.com/mongodb/mongo-tools;
-+    description = "Tools for the MongoDB";
-+    license = licenses.asl20;
-+  };
- }
+Update to the latest version.
+
+- Gucharmap no longer follow the GNOME major versioning.
+- Gucharmap no longer includes Unicode data. Instead the data should be downloaded from unicode.org.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29885
+base-commit: 144914121c158d2b3c738b74cd4b2e127c1d04f5
