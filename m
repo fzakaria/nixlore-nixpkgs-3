@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] guile-sdl2: 0.1.0 -> 0.2.0
-Date: Thu, 28 Sep 2017 09:50:49 +0000
-Message-ID: <29887.rc141574123@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2017 09:54:28 +0000
+Message-ID: <29887.rc141574977@nixpkgs.nixlore.dev>
 In-Reply-To: <29887.rc141565331@nixpkgs.nixlore.dev>
 References: <29887@nixpkgs.nixlore.dev> <29887.rc141565331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29887#discussion_r141574123
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29887#discussion_r141574977
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "guile-sdl2";
 > +  version = "0.2.0";
 
-According to this approximate count, most of them:
-```
-$ ag -G '\.nix$' -l '(?s)version =.*mkDerivation' | wc -l
-678
-$ ag -G '\.nix$' -l '(?s)mkDerivation rec .*version =' | wc -l
-3494
-```
-and, in particular, the previous PR #29886. There is no need to remove rec from mkDerivation.
+But wouldn't you say it's better without rec? I'm bit hesitant because this would mean it's inconsistent with most other guile-modules that do not need to use rec: https://github.com/NixOS/nixpkgs/commit/3579d7e2b2fb7befcbebc473115c230d3c0781c0
