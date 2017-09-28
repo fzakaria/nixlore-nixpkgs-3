@@ -1,10 +1,12 @@
-From: "shajra" <shajra@users.noreply.github.com>
+From: "Sukant Hajra" <rrudbskr5g@snkmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdf5: remove references to gcc
-Date: Thu, 28 Sep 2017 07:20:51 +0000
-Message-ID: <29892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdf5: remove references to gcc
+Date: Thu, 28 Sep 2017 07:20:52 +0000
+Message-ID: <29892.patch.56a29833791d@nixpkgs.nixlore.dev>
+In-Reply-To: <29892@nixpkgs.nixlore.dev>
+References: <29892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29892/commits/56a29833791d7b926f0e7599dfa5fac69c816490
 X-GitHub-Login: shajra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,23 +20,38 @@ So this change just calls remove-references-to as a postInstall step for
 the one gcc dependency.
 
 See #29889 for details.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/hdf5/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29892
-base-commit: 56d1a14419cceca3c448c384ce7a98909987f6db
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index eb29e7d914c5..afb1500ddf99 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -1,5 +1,7 @@
+ { stdenv
+ , fetchurl
++, gcc
++, removeReferencesTo
+ , cpp ? false
+ , gfortran ? null
+ , zlib ? null
+@@ -30,7 +32,7 @@ stdenv.mkDerivation rec {
+     inherit mpi;
+   };
+ 
+-  buildInputs = []
++  buildInputs = [ removeReferencesTo ]
+     ++ optional (gfortran != null) gfortran
+     ++ optional (szip != null) szip;
+ 
+@@ -47,6 +49,9 @@ stdenv.mkDerivation rec {
+ 
+   patches = [./bin-mv.patch];
+ 
++  postInstall =
++    '' find "$out" -type f -exec remove-references-to -t ${gcc} '{}' + '';
++
+   meta = {
+     description = "Data model, library, and file format for storing and managing data";
+     longDescription = ''
