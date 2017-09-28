@@ -1,27 +1,25 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mkdocs: Initialise at 0.16.3
-Date: Thu, 28 Sep 2017 11:24:35 +0000
-Message-ID: <29808.rc141591495@nixpkgs.nixlore.dev>
-In-Reply-To: <29808.rc141103203@nixpkgs.nixlore.dev>
-References: <29808@nixpkgs.nixlore.dev> <29808.rc141103203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: add 17.09.0-ce
+Date: Thu, 28 Sep 2017 11:32:32 +0000
+Message-ID: <29843.rc141592747@nixpkgs.nixlore.dev>
+In-Reply-To: <29843.rc141527044@nixpkgs.nixlore.dev>
+References: <29843@nixpkgs.nixlore.dev> <29843.rc141527044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29808#discussion_r141591495
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29843#discussion_r141592747
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/mkdocs/default.nix b/pkgs/development/tools/documentation/mkdocs/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    markdown
-> +    jinja2
-> +  ];
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -44,6 +44,13 @@ rec {
+>          rev = containerdRev;
+>          sha256 = containerdSha256;
+>        };
 > +
-> +  meta = {
-> +    homepage = http://mkdocs.org/;
-> +    description = "Project documentation with Markdown";
-> +    license = lib.licenses.bsd2;
+> +      # This should go into the containerd derivation once 1.0.0 is out
+> +      preBuild = ''
+> +        mkdir $(pwd)/vendor/src
 
-Not really. I just needed to use it to build some documentation, so I felt like writing a trivial expression for the benefit of future users. I’m not even sure I’ll continue using mkdocs myself.
+Oh s**t, yes... Thank you for fixing it!
