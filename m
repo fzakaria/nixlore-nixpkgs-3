@@ -1,27 +1,23 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpl: init at 1.5.6
-Date: Thu, 28 Sep 2017 10:44:14 +0000
-Message-ID: <29894.rc141584701@nixpkgs.nixlore.dev>
-In-Reply-To: <29894.patch.2a33aab60de1@nixpkgs.nixlore.dev>
-References: <29894@nixpkgs.nixlore.dev> <29894.patch.2a33aab60de1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: amdgpu-pro update
+Date: Thu, 28 Sep 2017 10:46:36 +0000
+Message-ID: <29698.c332799441@nixpkgs.nixlore.dev>
+In-Reply-To: <29698@nixpkgs.nixlore.dev>
+References: <29698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29894#discussion_r141584701
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29698#issuecomment-332799441
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  # Tests not included in pip package.
-> +  doCheck = false;
-> +
-> +  src = fetchFromGitHub {
-> +    owner="kcoyner";
-> +    repo="rpl";
-> +    rev="v${version}";
+I have no idea how to test opencl. So I tried:
+```
+[myprompt:~]$ nix-shell -p opencl-info
+[nix-shell:~]$ opencl-info
+ERROR: clGetPlatformIDs(-1001)
+```
+So I guess there is something wrong there. 
 
-Really nitpicky so sorry, but spaces around `=` for these?
+Other than that I didn't encounter anything that would prohibit a merge.
