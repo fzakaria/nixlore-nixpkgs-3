@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "DPDmancul" <DPDmancul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update KTP for KDE 5
-Date: Sat, 23 Sep 2017 12:15:00 +0000
-Message-ID: <22954.closed.1506168900@nixpkgs.nixlore.dev>
-In-Reply-To: <22954@nixpkgs.nixlore.dev>
-References: <22954@nixpkgs.nixlore.dev>
+Subject: Re: KWin cannot find installed scripts
+Date: Thu, 28 Sep 2017 15:50:26 +0000
+Message-ID: <22886.c332879998@nixpkgs.nixlore.dev>
+In-Reply-To: <22886@nixpkgs.nixlore.dev>
+References: <22886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22954
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22886#issuecomment-332879998
+X-GitHub-Login: DPDmancul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Try to put them into `~/.local/share/kservices5/`
