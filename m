@@ -1,27 +1,22 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] routino: init at 3.2
-Date: Thu, 28 Sep 2017 12:32:39 +0000
-Message-ID: <29755.rc141603777@nixpkgs.nixlore.dev>
-In-Reply-To: <29755.patch.0395a0d10bd1@nixpkgs.nixlore.dev>
-References: <29755@nixpkgs.nixlore.dev> <29755.patch.0395a0d10bd1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpl: init at 1.5.6
+Date: Thu, 28 Sep 2017 12:32:40 +0000
+Message-ID: <29894.rc141603778@nixpkgs.nixlore.dev>
+In-Reply-To: <29894.rc141584553@nixpkgs.nixlore.dev>
+References: <29894@nixpkgs.nixlore.dev> <29894.rc141584553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29755#discussion_r141603777
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29894#discussion_r141603778
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/routino/default.nix b/pkgs/tools/misc/routino/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  nativeBuildInputs = [ perl ];
-> +  buildInputs = [ zlib bzip2 ];
-> +
-> +  installPhase = ''
-> +    make DESTDIR="$out" install
-> +    mv $out/usr/local/* $out
-> +    rmdir $out/usr/local $out/usr
-> +  '';
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -19269,6 +19269,8 @@ in {
+>      };
+>    };
+>  
+> +  rpl = callPackage ../tools/text/rpl {};
 
-Replace this with `makeFlags = [ "prefix=$out" ];`.
+Yes. We need to build python programs only against a single python version. pythonPackages are build against all versions.
