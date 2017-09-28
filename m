@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mongodb-tools: 3.0.12 -> 3.5.13
-Date: Thu, 28 Sep 2017 12:31:13 +0000
-Message-ID: <29884.rc141603487@nixpkgs.nixlore.dev>
-In-Reply-To: <29884.rc141584138@nixpkgs.nixlore.dev>
-References: <29884@nixpkgs.nixlore.dev> <29884.rc141584138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] routino: init at 3.2
+Date: Thu, 28 Sep 2017 12:32:39 +0000
+Message-ID: <29755.rc141603777@nixpkgs.nixlore.dev>
+In-Reply-To: <29755.patch.0395a0d10bd1@nixpkgs.nixlore.dev>
+References: <29755@nixpkgs.nixlore.dev> <29755.patch.0395a0d10bd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29884#discussion_r141603487
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29755#discussion_r141603777
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mongodb-tools/default.nix b/pkgs/tools/misc/mongodb-tools/default.nix
-> @@ -22,28 +25,23 @@ buildGoPackage rec {
+> diff --git a/pkgs/tools/misc/routino/default.nix b/pkgs/tools/misc/routino/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> -      mv go/bin/main $bin/bin/${t}
-> -  ''
-> -  ) tools) + ''  
-> -    rm -r go/bin
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    ${stdenv.lib.concatMapStrings (t: ''
-> +      go build -o "$bin/bin/${t}" -tags ssl -ldflags "-s -w" $goPackagePath/${t}/main
+> +  nativeBuildInputs = [ perl ];
+> +  buildInputs = [ zlib bzip2 ];
+> +
+> +  installPhase = ''
+> +    make DESTDIR="$out" install
+> +    mv $out/usr/local/* $out
+> +    rmdir $out/usr/local $out/usr
+> +  '';
 
-It definitely was referring to go before that commit. I saw it with `strings`. I don't where this was coming from. Nevertheless stripping binaries does not hurt as it results in smaller binaries.
+Replace this with `makeFlags = [ "prefix=$out" ];`.
