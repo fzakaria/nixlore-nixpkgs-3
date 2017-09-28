@@ -1,27 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] guile-sdl2: 0.1.0 -> 0.2.0
-Date: Thu, 28 Sep 2017 10:12:22 +0000
-Message-ID: <29887.rc141578779@nixpkgs.nixlore.dev>
-In-Reply-To: <29887.rc141565331@nixpkgs.nixlore.dev>
-References: <29887@nixpkgs.nixlore.dev> <29887.rc141565331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nullmailer: fixes and `remotesFile` option
+Date: Thu, 28 Sep 2017 10:12:33 +0000
+Message-ID: <29890.rc141578822@nixpkgs.nixlore.dev>
+In-Reply-To: <29890.patch.91eb6cf82cc7@nixpkgs.nixlore.dev>
+References: <29890@nixpkgs.nixlore.dev> <29890.patch.91eb6cf82cc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29887#discussion_r141578779
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29890#discussion_r141578822
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-sdl2/default.nix b/pkgs/development/guile-modules/guile-sdl2/default.nix
-> @@ -1,46 +1,38 @@
+> diff --git a/nixos/modules/services/mail/nullmailer.nix b/nixos/modules/services/mail/nullmailer.nix
+> @@ -194,18 +194,10 @@ with lib;
 > [...]
-> +{ stdenv, fetchurl, guile, libtool, pkgconfig
-> +, SDL2, SDL2_image, SDL2_ttf, SDL2_mixer
-> +}:
-> +
-> +let
-> +  name = "${pname}-${version}";
-> +  pname = "guile-sdl2";
-> +  version = "0.2.0";
+> -                                  else {};
+> -        attrs'  = builtins.filter (attr: (! isNull (getval attr)) && (remotesFilter attr)) attrs;
+> +        validAttrs = filterAttrs (name: value: value != null) cfg.config;
+>        in
+> -        (foldl' (as: attr: as // { "nullmailer/${attr}".text = getval attr; }) {} attrs')
+> -        // optionalRemotesFileLink;
+> +        (foldl' (as: name: as // { "nullmailer/${name}".text = validAttrs.${name}; }) {} (attrNames validAttrs))
+> +          // optionalAttrs (cfg.remotesFile != null) { "nullmailer/remotes".source = cfg.remotesFile; };
 
-I think that in general these attrs are put into mkDerivation because `rec` version is shorter, and they can be used from other derivations — for example, grep `.version}` in the repository.
+Can you check if it still works? My simple tests say yes.
