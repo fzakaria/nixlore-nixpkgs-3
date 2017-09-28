@@ -1,12 +1,12 @@
 From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] guile-sdl2: 0.1.0 -> 0.2.0
-Date: Thu, 28 Sep 2017 09:56:09 +0000
-Message-ID: <29887.rc141575373@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2017 09:58:05 +0000
+Message-ID: <29887.rc141575753@nixpkgs.nixlore.dev>
 In-Reply-To: <29887.rc141565331@nixpkgs.nixlore.dev>
 References: <29887@nixpkgs.nixlore.dev> <29887.rc141565331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29887#discussion_r141575373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29887#discussion_r141575753
 X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "guile-sdl2";
 > +  version = "0.2.0";
 
-I guess my point is why use rec when it's not needed?
+#29886 doesn't remove rec because it needs it.
