@@ -1,27 +1,15 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] guile-sdl2: 0.1.0 -> 0.2.0
-Date: Thu, 28 Sep 2017 09:58:05 +0000
-Message-ID: <29887.rc141575753@nixpkgs.nixlore.dev>
-In-Reply-To: <29887.rc141565331@nixpkgs.nixlore.dev>
-References: <29887@nixpkgs.nixlore.dev> <29887.rc141565331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: fix docker_17_06 build
+Date: Thu, 28 Sep 2017 09:59:55 +0000
+Message-ID: <29888.merged.1506592795@nixpkgs.nixlore.dev>
+In-Reply-To: <29888@nixpkgs.nixlore.dev>
+References: <29888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29887#discussion_r141575753
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29888
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-sdl2/default.nix b/pkgs/development/guile-modules/guile-sdl2/default.nix
-> @@ -1,46 +1,38 @@
-> [...]
-> +{ stdenv, fetchurl, guile, libtool, pkgconfig
-> +, SDL2, SDL2_image, SDL2_ttf, SDL2_mixer
-> +}:
-> +
-> +let
-> +  name = "${pname}-${version}";
-> +  pname = "guile-sdl2";
-> +  version = "0.2.0";
-
-#29886 doesn't remove rec because it needs it.
+Merged into master as f1ffca9ac606fc84c34e0003ce693009a1255a48.
