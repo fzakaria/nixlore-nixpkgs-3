@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hsevm: project was renamed to hevm
-Date: Thu, 28 Sep 2017 10:47:35 +0000
-Message-ID: <29659.merged.1506595655@nixpkgs.nixlore.dev>
-In-Reply-To: <29659@nixpkgs.nixlore.dev>
-References: <29659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.27.1 -> 0.29
+Date: Thu, 28 Sep 2017 10:51:31 +0000
+Message-ID: <29876.merged.1506595891@nixpkgs.nixlore.dev>
+In-Reply-To: <29876@nixpkgs.nixlore.dev>
+References: <29876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29659
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29876
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9271ca7e95284759a624bda4b41f02180f119c67.
+Merged into master as 767977d81f6437d3c67e7818aeaee45b8a1e139f.
