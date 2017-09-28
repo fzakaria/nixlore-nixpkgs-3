@@ -1,15 +1,15 @@
-From: "berdario" <berdario@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Rhino: enable on Darwin
-Date: Thu, 28 Sep 2017 18:55:20 +0000
-Message-ID: <29824.c332931129@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2017 18:57:25 +0000
+Message-ID: <29824.c332931694@nixpkgs.nixlore.dev>
 In-Reply-To: <29824@nixpkgs.nixlore.dev>
 References: <29824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29824#issuecomment-332931129
-X-GitHub-Login: berdario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29824#issuecomment-332931694
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 can you also merge this into release-17.09?
+I just did (https://github.com/NixOS/nixpkgs/commit/1f3087b0690080fea344debfa6e258f741a8d2c5) 😄
