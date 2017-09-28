@@ -1,33 +1,31 @@
-From: "mbrgm" <mbrgm@users.noreply.github.com>
+From: "Marius Bergmann" <marius@yeai.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/nullmailer: fixes and `remotesFile` option
-Date: Thu, 28 Sep 2017 06:54:54 +0000
-Message-ID: <29890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nullmailer: fix relative -> absolute path in preStart script
+Date: Thu, 28 Sep 2017 06:54:55 +0000
+Message-ID: <29890.patch.f9d64a068b90@nixpkgs.nixlore.dev>
+In-Reply-To: <29890@nixpkgs.nixlore.dev>
+References: <29890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29890/commits/f9d64a068b90f196d43b91c81311547016b75fe9
 X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Please see individual commit messages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/nullmailer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29890
-base-commit: 0978d59c763bfbf237e321b7df794e463316b447
+diff --git a/nixos/modules/services/mail/nullmailer.nix b/nixos/modules/services/mail/nullmailer.nix
+index b2c738ab6ebd..2eb2d39fc62e 100644
+--- a/nixos/modules/services/mail/nullmailer.nix
++++ b/nixos/modules/services/mail/nullmailer.nix
+@@ -192,7 +192,7 @@ with lib;
+ 
+       preStart = ''
+         mkdir -p /var/spool/nullmailer/{queue,tmp}
+-        rm -f var/spool/nullmailer/trigger && mkfifo -m 660 /var/spool/nullmailer/trigger
++        rm -f /var/spool/nullmailer/trigger && mkfifo -m 660 /var/spool/nullmailer/trigger
+         chown ${cfg.user} /var/spool/nullmailer/*
+       '';
+ 
