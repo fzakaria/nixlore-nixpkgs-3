@@ -1,17 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding Clang to the buildInputs breaks G++/GCC linkage step
-Date: Thu, 28 Sep 2017 22:09:47 +0000
-Message-ID: <29877.c332977890@nixpkgs.nixlore.dev>
-In-Reply-To: <29877@nixpkgs.nixlore.dev>
-References: <29877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wmsm.app: compile in gnu89 mode
+Date: Thu, 28 Sep 2017 22:10:48 +0000
+Message-ID: <29909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29877#issuecomment-332977890
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29909
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej  Is there a reason to have 2 wrapped compilers in a build environment? (and use both of them)
+###### Motivation for this change
 
-When including the clang wrapper `clang` and `clang++` will work as expected, same for builds that use `cc` or `c++`. Otherwise the build probably only links against libclang or something in which case the unwrapped version should be used. (the wrapper doesn't have any libraries)
+It expects `inline` to expose a symbol, which hasn't been the case since
+C99, breaking linking.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29909
+base-commit: 49f175cd0c80a39e1d05fc687c4a2a40e0aba58c
