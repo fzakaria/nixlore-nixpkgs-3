@@ -1,15 +1,15 @@
-From: "zraexy" <zraexy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma5.systemsettings can't load: kcm_splashscreen, kcm_desktoptheme, kcm_lookandfeel
-Date: Wed, 27 Sep 2017 16:30:44 +0000
-Message-ID: <27050.closed.1506529844@nixpkgs.nixlore.dev>
-In-Reply-To: <27050@nixpkgs.nixlore.dev>
-References: <27050@nixpkgs.nixlore.dev>
+Subject: Re: NixOS live CD doesn't (auto)activate LVM volumes
+Date: Thu, 28 Sep 2017 21:34:40 +0000
+Message-ID: <26853.c332970496@nixpkgs.nixlore.dev>
+In-Reply-To: <26853@nixpkgs.nixlore.dev>
+References: <26853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27050
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26853#issuecomment-332970496
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems to be fixed as of 17.03.git.d0ad6a7. Yay!
