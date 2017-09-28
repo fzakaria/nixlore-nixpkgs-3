@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesos: 1.1.1 -> 1.4.0
-Date: Wed, 27 Sep 2017 23:15:08 +0000
-Message-ID: <29515.c332681907@nixpkgs.nixlore.dev>
-In-Reply-To: <29515@nixpkgs.nixlore.dev>
-References: <29515@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
+Date: Thu, 28 Sep 2017 10:14:11 +0000
+Message-ID: <29392.c332792476@nixpkgs.nixlore.dev>
+In-Reply-To: <29392@nixpkgs.nixlore.dev>
+References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29515#issuecomment-332681907
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-332792476
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll cherry-pick the commits except the last, that is at least the state we had before the build broke
+Adapted your fix of libgda to master: d9d65fb275a.  EDIT: and also libgnomeui 13649ee12f5.
