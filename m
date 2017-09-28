@@ -1,31 +1,37 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: fix docker_17_06 build
-Date: Thu, 28 Sep 2017 05:21:21 +0000
-Message-ID: <29888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: fix docker_17_06 build
+Date: Thu, 28 Sep 2017 05:21:22 +0000
+Message-ID: <29888.patch.4ee133f0e4e2@nixpkgs.nixlore.dev>
+In-Reply-To: <29888@nixpkgs.nixlore.dev>
+References: <29888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29888/commits/4ee133f0e4e242ad26ac38c7b20ac8f64fff4b31
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/29843/files#r141527044
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Broken by #29843
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29888
-base-commit: 0978d59c763bfbf237e321b7df794e463316b447
+ pkgs/applications/virtualization/docker/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index f28ec6275b86..270a9be6eec9 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -46,11 +46,10 @@ rec {
+       };
+ 
+       # This should go into the containerd derivation once 1.0.0 is out
+-      preBuild = ''
++      preBuild = (optionalString (version == "17.09.0-ce") ''
+         mkdir $(pwd)/vendor/src
+         mv $(pwd)/vendor/{github.com,golang.org,google.golang.org} $(pwd)/vendor/src/
+-        ln -s $(pwd) vendor/src/github.com/containerd/containerd
+-      '';
++      '') + oldAttrs.preBuild;
+     });
+     docker-tini = tini.overrideAttrs  (oldAttrs: rec {
+       name = "docker-init";
