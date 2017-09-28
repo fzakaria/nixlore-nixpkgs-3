@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchzip fails on darwin with "mv: Argument list too long"
-Date: Thu, 28 Sep 2017 13:32:43 +0000
-Message-ID: <27448.c332837277@nixpkgs.nixlore.dev>
-In-Reply-To: <27448@nixpkgs.nixlore.dev>
-References: <27448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Improved makeOverridable
+Date: Thu, 28 Sep 2017 22:09:06 +0000
+Message-ID: <27319.c332977773@nixpkgs.nixlore.dev>
+In-Reply-To: <27319@nixpkgs.nixlore.dev>
+References: <27319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27448#issuecomment-332837277
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-332977773
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy or prefix the clashing names with some kind of identifying hash.
+To touch on the performance concerns: if we don't have a readily available means of profiling built into Nix, that ought to be a priority for us, rather than punting on design improvements.
