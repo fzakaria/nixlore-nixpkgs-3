@@ -1,15 +1,27 @@
-From: "shajra" <shajra@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hdf5 pulls in gcc-wrapper
-Date: Thu, 28 Sep 2017 12:43:43 +0000
-Message-ID: <29889.c332824493@nixpkgs.nixlore.dev>
-In-Reply-To: <29889@nixpkgs.nixlore.dev>
-References: <29889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpl: init at 1.5.6
+Date: Thu, 28 Sep 2017 12:47:20 +0000
+Message-ID: <29894.rc141606788@nixpkgs.nixlore.dev>
+In-Reply-To: <29894.rc141584701@nixpkgs.nixlore.dev>
+References: <29894@nixpkgs.nixlore.dev> <29894.rc141584701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29889#issuecomment-332824493
-X-GitHub-Login: shajra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29894#discussion_r141606788
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh thanks for taking care of the recommended changes (I was sleeping).  I need to look up again the difference between native and normal build inputs.  I still get confused about the difference.
+> diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  # Tests not included in pip package.
+> +  doCheck = false;
+> +
+> +  src = fetchFromGitHub {
+> +    owner="kcoyner";
+> +    repo="rpl";
+> +    rev="v${version}";
+
+I've aligned = with vim-lion, hopes that's not a problem xD
