@@ -1,27 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] routino: init at 3.2
-Date: Thu, 28 Sep 2017 13:16:56 +0000
-Message-ID: <29755.rc141613747@nixpkgs.nixlore.dev>
-In-Reply-To: <29755.rc141603777@nixpkgs.nixlore.dev>
-References: <29755@nixpkgs.nixlore.dev> <29755.rc141603777@nixpkgs.nixlore.dev>
+Subject: Re: Pdftk on Darwin
+Date: Thu, 28 Sep 2017 13:17:07 +0000
+Message-ID: <29715.c332833006@nixpkgs.nixlore.dev>
+In-Reply-To: <29715@nixpkgs.nixlore.dev>
+References: <29715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29755#discussion_r141613747
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29715#issuecomment-332833006
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/routino/default.nix b/pkgs/tools/misc/routino/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  nativeBuildInputs = [ perl ];
-> +  buildInputs = [ zlib bzip2 ];
-> +
-> +  installPhase = ''
-> +    make DESTDIR="$out" install
-> +    mv $out/usr/local/* $out
-> +    rmdir $out/usr/local $out/usr
-> +  '';
-
-No, that `/usr/local` comes from the default `prefix` in the Makefile. If you define it with `makeFlags = [ "prefix=$out" ];`, you will not have to override `DESTDIR`.
+Yes, `gcj` is broken on Linux since #29758.  I suppose we'll go for a workaround analogical to 909a46ff7 (on all platforms, to be more consistent).
