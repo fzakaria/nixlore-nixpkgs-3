@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Improved makeOverridable
-Date: Thu, 28 Sep 2017 22:43:30 +0000
-Message-ID: <27319.c332983841@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2017 22:51:29 +0000
+Message-ID: <27319.c332985145@nixpkgs.nixlore.dev>
 In-Reply-To: <27319@nixpkgs.nixlore.dev>
 References: <27319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-332983841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-332985145
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tarball is broken still, fixing...
+Done
