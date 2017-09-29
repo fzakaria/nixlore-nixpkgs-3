@@ -1,12 +1,12 @@
 From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Adding kafkacat
-Date: Fri, 29 Sep 2017 23:38:03 +0000
-Message-ID: <29792.rc141987971@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2017 23:38:26 +0000
+Message-ID: <29792.rc141988033@nixpkgs.nixlore.dev>
 In-Reply-To: <29792.rc141963288@nixpkgs.nixlore.dev>
 References: <29792@nixpkgs.nixlore.dev> <29792.rc141963288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29792#discussion_r141987971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29792#discussion_r141988033
 X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  configureFlags =  "--includedir=${rdkafka}/include/librdkafka";
 
-Have you tested without? I added this line because it didn't build initially - errors related to an undefined type, and adding this fixed it.
+But: I don't know why it would work or not, so grain of salt.
