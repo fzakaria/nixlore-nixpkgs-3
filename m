@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Predictable interface names changed in Qemu VMs
-Date: Thu, 28 Sep 2017 22:09:24 +0000
-Message-ID: <29197.closed.1506636564@nixpkgs.nixlore.dev>
-In-Reply-To: <29197@nixpkgs.nixlore.dev>
-References: <29197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
+Date: Fri, 29 Sep 2017 00:01:20 +0000
+Message-ID: <29396.c332995371@nixpkgs.nixlore.dev>
+In-Reply-To: <29396@nixpkgs.nixlore.dev>
+References: <29396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29197
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#issuecomment-332995371
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+~~\[Blocked by https://github.com/NixOS/nixpkgs/pull/29568 ]~~
