@@ -1,31 +1,33 @@
-From: "sellout" <sellout@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: structured-haskell-mode is missing the elisp files
-Date: Fri, 29 Sep 2017 15:25:49 +0000
-Message-ID: <29929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quassel: fix daemon startup
+Date: Fri, 29 Sep 2017 15:26:49 +0000
+Message-ID: <29930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29929
-X-GitHub-Login: sellout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29930
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Fixes #28911.
 
-The latest version of structured-haskell-mode only has `bin/` and `lib/` directories, no `share/`, so the primary content of the package is missing.
+###### Motivation for this change
 
-I have another machine with an older nixpkgs that still has structured-haskell-mode-1.1.0, and that has the correct directory structure. My _guess_ is that ef6849ca63ffa01e10aa28ade7d8afff7a856922 is the culprit, since 1. it touches the relevant bit of the package and 2. it’s between removing the pinning from releases (1.0.20) and adding the pinning to git version. On the other hand, that change seems to line up with how the other packages are defined, so ¯\\\_(ツ)_/¯
+Quassel daemon was unable to find Qt sqlite3 plugin. Adding Qt to its PATH helps because we have a patch that makes Qt look for its plugins relative to PATH items.
 
-### Steps to reproduce
+###### Things done
 
-`nix-env -i emacs-structured-haskell-mode` then inspect the directory in the nix store.
-
-## Technical details
-
-* System: macOS Sierra 10.12.6
-* Nix version: 1.11.15
-* Nixpkgs version: 17.09pre115480.10bb7fddb9
-* Sandboxing enabled: false
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29929
+GitHub: https://github.com/NixOS/nixpkgs/pull/29930
+base-commit: 44b6a1509daf214d292dadafaedf8fea994c12a5
