@@ -1,15 +1,15 @@
-From: "tsaeger" <tsaeger@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peco: 0.2.10 -> 0.5.1
-Date: Fri, 29 Sep 2017 18:16:31 +0000
-Message-ID: <29937.c333200056@nixpkgs.nixlore.dev>
-In-Reply-To: <29937@nixpkgs.nixlore.dev>
-References: <29937@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Automate_the_=E2=80=9CTechnical_details=E2=80=9D_section_of?= =?utf-8?q?_the_issue_template?=
+Date: Fri, 29 Sep 2017 18:23:50 +0000
+Message-ID: <29932.c333201782@nixpkgs.nixlore.dev>
+In-Reply-To: <29932@nixpkgs.nixlore.dev>
+References: <29932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29937#issuecomment-333200056
-X-GitHub-Login: tsaeger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29932#issuecomment-333201782
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej thanks for the review - I'll take a look at go2nix and send an updated patch.
+@matthewbauer were you perhaps thinking of https://github.com/NixOS/nixpkgs/issues/27758 (re: previous discussion)?
