@@ -1,15 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "fdietze" <fdietze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: arm64: no go (golang is not supported)
-Date: Thu, 28 Sep 2017 12:57:46 +0000
-Message-ID: <24878.c332828039@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2017 17:45:38 +0000
+Message-ID: <24878.c333192772@nixpkgs.nixlore.dev>
 In-Reply-To: <24878@nixpkgs.nixlore.dev>
 References: <24878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24878#issuecomment-332828039
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24878#issuecomment-333192772
+X-GitHub-Login: fdietze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fdietze Could you try with `else if stdenv.isAarch64 then "arm64"` on the line before `throw "Unsupported system"` in `pkgs/development/compilers/go/1.9.nix`?
+I tried, but it failed.
+
+Here is the output: https://gist.github.com/fdietze/57b863876816b647756f50929395b6f7
+
+I don't know exactly why it fails. Maybe a timeout, because the RPi3 is too slow?
