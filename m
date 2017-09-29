@@ -1,33 +1,48 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysdig: remove broken patchelf call
-Date: Fri, 29 Sep 2017 15:53:50 +0000
-Message-ID: <29931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysdig: remove broken patchelf call
+Date: Fri, 29 Sep 2017 15:53:51 +0000
+Message-ID: <29931.patch.09d3bab32dc5@nixpkgs.nixlore.dev>
+In-Reply-To: <29931@nixpkgs.nixlore.dev>
+References: <29931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29931/commits/09d3bab32dc5e943b1eed22086ab976ee7726dc3
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-patchelf broke sysdig/csysdig binaries. I don't why this was added in the first place. 17.09 might be also affected by this breakage.
-
-**UPDATE** 17.09 is also affected.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+patchelf broke sysdig/csysdig binaries
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29931
-base-commit: 65dd7539120ad1c6a661c479cef7916352b8c500
+ pkgs/os-specific/linux/sysdig/default.nix | 18 +-----------------
+ 1 file changed, 1 insertion(+), 17 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+index fbd2cff1b17c..18d473e21941 100644
+--- a/pkgs/os-specific/linux/sysdig/default.nix
++++ b/pkgs/os-specific/linux/sysdig/default.nix
+@@ -35,23 +35,7 @@ stdenv.mkDerivation rec {
+     export KERNELDIR="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+   '';
+ 
+-  libPath = makeLibraryPath [
+-    zlib
+-    luajit
+-    ncurses
+-    jsoncpp
+-    curl
+-    jq
+-    openssl
+-    libb64
+-    gcc
+-    stdenv.cc.cc
+-  ];
+-
+-  postInstall = optionalString (!stdenv.isDarwin) ''
+-    patchelf --set-rpath "$libPath" "$out/bin/sysdig"
+-    patchelf --set-rpath "$libPath" "$out/bin/csysdig"
+-  '' + optionalString (kernel != null) ''
++  postInstall = optionalString (kernel != null) ''
+     make install_driver
+     kernel_dev=${kernel.dev}
+     kernel_dev=''${kernel_dev#/nix/store/}
