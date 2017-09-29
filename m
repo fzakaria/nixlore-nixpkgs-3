@@ -1,33 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam: add swaylock
-Date: Fri, 29 Sep 2017 07:51:04 +0000
-Message-ID: <29919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam: add swaylock
+Date: Fri, 29 Sep 2017 07:51:05 +0000
+Message-ID: <29919.patch.2e8505afe1c4@nixpkgs.nixlore.dev>
+In-Reply-To: <29919@nixpkgs.nixlore.dev>
+References: <29919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29919/commits/2e8505afe1c45d787cad3389cb1800afa9aa6af6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Otherwise swaylock believes that password is wrong
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/security/pam.nix  | 1 +
+ pkgs/top-level/all-packages.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29919
-base-commit: 523356891eff07102b33e1affed59cd7f340092f
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index ede4ace5ed03..1e8ca4f90223 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -521,6 +521,7 @@ in
+         ftp = {};
+         i3lock = {};
+         i3lock-color = {};
++        swaylock = {};
+         screen = {};
+         vlock = {};
+         xlock = {};
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbd6a59088dc..b262305920df 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14878,6 +14878,7 @@ with pkgs;
+   wlc = callPackage ../development/libraries/wlc { };
+   orbment = callPackage ../applications/window-managers/orbment { };
+   sway = callPackage ../applications/window-managers/sway { };
++  swaylock = callPackage ../applications/window-managers/sway { };
+ 
+   swc = callPackage ../development/libraries/swc { };
+   wld = callPackage ../development/libraries/wld { };
