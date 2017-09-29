@@ -1,17 +1,49 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt4 build fails during installPhase [Darwin]
-Date: Fri, 29 Sep 2017 15:14:09 +0000
-Message-ID: <28385.c333154378@nixpkgs.nixlore.dev>
-In-Reply-To: <28385@nixpkgs.nixlore.dev>
-References: <28385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (rustc, cargo): (1.17.0, 0.18.0) -> (1.19.0, 0.20.0)
+Date: Fri, 29 Sep 2017 19:34:14 +0000
+Message-ID: <28459.c333218658@nixpkgs.nixlore.dev>
+In-Reply-To: <28459@nixpkgs.nixlore.dev>
+References: <28459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28385#issuecomment-333154378
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28459#issuecomment-333218658
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat No worries; I edited you in way after creating this issue, since you were mentioned in the build definition (in case you had seen a similar issue on Linux).
+@greglearns this definitely works for nixpkgs. You need three points:
 
-The installPhase seems to be deleting the framework (QtCore.framework/Contents/QtCore) before it gets copied, based on the fact that it is left on the system (nix-build ... -K) when the installPhase is shimmed. Now that I think about it I can probably add a postConfigure hook to remove the offending line.
+- [nixpkgs-mozilla](https://github.com/mozilla/nixpkgs-mozilla) overlay
+- override rustPlatform for package
+
+(both in `~/.config/nixpkgs/overlays` for nixpkgs case. You can do it in each default.nix instead, if you wish)
+
+- typical default.nix for rust package
+
+I.e. `rustfmt-nightly/default.nix` (named `rustfmt-nightly.nix` above):
+```nix
+{ stdenv, fetchFromGitHub, rustPlatform }:
+
+rustPlatform.buildRustPackage rec {
+  name = "rustfmt-nightly-${version}";
+  version = "0.2.7";
+
+  src = fetchFromGitHub {
+    owner = "rust-lang-nursery";
+    repo = "rustfmt";
+    rev = "nightly-${version}";
+    sha256 = "0xqjdq8g40nkqfrkzl9sj5fq5kqf09gp65zxy8dli4b1ic81lfs3";
+  };
+
+  depsSha256 = "0yniynv74v6amvjgiba9lczmshp9sl6qdm9qbblfw782hrkif10x";
+
+  meta = with stdenv.lib; {
+    description = "A tool for formatting Rust code according to style guidelines";
+    homepage = https://github.com/rust-lang-nursery/rustfmt;
+    license = with licenses; [ mit /* or */ asl20 ];
+    maintainers = with maintainers; [ dywedir ];
+    platforms = platforms.all;
+  };
+}
+```
