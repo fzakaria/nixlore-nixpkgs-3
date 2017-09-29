@@ -1,15 +1,24 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] robo3t: init at 1.1.1, replaces robomongo
-Date: Fri, 29 Sep 2017 11:11:22 +0000
-Message-ID: <28985.closed.1506683482@nixpkgs.nixlore.dev>
-In-Reply-To: <28985@nixpkgs.nixlore.dev>
-References: <28985@nixpkgs.nixlore.dev>
+Subject: Re: security.lockKernelModules hides(?) /boot device
+Date: Fri, 29 Sep 2017 15:06:07 +0000
+Message-ID: <29019.c333152193@nixpkgs.nixlore.dev>
+In-Reply-To: <29019@nixpkgs.nixlore.dev>
+References: <29019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28985
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29019#issuecomment-333152193
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@joachifm Bad news:
+
+```
+λ sudo ls /boot
+ls: cannot open directory '/boot': No such device
+```
+
+Did you not cherry-pick to 17.09? I switched from master onto stable...
+
+Edit: It is picked... Then something else is still wrong :D
