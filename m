@@ -1,33 +1,28 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] system-config-printer: add (optional) dependency pysmbc
-Date: Fri, 29 Sep 2017 21:18:06 +0000
-Message-ID: <29939.patch.dba8058f9d40@nixpkgs.nixlore.dev>
-In-Reply-To: <29939@nixpkgs.nixlore.dev>
-References: <29939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adding kafkacat
+Date: Fri, 29 Sep 2017 21:21:44 +0000
+Message-ID: <29792.rc141971233@nixpkgs.nixlore.dev>
+In-Reply-To: <29792.rc141963288@nixpkgs.nixlore.dev>
+References: <29792@nixpkgs.nixlore.dev> <29792.rc141963288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29939/commits/dba8058f9d40c7821082cded76cb113dd57eee24
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29792#discussion_r141971233
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use case:
-https://askubuntu.com/questions/548361/browse-button-disabled-in-windows-printer-via-samba-for-printer-shares
----
- pkgs/tools/misc/system-config-printer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/kafkacat/default.nix b/pkgs/development/tools/kafkacat/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    repo = "kafkacat";
+> +    rev = "${version}";
+> +    sha256 = "1fgs04rclgfwri6vd9lj0mw545nmscav9p6kh7r28k5ap2g0gak5";
+> +  };
+> +
+> +  buildInputs = [ zlib perl pkgconfig rdkafka yajl ];
+> +
+> +  configureFlags =  "--includedir=${rdkafka}/include/librdkafka";
 
-diff --git a/pkgs/tools/misc/system-config-printer/default.nix b/pkgs/tools/misc/system-config-printer/default.nix
-index fbef31fb5467..72d45c90f106 100644
---- a/pkgs/tools/misc/system-config-printer/default.nix
-+++ b/pkgs/tools/misc/system-config-printer/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ wrapGAppsHook ];
- 
-   pythonPath = with pythonPackages;
--    [ pycups pycurl dbus-python pygobject3 requests pycairo pythonPackages.pycurl ];
-+    [ pycups pycurl dbus-python pygobject3 requests pycairo pysmbc ];
- 
-   configureFlags =
-     [ "--with-udev-rules"
+You did not need this; I've removed this line.
+Both `${rdkafka}/include` and `${yajl}/include` are made available for the build. Since `kafkacat` uses `#include <librdkafka/rdkafka.h>`, this is enough. However, if `kafkacat` used `#include <rdkafka.h>` instead, `${rdkafka}/include/librdkafka` wouldn't be available by default and you'd have to help `kafkacat` find that header with `--includedir=${rdkafka}/include/librdkafka`.
