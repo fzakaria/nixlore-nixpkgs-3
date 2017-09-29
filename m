@@ -1,15 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [17.09] bcc tools segfault
-Date: Fri, 29 Sep 2017 15:41:36 +0000
-Message-ID: <29913.c333161890@nixpkgs.nixlore.dev>
-In-Reply-To: <29913@nixpkgs.nixlore.dev>
-References: <29913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: Always add meta.homepage to the derivation
+Date: Fri, 29 Sep 2017 15:53:39 +0000
+Message-ID: <29815.rc141903549@nixpkgs.nixlore.dev>
+In-Reply-To: <29815.rc141895002@nixpkgs.nixlore.dev>
+References: <29815@nixpkgs.nixlore.dev> <29815.rc141895002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29913#issuecomment-333161890
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29815#discussion_r141903549
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please try to install bcc by adding `programs.bcc.enable = true;` into your `configuration.nix` after updating to https://github.com/NixOS/nixpkgs/commit/44b6a1509daf214d292dadafaedf8fea994c12a5 .
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -198,32 +198,28 @@ with pkgs;
+> [...]
+> +                    login ''$${varBase}USERNAME
+> +                    password ''$${varBase}PASSWORD
+> +            EOF
+> +          '';
+> +          netrcImpureEnvVars = [ "${varBase}USERNAME" "${varBase}PASSWORD" ];
+> +        }))
+> +      // passthruAttrs // { inherit name; };
+> +  in fetcher fetcherArgs // { meta.homepage = "${baseUrl}/"; inherit rev; };
+
+Good points, thanks! I've changed it accordingly.
