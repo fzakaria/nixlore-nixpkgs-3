@@ -1,21 +1,19 @@
-From: "berdario" <berdario@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra-eval-faliures: Print Dependency failures as well as direct failures and update to Python3
-Date: Fri, 29 Sep 2017 06:46:58 +0000
-Message-ID: <29760.rc141799432@nixpkgs.nixlore.dev>
-In-Reply-To: <29760.rc140979627@nixpkgs.nixlore.dev>
-References: <29760@nixpkgs.nixlore.dev> <29760.rc140979627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] platformio: 2.10.3 -> 3.4.1
+Date: Fri, 29 Sep 2017 06:51:40 +0000
+Message-ID: <29911.r66070517@nixpkgs.nixlore.dev>
+In-Reply-To: <29911@nixpkgs.nixlore.dev>
+References: <29911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29760#discussion_r141799432
-X-GitHub-Login: berdario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29911#pullrequestreview-66070517
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/hydra-eval-failures.py b/maintainers/scripts/hydra-eval-failures.py
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -i python -p pythonFull pythonPackages.requests pythonPackages.pyquery pythonPackages.click
-> +#!nix-shell -i python3 -p python3Full python3Packages.requests python3Packages.pyquery python3Packages.click
+Changes requested.
 
-@FRidh done
+Thanks.
+- One commit per expression
+- Can you move the expressions you touch into `python-modules`
