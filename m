@@ -1,28 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "sellout" <sellout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: Always add meta.homepage to the derivation
-Date: Fri, 29 Sep 2017 15:19:15 +0000
-Message-ID: <29815.rc141895002@nixpkgs.nixlore.dev>
-In-Reply-To: <29815.patch.fe02d8c7b62e@nixpkgs.nixlore.dev>
-References: <29815@nixpkgs.nixlore.dev> <29815.patch.fe02d8c7b62e@nixpkgs.nixlore.dev>
+Subject: structured-haskell-mode is missing the elisp files
+Date: Fri, 29 Sep 2017 15:25:49 +0000
+Message-ID: <29929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29815#discussion_r141895002
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29929
+X-GitHub-Login: sellout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -198,32 +198,28 @@ with pkgs;
-> [...]
-> +                    login ''$${varBase}USERNAME
-> +                    password ''$${varBase}PASSWORD
-> +            EOF
-> +          '';
-> +          netrcImpureEnvVars = [ "${varBase}USERNAME" "${varBase}PASSWORD" ];
-> +        }))
-> +      // passthruAttrs // { inherit name; };
-> +  in fetcher fetcherArgs // { meta.homepage = "${baseUrl}/"; inherit rev; };
+## Issue description
 
-I like this, thank you! (Although extracting the private section into `privateAttrs` will make it even better.)
-I just noticed that GitHub does not add the final slash when you navigate to a project page, so we shouldn't too.
+The latest version of structured-haskell-mode only has `bin/` and `lib/` directories, no `share/`, so the primary content of the package is missing.
+
+I have another machine with an older nixpkgs that still has structured-haskell-mode-1.1.0, and that has the correct directory structure. My _guess_ is that ef6849ca63ffa01e10aa28ade7d8afff7a856922 is the culprit, since 1. it touches the relevant bit of the package and 2. it’s between removing the pinning from releases (1.0.20) and adding the pinning to git version. On the other hand, that change seems to line up with how the other packages are defined, so ¯\\\_(ツ)_/¯
+
+### Steps to reproduce
+
+`nix-env -i emacs-structured-haskell-mode` then inspect the directory in the nix store.
+
+## Technical details
+
+* System: macOS Sierra 10.12.6
+* Nix version: 1.11.15
+* Nixpkgs version: 17.09pre115480.10bb7fddb9
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29929
