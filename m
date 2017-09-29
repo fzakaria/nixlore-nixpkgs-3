@@ -1,37 +1,217 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cc-wrapper: More intelligent sierra hack
-Date: Fri, 29 Sep 2017 17:45:58 +0000
-Message-ID: <29935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cctools: Add patch for extra flag for sierra hack
+Date: Fri, 29 Sep 2017 17:45:59 +0000
+Message-ID: <29935.patch.2e1f7db226f4@nixpkgs.nixlore.dev>
+In-Reply-To: <29935@nixpkgs.nixlore.dev>
+References: <29935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29935/commits/2e1f7db226f4c4419b75a5b16b2a01c0659b0087
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Patch is drawn from [1], made a PR at [2].
 
-Forward port #29096 from 17.03. Sorry I didn't do this earlier.
+Eventually, we might consider doing something for GNU binutils too, in
+order that we switch (the normal) ld-wrapper to always use this to
+leverage ld to resolve libraries, rather than faking it in bash.
 
-###### Things done
-
-Normal hashes unchanged, as the cctools patch is opt-in.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] ~~NixOS~~
-   - [x] macOS
-   - [ ] ~~Linux~~
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[1]: https://github.com/obsidiansystems/cctools-port/tree/libs-normalize
+[2]: https://github.com/tpoechtrager/cctools-port/pull/34
 ---
+ .../cctools/ld-dump-normalized-args.patch     | 145 ++++++++++++++++++
+ pkgs/os-specific/darwin/cctools/port.nix      |   3 +-
+ pkgs/top-level/all-packages.nix               |   5 +
+ 3 files changed, 152 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/cctools/ld-dump-normalized-args.patch
 
-CC @ElvishJerricco @luigy
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29935
-base-commit: a2845aa0327713f5ca1a0631241559fe7950b203
+diff --git a/pkgs/os-specific/darwin/cctools/ld-dump-normalized-args.patch b/pkgs/os-specific/darwin/cctools/ld-dump-normalized-args.patch
+new file mode 100644
+index 000000000000..b413e989d021
+--- /dev/null
++++ b/pkgs/os-specific/darwin/cctools/ld-dump-normalized-args.patch
+@@ -0,0 +1,145 @@
++From 8395d4b2c3350356e2fb02f5e04f4f463c7388df Mon Sep 17 00:00:00 2001
++From: John Ericson <Ericson2314@Yahoo.com>
++Date: Wed, 6 Sep 2017 12:22:46 -0400
++Subject: [PATCH] ld: Add --dump-normalized-lib-args flag
++
++This allows scripts to see how cctools resolves inputs. The flags are
++\0-separated.
++
++Fixes #32; See that issue for a more in-depth explanation of the
++purpose of this change.
++---
++ cctools/ld64/src/ld/Options.cpp | 43 ++++++++++++++++++++++++++++++++++++++++-
++ cctools/ld64/src/ld/Options.h   |  6 ++++++
++ cctools/ld64/src/ld/ld.cpp      |  9 +++++++++
++ 3 files changed, 57 insertions(+), 1 deletion(-)
++
++diff --git a/cctools/ld64/src/ld/Options.cpp b/cctools/ld64/src/ld/Options.cpp
++index d3f5697..7aa6938 100644
++--- a/cctools/ld64/src/ld/Options.cpp
+++++ b/cctools/ld64/src/ld/Options.cpp
++@@ -137,6 +137,43 @@ bool Options::FileInfo::checkFileExists(const Options& options, const char *p)
++     return false;
++ }
++ 
+++std::vector<std::string> Options::FileInfo::lib_cli_argument() const
+++{
+++	// fIndirectDylib unused
+++	bool special = options.fReExport || options.fLazyLoad || options.fUpward;
+++
+++	if (options.fBundleLoader) {
+++		if (special) throw "internal error; bundle loader cannot have these extra attributes";
+++		return {"-bundle-loader", path};
+++	} else {
+++		std::vector<std::string> args = {};
+++		if (options.fReExport) {
+++			args.push_back("-reexport_library");
+++			args.push_back(path);
+++		}
+++		else if (options.fLazyLoad) {
+++			args.push_back("-lazy_library");
+++			args.push_back(path);
+++		}
+++		else if (options.fUpward) {
+++			args.push_back("-upward_library");
+++			args.push_back(path);
+++		}
+++		else {
+++			// bare path
+++			args.push_back(path);
+++		}
+++
+++		// This one alone can be combined with the others
+++		if (options.fWeakImport) {
+++			args.push_back("-weak_library");
+++			args.push_back(path);
+++		}
+++
+++		return args;
+++	}
+++}
+++
++ 
++ Options::Options(int argc, const char* argv[])
++ 	: fOutputFile("a.out"), fArchitecture(0), fSubArchitecture(0), fArchitectureName("unknown"), fOutputKind(kDynamicExecutable), 
++@@ -202,7 +239,8 @@ Options::Options(int argc, const char* argv[])
++ 	  fPlatform(kPlatformUnknown), fDebugInfoStripping(kDebugInfoMinimal), fTraceOutputFile(NULL),
++ 	  fMacVersionMin(ld::macVersionUnset), fIOSVersionMin(ld::iOSVersionUnset), fWatchOSVersionMin(ld::wOSVersionUnset),
++ 	  fSaveTempFiles(false), fSnapshotRequested(false), fPipelineFifo(NULL),
++-	  fDependencyInfoPath(NULL), fDependencyFileDescriptor(-1), fMaxDefaultCommonAlign(0)
+++	  fDependencyInfoPath(NULL), fDependencyFileDescriptor(-1), fMaxDefaultCommonAlign(0),
+++	  fDumpNormalizedLibArgs(false)
++ {
++ 	this->checkForClassic(argc, argv);
++ 	this->parsePreCommandLineEnvironmentSettings();
++@@ -2379,6 +2417,9 @@ void Options::parse(int argc, const char* argv[])
++ 				fprintf (stdout, "ld64: For information on command line options please use 'man ld'.\n");
++ 				exit (0);
++ 			}
+++			else if ( strcmp(arg, "--dump-normalized-lib-args") == 0 ) {
+++				fDumpNormalizedLibArgs = true;
+++			}
++ 			else if ( strcmp(arg, "-arch") == 0 ) {
++ 				parseArch(argv[++i]);
++ 			}
++diff --git a/cctools/ld64/src/ld/Options.h b/cctools/ld64/src/ld/Options.h
++index 69d863b..81cfacb 100644
++--- a/cctools/ld64/src/ld/Options.h
+++++ b/cctools/ld64/src/ld/Options.h
++@@ -176,6 +176,10 @@ public:
++         // Returns true if a previous call to checkFileExists() succeeded.
++         // Returns false if the file does not exist of checkFileExists() has never been called.
++         bool missing() const { return modTime == -1; }
+++
+++        // Serialize the file info as a command line argument that would be parsed as the same file
+++        // info. Best effort if some attributes cannot be preserved through the round trip.
+++        std::vector<std::string> lib_cli_argument() const;
++ 	};
++ 
++ 	struct ExtraSection {
++@@ -484,6 +488,7 @@ public:
++ 	uint8_t						maxDefaultCommonAlign() const { return fMaxDefaultCommonAlign; }
++ 	bool						hasDataSymbolMoves() const { return !fSymbolsMovesData.empty(); }
++ 	bool						hasCodeSymbolMoves() const { return !fSymbolsMovesCode.empty(); }
+++	bool						dumpNormalizedLibArgs() const { return fDumpNormalizedLibArgs; }
++ 
++ 	static uint32_t				parseVersionNumber32(const char*);
++ 
++@@ -796,6 +801,7 @@ private:
++ 	const char*							fDependencyInfoPath;
++ 	mutable int							fDependencyFileDescriptor;
++ 	uint8_t								fMaxDefaultCommonAlign;
+++	bool								fDumpNormalizedLibArgs;
++ };
++ 
++ 
++diff --git a/cctools/ld64/src/ld/ld.cpp b/cctools/ld64/src/ld/ld.cpp
++index 0f69124..13ccf5c 100644
++--- a/cctools/ld64/src/ld/ld.cpp
+++++ b/cctools/ld64/src/ld/ld.cpp
++@@ -49,6 +49,7 @@
++ #include <dlfcn.h>
++ #include <AvailabilityMacros.h>
++ 
+++#include <iostream>
++ #include <string>
++ #include <map>
++ #include <set>
++@@ -1303,6 +1304,14 @@ int main(int argc, const char* argv[])
++ 		
++ 		// create object to track command line arguments
++ 		Options options(argc, argv);
+++		if (options.dumpNormalizedLibArgs()) {
+++			for (auto info : options.getInputFiles()) {
+++				for (auto arg : info.lib_cli_argument()) {
+++					std::cout << arg << '\0';
+++				}
+++			}
+++			exit(0);
+++		}
++ 		InternalState state(options);
++ 		
++ 		// allow libLTO to be overridden by command line -lto_library
++-- 
++2.10.1 (Apple Git-78)
++
+diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
+index 1f2e7c143780..17c0a4bec68a 100644
+--- a/pkgs/os-specific/darwin/cctools/port.nix
++++ b/pkgs/os-specific/darwin/cctools/port.nix
+@@ -2,6 +2,7 @@
+ , llvm, libcxx, libcxxabi, clang, libuuid
+ , libobjc ? null, maloader ? null, xctoolchain ? null
+ , hostPlatform, targetPlatform
++, enableDumpNormalizedLibArgs ? false
+ }:
+ 
+ let
+@@ -37,7 +38,7 @@ let
+ 
+     patches = [
+       ./ld-rpath-nonfinal.patch ./ld-ignore-rpath-link.patch
+-    ];
++    ] ++ stdenv.lib.optional enableDumpNormalizedLibArgs ./ld-dump-normalized-args.patch;
+ 
+     enableParallelBuilding = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e647f64d60ef..4edd24f86675 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5325,6 +5325,11 @@ with pkgs;
+   clang-sierraHack = clang.override {
+     name = "clang-wrapper-with-reexport-hack";
+     useMacosReexportHack = true;
++    binutils = darwin.binutils.override {
++      cctools = darwin.cctools.override {
++        enableDumpNormalizedLibArgs = true;
++      };
++    };
+   };
+ 
+   clang_5  = llvmPackages_5.clang;
