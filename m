@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Adding kafkacat
-Date: Fri, 29 Sep 2017 19:33:45 +0000
-Message-ID: <29792.rc141949784@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2017 19:35:12 +0000
+Message-ID: <29792.rc141950014@nixpkgs.nixlore.dev>
 In-Reply-To: <29792.rc141852761@nixpkgs.nixlore.dev>
 References: <29792@nixpkgs.nixlore.dev> <29792.rc141852761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29792#discussion_r141949784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29792#discussion_r141950014
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ zlib perl pkgconfig rdkafka yajl ];
 
-https://nixos.org/nixpkgs/manual/#ssec-stdenv-attributes see `nativeBuildInputs`.
+It is important for cross-compiling, where you have dependencies like a compiler build for the current running architectures and libraries which are compiled for the target architecture.
