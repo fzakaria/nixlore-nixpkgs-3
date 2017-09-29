@@ -1,15 +1,15 @@
-From: "Nick7hill" <Nick7hill@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-settings could not find the registry key file
-Date: Wed, 20 Sep 2017 11:28:00 +0000
-Message-ID: <17810.c330823536@nixpkgs.nixlore.dev>
-In-Reply-To: <17810@nixpkgs.nixlore.dev>
-References: <17810@nixpkgs.nixlore.dev>
+Subject: Re: BCC tries to link against wrong kernel
+Date: Fri, 29 Sep 2017 15:39:46 +0000
+Message-ID: <17683.c333161409@nixpkgs.nixlore.dev>
+In-Reply-To: <17683@nixpkgs.nixlore.dev>
+References: <17683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17810#issuecomment-330823536
-X-GitHub-Login: Nick7hill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17683#issuecomment-333161409
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i am having the same , i issue bcoz of it , i am unable to use gpu for training ML models
+@Mic92 has made the correct installation simple (with `programs.bcc.enable = true;` in `configuration.nix`) in https://github.com/NixOS/nixpkgs/commit/44b6a1509daf214d292dadafaedf8fea994c12a5 .
