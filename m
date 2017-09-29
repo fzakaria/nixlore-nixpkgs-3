@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "UsefIbba" <UsefIbba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.55.0 -> 0.56.0
-Date: Fri, 29 Sep 2017 07:30:36 +0000
-Message-ID: <29910.merged.1506670236@nixpkgs.nixlore.dev>
-In-Reply-To: <29910@nixpkgs.nixlore.dev>
-References: <29910@nixpkgs.nixlore.dev>
+Subject: The bully package is not working
+Date: Fri, 29 Sep 2017 07:32:23 +0000
+Message-ID: <29918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29910
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29918
+X-GitHub-Login: UsefIbba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 523356891eff07102b33e1affed59cd7f340092f.
+bully-1.0-22 | bully | Retrieve WPA/WPA2 passphrase from a WPS enabled access point
+-- | -- | --
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29918
