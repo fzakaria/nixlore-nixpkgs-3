@@ -1,15 +1,27 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsgi: enable plugins by default
-Date: Fri, 29 Sep 2017 09:03:10 +0000
-Message-ID: <29145.c333072740@nixpkgs.nixlore.dev>
-In-Reply-To: <29145@nixpkgs.nixlore.dev>
-References: <29145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] falkon: init at 2.1.2.1
+Date: Fri, 29 Sep 2017 09:14:18 +0000
+Message-ID: <29499.rc141823409@nixpkgs.nixlore.dev>
+In-Reply-To: <29499.patch.812ddbf4068e@nixpkgs.nixlore.dev>
+References: <29499@nixpkgs.nixlore.dev> <29499.patch.812ddbf4068e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29145#issuecomment-333072740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29499#discussion_r141823409
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plugins bring unneeded dependencies. For example, php is unlikely to be installed without this change. If you really need this, please add `uwsgi-full` top-level derivation, or separate `uwsgi-python2`, `uwsgi-rack` etc. Only `cgi` seems a reasonable additional default.
+> diff --git a/pkgs/applications/networking/browsers/falkon/default.nix b/pkgs/applications/networking/browsers/falkon/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "QtWebEngine based cross-platform web browser";
+> +    homepage    = https://community.kde.org/Incubator/Projects/Falkon;
+> +    license     = licenses.gpl3;
+> +    maintainers = with maintainers; [ peterhoeg ];
+> +  };
+
+Could you add platforms?
