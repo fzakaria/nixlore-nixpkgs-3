@@ -1,16 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] top-level: Remove useless abstractions
-Date: Fri, 29 Sep 2017 21:34:09 +0000
-Message-ID: <29584.c333244544@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2017 21:36:29 +0000
+Message-ID: <29584.c333244955@nixpkgs.nixlore.dev>
 In-Reply-To: <29584@nixpkgs.nixlore.dev>
 References: <29584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29584#issuecomment-333244544
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29584#issuecomment-333244955
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Was this comment obsoleted? https://github.com/NixOS/nixpkgs/blob/8d4ef09a6e2e8a160edac5b5eabe0a117ed4a44e/pkgs/top-level/all-packages.nix#L7398-L7403
-How is the case of `pkgconfig` in `buildInputs` handled now?
+@orivej Manually :). I re-categorized enough that the existing cross tests, along with a bunch of stuff that I am personally building, are not affected by this.
+
+**edit** at that was in https://github.com/NixOS/nixpkgs/pull/29039 so there was a race with one PR and not the other I suppose. And yes that comment should be removed too, good catch.
