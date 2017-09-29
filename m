@@ -1,27 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: Always add meta.homepage to the derivation
-Date: Fri, 29 Sep 2017 15:53:39 +0000
-Message-ID: <29815.rc141903549@nixpkgs.nixlore.dev>
-In-Reply-To: <29815.rc141895002@nixpkgs.nixlore.dev>
-References: <29815@nixpkgs.nixlore.dev> <29815.rc141895002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sysdig: remove broken patchelf call
+Date: Fri, 29 Sep 2017 15:53:50 +0000
+Message-ID: <29931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29815#discussion_r141903549
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29931
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -198,32 +198,28 @@ with pkgs;
-> [...]
-> +                    login ''$${varBase}USERNAME
-> +                    password ''$${varBase}PASSWORD
-> +            EOF
-> +          '';
-> +          netrcImpureEnvVars = [ "${varBase}USERNAME" "${varBase}PASSWORD" ];
-> +        }))
-> +      // passthruAttrs // { inherit name; };
-> +  in fetcher fetcherArgs // { meta.homepage = "${baseUrl}/"; inherit rev; };
+###### Motivation for this change
 
-Good points, thanks! I've changed it accordingly.
+patchelf broke sysdig/csysdig binaries. I don't why this was added in the first place. 17.09 might be also affected by this breakage.
+
+**UPDATE** 17.09 is also affected.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29931
+base-commit: 65dd7539120ad1c6a661c479cef7916352b8c500
