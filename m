@@ -1,15 +1,34 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "The-M1k3y" <The-M1k3y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gparted: 0.28.1 -> 0.29.0
-Date: Fri, 29 Sep 2017 10:45:25 +0000
-Message-ID: <29921.merged.1506681925@nixpkgs.nixlore.dev>
-In-Reply-To: <29921@nixpkgs.nixlore.dev>
-References: <29921@nixpkgs.nixlore.dev>
+Subject: gogs unable to start with non-default user
+Date: Fri, 29 Sep 2017 10:53:21 +0000
+Message-ID: <29922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29921
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29922
+X-GitHub-Login: The-M1k3y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26033a43ae94c2c877a50894c5699532c29737f0.
+## Issue description
+
+When running gogs with another user than "gogs" the service can not start.
+
+The service creates the data-directory for gogs as the home directory for the user "gogs"instead of the given user with the result, that the service can't access its data.
+
+The same problem might also affect the group setting.
+
+### Steps to reproduce
+
+Setup NixOS with gogs enabled and a custom user via "services.gogs.user" that is not "gogs".
+After building the configuration the data directory (default is "/var/lib/gogs") will be owned by gogs:gogs.
+
+## Technical details
+
+* System: NixOS: 17.03.982.b647a67dfe (Gorilla)
+* Nix version: 1.11.8
+* Nixpkgs version: 17.03.982.b647a67dfe
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29922
