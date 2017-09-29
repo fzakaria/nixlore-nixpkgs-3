@@ -1,26 +1,47 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "IQubic" <IQubic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: Always add meta.homepage to the derivation
-Date: Fri, 29 Sep 2017 14:59:28 +0000
-Message-ID: <29815.rc141890280@nixpkgs.nixlore.dev>
-In-Reply-To: <29815.rc141835370@nixpkgs.nixlore.dev>
-References: <29815@nixpkgs.nixlore.dev> <29815.rc141835370@nixpkgs.nixlore.dev>
+Subject: Nerd Fonts should not have a fixed output hash
+Date: Fri, 29 Sep 2017 15:10:03 +0000
+Message-ID: <29928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29815#discussion_r141890280
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29928
+X-GitHub-Login: IQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -223,7 +222,8 @@ with pkgs;
->          EOF
->        '';
->        netrcImpureEnvVars = [ "${varBase}USERNAME" "${varBase}PASSWORD" ];
-> -    } // passthruAttrs) // { inherit rev; };
-> +    } // passthruAttrs) // { inherit rev; })
-> +  // { meta.homepage = "${baseUrl}/"; };
+## Issue description
+The Nerd Fonts package currently has a fixed hash output. However, the package has a withFonts argument that can be overridden.
 
-Did some refactoring in 5d0f7dc721997424c85624df0713c07b9cc79fc4 which makes it possible. If I didn't miss anything 5d0f7dc721997424c85624df0713c07b9cc79fc4 shouldn't change the result at all.
+    nixpkgs.nerdfonts.override { withFonts = "InconsolataGo"; }
 
-The refactoring was necessary to avoid the `passthruAttrs` redundancy as these attributes are required for both `fetchzip` and `fetchgit` (e.g. the `sha256` attribute).
+If this option is not overridden, then all of the fonts in the Nerd Font repo are pulled in and installed. However, if you override the withFonts argument, then only the selected Nerd Fonts will be built. That should produce a different hash. Unfortunately due to the hash output being literally hard-coded into the nix expressions that built the Nerd Fonts the hash will never change.
+
+The version of NerdFonts on master is flawed because the output hash never changes.
+
+https://github.com/NixOS/nixpkgs/blob/799435b7ca/pkgs/data/fonts/nerdfonts/default.nix#L23-L25
+
+However, the version linked to from searching through packages on nixos.org is A) Correct, and B) Not the master branch.
+
+https://github.com/NixOS/nixpkgs/blob/ea06690f1f02fab201b78971769b29fc52cb8e0b/pkgs/data/fonts/nerdfonts/default.nix
+
+### Steps to reproduce
+Run `nix-build -E 'with import <nixpkgs> {}; nerdfonts'`
+
+Note the output path.
+
+Run `nix-build -E 'with import <nixpkgs> {}; nerdfonts.override { withFont = "InconsolataGo"; }'`
+
+Note that the output path is the same.
+
+This indicates that the package was not rebuilt, even though it should have been
+
+## Technical details
+
+* System: 17.03 (Gorilla)
+* Nix version: 1.11.4
+* Nixpkgs version: Same as system
+* Sandboxing enabled: No
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29928
