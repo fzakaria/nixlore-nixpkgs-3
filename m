@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Improved makeOverridable
-Date: Fri, 29 Sep 2017 13:10:29 +0000
-Message-ID: <27319.c333121922@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2017 13:12:36 +0000
+Message-ID: <27319.c333122427@nixpkgs.nixlore.dev>
 In-Reply-To: <27319@nixpkgs.nixlore.dev>
 References: <27319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-333121922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-333122427
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverting
+Done
