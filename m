@@ -1,15 +1,33 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "wldhx" <wldhx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabause: Qt4 -> Qt5, disable emu-compatibility.com in About menu
-Date: Sat, 30 Sep 2017 11:51:25 +0000
-Message-ID: <29899.c333303617@nixpkgs.nixlore.dev>
-In-Reply-To: <29899@nixpkgs.nixlore.dev>
-References: <29899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.req: fix build, update default version
+Date: Sat, 30 Sep 2017 11:56:41 +0000
+Message-ID: <29950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29899#issuecomment-333303617
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29950
+X-GitHub-Login: wldhx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One might still want to build the derivation with OpenAL if they don't like SDL handling sound for whatever reason. I'd leave FreeGLUT as well. Since Doxygen presumably isn't used (but still recognized by the build system) I'll drop it from inputs.
+###### Motivation for this change
+
+`haskellPackages.req` doesn't build due to upstream's failing tests; default package version is outdated.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29950
+base-commit: b5d11a76031bd1c2909abcc49e1a4b42c496a4c2
