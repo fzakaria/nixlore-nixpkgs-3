@@ -1,25 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twolame: init at 2017-09-27
-Date: Sat, 30 Sep 2017 17:40:53 +0000
-Message-ID: <29914.rc142011328@nixpkgs.nixlore.dev>
-In-Reply-To: <29914.rc142006454@nixpkgs.nixlore.dev>
-References: <29914@nixpkgs.nixlore.dev> <29914.rc142006454@nixpkgs.nixlore.dev>
+Subject: Re: bitcoinarmory segfaults in nixos-unstable
+Date: Sat, 30 Sep 2017 17:48:24 +0000
+Message-ID: <29956.c333324647@nixpkgs.nixlore.dev>
+In-Reply-To: <29956@nixpkgs.nixlore.dev>
+References: <29956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29914#discussion_r142011328
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29956#issuecomment-333324647
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/twolame/default.nix b/pkgs/development/libraries/twolame/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, fetchFromGitHub
-> +, autoreconfHook, pkgconfig, libsndfile }:
-> +
-> +stdenv.mkDerivation rec {
-> +
-> +  name = "twolame-${version}";
-> +  version = "git-2017-09-27";
-
-In sum: erasing the `git-` part?
+I'm getting the same on 0.96.3, but will look some more. What specifically is the vulnerability, out of curiosity?
