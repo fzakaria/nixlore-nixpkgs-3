@@ -1,27 +1,27 @@
-From: "richardipsum" <richardipsum@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaiconv: init at 7
-Date: Sat, 30 Sep 2017 12:33:03 +0000
-Message-ID: <29949.rc142005260@nixpkgs.nixlore.dev>
-In-Reply-To: <29949.rc142004387@nixpkgs.nixlore.dev>
-References: <29949@nixpkgs.nixlore.dev> <29949.rc142004387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipse-plugin-vrapper: init at 0.72.0
+Date: Sat, 30 Sep 2017 12:37:01 +0000
+Message-ID: <29948.rc142005344@nixpkgs.nixlore.dev>
+In-Reply-To: <29948.rc142003687@nixpkgs.nixlore.dev>
+References: <29948@nixpkgs.nixlore.dev> <29948.rc142003687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29949#discussion_r142005260
-X-GitHub-Login: richardipsum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29948#discussion_r142005344
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-> @@ -215,6 +215,30 @@ let
+> diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+> @@ -447,6 +447,27 @@ rec {
 > [...]
-> +    src = fetchFromGitHub {
-> +      owner = "ittner";
-> +      repo = "lua-iconv";
-> +      rev = "e8d34024a6b185a759733915f116cc5588550261";
-> +      sha256 = "0rd76966qlxfp8ypkyrbif76nxnm1acclqwfs45wz3972jsk654i";
-> +    };
+> +  vrapper = buildEclipseUpdateSite rec {
+> +    name = "vrapper-${version}";
+> +    version = "0.72.0";
+> +    owner = "vrapper";
+> +    repo = "vrapper";
+> +    date = "20170311";
 > +
-> +    buildInputs = [];
+> +    src = fetchzip {
 
-Ahh I see okay, well I've left `buildLuaPackage` etc in tact, but have dropped the `buildInputs` line, moved the `meta` section to the bottom and added `homepage` :cat:
+Oh right interesting, my bad.
