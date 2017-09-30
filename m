@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: 1.0.11 -> 1.0.12
-Date: Sat, 30 Sep 2017 02:34:09 +0000
-Message-ID: <29924.c333276383@nixpkgs.nixlore.dev>
-In-Reply-To: <29924@nixpkgs.nixlore.dev>
-References: <29924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabause: Qt4 -> Qt5, disable emu-compatibility.com in About menu
+Date: Sat, 30 Sep 2017 03:04:42 +0000
+Message-ID: <29899.c333278352@nixpkgs.nixlore.dev>
+In-Reply-To: <29899@nixpkgs.nixlore.dev>
+References: <29899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29924#issuecomment-333276383
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29899#issuecomment-333278352
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @rht
+If doxygen, openal and freeglut aren't used, I would say "rip them out" instead of nulling them.
