@@ -1,46 +1,48 @@
 From: "xd1le" <elisp.vim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] luajitPackages.mpack: disable with new isLuaJIT function insead of marking it as broken
-Date: Sat, 30 Sep 2017 14:19:13 +0000
-Message-ID: <29954.patch.b83c89b6b488@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] luajitPackages: disable luaexpat, luazip and cjson as their builds fail
+Date: Sat, 30 Sep 2017 14:19:14 +0000
+Message-ID: <29954.patch.152d294479a5@nixpkgs.nixlore.dev>
 In-Reply-To: <29954@nixpkgs.nixlore.dev>
 References: <29954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29954/commits/b83c89b6b488653d935e038a4d1763e0f814caa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29954/commits/152d294479a5fa7ddfb6c59d58719777ea2cb11c
 X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/lua-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/lua-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index ff1108471bdb..bea78a4c7dfe 100644
+index bea78a4c7dfe..164b8258162d 100644
 --- a/pkgs/top-level/lua-packages.nix
 +++ b/pkgs/top-level/lua-packages.nix
-@@ -14,6 +14,7 @@
- let
-   isLua51 = lua.luaversion == "5.1";
-   isLua52 = lua.luaversion == "5.2";
-+  isLuaJIT = (builtins.parseDrvName lua.name).name == "luajit";
+@@ -151,6 +151,8 @@ let
+         EXPAT_INC="-I${expat.dev}/include");
+     '';
  
-   platformString =
-     if stdenv.isDarwin then "macosx"
-@@ -534,13 +535,13 @@ let
-       "LUA_VERSION_MAJ_MIN="
-       "LUA_CMOD_INSTALLDIR=$$out/lib/lua/${lua.luaversion}"
-     ];
-+    # gcc -llua fails with luajit.
++    disabled = isLuaJIT;
++
+     meta = {
+       homepage = "http://matthewwild.co.uk/projects/luaexpat";
+       platforms = stdenv.lib.platforms.unix;
+@@ -333,7 +335,7 @@ let
+     buildInputs = [ unzip zziplib ];
+     patches = [ ../development/lua-modules/zip.patch ];
+     # does not currently work under lua 5.2
+-    disabled = isLua52;
++    disabled = isLua52 || isLuaJIT;
+     meta = {
+       homepage = "https://github.com/luaforge/luazip";
+       platforms = stdenv.lib.platforms.linux;
+@@ -484,6 +486,7 @@ let
+       rm -rf $out/share/lua/${lua.luaversion}/cjson/tests
+     '';
+     installTargets = "install install-extra";
 +    disabled = isLuaJIT;
      meta = {
-       description = "Simple implementation of msgpack in C Lua 5.1";
-       homepage = "https://github.com/tarruda/libmpack";
-       platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
+       description = "Lua C extension module for JSON support";
        license = stdenv.lib.licenses.mit;
--      # gcc -llua fails with luajit
--      broken = (builtins.parseDrvName lua.name).name != "lua";
-     };
-   };
- 
