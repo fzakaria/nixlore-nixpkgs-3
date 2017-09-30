@@ -1,17 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Automatically generate LUA_PATH
-Date: Sat, 30 Sep 2017 16:03:26 +0000
-Message-ID: <29957.c333318019@nixpkgs.nixlore.dev>
-In-Reply-To: <29957@nixpkgs.nixlore.dev>
-References: <29957@nixpkgs.nixlore.dev>
+Subject: Re: Add deja-dup
+Date: Sat, 30 Sep 2017 16:10:56 +0000
+Message-ID: <29955.c333318539@nixpkgs.nixlore.dev>
+In-Reply-To: <29955@nixpkgs.nixlore.dev>
+References: <29955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29957#issuecomment-333318019
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29955#issuecomment-333318539
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem is that the hook iterates over buildInputs of the lua package
+Dèja Dup requires Vala bindings for `gnome_online_accounts`. Try adding `vala` to its `nativeBuildInputs`.
 
-I think that you need to make it so that every lua package has a `propagatedNativeBuildInputs` dependency on a package whose `setupHook` augments `envHooks` with a shell function that accepts the path to a lua package as its first argument and extends LUA_PATH/LUA_CPATH.
+Also `meson pkgconfig vala gettext intltool itstool help2man wrapGAppsHook appstream-glib desktop_file_utils ninja` should be moved to `nativeBuildInputs`.
