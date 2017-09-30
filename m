@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.7.1 -> 1.7.8
-Date: Sat, 30 Sep 2017 14:30:35 +0000
-Message-ID: <29923.c333312201@nixpkgs.nixlore.dev>
-In-Reply-To: <29923@nixpkgs.nixlore.dev>
-References: <29923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildLuaPackage: set makeFlags directly instead of through preBuild
+Date: Sat, 30 Sep 2017 14:34:05 +0000
+Message-ID: <29954.c333312423@nixpkgs.nixlore.dev>
+In-Reply-To: <29954@nixpkgs.nixlore.dev>
+References: <29954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29923#issuecomment-333312201
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29954#issuecomment-333312423
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I am running the tests against 1.8.0 now, maybe I will just update this PR with it.
+This is definitely better than the status quo, although `$out` needs to be `$(out)` for `make` to read the value from the environment.
