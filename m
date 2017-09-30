@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "richardipsum" <richardipsum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaiconv: init at 7
-Date: Sat, 30 Sep 2017 13:12:45 +0000
-Message-ID: <29949.rc142005945@nixpkgs.nixlore.dev>
+Date: Sat, 30 Sep 2017 13:20:00 +0000
+Message-ID: <29949.rc142006073@nixpkgs.nixlore.dev>
 In-Reply-To: <29949.rc142004420@nixpkgs.nixlore.dev>
 References: <29949@nixpkgs.nixlore.dev> <29949.rc142004420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29949#discussion_r142005945
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29949#discussion_r142006073
+X-GitHub-Login: richardipsum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      );
 > +    '';
 
-@richardipsum `makeFlagsArray` in `preBuild` is certainly correct, it's just not common outside of lua-packages when `makeFlags` is sufficient. Currently lua-packages have to resort to this (or, rather, set `installFlags` instead of `makeFlags`) because `buildLuaPackage` itself defines `makeFlagsArray` in its `preBuild`, but it does not seem to have a reason not to use `makeFlags` instead.
+@orivej I see, noted, it's unclear to me what that means for the patches I have in flight. I would hazard a guess that were this to be fixed it should be done for all lua-packages to maintain consistency?
