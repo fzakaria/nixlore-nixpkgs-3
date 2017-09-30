@@ -1,24 +1,44 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: proposition: Have an XDG configuration setting
-Date: Sat, 30 Sep 2017 06:51:26 +0000
-Message-ID: <29945@nixpkgs.nixlore.dev>
+Subject: Upgrade from 17.03 to 17.09 fails with Nvidia drivers
+Date: Sat, 30 Sep 2017 07:42:15 +0000
+Message-ID: <29946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29945
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29946
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-I like to sync my dotfiles across machines in a repository. It's easier to do with programs that comply with XDG specs as there is a clean separation between cache files and config ($XDG_CACHE_HOME)/$XDG_CONFIG_HOME. Some programs don't follow XDG but their behavior can still be changed (via environment variables) to mimic XDG. For instance for zsh one can set ZDOTDIR="$XDG_CONFIG_HOME/zsh".
-A list of such software is available
-https://wiki.archlinux.org/index.php/XDG_Base_Directory_support
+It seems d4bdf302a3c6b9c7e00b14e3ae21597fad6d17d8 broke upgrading from 17.03 to 17.09 for me, resulting in
 
-I wonder if this could be generalized via some nixos option, i.e., autoexport some variables (or wrap programs to use command line flags towards the config path) so that program behaves more XDG-like. 
+```
+# nixos-rebuild switch --show-trace
+building Nix...
+building the system configuration...
+error: while evaluating the attribute ‘config.system.build.toplevel’ at /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/activation/top-level.nix:252:5:
+while evaluating ‘foldr’ at /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/lib/lists.nix:34:20, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/activation/top-level.nix:132:12:
+while evaluating ‘fold'’ at /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/lib/lists.nix:37:15, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/lib/lists.nix:41:8:
+while evaluating ‘showWarnings’ at /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/activation/top-level.nix:98:18, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/activation/top-level.nix:105:16:
+while evaluating ‘foldr’ at /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/lib/lists.nix:34:20, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/activation/top-level.nix:98:23:
+while evaluating ‘fold'’ at /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/lib/lists.nix:37:15, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/lib/lists.nix:41:8:
+while evaluating anonymous function at /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/activation/top-level.nix:96:40, called from undefined position:
+while evaluating the attribute ‘assertion’ at /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/hardware/video/nvidia.nix:45:9:
+undefined variable ‘services’ at /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/hardware/video/nvidia.nix:45:21
+```
 
-Might be problematic and more of a toy-thing but I would fancy sthg like that xD (and can contribute to it)
+### Steps to reproduce
+
+Try to upgrade from 17.03 to 17.09 while using Nvidia proprietary drivers.
+
+## Technical details
+
+* System: 17.03.1862.ea06690f1f (Gorilla)
+* Nix version: 1.11.14
+* Nixpkgs version: 17.09beta1314.dc4750b3c3
+* Sandboxing enabled: `build-use-sandbox = false`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29945
+GitHub: https://github.com/NixOS/nixpkgs/issues/29946
