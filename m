@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New maintainers for mednaffe
-Date: Sat, 30 Sep 2017 20:49:43 +0000
-Message-ID: <29968.c333335105@nixpkgs.nixlore.dev>
-In-Reply-To: <29968@nixpkgs.nixlore.dev>
-References: <29968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmapshack: init at 1.9.1
+Date: Sat, 30 Sep 2017 20:52:37 +0000
+Message-ID: <29967.c333335265@nixpkgs.nixlore.dev>
+In-Reply-To: <29967@nixpkgs.nixlore.dev>
+References: <29967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29968#issuecomment-333335105
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29967#issuecomment-333335265
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yegortimoshenko/nixpkgs/commit/e1cc156f721a130101b4adb2c6b772b51a09821a#diff-cc1185bc304dbfcb5a499fb34dcb382bR27
+It doesn't seem to speed up the build, but I enabled it anyways.
