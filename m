@@ -1,40 +1,86 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [RDY] kernel doc: explain how to configure custom kernel
-Date: Sat, 30 Sep 2017 06:33:35 +0000
-Message-ID: <29944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Explain how to hack on kernel
+Date: Sat, 30 Sep 2017 06:33:36 +0000
+Message-ID: <29944.patch.118af76cffeb@nixpkgs.nixlore.dev>
+In-Reply-To: <29944@nixpkgs.nixlore.dev>
+References: <29944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29944/commits/118af76cffeb7cd919ea036c2d5860e13b5ab885
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Presents the options available (linuxManualConfig versus overriding
+extraConfig, ignoreConfigErrors, autoModules, kernelPreferBuiltin.
 
-compiling kernel is currently hard, hopefully it will improve overtime. (for instance:
-```
- nix-build <nixpkgs> --arg crossSystem '(import <nixpkgs/lib>).systems.examples.aarch64-multiplatform' -iA lin
-
-$ nix-build -A linux_mptcp --arg 'localSystem' 'let lib = (import <nixpkgs/lib>); in lib.recursiveUpdate (lib.systems.elaborate { system = builtins.currentSystem; }) { platform = test-platform; }' '<nixpkgs>' --show-trace
-```
-)
-Until then here is some doc.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+For advanced hostPlatform customization refer to the commands shared by ericson1234 at
+https://github.com/NixOS/nixpkgs/pull/33813 but it is too advanced to
+put in the doc.
 ---
+ .../doc/manual/configuration/linux-kernel.xml | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29944
-base-commit: 1092a243075472f875a399b162847cfcdf652a2e
+diff --git a/nixos/doc/manual/configuration/linux-kernel.xml b/nixos/doc/manual/configuration/linux-kernel.xml
+index 0990e9d932ba..6b4beedbea8d 100644
+--- a/nixos/doc/manual/configuration/linux-kernel.xml
++++ b/nixos/doc/manual/configuration/linux-kernel.xml
+@@ -66,6 +66,57 @@ nixpkgs.config.packageOverrides = pkgs:
+   sets the kernel’s TCP keepalive time to 120 seconds. To see the available
+   parameters, run <command>sysctl -a</command>.
+  </para>
++ <section>
++  <title>Customize your kernel</title>
++
++  <para>
++   The first step before compiling the kernel is to generate an appropriate
++   <literal>.config</literal> configuration. Either you pass your own config via
++   the <literal>configfile</literal> setting of <literal>linuxManualConfig</literal>:
++  <screen><![CDATA[
++  custom-kernel = super.linuxManualConfig {
++    inherit (super) stdenv hostPlatform;
++    inherit (linux_4_9) src;
++    version = "${linux_4_9.version}-custom";
++
++    configfile = /home/me/my_kernel_config;
++    allowImportFromDerivation = true;
++  };
++  ]]></screen>
++
++You can edit the config with this snippet (by default <command>make menuconfig</command> won't work
++  out of the box on nixos):
++  <screen><![CDATA[
++      nix-shell -E 'with import <nixpkgs> {}; kernelToOverride.overrideAttrs (o: {nativeBuildInputs=o.nativeBuildInputs ++ [ pkgconfig ncurses ];})'
++  ]]></screen>
++
++
++  or you can let nixpkgs generate the configuration.
++  Nixpkgs generates it via answering the interactive kernel utility <command>make config</command>.
++  The answers depend on parameters passed to <filename>pkgs/os-specific/linux/kernel/generic.nix</filename>
++  (which you can influence by overriding <literal>extraConfig, autoModules, modDirVersion, preferBuiltin, extraConfig</literal>).
++<screen><![CDATA[
++
++  mptcp93.override ({
++      name="mptcp-local";
++
++      ignoreConfigErrors = true;
++      autoModules = false;
++      kernelPreferBuiltin = true;
++
++      enableParallelBuilding = true;
++
++      extraConfig = ''
++        DEBUG_KERNEL y
++        FRAME_POINTER y
++        KGDB y
++        KGDB_SERIAL_CONSOLE y
++        DEBUG_INFO y
++      '';
++    });
++  ]]></screen>
++  </para>
++ </section>
+  <section>
+   <title>Developing kernel modules</title>
+ 
