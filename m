@@ -2,14 +2,14 @@ From: "sid-kap" <sid-kap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gnome.gnome_icon_theme install doesn't work
 Date: Sat, 30 Sep 2017 23:07:28 +0000
-Message-ID: <19908.c333341763@nixpkgs.nixlore.dev>
+Message-ID: <19908.closed.1506812848@nixpkgs.nixlore.dev>
 In-Reply-To: <19908@nixpkgs.nixlore.dev>
 References: <19908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19908#issuecomment-333341763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19908
 X-GitHub-Login: sid-kap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, thanks!
+Closed.
