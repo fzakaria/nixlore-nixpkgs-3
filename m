@@ -1,27 +1,27 @@
-From: "richardipsum" <richardipsum@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaiconv: init at 7
-Date: Sat, 30 Sep 2017 12:29:55 +0000
-Message-ID: <29949.rc142005189@nixpkgs.nixlore.dev>
-In-Reply-To: <29949.rc142004401@nixpkgs.nixlore.dev>
-References: <29949@nixpkgs.nixlore.dev> <29949.rc142004401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twolame: init at 2017-09-27
+Date: Sat, 30 Sep 2017 12:30:41 +0000
+Message-ID: <29914.rc142005213@nixpkgs.nixlore.dev>
+In-Reply-To: <29914.rc141790546@nixpkgs.nixlore.dev>
+References: <29914@nixpkgs.nixlore.dev> <29914.rc141790546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29949#discussion_r142005189
-X-GitHub-Login: richardipsum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29914#discussion_r142005213
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-> @@ -215,6 +215,30 @@ let
+> diff --git a/pkgs/development/libraries/twolame/default.nix b/pkgs/development/libraries/twolame/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +
-> +    buildInputs = [];
-> +    meta = {
-> +      platforms = stdenv.lib.platforms.unix;
-> +      license = stdenv.lib.licenses.mit;
-> +      description = "Lua bindings for POSIX iconv";
-> +      maintainers = [ maintainers.richardipsum ];
-> +    };
+> +    longDescription = ''
+> +      TwoLAME is an optimised MPEG Audio Layer 2 (MP2) encoder based on
+> +      tooLAME by Mike Cheng, which in turn is based upon the ISO dist10
+> +      code and portions of LAME.
+> +    '';
+> +    homepage = http://www.twolame.org/;
+> +    license = with licenses; [ lgpl2Plus ];
+> +  };
 
-done
+I will put "unix", but I don't have a Darwin here to test it.
