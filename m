@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.7.1 -> 1.7.8
-Date: Sat, 30 Sep 2017 07:58:12 +0000
-Message-ID: <29923.c333291870@nixpkgs.nixlore.dev>
-In-Reply-To: <29923@nixpkgs.nixlore.dev>
-References: <29923@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Can't_type_accented_characters_(=C3=A9=C3=A0=C3=A8=C3=A7)_a?= =?utf-8?q?nd_Umlauts_(=C3=A4=C3=B6=C3=BC)_in_SLiM?=
+Date: Sat, 30 Sep 2017 08:48:33 +0000
+Message-ID: <29802.c333294455@nixpkgs.nixlore.dev>
+In-Reply-To: <29802@nixpkgs.nixlore.dev>
+References: <29802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29923#issuecomment-333291870
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29802#issuecomment-333294455
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will do an update on our kubernetes cluster and if it works, I'll merge. Btw k8s 1.8 is out, did you try it out?
+Do we default to unicode locales? I think we should if not.
