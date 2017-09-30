@@ -1,32 +1,34 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: disable patch chromium-gn-bootstrap-r14 for version 62
-Date: Sat, 30 Sep 2017 00:45:30 +0000
-Message-ID: <29941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: disable patch chromium-gn-bootstrap-r14 for version 62
+Date: Sat, 30 Sep 2017 00:45:31 +0000
+Message-ID: <29941.patch.8a5b327d790b@nixpkgs.nixlore.dev>
+In-Reply-To: <29941@nixpkgs.nixlore.dev>
+References: <29941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29941/commits/8a5b327d790b3c6f12aa3f9754f3bdbbc817b5da
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-tried installing chromiumDev on 17.09 and it failed trying to apply this patch. Note that on master, this affects chromiumBeta, but on 17.09 it affects chromiumDev.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/chromium/common.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29941
-base-commit: 3db9841d3469ce08886f013c3d6a1827c04055de
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index f6f9a829c2d1..bdde516a2ce8 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -133,8 +133,10 @@ let
+       # https://gitweb.gentoo.org/repo/gentoo.git/plain/www-client/chromium/
+       # https://git.archlinux.org/svntogit/packages.git/tree/trunk?h=packages/chromium
+       # for updated patches and hints about build flags
+-      ++ optionals (versionRange "61" "62") [
++      ++ optionals (versionOlder version "62") [
+       ./patches/chromium-gn-bootstrap-r14.patch
++    ]
++      ++ optionals (versionRange "61" "62") [
+       ./patches/chromium-gcc-r1.patch
+       ./patches/chromium-atk-r1.patch
+       ./patches/chromium-gcc5-r1.patch
