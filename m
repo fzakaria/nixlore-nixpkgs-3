@@ -1,15 +1,17 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Arrow keys don't work in konsole, yakuake
-Date: Sat, 30 Sep 2017 17:10:53 +0000
-Message-ID: <29951.c333322300@nixpkgs.nixlore.dev>
-In-Reply-To: <29951@nixpkgs.nixlore.dev>
-References: <29951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hamster-time-tracker: wrap services
+Date: Sat, 30 Sep 2017 17:15:00 +0000
+Message-ID: <29962.r66317842@nixpkgs.nixlore.dev>
+In-Reply-To: <29962@nixpkgs.nixlore.dev>
+References: <29962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29951#issuecomment-333322300
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29962#pullrequestreview-66317842
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly relevant: running `showkey` I get output for arrow keys, but nothing when running `showkey -a`.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
