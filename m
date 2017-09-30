@@ -1,27 +1,21 @@
-From: "richardipsum" <richardipsum@users.noreply.github.com>
+From: "AmatCoder" <AmatCoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaiconv: init at 7
-Date: Sat, 30 Sep 2017 13:20:00 +0000
-Message-ID: <29949.rc142006073@nixpkgs.nixlore.dev>
-In-Reply-To: <29949.rc142004420@nixpkgs.nixlore.dev>
-References: <29949@nixpkgs.nixlore.dev> <29949.rc142004420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mednaffe: 0.8 -> 0.8.6, drop autoreconfHook, drop g_strdup() from patch
+Date: Sat, 30 Sep 2017 13:25:48 +0000
+Message-ID: <29855.c333308467@nixpkgs.nixlore.dev>
+In-Reply-To: <29855@nixpkgs.nixlore.dev>
+References: <29855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29949#discussion_r142006073
-X-GitHub-Login: richardipsum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29855#issuecomment-333308467
+X-GitHub-Login: AmatCoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-> @@ -215,6 +215,30 @@ let
-> [...]
-> +      description = "Lua bindings for POSIX iconv";
-> +      maintainers = [ maintainers.richardipsum ];
-> +    };
-> +    preBuild = ''
-> +      makeFlagsArray=(
-> +        INSTALL_PATH="$out/lib/lua/${lua.luaversion}"
-> +      );
-> +    '';
+@yegortimoshenko 
+First, thanks for update this, really appreciated :)
 
-@orivej I see, noted, it's unclear to me what that means for the patches I have in flight. I would hazard a guess that were this to be fixed it should be done for all lua-packages to maintain consistency?
+But **g_strdup()** function was required because _binpath_ is freed at shutdown and it can not be a literal but a allocated string (see #15688).
+Alternatively you can remove any **g_free(gui->binpath)** from source.
+
+Also, out of curiosity, why autoreconfHook? It does not seem necessary for release versions.
