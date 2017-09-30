@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closure-compiler: 20170218 -> 20170910
-Date: Sat, 30 Sep 2017 03:06:27 +0000
-Message-ID: <29823.merged.1506740787@nixpkgs.nixlore.dev>
-In-Reply-To: <29823@nixpkgs.nixlore.dev>
-References: <29823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: 1.0.11 -> 1.0.12
+Date: Sat, 30 Sep 2017 03:14:19 +0000
+Message-ID: <29924.c333278901@nixpkgs.nixlore.dev>
+In-Reply-To: <29924@nixpkgs.nixlore.dev>
+References: <29924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29823
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29924#issuecomment-333278901
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bf3f4bbe722426220b8e441eeabc60ea3307c30.
+tACK on NixOS -- also, all the versions of the dependencies (e.g. libsnark) have remained intact as well.
