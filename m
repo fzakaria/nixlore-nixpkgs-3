@@ -1,58 +1,29 @@
-From: "Eric Litak" <elitak@gmail.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ipfs: disable autoMigrate option for now
-Date: Sat, 30 Sep 2017 01:20:51 +0000
-Message-ID: <29942.patch.f46616db5a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <29942@nixpkgs.nixlore.dev>
-References: <29942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicode: init at 2.5
+Date: Sat, 30 Sep 2017 01:36:11 +0000
+Message-ID: <29891.rc141994110@nixpkgs.nixlore.dev>
+In-Reply-To: <29891.patch.be1209918bef@nixpkgs.nixlore.dev>
+References: <29891@nixpkgs.nixlore.dev> <29891.patch.be1209918bef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29942/commits/f46616db5a4c9632b4c8ab945ede2eb0affe839d
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29891#discussion_r141994110
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/ipfs.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/unicode/default.nix b/pkgs/tools/misc/unicode/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    owner = "garabik";
+> +    repo = "unicode";
+> +    rev = "v${version}";
+> +    sha256 = "0vg1zshlzgdva8gzw6fya28fc4jhypjkj743x3q0yabx6934k0g2";
+> +  };
+> +
+> +  ucdtxt = fetchurl {
+> +    url = http://www.unicode.org/Public/11.0.0/ucd/UnicodeData-11.0.0d1.txt;
 
-diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-index 36e5efecf431..d4a695ef5880 100644
---- a/nixos/modules/services/network-filesystems/ipfs.nix
-+++ b/nixos/modules/services/network-filesystems/ipfs.nix
-@@ -7,7 +7,7 @@ let
- 
-   ipfsFlags = toString ([
-     (optionalString  cfg.autoMount                   "--mount")
--    (optionalString  cfg.autoMigrate                 "--migrate")
-+    #(optionalString  cfg.autoMigrate                 "--migrate")
-     (optionalString  cfg.enableGC                    "--enable-gc")
-     (optionalString (cfg.serviceFdlimit != null)     "--manage-fdlimit=false")
-     (optionalString (cfg.defaultMode == "offline")   "--offline")
-@@ -36,6 +36,7 @@ let
- 
-   baseService = recursiveUpdate commonEnv {
-     wants = [ "ipfs-init.service" ];
-+    # NB: migration must be performed prior to pre-start, else we get the failure message!
-     preStart = ''
-       ipfs repo fsck # workaround for BUG #4212 (https://github.com/ipfs/go-ipfs/issues/4214)
-       ipfs --local config Addresses.API ${cfg.apiAddress}
-@@ -97,11 +98,17 @@ in {
-         description = "systemd service that is enabled by default";
-       };
- 
-+      /*
-       autoMigrate = mkOption {
-         type = types.bool;
-         default = false;
--        description = "Whether IPFS should try to migrate the file system automatically";
-+        description = ''
-+          Whether IPFS should try to migrate the file system automatically.
-+
-+          The daemon will need to be able to download a binary from https://ipfs.io to perform the migration.
-+        '';
-       };
-+      */
- 
-       autoMount = mkOption {
-         type = types.bool;
+I think it is better not to depend on not-yet-released Unicode data. I guess this file will be renamed `UnicodeData.txt` in the future, and this URL will break.
+
+Related: there was a proposal at #29885 to move Unicode data to the separate package that other packages may depend on.
