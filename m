@@ -1,35 +1,40 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding kafkacat
-Date: Sat, 30 Sep 2017 05:41:36 +0000
-Message-ID: <29792.rc141998754@nixpkgs.nixlore.dev>
-In-Reply-To: <29792.rc141963288@nixpkgs.nixlore.dev>
-References: <29792@nixpkgs.nixlore.dev> <29792.rc141963288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [RDY] kernel doc: explain how to configure custom kernel
+Date: Sat, 30 Sep 2017 06:33:35 +0000
+Message-ID: <29944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29792#discussion_r141998754
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29944
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kafkacat/default.nix b/pkgs/development/tools/kafkacat/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo = "kafkacat";
-> +    rev = "${version}";
-> +    sha256 = "1fgs04rclgfwri6vd9lj0mw545nmscav9p6kh7r28k5ap2g0gak5";
-> +  };
-> +
-> +  buildInputs = [ zlib perl pkgconfig rdkafka yajl ];
-> +
-> +  configureFlags =  "--includedir=${rdkafka}/include/librdkafka";
+###### Motivation for this change
 
-Certainly I've built it. If this include were necessary, the error would have looked like this:
+compiling kernel is currently hard, hopefully it will improve overtime. (for instance:
 ```
-In file included from kafkacat.c:50:0:
-kafkacat.h:35:21: fatal error: rdkafka.h: No such file or directory
- #include <rdkafka.h>
-                     ^
-compilation terminated.
-make: *** [mklove/Makefile.base:77: kafkacat.o] Error 1
+ nix-build <nixpkgs> --arg crossSystem '(import <nixpkgs/lib>).systems.examples.aarch64-multiplatform' -iA lin
+
+$ nix-build -A linux_mptcp --arg 'localSystem' 'let lib = (import <nixpkgs/lib>); in lib.recursiveUpdate (lib.systems.elaborate { system = builtins.currentSystem; }) { platform = test-platform; }' '<nixpkgs>' --show-trace
 ```
+)
+Until then here is some doc.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29944
+base-commit: 1092a243075472f875a399b162847cfcdf652a2e
