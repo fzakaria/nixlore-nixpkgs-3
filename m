@@ -1,15 +1,31 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graphite crashes on nixos-17.09
-Date: Sat, 30 Sep 2017 20:21:56 +0000
-Message-ID: <29961.c333333652@nixpkgs.nixlore.dev>
-In-Reply-To: <29961@nixpkgs.nixlore.dev>
-References: <29961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qmapshack: init at 1.9.1
+Date: Sat, 30 Sep 2017 20:25:39 +0000
+Message-ID: <29967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29961#issuecomment-333333652
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29967
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@makefu, @offlinehacker any ideas how to fix this?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29967
+base-commit: d7d774deea78cec9cc9bb855a073e666405f7465
