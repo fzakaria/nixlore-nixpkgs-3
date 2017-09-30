@@ -1,38 +1,35 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] glusterfs service: Ensure log directory exists for glustereventsd.
-Date: Sat, 30 Sep 2017 13:26:39 +0000
-Message-ID: <29952.patch.4c5f0af46b1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] glusterfs service: Change default killMode to "control-group".
+Date: Sat, 30 Sep 2017 13:26:40 +0000
+Message-ID: <29952.patch.10b0fb49f216@nixpkgs.nixlore.dev>
 In-Reply-To: <29952@nixpkgs.nixlore.dev>
 References: <29952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29952/commits/4c5f0af46b1a3dc32c7abec224a5e8821ba06fb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29952/commits/10b0fb49f2164ad97f81d7a7fd3ae368debdd71c
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevents glustereventsd failing at startup in case it starts
-before glusterd has started (whose `preStart` would also
-create the needed directory).
+This is a better default for NixOS because it ensures that config
+changes happen fully when NixOS users expect it.
 
-(cherry picked from commit 08f7e4516c2dcc03813c767642327aa7c92ef189)
+(cherry picked from commit 18eecae4b620dc345c10b0af804591d635b4b358)
 ---
- nixos/modules/services/network-filesystems/glusterfs.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/modules/services/network-filesystems/glusterfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
-index f82c37d9b20b..fa55766b5416 100644
+index fa55766b5416..8ac9f801dcb8 100644
 --- a/nixos/modules/services/network-filesystems/glusterfs.nix
 +++ b/nixos/modules/services/network-filesystems/glusterfs.nix
-@@ -194,6 +194,10 @@ in
+@@ -74,7 +74,7 @@ in
+           (for example, when you want to restart them manually at a later time),
+           set this to 'process'.
+         '';
+-        default = "process";
++        default = "control-group";
+       };
  
-       after = [ "syslog.target" "network.target" ];
- 
-+      preStart = ''
-+        install -m 0755 -d /var/log/glusterfs
-+      '';
-+
-       serviceConfig = {
-         Type="simple";
-         Environment="PYTHONPATH=${glusterfs}/usr/lib/python2.7/site-packages";
+       stopKillTimeout = mkOption {
