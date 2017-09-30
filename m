@@ -1,15 +1,35 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.req: fix build, update default version
-Date: Sat, 30 Sep 2017 13:47:10 +0000
-Message-ID: <29950.c333309652@nixpkgs.nixlore.dev>
-In-Reply-To: <29950@nixpkgs.nixlore.dev>
-References: <29950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin-gtk-theme: init at 17.10.4
+Date: Sat, 30 Sep 2017 14:11:04 +0000
+Message-ID: <29953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29950#issuecomment-333309652
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29953
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disabled the test suite in https://github.com/NixOS/cabal2nix/commit/5a860e4c5a38beab6ecfca908e39ce67acdea79e. The new version of the build will arrive in `master` within a few days.
+###### Motivation for this change
+
+Add deepin theme.
+
+https://github.com/linuxdeepin/deepin-gtk-theme
+
+https://www.gnome-look.org/p/1177633/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29953
+base-commit: e479b5ea6fca0e44f010ef47d780674747c6a27d
