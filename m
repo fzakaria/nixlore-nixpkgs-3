@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "richardipsum" <richardipsum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaiconv: init at 7
-Date: Sat, 30 Sep 2017 11:47:41 +0000
-Message-ID: <29949.rc142004523@nixpkgs.nixlore.dev>
+Date: Sat, 30 Sep 2017 11:47:48 +0000
+Message-ID: <29949.rc142004527@nixpkgs.nixlore.dev>
 In-Reply-To: <29949.rc142004387@nixpkgs.nixlore.dev>
 References: <29949@nixpkgs.nixlore.dev> <29949.rc142004387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29949#discussion_r142004523
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29949#discussion_r142004527
+X-GitHub-Login: richardipsum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    buildInputs = [];
 
-If you need ~~this and the latter~~ `preBuild` to override `buildLuaPackage` defaults, just don't use `buildLuaPackage`.
+ack
