@@ -1,27 +1,37 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "richardipsum" <richardipsum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipse-plugin-vrapper: init at 0.72.0
-Date: Sat, 30 Sep 2017 10:50:41 +0000
-Message-ID: <29948.rc142003712@nixpkgs.nixlore.dev>
-In-Reply-To: <29948.patch.2a80d560bffa@nixpkgs.nixlore.dev>
-References: <29948@nixpkgs.nixlore.dev> <29948.patch.2a80d560bffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaiconv: init at 7
+Date: Sat, 30 Sep 2017 11:27:54 +0000
+Message-ID: <29949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29948#discussion_r142003712
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29949
+X-GitHub-Login: richardipsum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-> @@ -447,6 +447,27 @@ rec {
-> [...]
-> +      sha256 = "0nyirf6km97q211cxfy01kidxac20m8ba3kk9xj73ykrhsk3cxjp";
-> +
-> +      meta = with stdenv.lib; {
-> +        homepage = "https://github.com/vrapper/vrapper";
-> +        description = "Vrapper is an Eclipse plugin which acts as a wrapper for Eclipse text editors to provide a Vim-like input scheme for moving around and editing text";
-> +        license = licenses.gpl3;
-> +        platforms = platforms.all;
-> +      };
+###### Motivation for this change
+Hi!
 
-Add `maintainers`.
+I would like to package a git network auth package known as Gitano
+lua-iconv is a dependency of Gitano's
+
+I'll be opening separate PRs for each Gitano dependency, since that should make it easier to review.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+This package has been tested on Debian through installation and test of Gitano itself.
+
+Thanks!
+Richard
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29949
+base-commit: df812e348774a3d241eed4632fde80f7163c7a0e
