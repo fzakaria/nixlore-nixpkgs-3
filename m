@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Clean up dynamic linking with x86 multilib
-Date: Sun, 01 Oct 2017 12:22:41 +0000
-Message-ID: <29568.r66335365@nixpkgs.nixlore.dev>
-In-Reply-To: <29568@nixpkgs.nixlore.dev>
-References: <29568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.nautilus: add thumbnailers
+Date: Sun, 01 Oct 2017 12:39:46 +0000
+Message-ID: <29970.c333373889@nixpkgs.nixlore.dev>
+In-Reply-To: <29970@nixpkgs.nixlore.dev>
+References: <29970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29568#pullrequestreview-66335365
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29970#issuecomment-333373889
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Works for me! Thank you!
