@@ -1,25 +1,31 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.makeWrapper: `die`?
-Date: Sun, 01 Oct 2017 16:22:15 +0000
-Message-ID: <29987.c333387903@nixpkgs.nixlore.dev>
-In-Reply-To: <29987@nixpkgs.nixlore.dev>
-References: <29987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tig: 2.2.2 -> 2.3.0
+Date: Sun, 01 Oct 2017 16:29:45 +0000
+Message-ID: <29988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29987#issuecomment-333387903
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29988
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, then why am I seeing this?
-```bash
-$ nix-build -E 'with import <nixpkgs> {}; pkgs.buildEnv { name = "dummy"; paths = []; postBuild = ". ${pkgs.makeWrapper}/nix-support/setup-hook; mkdir somedir; wrapProgram somedir";}'
-these derivations will be built:
-  /nix/store/jrnq61v75cm04a3k3y1kv4ygqdp9slz0-dummy.drv
-building path(s) ‘/nix/store/116ggckzmd09gmgvb0dw1n8l459qmnij-dummy’
-created 0 symlinks in user environment
-/nix/store/c5yjzh27gv3pjkdnj2fyc587r7wvlqf7-hook/nix-support/setup-hook: line 7: die: command not found
-builder for ‘/nix/store/jrnq61v75cm04a3k3y1kv4ygqdp9slz0-dummy.drv’ failed with exit code 127
-error: build of ‘/nix/store/jrnq61v75cm04a3k3y1kv4ygqdp9slz0-dummy.drv’ failed
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29988
+base-commit: 598800d5b12604c1307c5c81515ae9000912a368
