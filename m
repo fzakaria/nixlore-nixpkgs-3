@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.evolution-data-server: Re-add GNOME Online Accounts support
-Date: Sat, 30 Sep 2017 23:23:45 +0000
-Message-ID: <28955.merged.1506813825@nixpkgs.nixlore.dev>
-In-Reply-To: <28955@nixpkgs.nixlore.dev>
-References: <28955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: add FHS wrapper
+Date: Sun, 01 Oct 2017 09:36:13 +0000
+Message-ID: <28897.c333364941@nixpkgs.nixlore.dev>
+In-Reply-To: <28897@nixpkgs.nixlore.dev>
+References: <28897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28955
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28897#issuecomment-333364941
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1a5c9887a73a46bce473385db5342f72529c9c4.
+I rebased onto latest master (which seems to build fine in travis). Let's see if it becomes green now :)
