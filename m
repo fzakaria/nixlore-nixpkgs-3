@@ -1,33 +1,31 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glusterfs service: fix issues with useRpcbind
-Date: Sun, 01 Oct 2017 17:40:56 +0000
-Message-ID: <29992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glusterfs service: fix issues with useRpcbind
+Date: Sun, 01 Oct 2017 17:40:57 +0000
+Message-ID: <29992.patch.2239dc6234ef@nixpkgs.nixlore.dev>
+In-Reply-To: <29992@nixpkgs.nixlore.dev>
+References: <29992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29992/commits/2239dc6234efda7a8ae7dd746bf9472349a837d2
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current module doesn't evaluate if `useRpcbind = true`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/network-filesystems/glusterfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29992
-base-commit: 45ffca6ff84ca5e00842900802af577dcfb3e84f
+diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
+index 15777d45f785..8ac9f801dcb8 100644
+--- a/nixos/modules/services/network-filesystems/glusterfs.nix
++++ b/nixos/modules/services/network-filesystems/glusterfs.nix
+@@ -156,7 +156,7 @@ in
+       wantedBy = [ "multi-user.target" ];
+ 
+       requires = lib.optional cfg.useRpcbind "rpcbind.service";
+-      after = [ "network.target" "local-fs.target" ] ++ lib.optional cfg.useRpcbind [ "rpcbind.service" ];
++      after = [ "network.target" "local-fs.target" ] ++ lib.optional cfg.useRpcbind "rpcbind.service";
+ 
+       preStart = ''
+         install -m 0755 -d /var/log/glusterfs
