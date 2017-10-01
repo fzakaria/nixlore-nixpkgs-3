@@ -1,22 +1,17 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kore: init at 2.0.0
-Date: Sun, 01 Oct 2017 18:18:23 +0000
-Message-ID: <29989.rc142036722@nixpkgs.nixlore.dev>
-In-Reply-To: <29989.rc142035673@nixpkgs.nixlore.dev>
-References: <29989@nixpkgs.nixlore.dev> <29989.rc142035673@nixpkgs.nixlore.dev>
+Subject: Re: Add deja-dup
+Date: Sun, 01 Oct 2017 18:22:49 +0000
+Message-ID: <29955.c333396011@nixpkgs.nixlore.dev>
+In-Reply-To: <29955@nixpkgs.nixlore.dev>
+References: <29955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29989#discussion_r142036722
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29955#issuecomment-333396011
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-> @@ -287,6 +287,7 @@
->    joelmo = "Joel Moberg <joel.moberg@gmail.com>";
->    joelteon = "Joel Taylor <me@joelt.io>";
->    johbo = "Johannes Bornhold <johannes@bornhold.name>";
-> +  johnmh = "John M. Harris, Jr. <johnmh@openblox.org>";
+I have just submitted the following bug report to the deja-dup team,as it is strange that type errors of that type pop up in the relase tarball
 
-@orivej, I know that @edolstra is one. 😝
+https://bugs.launchpad.net/deja-dup/+bug/1720676
