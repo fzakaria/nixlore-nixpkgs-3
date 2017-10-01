@@ -1,21 +1,27 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.networkmanager_strongswan does not work with NetworkManager
-Date: Sun, 01 Oct 2017 21:11:31 +0000
-Message-ID: <29873.c333407064@nixpkgs.nixlore.dev>
-In-Reply-To: <29873@nixpkgs.nixlore.dev>
-References: <29873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: 1.0.64.401.g9d720389-21 -> 1.0.64.407.g9bd02c2d-26
+Date: Sun, 01 Oct 2017 21:13:39 +0000
+Message-ID: <30000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29873#issuecomment-333407064
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30000
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That must be close to correct, as the above command seems to work. However the config snippet throws the following error: 
-```
-building Nix...
-building the system configuration...
-error: cannot coerce a function to a string, at /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/lib/types.nix:168:42
-```
-I tried alternating a bit with the brackets but did not make it work. Must be some little syntax issue?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30000
+base-commit: 2784bd71683f556af9aa47c32db52f1ea8960a0b
