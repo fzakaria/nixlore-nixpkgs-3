@@ -1,43 +1,17 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nasm: run checkPhase
-Date: Sun, 01 Oct 2017 23:33:38 +0000
-Message-ID: <30006.patch.fc7eec3663bf@nixpkgs.nixlore.dev>
-In-Reply-To: <30006@nixpkgs.nixlore.dev>
-References: <30006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pysmbc
+Date: Sun, 01 Oct 2017 23:39:13 +0000
+Message-ID: <29939.c333415084@nixpkgs.nixlore.dev>
+In-Reply-To: <29939@nixpkgs.nixlore.dev>
+References: <29939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30006/commits/fc7eec3663bf595b41f53c32338ac16386fd7e88
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29939#issuecomment-333415084
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/nasm/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+This commit seems to break Travis and nox review builds, e.g. at https://travis-ci.org/NixOS/nixpkgs/jobs/282048362.
 
-diff --git a/pkgs/development/compilers/nasm/default.nix b/pkgs/development/compilers/nasm/default.nix
-index 8b6c6d94c750..a84c5bbf7605 100644
---- a/pkgs/development/compilers/nasm/default.nix
-+++ b/pkgs/development/compilers/nasm/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, perl }:
- 
- stdenv.mkDerivation rec {
-   name = "nasm-${version}";
-@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1ylqs4sqh0paia970v6hpdgq5icxns9zlg21qql232bz1apppy88";
-   };
- 
-+  nativeBuildInputs = [ perl ];
-+
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    make golden && make test
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = http://www.nasm.us/;
-     description = "An 80x86 and x86-64 assembler designed for portability and modularity";
+The license is wrong, "gplv2" instead of gpl2 or more correctly I guess gpl2Plus, if you look at the license notices in the c files and setup.py.
