@@ -1,17 +1,29 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "roymarantz" <roymarantz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add deja-dup
-Date: Sun, 01 Oct 2017 18:22:49 +0000
-Message-ID: <29955.c333396011@nixpkgs.nixlore.dev>
-In-Reply-To: <29955@nixpkgs.nixlore.dev>
-References: <29955@nixpkgs.nixlore.dev>
+Subject: documentation error in "14.4. Manual CA management"
+Date: Sun, 01 Oct 2017 18:27:17 +0000
+Message-ID: <29993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29955#issuecomment-333396011
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29993
+X-GitHub-Login: roymarantz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have just submitted the following bug report to the deja-dup team,as it is strange that type errors of that type pop up in the relase tarball
+## Issue description
 
-https://bugs.launchpad.net/deja-dup/+bug/1720676
+in the 17.03 NixOS manual the start of section 14.4. Manual CA management has information that should be at the end of the previous section.
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+* System: NixOS
+* Nix version: 17.03
+* Nixpkgs version: N/A
+* Sandboxing enabled: N/A
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/29993
