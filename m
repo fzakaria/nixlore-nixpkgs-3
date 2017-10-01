@@ -1,33 +1,43 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fix build for proot on aarch64
-Date: Sun, 01 Oct 2017 13:27:13 +0000
-Message-ID: <29985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] proot: fix aarch64 build
+Date: Sun, 01 Oct 2017 13:27:14 +0000
+Message-ID: <29985.patch.05d2603173d4@nixpkgs.nixlore.dev>
+In-Reply-To: <29985@nixpkgs.nixlore.dev>
+References: <29985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29985/commits/05d2603173d428196b0f75703f5f1ee61e31c0ad
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-right now proot does not build on aarch64. This commit uses the aarch64 patch from debian to fix the build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS (aarch64)
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/proot/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/29985
-base-commit: aebdc892d6aa6834a083fb8b56c43578712b0dab
+diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
+index 5d65267311f4..08d5f7665aab 100644
+--- a/pkgs/tools/system/proot/default.nix
++++ b/pkgs/tools/system/proot/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchFromGitHub, talloc, docutils
++{ stdenv, fetchFromGitHub, fetchpatch
++, talloc, docutils
+ , enableStatic ? false }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,6 +18,13 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  patches = [
++    (fetchpatch { # debian patch for aarch64 build
++      sha256 = "18milpzjkbfy5ab789ia3m4pyjyr9mfzbw6kbjhkj4vx9jc39svv";
++      url = "https://sources.debian.net/data/main/p/proot/5.1.0-1.2/debian/patches/arm64.patch";
++    })
++  ];
++
+   preBuild = stdenv.lib.optionalString enableStatic ''
+     export LDFLAGS="-static"
+   '';
