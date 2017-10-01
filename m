@@ -1,15 +1,15 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] googler: init at 3.3
-Date: Sun, 01 Oct 2017 21:51:45 +0000
-Message-ID: <29997.c333409568@nixpkgs.nixlore.dev>
-In-Reply-To: <29997@nixpkgs.nixlore.dev>
-References: <29997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogs: 0.11.19 -> 0.11.29
+Date: Sun, 01 Oct 2017 22:08:04 +0000
+Message-ID: <30003.merged.1506895684@nixpkgs.nixlore.dev>
+In-Reply-To: <30003@nixpkgs.nixlore.dev>
+References: <30003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29997#issuecomment-333409568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30003
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as b50df3d9d9469f6e71aeaa5a1178bb4ddbeddd66.
