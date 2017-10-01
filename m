@@ -1,15 +1,25 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoinarmory: build correctly from source, using *our* libs
-Date: Sun, 01 Oct 2017 22:26:40 +0000
-Message-ID: <29977.c333411481@nixpkgs.nixlore.dev>
-In-Reply-To: <29977@nixpkgs.nixlore.dev>
-References: <29977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 20170613 -> 2017-09-29T19-16-56Z
+Date: Sun, 01 Oct 2017 22:26:43 +0000
+Message-ID: <29994.rc142042455@nixpkgs.nixlore.dev>
+In-Reply-To: <29994.patch.1983e6c8ccdd@nixpkgs.nixlore.dev>
+References: <29994@nixpkgs.nixlore.dev> <29994.patch.1983e6c8ccdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29977#issuecomment-333411481
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29994#discussion_r142042455
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The basics work. I haven't seen that fcgi version mismatch error on the console. I'm not sure what triggers it. The detection of the satoshis/byte fee measurement still doesn't work, but I have no idea if that's to do with libfcgi or not.
+> diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+> @@ -3,12 +3,12 @@
+>  stdenv.mkDerivation rec {
+>    name = "minio-${shortVersion}";
+>  
+> -  shortVersion = "20170613";
+> -  longVersion = "2017-06-13T19-01-01Z";
+> +  shortVersion = "20170805";
+> +  longVersion = "2017-08-05T00-00-53Z";
+
+Could you delete `shortVersion` and rename `longVersion` to `version`?
