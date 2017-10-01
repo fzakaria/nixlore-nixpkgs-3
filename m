@@ -1,24 +1,28 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bonfire: init at 0.0.7
-Date: Sun, 01 Oct 2017 08:15:36 +0000
-Message-ID: <29813.rc142023431@nixpkgs.nixlore.dev>
-In-Reply-To: <29813.rc141238224@nixpkgs.nixlore.dev>
-References: <29813@nixpkgs.nixlore.dev> <29813.rc141238224@nixpkgs.nixlore.dev>
+Date: Sun, 01 Oct 2017 08:17:30 +0000
+Message-ID: <29813.c333361083@nixpkgs.nixlore.dev>
+In-Reply-To: <29813@nixpkgs.nixlore.dev>
+References: <29813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29813#discussion_r142023431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29813#issuecomment-333361083
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bonfire/default.nix b/pkgs/tools/misc/bonfire/default.nix
-> @@ -0,0 +1,41 @@
-> +{ stdenv, python3Packages, fetchFromGitHub }:
-> +
-> +with python3Packages;
-> +
-> +buildPythonApplication rec {
-> +  version = "0.0.7-20170119";
-
-Actually it should be `2017-01-19`: https://nixos.org/nixpkgs/manual/#sec-package-naming
+@womfoo The package installs some extraneous files:
+```
+$ tree result/
+├── AUTHORS.rst
+├── bin
+│   └── bonfire
+…
+├── LICENSE.txt
+├── nix-support
+│   └── propagated-native-build-inputs
+├── README.rst
+└── requirements.txt
+```
+Can you fix that?
