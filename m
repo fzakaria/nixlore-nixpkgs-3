@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcj: use from gcc6
-Date: Sun, 01 Oct 2017 08:54:29 +0000
-Message-ID: <29758.c333362788@nixpkgs.nixlore.dev>
-In-Reply-To: <29758@nixpkgs.nixlore.dev>
-References: <29758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpac: 0.5.0 -> 0.7.1
+Date: Sun, 01 Oct 2017 09:01:57 +0000
+Message-ID: <29745.merged.1506848517@nixpkgs.nixlore.dev>
+In-Reply-To: <29745@nixpkgs.nixlore.dev>
+References: <29745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29758#issuecomment-333362788
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29745
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, [on Hydra](https://hydra.nixos.org/job/nixpkgs/trunk/gcj.x86_64-darwin) we won't have yet binaries for gcj on darwin, as the jobs get killed after producing 64 MB of log output.
+Merged into master as 432f9925a69406fc6c415dfb0f4400b5ce58916c.
