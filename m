@@ -1,30 +1,15 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proot: add makefu as maintainer
-Date: Sun, 01 Oct 2017 13:27:15 +0000
-Message-ID: <29985.patch.ab8e5f66aada@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix build for proot on aarch64
+Date: Sun, 01 Oct 2017 13:43:32 +0000
+Message-ID: <29985.c333377556@nixpkgs.nixlore.dev>
 In-Reply-To: <29985@nixpkgs.nixlore.dev>
 References: <29985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29985/commits/ab8e5f66aada83d02723e71c2b98ac0264d7fd09
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29985#issuecomment-333377556
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/proot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
-index 08d5f7665aab..640750b4f2d3 100644
---- a/pkgs/tools/system/proot/default.nix
-+++ b/pkgs/tools/system/proot/default.nix
-@@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
-     description = "User-space implementation of chroot, mount --bind and binfmt_misc";
-     platforms = platforms.linux;
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ ianwookim nckx ];
-+    maintainers = with maintainers; [ ianwookim nckx makefu ];
-   };
- }
+Upstream has implemented aarch64 differently: https://github.com/proot-me/PRoot/commits/master/src/loader/assembly-arm64.h . I'd suggest updating proot to `master` or to https://github.com/proot-me/PRoot/commit/afe225dc because it is the latest maintenance commit. What do you think?
