@@ -1,15 +1,21 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.5.4 -> 0.6.0
-Date: Sun, 01 Oct 2017 22:46:17 +0000
-Message-ID: <29990.merged.1506897977@nixpkgs.nixlore.dev>
-In-Reply-To: <29990@nixpkgs.nixlore.dev>
-References: <29990@nixpkgs.nixlore.dev>
+Subject: Re: graphite crashes on nixos-17.09
+Date: Sun, 01 Oct 2017 22:47:59 +0000
+Message-ID: <29961.c333412604@nixpkgs.nixlore.dev>
+In-Reply-To: <29961@nixpkgs.nixlore.dev>
+References: <29961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29990
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29961#issuecomment-333412604
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fcf8e24a015c0c946c1a59dce201ee30474b1d4.
+@makefu thanks the `django.setup()` did the trick!
+
+I've now [managed](https://github.com/NixOS/nixpkgs/compare/release-17.09...LumiGuide:graphite-1.0.2_nixos-17.09-small) to successfully start graphiteWeb. 
+
+The only problem remaining is that graphiteWeb is returning 404s for static files.
+
+@rickynils @offlinehacker @makefu any idea how to fix that?
