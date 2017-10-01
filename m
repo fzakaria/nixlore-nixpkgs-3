@@ -1,15 +1,33 @@
-From: "JohnMH" <JohnMH@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kore: init at 2.0.0
-Date: Sun, 01 Oct 2017 19:47:57 +0000
-Message-ID: <29989.c333401740@nixpkgs.nixlore.dev>
-In-Reply-To: <29989@nixpkgs.nixlore.dev>
-References: <29989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minio: 20170613 -> 2017-09-29T19-16-56Z
+Date: Sun, 01 Oct 2017 20:27:12 +0000
+Message-ID: <29994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29989#issuecomment-333401740
-X-GitHub-Login: JohnMH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29994
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vyp I managed to get the username JohnMH anyway, so am I good now? :)
+###### Motivation for this change
+
+Update to lastest version: [CHANGELOG](https://github.com/minio/minio/releases/tag/RELEASE.2017-08-05T00-00-53Z)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29994
+base-commit: 9b4f74e38fa6fbccc8e3d7843d8035c1fd2a072c
