@@ -1,29 +1,17 @@
-From: "roymarantz" <roymarantz@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: documentation error in "14.4. Manual CA management"
-Date: Sun, 01 Oct 2017 18:27:17 +0000
-Message-ID: <29993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kore: init at 2.0.0
+Date: Sun, 01 Oct 2017 18:46:49 +0000
+Message-ID: <29989.c333397642@nixpkgs.nixlore.dev>
+In-Reply-To: <29989@nixpkgs.nixlore.dev>
+References: <29989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29993
-X-GitHub-Login: roymarantz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29989#issuecomment-333397642
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Please review my changes in https://github.com/NixOS/nixpkgs/pull/29989/commits/717e6ac0c55afb075e718a0ec01aedc5a2158420
 
-in the 17.03 NixOS manual the start of section 14.4. Manual CA management has information that should be at the end of the previous section.
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-* System: NixOS
-* Nix version: 17.03
-* Nixpkgs version: N/A
-* Sandboxing enabled: N/A
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/29993
+The patch is needed because without it `path/to/kore run` will fail when `kore` is not in `PATH`.
