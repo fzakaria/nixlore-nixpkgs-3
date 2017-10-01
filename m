@@ -1,22 +1,15 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kore: init at 2.0.0
-Date: Sun, 01 Oct 2017 18:09:43 +0000
-Message-ID: <29989.rc142036496@nixpkgs.nixlore.dev>
-In-Reply-To: <29989.rc142035673@nixpkgs.nixlore.dev>
-References: <29989@nixpkgs.nixlore.dev> <29989.rc142035673@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install -I is broken
+Date: Sun, 01 Oct 2017 18:15:48 +0000
+Message-ID: <29986.c333395578@nixpkgs.nixlore.dev>
+In-Reply-To: <29986@nixpkgs.nixlore.dev>
+References: <29986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29989#discussion_r142036496
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29986#issuecomment-333395578
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-> @@ -287,6 +287,7 @@
->    joelmo = "Joel Moberg <joel.moberg@gmail.com>";
->    joelteon = "Joel Taylor <me@joelt.io>";
->    johbo = "Johannes Bornhold <johannes@bornhold.name>";
-> +  johnmh = "John M. Harris, Jr. <johnmh@openblox.org>";
-
-In your GitHub settings under notifications you can set it so that you get an email if you get @ mentioned. And even so, that still means that https://github.com/johnmh would be forced into using something *other* than their username, and that would just make things worse. The best and easiest way is to stick to exactly what your GitHub username is.
+Perhaps (but not documented, I'll try this out when I get the chance). But my bigger concern is that it's reasonable to assume that if I add a channel before `nixos-install` via `nix-channel --add https://github.com/foo/overlay/archive/master.tar.gz overlay` it'll be used in the installation process, but it's not.
