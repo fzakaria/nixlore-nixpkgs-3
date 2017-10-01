@@ -1,31 +1,24 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glusterfs service: fix issues with useRpcbind
-Date: Sun, 01 Oct 2017 17:40:57 +0000
-Message-ID: <29992.patch.2239dc6234ef@nixpkgs.nixlore.dev>
-In-Reply-To: <29992@nixpkgs.nixlore.dev>
-References: <29992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kore: init at 2.0.0
+Date: Sun, 01 Oct 2017 17:44:55 +0000
+Message-ID: <29989.rc142035859@nixpkgs.nixlore.dev>
+In-Reply-To: <29989.rc142035673@nixpkgs.nixlore.dev>
+References: <29989@nixpkgs.nixlore.dev> <29989.rc142035673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29992/commits/2239dc6234efda7a8ae7dd746bf9472349a837d2
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29989#discussion_r142035859
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/glusterfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+> @@ -287,6 +287,7 @@
+>    joelmo = "Joel Moberg <joel.moberg@gmail.com>";
+>    joelteon = "Joel Taylor <me@joelt.io>";
+>    johbo = "Johannes Bornhold <johannes@bornhold.name>";
+> +  johnmh = "John M. Harris, Jr. <johnmh@openblox.org>";
 
-diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
-index 15777d45f785..8ac9f801dcb8 100644
---- a/nixos/modules/services/network-filesystems/glusterfs.nix
-+++ b/nixos/modules/services/network-filesystems/glusterfs.nix
-@@ -156,7 +156,7 @@ in
-       wantedBy = [ "multi-user.target" ];
- 
-       requires = lib.optional cfg.useRpcbind "rpcbind.service";
--      after = [ "network.target" "local-fs.target" ] ++ lib.optional cfg.useRpcbind [ "rpcbind.service" ];
-+      after = [ "network.target" "local-fs.target" ] ++ lib.optional cfg.useRpcbind "rpcbind.service";
- 
-       preStart = ''
-         install -m 0755 -d /var/log/glusterfs
+It has to be unique like this otherwise what if https://github.com/johnmh ever wants to maintain anything. Also it makes it easier to @ ping people.
+
+I agree with the sentiment that needing a GitHub account is not great, but seeing as though to add a package to the official nixpkgs repository, you have to make a GitHub "pull request" adding it, which requires one to sign up to and use GitHub, I don't see *that much* of an issue here in requiring it. Might as well utilize GitHub handles if nixpkgs is hosted on GitHub in my opinion.
