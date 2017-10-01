@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam failing to build on unstable
-Date: Sun, 01 Oct 2017 08:47:37 +0000
-Message-ID: <29934.c333362452@nixpkgs.nixlore.dev>
-In-Reply-To: <29934@nixpkgs.nixlore.dev>
-References: <29934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: 2.12.0 -> 3.0.5
+Date: Sun, 01 Oct 2017 08:52:43 +0000
+Message-ID: <29859.merged.1506847963@nixpkgs.nixlore.dev>
+In-Reply-To: <29859@nixpkgs.nixlore.dev>
+References: <29859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29934#issuecomment-333362452
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29859
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested now; `steam-fonts` downloads OK for me.
+Merged into master as eaf9e31f86cac4b8e83506ad0cbe56fe23dc0e65.
