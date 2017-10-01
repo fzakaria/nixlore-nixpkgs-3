@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: add perl to bindir
-Date: Fri, 29 Sep 2017 08:42:00 +0000
-Message-ID: <27592.closed.1506674520@nixpkgs.nixlore.dev>
-In-Reply-To: <27592@nixpkgs.nixlore.dev>
-References: <27592@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages: ihaskell cannot load files dynamically
+Date: Sun, 01 Oct 2017 16:37:45 +0000
+Message-ID: <27659.c333389013@nixpkgs.nixlore.dev>
+In-Reply-To: <27659@nixpkgs.nixlore.dev>
+References: <27659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27592
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27659#issuecomment-333389013
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by [`flip gopt_set Opt_BuildDynamicToo`](https://github.com/gibiansky/IHaskell/commit/8447d3aabc4f9b0f06b3e272401caee0c10e9865).
