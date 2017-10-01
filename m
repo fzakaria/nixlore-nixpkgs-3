@@ -1,37 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_glib-networking:_2.50.0_=E2=86=92_2.54.0?=
-Date: Sun, 01 Oct 2017 21:41:12 +0000
-Message-ID: <30005@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_glib-networking:_2.50.0_=E2=86=92_2.54.0?=
+Date: Sun, 01 Oct 2017 21:41:13 +0000
+Message-ID: <30005.patch.f8be5a5c12d1@nixpkgs.nixlore.dev>
+In-Reply-To: <30005@nixpkgs.nixlore.dev>
+References: <30005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30005/commits/f8be5a5c12d1698e76d07793f65f30e49678e97a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Updates translations, improves gnutls compatibility and error messages.
-
-Cherry-picked from #29392 (GNOME 3.26).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/glib-networking/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc @vcunat
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30005
-base-commit: 62e613726151a61d846c166c348d2f30ccb5e8f9
+diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+index 422b7f4c58c6..fd8055fd0b39 100644
+--- a/pkgs/development/libraries/glib-networking/default.nix
++++ b/pkgs/development/libraries/glib-networking/default.nix
+@@ -2,7 +2,7 @@
+ , gsettings_desktop_schemas }:
+ 
+ let
+-  ver_maj = "2.50";
++  ver_maj = "2.54";
+   ver_min = "0";
+ in
+ stdenv.mkDerivation rec {
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib-networking/${ver_maj}/${name}.tar.xz";
+-    sha256 = "3f1a442f3c2a734946983532ce59ed49120319fdb10c938447c373d5e5286bee";
++    sha256 = "5961b3779080b72314b373ff5d4790eb7e41b75ca91816ad7a81ef32922f7096";
+   };
+ 
+   outputs = [ "out" "dev" ]; # to deal with propagatedBuildInputs
