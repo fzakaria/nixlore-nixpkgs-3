@@ -1,34 +1,29 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Git's interactive.singlekey configuration setting does not work
-Date: Sun, 01 Oct 2017 20:55:54 +0000
-Message-ID: <29996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] googler: init at 3.3
+Date: Sun, 01 Oct 2017 20:59:19 +0000
+Message-ID: <29997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29996
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29997
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Things done
 
-When setting `interactive.singlekey = true` in `~/.gitconfig`, the user gets a warning when using any command that use `git-add--interactive` under the hood:
-
-```
-missing Term::ReadKey, disabling interactive.singlekey
-```
-
-The setting is ineffective. Users still need to press the Enter key at each prompt.
-
-### Steps to reproduce
-
-Add the above mentioned setting to `~/.gitconfig`. Notice the warning e.g. with `git commit -p` in any Git repository with a dirty working tree.
-
-## Technical details
-
-* System: 18.03pre116347.272c0bf88c (Impala)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: 18.03pre116572.9824ca6975
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29996
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/29997
+base-commit: 2120d0e14b8179486d7eff52065eb131c6f4e94c
