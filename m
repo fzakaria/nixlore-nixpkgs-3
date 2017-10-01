@@ -1,28 +1,19 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-install -I is broken
-Date: Sun, 01 Oct 2017 15:33:37 +0000
-Message-ID: <29986@nixpkgs.nixlore.dev>
+Subject: pkgs.makeWrapper: `die`?
+Date: Sun, 01 Oct 2017 15:34:49 +0000
+Message-ID: <29987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29986
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29987
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
-```
-$ cat /mnt/etc/nixos/configuration.nix
-{ imports = [ <overlay> ]; }
-$ nixos-install -I overlay=/tmp/overlay
-error: file ‘overlay’ was not found in the Nix search path (add it using $NIX_PATH or -I)
-```
-## Technical details
+https://github.com/NixOS/nixpkgs/blob/598800d5b12604c1307c5c81515ae9000912a368/pkgs/build-support/setup-hooks/make-wrapper.sh#L7
+https://github.com/NixOS/nixpkgs/blob/598800d5b12604c1307c5c81515ae9000912a368/pkgs/build-support/setup-hooks/make-wrapper.sh#L99
 
-* System: 18.03pre116572.9824ca6975 (Impala)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: "18.03pre116572.9824ca6975"
-* Sandboxing enabled: false
+I don't think `die` exists in Bash?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/29986
+GitHub: https://github.com/NixOS/nixpkgs/issues/29987
