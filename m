@@ -1,15 +1,24 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twolame: init at 2017-09-27
-Date: Sun, 01 Oct 2017 08:01:08 +0000
-Message-ID: <29914.c333360443@nixpkgs.nixlore.dev>
-In-Reply-To: <29914@nixpkgs.nixlore.dev>
-References: <29914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bonfire: init at 0.0.7
+Date: Sun, 01 Oct 2017 08:15:36 +0000
+Message-ID: <29813.rc142023431@nixpkgs.nixlore.dev>
+In-Reply-To: <29813.rc141238224@nixpkgs.nixlore.dev>
+References: <29813@nixpkgs.nixlore.dev> <29813.rc141238224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29914#issuecomment-333360443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29813#discussion_r142023431
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/tools/misc/bonfire/default.nix b/pkgs/tools/misc/bonfire/default.nix
+> @@ -0,0 +1,41 @@
+> +{ stdenv, python3Packages, fetchFromGitHub }:
+> +
+> +with python3Packages;
+> +
+> +buildPythonApplication rec {
+> +  version = "0.0.7-20170119";
+
+Actually it should be `2017-01-19`: https://nixos.org/nixpkgs/manual/#sec-package-naming
