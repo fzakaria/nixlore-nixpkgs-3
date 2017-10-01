@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] entr: 3.8 -> 3.9
-Date: Sun, 01 Oct 2017 02:22:38 +0000
-Message-ID: <29974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] entr: 3.8 -> 3.9
+Date: Sun, 01 Oct 2017 02:22:39 +0000
+Message-ID: <29974.patch.4126100103c5@nixpkgs.nixlore.dev>
+In-Reply-To: <29974@nixpkgs.nixlore.dev>
+References: <29974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29974/commits/4126100103c5e9419378a010b5bb9ed8e6f6917c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version 3.9.
-
-[News](https://bitbucket.org/eradman/entr/src/default/NEWS?fileviewer=file-view-default)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/29974
-base-commit: 6b922a62202fc89c9142ab626fac9b64b4c3e4fc
+ pkgs/tools/misc/entr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/entr/default.nix b/pkgs/tools/misc/entr/default.nix
+index 582e01c6f2fe..d37655134c55 100644
+--- a/pkgs/tools/misc/entr/default.nix
++++ b/pkgs/tools/misc/entr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "entr-${version}";
+-  version = "3.8";
++  version = "3.9";
+ 
+   src = fetchurl {
+     url = "http://entrproject.org/code/${name}.tar.gz";
+-    sha256 = "1g969gw92q8pd3zfbx37w14l92xd3nzi24083x47dns8v69ygcgb";
++    sha256 = "0xk8y8asy0wxi5jx03c521p9919gjr8053lxpfzn83jkmqc8zmq2";
+   };
+ 
+   postPatch = ''
