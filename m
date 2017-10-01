@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scudcloud: 1.58 -> 1.63
-Date: Sun, 01 Oct 2017 08:41:49 +0000
-Message-ID: <29838.merged.1506847309@nixpkgs.nixlore.dev>
-In-Reply-To: <29838@nixpkgs.nixlore.dev>
-References: <29838@nixpkgs.nixlore.dev>
+Subject: Re: Steam failing to build on unstable
+Date: Sun, 01 Oct 2017 08:47:37 +0000
+Message-ID: <29934.c333362452@nixpkgs.nixlore.dev>
+In-Reply-To: <29934@nixpkgs.nixlore.dev>
+References: <29934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29838
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29934#issuecomment-333362452
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc99f0cdcce6c61fcb8d99cb369b797eed108163.
+Tested now; `steam-fonts` downloads OK for me.
