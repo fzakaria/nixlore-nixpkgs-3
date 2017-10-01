@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechat: add FHS wrapper
-Date: Sun, 01 Oct 2017 09:36:13 +0000
-Message-ID: <28897.c333364941@nixpkgs.nixlore.dev>
-In-Reply-To: <28897@nixpkgs.nixlore.dev>
-References: <28897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] awscli: 1.11.108 -> 1.11.162
+Date: Sun, 01 Oct 2017 11:13:12 +0000
+Message-ID: <28740.merged.1506856392@nixpkgs.nixlore.dev>
+In-Reply-To: <28740@nixpkgs.nixlore.dev>
+References: <28740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28897#issuecomment-333364941
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28740
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased onto latest master (which seems to build fine in travis). Let's see if it becomes green now :)
+Merged into master as f1e1046f920a3c28be74823c48d9d9c0926c0ea9.
