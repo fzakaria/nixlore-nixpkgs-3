@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.64.401.g9d720389-21 -> 1.0.64.407.g9bd02c2d-26
-Date: Sun, 01 Oct 2017 22:21:52 +0000
-Message-ID: <30000.c333411187@nixpkgs.nixlore.dev>
-In-Reply-To: <30000@nixpkgs.nixlore.dev>
-References: <30000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoinarmory: build correctly from source, using *our* libs
+Date: Sun, 01 Oct 2017 22:26:40 +0000
+Message-ID: <29977.c333411481@nixpkgs.nixlore.dev>
+In-Reply-To: <29977@nixpkgs.nixlore.dev>
+References: <29977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30000#issuecomment-333411187
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29977#issuecomment-333411481
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update seems needed only because upstream keeps just the latest package, so the previous can not be retrieved.
+The basics work. I haven't seen that fcgi version mismatch error on the console. I'm not sure what triggers it. The detection of the satoshis/byte fee measurement still doesn't work, but I have no idea if that's to do with libfcgi or not.
