@@ -1,15 +1,22 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix build for proot on aarch64
-Date: Sun, 01 Oct 2017 13:43:32 +0000
-Message-ID: <29985.c333377556@nixpkgs.nixlore.dev>
-In-Reply-To: <29985@nixpkgs.nixlore.dev>
-References: <29985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt59.qtbase: fix darwin build so qtdeclarative can build
+Date: Sun, 01 Oct 2017 13:44:13 +0000
+Message-ID: <29812.c333377600@nixpkgs.nixlore.dev>
+In-Reply-To: <29812@nixpkgs.nixlore.dev>
+References: <29812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29985#issuecomment-333377556
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29812#issuecomment-333377600
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has implemented aarch64 differently: https://github.com/proot-me/PRoot/commits/master/src/loader/assembly-arm64.h . I'd suggest updating proot to `master` or to https://github.com/proot-me/PRoot/commit/afe225dc because it is the latest maintenance commit. What do you think?
+All of the remaining failures are caused by a chmod now, including a dependency of qtdeclarative.
+
+```
+Moving /nix/store/pkw2bp04m7c9xywjwva365glihcwrxqg-qtsvg-5.9.1/lib/qt-5.9/plugins to /nix/store/0zzl2389avjd6nwz8q7cw88xmirhzja4-qtsvg-5.9.1-bin/lib/qt-5.9/plugins
+Removing empty /nix/store/pkw2bp04m7c9xywjwva365glihcwrxqg-qtsvg-5.9.1/lib/qt-5.9/ and (possibly) its parents
+chmod: changing permissions of '/nix/store/pkw2bp04m7c9xywjwva365glihcwrxqg-qtsvg-5.9.1/lib/cmake/Qt5/Qt5Config.cmake': Operation not permitted
+builder for ‘/nix/store/6aq90l300875x6jaimcl9avsz31p1qxz-qtsvg-5.9.1.drv’ failed with exit code 1
+```
