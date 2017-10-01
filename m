@@ -1,8 +1,8 @@
 From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add deja-dup
-Date: Sun, 01 Oct 2017 00:30:39 +0000
-Message-ID: <29955.closed.1506817839@nixpkgs.nixlore.dev>
+Date: Sun, 01 Oct 2017 00:33:36 +0000
+Message-ID: <29955.reopened.1506818016@nixpkgs.nixlore.dev>
 In-Reply-To: <29955@nixpkgs.nixlore.dev>
 References: <29955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
