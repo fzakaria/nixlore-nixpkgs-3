@@ -1,15 +1,27 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoinarmory: build correctly from source, using *our* libs
-Date: Sun, 01 Oct 2017 21:46:59 +0000
-Message-ID: <29977.c333409306@nixpkgs.nixlore.dev>
-In-Reply-To: <29977@nixpkgs.nixlore.dev>
-References: <29977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] googler: init at 3.3
+Date: Sun, 01 Oct 2017 21:47:50 +0000
+Message-ID: <29997.rc142041557@nixpkgs.nixlore.dev>
+In-Reply-To: <29997.rc142041400@nixpkgs.nixlore.dev>
+References: <29997@nixpkgs.nixlore.dev> <29997.rc142041400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29977#issuecomment-333409306
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29997#discussion_r142041557
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I think we might need to apply this `fcgi-1.21` patch above. :/ @elitak, does Armory work correctly for you w/ the newest `fcgi`? Hmm.
+> diff --git a/pkgs/applications/misc/googler/default.nix b/pkgs/applications/misc/googler/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  makeFlags = "PREFIX=$(out)";
+> +
+> +  meta = {
+> +    homepage = https://github.com/jarun/googler;
+> +    description = "Google Search, Google Site Search, Google News from the terminal";
+> +    license = stdenv.licenses.gpl3;
+> +    maintainers = with stdenv.maintainers; [ koral ];
+> +  };
+
+Done.
