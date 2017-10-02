@@ -1,41 +1,32 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plasmashell crashing on NixOS 17.09
-Date: Mon, 02 Oct 2017 03:26:28 +0000
-Message-ID: <30011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmd2: 0.6.8 -> 0.7.7
+Date: Mon, 02 Oct 2017 03:30:55 +0000
+Message-ID: <30012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30011
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30012
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+had problems running it on python3.6
 
-KDE is crashing for me on NixOS 17.09. When I run `plasmashell` from the terminal, I get this suggestive error message:
+###### Things done
 
-```
-Cannot mix incompatible Qt library (version 0x50900) with this library (version 0x50901)                                             
-KCrash: Attempting to start /nix/store/yxq5zwz7d1fh13l5s8y0kh90psy908l9-plasma-workspace-5.10.5-bin/bin/plasmashell from kdeinit     
-sock_file=/run/user/1000/kdeinit5__0                                                                                                 
-KCrash: Application 'plasmashell' crashing...
-```
-
-
-
-### Steps to reproduce
-
-```bash
-$ kquitapp5 plasmashell && plasmashell &
-```
-and then try searching for an app in the Application Launcher.
-
-## Technical details
-
-* System: 17.09.1451.d950babd0e (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: "17.09.1451.d950babd0e"
-* Sandboxing enabled: no
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30011
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30012
+base-commit: 047c576353bce80a4c418addc84f1adf96e2cf0e
