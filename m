@@ -1,36 +1,41 @@
-From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireguard: 0.0.20170810 -> 0.0.20171001
-Date: Mon, 02 Oct 2017 01:14:35 +0000
-Message-ID: <30010.patch.c2842b92f815@nixpkgs.nixlore.dev>
-In-Reply-To: <30010@nixpkgs.nixlore.dev>
-References: <30010@nixpkgs.nixlore.dev>
+Subject: plasmashell crashing on NixOS 17.09
+Date: Mon, 02 Oct 2017 03:26:28 +0000
+Message-ID: <30011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30010/commits/c2842b92f815b9b5d6a69cf593c2e7e6b3cb2d64
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30011
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index 277c6d19f5b3..5391a699b925 100644
---- a/pkgs/os-specific/linux/wireguard/default.nix
-+++ b/pkgs/os-specific/linux/wireguard/default.nix
-@@ -6,11 +6,11 @@ assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.10";
- let
-   name = "wireguard-${version}";
- 
--  version = "0.0.20170810";
-+  version = "0.0.20171001";
- 
-   src = fetchurl {
-     url    = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
--    sha256 = "ab96230390625aad6f4816fa23aef6e9f7fee130f083d838919129ff12089bf7";
-+    sha256 = "ecff9a184685b7dd2d81576eba5bd96bb59031c9e9b5eeee05d6dc298f30998e";
-   };
- 
-   meta = with stdenv.lib; {
+KDE is crashing for me on NixOS 17.09. When I run `plasmashell` from the terminal, I get this suggestive error message:
+
+```
+Cannot mix incompatible Qt library (version 0x50900) with this library (version 0x50901)                                             
+KCrash: Attempting to start /nix/store/yxq5zwz7d1fh13l5s8y0kh90psy908l9-plasma-workspace-5.10.5-bin/bin/plasmashell from kdeinit     
+sock_file=/run/user/1000/kdeinit5__0                                                                                                 
+KCrash: Application 'plasmashell' crashing...
+```
+
+
+
+### Steps to reproduce
+
+```bash
+$ kquitapp5 plasmashell && plasmashell &
+```
+and then try searching for an app in the Application Launcher.
+
+## Technical details
+
+* System: 17.09.1451.d950babd0e (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: "17.09.1451.d950babd0e"
+* Sandboxing enabled: no
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30011
