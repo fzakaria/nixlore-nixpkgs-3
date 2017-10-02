@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cloud-utils: 0.29 -> 0.30
-Date: Mon, 02 Oct 2017 08:33:45 +0000
-Message-ID: <30018.rc142080437@nixpkgs.nixlore.dev>
-In-Reply-To: <30018.patch.2354e0f05a1c@nixpkgs.nixlore.dev>
-References: <30018@nixpkgs.nixlore.dev> <30018.patch.2354e0f05a1c@nixpkgs.nixlore.dev>
+Date: Mon, 02 Oct 2017 08:37:15 +0000
+Message-ID: <30018.rc142081622@nixpkgs.nixlore.dev>
+In-Reply-To: <30018.rc142080437@nixpkgs.nixlore.dev>
+References: <30018@nixpkgs.nixlore.dev> <30018.rc142080437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30018#discussion_r142080437
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30018#discussion_r142081622
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        --replace "awk" "gawk" \
 > +        --replace "sed" "gnused"
 
-This looks strange: you copy `bin/sed` and then replace sed with gnused. And why don't we copy `bin/awk`?
+I actually only restored the previous behavior. Do we have any name collision with gawk and busybox?
