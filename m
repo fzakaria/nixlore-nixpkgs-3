@@ -1,15 +1,28 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-container should use systemd-run -M <machine>
-Date: Mon, 02 Oct 2017 14:08:50 +0000
-Message-ID: <30019.c333545393@nixpkgs.nixlore.dev>
-In-Reply-To: <30019@nixpkgs.nixlore.dev>
-References: <30019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softether: 4.18 -> 4.20
+Date: Mon, 02 Oct 2017 14:12:51 +0000
+Message-ID: <29781.rc142149669@nixpkgs.nixlore.dev>
+In-Reply-To: <29781.patch.7e4e2667ae95@nixpkgs.nixlore.dev>
+References: <29781@nixpkgs.nixlore.dev> <29781.patch.7e4e2667ae95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30019#issuecomment-333545393
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29781#discussion_r142149669
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous opinion on this: https://github.com/NixOS/nixpkgs/pull/18825#issuecomment-288128971
+> diff --git a/nixos/modules/services/networking/softether.nix b/nixos/modules/services/networking/softether.nix
+> @@ -104,17 +113,17 @@ in
+> [...]
+>        systemd.services.vpnbridge = {
+>          description = "SoftEther VPN Bridge";
+> -        after = [ "softether-init.service" "network.target" ];
+> -        wants = [ "softether-init.service" ];
+> -        wantedBy = [ "multi-user.target" ];
+> +        after = [ "softether-init.service" ];
+> +        requires = [ "softether-init.service" ];
+> +        wantedBy = [ "network-interfaces.target" ];
+
+Replace `network-interfaces.target` with `network.target`: #18491
+Please confirm that it works as you expect afterwards.
