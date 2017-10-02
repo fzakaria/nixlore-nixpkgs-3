@@ -1,22 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.networkmanager_strongswan does not work with NetworkManager
-Date: Mon, 02 Oct 2017 14:41:53 +0000
-Message-ID: <29873.c333555303@nixpkgs.nixlore.dev>
-In-Reply-To: <29873@nixpkgs.nixlore.dev>
-References: <29873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-ctags: include libiconv on darwin
+Date: Mon, 02 Oct 2017 14:50:44 +0000
+Message-ID: <29938.c333558027@nixpkgs.nixlore.dev>
+In-Reply-To: <29938@nixpkgs.nixlore.dev>
+References: <29938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29873#issuecomment-333555303
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29938#issuecomment-333558027
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the commit above and added brackets around:
-```
-networkmanager_strongswan.overrideAttrs (attrs: {
-  configureFlags = [ "--with-charon=${strongswan}/libexec/ipsec/charon-nm" ];
-})
-```
-
-But still untested
+Updated to (hopefully) avoid merge conflict with @Ericson2314 and to address comment from @LnL7
