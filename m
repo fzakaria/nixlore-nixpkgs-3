@@ -1,18 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: geary: update to 0.11.4 or to 0.12
-Date: Mon, 02 Oct 2017 15:44:38 +0000
-Message-ID: <30024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: Clean up dynamic linking with x86 multilib
+Date: Mon, 02 Oct 2017 15:57:31 +0000
+Message-ID: <29568.merged.1506959851@nixpkgs.nixlore.dev>
+In-Reply-To: <29568@nixpkgs.nixlore.dev>
+References: <29568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30024
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29568
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Geary [0.11.4](https://download.gnome.org/sources/geary/0.11/) and [0.12](https://download.gnome.org/sources/geary/0.12/) are [released](https://git.gnome.org/browse/geary/tree/NEWS).
-
-I suppose updating might remove its dependency on the insecure `webkitgtk-2.4.11`.  (I think i remember having seen somewhere in an issue tracker that this dependency was removed in Geary source code, but i cannot find now where i saw it.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30024
+Merged into staging as 3c3d8710b5d61baace6e412fd4b765a3a50e4188.
