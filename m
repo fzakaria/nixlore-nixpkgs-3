@@ -1,38 +1,31 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tint2: 15.1 -> 15.2
-Date: Mon, 02 Oct 2017 19:29:11 +0000
-Message-ID: <30028.patch.66a362daf7d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tint2: limit platforms to Linux since macOS is not supported and fails the tests
+Date: Mon, 02 Oct 2017 19:29:12 +0000
+Message-ID: <30028.patch.0a37d94b4d25@nixpkgs.nixlore.dev>
 In-Reply-To: <30028@nixpkgs.nixlore.dev>
 References: <30028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30028/commits/66a362daf7d49b1959a3df0b5d94c8570f2bbf72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30028/commits/0a37d94b4d25928d6fc47e7b48ef4aaab01aae49
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/tint2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/tint2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/tint2/default.nix b/pkgs/applications/misc/tint2/default.nix
-index 6a613b6d5b5b..edc643941cb0 100644
+index edc643941cb0..e77acedac086 100644
 --- a/pkgs/applications/misc/tint2/default.nix
 +++ b/pkgs/applications/misc/tint2/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "tint2-${version}";
--  version = "15.1";
-+  version = "15.2";
- 
-   src = fetchFromGitLab {
-     owner = "o9000";
-     repo = "tint2";
-     rev = version;
--    sha256 = "16mpvknibbqy0vjgkwig7g8i6rivm14ipd7ixvqydgcj7wibn0b7";
-+    sha256 = "1lfk3zcgmmlby353gs70gpi0m28nx2c20wxqgaw7268a69r5cz7a";
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     homepage = https://gitlab.com/o9000/tint2;
+     description = "Simple panel/taskbar unintrusive and light (memory, cpu, aestetic)";
+     license = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.unix;
++    platforms = stdenv.lib.platforms.linux;
+     maintainers = [ stdenv.lib.maintainers.romildo ];
    };
- 
-   enableParallelBuilding = true;
+ }
