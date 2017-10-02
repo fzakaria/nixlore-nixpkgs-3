@@ -1,15 +1,25 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: 4.18 -> 4.20
-Date: Mon, 02 Oct 2017 14:13:49 +0000
-Message-ID: <29781.r66468472@nixpkgs.nixlore.dev>
-In-Reply-To: <29781@nixpkgs.nixlore.dev>
-References: <29781@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell breaks if bash is in scope
+Date: Mon, 02 Oct 2017 14:17:18 +0000
+Message-ID: <29960.c333547892@nixpkgs.nixlore.dev>
+In-Reply-To: <29960@nixpkgs.nixlore.dev>
+References: <29960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29781#pullrequestreview-66468472
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29960#issuecomment-333547892
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, this page says that 4.22 is beta and 4.20 is a release:  http://www.softether.org/5-download/history
+I observe same "picture" when run `nix-shell` inside `nix-shell`, btw
+
+```
+[danbst@LX:~]$ nix-shell -p stdenv
+
+[nix-shell:~]$ nix-shell -p stdenv
+
+\[\][nix-shell:~]$\[\] 
+```
+
+EDIT: oh nice, the trick from @cleverca22 fixes my issue too!
