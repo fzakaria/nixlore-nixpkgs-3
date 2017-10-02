@@ -1,32 +1,27 @@
 From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.networkmanager_strongswan does not work with NetworkManager
-Date: Mon, 02 Oct 2017 22:05:47 +0000
-Message-ID: <29873.c333678859@nixpkgs.nixlore.dev>
-In-Reply-To: <29873@nixpkgs.nixlore.dev>
-References: <29873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/krb5: complete rewrite
+Date: Mon, 02 Oct 2017 22:08:18 +0000
+Message-ID: <30014.rc142268586@nixpkgs.nixlore.dev>
+In-Reply-To: <30014.rc142092219@nixpkgs.nixlore.dev>
+References: <30014@nixpkgs.nixlore.dev> <30014.rc142092219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29873#issuecomment-333678859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30014#discussion_r142268586
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wucke13 @globin I don't know how to explain it but I can get rid of the infinite recursion by getting rid of `with pkgs;`:
+> diff --git a/nixos/modules/config/krb5/default.nix b/nixos/modules/config/krb5/default.nix
+> @@ -0,0 +1,367 @@
+> [...]
+> +
+> +      defaultRealm = mkOption {
+> +        type = with types; nullOr str;
+> +        default = null;
+> +        example = "ATHENA.MIT.EDU";
+> +        description = ''
+> +          DEPRECATED, please use
+> +          <literal>krb5.libdefaults.default_realm</literal>.
 
-```
-networking.networkmanager = {
-  enable = true;
-  packages = let
-    strongswan = pkgs.strongswan.overrideAttrs (attrs: {
-      buildInputs = attrs.buildInputs ++ [ pkgs.networkmanager ];
-      configureFlags = attrs.configureFlags ++ [ "--enable-nm" ];
-    }); in [
-     (pkgs.networkmanager_strongswan.overrideAttrs (attrs: {
-         configureFlags = [ "--with-charon=${strongswan}/libexec/ipsec/charon-nm" ];
-       }))
-    ];
-};
-```
-
-`nixos-rebuild` is able to continue with that modification.
+TIL, thanks!
