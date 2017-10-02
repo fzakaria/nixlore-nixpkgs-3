@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-notes: MySQL declarative users/databases
-Date: Mon, 02 Oct 2017 20:40:02 +0000
-Message-ID: <29695.c333658181@nixpkgs.nixlore.dev>
-In-Reply-To: <29695@nixpkgs.nixlore.dev>
-References: <29695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gogs: avoid creating symlinks each run
+Date: Mon, 02 Oct 2017 20:46:34 +0000
+Message-ID: <30030.c333659933@nixpkgs.nixlore.dev>
+In-Reply-To: <30030@nixpkgs.nixlore.dev>
+References: <30030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29695#issuecomment-333658181
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30030#issuecomment-333659933
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl thank you for that subsequent delivery! Did not cross my mind to add something to the release notes when I came up with the options. 😅
+While for NixOS this seems fine, I'm not sure how this plays out on non-NixOS machines. Before one could run gogs from any directory (with the downside of symlink-creation.) I think this might not work anymore after this change.
