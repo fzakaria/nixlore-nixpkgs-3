@@ -1,17 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Properly wrap Git commands that are implemented in Perl.
-Date: Mon, 02 Oct 2017 13:36:02 +0000
-Message-ID: <30001.c333536102@nixpkgs.nixlore.dev>
-In-Reply-To: <30001@nixpkgs.nixlore.dev>
-References: <30001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notmuch-bower: init at 2017-09-27
+Date: Mon, 02 Oct 2017 13:36:51 +0000
+Message-ID: <29856.c333536340@nixpkgs.nixlore.dev>
+In-Reply-To: <29856@nixpkgs.nixlore.dev>
+References: <29856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30001#issuecomment-333536102
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29856#issuecomment-333536340
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is that if git adds new perl programs ~~or rewrites old perl programs in another language~~, the wrapper will have to be updated. I propose that we iterate over git-exec/ and wrap all programs with a perl shebang, this way we will not have to maintain the wrapper.
+@orivej Ah right, forgot about that. I'd rather see it as `bower`, since the other `notmuch` MUAs `alot`and `astroid` also have just their names as package names. 
 
-This was not necessary to do in this PR and I don't mind that you've merged it.
+But I'm not familiar with the popularity of JS bower. If you feel like people will confuse it easily, I'd say it's `notmuch-bower` (since the use case is bound tight to the `notmuch` system).
+
+Would you mind taking the choice? I can do the change, based on your decision.
