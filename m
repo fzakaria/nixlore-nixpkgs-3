@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vagrant: 1.9.5 -> 2.0.0
-Date: Mon, 02 Oct 2017 10:24:19 +0000
-Message-ID: <30017.c333496369@nixpkgs.nixlore.dev>
-In-Reply-To: <30017@nixpkgs.nixlore.dev>
-References: <30017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notmuch-bower: init at 2017-09-27
+Date: Mon, 02 Oct 2017 10:35:01 +0000
+Message-ID: <29856.c333498375@nixpkgs.nixlore.dev>
+In-Reply-To: <29856@nixpkgs.nixlore.dev>
+References: <29856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30017#issuecomment-333496369
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29856#issuecomment-333498375
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this symlink is non-sense on darwin because darwin does use a different library extension. I think the root cause on os x is a different one.
+@orivej Thanks for the fixup. I learned quite a few things in it. Also a good idea to include the latest commit in order to prevent that `patchShebang` workaround.
+
+This builds and works for me.
