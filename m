@@ -1,31 +1,32 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tint2: limit platforms to Linux since macOS is not supported and fails the tests
-Date: Mon, 02 Oct 2017 19:29:12 +0000
-Message-ID: <30028.patch.0a37d94b4d25@nixpkgs.nixlore.dev>
-In-Reply-To: <30028@nixpkgs.nixlore.dev>
-References: <30028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] citrix-receiver: 13.4.0 -> 13.7.0
+Date: Mon, 02 Oct 2017 19:31:28 +0000
+Message-ID: <30029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30028/commits/0a37d94b4d25928d6fc47e7b48ef4aaab01aae49
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30029
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tint2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/tint2/default.nix b/pkgs/applications/misc/tint2/default.nix
-index edc643941cb0..e77acedac086 100644
---- a/pkgs/applications/misc/tint2/default.nix
-+++ b/pkgs/applications/misc/tint2/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     homepage = https://gitlab.com/o9000/tint2;
-     description = "Simple panel/taskbar unintrusive and light (memory, cpu, aestetic)";
-     license = stdenv.lib.licenses.gpl2;
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = stdenv.lib.platforms.linux;
-     maintainers = [ stdenv.lib.maintainers.romildo ];
-   };
- }
+New Citrix receiver release. The last two releases has caused issues in different environments, hope this is working again. It does for me.
+
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30029
+base-commit: 6dc9d21cc8675becf323159d5f3880075550c098
