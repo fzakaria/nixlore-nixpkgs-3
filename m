@@ -1,34 +1,49 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "Daniel Kuehn" <daniel@kuehn.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] sudo and sssd: Enable sssd support in sudo and building of sudo library in sssd
-Date: Mon, 02 Oct 2017 16:34:08 +0000
-Message-ID: <30025@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] sudo: Add optional dependency to SSSD, enabled by setting withSssd to true
+Date: Mon, 02 Oct 2017 16:34:09 +0000
+Message-ID: <30025.patch.3fa161d44f6f@nixpkgs.nixlore.dev>
+In-Reply-To: <30025@nixpkgs.nixlore.dev>
+References: <30025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30025/commits/3fa161d44f6fab627fa45ff76e411752a2999f4a
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Sudo has support to poll SSSD for its sudoers rules, but it has to be compiled into sudo and it requires a sudo plugin, libsss_sudo.so, from SSSD to function.
-
-Added optional arguments to sudo and sssd to enable this functionality and have tested it, via packageOverrides, on a baremetal nixos machine. Both sssd and sudo was built with nix.useSandbox = true and I tried the functionality it brings and it works, I have sudoers rules in an openldap directory which I could apply after appending sudoers: files sss to nsswitch.conf.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/sudo/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30025
-base-commit: fced3c2f1844dd836015eb5fb7f1573d3109c920
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index 6f662206350f..a5a5db87f2a6 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchurl, coreutils, pam, groff
+ , sendmailPath ? "/run/wrappers/bin/sendmail"
+ , withInsults ? false
++, withSssd ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -30,6 +31,9 @@ stdenv.mkDerivation rec {
+   ] ++ stdenv.lib.optional withInsults [
+     "--with-insults"
+     "--with-all-insults"
++  ] ++ stdenv.lib.optional withSssd [
++    "--with-sssd"
++    "--with-sssd-lib=${sssd}/lib"
+   ];
+ 
+   configureFlagsArray = [
+@@ -46,7 +50,7 @@ stdenv.mkDerivation rec {
+     installFlags="sudoers_uid=$(id -u) sudoers_gid=$(id -g) sysconfdir=$out/etc rundir=$TMPDIR/dummy vardir=$TMPDIR/dummy"
+     '';
+ 
+-  buildInputs = [ coreutils pam groff ];
++  buildInputs = [ coreutils pam groff ] ++ stdenv.lib.optionals withSssd [ sssd ];
+ 
+   enableParallelBuilding = true;
+ 
