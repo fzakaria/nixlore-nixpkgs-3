@@ -1,27 +1,31 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/krb5: complete rewrite
-Date: Mon, 02 Oct 2017 22:28:40 +0000
-Message-ID: <30014.rc142272306@nixpkgs.nixlore.dev>
-In-Reply-To: <30014.rc142092219@nixpkgs.nixlore.dev>
-References: <30014@nixpkgs.nixlore.dev> <30014.rc142092219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsmasq: 2.77->2.78
+Date: Mon, 02 Oct 2017 22:29:30 +0000
+Message-ID: <30040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30014#discussion_r142272306
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30040
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/krb5/default.nix b/nixos/modules/config/krb5/default.nix
-> @@ -0,0 +1,367 @@
-> [...]
-> +
-> +      defaultRealm = mkOption {
-> +        type = with types; nullOr str;
-> +        default = null;
-> +        example = "ATHENA.MIT.EDU";
-> +        description = ''
-> +          DEPRECATED, please use
-> +          <literal>krb5.libdefaults.default_realm</literal>.
+In this version multiple vulnerabilities were fixed.
 
-As far as I can tell, this only forwards definitions for deprecated options that have a one-to-one mapping to non-deprecated options (or just prints a warning saying what to do).  Do you think it's worth it to use `mkRenamedOptionModule` for the only deprecated option that does have a one-to-one relationship with a non-deprecated option (the one you commented on), or to go all in on `mkRenamedOptionModule` and say that those deprecated options are no longer supported at all?
+CVE-2017-14491, CVE-2017-14492, CVE-2017-14493, CVE-2017-14494,
+CVE-2017-14495, CVE-2017-14496 and CVE-2017-13704
+
+For details see:
+https://security.googleblog.com/2017/10/behind-masq-yet-more-dns-and-dhcp.html
+
+###### Motivation for this change
+
+A new version with multiple security fixes.
+
+###### Things done
+
+I haven't tested the change. I've only built it on a fairly outdated NixOS version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30040
+base-commit: 2066cb0b029cc38810ea73cc16918815884c1b31
