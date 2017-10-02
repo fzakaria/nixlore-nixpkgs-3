@@ -1,27 +1,35 @@
-From: "rick68" <rick68@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: 4.18 -> 4.20
-Date: Mon, 02 Oct 2017 17:41:26 +0000
-Message-ID: <29781.rc142205990@nixpkgs.nixlore.dev>
-In-Reply-To: <29781.rc142149669@nixpkgs.nixlore.dev>
-References: <29781@nixpkgs.nixlore.dev> <29781.rc142149669@nixpkgs.nixlore.dev>
+Subject: raspberrypifw binaries do not work on raspberrypi3
+Date: Mon, 02 Oct 2017 17:59:57 +0000
+Message-ID: <30026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29781#discussion_r142205990
-X-GitHub-Login: rick68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30026
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/softether.nix b/nixos/modules/services/networking/softether.nix
-> @@ -104,17 +113,17 @@ in
-> [...]
->        systemd.services.vpnbridge = {
->          description = "SoftEther VPN Bridge";
-> -        after = [ "softether-init.service" "network.target" ];
-> -        wants = [ "softether-init.service" ];
-> -        wantedBy = [ "multi-user.target" ];
-> +        after = [ "softether-init.service" ];
-> +        requires = [ "softether-init.service" ];
-> +        wantedBy = [ "network-interfaces.target" ];
+## Issue description
 
-@orivej Oops, thank you for reviewed that, I have replaced.
+When trying to run any of the binaries packaged in raspberrypifw (more specifically i was looking for vcgencmd) on my raspberrypi3 i get:
+```command
+[nix-shell:/var/src/nixpkgs]$ vcgencmd 
+bash: /nix/store/75kzz46fpnb37jv6r2pd8y7zdjg4l5mg-raspberrypi-firmware-1.20170811/bin/vcgencmd: Accessing a corrupted shared library
+```
+
+
+### Steps to reproduce
+```
+nix-shell -p raspberrypifw --run vcgencmd
+```
+
+## Technical details
+
+* System: 18.03pre-git (Impala)
+* Nix version: nix-env (Nix) 1.11.14
+* Nixpkgs version: 18.03pre-git, rev: 799435b7cab97a39893a104999b3bc589e1172b1
+* Sandboxing enabled: true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30026
