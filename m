@@ -1,15 +1,15 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "umazalakain" <umazalakain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tensorflow cannot find libcusolver.so.8.0
-Date: Mon, 02 Oct 2017 12:42:24 +0000
-Message-ID: <29798.c333522680@nixpkgs.nixlore.dev>
-In-Reply-To: <29798@nixpkgs.nixlore.dev>
-References: <29798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AgdaStdlib: 0.13 -> 0.14
+Date: Mon, 02 Oct 2017 12:53:21 +0000
+Message-ID: <29818.c333525403@nixpkgs.nixlore.dev>
+In-Reply-To: <29818@nixpkgs.nixlore.dev>
+References: <29818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29798#issuecomment-333522680
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29818#issuecomment-333525403
+X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Yes, this works. But note that because cudnn is an intermediate dependency, then cudnn itself must depend on the unsplit package (otherwise there is a collision).
+I set `allowBroken` to build Agda 2.5.3, which worked, I don't get any segmentation faults.
