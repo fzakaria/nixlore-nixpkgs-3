@@ -1,35 +1,35 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "bricewge" <brice.wge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-crypt: patch don't hard code path to git-crypt
-Date: Mon, 02 Oct 2017 22:49:14 +0000
-Message-ID: <30041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-crypt: patch don't hard code path to git-crypt
+Date: Mon, 02 Oct 2017 22:49:15 +0000
+Message-ID: <30041.patch.dbb8958fefd4@nixpkgs.nixlore.dev>
+In-Reply-To: <30041@nixpkgs.nixlore.dev>
+References: <30041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30041/commits/dbb8958fefd486a3eb53c8db1af7e2452047a608
 X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix #30034
-
-###### Motivation for this change
-
-
-###### Things done
-
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git-crypt/default.nix   | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30041
-base-commit: 796b3a230630bc6413ca07fc4d9e17fb2e63352a
+diff --git a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
+index e5e676059706..98cce6178335 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
+@@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ openssl makeWrapper ];
+ 
++  patchPhase = ''
++    substituteInPlace commands.cpp \
++      --replace '(escape_shell_arg(our_exe_path()))' '= "git-crypt"'
++  '';
++
+   installPhase = ''
+     make install PREFIX=$out
+     wrapProgram $out/bin/* --prefix PATH : ${gnupg1compat}/bin
