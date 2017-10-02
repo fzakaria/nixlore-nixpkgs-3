@@ -1,40 +1,22 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gettext: command not found at `xfce-popup-applicationsmenu --help`
-Date: Mon, 02 Oct 2017 20:28:39 +0000
-Message-ID: <30033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-editor: 5.5 -> 5.6, add docutils and use pyqt56
+Date: Mon, 02 Oct 2017 20:30:35 +0000
+Message-ID: <30031.rc142246414@nixpkgs.nixlore.dev>
+In-Reply-To: <30031.rc142244543@nixpkgs.nixlore.dev>
+References: <30031@nixpkgs.nixlore.dev> <30031.rc142244543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30033
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30031#discussion_r142246414
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -257,6 +257,10 @@ in {
+>      pythonPackages = self;
+>    };
+>  
+> +  pyqt56 = pkgs.libsForQt56.callPackage ../development/python-modules/pyqt/5.x.nix {
 
-```
-$ xtcf4-popup-applicationsmenu --help
-/run/current-system/sw/bin/xfce4-popup-applicationsmenu: line 27: gettext: command not found
-
-/run/current-system/sw/bin/xfce4-popup-applicationsmenu: line 28: gettext: command not found
-  xfce4-popup-applicationsmenu [...]
-
-/run/current-system/sw/bin/xfce4-popup-applicationsmenu: line 30: gettext: command not found
-
-/run/current-system/sw/bin/xfce4-popup-applicationsmenu: line 31: gettext: command not found
-  -p, --pointer   
-/run/current-system/sw/bin/xfce4-popup-applicationsmenu: line 32: gettext: command not found
-  -h, --help      
-/run/current-system/sw/bin/xfce4-popup-applicationsmenu: line 33: gettext: command not found
-  -V, --version   
-```
-
-## Technical details
-
-* System: 18.03pre116572.9824ca6975 (Impala)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: "18.03pre116572.9824ca6975"
-* Sandboxing enabled: false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30033
+Okay, sure thing.  Sorry about that (pushed new commit with requested change).
