@@ -1,63 +1,31 @@
-From: "The-M1k3y" <The-M1k3y@users.noreply.github.com>
+From: "The-M1k3y" <tobias.eisenhardt@onlinehome.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gogs: fixed user creation if non-default user
-Date: Mon, 02 Oct 2017 14:02:22 +0000
-Message-ID: <30020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gogs: fixed user creation if non-default user
+Date: Mon, 02 Oct 2017 14:02:23 +0000
+Message-ID: <30020.patch.0f2b46cdba70@nixpkgs.nixlore.dev>
+In-Reply-To: <30020@nixpkgs.nixlore.dev>
+References: <30020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30020/commits/0f2b46cdba7064ba7bb6f24bb0785010a332117c
 X-GitHub-Login: The-M1k3y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix for #29922
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested with the following configuration:
-```
-{ config, pkgs, ... }:
-
-{
-	services.gogs = {
-		enable = true;
-
-		user = "git";
-		group = "git";
-
-		domain ="git.example.com";
-		rootUrl = "https://git.example.com/";
-
-		database.path = "/data/git/data/gogs.db";
-		repositoryRoot = "/data/git/repositories";
-		stateDir = "/data/git/";
-	};
-
-	users.users.git = {
-		isSystemUser = true;
-		group = "git";
-		shell = pkgs.bash;
-		home = "/data/git";
-	};
-	users.groups.git = {};
-}
-```
-
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gogs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Edit: fixed typo in example configuration
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30020
-base-commit: 1e85d28fdc48bf816aaf74148397bd4e7d269b88
+diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
+index d6e827a53fdf..cf1fbc7bcfa9 100644
+--- a/nixos/modules/services/misc/gogs.nix
++++ b/nixos/modules/services/misc/gogs.nix
+@@ -240,7 +240,7 @@ in
+       };
+     };
+ 
+-    users = {
++    users = mkIf (cfg.user == "gogs") {
+       extraUsers.gogs = {
+         description = "Go Git Service";
+         uid = config.ids.uids.gogs;
