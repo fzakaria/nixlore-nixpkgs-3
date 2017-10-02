@@ -1,31 +1,49 @@
-From: "The-M1k3y" <tobias.eisenhardt@onlinehome.de>
+From: "bhmiller" <bhmiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gogs: fixed user creation if non-default user
-Date: Mon, 02 Oct 2017 14:02:23 +0000
-Message-ID: <30020.patch.0f2b46cdba70@nixpkgs.nixlore.dev>
-In-Reply-To: <30020@nixpkgs.nixlore.dev>
-References: <30020@nixpkgs.nixlore.dev>
+Subject: nix-daemon.sh does not work in zsh
+Date: Mon, 02 Oct 2017 14:03:48 +0000
+Message-ID: <30021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30020/commits/0f2b46cdba7064ba7bb6f24bb0785010a332117c
-X-GitHub-Login: The-M1k3y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30021
+X-GitHub-Login: bhmiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gogs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
-index d6e827a53fdf..cf1fbc7bcfa9 100644
---- a/nixos/modules/services/misc/gogs.nix
-+++ b/nixos/modules/services/misc/gogs.nix
-@@ -240,7 +240,7 @@ in
-       };
-     };
- 
--    users = {
-+    users = mkIf (cfg.user == "gogs") {
-       extraUsers.gogs = {
-         description = "Go Git Service";
-         uid = config.ids.uids.gogs;
+PATH is not getting updated correctly anymore post running `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`, so unable to directly run `nix-shell` (running `/nix/var/nix/profiles/default/bin/nix-shell` works fine).
+
+### Steps to reproduce
+
+1. Run a fresh install of nix (`curl https://nixos.org/nix/install | sh`).
+2. Try and get nix-shell to run from zsh
+```
+➜  ~ nix-shell
+zsh: command not found: nix-shell
+➜  ~ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+➜  ~ nix-shell
+zsh: command not found: nix-shell
+```
+3. Doing the same thing works from bash
+```
+➜  ~ bash
+bash-3.2$ nix-shell
+bash: nix-shell: command not found
+bash-3.2$ . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+bash-3.2$ nix-shell
+
+[nix-shell:~]$ 
+```
+
+Have not investigated yet if single user vs. multi user matters (http://zzamboni.org/post/using-nixs-single-user-mode-on-macos/).
+
+## Technical details
+
+* System: macOS High Sierra 10.13.1 Beta (17B25c)
+* Nix version: 1.11.15
+* Nixpkgs version: 18.03pre116432.263185aa68
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30021
