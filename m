@@ -1,33 +1,43 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "Utku Demir" <me@utdemir.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: 1.0.64.401.g9d720389-21 -> 1.0.64.407.g9bd02c2d-26
-Date: Mon, 02 Oct 2017 00:31:25 +0000
-Message-ID: <30009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify: 1.0.64.401.g9d720389-21 -> 1.0.64.407.g9bd02c2d-26
+Date: Mon, 02 Oct 2017 00:31:26 +0000
+Message-ID: <30009.patch.c4aec672dc74@nixpkgs.nixlore.dev>
+In-Reply-To: <30009@nixpkgs.nixlore.dev>
+References: <30009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30009/commits/c4aec672dc7424e374de0ece38db76b9ca9d97cc
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Upstream only seems to keep the latest release file.
 
-Upstream only seems to keep the latest release file, so rebuilding fails now on stable branches. I tested it against the 17.09 stable branch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit cd490dc619dd435f0607d8bca3d7ef121d87525f)
 ---
+ pkgs/applications/audio/spotify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30009
-base-commit: c3176eed6f1ef61f124c61ca7f4f929dc847b119
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 10637fde8c7d..249bbe0d8fb7 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -9,7 +9,7 @@ let
+   # Latest version number can be found at:
+   # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
+   # Be careful not to pick the testing version.
+-  version = "1.0.64.401.g9d720389-21";
++  version = "1.0.64.407.g9bd02c2d-26";
+ 
+   deps = [
+     alsaLib
+@@ -54,7 +54,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-    sha256 = "026khnz7n66mj94yr33690pmjm3pz1nsy38xggsyr5gldf1chsfc";
++    sha256 = "0zc8vclf1wx60yllc1jgzhqyv5lkwz95qmmy5f79zkj6vrdak5wc";
+   };
+ 
+   buildInputs = [ dpkg makeWrapper ];
