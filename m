@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vagrant: 1.9.5 -> 2.0.0
-Date: Mon, 02 Oct 2017 08:23:46 +0000
-Message-ID: <30017.c333470261@nixpkgs.nixlore.dev>
-In-Reply-To: <30017@nixpkgs.nixlore.dev>
-References: <30017@nixpkgs.nixlore.dev>
+Subject: Re: Automatically generate LUA_PATH
+Date: Mon, 02 Oct 2017 08:26:25 +0000
+Message-ID: <29957.c333470818@nixpkgs.nixlore.dev>
+In-Reply-To: <29957@nixpkgs.nixlore.dev>
+References: <29957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30017#issuecomment-333470261
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29957#issuecomment-333470818
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see those message with vagrant 1.9.5 on NixOS, but I do with 2.0.0.
+true I moved it to a specific file in order to more quickly find it in vim.
+Pushed to https://github.com/teto/nixpkgs/tree/luafix
+Thanks for the help. I feel like I understand the idea (which I didn't 2 weeks ago) yet I can't complete it and it's very frustrating. All my hopes on you :)
