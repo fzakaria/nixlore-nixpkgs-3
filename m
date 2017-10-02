@@ -1,20 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hydra service fails to start in NixOS 17.09
-Date: Mon, 02 Oct 2017 19:53:57 +0000
-Message-ID: <30004.c333645913@nixpkgs.nixlore.dev>
-In-Reply-To: <30004@nixpkgs.nixlore.dev>
-References: <30004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: Properly wrap Git commands that are implemented in Perl.
+Date: Mon, 02 Oct 2017 20:06:05 +0000
+Message-ID: <30001.c333649190@nixpkgs.nixlore.dev>
+In-Reply-To: <30001@nixpkgs.nixlore.dev>
+References: <30001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30004#issuecomment-333645913
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30001#issuecomment-333649190
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I expect this is a problem that only occurs when upgrading (migration?)-- we have a test for Hydra on a clean configuration which seems to work when I try it locally.
+Ok. I agree that we might potentially have more maintenance down the road with the current approach but I am not sure if wrapping all the libexec programs is the right approach either. Another option would be to wrap the git binary itself and let it propagate the environment variables to the sub-programs.
 
-Can't find the hydra job that runs the tests but I'm sure it's there :).
-
-What postgres version did you use previously, and which is it using now?
-What's the status of the postgres service?
+Anyways, right now it's fixed, it will come back at the next upgrade of if it becomes too annoying to maintain.
