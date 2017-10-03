@@ -1,33 +1,39 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] exa: 0.7.0 -> 0.8.0, rustRegistry: 2017-09-10 -> 2017-10-03
-Date: Tue, 03 Oct 2017 10:20:15 +0000
-Message-ID: <30054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustRegistry: 2017-09-10 -> 2017-10-03
+Date: Tue, 03 Oct 2017 10:20:16 +0000
+Message-ID: <30054.patch.3a86e15461f4@nixpkgs.nixlore.dev>
+In-Reply-To: <30054@nixpkgs.nixlore.dev>
+References: <30054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30054/commits/3a86e15461f46a4cf8bdfa02bfc3e16fa6a9d17a
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/ogham/exa/releases/tag/v0.8.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/rust-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30054
-base-commit: 0b18fa4f09ab282f12e1b0cea1b1579d623b1bc4
+diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
+index 6c39d865ac21..a4fd5ca54ee2 100644
+--- a/pkgs/top-level/rust-packages.nix
++++ b/pkgs/top-level/rust-packages.nix
+@@ -7,13 +7,13 @@
+ { stdenv, fetchFromGitHub, git }:
+ 
+ stdenv.mkDerivation {
+-  name = "rustRegistry-2017-09-10";
++  name = "rustRegistry-2017-10-03";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "crates.io-index";
+-    rev = "2e573cbbb2db591ff9d46339910f21e35b21339f";
+-    sha256 = "0sgpc2aygmvyjb3kinzh83bj4j92ny18159alqb1x8w26wqmisfq";
++    rev = "f9e21955350caf67db45c4a4a38dbab2f2250bfc";
++    sha256 = "1yk0l0r9idn7crnnw44sig69kvvyq3ycv417s88hd16m1fpl5y77";
+   };
+   phases = [ "unpackPhase" "installPhase" ];
+   installPhase = ''
