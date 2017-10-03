@@ -1,15 +1,15 @@
-From: "cumber" <cumber@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lightdm does not "remember" user session
-Date: Sun, 20 Aug 2017 23:28:40 +0000
-Message-ID: <10349.c323618841@nixpkgs.nixlore.dev>
-In-Reply-To: <10349@nixpkgs.nixlore.dev>
-References: <10349@nixpkgs.nixlore.dev>
+Subject: Re: Idris won't find libgmp when linking compiled binaries
+Date: Tue, 03 Oct 2017 08:04:28 +0000
+Message-ID: <10450.c333769706@nixpkgs.nixlore.dev>
+In-Reply-To: <10450@nixpkgs.nixlore.dev>
+References: <10450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10349#issuecomment-323618841
-X-GitHub-Login: cumber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10450#issuecomment-333769706
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And this issue is back to affecting me too, now. It does give me a choice box, it's just sitting on "Other" (and there are no more options when I click on it), displaying a typeable username field underneath.
+any movement on this issue?
