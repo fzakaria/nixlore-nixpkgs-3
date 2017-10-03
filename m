@@ -1,32 +1,32 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gogs: Non-NixOS installations need manual rewriting of git hooks on upgrade
-Date: Tue, 03 Oct 2017 06:30:00 +0000
-Message-ID: <30048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Backport gogs fixes to NixOS 17.09
+Date: Tue, 03 Oct 2017 06:45:49 +0000
+Message-ID: <30049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30048
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30049
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-During regular usage `gogs` creates `git` hooks that look like this:
-```
-#!/nix/store/p4csf5alczckcj6j4byc211kpw6ir0kz-coreutils-8.26/bin/env bash
-"/nix/store/dbx6h0sa6z2jzd7jw2kyp5hygylhlv7p-gogs-0.9.113-bin/bin/gogs" update $1 $2 $3 --config=/home/gogs/custom/conf/app.ini'
-```
-This hard-coding of the installation directory of course leads to problems on an upgrade.
-While on NixOS this is solved by the [gogs service module](https://github.com/NixOS/nixpkgs/blob/9d841295f3da4e02d7b7e87fac86b25cd1081f36/nixos/modules/services/misc/gogs.nix#L227) as discussed [here](https://github.com/NixOS/nixpkgs/pull/19361#issuecomment-255535192), upgrading gogs on Non-NixOS means one manually has to run "Rewrite all update hooks of repositories (needed when custom config path is changed)" in the admin-Dashboard.
+###### Motivation for this change
+Seems like master has some nice improvements for gogs. Let's bring them to NixOS 17.09 (if they're tested). I haven't tested them myself yet.
 
+###### Things done
 
-
-## Technical details
-
-* System: openSUSE 12
-* Nix version: 1.11.7
-* Nixpkgs version: 17.09pre102922.22c2651
-* Sandboxing enabled: No
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30048
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30049
+base-commit: d0f0657ca06cc8cb239cb94f430b53bcdf755887
