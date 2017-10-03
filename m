@@ -1,71 +1,59 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gogs: avoid creating symlinks each run
-Date: Tue, 03 Oct 2017 06:45:52 +0000
-Message-ID: <30049.patch.7edb218ad2b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gogs: patch gogs to include default STATIC_ROOT_PATH
+Date: Tue, 03 Oct 2017 06:45:53 +0000
+Message-ID: <30049.patch.7e50632b720d@nixpkgs.nixlore.dev>
 In-Reply-To: <30049@nixpkgs.nixlore.dev>
 References: <30049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30049/commits/7edb218ad2b21209643ce420e6ff6803f1f99bc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30049/commits/7e50632b720dcf82c5d747dcf384fa52b32ce356
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d841295f3da4e02d7b7e87fac86b25cd1081f36)
+(cherry picked from commit 41c2fb3f25c31fa07ca990b35b5a0fa1980652a8)
 ---
- nixos/modules/services/misc/gogs.nix                  | 10 ++++++++++
- pkgs/applications/version-management/gogs/default.nix |  5 +----
- 2 files changed, 11 insertions(+), 4 deletions(-)
+ .../version-management/gogs/default.nix             |  7 +++++--
+ .../version-management/gogs/static-root-path.patch  | 13 +++++++++++++
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/version-management/gogs/static-root-path.patch
 
-diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
-index cf1fbc7bcfa9..f6d326e43d94 100644
---- a/nixos/modules/services/misc/gogs.nix
-+++ b/nixos/modules/services/misc/gogs.nix
-@@ -25,6 +25,7 @@ let
-     HTTP_ADDR = ${cfg.httpAddress}
-     HTTP_PORT = ${toString cfg.httpPort}
-     ROOT_URL = ${cfg.rootUrl}
-+    STATIC_ROOT_PATH = ${cfg.staticRootPath}
- 
-     [session]
-     COOKIE_NAME = session
-@@ -175,6 +176,13 @@ in
-         '';
-       };
- 
-+      staticRootPath = mkOption {
-+        type = types.str;
-+        default = "${pkgs.gogs.data}";
-+        example = "/var/lib/gogs/data";
-+        description = "Upper level of template and static files path.";
-+      };
-+
-       extraConfig = mkOption {
-         type = types.str;
-         default = "";
-@@ -195,6 +203,8 @@ in
-         runConfig = "${cfg.stateDir}/custom/conf/app.ini";
-         secretKey = "${cfg.stateDir}/custom/conf/secret_key";
-       in ''
-+        mkdir -p ${cfg.stateDir}
-+
-         # copy custom configuration and generate a random secret key if needed
-         ${optionalString (cfg.useWizard == false) ''
-           mkdir -p ${cfg.stateDir}/custom/conf
 diff --git a/pkgs/applications/version-management/gogs/default.nix b/pkgs/applications/version-management/gogs/default.nix
-index d37057583072..5553a759894a 100644
+index 5553a759894a..1522f348ca1a 100644
 --- a/pkgs/applications/version-management/gogs/default.nix
 +++ b/pkgs/applications/version-management/gogs/default.nix
-@@ -33,10 +33,7 @@ buildGoPackage rec {
-     cp -R $src/{public,templates} $data
+@@ -16,9 +16,12 @@ buildGoPackage rec {
+     sha256 = "1xn1b4dxf7r8kagps3yvp31zskfxn50k1gfic9abl4kjwpwk78c0";
+   };
  
-     wrapProgram $bin/bin/gogs \
--      --prefix PATH : ${makeBinPath [ bash git gzip openssh ]} \
--      --run 'export GOGS_WORK_DIR=''${GOGS_WORK_DIR:-$PWD}' \
--      --run 'mkdir -p "$GOGS_WORK_DIR" && cd "$GOGS_WORK_DIR"' \
--      --run "ln -fs $data/{public,templates} ."
-+      --prefix PATH : ${makeBinPath [ bash git gzip openssh ]}
-   '';
+-  patchPhase = ''
++  patches = [ ./static-root-path.patch ];
++
++  postPatch = ''
+     patchShebangs .
+-    '';
++    substituteInPlace pkg/setting/setting.go --subst-var data
++  '';
  
-   goPackagePath = "github.com/gogits/gogs";
+   nativeBuildInputs = [ makeWrapper ];
+ 
+diff --git a/pkgs/applications/version-management/gogs/static-root-path.patch b/pkgs/applications/version-management/gogs/static-root-path.patch
+new file mode 100644
+index 000000000000..9eaa72a0c85d
+--- /dev/null
++++ b/pkgs/applications/version-management/gogs/static-root-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/pkg/setting/setting.go b/pkg/setting/setting.go
++index f206592d..796da6ef 100644
++--- a/pkg/setting/setting.go
+++++ b/pkg/setting/setting.go
++@@ -474,7 +474,7 @@ func NewContext() {
++ 	LocalURL = sec.Key("LOCAL_ROOT_URL").MustString(string(Protocol) + "://localhost:" + HTTPPort + "/")
++ 	OfflineMode = sec.Key("OFFLINE_MODE").MustBool()
++ 	DisableRouterLog = sec.Key("DISABLE_ROUTER_LOG").MustBool()
++-	StaticRootPath = sec.Key("STATIC_ROOT_PATH").MustString(workDir)
+++	StaticRootPath = sec.Key("STATIC_ROOT_PATH").MustString("@data@")
++ 	AppDataPath = sec.Key("APP_DATA_PATH").MustString("data")
++ 	EnableGzip = sec.Key("ENABLE_GZIP").MustBool()
++ 
