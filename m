@@ -1,25 +1,34 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: Fix locale problem on NixOS
-Date: Tue, 03 Oct 2017 18:32:26 +0000
-Message-ID: <30064.rc142484949@nixpkgs.nixlore.dev>
-In-Reply-To: <30064.rc142479706@nixpkgs.nixlore.dev>
-References: <30064@nixpkgs.nixlore.dev> <30064.rc142479706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brscan4: 0.4.4-2 -> 0.4.4-4
+Date: Tue, 03 Oct 2017 18:33:58 +0000
+Message-ID: <30065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30064#discussion_r142484949
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30065
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-> @@ -22,6 +22,7 @@ in
->  
->      buildInputs = [ erlang rebar makeWrapper ];
->  
-> +    LOCALE_ARCHIVE = "${pkgs.glibcLocales}/lib/locale/locale-archive";
+###### Motivation for this change
+```console
+$ curl http://download.brother.com/welcome/dlf006645/brscan4-0.4.4-2.amd64.deb
+File not found."
+```
+###### Things done
 
-Build without this line: http://ix.io/AHh
-Build with this line: http://ix.io/AHl
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It definitely removes the warnings. I also inserted calls to `locale` in preBuild step and without this line the `locale` command were printout out warnings too. Can you suggest an alternative solution to get rid of the warnings?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30065
+base-commit: b465d9c1fff4e92d6790e10dafc6a578c44ac98e
