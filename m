@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caneda: git-2012-02-16 -> 0.3.1
-Date: Tue, 03 Oct 2017 20:52:55 +0000
-Message-ID: <30067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caneda: git-2012-02-16 -> 0.3.1
+Date: Tue, 03 Oct 2017 20:52:56 +0000
+Message-ID: <30067.patch.5bf645cde5ed@nixpkgs.nixlore.dev>
+In-Reply-To: <30067@nixpkgs.nixlore.dev>
+References: <30067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30067/commits/5bf645cde5ed853b5cef0ef9f612d6508cc58e26
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,25 +32,75 @@ making bundling them a bit useless and misleading.
 
 caneda also now requires qt5 and doesn't appear to require
 either libxml2 or libxslt.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/electronics/caneda/default.nix    | 41 ++++++-------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 13 insertions(+), 30 deletions(-)
 
-I don't believe anything depends on this (judging by grep'ing for "caneda"), kicking off a nox-review to be super-sure :).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30067
-base-commit: 05ab1e0e48896063810cf6658847a9e6a5a4c454
+diff --git a/pkgs/applications/science/electronics/caneda/default.nix b/pkgs/applications/science/electronics/caneda/default.nix
+index 2d6b12a5bb02..8f81a03044be 100644
+--- a/pkgs/applications/science/electronics/caneda/default.nix
++++ b/pkgs/applications/science/electronics/caneda/default.nix
+@@ -1,37 +1,20 @@
+-{stdenv, fetchgit, qt4, cmake, libxml2, libxslt}:
+-
+-let
+-
+-  srcComponents = fetchgit {
+-    url = git://caneda.git.sourceforge.net/gitroot/caneda/components;
+-    rev = "34cd36b620e0dfc57ba2d2b6168734ea9a2cfa9a";
+-    sha256 = "840f07921eecbf10e38e44e5c61c716295a16c98fbb75016d9a44e7dfee40e59";
+-  };
+-
+-in
++{stdenv, fetchFromGitHub, cmake, qtbase, qttools, qtsvg, qwt }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "caneda-git-2012-02-16";
+-
+-  src = fetchgit {
+-    url = git://caneda.git.sourceforge.net/gitroot/caneda/caneda;
+-    rev = "fff9e2f7988fe5d062548cafeda1e5cd660769d1";
+-    sha256 = "dfbcac97f5a1b41ad9a63392394f37fb294cbf78c576673c9bc4a5370957b2c8";
++  name = "caneda-${version}";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "Caneda";
++    repo = "Caneda";
++    rev = version;
++    sha256 = "0hx8qid50j9xvg2kpbpqmbdyakgyjn6m373m1cvhp70v2gp1v8l2";
+   };
+ 
+-  hardeningDisable = [ "format" ];
+-
+-  buildInputs = [ cmake qt4 libxml2 libxslt ];
+-
+-  patches = [
+-    ./gcc6.patch
+-  ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ qtbase qttools qtsvg qwt ];
+ 
+-  postInstall = ''
+-    mkdir $out/share/caneda/components
+-    cp -R ${srcComponents}/* $out/share/caneda/components
+-    chmod u+w -R $out/share/caneda/components
+-  '';
++  enableParallelBuilding = true;
+ 
+   meta = {
+     description = "Open source EDA software focused on easy of use and portability";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab28e79c2356..e9ff87d5e602 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18618,7 +18618,7 @@ with pkgs;
+ 
+   eagle = callPackage ../applications/science/electronics/eagle { };
+ 
+-  caneda = callPackage ../applications/science/electronics/caneda { };
++  caneda = libsForQt5.callPackage ../applications/science/electronics/caneda { };
+ 
+   geda = callPackage ../applications/science/electronics/geda {
+     guile = guile_2_0;
