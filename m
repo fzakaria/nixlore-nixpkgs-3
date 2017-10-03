@@ -1,15 +1,15 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please add 17.09 AMIs
-Date: Tue, 03 Oct 2017 15:27:39 +0000
-Message-ID: <29976.c333878865@nixpkgs.nixlore.dev>
-In-Reply-To: <29976@nixpkgs.nixlore.dev>
-References: <29976@nixpkgs.nixlore.dev>
+Subject: Re: ldap doesn't respect ca-bundle for TLS verification
+Date: Tue, 03 Oct 2017 16:14:51 +0000
+Message-ID: <30013.c333893365@nixpkgs.nixlore.dev>
+In-Reply-To: <30013@nixpkgs.nixlore.dev>
+References: <30013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29976#issuecomment-333878865
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30013#issuecomment-333893365
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @edolstra!
+Not sure what I was doing wrong, but `ldapsearch` works this morning...
