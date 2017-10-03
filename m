@@ -1,45 +1,32 @@
-From: "Matthew Pickering" <matthewtpickering@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Remove whitespace
-Date: Tue, 03 Oct 2017 22:07:45 +0000
-Message-ID: <30068.patch.c8763ddc8720@nixpkgs.nixlore.dev>
-In-Reply-To: <30068@nixpkgs.nixlore.dev>
-References: <30068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcolor3: init at 2.2
+Date: Tue, 03 Oct 2017 22:24:30 +0000
+Message-ID: <30069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30068/commits/c8763ddc8720251c458276ad14e5bb3b4a628a0a
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30069
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/osm2xmap/default.nix | 4 ----
- pkgs/top-level/all-packages.nix             | 2 +-
- 2 files changed, 1 insertion(+), 5 deletions(-)
+###### Motivation for this change
+Fueh
 
-diff --git a/pkgs/applications/misc/osm2xmap/default.nix b/pkgs/applications/misc/osm2xmap/default.nix
-index 60401c412fc8..5787adef2a3e 100644
---- a/pkgs/applications/misc/osm2xmap/default.nix
-+++ b/pkgs/applications/misc/osm2xmap/default.nix
-@@ -31,8 +31,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ maintainers.mpickering ];
-     platforms = with stdenv.lib.platforms; linux;
-   };
--
--
- }
--
--
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0eb4d73bcb08..4f7fdba0f8dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10106,7 +10106,7 @@ with pkgs;
-       url = "https://github.com/jbeder/yaml-cpp/archive/release-0.3.0.tar.gz";
-       sha256 = "12aszqw6svwlnb6nzhsbqhz3c7vnd5ahd0k6xlj05w8lm83hx3db";
-       };
--    });
-+  });
- 
-   # interception-tools needs this. This should be removed when there is a new
-   # release of libyamlcpp, i.e. when the version of libyamlcpp is newer than
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30069
+base-commit: cd0655c181f066c48811bc09526d6ca9a1ff5919
