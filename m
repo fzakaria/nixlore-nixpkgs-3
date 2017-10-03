@@ -1,13 +1,13 @@
-From: "stumoss" <stumoss@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eclipse-plugin-vrapper: init at 0.72.0
-Date: Tue, 03 Oct 2017 08:15:58 +0000
-Message-ID: <29948.rc142337287@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2017 08:19:48 +0000
+Message-ID: <29948.rc142337979@nixpkgs.nixlore.dev>
 In-Reply-To: <29948.rc142003687@nixpkgs.nixlore.dev>
 References: <29948@nixpkgs.nixlore.dev> <29948.rc142003687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29948#discussion_r142337287
-X-GitHub-Login: stumoss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29948#discussion_r142337979
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    src = fetchzip {
 
-@vyp I'm not an expert on eclipse plugins (I just had an itch for vim compatible keybindings) but as far as I understand an update site is just the "Eclipse way" of packaging plugins. Essentially you generate a directory structure and xml file that describes the structure. This can then be pointed to from within eclipse's "Install New Software" menu. Eclipse will know how to install the software assuming you have packaged it correctly.
+@vyp Eclipse has this concept of an "update site" that it uses to download plugins (and check for updates). This is just a static web site having a special directory structure holding one or more plugins (in Java JAR files) and some meta files. For vrapper the update site seems to be here: http://vrapper.sourceforge.net/update-site/stable/ and the root file is typically called [site.xml](http://vrapper.sourceforge.net/update-site/stable/site.xml). To install plugins through Eclipse you can add the update site URL and Eclipse will let you install any plugins found there.
 
-I believe [this link](https://help.eclipse.org/neon/index.jsp?topic=%2Forg.eclipse.pde.doc.user%2Fconcepts%2Fupdate_site.htm) might help describe it better than I can.
+Fortunately for us, many plugin authors also provide the update site as a downloadable ZIP file and the support code in [plugins.nix](https://github.com/NixOS/nixpkgs/blob/5562181d325cfe5eb2fcd4eca49f028f2991171a/pkgs/applications/editors/eclipse/plugins.nix#L45-L82) knows about the directory structure and can install plugins from this downloaded update site.
+
+As a consequence we have that the Eclipse plugins in NixOS are all installed as prebuilt JARs. None of them are built from source and therefore one typically wouldn't set the derivation `src` to download the plugin source code (like using `fetchFromGitHub`).
