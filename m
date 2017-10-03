@@ -1,17 +1,25 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitlab service does not work in NixOS 17.09
-Date: Tue, 03 Oct 2017 19:45:22 +0000
-Message-ID: <30059.c333956512@nixpkgs.nixlore.dev>
-In-Reply-To: <30059@nixpkgs.nixlore.dev>
-References: <30059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitlab: fix gitlab service
+Date: Tue, 03 Oct 2017 20:25:10 +0000
+Message-ID: <30066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30059#issuecomment-333956512
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30066
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report! This is indeed unfortunate. We had to fix Gitlab due to an update right before the release and forgot to update the documentation and check a fresh install.
+Fix GitLab service and update documentation.
 
-A PR would be really awesome! Otherwise we would also fix this soon.
+###### Motivation for this change
+
+See #30059.
+
+###### Things done
+
+Tested GitLab service in a fresh install using NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30066
+base-commit: eb59961855cf2c76aa4016c33323931d1d760445
