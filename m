@@ -1,39 +1,86 @@
 From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rustRegistry: 2017-09-10 -> 2017-10-03
-Date: Tue, 03 Oct 2017 10:20:16 +0000
-Message-ID: <30054.patch.3a86e15461f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] exa: 0.7.0 -> 0.8.0
+Date: Tue, 03 Oct 2017 10:20:17 +0000
+Message-ID: <30054.patch.61c4ff5c31a4@nixpkgs.nixlore.dev>
 In-Reply-To: <30054@nixpkgs.nixlore.dev>
 References: <30054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30054/commits/3a86e15461f46a4cf8bdfa02bfc3e16fa6a9d17a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30054/commits/61c4ff5c31a4b583924d86be380efef7ef1d132f
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/exa/default.nix | 36 +++++----------------------------
+ 1 file changed, 5 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index 6c39d865ac21..a4fd5ca54ee2 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,13 +7,13 @@
- { stdenv, fetchFromGitHub, git }:
+diff --git a/pkgs/tools/misc/exa/default.nix b/pkgs/tools/misc/exa/default.nix
+index 110125727bf0..488f7482b154 100644
+--- a/pkgs/tools/misc/exa/default.nix
++++ b/pkgs/tools/misc/exa/default.nix
+@@ -2,34 +2,17 @@
  
- stdenv.mkDerivation {
--  name = "rustRegistry-2017-09-10";
-+  name = "rustRegistry-2017-10-03";
+ with rustPlatform;
+ 
+-let
+-  # check for updates
+-  zoneinfo_compiled = fetchFromGitHub {
+-    owner = "rust-datetime";
+-    repo = "zoneinfo-compiled";
+-    rev = "f56921ea5e9f7cf065b1480ff270a1757c1f742f";
+-    sha256 = "1xmw7c5f5n45lkxnyxp4llfv1bnqhc876w98165ccdbbiylfkw26";
+-  };
+-  cargoPatch = ''
+-    # use non-git dependencies
+-    patch Cargo.toml <<EOF
+-    46c46
+-    < git = "https://github.com/rust-datetime/zoneinfo-compiled.git"
+-    ---
+-    > path = "${zoneinfo_compiled}"
+-    EOF
+-  '';
+-in buildRustPackage rec {
++buildRustPackage rec {
+   name = "exa-${version}";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+-  depsSha256 = "0j320hhf2vqaha137pjj4pyiw6d3p5h3nhy3pl9vna1g5mnl1sn7";
++  depsSha256 = "0yz41prkjs5rmvdhr9k58a52l7hvwy5mfg8rcpsq4ybgf601lja2";
  
    src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "crates.io-index";
--    rev = "2e573cbbb2db591ff9d46339910f21e35b21339f";
--    sha256 = "0sgpc2aygmvyjb3kinzh83bj4j92ny18159alqb1x8w26wqmisfq";
-+    rev = "f9e21955350caf67db45c4a4a38dbab2f2250bfc";
-+    sha256 = "1yk0l0r9idn7crnnw44sig69kvvyq3ycv417s88hd16m1fpl5y77";
+     owner = "ogham";
+     repo = "exa";
+     rev = "v${version}";
+-    sha256 = "0i9psgna2wwv9qyw9cif4qznqiyi16vl763hpm2yr195aj700339";
++    sha256 = "0jy11a3xfnfnmyw1kjmv4ffavhijs8c940kw24vafklnacx5n88m";
    };
-   phases = [ "unpackPhase" "installPhase" ];
-   installPhase = ''
+ 
+   nativeBuildInputs = [ cmake pkgconfig perl ];
+@@ -38,15 +21,6 @@ in buildRustPackage rec {
+   # Some tests fail, but Travis ensures a proper build
+   doCheck = false;
+ 
+-  cargoUpdateHook = ''
+-    ${cargoPatch}
+-  '';
+-  cargoDepsHook = ''
+-    pushd $sourceRoot
+-    ${cargoPatch}
+-    popd
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "Replacement for 'ls' written in Rust";
+     longDescription = ''
+@@ -57,7 +31,7 @@ in buildRustPackage rec {
+       for a directory, or recursing into directories with a tree view. exa is
+       written in Rust, so it’s small, fast, and portable.
+     '';
+-    homepage = http://the.exa.website;
++    homepage = https://the.exa.website;
+     license = licenses.mit;
+     maintainer = [ maintainers.ehegnes ];
+   };
