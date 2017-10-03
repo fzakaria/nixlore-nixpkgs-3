@@ -1,27 +1,33 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Update Boost to 1.65 and make it default
-Date: Tue, 03 Oct 2017 00:10:19 +0000
-Message-ID: <29814.rc142286783@nixpkgs.nixlore.dev>
-In-Reply-To: <29814.rc141998077@nixpkgs.nixlore.dev>
-References: <29814@nixpkgs.nixlore.dev> <29814.rc141998077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vala: add 0.38.0
+Date: Tue, 03 Oct 2017 00:32:49 +0000
+Message-ID: <30043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29814#discussion_r142286783
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30043
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-> @@ -1,20 +1,20 @@
-> [...]
->    ginVer = "1.5";
->    gwtVer = "2.7.0";
->  in
->  stdenv.mkDerivation rec {
->    name = "RStudio-${version}";
->  
-> -  buildInputs = [ cmake boost163 zlib openssl R qt5.full qt5.qtwebkit qt5.qtwebchannel libuuid unzip ant jdk makeWrapper pandoc ];
-> +  buildInputs = [ cmake boost zlib openssl R qt5.full qt5.qtwebkit qt5.qtwebchannel libuuid unzip ant jdk makeWrapper pandoc ];
+###### Motivation for this change
+Update for software that requires newer version of Vala.
 
-Good idea, done.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Successfully compiled deja-dup with the compiler
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30043
+base-commit: b8288f137f9d12e757bde925933691fd7a845e22
