@@ -1,15 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] webos: init novacom, novacomd, cmake-modules; add nixos service
-Date: Tue, 03 Oct 2017 13:43:43 +0000
-Message-ID: <30057.c333846064@nixpkgs.nixlore.dev>
-In-Reply-To: <30057@nixpkgs.nixlore.dev>
-References: <30057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.tensorflow: repair cuda-dependent variant
+Date: Tue, 03 Oct 2017 13:56:26 +0000
+Message-ID: <30058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30057#issuecomment-333846064
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30058
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The expressions work on 17.09 (it's how I'm running this currently)-- might this be cherry-picked onto 17.09?
+merge the outputs of cudatoolkit locally in the tensorflow
+derivation, using symlinkJoin
+
+Fixes #29798
+
+###### Motivation for this change
+
+See #29798
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30058
+base-commit: d43b06a7c4096aaaa60a4c10a486460136b6fdd1
