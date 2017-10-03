@@ -1,19 +1,17 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: 2.77->2.78
-Date: Tue, 03 Oct 2017 04:31:33 +0000
-Message-ID: <30040.c333736017@nixpkgs.nixlore.dev>
-In-Reply-To: <30040@nixpkgs.nixlore.dev>
-References: <30040@nixpkgs.nixlore.dev>
+Subject: Re: Packaging up CLING (or dealing with multiple external sources in a single package)
+Date: Tue, 03 Oct 2017 04:31:37 +0000
+Message-ID: <29661.c333736025@nixpkgs.nixlore.dev>
+In-Reply-To: <29661@nixpkgs.nixlore.dev>
+References: <29661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30040#issuecomment-333736017
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29661#issuecomment-333736025
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is this diff possible? I already pushed this: 2f188ff. Also backported to 17.09 and 17.03.
+Another thing is that specifying llvm as a dependency for a cling expression doesn't bring in the llvm source. Only the headers and shared objects. I wonder if there's plans to address "source" packages.
 
-Looks like I based my commit on the 2 days old master. And your commit is made 13 hours ago. I thought I pulled recent master before making a patch, but apparently I didn't.
-
-Anyway, thanks for a quick patch!
+However it looks like cling uses it down llvm fork and branch with special patches for cling.
