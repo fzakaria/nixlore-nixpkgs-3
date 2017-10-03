@@ -1,15 +1,15 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beam.packages.erlangR20.elixir warning: latin1 encoding vs. utf8
-Date: Tue, 03 Oct 2017 16:45:50 +0000
-Message-ID: <30047.c333906491@nixpkgs.nixlore.dev>
-In-Reply-To: <30047@nixpkgs.nixlore.dev>
-References: <30047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: 0.23.0 -> 0.23.1
+Date: Tue, 03 Oct 2017 17:29:14 +0000
+Message-ID: <29966.c333918955@nixpkgs.nixlore.dev>
+In-Reply-To: <29966@nixpkgs.nixlore.dev>
+References: <29966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30047#issuecomment-333906491
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29966#issuecomment-333918955
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to reproduce this on NixOS machine: http://ix.io/AHh
+`llvm_5` has been merged into master two days ago. Maybe we can try `llvm_5` with [llvm5 patch](https://github.com/crystal-lang/crystal/commit/3d48a9628d57cea739f30583fa6092aa9dd90be3) provided by upstream?
