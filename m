@@ -1,121 +1,149 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pykms: init at 20170719
-Date: Tue, 03 Oct 2017 07:01:03 +0000
-Message-ID: <30050.patch.62e73a75f120@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pykms: nixos module
+Date: Tue, 03 Oct 2017 07:01:04 +0000
+Message-ID: <30050.patch.c640e790d5d4@nixpkgs.nixlore.dev>
 In-Reply-To: <30050@nixpkgs.nixlore.dev>
 References: <30050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30050/commits/62e73a75f120d1c4b28d9e32e539db1bc99d1f28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30050/commits/c640e790d5d4a1c31718e7c2643486db05dcaf07
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/pykms/default.nix | 82 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 +
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/tools/networking/pykms/default.nix
+ nixos/modules/misc/ids.nix            |  2 +
+ nixos/modules/module-list.nix         |  1 +
+ nixos/modules/services/misc/pykms.nix | 90 +++++++++++++++++++++++++++
+ 3 files changed, 93 insertions(+)
+ create mode 100644 nixos/modules/services/misc/pykms.nix
 
-diff --git a/pkgs/tools/networking/pykms/default.nix b/pkgs/tools/networking/pykms/default.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index cb75845baaf7..d9ca4a35e272 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -297,6 +297,7 @@
+       rslsync = 279;
+       minio = 280;
+       kanboard = 281;
++      pykms = 282;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+@@ -563,6 +564,7 @@
+       rslsync = 279;
+       minio = 280;
+       kanboard = 281;
++      pykms = 282;
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ee796242c1a2..121883b80b1f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -333,6 +333,7 @@
+   ./services/misc/parsoid.nix
+   ./services/misc/phd.nix
+   ./services/misc/plex.nix
++  ./services/misc/pykms.nix
+   ./services/misc/radarr.nix
+   ./services/misc/redmine.nix
+   ./services/misc/rippled.nix
+diff --git a/nixos/modules/services/misc/pykms.nix b/nixos/modules/services/misc/pykms.nix
 new file mode 100644
-index 000000000000..ba9bd762124b
+index 000000000000..897e856e2a2d
 --- /dev/null
-+++ b/pkgs/tools/networking/pykms/default.nix
-@@ -0,0 +1,82 @@
-+{ stdenv, fetchFromGitHub, python2Packages, writeText, writeScript
-+, coreutils, sqlite }:
++++ b/nixos/modules/services/misc/pykms.nix
+@@ -0,0 +1,90 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
 +
 +let
-+  dbSql = writeText "create_pykms_db.sql" ''
-+    CREATE TABLE clients(
-+      clientMachineId TEXT,
-+      machineName     TEXT,
-+      applicationId   TEXT,
-+      skuId           TEXT,
-+      licenseStatus   TEXT,
-+      lastRequestTime INTEGER,
-+      kmsEpid         TEXT,
-+      requestCount    INTEGER
-+    );
-+  '';
++  cfg = config.services.pykms;
 +
-+  dbScript = writeScript "create_pykms_db.sh" (with stdenv.lib; ''
-+    #!${stdenv.shell} -eu
++  home = "/var/lib/pykms";
 +
-+    db=$1
-+
-+    ${getBin coreutils}/bin/install -d $(dirname $db)
-+
-+    if [ ! -e $db ] ; then
-+      ${getBin sqlite}/bin/sqlite3 $db < ${dbSql}
-+    fi
-+  '');
-+
-+in python2Packages.buildPythonApplication rec {
-+  name = "pykms-${version}";
-+  version = "20170719";
-+
-+  src = fetchFromGitHub {
-+    owner  = "ThunderEX";
-+    repo   = "py-kms";
-+    rev    = "27355d88affd740330174a7c2bae9f50b9efce56";
-+    sha256 = "0cpywj73jmyijjc5hs3b00argjsdwpqzmhawbxkx3mc2l4sgzc88";
++  services = {
++    serviceConfig = {
++      Restart = "on-failure";
++      RestartSec = "10s";
++      StartLimitInterval = "1min";
++      PrivateTmp = true;
++      ProtectSystem = "full";
++      ProtectHome = true;
++    };
 +  };
 +
-+  propagatedBuildInputs = with python2Packages; [ argparse pytz ];
++in {
 +
-+  prePatch = ''
-+    siteDir=$out/${python2Packages.python.sitePackages}
++  options = {
++    services.pykms = rec {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether to enable the PyKMS service.";
++      };
 +
-+    substituteInPlace kmsBase.py \
-+      --replace "'KmsDataBase.xml'" "'$siteDir/KmsDataBase.xml'"
-+  '';
++      listenAddress = mkOption {
++        type = types.str;
++        default = "0.0.0.0";
++        description = "The IP address on which to listen.";
++      };
 +
-+  dontBuild = true;
++      port = mkOption {
++        type = types.int;
++        default = 1688;
++        description = "The port on which to listen.";
++      };
 +
-+  # there are no tests
-+  doCheck = false;
++      verbose = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Show verbose output.";
++      };
 +
-+  installPhase = ''
-+    runHook preInstall
++      openFirewallPort = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether the listening port should be opened automatically.";
++      };
++    };
++  };
 +
-+    mkdir -p $out/{bin,share/doc/pykms} $siteDir
++  config = mkIf cfg.enable {
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewallPort [ cfg.port ];
 +
-+    mv * $siteDir
-+    for b in client server ; do
-+      chmod 0755 $siteDir/$b.py
-+      makeWrapper ${python2Packages.python.interpreter} $out/bin/$b.py \
-+        --add-flags $siteDir/$b.py
-+    done
++    systemd.services = {
++      pykms = services // {
++        description = "Python KMS";
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = with pkgs; {
++          User = "pykms";
++          Group = "pykms";
++          ExecStartPre = "${getBin pykms}/bin/create_pykms_db.sh ${home}/clients.db";
++          ExecStart = "${getBin pykms}/bin/server.py ${optionalString cfg.verbose "--verbose"} ${cfg.listenAddress} ${toString cfg.port}";
++          WorkingDirectory = home;
++          MemoryLimit = "64M";
++        };
++      };
++    };
 +
-+    install -m755 ${dbScript} $out/bin/create_pykms_db.sh
++    users = {
++      extraUsers.pykms = {
++        name = "pykms";
++        group = "pykms";
++        home  = home;
++        createHome = true;
++        uid = config.ids.uids.pykms;
++        description = "PyKMS daemon user";
++      };
 +
-+    mv $siteDir/README.md $out/share/doc/pykms/
-+
-+    ${python2Packages.python.interpreter} -m compileall $siteDir
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Windows KMS (Key Management Service) server written in Python";
-+    homepage    = "https://forums.mydigitallife.info/threads/50234-Emulated-KMS-Servers-on-non-Windows-platforms/page2?p=840410&viewfull=1#post840410";
-+    license     = licenses.mit;
-+    maintainers = with maintainers; [ peterhoeg ];
++      extraGroups.pykms = {
++        gid = config.ids.gids.pykms;
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d87a483beef..dd3eef00f037 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19216,6 +19216,8 @@ with pkgs;
- 
-   pt = callPackage ../applications/misc/pt { };
- 
-+  pykms = callPackage ../tools/networking/pykms { };
-+
-   pyload = callPackage ../applications/networking/pyload {};
- 
-   uae = callPackage ../misc/emulators/uae { };
