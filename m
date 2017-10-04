@@ -1,38 +1,22 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwm: 1621 -> 1651
-Date: Wed, 04 Oct 2017 20:56:57 +0000
-Message-ID: <30097.patch.0ae2e5dcbce9@nixpkgs.nixlore.dev>
-In-Reply-To: <30097@nixpkgs.nixlore.dev>
-References: <30097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: Fix locale problem on NixOS
+Date: Wed, 04 Oct 2017 21:24:52 +0000
+Message-ID: <30064.rc142796875@nixpkgs.nixlore.dev>
+In-Reply-To: <30064.rc142479706@nixpkgs.nixlore.dev>
+References: <30064@nixpkgs.nixlore.dev> <30064.rc142479706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30097/commits/0ae2e5dcbce94392cce6e5f4f7d43b48c4d5f924
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30064#discussion_r142796875
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/jwm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
+> @@ -22,6 +22,7 @@ in
+>  
+>      buildInputs = [ erlang rebar makeWrapper ];
+>  
+> +    LOCALE_ARCHIVE = "${pkgs.glibcLocales}/lib/locale/locale-archive";
 
-diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
-index 83c4e6828e1d..fbea1d4e9a41 100644
---- a/pkgs/applications/window-managers/jwm/default.nix
-+++ b/pkgs/applications/window-managers/jwm/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "jwm-${version}";
--  version = "1621";
-+  version = "1651";
-   
-   src = fetchFromGitHub {
-     owner = "joewing";
-     repo = "jwm";
-     rev = "s${version}";
--    sha256 = "1cxi9yd3wwzhh06f6myk15cav7ayvzxdaxhvqb3570nwj21zlnsm";
-+    sha256 = "097wqipg1h7h19a5bqdx7iq60fkjrx2niwsgg1f8cfz106yhbp6q";
-   };
- 
-   nativeBuildInputs = [ pkgconfig automake autoconf libtool gettext which ];
+Done!
