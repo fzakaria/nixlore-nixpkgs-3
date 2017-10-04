@@ -1,27 +1,33 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fastlane: init at 2.60.1
-Date: Wed, 04 Oct 2017 07:58:57 +0000
-Message-ID: <30074.rc142603101@nixpkgs.nixlore.dev>
-In-Reply-To: <30074.patch.d7e454377fe8@nixpkgs.nixlore.dev>
-References: <30074@nixpkgs.nixlore.dev> <30074.patch.d7e454377fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin-classic: build with qt5
+Date: Wed, 04 Oct 2017 08:57:08 +0000
+Message-ID: <30075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30074#discussion_r142603101
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30075
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/fastlane/default.nix b/pkgs/tools/admin/fastlane/default.nix
-> @@ -0,0 +1,16 @@
-> [...]
-> +
-> +bundlerEnv rec {
-> +  inherit ruby;
-> +  pname = "fastlane";
-> +  gemdir = ./.;
-> +
-> +  meta = with lib; {
-> +    description = "fastlane is a tool for iOS and Android developers to automate tedious tasks like generating screenshots, dealing with provisioning profiles, and releasing your application.";
+###### Motivation for this change
 
-Description should not start with the package name and should probably be shorter. Maybe something like `"A tool to automate building and releasing iOS and Android apps"`? (You can set `longDescription` for longer descriptions if you'd like.)
+using qt5 for bitcoin-classic
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30075
+base-commit: 28bc4ef9e11021eb26aca6e1849033e3385a971f
