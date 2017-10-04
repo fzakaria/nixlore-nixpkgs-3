@@ -1,34 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_Dej=C3=A0_Dup:_init_at_36.1?=
-Date: Wed, 04 Oct 2017 19:51:35 +0000
-Message-ID: <30093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnome3.gnome_online_accounts: build with Vala bindings
+Date: Wed, 04 Oct 2017 19:51:36 +0000
+Message-ID: <30093.patch.ef6130fd7898@nixpkgs.nixlore.dev>
+In-Reply-To: <30093@nixpkgs.nixlore.dev>
+References: <30093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30093/commits/ef6130fd78984f703636374226c38531246a8370
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Just a backup utility plus some needed changes. Depends on #30043.
-
-Closes: #29955
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30093
-base-commit: 5c7cc53cb720cff0911bbb1c7846216d13d846a7
+diff --git a/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix b/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
+index 29f6ae3e860e..f2a23b63ea01 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, glib, libxslt, gtk, wrapGAppsHook
++{ stdenv, fetchurl, pkgconfig, vala, glib, libxslt, gtk, wrapGAppsHook
+ , webkitgtk, json_glib, rest, libsecret, dbus_glib, gnome_common
+ , telepathy_glib, intltool, dbus_libs, icu, glib_networking
+ , libsoup, docbook_xsl_ns, docbook_xsl, gnome3
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   buildInputs = [ pkgconfig glib libxslt gtk webkitgtk json_glib rest gnome_common wrapGAppsHook
+-                  libsecret dbus_glib telepathy_glib glib_networking intltool icu libsoup
++                  libsecret dbus_glib telepathy_glib glib_networking intltool icu libsoup vala
+                   docbook_xsl_ns docbook_xsl gnome3.defaultIconTheme ];
+ 
+   meta = with stdenv.lib; {
