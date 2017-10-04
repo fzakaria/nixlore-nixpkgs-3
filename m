@@ -1,16 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python "requests" package is not in scope for "influxdb" in NixOS 17.09
-Date: Wed, 04 Oct 2017 11:47:22 +0000
-Message-ID: <30053.c334130245@nixpkgs.nixlore.dev>
-In-Reply-To: <30053@nixpkgs.nixlore.dev>
-References: <30053@nixpkgs.nixlore.dev>
+Subject: Re: Add deja-dup
+Date: Wed, 04 Oct 2017 12:05:41 +0000
+Message-ID: <29955.c334134127@nixpkgs.nixlore.dev>
+In-Reply-To: <29955@nixpkgs.nixlore.dev>
+References: <29955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30053#issuecomment-334130245
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29955#issuecomment-334134127
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. I can't reproduce your issue
-2. https://github.com/barrucadu/nixfiles/blob/8eb210b3cb8aba5bb999be004ef7077358d447f6/hosts/lainonlife.nix#L158 is bad. You are setting `python3` in your copy of Nixpkgs to a specific Python environment. You shouldn't do that in the package set but e.g. in `environment.packages`
+Any errors? I saw 
+
+    Failed to execute child process “duplicity” (No such file or directory)
+
+and after I added duplicity, it was replaced by
+
+    Error calling StartServiceByName for org.freedesktop.PackageKit: Timeout was reached
+
+Since PackageKit does not have a working Nix backend yet (#21230), we ought to convince deja-dup developers to allow compiling deja-dup without PackageKit. It is better idea anyway, determinism-wise.
