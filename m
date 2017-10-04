@@ -1,22 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: Fix locale problem on NixOS
-Date: Wed, 04 Oct 2017 07:18:16 +0000
-Message-ID: <30064.rc142595866@nixpkgs.nixlore.dev>
-In-Reply-To: <30064.rc142479706@nixpkgs.nixlore.dev>
-References: <30064@nixpkgs.nixlore.dev> <30064.rc142479706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fastlane: init at 2.60.1
+Date: Wed, 04 Oct 2017 07:40:42 +0000
+Message-ID: <30074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30064#discussion_r142595866
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30074
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-> @@ -22,6 +22,7 @@ in
->  
->      buildInputs = [ erlang rebar makeWrapper ];
->  
-> +    LOCALE_ARCHIVE = "${pkgs.glibcLocales}/lib/locale/locale-archive";
+###### Motivation for this change
 
-You can make add conditionally depending on the platform using `stdenv.isLinux`.
+Add `fastlane` package
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30074
+base-commit: 28bc4ef9e11021eb26aca6e1849033e3385a971f
