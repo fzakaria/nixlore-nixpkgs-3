@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [NixOS] Fix + update `hardware.parallels` config option
-Date: Tue, 03 Oct 2017 01:49:12 +0000
-Message-ID: <27513.c333715777@nixpkgs.nixlore.dev>
-In-Reply-To: <27513@nixpkgs.nixlore.dev>
-References: <27513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pinentry: add GNOME frontend
+Date: Wed, 04 Oct 2017 00:20:35 +0000
+Message-ID: <27468.c334016411@nixpkgs.nixlore.dev>
+In-Reply-To: <27468@nixpkgs.nixlore.dev>
+References: <27468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27513#issuecomment-333715777
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27468#issuecomment-334016411
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this PR in a parallels VM. It built successfully and auto-resizing worked in plasma/kde after login.
+This breaks the gpg-agent user service for me. It seems there is some dbus stuff missing that the gnome3 version needs. Reverted 3f7e3db74426f658b4625505d262c1f7b288606d for now.
