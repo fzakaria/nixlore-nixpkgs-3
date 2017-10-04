@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "mgdelacroix" <mgdelacroix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport gogs fixes to NixOS 17.09
-Date: Wed, 04 Oct 2017 07:28:05 +0000
-Message-ID: <30049.merged.1507102085@nixpkgs.nixlore.dev>
-In-Reply-To: <30049@nixpkgs.nixlore.dev>
-References: <30049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpac: 0.5.0 -> 0.7.1
+Date: Wed, 04 Oct 2017 07:32:18 +0000
+Message-ID: <29745.c334072690@nixpkgs.nixlore.dev>
+In-Reply-To: <29745@nixpkgs.nixlore.dev>
+References: <29745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30049
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29745#issuecomment-334072690
+X-GitHub-Login: mgdelacroix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as 407c170d9fc8d96df3915ffb91c43b99b298b6e8.
+Thank you!
