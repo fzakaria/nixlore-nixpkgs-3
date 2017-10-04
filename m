@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: foundation (haskell) fails to build on Darwin
-Date: Wed, 04 Oct 2017 20:22:12 +0000
-Message-ID: <29724.closed.1507148532@nixpkgs.nixlore.dev>
-In-Reply-To: <29724@nixpkgs.nixlore.dev>
-References: <29724@nixpkgs.nixlore.dev>
+Subject: Re: gogs: Non-NixOS installations need manual rewriting of git hooks on upgrade
+Date: Wed, 04 Oct 2017 20:36:19 +0000
+Message-ID: <30048.c334281698@nixpkgs.nixlore.dev>
+In-Reply-To: <30048@nixpkgs.nixlore.dev>
+References: <30048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29724
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30048#issuecomment-334281698
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+That's a very keen observation. So the only next addition would be to have a cli version of 'rewrite all hooks'. I guess that's an issue for gogs and not so much for nixos.
