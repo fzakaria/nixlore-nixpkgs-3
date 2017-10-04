@@ -1,36 +1,34 @@
-From: "Tomas Hlavaty" <tom@logand.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbcl: 1.3.21 -> 1.4.0
+Subject: [PATCH 0/1] emby: 3.2.32.0 -> 3.2.33.0
 Date: Wed, 04 Oct 2017 18:41:30 +0000
-Message-ID: <30091.patch.4e7b34ac72bf@nixpkgs.nixlore.dev>
-In-Reply-To: <30091@nixpkgs.nixlore.dev>
-References: <30091@nixpkgs.nixlore.dev>
+Message-ID: <30092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30091/commits/4e7b34ac72bfa39a375de12a89447a3af2f04c03
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30092
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/sbcl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Many bugfixes: https://github.com/MediaBrowser/Emby/releases/tag/3.2.33.0
 
-diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-index 2ee7d2b7e113..85004767e582 100644
---- a/pkgs/development/compilers/sbcl/default.nix
-+++ b/pkgs/development/compilers/sbcl/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   name    = "sbcl-${version}";
--  version = "1.3.21";
-+  version = "1.4.0";
- 
-   src = fetchurl {
-     url    = "mirror://sourceforge/project/sbcl/sbcl/${version}/${name}-source.tar.bz2";
--    sha256 = "13hmavfmxsqp2s89aa6kljpgjm6c2063bgrz0maq1ms1y3052k38";
-+    sha256 = "0s87ax5hg9hz6b8kc9yrjckgz56s9iv96l2dcq216cbqkykrrm88";
-   };
- 
-   patchPhase = ''
+I also tested this commit on top of the current release-17.09 branch. Ready to be cherry-picked for backport in 17.09.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30092
+base-commit: dea58ce228e6f9686773745024eb844d8dc39fc3
