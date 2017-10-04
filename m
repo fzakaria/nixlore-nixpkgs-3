@@ -1,15 +1,15 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchpatch: allow callers to specify postFetch sensibly
-Date: Wed, 04 Oct 2017 01:41:11 +0000
-Message-ID: <30063.c334027410@nixpkgs.nixlore.dev>
-In-Reply-To: <30063@nixpkgs.nixlore.dev>
-References: <30063@nixpkgs.nixlore.dev>
+Subject: Re: jq unable to load libonig.dylib
+Date: Wed, 04 Oct 2017 01:45:06 +0000
+Message-ID: <30070.c334027937@nixpkgs.nixlore.dev>
+In-Reply-To: <30070@nixpkgs.nixlore.dev>
+References: <30070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30063#issuecomment-334027410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30070#issuecomment-334027937
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @orivej!
+I think @LnL7 fixed this already: https://github.com/NixOS/nixpkgs/commit/6c189c9e284b2c66efbf24d2b1ecf35d95eb6974
