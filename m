@@ -1,15 +1,32 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Wed, 04 Oct 2017 21:33:11 +0000
-Message-ID: <30088.c334295990@nixpkgs.nixlore.dev>
-In-Reply-To: <30088@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chirp: 20170311 -> 20170714
+Date: Wed, 04 Oct 2017 21:34:50 +0000
+Message-ID: <30099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#issuecomment-334295990
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30099
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that we should remove the nightly builds. However there's an alias for [`rustNightly`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix#L133) that causes an evaluation error.
+###### Motivation for this change
+Chirp was bothering me about updating. :)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30099
+base-commit: a426b96fcdcb4d93b5fa1aee0a6886fb7be5ecd2
