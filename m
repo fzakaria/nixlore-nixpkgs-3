@@ -1,40 +1,15 @@
-From: "adisbladis" <adis@blad.is>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ethereum: 1.7.0 -> 1.7.1
-Date: Wed, 04 Oct 2017 13:53:56 +0000
-Message-ID: <30084.patch.d8a35f03885e@nixpkgs.nixlore.dev>
-In-Reply-To: <30084@nixpkgs.nixlore.dev>
-References: <30084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fastlane: init at 2.60.1
+Date: Wed, 04 Oct 2017 14:02:23 +0000
+Message-ID: <30074.merged.1507125743@nixpkgs.nixlore.dev>
+In-Reply-To: <30074@nixpkgs.nixlore.dev>
+References: <30074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30084/commits/d8a35f03885e0475024f7c84410c86c323ffc986
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30074
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/go-ethereum.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/altcoins/go-ethereum.nix b/pkgs/applications/altcoins/go-ethereum.nix
-index 45c990d88a5f..279e767173a2 100644
---- a/pkgs/applications/altcoins/go-ethereum.nix
-+++ b/pkgs/applications/altcoins/go-ethereum.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "go-ethereum-${version}";
--  version = "1.7.0";
-+  version = "1.7.1";
-   goPackagePath = "github.com/ethereum/go-ethereum";
- 
-   # Fix for usb-related segmentation faults on darwin
-@@ -16,7 +16,7 @@ buildGoPackage rec {
-     owner = "ethereum";
-     repo = "go-ethereum";
-     rev = "v${version}";
--    sha256 = "0ybjaiyrfb320rab6a5r9iiqvkrcd8b2qvixzx0kjmc4a7l1q5zh";
-+    sha256 = "1rhqnqp2d951d4084z7dc07q0my4wd5401968a0nqj030a9vgng2";
-   };
- 
-   # Fix cyclic referencing on Darwin
+Merged into master as fca7a9af0f795695093738c71ccd528e1a8c86ac.
