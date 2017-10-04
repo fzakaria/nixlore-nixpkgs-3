@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform: 0.10.2 -> 0.10.7
-Date: Wed, 04 Oct 2017 21:14:14 +0000
-Message-ID: <30055.merged.1507151654@nixpkgs.nixlore.dev>
-In-Reply-To: <30055@nixpkgs.nixlore.dev>
-References: <30055@nixpkgs.nixlore.dev>
+Subject: Re: gogs: Non-NixOS installations need manual rewriting of git hooks on upgrade
+Date: Wed, 04 Oct 2017 21:15:44 +0000
+Message-ID: <30048.c334291788@nixpkgs.nixlore.dev>
+In-Reply-To: <30048@nixpkgs.nixlore.dev>
+References: <30048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30055
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30048#issuecomment-334291788
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a426b96fcdcb4d93b5fa1aee0a6886fb7be5ecd2.
+This is a one time operation (assuming a single gogs installation), so a cli version won't be very useful.
+
+However, looking at `git blame` it seems that gogs behaved like that for a long time. @knedlsepp , could you launch gogs in a new directory, create a repository and see if hooks point to a nix profile or to `/nix/store`?
