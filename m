@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: fix pgjwt test
-Date: Wed, 04 Oct 2017 10:57:49 +0000
-Message-ID: <29927.c334120344@nixpkgs.nixlore.dev>
-In-Reply-To: <29927@nixpkgs.nixlore.dev>
-References: <29927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/traefik create service
+Date: Wed, 04 Oct 2017 11:00:07 +0000
+Message-ID: <29865.c334120830@nixpkgs.nixlore.dev>
+In-Reply-To: <29865@nixpkgs.nixlore.dev>
+References: <29865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29927#issuecomment-334120344
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29865#issuecomment-334120830
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+followup: a3200348b7e68dbad12bf7056cce75917d3a4184
