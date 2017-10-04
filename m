@@ -1,17 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gogs: Non-NixOS installations need manual rewriting of git hooks on upgrade
-Date: Wed, 04 Oct 2017 21:15:44 +0000
-Message-ID: <30048.c334291788@nixpkgs.nixlore.dev>
-In-Reply-To: <30048@nixpkgs.nixlore.dev>
-References: <30048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoinarmory: build correctly from source, using *our* libs
+Date: Wed, 04 Oct 2017 21:53:58 +0000
+Message-ID: <29977.c334300832@nixpkgs.nixlore.dev>
+In-Reply-To: <29977@nixpkgs.nixlore.dev>
+References: <29977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30048#issuecomment-334291788
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29977#issuecomment-334300832
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a one time operation (assuming a single gogs installation), so a cli version won't be very useful.
+Uh-huh!
 
-However, looking at `git blame` it seems that gogs behaved like that for a long time. @knedlsepp , could you launch gogs in a new directory, create a repository and see if hooks point to a nix profile or to `/nix/store`?
+And also: if he modified general-purpose crypo libraries in place, then maybe this application should not be used for anything serious. :smiley:
