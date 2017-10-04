@@ -1,37 +1,34 @@
-From: "dupgit" <olivier.delhomme@free.fr>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jansson-2.9 -> jansson-2.10
-Date: Wed, 04 Oct 2017 20:24:43 +0000
-Message-ID: <30095.patch.9ed21ec54b57@nixpkgs.nixlore.dev>
-In-Reply-To: <30095@nixpkgs.nixlore.dev>
-References: <30095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snowman: 2017-07-22 -> 2017-08-13
+Date: Wed, 04 Oct 2017 20:33:23 +0000
+Message-ID: <30096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30095/commits/9ed21ec54b57d871a163f4a57ea479844bb530d6
-X-GitHub-Login: dupgit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30096
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version bump
----
- pkgs/development/libraries/jansson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Minor update but notably includes fix
+for breakage when using cmake 3.9
 
-diff --git a/pkgs/development/libraries/jansson/default.nix b/pkgs/development/libraries/jansson/default.nix
-index 70ed2d00fead..2fbb2e3948ce 100644
---- a/pkgs/development/libraries/jansson/default.nix
-+++ b/pkgs/development/libraries/jansson/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl}:
- 
- stdenv.mkDerivation rec {
--  name = "jansson-2.9";
-+  name = "jansson-2.10";
- 
-   src = fetchurl {
-     url = "http://www.digip.org/jansson/releases/${name}.tar.gz";
--    sha256 = "19fjgfwjfj99rqa3kf96x5rssj88siazggksgrikd6h4r9sd1l0a";
-+    sha256 = "0iv4rxsnamqm3ldpg7dyhjq0x9cp023nc7ac820jdd3pwb8ml8bq";
-   };
- 
-   meta = with stdenv.lib; {
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30096
+base-commit: 6972a3083367e1e45cbcacea19b4bc43b46b10db
