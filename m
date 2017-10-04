@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gogs: Non-NixOS installations need manual rewriting of git hooks on upgrade
-Date: Wed, 04 Oct 2017 22:23:16 +0000
-Message-ID: <30048.c334306813@nixpkgs.nixlore.dev>
-In-Reply-To: <30048@nixpkgs.nixlore.dev>
-References: <30048@nixpkgs.nixlore.dev>
+Subject: Re: beam.packages.erlangR20.elixir warning: latin1 encoding vs. utf8
+Date: Wed, 04 Oct 2017 22:25:47 +0000
+Message-ID: <30047.closed.1507155947@nixpkgs.nixlore.dev>
+In-Reply-To: <30047@nixpkgs.nixlore.dev>
+References: <30047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30048#issuecomment-334306813
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30047
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be done in the wrapper, with care not to rewrite hooks when Gogs is called from the hooks. However, patching Gogs to always rewrite hooks when it starts the web server seems better.
+Closed.
