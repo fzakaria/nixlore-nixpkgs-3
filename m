@@ -1,27 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcolor3: init at 2.2
-Date: Wed, 04 Oct 2017 12:40:29 +0000
-Message-ID: <30069.rc142657926@nixpkgs.nixlore.dev>
-In-Reply-To: <30069.rc142602114@nixpkgs.nixlore.dev>
-References: <30069@nixpkgs.nixlore.dev> <30069.rc142602114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] devpi-client: 2.7.0 -> 3.1.0rc1
+Date: Wed, 04 Oct 2017 12:44:40 +0000
+Message-ID: <30082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30069#discussion_r142657926
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30082
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gcolor3/default.nix b/pkgs/applications/graphics/gcolor3/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  configureScript = "./autogen.sh";
-> +
-> +  meta = {
-> +    description = "A simple color chooser written in GTK3";
-> +    homepage = https://hjdskes.github.io/projects/gcolor3/;
-> +    license = stdenv.lib.licenses.gpl2;
-> +    maintainers = with stdenv.lib.maintainers; [ jtojnar ];
-> +    platforms = stdenv.lib.platforms.unix;
+###### Motivation for this change
 
-Fixed.
+update devpi-client to the latest version.
+With this commit i also bump the version of devpi-common from 3.0.1 -> 3.2.0rc1 and enable tests for the package.
+Right now we cannot enable devpi-client tests because the devpi-server package is not yet packaged.
+
+###### Things done
+
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30082
+base-commit: cd0655c181f066c48811bc09526d6ca9a1ff5919
