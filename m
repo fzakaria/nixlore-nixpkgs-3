@@ -1,36 +1,33 @@
-From: "David Pflug" <david@tpflug.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirp: 20170311 -> 20170714
-Date: Wed, 04 Oct 2017 21:34:51 +0000
-Message-ID: <30099.patch.da9ebb826a02@nixpkgs.nixlore.dev>
-In-Reply-To: <30099@nixpkgs.nixlore.dev>
-References: <30099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: 1.8.3 -> 1.8.4
+Date: Wed, 04 Oct 2017 22:01:27 +0000
+Message-ID: <30100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30099/commits/da9ebb826a020db42f062b8aef400bea869e3a76
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30100
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/chirp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/chirp/default.nix b/pkgs/applications/misc/chirp/default.nix
-index 67d37489feb0..673ecdc85496 100644
---- a/pkgs/applications/misc/chirp/default.nix
-+++ b/pkgs/applications/misc/chirp/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "chirp-daily-${version}";
--  version = "20170311";
-+  version = "20170714";
- 
-   src = fetchurl {
-     url = "http://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${name}.tar.gz";
--    sha256 = "0mvj650vm3bfk94b174gl99fj4jigrx38f1iciz1cp3gn8hcrcpj";
-+    sha256 = "1pglsmc0pf50w7df4vv30z5hmdxy4aqjl3qrv8kfiax7rld21gcy";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+security release: https://groups.google.com/forum/m/#!topic/golang-nuts/sHfMg4gZNps
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30100
+base-commit: a426b96fcdcb4d93b5fa1aee0a6886fb7be5ecd2
