@@ -1,45 +1,38 @@
 From: "Peter Romfeld" <peter.romfeld.hk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add myself as maintainer
-Date: Wed, 04 Oct 2017 07:40:44 +0000
-Message-ID: <30074.patch.a9394e68a69e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Shorten description
+Date: Wed, 04 Oct 2017 07:40:45 +0000
+Message-ID: <30074.patch.d7e454377fe8@nixpkgs.nixlore.dev>
 In-Reply-To: <30074@nixpkgs.nixlore.dev>
 References: <30074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30074/commits/a9394e68a69e523edf760c1ae01a6ffb6c4dbdc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30074/commits/d7e454377fe80cae1280eee1b1bee787ce99ea0d
 X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                   | 1 +
- pkgs/tools/admin/fastlane/default.nix | 4 +++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/admin/fastlane/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 437fb0744025..d65bd719d81e 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -457,6 +457,7 @@
-   periklis = "theopompos@gmail.com";
-   pesterhazy = "Paulus Esterhazy <pesterhazy@gmail.com>";
-   peterhoeg = "Peter Hoeg <peter@hoeg.com>";
-+  peterromfeldhk = "Peter Romfeld <peter.romfeld.hk@gmail.com>";
-   peti = "Peter Simons <simons@cryp.to>";
-   philandstuff = "Philip Potter <philip.g.potter@gmail.com>";
-   phile314 = "Philipp Hausmann <nix@314.ch>";
 diff --git a/pkgs/tools/admin/fastlane/default.nix b/pkgs/tools/admin/fastlane/default.nix
-index 034ae0a9bf1e..c4810e3b51e7 100644
+index c4810e3b51e7..b9008c919bf3 100644
 --- a/pkgs/tools/admin/fastlane/default.nix
 +++ b/pkgs/tools/admin/fastlane/default.nix
-@@ -9,6 +9,8 @@ bundlerEnv rec {
-     description = "fastlane is a tool for iOS and Android developers to automate tedious tasks like generating screenshots, dealing with provisioning profiles, and releasing your application.";
-     homepage    = https://github.com/fastlane/fastlane;
-     license     = licenses.mit;
--    platforms   = with platforms; linux ++ darwin;
-+    maintainers = with maintainers; [
-+      peterromfeldhk
-+    ];
+@@ -6,10 +6,11 @@ bundlerEnv rec {
+   gemdir = ./.;
+ 
+   meta = with lib; {
+-    description = "fastlane is a tool for iOS and Android developers to automate tedious tasks like generating screenshots, dealing with provisioning profiles, and releasing your application.";
+-    homepage    = https://github.com/fastlane/fastlane;
+-    license     = licenses.mit;
+-    maintainers = with maintainers; [
++    description     = "A tool to automate building and releasing iOS and Android apps";
++    longDescription = "fastlane is a tool for iOS and Android developers to automate tedious tasks like generating screenshots, dealing with provisioning profiles, and releasing your application.";
++    homepage        = https://github.com/fastlane/fastlane;
++    license         = licenses.mit;
++    maintainers     = with maintainers; [
+       peterromfeldhk
+     ];
    };
- }
