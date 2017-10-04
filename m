@@ -1,27 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jwm: 1621 -> 1651
-Date: Wed, 04 Oct 2017 20:56:56 +0000
-Message-ID: <30097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jwm: 1621 -> 1651
+Date: Wed, 04 Oct 2017 20:56:57 +0000
+Message-ID: <30097.patch.0ae2e5dcbce9@nixpkgs.nixlore.dev>
+In-Reply-To: <30097@nixpkgs.nixlore.dev>
+References: <30097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30097/commits/0ae2e5dcbce94392cce6e5f4f7d43b48c4d5f924
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/30097
-base-commit: 6972a3083367e1e45cbcacea19b4bc43b46b10db
+ pkgs/applications/window-managers/jwm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
+index 83c4e6828e1d..fbea1d4e9a41 100644
+--- a/pkgs/applications/window-managers/jwm/default.nix
++++ b/pkgs/applications/window-managers/jwm/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jwm-${version}";
+-  version = "1621";
++  version = "1651";
+   
+   src = fetchFromGitHub {
+     owner = "joewing";
+     repo = "jwm";
+     rev = "s${version}";
+-    sha256 = "1cxi9yd3wwzhh06f6myk15cav7ayvzxdaxhvqb3570nwj21zlnsm";
++    sha256 = "097wqipg1h7h19a5bqdx7iq60fkjrx2niwsgg1f8cfz106yhbp6q";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig automake autoconf libtool gettext which ];
