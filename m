@@ -1,38 +1,15 @@
-From: "Yann Hodique" <hodiquey@vmware.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: 1.9 -> 1.9.1
-Date: Wed, 04 Oct 2017 22:01:55 +0000
-Message-ID: <30101.patch.ca685bb9a519@nixpkgs.nixlore.dev>
-In-Reply-To: <30101@nixpkgs.nixlore.dev>
-References: <30101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devtodo: init at 0.1.20
+Date: Wed, 04 Oct 2017 22:09:21 +0000
+Message-ID: <30090.merged.1507154961@nixpkgs.nixlore.dev>
+In-Reply-To: <30090@nixpkgs.nixlore.dev>
+References: <30090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30101/commits/ca685bb9a519eaee78e3c48eab00ef173db56be4
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30090
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.9.nix b/pkgs/development/compilers/go/1.9.nix
-index 49ac9feff806..a90985c2525a 100644
---- a/pkgs/development/compilers/go/1.9.nix
-+++ b/pkgs/development/compilers/go/1.9.nix
-@@ -25,13 +25,13 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.9";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "go";
-     rev = "go${version}";
--    sha256 = "06k66x387r93m7d3bd5yzwdm8f8xc43cdjfamqldfc1v8ngak0y9";
-+    sha256 = "1p226lgsmiwgcvmiakac9i08304cq5ick23vmsk1vjcsh6dvz9i3";
-   };
- 
-   # perl is used for testing go vet
+Merged into master as 050fa697cc4089e3f87ce6cfc331b2551e10ffb4.
