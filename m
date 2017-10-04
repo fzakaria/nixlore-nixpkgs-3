@@ -1,27 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "j-hao" <j-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pykms: init at 20170719 and corresponding NixOS module
-Date: Wed, 04 Oct 2017 02:26:24 +0000
-Message-ID: <30050.rc142569284@nixpkgs.nixlore.dev>
-In-Reply-To: <30050.rc142431217@nixpkgs.nixlore.dev>
-References: <30050@nixpkgs.nixlore.dev> <30050.rc142431217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt59.qtbase: fix darwin build so qtdeclarative can build
+Date: Wed, 04 Oct 2017 02:58:23 +0000
+Message-ID: <29812.c334037205@nixpkgs.nixlore.dev>
+In-Reply-To: <29812@nixpkgs.nixlore.dev>
+References: <29812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30050#discussion_r142569284
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29812#issuecomment-334037205
+X-GitHub-Login: j-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pykms/default.nix b/pkgs/tools/networking/pykms/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    rev    = "27355d88affd740330174a7c2bae9f50b9efce56";
-> +    sha256 = "0cpywj73jmyijjc5hs3b00argjsdwpqzmhawbxkx3mc2l4sgzc88";
-> +  };
-> +
-> +  propagatedBuildInputs = with python2Packages; [ argparse pytz ];
-> +
-> +  prePatch = ''
-> +    siteDir=$(toPythonPath $out)
-
-What's the difference?
+@LnL7 I'm having trouble to reproduce the error you saw. Can you let me know how to reproduce it?
