@@ -1,41 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snowman: 2017-07-22 -> 2017-08-13
-Date: Wed, 04 Oct 2017 20:33:24 +0000
-Message-ID: <30096.patch.31a903badada@nixpkgs.nixlore.dev>
-In-Reply-To: <30096@nixpkgs.nixlore.dev>
-References: <30096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jwm: 1621 -> 1651
+Date: Wed, 04 Oct 2017 20:56:56 +0000
+Message-ID: <30097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30096/commits/31a903badada6231b8c3310abc06b4e43c757f75
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30097
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor update but notably includes fix
-for breakage when using cmake 3.9
----
- pkgs/development/tools/analysis/snowman/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/development/tools/analysis/snowman/default.nix b/pkgs/development/tools/analysis/snowman/default.nix
-index f21e9bba3f7f..2caadfc62667 100644
---- a/pkgs/development/tools/analysis/snowman/default.nix
-+++ b/pkgs/development/tools/analysis/snowman/default.nix
-@@ -6,13 +6,13 @@ assert qtbase != null -> qt4 == null;
- 
- stdenv.mkDerivation rec {
-   name = "snowman-${version}";
--  version = "2017-07-22";
-+  version = "2017-08-13";
- 
-   src = fetchFromGitHub {
-     owner = "yegord";
-     repo = "snowman";
--    rev = "6c4d9cceb56bf2fd0f650313131a2240579d1bea";
--    sha256 = "1d0abh0fg637jksk7nl4yl54b4cadinj93qqvsm138zyx7h57xqf";
-+    rev = "cd9edcddf873fc40d7bcb1bb1eae815faedd3a03";
-+    sha256 = "10f3kd5m5xw7hqh92ba7dcczwbznxvk1qxg0yycqz7y9mfr2282n";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30097
+base-commit: 6972a3083367e1e45cbcacea19b4bc43b46b10db
