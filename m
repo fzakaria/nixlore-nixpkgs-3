@@ -1,40 +1,45 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] keybase: 1.0.30 -> 1.0.33
-Date: Wed, 04 Oct 2017 21:25:28 +0000
-Message-ID: <30098.patch.6581ad85c01b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kbfs: 20170922.f76290 -> 20171004.40555d
+Date: Wed, 04 Oct 2017 21:25:29 +0000
+Message-ID: <30098.patch.8c207e9f4611@nixpkgs.nixlore.dev>
 In-Reply-To: <30098@nixpkgs.nixlore.dev>
 References: <30098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30098/commits/6581ad85c01b91575d521af64677b13d1e743482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30098/commits/8c207e9f4611bdfc1733eccfff10742b16fdfe0c
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keybase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/kbfs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index 229a45b87314..049867afcd72 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/tools/security/kbfs/default.nix b/pkgs/tools/security/kbfs/default.nix
+index 7b3e7d99a437..ba024328ba5f 100644
+--- a/pkgs/tools/security/kbfs/default.nix
++++ b/pkgs/tools/security/kbfs/default.nix
+@@ -2,18 +2,18 @@
  
  buildGoPackage rec {
-   name = "keybase-${version}";
--  version = "1.0.30";
-+  version = "1.0.33";
+   name = "kbfs-${version}";
+-  version = "20170922.f76290";
++  version = "20171004.40555d";
  
-   goPackagePath = "github.com/keybase/client";
-   subPackages = [ "go/keybase" ];
-@@ -13,7 +13,7 @@ buildGoPackage rec {
-     owner  = "keybase";
-     repo   = "client";
-     rev    = "v${version}";
--    sha256 = "0vivc71xfi4y3ydd29b17qxzi10r3a1ppmjjws6vrs0gz58bz1j8";
-+    sha256 = "1zgvriyir2ga0p4ah9ia1sbl9ydnrnw5ggq4c1ya8gcfgn8vzdsf";
+   goPackagePath = "github.com/keybase/kbfs";
+-  subPackages = [ "kbfsfuse" ];
++  subPackages = [ "kbfsfuse" "kbfsgit/git-remote-keybase" ];
+ 
+   dontRenameImports = true;
+ 
+   src = fetchFromGitHub {
+     owner = "keybase";
+     repo = "kbfs";
+-    rev = "f76290f6e1a8cbaa6046980c67c548fbff9e123a";
+-    sha256 = "1v086wmc0hly4b91y6xndfdhj981n2yr6nnb3rl6f4kwx291ih54";
++    rev = "40555dbc9c93a05f3a82053860df30e45c7bd779";
++    sha256 = "08wj8fh1ja8kfzvbza5csy9mpfy39lifnzvfrnbj7vyyv88qc3h0";
    };
  
-   postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
+   buildFlags = [ "-tags production" ];
