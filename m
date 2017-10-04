@@ -1,17 +1,18 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sqldeveloper: 4.1.1 -> 17.2.0
-Date: Wed, 04 Oct 2017 03:45:01 +0000
-Message-ID: <29882.c334042323@nixpkgs.nixlore.dev>
-In-Reply-To: <29882@nixpkgs.nixlore.dev>
-References: <29882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/krb5: complete rewrite
+Date: Wed, 04 Oct 2017 06:23:27 +0000
+Message-ID: <30014.c334060824@nixpkgs.nixlore.dev>
+In-Reply-To: <30014@nixpkgs.nixlore.dev>
+References: <30014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29882#issuecomment-334042323
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30014#issuecomment-334060824
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes thats also used in sqldeveloper
+> Tests looks ok, but maybe launching a vm is not necessary. @Profpatsch do you have a better idea here?
 
-What I meant to ask was, wether we could point the user to the direct download link in the message (isntead of the one listing the download options)
+For service modules it’s kind of hard to test the correct functionality without a NixOS VM. :)
+If you want to test just the executable though, that could be done. Of course one can also mix.
