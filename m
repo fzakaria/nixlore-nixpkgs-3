@@ -1,22 +1,20 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: Fix locale problem on NixOS
-Date: Wed, 04 Oct 2017 16:34:07 +0000
-Message-ID: <30064.rc142723887@nixpkgs.nixlore.dev>
-In-Reply-To: <30064.rc142479706@nixpkgs.nixlore.dev>
-References: <30064@nixpkgs.nixlore.dev> <30064.rc142479706@nixpkgs.nixlore.dev>
+Subject: leksah doesnt build on master
+Date: Wed, 04 Oct 2017 16:43:18 +0000
+Message-ID: <30087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30064#discussion_r142723887
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30087
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-> @@ -22,6 +22,7 @@ in
->  
->      buildInputs = [ erlang rebar makeWrapper ];
->  
-> +    LOCALE_ARCHIVE = "${pkgs.glibcLocales}/lib/locale/locale-archive";
+i was able to make it successfully build by running the following
+```
+[clever@amd-nixos:~/apps/nixpkgs]$ nix-build -E 'with import ./. {}; leksah.override { ghcWithPackages = (haskellPackages.override { overrides = self: super: { ltk = haskell.lib.doJailbreak super.ltk; leksah-server = haskell.lib.dontCheck super.leksah-server; leksah = haskell.lib.doJailbreak super.leksah; }; }).ghcWithPackages; }'
+```
+it looks like `haskellPackages.ltk` and `haskellPackages.leksah` need to be jailbroken, and `haskellPackages.leksah-server` either needs tests fixed, or disabled
 
-@gleber sorry for the confusion, I was just suggesting to make it conditional with eg. `stdenv.lib.optionalString stdenv.isLinux` to avoid breaking the darwin build
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30087
