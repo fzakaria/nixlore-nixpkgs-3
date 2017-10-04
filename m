@@ -1,38 +1,28 @@
-From: "Peter Romfeld" <peter.romfeld.hk@gmail.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Shorten description
-Date: Wed, 04 Oct 2017 07:40:45 +0000
-Message-ID: <30074.patch.d7e454377fe8@nixpkgs.nixlore.dev>
-In-Reply-To: <30074@nixpkgs.nixlore.dev>
-References: <30074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcolor3: init at 2.2
+Date: Wed, 04 Oct 2017 07:53:44 +0000
+Message-ID: <30069.rc142602114@nixpkgs.nixlore.dev>
+In-Reply-To: <30069.patch.ed0146b237dd@nixpkgs.nixlore.dev>
+References: <30069@nixpkgs.nixlore.dev> <30069.patch.ed0146b237dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30074/commits/d7e454377fe80cae1280eee1b1bee787ce99ea0d
-X-GitHub-Login: peterromfeldhk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30069#discussion_r142602114
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/fastlane/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/graphics/gcolor3/default.nix b/pkgs/applications/graphics/gcolor3/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  configureScript = "./autogen.sh";
+> +
+> +  meta = {
+> +    description = "A simple color chooser written in GTK3";
+> +    homepage = https://hjdskes.github.io/projects/gcolor3/;
+> +    license = stdenv.lib.licenses.gpl2;
+> +    maintainers = with stdenv.lib.maintainers; [ jtojnar ];
+> +    platforms = stdenv.lib.platforms.unix;
 
-diff --git a/pkgs/tools/admin/fastlane/default.nix b/pkgs/tools/admin/fastlane/default.nix
-index c4810e3b51e7..b9008c919bf3 100644
---- a/pkgs/tools/admin/fastlane/default.nix
-+++ b/pkgs/tools/admin/fastlane/default.nix
-@@ -6,10 +6,11 @@ bundlerEnv rec {
-   gemdir = ./.;
- 
-   meta = with lib; {
--    description = "fastlane is a tool for iOS and Android developers to automate tedious tasks like generating screenshots, dealing with provisioning profiles, and releasing your application.";
--    homepage    = https://github.com/fastlane/fastlane;
--    license     = licenses.mit;
--    maintainers = with maintainers; [
-+    description     = "A tool to automate building and releasing iOS and Android apps";
-+    longDescription = "fastlane is a tool for iOS and Android developers to automate tedious tasks like generating screenshots, dealing with provisioning profiles, and releasing your application.";
-+    homepage        = https://github.com/fastlane/fastlane;
-+    license         = licenses.mit;
-+    maintainers     = with maintainers; [
-       peterromfeldhk
-     ];
-   };
+It does not build on macOS: https://travis-ci.org/NixOS/nixpkgs/jobs/282964506
+You can limit the platforms to Linux.
