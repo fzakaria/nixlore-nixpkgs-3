@@ -1,22 +1,20 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt4 build fails during installPhase [Darwin]
-Date: Tue, 03 Oct 2017 19:58:58 +0000
-Message-ID: <28385.c333960168@nixpkgs.nixlore.dev>
-In-Reply-To: <28385@nixpkgs.nixlore.dev>
-References: <28385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: better tor config
+Date: Wed, 04 Oct 2017 13:35:01 +0000
+Message-ID: <28338.c334156806@nixpkgs.nixlore.dev>
+In-Reply-To: <28338@nixpkgs.nixlore.dev>
+References: <28338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28385#issuecomment-333960168
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28338#issuecomment-334156806
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[[build output](https://gist.githubusercontent.com/lukeadams/78007a6692944f4d772a6bf528c504ae/raw/c3379cf8fbcdbd03169df376cda215f6590a359e/nix-build_qtbuild.txt)] [[tree of $out](https://gist.githubusercontent.com/lukeadams/78007a6692944f4d772a6bf528c504ae/raw/c3379cf8fbcdbd03169df376cda215f6590a359e/tree_qtbuild.txt)]
-Here I overrode the installPhase with 
+I think this should have been in the release notes as a backwards incompatibility. When updating my Tor relay today from 17.03 to 17.09 I got
 ```
-installPhase = ''
-    make -j1 --ignore-errors install
-'';
+error: The option `services.tor.relay.role' is used but not defined.
 ```
-It generates the library directories in $out/lib, but doesn't copy contents over as seen in the tree output.
+
+Wasn't difficult to fix by adding a `role = "relay"` to my configuration but it took me by surprise.
