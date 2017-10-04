@@ -1,35 +1,37 @@
-From: "dupgit" <dupgit@users.noreply.github.com>
+From: "dupgit" <olivier.delhomme@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jansson-2.9 -> jansson-2.10
-Date: Wed, 04 Oct 2017 20:24:42 +0000
-Message-ID: <30095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jansson-2.9 -> jansson-2.10
+Date: Wed, 04 Oct 2017 20:24:43 +0000
+Message-ID: <30095.patch.9ed21ec54b57@nixpkgs.nixlore.dev>
+In-Reply-To: <30095@nixpkgs.nixlore.dev>
+References: <30095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30095/commits/9ed21ec54b57d871a163f4a57ea479844bb530d6
 X-GitHub-Login: dupgit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 version bump
-
-###### Motivation for this change
-
-2.10 has been released on 2 march 2017 (2.9 has been released in november 2016
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/jansson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30095
-base-commit: 66d4941afe2edc8e5287a70089c25464490114f0
+diff --git a/pkgs/development/libraries/jansson/default.nix b/pkgs/development/libraries/jansson/default.nix
+index 70ed2d00fead..2fbb2e3948ce 100644
+--- a/pkgs/development/libraries/jansson/default.nix
++++ b/pkgs/development/libraries/jansson/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "jansson-2.9";
++  name = "jansson-2.10";
+ 
+   src = fetchurl {
+     url = "http://www.digip.org/jansson/releases/${name}.tar.gz";
+-    sha256 = "19fjgfwjfj99rqa3kf96x5rssj88siazggksgrikd6h4r9sd1l0a";
++    sha256 = "0iv4rxsnamqm3ldpg7dyhjq0x9cp023nc7ac820jdd3pwb8ml8bq";
+   };
+ 
+   meta = with stdenv.lib; {
