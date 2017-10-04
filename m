@@ -1,28 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jq unable to load libonig.dylib
-Date: Tue, 03 Oct 2017 23:57:47 +0000
-Message-ID: <30070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: Add test
+Date: Wed, 04 Oct 2017 00:33:47 +0000
+Message-ID: <30060.c334018134@nixpkgs.nixlore.dev>
+In-Reply-To: <30060@nixpkgs.nixlore.dev>
+References: <30060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30070
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30060#issuecomment-334018134
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-41b43b201e23f5f1f2ac943d04b896de7ab860a9 appears to have broken the dynamic linking for `jq` under darwin
-
-```
-clever@DU075 ~ $ /nix/store/sra05q5m0hkspyaxjj1qk9d4zyvngdln-jq-1.5/bin/jq 
-dyld: Library not loaded: @executable_path/../lib/libonig.dylib
-  Referenced from: /nix/store/sra05q5m0hkspyaxjj1qk9d4zyvngdln-jq-1.5/bin/jq
-  Reason: image not found
-Trace/BPT trap: 5
-```
-
-cc @fpletz
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30070
+Well, `pkgs.mysql` is actually mariadb, so we're testing mariadb in the mysql test. So we don't need this test. This confusing situation needs some major cleanup for 18.03.
