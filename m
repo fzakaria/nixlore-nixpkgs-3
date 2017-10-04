@@ -1,37 +1,83 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] devpi-client: 2.7.0 -> 3.1.0rc1
-Date: Wed, 04 Oct 2017 12:44:40 +0000
-Message-ID: <30082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.devpi-common: 3.0.1 -> 3.2.0rc1
+Date: Wed, 04 Oct 2017 12:44:41 +0000
+Message-ID: <30082.patch.585a61711993@nixpkgs.nixlore.dev>
+In-Reply-To: <30082@nixpkgs.nixlore.dev>
+References: <30082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30082/commits/585a6171199356044a017f0f82be2e4ac844d1cf
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update devpi-client to the latest version.
-With this commit i also bump the version of devpi-common from 3.0.1 -> 3.2.0rc1 and enable tests for the package.
-Right now we cannot enable devpi-client tests because the devpi-server package is not yet packaged.
-
-###### Things done
-
-
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/devpi-common/default.nix   | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-------------
+ 2 files changed, 27 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/devpi-common/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30082
-base-commit: cd0655c181f066c48811bc09526d6ca9a1ff5919
+diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
+new file mode 100644
+index 000000000000..ad5f8fef8855
+--- /dev/null
++++ b/pkgs/development/python-modules/devpi-common/default.nix
+@@ -0,0 +1,26 @@
++{ pythonPackages }:
++
++with pythonPackages;buildPythonPackage rec {
++  pname = "devpi-common";
++  version = "3.2.0rc1";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1ws35g1r0j2xccsna4r6fc9a08przfi28kf9hciq3rmd6ndbr9c9";
++  };
++
++  propagatedBuildInputs = [ requests py ];
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    py.test
++  '';
++
++  meta = {
++    homepage = https://github.com/devpi/devpi;
++    description = "Utilities jointly used by devpi-server and devpi-client";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lewo makefu ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 327af2fb3307..a10f4e9830ab 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2355,25 +2355,7 @@ in {
+     };
+   };
+ 
+-  devpi-common = buildPythonPackage rec {
+-    name = "devpi-common";
+-    version = "3.0.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/d/devpi-common/devpi-common-${version}.tar.gz";
+-      sha256 = "0l3a7iyk596x6pvzg7604lzzi012qszr804fqn6f517zcy1xz23j";
+-    };
+-
+-    propagatedBuildInputs = [ self.requests self.py ];
+-
+-    meta = {
+-      homepage = https://bitbucket.org/hpk42/devpi;
+-      description = "Utilities jointly used by devpi-server and devpi-client";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ lewo makefu ];
+-    };
+-  };
+-
++  devpi-common = callPackage ../development/python-modules/devpi-common { };
+   # A patched version of buildout, useful for buildout based development on Nix
+   zc_buildout_nix = callPackage ../development/python-modules/buildout-nix { };
+ 
