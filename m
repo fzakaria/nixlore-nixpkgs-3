@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/traefik create service
-Date: Wed, 04 Oct 2017 10:53:31 +0000
-Message-ID: <29865.c334119422@nixpkgs.nixlore.dev>
-In-Reply-To: <29865@nixpkgs.nixlore.dev>
-References: <29865@nixpkgs.nixlore.dev>
+Subject: Re: Add deja-dup
+Date: Wed, 04 Oct 2017 10:56:43 +0000
+Message-ID: <29955.c334120104@nixpkgs.nixlore.dev>
+In-Reply-To: <29955@nixpkgs.nixlore.dev>
+References: <29955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29865#issuecomment-334119422
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29955#issuecomment-334120104
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your work on this module!
+See this [branch](https://github.com/NixOS/nixpkgs/compare/master...jtojnar:deja-dup?expand=1) for an expression that builds and library paths are fixed.
