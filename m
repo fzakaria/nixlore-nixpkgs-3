@@ -1,15 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing NixOS to replace Ubuntu
-Date: Thu, 05 Oct 2017 13:26:58 +0000
-Message-ID: <30119.c334464204@nixpkgs.nixlore.dev>
-In-Reply-To: <30119@nixpkgs.nixlore.dev>
-References: <30119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkt: 1.28.1 -> 1.29.0
+Date: Thu, 05 Oct 2017 13:48:50 +0000
+Message-ID: <30126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30119#issuecomment-334464204
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30126
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did a reinstall of NixOS on top of existing rootfs populated from a backup that included /home/bfo. Worked like charm.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30126
+base-commit: 77caf8f5f249d95ae0f3bc3d4e77ed2383ef74c2
