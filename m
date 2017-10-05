@@ -1,35 +1,62 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "tv" <tv@krebsco.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdeApplication: kill unused file kde-locale-5.nix
-Date: Thu, 05 Oct 2017 17:53:51 +0000
-Message-ID: <30132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdeApplication: kill unused file kde-locale-5.nix
+Date: Thu, 05 Oct 2017 17:53:52 +0000
+Message-ID: <30132.patch.86a6784fcaad@nixpkgs.nixlore.dev>
+In-Reply-To: <30132@nixpkgs.nixlore.dev>
+References: <30132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30132/commits/86a6784fcaad8a17e242b2d566ae70277b9ca3c7
 X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-kde-locale-5.nix isn't referenced anymore.
-
-There's a related discussion at https://github.com/NixOS/nixpkgs/commit/d7e9248debe66225bae1788c347bfe6c62e38a6e#commitcomment-24737410.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/kde-locale-5.nix | 24 ------------------------
+ pkgs/applications/kde/l10n.nix         |  1 -
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 pkgs/applications/kde/kde-locale-5.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30132
-base-commit: 9e754a6f86eefe47332031b63eb0088c76f8a985
+diff --git a/pkgs/applications/kde/kde-locale-5.nix b/pkgs/applications/kde/kde-locale-5.nix
+deleted file mode 100644
+index 76d601cbdc0f..000000000000
+--- a/pkgs/applications/kde/kde-locale-5.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-name: args:
+-
+-{ mkDerivation, cmake, extra-cmake-modules, gettext, kdoctools }:
+-
+-mkDerivation (args // {
+-  sname = "kde-l10n-${name}";
+-  name = "kde-l10n-${name}-qt5";
+-
+-  outputs = [ "out" ];
+-
+-  nativeBuildInputs =
+-    [ cmake extra-cmake-modules gettext kdoctools ]
+-    ++ (args.nativeBuildInputs or []);
+-
+-  preConfigure = ''
+-    sed -e 's/add_subdirectory(4)//' -i CMakeLists.txt
+-    ${args.preConfigure or ""}
+-  '';
+-
+-  preFixup = ''
+-    propagatedBuildInputs=
+-    propagatedNativeBuildInputs=
+-  '';
+-})
+diff --git a/pkgs/applications/kde/l10n.nix b/pkgs/applications/kde/l10n.nix
+index 403db98c0f35..10a8472d5a9e 100644
+--- a/pkgs/applications/kde/l10n.nix
++++ b/pkgs/applications/kde/l10n.nix
+@@ -3,7 +3,6 @@
+ let
+ 
+   kdeLocale4 = import ./kde-locale-4.nix;
+-  kdeLocale5 = import ./kde-locale-5.nix;
+ 
+ in
+ 
