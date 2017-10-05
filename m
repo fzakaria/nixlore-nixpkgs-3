@@ -1,24 +1,33 @@
-From: "Pauan" <Pauan@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incredibly ugly font rendering in NixOS when anti-aliasing is disabled
-Date: Thu, 05 Oct 2017 00:17:00 +0000
-Message-ID: <30085.c334325076@nixpkgs.nixlore.dev>
-In-Reply-To: <30085@nixpkgs.nixlore.dev>
-References: <30085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Mathematica: 11.0.1 -> 11.2.0
+Date: Thu, 05 Oct 2017 00:21:16 +0000
+Message-ID: <30106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30085#issuecomment-334325076
-X-GitHub-Login: Pauan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30106
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth I have finished compiling the patch, and I have confirmed that the patch completely fixes the problem!
+###### Motivation for this change
 
-Before: https://i.imgur.com/7TTNu20.png
-After: https://i.imgur.com/QXQJrRI.png
+Upgrade Mathematica to version 11.2.0.
 
-I have glorious, crystal-clear and crisp fonts again! Thank you so much!
+###### Things done
 
-This isn't a very good long-term solution, but for the moment I'm very happy.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-P.S. The fonts in Firefox's UI are still bad, but everything else is good, so I assume it's a Firefox-specific problem, and not related to Freetype.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30106
+base-commit: c42b878ed376182e0c3db0262388877d1445870b
