@@ -1,15 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mupdf: fix library linking
-Date: Thu, 05 Oct 2017 21:54:39 +0000
-Message-ID: <30071.c334602958@nixpkgs.nixlore.dev>
-In-Reply-To: <30071@nixpkgs.nixlore.dev>
-References: <30071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.16.1 -> 1.17.0
+Date: Thu, 05 Oct 2017 22:03:34 +0000
+Message-ID: <30139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30071#issuecomment-334602958
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30139
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Maybe I have not downloaded them, or maybe they were already cached by nixos cache servers, or maybe linuxfromscratch IPv6 is only temporarily down.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30139
+base-commit: dd9a4737636e818bc08077dd49a54a0da8bd0cea
