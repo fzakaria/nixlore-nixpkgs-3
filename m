@@ -1,37 +1,33 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/network-interfaces: assertion for too long interface names
-Date: Thu, 05 Oct 2017 13:58:20 +0000
-Message-ID: <30127.patch.6091e2aa3355@nixpkgs.nixlore.dev>
-In-Reply-To: <30127@nixpkgs.nixlore.dev>
-References: <30127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xautolock: rewrite and add some options
+Date: Thu, 05 Oct 2017 13:59:53 +0000
+Message-ID: <30128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30127/commits/6091e2aa3355ac0cab30ef024b9d977111d479d8
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30128
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/network-interfaces.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Things done
+- xautolock is now run as a user service
+- added the killer and killertime options to the module
+- added extraOptions for additional customization
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 8ce7b2d2cf36..1741d2c7e1f7 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -924,6 +924,14 @@ in
-       (flip map interfaces (i: {
-         assertion = i.subnetMask == null;
-         message = "The networking.interfaces.${i.name}.subnetMask option is defunct. Use prefixLength instead.";
-+      })) ++ (flip map interfaces (i: {
-+        # With the linux kernel, interface name length is limited by IFNAMSIZ
-+        # to 16 bytes, including the trailing null byte.
-+        # See include/linux/if.h in the kernel sources
-+        assertion = stringLength i.name < 16;
-+        message = ''
-+          The name of networking.interfaces."${i.name}" is too long, it needs to be less than 16 characters.
-+        '';
-       })) ++ (flip map slaveIfs (i: {
-         assertion = i.ip4 == [ ] && i.ipAddress == null && i.ip6 == [ ] && i.ipv6Address == null;
-         message = "The networking.interfaces.${i.name} must not have any defined ips when it is a slave.";
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+/cc @Ma27 @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30128
+base-commit: a7159d3cdae0fc8a38b2a3a24b0fc240ebf85d9b
