@@ -1,33 +1,31 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "michael bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dd-agent: fix multiple tags in the config file
-Date: Thu, 05 Oct 2017 22:36:22 +0000
-Message-ID: <30141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dd-agent: fix multiple tags in the config file
+Date: Thu, 05 Oct 2017 22:36:23 +0000
+Message-ID: <30141.patch.0ee6f8612ed1@nixpkgs.nixlore.dev>
+In-Reply-To: <30141@nixpkgs.nixlore.dev>
+References: <30141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30141/commits/0ee6f8612ed13a0b1aaf0b703db42785c7baf302
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-the tags must be seperated by comma+space not just comma
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/dd-agent/dd-agent.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30141
-base-commit: ac9550dca6810cf31854440fdffa10ec7769b084
+diff --git a/nixos/modules/services/monitoring/dd-agent/dd-agent.nix b/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
+index 8d3d4f2065ec..beaa2c01b298 100644
+--- a/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
++++ b/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
+@@ -23,7 +23,7 @@ let
+     # proxy_password: password
+ 
+     # tags: mytag0, mytag1
+-    ${optionalString (cfg.tags != null ) "tags: ${concatStringsSep "," cfg.tags }"}
++    ${optionalString (cfg.tags != null ) "tags: ${concatStringsSep ", " cfg.tags }"}
+ 
+     # collect_ec2_tags: no
+     # recent_point_threshold: 30
