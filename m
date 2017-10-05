@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fcitx-engines.rime: init at 0.3.2
-Date: Tue, 03 Oct 2017 15:07:17 +0000
-Message-ID: <29460.merged.1507043237@nixpkgs.nixlore.dev>
-In-Reply-To: <29460@nixpkgs.nixlore.dev>
-References: <29460@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
+Date: Thu, 05 Oct 2017 12:31:08 +0000
+Message-ID: <29392.c334450310@nixpkgs.nixlore.dev>
+In-Reply-To: <29392@nixpkgs.nixlore.dev>
+References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29460
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-334450310
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b465d9c1fff4e92d6790e10dafc6a578c44ac98e.
+Testing this out now, most things seem to work :) gnome-terminal however seems to require `vte-0.50.1` so had to bump from `0.50.0` to get it to compile.
