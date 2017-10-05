@@ -1,15 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emby: 3.2.32.0 -> 3.2.33.0
-Date: Thu, 05 Oct 2017 07:27:51 +0000
-Message-ID: <30092.c334381651@nixpkgs.nixlore.dev>
-In-Reply-To: <30092@nixpkgs.nixlore.dev>
-References: <30092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiotray-ng: init at 0.1.7
+Date: Thu, 05 Oct 2017 07:40:38 +0000
+Message-ID: <30105.rc142867413@nixpkgs.nixlore.dev>
+In-Reply-To: <30105.patch.b82fbeef683a@nixpkgs.nixlore.dev>
+References: <30105@nixpkgs.nixlore.dev> <30105.patch.b82fbeef683a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30092#issuecomment-334381651
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30105#discussion_r142867413
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Released in 3d84757e2bda0236f026a0fe16fa465a78969ffe
+> diff --git a/pkgs/applications/audio/radiotray-ng/default.nix b/pkgs/applications/audio/radiotray-ng/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  enableParallelBuilding = true;
+> +
+> +  doCheck = true;
+> +
+> +  checkPhase = "ctest";
+> +
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+
+The following two lines are already part of [wrapGAppsHook](https://github.com/NixOS/nixpkgs/blob/b14db2cddfb054c0ff46523fa95ba56153b230e0/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh).
