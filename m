@@ -1,15 +1,31 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "carlsverre" <carlsverre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system.stateVersion behavior undocumented when containers are used
-Date: Thu, 05 Oct 2017 00:48:11 +0000
-Message-ID: <30056.c334329145@nixpkgs.nixlore.dev>
-In-Reply-To: <30056@nixpkgs.nixlore.dev>
-References: <30056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dep: init at 0.3.1
+Date: Thu, 05 Oct 2017 01:19:01 +0000
+Message-ID: <30108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30056#issuecomment-334329145
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30108
+X-GitHub-Login: carlsverre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh crap, looks like I did same mistake! Probably using postgresql service without `system.stateVersion` should generate a warning or evaluation exception.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30108
+base-commit: 88fc0e461029c3e78efe13d652684669da9ec4cd
