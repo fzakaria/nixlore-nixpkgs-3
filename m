@@ -1,47 +1,53 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atom: 1.20.1 -> 1.21.0
-Date: Thu, 05 Oct 2017 14:13:06 +0000
-Message-ID: <30129.patch.62478eb61747@nixpkgs.nixlore.dev>
-In-Reply-To: <30129@nixpkgs.nixlore.dev>
-References: <30129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xautolock: rewrite and add some options
+Date: Thu, 05 Oct 2017 15:12:46 +0000
+Message-ID: <30128.c334496341@nixpkgs.nixlore.dev>
+In-Reply-To: <30128@nixpkgs.nixlore.dev>
+References: <30128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30129/commits/62478eb617474bed790aa2be30ad44de5a038ff5
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30128#issuecomment-334496341
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/atom/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ah this is the change we talked about some time ago?
+I'll definetely try tondo a review in the nsxt days:)
 
-diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index 8c77687d8758..33d78591151e 100644
---- a/pkgs/applications/editors/atom/default.nix
-+++ b/pkgs/applications/editors/atom/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "atom-${version}";
--  version = "1.20.1";
-+  version = "1.21.0";
- 
-   src = fetchurl {
-     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
--    sha256 = "0mr82m3yv18ljai3r4ncr65bqhjwxyf1si77iza4ijk5zv1llp7i";
-+    sha256 = "0xnja2jdjjryisxgyxhh8ik861snl9wdpmr3rjlnalfglghqqb5h";
-     name = "${name}.deb";
-   };
- 
-@@ -32,8 +32,8 @@ stdenv.mkDerivation rec {
-       --set-rpath "${atomEnv.libPath}" \
-       $out/share/atom/resources/app/apm/bin/node
- 
--    rm -f $out/share/atom/resources/app/node_modules/dugite/git/bin/git
--    ln -s ${pkgs.git}/bin/git $out/share/atom/resources/app/node_modules/dugite/git/bin/git
-+    rm -f $out/share/atom/resources/app.asar.unpacked/node_modules/dugite/git/bin/git
-+    ln -s ${pkgs.git}/bin/git $out/share/atom/resources/app.asar.unpacked/node_modules/dugite/git/bin/git
- 
-     find $out/share/atom -name "*.node" -exec patchelf --set-rpath "${atomEnv.libPath}:$out/share/atom" {} \;
- 
+> On 5. Oct 2017, at 4:00 PM, WilliButz <notifications@github.com> wrote:
+>
+> Things done
+>
+> xautolock is now run as a user service
+> added the killer and killertime options to the module
+> added extraOptions for additional customization
+>  Tested using sandboxing (nix.useSandbox on NixOS, or option build-use-sandbox in nix.conf on non-NixOS)
+> Built on platform(s)
+>  NixOS
+>  macOS
+>  Linux
+>  Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)
+>  Tested compilation of all pkgs that depend on this change using nix-shell -p nox --run "nox-review wip"
+>  Tested execution of all binary files (usually in ./result/bin/)
+>  Fits CONTRIBUTING.md.
+> /cc @Ma27 @fpletz
+>
+> You can view, comment on, or merge this pull request online at:
+>
+>   https://github.com/NixOS/nixpkgs/pull/30128
+>
+> Commit Summary
+>
+> nixos/xautolock: rewrite and add some options
+> File Changes
+>
+> M nixos/modules/services/x11/xautolock.nix (90)
+> Patch Links:
+>
+> https://github.com/NixOS/nixpkgs/pull/30128.patch
+> https://github.com/NixOS/nixpkgs/pull/30128.diff
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub, or mute the thread.
+>
