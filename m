@@ -1,46 +1,39 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] firefox: 55.0.3 -> 56.0.1, firefox-esr: 52.3.0esr -> 52.4.0esr [Critical security fixes]
-Date: Thu, 05 Oct 2017 23:43:07 +0000
-Message-ID: <30143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nspr: 4.15 -> 4.16
+Date: Thu, 05 Oct 2017 23:43:08 +0000
+Message-ID: <30143.patch.5ae175744af5@nixpkgs.nixlore.dev>
+In-Reply-To: <30143@nixpkgs.nixlore.dev>
+References: <30143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30143/commits/5ae175744af57dc5a002fc8902a7fcd0d488f860
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Critical security fixes
-- Firefox Screenshots
-- Address form autofill (en-US only)
-- Updated Preferences
-- Media opened in a background tab will not play until the tab is selected
-- Improved Send Tabs feature of Sync
-- Other improvements
-
-https://www.mozilla.org/en-US/security/advisories/mfsa2017-21/
-https://www.mozilla.org/en-US/firefox/56.0/releasenotes/
-
-Firefox now uses more Rust code. It generates bindings with Clang, but it fails if `cstddef` or other headers are in non-standard directories. So I added `-cxx-isystem` and `-isystem` to `ServoBindings.toml`.
-
-`pkg-config` script for NSS was provided as a patch, but NSS now have an official one. It still requires some `postInstall` script.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/nspr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30143
-base-commit: 0115dd351bbc81a16650c231eb8228f5dd98e9ab
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index c2aea07d102c..8f7bebf649c9 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl
+ , CoreServices ? null }:
+ 
+-let version = "4.15"; in
++let version = "4.16"; in
+ 
+ stdenv.mkDerivation {
+   name = "nspr-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "101dksqm1z0hzd7ap82ccbxjr48s6q3xhshdl81qkj6hqdmy1p97";
++    sha256 = "1l9wlnb9y0bzicv448jjl9kssqn044dc2qrkwzp4ll35fvch4ccv";
+   };
+ 
+   outputs = [ "out" "dev" ];
