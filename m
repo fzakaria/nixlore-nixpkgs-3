@@ -1,15 +1,35 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "dupgit" <dupgit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 7.5p1 -> 7.6p1
-Date: Thu, 05 Oct 2017 20:03:46 +0000
-Message-ID: <30137.c334576602@nixpkgs.nixlore.dev>
-In-Reply-To: <30137@nixpkgs.nixlore.dev>
-References: <30137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux 2.5 -> tmux 2.6
+Date: Thu, 05 Oct 2017 20:07:26 +0000
+Message-ID: <30138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30137#issuecomment-334576602
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30138
+X-GitHub-Login: dupgit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also cc @fadenb about an updated HPN patch
+Version bump
+
+###### Motivation for this change
+
+New version has been released today with a lot of few features and bug fixes.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30138
+base-commit: 3e5b594732a8c6642335f537faa95a6fcc3d9ec3
