@@ -1,26 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security.lockKernelModules hides(?) /boot device
-Date: Tue, 03 Oct 2017 13:44:52 +0000
-Message-ID: <29019.c333846414@nixpkgs.nixlore.dev>
-In-Reply-To: <29019@nixpkgs.nixlore.dev>
-References: <29019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-pomodoro: Update for compatibility with GNOME 3.24
+Date: Thu, 05 Oct 2017 23:35:17 +0000
+Message-ID: <28959.merged.1507246517@nixpkgs.nixlore.dev>
+In-Reply-To: <28959@nixpkgs.nixlore.dev>
+References: <28959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29019#issuecomment-333846414
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28959
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case anybody runs into issues with Docker (17.09-ce right now) with this:
-
-```
-boot.initrd.kernelModules = [
-  "bridge"
-  "br_netfilter"
-  "nf_nat"
-  "veth"
-  "xt_conntrack"
-  "xt_nat"
-];
-```
+Merged into master as 0115dd351bbc81a16650c231eb8228f5dd98e9ab.
