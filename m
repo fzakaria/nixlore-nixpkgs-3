@@ -1,31 +1,40 @@
-From: "carlsverre" <carlsverre@users.noreply.github.com>
+From: "Carl Sverre" <accounts@carlsverre.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keybase: 1.0.30 -> 1.0.33
-Date: Thu, 05 Oct 2017 01:20:08 +0000
-Message-ID: <30110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keybase: 1.0.30 -> 1.0.33
+Date: Thu, 05 Oct 2017 01:20:09 +0000
+Message-ID: <30110.patch.7d1d2c9344d8@nixpkgs.nixlore.dev>
+In-Reply-To: <30110@nixpkgs.nixlore.dev>
+References: <30110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30110/commits/7d1d2c9344d80a0257d8e613d93d358e6ffff218
 X-GitHub-Login: carlsverre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30110
-base-commit: c42b878ed376182e0c3db0262388877d1445870b
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index 229a45b87314..049867afcd72 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "keybase-${version}";
+-  version = "1.0.30";
++  version = "1.0.33";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/keybase" ];
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner  = "keybase";
+     repo   = "client";
+     rev    = "v${version}";
+-    sha256 = "0vivc71xfi4y3ydd29b17qxzi10r3a1ppmjjws6vrs0gz58bz1j8";
++    sha256 = "1zgvriyir2ga0p4ah9ia1sbl9ydnrnw5ggq4c1ya8gcfgn8vzdsf";
+   };
+ 
+   postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
