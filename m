@@ -1,17 +1,21 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: zsh-5.4.2 eats unterminated line in command output
-Date: Thu, 05 Oct 2017 10:45:32 +0000
-Message-ID: <30121.c334428860@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2017 10:46:51 +0000
+Message-ID: <30121.c334429157@nixpkgs.nixlore.dev>
 In-Reply-To: <30121@nixpkgs.nixlore.dev>
 References: <30121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30121#issuecomment-334428860
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30121#issuecomment-334429157
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe things of echo builtin?
+bash: echo = "\n\n"
+bash: echo -n = "\n"
 
-No. I originally encountered it with my own Perl program.
+zsh: echo = "\n"
+zsh: echo -n ""
+
+Yeah it's eating the last newline
