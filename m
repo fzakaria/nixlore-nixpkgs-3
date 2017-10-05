@@ -1,15 +1,15 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Thu, 05 Oct 2017 21:16:09 +0000
-Message-ID: <30088.c334594535@nixpkgs.nixlore.dev>
-In-Reply-To: <30088@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Mathematica: 11.0.1 -> 11.2.0
+Date: Thu, 05 Oct 2017 21:30:19 +0000
+Message-ID: <30106.c334597711@nixpkgs.nixlore.dev>
+In-Reply-To: <30106@nixpkgs.nixlore.dev>
+References: <30106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#issuecomment-334594535
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30106#issuecomment-334597711
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we need rust's llvm fork https://github.com/rust-lang/llvm/ :fox_face:
+Done: 80f9d39747dc30cb5f055e2b6718caddd89bef71
