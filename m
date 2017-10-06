@@ -1,27 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tqsl: init at 2.3.1
-Date: Fri, 06 Oct 2017 08:24:25 +0000
-Message-ID: <30146.rc143133214@nixpkgs.nixlore.dev>
-In-Reply-To: <30146.patch.a6d570dd496c@nixpkgs.nixlore.dev>
-References: <30146@nixpkgs.nixlore.dev> <30146.patch.a6d570dd496c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonic-pi: 2.9.0 -> 3.0.1
+Date: Fri, 06 Oct 2017 08:47:35 +0000
+Message-ID: <30131.c334696337@nixpkgs.nixlore.dev>
+In-Reply-To: <30131@nixpkgs.nixlore.dev>
+References: <30131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30146#discussion_r143133214
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30131#issuecomment-334696337
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tqsl/cmake_lib_path.patch b/pkgs/applications/misc/tqsl/cmake_lib_path.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +--- tqsl-2.3.1/src/CMakeLists.txt	2017-04-17 20:53:22.000000000 -0400
-> ++++ tqsl-2.3.1b/src/CMakeLists.txt	2017-10-05 21:14:39.048329343 -0400
-> +@@ -54,7 +54,7 @@
-> + if(NOT APPLE AND NOT WIN32)
-> + set_source_files_properties(location.cpp PROPERTIES COMPILE_DEFINITIONS CONFDIR="${CMAKE_INSTALL_PREFIX}/share/TrustedQSL/")
-> + set(HEADERS_TO_INSTALL tqsllib.h tqslerrno.h cabrillo.h adif.h tqslconvert.h)
-> +-install(TARGETS tqsllib DESTINATION lib$(LIB_SUFFIX))
-> ++install(TARGETS tqsllib DESTINATION lib${LIB_SUFFIX})
+`sonic-pi` needs `jackd` started. You can do it by running `pasuspender -- jackd -R -d alsa`. See https://github.com/samaaron/sonic-pi/blob/master/INSTALL-LINUX.md#running
 
-This might be also worth reporting upstream.
+We could replace the command in https://github.com/samaaron/sonic-pi/blob/dbc45c400a748fb0bceb235b02bf7d808f3b4c57/app/server/sonicpi/lib/sonicpi/scsynthexternal.rb#L376
+What do you think?
