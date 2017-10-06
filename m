@@ -1,27 +1,24 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u3-tool: init at 0.3
-Date: Fri, 06 Oct 2017 12:37:16 +0000
-Message-ID: <30157.rc143178905@nixpkgs.nixlore.dev>
-In-Reply-To: <30157.rc143166200@nixpkgs.nixlore.dev>
-References: <30157@nixpkgs.nixlore.dev> <30157.rc143166200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix coreclr and upgrade to 2.0.0
+Date: Fri, 06 Oct 2017 12:40:04 +0000
+Message-ID: <30156.rc143179412@nixpkgs.nixlore.dev>
+In-Reply-To: <30156.patch.d855091fb38b@nixpkgs.nixlore.dev>
+References: <30156@nixpkgs.nixlore.dev> <30156.patch.d855091fb38b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30157#discussion_r143178905
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30156#discussion_r143179412
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/u3-tool/default.nix b/pkgs/tools/filesystems/u3-tool/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "mirror://sourceforge/${pname}/${name}.tar.gz";
-> +    sha256 = "1p9c9kibd1pdbdfa0nd0i3n7bvzi3xg0chm38jg3xfl8gsn0390f";
-> +  };
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Tool for controlling the special features of a 'U3 smart drive' USB Flash disk.";
+> diff --git a/pkgs/development/compilers/coreclr/default.nix b/pkgs/development/compilers/coreclr/default.nix
+> @@ -73,7 +61,9 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    buildPhase = ''
+> +    # set -x
+>      ./build.sh $BuildArch $BuildType
+> +    # set +x
 
-copy-pasted this from the main page, fixed
+Did you left this unintentionally?
