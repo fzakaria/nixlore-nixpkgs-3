@@ -1,33 +1,63 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "Roman Kuznetsov" <roman@kuznero.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Fix coreclr and upgrade to 2.0.0
-Date: Fri, 06 Oct 2017 10:10:21 +0000
-Message-ID: <30156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Point coreclr to 2.0.0 release
+Date: Fri, 06 Oct 2017 10:10:22 +0000
+Message-ID: <30156.patch.9356779fb325@nixpkgs.nixlore.dev>
+In-Reply-To: <30156@nixpkgs.nixlore.dev>
+References: <30156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30156/commits/9356779fb325cfbf54433d0b29de8da2e4b019b7
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix coreclr package currently marked as broken. In addition upgrade it to latest and greatest 2.0.0. Related to issue #25498. Ping @obadz @copumpkin, @janvorli.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/coreclr/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30156
-base-commit: 00308bb7010a749529fed18863614caeca242fb3
+diff --git a/pkgs/development/compilers/coreclr/default.nix b/pkgs/development/compilers/coreclr/default.nix
+index b619bf6ce208..6d4e611a37e8 100644
+--- a/pkgs/development/compilers/coreclr/default.nix
++++ b/pkgs/development/compilers/coreclr/default.nix
+@@ -12,19 +12,20 @@
+ , lttng-ust
+ , liburcu
+ , libuuid
++, libkrb5
+ , ed
+ , debug ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+   name = "coreclr-${version}";
+-  version = "1.0.4";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "dotnet";
+     repo   = "coreclr";
+     rev    = "v${version}";
+-    sha256 = "1wpig71q0kh2yrq162d32x00zlwrrs1wymkgijh49cqkn4cwkh91";
++    sha256 = "16z58ix8kmk8csfy5qsqz8z30czhrap2vb8s8vdflmbcfnq31jcw";
+   };
+ 
+   buildInputs = [
+@@ -41,6 +42,7 @@ stdenv.mkDerivation rec {
+     lttng-ust
+     liburcu
+     libuuid
++    libkrb5
+     ed
+   ];
+ 
+@@ -73,7 +75,9 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildPhase = ''
++    # set -x
+     ./build.sh $BuildArch $BuildType
++    # set +x
+ 
+     # Try to make some sensible hierarchy out of the output
+     pushd bin/Product/Linux.$BuildArch.$BuildType
