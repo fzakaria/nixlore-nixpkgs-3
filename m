@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmsh: 2.12.0 -> 3.0.5
-Date: Fri, 06 Oct 2017 06:24:00 +0000
-Message-ID: <29859.c334669171@nixpkgs.nixlore.dev>
-In-Reply-To: <29859@nixpkgs.nixlore.dev>
-References: <29859@nixpkgs.nixlore.dev>
+Subject: Re: plasmashell crashing on NixOS 17.09
+Date: Fri, 06 Oct 2017 06:39:20 +0000
+Message-ID: <30011.c334671536@nixpkgs.nixlore.dev>
+In-Reply-To: <30011@nixpkgs.nixlore.dev>
+References: <30011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29859#issuecomment-334669171
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30011#issuecomment-334671536
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc Yeah, this was my first pick, I noticed that it lacks the reference and used `-x` in all future picks. My nick is `orivej`.
+`nix-env -u` took care of it, thanks for your help!
