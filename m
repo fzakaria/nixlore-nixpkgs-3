@@ -1,15 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wineStaging cannot be evaluated because samba is marked as insecure
-Date: Fri, 06 Oct 2017 16:02:43 +0000
-Message-ID: <30123.closed.1507305763@nixpkgs.nixlore.dev>
-In-Reply-To: <30123@nixpkgs.nixlore.dev>
-References: <30123@nixpkgs.nixlore.dev>
+Subject: Re: filezilla - popup "An assertion failed!"
+Date: Fri, 06 Oct 2017 17:16:22 +0000
+Message-ID: <30151.c334816424@nixpkgs.nixlore.dev>
+In-Reply-To: <30151@nixpkgs.nixlore.dev>
+References: <30151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30123
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30151#issuecomment-334816424
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can you paste here the content of the backtrace?
