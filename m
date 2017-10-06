@@ -1,13 +1,13 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Get rid of most @rpath nonsense on Darwin
-Date: Fri, 06 Oct 2017 19:27:38 +0000
-Message-ID: <30150.rc143276561@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2017 19:29:12 +0000
+Message-ID: <30150.rc143276846@nixpkgs.nixlore.dev>
 In-Reply-To: <30150.rc143265831@nixpkgs.nixlore.dev>
 References: <30150@nixpkgs.nixlore.dev> <30150.rc143265831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30150#discussion_r143276561
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30150#discussion_r143276846
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      preHook = preHook+ lib.optionalString buildPlatform.isDarwin ''
 > +        export NIX_BUILD_DONT_SET_RPATH=1
 
-Hmm, sorry, I don't understand. Where is the CF rpath code?
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/cc-wrapper/ld-wrapper.sh#L145-L147
