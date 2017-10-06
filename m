@@ -1,47 +1,46 @@
-From: "Joel Rivera" <rivera@joel.mx>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enpass: 5.4.0.post4 -> 5.6.0
-Date: Fri, 06 Oct 2017 03:56:16 +0000
-Message-ID: <30149.patch.0d7e0b4ec227@nixpkgs.nixlore.dev>
-In-Reply-To: <30149@nixpkgs.nixlore.dev>
-References: <30149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Get rid of most @rpath nonsense on Darwin
+Date: Fri, 06 Oct 2017 05:31:42 +0000
+Message-ID: <30150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30149/commits/0d7e0b4ec2277cc94bc00efb0df5bb37079b01a2
-X-GitHub-Login: cyraxjoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30150
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The file was generated with the update script that is part
-of the nix expressions for enpass.
+This requires some small changes in the stdenv, then working around the weird choice LLVM made to hardcode `@rpath` in its install name, and then lets us remove a ton of annoying workaround hacks in many of our Go packages. With any luck this will mean less hackery going forward.
 
-Also, it seems that 5.4 has some issues with dropbox sync,
-this was the original rationale to look for a newer version.
+###### Motivation for this change
+
+I got sick of seeing people getting weird rpath-related errors when packaging Go programs.
+
+Fixes #18131
+
+@acowley this should fix the Go issue you encountered earlier today
+
+###### Things left to do
+
+- [x] Test some other stuff that depends on LLVM (e.g., `rustc`) to make sure it still runs now that I took out the `rpath` install name in libLLVM. I expect it to but it might have an extraneous `rpath` load command or two in it.
+- [x] Remove `rpath` crap from other LLVM versions too, since they'll probably break without the stdenv support
+- [x] Rebase onto staging because this is a mass rebuild. I forgot to work off staging and was too lazy to switch over and wait another couple of hours for everything to build again
+- [ ] Make sure I didn't break anything on Linux (but I'm pretty sure I didn't)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/enpass/data.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/security/enpass/data.json b/pkgs/tools/security/enpass/data.json
-index b3625d928b5f..28d568d30ae8 100644
---- a/pkgs/tools/security/enpass/data.json
-+++ b/pkgs/tools/security/enpass/data.json
-@@ -1,12 +1,12 @@
- {
-   "amd64": {
--    "path": "pool/main/e/enpass/enpass_5.4.0-4_amd64.deb", 
--    "sha256": "6b460fed2d7d8473e2b5d069dbe60263195b916c8b79a8fc7c2e8cb953134579", 
--    "version": "5.4.0.post4"
-+    "path": "pool/main/e/enpass/enpass_5.6.0_amd64.deb", 
-+    "sha256": "129ae4b4bfb8e0b4fa9acdfb3aebac3dd894364f2f31e9cd3bd5d3567e3a13b7", 
-+    "version": "5.6.0"
-   }, 
-   "i386": {
--    "path": "pool/main/e/enpass/enpass_5.4.0-4_i386.deb", 
--    "sha256": "1ec8088d5c3b2906d6820f96e1868c473e78dbe882f04e74a7816d19d43e3692", 
--    "version": "5.4.0.post4"
-+    "path": "pool/main/e/enpass/enpass_5.6.0_i386.deb", 
-+    "sha256": "c456002194c0be08a2c0da68ecf224425e35c46de5292098208e4e2b1f6d88ae", 
-+    "version": "5.6.0"
-   }
- }
-\ No newline at end of file
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30150
+base-commit: d32f7f4bb3b6a80fa79f097881b92bcebf702478
