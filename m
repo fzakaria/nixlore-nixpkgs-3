@@ -1,15 +1,21 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.6.0 -> 0.6.1
-Date: Fri, 06 Oct 2017 22:06:41 +0000
-Message-ID: <30169.merged.1507327601@nixpkgs.nixlore.dev>
-In-Reply-To: <30169@nixpkgs.nixlore.dev>
-References: <30169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: add version 10.0
+Date: Fri, 06 Oct 2017 22:07:25 +0000
+Message-ID: <30170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30169
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30170
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 005210dfb3737954463022ed6dd08d1b812f98fa.
+See: https://www.postgresql.org/docs/current/static/release-10.html
+
+The test succeeds: `nix-build nixos/release.nix -A tests.postgresql.postgresql100`
+
+It feels a bit weird calling the attribute `postgresql100` but it's consistent with the other attributes like `postgresql96`. It might be better calling it `postgresql10_0` but then we should rename (or add aliases for) the other attributes like `postgresql9_6`. Of course we can always do this later...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30170
+base-commit: 005210dfb3737954463022ed6dd08d1b812f98fa
