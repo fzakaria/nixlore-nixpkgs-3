@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radiotray-ng: init at 0.1.7
-Date: Fri, 06 Oct 2017 14:22:40 +0000
-Message-ID: <30105.c334769445@nixpkgs.nixlore.dev>
-In-Reply-To: <30105@nixpkgs.nixlore.dev>
-References: <30105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Get rid of most @rpath nonsense on Darwin
+Date: Fri, 06 Oct 2017 14:25:01 +0000
+Message-ID: <30150.r67684455@nixpkgs.nixlore.dev>
+In-Reply-To: <30150@nixpkgs.nixlore.dev>
+References: <30150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30105#issuecomment-334769445
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30150#pullrequestreview-67684455
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The app crashes for me when I select a radio station in the menu
+Approved.
 
-```
-$ result/bin/radiotray-ng 
+Looks great! Hope to do the same thing on Linux too, someday.
 
-(radiotray-ng:3952): Gdk-CRITICAL **: gdk_window_thaw_toplevel_updates: assertion 'window->update_and_descendants_freeze_count > 0' failed
-
-(radiotray-ng:3952): GLib-GIO-ERROR **: Settings schema 'org.gnome.system.proxy' is not installed
-
-fish: “result/bin/radiotray-ng” terminated by signal SIGTRAP (Trace or breakpoint trap)
-```
-
-The derivation should probably depend on `gsettings_desktop_schemas`.
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
