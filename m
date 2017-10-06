@@ -1,19 +1,27 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox: 55.0.3 -> 56.0.1, firefox-esr: 52.3.0esr -> 52.4.0esr [Critical security fixes]
-Date: Fri, 06 Oct 2017 14:01:16 +0000
-Message-ID: <30143.c334763545@nixpkgs.nixlore.dev>
-In-Reply-To: <30143@nixpkgs.nixlore.dev>
-References: <30143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiotray-ng: init at 0.1.7
+Date: Fri, 06 Oct 2017 14:04:52 +0000
+Message-ID: <30105.rc143198179@nixpkgs.nixlore.dev>
+In-Reply-To: <30105.rc142867413@nixpkgs.nixlore.dev>
+References: <30105@nixpkgs.nixlore.dev> <30105.rc142867413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30143#issuecomment-334763545
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30105#discussion_r143198179
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, Firefox requires icu-i18n 59.1.
-```
-DEBUG: configure:17780: checking for icu-i18n >= 59.1
-DEBUG: configure: error: Library requirements (icu-i18n >= 59.1) not met; consider adjusting the PKG_CONFIG_PATH environment variable if your libraries are in a nonstandard prefix so pkg-config can find them.
-```
+> diff --git a/pkgs/applications/audio/radiotray-ng/default.nix b/pkgs/applications/audio/radiotray-ng/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  enableParallelBuilding = true;
+> +
+> +  doCheck = true;
+> +
+> +  checkPhase = "ctest";
+> +
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+
+Good call, thanks! Updated to remove the redundant bits.
