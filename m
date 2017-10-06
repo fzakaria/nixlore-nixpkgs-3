@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Fix coreclr and upgrade to 2.0.0
-Date: Fri, 06 Oct 2017 12:40:04 +0000
-Message-ID: <30156.rc143179412@nixpkgs.nixlore.dev>
-In-Reply-To: <30156.patch.d855091fb38b@nixpkgs.nixlore.dev>
-References: <30156@nixpkgs.nixlore.dev> <30156.patch.d855091fb38b@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2017 13:00:13 +0000
+Message-ID: <30156.rc143183346@nixpkgs.nixlore.dev>
+In-Reply-To: <30156.rc143179412@nixpkgs.nixlore.dev>
+References: <30156@nixpkgs.nixlore.dev> <30156.rc143179412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30156#discussion_r143179412
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30156#discussion_r143183346
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 >      ./build.sh $BuildArch $BuildType
 > +    # set +x
 
-Did you left this unintentionally?
+Yep, was troubleshooting. Will be removed in the final version. Thanks, @Mic92
