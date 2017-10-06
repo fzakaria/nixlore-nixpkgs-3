@@ -1,15 +1,15 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tqsl: init at 2.3.1
-Date: Fri, 06 Oct 2017 03:09:33 +0000
-Message-ID: <30145.c334646996@nixpkgs.nixlore.dev>
-In-Reply-To: <30145@nixpkgs.nixlore.dev>
-References: <30145@nixpkgs.nixlore.dev>
+Subject: Re: libQt5WebKit.so telescop even when in different user environments ?
+Date: Fri, 06 Oct 2017 03:28:49 +0000
+Message-ID: <30115.c334648983@nixpkgs.nixlore.dev>
+In-Reply-To: <30115@nixpkgs.nixlore.dev>
+References: <30115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30145#issuecomment-334646996
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30115#issuecomment-334648983
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, in case you don't know, you don't need to make a new PR to update it, you can just push to your branch.
+I've fixed the problem installing packages via home-manager so feel free to close even if the problem possibly remains.
