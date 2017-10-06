@@ -1,31 +1,30 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lnav: add platforms metadata so hydra builds on darwin
-Date: Fri, 06 Oct 2017 18:50:02 +0000
-Message-ID: <30164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lnav: add platforms metadata so hydra builds on darwin
+Date: Fri, 06 Oct 2017 18:50:03 +0000
+Message-ID: <30164.patch.f77fb64c1eca@nixpkgs.nixlore.dev>
+In-Reply-To: <30164@nixpkgs.nixlore.dev>
+References: <30164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30164/commits/f77fb64c1eca88ba77ddedec73a7bf5a24a577eb
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/lnav/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30164
-base-commit: 3fe7cddc304abb86e61a750a4f807270c7ca7825
+diff --git a/pkgs/tools/misc/lnav/default.nix b/pkgs/tools/misc/lnav/default.nix
+index 136951cb7bc5..5ab05c92135a 100644
+--- a/pkgs/tools/misc/lnav/default.nix
++++ b/pkgs/tools/misc/lnav/default.nix
+@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd2;
+     version = "0.8.2";
+     maintainers = [ maintainers.dochang ];
++    platforms = platforms.unix;
+   };
+ 
+ }
