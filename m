@@ -1,27 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Get rid of most @rpath nonsense on Darwin
-Date: Fri, 06 Oct 2017 18:35:46 +0000
-Message-ID: <30150.rc143265831@nixpkgs.nixlore.dev>
-In-Reply-To: <30150.patch.b426c85ce2f1@nixpkgs.nixlore.dev>
-References: <30150@nixpkgs.nixlore.dev> <30150.patch.b426c85ce2f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lnav: add platforms metadata so hydra builds on darwin
+Date: Fri, 06 Oct 2017 18:50:02 +0000
+Message-ID: <30164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30150#discussion_r143265831
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30164
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -81,7 +81,20 @@ let
-> [...]
->  
-> -      inherit preHook initialPath shell
-> +      # We pretty much never need rpaths on Darwin, since all library path references
-> +      # are absolute unless we go out of our way to make them relative (like with CF)
-> +      # TODO: This really wants to be in stdenv/darwin but we don't have hostPlatform
-> +      # there (yet?) so it goes here until then.
-> +      preHook = preHook+ lib.optionalString buildPlatform.isDarwin ''
-> +        export NIX_BUILD_DONT_SET_RPATH=1
+###### Motivation for this change
 
-I think the rpath flags for CoreFoundation are only added when this is not set. It probably should be moved outside of the conditional.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30164
+base-commit: 3fe7cddc304abb86e61a750a4f807270c7ca7825
