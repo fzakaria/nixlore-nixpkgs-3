@@ -1,32 +1,33 @@
-From: "csingley" <csingley@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] nixos/modules/services/misc/nzbget: systemd unit PreStart fixes nzbget.conf paths broken by upgrade / garbage collection cycle
-Date: Fri, 06 Oct 2017 01:19:07 +0000
-Message-ID: <30144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tqsl: init at 2.3.1
+Date: Fri, 06 Oct 2017 01:34:18 +0000
+Message-ID: <30145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30144
-X-GitHub-Login: csingley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30145
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Motivation for this change
-Fixes #24769.
+
+Adding a package I want to use
 
 ###### Things done
 
 - [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
 - Built on platform(s)
-   - [x] NixOS
+   - [X] NixOS
    - [ ] macOS
    - [ ] Linux
 - [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
 - [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/30144
-base-commit: 14291c2723aaa0c3d369258e5b47ad40b2382133
+GitHub: https://github.com/NixOS/nixpkgs/pull/30145
+base-commit: 88fc0e461029c3e78efe13d652684669da9ec4cd
