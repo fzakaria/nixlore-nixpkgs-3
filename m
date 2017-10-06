@@ -1,45 +1,39 @@
-From: "Roman Kuznetsov" <roman@kuznero.com>
+From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] Remove old patches
-Date: Fri, 06 Oct 2017 10:10:23 +0000
-Message-ID: <30156.patch.71202f81aacd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] coreclr: mark as not broken
+Date: Fri, 06 Oct 2017 10:10:24 +0000
+Message-ID: <30156.patch.856995d8cacd@nixpkgs.nixlore.dev>
 In-Reply-To: <30156@nixpkgs.nixlore.dev>
 References: <30156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30156/commits/71202f81aacd9c86b38e23af3c9eff7d100f956c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30156/commits/856995d8cacd687f3dcf952d8f12107ca87d8155
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/coreclr/default.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+ pkgs/development/compilers/coreclr/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/compilers/coreclr/default.nix b/pkgs/development/compilers/coreclr/default.nix
-index 6d4e611a37e8..ca0df6f36443 100644
+index ca0df6f36443..6429a51ed4dd 100644
 --- a/pkgs/development/compilers/coreclr/default.nix
 +++ b/pkgs/development/compilers/coreclr/default.nix
-@@ -47,22 +47,8 @@ stdenv.mkDerivation rec {
+@@ -61,9 +61,7 @@ stdenv.mkDerivation rec {
    ];
  
-   configurePhase = ''
--    # Prevent clang-3.5 (rather than just clang) from being selected as the compiler as that's
--    # not wrapped
--    # substituteInPlace src/pal/tools/gen-buildsys-clang.sh --replace "which \"clang-\$" "which \"clang-DoNotFindThisOne\$"
--
-     patchShebangs build.sh
-     patchShebangs src/pal/tools/gen-buildsys-clang.sh
--
--    # See https://github.com/dotnet/coreclr/issues/7573#issuecomment-253081323
--    ed -v ./src/pal/src/include/pal/palinternal.h << EOF
--    /^#undef memcpy
--    -1
--    d
--    +1
--    d
--    w
--    EOF
-   '';
+   buildPhase = ''
+-    # set -x
+     ./build.sh $BuildArch $BuildType
+-    # set +x
  
-   BuildArch = if stdenv.is64bit then "x64" else "x86";
+     # Try to make some sensible hierarchy out of the output
+     pushd bin/Product/Linux.$BuildArch.$BuildType
+@@ -92,6 +90,5 @@ stdenv.mkDerivation rec {
+     platforms = [ "x86_64-linux" ];
+     maintainers = with stdenv.lib.maintainers; [ obadz ];
+     license = stdenv.lib.licenses.mit;
+-    broken = true; # CoreCLR has proven to be very difficult to package. PRs welcome if someone wants to shave that yak.
+   };
+ }
