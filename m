@@ -1,26 +1,23 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: better tor config
-Date: Fri, 06 Oct 2017 10:00:04 +0000
-Message-ID: <28338.c334712669@nixpkgs.nixlore.dev>
-In-Reply-To: <28338@nixpkgs.nixlore.dev>
-References: <28338@nixpkgs.nixlore.dev>
+Subject: Re: nginx service recommendedTlsSettings leads to B grade on SSL test
+Date: Fri, 06 Oct 2017 12:21:00 +0000
+Message-ID: <28493.c334739163@nixpkgs.nixlore.dev>
+In-Reply-To: <28493@nixpkgs.nixlore.dev>
+References: <28493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28338#issuecomment-334712669
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28493#issuecomment-334739163
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this should have been in the release notes as a backwards incompatibility. When updating my Tor relay today from 17.03 I got
-> ```
-> error: The option `services.tor.relay.role' is used but not defined.
-> ```
->
-> Wasn't difficult to fix by adding a `role = "relay"` to my configuration but it took me by surprise.
+glusterfs also seems to somehow want an `/etc/ssl/dhparam.pem`; if not present, it continues to work but logs something like
 
-It's not an incompatibility, it was put there intentionally to make you
-think twice before enabling anything relay when you enable it the first
-time and to make you review your `services.tor` config when you had it
-enabled before (since a lot has changed). See the doc strings and Dmitry
-Bogatov's case.
+```
+[2016-11-24 09:37:07.174449] E [socket.c:4102:socket_init] 0-samba-official-client-3: failed to open /etc/ssl/dhparam.pem, DH ciphers are disabled
+```
+
+(see https://bugzilla.redhat.com/show_bug.cgi?id=1398237)
+
+So it would be nice to know what the best way is to generate it on NixOS.
