@@ -1,18 +1,33 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-pi: 2.9.0 -> 3.0.1
-Date: Fri, 06 Oct 2017 08:47:35 +0000
-Message-ID: <30131.c334696337@nixpkgs.nixlore.dev>
-In-Reply-To: <30131@nixpkgs.nixlore.dev>
-References: <30131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trivial-builders.nix: fix writeShellScriptBin
+Date: Fri, 06 Oct 2017 08:56:00 +0000
+Message-ID: <30153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30131#issuecomment-334696337
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30153
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sonic-pi` needs `jackd` started. You can do it by running `pasuspender -- jackd -R -d alsa`. See https://github.com/samaaron/sonic-pi/blob/master/INSTALL-LINUX.md#running
+The check should be performed on the target shell script, not on the output directory.
 
-We could replace the command in https://github.com/samaaron/sonic-pi/blob/dbc45c400a748fb0bceb235b02bf7d808f3b4c57/app/server/sonicpi/lib/sonicpi/scsynthexternal.rb#L376
-What do you think?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30153
+base-commit: 1ad383fa7f03f5373a64f5c216398c6df655c84b
