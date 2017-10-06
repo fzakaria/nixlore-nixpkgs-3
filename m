@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mboes" <mboes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawtherapee: 5.2 -> 5.3
-Date: Fri, 06 Oct 2017 20:52:01 +0000
-Message-ID: <30163.merged.1507323121@nixpkgs.nixlore.dev>
-In-Reply-To: <30163@nixpkgs.nixlore.dev>
-References: <30163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix buildStackProject in nix-build
+Date: Fri, 06 Oct 2017 20:52:19 +0000
+Message-ID: <30072.c334867072@nixpkgs.nixlore.dev>
+In-Reply-To: <30072@nixpkgs.nixlore.dev>
+References: <30072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30163
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30072#issuecomment-334867072
+X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75bd8735479242cf7519f72aa7e6e9b04937c543.
+LGTM. Except for the `preferLocalBuild` thing, which to me looks orthogonal to the other changes, and could be discussed separately. cc @YPares
