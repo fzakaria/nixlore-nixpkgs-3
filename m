@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A GNOME Shell extension breaks GNOME Shell
-Date: Fri, 06 Oct 2017 04:27:09 +0000
-Message-ID: <30022.c334654971@nixpkgs.nixlore.dev>
-In-Reply-To: <30022@nixpkgs.nixlore.dev>
-References: <30022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: 2.12.0 -> 3.0.5
+Date: Fri, 06 Oct 2017 06:24:00 +0000
+Message-ID: <29859.c334669171@nixpkgs.nixlore.dev>
+In-Reply-To: <29859@nixpkgs.nixlore.dev>
+References: <29859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30022#issuecomment-334654971
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29859#issuecomment-334669171
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think it is plugin's responsibility to not crash GNOME Shell?  Maybe GNOME is a more appropriate upstream?
+@grahamc Yeah, this was my first pick, I noticed that it lacks the reference and used `-x` in all future picks. My nick is `orivej`.
