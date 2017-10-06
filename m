@@ -1,31 +1,33 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libdrm: build static libraries
-Date: Fri, 06 Oct 2017 18:01:21 +0000
-Message-ID: <30162.patch.6c3b0688ade7@nixpkgs.nixlore.dev>
-In-Reply-To: <30162@nixpkgs.nixlore.dev>
-References: <30162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rawtherapee: 5.2 -> 5.3
+Date: Fri, 06 Oct 2017 18:03:06 +0000
+Message-ID: <30163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30162/commits/6c3b0688ade7a256054d48cb4bcee37f1a01aaca
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30163
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdrm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 4903d8e66dfe..db35a6d8eb91 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   preConfigure = stdenv.lib.optionalString stdenv.isDarwin
-     "echo : \\\${ac_cv_func_clock_gettime=\'yes\'} > config.cache";
- 
--  configureFlags = [ "--enable-install-test-programs" ]
-+  configureFlags = [ "--enable-install-test-programs" "--enable-static" ]
-     ++ stdenv.lib.optionals (stdenv.isArm || stdenv.isAarch64) [ "--enable-tegra-experimental-api" "--enable-etnaviv-experimental-api" ]
-     ++ stdenv.lib.optional stdenv.isDarwin "-C";
- 
+Update to newest version of rawtherapee.  Had to add `lensfun` as a dependency
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30163
+base-commit: 3fe7cddc304abb86e61a750a4f807270c7ca7825
