@@ -1,41 +1,32 @@
-From: "carlsverre" <carlsverre@users.noreply.github.com>
+From: "csingley" <csingley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Keybase to 1.0.33
-Date: Fri, 06 Oct 2017 00:52:10 +0000
-Message-ID: <30098.c334630946@nixpkgs.nixlore.dev>
-In-Reply-To: <30098@nixpkgs.nixlore.dev>
-References: <30098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] nixos/modules/services/misc/nzbget: systemd unit PreStart fixes nzbget.conf paths broken by upgrade / garbage collection cycle
+Date: Fri, 06 Oct 2017 01:19:07 +0000
+Message-ID: <30144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30098#issuecomment-334630946
-X-GitHub-Login: carlsverre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30144
+X-GitHub-Login: csingley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what I am running on my machine:
-https://github.com/carlsverre/nixpkgs/tree/stained
+###### Motivation for this change
+Fixes #24769.
 
-This is my config:
-https://github.com/carlsverre/nixos-configuration
+###### Things done
 
-After running `sudo systemctl --user restart kbfs` I see this:
-```
-~/dev/config $ systemctl --user status kbfs                                                                                                             master
-● kbfs.service - Keybase File System
-   Loaded: loaded (/nix/store/cb2mm0dckjvi4ybv0jjp2yxfsighxrxq-unit-kbfs.service/kbfs.service; static; vendor preset: enabled)
-   Active: active (running) since Thu 2017-10-05 17:50:42 PDT; 29s ago
-  Process: 21204 ExecStopPost=/run/wrappers/bin/fusermount -u /keybase (code=exited, status=0/SUCCESS)
-  Process: 21207 ExecStartPre=/nix/store/d4yib20lqn7krrqmm0wwbwjxjfa78xqp-coreutils-8.28/bin/mkdir -p /keybase (code=exited, status=0/SUCCESS)
- Main PID: 21209 (kbfsfuse)
-   CGroup: /user.slice/user-1000.slice/user@1000.service/kbfs.service
-           └─21209 /nix/store/6g8hwyn0k2mzy1h4d8c4jgq88ygxvyq9-kbfs-20171004.70800d-bin/bin/kbfsfuse -label kbfs -mount-type normal /keybase
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Oct 05 17:50:44 stained kbfsfuse[21209]: github.com/keybase/kbfs/libkbfs.InitWithLogPrefix.func2
-Oct 05 17:50:44 stained kbfsfuse[21209]:         /tmp/nix-build-kbfs-20171004.70800d.drv-0/go/src/github.com/keybase/kbfs/libkbfs/init.go:495
-Oct 05 17:50:44 stained kbfsfuse[21209]: runtime.goexit
-Oct 05 17:50:44 stained kbfsfuse[21209]:         /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-go-1.9/share/go/src/runtime/asm_amd64.s:2337
-Oct 05 17:50:44 stained kbfsfuse[21209]: 2017-10-05T17:50:44.617707-07:00 ▶ [INFO kbfs start.go:38] 003 Mounting the filesystem was a success
-```
+---
 
-And I confirmed that kbfs is working.  Check on your service configuration and compare it to mine.
-https://github.com/carlsverre/nixos-configuration/blob/master/stained/services.nix#L20
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30144
+base-commit: 14291c2723aaa0c3d369258e5b47ad40b2382133
