@@ -1,24 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xautolock: rewrite and add some options
-Date: Sat, 07 Oct 2017 08:09:51 +0000
-Message-ID: <30128.rc143325751@nixpkgs.nixlore.dev>
-In-Reply-To: <30128.patch.45d9f9c68759@nixpkgs.nixlore.dev>
-References: <30128@nixpkgs.nixlore.dev> <30128.patch.45d9f9c68759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: clean up wifi firmware & default kernel modules
+Date: Sat, 07 Oct 2017 08:10:42 +0000
+Message-ID: <30172.rc143325767@nixpkgs.nixlore.dev>
+In-Reply-To: <30172.patch.3855b7977c3f@nixpkgs.nixlore.dev>
+References: <30172@nixpkgs.nixlore.dev> <30172.patch.3855b7977c3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30128#discussion_r143325751
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30172#discussion_r143325767
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/xautolock.nix b/nixos/modules/services/x11/xautolock.nix
-> @@ -45,28 +55,80 @@ in
->          };
+> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+> @@ -211,21 +206,11 @@ in
+> [...]
+>          "xhci_pci"
+>          "usbhid"
+> -        "hid_generic" "hid_lenovo"
+> -        "hid_apple" "hid_logitech_dj" "hid_lenovo_tpkbd" "hid_roccat"
+> +        "hid_generic" "hid_lenovo" "hid_apple" "hid_roccat"
 >  
->          notifier = mkOption {
-> -          default = "notify-send 'Locking in 10 seconds'";
-> -          type = types.string;
-> +          default = null;
+>          # Misc. keyboard stuff.
+>          "pcips2" "atkbd" "i8042"
 
-as you added an assertion to ensure that `notifier` contains a useful script, `default = null` is not a good idea, right?
+Maybe `i8042` could be removed from here assuming the kernel problem has been fixed? Not sure if that's worth it though.
