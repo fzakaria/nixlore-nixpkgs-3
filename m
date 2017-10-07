@@ -1,37 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libmatroska: 1.4.7 -> 1.4.8
-Date: Sat, 07 Oct 2017 21:15:32 +0000
-Message-ID: <30206.patch.4e36cce39ba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mkvtoolnix: 15.0.0 -> 16.0.0
+Date: Sat, 07 Oct 2017 21:15:33 +0000
+Message-ID: <30206.patch.d49181676b90@nixpkgs.nixlore.dev>
 In-Reply-To: <30206@nixpkgs.nixlore.dev>
 References: <30206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30206/commits/4e36cce39ba3b0b7f38db7352946cf162e518d73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30206/commits/d49181676b90cd9a1b3302436c0c2a6b8504680c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libmatroska/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmatroska/default.nix b/pkgs/development/libraries/libmatroska/default.nix
-index 9ad959ae22e0..764f4442e6cb 100644
---- a/pkgs/development/libraries/libmatroska/default.nix
-+++ b/pkgs/development/libraries/libmatroska/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, libebml }:
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index 442e9d8eeb34..2d7f7144f5ff 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -10,13 +10,13 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
--  name = "libmatroska-1.4.7";
-+  name = "libmatroska-1.4.8";
+   name = "mkvtoolnix-${version}";
+-  version = "15.0.0";
++  version = "16.0.0";
  
-   src = fetchurl {
--    url = "http://dl.matroska.org/downloads/libmatroska/${name}.tar.bz2";
--    sha256 = "1yi5cnv13nhl27xyqayd5l3sf0j3swfj3apzibv71yg9pariwi26";
-+    url = "http://dl.matroska.org/downloads/libmatroska/${name}.tar.xz";
-+    sha256 = "14n9sw974prr3yp4yjb7aadi6x2yz5a0hjw8fs3qigy5shh2piyq";
+   src = fetchFromGitHub {
+     owner = "mbunkus";
+     repo = "mkvtoolnix";
+     rev = "release-${version}";
+-    sha256 = "06n0hbp484zpsjvnzp6p0nzzssym3illxdicn3y1jf8gy971rxi0";
++    sha256 = "0zdmjp0f7sh0bkaj0ls4sy4sg9qdq9ycrl18hlkafnj9xnbijgnn";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   nativeBuildInputs = [ pkgconfig autoconf automake gettext drake ruby docbook_xsl libxslt ];
