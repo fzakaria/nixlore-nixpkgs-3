@@ -1,27 +1,37 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix graphite crash by upgrading from 0.9.15 -> 1.0.2
-Date: Sat, 07 Oct 2017 22:11:59 +0000
-Message-ID: <30166.c334969181@nixpkgs.nixlore.dev>
-In-Reply-To: <30166@nixpkgs.nixlore.dev>
-References: <30166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] massif-visualizer: 0.4.0 -> 0.7.0
+Date: Sat, 07 Oct 2017 23:11:44 +0000
+Message-ID: <30208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30166#issuecomment-334969181
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30208
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+###### Motivation for this change
 
-I will have a look ASAP, but probably not before the beginning of next week.
+Update massif-visualizer to the latest version which uses KF5
 
-I have not looked at this packaging yet, but usually here is what is done for django apps:
-- a site is usually composed of multiple [django] applications, each of them having static files stored along with them
-- before deploying, all those static files should be collected into one common static folder (usually using `django-manage.py collectstatic`) for the web server to be able to find them. It knows how to load applications since they are python modules available to it, but the static files themselves are expected to be stored all together.
+Resolves #22963
 
-I guess that here either this step is missing or the server does not know where to find the collected files.
+@lethalman
 
-See here for some general documentation: https://docs.djangoproject.com/en/1.8/howto/static-files/deployment/
+###### Things done
 
-Again, I have not looked at it yet, and have never deployed graphite. This is basically what I will look at first.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30208
+base-commit: 8f8a7f34f5a086c2feb6f7c7610f2fbe5e4fa079
