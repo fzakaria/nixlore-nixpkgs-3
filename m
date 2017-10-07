@@ -1,32 +1,37 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mkvtoolnix: 15.0.0 -> 16.0.0; libmatroska: 1.4.7 -> 1.4.8
-Date: Sat, 07 Oct 2017 21:15:31 +0000
-Message-ID: <30206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libmatroska: 1.4.7 -> 1.4.8
+Date: Sat, 07 Oct 2017 21:15:32 +0000
+Message-ID: <30206.patch.4e36cce39ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <30206@nixpkgs.nixlore.dev>
+References: <30206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30206/commits/4e36cce39ba3b0b7f38db7352946cf162e518d73
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Update mkvtoolnix to version [16.0.0](https://www.bunkus.org/blog/2017/09/mkvtoolnix-v16-0-0-released/).
-- Update libmatroska to version 1.4.8.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/30206
-base-commit: a08837622d9cfe195589a1a71afd8487b6c75658
+ pkgs/development/libraries/libmatroska/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmatroska/default.nix b/pkgs/development/libraries/libmatroska/default.nix
+index 9ad959ae22e0..764f4442e6cb 100644
+--- a/pkgs/development/libraries/libmatroska/default.nix
++++ b/pkgs/development/libraries/libmatroska/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, libebml }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libmatroska-1.4.7";
++  name = "libmatroska-1.4.8";
+ 
+   src = fetchurl {
+-    url = "http://dl.matroska.org/downloads/libmatroska/${name}.tar.bz2";
+-    sha256 = "1yi5cnv13nhl27xyqayd5l3sf0j3swfj3apzibv71yg9pariwi26";
++    url = "http://dl.matroska.org/downloads/libmatroska/${name}.tar.xz";
++    sha256 = "14n9sw974prr3yp4yjb7aadi6x2yz5a0hjw8fs3qigy5shh2piyq";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
