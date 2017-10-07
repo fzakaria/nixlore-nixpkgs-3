@@ -1,31 +1,37 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: set zfsSupport false by default
-Date: Sat, 07 Oct 2017 14:47:07 +0000
-Message-ID: <30192.c334940123@nixpkgs.nixlore.dev>
-In-Reply-To: <30192@nixpkgs.nixlore.dev>
-References: <30192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] biboumi: init at 6.1
+Date: Sat, 07 Oct 2017 14:49:44 +0000
+Message-ID: <30193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30192#issuecomment-334940123
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30193
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc give me some time until tonight, my workstation is building some other stuff first.
+TODO: integrate config in NixOS
 
-@Mic92 I would like to have a separate one to keep the image size small.
+The config file referenced in the systemd service file is not existent atm and its options should be integrated into configuration.nix, but I am a newbie :-)
 
-Please check
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/631ec734eb74bfdd267fda595929492bd34cfcc2/nixos/modules/system/boot/loader/grub/grub.nix#L12
+Provide my favourite XMPP IRC gateway.
 
-where pkg.grub2 is
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/631ec734eb74bfdd267fda595929492bd34cfcc2/pkgs/top-level/all-packages.nix#L2233-L2235
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-and 2.0.nix defines zfsSupport as default
+---
 
-https://github.com/NixOS/nixpkgs/blob/eb9f427d4e23af7f7da051e640024bf99a72f343/pkgs/tools/misc/grub/2.0x.nix#L5
-
-Am I not thinking it right?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30193
+base-commit: 7a566fc06daac5474c8cc4049421d006ab2ea30b
