@@ -1,15 +1,15 @@
-From: "sid-kap" <sid-kap@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to use gcc7?
-Date: Sat, 07 Oct 2017 15:19:09 +0000
-Message-ID: <30179.c334942515@nixpkgs.nixlore.dev>
-In-Reply-To: <30179@nixpkgs.nixlore.dev>
-References: <30179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quaternion: 2017-06-29 -> 2017-10-07
+Date: Sat, 07 Oct 2017 15:23:47 +0000
+Message-ID: <30194.merged.1507389827@nixpkgs.nixlore.dev>
+In-Reply-To: <30194@nixpkgs.nixlore.dev>
+References: <30194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30179#issuecomment-334942515
-X-GitHub-Login: sid-kap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30194
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I'm on nixos-unstable. Do you mean to say that nixos-unstable automatically updates you from 17.03 to 17.09? (Because it did not for me.)
+Merged into master as 9afa0a79af33e4c75add05b0b68ab04d13b7e53e.
