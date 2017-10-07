@@ -1,36 +1,27 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powertop module: add kmod to path
-Date: Sat, 07 Oct 2017 20:50:29 +0000
-Message-ID: <30204.patch.fadb906b2f70@nixpkgs.nixlore.dev>
-In-Reply-To: <30204@nixpkgs.nixlore.dev>
-References: <30204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] biboumi: init at 6.1
+Date: Sat, 07 Oct 2017 20:54:05 +0000
+Message-ID: <30193.rc143340388@nixpkgs.nixlore.dev>
+In-Reply-To: <30193.rc143332771@nixpkgs.nixlore.dev>
+References: <30193@nixpkgs.nixlore.dev> <30193.rc143332771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30204/commits/fadb906b2f7091a9b973a6b1d79a4858e975b785
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30193#discussion_r143340388
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-powertop attempt to load some kernel modules like msr by calling
-modprobe. This is the counterpart to
-88e43eb39bcda5f8fdf41d566bc6799596177cd0 which has the powertop
-executable search PATH for modprobe rather than hardcoding /sbin, and
-actually adds the directory containing modprobe to its PATH for the
-systemd service.
----
- nixos/modules/tasks/powertop.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/servers/xmpp/biboumi/default.nix b/pkgs/servers/xmpp/biboumi/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://git.louiz.org/biboumi/snapshot/biboumi-${version}.tar.xz";
+> +    sha256 = "1la1n502v2wyfm0vl8v4m0hbigkkjchi21446n9mb203fz1cvr77";
+> +  };
+> +
+> +  buildInputs = [ cmake libuuid expat sqlite git libiconv libidn botan2
+> +    systemd pkgconfig udns ];
 
-diff --git a/nixos/modules/tasks/powertop.nix b/nixos/modules/tasks/powertop.nix
-index 0ec4974789b4..609831506e16 100644
---- a/nixos/modules/tasks/powertop.nix
-+++ b/nixos/modules/tasks/powertop.nix
-@@ -16,6 +16,7 @@ in {
-       powertop = {
-         wantedBy = [ "multi-user.target" ];
-         description = "Powertop tunings";
-+        path = [ pkgs.kmod ];
-         serviceConfig = {
-           Type = "oneshot";
-           RemainAfterExit = "yes";
+It seems not to download anything during build. So this having git in `buildInputs` is fine here.
