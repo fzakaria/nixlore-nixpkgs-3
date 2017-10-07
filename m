@@ -1,31 +1,30 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dnstracer: init at 1.9
-Date: Sat, 07 Oct 2017 20:13:46 +0000
-Message-ID: <30203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add andir
+Date: Sat, 07 Oct 2017 20:13:47 +0000
+Message-ID: <30203.patch.c1135606c0c1@nixpkgs.nixlore.dev>
+In-Reply-To: <30203@nixpkgs.nixlore.dev>
+References: <30203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30203/commits/c1135606c0c1056e25847b2ffe80d2161d5aadc2
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30203
-base-commit: 7a566fc06daac5474c8cc4049421d006ab2ea30b
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 0076d9740ab1..e84714236f64 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -41,6 +41,7 @@
+   amorsillo = "Andrew Morsillo <andrew.morsillo@gmail.com>";
+   AndersonTorres = "Anderson Torres <torres.anderson.85@gmail.com>";
+   anderspapitto = "Anders Papitto <anderspapitto@gmail.com>";
++  andir = "Andreas Rammhold <andreas@rammhold.de>";
+   andres = "Andres Loeh <ksnixos@andres-loeh.de>";
+   andrewrk = "Andrew Kelley <superjoe30@gmail.com>";
+   andsild = "Anders Sildnes <andsild@gmail.com>";
