@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elementary-icon-theme: 4.2.0 -> 4.3.0
-Date: Sat, 07 Oct 2017 08:24:00 +0000
-Message-ID: <30176.merged.1507364640@nixpkgs.nixlore.dev>
-In-Reply-To: <30176@nixpkgs.nixlore.dev>
-References: <30176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urbit: 0.4 -> 0.4.5
+Date: Sat, 07 Oct 2017 08:24:12 +0000
+Message-ID: <30181.merged.1507364652@nixpkgs.nixlore.dev>
+In-Reply-To: <30181@nixpkgs.nixlore.dev>
+References: <30181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30181
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0f4b498b5d780cbca4b9188f3ed5c49547c6af8.
+Merged into master as 6fa834aa8043067c537f28da9b7ff83ba31035fb.
