@@ -1,21 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: set zfsSupport false by default
-Date: Sat, 07 Oct 2017 14:53:45 +0000
-Message-ID: <30192.c334940525@nixpkgs.nixlore.dev>
-In-Reply-To: <30192@nixpkgs.nixlore.dev>
-References: <30192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] biboumi: init at 6.1
+Date: Sat, 07 Oct 2017 14:55:20 +0000
+Message-ID: <30193.rc143332729@nixpkgs.nixlore.dev>
+In-Reply-To: <30193.patch.ca0e39b03cc9@nixpkgs.nixlore.dev>
+References: <30193@nixpkgs.nixlore.dev> <30193.patch.ca0e39b03cc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30192#issuecomment-334940525
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30193#discussion_r143332729
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't it still potentially break existing systems, if some hasn't specified `boot.loader.grub.zfsSupport` in their NixOS configuration?
+> diff --git a/pkgs/servers/xmpp/biboumi/default.nix b/pkgs/servers/xmpp/biboumi/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    done
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Modern XMPP IRC gateway";
+> +    platforms = platforms.unix;
+> +    homepage = https://lab.louiz.org/louiz/biboumi;
+> +    license = licenses.zlib;
 
-I would imagine you could set the default to something like:
-````
-config.fileSystems."/boot".fsType or null == "zfs" && config.fileSystems."/".fsType or null == "zfs";
-````
-and have it still work.
+Do you want to maintain this?
