@@ -1,38 +1,33 @@
-From: "Yurii Rashkovskii" <yrashk@gmail.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urbit: 0.4 -> 0.4.5
-Date: Sat, 07 Oct 2017 06:40:49 +0000
-Message-ID: <30181.patch.134c1a6ac0c0@nixpkgs.nixlore.dev>
-In-Reply-To: <30181@nixpkgs.nixlore.dev>
-References: <30181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix ssh config in nova image
+Date: Sat, 07 Oct 2017 07:08:03 +0000
+Message-ID: <30182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30181/commits/134c1a6ac0c055753497a3559e0422575086c647
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30182
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/urbit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fix the build of the nova image
 
-diff --git a/pkgs/misc/urbit/default.nix b/pkgs/misc/urbit/default.nix
-index e3d6d40bdac7..125df39ae8a6 100644
---- a/pkgs/misc/urbit/default.nix
-+++ b/pkgs/misc/urbit/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "urbit-${version}";
--  version = "0.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "urbit";
-     repo = "urbit";
-     rev = "v${version}";
--    sha256 = "1ndy58ypilabf9pfkqzzl7wf6x1vr4gpvsbn30sygp2ip908q0xz";
-+    sha256 = "1zgxgqbz74nsgfyrvsnjj6xxpb64mrnby7bb5qy733sy04gmzgik";
-   };
- 
-   buildInputs = with stdenv.lib; [
+###### Things done
+Build the image
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30182
+base-commit: 893df17c5a37e14616a24e66d96f3fd5e0344bce
