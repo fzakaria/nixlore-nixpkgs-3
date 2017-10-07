@@ -1,27 +1,25 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate-power-manager: init at 1.18.0
-Date: Sat, 07 Oct 2017 13:14:56 +0000
-Message-ID: <30079.rc143330487@nixpkgs.nixlore.dev>
-In-Reply-To: <30079.rc142649729@nixpkgs.nixlore.dev>
-References: <30079@nixpkgs.nixlore.dev> <30079.rc142649729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xautolock: rewrite and add some options
+Date: Sat, 07 Oct 2017 13:17:25 +0000
+Message-ID: <30128.rc143330537@nixpkgs.nixlore.dev>
+In-Reply-To: <30128.rc143329248@nixpkgs.nixlore.dev>
+References: <30128@nixpkgs.nixlore.dev> <30128.rc143329248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30079#discussion_r143330487
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30128#discussion_r143330537
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/mate-power-manager/default.nix b/pkgs/desktops/mate/mate-power-manager/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  configureFlags = [ "--enable-applets" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "The MATE Power Manager";
-> +    homepage = http://mate-desktop.org;
-> +    license = licenses.gpl3;
-> +    platforms = platforms.unix;
-> +  };
+> diff --git a/nixos/modules/services/x11/xautolock.nix b/nixos/modules/services/x11/xautolock.nix
+> @@ -45,28 +55,80 @@ in
+>          };
+>  
+>          notifier = mkOption {
+> -          default = "notify-send 'Locking in 10 seconds'";
+> -          type = types.string;
+> +          default = null;
+> +          example = "notify-send 'Locking in 10 seconds'";
 
-Should I put myself or @romildo?
+true, but the example is just for documentation purposes and nothing that actually influences the system, right?
