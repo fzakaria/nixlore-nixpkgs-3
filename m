@@ -1,16 +1,16 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powertop module: add kmod to path
-Date: Sat, 07 Oct 2017 20:50:28 +0000
-Message-ID: <30204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powertop module: add kmod to path
+Date: Sat, 07 Oct 2017 20:50:29 +0000
+Message-ID: <30204.patch.fadb906b2f70@nixpkgs.nixlore.dev>
+In-Reply-To: <30204@nixpkgs.nixlore.dev>
+References: <30204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30204/commits/fadb906b2f7091a9b973a6b1d79a4858e975b785
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 powertop attempt to load some kernel modules like msr by calling
 modprobe. This is the counterpart to
@@ -18,21 +18,19 @@ modprobe. This is the counterpart to
 executable search PATH for modprobe rather than hardcoding /sbin, and
 actually adds the directory containing modprobe to its PATH for the
 systemd service.
-
-Not tested!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/30204
-base-commit: 7a566fc06daac5474c8cc4049421d006ab2ea30b
+ nixos/modules/tasks/powertop.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/tasks/powertop.nix b/nixos/modules/tasks/powertop.nix
+index 0ec4974789b4..609831506e16 100644
+--- a/nixos/modules/tasks/powertop.nix
++++ b/nixos/modules/tasks/powertop.nix
+@@ -16,6 +16,7 @@ in {
+       powertop = {
+         wantedBy = [ "multi-user.target" ];
+         description = "Powertop tunings";
++        path = [ pkgs.kmod ];
+         serviceConfig = {
+           Type = "oneshot";
+           RemainAfterExit = "yes";
