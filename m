@@ -1,31 +1,40 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtcreator: 4.4.0 -> 4.4.1
-Date: Sat, 07 Oct 2017 02:32:32 +0000
-Message-ID: <30177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtcreator: 4.4.0 -> 4.4.1
+Date: Sat, 07 Oct 2017 02:32:33 +0000
+Message-ID: <30177.patch.00f5df07fc9e@nixpkgs.nixlore.dev>
+In-Reply-To: <30177@nixpkgs.nixlore.dev>
+References: <30177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30177/commits/00f5df07fc9ec386fb4cb42267368663d87cb1a4
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [4.4.1](https://blog.qt.io/blog/2017/10/06/qt-creator-4-4-1-released/).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/30177
-base-commit: 7d9ee29f2445ef9e1e89f3bf33c739c4d3537674
+ pkgs/development/qtcreator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/qtcreator/default.nix b/pkgs/development/qtcreator/default.nix
+index 51667bef143d..494b5ec30e6e 100644
+--- a/pkgs/development/qtcreator/default.nix
++++ b/pkgs/development/qtcreator/default.nix
+@@ -7,7 +7,7 @@ with stdenv.lib;
+ 
+ let
+   baseVersion = "4.4";
+-  revision = "0";
++  revision = "1";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://download.qt-project.org/official_releases/qtcreator/${baseVersion}/${version}/qt-creator-opensource-src-${version}.tar.xz";
+-    sha256 = "00k2bb2pamqlq0i619wz8chii8yp884qnrjngzzxrdffk05d95wc";
++    sha256 = "0kn1k2zvc93xin4kdp2fpiz21i5j0qymyx6jjzkqp7r3x8yxwr06";
+   };
+ 
+   buildInputs = [ qtbase qtscript qtquickcontrols qtdeclarative ];
