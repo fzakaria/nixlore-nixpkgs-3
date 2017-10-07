@@ -1,49 +1,24 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] drumstick: Rely on XML_CATALOG_FILES variable
-Date: Sat, 07 Oct 2017 12:36:30 +0000
-Message-ID: <30189.patch.2cc8173c74a7@nixpkgs.nixlore.dev>
-In-Reply-To: <30189@nixpkgs.nixlore.dev>
-References: <30189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Safer defaults for immutable znc config
+Date: Sat, 07 Oct 2017 12:48:05 +0000
+Message-ID: <30155.rc143329961@nixpkgs.nixlore.dev>
+In-Reply-To: <30155.rc143287583@nixpkgs.nixlore.dev>
+References: <30155@nixpkgs.nixlore.dev> <30155.rc143287583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30189/commits/2cc8173c74a7c67986761c09ae128d8a258251f6
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30155#discussion_r143329961
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/drumstick/default.nix | 15 +--------------
- 1 file changed, 1 insertion(+), 14 deletions(-)
+> diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
+> @@ -379,7 +379,8 @@ in
+>          # If mutable, regenerate conf file every time.
+>          ${optionalString (!cfg.mutable) ''
+>            ${pkgs.coreutils}/bin/echo "znc is set to be system-managed. Now deleting old znc.conf file to be regenerated."
+> -          ${pkgs.coreutils}/bin/rm -f ${cfg.dataDir}/configs/znc.conf
+> +          ${pkgs.coreutils}/bin/echo "You can still recover you old config from '${cfg.dataDir}/configs/znc.conf.bak'."
+> +          ${pkgs.coreutils}/bin/mv ${cfg.dataDir}/configs/znc.conf{,.bak}
 
-diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
-index 7ec72afc2bff..a46c6bab6479 100644
---- a/pkgs/development/libraries/drumstick/default.nix
-+++ b/pkgs/development/libraries/drumstick/default.nix
-@@ -15,25 +15,12 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  # Prevent the manpage builds from attempting to access the Internet.
--  prePatch = ''
--    substituteInPlace cmake_admin/CreateManpages.cmake --replace \
--      http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl \
--      ${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl
--
--    for xml in doc/*.xml.in; do
--      substituteInPlace "$xml" --replace \
--        http://www.docbook.org/xml/4.5/docbookx.dtd \
--        ${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd
--    done
--  '';
--
-   #Temporarily remove drumstick-piano; Gives segment fault. Submitted ticket
-   postInstall = ''
-     rm $out/bin/drumstick-vpiano
-     '';
- 
--  nativeBuildInputs = [ cmake pkgconfig ];
-+  nativeBuildInputs = [ cmake pkgconfig docbook_xsl docbook_xml_dtd_45 docbook_xml_dtd_45 ];
-   buildInputs = [
-     alsaLib doxygen fluidsynth qt5.qtbase qt5.qtsvg
-   ];
+Patching ZNC seems the sane way to go, wit an error message when trying to change settings. I do not see how a patter would help, as probably ZNC overwrites the config on exit and on config change.
