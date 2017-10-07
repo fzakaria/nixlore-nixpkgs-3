@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkt: 1.28.1 -> 1.29.0
-Date: Sat, 07 Oct 2017 19:45:40 +0000
-Message-ID: <30126.merged.1507405540@nixpkgs.nixlore.dev>
-In-Reply-To: <30126@nixpkgs.nixlore.dev>
-References: <30126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox: 55.0.3 -> 56.0.1, firefox-esr: 52.3.0esr -> 52.4.0esr [Critical security fixes]
+Date: Sat, 07 Oct 2017 20:09:17 +0000
+Message-ID: <30143.c334962581@nixpkgs.nixlore.dev>
+In-Reply-To: <30143@nixpkgs.nixlore.dev>
+References: <30143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30126
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30143#issuecomment-334962581
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fa69c4e8c755f59409fcade95e3160c1eadd639.
+Hmm, hard I guess.  It 56.x needs rustc-1.17 and I didn't manage to port that one straightaway, so I picked all but 55.x -> 56.x.  I have no longer enough motivation to continue on that for 17.03, so feel free to pick it up!
