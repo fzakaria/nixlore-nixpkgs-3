@@ -1,24 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Safer defaults for immutable znc config
-Date: Sat, 07 Oct 2017 14:45:54 +0000
-Message-ID: <30155.rc143332506@nixpkgs.nixlore.dev>
-In-Reply-To: <30155.rc143287583@nixpkgs.nixlore.dev>
-References: <30155@nixpkgs.nixlore.dev> <30155.rc143287583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2: set zfsSupport false by default
+Date: Sat, 07 Oct 2017 14:47:07 +0000
+Message-ID: <30192.c334940123@nixpkgs.nixlore.dev>
+In-Reply-To: <30192@nixpkgs.nixlore.dev>
+References: <30192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30155#discussion_r143332506
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30192#issuecomment-334940123
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
-> @@ -379,7 +379,8 @@ in
->          # If mutable, regenerate conf file every time.
->          ${optionalString (!cfg.mutable) ''
->            ${pkgs.coreutils}/bin/echo "znc is set to be system-managed. Now deleting old znc.conf file to be regenerated."
-> -          ${pkgs.coreutils}/bin/rm -f ${cfg.dataDir}/configs/znc.conf
-> +          ${pkgs.coreutils}/bin/echo "You can still recover you old config from '${cfg.dataDir}/configs/znc.conf.bak'."
-> +          ${pkgs.coreutils}/bin/mv ${cfg.dataDir}/configs/znc.conf{,.bak}
+@grahamc give me some time until tonight, my workstation is building some other stuff first.
 
-Probably.
+@Mic92 I would like to have a separate one to keep the image size small.
+
+Please check
+
+https://github.com/NixOS/nixpkgs/blob/631ec734eb74bfdd267fda595929492bd34cfcc2/nixos/modules/system/boot/loader/grub/grub.nix#L12
+
+where pkg.grub2 is
+
+https://github.com/NixOS/nixpkgs/blob/631ec734eb74bfdd267fda595929492bd34cfcc2/pkgs/top-level/all-packages.nix#L2233-L2235
+
+and 2.0.nix defines zfsSupport as default
+
+https://github.com/NixOS/nixpkgs/blob/eb9f427d4e23af7f7da051e640024bf99a72f343/pkgs/tools/misc/grub/2.0x.nix#L5
+
+Am I not thinking it right?
