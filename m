@@ -1,32 +1,37 @@
-From: "acertain" <acertain@users.noreply.github.com>
+From: "Carter Charbonneau" <zcarterc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpegthumbnailer: build with jpeg support
-Date: Sat, 07 Oct 2017 19:00:52 +0000
-Message-ID: <30199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpegthumbnailer: build with jpeg support
+Date: Sat, 07 Oct 2017 19:00:53 +0000
+Message-ID: <30199.patch.bd387654f572@nixpkgs.nixlore.dev>
+In-Reply-To: <30199@nixpkgs.nixlore.dev>
+References: <30199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30199/commits/bd387654f572a42bd02642e33e37ac7f0416cdfc
 X-GitHub-Login: acertain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-jpeg support is required for ranger video previews (https://github.com/ranger/ranger/wiki/Video-Previews)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpegthumbnailer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30199
-base-commit: 3c8d4854afcc58483c0cb491e91a0bbb33258085
+diff --git a/pkgs/development/libraries/ffmpegthumbnailer/default.nix b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
+index c6167252866a..9e76c1e64001 100644
+--- a/pkgs/development/libraries/ffmpegthumbnailer/default.nix
++++ b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, fetchFromGitHub, stdenv, ffmpeg, cmake, libpng, pkgconfig
++{ pkgs, fetchFromGitHub, stdenv, ffmpeg, cmake, libpng, pkgconfig, libjpeg
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ ffmpeg libpng ];
++  buildInputs = [ ffmpeg libpng libjpeg ];
+ 
+   meta = with stdenv.lib;  {
+     homepage = https://github.com/dirkvdb/ffmpegthumbnailer;
