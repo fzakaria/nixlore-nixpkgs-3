@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-gtk-theme: 2017-07-26 -> 2.6.7
-Date: Sat, 07 Oct 2017 08:22:46 +0000
-Message-ID: <30174.merged.1507364566@nixpkgs.nixlore.dev>
-In-Reply-To: <30174@nixpkgs.nixlore.dev>
-References: <30174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 10.0.0 -> 10.0.2
+Date: Sat, 07 Oct 2017 08:23:17 +0000
+Message-ID: <30136.merged.1507364597@nixpkgs.nixlore.dev>
+In-Reply-To: <30136@nixpkgs.nixlore.dev>
+References: <30136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30136
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c697febd53453650c74ef9b485bac9065285af9.
+Merged into master as d6123d3b92d8a60d8fa927784065d579e151faed.
