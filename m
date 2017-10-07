@@ -1,10 +1,12 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "Maarten Hoogendoorn" <maarten@moretea.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix dockerTools.pullImage
-Date: Sat, 07 Oct 2017 14:10:25 +0000
-Message-ID: <30191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix dockerTools.pullImage
+Date: Sat, 07 Oct 2017 14:10:26 +0000
+Message-ID: <30191.patch.62c679844d6a@nixpkgs.nixlore.dev>
+In-Reply-To: <30191@nixpkgs.nixlore.dev>
+References: <30191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30191/commits/62c679844d6a20d51577983314c6b6a0cbeda43c
 X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,62 +15,50 @@ Content-Transfer-Encoding: 8bit
 The `docker save` command does include the current timestamp at it's
 'outer layer'. By unpacking, resetting the timestamps to 1 and repacking
 we can work around this impurity.
-
-### What went wrong / how to reproduce.
-```
-$ nix-repl
-Welcome to Nix version 1.11.6. Type :? for help.
-
-nix-repl> :l <nixpkgs>
-Added 7812 variables.
-
-nix-repl> :b dockerTools.pullImage { imageName = "kubernetes/pause"; sha256 = "139mcmylkljrqg16z4c5mc0li5zljws3alibd8c9fnz5i5v10k4i"; }
-these derivations will be built:
-  /nix/store/84i0rc6vsk0waw8v6868lks0jf5k7p38-docker-image-kubernetes-pause-latest.tar.drv
-
-...
- 
-latest: Pulling from kubernetes/pause
-a3ed95caeb02: Pull complete 
-f72a00a23f01: Pull complete 
-Digest: sha256:2088df8eb02f10aae012e6d4bc212cabb0ada93cb05f09e504af0c9811e0ca14
-Status: Downloaded newer image for kubernetes/pause:latest
-[    6.623318] reboot: Power down
-output path ‘/nix/store/5z6fb9fwa62ac0ppvhq5v89pji9iypcx-docker-image-kubernetes-pause-latest.tar’ has sha256 hash ‘1r8hdgrkskwbridrq6q5bm4s8811biy533ljnvbrvi75am2pwnql’ when ‘139mcmylkljrqg16z4c5mc0li5zljws3alibd8c9fnz5i5v10k4i’ was expected
-error: build of ‘/nix/store/84i0rc6vsk0waw8v6868lks0jf5k7p38-docker-image-kubernetes-pause-latest.tar.drv’ failed
-```
-found hash = `1r8hdgrkskwbridrq6q5bm4s8811biy533ljnvbrvi75am2pwnql`
-```
-nix-repl> :b dockerTools.pullImage { imageName = "kubernetes/pause"; sha256 = "139mcmylkljrqg16z4c5mc0li5zljws3alibd8c9fnz5i5v10k4i"; }
-these derivations will be built:
-  /nix/store/84i0rc6vsk0waw8v6868lks0jf5k7p38-docker-image-kubernetes-pause-latest.tar.drv
-
-...
-output path ‘/nix/store/5z6fb9fwa62ac0ppvhq5v89pji9iypcx-docker-image-kubernetes-pause-latest.tar’ has sha256 hash ‘1160s5v645h3n0r9rhmpccwg2ddb0x76w98x7xyq05y1lxf6kdgz’ when ‘139mcmylkljrqg16z4c5mc0li5zljws3alibd8c9fnz5i5v10k4i’ was expected
-error: build of ‘/nix/store/84i0rc6vsk0waw8v6868lks0jf5k7p38-docker-image-kubernetes-pause-latest.tar.drv’ failed
-```
-found hash = `1160s5v645h3n0r9rhmpccwg2ddb0x76w98x7xyq05y1lxf6kdgz`
-
-### Output after fix
-```
-$ nix-repl
-Welcome to Nix version 1.11.6. Type :? for help.
-
-nix-repl> :l .
-Added 7941 variables.
-
-nix-repl> :b dockerTools.pullImage { imageName = "kubernetes/pause"; sha256 = "139mcmylkljrqg16z4c5mc0li5zljws3alibd8c9fnz5i5v10k3i"; }
-these derivations will be built:
-  /nix/store/xfw1lncaix5fh0rbpvhdb9dg6iqsydya-docker-image-kubernetes-pause-latest.tar.drv
-
-.....
-
-this derivation produced the following outputs:
-  out -> /nix/store/if4kdlkany0sk7k9431zy3gcs9jwj838-docker-image-kubernetes-pause-latest.tar
-
-nix-repl> 
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/30191
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+ pkgs/build-support/docker/pull.nix |  4 ++--
+ pkgs/build-support/docker/pull.sh  | 15 ++++++++++++++-
+ 2 files changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/docker/pull.nix b/pkgs/build-support/docker/pull.nix
+index 5ccd0a41c5e4..c28fb8e9375d 100644
+--- a/pkgs/build-support/docker/pull.nix
++++ b/pkgs/build-support/docker/pull.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, docker, vmTools, utillinux, curl, kmod, dhcp, cacert, e2fsprogs }:
++{ stdenv, lib, docker, vmTools, utillinux, curl, kmod, dhcp, cacert, e2fsprogs, jq }:
+ let
+   nameReplace = name: builtins.replaceStrings ["/" ":"] ["-" "-"] name;
+ in
+@@ -14,7 +14,7 @@ let
+ 
+       builder = ./pull.sh;
+ 
+-      buildInputs = [ curl utillinux docker kmod dhcp cacert e2fsprogs ];
++      buildInputs = [ curl utillinux docker kmod dhcp cacert e2fsprogs jq ];
+ 
+       outputHashAlgo = "sha256";
+       outputHash = sha256;
+diff --git a/pkgs/build-support/docker/pull.sh b/pkgs/build-support/docker/pull.sh
+index 0b1e9f310ee9..5dc07affc7de 100644
+--- a/pkgs/build-support/docker/pull.sh
++++ b/pkgs/build-support/docker/pull.sh
+@@ -33,4 +33,17 @@ done
+ rm -r $out
+ 
+ docker pull ${imageId}
+-docker save ${imageId} > $out
++
++# Save & extract the image. We need to fix the timestamps of the _outer_ layer.
++mkdir archive
++docker save ${imageId} | tar -x -C archive
++
++LAST_LAYER_ID=$(jq '.[0].Layers[-1]' -r < archive/manifest.json | awk -F'/' '{ print $1 }')
++
++# Reset that outer layer's timestamp to 1
++# Use -h to change the symlink in the outer layer to the layer.tar.
++touch -h -t 197001010000.01 archive/$LAST_LAYER_ID{,/*}
++
++# Repackage
++cd archive
++tar -c * > $out
