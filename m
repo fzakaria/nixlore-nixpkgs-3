@@ -1,27 +1,24 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix coreclr and upgrade to 2.0.0
-Date: Sat, 07 Oct 2017 14:45:07 +0000
-Message-ID: <30156.rc143332487@nixpkgs.nixlore.dev>
-In-Reply-To: <30156.rc143281807@nixpkgs.nixlore.dev>
-References: <30156@nixpkgs.nixlore.dev> <30156.rc143281807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Safer defaults for immutable znc config
+Date: Sat, 07 Oct 2017 14:45:54 +0000
+Message-ID: <30155.rc143332506@nixpkgs.nixlore.dev>
+In-Reply-To: <30155.rc143287583@nixpkgs.nixlore.dev>
+References: <30155@nixpkgs.nixlore.dev> <30155.rc143287583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30156#discussion_r143332487
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30155#discussion_r143332506
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/coreclr/default.nix b/pkgs/development/compilers/coreclr/default.nix
-> @@ -41,67 +41,43 @@ stdenv.mkDerivation rec {
-> [...]
-> +  meta = with stdenv.lib; {
->      homepage = http://dotnet.github.io/core/;
->      description = ".NET is a general purpose development platform";
->      platforms = [ "x86_64-linux" ];
-> -    maintainers = with stdenv.lib.maintainers; [ obadz ];
-> -    license = stdenv.lib.licenses.mit;
-> -    broken = true; # CoreCLR has proven to be very difficult to package. PRs welcome if someone wants to shave that yak.
-> +    maintainers = with maintainers; [ obadz ];
+> diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
+> @@ -379,7 +379,8 @@ in
+>          # If mutable, regenerate conf file every time.
+>          ${optionalString (!cfg.mutable) ''
+>            ${pkgs.coreutils}/bin/echo "znc is set to be system-managed. Now deleting old znc.conf file to be regenerated."
+> -          ${pkgs.coreutils}/bin/rm -f ${cfg.dataDir}/configs/znc.conf
+> +          ${pkgs.coreutils}/bin/echo "You can still recover you old config from '${cfg.dataDir}/configs/znc.conf.bak'."
+> +          ${pkgs.coreutils}/bin/mv ${cfg.dataDir}/configs/znc.conf{,.bak}
 
-@copumpkin yes, I am interested
+Probably.
