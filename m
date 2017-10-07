@@ -1,22 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flat-plat: 20170917 -> 20171005 and renamed to materia-theme
-Date: Sat, 07 Oct 2017 11:47:57 +0000
-Message-ID: <30175.rc143329064@nixpkgs.nixlore.dev>
-In-Reply-To: <30175.rc143327072@nixpkgs.nixlore.dev>
-References: <30175@nixpkgs.nixlore.dev> <30175.rc143327072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jackline: 2017-05-24 -> 2017-08-17
+Date: Sat, 07 Oct 2017 11:50:43 +0000
+Message-ID: <30187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30175#discussion_r143329064
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30187
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19078,6 +19076,8 @@ with pkgs;
->  
->    martyr = callPackage ../development/libraries/martyr { };
->  
-> +  materia-theme = callPackage ../misc/themes/materia-theme { };
+###### Motivation for this change
 
-Probably no package depends on Flat-Plat. So the renaming would not have effect in other packages. I think the aliases is not worth in this case. Users of Flat-Plat would rename it in the configuration. Maybe a comment in file `all-packages.nix` or a mention of the old name in the description of the new package would help users.
+Update jackline.
+
+###### Things done
+
+- [xa] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30187
+base-commit: 2a0264e058175faa5983ea19fc5624deb915ef54
