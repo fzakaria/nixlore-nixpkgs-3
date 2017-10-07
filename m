@@ -1,136 +1,108 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] docbook_{xml,xsl}*: propagate findXMLCatalogs
-Date: Sat, 07 Oct 2017 12:36:24 +0000
-Message-ID: <30189.patch.99af040ee10c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] gtk_doc: replace catalog lookup hack
+Date: Sat, 07 Oct 2017 12:36:25 +0000
+Message-ID: <30189.patch.407db7b01964@nixpkgs.nixlore.dev>
 In-Reply-To: <30189@nixpkgs.nixlore.dev>
 References: <30189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30189/commits/99af040ee10c762a1f413b32c0961f7389feb25f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30189/commits/407db7b0196417296677f2a4ef929bb092ec382b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In the previous commit, we added a setup hook to docbook dtd and xsl
+packages, that adds derivation’s catalog file to an environment variable.
+That should, in theory, remove the need for declaring their catalogs manually.
+Unfortunately, xmlcatalog utility expects exactly one catalog file, completely
+disregarding the environment variable in non-interactive context. In the same
+spirit, the design of gtk-doc m4 files only admits a single catalog file,
+resulting in another ugly hack.
 ---
- pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.1.2.nix        | 4 ++--
- pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.2.nix          | 4 ++--
- pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.3.nix          | 4 ++--
- pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.4.nix          | 4 ++--
- pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.5.nix          | 4 ++--
- pkgs/data/sgml+xml/schemas/xml-dtd/docbook/generic.nix      | 3 ++-
- pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix | 4 +++-
- 7 files changed, 15 insertions(+), 12 deletions(-)
+ .../tools/documentation/gtk-doc/default.nix   | 25 ++++++-----------
+ .../respect-xml-catalog-files-var.patch       | 28 +++++++++++++++++++
+ 2 files changed, 36 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/tools/documentation/gtk-doc/respect-xml-catalog-files-var.patch
 
-diff --git a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.1.2.nix b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.1.2.nix
-index 7ff79488a89f..d4cb7bc889d3 100644
---- a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.1.2.nix
-+++ b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.1.2.nix
+diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
+index 506684088343..5f31a2dfb7c6 100644
+--- a/pkgs/development/tools/documentation/gtk-doc/default.nix
++++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
 @@ -1,4 +1,4 @@
--{stdenv, fetchurl, unzip}:
-+{stdenv, fetchurl, unzip, findXMLCatalogs}:
+-{ stdenv, fetchurl, pkgconfig, perl, python, libxml2Python, libxslt, which
++{ stdenv, fetchurl, autoreconfHook, pkgconfig, perl, python, libxml2Python, libxslt, which
+ , docbook_xml_dtd_43, docbook_xsl, gnome_doc_utils, dblatex, gettext, itstool }:
  
- let
+ stdenv.mkDerivation rec {
+@@ -10,29 +10,20 @@ stdenv.mkDerivation rec {
+     sha256 = "0hpxcij9xx9ny3gs9p0iz4r8zslw8wqymbyababiyl7603a6x90y";
+   };
  
-@@ -12,7 +12,7 @@ let
- in
+-  outputDevdoc = "out";
+-
+-  # maybe there is a better way to pass the needed dtd and xsl files
+-  # "-//OASIS//DTD DocBook XML V4.1.2//EN" and "http://docbook.sourceforge.net/release/xsl/current/html/chunk.xsl"
+-  preConfigure = ''
+-    mkdir -p $out/nix-support
+-    cat > $out/nix-support/catalog.xml << EOF
+-    <?xml version="1.0"?>
+-    <!DOCTYPE catalog PUBLIC "-//OASIS//DTD Entity Resolution XML Catalog V1.0//EN" "http://www.oasis-open.org/committees/entity/release/1.0/catalog.dtd">
+-    <catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+-      <nextCatalog  catalog="${docbook_xsl}/xml/xsl/docbook/catalog.xml" />
+-      <nextCatalog  catalog="${docbook_xml_dtd_43}/xml/dtd/docbook/catalog.xml" />
+-    </catalog>
+-    EOF
++  patches = [
++    ./respect-xml-catalog-files-var.patch
++  ];
  
- import ./generic.nix {
--  inherit stdenv fetchurl unzip;
-+  inherit stdenv fetchurl unzip findXMLCatalogs;
-   name = "docbook-xml-4.1.2";
-   src = fetchurl {
-     url = http://www.docbook.org/xml/4.1.2/docbkx412.zip;
-diff --git a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.2.nix b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.2.nix
-index 3875362dcb3d..d2cc69559b86 100644
---- a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.2.nix
-+++ b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.2.nix
-@@ -1,7 +1,7 @@
--{stdenv, fetchurl, unzip}:
-+{stdenv, fetchurl, unzip, findXMLCatalogs}:
+-    configureFlags="--with-xml-catalog=$out/nix-support/catalog.xml --disable-scrollkeeper";
+-  '';
++  outputDevdoc = "out";
  
- import ./generic.nix {
--  inherit stdenv fetchurl unzip;
-+  inherit stdenv fetchurl unzip findXMLCatalogs;
-   name = "docbook-xml-4.2";
-   src = fetchurl {
-     url = http://www.docbook.org/xml/4.2/docbook-xml-4.2.zip;
-diff --git a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.3.nix b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.3.nix
-index 19ad49aa9280..e1f9337df941 100644
---- a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.3.nix
-+++ b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.3.nix
-@@ -1,7 +1,7 @@
--{stdenv, fetchurl, unzip}:
-+{stdenv, fetchurl, unzip, findXMLCatalogs}:
++  nativeBuildInputs = [ autoreconfHook ];
+   buildInputs =
+    [ pkgconfig perl python libxml2Python libxslt docbook_xml_dtd_43 docbook_xsl
+      gnome_doc_utils dblatex gettext which itstool
+    ];
  
- import ./generic.nix {
--  inherit stdenv fetchurl unzip;
-+  inherit stdenv fetchurl unzip findXMLCatalogs;
-   name = "docbook-xml-4.3";
-   src = fetchurl {
-     url = http://www.docbook.org/xml/4.3/docbook-xml-4.3.zip;
-diff --git a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.4.nix b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.4.nix
-index 98a1853e4942..1a9d622affc6 100644
---- a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.4.nix
-+++ b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.4.nix
-@@ -1,7 +1,7 @@
--{stdenv, fetchurl, unzip}:
-+{stdenv, fetchurl, unzip, findXMLCatalogs}:
- 
- import ./generic.nix {
--  inherit stdenv fetchurl unzip;
-+  inherit stdenv fetchurl unzip findXMLCatalogs;
-   name = "docbook-xml-4.4";
-   src = fetchurl {
-     url = http://www.docbook.org/xml/4.4/docbook-xml-4.4.zip;
-diff --git a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.5.nix b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.5.nix
-index 669536962a12..301b400ac7e1 100644
---- a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.5.nix
-+++ b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/4.5.nix
-@@ -1,7 +1,7 @@
--{stdenv, fetchurl, unzip}:
-+{stdenv, fetchurl, unzip, findXMLCatalogs}:
- 
- import ./generic.nix {
--  inherit stdenv fetchurl unzip;
-+  inherit stdenv fetchurl unzip findXMLCatalogs;
-   name = "docbook-xml-4.5";
-   src = fetchurl {
-     url = http://www.docbook.org/xml/4.5/docbook-xml-4.5.zip;
-diff --git a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/generic.nix b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/generic.nix
-index fc3c4c3c8410..373778d43de6 100644
---- a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/generic.nix
-+++ b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/generic.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, unzip, src, name, postInstall ? "true", meta ? {} }:
-+{ stdenv, fetchurl, unzip, src, name, postInstall ? "true", meta ? {}, findXMLCatalogs }:
- 
- assert unzip != null;
- 
-@@ -6,6 +6,7 @@ stdenv.mkDerivation {
-   inherit src name postInstall;
-   builder = ./builder.sh;
-   buildInputs = [unzip];
-+  propagatedBuildInputs = [ findXMLCatalogs ];
- 
-   meta = meta // {
-     platforms = stdenv.lib.platforms.unix;
-diff --git a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
-index a955f5cf8a48..7bae913ed5e6 100644
---- a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
-+++ b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, findXMLCatalogs }:
- 
- let
- 
-@@ -10,6 +10,8 @@ let
-       inherit sha256;
-     };
- 
-+    propagatedBuildInputs = [ findXMLCatalogs ];
++  configureFlags = "--disable-scrollkeeper";
 +
-     dontBuild = true;
- 
-     installPhase = ''
+   meta = with stdenv.lib; {
+     homepage = https://www.gtk.org/gtk-doc;
+     description = "Tools to extract documentation embedded in GTK+ and GNOME source code";
+diff --git a/pkgs/development/tools/documentation/gtk-doc/respect-xml-catalog-files-var.patch b/pkgs/development/tools/documentation/gtk-doc/respect-xml-catalog-files-var.patch
+new file mode 100644
+index 000000000000..78c57306b797
+--- /dev/null
++++ b/pkgs/development/tools/documentation/gtk-doc/respect-xml-catalog-files-var.patch
+@@ -0,0 +1,28 @@
++diff --git a/m4/gtkdoc_jh_check_xml_catalog.m4 b/m4/gtkdoc_jh_check_xml_catalog.m4
++index 618c1c9..1842a0d 100644
++--- a/m4/gtkdoc_jh_check_xml_catalog.m4
+++++ b/m4/gtkdoc_jh_check_xml_catalog.m4
++@@ -10,7 +10,21 @@ AC_DEFUN([JH_CHECK_XML_CATALOG],
++ 		AC_MSG_RESULT([found])
++ 		ifelse([$3],,,[$3])
++ 	else
++-		AC_MSG_RESULT([not found])
++-		ifelse([$4],,[AC_MSG_ERROR([could not find ifelse([$2],,[$1],[$2]) in XML catalog])],[$4])
+++		jh_check_xml_catalog_saved_ifs="$IFS"
+++		IFS=' '
+++		for f in $XML_CATALOG_FILES; do
+++			if [[ -f "$f" ]] && \
+++				AC_RUN_LOG([$XMLCATALOG --noout "$f" "$1" >&2]); then
+++				jh_found_xmlcatalog=true
+++				AC_MSG_RESULT([found])
+++				ifelse([$3],,,[$3])
+++				break
+++			fi
+++		done
+++		IFS="$jh_check_xml_catalog_saved_ifs"
+++		if ! $jh_found_xmlcatalog; then
+++			AC_MSG_RESULT([not found])
+++			ifelse([$4],,[AC_MSG_ERROR([could not find ifelse([$2],,[$1],[$2]) in XML catalog])],[$4])
+++		fi
++ 	fi
++ ])
