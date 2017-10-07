@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Rely on XML_CATALOG_FILES variable for DocBook
-Date: Sat, 07 Oct 2017 21:40:24 +0000
-Message-ID: <30189.c334967486@nixpkgs.nixlore.dev>
-In-Reply-To: <30189@nixpkgs.nixlore.dev>
-References: <30189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Warn about default ZNC mutability change
+Date: Sat, 07 Oct 2017 22:04:37 +0000
+Message-ID: <30207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30189#issuecomment-334967486
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30207
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 rebased.
+The option now defaults to true. This requires a warning in the release notes. See https://github.com/NixOS/nixpkgs/pull/30155
+
+/cc @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30207
+base-commit: 8f8a7f34f5a086c2feb6f7c7610f2fbe5e4fa079
