@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openafs-client: don't remove kernel module on stop
-Date: Sat, 07 Oct 2017 09:37:36 +0000
-Message-ID: <30183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openafs-client: don't remove kernel module on stop
+Date: Sat, 07 Oct 2017 09:37:37 +0000
+Message-ID: <30183.patch.912ec467dbf9@nixpkgs.nixlore.dev>
+In-Reply-To: <30183@nixpkgs.nixlore.dev>
+References: <30183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30183/commits/912ec467dbf94ec0b62a6894e0d044a877a6724d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Otherwise it cannot re-insert the kernel module after a kernel upgrade
 when boot kernel != running kernel.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../services/network-filesystems/openafs-client/default.nix      | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30183
-base-commit: 2aad43f7a6d5e539bb451c49f939fa33310f40a5
+diff --git a/nixos/modules/services/network-filesystems/openafs-client/default.nix b/nixos/modules/services/network-filesystems/openafs-client/default.nix
+index 94f93162cfee..0946e379e796 100644
+--- a/nixos/modules/services/network-filesystems/openafs-client/default.nix
++++ b/nixos/modules/services/network-filesystems/openafs-client/default.nix
+@@ -93,7 +93,6 @@ in
+       preStop = ''
+         ${pkgs.utillinux}/bin/umount /afs
+         ${openafsPkgs}/sbin/afsd -shutdown
+-        ${pkgs.kmod}/sbin/rmmod libafs
+       '';
+     };
+   };
