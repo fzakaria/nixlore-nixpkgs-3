@@ -1,32 +1,31 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hackage: update snapshot of 'all-cabal-hashes' repo for callHackage
-Date: Sun, 08 Oct 2017 04:25:57 +0000
-Message-ID: <30210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hackage: update snapshot of 'all-cabal-hashes' repo for callHackage
+Date: Sun, 08 Oct 2017 04:25:58 +0000
+Message-ID: <30210.patch.c45c4a711aa7@nixpkgs.nixlore.dev>
+In-Reply-To: <30210@nixpkgs.nixlore.dev>
+References: <30210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30210/commits/c45c4a711aa758f8853d3002c5f103de77cb093d
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Last updated a month ago.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/misc/hackage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30210
-base-commit: 10dcf5897c6f39c4a266055e66addd6bc0c754a1
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index 48b8e989e40d..eddc833da9d1 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -6,6 +6,6 @@
+ fetchFromGitHub {
+   owner = "commercialhaskell";
+   repo = "all-cabal-hashes";
+-  rev = "b490d26340638934d13c0c0cd4089dec0fb6b85e";
+-  sha256 = "0cz76wcdlh5512g1aviv0ac9qwj1mmy9ncp6q4yywylxrlqgcbj5";
++  rev = "901c2522e6797270f5ded4495b1a529e6c16ef45";
++  sha256 = "0wng314y3yn6bbwa5ar254l7p8y99gsvm8ll4z7f3wg77v5fzish";
+ }
