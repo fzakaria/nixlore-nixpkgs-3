@@ -1,27 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmsxx and pykms: init at 2017-10-03
-Date: Sun, 08 Oct 2017 11:54:36 +0000
-Message-ID: <30167.rc143352645@nixpkgs.nixlore.dev>
-In-Reply-To: <30167.rc143326510@nixpkgs.nixlore.dev>
-References: <30167@nixpkgs.nixlore.dev> <30167.rc143326510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xautolock: rewrite and add some options
+Date: Sun, 08 Oct 2017 12:12:20 +0000
+Message-ID: <30128.r67855780@nixpkgs.nixlore.dev>
+In-Reply-To: <30128@nixpkgs.nixlore.dev>
+References: <30128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30167#discussion_r143352645
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30128#pullrequestreview-67855780
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kmsxx/default.nix b/pkgs/development/libraries/kmsxx/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  cmakeFlags = stdenv.lib.optionalString (pythonBindings == null) [ "-DKMSXX_ENABLE_PYTHON=OFF" ];
-> +
-> +  nativeBuildInputs = [ cmake pkgconfig ];
-> +  buildInputs = [ libdrm ] ++ stdenv.lib.optional (pythonBindings != null) pythonBindings;
-> +
+Approved.
 
-optional (pythonBindings != null) ?
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
