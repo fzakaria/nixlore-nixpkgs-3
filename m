@@ -1,18 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnURL is being build with the wrong configure switches
-Date: Sun, 08 Oct 2017 13:51:22 +0000
-Message-ID: <30219.c335007975@nixpkgs.nixlore.dev>
-In-Reply-To: <30219@nixpkgs.nixlore.dev>
-References: <30219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lambda-mod-zsh-theme: 2017-07-05 -> 2017-10-08
+Date: Sun, 08 Oct 2017 13:58:14 +0000
+Message-ID: <30220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30219#issuecomment-335007975
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30220
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would suggest to read https://gnunet.org/gnurl for the answer to that question.
+###### Motivation for this change
 
-The point in this issue is that you seem to leave out what makes gnURL gnURL, a set of pre-defined configurations and a limited subset of cURL (basically just HTTP+HTTPS build against GnuTLS as SSL backend).
-Since I brought gnURL to the point where it can be installed along with cURL on the same system, there is no reason to add more to it than we intended to add to it. Note that I didn't initiate gnURL, so if you have questions beyond this page, you can build the recent GNUnet handbook or file a bug at our upstream bugtracker to make the reasons behind gnURL more clear ( - which would be welcome, since we started working on a new website)
+`lambda-mod-zsh-theme` hasbeen updated today :-)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30220
+base-commit: eefae49f6da62cd7b5ec471188b440b7cac9fb02
