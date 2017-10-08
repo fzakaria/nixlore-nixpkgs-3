@@ -1,15 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnURL is being build with the wrong configure switches
-Date: Sun, 08 Oct 2017 14:50:24 +0000
-Message-ID: <30219.c335011651@nixpkgs.nixlore.dev>
-In-Reply-To: <30219@nixpkgs.nixlore.dev>
-References: <30219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: lessen priority for cpuFreqGovernor
+Date: Sun, 08 Oct 2017 14:51:22 +0000
+Message-ID: <30221.r67859339@nixpkgs.nixlore.dev>
+In-Reply-To: <30221@nixpkgs.nixlore.dev>
+References: <30221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30219#issuecomment-335011651
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30221#pullrequestreview-67859339
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@falsifian @vrthra Ping.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
