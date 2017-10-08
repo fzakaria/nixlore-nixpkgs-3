@@ -1,16 +1,27 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove llvm_37?
-Date: Sun, 08 Oct 2017 19:09:31 +0000
-Message-ID: <30229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypcap: init at 1.1.6
+Date: Sun, 08 Oct 2017 19:10:45 +0000
+Message-ID: <30226.rc143363551@nixpkgs.nixlore.dev>
+In-Reply-To: <30226.rc143362811@nixpkgs.nixlore.dev>
+References: <30226@nixpkgs.nixlore.dev> <30226.rc143362811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30229
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30226#discussion_r143363551
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my usual frustration with keeping a bunch of historical versions of packages around, it appears that 3.7 is actually unused in nixpkgs right now. Any harm in removing it? I need to make slightly different changes to each of the LLVM versions for a recent Darwin stdenv change I made, and coupled with the long compile times, I'm very sad at having to fix each of these versions.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -17594,6 +17594,48 @@ in {
+> [...]
+> +
+> +    doCheck = false;
+> +
+> +    meta = {
+> +      homepage = https://github.com/pynetwork/pypcap;
+> +      description = "Simplified object-oriented Python wrapper for libpcap";
+> +      license = licenses.bsd3;
+> +    };
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30229
+Sorry, forgot this one. Should be fixed now.
