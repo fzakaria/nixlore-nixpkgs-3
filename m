@@ -1,27 +1,18 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "louiz" <louiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Minio exporter
-Date: Sun, 08 Oct 2017 12:48:44 +0000
-Message-ID: <30216.rc143353773@nixpkgs.nixlore.dev>
-In-Reply-To: <30216.rc143351759@nixpkgs.nixlore.dev>
-References: <30216@nixpkgs.nixlore.dev> <30216.rc143351759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] biboumi: init at 6.1
+Date: Sun, 08 Oct 2017 12:57:12 +0000
+Message-ID: <30193.c335004898@nixpkgs.nixlore.dev>
+In-Reply-To: <30193@nixpkgs.nixlore.dev>
+References: <30193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30216#discussion_r143353773
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30193#issuecomment-335004898
+X-GitHub-Login: louiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/minio-exporter.nix b/nixos/modules/services/monitoring/prometheus/minio-exporter.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +          Address to listen on for web interface and telemetry.
-> +        '';
-> +      };
-> +
-> +      minioAddress = mkOption {
-> +        type = types.str;
-> +        example = "https://10.0.0.1:9000";
-> +        description = ''
+> This service could be also changed to use the new DynamicUser, but this could actually proposed to upstream.
 
-Good idea
+Would that also work for the case where the process needs to read and write into /var/lib/biboumi, to save its database?
+And what are the advantages of DynamicUser?
