@@ -1,37 +1,64 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Qt4: Fix Darwin build
-Date: Sun, 08 Oct 2017 23:59:14 +0000
-Message-ID: <30238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt4: Override broken installPhase on Darwin
+Date: Sun, 08 Oct 2017 23:59:15 +0000
+Message-ID: <30238.patch.0aa6d90845a4@nixpkgs.nixlore.dev>
+In-Reply-To: <30238@nixpkgs.nixlore.dev>
+References: <30238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30238/commits/0aa6d90845a4d8e157bb8193958333e308f71a51
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR fixes qt4 on Darwin. At some point, the qmake-generated installer broke, despite the buildPhase compiling the library correctly. This PR manually copies the files to the required directories on Darwin. I realize this isn't ideal.
-I've tested this with qjson, which built and linked with no issue.
-
-###### Things done
-- installPhase overridden on Darwin
-- enableParallelBuilding on Darwin
-
-- [x] Tested using sandboxing (`relaxed`)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/qt-4.x/4.8/default.nix          | 34 +++++++++++++++++--
+ 1 file changed, 31 insertions(+), 3 deletions(-)
 
-fixes #28385 which has more details and logs on the actual error
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30238
-base-commit: 0f914d2373d8a00106bef211eb5108f06b98247c
+diff --git a/pkgs/development/libraries/qt-4.x/4.8/default.nix b/pkgs/development/libraries/qt-4.x/4.8/default.nix
+index 2be2f501518e..c9679d227d88 100644
+--- a/pkgs/development/libraries/qt-4.x/4.8/default.nix
++++ b/pkgs/development/libraries/qt-4.x/4.8/default.nix
+@@ -183,10 +183,38 @@ stdenv.mkDerivation rec {
+     sed -i 's/^\(LIBS[[:space:]]*=.*$\)/\1 -lobjc/' ./src/corelib/Makefile.Release
+   '';
+ 
+-  postInstall =
+-    ''
++  installPhase = optionalString stdenv.isDarwin ''
++    runHook preInstall
++    cp -r lib $out
++
++    mkdir -p $out/Applications
++    mv bin/*.app $out/Applications
++    rm -rf bin/*.app
++
++    cp -r bin $out
++
++    mkdir -p $out/share/doc/${name}
++    mkdir -p $out/lib
++    mkdir -p $out/lib/qt4/plugins
++    mkdir -p $out/lib/qt4/imports
++    mkdir -p $out/bin
++    mkdir -p $out/include
++    mkdir -p $out/share/${name}
++
++    cp -r mkspecs $out/share/${name}
++    cp -r translations $out/share/${name}
++    cp -r tools/linguist/phrasebooks $out/share/${name}
++    cp tools/porting/src/q3porting.xml $out/share/${name}
++
++    cp -r plugins $out/lib/qt4
++    cp -r imports $out/lib/qt4
++    cp -r doc/* $out/share/doc/${name}
++    runHook postInstall
++  '';
++
++  postInstall = optionalString (!stdenv.isDarwin) ''
+       rm -rf $out/tests
+-    '';
++  '';
+ 
+   crossAttrs = {
+     # I've not tried any case other than i686-pc-mingw32.
