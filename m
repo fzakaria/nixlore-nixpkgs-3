@@ -1,31 +1,32 @@
-From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
+From: "gonzo-beanz" <gonzo-beanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hackage: update snapshot of 'all-cabal-hashes' repo for callHackage
-Date: Sun, 08 Oct 2017 04:25:58 +0000
-Message-ID: <30210.patch.c45c4a711aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <30210@nixpkgs.nixlore.dev>
-References: <30210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce4-session: Backport querying lock command in xflock4
+Date: Sun, 08 Oct 2017 05:34:44 +0000
+Message-ID: <30211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30210/commits/c45c4a711aa758f8853d3002c5f103de77cb093d
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30211
+X-GitHub-Login: gonzo-beanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Up until xfce 4.13, xflock4 only had support for "whitelisted" (*cough* hardcoded *cough*) locks screens. Version 4.13 added the ability for the user to specify the lock command via the xfce settings. This PR backports that functionality
 
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index 48b8e989e40d..eddc833da9d1 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -6,6 +6,6 @@
- fetchFromGitHub {
-   owner = "commercialhaskell";
-   repo = "all-cabal-hashes";
--  rev = "b490d26340638934d13c0c0cd4089dec0fb6b85e";
--  sha256 = "0cz76wcdlh5512g1aviv0ac9qwj1mmy9ncp6q4yywylxrlqgcbj5";
-+  rev = "901c2522e6797270f5ded4495b1a529e6c16ef45";
-+  sha256 = "0wng314y3yn6bbwa5ar254l7p8y99gsvm8ll4z7f3wg77v5fzish";
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30211
+base-commit: ab754a40a289bb3153dad38c892a685e027c2f2f
