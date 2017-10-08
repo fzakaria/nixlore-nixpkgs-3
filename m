@@ -1,18 +1,27 @@
-From: "louiz" <louiz@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] biboumi: init at 6.1
-Date: Sun, 08 Oct 2017 12:57:12 +0000
-Message-ID: <30193.c335004898@nixpkgs.nixlore.dev>
-In-Reply-To: <30193@nixpkgs.nixlore.dev>
-References: <30193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Minio exporter
+Date: Sun, 08 Oct 2017 13:10:10 +0000
+Message-ID: <30216.rc143354223@nixpkgs.nixlore.dev>
+In-Reply-To: <30216.rc143351759@nixpkgs.nixlore.dev>
+References: <30216@nixpkgs.nixlore.dev> <30216.rc143351759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30193#issuecomment-335004898
-X-GitHub-Login: louiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30216#discussion_r143354223
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This service could be also changed to use the new DynamicUser, but this could actually proposed to upstream.
+> diff --git a/nixos/modules/services/monitoring/prometheus/minio-exporter.nix b/nixos/modules/services/monitoring/prometheus/minio-exporter.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +          Address to listen on for web interface and telemetry.
+> +        '';
+> +      };
+> +
+> +      minioAddress = mkOption {
+> +        type = types.str;
+> +        example = "https://10.0.0.1:9000";
+> +        description = ''
 
-Would that also work for the case where the process needs to read and write into /var/lib/biboumi, to save its database?
-And what are the advantages of DynamicUser?
+Done, it now also takes the Keys from the minio configuration.
