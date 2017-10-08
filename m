@@ -1,15 +1,15 @@
-From: "TerkiKerel" <TerkiKerel@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New user on Ubuntu can not use nix-env commands
-Date: Sat, 07 Oct 2017 19:23:52 +0000
-Message-ID: <27184.c334959975@nixpkgs.nixlore.dev>
-In-Reply-To: <27184@nixpkgs.nixlore.dev>
-References: <27184@nixpkgs.nixlore.dev>
+Subject: Re: emacsWithPackages uses dependencies from wrong package set
+Date: Sun, 08 Oct 2017 07:01:01 +0000
+Message-ID: <27083.c334987549@nixpkgs.nixlore.dev>
+In-Reply-To: <27083@nixpkgs.nixlore.dev>
+References: <27083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27184#issuecomment-334959975
-X-GitHub-Login: TerkiKerel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27083#issuecomment-334987549
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am in the same situation. Is it a must to start nix-daemon? I can not give permission to a user? It should be a solution for that.
+(@peterhoeg Forgot to reply to you but for reference, except for emacs itself, I don't use nix for emacs packages so I don't have much else to say about this.)
