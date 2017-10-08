@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devtodo: adjust platforms
-Date: Sun, 08 Oct 2017 21:27:34 +0000
-Message-ID: <30223.merged.1507498054@nixpkgs.nixlore.dev>
-In-Reply-To: <30223@nixpkgs.nixlore.dev>
-References: <30223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspell: added new patch data-dirs-from-nix-profiles.patch
+Date: Sun, 08 Oct 2017 21:27:37 +0000
+Message-ID: <30234.c335039871@nixpkgs.nixlore.dev>
+In-Reply-To: <30234@nixpkgs.nixlore.dev>
+References: <30234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30223
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30234#issuecomment-335039871
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc5b50dc964789172d8e59b7eb29f05ad13d67b6.
+@deedrah, how about this part?
+
+https://github.com/NixOS/nixpkgs/blob/eb21d193063400a147f533441ab0460c0ab4583f/nixos/modules/programs/environment.nix#L52-L57
