@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "hlandau" <hlandau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "haskellPackages.extend" and "haskellPackages.override" are incompatible
-Date: Fri, 29 Sep 2017 13:15:42 +0000
-Message-ID: <26561.reopened.1506690942@nixpkgs.nixlore.dev>
-In-Reply-To: <26561@nixpkgs.nixlore.dev>
-References: <26561@nixpkgs.nixlore.dev>
+Subject: Re: plasma5.systemsettings can't load: kcm_splashscreen, kcm_desktoptheme, kcm_lookandfeel
+Date: Sun, 08 Oct 2017 04:42:21 +0000
+Message-ID: <27050.c334982785@nixpkgs.nixlore.dev>
+In-Reply-To: <27050@nixpkgs.nixlore.dev>
+References: <27050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26561
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27050#issuecomment-334982785
+X-GitHub-Login: hlandau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This isn't fixed in 17.09. It also applies to kcm_pulseaudio.
