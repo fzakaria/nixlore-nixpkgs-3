@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: lessen priority for cpuFreqGovernor
-Date: Sun, 08 Oct 2017 14:51:22 +0000
-Message-ID: <30221.r67859339@nixpkgs.nixlore.dev>
-In-Reply-To: <30221@nixpkgs.nixlore.dev>
-References: <30221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Minio exporter
+Date: Sun, 08 Oct 2017 14:54:03 +0000
+Message-ID: <30216.rc143356779@nixpkgs.nixlore.dev>
+In-Reply-To: <30216.rc143355712@nixpkgs.nixlore.dev>
+References: <30216@nixpkgs.nixlore.dev> <30216.rc143355712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30221#pullrequestreview-67859339
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30216#discussion_r143356779
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/prometheus/minio-exporter.nix b/nixos/modules/services/monitoring/prometheus/minio-exporter.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +        description = ''
+> +          The value of the Minio access key.
+> +          It is required in order to connect to the server.
+> +          By default this uses the one from the local minio server if enabled
+> +          and <literal>config.services.minio.accessKey</literal>.
+> +        '';
+> +      } // optionalAttrs (config.services.minio.enable && config.services.minio.accessKey != "") {
+> +        default = config.services.minio.accessKey;
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Oh you are right, I forgot about that. Thanks for fixing it.
