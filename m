@@ -1,15 +1,33 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix dockerTools.pullImage
-Date: Sun, 08 Oct 2017 10:01:27 +0000
-Message-ID: <30191.c334995800@nixpkgs.nixlore.dev>
-In-Reply-To: <30191@nixpkgs.nixlore.dev>
-References: <30191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fd: 3.1.0 -> 4.0.0
+Date: Sun, 08 Oct 2017 10:10:07 +0000
+Message-ID: <30215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30191#issuecomment-334995800
-X-GitHub-Login: moretea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30215
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @globin given that you touched this file last before me
+###### Motivation for this change
+
+Update fd to last version (update rustRegistry to last version required)
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30215
+base-commit: 9b4f74e38fa6fbccc8e3d7843d8035c1fd2a072c
