@@ -1,27 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add mpdscribble service
-Date: Mon, 04 Sep 2017 13:05:41 +0000
-Message-ID: <23660.rc136818336@nixpkgs.nixlore.dev>
-In-Reply-To: <23660.rc114114295@nixpkgs.nixlore.dev>
-References: <23660@nixpkgs.nixlore.dev> <23660.rc114114295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skim: init at 1.4.28
+Date: Sun, 08 Oct 2017 08:15:00 +0000
+Message-ID: <23630.closed.1507450500@nixpkgs.nixlore.dev>
+In-Reply-To: <23630@nixpkgs.nixlore.dev>
+References: <23630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23660#discussion_r136818336
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23630
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mpdscribble.nix b/nixos/modules/services/misc/mpdscribble.nix
-> @@ -0,0 +1,288 @@
-> [...]
-> +  };
-> +
-> +
-> +  ###### implementation
-> +
-> +  config = mkIf cfg.enable {
-> +      systemd.services.mpdscribble = {
-> +        after                   = [ "mpd.service", "network.target" ];
-
-ah, sure.
+Closed without merging.
