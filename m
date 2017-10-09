@@ -1,48 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "rlupton20" <rlupton20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt4 build fails during installPhase [Darwin]
-Date: Sun, 08 Oct 2017 14:58:30 +0000
-Message-ID: <28385.c335012171@nixpkgs.nixlore.dev>
-In-Reply-To: <28385@nixpkgs.nixlore.dev>
-References: <28385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (rustc, cargo): (1.17.0, 0.18.0) -> (1.19.0, 0.20.0)
+Date: Mon, 09 Oct 2017 09:01:45 +0000
+Message-ID: <28459.c335100991@nixpkgs.nixlore.dev>
+In-Reply-To: <28459@nixpkgs.nixlore.dev>
+References: <28459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28385#issuecomment-335012171
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28459#issuecomment-335100991
+X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  installPhase = optionalString stdenv.isDarwin ''
-    cp -r lib $out
-
-    mkdir -p $out/Applications
-    mv bin/*.app $out/Applications
-    rm -rf bin/*.app
-
-    cp -r bin $out
-    #cp -r include $out
-
-    mkdir -p $out/share/doc/${name}
-    mkdir -p $out/lib
-    mkdir -p $out/lib/qt4/plugins
-    mkdir -p $out/lib/qt4/imports
-    mkdir -p $out/bin
-    mkdir -p $out/include
-    mkdir -p $out/share/${name}
-
-    cp -r mkspecs $out/share/${name}
-    cp -r translations $out/share/${name}
-    cp -r tools/linguist/phrasebooks $out/share/${name}
-    cp tools/porting/src/q3porting.xml $out/share/${name}
-
-    cp -r plugins $out/lib/qt4
-    cp -r imports $out/lib/qt4
-    cp -r doc/* $out/share/doc/${name}
-  '';
-
-  postInstall = optionalString (!stdenv.isDarwin) ''
-      rm -rf $out/tests
-  '';
-```
-Gives working output. I'm testing with a few qt-dependant packages and will submit a pr later today.
+@dywedir your rustPlatform override snippet is really useful. Would it be ok to add this to the nixpkgs manual (specifically the part on using the mozilla overlays)?
