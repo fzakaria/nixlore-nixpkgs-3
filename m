@@ -1,15 +1,15 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avr/pgmspace.h: No such file or directory
-Date: Mon, 09 Oct 2017 21:28:44 +0000
-Message-ID: <30249.c335295770@nixpkgs.nixlore.dev>
-In-Reply-To: <30249@nixpkgs.nixlore.dev>
-References: <30249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh-syntax-highlighting: refactor
+Date: Mon, 09 Oct 2017 21:30:12 +0000
+Message-ID: <30253.merged.1507584612@nixpkgs.nixlore.dev>
+In-Reply-To: <30253@nixpkgs.nixlore.dev>
+References: <30253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30249#issuecomment-335295770
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30253
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try running  `nix-shell` in the qmk_firmware directory, I recently added a shell.nix to make the build work.
+Merged into master as 7002ca7e1ca74ad2ba07a7dcfc68a92b7ea9546c.
