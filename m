@@ -1,37 +1,15 @@
-From: "abcdw" <abcdw@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: avr/pgmspace.h: No such file or directory
-Date: Mon, 09 Oct 2017 12:24:06 +0000
-Message-ID: <30249@nixpkgs.nixlore.dev>
+Subject: Re: Radeon issue with latest kernel?
+Date: Mon, 09 Oct 2017 13:04:35 +0000
+Message-ID: <30188.c335151809@nixpkgs.nixlore.dev>
+In-Reply-To: <30188@nixpkgs.nixlore.dev>
+References: <30188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30249
-X-GitHub-Login: abcdw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30188#issuecomment-335151809
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-After avrgcc libc binutils was splitted I can't build qmk firmware.
-It hangs with following error:
-```
-In file included from keyboards/atreus/atreus.h:4:0,                                                                                                                                          
-                 from keyboards/atreus/atreus.c:1:
-./quantum/quantum.h:20:26: fatal error: avr/pgmspace.h: No such file or directory
-compilation terminated.
-```
-
-### Steps to reproduce
-git clone https://github.com/qmk/qmk_firmware.git
-cd qmk_firmware
-make atreus
-
-## Technical details
-
-* System: 17.09.1535.1fdca25ee8 (Hummingbird)                                                                                                                                                           
-* Nix version: nix-env (Nix) 1.11.15                                                                                                                                                                         
-* Nixpkgs version: "17.09.1535.1fdca25ee8"                                                                                                                                                                       
-* Sandboxing enabled: false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30249
+@vcunat I am trying `mesa-17.2.2` now. I tried `xf86-video-amdgpu-1.4.0` by itself, but that made the problem worse: instead of X hanging, now my system hard-locks when starting X.
