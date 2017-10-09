@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sqldeveloper: 4.1.1 -> 17.2.0
-Date: Mon, 09 Oct 2017 15:35:23 +0000
-Message-ID: <29882.c335194761@nixpkgs.nixlore.dev>
-In-Reply-To: <29882@nixpkgs.nixlore.dev>
-References: <29882@nixpkgs.nixlore.dev>
+Subject: Re: [Rust] How to package crate without Cargo.lock
+Date: Mon, 09 Oct 2017 15:44:54 +0000
+Message-ID: <29981.c335197505@nixpkgs.nixlore.dev>
+In-Reply-To: <29981@nixpkgs.nixlore.dev>
+References: <29981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29882#issuecomment-335194761
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29981#issuecomment-335197505
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Eisfreak7 what do you mean by pointing directly to the file? The website requires authentication so user interaction is required AFAIK.
+I'm not sure how you could package without a `Cargo.lock` as this would mean that tha dependencies can change over time. 
+
+Maybe you could try to provide a Cargo.lock file as part of your nix derivation if upstream doesn't provide one.
