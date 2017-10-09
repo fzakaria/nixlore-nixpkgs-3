@@ -1,15 +1,34 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] readme.md: reincarnate wiki
-Date: Mon, 09 Oct 2017 09:27:56 +0000
-Message-ID: <30243.c335106613@nixpkgs.nixlore.dev>
-In-Reply-To: <30243@nixpkgs.nixlore.dev>
-References: <30243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ansible: Init 2.4 and set to default
+Date: Mon, 09 Oct 2017 09:39:06 +0000
+Message-ID: <30244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30243#issuecomment-335106613
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30244
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's cause nixos.wiki is 'unofficial' though.
+Ansible tends to have many version quirks, so I've left 2.3 in instead
+of simply bumping it.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30244
+base-commit: 28cd0f240a0fc73e579899adb9a6296adf3bd761
