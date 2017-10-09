@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fwupdmgr refresh fails with errors
-Date: Mon, 09 Oct 2017 14:40:39 +0000
-Message-ID: <30239.c335178733@nixpkgs.nixlore.dev>
-In-Reply-To: <30239@nixpkgs.nixlore.dev>
-References: <30239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Get rid of most @rpath nonsense on Darwin
+Date: Mon, 09 Oct 2017 14:42:17 +0000
+Message-ID: <30150.c335179204@nixpkgs.nixlore.dev>
+In-Reply-To: <30150@nixpkgs.nixlore.dev>
+References: <30150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30239#issuecomment-335178733
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30150#issuecomment-335179204
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwupd did not even compile for me with sandboxing enabled. I did some changes in #30252 and now it fails for a different reason.
+There's https://github.com/NixOS/nixpkgs/issues/24844
