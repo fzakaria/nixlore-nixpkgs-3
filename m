@@ -1,41 +1,17 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/config/timezone: Disallow spaces
-Date: Mon, 09 Oct 2017 18:57:24 +0000
-Message-ID: <30258.patch.7b8188939477@nixpkgs.nixlore.dev>
-In-Reply-To: <30258@nixpkgs.nixlore.dev>
-References: <30258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.django: make gdal support optional
+Date: Mon, 09 Oct 2017 19:00:36 +0000
+Message-ID: <30254.c335256008@nixpkgs.nixlore.dev>
+In-Reply-To: <30254@nixpkgs.nixlore.dev>
+References: <30254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30258/commits/7b818893947747485c14a1c5bf663b1560e7284e
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30254#issuecomment-335256008
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/timezone.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+looks good to me. It is reasonable to (massively) reduce the closure size since everyone do not require gdal.
 
-diff --git a/nixos/modules/config/timezone.nix b/nixos/modules/config/timezone.nix
-index aa030a816d04..b15948f6e2e5 100644
---- a/nixos/modules/config/timezone.nix
-+++ b/nixos/modules/config/timezone.nix
-@@ -5,6 +5,9 @@ with lib;
- let
- 
-   tzdir = "${pkgs.tzdata}/share/zoneinfo";
-+  nospace  = str: filter (c: c == " ") (stringToCharacters str) == [];
-+  timezone = types.nullOr (types.addCheck types.str nospace)
-+    // { description = "null or string without spaces"; };
- 
- in
- 
-@@ -15,7 +18,7 @@ in
- 
-       timeZone = mkOption {
-         default = null;
--        type = types.nullOr types.str;
-+        type = timezone;
-         example = "America/New_York";
-         description = ''
-           The time zone used when displaying times and dates. See <link
+Having some documentation could be appreciated.
