@@ -1,26 +1,18 @@
-From: "selaux" <selaux@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selenium-server-standalone: 2.53.0 -> 3.6.0
-Date: Mon, 09 Oct 2017 08:24:37 +0000
-Message-ID: <30186.rc143406110@nixpkgs.nixlore.dev>
-In-Reply-To: <30186.rc143352622@nixpkgs.nixlore.dev>
-References: <30186@nixpkgs.nixlore.dev> <30186.rc143352622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] readme.md: reincarnate wiki
+Date: Mon, 09 Oct 2017 08:57:15 +0000
+Message-ID: <30243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30186#discussion_r143406110
-X-GitHub-Login: selaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30243
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/selenium/server/default.nix b/pkgs/development/tools/selenium/server/default.nix
-> @@ -25,9 +27,9 @@ in stdenv.mkDerivation rec {
->      mkdir -p $out/share/lib/${name}
->      cp $src $out/share/lib/${name}/${name}.jar
->      makeWrapper ${jre}/bin/java $out/bin/selenium-server \
-> -      --add-flags "-cp ${htmlunit-driver}/share/lib/${htmlunit-driver.name}/${htmlunit-driver.name}.jar:$out/share/lib/${name}/${name}.jar" \
-> +      --add-flags "-cp $out/share/lib/${name}/${name}.jar:${htmlunit-driver}/share/lib/${htmlunit-driver.name}/${htmlunit-driver.name}.jar" \
->        --add-flags ${optionalString chromeSupport "-Dwebdriver.chrome.driver=${chromedriver}/bin/chromedriver"} \
-> -      --add-flags "org.openqa.grid.selenium.GridLauncher"
-> +      --add-flags "org.openqa.grid.selenium.GridLauncherV3"
+It is kinda strange to announce that wiki is deprecated, while it is in fact growing.
+I'd say, the "Move-the-wiki" milestone is stalled instead.
 
-Thx for the hint. I updated it as well.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30243
+base-commit: 28cd0f240a0fc73e579899adb9a6296adf3bd761
