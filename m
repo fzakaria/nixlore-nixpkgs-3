@@ -1,16 +1,24 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Mon, 09 Oct 2017 17:26:31 +0000
-Message-ID: <30088.c335225066@nixpkgs.nixlore.dev>
-In-Reply-To: <30088@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Qt4: Fix Darwin build
+Date: Mon, 09 Oct 2017 17:28:39 +0000
+Message-ID: <30238.rc143531034@nixpkgs.nixlore.dev>
+In-Reply-To: <30238.rc143509153@nixpkgs.nixlore.dev>
+References: <30238@nixpkgs.nixlore.dev> <30238.rc143509153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#issuecomment-335225066
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30238#discussion_r143531034
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 not sure, I am running `nix-build -A rustc` right now.
-@bachp the date is only needed for beta and nightly builds no? for nixpkgs we only want the latest stable version to limit package churn.
+> diff --git a/pkgs/development/libraries/qt-4.x/4.8/default.nix b/pkgs/development/libraries/qt-4.x/4.8/default.nix
+> @@ -183,10 +183,36 @@ stdenv.mkDerivation rec {
+>      sed -i 's/^\(LIBS[[:space:]]*=.*$\)/\1 -lobjc/' ./src/corelib/Makefile.Release
+>    '';
+>  
+> -  postInstall =
+> -    ''
+> +  installPhase = optionalString stdenv.isDarwin ''
+
+Fixed
