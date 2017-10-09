@@ -1,36 +1,27 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enlightenment: 0.21.9 -> 0.21.10
-Date: Mon, 09 Oct 2017 18:52:35 +0000
-Message-ID: <30257.patch.e3b30cb747c2@nixpkgs.nixlore.dev>
-In-Reply-To: <30257@nixpkgs.nixlore.dev>
-References: <30257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kmsxx and pykms: init at 2017-10-03
+Date: Mon, 09 Oct 2017 18:52:42 +0000
+Message-ID: <30167.rc143549663@nixpkgs.nixlore.dev>
+In-Reply-To: <30167.rc143326510@nixpkgs.nixlore.dev>
+References: <30167@nixpkgs.nixlore.dev> <30167.rc143326510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30257/commits/e3b30cb747c2697b86a40a3db4e9417f4590970d
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30167#discussion_r143549663
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/enlightenment/enlightenment.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/kmsxx/default.nix b/pkgs/development/libraries/kmsxx/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  cmakeFlags = stdenv.lib.optionalString (pythonBindings == null) [ "-DKMSXX_ENABLE_PYTHON=OFF" ];
+> +
+> +  nativeBuildInputs = [ cmake pkgconfig ];
+> +  buildInputs = [ libdrm ] ++ stdenv.lib.optional (pythonBindings != null) pythonBindings;
+> +
 
-diff --git a/pkgs/desktops/enlightenment/enlightenment.nix b/pkgs/desktops/enlightenment/enlightenment.nix
-index b16b84acf148..44cb6809ea4c 100644
---- a/pkgs/desktops/enlightenment/enlightenment.nix
-+++ b/pkgs/desktops/enlightenment/enlightenment.nix
-@@ -4,11 +4,11 @@ mesa_glu, xkeyboard_config, pcre }:
- 
- stdenv.mkDerivation rec {
-   name = "enlightenment-${version}";
--  version = "0.21.9";
-+  version = "0.21.10";
- 
-   src = fetchurl {
-     url = "http://download.enlightenment.org/rel/apps/enlightenment/${name}.tar.xz";
--    sha256 = "0w5f3707hyfc20i6xqh4jlr5p2yhy1z794061mjsz2rp4w00qmpb";
-+    sha256 = "053zmlpjx45xg2rbbxyjh0phhgbsnmsnypzz2bib545klp51bfcv";
-   };
- 
-   nativeBuildInputs = [ (pkgconfig.override { vanilla = true; }) ];
+@FRidh Sorry, don't understand. You said we should build python bindings in any case.
