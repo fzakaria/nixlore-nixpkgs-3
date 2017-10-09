@@ -1,31 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ttwatch: 2017-04-20 -> 2017-09-26
-Date: Mon, 09 Oct 2017 10:10:59 +0000
-Message-ID: <30246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ttwatch: 2017-04-20 -> 2017-09-26
+Date: Mon, 09 Oct 2017 10:11:00 +0000
+Message-ID: <30246.patch.2c4b6e6e9a31@nixpkgs.nixlore.dev>
+In-Reply-To: <30246@nixpkgs.nixlore.dev>
+References: <30246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30246/commits/2c4b6e6e9a31332716f6a707721c10c7ce468e6f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/ttwatch/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30246
-base-commit: 2ef1a6c17cb95065f9ca21d33c8ec01fa8793f13
+diff --git a/pkgs/tools/misc/ttwatch/default.nix b/pkgs/tools/misc/ttwatch/default.nix
+index 855baa830607..2924da5f89a9 100644
+--- a/pkgs/tools/misc/ttwatch/default.nix
++++ b/pkgs/tools/misc/ttwatch/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ttwatch-${version}";
+-  version = "2017-04-20";
++  version = "2017-09-26";
+ 
+   src = fetchFromGitHub {
+     owner = "ryanbinns";
+     repo = "ttwatch";
+-    rev = "f07a12712ed331f1530db3846828641eb0e2f5c5";
+-    sha256 = "0y27bldmp6w02pjhr2cmy9g6n23vi0q26pil3rd7vbg4qjahxz27";
++    rev = "31fb7ca6ac992d131a3f5ea6acf49f0c52a128c5";
++    sha256 = "1sxjx593jqbq45jn2dkjz07zq9kkgsbcj971phimlm6dj6g75wxq";
+   };
+ 
+   nativeBuildInputs = [ cmake perl ];
