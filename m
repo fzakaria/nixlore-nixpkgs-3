@@ -1,39 +1,23 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ponyc: 0.19.2 -> 0.19.3
-Date: Mon, 09 Oct 2017 13:12:45 +0000
-Message-ID: <30250.patch.89c15a04c17d@nixpkgs.nixlore.dev>
-In-Reply-To: <30250@nixpkgs.nixlore.dev>
-References: <30250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selenium-server-standalone: 2.53.0 -> 3.6.0
+Date: Mon, 09 Oct 2017 13:18:13 +0000
+Message-ID: <30186.rc143464547@nixpkgs.nixlore.dev>
+In-Reply-To: <30186.rc143438253@nixpkgs.nixlore.dev>
+References: <30186@nixpkgs.nixlore.dev> <30186.rc143438253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30250/commits/89c15a04c17db3356f73cd0c76f3bfa962e48451
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30186#discussion_r143464547
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ponylang/ponyc/issues/2265
----
- pkgs/development/compilers/ponyc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/selenium/selendroid/default.nix b/pkgs/development/tools/selenium/selendroid/default.nix
+> @@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+>      makeWrapper ${jdk}/bin/java $out/bin/selendroid-selenium \
+>        --add-flags "-Dfile.encoding=UTF-8" \
+>        --add-flags "-cp \"$out/share/lib/selendroid/${name}.jar:${selenium-server-standalone}/share/lib/${selenium-server-standalone.name}/${selenium-server-standalone.name}.jar\"" \
+> -      --add-flags "org.openqa.grid.selenium.GridLauncher"
+> +      --add-flags "org.openqa.grid.selenium.GridLauncherV3"
 
-diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index 19ebd522a4f7..63c1d97006f3 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation ( rec {
-   name = "ponyc-${version}";
--  version = "0.19.2";
-+  version = "0.19.3";
- 
-   src = fetchFromGitHub {
-     owner = "ponylang";
-     repo = "ponyc";
-     rev = version;
--    sha256 = "04vbhkkgpjh19pv2bq4b60lgnk5ck8axqs6fgw4l44j3lvxwlwrh";
-+    sha256 = "0aishczaasp877z1a17iq0vk6pp369bv7yz5mvinr7wm44930qr3";
-   };
- 
-   buildInputs = [ llvm makeWrapper which ];
+I also have never heard of selendroid before this pull request. I you can reach http://localhost:4444/wd/hub/status after starting this should be enough. I mainly want to make sure it can properly use the new selenium version.
