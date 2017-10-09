@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: 8.7+beta1 -> 8.7+beta2
-Date: Mon, 09 Oct 2017 21:13:42 +0000
-Message-ID: <30247.c335291589@nixpkgs.nixlore.dev>
-In-Reply-To: <30247@nixpkgs.nixlore.dev>
-References: <30247@nixpkgs.nixlore.dev>
+Subject: Re: avr/pgmspace.h: No such file or directory
+Date: Mon, 09 Oct 2017 21:28:44 +0000
+Message-ID: <30249.c335295770@nixpkgs.nixlore.dev>
+In-Reply-To: <30249@nixpkgs.nixlore.dev>
+References: <30249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30247#issuecomment-335291589
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30249#issuecomment-335295770
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your PR and welcome to `nixpkgs`. Would you like to add yourself as a maintainer of the `coq` package?
-
-Concerning the commit message, `CONTRIBUTING.md` talks about the package “name” rather than its attribute path. As it stands, it looks good to me. It probably does not matter much…
+Try running  `nix-shell` in the qmk_firmware directory, I recently added a shell.nix to make the build work.
