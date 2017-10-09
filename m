@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "xiaogangwen" <xiaogangwen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-compose suddenly needs sudo
-Date: Wed, 27 Sep 2017 21:31:50 +0000
-Message-ID: <26023.closed.1506547910@nixpkgs.nixlore.dev>
-In-Reply-To: <26023@nixpkgs.nixlore.dev>
-References: <26023@nixpkgs.nixlore.dev>
+Subject: Re: Obnoxious vagrant warnings on darwin
+Date: Mon, 09 Oct 2017 01:27:46 +0000
+Message-ID: <25640.c335052927@nixpkgs.nixlore.dev>
+In-Reply-To: <25640@nixpkgs.nixlore.dev>
+References: <25640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26023
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25640#issuecomment-335052927
+X-GitHub-Login: xiaogangwen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+You may need to completely uninstall and reinstall Vagrant. See the link below.
+
+http://keruuweb.com/vagrant-アップデートに伴いextensions-are-not-buildが発生/
