@@ -1,15 +1,55 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: L2TP VPN "Cannot create run-dir " / how to restart network-manager with the latest derivations
-Date: Mon, 09 Oct 2017 06:41:43 +0000
-Message-ID: <30147.c335076077@nixpkgs.nixlore.dev>
-In-Reply-To: <30147@nixpkgs.nixlore.dev>
-References: <30147@nixpkgs.nixlore.dev>
+Subject: fwupdmgr refresh fails with errors
+Date: Mon, 09 Oct 2017 06:45:34 +0000
+Message-ID: <30239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30147#issuecomment-335076077
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30239
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've searched for /etc/dbus on the tracker and found quite a few matches. The dbus service installation folder seems to have changed quite a bit and I've trouble knowing what's the best folder sorry to ping you @abbradar but you seem to be the specialist :) where should networkmanager_l2tp install his dbus files please ?
+## Issue description
+
+`fwupdmgr`, installed from configuration.nix, doesn't refresh firmware list.
+
+### Steps to reproduce
+
+ - added `fwupd` to environment.systemPackages.  Doing only this resulted in a broken refresh:
+
+```
+$ fwupdmgr refresh 
+Failed to download https://s3.amazonaws.com/lvfsbucket/downloads/firmware.xml.gz.asc: SSL handshake failed
+```
+ 
+ - I've updated my config, following advice given on #24376, to include glib-networking:
+
+```
+  environment.systemPackages = [ pkgs.fwupd pkgs.glib_networking ];
+  systemd.packages = [ pkgs.fwupd ];
+
+  environment.variables =
+	{ GIO_EXTRA_MODULES = "${pkgs.glib_networking.out}/lib/gio/modules:${pkgs.gnome3.dconf}/lib/gio/modules";
+          GSETTINGS_SCHEMA_DIR = "${pkgs.gsettings_desktop_schemas}/share/gsettings-schemas/gsettings-desktop-schemas-3.22.0/glib-2.0/schemas";
+};
+```
+
+After this change, refresh now fails with a different error message:
+
+```
+$ fwupdmgr refresh
+(fwupdmgr:3475): GLib-GIO-ERROR **: No GSettings schemas are installed on the system
+```
+
+Full configuration can be found here: https://github.com/thblt/nixos-config/tree/fwupd
+
+## Technical details
+
+* System: 17.09.1535.1fdca25ee8 (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: "17.09.1535.1fdca25ee8"
+* Sandboxing enabled: no
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30239
