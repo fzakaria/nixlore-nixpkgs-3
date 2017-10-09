@@ -1,28 +1,17 @@
-From: "richardipsum" <richardipsum@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildLuaPackage: set makeFlags directly instead of through preBuild
-Date: Mon, 09 Oct 2017 16:51:45 +0000
-Message-ID: <29954.rc143522886@nixpkgs.nixlore.dev>
-In-Reply-To: <29954.rc143519703@nixpkgs.nixlore.dev>
-References: <29954@nixpkgs.nixlore.dev> <29954.rc143519703@nixpkgs.nixlore.dev>
+Subject: Re: [Rust] How to package crate without Cargo.lock
+Date: Mon, 09 Oct 2017 17:05:24 +0000
+Message-ID: <29981.c335219664@nixpkgs.nixlore.dev>
+In-Reply-To: <29981@nixpkgs.nixlore.dev>
+References: <29981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29954#discussion_r143522886
-X-GitHub-Login: richardipsum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29981#issuecomment-335219664
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-> @@ -213,15 +241,24 @@ let
-> [...]
->      name = "lua-iconv-${version}";
->      version = "7";
-> +
->      src = fetchFromGitHub {
->        owner = "ittner";
->        repo = "lua-iconv";
-> -      rev = "e8d34024a6b185a759733915f116cc5588550261";
-> +      rev = name;
+> Maybe you could try to provide a Cargo.lock file as part of your nix derivation if upstream doesn't provide one.
 
-No need to revert, I'm the newcomer here :smile:
-I was just curious, thanks for explaining.
+That's exactly what I tried, but if you studied my initial comment here you'll see that it does not work.
