@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttwatch: 2017-04-20 -> 2017-09-26
-Date: Mon, 09 Oct 2017 15:25:50 +0000
-Message-ID: <30246.merged.1507562750@nixpkgs.nixlore.dev>
-In-Reply-To: <30246@nixpkgs.nixlore.dev>
-References: <30246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readme.md: reincarnate wiki
+Date: Mon, 09 Oct 2017 15:30:47 +0000
+Message-ID: <30243.c335193433@nixpkgs.nixlore.dev>
+In-Reply-To: <30243@nixpkgs.nixlore.dev>
+References: <30243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30243#issuecomment-335193433
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6087b8492930d1e2832143331bf03324b601fdf1.
+I think we can agree on `Community maintained wiki`.
