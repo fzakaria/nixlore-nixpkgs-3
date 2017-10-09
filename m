@@ -1,19 +1,37 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "abcdw" <abcdw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: 8.7+beta1 -> 8.7+beta2
-Date: Mon, 09 Oct 2017 12:17:55 +0000
-Message-ID: <30247.r67963678@nixpkgs.nixlore.dev>
-In-Reply-To: <30247@nixpkgs.nixlore.dev>
-References: <30247@nixpkgs.nixlore.dev>
+Subject: avr/pgmspace.h: No such file or directory
+Date: Mon, 09 Oct 2017 12:24:06 +0000
+Message-ID: <30249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30247#pullrequestreview-67963678
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30249
+X-GitHub-Login: abcdw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Properly speaking, the commit message should be `coq_8_7: 8.7+beta1 -> 8.7+beta2`, given how the `coq` attribute itself still refers to Coq 8.6.1.
+After avrgcc libc binutils was splitted I can't build qmk firmware.
+It hangs with following error:
+```
+In file included from keyboards/atreus/atreus.h:4:0,                                                                                                                                          
+                 from keyboards/atreus/atreus.c:1:
+./quantum/quantum.h:20:26: fatal error: avr/pgmspace.h: No such file or directory
+compilation terminated.
+```
 
-Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
+### Steps to reproduce
+git clone https://github.com/qmk/qmk_firmware.git
+cd qmk_firmware
+make atreus
+
+## Technical details
+
+* System: 17.09.1535.1fdca25ee8 (Hummingbird)                                                                                                                                                           
+* Nix version: nix-env (Nix) 1.11.15                                                                                                                                                                         
+* Nixpkgs version: "17.09.1535.1fdca25ee8"                                                                                                                                                                       
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30249
