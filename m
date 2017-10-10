@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xcrun from xcbuild doesn't -find things
-Date: Tue, 10 Oct 2017 05:57:01 +0000
-Message-ID: <30269.c335368889@nixpkgs.nixlore.dev>
-In-Reply-To: <30269@nixpkgs.nixlore.dev>
-References: <30269@nixpkgs.nixlore.dev>
+Subject: Re: adding python package in overlay via callPackage
+Date: Tue, 10 Oct 2017 05:58:37 +0000
+Message-ID: <30267.c335369110@nixpkgs.nixlore.dev>
+In-Reply-To: <30267@nixpkgs.nixlore.dev>
+References: <30267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30269#issuecomment-335368889
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30267#issuecomment-335369110
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Magic! That did it!
+Check section `9.11.3.2. How to override a Python package?` of the Nixpkgs manual.
