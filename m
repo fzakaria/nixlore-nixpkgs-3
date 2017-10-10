@@ -1,39 +1,33 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] radare2: 1.6.0 -> 2.0.0
-Date: Tue, 10 Oct 2017 10:27:25 +0000
-Message-ID: <30274.patch.3fc658a277d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] radare2: remove hotpatch for upstream
+Date: Tue, 10 Oct 2017 10:27:26 +0000
+Message-ID: <30274.patch.9ae65afdaa69@nixpkgs.nixlore.dev>
 In-Reply-To: <30274@nixpkgs.nixlore.dev>
 References: <30274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30274/commits/3fc658a277d332917341e2825eb9360fc4fca95b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30274/commits/9ae65afdaa69deca38d46d634d2586d320c9b7a8
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/radare2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/analysis/radare2/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
-index 1572fff40b9a..943ac5b3f172 100644
+index 943ac5b3f172..d74104663edc 100644
 --- a/pkgs/development/tools/analysis/radare2/default.nix
 +++ b/pkgs/development/tools/analysis/radare2/default.nix
-@@ -13,14 +13,14 @@ let
-   inherit (stdenv.lib) optional;
- in
- stdenv.mkDerivation rec {
--  version = "1.6.0";
-+  version = "2.0.0";
-   name = "radare2-${version}";
+@@ -34,10 +34,6 @@ stdenv.mkDerivation rec {
+     substituteInPlace shlr/Makefile --replace CS_RELEASE=0 CS_RELEASE=1
+     cp ${capstone} shlr/capstone-${cs_ver}.tar.gz
  
-   src = fetchFromGitHub {
-     owner = "radare";
-     repo = "radare2";
-     rev = version;
--    sha256 = "0kb7y0b5kw2p1kxpzjgc8pnwdkqyzkijzp5d2a9zs2ira96668zd";
-+    sha256 = "1ahai9x6jc15wjzdbdkri3rc88ark2i5s8nv2pxcp0wwldvawlzi";
-   };
+-    # make compiler happy (fixed in upstream 2017-08-11)
+-    substituteInPlace libr/asm/arch/hexagon/gnu/hexagon-dis.c --replace \
+-      '(*info->fprintf_func) (info->stream, errmsg);' \
+-      '(*info->fprintf_func) (info->stream, "%s", errmsg);'
+   '';
  
-   postPatch = let
+   buildInputs = [pkgconfig readline libusb libewf perl zlib openssl]
