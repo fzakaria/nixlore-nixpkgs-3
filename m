@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] easyloggingpp: init at 9.95.0
-Date: Tue, 10 Oct 2017 00:53:01 +0000
-Message-ID: <30256.rc143610271@nixpkgs.nixlore.dev>
-In-Reply-To: <30256.patch.f5c129d70749@nixpkgs.nixlore.dev>
-References: <30256@nixpkgs.nixlore.dev> <30256.patch.f5c129d70749@nixpkgs.nixlore.dev>
+Date: Tue, 10 Oct 2017 01:00:29 +0000
+Message-ID: <30256.rc143611009@nixpkgs.nixlore.dev>
+In-Reply-To: <30256.rc143610271@nixpkgs.nixlore.dev>
+References: <30256@nixpkgs.nixlore.dev> <30256.rc143610271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30256#discussion_r143610271
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30256#discussion_r143611009
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [gtest];
 > +  cmakeFlags = [ "-Dtest=ON" "-Dbuild_static_lib=ON" ];
 
-We prefer shared libraries in nixpkgs.
+Okay, that would perhaps make the project's supported usage (either add the source to your project or the static library) not work for nixpkgs.
