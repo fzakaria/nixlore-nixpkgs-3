@@ -1,13 +1,13 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Qt4: Fix Darwin build
-Date: Tue, 10 Oct 2017 19:39:49 +0000
-Message-ID: <30238.rc143831231@nixpkgs.nixlore.dev>
+Date: Tue, 10 Oct 2017 19:43:22 +0000
+Message-ID: <30238.rc143832040@nixpkgs.nixlore.dev>
 In-Reply-To: <30238.rc143827459@nixpkgs.nixlore.dev>
 References: <30238@nixpkgs.nixlore.dev> <30238.rc143827459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30238#discussion_r143831231
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30238#discussion_r143832040
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  enableParallelBuilding = false;
 > +  enableParallelBuilding = stdenv.isDarwin;
 
-I'm pretty it still only used one build process with it enabled now that I think about it.
-Reverted. Should I rebase? apparently the original commit has a formatting change
+yeah, I'll merge and backport this if you squash the commits
