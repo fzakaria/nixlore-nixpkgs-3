@@ -1,15 +1,15 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "indiscipline" <indiscipline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rabbit MQ management UI is not accessing when running with nixos 17.09 + docker 17.09
-Date: Tue, 10 Oct 2017 15:58:53 +0000
-Message-ID: <30289.c335521443@nixpkgs.nixlore.dev>
-In-Reply-To: <30289@nixpkgs.nixlore.dev>
-References: <30289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] borgbackup: 1.0.11 -> 1.1.0
+Date: Tue, 10 Oct 2017 16:00:00 +0000
+Message-ID: <30287.c335521859@nixpkgs.nixlore.dev>
+In-Reply-To: <30287@nixpkgs.nixlore.dev>
+References: <30287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30289#issuecomment-335521443
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30287#issuecomment-335521859
+X-GitHub-Login: indiscipline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @grahamc
+Ping @nckx
