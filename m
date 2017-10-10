@@ -1,32 +1,15 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] partition-all-cabal-hashes: cross-compile safe
-Date: Tue, 10 Oct 2017 16:46:45 +0000
-Message-ID: <30290.patch.3ef3fc43a22f@nixpkgs.nixlore.dev>
-In-Reply-To: <30290@nixpkgs.nixlore.dev>
-References: <30290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox: 55.0.3 -> 56.0.1, firefox-esr: 52.3.0esr -> 52.4.0esr [Critical security fixes]
+Date: Tue, 10 Oct 2017 16:49:52 +0000
+Message-ID: <30143.c335537277@nixpkgs.nixlore.dev>
+In-Reply-To: <30143@nixpkgs.nixlore.dev>
+References: <30143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30290/commits/3ef3fc43a22f53cf2c00b9994569c28a83898829
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30143#issuecomment-335537277
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/hackage/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index eae7a814674e..14ae22798c26 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -19,7 +19,8 @@ let partition-all-cabal-hashes = stdenv.mkDerivation
-       { name = "partition-all-cabal-hashes";
-         src = ./partition-all-cabal-hashes.c;
-         unpackPhase = "true";
--        buildInputs = [ pkgconfig libarchive glib ];
-+        buildInputs = [ libarchive glib ];
-+        nativeBuildInputs = [ pkgconfig ];
-         buildPhase =
-           "cc -O3 $(pkg-config --cflags --libs libarchive glib-2.0) $src -o partition-all-cabal-hashes";
-         installPhase =
+@vcunat  hopefully, 034c168aa29fa95c323125d970d4018d25ac7eee fixes everything.
