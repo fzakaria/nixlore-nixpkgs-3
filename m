@@ -1,33 +1,47 @@
-From: "frigatefreedom" <frigatefreedom@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE5 file transfer notifications dissapeared
-Date: Tue, 10 Oct 2017 14:30:12 +0000
-Message-ID: <30281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: 27.0.0.130 -> 27.0.0.159
+Date: Tue, 10 Oct 2017 14:36:42 +0000
+Message-ID: <30282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30281
-X-GitHub-Login: frigatefreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30282
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Some time ago I've noticed, that when I move/paste/remove files and folders there are no any notifications about progress anywhere. 
+###### Motivation for this change
 
-I've tried to use new empty user to log in KDE5, but there were still no any progress notifications.
+- Bug fixes
 
+https://helpx.adobe.com/flash-player/release-note/fp_27_air_27_release_notes.html
+https://helpx.adobe.com/security/products/flash-player/apsb17-31.html
 
-### Steps to reproduce
+###### Things done
 
-1. Copy file/folder
-2. Paste it anywhere
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-## Technical details
-
-* System: NixOS 17.09.1535.1fdca25ee8 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: "17.09.1535.1fdca25ee8"
-* Sandboxing enabled: build-use-sandbox = false
-* KDE Plasma version 5.10.5
+- Built packages
+  - `nix-env -i -f . -A pkgs.flashplayer`
+  - `nix-build -I nixpkgs=. -A pkgsi686Linux.flashplayer`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).flashplayer.override { debug = true; }"`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).pkgsi686Linux.flashplayer.override { debug = true; }"`
+  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone`
+  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone-debugger`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).chromium.override { enablePepperFlash = true; }"`
+- Played a video with Firefox, Chromium,  flashplayer-standalone, and flashplayer-standalone-debugger (x86_64).
+- Checked the version with Firefox, Chromium,  flashplayer-standalone, and flashplayer-standalone-debugger (x86_64) http://www.adobe.com/software/flash/about/
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30281
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30282
+base-commit: e3a389c67059c2f73465891e23c5cf1208cc0332
