@@ -1,36 +1,32 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Tue, 10 Oct 2017 12:32:19 +0000
-Message-ID: <30088.rc143712261@nixpkgs.nixlore.dev>
-In-Reply-To: <30088.rc143693586@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev> <30088.rc143693586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minikube: 0.22.2 -> 0.22.3
+Date: Tue, 10 Oct 2017 12:33:53 +0000
+Message-ID: <30278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#discussion_r143712261
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30278
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/git-series/default.nix b/pkgs/development/tools/git-series/default.nix
-> @@ -13,14 +13,24 @@ buildRustPackage rec {
-> [...]
-> +  cargoDepsHook = ''
-> +    (
-> +      cd ${name}-src
-> +      # see https://github.com/git-series/git-series/pull/56
-> +      patch -p1 < ${fetchpatch {
-> +        url = "https://github.com/Mic92/git-series/commit/3aa30a47d74ebf90b444dccdf8c153f07f119483.patch";
-> +        sha256 = "06v8br9skvy75kcw2zgbswxyk82sqzc8smkbqpzmivxlc2i9rnh0";
-> +      }}
+###### Motivation for this change
+Update
 
-nice. maybe it would be less obscure if the cargo deps where they own derivation:
-```nix
-{
-deps = fetchcargo {
-  src = ./Cargo.lock;
-  sha256 = "08fa8yn6chsb6fxhy4ks49z31kx4mhaybx7k6xw0zk9vz19hqjsw";
-  postUnpack = " # patch all the things ";
-};
-}
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30278
+base-commit: 244f34785e86376f46a70937773944a57e445122
