@@ -1,34 +1,41 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "elseym" <elseym@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost: create role and db with postgres superuser
-Date: Tue, 10 Oct 2017 15:17:16 +0000
-Message-ID: <30283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost: create role and db with postgres superuser
+Date: Tue, 10 Oct 2017 15:17:17 +0000
+Message-ID: <30283.patch.ba4d60a54e30@nixpkgs.nixlore.dev>
+In-Reply-To: <30283@nixpkgs.nixlore.dev>
+References: <30283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30283/commits/ba4d60a54e309db1f0ba99722aaaa53991a05da2
 X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Recently, the postgres superuser name has changed. Using the configured
 and correct username here fixes database initialisation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/mattermost.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30283
-base-commit: da93e6e6789dc52e24571179726813ca9d4eed61
+diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+index bc88a808abc9..0b637e3991b4 100644
+--- a/nixos/modules/services/web-apps/mattermost.nix
++++ b/nixos/modules/services/web-apps/mattermost.nix
+@@ -184,10 +184,12 @@ in
+           fi
+         '' + lib.optionalString cfg.localDatabaseCreate ''
+           if ! test -e "${cfg.statePath}/.db-created"; then
+-            ${config.services.postgresql.package}/bin/psql postgres -c \
+-              "CREATE ROLE ${cfg.localDatabaseUser} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.localDatabasePassword}'"
+-            ${config.services.postgresql.package}/bin/createdb \
+-              --owner ${cfg.localDatabaseUser} ${cfg.localDatabaseName}
++            ${pkgs.sudo}/bin/sudo -u ${config.services.postgresql.superUser} \
++              ${config.services.postgresql.package}/bin/psql postgres -c \
++                "CREATE ROLE ${cfg.localDatabaseUser} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.localDatabasePassword}'"
++            ${pkgs.sudo}/bin/sudo -u ${config.services.postgresql.superUser} \
++              ${config.services.postgresql.package}/bin/createdb \
++                --owner ${cfg.localDatabaseUser} ${cfg.localDatabaseName}
+             touch ${cfg.statePath}/.db-created
+           fi
+         '' + ''
