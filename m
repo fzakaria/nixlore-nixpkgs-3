@@ -1,31 +1,32 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
-Date: Tue, 10 Oct 2017 22:27:09 +0000
-Message-ID: <30284.rc143869595@nixpkgs.nixlore.dev>
-In-Reply-To: <30284.rc143861900@nixpkgs.nixlore.dev>
-References: <30284@nixpkgs.nixlore.dev> <30284.rc143861900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_meson:_0.42.1_=E2=86=92_0.43.0?=
+Date: Tue, 10 Oct 2017 22:27:13 +0000
+Message-ID: <30303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#discussion_r143869595
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30303
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-> @@ -35,25 +35,55 @@ let
-> [...]
-> +      set -l nix_env_setup
-> +      # If we have a configuration provided by a NixOS or Nix-Darwin administrator, prefer it.
-> +      if test -f /etc/nix/support/set-environment.sh
-> +        set nix_env_setup /etc/nix/support/set-environment.sh
-> +      else
-> +        set -l common_prefix @NIX_STORE/../var/nix/profiles/default/etc/profile.d
-> +        set -l script_selection nix.sh
-> +a
+###### Motivation for this change
+Just an update. Unfortunately does not fix the rpath issue.
 
-@yurrriq is that with the `set-environment.sh` file present? I just rebuilt Fish after finding the typos you identified and manually mangled the `/etc/nix/support/set-environment.sh` link so that it would revert to the non-nix-darwin behavior, and everything worked fine.
+###### Things done
 
-Everything continues to work when it's using nix-darwin.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] (in progress) Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Did you remember to rebase the nix-darwin from Colin's PR against current? Those setEnvironment changes need to be in place; the existing state of the PR isn't enough.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30303
+base-commit: e9a1663f8c5684614110e972fc110d262fb969be
