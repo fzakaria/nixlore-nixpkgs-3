@@ -1,12 +1,12 @@
 From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
-Date: Tue, 10 Oct 2017 22:19:24 +0000
-Message-ID: <30284.rc143868229@nixpkgs.nixlore.dev>
+Date: Tue, 10 Oct 2017 22:27:09 +0000
+Message-ID: <30284.rc143869595@nixpkgs.nixlore.dev>
 In-Reply-To: <30284.rc143861900@nixpkgs.nixlore.dev>
 References: <30284@nixpkgs.nixlore.dev> <30284.rc143861900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#discussion_r143868229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#discussion_r143869595
 X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +        set -l script_selection nix.sh
 > +a
 
-I apologize for my sloppiness; I wrote this when I couldn't sleep at 2am last night and I kinda cleaned it up hastily this morning before work. Thanks for helping me test. :-D
+@yurrriq is that with the `set-environment.sh` file present? I just rebuilt Fish after finding the typos you identified and manually mangled the `/etc/nix/support/set-environment.sh` link so that it would revert to the non-nix-darwin behavior, and everything worked fine.
+
+Everything continues to work when it's using nix-darwin.
+
+Did you remember to rebase the nix-darwin from Colin's PR against current? Those setEnvironment changes need to be in place; the existing state of the PR isn't enough.
