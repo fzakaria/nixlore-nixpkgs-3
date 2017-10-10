@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arelle: 2017-08-24 -> 2017-10-07
-Date: Tue, 10 Oct 2017 10:03:20 +0000
-Message-ID: <30272.c335424486@nixpkgs.nixlore.dev>
-In-Reply-To: <30272@nixpkgs.nixlore.dev>
-References: <30272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solvespace: remove stray newline escape
+Date: Tue, 10 Oct 2017 10:03:35 +0000
+Message-ID: <30273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30272#issuecomment-335424486
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30273
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis fails because nox wants to build `python27Packages.arelle`, `python36Packages.arelle` etc, which are now disabled. I have tested `arelle` (= `python34Packages.arelle`) on NixOS.
+Apparently, when I wrote this derivation, I deleted a line and forgot to take out the escape. Doesn't seem to hurt the build, but it shouldn't be there either.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30273
+base-commit: a936d9d6dc31659dbf8115612a0e7efffacb892c
