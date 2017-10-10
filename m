@@ -1,33 +1,32 @@
 From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deja-dup:add dconf dependency
-Date: Tue, 10 Oct 2017 08:25:23 +0000
-Message-ID: <30271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deja-dup:add dconf dependency
+Date: Tue, 10 Oct 2017 08:25:24 +0000
+Message-ID: <30271.patch.907718cdd607@nixpkgs.nixlore.dev>
+In-Reply-To: <30271@nixpkgs.nixlore.dev>
+References: <30271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30271/commits/907718cdd6079cef569a9a4780622ad380933082
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 without dconf deja-dup can only display the configuration interface,without being able to do anything with said interface
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/backup/deja-dup/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30271
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
+index 4d3a9a385d64..01865dc4b160 100644
+--- a/pkgs/applications/backup/deja-dup/default.nix
++++ b/pkgs/applications/backup/deja-dup/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+    at_spi2_core dbus gnome3.gnome_online_accounts libgpgerror
+   ];
+ 
+-  propagatedUserEnvPkgs = [ duplicity ];
++  propagatedUserEnvPkgs = [ duplicity gnome3.dconf ];
+ 
+   postInstall = ''
+     glib-compile-schemas $out/share/glib-2.0/schemas
