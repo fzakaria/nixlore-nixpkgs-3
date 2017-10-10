@@ -1,23 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove llvm_37?
-Date: Tue, 10 Oct 2017 12:27:21 +0000
-Message-ID: <30229.c335455893@nixpkgs.nixlore.dev>
-In-Reply-To: <30229@nixpkgs.nixlore.dev>
-References: <30229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [NixOS-17.09] Fix graphite crash by upgrading from 0.9.15 -> 1.0.2
+Date: Tue, 10 Oct 2017 12:30:57 +0000
+Message-ID: <30277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30229#issuecomment-335455893
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30277
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or we could maintain all LLVM versions forever and ever?
+This is a cherry-pick of https://github.com/NixOS/nixpkgs/pull/30166 on `release-17.09`. The test `nix-build nixos/release.nix -A tests.graphite` succeeds.
 
-...
+It would be great if both PRs could be merged.
 
-If it weren't for long compile times I'd vote for trying to refactor these to ease maintenance pains but...
-
-------------
-
-Related: time to switch default to llvm5, maybe? :D
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30277
+base-commit: 9a70d3c28bab51b0b88ec758ab2ebfdd2d08ae49
