@@ -1,15 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: fix typo in systemd Before
-Date: Tue, 10 Oct 2017 20:13:08 +0000
-Message-ID: <30297.merged.1507666388@nixpkgs.nixlore.dev>
-In-Reply-To: <30297@nixpkgs.nixlore.dev>
-References: <30297@nixpkgs.nixlore.dev>
+Subject: firewall, add source (-s) and destination (-d) options in allowedTCPPorts
+Date: Tue, 10 Oct 2017 20:13:35 +0000
+Message-ID: <30298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30297
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30298
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f914d2373d8a00106bef211eb5108f06b98247c.
+Hello,
+
+Is it possible that `networking.firewall.allowedTCPPorts` looks like:
+
+```nix
+networking.firewall.allowedTCPPorts = [ { src = "192.168.3.1"; port = 22; } 
+                       { src = "0.0.0.0"; dest = "0.0.0.0"; port = 64022; } ]
+ ```
+
+with src and dst default value as 0.0.0.0 ?
+
+regards
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30298
