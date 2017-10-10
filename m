@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Tue, 10 Oct 2017 09:57:12 +0000
-Message-ID: <30088.c335422916@nixpkgs.nixlore.dev>
-In-Reply-To: <30088@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arelle: 2017-08-24 -> 2017-10-07
+Date: Tue, 10 Oct 2017 10:03:20 +0000
+Message-ID: <30272.c335424486@nixpkgs.nixlore.dev>
+In-Reply-To: <30272@nixpkgs.nixlore.dev>
+References: <30272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#issuecomment-335422916
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30272#issuecomment-335424486
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bumped cargo-local-registry. this might change the cargoDeps256 hash again.
+Travis fails because nox wants to build `python27Packages.arelle`, `python36Packages.arelle` etc, which are now disabled. I have tested `arelle` (= `python34Packages.arelle`) on NixOS.
