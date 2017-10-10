@@ -1,15 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox: 55.0.3 -> 56.0.1, firefox-esr: 52.3.0esr -> 52.4.0esr [Critical security fixes]
-Date: Tue, 10 Oct 2017 15:53:55 +0000
-Message-ID: <30143.c335519820@nixpkgs.nixlore.dev>
-In-Reply-To: <30143@nixpkgs.nixlore.dev>
-References: <30143@nixpkgs.nixlore.dev>
+Subject: Rabbit MQ management UI is not accessing when running with nixos 17.09 + docker 17.09
+Date: Tue, 10 Oct 2017 15:58:28 +0000
+Message-ID: <30289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30143#issuecomment-335519820
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30289
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nss` update also broke chromium #30275.
+## Issue description
+
+When running `rabbitmq:3.6.12-management` docker image in single-noded swarm cluster, it is impossible to connect to management UI through exposed port.
+
+This behavior started to show up on latest nixos 17.09 with latest docker 17.09. The following combinations were also tested:
+
+* `nixos 17.09` - `docker 17.09` - **not working**
+* `nixos 17.09` - `docker 17.06` - **not working**
+* `nixos 17.09` - `docker 17.03` (from `nixos-17.03` channel) - **not working**
+* `nixos 17.03` - `docker 17.03` - **works as expected**
+
+### Steps to reproduce
+
+```bash
+$ docker swarm init
+$ docker network create ci -d overlay
+$ docker service create --name rabbit --network ci -p 15672:15672 rabbitmq:3.6.12-management
+```
+
+Now, if to open [http://127.0.0.1:15672/](http://127.0.0.1:15672/) in a browser it will never show anything and spinner will go crazy forever.
+
+## Technical details
+
+* System: 17.09.1547.2231575a7d (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: 17.09.1547.2231575a7d
+* Sandboxing enabled: build-use-sandbox = true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30289
