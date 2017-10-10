@@ -1,32 +1,31 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deja-dup:add dconf dependency
-Date: Tue, 10 Oct 2017 08:25:24 +0000
-Message-ID: <30271.patch.907718cdd607@nixpkgs.nixlore.dev>
-In-Reply-To: <30271@nixpkgs.nixlore.dev>
-References: <30271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyloggingpp: init at 9.95.0
+Date: Tue, 10 Oct 2017 09:16:39 +0000
+Message-ID: <30256.rc143671476@nixpkgs.nixlore.dev>
+In-Reply-To: <30256.rc143610271@nixpkgs.nixlore.dev>
+References: <30256@nixpkgs.nixlore.dev> <30256.rc143610271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30271/commits/907718cdd6079cef569a9a4780622ad380933082
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30256#discussion_r143671476
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-without dconf deja-dup can only display the configuration interface,without being able to do anything with said interface
----
- pkgs/applications/backup/deja-dup/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/easyloggingpp/default.nix b/pkgs/development/libraries/easyloggingpp/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    owner = "muflihun";
+> +    repo = "easyloggingpp";
+> +    rev = "v${version}";
+> +    sha256 = "0gzmznw6ffag9x55lixxffy6x7mvb7691x0md4q9rbh88zkws7kq";
+> +  };
+> +  nativeBuildInputs = [cmake];
+> +  buildInputs = [gtest];
+> +  cmakeFlags = [ "-Dtest=ON" "-Dbuild_static_lib=ON" ];
 
-diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
-index 4d3a9a385d64..01865dc4b160 100644
---- a/pkgs/applications/backup/deja-dup/default.nix
-+++ b/pkgs/applications/backup/deja-dup/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-    at_spi2_core dbus gnome3.gnome_online_accounts libgpgerror
-   ];
- 
--  propagatedUserEnvPkgs = [ duplicity ];
-+  propagatedUserEnvPkgs = [ duplicity gnome3.dconf ];
- 
-   postInstall = ''
-     glib-compile-schemas $out/share/glib-2.0/schemas
+you can have easily extend the existing derivation in a `shell.nix` for your project:
+
+```
+(easyloggingpp.overrideAttrs (old: { cmakeFlags = old.cmakeFlags ++ ["-Dbuild_static_lib=ON"];}))
+```
