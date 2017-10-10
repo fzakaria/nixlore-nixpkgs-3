@@ -1,13 +1,13 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Qt4: Fix Darwin build
-Date: Tue, 10 Oct 2017 19:23:24 +0000
-Message-ID: <30238.rc143827459@nixpkgs.nixlore.dev>
-In-Reply-To: <30238.patch.0aa6d90845a4@nixpkgs.nixlore.dev>
-References: <30238@nixpkgs.nixlore.dev> <30238.patch.0aa6d90845a4@nixpkgs.nixlore.dev>
+Date: Tue, 10 Oct 2017 19:26:14 +0000
+Message-ID: <30238.rc143828140@nixpkgs.nixlore.dev>
+In-Reply-To: <30238.rc143827459@nixpkgs.nixlore.dev>
+References: <30238@nixpkgs.nixlore.dev> <30238.rc143827459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30238#discussion_r143827459
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30238#discussion_r143828140
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  enableParallelBuilding = false;
 > +  enableParallelBuilding = stdenv.isDarwin;
 
-Not sure if we want to enable this since it's only for darwin; I haven't tested to see if it even improves build time.
+https://github.com/NixOS/nixpkgs/commit/da9115128cd5a200a82fc1d30c6ae1849fae2fb6, might be safer to keep it disabled.
