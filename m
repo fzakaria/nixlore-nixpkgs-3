@@ -1,27 +1,22 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Tue, 10 Oct 2017 18:36:37 +0000
-Message-ID: <30088.rc143816224@nixpkgs.nixlore.dev>
-In-Reply-To: <30088.rc143693586@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev> <30088.rc143693586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
+Date: Tue, 10 Oct 2017 18:36:51 +0000
+Message-ID: <30284.c335567751@nixpkgs.nixlore.dev>
+In-Reply-To: <30284@nixpkgs.nixlore.dev>
+References: <30284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#discussion_r143816224
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#issuecomment-335567751
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/git-series/default.nix b/pkgs/development/tools/git-series/default.nix
-> @@ -13,14 +13,24 @@ buildRustPackage rec {
-> [...]
-> +  cargoDepsHook = ''
-> +    (
-> +      cd ${name}-src
-> +      # see https://github.com/git-series/git-series/pull/56
-> +      patch -p1 < ${fetchpatch {
-> +        url = "https://github.com/Mic92/git-series/commit/3aa30a47d74ebf90b444dccdf8c153f07f119483.patch";
-> +        sha256 = "06v8br9skvy75kcw2zgbswxyk82sqzc8smkbqpzmivxlc2i9rnh0";
-> +      }}
+Steps:
 
-Maybe I didn't understand but if the patch phase comes before the cargo fetch then fixing/changing a `Cargo.lock` file would be like any other patch. I guess that would be a clean solution?
+1. Rebase [Colin's PR](https://github.com/LnL7/nix-darwin/pull/50) on the latest nix-darwin, which changes some of the setEnvironment stuff (thanks, @LnL7 !)
+2. Add this line in the nix-darwin module for Fish, inside the `config = mkIf cfg.enable ...` section, after the other `environment.etc."*ShellInit"=...` entries:
+
+```
+ environment.etc."nix/support/set-environment.sh".source = "${config.system.build.setEnvironment}";
+```
