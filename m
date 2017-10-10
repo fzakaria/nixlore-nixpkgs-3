@@ -1,27 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Tue, 10 Oct 2017 16:13:47 +0000
-Message-ID: <30088.rc143778101@nixpkgs.nixlore.dev>
-In-Reply-To: <30088.rc143693586@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev> <30088.rc143693586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] borgbackup: 1.0.11 -> 1.1.0
+Date: Tue, 10 Oct 2017 16:14:19 +0000
+Message-ID: <30287.c335526428@nixpkgs.nixlore.dev>
+In-Reply-To: <30287@nixpkgs.nixlore.dev>
+References: <30287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#discussion_r143778101
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30287#issuecomment-335526428
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/git-series/default.nix b/pkgs/development/tools/git-series/default.nix
-> @@ -13,14 +13,24 @@ buildRustPackage rec {
-> [...]
-> +  cargoDepsHook = ''
-> +    (
-> +      cd ${name}-src
-> +      # see https://github.com/git-series/git-series/pull/56
-> +      patch -p1 < ${fetchpatch {
-> +        url = "https://github.com/Mic92/git-series/commit/3aa30a47d74ebf90b444dccdf8c153f07f119483.patch";
-> +        sha256 = "06v8br9skvy75kcw2zgbswxyk82sqzc8smkbqpzmivxlc2i9rnh0";
-> +      }}
+Hi @indiscipline! I see you've built this successfully on NixOS. Interesting: I had to [replace the Sphinx theme with Guzzle](http://lists.gnu.org/archive/html/guix-patches/2017-10/msg00306.html) when packaging this for another distribution. Is the documentation still[?] built and functional?
 
-actually it's going to be tricky because `src + "/Cargo.lock"` is still going to contain the original
+I'll look around for a *Nix box to test this on.
