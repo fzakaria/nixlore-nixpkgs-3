@@ -1,37 +1,42 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Dan Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xcbuild: add SDKROOT by default to the wrappers
-Date: Tue, 10 Oct 2017 20:43:50 +0000
-Message-ID: <30299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xcbuild: add SDKROOT by default to the wrappers
+Date: Tue, 10 Oct 2017 20:43:51 +0000
+Message-ID: <30299.patch.f92e097cd4cf@nixpkgs.nixlore.dev>
+In-Reply-To: <30299@nixpkgs.nixlore.dev>
+References: <30299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30299/commits/f92e097cd4cfdba43f38a25f858ac15c5d9da44d
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #30269 and lets us do things like `xcrun -find cc`, for example.
-
-cc @matthewbauer
-
-###### Motivation for this change
-
-#30269
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This fixes #30269 and lets us do things like `xcrun -find cc`, for
+example.
 ---
+ pkgs/development/tools/xcbuild/wrapper.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30299
-base-commit: 0f914d2373d8a00106bef211eb5108f06b98247c
+diff --git a/pkgs/development/tools/xcbuild/wrapper.nix b/pkgs/development/tools/xcbuild/wrapper.nix
+index ab6605e91b10..2f6b42e7a00e 100644
+--- a/pkgs/development/tools/xcbuild/wrapper.nix
++++ b/pkgs/development/tools/xcbuild/wrapper.nix
+@@ -58,11 +58,14 @@ stdenv.mkDerivation {
+     wrapProgram $out/bin/xcodebuild \
+       --add-flags "-xcconfig ${xcconfig}" \
+       --add-flags "DERIVED_DATA_DIR=." \
+-      --set DEVELOPER_DIR "$out"
++      --set DEVELOPER_DIR "$out" \
++      --set SDKROOT ${sdkName}
+     wrapProgram $out/bin/xcrun \
+-      --set DEVELOPER_DIR "$out"
++      --set DEVELOPER_DIR "$out" \
++      --set SDKROOT ${sdkName}
+     wrapProgram $out/bin/xcode-select \
+-      --set DEVELOPER_DIR "$out"
++      --set DEVELOPER_DIR "$out" \
++      --set SDKROOT ${sdkName}
+   '';
+ 
+   inherit (xcbuild) meta;
