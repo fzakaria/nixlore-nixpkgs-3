@@ -1,33 +1,31 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix `pkgconfig` reference for `emacs-packages.nix`
-Date: Tue, 10 Oct 2017 12:58:58 +0000
-Message-ID: <30279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix pkgconfig reference
+Date: Tue, 10 Oct 2017 12:58:59 +0000
+Message-ID: <30279.patch.8648bd2dac96@nixpkgs.nixlore.dev>
+In-Reply-To: <30279@nixpkgs.nixlore.dev>
+References: <30279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30279/commits/8648bd2dac969581d24a271796a5d15b58af3500
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In 531e4b80c97002a542beb8fe356177ebd66cdd8e @Ericson2314 made an edit that causes `pkgs/top-level/emacs-packages.nix` to be unevaluatable.  This fixes it.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/emacs-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30279
-base-commit: 244f34785e86376f46a70937773944a57e445122
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index 3e447aa653cd..e7c98cc3869e 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -94,7 +94,7 @@ let
+       rev = "v${version}";
+       sha256 = "19sy49r3ijh36m7hl4vspw5c4i8pnfqdn4ldm2sqchxigkw56ayl";
+     };
+-  nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ external.pkgconfig ];
+     buildInputs = with external; [ autoconf automake libpng zlib poppler ];
+     preBuild = "make server/epdfinfo";
+     fileSpecs = [ "lisp/pdf-*.el" "server/epdfinfo" ];
