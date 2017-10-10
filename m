@@ -1,32 +1,84 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Eli Flanagan" <eflanagan@innovu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bump modsecurity, allow compiling on macOS
-Date: Tue, 10 Oct 2017 17:40:59 +0000
-Message-ID: <30292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modsecurity: 2.9.0 -> 2.9.2
+Date: Tue, 10 Oct 2017 17:41:00 +0000
+Message-ID: <30292.patch.765cfb9d5fce@nixpkgs.nixlore.dev>
+In-Reply-To: <30292@nixpkgs.nixlore.dev>
+References: <30292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30292/commits/765cfb9d5fcee485444d0aa3a050c8e19edbe4e7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest 2.9 release and make this package compatible on macOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+bump modsecurity to latest stable. Also allow compiling on macOS.
 ---
+ .../security/modsecurity/Makefile.in.patch      | 17 +++++++++++++++++
+ pkgs/tools/security/modsecurity/default.nix     | 13 ++++++-------
+ 2 files changed, 23 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/tools/security/modsecurity/Makefile.in.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30292
-base-commit: da93e6e6789dc52e24571179726813ca9d4eed61
+diff --git a/pkgs/tools/security/modsecurity/Makefile.in.patch b/pkgs/tools/security/modsecurity/Makefile.in.patch
+new file mode 100644
+index 000000000000..98384c754ce7
+--- /dev/null
++++ b/pkgs/tools/security/modsecurity/Makefile.in.patch
+@@ -0,0 +1,17 @@
++--- a/apache2/Makefile.in	2017-10-10 09:45:51.000000000 -0400
+++++ b/apache2/Makefile.in	2017-10-10 09:46:04.000000000 -0400
++@@ -1208,14 +1208,12 @@
++ @LINUX_TRUE@	for m in $(pkglib_LTLIBRARIES); do \
++ @LINUX_TRUE@	  base=`echo $$m | sed 's/\..*//'`; \
++ @LINUX_TRUE@	  rm -f $(DESTDIR)$(pkglibdir)/$$base.*a; \
++-@LINUX_TRUE@	  install -D -m444 $(DESTDIR)$(pkglibdir)/$$base.so $(DESTDIR)$(APXS_MODULES)/$$base.so; \
++ @LINUX_TRUE@	done
++ @LINUX_FALSE@install-exec-hook: $(pkglib_LTLIBRARIES)
++ @LINUX_FALSE@	@echo "Removing unused static libraries..."; \
++ @LINUX_FALSE@	for m in $(pkglib_LTLIBRARIES); do \
++ @LINUX_FALSE@	  base=`echo $$m | sed 's/\..*//'`; \
++ @LINUX_FALSE@	  rm -f $(DESTDIR)$(pkglibdir)/$$base.*a; \
++-@LINUX_FALSE@	  cp -p $(DESTDIR)$(pkglibdir)/$$base.so $(DESTDIR)$(APXS_MODULES); \
++ @LINUX_FALSE@	done
++ 
++ # Tell versions [3.59,3.63) of GNU make to not export all variables.
+diff --git a/pkgs/tools/security/modsecurity/default.nix b/pkgs/tools/security/modsecurity/default.nix
+index a5e03eb3fe16..da181e48716c 100644
+--- a/pkgs/tools/security/modsecurity/default.nix
++++ b/pkgs/tools/security/modsecurity/default.nix
+@@ -5,11 +5,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "modsecurity-${version}";
+-  version = "2.9.0";
++  version = "2.9.2";
+ 
+   src = fetchurl {
+     url = "https://www.modsecurity.org/tarball/${version}/${name}.tar.gz";
+-    sha256 = "e2bbf789966c1f80094d88d9085a81bde082b2054f8e38e0db571ca49208f434";
++    sha256 = "41a8f73476ec891f3a9e8736b98b64ea5c2105f1ce15ea57a1f05b4bf2ffaeb5";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -26,10 +26,9 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   outputs = ["out" "nginx"];
+-
+-  preBuild = ''
+-    substituteInPlace apache2/Makefile.in --replace "install -D " "# install -D"
+-  '';
++  # by default modsecurity's install script copies compiled output to httpd's modules folder
++  # this patch removes those lines
++  patches = [ ./Makefile.in.patch ];
+ 
+   postInstall = ''
+     mkdir -p $nginx
+@@ -41,6 +40,6 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     homepage = https://www.modsecurity.org/;
+     maintainers = with maintainers; [offline];
+-    platforms = platforms.linux;
++    platforms   = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
+   };
+ }
