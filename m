@@ -1,15 +1,32 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
-Date: Tue, 10 Oct 2017 18:32:52 +0000
-Message-ID: <30284.c335566642@nixpkgs.nixlore.dev>
-In-Reply-To: <30284@nixpkgs.nixlore.dev>
-References: <30284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdeconnect: 1.0.3 -> 1.2
+Date: Tue, 10 Oct 2017 18:34:14 +0000
+Message-ID: <30296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#issuecomment-335566642
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30296
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@therealpxc that'd be great, thanks. The only machines I have available atm are macOS with nix-darwin. Could try in [nix-docker](https://github.com/LnL7/nix-docker) though.
+###### Motivation for this change
+Upstream update
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30296
+base-commit: 056c764e84581fd54341a8e342198ebf8ae688a8
