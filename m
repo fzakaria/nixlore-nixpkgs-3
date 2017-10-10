@@ -1,16 +1,33 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "frigatefreedom" <frigatefreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deja-dup:add dconf dependency
-Date: Tue, 10 Oct 2017 13:55:07 +0000
-Message-ID: <30271.c335480180@nixpkgs.nixlore.dev>
-In-Reply-To: <30271@nixpkgs.nixlore.dev>
-References: <30271@nixpkgs.nixlore.dev>
+Subject: KDE5 file transfer notifications dissapeared
+Date: Tue, 10 Oct 2017 14:30:12 +0000
+Message-ID: <30281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30271#issuecomment-335480180
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30281
+X-GitHub-Login: frigatefreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KDE 5.
-I know that before explicitly installing dconf deja-dup did not work,and after it works normally,and I did install both  via .config/nixpkgs/config.nix,so I think that it does need to be propagated
+## Issue description
+Some time ago I've noticed, that when I move/paste/remove files and folders there are no any notifications about progress anywhere. 
+
+I've tried to use new empty user to log in KDE5, but there were still no any progress notifications.
+
+
+### Steps to reproduce
+
+1. Copy file/folder
+2. Paste it anywhere
+
+## Technical details
+
+* System: NixOS 17.09.1535.1fdca25ee8 (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: "17.09.1535.1fdca25ee8"
+* Sandboxing enabled: build-use-sandbox = false
+* KDE Plasma version 5.10.5
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30281
