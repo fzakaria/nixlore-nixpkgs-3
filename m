@@ -1,39 +1,45 @@
-From: "Mathias Schreck" <schreck.mathias@googlemail.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libuv: 1.14.1 -> 1.15.0
-Date: Tue, 10 Oct 2017 21:23:37 +0000
-Message-ID: <30300.patch.d2640e95a15c@nixpkgs.nixlore.dev>
-In-Reply-To: <30300@nixpkgs.nixlore.dev>
-References: <30300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
+Date: Tue, 10 Oct 2017 21:48:02 +0000
+Message-ID: <30284.rc143861900@nixpkgs.nixlore.dev>
+In-Reply-To: <30284.patch.43ac42042948@nixpkgs.nixlore.dev>
+References: <30284@nixpkgs.nixlore.dev> <30284.patch.43ac42042948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30300/commits/d2640e95a15c47d45e730c666c44337c23d809ac
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#discussion_r143861900
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libuv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -35,25 +35,55 @@ let
+> [...]
+> +      set -l nix_env_setup
+> +      # If we have a configuration provided by a NixOS or Nix-Darwin administrator, prefer it.
+> +      if test -f /etc/nix/support/set-environment.sh
+> +        set nix_env_setup /etc/nix/support/set-environment.sh
+> +      else
+> +        set -l common_prefix @NIX_STORE/../var/nix/profiles/default/etc/profile.d
+> +        set -l script_selection nix.sh
+> +a
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 50d588dad79b..8dea502a4ff4 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -2,14 +2,14 @@
- , ApplicationServices, CoreServices }:
- 
- stdenv.mkDerivation rec {
--  version = "1.14.1";
-+  version = "1.15.0";
-   name = "libuv-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "libuv";
-     repo = "libuv";
-     rev = "v${version}";
--    sha256 = "1121qvnvpcabq1bl2k41jq8r2hn2x123csiaf7s9vrq66bbxgfdx";
-+    sha256 = "092hxqjvbb6d03h3msc38359w2kixba1ansyrsbyqq8iqiqwnkw0";
-   };
- 
-   postPatch = let
+Oops!
+
+```
+/nix/store/6f429zrnlkpc8iymsci18w7dgh5km1vl-fish-2.6.0/share/fish/__nix_preinit_env.fish (line 15):
+a
+^
+from sourcing file /nix/store/6f429zrnlkpc8iymsci18w7dgh5km1vl-fish-2.6.0/share/fish/__nix_preinit_env.fish
+	called on line 9 of file /nix/store/6f429zrnlkpc8iymsci18w7dgh5km1vl-fish-2.6.0/share/fish/__fish_build_paths.fish
+
+from sourcing file /nix/store/6f429zrnlkpc8iymsci18w7dgh5km1vl-fish-2.6.0/share/fish/__fish_build_paths.fish
+	called on line 87 of file /nix/store/6f429zrnlkpc8iymsci18w7dgh5km1vl-fish-2.6.0/share/fish/config.fish
+
+from sourcing file /nix/store/6f429zrnlkpc8iymsci18w7dgh5km1vl-fish-2.6.0/share/fish/config.fish
+	called during startup
+
+/nix/store/ab2iwb8ks5day43sw0580hdf54nfa4pv-bash-4.4-p12/bin/bash: @NIX_STORE/../var/nix/profiles/default/etc/profile.d/nix-daemon.sh: No such file or directory
+Welcome to fish, the friendly interactive shell
+Type help for instructions on how to use fish
+```
