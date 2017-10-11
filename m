@@ -1,66 +1,47 @@
-From: "Carl Sverre" <accounts@carlsverre.com>
+From: "Joel Rivera" <rivera@joel.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] dep: init at 0.3.1
-Date: Wed, 11 Oct 2017 09:57:06 +0000
-Message-ID: <30310.patch.0434d9e1599d@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] enpass: 5.4.0.post4 -> 5.6.0
+Date: Wed, 11 Oct 2017 09:57:07 +0000
+Message-ID: <30310.patch.c64e224864e0@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/0434d9e1599d4830803a2e91ca0b3232874bad33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/c64e224864e0cf93131e9eb4083c889745a89879
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dep/default.nix | 27 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/tools/dep/default.nix
+The file was generated with the update script that is part
+of the nix expressions for enpass.
 
-diff --git a/pkgs/development/tools/dep/default.nix b/pkgs/development/tools/dep/default.nix
-new file mode 100644
-index 000000000000..e22be524f021
---- /dev/null
-+++ b/pkgs/development/tools/dep/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  name = "dep-${version}";
-+  version = "0.3.1";
-+  rev = "v${version}";
-+
-+  goPackagePath = "github.com/golang/dep";
-+  subPackages = [ "cmd/dep" ];
-+
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "golang";
-+    repo = "dep";
-+    sha256 = "0dsiaqfrp7ihhx10qapkl6zm3dw3rwdgcr9rkvmq8zprcp7njz90";
-+  };
-+
-+  buildFlagsArray = ("-ldflags=-s -w -X main.commitHash=${rev} -X main.version=${version}");
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/golang/dep;
-+    description = "Go dependency management tool";
-+    license = licenses.bsd3;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.carlsverre ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f232f8acfcf8..6d017f39cb56 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12721,6 +12721,8 @@ with pkgs;
- 
-   delve = callPackage ../development/tools/delve { };
- 
-+  dep = callPackage ../development/tools/dep { };
-+
-   go-bindata = callPackage ../development/tools/go-bindata { };
- 
-   go-bindata-assetfs = callPackage ../development/tools/go-bindata-assetfs { };
+Also, it seems that 5.4 has some issues with dropbox sync,
+this was the original rationale to look for a newer version.
+---
+ pkgs/tools/security/enpass/data.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/security/enpass/data.json b/pkgs/tools/security/enpass/data.json
+index b3625d928b5f..28d568d30ae8 100644
+--- a/pkgs/tools/security/enpass/data.json
++++ b/pkgs/tools/security/enpass/data.json
+@@ -1,12 +1,12 @@
+ {
+   "amd64": {
+-    "path": "pool/main/e/enpass/enpass_5.4.0-4_amd64.deb", 
+-    "sha256": "6b460fed2d7d8473e2b5d069dbe60263195b916c8b79a8fc7c2e8cb953134579", 
+-    "version": "5.4.0.post4"
++    "path": "pool/main/e/enpass/enpass_5.6.0_amd64.deb", 
++    "sha256": "129ae4b4bfb8e0b4fa9acdfb3aebac3dd894364f2f31e9cd3bd5d3567e3a13b7", 
++    "version": "5.6.0"
+   }, 
+   "i386": {
+-    "path": "pool/main/e/enpass/enpass_5.4.0-4_i386.deb", 
+-    "sha256": "1ec8088d5c3b2906d6820f96e1868c473e78dbe882f04e74a7816d19d43e3692", 
+-    "version": "5.4.0.post4"
++    "path": "pool/main/e/enpass/enpass_5.6.0_i386.deb", 
++    "sha256": "c456002194c0be08a2c0da68ecf224425e35c46de5292098208e4e2b1f6d88ae", 
++    "version": "5.6.0"
+   }
+ }
+\ No newline at end of file
