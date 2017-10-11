@@ -1,37 +1,33 @@
-From: "joncojonathan" <joncojonathan@gmail.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] babl: 1.2.8 -> 1.3.4
-Date: Wed, 11 Oct 2017 19:27:11 +0000
-Message-ID: <30328.patch.ed09240fccf0@nixpkgs.nixlore.dev>
-In-Reply-To: <30328@nixpkgs.nixlore.dev>
-References: <30328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgadmin3: 1.22.1 -> 1.22.2
+Date: Wed, 11 Oct 2017 19:58:19 +0000
+Message-ID: <30329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30328/commits/ed09240fccf0f06149c45e67ba443b53a99f1ba0
-X-GitHub-Login: joncojonathan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30329
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation for change: GIMP 2.9.6 requires at least BABL v1.3.0
----
- pkgs/development/libraries/babl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also include Debian patch
+https://sources.debian.net/data/main/p/pgadmin3/1.22.2-1/debian/patches/843344
+which fixes segfault at start
 
-diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
-index 54a844876711..133b39d07974 100644
---- a/pkgs/development/libraries/babl/default.nix
-+++ b/pkgs/development/libraries/babl/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "babl-0.1.28";
-+  name = "babl-0.1.34";
- 
-   src = fetchurl {
-     url = "http://ftp.gtk.org/pub/babl/0.1/${name}.tar.bz2";
--    sha256 = "00w6xfcv960c98qvxv81gcbj8l1jiab9sggmdl77m19awwiyvwv3";
-+    sha256 = "0nwakj313l2dh5npx18avkg4z17i2prkxbl6vj547a08n6ry1gsy";
-   };
- 
-   meta = with stdenv.lib; { 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30329
+base-commit: 2820830e3e845329275e6ef92f0c4c6984247ccb
