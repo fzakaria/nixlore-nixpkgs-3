@@ -1,82 +1,52 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "unixbhaskar" <unixbhaskar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python.pkgs.guzzle_sphinx_theme: nitpicks
-Date: Wed, 11 Oct 2017 23:10:07 +0000
-Message-ID: <30334.patch.016664a80cfe@nixpkgs.nixlore.dev>
-In-Reply-To: <30334@nixpkgs.nixlore.dev>
-References: <30334@nixpkgs.nixlore.dev>
+Subject: How to switch to latest kernel and importantly boot with it
+Date: Wed, 11 Oct 2017 23:34:13 +0000
+Message-ID: <30335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30334/commits/016664a80cfe8632a99c5f1e85ccd67cb63a4531
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30335
+X-GitHub-Login: unixbhaskar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../guzzle_sphinx_theme/default.nix           | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +--------------
- 2 files changed, 26 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/guzzle_sphinx_theme/default.nix
+## Issue description
+How to switch to the latest kernel and importantly to boot with it.
+`
+[root@NixOS:/etc]# nix-env -q linux
+linux-4.14-rc2
 
-diff --git a/pkgs/development/python-modules/guzzle_sphinx_theme/default.nix b/pkgs/development/python-modules/guzzle_sphinx_theme/default.nix
-new file mode 100644
-index 000000000000..e0b36de56729
---- /dev/null
-+++ b/pkgs/development/python-modules/guzzle_sphinx_theme/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, buildPythonPackage, sphinx, fetchPypi }:
-+
-+
-+buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "guzzle_sphinx_theme";
-+  version = "0.7.11";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1rnkzrrsbnifn3vsb4pfaia3nlvgvw6ndpxp7lzjrh23qcwid34v";
-+  };
-+
-+  doCheck = false; # no tests
-+
-+  propagatedBuildInputs = [ sphinx ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Sphinx theme used by Guzzle: http://guzzlephp.org";
-+    homepage = https://github.com/guzzle/guzzle_sphinx_theme/;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ flokli ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7a843fc26ec8..4fbf5333917a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20554,25 +20554,7 @@ in {
-     };
-   });
- 
--  sphinx_guzzle_theme = buildPythonPackage (rec {
--    version = "0.7.11";
--    name = "sphinx_guzzle_theme-${version}";
--
--    src = pkgs.fetchurl {
--      url = "https://github.com/guzzle/guzzle_sphinx_theme/archive/${version}.tar.gz";
--      sha256 = "f5f0e3d541c09ace912e0fa75dafd46f5a54314a929913c7de9709e677d5aa09";
--    };
--
--    buildInputs = with self; [ sphinx ];
--
--    meta = with stdenv.lib; {
--      description = "Sphinx theme used by Guzzle: http://guzzlephp.org";
--      homepage = https://github.com/guzzle/guzzle_sphinx_theme/;
--      license = licenses.mit;
--      maintainers = with maintainers; [ flokli ];
--      platforms = platforms.unix;
--    };
--  });
-+  guzzle_sphinx_theme = callPackage ../development/python-modules/guzzle_sphinx_theme { };
- 
-   sphinx-testing = callPackage ../development/python-modules/sphinx-testing { };
- 
+[root@NixOS:/etc]# uname -a
+Linux NixOS 4.9.53 #1-NixOS SMP Thu Oct 5 07:44:17 UTC 2017 x86_64 GNU/Linux
+
+[root@NixOS:/etc]# nix-env --set-flag active false linux
+setting flag on ‘linux-4.14-rc2’
+building path(s) ‘/nix/store/y64h68zqy7dv08cqpnd91lrnyr49d0z3-user-environment’
+created 900 symlinks in user environment
+
+and it's still showing :
+
+[root@NixOS:/boot/loader/entries]# cat NixOs.conf
+title NixOS
+version 17.09.1535.1fdca25ee8,
+linux /EFI/nixos/56lz3l0n4ibqn2d6i9jv4jzrr9kqhjli-linux-4.9.53-bzImage.efi
+initrd /EFI/nixos/zalgxl8i8fc2zjkmkzsyp826fxdnciay-initrd-initrd.efi
+options systemConfig=/nix/store/2wdficchly7gdrxjr65nggf4d34sw8ar-nixos-system-NixOS-17.09.1535.1fdca25ee8 init=/nix/store/2wdficchly7gdrxjr65nggf4d34sw8ar-nixos-system-NixOS-17.09.1535.1fdca25ee8/init loglevel=4
+machine-id 6ea528b0808c4ec6853d7a346c075bd7
+`
+
+### Steps to reproduce
+
+Look like there is no straight forward way of upgrading to a latest kernel or documented in your manual.
+
+Could provide me the steps.So I can record it for future references
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+* Nix version: (run `nix-env --version`)
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30335
