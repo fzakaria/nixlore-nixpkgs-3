@@ -1,47 +1,36 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] ardour: 5.11 -> 5.12
-Date: Wed, 11 Oct 2017 09:56:08 +0000
-Message-ID: <30310.patch.fb7fbbc03a9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] emby: 3.2.32.0 -> 3.2.33.0
+Date: Wed, 11 Oct 2017 09:56:09 +0000
+Message-ID: <30310.patch.6777d370f1b5@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/fb7fbbc03a9a5221f34d7b8186a13100b45d0e37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/6777d370f1b578d98d5c4ddb23d48560ed744bf6
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ardour/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/emby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-index a4debfe37440..850848abcde6 100644
---- a/pkgs/applications/audio/ardour/default.nix
-+++ b/pkgs/applications/audio/ardour/default.nix
-@@ -16,7 +16,7 @@ let
-   # "git describe" when _not_ on an annotated tag(!): MAJOR.MINOR-REV-HASH.
+diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+index 678fb42acd57..ad4ed0a11adc 100644
+--- a/pkgs/servers/emby/default.nix
++++ b/pkgs/servers/emby/default.nix
+@@ -2,11 +2,11 @@
  
-   # Version to build.
--  tag = "5.11";
-+  tag = "5.12";
+ stdenv.mkDerivation rec {
+   name = "emby-${version}";
+-  version = "3.2.32.0";
++  version = "3.2.33.0";
  
- in
- 
-@@ -25,12 +25,12 @@ stdenv.mkDerivation rec {
- 
-   src = fetchgit {
-     url = "git://git.ardour.org/ardour/ardour.git";
--    rev = "bd40b9132cbac2d2b79ba0ef480bd41d837f8f71";
--    sha256 = "0xxxjg90jzj5cj364mlhk8srkgaghxif2jj1015bra25pffk41ay";
-+    rev = "ae0dcdc0c5d13483271065c360e378202d20170a";
-+    sha256 = "0mla5lm51ryikc2rrk53max2m7a5ds6i1ai921l2h95wrha45nkr";
+   src = fetchurl {
+     url = "https://github.com/MediaBrowser/Emby/releases/download/${version}/Emby.Mono.zip";
+-    sha256 = "0bwcqwh9g8yrkh1schfr30jf5m2w3r2raczq5x94vjfs8i6dmqh0";
++    sha256 = "1f8rcpbj6j46d46r6pmxvwz0mzxcjra47zx4ffvk8vi78m8kr56g";
    };
  
-   buildInputs =
--    [ alsaLib aubio boost cairomm curl doxygen dbus fftw fftwSinglePrec flac 
-+    [ alsaLib aubio boost cairomm curl doxygen dbus fftw fftwSinglePrec flac
-       glibmm graphviz gtkmm2 libjack2 libgnomecanvas libgnomecanvasmm liblo
-       libmad libogg librdf librdf_raptor librdf_rasqal libsamplerate
-       libsigcxx libsndfile libusb libuuid libxml2 libxslt lilv lv2
+   buildInputs = with pkgs; [
