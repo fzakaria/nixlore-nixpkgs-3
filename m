@@ -1,15 +1,35 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
-Date: Wed, 11 Oct 2017 17:35:18 +0000
-Message-ID: <30284.c335888453@nixpkgs.nixlore.dev>
-In-Reply-To: <30284@nixpkgs.nixlore.dev>
-References: <30284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Adds cdpfgl programs into nix.
+Date: Wed, 11 Oct 2017 17:45:07 +0000
+Message-ID: <30291.rc144085041@nixpkgs.nixlore.dev>
+In-Reply-To: <30291.rc144029020@nixpkgs.nixlore.dev>
+References: <30291@nixpkgs.nixlore.dev> <30291.rc144029020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#issuecomment-335888453
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30291#discussion_r144085041
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yurrriq for Nix-Darwin we'll need something like [this](https://github.com/therealpxc/nix-darwin/commit/6b3310e88dd199ba90a9fd1412e12c0280e8bbee) if we want it to plug in here. I'm not sure that's the exact way we want to do it (I think I remember LnL saying it used to work this way but no longer does, and we should find out why). We should consult with LnL when it's time, after this gets merged for Nixpkgs and NixOS.
+> diff --git a/pkgs/applications/backup/cdpfgl/default.nix b/pkgs/applications/backup/cdpfgl/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  };
+> +  
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/dupgit/sauvegarde;
+> +    description = "Continuous data protection for GNU/Linux (cdpfgl).";
+> +    maintainers = "Olivier Delhomme";
+> +    license = licenses.gpl3;
+> +    platforms = platforms.linux;
+
+Just add yourself as `dupbit` to `lib/maintainers.nix` and add yourself to this package:
+
+```
+  meta = {
+    maintainers = [ dupgit ];
+  };
+```
+
+As a consequence you will receive emails from hydra, when something regarding the build went wrong.  We may consult you, when people are making changes to this package like applying updates. I have also summarized all information here: https://nixos.wiki/wiki/Get_Involved#Becoming_a_Nixpkgs_maintainer
