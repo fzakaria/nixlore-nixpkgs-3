@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libmsgpack/libtoxcore/qtox: several related package upgrades
-Date: Wed, 11 Oct 2017 16:01:28 +0000
-Message-ID: <30318.r68660974@nixpkgs.nixlore.dev>
-In-Reply-To: <30318@nixpkgs.nixlore.dev>
-References: <30318@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox: Cannot load kernel modules
+Date: Wed, 11 Oct 2017 16:10:22 +0000
+Message-ID: <30316.c335862621@nixpkgs.nixlore.dev>
+In-Reply-To: <30316@nixpkgs.nixlore.dev>
+References: <30316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30318#pullrequestreview-68660974
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30316#issuecomment-335862621
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+If you want, please consider changing linux-hardened-config as well. I'm fairly sure randstruct is nearly useless for distro kernels. I enabled it "just because" but if it has usability problems there's no reason to keep it in. A potential improvement for the future is to make the kernel package set take a seed value as a parameter ...
