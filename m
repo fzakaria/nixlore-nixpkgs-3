@@ -1,40 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] fscrypt: 0.2.1 -> 0.2.2
-Date: Wed, 11 Oct 2017 09:56:01 +0000
-Message-ID: <30310.patch.3318eb05c192@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] keybase-gui: 1.0.25 -> 1.0.33
+Date: Wed, 11 Oct 2017 09:56:02 +0000
+Message-ID: <30310.patch.0237a5c1f5bd@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/3318eb05c1926ba4dd9732456988bfe0c79e53c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/0237a5c1f5bdf625ac4bc92c806ebf806b4252dc
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/fscrypt/default.nix | 4 ++--
+ pkgs/tools/security/keybase-gui/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/fscrypt/default.nix b/pkgs/os-specific/linux/fscrypt/default.nix
-index 1564069a0a98..8efef4fac4bd 100644
---- a/pkgs/os-specific/linux/fscrypt/default.nix
-+++ b/pkgs/os-specific/linux/fscrypt/default.nix
-@@ -4,7 +4,7 @@
- 
- buildGoPackage rec {
-   name = "fscrypt-${version}";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   goPackagePath = "github.com/google/fscrypt";
- 
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     owner = "google";
-     repo = "fscrypt";
-     rev = version;
--    sha256 = "0ais6l0dxinnspi6cjnzyk55cdkfsz2bzbaybg6cb4q8a5kzaccq";
-+    sha256 = "0a85vj1zsybhzvvgdvlw6ywh2a6inmrmc95pfa1js4vkx0ixf1kh";
+diff --git a/pkgs/tools/security/keybase-gui/default.nix b/pkgs/tools/security/keybase-gui/default.nix
+index a45a6ea2a04c..ce98740e89bd 100644
+--- a/pkgs/tools/security/keybase-gui/default.nix
++++ b/pkgs/tools/security/keybase-gui/default.nix
+@@ -37,10 +37,10 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "keybase-gui-${version}";
+-  version = "1.0.25-20170714172717.73f9070";
++  version = "1.0.33-20171003193427.d9ceb86ac";
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version}_amd64.deb";
+-    sha256 = "0yrq18rrc30f7ymajvd71r29z1by7h6abyaxx2gmrg648qgc6zv4";
++    sha256 = "0sqani2fy5jzqmz35md1bdw2vwpx91l87b6s3x9z53halzq7vfy6";
    };
- 
-   buildInputs = [ libargon2 pam ];
+   phases = ["unpackPhase" "installPhase" "fixupPhase"];
+   unpackPhase = ''
