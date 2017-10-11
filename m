@@ -1,36 +1,38 @@
-From: "David Pflug" <david@tpflug.com>
+From: "Yann Hodique" <hodiquey@vmware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] chirp: 20170311 -> 20170714
-Date: Wed, 11 Oct 2017 09:56:11 +0000
-Message-ID: <30310.patch.0b7a1e670645@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] go: 1.8.3 -> 1.8.4
+Date: Wed, 11 Oct 2017 09:56:12 +0000
+Message-ID: <30310.patch.5ca6000373d8@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/0b7a1e670645734077506e7d6efe0dd0a1b15712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/5ca6000373d8b4091d4d775d4f0f022a553fec1a
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/chirp/default.nix | 4 ++--
+ pkgs/development/compilers/go/1.8.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/chirp/default.nix b/pkgs/applications/misc/chirp/default.nix
-index 67d37489feb0..673ecdc85496 100644
---- a/pkgs/applications/misc/chirp/default.nix
-+++ b/pkgs/applications/misc/chirp/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/compilers/go/1.8.nix b/pkgs/development/compilers/go/1.8.nix
+index 8a675b1b7761..838032c96984 100644
+--- a/pkgs/development/compilers/go/1.8.nix
++++ b/pkgs/development/compilers/go/1.8.nix
+@@ -25,13 +25,13 @@ in
  
  stdenv.mkDerivation rec {
-   name = "chirp-daily-${version}";
--  version = "20170311";
-+  version = "20170714";
+   name = "go-${version}";
+-  version = "1.8.3";
++  version = "1.8.4";
  
-   src = fetchurl {
-     url = "http://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${name}.tar.gz";
--    sha256 = "0mvj650vm3bfk94b174gl99fj4jigrx38f1iciz1cp3gn8hcrcpj";
-+    sha256 = "1pglsmc0pf50w7df4vv30z5hmdxy4aqjl3qrv8kfiax7rld21gcy";
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "go";
+     rev = "go${version}";
+-    sha256 = "0g83xm9gb872rsqzwqr1zw5szq69xhynljj2nglg4yyfi7dm2r1c";
++    sha256 = "0p0m63y39pja3fkj43sdq0qv8kqljkz7d58bf9jbw0rjw2c9ml4a";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   # perl is used for testing go vet
