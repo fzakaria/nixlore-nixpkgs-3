@@ -1,38 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] ocamlPackages.ocaml-migrate-parsetree: 1.0.4 -> 1.0.5
-Date: Wed, 11 Oct 2017 09:55:32 +0000
-Message-ID: <30310.patch.9adf858c8af2@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] unicode: change UnicodeData.txt to stable version
+Date: Wed, 11 Oct 2017 09:55:33 +0000
+Message-ID: <30310.patch.c8867101114a@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/9adf858c8af2bd53c8736d8b35de9f98cca8c1ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/c8867101114a3cae394281e89a1efb95b2be4e4d
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+latest final release of Unicode is 10.0.0. 11.0.0 is not yet released.
 ---
- .../ocaml-modules/ocaml-migrate-parsetree/default.nix         | 4 ++--
+ pkgs/tools/misc/unicode/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-index 3610cded1c94..108a2c30f2dd 100644
---- a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-@@ -6,13 +6,13 @@ else
+diff --git a/pkgs/tools/misc/unicode/default.nix b/pkgs/tools/misc/unicode/default.nix
+index 2b1f5da6e2f9..d2a4ed39e9ac 100644
+--- a/pkgs/tools/misc/unicode/default.nix
++++ b/pkgs/tools/misc/unicode/default.nix
+@@ -12,8 +12,8 @@ python3Packages.buildPythonApplication rec {
+   };
  
- stdenv.mkDerivation rec {
-    name = "ocaml${ocaml.version}-ocaml-migrate-parsetree-${version}";
--   version = "1.0.4";
-+   version = "1.0.5";
+   ucdtxt = fetchurl {
+-    url = http://www.unicode.org/Public/11.0.0/ucd/UnicodeData-11.0.0d1.txt;
+-    sha256 = "0y9l0sap7yq7c7c8d0fivzycqaw0zncbxzh1inggg42308z974rn";
++    url = http://www.unicode.org/Public/10.0.0/ucd/UnicodeData.txt;
++    sha256 = "1cfak1j753zcrbgixwgppyxhm4w8vda8vxhqymi7n5ljfi6kwhjj";
+   };
  
-    src = fetchFromGitHub {
-      owner = "let-def";
-      repo = "ocaml-migrate-parsetree";
-      rev = "v${version}";
--     sha256 = "0xwjll827anqngnqy746m2pd44mkhsaaqaqbir6z91xcqix2isvy";
-+     sha256 = "1wj66nb16zijacpfrcm7yi0hlg315v71nxri3ia7r0sa3mlzxl34";
-    };
- 
-    buildInputs = [ ocaml findlib ocamlbuild jbuilder ];
+   postFixup = ''
