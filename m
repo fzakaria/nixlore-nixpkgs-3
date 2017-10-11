@@ -1,70 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] gcolor3: init at 2.2
-Date: Wed, 11 Oct 2017 09:55:56 +0000
-Message-ID: <30310.patch.113534561582@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] sbcl: 1.3.21 -> 1.4.0
+Date: Wed, 11 Oct 2017 09:55:57 +0000
+Message-ID: <30310.patch.b6c32ebd536f@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/1135345615824a3cc880b777430642788738d6d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/b6c32ebd536fae595f1dbb7e3aa8dcef6cc3cff4
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/graphics/gcolor3/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/graphics/gcolor3/default.nix
+ pkgs/development/compilers/sbcl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gcolor3/default.nix b/pkgs/applications/graphics/gcolor3/default.nix
-new file mode 100644
-index 000000000000..afad1e6c3af0
---- /dev/null
-+++ b/pkgs/applications/graphics/gcolor3/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, gnome3, libtool, intltool, pkgconfig, gtk3, hicolor_icon_theme, wrapGAppsHook } :
-+
-+let
-+  version = "2.2";
-+in stdenv.mkDerivation {
-+  name = "gcolor3-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "hjdskes";
-+    repo = "gcolor3";
-+    rev = "v${version}";
-+    sha256 = "1rbahsi33pfggpj5cigy6wy5333g3rpm8v2q0b35c6m7pwhmf2gr";
-+  };
-+
-+  nativeBuildInputs = [ gnome3.gnome_common libtool intltool pkgconfig hicolor_icon_theme wrapGAppsHook ];
-+
-+  buildInputs = [ gtk3 ];
-+
-+  configureScript = "./autogen.sh";
-+
-+  # clang-4.0: error: argument unused during compilation: '-pthread'
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optional stdenv.cc.isClang "-Wno-error=unused-command-line-argument";
-+
-+  meta = {
-+    description = "A simple color chooser written in GTK3";
-+    homepage = https://hjdskes.github.io/projects/gcolor3/;
-+    license = stdenv.lib.licenses.gpl2;
-+    maintainers = with stdenv.lib.maintainers; [ jtojnar ];
-+    platforms = stdenv.lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9710c6f72762..c702e50e678e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14671,6 +14671,8 @@ with pkgs;
+diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+index 2ee7d2b7e113..85004767e582 100644
+--- a/pkgs/development/compilers/sbcl/default.nix
++++ b/pkgs/development/compilers/sbcl/default.nix
+@@ -9,11 +9,11 @@
  
-   gcolor2 = callPackage ../applications/graphics/gcolor2 { };
+ stdenv.mkDerivation rec {
+   name    = "sbcl-${version}";
+-  version = "1.3.21";
++  version = "1.4.0";
  
-+  gcolor3 = callPackage ../applications/graphics/gcolor3 { };
-+
-   get_iplayer = callPackage ../applications/misc/get_iplayer {};
+   src = fetchurl {
+     url    = "mirror://sourceforge/project/sbcl/sbcl/${version}/${name}-source.tar.bz2";
+-    sha256 = "13hmavfmxsqp2s89aa6kljpgjm6c2063bgrz0maq1ms1y3052k38";
++    sha256 = "0s87ax5hg9hz6b8kc9yrjckgz56s9iv96l2dcq216cbqkykrrm88";
+   };
  
-   getxbook = callPackage ../applications/misc/getxbook {};
+   patchPhase = ''
