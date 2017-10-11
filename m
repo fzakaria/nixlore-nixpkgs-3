@@ -1,31 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] locatedb: fix startup fail due to systemd path capabilities
-Date: Wed, 11 Oct 2017 11:16:06 +0000
-Message-ID: <30312.rc143979619@nixpkgs.nixlore.dev>
-In-Reply-To: <30312.patch.70c3f56bdd37@nixpkgs.nixlore.dev>
-References: <30312@nixpkgs.nixlore.dev> <30312.patch.70c3f56bdd37@nixpkgs.nixlore.dev>
+Subject: Re: Rabbit MQ management UI is not accessing when running with nixos 17.09 + docker 17.09
+Date: Wed, 11 Oct 2017 11:16:38 +0000
+Message-ID: <30289.c335777309@nixpkgs.nixlore.dev>
+In-Reply-To: <30289@nixpkgs.nixlore.dev>
+References: <30289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30312#discussion_r143979619
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30289#issuecomment-335777309
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
-> @@ -125,13 +125,23 @@ in {
-> [...]
-> +
-> +    # the mkdir needs to be separated from main service
-> +    # because ReadWritePaths fails when the directory doesn't already exist
-> +    systemd.services.locatedb-setup =
-> +      { description = "Create locatedb state on first run";
-> +        script = ''
-> +            mkdir -m 0755 -p ${dirOf cfg.output}
-> +        '';
+After downgrading from nixos 17.09 to nixos 17.03, I can see this summary:
 
-The following should save building a dedicated script derivation:
+![capture](https://user-images.githubusercontent.com/449813/31437574-0818b6ba-ae86-11e7-9483-d3c29f5591ab.PNG)
 
-```
-serviceConfig.ExecStart = "${pkgs.coreutils}/bin/mkdir -m 0755 -p ${dirOf cfg.output}"
-```
+Please notice that `NetworkManager-dispatcher` and `systemd-hostnamed` services haven't been running in nixos 17.09, and only started when I rolled back to nixos 17.03. Can that be the reason for this weird behavior?
