@@ -1,47 +1,31 @@
-From: "Joel Rivera" <rivera@joel.mx>
+From: "Rommel Martinez" <ebzzry@ebzzry.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] enpass: 5.4.0.post4 -> 5.6.0
-Date: Wed, 11 Oct 2017 09:57:07 +0000
-Message-ID: <30310.patch.c64e224864e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] maintainers.nix: update email
+Date: Wed, 11 Oct 2017 09:57:08 +0000
+Message-ID: <30310.patch.3f37d7c9c192@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/c64e224864e0cf93131e9eb4083c889745a89879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/3f37d7c9c192fa2064df8b9c921956156be0151d
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The file was generated with the update script that is part
-of the nix expressions for enpass.
-
-Also, it seems that 5.4 has some issues with dropbox sync,
-this was the original rationale to look for a newer version.
 ---
- pkgs/tools/security/enpass/data.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ lib/maintainers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/enpass/data.json b/pkgs/tools/security/enpass/data.json
-index b3625d928b5f..28d568d30ae8 100644
---- a/pkgs/tools/security/enpass/data.json
-+++ b/pkgs/tools/security/enpass/data.json
-@@ -1,12 +1,12 @@
- {
-   "amd64": {
--    "path": "pool/main/e/enpass/enpass_5.4.0-4_amd64.deb", 
--    "sha256": "6b460fed2d7d8473e2b5d069dbe60263195b916c8b79a8fc7c2e8cb953134579", 
--    "version": "5.4.0.post4"
-+    "path": "pool/main/e/enpass/enpass_5.6.0_amd64.deb", 
-+    "sha256": "129ae4b4bfb8e0b4fa9acdfb3aebac3dd894364f2f31e9cd3bd5d3567e3a13b7", 
-+    "version": "5.6.0"
-   }, 
-   "i386": {
--    "path": "pool/main/e/enpass/enpass_5.4.0-4_i386.deb", 
--    "sha256": "1ec8088d5c3b2906d6820f96e1868c473e78dbe882f04e74a7816d19d43e3692", 
--    "version": "5.4.0.post4"
-+    "path": "pool/main/e/enpass/enpass_5.6.0_i386.deb", 
-+    "sha256": "c456002194c0be08a2c0da68ecf224425e35c46de5292098208e4e2b1f6d88ae", 
-+    "version": "5.6.0"
-   }
- }
-\ No newline at end of file
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index ccde5c5e25b0..74972203af06 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -170,7 +170,7 @@
+   dtzWill = "Will Dietz <nix@wdtz.org>";
+   dywedir = "Vladyslav M. <dywedir@protonmail.ch>";
+   e-user = "Alexander Kahl <nixos@sodosopa.io>";
+-  ebzzry = "Rommel Martinez <ebzzry@gmail.com>";
++  ebzzry = "Rommel Martinez <ebzzry@ebzzry.io>";
+   edanaher = "Evan Danaher <nixos@edanaher.net>";
+   edef = "edef <edef@edef.eu>";
+   ederoyd46 = "Matthew Brown <matt@ederoyd.co.uk>";
