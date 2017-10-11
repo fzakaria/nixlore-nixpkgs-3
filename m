@@ -1,56 +1,31 @@
-From: "makefu" <github@syntax-fehler.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] devpi-client: 2.7.0 -> 3.1.0rc1
-Date: Wed, 11 Oct 2017 09:56:21 +0000
-Message-ID: <30310.patch.8c306a25a072@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] perlPackages.TAPParserSourceHandlerpgTAP: fix typo in sha256
+Date: Wed, 11 Oct 2017 09:56:22 +0000
+Message-ID: <30310.patch.5f943082b6a9@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/8c306a25a0728ed4697fbe9ccfb5c975e8ebc831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/5f943082b6a9b620b2420d7a6c2dabdd909c0f44
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/devpi-client/default.nix            | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/devpi-client/default.nix b/pkgs/development/tools/devpi-client/default.nix
-index f724b65dd823..9da88f6c63d8 100644
---- a/pkgs/development/tools/devpi-client/default.nix
-+++ b/pkgs/development/tools/devpi-client/default.nix
-@@ -1,20 +1,22 @@
--{ stdenv, fetchurl, pythonPackages, glibcLocales} :
-+{ stdenv, pythonPackages, glibcLocales} :
- 
- pythonPackages.buildPythonApplication rec {
--  name = "devpi-client-${version}";
--  version = "2.7.0";
-+  name = "${pname}-${version}";
-+  pname = "devpi-client";
-+  version = "3.1.0rc1";
- 
--  src = fetchurl {
--    url = "mirror://pypi/d/devpi-client/${name}.tar.gz";
--    sha256 = "0z7vaf0a66n82mz0vx122pbynjvkhp2mjf9lskgyv09y3bxzzpj3";
-+  src = pythonPackages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "0kfyva886k9zxmilqb2yviwqzyvs3n36if3s56y4clbvw9hr2lc3";
-   };
--
--  doCheck = false;
-+  # requires devpi-server which is currently not packaged
-+  doCheck = true;
-+  checkInputs = with pythonPackages; [ pytest webtest mock ];
-+  checkPhase = "py.test";
- 
-   LC_ALL = "en_US.UTF-8";
--  buildInputs = with pythonPackages; [ glibcLocales tox check-manifest pkginfo ];
--
--  propagatedBuildInputs = with pythonPackages; [ py devpi-common ];
-+  buildInputs = with pythonPackages; [ glibcLocales pkginfo tox check-manifest ];
-+  propagatedBuildInputs = with pythonPackages; [ py devpi-common pluggy ];
- 
-   meta = {
-     homepage = http://doc.devpi.net;
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2c721cbc2c50..02afd115f3d9 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12861,7 +12861,7 @@ let self = _self // overrides; _self = with self; {
+     name = "TAP-Parser-SourceHandler-pgTAP-3.33";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/D/DW/DWHEELER/${name}.tar.gz";
+-      sha256 = "35q46y2hbp2ij5n9ir76lmspqj3n8gb0z9l5ipb5g7q90l160m4k";
++      sha256 = "15q46y2hbp2ij5n9ir76lmspqj3n8gb0z9l5ipb5g7q90l160m4k";
+     };
+     meta = {
+       homepage = http://search.cpan.org/dist/Tap-Parser-Sourcehandler-pgTAP/;
