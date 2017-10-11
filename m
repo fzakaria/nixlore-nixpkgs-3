@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve handling of rubbish in ghcWithPackages
-Date: Wed, 11 Oct 2017 01:18:20 +0000
-Message-ID: <30304.c335653067@nixpkgs.nixlore.dev>
-In-Reply-To: <30304@nixpkgs.nixlore.dev>
-References: <30304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
+Date: Wed, 11 Oct 2017 01:34:04 +0000
+Message-ID: <30284.c335655373@nixpkgs.nixlore.dev>
+In-Reply-To: <30284@nixpkgs.nixlore.dev>
+References: <30284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30304#issuecomment-335653067
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#issuecomment-335655373
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @cleverca22 @peti -- Ideally we could make it fail loudly on such errors.
+@yurrriq Please try [this](https://github.com/therealpxc/nix-darwin/commit/0f20ada83b84afdf46eca9989ff242a18f143146) version of nix-darwin and lmk if you have the same problems.
+
+Can I see the contents of `/etc/nix/support/set-environment.sh`?
