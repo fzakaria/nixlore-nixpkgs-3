@@ -1,34 +1,41 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Philipp Gesang" <phg@phi-gamma.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] linux-copperhead: 4.13.4.a -> 4.13.5.a
-Date: Wed, 11 Oct 2017 09:56:42 +0000
-Message-ID: <30310.patch.6253053dd814@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] llvm: download source over https
+Date: Wed, 11 Oct 2017 09:56:43 +0000
+Message-ID: <30310.patch.26bfecbd74db@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/6253053dd8144c61f534c8daccc478f4b32b64d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/26bfecbd74db44be81bd88991646779deddd7435
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The source distribution contains binaries (probably for testing) that
+make the Avira virus scanner treat it as malware on account of a “bad
+ELF header”. Apart from being preferable in general, the HTTPS download
+makes the file opaque to the overeager AV scanner in transparent
+proxying setups.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
-index d0d5466ff0ff..d141d7f4211c 100644
---- a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
-@@ -3,9 +3,9 @@
- with stdenv.lib;
+Also adapt to the fact that the canonical downloads now point to a URL
+like this:
+
+    https://releases.llvm.org/4.0.1/llvm-4.0.1.src.tar.xz
+---
+ pkgs/development/compilers/llvm/4/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/4/default.nix b/pkgs/development/compilers/llvm/4/default.nix
+index c1d1ce055d76..25bb008567f7 100644
+--- a/pkgs/development/compilers/llvm/4/default.nix
++++ b/pkgs/development/compilers/llvm/4/default.nix
+@@ -10,7 +10,7 @@ let
+   version = release_version; # differentiating these is important for rc's
  
- let
--  version = "4.13.4";
-+  version = "4.13.5";
-   revision = "a";
--  sha256 = "0l6xg06w0qicb64h8f6ldic947kn9a68wnad8pjwm89vy8vy4zqm";
-+  sha256 = "139qa6iyyjwn81v6z66ry1sifdvkbnql45m740djc0gv37il7mzv";
+   fetch = name: sha256: fetchurl {
+-    url = "http://llvm.org/releases/${release_version}/${name}-${version}.src.tar.xz";
++    url = "https://releases.llvm.org/${release_version}/${name}-${version}.src.tar.xz";
+     inherit sha256;
+   };
  
-   # modVersion needs to be x.y.z, will automatically add .0 if needed
-   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
