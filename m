@@ -1,41 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "David Pflug" <david@tpflug.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] snowman: 2017-07-22 -> 2017-08-13
-Date: Wed, 11 Oct 2017 09:56:10 +0000
-Message-ID: <30310.patch.b27add75e510@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] chirp: 20170311 -> 20170714
+Date: Wed, 11 Oct 2017 09:56:11 +0000
+Message-ID: <30310.patch.0b7a1e670645@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/b27add75e5105f1c5af54e0edbeb76f94142b2cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/0b7a1e670645734077506e7d6efe0dd0a1b15712
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor update but notably includes fix
-for breakage when using cmake 3.9
 ---
- pkgs/development/tools/analysis/snowman/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/chirp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/snowman/default.nix b/pkgs/development/tools/analysis/snowman/default.nix
-index f21e9bba3f7f..2caadfc62667 100644
---- a/pkgs/development/tools/analysis/snowman/default.nix
-+++ b/pkgs/development/tools/analysis/snowman/default.nix
-@@ -6,13 +6,13 @@ assert qtbase != null -> qt4 == null;
+diff --git a/pkgs/applications/misc/chirp/default.nix b/pkgs/applications/misc/chirp/default.nix
+index 67d37489feb0..673ecdc85496 100644
+--- a/pkgs/applications/misc/chirp/default.nix
++++ b/pkgs/applications/misc/chirp/default.nix
+@@ -3,11 +3,11 @@
  
  stdenv.mkDerivation rec {
-   name = "snowman-${version}";
--  version = "2017-07-22";
-+  version = "2017-08-13";
+   name = "chirp-daily-${version}";
+-  version = "20170311";
++  version = "20170714";
  
-   src = fetchFromGitHub {
-     owner = "yegord";
-     repo = "snowman";
--    rev = "6c4d9cceb56bf2fd0f650313131a2240579d1bea";
--    sha256 = "1d0abh0fg637jksk7nl4yl54b4cadinj93qqvsm138zyx7h57xqf";
-+    rev = "cd9edcddf873fc40d7bcb1bb1eae815faedd3a03";
-+    sha256 = "10f3kd5m5xw7hqh92ba7dcczwbznxvk1qxg0yycqz7y9mfr2282n";
+   src = fetchurl {
+     url = "http://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${name}.tar.gz";
+-    sha256 = "0mvj650vm3bfk94b174gl99fj4jigrx38f1iciz1cp3gn8hcrcpj";
++    sha256 = "1pglsmc0pf50w7df4vv30z5hmdxy4aqjl3qrv8kfiax7rld21gcy";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [ makeWrapper ];
