@@ -1,48 +1,59 @@
-From: "tv" <tv@krebsco.de>
+From: "Teal Gaure" <~@Teal.Gr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] types: remove loeOf
-Date: Wed, 11 Oct 2017 09:56:47 +0000
-Message-ID: <30310.patch.5e74d6b394ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] dovecot: 2.2.27 -> 2.2.32, dovecot_pigeonhole: 0.4.10 -> 0.4.20
+Date: Wed, 11 Oct 2017 09:56:48 +0000
+Message-ID: <30310.patch.c8d5a34fe6d8@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/5e74d6b394abcd023b8e5e9e18f7dfb9cab6fdb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/c8d5a34fe6d843040b0396d12b86d8fd872f29b6
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix | 19 -------------------
- 1 file changed, 19 deletions(-)
+ pkgs/servers/mail/dovecot/default.nix                    | 4 ++--
+ pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 62c6a978af90..c48e3b3000ce 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -240,25 +240,6 @@ rec {
-         functor = (defaultFunctor name) // { wrapped = elemType; };
-       };
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index 91b9ed972d8c..33da203c502d 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -8,7 +8,7 @@
+ }:
  
--    # List or element of ...
--    loeOf = elemType: mkOptionType rec {
--      name = "loeOf";
--      description = "element or list of ${elemType.description}s";
--      check = x: isList x || elemType.check x;
--      merge = loc: defs:
--        let
--          defs' = filterOverrides defs;
--          res = (head defs').value;
--        in
--        if isList res then concatLists (getValues defs')
--        else if lessThan 1 (length defs') then
--          throw "The option `${showOption loc}' is defined multiple times, in ${showFiles (getFiles defs)}."
--        else if !isString res then
--          throw "The option `${showOption loc}' does not have a string value, in ${showFiles (getFiles defs)}."
--        else res;
--      functor = (defaultFunctor name) // { wrapped = elemType; };
--    };
--
-     # Value of given type but with no merging (i.e. `uniq list`s are not concatenated).
-     uniq = elemType: mkOptionType rec {
-       name = "uniq";
+ stdenv.mkDerivation rec {
+-  name = "dovecot-2.2.27";
++  name = "dovecot-2.2.32";
+ 
+   nativeBuildInputs = [ perl pkgconfig ];
+   buildInputs = [ openssl bzip2 zlib clucene_core_2 icu openldap ]
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://dovecot.org/releases/2.2/${name}.tar.gz";
+-    sha256 = "1s8qvr6fa9d0n179kdwgpsi72zkvpbh9q57q8fr2fjysgjl94zw9";
++    sha256 = "0bmwyvi1crmrca2knvknsf517x53w7gxrclwyrvrhddgw98j22qn";
+   };
+ 
+   preConfigure = ''
+diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+index 385cf7d35ba8..3df0b41c2cab 100644
+--- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
++++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "dovecot-pigeonhole-${version}";
+-  version = "0.4.10";
++  version = "0.4.20";
+ 
+   src = fetchurl {
+     url = "http://pigeonhole.dovecot.org/releases/2.2/dovecot-2.2-pigeonhole-${version}.tar.gz";
+-    sha256 = "0vvjj1yjr189rn8f41z5rj8gfvk24a8j33q6spb6bd6k1wbfgpz9";
++    sha256 = "0nxy007wmyamwj01yfiqbqjnbsd98z783b811rcavwi5iw5pvqbg";
+   };
+ 
+   buildInputs = [ dovecot openssl ];
