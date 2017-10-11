@@ -1,18 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix `pkgconfig` reference for `emacs-packages.nix`
-Date: Wed, 11 Oct 2017 11:00:59 +0000
-Message-ID: <30279.c335774082@nixpkgs.nixlore.dev>
-In-Reply-To: <30279@nixpkgs.nixlore.dev>
-References: <30279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmediainfo, mediainfo, mediainfo-gui: 0.7.97 -> 0.7.99
+Date: Wed, 11 Oct 2017 11:11:25 +0000
+Message-ID: <30309.merged.1507720285@nixpkgs.nixlore.dev>
+In-Reply-To: <30309@nixpkgs.nixlore.dev>
+References: <30309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30279#issuecomment-335774082
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30309
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The builds fail to find `pkgconfig` and complain, but happen to build.
-After fixing a few cases where failure to find pkgconfig lead to failed
-build, I decided to fix the two remaining cases before I forget why this
-situation has appeared.
+Merged into master as 3a21ed52d2bf9b2b12598e8e4128d7f9a755f83b.
