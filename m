@@ -1,62 +1,46 @@
-From: "Frank Doepper" <woffs@woffs.de>
+From: "Gleb Peregud" <gleber.p@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] devtodo: init at 0.1.20
-Date: Wed, 11 Oct 2017 09:55:59 +0000
-Message-ID: <30310.patch.29b132b1be0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] elixir: Fix locale problem on NixOS
+Date: Wed, 11 Oct 2017 09:56:00 +0000
+Message-ID: <30310.patch.fcb50855d4a3@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/29b132b1be0ff3cc68c9960e56e0a00d0d181bd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/fcb50855d4a31999e79e174a71182e84b738c717
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/devtodo/default.nix | 23 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/tools/devtodo/default.nix
+It looks like Erlang/OTP requires access to LOCALE_ARCHIVE for locales to correctly work. Elixir depends on this here:
+https://github.com/elixir-lang/elixir/blob/7a556b8f26f42f6b7510dc1d2351564d91ab746c/lib/elixir/src/elixir.erl#L76
 
-diff --git a/pkgs/development/tools/devtodo/default.nix b/pkgs/development/tools/devtodo/default.nix
-new file mode 100644
-index 000000000000..36c489b1171a
---- /dev/null
-+++ b/pkgs/development/tools/devtodo/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl, readline, ncurses }:
-+
-+stdenv.mkDerivation rec {
-+  name = "devtodo-${version}";
-+  version = "0.1.20";
-+
-+  src = fetchurl {
-+    url = "http://swapoff.org/files/devtodo/${name}.tar.gz";
-+    sha256 = "029y173njydzlznxmdizrrz4wcky47vqhl87fsb7xjcz9726m71p";
-+  };
-+
-+  buildInputs = [ readline ncurses ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://swapoff.org/devtodo1.html;
-+    description = "A hierarchical command-line task manager";
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.woffs ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c702e50e678e..dfd1bbfb9eb2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7095,6 +7095,8 @@ with pkgs;
+Fixes #30047
+---
+ pkgs/development/interpreters/elixir/generic-builder.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
+index 8f83a338484c..78598ce3d81e 100644
+--- a/pkgs/development/interpreters/elixir/generic-builder.nix
++++ b/pkgs/development/interpreters/elixir/generic-builder.nix
+@@ -22,6 +22,8 @@ in
  
-   dejagnu = callPackage ../development/tools/misc/dejagnu { };
+     buildInputs = [ erlang rebar makeWrapper ];
  
-+  devtodo = callPackage ../development/tools/devtodo { };
-+
-   dfeet = callPackage ../development/tools/misc/d-feet { };
++    LOCALE_ARCHIVE = stdenv.lib.optionalString stdenv.isLinux
++      "${pkgs.glibcLocales}/lib/locale/locale-archive";
+     LANG = "en_US.UTF-8";
+     LC_TYPE = "en_US.UTF-8";
  
-   dfu-programmer = callPackage ../development/tools/misc/dfu-programmer { };
+@@ -30,8 +32,8 @@ in
+     inherit debugInfo;
+ 
+     buildFlags = if debugInfo
+-     then "ERL_COMPILER_OPTIONS=debug_info"
+-     else "";
++      then "ERL_COMPILER_OPTIONS=debug_info"
++      else "";
+ 
+     preBuild = ''
+       # The build process uses ./rebar. Link it to the nixpkgs rebar
