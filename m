@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Qt4: Fix Darwin build
-Date: Wed, 11 Oct 2017 19:45:15 +0000
-Message-ID: <30238.merged.1507751115@nixpkgs.nixlore.dev>
-In-Reply-To: <30238@nixpkgs.nixlore.dev>
-References: <30238@nixpkgs.nixlore.dev>
+Subject: Re: Radeon issue with latest kernel?
+Date: Wed, 11 Oct 2017 20:00:13 +0000
+Message-ID: <30188.c335930342@nixpkgs.nixlore.dev>
+In-Reply-To: <30188@nixpkgs.nixlore.dev>
+References: <30188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30238
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30188#issuecomment-335930342
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e8bd5da38ceb19fc6db36726e290140c979a6a7.
+Gebner's bug disappeared with mesa upgrade, so it won't be completely the same as his.  There are probably multiple issues together.
