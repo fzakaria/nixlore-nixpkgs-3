@@ -1,41 +1,41 @@
-From: "Philipp Gesang" <phg@phi-gamma.net>
+From: "dupgit" <olivier.delhomme@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] llvm: download source over https
-Date: Wed, 11 Oct 2017 09:56:43 +0000
-Message-ID: <30310.patch.26bfecbd74db@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] tmux 2.5 -> tmux 2.6
+Date: Wed, 11 Oct 2017 09:56:44 +0000
+Message-ID: <30310.patch.67680f7cc73f@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/26bfecbd74db44be81bd88991646779deddd7435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/67680f7cc73fc2ae552205a5019110e5e023e0a7
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source distribution contains binaries (probably for testing) that
-make the Avira virus scanner treat it as malware on account of a “bad
-ELF header”. Apart from being preferable in general, the HTTPS download
-makes the file opaque to the overeager AV scanner in transparent
-proxying setups.
-
-Also adapt to the fact that the canonical downloads now point to a URL
-like this:
-
-    https://releases.llvm.org/4.0.1/llvm-4.0.1.src.tar.xz
+Version bump
 ---
- pkgs/development/compilers/llvm/4/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/tmux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/4/default.nix b/pkgs/development/compilers/llvm/4/default.nix
-index c1d1ce055d76..25bb008567f7 100644
---- a/pkgs/development/compilers/llvm/4/default.nix
-+++ b/pkgs/development/compilers/llvm/4/default.nix
-@@ -10,7 +10,7 @@ let
-   version = release_version; # differentiating these is important for rc's
+diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+index a749f250c11d..61370ff890bc 100644
+--- a/pkgs/tools/misc/tmux/default.nix
++++ b/pkgs/tools/misc/tmux/default.nix
+@@ -13,7 +13,7 @@ in
  
-   fetch = name: sha256: fetchurl {
--    url = "http://llvm.org/releases/${release_version}/${name}-${version}.src.tar.xz";
-+    url = "https://releases.llvm.org/${release_version}/${name}-${version}.src.tar.xz";
-     inherit sha256;
+ stdenv.mkDerivation rec {
+   name = "tmux-${version}";
+-  version = "2.5";
++  version = "2.6";
+ 
+   outputs = [ "out" "man" ];
+ 
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     owner = "tmux";
+     repo = "tmux";
+     rev = version;
+-    sha256 = "0zwjngfaqrlwwbzicc5pq5pyws8f1qghcajvj0hwkipj51hqyswf";
++    sha256 = "0605y0nwfmf0mnq075vk80897c2cvhxxvxinqq7hvrpjf2ph5mww";
    };
  
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
