@@ -1,65 +1,47 @@
-From: "zraexy" <zraexy@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] docs: 17.03 -> 17.09
-Date: Wed, 11 Oct 2017 09:57:04 +0000
-Message-ID: <30310.patch.e5dc01ae0d35@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] atom: 1.20.1 -> 1.21.0
+Date: Wed, 11 Oct 2017 09:57:05 +0000
+Message-ID: <30310.patch.bb33d799236b@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/e5dc01ae0d35138c471aeed9c6cda8f9f9830123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/bb33d799236b040d057eadd869ee38272f87de70
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- README.md                                  | 8 ++++----
- maintainers/scripts/hydra-eval-failures.py | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/atom/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/README.md b/README.md
-index 1a0fb5014ded..b3d5347a6f60 100644
---- a/README.md
-+++ b/README.md
-@@ -13,12 +13,12 @@ build daemon as so-called channels. To get channel information via git, add
- ```
+diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+index 8c77687d8758..33d78591151e 100644
+--- a/pkgs/applications/editors/atom/default.nix
++++ b/pkgs/applications/editors/atom/default.nix
+@@ -2,11 +2,11 @@
  
- For stability and maximum binary package support, it is recommended to maintain
--custom changes on top of one of the channels, e.g. `nixos-17.03` for the latest
-+custom changes on top of one of the channels, e.g. `nixos-17.09` for the latest
- release and `nixos-unstable` for the latest successful build of master:
+ stdenv.mkDerivation rec {
+   name = "atom-${version}";
+-  version = "1.20.1";
++  version = "1.21.0";
  
- ```
- % git remote update channels
--% git rebase channels/nixos-17.03
-+% git rebase channels/nixos-17.09
- ```
+   src = fetchurl {
+     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
+-    sha256 = "0mr82m3yv18ljai3r4ncr65bqhjwxyf1si77iza4ijk5zv1llp7i";
++    sha256 = "0xnja2jdjjryisxgyxhh8ik861snl9wdpmr3rjlnalfglghqqb5h";
+     name = "${name}.deb";
+   };
  
- For pull-requests, please rebase onto nixpkgs `master`.
-@@ -32,9 +32,9 @@ For pull-requests, please rebase onto nixpkgs `master`.
- * [Manual (NixOS)](https://nixos.org/nixos/manual/)
- * [Nix Wiki](https://nixos.org/wiki/) (deprecated, see milestone ["Move the Wiki!"](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+milestone%3A%22Move+the+wiki%21%22))
- * [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
--* [Continuous package builds for 17.03 release](https://hydra.nixos.org/jobset/nixos/release-17.03)
-+* [Continuous package builds for 17.09 release](https://hydra.nixos.org/jobset/nixos/release-17.09)
- * [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
--* [Tests for 17.03 release](https://hydra.nixos.org/job/nixos/release-17.03/tested#tabs-constituents)
-+* [Tests for 17.09 release](https://hydra.nixos.org/job/nixos/release-17.09/tested#tabs-constituents)
+@@ -32,8 +32,8 @@ stdenv.mkDerivation rec {
+       --set-rpath "${atomEnv.libPath}" \
+       $out/share/atom/resources/app/apm/bin/node
  
- Communication:
+-    rm -f $out/share/atom/resources/app/node_modules/dugite/git/bin/git
+-    ln -s ${pkgs.git}/bin/git $out/share/atom/resources/app/node_modules/dugite/git/bin/git
++    rm -f $out/share/atom/resources/app.asar.unpacked/node_modules/dugite/git/bin/git
++    ln -s ${pkgs.git}/bin/git $out/share/atom/resources/app.asar.unpacked/node_modules/dugite/git/bin/git
  
-diff --git a/maintainers/scripts/hydra-eval-failures.py b/maintainers/scripts/hydra-eval-failures.py
-index 5233e0624450..ddc3c7c4a967 100755
---- a/maintainers/scripts/hydra-eval-failures.py
-+++ b/maintainers/scripts/hydra-eval-failures.py
-@@ -49,8 +49,8 @@ def get_maintainers(attr_name):
- @click.command()
- @click.option(
-     '--jobset',
--    default="nixos/release-17.03",
--    help='Hydra project like nixos/release-17.03')
-+    default="nixos/release-17.09",
-+    help='Hydra project like nixos/release-17.09')
- def cli(jobset):
-     """
-     Given a Hydra project, inspect latest evaluation
+     find $out/share/atom -name "*.node" -exec patchelf --set-rpath "${atomEnv.libPath}:$out/share/atom" {} \;
+ 
