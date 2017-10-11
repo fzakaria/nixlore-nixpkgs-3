@@ -1,65 +1,40 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] amrwb: 7.1.0.3 -> 11.0.0.0
-Date: Wed, 11 Oct 2017 09:55:37 +0000
-Message-ID: <30310.patch.da715834ae05@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] pgjwt: 0.0.1 -> unstable-2017-04-24
+Date: Wed, 11 Oct 2017 09:55:38 +0000
+Message-ID: <30310.patch.5868aa313188@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/da715834ae055426ff698ceb50d0ce70766f3179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/5868aa3131888356e596182dc70ce46b72d41920
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- updated to the latest revision
+- fixed version format as there are no releases yet
 ---
- pkgs/development/libraries/amrwb/default.nix | 26 +++++++-------------
- 1 file changed, 9 insertions(+), 17 deletions(-)
+ pkgs/servers/sql/postgresql/pgjwt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/amrwb/default.nix b/pkgs/development/libraries/amrwb/default.nix
-index e1c729050d4f..15331c22599b 100644
---- a/pkgs/development/libraries/amrwb/default.nix
-+++ b/pkgs/development/libraries/amrwb/default.nix
-@@ -1,33 +1,25 @@
--{stdenv, fetchurl, unzip}:
-+{ stdenv, fetchurl, unzip }:
- 
--stdenv.mkDerivation {
--  # The 'src' 7.0.0.3 expects amrwb 700, but there is only 710 available now,
--  # so I guess in 3gpp they updated to 7.1.0, but amrwb did not update the libraries.
--  # I guess amrwb uses the first version numbers to match those of 3gpp,
--  # so I set the name to 7.1.0.3 in this case
--  name = "amrwb-7.1.0.3";
-+stdenv.mkDerivation rec {
-+  name = "amrwb-${version}";
-+  version = "11.0.0.0";
- 
-   srcAmr = fetchurl {
--    url = http://www.3gpp.org/ftp/Specs/latest/Rel-7/26_series/26204-710.zip;
--    sha256 = "1wnx72m20y8bdlyndyy8rskr0hi4llk1h1hcr34awxfmi9l4922i";
-+    url = http://www.3gpp.org/ftp/Specs/archive/26_series/26.204/26204-b00.zip;
-+    sha256 = "1v4zhs6f1mf1xkrzhljh05890in0rpr5d5pcak9h4igxhd2c91f8";
+diff --git a/pkgs/servers/sql/postgresql/pgjwt/default.nix b/pkgs/servers/sql/postgresql/pgjwt/default.nix
+index b4955f8184c2..3e01d9bfe2ca 100644
+--- a/pkgs/servers/sql/postgresql/pgjwt/default.nix
++++ b/pkgs/servers/sql/postgresql/pgjwt/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchFromGitHub }:
+ stdenv.mkDerivation rec {
+   name = "pgjwt-${version}";
+-  version = "0.0.1";
++  version = "unstable-2017-04-24";
+   src = fetchFromGitHub {
+     owner = "michelp";
+     repo = "pgjwt";
+-    rev = "12a41eef15e6d3a22399e03178560d5174d496a3";
+-    sha256 = "1dgx7kqkf9d7j5qj3xykx238xm8jg0s6c8h7zyl4lx8dmbz9sgsv";
++    rev = "546a2911027b716586e241be7fd4c6f1785237cd";
++    sha256 = "1riz0xvwb6y02j0fljbr9hcbqb2jqs4njlivmavy9ysbcrrv1vrf";
    };
- 
-   src = fetchurl {
--    url = http://www.penguin.cz/~utx/ftp/amr/amrwb-7.0.0.3.tar.bz2;
--    sha256 = "0nn94i3gw3d5fgks43wdhshdlhpd4rcrzj46f2vsby0viwkxxp8z";
-+    url = "http://www.penguin.cz/~utx/ftp/amr/amrwb-${version}.tar.bz2";
-+    sha256 = "1p6m9nd08mv525w14py9qzs9zwsa5i3vxf5bgcmcvc408jqmkbsw";
-   };
- 
-   buildInputs = [ unzip ];
- 
--  patchPhase = ''
--    sed -i s/26204-700/26204-710/g Makefile.am Makefile.in configure configure.ac \
--      prepare_sources.sh.in
--  '';
--
-   configureFlags = [ "--cache-file=config.cache" "--with-downloader=true" ];
- 
-   postConfigure = ''
--    cp $srcAmr 26204-710.zip 
-+    cp $srcAmr 26204-b00.zip
-   '';
- 
-   meta = {
+   dontBuild = true;
+   installPhase = ''
