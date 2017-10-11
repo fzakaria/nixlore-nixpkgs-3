@@ -1,40 +1,39 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] pgjwt: 0.0.1 -> unstable-2017-04-24
-Date: Wed, 11 Oct 2017 09:55:38 +0000
-Message-ID: <30310.patch.5868aa313188@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] perlPackages/TAPParserSourceHandlerpgTAP: 3.30 -> 3.33
+Date: Wed, 11 Oct 2017 09:55:39 +0000
+Message-ID: <30310.patch.61e7e70da6a8@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/5868aa3131888356e596182dc70ce46b72d41920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/61e7e70da6a822c62a4fb0cbb1bf7d6a10dc26a4
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- updated to the latest revision
-- fixed version format as there are no releases yet
+- update and refactor a bit
 ---
- pkgs/servers/sql/postgresql/pgjwt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/pgjwt/default.nix b/pkgs/servers/sql/postgresql/pgjwt/default.nix
-index b4955f8184c2..3e01d9bfe2ca 100644
---- a/pkgs/servers/sql/postgresql/pgjwt/default.nix
-+++ b/pkgs/servers/sql/postgresql/pgjwt/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchFromGitHub }:
- stdenv.mkDerivation rec {
-   name = "pgjwt-${version}";
--  version = "0.0.1";
-+  version = "unstable-2017-04-24";
-   src = fetchFromGitHub {
-     owner = "michelp";
-     repo = "pgjwt";
--    rev = "12a41eef15e6d3a22399e03178560d5174d496a3";
--    sha256 = "1dgx7kqkf9d7j5qj3xykx238xm8jg0s6c8h7zyl4lx8dmbz9sgsv";
-+    rev = "546a2911027b716586e241be7fd4c6f1785237cd";
-+    sha256 = "1riz0xvwb6y02j0fljbr9hcbqb2jqs4njlivmavy9ysbcrrv1vrf";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index eae18c1b5ed9..2c721cbc2c50 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12857,11 +12857,11 @@ let self = _self // overrides; _self = with self; {
+     };
    };
-   dontBuild = true;
-   installPhase = ''
+ 
+-  TAPParserSourceHandlerpgTAP = buildPerlModule {
+-    name = "TAP-Parser-SourceHandler-pgTAP-3.30";
++  TAPParserSourceHandlerpgTAP = buildPerlModule rec {
++    name = "TAP-Parser-SourceHandler-pgTAP-3.33";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/D/DW/DWHEELER/TAP-Parser-SourceHandler-pgTAP-3.30.tar.gz;
+-      sha256 = "08gadqf898r23sx07sn13555cp9zkwp8igjlh1fza2ycfivpfl9f";
++      url = "mirror://cpan/authors/id/D/DW/DWHEELER/${name}.tar.gz";
++      sha256 = "35q46y2hbp2ij5n9ir76lmspqj3n8gb0z9l5ipb5g7q90l160m4k";
+     };
+     meta = {
+       homepage = http://search.cpan.org/dist/Tap-Parser-Sourcehandler-pgTAP/;
