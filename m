@@ -1,47 +1,66 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Carl Sverre" <accounts@carlsverre.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] atom: 1.20.1 -> 1.21.0
-Date: Wed, 11 Oct 2017 09:57:05 +0000
-Message-ID: <30310.patch.bb33d799236b@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] dep: init at 0.3.1
+Date: Wed, 11 Oct 2017 09:57:06 +0000
+Message-ID: <30310.patch.0434d9e1599d@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/bb33d799236b040d057eadd869ee38272f87de70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/0434d9e1599d4830803a2e91ca0b3232874bad33
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/atom/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/dep/default.nix | 27 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/tools/dep/default.nix
 
-diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index 8c77687d8758..33d78591151e 100644
---- a/pkgs/applications/editors/atom/default.nix
-+++ b/pkgs/applications/editors/atom/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/tools/dep/default.nix b/pkgs/development/tools/dep/default.nix
+new file mode 100644
+index 000000000000..e22be524f021
+--- /dev/null
++++ b/pkgs/development/tools/dep/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage rec {
++  name = "dep-${version}";
++  version = "0.3.1";
++  rev = "v${version}";
++
++  goPackagePath = "github.com/golang/dep";
++  subPackages = [ "cmd/dep" ];
++
++  src = fetchFromGitHub {
++    inherit rev;
++    owner = "golang";
++    repo = "dep";
++    sha256 = "0dsiaqfrp7ihhx10qapkl6zm3dw3rwdgcr9rkvmq8zprcp7njz90";
++  };
++
++  buildFlagsArray = ("-ldflags=-s -w -X main.commitHash=${rev} -X main.version=${version}");
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/golang/dep;
++    description = "Go dependency management tool";
++    license = licenses.bsd3;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.carlsverre ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f232f8acfcf8..6d017f39cb56 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12721,6 +12721,8 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   name = "atom-${version}";
--  version = "1.20.1";
-+  version = "1.21.0";
+   delve = callPackage ../development/tools/delve { };
  
-   src = fetchurl {
-     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
--    sha256 = "0mr82m3yv18ljai3r4ncr65bqhjwxyf1si77iza4ijk5zv1llp7i";
-+    sha256 = "0xnja2jdjjryisxgyxhh8ik861snl9wdpmr3rjlnalfglghqqb5h";
-     name = "${name}.deb";
-   };
++  dep = callPackage ../development/tools/dep { };
++
+   go-bindata = callPackage ../development/tools/go-bindata { };
  
-@@ -32,8 +32,8 @@ stdenv.mkDerivation rec {
-       --set-rpath "${atomEnv.libPath}" \
-       $out/share/atom/resources/app/apm/bin/node
- 
--    rm -f $out/share/atom/resources/app/node_modules/dugite/git/bin/git
--    ln -s ${pkgs.git}/bin/git $out/share/atom/resources/app/node_modules/dugite/git/bin/git
-+    rm -f $out/share/atom/resources/app.asar.unpacked/node_modules/dugite/git/bin/git
-+    ln -s ${pkgs.git}/bin/git $out/share/atom/resources/app.asar.unpacked/node_modules/dugite/git/bin/git
- 
-     find $out/share/atom -name "*.node" -exec patchelf --set-rpath "${atomEnv.libPath}:$out/share/atom" {} \;
- 
+   go-bindata-assetfs = callPackage ../development/tools/go-bindata-assetfs { };
