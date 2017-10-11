@@ -1,49 +1,106 @@
-From: "Stefan Junker" <mail@stefanjunker.de>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] wtftfw: 20161001 -> 20170921
-Date: Wed, 11 Oct 2017 09:55:54 +0000
-Message-ID: <30310.patch.4182e0cef0bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] caneda: git-2012-02-16 -> 0.3.1
+Date: Wed, 11 Oct 2017 09:55:55 +0000
+Message-ID: <30310.patch.ce85c1f69af6@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/4182e0cef0bd38e6ea9201ce51d95c69c667084b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/ce85c1f69af6d60de78fa0c5fc960e13ac25e262
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bump revision
-- Prefix Exec path with output directory
----
- pkgs/applications/window-managers/wtftw/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+cc #15558
 
-diff --git a/pkgs/applications/window-managers/wtftw/default.nix b/pkgs/applications/window-managers/wtftw/default.nix
-index 0ff3367e3aee..7e7c4c665890 100644
---- a/pkgs/applications/window-managers/wtftw/default.nix
-+++ b/pkgs/applications/window-managers/wtftw/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchFromGitHub, rustPlatform, cargo, libXinerama, libX11, xlibs, pkgconfig }:
+Components are now part of the base install
+(previously it seems no components were included),
+which I believe mostly removes the need for the srcComponents bit.
+
+Debian is only other distro packaging this according
+to repology, and they don't include additional libraries
+which further suggests they're at least non-essential :).
+
+As for the Caneda/Libraries repository, copying these
+into the "libraries" directory with similar files
+does not cause them to be auto-registered anyway,
+as far as I can tell the application has a static
+list of components (in the source) and additional
+components need to be added using the GUI
+making bundling them a bit useless and misleading.
+
+caneda also now requires qt5 and doesn't appear to require
+either libxml2 or libxslt.
+---
+ .../science/electronics/caneda/default.nix    | 41 ++++++-------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 13 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/caneda/default.nix b/pkgs/applications/science/electronics/caneda/default.nix
+index 2d6b12a5bb02..8f81a03044be 100644
+--- a/pkgs/applications/science/electronics/caneda/default.nix
++++ b/pkgs/applications/science/electronics/caneda/default.nix
+@@ -1,37 +1,20 @@
+-{stdenv, fetchgit, qt4, cmake, libxml2, libxslt}:
+-
+-let
+-
+-  srcComponents = fetchgit {
+-    url = git://caneda.git.sourceforge.net/gitroot/caneda/components;
+-    rev = "34cd36b620e0dfc57ba2d2b6168734ea9a2cfa9a";
+-    sha256 = "840f07921eecbf10e38e44e5c61c716295a16c98fbb75016d9a44e7dfee40e59";
+-  };
+-
+-in
++{stdenv, fetchFromGitHub, cmake, qtbase, qttools, qtsvg, qwt }:
  
- rustPlatform.buildRustPackage rec {
--  name = "wtftw-0.0pre20161001";
-+  name = "wtftw-0.0pre20170921";
-   src = fetchFromGitHub {
-     owner = "kintaro";
-     repo = "wtftw";
--    rev = "b72a1bd24430a614d953d6ecf61732805277cc0c";
--    sha256 = "1ajxkncqh4azyhmsdyk07r1kbhwv81vl1ix3w4iaz8cyln4gs0kp";
-+    rev = "13712d4c051938520b90b6639d4ff813f6fe5f48";
-+    sha256 = "1r74nhcwiy2rmifzjhdal3jcqz4jz48nfvhdyw4gasa6nxp3msdl";
+ stdenv.mkDerivation rec {
+-  name = "caneda-git-2012-02-16";
+-
+-  src = fetchgit {
+-    url = git://caneda.git.sourceforge.net/gitroot/caneda/caneda;
+-    rev = "fff9e2f7988fe5d062548cafeda1e5cd660769d1";
+-    sha256 = "dfbcac97f5a1b41ad9a63392394f37fb294cbf78c576673c9bc4a5370957b2c8";
++  name = "caneda-${version}";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "Caneda";
++    repo = "Caneda";
++    rev = version;
++    sha256 = "0hx8qid50j9xvg2kpbpqmbdyakgyjn6m373m1cvhp70v2gp1v8l2";
    };
  
-   depsSha256 = "0z7h8ybh2db3xl8qxbzby5lncdaijixzmbn1j8a45lbky1xiix71";
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
-     cp -p target/release/wtftw $out/bin/
-     echo "[Desktop Entry]
-       Name=wtftw
--      Exec=/bin/wtftw
-+      Exec=$out/bin/wtftw
-       Type=XSession
-       DesktopName=wtftw" > $out/share/xsessions/wtftw.desktop
-   '';
+-  hardeningDisable = [ "format" ];
+-
+-  buildInputs = [ cmake qt4 libxml2 libxslt ];
+-
+-  patches = [
+-    ./gcc6.patch
+-  ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ qtbase qttools qtsvg qwt ];
+ 
+-  postInstall = ''
+-    mkdir $out/share/caneda/components
+-    cp -R ${srcComponents}/* $out/share/caneda/components
+-    chmod u+w -R $out/share/caneda/components
+-  '';
++  enableParallelBuilding = true;
+ 
+   meta = {
+     description = "Open source EDA software focused on easy of use and portability";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33e182c18101..9710c6f72762 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18632,7 +18632,7 @@ with pkgs;
+ 
+   eagle = callPackage ../applications/science/electronics/eagle { };
+ 
+-  caneda = callPackage ../applications/science/electronics/caneda { };
++  caneda = libsForQt5.callPackage ../applications/science/electronics/caneda { };
+ 
+   geda = callPackage ../applications/science/electronics/geda {
+     guile = guile_2_0;
