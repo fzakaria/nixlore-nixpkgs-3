@@ -1,32 +1,48 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] jq: sanity check with --help
-Date: Wed, 11 Oct 2017 09:55:43 +0000
-Message-ID: <30310.patch.0f655e171704@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gns3Packages.{server,gui}Preview: 2.1.0rc1 -> 2.1.0rc2
+Date: Wed, 11 Oct 2017 09:55:44 +0000
+Message-ID: <30310.patch.96a7e90a7953@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/0f655e1717042ba63253fb7d96ebe2681f8bda22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/96a7e90a79539a86540671de6b44abe4489092e5
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/jq/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/networking/gns3/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-index a84b5f42640b..491d65d8882e 100644
---- a/pkgs/development/tools/jq/default.nix
-+++ b/pkgs/development/tools/jq/default.nix
-@@ -28,6 +28,9 @@ stdenv.mkDerivation rec {
-   # jq is linked to libjq:
-   configureFlags = stdenv.lib.optional (!stdenv.isDarwin) "LDFLAGS=-Wl,-rpath,\\\${libdir}";
+diff --git a/pkgs/applications/networking/gns3/default.nix b/pkgs/applications/networking/gns3/default.nix
+index bec700367da8..5aa1649ff5f8 100644
+--- a/pkgs/applications/networking/gns3/default.nix
++++ b/pkgs/applications/networking/gns3/default.nix
+@@ -2,7 +2,7 @@
  
-+  installCheckPhase = "$out/bin/jq --help";
-+  doInstallCheck = true;
-+
-   meta = with stdenv.lib; {
-     description = ''A lightweight and flexible command-line JSON processor'';
-     license = licenses.mit;
+ let
+   stableVersion = "2.0.3";
+-  previewVersion = "2.1.0rc1";
++  previewVersion = "2.1.0rc2";
+   addVersion = args:
+     let version = if args.stable then stableVersion else previewVersion;
+         branch = if args.stable then "stable" else "preview";
+@@ -16,7 +16,7 @@ in {
+   };
+   guiPreview = mkGui {
+     stable = false;
+-    sha256Hash = "0rmvanzc0fjw9giqwnf98yc49cxaz637w8b865dv08lcf1fg9j8l";
++    sha256Hash = "1frfhys5s5lnqzk216y3wj2pli5g3b5imfzcmddxdcibksx13i17";
+   };
+ 
+   serverStable = mkServer {
+@@ -25,6 +25,6 @@ in {
+   };
+   serverPreview = mkServer {
+     stable = false;
+-    sha256Hash = "181689fpjxq4hy2lyxk4zciqhgnhj5srvb4xsxdlbf68n89fj2zf";
++    sha256Hash = "0vm4hir8yqj7xhykgg3x5rv1nj1qq6sg19sjj7r5w60brrlsw7v9";
+   };
+ }
