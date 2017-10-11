@@ -1,36 +1,63 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] dropbox: 35.4.20 -> 36.4.22
-Date: Wed, 11 Oct 2017 09:56:37 +0000
-Message-ID: <30310.patch.d8f0297f888e@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] cantata: 2.1.0 -> 2.2.0
+Date: Wed, 11 Oct 2017 09:56:38 +0000
+Message-ID: <30310.patch.cf875be35baa@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/d8f0297f888e919af9ea6711ad528d4995d531cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/cf875be35baae53f3cbf21daf25f3378f7241e3e
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/dropbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/cantata/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index b9dae2d42006..0972cc759aba 100644
---- a/pkgs/applications/networking/dropbox/default.nix
-+++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -24,10 +24,10 @@
- let
-   # NOTE: When updating, please also update in current stable,
-   # as older versions stop working
--  version = "35.4.20";
-+  version = "36.4.22";
-   sha256 = {
--    "x86_64-linux" = "09qxr94bcyjn5ky20yapljxi2n2nbk6ldcpx2h0ysy8jp6zbrn78";
--    "i686-linux"   = "1rd4b26dbjf779g085si65lac74bk6lcx8k7i3nqk3vrvbva9n40";
-+    "x86_64-linux" = "0hhnigwxqmr00zmlysc1y1k4bzrdrcabcnw44bniarwa2l4fw0v0";
-+    "i686-linux"   = "15l7m33b0qlz8m6h7kh1fkxs37dq8jqy04b3qf693ns7wb5l0sqm";
-   }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
+diff --git a/pkgs/applications/audio/cantata/default.nix b/pkgs/applications/audio/cantata/default.nix
+index f09791d9aa1f..bd87d37041ae 100644
+--- a/pkgs/applications/audio/cantata/default.nix
++++ b/pkgs/applications/audio/cantata/default.nix
+@@ -34,7 +34,7 @@ assert withOnlineServices -> withTaglib;
+ assert withReplaygain -> withTaglib;
  
-   arch = {
+ let
+-  version = "2.1.0";
++  version = "2.2.0";
+   pname = "cantata";
+   fstat = x: fn: "-DENABLE_" + fn + "=" + (if x then "ON" else "OFF");
+   fstats = x: map (fstat x);
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+     owner  = "CDrummond";
+     repo   = "cantata";
+     rev    = "v${version}";
+-    sha256 = "1mwc3cyrvg8qxjn70h4i6kdkvz85xspb3wi8wrb56jrhil409fkh";
++    sha256 = "1b633chgfs8rya78bzzck5zijna15d1y4nmrz4dcjp862ks5y5q6";
+   };
+ 
+   buildInputs = [ vlc ]
+@@ -86,17 +86,16 @@ stdenv.mkDerivation rec {
+ 
+   # This is already fixed upstream but not released yet. Maybe in version 2.
+   preConfigure = ''
+-    sed -i -e 's/STRLESS/VERSION_LESS/g' cmake/FindTaglib.cmake
++    # sed -i -e 's/STRLESS/VERSION_LESS/g' cmake/FindTaglib.cmake
+   '';
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://github.com/cdrummond/cantata;
++    homepage    = https://github.com/cdrummond/cantata;
+     description = "A graphical client for MPD";
+-    license = licenses.gpl3;
+-
++    license     = licenses.gpl3;
++    maintainers = with maintainers; [ fuuzetsu peterhoeg ];
+     # Technically Cantata can run on Windows so if someone wants to
+     # bother figuring that one out, be my guest.
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ fuuzetsu ];
++    platforms   = platforms.linux;
+   };
+ }
