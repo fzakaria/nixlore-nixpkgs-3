@@ -1,82 +1,65 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "zraexy" <zraexy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_092/100]_gnome3.pomodoro:_0.11.2_=E2=86=92_0.13.3?=
-Date: Wed, 11 Oct 2017 09:57:03 +0000
-Message-ID: <30310.patch.620e35d38642@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] docs: 17.03 -> 17.09
+Date: Wed, 11 Oct 2017 09:57:04 +0000
+Message-ID: <30310.patch.e5dc01ae0d35@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/620e35d386427576b599a3c9d3fba333c06e89fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/e5dc01ae0d35138c471aeed9c6cda8f9f9830123
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/misc/pomodoro/default.nix         | 42 ++++++++-----------
- 1 file changed, 18 insertions(+), 24 deletions(-)
+ README.md                                  | 8 ++++----
+ maintainers/scripts/hydra-eval-failures.py | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/pomodoro/default.nix b/pkgs/desktops/gnome-3/misc/pomodoro/default.nix
-index 37cdfc730ab8..63f59357db5e 100644
---- a/pkgs/desktops/gnome-3/misc/pomodoro/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/pomodoro/default.nix
-@@ -1,41 +1,35 @@
--{ stdenv, fetchFromGitHub, which, intltool, pkgconfig, libtool, makeWrapper,
--  dbus_glib, libcanberra_gtk2, gst_all_1, vala_0_32, gnome3, gtk3, gst-plugins-base,
--  glib, gobjectIntrospection, telepathy_glib
-+{ stdenv, fetchFromGitHub, autoconf-archive, appstream-glib, intltool, pkgconfig, libtool, wrapGAppsHook,
-+  dbus_glib, libcanberra_gtk2, gst_all_1, vala_0_34, gnome3, gtk3,
-+  glib, gobjectIntrospection, libpeas
- }:
+diff --git a/README.md b/README.md
+index 1a0fb5014ded..b3d5347a6f60 100644
+--- a/README.md
++++ b/README.md
+@@ -13,12 +13,12 @@ build daemon as so-called channels. To get channel information via git, add
+ ```
  
- stdenv.mkDerivation rec {
--  version = "0.11.2";
-+  version = "0.13.3";
-   name = "gnome-shell-pomodoro-${version}";
+ For stability and maximum binary package support, it is recommended to maintain
+-custom changes on top of one of the channels, e.g. `nixos-17.03` for the latest
++custom changes on top of one of the channels, e.g. `nixos-17.09` for the latest
+ release and `nixos-unstable` for the latest successful build of master:
  
-   src = fetchFromGitHub {
--      owner = "codito";
--      repo = "gnome-pomodoro";
--      rev = "${version}";
--      sha256 = "0x656drq8vnvdj1x6ghnglgpa0z8yd2yj9dh5iqprwjv0z3qkw4l";
-+    owner = "codito";
-+    repo = "gnome-pomodoro";
-+    rev = "${version}";
-+    sha256 = "1hi4mdzyz2f8k19bkfzrrnavsbkr621w0bfpza8ij2yccpxz81h2";
-   };
+ ```
+ % git remote update channels
+-% git rebase channels/nixos-17.03
++% git rebase channels/nixos-17.09
+ ```
  
--  configureScript = ''./autogen.sh'';
-+  configureScript = "./autogen.sh";
-+
-+  nativeBuildInputs = [
-+    autoconf-archive libtool intltool appstream-glib
-+    wrapGAppsHook pkgconfig
-+  ];
+ For pull-requests, please rebase onto nixpkgs `master`.
+@@ -32,9 +32,9 @@ For pull-requests, please rebase onto nixpkgs `master`.
+ * [Manual (NixOS)](https://nixos.org/nixos/manual/)
+ * [Nix Wiki](https://nixos.org/wiki/) (deprecated, see milestone ["Move the Wiki!"](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+milestone%3A%22Move+the+wiki%21%22))
+ * [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
+-* [Continuous package builds for 17.03 release](https://hydra.nixos.org/jobset/nixos/release-17.03)
++* [Continuous package builds for 17.09 release](https://hydra.nixos.org/jobset/nixos/release-17.09)
+ * [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
+-* [Tests for 17.03 release](https://hydra.nixos.org/job/nixos/release-17.03/tested#tabs-constituents)
++* [Tests for 17.09 release](https://hydra.nixos.org/job/nixos/release-17.09/tested#tabs-constituents)
  
-   buildInputs = [
--    which intltool glib gobjectIntrospection pkgconfig libtool
--    makeWrapper dbus_glib libcanberra_gtk2 vala_0_32 gst_all_1.gstreamer
-+    glib gobjectIntrospection libpeas
-+    dbus_glib libcanberra_gtk2 vala_0_34 gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
--    gnome3.gsettings_desktop_schemas gnome3.gnome_desktop
--    gnome3.gnome_common gnome3.gnome_shell gtk3 telepathy_glib
-+    gnome3.gsettings_desktop_schemas
-+    gnome3.gnome_common gnome3.gnome_shell gtk3
-     gnome3.defaultIconTheme
-   ];
+ Communication:
  
--  preBuild = ''
--    sed -i 's|\$(INTROSPECTION_GIRDIR)|${gnome3.gnome_desktop}/share/gir-1.0|' \
--      vapi/Makefile
--  '';
--
--  preFixup = ''
--    wrapProgram $out/bin/gnome-pomodoro \
--        --prefix XDG_DATA_DIRS : \
--        "$out/share:$GSETTINGS_SCHEMAS_PATH:$XDG_DATA_DIRS"
--  '';
--
-   meta = with stdenv.lib; {
-     homepage = https://github.com/codito/gnome-shell-pomodoro;
-     description = "A time management utility for GNOME based on the pomodoro technique";
+diff --git a/maintainers/scripts/hydra-eval-failures.py b/maintainers/scripts/hydra-eval-failures.py
+index 5233e0624450..ddc3c7c4a967 100755
+--- a/maintainers/scripts/hydra-eval-failures.py
++++ b/maintainers/scripts/hydra-eval-failures.py
+@@ -49,8 +49,8 @@ def get_maintainers(attr_name):
+ @click.command()
+ @click.option(
+     '--jobset',
+-    default="nixos/release-17.03",
+-    help='Hydra project like nixos/release-17.03')
++    default="nixos/release-17.09",
++    help='Hydra project like nixos/release-17.09')
+ def cli(jobset):
+     """
+     Given a Hydra project, inspect latest evaluation
