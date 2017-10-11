@@ -1,15 +1,54 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox: 55.0.3 -> 56.0.1, firefox-esr: 52.3.0esr -> 52.4.0esr [Critical security fixes]
-Date: Wed, 11 Oct 2017 06:20:48 +0000
-Message-ID: <30143.c335694958@nixpkgs.nixlore.dev>
-In-Reply-To: <30143@nixpkgs.nixlore.dev>
-References: <30143@nixpkgs.nixlore.dev>
+Subject: Flash Player Pepper Api Updated
+Date: Wed, 11 Oct 2017 07:05:53 +0000
+Message-ID: <30308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30143#issuecomment-335694958
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30308
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I picked it to 17.09 and 17.03 after some testing in there.  /cc @globin.
+## Issue description
+
+Currently, Flash Player with/for Pepper Api can't be downloaded anymore as it points to an old version that seems to have been removed from Adobe server.
+
+### Steps to reproduce
+
+Use
+```
+    nixpkgs.config.chromium = {
+        enablePepperFlash = true; # Chromium removed support for Mozilla (NPAPI) plugins so Adobe Flash no longer works 
+    };
+```
+In your configuration.nix for getting the flash player. It will try to download it from
+
+https://fpdownload.adobe.com/pub/flashplayer/pdc/27.0.0.130/flash_player_ppapi_linux.x86_64.tar.gz
+
+which results in a 404.
+
+New version is available at
+
+https://fpdownload.adobe.com/pub/flashplayer/pdc/27.0.0.159/flash_player_ppapi_linux.x86_64.tar.gz
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+
+`18.03pre117163.d9091f8181 (Impala)`
+
+* Nix version: (run `nix-env --version`)
+
+`nix-env (Nix) 1.11.15`
+
+* Nixpkgs version: (run `nix-instantiate --eval "<nixpkgs>" -A lib.nixpkgsVersion`)
+
+`"18.03pre117583.d9a03761de"`
+
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+`build-use-sandbox = false`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30308
