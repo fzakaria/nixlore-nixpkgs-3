@@ -1,43 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] gnome3.gnome_control_center: fix thumbnailers path
-Date: Wed, 11 Oct 2017 09:56:25 +0000
-Message-ID: <30310.patch.c0589b78454a@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] gnome3.gnome_online_accounts: build with Vala bindings
+Date: Wed, 11 Oct 2017 09:56:26 +0000
+Message-ID: <30310.patch.9286161d123a@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/c0589b78454a27c05c252c969377074165e55943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/9286161d123a52faecd1acb86c87de28bb4f9d83
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just like Nautilus (see #29970), GNOME Control Center also uses
-gnome-desktop for generating thumbnails. In particular, it tries
-to make a thumbnail from a file choosen as a profile picture, and
-when it does not succeed, it will not allow that file to be chosen.
-Of course, whithout a thumbnailer, it will always fail.
-
-https://github.com/GNOME/gnome-control-center/blob/43129a1cfd30374c3ff45c54eae9ee5cd68ae1b6/panels/user-accounts/um-photo-dialog.c#L190-L192
-
-Since gnome-desktop scans `thumbnailers` directories under the paths
-in `XDG_DATA_DIRS`, gdk-pixbuf  had to be added to the path to provide
-access to image thumbnailer.
 ---
- pkgs/desktops/gnome-3/core/gnome-control-center/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-index b116c2902da3..a6cc7ec962a0 100644
---- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-@@ -41,6 +41,9 @@ stdenv.mkDerivation rec {
-   preFixup = with gnome3; ''
-     gappsWrapperArgs+=(
-       --prefix XDG_DATA_DIRS : "${gnome3.gnome_themes_standard}/share:${sound-theme-freedesktop}/share"
-+      # Thumbnailers (for setting user profile pictures)
-+      --prefix XDG_DATA_DIRS : "${gdk_pixbuf}/share"
-+      --prefix XDG_DATA_DIRS : "${librsvg}/share"
-     )
-     for i in $out/share/applications/*; do
-       substituteInPlace $i --replace "gnome-control-center" "$out/bin/gnome-control-center"
+diff --git a/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix b/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
+index 29f6ae3e860e..f2a23b63ea01 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, glib, libxslt, gtk, wrapGAppsHook
++{ stdenv, fetchurl, pkgconfig, vala, glib, libxslt, gtk, wrapGAppsHook
+ , webkitgtk, json_glib, rest, libsecret, dbus_glib, gnome_common
+ , telepathy_glib, intltool, dbus_libs, icu, glib_networking
+ , libsoup, docbook_xsl_ns, docbook_xsl, gnome3
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   buildInputs = [ pkgconfig glib libxslt gtk webkitgtk json_glib rest gnome_common wrapGAppsHook
+-                  libsecret dbus_glib telepathy_glib glib_networking intltool icu libsoup
++                  libsecret dbus_glib telepathy_glib glib_networking intltool icu libsoup vala
+                   docbook_xsl_ns docbook_xsl gnome3.defaultIconTheme ];
+ 
+   meta = with stdenv.lib; {
