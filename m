@@ -1,54 +1,23 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "selaux" <selaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Flash Player Pepper Api Updated
-Date: Wed, 11 Oct 2017 07:05:53 +0000
-Message-ID: <30308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selenium-server-standalone: 2.53.0 -> 3.6.0
+Date: Wed, 11 Oct 2017 07:28:22 +0000
+Message-ID: <30186.rc143930029@nixpkgs.nixlore.dev>
+In-Reply-To: <30186.rc143438253@nixpkgs.nixlore.dev>
+References: <30186@nixpkgs.nixlore.dev> <30186.rc143438253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30308
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30186#discussion_r143930029
+X-GitHub-Login: selaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/tools/selenium/selendroid/default.nix b/pkgs/development/tools/selenium/selendroid/default.nix
+> @@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+>      makeWrapper ${jdk}/bin/java $out/bin/selendroid-selenium \
+>        --add-flags "-Dfile.encoding=UTF-8" \
+>        --add-flags "-cp \"$out/share/lib/selendroid/${name}.jar:${selenium-server-standalone}/share/lib/${selenium-server-standalone.name}/${selenium-server-standalone.name}.jar\"" \
+> -      --add-flags "org.openqa.grid.selenium.GridLauncher"
+> +      --add-flags "org.openqa.grid.selenium.GridLauncherV3"
 
-Currently, Flash Player with/for Pepper Api can't be downloaded anymore as it points to an old version that seems to have been removed from Adobe server.
-
-### Steps to reproduce
-
-Use
-```
-    nixpkgs.config.chromium = {
-        enablePepperFlash = true; # Chromium removed support for Mozilla (NPAPI) plugins so Adobe Flash no longer works 
-    };
-```
-In your configuration.nix for getting the flash player. It will try to download it from
-
-https://fpdownload.adobe.com/pub/flashplayer/pdc/27.0.0.130/flash_player_ppapi_linux.x86_64.tar.gz
-
-which results in a 404.
-
-New version is available at
-
-https://fpdownload.adobe.com/pub/flashplayer/pdc/27.0.0.159/flash_player_ppapi_linux.x86_64.tar.gz
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-
-`18.03pre117163.d9091f8181 (Impala)`
-
-* Nix version: (run `nix-env --version`)
-
-`nix-env (Nix) 1.11.15`
-
-* Nixpkgs version: (run `nix-instantiate --eval "<nixpkgs>" -A lib.nixpkgsVersion`)
-
-`"18.03pre117583.d9a03761de"`
-
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-
-`build-use-sandbox = false`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30308
+Allright I tested it and it seems to startup fine with current `androidsdk` from nixpkgs. I didn't test to start an actual browser though, just startup and the status endpoint.
