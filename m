@@ -1,173 +1,155 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] plasma5.plasma-vault: init at 5.11.1
-Date: Wed, 11 Oct 2017 04:35:38 +0000
-Message-ID: <30305.patch.f8368f68ea6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] sddm: 0.15.0 -> 0.16.0
+Date: Wed, 11 Oct 2017 04:35:39 +0000
+Message-ID: <30305.patch.0d45be3d914f@nixpkgs.nixlore.dev>
 In-Reply-To: <30305@nixpkgs.nixlore.dev>
 References: <30305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30305/commits/f8368f68ea6e6e55fbefc3df3a95efb398354068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30305/commits/0d45be3d914fa809a441331e4669aaef61310d89
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/default.nix            |  1 +
- .../plasma-5/plasma-vault/cryfs-path.patch    | 17 +++++++++
- .../plasma-5/plasma-vault/default.nix         | 38 +++++++++++++++++++
- .../plasma-5/plasma-vault/encfs-path.patch    | 24 ++++++++++++
- .../plasma-vault/fusermount-path.patch        | 18 +++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 6 files changed, 99 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/desktops/plasma-5/plasma-vault/cryfs-path.patch
- create mode 100644 pkgs/desktops/plasma-5/plasma-vault/default.nix
- create mode 100644 pkgs/desktops/plasma-5/plasma-vault/encfs-path.patch
- create mode 100644 pkgs/desktops/plasma-5/plasma-vault/fusermount-path.patch
+ .../display-managers/sddm/default.nix         |  4 +-
+ .../sddm/disable-hidpi-xorg.patch             | 26 ++++++++
+ .../sddm/sddm-ignore-config-mtime.patch       | 59 ++++++++++++-------
+ .../applications/display-managers/sddm/series |  3 +-
+ 4 files changed, 67 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/applications/display-managers/sddm/disable-hidpi-xorg.patch
 
-diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index 2bb4b7deceff..a9b3f1781324 100644
---- a/pkgs/desktops/plasma-5/default.nix
-+++ b/pkgs/desktops/plasma-5/default.nix
-@@ -133,6 +133,7 @@ let
-       plasma-integration = callPackage ./plasma-integration.nix {};
-       plasma-nm = callPackage ./plasma-nm {};
-       plasma-pa = callPackage ./plasma-pa.nix { inherit gconf; };
-+      plasma-vault = callPackage ./plasma-vault {};
-       plasma-workspace = callPackage ./plasma-workspace {};
-       plasma-workspace-wallpapers = callPackage ./plasma-workspace-wallpapers.nix {};
-       polkit-kde-agent = callPackage ./polkit-kde-agent.nix {};
-diff --git a/pkgs/desktops/plasma-5/plasma-vault/cryfs-path.patch b/pkgs/desktops/plasma-5/plasma-vault/cryfs-path.patch
-new file mode 100644
-index 000000000000..b3f19c4e0025
---- /dev/null
-+++ b/pkgs/desktops/plasma-5/plasma-vault/cryfs-path.patch
-@@ -0,0 +1,17 @@
-+diff --git a/kded/engine/backends/cryfs/cryfsbackend.cpp b/kded/engine/backends/cryfs/cryfsbackend.cpp
-+index f6ef54f..160034a 100644
-+--- a/kded/engine/backends/cryfs/cryfsbackend.cpp
-++++ b/kded/engine/backends/cryfs/cryfsbackend.cpp
-+@@ -136,11 +136,10 @@ bool CryFsBackend::isInitialized(const Device &device) const
-+ 
-+ QProcess *CryFsBackend::cryfs(const QStringList &arguments) const
-+ {
-+-    return process("cryfs",
-++    return process(NIXPKGS_CRYFS,
-+                    arguments,
-+                    { { "CRYFS_FRONTEND", "noninteractive" } });
-+ }
-+ 
-+ 
-+ } // namespace PlasmaVault
-+-
-diff --git a/pkgs/desktops/plasma-5/plasma-vault/default.nix b/pkgs/desktops/plasma-5/plasma-vault/default.nix
-new file mode 100644
-index 000000000000..203ff50d7357
---- /dev/null
-+++ b/pkgs/desktops/plasma-5/plasma-vault/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  mkDerivation, lib,
-+  extra-cmake-modules,
-+
-+  kactivities,
-+  plasma-framework,
-+  kwindowsystem,
-+  libksysguard,
-+
-+  encfs,
-+  cryfs,
-+  fuse
-+}:
-+
-+mkDerivation {
-+  name = "plasma-vault";
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+
-+  patches = [
-+    ./encfs-path.patch
-+    ./cryfs-path.patch
-+    ./fusermount-path.patch
-+  ];
-+
-+  buildInputs = [
-+    kactivities plasma-framework kwindowsystem libksysguard
-+  ];
-+
-+  NIX_CFLAGS_COMPILE = [
-+    ''-DNIXPKGS_ENCFS="${lib.getBin encfs}/bin/encfs"''
-+    ''-DNIXPKGS_ENCFSCTL="${lib.getBin encfs}/bin/encfsctl"''
-+
-+    ''-DNIXPKGS_CRYFS="${lib.getBin cryfs}/bin/cryfs"''
-+
-+    ''-DNIXPKGS_FUSERMOUNT="${lib.getBin fuse}/bin/fusermount"''
-+  ];
-+
-+}
-diff --git a/pkgs/desktops/plasma-5/plasma-vault/encfs-path.patch b/pkgs/desktops/plasma-5/plasma-vault/encfs-path.patch
-new file mode 100644
-index 000000000000..b494df55c5d0
---- /dev/null
-+++ b/pkgs/desktops/plasma-5/plasma-vault/encfs-path.patch
-@@ -0,0 +1,24 @@
-+diff --git a/kded/engine/backends/encfs/encfsbackend.cpp b/kded/engine/backends/encfs/encfsbackend.cpp
-+index 47bb237..4ff064d 100644
-+--- a/kded/engine/backends/encfs/encfsbackend.cpp
-++++ b/kded/engine/backends/encfs/encfsbackend.cpp
-+@@ -132,17 +132,16 @@ bool EncFsBackend::isInitialized(const Device &device) const
-+ 
-+ QProcess *EncFsBackend::encfs(const QStringList &arguments) const
-+ {
-+-    return process("encfs", arguments, {});
-++    return process(NIXPKGS_ENCFS, arguments, {});
-+ }
-+ 
-+ 
-+ 
-+ QProcess *EncFsBackend::encfsctl(const QStringList &arguments) const
-+ {
-+-    return process("encfsctl", arguments, {});
-++    return process(NIXPKGS_ENCFSCTL, arguments, {});
-+ }
-+ 
-+ 
-+ 
-+ } // namespace PlasmaVault
-+-
-diff --git a/pkgs/desktops/plasma-5/plasma-vault/fusermount-path.patch b/pkgs/desktops/plasma-5/plasma-vault/fusermount-path.patch
-new file mode 100644
-index 000000000000..cd1b736a103f
---- /dev/null
-+++ b/pkgs/desktops/plasma-5/plasma-vault/fusermount-path.patch
-@@ -0,0 +1,18 @@
-+diff --git a/kded/engine/fusebackend_p.cpp b/kded/engine/fusebackend_p.cpp
-+index 81ce494..d3c5c9f 100644
-+--- a/kded/engine/fusebackend_p.cpp
-++++ b/kded/engine/fusebackend_p.cpp
-+@@ -103,7 +103,7 @@ QProcess *FuseBackend::process(const QString &executable,
-+ 
-+ QProcess *FuseBackend::fusermount(const QStringList &arguments) const
-+ {
-+-    return process("fusermount", arguments, {});
-++    return process(NIXPKGS_FUSERMOUNT, arguments, {});
-+ }
-+ 
-+ 
-+@@ -245,4 +245,3 @@ bool FuseBackend::isOpened(const MountPoint &mountPoint) const
-+ }
-+ 
-+ } // namespace PlasmaVault
-+-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e3e5ec35564..ac74a41dfd8e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18257,7 +18257,7 @@ with pkgs;
-     kactivitymanagerd kde-cli-tools kde-gtk-config kdeplasma-addons kgamma5
-     kinfocenter kmenuedit kscreen kscreenlocker ksshaskpass ksysguard
-     kwallet-pam kwayland-integration kwin kwrited milou oxygen plasma-desktop
--    plasma-integration plasma-nm plasma-pa plasma-workspace
-+    plasma-integration plasma-nm plasma-pa plasma-vault plasma-workspace
-     plasma-workspace-wallpapers polkit-kde-agent powerdevil sddm-kcm startkde
-     systemsettings;
+diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+index 3ce8d075410b..47365fad6c47 100644
+--- a/pkgs/applications/display-managers/sddm/default.nix
++++ b/pkgs/applications/display-managers/sddm/default.nix
+@@ -5,7 +5,7 @@
  
+ let
+ 
+-  version = "0.15.0";
++  version = "0.16.0";
+ 
+ in mkDerivation rec {
+   name = "sddm-${version}";
+@@ -14,7 +14,7 @@ in mkDerivation rec {
+     owner = "sddm";
+     repo = "sddm";
+     rev = "v${version}";
+-    sha256 = "1wissgl7wd7fblq8ghz8n2fr6wqip7h88p9fiarfpvi1918fgng8";
++    sha256 = "1j0rc8nk8bz7sxa0bc6lx9v7r3zlcfyicngfjqb894ni9k71kzsb";
+   };
+ 
+   patches =
+diff --git a/pkgs/applications/display-managers/sddm/disable-hidpi-xorg.patch b/pkgs/applications/display-managers/sddm/disable-hidpi-xorg.patch
+new file mode 100644
+index 000000000000..abd10016a206
+--- /dev/null
++++ b/pkgs/applications/display-managers/sddm/disable-hidpi-xorg.patch
+@@ -0,0 +1,26 @@
++From 6bff89542a2c1b5719370baf3c3a38fd8b2b3c37 Mon Sep 17 00:00:00 2001
++From: adisbladis <adis@blad.is>
++Date: Mon, 16 Oct 2017 02:25:50 +0800
++Subject: [PATCH] Disable HiDPI by default on X11 as it causes segmentation
++ faults with certain themes (KDE Breeze)
++
++---
++ src/common/Configuration.h | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/common/Configuration.h b/src/common/Configuration.h
++index 19c6fb1..2bb1dc5 100644
++--- a/src/common/Configuration.h
+++++ b/src/common/Configuration.h
++@@ -69,7 +69,7 @@ namespace SDDM {
++             Entry(DisplayCommand,      QString,     _S(DATA_INSTALL_DIR "/scripts/Xsetup"),     _S("Path to a script to execute when starting the display server"));
++             Entry(DisplayStopCommand,  QString,     _S(DATA_INSTALL_DIR "/scripts/Xstop"),      _S("Path to a script to execute when stopping the display server"));
++             Entry(MinimumVT,           int,         MINIMUM_VT,                                 _S("The lowest virtual terminal number that will be used."));
++-            Entry(EnableHiDPI,         bool,        false,                                      _S("Enable Qt's automatic high-DPI scaling"));
+++            Entry(EnableHiDPI,         bool,        true,                                      _S("Enable Qt's automatic high-DPI scaling"));
++         );
++ 
++         Section(Wayland,
++-- 
++2.14.2
++
+diff --git a/pkgs/applications/display-managers/sddm/sddm-ignore-config-mtime.patch b/pkgs/applications/display-managers/sddm/sddm-ignore-config-mtime.patch
+index 836df2de292d..aac09dfe876b 100644
+--- a/pkgs/applications/display-managers/sddm/sddm-ignore-config-mtime.patch
++++ b/pkgs/applications/display-managers/sddm/sddm-ignore-config-mtime.patch
+@@ -1,28 +1,43 @@
+-From e9d82bfbc49993a5be2c93f6b72a969630587f26 Mon Sep 17 00:00:00 2001
+-From: Thomas Tuegel <ttuegel@gmail.com>
+-Date: Mon, 23 Nov 2015 06:56:28 -0600
+-Subject: [PATCH 1/2] ignore config mtime
+-
+----
+- src/common/ConfigReader.cpp | 5 -----
+- 1 file changed, 5 deletions(-)
+-
+ diff --git a/src/common/ConfigReader.cpp b/src/common/ConfigReader.cpp
+-index cfc9940..5bf5a6a 100644
++index 4b5983c..911c511 100644
+ --- a/src/common/ConfigReader.cpp
+ +++ b/src/common/ConfigReader.cpp
+-@@ -138,11 +138,6 @@ namespace SDDM {
+-         QString currentSection = QStringLiteral(IMPLICIT_SECTION);
++@@ -147,16 +147,13 @@ namespace SDDM {
++         // * m_path (classic fallback /etc/sddm.conf)
+  
+-         QFile in(m_path);
+--        QDateTime modificationTime = QFileInfo(in).lastModified();
+--        if (modificationTime <= m_fileModificationTime) {
++         QStringList files;
++-        QDateTime latestModificationTime = QFileInfo(m_path).lastModified();
++ 
++         if (!m_sysConfigDir.isEmpty()) {
++             //include the configDir in modification time so we also reload on any files added/removed
++             QDir dir(m_sysConfigDir);
++             if (dir.exists()) {
++-                latestModificationTime = std::max(latestModificationTime,  QFileInfo(m_sysConfigDir).lastModified());
++                 foreach (const QFileInfo &file, dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot, QDir::LocaleAware)) {
++                     files << (file.absoluteFilePath());
++-                    latestModificationTime = std::max(latestModificationTime, file.lastModified());
++                 }
++             }
++         }
++@@ -164,21 +161,14 @@ namespace SDDM {
++             //include the configDir in modification time so we also reload on any files added/removed
++             QDir dir(m_configDir);
++             if (dir.exists()) {
++-                latestModificationTime = std::max(latestModificationTime,  QFileInfo(m_configDir).lastModified());
++                 foreach (const QFileInfo &file, dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot, QDir::LocaleAware)) {
++                     files << (file.absoluteFilePath());
++-                    latestModificationTime = std::max(latestModificationTime, file.lastModified());
++                 }
++             }
++         }
++ 
++         files << m_path;
++ 
++-        if (latestModificationTime <= m_fileModificationTime) {
+ -            return;
+ -        }
+--        m_fileModificationTime = modificationTime;
+- 
+-         in.open(QIODevice::ReadOnly);
+-         while (!in.atEnd()) {
+--- 
+-2.6.3
+-
++-        m_fileModificationTime = latestModificationTime;
++-
++         foreach (const QString &filepath, files) {
++             loadInternal(filepath);
++         }
+diff --git a/pkgs/applications/display-managers/sddm/series b/pkgs/applications/display-managers/sddm/series
+index cb6ea65fedb1..09992b211c55 100644
+--- a/pkgs/applications/display-managers/sddm/series
++++ b/pkgs/applications/display-managers/sddm/series
+@@ -1 +1,2 @@
+-sddm-ignore-config-mtime.patch
+\ No newline at end of file
++sddm-ignore-config-mtime.patch
++disable-hidpi-xorg.patch
