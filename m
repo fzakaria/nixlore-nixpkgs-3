@@ -1,63 +1,85 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] cantata: 2.1.0 -> 2.2.0
-Date: Wed, 11 Oct 2017 09:56:38 +0000
-Message-ID: <30310.patch.cf875be35baa@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] cantata clean up
+Date: Wed, 11 Oct 2017 09:56:39 +0000
+Message-ID: <30310.patch.12692dbdc965@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/cf875be35baae53f3cbf21daf25f3378f7241e3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/12692dbdc965cdd88203150e7056e34b20c4ad9a
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/cantata/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/applications/audio/cantata/default.nix | 38 +++++++++------------
+ 1 file changed, 17 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/applications/audio/cantata/default.nix b/pkgs/applications/audio/cantata/default.nix
-index f09791d9aa1f..bd87d37041ae 100644
+index bd87d37041ae..35fe510cbb2b 100644
 --- a/pkgs/applications/audio/cantata/default.nix
 +++ b/pkgs/applications/audio/cantata/default.nix
-@@ -34,7 +34,7 @@ assert withOnlineServices -> withTaglib;
- assert withReplaygain -> withTaglib;
- 
- let
--  version = "2.1.0";
-+  version = "2.2.0";
+@@ -38,9 +38,10 @@ let
    pname = "cantata";
    fstat = x: fn: "-DENABLE_" + fn + "=" + (if x then "ON" else "OFF");
    fstats = x: map (fstat x);
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-     owner  = "CDrummond";
-     repo   = "cantata";
-     rev    = "v${version}";
--    sha256 = "1mwc3cyrvg8qxjn70h4i6kdkvz85xspb3wi8wrb56jrhil409fkh";
-+    sha256 = "1b633chgfs8rya78bzzck5zijna15d1y4nmrz4dcjp862ks5y5q6";
-   };
+-in
  
-   buildInputs = [ vlc ]
-@@ -86,17 +86,16 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++  withUdisks = (withTaglib && withDevices);
++
++in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
-   # This is already fixed upstream but not released yet. Maybe in version 2.
-   preConfigure = ''
--    sed -i -e 's/STRLESS/VERSION_LESS/g' cmake/FindTaglib.cmake
-+    # sed -i -e 's/STRLESS/VERSION_LESS/g' cmake/FindTaglib.cmake
-   '';
+   src = fetchFromGitHub {
+@@ -60,35 +61,30 @@ stdenv.mkDerivation rec {
+     ++ stdenv.lib.optional  withLame lame
+     ++ stdenv.lib.optional  withMtp libmtp
+     ++ stdenv.lib.optional  withMusicbrainz libmusicbrainz5
+-    ++ stdenv.lib.optional  (withTaglib && withDevices) udisks2;
++    ++ stdenv.lib.optional  withUdisks udisks2;
  
-   meta = with stdenv.lib; {
--    homepage = https://github.com/cdrummond/cantata;
-+    homepage    = https://github.com/cdrummond/cantata;
-     description = "A graphical client for MPD";
--    license = licenses.gpl3;
+   nativeBuildInputs = [ cmake pkgconfig ];
+ 
+   enableParallelBuilding = true;
+ 
+   cmakeFlags = stdenv.lib.flatten [
+-    (fstat withQt5 "QT5")
+-    (fstats withTaglib [ "TAGLIB" "TAGLIB_EXTRAS" ])
+-    (fstats withReplaygain [ "FFMPEG" "MPG123" "SPEEXDSP" ])
+-    (fstat withCdda "CDPARANOIA")
+-    (fstat withCddb "CDDB")
+-    (fstat withLame "LAME")
+-    (fstat withMtp "MTP")
+-    (fstat withMusicbrainz "MUSICBRAINZ")
++    (fstat withQt5            "QT5")
++    (fstats withTaglib        [ "TAGLIB" "TAGLIB_EXTRAS" ])
++    (fstats withReplaygain    [ "FFMPEG" "MPG123" "SPEEXDSP" ])
++    (fstat withCdda           "CDPARANOIA")
++    (fstat withCddb           "CDDB")
++    (fstat withLame           "LAME")
++    (fstat withMtp            "MTP")
++    (fstat withMusicbrainz    "MUSICBRAINZ")
+     (fstat withOnlineServices "ONLINE_SERVICES")
+-    (fstat withDynamic "DYNAMIC")
+-    (fstat withDevices "DEVICES_SUPPORT")
+-    (fstat withHttpServer "HTTP_SERVER")
+-    (fstat withStreams "STREAMS")
++    (fstat withDynamic        "DYNAMIC")
++    (fstat withDevices        "DEVICES_SUPPORT")
++    (fstat withHttpServer     "HTTP_SERVER")
++    (fstat withStreams        "STREAMS")
++    (fstat withUdisks         "UDISKS2")
+     "-DENABLE_HTTPS_SUPPORT=ON"
+-    "-DENABLE_UDISKS2=ON"
+   ];
+ 
+-  # This is already fixed upstream but not released yet. Maybe in version 2.
+-  preConfigure = ''
+-    # sed -i -e 's/STRLESS/VERSION_LESS/g' cmake/FindTaglib.cmake
+-  '';
 -
-+    license     = licenses.gpl3;
-+    maintainers = with maintainers; [ fuuzetsu peterhoeg ];
-     # Technically Cantata can run on Windows so if someone wants to
-     # bother figuring that one out, be my guest.
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ fuuzetsu ];
-+    platforms   = platforms.linux;
-   };
- }
+   meta = with stdenv.lib; {
+     homepage    = https://github.com/cdrummond/cantata;
+     description = "A graphical client for MPD";
