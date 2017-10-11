@@ -1,65 +1,90 @@
 From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] mupdf: fix library linking
-Date: Wed, 11 Oct 2017 09:56:54 +0000
-Message-ID: <30310.patch.b7e25f879a0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] k2pdfopt: fix mupdf linking
+Date: Wed, 11 Oct 2017 09:56:55 +0000
+Message-ID: <30310.patch.650b8dfdd427@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/b7e25f879a0dc5fc0d68763fb78ef3f0962f6f96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/650b8dfdd427e8167a394e19fae61657a7a67c81
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, libmupdf.so did not have DT_NEEDED references to its
-dependencies. Packages which linked against libmupdf would have to also
-manually link against its dependencies as well.
 ---
- pkgs/applications/misc/mupdf/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/k2pdfopt/default.nix    | 18 +++++++++++++++---
+ pkgs/applications/misc/k2pdfopt/k2pdfopt.patch |  6 +++---
+ 2 files changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index 9fe275b490c1..5651405633fb 100644
---- a/pkgs/applications/misc/mupdf/default.nix
-+++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, fetchpatch, pkgconfig
--, freetype, harfbuzz, openjpeg, jbig2dec
-+, freetype, harfbuzz, openjpeg, jbig2dec, libjpeg
- , enableX11 ? true, libX11, libXext
- , enableCurl ? true, curl, openssl
- }:
-@@ -26,11 +26,17 @@ stdenv.mkDerivation rec {
-       url = "http://git.ghostscript.com/?p=mupdf.git;a=blobdiff_plain;f=platform/x11/jstest_main.c;h=f158d9628ed0c0a84e37fe128277679e8334422a;hp=13c3a0a3ba3ff4aae29f6882d23740833c1d842f;hb=06a012a42c9884e3cd653e7826cff1ddec04eb6e;hpb=34e18d127a02146e3415b33c4b67389ce1ddb614";
-       sha256 = "163bllvjrbm0gvjb25lv7b6sih4zr4g4lap3h0cbq8dvpjxx0jfc";
-     })
+diff --git a/pkgs/applications/misc/k2pdfopt/default.nix b/pkgs/applications/misc/k2pdfopt/default.nix
+index 587e6a588a73..03ed7554af5f 100644
+--- a/pkgs/applications/misc/k2pdfopt/default.nix
++++ b/pkgs/applications/misc/k2pdfopt/default.nix
+@@ -2,7 +2,7 @@
+ , zlib, libpng
+ , enableGSL ? true, gsl
+ , enableGhostScript ? true, ghostscript
+-, enableMuPDF ? true, jbig2dec, openjpeg, freetype, harfbuzz, mupdf
++, enableMuPDF ? true, mupdf
+ , enableJPEG2K ? true, jasper
+ , enableDJVU ? true, djvulibre
+ , enableGOCR ? false, gocr # Disabled by default due to crashes
+@@ -51,7 +51,19 @@ stdenv.mkDerivation rec {
+          url = "http://git.ghostscript.com/?p=mupdf.git;a=patch;h=2c4e5867ee699b1081527bc6c6ea0e99a35a5c27";
+          sha256 = "14k7x47ifx82sds1c06ibzbmcparfg80719jhgwjk6w1vkh4r693";
+         })
 +
-+    (fetchpatch {
-+      name = "mupdf-1.11-shared_libs-1.patch";
-+      url = "http://www.linuxfromscratch.org/patches/downloads/mupdf/mupdf-1.11-shared_libs-1.patch";
-+      sha256 = "127x8jhyj3i9cn3mxw9mm5barw2yk43rvmghg54bhn4rjalx857j";
-+    })
-   ];
- 
-   makeFlags = [ "prefix=$(out)" ];
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ freetype harfbuzz openjpeg jbig2dec ]
-+  buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg ]
-                 ++ lib.optionals enableX11 [ libX11 libXext ]
-                 ++ lib.optionals enableCurl [ curl openssl ];
-   outputs = [ "bin" "dev" "out" "man" "doc" ];
-@@ -41,13 +47,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = ''
--    for i in $out/lib/*.a; do
--      so="''${i%.a}.so"
--      gcc -shared -o $so.${version} -Wl,--whole-archive $i -Wl,--no-whole-archive
--      ln -s $so.${version} $so
--      rm $i
--    done
--
-     mkdir -p "$out/lib/pkgconfig"
-     cat >"$out/lib/pkgconfig/mupdf.pc" <<EOF
-     prefix=$out
++        (fetchpatch {
++          name = "mupdf-1.10a-shared_libs-1.patch";
++          url = "http://www.linuxfromscratch.org/patches/downloads/mupdf/mupdf-1.10a-shared_libs-1.patch";
++          sha256 = "0kg4vahp7hlyyj5hl18brk8s8xcbqrx19pqjzkfq6ha8mqa3k4ab";
++        })
+       ];
++
++      # Override this since the jpeg directory was renamed libjpeg in mupdf 1.11
++      preConfigure = ''
++        # Don't remove mujs because upstream version is incompatible
++        rm -rf thirdparty/{curl,freetype,glfw,harfbuzz,jbig2dec,jpeg,openjpeg,zlib}
++      '';
+     });
+     leptonica_modded = leptonica.overrideAttrs (attrs: {
+       prePatch = ''
+@@ -75,8 +87,8 @@ stdenv.mkDerivation rec {
+     [ zlib libpng ] ++
+     optional enableGSL gsl ++
+     optional enableGhostScript ghostscript ++
+-    optionals enableMuPDF [ jbig2dec openjpeg freetype harfbuzz mupdf_modded ] ++
+-    optionals enableJPEG2K [ jasper ] ++
++    optional enableMuPDF mupdf_modded ++
++    optional enableJPEG2K jasper ++
+     optional enableDJVU djvulibre ++
+     optional enableGOCR gocr ++
+     optionals enableTesseract [ leptonica_modded tesseract_modded ];
+diff --git a/pkgs/applications/misc/k2pdfopt/k2pdfopt.patch b/pkgs/applications/misc/k2pdfopt/k2pdfopt.patch
+index a393e30fc726..cf7e4896b803 100644
+--- a/pkgs/applications/misc/k2pdfopt/k2pdfopt.patch
++++ b/pkgs/applications/misc/k2pdfopt/k2pdfopt.patch
+@@ -17,11 +17,11 @@ index 4a2378b..502c477 100644
+ -# willus.h
+ -# HAVE_GSL_LIB
+ +pkg_check_modules(GSL gsl)
+-+if(MUPDF_FOUND)
+++if(GSL_FOUND)
+ +  set(HAVE_GSL_LIB 1)
+ +  include_directories(SYSTEM ${GSL_INCLUDEDIR})
+ +  set(K2PDFOPT_LIB ${K2PDFOPT_LIB} ${GSL_LDFLAGS})
+-+endif(MUPDF_FOUND)
+++endif(GSL_FOUND)
+  
+  
+  # libfreetype6 (>= 2.3.9), libjbig2dec0, libjpeg8 (>= 8c), libx11-6, libxext6, zlib1g (>= 1:1.2.0)
+@@ -30,7 +30,7 @@ index 4a2378b..502c477 100644
+    message(STATUS "mupdf libraries: ${MUPDF_LDFLAGS}")
+    set(K2PDFOPT_LIB ${K2PDFOPT_LIB} ${MUPDF_LDFLAGS} 
+ -    -lmupdf-js-none -lopenjpeg -ljbig2dec -ljpeg -lfreetype
+-+    -lopenjp2 -ljbig2dec -ljpeg -lfreetype -lharfbuzz
+++ 
+    )
+  endif(MUPDF_FOUND)
+  
