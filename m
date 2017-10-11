@@ -1,8 +1,8 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] texlive: 2016 -> 2017
-Date: Wed, 11 Oct 2017 23:04:12 +0000
-Message-ID: <30332.closed.1507763052@nixpkgs.nixlore.dev>
+Date: Wed, 11 Oct 2017 23:04:15 +0000
+Message-ID: <30332.reopened.1507763055@nixpkgs.nixlore.dev>
 In-Reply-To: <30332@nixpkgs.nixlore.dev>
 References: <30332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
