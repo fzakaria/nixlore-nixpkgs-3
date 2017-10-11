@@ -1,73 +1,50 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] libmsgpack: 2.0.0 -> 2.1.5
-Date: Wed, 11 Oct 2017 14:39:12 +0000
-Message-ID: <30318.patch.01a7d7038bf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] libtoxcore: 0.1.8 -> 0.1.10
+Date: Wed, 11 Oct 2017 14:39:13 +0000
+Message-ID: <30318.patch.1d2ecd96616e@nixpkgs.nixlore.dev>
 In-Reply-To: <30318@nixpkgs.nixlore.dev>
 References: <30318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30318/commits/01a7d7038bf18a29133a79c6d5c3facfc10f0923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30318/commits/1d2ecd96616eb73b073599cbc24222cd31318f80
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libmsgpack/2.0.nix     | 12 ++++++++++++
- pkgs/development/libraries/libmsgpack/default.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix                   |  1 +
- 3 files changed, 18 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/libraries/libmsgpack/2.0.nix
+ pkgs/development/libraries/libtoxcore/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmsgpack/2.0.nix b/pkgs/development/libraries/libmsgpack/2.0.nix
-new file mode 100644
-index 000000000000..d8282b126872
---- /dev/null
-+++ b/pkgs/development/libraries/libmsgpack/2.0.nix
-@@ -0,0 +1,12 @@
-+{ callPackage, fetchFromGitHub, ... } @ args:
-+
-+callPackage ./generic.nix (args // rec {
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner  = "msgpack";
-+    repo   = "msgpack-c";
-+    rev    = "cpp-${version}";
-+    sha256 = "189m44pwpcpf7g4yhzfla4djqyp2kl54wxmwfaj94gwgj5s370i7";
-+  };
-+})
-diff --git a/pkgs/development/libraries/libmsgpack/default.nix b/pkgs/development/libraries/libmsgpack/default.nix
-index 2af7e31c889a..8feacd4e3653 100644
---- a/pkgs/development/libraries/libmsgpack/default.nix
-+++ b/pkgs/development/libraries/libmsgpack/default.nix
-@@ -1,12 +1,12 @@
- { callPackage, fetchFromGitHub, ... } @ args:
+diff --git a/pkgs/development/libraries/libtoxcore/default.nix b/pkgs/development/libraries/libtoxcore/default.nix
+index 0d0563eb5ddf..af9c38a96346 100644
+--- a/pkgs/development/libraries/libtoxcore/default.nix
++++ b/pkgs/development/libraries/libtoxcore/default.nix
+@@ -3,13 +3,13 @@
  
- callPackage ./generic.nix (args // rec {
--  version = "2.0.0";
-+  version = "2.1.5";
+ stdenv.mkDerivation rec {
+   name = "libtoxcore-${version}";
+-  version = "0.1.8";
++  version = "0.1.10";
  
    src = fetchFromGitHub {
--    owner = "msgpack";
--    repo = "msgpack-c";
--    rev = "cpp-${version}";
--    sha256 = "189m44pwpcpf7g4yhzfla4djqyp2kl54wxmwfaj94gwgj5s370i7";
-+    owner  = "msgpack";
-+    repo   = "msgpack-c";
-+    rev    = "cpp-${version}";
-+    sha256 = "0n4kvma3dldfsvv7b0zw23qln6av5im2aqqd6m890i75zwwkw0zv";
+     owner  = "TokTok";
+     repo   = "c-toxcore";
+     rev    = "v${version}";
+-    sha256 = "08vdq3j60wn62lj2z9f3f47hibns93rvaqx5xc5bm3nglk70q7kk";
++    sha256 = "1d3f7lnlxra2lhih838bvlahxqv50j35g9kfyzspq971sb5z30mv";
    };
- })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7383df20c0ec..7ac98ea6d473 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9227,6 +9227,7 @@ with pkgs;
-   libmtp = callPackage ../development/libraries/libmtp { };
  
-   libmsgpack = callPackage ../development/libraries/libmsgpack { };
-+  libmsgpack_2_0 = callPackage ../development/libraries/libmsgpack/2.0.nix { };
-   libmsgpack_1_4 = callPackage ../development/libraries/libmsgpack/1.4.nix { };
+   cmakeFlags = [
+@@ -24,7 +24,11 @@ stdenv.mkDerivation rec {
+     libopus
+     libvpx
+   ];
++
+   nativeBuildInputs = [ cmake pkgconfig ];
++
++  enableParallelBuilding = true;
++
+   checkInputs = [ check ];
  
-   libmysqlconnectorcpp = callPackage ../development/libraries/libmysqlconnectorcpp {
+   checkPhase = "ctest";
