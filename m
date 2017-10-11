@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] V8 6.2.414.15
-Date: Wed, 11 Oct 2017 10:21:19 +0000
-Message-ID: <29726.merged.1507717279@nixpkgs.nixlore.dev>
-In-Reply-To: <29726@nixpkgs.nixlore.dev>
-References: <29726@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.networkmanager_strongswan does not work with NetworkManager
+Date: Wed, 11 Oct 2017 10:58:16 +0000
+Message-ID: <29873.c335773468@nixpkgs.nixlore.dev>
+In-Reply-To: <29873@nixpkgs.nixlore.dev>
+References: <29873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29726
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29873#issuecomment-335773468
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28407fad658adbd527dafe7f8c32b8c177b1fa11.
+Is there an easy way of changing it back? Even if it gets a bit hackish, I would prefer a working VPN-Connection over a clean solution.
