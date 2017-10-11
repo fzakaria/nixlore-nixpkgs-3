@@ -1,78 +1,47 @@
 From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] mednafen: 0.9.47 -> 0.9.48, disable PIC, unversioned docs
-Date: Wed, 11 Oct 2017 09:56:52 +0000
-Message-ID: <30310.patch.20f3d3e245e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] mednafen-server: use $out/share/mednafen-server for standard.conf
+Date: Wed, 11 Oct 2017 09:56:53 +0000
+Message-ID: <30310.patch.9074fea67c55@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/20f3d3e245e718f8f122fddd93b3757e314aefa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/9074fea67c556d91ed51d9711088ff58efb6f627
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/mednafen/default.nix | 42 ++++++++++++++----------
- 1 file changed, 24 insertions(+), 18 deletions(-)
+ pkgs/misc/emulators/mednafen/server.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/misc/emulators/mednafen/default.nix b/pkgs/misc/emulators/mednafen/default.nix
-index a03695eed772..1172a89caf32 100644
---- a/pkgs/misc/emulators/mednafen/default.nix
-+++ b/pkgs/misc/emulators/mednafen/default.nix
-@@ -1,36 +1,42 @@
--{ stdenv, fetchurl, pkgconfig
--, libX11, mesa, freeglut
--, libjack2, libcdio, libsndfile, libsamplerate
--, SDL, SDL_net, zlib
--}:
-+{ stdenv, fetchurl, pkgconfig, freeglut, mesa, libcdio, libjack2
-+, libsamplerate, libsndfile, libX11, SDL, SDL_net, zlib }:
+diff --git a/pkgs/misc/emulators/mednafen/server.nix b/pkgs/misc/emulators/mednafen/server.nix
+index 91a74171da9a..75eeeea4c008 100644
+--- a/pkgs/misc/emulators/mednafen/server.nix
++++ b/pkgs/misc/emulators/mednafen/server.nix
+@@ -1,25 +1,21 @@
+ { stdenv, fetchurl }:
  
--with stdenv.lib;
  stdenv.mkDerivation rec {
 -
-   name = "mednafen-${version}";
--  version = "0.9.47";
-+  version = "0.9.48";
+   name = "mednafen-server-${version}";
+   version = "0.5.2";
  
    src = fetchurl {
-     url = "https://mednafen.github.io/releases/files/${name}.tar.xz";
--    sha256 = "0flz6bjkzs9qrw923s4cpqrz4b2dhc2w7pd8mgw0l1xbmrh7w4si";
-+    sha256 = "00i12mywhp43274aq466fwavglk5b7d8z8bfdna12ra9iy1hrk6k";
+-    url = "https://mednafen.github.io/releases/files/mednafen-server-0.5.2.tar.xz";
++    url = "https://mednafen.github.io/releases/files/mednafen-server-${version}.tar.xz";
+     sha256 = "0xm7dj5nwnrsv69r72rcnlw03jm0l8rmrg3s05gjfvxyqmlb36dq";
    };
  
--  buildInputs =
--  [ pkgconfig libX11 mesa freeglut libjack2 libcdio
--    libsndfile libsamplerate SDL SDL_net zlib ];
-+  nativeBuildInputs = [ pkgconfig ];
-+
-+  buildInputs = [
-+    freeglut
-+    mesa
-+    libcdio
-+    libjack2
-+    libsamplerate
-+    libsndfile
-+    libX11
-+    SDL
-+    SDL_net
-+    zlib
-+  ];
-+
-+  hardeningDisable = [ "pic" ];
- 
--  # Install docs
-   postInstall = ''
--    mkdir -p $out/share/doc/$name
--    cd Documentation
--    install -m 644 -t $out/share/doc/$name *.css *.def *.html *.php *.png *.txt
-+    mkdir -p $out/share/doc
-+    mv Documentation $out/share/doc/mednafen
-   '';
+-  postInstall = ''
+-    mkdir -p $out/share/$name
+-    install -m 644 -t $out/share/$name standard.conf
+-  '';
++  postInstall = "install -m 644 -Dt $out/share/mednafen-server standard.conf";
  
    meta = with stdenv.lib; {
-     description = "A portable, CLI-driven, SDL+OpenGL-based, multi-system emulator";
+     description = "Netplay server for Mednafen";
 -    homepage = http://mednafen.github.io/;
 +    homepage = https://mednafen.github.io/;
      license = licenses.gpl2;
