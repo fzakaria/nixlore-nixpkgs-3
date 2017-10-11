@@ -1,65 +1,35 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] snapcast: do not override buildPhase
-Date: Wed, 11 Oct 2017 18:03:32 +0000
-Message-ID: <30323.patch.106da9ca46cb@nixpkgs.nixlore.dev>
-In-Reply-To: <30323@nixpkgs.nixlore.dev>
-References: <30323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/firewall: Rename misleading rejected to refused in logging
+Date: Wed, 11 Oct 2017 18:38:46 +0000
+Message-ID: <30324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30323/commits/106da9ca46cba481fd2bdc45e27b68eb327046a2
-X-GitHub-Login: TealG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30324
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/snapcast/client.nix | 8 ++++----
- pkgs/applications/audio/snapcast/server.nix | 8 ++++----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+as that's used as general term for rejected or dropped packets
+in the rest of the config.
 
-diff --git a/pkgs/applications/audio/snapcast/client.nix b/pkgs/applications/audio/snapcast/client.nix
-index c90f214f5251..c6f50a3f2b4c 100644
---- a/pkgs/applications/audio/snapcast/client.nix
-+++ b/pkgs/applications/audio/snapcast/client.nix
-@@ -14,14 +14,14 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ alsaLib alsaUtils libvorbis tremor flac avahi ];
- 
--  buildPhase = ''
--    cd client
--    make DESTDIR=$out
--  '';
-+  sourceRoot = "client";
-+  makeFlags = [ "DESTDIR=$(out)" ];
- 
-   installPhase = ''
-+    runHook preInstall
-     install -vD snapclient $out/bin/snapclient
-     install -vD snapclient.1 $out/share/man/man1/snapclient.1
-+    runHook postInstall
-   '';
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/applications/audio/snapcast/server.nix b/pkgs/applications/audio/snapcast/server.nix
-index b87818f21b33..d4e292fbb3aa 100644
---- a/pkgs/applications/audio/snapcast/server.nix
-+++ b/pkgs/applications/audio/snapcast/server.nix
-@@ -14,14 +14,14 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ alsaLib alsaUtils libvorbis flac avahi ];
- 
--  buildPhase = ''
--    cd server
--    make DESTDIR=$out
--  '';
-+  sourceRoot = "server";
-+  makeFlags = [ "DESTDIR=$(out)" ];
- 
-   installPhase = ''
-+    runHook preInstall
-     install -vD snapserver $out/bin/snapserver
-     install -vD snapserver.1 $out/share/man/man1/snapserver.1
-+    runHook postInstall
-   '';
- 
-   meta = with stdenv.lib; {
+###### Motivation for this change
+I was very irritated when I checked the journal of a NixOS server, as the inevitable port scans were logged as `connection rejected`, implying an ICMP port unreachable was sent as an answer and despite dropping was the default action.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30324
+base-commit: 20487112ed9cbc3fe0d5b92e0b861a7c09a33735
