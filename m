@@ -1,26 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
-Date: Wed, 11 Oct 2017 00:37:47 +0000
-Message-ID: <30284.c335647436@nixpkgs.nixlore.dev>
-In-Reply-To: <30284@nixpkgs.nixlore.dev>
-References: <30284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: 8.7+beta1 -> 8.7+beta2
+Date: Wed, 11 Oct 2017 01:02:02 +0000
+Message-ID: <30247.merged.1507683722@nixpkgs.nixlore.dev>
+In-Reply-To: <30247@nixpkgs.nixlore.dev>
+References: <30247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#issuecomment-335647436
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30247
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@therealpxc 
-
-```fish
-# without
-set -x PATH /run/current-system/sw/bin $PATH
-# in programs.fish.shellInit in my darwin-configuration.nix
-
-PATH=/usr/local/bin /usr/bin /bin /usr/sbin /sbin /opt/X11/bin /Library/TeX/texbin /Applications/Wireshark.app/Contents/MacOS
-# and I get
-# fish: Unknown command 'direnv'
-# on every new shell
-```
+Merged into master as d1e1ee7b0962f3ac8fc0e4ff4f881c331c39919a.
