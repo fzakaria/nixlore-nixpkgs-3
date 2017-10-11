@@ -1,67 +1,58 @@
-From: "Siddhanathan Shanmugam" <siddhanathan@gmail.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] packer: 1.0.3 -> 1.1.0
-Date: Wed, 11 Oct 2017 09:56:06 +0000
-Message-ID: <30310.patch.56818ff23b49@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] libxdg-basedir: 1.0.2 -> 1.2.0
+Date: Wed, 11 Oct 2017 09:56:07 +0000
+Message-ID: <30310.patch.3c348133341c@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/56818ff23b49e0da5d761ce07252ac9800b72e5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/3c348133341c08d6d05dbdbeceadf8d5db21be5f
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+minor fixes:
+* upstream patch for overflow bug
+* license is MIT, at least it is now
 ---
- pkgs/development/tools/packer/default.nix | 10 ++++------
- pkgs/development/tools/packer/deps.nix    | 11 -----------
- 2 files changed, 4 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/development/tools/packer/deps.nix
+ .../libraries/libxdg-basedir/default.nix      | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
-index 11909ec1a19b..f8dc96c2394b 100644
---- a/pkgs/development/tools/packer/default.nix
-+++ b/pkgs/development/tools/packer/default.nix
-@@ -1,21 +1,19 @@
- { stdenv, buildGoPackage, fetchFromGitHub }:
- buildGoPackage rec {
-   name = "packer-${version}";
--  version = "1.0.3";
-+  version = "1.1.0";
+diff --git a/pkgs/development/libraries/libxdg-basedir/default.nix b/pkgs/development/libraries/libxdg-basedir/default.nix
+index a8a6200519ee..f0e63efc0d14 100644
+--- a/pkgs/development/libraries/libxdg-basedir/default.nix
++++ b/pkgs/development/libraries/libxdg-basedir/default.nix
+@@ -1,16 +1,24 @@
+-{stdenv, fetchurl}:
++{stdenv, fetchurl, fetchpatch}:
  
--  goPackagePath = "github.com/mitchellh/packer";
-+  goPackagePath = "github.com/hashicorp/packer";
- 
-   subPackages = [ "." ];
- 
-   src = fetchFromGitHub {
--    owner = "mitchellh";
-+    owner = "hashicorp";
-     repo = "packer";
-     rev = "v${version}";
--    sha256 = "1bd0rv93pxlv58c0x1d4dsjq4pg5qwrm2p7qw83pca7izlncgvfr";
-+    sha256 = "09hwq6dxyzhpl97akwbb02bjrisz9rf296avg5zj2p5qdsf4y777";
+ stdenv.mkDerivation rec {
+-  name = "libxdg-basedir-1.0.2";
++  name = "libxdg-basedir-1.2.0";
+   src = fetchurl {
+-    url = "http://n.ethz.ch/student/nevillm/download/libxdg-basedir/${name}.tar.gz";
+-    sha256 = "0fibbzba228gdk05lfi8cgfrsp80a2gnjbwka0pzpkig0fz8pp9i";
++    url = "https://nevill.ch/libxdg-basedir/downloads/${name}.tar.gz";
++    sha256 = "2757a949618742d80ac59ee2f0d946adc6e71576406cdf798e6ced507708cdf4";
    };
  
--  goDeps = ./deps.nix;
--
-   meta = with stdenv.lib; {
-     description = "A tool for creating identical machine images for multiple platforms from a single source configuration";
-     homepage    = https://www.packer.io;
-diff --git a/pkgs/development/tools/packer/deps.nix b/pkgs/development/tools/packer/deps.nix
-deleted file mode 100644
-index 544facda0159..000000000000
---- a/pkgs/development/tools/packer/deps.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--[
--  {
--    goPackagePath = "github.com/hashicorp/packer";
--    fetch = {
--      type = "git";
--      url = "https://github.com/hashicorp/packer";
--      rev = "07decf99adc272a386e3a013846248810d9aa690";
--      sha256 = "17rrzrlr48spadb9fymn1a0blqggs2mfmqbwfxs0pnw66mhd0fzz";
--    };
--  }
--]
+-  meta = {
+-    homepage = http://n.ethz.ch/student/nevillm/download/libxdg-basedir/;
++  patches = [
++    # Overflow bug
++    (fetchpatch {
++      url = "https://github.com/devnev/libxdg-basedir/commit/14e000f696ef8b83264b0ca4407669bdb365fb23.patch";
++      sha256 = "0lpy1ijir0x0hhb0fz0w5vxy1wl1cw9kkd6gva0rkp41i6vrp2wq";
++    })
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/devnev/libxdg-basedir;
+     description = "Implementation of the XDG Base Directory specification";
+-    license = "BSD";
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.mit;
++    platforms = platforms.unix;
+   };
+ }
