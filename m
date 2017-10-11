@@ -1,117 +1,65 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] nixos/traefik: create /var/lib/traefik with correct permissions
-Date: Wed, 11 Oct 2017 09:55:36 +0000
-Message-ID: <30310.patch.df1349ca7293@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] amrwb: 7.1.0.3 -> 11.0.0.0
+Date: Wed, 11 Oct 2017 09:55:37 +0000
+Message-ID: <30310.patch.da715834ae05@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/df1349ca72935937e05e86f6b7b6e1c5c0c964ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/da715834ae055426ff698ceb50d0ce70766f3179
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-servers/traefik.nix  | 59 ++++++++++---------
- 1 file changed, 30 insertions(+), 29 deletions(-)
+ pkgs/development/libraries/amrwb/default.nix | 26 +++++++-------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-index 560f0b2a6f15..53f5a3c3c2be 100644
---- a/nixos/modules/services/web-servers/traefik.nix
-+++ b/nixos/modules/services/web-servers/traefik.nix
-@@ -4,17 +4,16 @@ with lib;
+diff --git a/pkgs/development/libraries/amrwb/default.nix b/pkgs/development/libraries/amrwb/default.nix
+index e1c729050d4f..15331c22599b 100644
+--- a/pkgs/development/libraries/amrwb/default.nix
++++ b/pkgs/development/libraries/amrwb/default.nix
+@@ -1,33 +1,25 @@
+-{stdenv, fetchurl, unzip}:
++{ stdenv, fetchurl, unzip }:
  
- let
-   cfg = config.services.traefik;
--configFile =
--  if (cfg.configFile == null) then
--  (pkgs.runCommand "config.toml" {
--    buildInputs = [ pkgs.remarshal ];
--  } ''
--    remarshal -if json -of toml \
--    < ${pkgs.writeText "config.json" (builtins.toJSON cfg.configOptions)} \
--    > $out
--    '')
--    else
--    cfg.configFile;
-+  configFile =
-+    if cfg.configFile == null then
-+      pkgs.runCommand "config.toml" {
-+        buildInputs = [ pkgs.remarshal ];
-+      } ''
-+        remarshal -if json -of toml \
-+          < ${pkgs.writeText "config.json" (builtins.toJSON cfg.configOptions)} \
-+          > $out
-+      ''
-+    else cfg.configFile;
+-stdenv.mkDerivation {
+-  # The 'src' 7.0.0.3 expects amrwb 700, but there is only 710 available now,
+-  # so I guess in 3gpp they updated to 7.1.0, but amrwb did not update the libraries.
+-  # I guess amrwb uses the first version numbers to match those of 3gpp,
+-  # so I set the name to 7.1.0.3 in this case
+-  name = "amrwb-7.1.0.3";
++stdenv.mkDerivation rec {
++  name = "amrwb-${version}";
++  version = "11.0.0.0";
  
- in {
-   options.services.traefik = {
-@@ -24,38 +23,35 @@ in {
-       default = null;
-       example = /path/to/config.toml;
-       type = types.nullOr types.path;
--      description = "Verbatim traefik.toml to use";
-+      description = ''
-+        Path to verbatim traefik.toml to use.
-+        (Using that option has precedence over <literal>configOptions</literal>)
-+      '';
-     };
-+
-     configOptions = mkOption {
-       description = ''
-         Config for Traefik.
-       '';
-       type = types.attrs;
-+      default = {
-+        defaultEntryPoints = ["http"];
-+        entryPoints.http.address = ":80";
-+      };
-       example = {
-         defaultEntrypoints = [ "http" ];
--        web = {
--          address = ":8080";
--        };
--        entryPoints = {
--          http = {
--            address = ":80";
--          };
--        };
-+        web.address = ":8080";
-+        entryPoints.http.address = ":80";
-+
-         file = {};
-         frontends = {
-           frontend1 = {
-             backend = "backend1";
--            routes.test_1 = {
--              rule = "Host:localhost";
--            };
-+            routes.test_1.rule = "Host:localhost";
-           };
-         };
--        backends = {
--          backend1 = {
--            servers.server1 = {
--              url = "http://localhost:8000";
--            };
--          };
-+        backends.backend1 = {
-+          servers.server1.url = "http://localhost:8000";
-         };
-       };
-     };
-@@ -82,7 +78,12 @@ in {
-       after = [ "network-online.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
-+        PermissionsStartOnly = true;
-         ExecStart = ''${cfg.package.bin}/bin/traefik --configfile=${configFile}'';
-+        ExecStartPre = [
-+          ''${pkgs.coreutils}/bin/mkdir -p "${cfg.dataDir}"''
-+          ''${pkgs.coreutils}/bin/install -d -m700 --owner traefik --group traefik "${cfg.dataDir}"''
-+        ];
-         Type = "simple";
-         User = "traefik";
-         Group = "traefik";
+   srcAmr = fetchurl {
+-    url = http://www.3gpp.org/ftp/Specs/latest/Rel-7/26_series/26204-710.zip;
+-    sha256 = "1wnx72m20y8bdlyndyy8rskr0hi4llk1h1hcr34awxfmi9l4922i";
++    url = http://www.3gpp.org/ftp/Specs/archive/26_series/26.204/26204-b00.zip;
++    sha256 = "1v4zhs6f1mf1xkrzhljh05890in0rpr5d5pcak9h4igxhd2c91f8";
+   };
+ 
+   src = fetchurl {
+-    url = http://www.penguin.cz/~utx/ftp/amr/amrwb-7.0.0.3.tar.bz2;
+-    sha256 = "0nn94i3gw3d5fgks43wdhshdlhpd4rcrzj46f2vsby0viwkxxp8z";
++    url = "http://www.penguin.cz/~utx/ftp/amr/amrwb-${version}.tar.bz2";
++    sha256 = "1p6m9nd08mv525w14py9qzs9zwsa5i3vxf5bgcmcvc408jqmkbsw";
+   };
+ 
+   buildInputs = [ unzip ];
+ 
+-  patchPhase = ''
+-    sed -i s/26204-700/26204-710/g Makefile.am Makefile.in configure configure.ac \
+-      prepare_sources.sh.in
+-  '';
+-
+   configureFlags = [ "--cache-file=config.cache" "--with-downloader=true" ];
+ 
+   postConfigure = ''
+-    cp $srcAmr 26204-710.zip 
++    cp $srcAmr 26204-b00.zip
+   '';
+ 
+   meta = {
