@@ -1,36 +1,57 @@
 From: "Arda Xi" <arda@ardaxi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] geoclue2: 2.4.3 -> 2.4.7
-Date: Wed, 11 Oct 2017 11:59:29 +0000
-Message-ID: <30314.patch.4f6ce0d07780@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] geoclue2: Add glib_networking and wrapGAppsHook
+Date: Wed, 11 Oct 2017 11:59:30 +0000
+Message-ID: <30314.patch.e1b74291bd21@nixpkgs.nixlore.dev>
 In-Reply-To: <30314@nixpkgs.nixlore.dev>
 References: <30314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30314/commits/4f6ce0d07780f05bd17c34c726565a804804362a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30314/commits/e1b74291bd218a0e943a7f13d4ae9dc7f36b2200
 X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+geoclue2 without GNOME requires glib_networking in order to make HTTPS
+connections to location providers. Additionally, geoclue2 crashes if an
+NMEA provider is found on the network without GSettings support.
+
+Also moved intltool to nativeBuildInputs as per good practices.
 ---
- pkgs/development/libraries/geoclue/2.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/geoclue/2.0.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/geoclue/2.0.nix b/pkgs/development/libraries/geoclue/2.0.nix
-index 34da3c1f372c..b6e74a49cec6 100644
+index b6e74a49cec6..64d61d64bb63 100644
 --- a/pkgs/development/libraries/geoclue/2.0.nix
 +++ b/pkgs/development/libraries/geoclue/2.0.nix
-@@ -5,11 +5,11 @@
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, intltool, libintlOrEmpty, pkgconfig, glib, json_glib, libsoup, geoip
+-, dbus, dbus_glib, modemmanager, avahi
++, dbus, dbus_glib, modemmanager, avahi, glib_networking, wrapGAppsHook
+ }:
+ 
  with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  name = "geoclue-2.4.3";
-+  name = "geoclue-2.4.7";
- 
-   src = fetchurl {
-     url = "http://www.freedesktop.org/software/geoclue/releases/2.4/${name}.tar.xz";
--    sha256 = "0pk07k65dlw37nz8z5spksivsv5nh96xmbi336rf2yfxf2ldpadd";
-+    sha256 = "19hfmr8fa1js8ynazdyjxlyrqpjn6m1719ay70ilga4rayxrcyyi";
+@@ -13,11 +13,11 @@ stdenv.mkDerivation rec {
    };
  
    nativeBuildInputs = [
+-    pkgconfig
++    pkgconfig intltool wrapGAppsHook
+   ];
+ 
+   buildInputs = libintlOrEmpty ++
+-   [ intltool glib json_glib libsoup geoip
++   [ glib json_glib libsoup geoip
+      dbus dbus_glib avahi
+    ] ++ optionals (!stdenv.isDarwin) [ modemmanager ];
+ 
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+ 
+   NIX_CFLAGS_COMPILE = optionalString stdenv.isDarwin " -lintl";
+ 
+-  propagatedBuildInputs = [ dbus dbus_glib glib ];
++  propagatedBuildInputs = [ dbus dbus_glib glib glib_networking ];
+ 
+   meta = with stdenv.lib; {
+     description = "Geolocation framework and some data providers";
