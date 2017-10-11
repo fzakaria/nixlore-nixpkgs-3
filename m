@@ -1,12 +1,12 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromium: disable patch chromium-gn-bootstrap-r14 for version 62
-Date: Wed, 11 Oct 2017 09:53:22 +0000
-Message-ID: <29941.rc143963180@nixpkgs.nixlore.dev>
-In-Reply-To: <29941.patch.8a5b327d790b@nixpkgs.nixlore.dev>
-References: <29941@nixpkgs.nixlore.dev> <29941.patch.8a5b327d790b@nixpkgs.nixlore.dev>
+Date: Wed, 11 Oct 2017 10:04:08 +0000
+Message-ID: <29941.rc143965616@nixpkgs.nixlore.dev>
+In-Reply-To: <29941.rc143963180@nixpkgs.nixlore.dev>
+References: <29941@nixpkgs.nixlore.dev> <29941.rc143963180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29941#discussion_r143963180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29941#discussion_r143965616
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      ++ optionals (versionOlder version "62") [
 >        ./patches/chromium-gn-bootstrap-r14.patch
 
-I'm puzzling over how that should be different from the check included with versionRange: https://github.com/NixOS/nixpkgs/pull/29941/commits/8a5b327d790b3c6f12aa3f9754f3bdbbc817b5da#diff-f286bd0559a1a8a82983af7fe0830d69L95
+If there is an issue with `versionRange`, please fix that instead of circumventing it. It also functions to warn for outdated patch sets.
