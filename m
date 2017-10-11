@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radeon issue with latest kernel?
-Date: Wed, 11 Oct 2017 21:11:48 +0000
-Message-ID: <30188.c335949868@nixpkgs.nixlore.dev>
-In-Reply-To: <30188@nixpkgs.nixlore.dev>
-References: <30188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsbeuter: fix CVE-2017-12904
+Date: Wed, 11 Oct 2017 21:32:25 +0000
+Message-ID: <30227.merged.1507757545@nixpkgs.nixlore.dev>
+In-Reply-To: <30227@nixpkgs.nixlore.dev>
+References: <30227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30188#issuecomment-335949868
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30227
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect build-time mesa to make basically no difference.  It's mainly important what you get into `/run/opengl-driver*` (i.e. `mesa_drivers`), what kernel you have, and what X driver you have (`xf86-video-**`).
+Merged into master as c4053024020fc38e2cbd2724f7a573311b5d1bd2.
