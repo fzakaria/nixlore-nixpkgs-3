@@ -1,32 +1,32 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] nixos/traefik: owner/group should be changed recursivly
-Date: Wed, 11 Oct 2017 09:55:42 +0000
-Message-ID: <30310.patch.1dc170505ee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] jq: sanity check with --help
+Date: Wed, 11 Oct 2017 09:55:43 +0000
+Message-ID: <30310.patch.0f655e171704@nixpkgs.nixlore.dev>
 In-Reply-To: <30310@nixpkgs.nixlore.dev>
 References: <30310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/1dc170505ee9818bb95f4adb0aba953dac07aaa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30310/commits/0f655e1717042ba63253fb7d96ebe2681f8bda22
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/traefik.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/jq/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-index 53f5a3c3c2be..7ce0603786d4 100644
---- a/nixos/modules/services/web-servers/traefik.nix
-+++ b/nixos/modules/services/web-servers/traefik.nix
-@@ -82,7 +82,8 @@ in {
-         ExecStart = ''${cfg.package.bin}/bin/traefik --configfile=${configFile}'';
-         ExecStartPre = [
-           ''${pkgs.coreutils}/bin/mkdir -p "${cfg.dataDir}"''
--          ''${pkgs.coreutils}/bin/install -d -m700 --owner traefik --group traefik "${cfg.dataDir}"''
-+          ''${pkgs.coreutils}/bin/chmod 700 "${cfg.dataDir}"''
-+          ''${pkgs.coreutils}/bin/chown -R traefik:traefik "${cfg.dataDir}"''
-         ];
-         Type = "simple";
-         User = "traefik";
+diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+index a84b5f42640b..491d65d8882e 100644
+--- a/pkgs/development/tools/jq/default.nix
++++ b/pkgs/development/tools/jq/default.nix
+@@ -28,6 +28,9 @@ stdenv.mkDerivation rec {
+   # jq is linked to libjq:
+   configureFlags = stdenv.lib.optional (!stdenv.isDarwin) "LDFLAGS=-Wl,-rpath,\\\${libdir}";
+ 
++  installCheckPhase = "$out/bin/jq --help";
++  doInstallCheck = true;
++
+   meta = with stdenv.lib; {
+     description = ''A lightweight and flexible command-line JSON processor'';
+     license = licenses.mit;
