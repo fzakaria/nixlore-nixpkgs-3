@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: 0.1.1 -> 0.1.2-pre
-Date: Wed, 11 Oct 2017 20:58:09 +0000
-Message-ID: <30306.c335946259@nixpkgs.nixlore.dev>
-In-Reply-To: <30306@nixpkgs.nixlore.dev>
-References: <30306@nixpkgs.nixlore.dev>
+Subject: Re: Radeon issue with latest kernel?
+Date: Wed, 11 Oct 2017 21:11:48 +0000
+Message-ID: <30188.c335949868@nixpkgs.nixlore.dev>
+In-Reply-To: <30188@nixpkgs.nixlore.dev>
+References: <30188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30306#issuecomment-335946259
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30188#issuecomment-335949868
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah that's definitely an issue.
-
-One thing to try is changing 'nix.nixpkgs' to MacOSX for ```file_cmds```. I don't think that would cause any issues (besides potentially conflicting with an existing MacOS SDK).
-
-I'll bet we can get network_cmds and adv_cmds working too with some extra libraries (I thought they had worked in the past but that was just locally).
+I expect build-time mesa to make basically no difference.  It's mainly important what you get into `/run/opengl-driver*` (i.e. `mesa_drivers`), what kernel you have, and what X driver you have (`xf86-video-**`).
