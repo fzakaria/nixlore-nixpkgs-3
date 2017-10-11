@@ -1,44 +1,34 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] texlive: 2016 -> 2017
-Date: Wed, 11 Oct 2017 22:42:27 +0000
-Message-ID: <30332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] texlive: 2016 -> 2017
+Date: Wed, 11 Oct 2017 22:42:28 +0000
+Message-ID: <30332.patch.eefa8d4191c1@nixpkgs.nixlore.dev>
+In-Reply-To: <30332@nixpkgs.nixlore.dev>
+References: <30332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30332/commits/eefa8d4191c113e8c325ff799bd2ac04e93a7e09
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #27086
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fmtutil has started to report number of failed formats in its return code. One
+could regenerate the share/texmf/web2c/fmtutil.cnf to only include available
+.ini files, but simpler solution is to ignore the return code.
 ---
-~~Not much testing was done on this.~~ ~~```scheme-small``` is not working, but ```scheme-full``` should work.~~
+ pkgs/tools/typesetting/tex/texlive/bin.nix    |   11 +-
+ .../tools/typesetting/tex/texlive/combine.nix |    2 +-
+ .../tools/typesetting/tex/texlive/default.nix |    9 +-
+ .../typesetting/tex/texlive/fixedHashes.nix   | 6030 +++++++++--------
+ pkgs/tools/typesetting/tex/texlive/pkgs.nix   | 3733 +++++++---
+ 5 files changed, 6195 insertions(+), 3590 deletions(-)
 
-cc @vcunat
+[nixlore: this patch is 754142 bytes, so its hunks are left out. The file headers below are complete.]
 
-TODO
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/pkgs.nix b/pkgs/tools/typesetting/tex/texlive/pkgs.nix
 
-- [x] Fix crash during evaluation of ```scheme-full``` on Linux with nix 1.11.x
-- [x] Find way to freeze packages or mirror like was done before
-
-EXTRA
-
-- snapshot of pkgs.nix with the original hashes: https://gist.github.com/veprbl/3dc563802c97a95bcdc4eac6650ede7d
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30332
-base-commit: dc309e98afc58671d60ec28b9546cc5cc0d085ce
+The whole patch: https://github.com/NixOS/nixpkgs/commit/eefa8d4191c113e8c325ff799bd2ac04e93a7e09.patch
