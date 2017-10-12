@@ -1,20 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: 2016 -> 2017
-Date: Thu, 12 Oct 2017 14:35:31 +0000
-Message-ID: <30332.c336156666@nixpkgs.nixlore.dev>
-In-Reply-To: <30332@nixpkgs.nixlore.dev>
-References: <30332@nixpkgs.nixlore.dev>
+Subject: Can't overrideDerivation on systemd
+Date: Thu, 12 Oct 2017 14:44:05 +0000
+Message-ID: <30353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30332#issuecomment-336156666
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30353
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ciil 
-I can't reproduce your problem. How do you evaluate? What version of nix?
-Can you also try
+I'm trying to patch systemd, but already using an empty `overrideDerivation` fails on it:
+
 ```
-nix-shell -p "texlive.combine { inherit (texlive) scheme-full; }"
+{
+  nixpkgs.config.packageOverrides = {
+    systemd = pkgs.lib.overrideDerivation pkgs.systemd (oldAttrs: rec {
+    });
+  };
+}
 ```
+
+`error: attribute ‘udev’ missing, at /home/niklas/src/nixpkgs/pkgs/os-specific/linux/lvm2/default.nix:31:38`
+
+On nixpkgs `dea58ce2`.
+
+Why is that and how to do it right?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30353
