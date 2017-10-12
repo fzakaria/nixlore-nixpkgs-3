@@ -1,17 +1,41 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Snap support
-Date: Thu, 12 Oct 2017 09:27:23 +0000
-Message-ID: <30336.c336073393@nixpkgs.nixlore.dev>
-In-Reply-To: <30336@nixpkgs.nixlore.dev>
-References: <30336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin3: 1.22.1 -> 1.22.2
+Date: Thu, 12 Oct 2017 10:22:51 +0000
+Message-ID: <30329.rc144248857@nixpkgs.nixlore.dev>
+In-Reply-To: <30329.patch.52bedcb14b30@nixpkgs.nixlore.dev>
+References: <30329@nixpkgs.nixlore.dev> <30329.patch.52bedcb14b30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-336073393
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30329#discussion_r144248857
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alesguzik That makes sense, thank you. My my first thoughts looking at their websites were that nix can already seem to do what they advertise, so I wasn't seeing much advantages, but I see now that the way nix would handle these, and a lot of the potential problems I was thinking about, could be sort of analogous to nix fetching binary applications (e.g. a lot of the unfree packages in nixpkgs), I think.
+> diff --git a/pkgs/applications/misc/pgadmin/default.nix b/pkgs/applications/misc/pgadmin/default.nix
+> @@ -2,17 +2,19 @@
+> [...]
+> +    sha256 = "1b24b356h8z188nci30xrb57l7kxjqjnh6dq9ws638phsgiv0s4v";
+>    };
+>  
+>    enableParallelBuilding = true;
+>  
+>    buildInputs = [ postgresql wxGTK openssl zlib ];
+>  
+> +  patches = [ ./843344.patch ];
 
-@jpotier Yes of course if flatpak/snap has a package for something that nix doesn't, it has an immediate advantage. The same could be theoretically true the other way, so the argument just comes down to what is currently available. But my point was less practical and more theoretically, what if these package formats don't work well with nix, and then in the end we would have been better off just packaging it with nix, i.e. long term solutions. Currently nix (and nixpkgs) does have a problem with manpower imo (not to say the current team isn't doing great, they are!), and will probably do so for a while at least, so nonetheless it's still a good point you bring up. :+1:
+Why dont you use `fetchpatch` instead ?
+
+This would be:
+
+```
+  patches = [
+    (fetchpatch {
+     sha256 = "09hp7s3zjz80rpx2j3xyznwswwfxzi70z7c05dzrdk74mqjjpkfk";
+     name = "843344.patch";
+     url = "https://sources.debian.net/data/main/p/pgadmin3/1.22.2-1/debian/patches/843344";
+    })
+  ];
+```
+
+and avoids to put the patch itself within nixpkgs.
