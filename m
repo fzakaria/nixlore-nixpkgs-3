@@ -1,16 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electrum: add support for LedgerHQ hardware wallet
-Date: Thu, 12 Oct 2017 16:01:38 +0000
-Message-ID: <30347.c336183824@nixpkgs.nixlore.dev>
-In-Reply-To: <30347@nixpkgs.nixlore.dev>
-References: <30347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: 2016 -> 2017
+Date: Thu, 12 Oct 2017 16:27:16 +0000
+Message-ID: <30332.c336191065@nixpkgs.nixlore.dev>
+In-Reply-To: <30332@nixpkgs.nixlore.dev>
+References: <30332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30347#issuecomment-336183824
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30332#issuecomment-336191065
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it necessary to add this plugin for each electrum-instance even if the majority won't use it? I feel quite uncomfortable to add unnecessary plugins in a Bitcoin-client.
-Perhaps you can disable it by default and let the user enable it by overriding a list of additional plugins?
+```scheme-small``` and ```scheme-medium``` now working. They also should be small enough to evaluate on Linux
