@@ -1,16 +1,27 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypcap: init at 1.1.6
-Date: Thu, 12 Oct 2017 14:14:07 +0000
-Message-ID: <30226.c336150237@nixpkgs.nixlore.dev>
-In-Reply-To: <30226@nixpkgs.nixlore.dev>
-References: <30226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: clean up wifi firmware & default kernel modules
+Date: Thu, 12 Oct 2017 14:30:59 +0000
+Message-ID: <30172.rc144306681@nixpkgs.nixlore.dev>
+In-Reply-To: <30172.rc143325767@nixpkgs.nixlore.dev>
+References: <30172@nixpkgs.nixlore.dev> <30172.rc143325767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30226#issuecomment-336150237
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30172#discussion_r144306681
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just wanted to ask if the last changes are fulfilling the expectations. Is this PR now able to be merged?
-CC: @FRidh
+> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+> @@ -211,21 +206,11 @@ in
+> [...]
+>          "xhci_pci"
+>          "usbhid"
+> -        "hid_generic" "hid_lenovo"
+> -        "hid_apple" "hid_logitech_dj" "hid_lenovo_tpkbd" "hid_roccat"
+> +        "hid_generic" "hid_lenovo" "hid_apple" "hid_roccat"
+>  
+>          # Misc. keyboard stuff.
+>          "pcips2" "atkbd" "i8042"
+
+I've investigated a bit but wasn't able to find any information. It's safer to keep it around for now IMHO.
