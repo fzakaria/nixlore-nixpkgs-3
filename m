@@ -1,37 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/46]_gnome3.grilo=5Fplugins:_0.3.3_=E2=86=92_0.3.5?=
-Date: Thu, 12 Oct 2017 22:08:03 +0000
-Message-ID: <30371.patch.e03c009a5e7e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/46]_gnome3.libgdata:_0.17.6_=E2=86=92_0.17.9?=
+Date: Thu, 12 Oct 2017 22:08:04 +0000
+Message-ID: <30371.patch.b5c634966141@nixpkgs.nixlore.dev>
 In-Reply-To: <30371@nixpkgs.nixlore.dev>
 References: <30371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371/commits/e03c009a5e7ebab3c710b48ed3c0c8af48b63224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371/commits/b5c634966141cc95f16a4f55c01e1339daa2b19c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/grilo-plugins/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/libgdata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix b/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
-index b6d9ccef6667..b8911dd5c1f1 100644
---- a/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
-+++ b/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
-@@ -4,12 +4,12 @@
- 
+diff --git a/pkgs/desktops/gnome-3/core/libgdata/default.nix b/pkgs/desktops/gnome-3/core/libgdata/default.nix
+index 08f05bcaedc1..ddf245f49e06 100644
+--- a/pkgs/desktops/gnome-3/core/libgdata/default.nix
++++ b/pkgs/desktops/gnome-3/core/libgdata/default.nix
+@@ -5,11 +5,11 @@ let
+   majorVersion = "0.17";
+ in
  stdenv.mkDerivation rec {
-   major = "0.3";
--  minor = "3";
-+  minor = "5";
-   name = "grilo-plugins-${major}.${minor}";
+-  name = "libgdata-${majorVersion}.6";
++  name = "libgdata-${majorVersion}.9";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/grilo-plugins/${major}/${name}.tar.xz";
--    sha256 = "fe66e887847fef9c361bcb7226047c43b2bc22b172aaf22afd5534947cc85b9c";
-+    sha256 = "1yv8a0mfd5qmdbdrnd0is5c51s1mvibhw61na99iagnbirxq4xr9";
+     url = "mirror://gnome/sources/libgdata/${majorVersion}/${name}.tar.xz";
+-    sha256 = "8b6a3ff1db23bd9e5ebbcc958b29b769a898f892eed4798222d562ba69df30b0";
++    sha256 = "0fj54yqxdapdppisqm1xcyrpgcichdmipq0a0spzz6009ikzgi45";
    };
  
-   installFlags = [ "GRL_PLUGINS_DIR=$(out)/lib/grilo-${major}" ];
+   NIX_CFLAGS_COMPILE = "-I${gnome3.libsoup.dev}/include/libsoup-gnome-2.4/ -I${gnome3.gcr}/include/gcr-3 -I${gnome3.gcr}/include/gck-1";
