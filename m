@@ -1,17 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "fdietze" <fdietze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 3 Support
-Date: Sun, 08 Oct 2017 18:19:05 +0000
-Message-ID: <22014.c335027211@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2017 10:46:29 +0000
+Message-ID: <22014.c336091898@nixpkgs.nixlore.dev>
 In-Reply-To: <22014@nixpkgs.nixlore.dev>
 References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-335027211
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-336091898
+X-GitHub-Login: fdietze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@purefn Current status is that the aarch64 image works pretty much out of the box (except for wifi). I've documented this in the unofficial nixos wiki at https://nixos.wiki/wiki/NixOS_on_ARM#Raspberry_Pi_3 .
-
-I am running nixos-unstable (2017-10-08).
+Same for me! Things work out of the box (using the configuration.nix from the wiki article). I think this can be closed.
