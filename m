@@ -1,42 +1,42 @@
 From: "derchris" <derchris@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] intecture-agent: 0.3.0 -> 0.3.1
-Date: Thu, 12 Oct 2017 22:09:03 +0000
-Message-ID: <30372.patch.845d0b6005c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] intecture-auth: 0.1.0 -> 0.1.2
+Date: Thu, 12 Oct 2017 22:09:04 +0000
+Message-ID: <30372.patch.1d20ee2f92e0@nixpkgs.nixlore.dev>
 In-Reply-To: <30372@nixpkgs.nixlore.dev>
 References: <30372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30372/commits/845d0b6005c68ed5e8fe73ab15650fd1388a86c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30372/commits/1d20ee2f92e098aa523bff373b314c52d8f69f97
 X-GitHub-Login: derchrisuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/intecture/agent.nix | 6 +++---
+ pkgs/tools/admin/intecture/auth.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/intecture/agent.nix b/pkgs/tools/admin/intecture/agent.nix
-index 27891614f4b2..4024ab9b91f2 100644
---- a/pkgs/tools/admin/intecture/agent.nix
-+++ b/pkgs/tools/admin/intecture/agent.nix
+diff --git a/pkgs/tools/admin/intecture/auth.nix b/pkgs/tools/admin/intecture/auth.nix
+index 88ef137d841c..c4678c8d4b77 100644
+--- a/pkgs/tools/admin/intecture/auth.nix
++++ b/pkgs/tools/admin/intecture/auth.nix
 @@ -5,16 +5,16 @@ with rustPlatform;
  
  buildRustPackage rec {
-   name = "intecture-agent-${version}";
--  version = "0.3.0";
-+  version = "0.3.1";
+   name = "intecture-auth-${version}";
+-  version = "0.1.0";
++  version = "0.1.2";
  
    src = fetchFromGitHub {
      owner = "intecture";
-     repo = "agent";
+     repo = "auth";
      rev = version;
--    sha256 = "0b59ij9c7hv2p4jx96f3acbygw27wiv8cfzzg6sg73l6k244k6l6";
-+    sha256 = "0j27qdgyxybaixggh7k57mpm6rifimn4z2vydk463msc8b3kgywj";
+-    sha256 = "1p3jahha8k139f22ijg050cl8akfzxda4gzvijpqv869hmhc70py";
++    sha256 = "0c7ar3pc7n59lzfy74lwz51p09s2bglc870rfr4c0vmc91jl0pj2";
    };
  
--  depsSha256 = "1f94j54pg94f2x2lmmyj8dlki8plq6vnppmf3hzk3kd0rp7fzban";
-+  depsSha256 = "1n57i9wkak76ram748mwq0dn32d041ajd31laqc13c76pp29agrp";
+-  depsSha256 = "0mki57yzb29y9fhh16xvpi5gfp6c14r5q3f45f3v8sdj95rjahz1";
++  depsSha256 = "0wzr8hk63gh3nm8f7dbzwj8pgc3cm8p8mr2q7bbgvri1a5i83sfb";
  
    buildInputs = [ openssl zeromq czmq zlib ];
  
