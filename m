@@ -1,15 +1,15 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "RemiDesgrange" <RemiDesgrange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Snap support
-Date: Thu, 12 Oct 2017 09:01:37 +0000
-Message-ID: <30336.c336066910@nixpkgs.nixlore.dev>
-In-Reply-To: <30336@nixpkgs.nixlore.dev>
-References: <30336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add postgis 2.4.0
+Date: Thu, 12 Oct 2017 09:09:23 +0000
+Message-ID: <30321.c336068889@nixpkgs.nixlore.dev>
+In-Reply-To: <30321@nixpkgs.nixlore.dev>
+References: <30321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30336#issuecomment-336066910
-X-GitHub-Login: alesya-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30321#issuecomment-336068889
+X-GitHub-Login: RemiDesgrange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vyp their goals are quite different. Their goal is to create distribution-agnostic packages, so "package the applications for nix itself" is the opposite of that. Also, unlike nix-packaged apps, snap and flatpak apps are sandboxed (chroot/cgroups/namespaces). As far as I understand snap/flatpak apps are designed to not be used as dependencies for other software - apps are self-contained, standalone and independent. In that regard, reproducibility is not more an issue than with other nix packages that fetch/use proprietary binary blobs.
+Hum postgresql doesn't seems it want to start. But on my machine the `test/postgresql.nix` doesn't work either
