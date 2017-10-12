@@ -1,40 +1,49 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_23/46]_glib-networking:_2.50.0_=E2=86=92_2.54.0?=
-Date: Thu, 12 Oct 2017 22:08:22 +0000
-Message-ID: <30371.patch.55abc42a1ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/46] networkmanagerapplet: cleanup
+Date: Thu, 12 Oct 2017 22:08:23 +0000
+Message-ID: <30371.patch.05562d923769@nixpkgs.nixlore.dev>
 In-Reply-To: <30371@nixpkgs.nixlore.dev>
 References: <30371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371/commits/55abc42a1ed79941c779ef7f22021cfea18dc014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371/commits/05562d92376959bede93a354798c64bde22b47ba
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glib-networking/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/network-manager-applet/default.nix      | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
-index 422b7f4c58c6..fd8055fd0b39 100644
---- a/pkgs/development/libraries/glib-networking/default.nix
-+++ b/pkgs/development/libraries/glib-networking/default.nix
-@@ -2,7 +2,7 @@
- , gsettings_desktop_schemas }:
+diff --git a/pkgs/tools/networking/network-manager-applet/default.nix b/pkgs/tools/networking/network-manager-applet/default.nix
+index 3220aebdfe49..fc320ba2fb96 100644
+--- a/pkgs/tools/networking/network-manager-applet/default.nix
++++ b/pkgs/tools/networking/network-manager-applet/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, intltool, pkgconfig, libglade, networkmanager, gnome3
+-, libnotify, libsecret, polkit, isocodes, modemmanager, librsvg
++, libnotify, libsecret, polkit, isocodes, modemmanager
+ , mobile_broadband_provider_info, glib_networking, gsettings_desktop_schemas
+-, makeWrapper, udev, libgudev, hicolor_icon_theme, jansson, wrapGAppsHook, webkitgtk
++, udev, libgudev, hicolor_icon_theme, jansson, wrapGAppsHook, webkitgtk
+ , withGnome ? false }:
  
- let
--  ver_maj = "2.50";
-+  ver_maj = "2.54";
-   ver_min = "0";
- in
  stdenv.mkDerivation rec {
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+@@ -24,13 +24,13 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib-networking/${ver_maj}/${name}.tar.xz";
--    sha256 = "3f1a442f3c2a734946983532ce59ed49120319fdb10c938447c373d5e5286bee";
-+    sha256 = "5961b3779080b72314b373ff5d4790eb7e41b75ca91816ad7a81ef32922f7096";
-   };
+   buildInputs = [
+     gnome3.gtk libglade networkmanager libnotify libsecret gsettings_desktop_schemas
+-    polkit isocodes makeWrapper udev libgudev gnome3.gconf gnome3.libgnome_keyring
+-    modemmanager jansson librsvg glib_networking gnome3.dconf
++    polkit isocodes udev libgudev gnome3.libgnome_keyring
++    modemmanager jansson glib_networking
+   ] ++ stdenv.lib.optional withGnome webkitgtk;
  
-   outputs = [ "out" "dev" ]; # to deal with propagatedBuildInputs
+   nativeBuildInputs = [ intltool pkgconfig wrapGAppsHook ];
+ 
+-  propagatedUserEnvPkgs = [ gnome3.gconf gnome3.gnome_keyring hicolor_icon_theme ];
++  propagatedUserEnvPkgs = [ gnome3.gnome_keyring hicolor_icon_theme ];
+ 
+   makeFlags = [
+     ''CFLAGS=-DMOBILE_BROADBAND_PROVIDER_INFO=\"${mobile_broadband_provider_info}/share/mobile-broadband-provider-info/serviceproviders.xml\"''
