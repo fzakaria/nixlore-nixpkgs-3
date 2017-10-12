@@ -1,27 +1,27 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin3: 1.22.1 -> 1.22.2
-Date: Thu, 12 Oct 2017 17:58:44 +0000
-Message-ID: <30329.rc144364759@nixpkgs.nixlore.dev>
-In-Reply-To: <30329.rc144248857@nixpkgs.nixlore.dev>
-References: <30329@nixpkgs.nixlore.dev> <30329.rc144248857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electrum: add support for LedgerHQ hardware wallet
+Date: Thu, 12 Oct 2017 18:12:05 +0000
+Message-ID: <30347.rc144368243@nixpkgs.nixlore.dev>
+In-Reply-To: <30347.rc144360305@nixpkgs.nixlore.dev>
+References: <30347@nixpkgs.nixlore.dev> <30347.rc144360305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30329#discussion_r144364759
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30347#discussion_r144368243
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pgadmin/default.nix b/pkgs/applications/misc/pgadmin/default.nix
-> @@ -2,17 +2,19 @@
+> diff --git a/pkgs/development/python-modules/btchip/default.nix b/pkgs/development/python-modules/btchip/default.nix
+> @@ -0,0 +1,20 @@
 > [...]
-> +    sha256 = "1b24b356h8z188nci30xrb57l7kxjqjnh6dq9ws638phsgiv0s4v";
->    };
->  
->    enableParallelBuilding = true;
->  
->    buildInputs = [ postgresql wxGTK openssl zlib ];
->  
-> +  patches = [ ./843344.patch ];
+> +  name = "${pname}-${version}";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "16g9l3rpxpvvkdx08mgy0ligvsfcpzdrh4hplj104cpprrbsqd6v";
+> +  };
+> +
+> +  buildInputs = [ hidapi pyscard ecdsa ];
 
-Ah, great point!
+@FRidh there are definitely references to these three libraries in the `btchip` code.
