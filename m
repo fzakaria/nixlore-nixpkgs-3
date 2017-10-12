@@ -1,15 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Rust] How to package crate without Cargo.lock
-Date: Thu, 12 Oct 2017 07:51:00 +0000
-Message-ID: <29981.c336049510@nixpkgs.nixlore.dev>
-In-Reply-To: <29981@nixpkgs.nixlore.dev>
-References: <29981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Update Boost to 1.65 and make it default
+Date: Thu, 12 Oct 2017 07:51:23 +0000
+Message-ID: <29814.rc144216141@nixpkgs.nixlore.dev>
+In-Reply-To: <29814.patch.b1736511cede@nixpkgs.nixlore.dev>
+References: <29814@nixpkgs.nixlore.dev> <29814.patch.b1736511cede@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29981#issuecomment-336049510
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29814#discussion_r144216141
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that explains a lot. I guess I have to dig deeper then.
+> diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+> @@ -1,4 +1,4 @@
+> -{ callPackage, boost155, boost162, boost163, openssl_1_1_0, haskellPackages, darwin, libsForQt5 }:
+> +{ callPackage, boost155, boost162, openssl_1_1_0, haskellPackages, darwin, libsForQt5 }:
+
+This build needs both boost155 and boost162?
