@@ -1,37 +1,28 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unrar: 5.5.7 -> 5.5.8
-Date: Thu, 12 Oct 2017 17:28:10 +0000
-Message-ID: <30359.patch.aa3c0febcd7d@nixpkgs.nixlore.dev>
-In-Reply-To: <30359@nixpkgs.nixlore.dev>
-References: <30359@nixpkgs.nixlore.dev>
+Subject: Overriding ghcWithPackages doesn't seem to work anymore
+Date: Thu, 12 Oct 2017 17:40:04 +0000
+Message-ID: <30360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30359/commits/aa3c0febcd7da82ab2c37d653009f6441d81caf7
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30360
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/unrar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I used to override nix-shell derivations in my config.nix to add things like hlint, cabal-install, etc. to shell environments for my projects. I did it like this:
 
-diff --git a/pkgs/tools/archivers/unrar/default.nix b/pkgs/tools/archivers/unrar/default.nix
-index 563b21c76d8d..9aedda83fd2c 100644
---- a/pkgs/tools/archivers/unrar/default.nix
-+++ b/pkgs/tools/archivers/unrar/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "unrar-${version}";
--  version = "5.5.7";
-+  version = "5.5.8";
- 
-   src = fetchurl {
--    url = "http://www.rarlab.com/rar/unrarsrc-${version}.tar.gz";
--    sha256 = "13rd69ss6jqsa6yxr8kmgs84kb67k822d2mbiz29m75zj46hmvwa";
-+    url = "https://www.rarlab.com/rar/unrarsrc-${version}.tar.gz";
-+    sha256 = "1x7wnb6zgs09v2bf5xaqz14daba8k7zikadj1qabqi4r78sy8rlv";
-   };
- 
-   postPatch = ''
+``` nix
+{
+  haskellPackageOverrides = self: super: {
+    ghcWithPackages = p: super.ghcWithPackages (f: p f ++ [ f.cabal-install f.hlint f.ghcid ]);
+  };
+}
+```
+
+This no longer affects shell environments and I can't figure out why.
+
+cc @peti, I think you've worked a lot on the Haskell builder
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30360
