@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] plasma: 5.10.5 -> 5.11.1
-Date: Thu, 12 Oct 2017 11:57:01 +0000
-Message-ID: <30305.c336106791@nixpkgs.nixlore.dev>
-In-Reply-To: <30305@nixpkgs.nixlore.dev>
-References: <30305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bump modsecurity, allow compiling on macOS
+Date: Thu, 12 Oct 2017 12:00:04 +0000
+Message-ID: <30292.closed.1507809604@nixpkgs.nixlore.dev>
+In-Reply-To: <30292@nixpkgs.nixlore.dev>
+References: <30292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30305#issuecomment-336106791
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30292
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel Yes I tested it out and it works fine.
+Closed without merging.
