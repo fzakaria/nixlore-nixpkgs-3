@@ -1,58 +1,50 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/46] appstream-glib: clean up
-Date: Thu, 12 Oct 2017 22:08:34 +0000
-Message-ID: <30371.patch.e7795a6dd79c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_36/46]_packagekit:_1.1.3_=E2=86=92_1.1.7?=
+Date: Thu, 12 Oct 2017 22:08:35 +0000
+Message-ID: <30371.patch.dcb074ae9c8a@nixpkgs.nixlore.dev>
 In-Reply-To: <30371@nixpkgs.nixlore.dev>
 References: <30371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371/commits/e7795a6dd79c9dc36fb6a5b38995f2614688e53a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371/commits/dcb074ae9c8a5769d5125adcd2362ed2113d6ba0
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/appstream-glib/default.nix      | 24 ++++---------------
- 1 file changed, 5 insertions(+), 19 deletions(-)
+ pkgs/tools/package-management/packagekit/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/appstream-glib/default.nix b/pkgs/development/libraries/appstream-glib/default.nix
-index e07e1fc39087..d177c3acfa71 100644
---- a/pkgs/development/libraries/appstream-glib/default.nix
-+++ b/pkgs/development/libraries/appstream-glib/default.nix
-@@ -1,17 +1,9 @@
--{ stdenv, fetchFromGitHub, pkgconfig, gettext, gtk3, intltool, glib
--, gtk_doc, autoconf, automake, libtool, libarchive
--, gobjectIntrospection, sqlite, libsoup, gcab, attr, acl, docbook_xsl
--, libuuid, json_glib, autoconf-archive, meson, gperf, ninja, gdk_pixbuf
-+{ stdenv, fetchFromGitHub, pkgconfig, gettext, gtk3, glib
-+, gtk_doc, libarchive, gobjectIntrospection
-+, sqlite, libsoup, gcab, attr, acl, docbook_xsl
-+, libuuid, json_glib, meson, gperf, ninja
- }:
--let rpath = stdenv.lib.makeLibraryPath
--      [ libuuid.out
--        glib
--        libsoup
--        gdk_pixbuf
--        libarchive.lib
--        gcab
--      ];
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   name = "appstream-glib-0.7.2";
+diff --git a/pkgs/tools/package-management/packagekit/default.nix b/pkgs/tools/package-management/packagekit/default.nix
+index 180395571b22..d4e6885d8f36 100644
+--- a/pkgs/tools/package-management/packagekit/default.nix
++++ b/pkgs/tools/package-management/packagekit/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, lib
+ , intltool, glib, pkgconfig, polkit, python, sqlite, systemd
+-, gobjectIntrospection, vala_0_23, gtk_doc, autoreconfHook, autoconf-archive
++, gobjectIntrospection, vala_0_38, gtk_doc, autoreconfHook, autoconf-archive
+ # TODO: set enableNixBackend to true, as soon as it builds
+ , nix, enableNixBackend ? false, boost
+ , enableCommandNotFound ? false
+@@ -8,16 +8,16 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "packagekit-${version}";
+-  version = "1.1.3";
++  version = "1.1.7";
  
    src = fetchFromGitHub {
-@@ -28,12 +20,6 @@ in stdenv.mkDerivation rec {
-   propagatedBuildInputs = [ gtk3 ];
-   mesonFlags = [ "-Denable-rpm=false" "-Denable-stemmer=false" "-Denable-dep11=false" ];
+     owner = "hughsie";
+     repo = "PackageKit";
+     rev = "PACKAGEKIT_${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "150mpar7bhlvwfpwsr6zrjn3yggvklzr6nlhk0shaxnrfkfxvvb6";
++    sha256 = "076rrczmyhapj87pxqldsar5pbz4mid6cm9l1n91zh2q403chdkb";
+   };
  
--  postFixup = ''
--    for elf in "$out"/bin/* "$out"/lib/*.so; do
--      patchelf --set-rpath '${rpath}':"$out/lib" "$elf"
--    done
--  '';
--
-   meta = with stdenv.lib; {
-     description = "Objects and helper methods to read and write AppStream metadata";
-     homepage    = https://github.com/hughsie/appstream-glib;
+-  buildInputs = [ glib polkit systemd python gobjectIntrospection vala_0_23 ]
++  buildInputs = [ glib polkit systemd python gobjectIntrospection vala_0_38 ]
+                   ++ lib.optional enableBashCompletion bash-completion;
+   propagatedBuildInputs = [ sqlite nix boost ];
+   nativeBuildInputs = [ intltool pkgconfig autoreconfHook autoconf-archive gtk_doc ];
