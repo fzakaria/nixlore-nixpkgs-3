@@ -1,27 +1,30 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electrum: add support for LedgerHQ hardware wallet
-Date: Thu, 12 Oct 2017 18:12:05 +0000
-Message-ID: <30347.rc144368243@nixpkgs.nixlore.dev>
-In-Reply-To: <30347.rc144360305@nixpkgs.nixlore.dev>
-References: <30347@nixpkgs.nixlore.dev> <30347.rc144360305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages: default to 4.04
+Date: Thu, 12 Oct 2017 18:22:08 +0000
+Message-ID: <30362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30347#discussion_r144368243
-X-GitHub-Login: k0001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30362
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/btchip/default.nix b/pkgs/development/python-modules/btchip/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  name = "${pname}-${version}";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "16g9l3rpxpvvkdx08mgy0ligvsfcpzdrh4hplj104cpprrbsqd6v";
-> +  };
-> +
-> +  buildInputs = [ hidapi pyscard ecdsa ];
 
-@FRidh there are definitely references to these three libraries in the `btchip` code.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distribution
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30362
+base-commit: 11efabe29c5468b6bfdaa42ef31209dc9276b684
