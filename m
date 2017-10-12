@@ -1,62 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_15/46]_spice=5Fgtk:_0.33_=E2=86=92_0.34?=
-Date: Thu, 12 Oct 2017 22:08:14 +0000
-Message-ID: <30371.patch.846608238df2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_16/46]_libxkbcommon:_0.7.1_=E2=86=92_0.7.2?=
+Date: Thu, 12 Oct 2017 22:08:15 +0000
+Message-ID: <30371.patch.a443311dfc91@nixpkgs.nixlore.dev>
 In-Reply-To: <30371@nixpkgs.nixlore.dev>
 References: <30371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371/commits/846608238df2f9551efcb1d772f29de0c3991a1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371/commits/a443311dfc91d07347ef3d15323554300214e7d8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/spice-gtk/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/libxkbcommon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
-index 240de378afc7..080dbc4510dd 100644
---- a/pkgs/development/libraries/spice-gtk/default.nix
-+++ b/pkgs/development/libraries/spice-gtk/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, spice_protocol, intltool, celt_0_5_1
-+{ stdenv, fetchurl, pkgconfig, spice_protocol, gettext, celt_0_5_1
- , openssl, libpulseaudio, pixman, gobjectIntrospection, libjpeg_turbo, zlib
- , cyrus_sasl, python2Packages, autoreconfHook, usbredir, libsoup
- , gtk3, epoxy }:
-@@ -8,11 +8,11 @@ with stdenv.lib;
- let
-   inherit (python2Packages) python pygtk;
- in stdenv.mkDerivation rec {
--  name = "spice-gtk-0.33";
-+  name = "spice-gtk-0.34";
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index fd61ae840284..e730cc6eaabf 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, yacc, flex, xkeyboard_config, libxcb, libX11 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libxkbcommon-0.7.1";
++  name = "libxkbcommon-0.7.2";
  
    src = fetchurl {
-     url = "http://www.spice-space.org/download/gtk/${name}.tar.bz2";
--    sha256 = "0fdgx9k4vgmasp8i2n0swrkapq8f212igcg7wsgvr3mbhsvk7bvx";
-+    sha256 = "1vknp72pl6v6nf3dphhwp29hk6gv787db2pmyg4m312z2q0hwwp9";
+     url = "http://xkbcommon.org/download/${name}.tar.xz";
+-    sha256 = "ba59305d2e19e47c27ea065c2e0df96ebac6a3c6e97e28ae5620073b6084e68b";
++    sha256 = "1n5rv5n210kjnkyrvbh04gfwaa7zrmzy1393p8nyqfw66lkxr918";
    };
  
-   buildInputs = [
-@@ -20,7 +20,7 @@ in stdenv.mkDerivation rec {
-     libjpeg_turbo zlib cyrus_sasl python pygtk usbredir gtk3 epoxy
-   ];
- 
--  nativeBuildInputs = [ pkgconfig intltool libsoup autoreconfHook ];
-+  nativeBuildInputs = [ pkgconfig gettext libsoup autoreconfHook ];
- 
-   NIX_CFLAGS_COMPILE = "-fno-stack-protector";
- 
-@@ -29,10 +29,6 @@ in stdenv.mkDerivation rec {
-           --replace '=codegendir pygtk-2.0' '=codegendir pygobject-2.0'
-   '';
- 
--  preConfigure = ''
--    intltoolize -f
--  '';
--
-   configureFlags = [
-     "--disable-maintainer-mode"
-     "--with-gtk3"
+   outputs = [ "out" "dev" ];
