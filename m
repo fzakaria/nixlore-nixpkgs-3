@@ -1,38 +1,22 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't override haskellPackages.binary
-Date: Thu, 12 Oct 2017 15:45:20 +0000
-Message-ID: <30355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] home-manager:init at 2017-10-11
+Date: Thu, 12 Oct 2017 15:48:40 +0000
+Message-ID: <30330.rc144331121@nixpkgs.nixlore.dev>
+In-Reply-To: <30330.patch.74a2c4a141ec@nixpkgs.nixlore.dev>
+References: <30330@nixpkgs.nixlore.dev> <30330.patch.74a2c4a141ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30355
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30330#discussion_r144331121
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/misc/home-manager/default.nix b/pkgs/applications/misc/home-manager/default.nix
+> @@ -0,0 +1,51 @@
+> +#Taken directly from
+> +#https://github.com/rycee/home-manager/blob/9c1b3735b402346533449efc741f191d6ef578dd/home-manager/default.nix
+> +
+> +{ pkgs
 
-Trying to override `binary` in `haskellPackages` causes an infinite recursion error.
-
-### Steps to reproduce
-Create a `default.nix` with the following content:
-```nix
-let
-  haskellPackages = (import <nixpkgs> {}).haskellPackages.override {
-    overrides = self: super: {
-      binary = super.callHackage "binary" "0.8.5.1" {};
-    };
-  };
-in haskellPackages.ghcWithPackages (self: [ self.binary ])
-```
-and run `nix-build default.nix --show-trace`
-
-## Technical details
-
-* System: Ubuntu 16.04.3 LTS
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: 17.09.1547.2231575a7d
-* Sandboxing enabled: no
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30355
+The arguments should be made more "standard". I.e., instead of pulling everything from `pkgs`, should include `stdenv`, `fetchFromGitHub`, `bash`, `coreutils`, etc. here.
