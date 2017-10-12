@@ -1,19 +1,15 @@
-From: "casey" <casey@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: bytecode in /bin
-Date: Thu, 12 Oct 2017 03:27:29 +0000
-Message-ID: <29896.c336010599@nixpkgs.nixlore.dev>
-In-Reply-To: <29896@nixpkgs.nixlore.dev>
-References: <29896@nixpkgs.nixlore.dev>
+Subject: Re: [Rust] How to package crate without Cargo.lock
+Date: Thu, 12 Oct 2017 05:41:39 +0000
+Message-ID: <29981.c336026477@nixpkgs.nixlore.dev>
+In-Reply-To: <29981@nixpkgs.nixlore.dev>
+References: <29981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29896#issuecomment-336010599
-X-GitHub-Login: casey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29981#issuecomment-336026477
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently testing a patch, but it looks like it rebuilds the world so it'll take a while before I can actually submit a PR.
-
-But in the mean time, does this look right to you?
-
-https://github.com/casey/nixpkgs/commit/720dc76b741a36b324ea894cb7a7aef5136a0594
+So this is a wrong assumption by `buildRustPackage`, which expects the Cargo.lock in the same directory. At the moment only one top-level `Cargo.toml` and a corresponding `Cargo.lock` file is supported.
