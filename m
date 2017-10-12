@@ -1,40 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/46] telepathy_glib: cleanup
-Date: Thu, 12 Oct 2017 22:08:40 +0000
-Message-ID: <30371.patch.e14e705d82fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/46] gnome3.dconf: cleanup
+Date: Thu, 12 Oct 2017 22:08:41 +0000
+Message-ID: <30371.patch.de0cede48167@nixpkgs.nixlore.dev>
 In-Reply-To: <30371@nixpkgs.nixlore.dev>
 References: <30371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371/commits/e14e705d82fe483e31410ce9877b7485bb51cb8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371/commits/de0cede481674d09020bde097b2504e987b5e1d5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/telepathy/glib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome-3/core/dconf/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/telepathy/glib/default.nix b/pkgs/development/libraries/telepathy/glib/default.nix
-index ec26c9f567b5..fffe677f6a71 100644
---- a/pkgs/development/libraries/telepathy/glib/default.nix
-+++ b/pkgs/development/libraries/telepathy/glib/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, dbus_glib, glib, python2, pkgconfig, libxslt
--, gobjectIntrospection, valaSupport ? true, vala_0_23, glibcLocales }:
-+, gobjectIntrospection, valaSupport ? true, vala_0_38, glibcLocales }:
+diff --git a/pkgs/desktops/gnome-3/core/dconf/default.nix b/pkgs/desktops/gnome-3/core/dconf/default.nix
+index 402c6c1c355e..130e8255edca 100644
+--- a/pkgs/desktops/gnome-3/core/dconf/default.nix
++++ b/pkgs/desktops/gnome-3/core/dconf/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, vala_0_32, libxslt, pkgconfig, glib, dbus_glib, gnome3
++{ stdenv, fetchurl, vala, libxslt, pkgconfig, glib, dbus_glib, gnome3
+ , libxml2, intltool, docbook_xsl_ns, docbook_xsl, makeWrapper }:
  
- stdenv.mkDerivation rec {
-   name = "telepathy-glib-0.24.1";
-@@ -13,8 +13,8 @@ stdenv.mkDerivation rec {
-   LC_ALL = "en_US.UTF-8";
-   propagatedBuildInputs = [dbus_glib glib gobjectIntrospection];
+ let
+@@ -15,9 +15,8 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "lib" "dev" ];
  
 -  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ libxslt glibcLocales python2 ] ++ stdenv.lib.optional valaSupport vala_0_23;
-+  nativeBuildInputs = [ pkgconfig libxslt ] ++ stdenv.lib.optional valaSupport vala_0_38;
-+  buildInputs = [ glibcLocales python2 ];
+-  buildInputs = [ vala_0_32 libxslt glib dbus_glib gnome3.gtk libxml2
+-                  intltool docbook_xsl docbook_xsl_ns makeWrapper ];
++  nativeBuildInputs = [ vala pkgconfig intltool libxslt libxml2 docbook_xsl docbook_xsl_ns makeWrapper ];
++  buildInputs = [ glib dbus_glib ];
  
-   preConfigure = ''
-     substituteInPlace telepathy-glib/telepathy-glib.pc.in --replace Requires.private Requires
+   postConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace client/Makefile \
