@@ -1,35 +1,33 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] profanity: enable python and gpg support, parallel builds and enforcement of enabled features
-Date: Thu, 12 Oct 2017 20:15:10 +0000
-Message-ID: <30366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] profanity: enable parallel build
+Date: Thu, 12 Oct 2017 20:15:11 +0000
+Message-ID: <30366.patch.eb31aec16e77@nixpkgs.nixlore.dev>
+In-Reply-To: <30366@nixpkgs.nixlore.dev>
+References: <30366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30366/commits/eb31aec16e77798619ebf7b515c4fd26da28ec9d
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Enabling python and gpg support, parallel builds and enforcement of enabled features.
-
-If wanted, I can split up the PR or squash commits as needed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/profanity/default.nix        | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30366
-base-commit: 27b7192726e565b463fd5af74842a6d0287fec48
+diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+index 79fb9b5c7f92..b8cd292b6cae 100644
+--- a/pkgs/applications/networking/instant-messengers/profanity/default.nix
++++ b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+@@ -21,7 +21,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1f7ylw3mhhnii52mmk40hyc4kqhpvjdr3hmsplzkdhsfww9kflg3";
+   };
+ 
++  enableParallelBuilding = true;
++
+   nativeBuildInputs = [ pkgconfig ];
++
+   buildInputs = [
+     readline libuuid libmesode
+     glib openssl expat ncurses libotr curl
