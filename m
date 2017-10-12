@@ -1,31 +1,22 @@
 From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] home-manager:init at 2017-10-11
-Date: Thu, 12 Oct 2017 15:29:32 +0000
-Message-ID: <30330.rc144325309@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2017 15:32:43 +0000
+Message-ID: <30330.rc144326286@nixpkgs.nixlore.dev>
 In-Reply-To: <30330.patch.74a2c4a141ec@nixpkgs.nixlore.dev>
 References: <30330@nixpkgs.nixlore.dev> <30330.patch.74a2c4a141ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30330#discussion_r144325309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30330#discussion_r144326286
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/home-manager/default.nix b/pkgs/applications/misc/home-manager/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    substituteInPlace $out/bin/home-manager \
-> +      --subst-var-by bash "${pkgs.bash}" \
-> +      --subst-var-by coreutils "${pkgs.coreutils}" \
-> +      --subst-var-by less "${pkgs.less}" \
-> +      --subst-var-by MODULES_PATH '${modulesPathStr}' \
-> +      --subst-var-by HOME_MANAGER_EXPR_PATH "${dot}.nix"
-> +
-> +    wrapProgram $out/bin/home-manager --prefix NIX_PATH : home-manager=${src}/modules
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1115,6 +1115,8 @@ with pkgs;
+>  
+>    hid-listen = callPackage ../tools/misc/hid-listen { };
+>  
+> +  home-manager = callPackage ../applications/misc/home-manager {};
 
-Instead of setting `NIX_PATH` here could set
-```
---subst-var-by MODULES_PATH '${if modulesPath == null then "${src}/modules" else modulesPath}'
-```
-above. Then a user could override the path to the modules, if they want, but by default it should use the downloaded ones.
+I think Home Manager would be [considered](https://nixos.org/nixpkgs/manual/#sec-hierarchy) a tool rather than an application since it is not intended for interactive use.
