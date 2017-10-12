@@ -1,31 +1,15 @@
-From: "Harmen" <alicebob@lijzij.de>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: use absolute dir in getGoDirs()
-Date: Thu, 12 Oct 2017 13:53:27 +0000
-Message-ID: <30350.patch.6cae9e71273f@nixpkgs.nixlore.dev>
-In-Reply-To: <30350@nixpkgs.nixlore.dev>
-References: <30350@nixpkgs.nixlore.dev>
+Subject: Re: The developPackage function generates a different hash every time
+Date: Thu, 12 Oct 2017 14:12:44 +0000
+Message-ID: <30331.c336149839@nixpkgs.nixlore.dev>
+In-Reply-To: <30331@nixpkgs.nixlore.dev>
+References: <30331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30350/commits/6cae9e71273fa95304a72e10e9a4ae64a50191a2
-X-GitHub-Login: alicebob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30331#issuecomment-336149839
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/go-modules/generic/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index 5a1a0eb52eb3..500fb8f76cb0 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -140,7 +140,7 @@ go.stdenv.mkDerivation (
-       if [ -n "$subPackages" ]; then
-         echo "$subPackages" | sed "s,\(^\| \),\1$goPackagePath/,g"
-       else
--        pushd go/src >/dev/null
-+        pushd "$NIX_BUILD_TOP/go/src" >/dev/null
-         find "$goPackagePath" -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort | uniq
-         popd >/dev/null
-       fi
+Could this be related to the `./result` symlink that `nix-build` leaves behind and `src` being set to `./.` which would cause the source to change every time `nix-build` is invoked? @mightybyte do you see rebuilds if you manually remove `./result` before re-running `nix-build` or run the builds with `nix-build --no-out-link`?
