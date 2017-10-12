@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: allow compilers to specify unsupported hardening modes
-Date: Thu, 12 Oct 2017 21:55:45 +0000
-Message-ID: <29483.c336285320@nixpkgs.nixlore.dev>
-In-Reply-To: <29483@nixpkgs.nixlore.dev>
-References: <29483@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixcloud.email:_a_simple_yet_powerful_abstracti?= =?utf-8?q?on_for_a_basic_mailser=E2=80=A6?=
+Date: Thu, 12 Oct 2017 22:10:56 +0000
+Message-ID: <29366.c336289954@nixpkgs.nixlore.dev>
+In-Reply-To: <29366@nixpkgs.nixlore.dev>
+References: <29366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29483#issuecomment-336285320
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29366#issuecomment-336289954
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not a mass rebuild, only few old compilers affected. Can we merge?
+@qknight  could you link to the repo when it's ready?
