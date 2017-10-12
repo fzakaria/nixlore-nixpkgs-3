@@ -1,17 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] plasma: 5.10.5 -> 5.11.1
-Date: Thu, 12 Oct 2017 11:51:53 +0000
-Message-ID: <30305.c336105166@nixpkgs.nixlore.dev>
-In-Reply-To: <30305@nixpkgs.nixlore.dev>
-References: <30305@nixpkgs.nixlore.dev>
+Subject: Re: Rabbit MQ management UI is not accessing when running with nixos 17.09 + docker 17.09
+Date: Thu, 12 Oct 2017 11:51:56 +0000
+Message-ID: <30289.c336105182@nixpkgs.nixlore.dev>
+In-Reply-To: <30289@nixpkgs.nixlore.dev>
+References: <30289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30305#issuecomment-336105166
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30289#issuecomment-336105182
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'll check this out in a bit.
-
-Regarding `plasma-vault`, have you checked that it works with `encfs`?
+Can you just let it sit for 5 minutes and then try?
+This may just be a timing thing rather than it not working at all... (which could be due to a large variety of things, including those warnings you cited)
