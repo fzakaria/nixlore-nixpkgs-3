@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Thu, 12 Oct 2017 14:31:31 +0000
-Message-ID: <30088.c336155434@nixpkgs.nixlore.dev>
-In-Reply-To: <30088@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: clean up wifi firmware & default kernel modules
+Date: Thu, 12 Oct 2017 14:32:02 +0000
+Message-ID: <30172.merged.1507818722@nixpkgs.nixlore.dev>
+In-Reply-To: <30172@nixpkgs.nixlore.dev>
+References: <30172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#issuecomment-336155434
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30172
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-basically we need a cargo2nix program that takes the Cargo.lock as an input and outputs nix code. bonus points for not doing any network access. If that works then we can load the generated nix recursively (although it might have some implications on the binary cache)
+Merged into master as e13d0c3435a60e6873cb639291f1ed52de59da73.
