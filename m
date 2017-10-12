@@ -1,27 +1,26 @@
 From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add postgis 2.4.0
-Date: Thu, 12 Oct 2017 11:02:15 +0000
-Message-ID: <30321.rc144256345@nixpkgs.nixlore.dev>
+Date: Thu, 12 Oct 2017 11:03:15 +0000
+Message-ID: <30321.rc144256538@nixpkgs.nixlore.dev>
 In-Reply-To: <30321.patch.8dcaa5b31316@nixpkgs.nixlore.dev>
 References: <30321@nixpkgs.nixlore.dev> <30321.patch.8dcaa5b31316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30321#discussion_r144256345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30321#discussion_r144256538
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgis.nix b/nixos/tests/postgis.nix
-> @@ -9,15 +9,15 @@ import ./make-test.nix ({ pkgs, ...} : {
-> [...]
-> -          CREATE ROLE postgres WITH superuser login createdb;
-> -          '';
-> -          };
-> +            extraPlugins = [ (pkgs.postgis.override { postgresql = mypg; }).v_2_4_0 ];
-> +            #initialScript =  pkgs.writeText "postgresql-init.sql"
-> +            #''
-> +            #CREATE ROLE postgres WITH superuser login createdb;
-> +            #'';
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -303,6 +303,7 @@ in rec {
+>    #tests.panamax = hydraJob (import tests/panamax.nix { system = "x86_64-linux"; });
+>    tests.peerflix = callTest tests/peerflix.nix {};
+>    tests.postgresql = callSubTests tests/postgresql.nix {};
+> +  tests.postgis = callTest tests/postgis.nix { system = "x86_64-linux"; };
 
-I think those lines can be completly removed singe they are not necessary anymore.
+Do you have any particular reason to restrict to "x86_64" ? Why not letting it open:
+
+```
+tests.postgis = callTest tests/postgis.nix {};
+```
