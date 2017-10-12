@@ -1,19 +1,15 @@
-From: "esthermations" <esthermations@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling IBus doesn't put ibus-setup in $PATH
-Date: Thu, 12 Oct 2017 10:02:55 +0000
-Message-ID: <30265.c336082216@nixpkgs.nixlore.dev>
-In-Reply-To: <30265@nixpkgs.nixlore.dev>
-References: <30265@nixpkgs.nixlore.dev>
+Subject: Re: Radeon issue with latest kernel?
+Date: Thu, 12 Oct 2017 10:07:29 +0000
+Message-ID: <30188.c336083315@nixpkgs.nixlore.dev>
+In-Reply-To: <30188@nixpkgs.nixlore.dev>
+References: <30188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30265#issuecomment-336082216
-X-GitHub-Login: esthermations
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30188#issuecomment-336083315
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, IBus is a platform for input methods for non-English languages like Chinese, Japanese, etc. It allows users to type those languages using a standard English keyboard. 
-
-Obviously it can't know which language you will want to use out-of-the-box, so users need to configure it to their liking, and ibus-setup is how you do that. It doesn't have an editable config file, as far as I can tell.
-
-So something will have to be figured out here -- IBus without ibus-setup is essentially useless, even if it does build. Currently, it's a digital paperweight.
+I didn't really expect the build-time Mesa to make a difference either, but it does! Rebuilding my entire system with `mesa-17.2.2` fixed the problem for me.
