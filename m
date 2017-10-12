@@ -1,59 +1,62 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.compton: add `opacityRules` option
-Date: Thu, 12 Oct 2017 19:15:37 +0000
-Message-ID: <30364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.compton: add `opacityRules` option
+Date: Thu, 12 Oct 2017 19:15:38 +0000
+Message-ID: <30364.patch.4b50d543bdfd@nixpkgs.nixlore.dev>
+In-Reply-To: <30364@nixpkgs.nixlore.dev>
+References: <30364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30364/commits/4b50d543bdfd93abf39ee2d5e827719627d84202
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A true hacker requires a transparent terminal ;)
-
-Furthermore I'd love to have this configurable using the `services.compton` module.
-
-To test the change I built the following test VM:
-``` nix
-{
-  compton = { pkgs, ... }: {
-    users.extraUsers.vm = {
-      isNormalUser = true;
-      password = "vm";
-    };
-    environment.systemPackages = [ pkgs.google-chrome ];
-    services.xserver = {
-      enable = true;
-      windowManager.i3.enable = true;
-      windowManager.default = "i3";
-    };
-    services.compton = {
-      enable = true;
-      opacityRules = [ "70:class_g = 'Google-chrome'" ];
-    };
-    nixpkgs.config.allowUnfree = true;
-  };
-}
-```
-This makes `google-chrome` transparent in the VM.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/compton.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30364
-base-commit: a25ded05d86830d3e23823da9b527ae6a4355f2e
+diff --git a/nixos/modules/services/x11/compton.nix b/nixos/modules/services/x11/compton.nix
+index 56bc66b71796..42ceeb819806 100644
+--- a/nixos/modules/services/x11/compton.nix
++++ b/nixos/modules/services/x11/compton.nix
+@@ -7,7 +7,12 @@ let
+ 
+   cfg = config.services.compton;
+ 
+-  configFile = pkgs.writeText "compton.conf"
++  configFile = let
++    opacityRules = optionalString (length cfg.opacityRules != 0)
++      (concatStringsSep "\n"
++        (map (a: "opacity-rule = [ \"${a}\" ];") cfg.opacityRules)
++      );
++  in pkgs.writeText "compton.conf"
+     (optionalString cfg.fade ''
+       # fading
+       fading = true;
+@@ -30,7 +35,9 @@ let
+       active-opacity   = ${cfg.activeOpacity};
+       inactive-opacity = ${cfg.inactiveOpacity};
+       menu-opacity     = ${cfg.menuOpacity};
+-      
++
++      ${opacityRules}
++
+       # other options
+       backend = ${toJSON cfg.backend};
+       vsync = ${toJSON cfg.vSync};
+@@ -155,6 +162,14 @@ in {
+       '';
+     };
+ 
++    opacityRules = mkOption {
++      type = types.listOf types.str;
++      default = [];
++      description = ''
++        Opacity rules to be handled by compton.
++      '';
++    };
++
+     backend = mkOption {
+       type = types.str;
+       default = "glx";
