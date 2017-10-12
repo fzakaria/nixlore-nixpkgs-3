@@ -1,27 +1,16 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] home-manager:init at 2017-10-11
-Date: Thu, 12 Oct 2017 15:49:03 +0000
-Message-ID: <30330.rc144331246@nixpkgs.nixlore.dev>
-In-Reply-To: <30330.patch.74a2c4a141ec@nixpkgs.nixlore.dev>
-References: <30330@nixpkgs.nixlore.dev> <30330.patch.74a2c4a141ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electrum: add support for LedgerHQ hardware wallet
+Date: Thu, 12 Oct 2017 16:01:38 +0000
+Message-ID: <30347.c336183824@nixpkgs.nixlore.dev>
+In-Reply-To: <30347@nixpkgs.nixlore.dev>
+References: <30347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30330#discussion_r144331246
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30347#issuecomment-336183824
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/home-manager/default.nix b/pkgs/applications/misc/home-manager/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  modulesPathStr = if modulesPath == null then "" else modulesPath;
-> +
-> +in
-> +
-> +pkgs.stdenv.mkDerivation rec{
-> +  name = "home-manager-${version}";
-> +  version="2017-10-11";
-
-Should have spaces around `=`.
+Is it necessary to add this plugin for each electrum-instance even if the majority won't use it? I feel quite uncomfortable to add unnecessary plugins in a Bitcoin-client.
+Perhaps you can disable it by default and let the user enable it by overriding a list of additional plugins?
