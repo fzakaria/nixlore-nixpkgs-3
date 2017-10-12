@@ -1,15 +1,15 @@
-From: "RemiDesgrange" <RemiDesgrange@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add postgis 2.4.0
-Date: Thu, 12 Oct 2017 09:09:23 +0000
-Message-ID: <30321.c336068889@nixpkgs.nixlore.dev>
-In-Reply-To: <30321@nixpkgs.nixlore.dev>
-References: <30321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: 2016 -> 2017
+Date: Thu, 12 Oct 2017 09:25:37 +0000
+Message-ID: <30332.c336072952@nixpkgs.nixlore.dev>
+In-Reply-To: <30332@nixpkgs.nixlore.dev>
+References: <30332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30321#issuecomment-336068889
-X-GitHub-Login: RemiDesgrange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30332#issuecomment-336072952
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hum postgresql doesn't seems it want to start. But on my machine the `test/postgresql.nix` doesn't work either
+I wanted to test this and checked out the pull request, but I can't get scheme-full to evaluate. Breaks with `error: stack overflow (possible infinite recursion)`.
