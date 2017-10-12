@@ -1,35 +1,38 @@
 From: "Shaun Sharples" <shaun.sharples@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] plex: 1.9.2 -> 1.9.5
-Date: Thu, 12 Oct 2017 16:57:16 +0000
-Message-ID: <30356.patch.ce7fd937c150@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Fix warning about unknown escape sequences
+Date: Thu, 12 Oct 2017 16:57:17 +0000
+Message-ID: <30356.patch.caee93f3d40f@nixpkgs.nixlore.dev>
 In-Reply-To: <30356@nixpkgs.nixlore.dev>
 References: <30356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30356/commits/ce7fd937c150b415cf6092051e6e3e503261ae7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30356/commits/caee93f3d40f8cd2e5db537fb9082649c6cf655e
 X-GitHub-Login: bflyblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+systemd warns about:
 
-diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-index 317466897194..fa944f5fd26d 100644
---- a/pkgs/servers/plex/default.nix
-+++ b/pkgs/servers/plex/default.nix
-@@ -6,9 +6,9 @@
- let
-   plexPass = throw "Plex pass has been removed at upstream's request; please unset nixpkgs.config.plex.pass";
-   plexpkg = if enablePlexPass then plexPass else {
--    version = "1.9.2.4285";
--    vsnHash = "9f65b88ae";
--    sha256 = "0rz53kb4r32s734jhb3n65dcmb0mylhb6wcqinp0dg8w39ncv571";
-+    version = "1.9.5.4339";
-+    vsnHash = "46276db8d";
-+    sha256 = "09zc2wfpvan2j9h88x1f57lpfiqvml2m5m2azhphi4hb31sd3hch";
-   };
- 
- in stdenv.mkDerivation rec {
+Ignoring unknown escape sequences: "/nix/store/8f0l1w9g7iv2gz63xzsxfl66ri1cfbkl-plex-1.9.5.4339/usr/lib/plexmediaserver/Plex\ Media\ Server
+
+From a discussion on the forums it seems the 'sh -c' is not needed:
+
+https://forums.plex.tv/discussion/216757/ubuntu-16-04-executable-path-contains-special-characters-error-with-systemd
+---
+ nixos/modules/services/misc/plex.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/plex.nix b/nixos/modules/services/misc/plex.nix
+index e37b486375bd..46221ace3084 100644
+--- a/nixos/modules/services/misc/plex.nix
++++ b/nixos/modules/services/misc/plex.nix
+@@ -137,7 +137,7 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         PermissionsStartOnly = "true";
+-        ExecStart = "/bin/sh -c ${cfg.package}/usr/lib/plexmediaserver/Plex\\ Media\\ Server";
++        ExecStart = "\"${cfg.package}/usr/lib/plexmediaserver/Plex Media Server\"";
+         KillSignal = "SIGQUIT";
+         Restart = "on-failure";
+       };
