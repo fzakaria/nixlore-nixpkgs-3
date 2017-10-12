@@ -1,63 +1,17 @@
-From: "AttilaVM" <AttilaVM@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PythonMagick can't be imported after installation.
-Date: Thu, 12 Oct 2017 17:09:36 +0000
-Message-ID: <30357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electrum: add support for LedgerHQ hardware wallet
+Date: Thu, 12 Oct 2017 17:09:41 +0000
+Message-ID: <30347.c336202954@nixpkgs.nixlore.dev>
+In-Reply-To: <30347@nixpkgs.nixlore.dev>
+References: <30347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30357
-X-GitHub-Login: AttilaVM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30347#issuecomment-336202954
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@joachifm fixed.
 
-Even so  PythonMagick is installed it can not be imported as a module.
-
-### Steps to reproduce
-
-My default.nix:
-```
-with import <nixpkgs> {};
-
-stdenv.mkDerivation rec {
-  name = "multiscale";
-  shellHook = ''
-    echo -e "\e[32mMultiscale envioronment  \e[0m"
-'';
-  env = buildEnv { name = name; paths = buildInputs; };
-  buildInputs = [
-    git
-    pythonmagick
-    imagemagick
-    (python35.withPackages (pkgs:
-      [ pkgs.docopt
-        pkgs.magic
-  ]))
-  ];
-}
-
-```
-Type _nix-shell_ command in the directory, where the default.nix resides.
-
-Open a python3.5 console and type
-
-`import PythonMagick`
-
-which will lead to the following error:
-```
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ImportError: No module named 'PythonMagick'
-```
-I know that PythonMagick was installed like an application instead of a library however this is the only way to install it.
-
-## Technical details
-
-* System:  17.03.1904.09b9f7e7c4 (Gorilla)
-* Nix version:   1.11.14
-* Nixpkgs version: 18.03pre117581.9b177399c4
-* Sandboxing enabled: True
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30357
+@geistesk I don't know. An argument can be made in favor of having a fully functional Electrum out of the box. `btchip` doesn't have that many dependencies anyway, so the number of dependencies is presumably not a problem. Without `btchip`, the current situation is that if you try to link a hardware wallet from Electrum it just fails without any useful error message.
