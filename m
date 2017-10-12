@@ -1,35 +1,68 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sddm-kcm: init at 5.10.5
-Date: Thu, 12 Oct 2017 15:10:24 +0000
-Message-ID: <30354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sddm-kcm: init at 5.10.5
+Date: Thu, 12 Oct 2017 15:10:25 +0000
+Message-ID: <30354.patch.37172d2b74a1@nixpkgs.nixlore.dev>
+In-Reply-To: <30354@nixpkgs.nixlore.dev>
+References: <30354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30354/commits/37172d2b74a1fe9f42fbcea3c5088a6309008bbd
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to see if a custom theme was being detected properly, so I packaged this. It is however for all other purposes completely pointless as it tries to change ```/etc/sddm.conf``` which is obviously read-only.
-
-@ttuegel - what do you think? Merge or throw away?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/plasma-5/default.nix  |  1 +
+ pkgs/desktops/plasma-5/sddm-kcm.nix | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 +-
+ 3 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/desktops/plasma-5/sddm-kcm.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30354
-base-commit: e13d0c3435a60e6873cb639291f1ed52de59da73
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+index a962d3054f81..2bb4b7deceff 100644
+--- a/pkgs/desktops/plasma-5/default.nix
++++ b/pkgs/desktops/plasma-5/default.nix
+@@ -137,6 +137,7 @@ let
+       plasma-workspace-wallpapers = callPackage ./plasma-workspace-wallpapers.nix {};
+       polkit-kde-agent = callPackage ./polkit-kde-agent.nix {};
+       powerdevil = callPackage ./powerdevil.nix {};
++      sddm-kcm = callPackage ./sddm-kcm.nix {};
+       startkde = callPackage ./startkde {};
+       systemsettings = callPackage ./systemsettings.nix {};
+     };
+diff --git a/pkgs/desktops/plasma-5/sddm-kcm.nix b/pkgs/desktops/plasma-5/sddm-kcm.nix
+new file mode 100644
+index 000000000000..65912083a4cf
+--- /dev/null
++++ b/pkgs/desktops/plasma-5/sddm-kcm.nix
+@@ -0,0 +1,16 @@
++{
++  mkDerivation, extra-cmake-modules, shared_mime_info,
++  libpthreadstubs, libXcursor, libXdmcp,
++  qtquickcontrols2, qtx11extras,
++  karchive, ki18n, kio, knewstuff
++}:
++
++mkDerivation {
++  name = "sddm-kcm";
++  nativeBuildInputs = [ extra-cmake-modules shared_mime_info ];
++  buildInputs = [
++    libpthreadstubs libXcursor libXdmcp
++    qtquickcontrols2 qtx11extras
++    karchive ki18n kio knewstuff
++  ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8582966e81dc..c381cfe130f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18217,7 +18217,7 @@ with pkgs;
+     kinfocenter kmenuedit kscreen kscreenlocker ksshaskpass ksysguard
+     kwallet-pam kwayland-integration kwin kwrited milou oxygen plasma-desktop
+     plasma-integration plasma-nm plasma-pa plasma-workspace
+-    plasma-workspace-wallpapers polkit-kde-agent powerdevil startkde
++    plasma-workspace-wallpapers polkit-kde-agent powerdevil sddm-kcm startkde
+     systemsettings;
+ 
+   ### SCIENCE
