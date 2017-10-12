@@ -1,33 +1,33 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-generate-config: use mkDefault for governor
-Date: Thu, 12 Oct 2017 08:21:48 +0000
-Message-ID: <30344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-generate-config: use mkDefault for governor
+Date: Thu, 12 Oct 2017 08:21:49 +0000
+Message-ID: <30344.patch.18e3a5333264@nixpkgs.nixlore.dev>
+In-Reply-To: <30344@nixpkgs.nixlore.dev>
+References: <30344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30344/commits/18e3a5333264afe65358db34239e406c8ba2ae96
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Without mkDefault, this will conflict with the tlp module or user-set
 cpu frequency governors.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/tools/nixos-generate-config.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30344
-base-commit: ab2cc75f786c0c29d20a277d2830be36be602424
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 4ec48b773358..9dae8062be58 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -103,7 +103,7 @@ if (-e "/sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors") {
+ 
+     foreach $e (@desired_governors) {
+         if (index($governors, $e) != -1) {
+-            last if (push @attrs, "powerManagement.cpuFreqGovernor = \"$e\";");
++            last if (push @attrs, "powerManagement.cpuFreqGovernor = lib.mkDefault \"$e\";");
+         }
+     }
+ }
