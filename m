@@ -1,63 +1,35 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mailnag: use wrapGAppsHook; add icon theme
-Date: Thu, 12 Oct 2017 17:19:44 +0000
-Message-ID: <30358.patch.923b056c1058@nixpkgs.nixlore.dev>
-In-Reply-To: <30358@nixpkgs.nixlore.dev>
-References: <30358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unrar: 5.5.7 -> 5.5.8 for multiples CVEs
+Date: Thu, 12 Oct 2017 17:28:09 +0000
+Message-ID: <30359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30358/commits/923b056c105817157b82b98559f53eb7a04472df
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30359
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mailreaders/mailnag/default.nix           | 20 ++++++-------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/mailnag/default.nix b/pkgs/applications/networking/mailreaders/mailnag/default.nix
-index 383d1329f2fc..281bc690bad5 100644
---- a/pkgs/applications/networking/mailreaders/mailnag/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mailnag/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchurl, gettext, gtk3, pythonPackages
- , gdk_pixbuf, libnotify, gst_all_1
- , libgnome_keyring3, networkmanager
-+, wrapGAppsHook, gnome3
- , withGnomeKeyring ? false
- , withNetworkManager ? true
- }:
-@@ -18,27 +19,18 @@ pythonPackages.buildPythonApplication rec {
-     gettext gtk3 gdk_pixbuf libnotify gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
-     gst_all_1.gst-plugins-bad
-+    gnome3.defaultIconTheme
-   ] ++ stdenv.lib.optional withGnomeKeyring libgnome_keyring3
-     ++ stdenv.lib.optional withNetworkManager networkmanager;
- 
-+  nativeBuildInputs = [
-+    wrapGAppsHook
-+  ];
-+
-   propagatedBuildInputs = with pythonPackages; [
-     pygobject3 dbus-python pyxdg
-   ];
- 
--  preFixup = ''
--    for script in mailnag mailnag-config; do
--      wrapProgram $out/bin/$script \
--        --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
--        --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
--        --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0" \
--        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share"
--    done
--  '';
--
--  buildPhase = "";
--
--  installPhase = "python2 setup.py install --prefix=$out";
--
-   doCheck = false;
- 
-   meta = with stdenv.lib; {
+Update unrar to the last version
+
+Fixes: CVE-2017-12938, CVE-2017-12940, CVE-2017-12941, CVE-2017-12942
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30359
+base-commit: 8a957be3370dddacc2e0f6c88a45a05daf3ba866
