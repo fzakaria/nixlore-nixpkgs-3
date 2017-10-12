@@ -1,28 +1,27 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Overriding ghcWithPackages doesn't seem to work anymore
-Date: Thu, 12 Oct 2017 17:40:04 +0000
-Message-ID: <30360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electrum: add support for LedgerHQ hardware wallet
+Date: Thu, 12 Oct 2017 17:42:03 +0000
+Message-ID: <30347.rc144360305@nixpkgs.nixlore.dev>
+In-Reply-To: <30347.patch.e06861b5d5be@nixpkgs.nixlore.dev>
+References: <30347@nixpkgs.nixlore.dev> <30347.patch.e06861b5d5be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30360
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30347#discussion_r144360305
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used to override nix-shell derivations in my config.nix to add things like hlint, cabal-install, etc. to shell environments for my projects. I did it like this:
+> diff --git a/pkgs/development/python-modules/btchip/default.nix b/pkgs/development/python-modules/btchip/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  name = "${pname}-${version}";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "16g9l3rpxpvvkdx08mgy0ligvsfcpzdrh4hplj104cpprrbsqd6v";
+> +  };
+> +
+> +  buildInputs = [ hidapi pyscard ecdsa ];
 
-``` nix
-{
-  haskellPackageOverrides = self: super: {
-    ghcWithPackages = p: super.ghcWithPackages (f: p f ++ [ f.cabal-install f.hlint f.ghcid ]);
-  };
-}
-```
-
-This no longer affects shell environments and I can't figure out why.
-
-cc @peti, I think you've worked a lot on the Haskell builder
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30360
+these are not needed during runtime?
