@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: clean up wifi firmware & default kernel modules
-Date: Thu, 12 Oct 2017 14:32:02 +0000
-Message-ID: <30172.merged.1507818722@nixpkgs.nixlore.dev>
-In-Reply-To: <30172@nixpkgs.nixlore.dev>
-References: <30172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] plasma: 5.10.5 -> 5.11.1
+Date: Thu, 12 Oct 2017 14:56:16 +0000
+Message-ID: <30305.c336163260@nixpkgs.nixlore.dev>
+In-Reply-To: <30305@nixpkgs.nixlore.dev>
+References: <30305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30172
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30305#issuecomment-336163260
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e13d0c3435a60e6873cb639291f1ed52de59da73.
+@adisbladis I can't see any reason for the segmentation fault in the SDDM greeter, either. It might help if you rebuilt Qt with debugging enabled.
