@@ -1,60 +1,27 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot build i2p's wrapper when overriding jdk and jre
-Date: Fri, 13 Oct 2017 01:23:37 +0000
-Message-ID: <30378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convox: init at 20171002150509
+Date: Fri, 13 Oct 2017 01:26:49 +0000
+Message-ID: <30377.rc144448346@nixpkgs.nixlore.dev>
+In-Reply-To: <30377.patch.3f55063c2814@nixpkgs.nixlore.dev>
+References: <30377@nixpkgs.nixlore.dev> <30377.patch.3f55063c2814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30378
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30377#discussion_r144448346
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/tools/convox/default.nix b/pkgs/development/tools/convox/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  version = "20171002150509";
+> +
+> +  meta = {
+> +    homepage = https://convox.com;
+> +    description = "Open-source PaaS";
+> +    license = lib.licenses.asl20;
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +  };
 
-The following errors occurred when I tried to install `i2p`:
-
-```
-building path(s) ‘/nix/store/d097dqrar1jws3ljdwiv43ri70hkyf7f-wrapper-3.5.32’
-... ...
-building
---------------------
-Wrapper Build System
-using /tmp/nix-build-wrapper-3.5.32.drv-0/wrapper_3.5.32_src/./build.xml
---------------------
-Picked up JAVA_TOOL_OPTIONS: -Djava.home=/nix/store/s3i207v15r63g4bnx0jg7yhkw7fya178-oraclejdk-8u144/lib/openjdk/jre/
-Unable to locate tools.jar. Expected to find it in /nix/store/s3i207v15r63g4bnx0jg7yhkw7fya178-oraclejdk-8u144/lib/openjdk/jre/lib/tools.jar
-... ...
-There has been an error prior to that:
-java.lang.Error: java.io.FileNotFoundException: /nix/store/s3i207v15r63g4bnx0jg7yhkw7fya178-oraclejdk-8u144/lib/openjdk/jre/lib/tzdb.dat (No such file or directory)
-... ...
-```
-
-It is because I override `jdk` and `jre` to Oracle's implementation and [i2p's definition presumes openjdk is used](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/networking/i2p/default.nix#L13).
-
-### Steps to reproduce
-
-Add this to `configuration.nix`:
-
-```
-  nixpkgs = {
-    config = {
-      packageOverrides = pkgs: {
-        jdk = pkgs.oraclejdk8;
-        jre = pkgs.oraclejre8;
-      };
-    };
-  };
-```
-
-Add  `i2p` to `environment.systemPackages` and run `nix-rebuild switch`.
-
-## Technical details
-
-* System: 17.09.1502.19879836d1 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: 17.09.1502.19879836d1
-* Sandboxing enabled: false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30378
+A maintainer must be set.
