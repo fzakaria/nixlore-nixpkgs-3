@@ -1,23 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Fri, 13 Oct 2017 11:52:12 +0000
-Message-ID: <30088.c336430516@nixpkgs.nixlore.dev>
-In-Reply-To: <30088@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] plasma: 5.10.5 -> 5.11.1
+Date: Fri, 13 Oct 2017 12:31:15 +0000
+Message-ID: <30305.c336439375@nixpkgs.nixlore.dev>
+In-Reply-To: <30305@nixpkgs.nixlore.dev>
+References: <30305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#issuecomment-336430516
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30305#issuecomment-336439375
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 13/10/17 11:15, zimbatm wrote:
->
-> @kevincox <https://github.com/kevincox> as an example, try building
-> |nix-build -A cargo| multiple times. So far I only managed to produce
-> two different sha256 so it can be a small variation. I will try to
-> save the output to find where is the difference next time I'm working
-> on this.
->
-Ok, if I have some time this weekend I'll try to build and get some diffs.
+Sddm works on my PC with Nvidia GPU, but on my Laptop with Intel GPU is segfaults. Maybe it is somehow related to the GPU?
