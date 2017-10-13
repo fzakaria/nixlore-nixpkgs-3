@@ -1,15 +1,15 @@
-From: "frontsideair" <frontsideair@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yarn: 1.0.1 -> 1.2.0
-Date: Fri, 13 Oct 2017 06:57:54 +0000
-Message-ID: <30346.c336367388@nixpkgs.nixlore.dev>
+Date: Fri, 13 Oct 2017 07:18:59 +0000
+Message-ID: <30346.c336371391@nixpkgs.nixlore.dev>
 In-Reply-To: <30346@nixpkgs.nixlore.dev>
 References: <30346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30346#issuecomment-336367388
-X-GitHub-Login: frontsideair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30346#issuecomment-336371391
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm guess it's ready.
+nit: I see two commits. rebase perhaps?
