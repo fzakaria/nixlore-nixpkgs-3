@@ -1,22 +1,33 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "shosti" <shosti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS question: How is NIXOS_EXTRA_MODULE_PATH meant to work?
-Date: Thu, 12 Oct 2017 23:37:24 +0000
-Message-ID: <30376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] convox: init at 20171002150509
+Date: Fri, 13 Oct 2017 00:05:25 +0000
+Message-ID: <30377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30376
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30377
+X-GitHub-Login: shosti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos/lib/eval-config.nix` references `NIXOS_EXTRA_MODULE_PATH`, and sticks the import of the specified file into a list. https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/eval-config.nix#L31
+###### Motivation for this change
 
-This means you can only have one extra module inside of `extraModules`. Is this intentional? The name of `extraModules` makes me think it just got messed up at some point.
+This adds the CLI tool for [convox](https://convox.com/), which is a PaaS built on top of AWS.
 
-I was expecting to need to supply a path to a file like `nixos/modules/module-list.nix` with a list of modules. This would work if the import wasn't being wrapped in a list, like it originally was:
+###### Things done
 
-https://github.com/NixOS/nixpkgs/commit/b609ff4fcf48b2124d94bf1052c303a36c8cabf1
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30376
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30377
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
