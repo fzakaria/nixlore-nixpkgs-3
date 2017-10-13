@@ -1,27 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modsecurity: 2.9.0 -> 2.9.2
-Date: Fri, 13 Oct 2017 19:17:44 +0000
-Message-ID: <30349.rc144636916@nixpkgs.nixlore.dev>
-In-Reply-To: <30349.patch.90594b8f52dc@nixpkgs.nixlore.dev>
-References: <30349@nixpkgs.nixlore.dev> <30349.patch.90594b8f52dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babl: 1.2.8 -> 1.3.4
+Date: Fri, 13 Oct 2017 19:18:11 +0000
+Message-ID: <30328.merged.1507922291@nixpkgs.nixlore.dev>
+In-Reply-To: <30328@nixpkgs.nixlore.dev>
+References: <30328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30349#discussion_r144636916
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30328
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/modsecurity/default.nix b/pkgs/tools/security/modsecurity/default.nix
-> @@ -1,35 +1,43 @@
-> [...]
-> +    --enable-static
-> +    --with-curl=${curl.dev}
-> +    --with-apxs=${apacheHttpd.dev}/bin/apxs
-> +    --with-pcre=${pcre.dev}
-> +    --with-apr=${apr.dev}
-> +    --with-apu=${aprutil.dev}/bin/apu-1-config
-> +    --with-libxml=${libxml2.dev}
-> +    --with-lua=${luaValue}
-
-Is this supposed to be `--with-lua=no` to disable it?
+Merged into master as 662e96144a32c1a0c2cbf31a81c68e74d8301df8.
