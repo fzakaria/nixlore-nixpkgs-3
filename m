@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn: 1.0.1 -> 1.2.0
-Date: Fri, 13 Oct 2017 10:23:51 +0000
-Message-ID: <30346.c336413743@nixpkgs.nixlore.dev>
-In-Reply-To: <30346@nixpkgs.nixlore.dev>
-References: <30346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expect: update website URL
+Date: Fri, 13 Oct 2017 11:05:29 +0000
+Message-ID: <30381.merged.1507892729@nixpkgs.nixlore.dev>
+In-Reply-To: <30381@nixpkgs.nixlore.dev>
+References: <30381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30346#issuecomment-336413743
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30381
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+Merged into master as 47d8cd9b6768436848ba3933b8079be12de8afa1.
