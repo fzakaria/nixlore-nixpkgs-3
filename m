@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Fri, 13 Oct 2017 10:15:39 +0000
-Message-ID: <30088.c336412027@nixpkgs.nixlore.dev>
-In-Reply-To: <30088@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Adds cdpfgl programs into nix.
+Date: Fri, 13 Oct 2017 11:03:46 +0000
+Message-ID: <30291.c336421348@nixpkgs.nixlore.dev>
+In-Reply-To: <30291@nixpkgs.nixlore.dev>
+References: <30291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#issuecomment-336412027
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30291#issuecomment-336421348
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kevincox as an example, try building `nix-build -A cargo` multiple times. So far I only managed to produce two different sha256 so it can be a small variation. I will try to save the output to find where is the difference next time I'm working on this.
+squashing can be also done by us on merge. The maintainer attribute however we can not add on our own.
