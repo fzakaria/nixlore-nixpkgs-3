@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desktop-managers: do not leak feh to PATH
-Date: Fri, 13 Oct 2017 03:13:22 +0000
-Message-ID: <30286.merged.1507864402@nixpkgs.nixlore.dev>
-In-Reply-To: <30286@nixpkgs.nixlore.dev>
-References: <30286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Rust 1.20.0
+Date: Fri, 13 Oct 2017 06:34:41 +0000
+Message-ID: <30088.c336363388@nixpkgs.nixlore.dev>
+In-Reply-To: <30088@nixpkgs.nixlore.dev>
+References: <30088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30286
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#issuecomment-336363388
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7ba92bfa3437efc84becce14a132a9da78b6882.
+@Mic92 why would we still need the rust registry with cargo-vendor?  I was also hoping that cargo-vendor might be more reproducible as it just stores the sources with minimal meta data (checksum).
