@@ -1,27 +1,19 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] convox: init at 20171002150509
-Date: Fri, 13 Oct 2017 01:26:49 +0000
-Message-ID: <30377.rc144448346@nixpkgs.nixlore.dev>
-In-Reply-To: <30377.patch.3f55063c2814@nixpkgs.nixlore.dev>
-References: <30377@nixpkgs.nixlore.dev> <30377.patch.3f55063c2814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 27.4.2 -> 27.5.0
+Date: Fri, 13 Oct 2017 01:28:20 +0000
+Message-ID: <30327.r69107206@nixpkgs.nixlore.dev>
+In-Reply-To: <30327@nixpkgs.nixlore.dev>
+References: <30327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30377#discussion_r144448346
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30327#pullrequestreview-69107206
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/convox/default.nix b/pkgs/development/tools/convox/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  version = "20171002150509";
-> +
-> +  meta = {
-> +    homepage = https://convox.com;
-> +    description = "Open-source PaaS";
-> +    license = lib.licenses.asl20;
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-> +  };
+Approved.
 
-A maintainer must be set.
+Looks good.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
