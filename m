@@ -1,27 +1,21 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] profanity: enable python and gpg support, parallel builds and enforcement of enabled features
-Date: Fri, 13 Oct 2017 11:49:21 +0000
-Message-ID: <30366.rc144532535@nixpkgs.nixlore.dev>
-In-Reply-To: <30366.rc144529587@nixpkgs.nixlore.dev>
-References: <30366@nixpkgs.nixlore.dev> <30366.rc144529587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat-xmpp: init at 2017-08-30
+Date: Fri, 13 Oct 2017 11:50:51 +0000
+Message-ID: <30367.c336430197@nixpkgs.nixlore.dev>
+In-Reply-To: <30367@nixpkgs.nixlore.dev>
+References: <30367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30366#discussion_r144532535
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30367#issuecomment-336430197
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
-> @@ -21,13 +25,25 @@ stdenv.mkDerivation rec {
-> [...]
->      readline libuuid libmesode
->      glib openssl expat ncurses libotr curl
->    ] ++ optionals autoAwaySupport [ libXScrnSaver libX11 ]
->      ++ optionals notifySupport   [ libnotify gdk_pixbuf ]
-> -    ++ optionals traySupport     [ gnome2.gtk ];
-> +    ++ optionals traySupport     [ gnome2.gtk ]
-> +    ++ optionals gpgSupport      [ gpgme ]
-> +    ++ optionals pythonSupport   [ python ];
+> Can anyone give me some advice how to proceed here?
 
-This is set at https://github.com/Moredread/nixpkgs/blob/ebd3a4622453665df5d600ab4a69c9d23060b88c/pkgs/top-level/all-packages.nix#L16067-L16068 which is python 2. I intended to use python 3, I'll change it.
+To answer your question for reference, I think it's reasonable to set it to `stdenv.lib.licenses.unfree`. (I made a PR to put this instruction in CONTRIBUTING.md: https://github.com/NixOS/nixpkgs/pull/29668.)
+
+I'm no lawyer, but it seems safer to assume by default we have no rights if they haven't been explicitly given to us. However, in such a case, I'm not sure if we'd be able to build from source (i.e. use `fetchFromGitHub` and friends), because I think that would mean we distribute their software via hydra/binary cache, which we don't have the right to do if we assume we have no rights. So upstream would have to supply us with pre-built binaries or something for us to download (unless their license is nonfree but redistributable, but in that case a license has been given to us so it isn't relevant to the question).
+
+A lot of the times though, if upstream has made the source code publicly available, then they usually are okay with people using/redistributing etc. their software, they probably just forgot to 'formally' declare it. So it might be worth asking upstream somehow if that is indeed the case or not, and to add some free software license to their source code if it is.
