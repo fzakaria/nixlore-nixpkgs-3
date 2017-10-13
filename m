@@ -1,17 +1,15 @@
-From: "neeasade" <neeasade@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qutebrowser: 0.11 -> 1.0
-Date: Fri, 13 Oct 2017 14:45:00 +0000
-Message-ID: <30365.c336473753@nixpkgs.nixlore.dev>
-In-Reply-To: <30365@nixpkgs.nixlore.dev>
-References: <30365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcl: qt4 -> qt5; 1.8.0 -> 1.8.1
+Date: Fri, 13 Oct 2017 14:45:35 +0000
+Message-ID: <30342.c336473914@nixpkgs.nixlore.dev>
+In-Reply-To: <30342@nixpkgs.nixlore.dev>
+References: <30342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30365#issuecomment-336473753
-X-GitHub-Login: neeasade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30342#issuecomment-336473914
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-good good 
-
-FYI https://github.com/qutebrowser/qutebrowser/releases/tag/v1.0.1
+If you'd like to try building something that uses PCL to ensure that the GUI components work, [here](https://gist.github.com/acowley/cece4876248195f9361f6085b8c079b2)  is a test application they provide in their docs that I have packaged for nix for my own testing.
