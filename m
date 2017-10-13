@@ -1,39 +1,17 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neomutt: 20170912 -> 20171013
-Date: Fri, 13 Oct 2017 17:38:40 +0000
-Message-ID: <30394.patch.a678696e40e6@nixpkgs.nixlore.dev>
-In-Reply-To: <30394@nixpkgs.nixlore.dev>
-References: <30394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin3: 1.22.1 -> 1.22.2
+Date: Fri, 13 Oct 2017 18:44:38 +0000
+Message-ID: <30329.c336536125@nixpkgs.nixlore.dev>
+In-Reply-To: <30329@nixpkgs.nixlore.dev>
+References: <30329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30394/commits/a678696e40e6fe71eb4257af43081427dd41818a
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30329#issuecomment-336536125
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/neomutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I just did `nox-review pr 30329` on Ubuntu 17.10 and it succeeded.
 
-diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-index e18d95dc1220..8ada01d58f79 100644
---- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-@@ -2,14 +2,14 @@
- , cyrus_sasl, gss, gpgme, kerberos, libidn, notmuch, openssl, lmdb, libxslt, docbook_xsl }:
- 
- stdenv.mkDerivation rec {
--  version = "20170912";
-+  version = "20171013";
-   name = "neomutt-${version}";
- 
-   src = fetchFromGitHub {
-     owner  = "neomutt";
-     repo   = "neomutt";
-     rev    = "neomutt-${version}";
--    sha256 = "0qndszmaihly3pp2wqiqm31nxbv9ys3j05kzffaqhzngfilmar9g";
-+    sha256 = "0zn8imqfa76bxpkpy111c4vn6vjarbxc8gqv6m18qkksk0ly26l1";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook docbook_xsl libxslt.bin which ];
+Weird thing is that the build on travis contains `-I/usr/include/postgresql`, while on my Ubuntu and on my NixOS it has only paths to `/nix/store`. Another difference is that during my tests it uses Postgres 9.6 and on Travis it's Postgres 10.
