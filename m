@@ -1,27 +1,15 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildLuaPackage: set makeFlags directly instead of through preBuild
-Date: Fri, 13 Oct 2017 03:55:46 +0000
-Message-ID: <29954.c336343753@nixpkgs.nixlore.dev>
-In-Reply-To: <29954@nixpkgs.nixlore.dev>
-References: <29954@nixpkgs.nixlore.dev>
+Subject: Re: [Rust] How to package crate without Cargo.lock
+Date: Fri, 13 Oct 2017 11:18:09 +0000
+Message-ID: <29981.c336424041@nixpkgs.nixlore.dev>
+In-Reply-To: <29981@nixpkgs.nixlore.dev>
+References: <29981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29954#issuecomment-336343753
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29981#issuecomment-336424041
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for the delay, I'm on a two week vacation and don't have much time for computer activities.
-
-No problem at all, there's no rush, enjoy! :smile: :raised_hands:
-
-> hydra does not build cjson for darwin, so I'm going to assume that we are not breaking it.
-
-Just to be clear, I didn't test on darwin myself, I was just referring to the travis build, but cool! :+1:
-
-> This can also be accomplished with the `--check` option.
-
-Oh sweet, thank you. This isn't on the man page for `nix-build`.
-
-Thanks for taking the time to review during your vacation. 😊
+We would need to add an exception here, to not check for `Cargo.lock` file since it will be found the by `cargo` eventually.
