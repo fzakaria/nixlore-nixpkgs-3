@@ -1,16 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.7.1 -> 1.7.8
-Date: Thu, 12 Oct 2017 18:51:28 +0000
-Message-ID: <29923.c336231619@nixpkgs.nixlore.dev>
-In-Reply-To: <29923@nixpkgs.nixlore.dev>
-References: <29923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildLuaPackage: set makeFlags directly instead of through preBuild
+Date: Fri, 13 Oct 2017 03:54:20 +0000
+Message-ID: <29954.rc144461059@nixpkgs.nixlore.dev>
+In-Reply-To: <29954.rc143712867@nixpkgs.nixlore.dev>
+References: <29954@nixpkgs.nixlore.dev> <29954.rc143712867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29923#issuecomment-336231619
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29954#discussion_r144461059
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker I have no idea what happened but I think something broke the tests even for 1.7.x :)
-Noticed today, wanted to give 1.8.1 another try... I am giving up on 1.8 for now, sorry...
+> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+> @@ -150,60 +161,77 @@ let
+> [...]
+> +      repo = "luafilesystem";
+> +      rev = "v1_6_2";
+>        sha256 = "134azkxw84xp9g5qmzjsmcva629jm7plwcmjxkdzdg05vyd7kig1";
+>      };
+> -    preConfigure = "substituteInPlace config --replace 'CC= gcc' '';"
+> +
+> +    preConfigure = ''
+> +      substituteInPlace config --replace 'CC= gcc' ''';
+
+Oh yeah that's simpler, good point. I was just mindlessly changing some formatting and wasn't thinking much. :see_no_evil:
