@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome3.geary:_0.11.3_=E2=86=92_0.12.0?=
-Date: Fri, 13 Oct 2017 13:04:49 +0000
-Message-ID: <30228.merged.1507899889@nixpkgs.nixlore.dev>
-In-Reply-To: <30228@nixpkgs.nixlore.dev>
-References: <30228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktop-managers: do not leak feh to PATH
+Date: Fri, 13 Oct 2017 13:24:57 +0000
+Message-ID: <30286.c336451505@nixpkgs.nixlore.dev>
+In-Reply-To: <30286@nixpkgs.nixlore.dev>
+References: <30286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30228
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30286#issuecomment-336451505
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2a4f47dd1a32daab2b6fdd5e1db249fa36918e43.
+Sorry, I too thought there should be no problem with doing that... I'll open a new pull request after I test the change.
