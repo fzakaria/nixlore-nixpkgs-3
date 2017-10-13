@@ -1,33 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stapler: init at 2016-04-24
-Date: Fri, 13 Oct 2017 11:59:41 +0000
-Message-ID: <30386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stapler: init at 2016-04-24
+Date: Fri, 13 Oct 2017 11:59:42 +0000
+Message-ID: <30386.patch.823beea7dc2b@nixpkgs.nixlore.dev>
+In-Reply-To: <30386@nixpkgs.nixlore.dev>
+References: <30386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30386/commits/823beea7dc2b48af8b41e2b7b453911db55df5d3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I use `fetchFromGitHub` instead of `fetchPypi` because the files needed to run the tests were not uploaded to PyPI.
-Also, it doens't make sense to use the commit for a specific version, since I don't think a new version will ever be published.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/stapler/default.nix | 27 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  4 ++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/typesetting/stapler/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30386
-base-commit: 534060e608289fdd69b9c01310578a35e36b79e6
+diff --git a/pkgs/tools/typesetting/stapler/default.nix b/pkgs/tools/typesetting/stapler/default.nix
+new file mode 100644
+index 000000000000..bf9173e54d28
+--- /dev/null
++++ b/pkgs/tools/typesetting/stapler/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, buildPythonApplication, fetchFromGitHub, pypdf2, more-itertools }:
++
++buildPythonApplication rec {
++  pname = "stapler";
++  version = "2016-04-24";
++  name = "${pname}-${version}";
++
++  src = fetchFromGitHub {
++    owner = "hellerbarde";
++    repo = pname;
++    rev = "7c153e6a8f52573ff886ebf0786b64e17699443a";
++    sha256 = "1wyrsfp2zrc23k853if4lp2lp0rzscsg1g4wijks0gha1zap94wy";
++  };
++
++  propagatedBuildInputs = [ pypdf2 more-itertools ];
++
++  checkPhase = ''
++    staplelib/tests.py
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/hellerbarde/stapler;
++    description = "Manipulate PDF documents from the command line";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8582966e81dc..34bca40ebcad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4434,6 +4434,10 @@ with pkgs;
+ 
+   sqliteman = callPackage ../applications/misc/sqliteman { };
+ 
++  stapler = callPackage ../tools/typesetting/stapler {
++    inherit (python2Packages) buildPythonApplication pypdf2 more-itertools;
++  };
++
+   stdman = callPackage ../data/documentation/stdman { };
+ 
+   storebrowse = callPackage ../tools/system/storebrowse { };
