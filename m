@@ -1,62 +1,27 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] djbdns: fix root server list at build time
-Date: Fri, 13 Oct 2017 03:05:55 +0000
-Message-ID: <30379.patch.c2f2726c2e11@nixpkgs.nixlore.dev>
-In-Reply-To: <30379@nixpkgs.nixlore.dev>
-References: <30379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhttpseverywhere: 0.4.5 -> 0.6.5
+Date: Fri, 13 Oct 2017 03:44:36 +0000
+Message-ID: <30352.rc144460321@nixpkgs.nixlore.dev>
+In-Reply-To: <30352.rc144353239@nixpkgs.nixlore.dev>
+References: <30352@nixpkgs.nixlore.dev> <30352.rc144353239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30379/commits/c2f2726c2e1156f05d51bddc8d8a1079c45548a5
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30352#discussion_r144460321
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as suggested by @peterhoeg in
-https://github.com/NixOS/nixpkgs/commit/1b7e5eaa79241080eac2a0b79883a17c9e5f4731#commitcomment-24560631
----
- nixos/modules/services/networking/dnscache.nix | 11 +++++++----
- pkgs/tools/networking/djbdns/default.nix       |  4 +++-
- 2 files changed, 10 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
+> @@ -1,20 +1,22 @@
+> [...]
+>    src = fetchurl {
+>      url = "mirror://gnome/sources/libhttpseverywhere/${major}/libhttpseverywhere-${version}.tar.xz";
+> -    sha256 = "07sgcw285rl9wqr5k7srs3fj7fhgrrw6w780jx8wy8jw2bfwlvj2";
+> +    sha256 = "0pwnh5mbbcb9hpx7by5f5j5qj7kchflwx7dzh49hbkw1jvwrx655";
+>    };
+>  
+>    nativeBuildInputs = [ gnome3.vala valadoc  gobjectIntrospection meson ninja pkgconfig ];
+>    buildInputs = [ glib gnome3.libgee libxml2 json_glib libsoup libarchive ];
 
-diff --git a/nixos/modules/services/networking/dnscache.nix b/nixos/modules/services/networking/dnscache.nix
-index f782be97f6fa..aff3a1081c98 100644
---- a/nixos/modules/services/networking/dnscache.nix
-+++ b/nixos/modules/services/networking/dnscache.nix
-@@ -18,10 +18,13 @@ let
-       '') ips}
-     '') cfg.domainServers)}
- 
--    # djbdns contains an outdated list of root servers;
--    # if one was not provided in config, provide a current list
--    if [ ! -e servers/@ ]; then
--      awk '/^.?.ROOT-SERVERS.NET/ { print $4 }' ${pkgs.dns-root-data}/root.hints > $out/servers/@
-+    # if a list of root servers was not provided in config, copy it
-+    # over. (this is also done by dnscache-conf, but we 'rm -rf
-+    # /var/lib/dnscache/root' below & replace it wholesale with this,
-+    # so we have to ensure servers/@ exists ourselves.)
-+    if [ ! -e $out/servers/@ ]; then
-+      #note: symlink does not work, not sure why
-+      cp ${pkgs.djbdns}/etc/dnsroots.global $out/servers/@;
-     fi
-   '';
- 
-diff --git a/pkgs/tools/networking/djbdns/default.nix b/pkgs/tools/networking/djbdns/default.nix
-index 7537ab1c47ac..cd15954ae34e 100644
---- a/pkgs/tools/networking/djbdns/default.nix
-+++ b/pkgs/tools/networking/djbdns/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, glibc } :
-+{ stdenv, fetchurl, glibc, dns-root-data } :
- 
- let
-   version = "1.05";
-@@ -23,6 +23,8 @@ stdenv.mkDerivation {
-   postPatch = ''
-     echo gcc -O2 -include ${glibc.dev}/include/errno.h > conf-cc
-     echo $out > conf-home
-+    # djbdns ships with an outdated list of root servers
-+    awk '/^.?.ROOT-SERVERS.NET/ { print $4 }' ${dns-root-data}/root.hints > dnsroots.global
-     sed -i "s|/etc/dnsroots.global|$out/etc/dnsroots.global|" dnscache-conf.c
-   '';
- 
+Thanks! Fixed.
