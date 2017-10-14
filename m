@@ -1,46 +1,32 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/atd: remove "batch" from setuid wrappers
-Date: Sat, 14 Oct 2017 20:46:04 +0000
-Message-ID: <30423.patch.497108b4568d@nixpkgs.nixlore.dev>
-In-Reply-To: <30423@nixpkgs.nixlore.dev>
-References: <30423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] piwik: 3.1.1 -> 3.2.0
+Date: Sat, 14 Oct 2017 20:50:01 +0000
+Message-ID: <30424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30423/commits/497108b4568d01cefee6acdf92b738ee80e22023
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30424
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"batch" is a shell script so invoking it via setuid wrapper never worked
-anyway. (The kernel drops perms on executables with shebang.) A previous
-nixpkgs commit made "batch" invoke the NixOS setuid "at" wrapper to gain
-needed privileges.
+###### Motivation for this change
+Some new features and bugfixes: https://piwik.org/changelog/piwik-3-2-0/
 
-Thanks to @yesbox for noticing.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/scheduling/atd.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/scheduling/atd.nix b/nixos/modules/services/scheduling/atd.nix
-index 0216c9771c96..77a3f6b51e80 100644
---- a/nixos/modules/services/scheduling/atd.nix
-+++ b/nixos/modules/services/scheduling/atd.nix
-@@ -42,6 +42,8 @@ in
- 
-   config = mkIf cfg.enable {
- 
-+    # Not wrapping "batch" because it's a shell script (kernel drops perms
-+    # anyway) and it's patched to invoke the "at" setuid wrapper.
-     security.wrappers = builtins.listToAttrs (
-       map (program: { name = "${program}"; value = {
-       source = "${at}/bin/${program}";
-@@ -49,7 +51,7 @@ in
-       group = "atd";
-       setuid = true;
-       setgid = true;
--    };}) [ "at" "atq" "atrm" "batch" ]);
-+    };}) [ "at" "atq" "atrm" ]);
- 
-     environment.systemPackages = [ at ];
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30424
+base-commit: 874a3c033cabc7882651210aa261d2a3176c8d19
