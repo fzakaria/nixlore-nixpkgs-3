@@ -1,17 +1,27 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/luksroot.nix: fallback to interactive password entry when no keyfile found
-Date: Sat, 14 Oct 2017 17:34:44 +0000
-Message-ID: <30416.c336650966@nixpkgs.nixlore.dev>
-In-Reply-To: <30416@nixpkgs.nixlore.dev>
-References: <30416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust build support: Find Cargo.lock file upwards in tree
+Date: Sat, 14 Oct 2017 17:54:19 +0000
+Message-ID: <30412.rc144699749@nixpkgs.nixlore.dev>
+In-Reply-To: <30412.rc144698775@nixpkgs.nixlore.dev>
+References: <30412@nixpkgs.nixlore.dev> <30412.rc144698775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30416#issuecomment-336650966
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30412#discussion_r144699749
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, that was something I wanted for my Fileserver.
+> diff --git a/pkgs/build-support/rust/fetch-cargo-deps b/pkgs/build-support/rust/fetch-cargo-deps
+> @@ -50,7 +50,18 @@ EOF
+> [...]
+>  
+> -    if [[ ! -f Cargo.lock ]]; then
+> +    find_upwards() {
+> +        [[ "$(realpath "$1")" == "/" ]] && return 1
+> +        if [ -f "$1/$2" ]; then
+> +            echo "$1/$2"
+> +        else
+> +            func "../$1" "$2"
 
-The only issue I see is, that I can imagine use cases where I want to unlock a device at boot if a keyfile is available, but still continue booting when it is missing. I'm not sure if this is possible at the moment with luksroot but I have this issue with the filesystems.*.encrypted module atm so it would be nice if that'd (still) work.
+whops,... copy pasted in my test script and forgot to rename :-/
