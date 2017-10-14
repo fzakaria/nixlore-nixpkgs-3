@@ -1,36 +1,38 @@
-From: "Mathias Schreck" <schreck.mathias@googlemail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.77 -> 2.84
-Date: Sat, 14 Oct 2017 16:14:55 +0000
-Message-ID: <30414.patch.741e78804b29@nixpkgs.nixlore.dev>
-In-Reply-To: <30414@nixpkgs.nixlore.dev>
-References: <30414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crashdump module: fix evaluation.
+Date: Sat, 14 Oct 2017 16:17:53 +0000
+Message-ID: <30415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30414/commits/741e78804b2947ef0f61a90f1ab7369d76f6df96
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30415
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 5c1c586fb901..bcd637699159 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "jenkins-${version}";
--  version = "2.77";
-+  version = "2.84";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
--    sha256 = "1hmj5f14qpq58018q2jmdd4j36v2idsbb9caiakxfy08gppzhz00";
-+    sha256 = "0pwmviaps4gbv9a3sdn17kqdv9jmh5fpbms1wm95jfj77m5dyyq6";
-   };
- 
-   buildCommand = ''
+the module was broken. It wouldn't even evaluate.
+To work properly, this PR depends on #30413
+
+The increase in memory size is motivated by my own needs and https://bugs.launchpad.net/ubuntu/+source/kexec-tools/+bug/785394
+
+Is using kernelPatches to change kernel configuration options the canonical way to do so ? Should the documentation mention that ?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30415
+base-commit: 8f5d8f7e5ef32b9485e6ad490b5e9763b7999496
