@@ -1,15 +1,22 @@
-From: "yesbox" <yesbox@users.noreply.github.com>
+From: "stesie" <stesie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix "batch" command on NixOS
-Date: Sat, 14 Oct 2017 21:11:15 +0000
-Message-ID: <30423.c336667742@nixpkgs.nixlore.dev>
-In-Reply-To: <30423@nixpkgs.nixlore.dev>
-References: <30423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] MacOS support for gn and v8_6_x
+Date: Sat, 14 Oct 2017 21:43:12 +0000
+Message-ID: <30419.rc144704373@nixpkgs.nixlore.dev>
+In-Reply-To: <30419.rc144703648@nixpkgs.nixlore.dev>
+References: <30419@nixpkgs.nixlore.dev> <30419.rc144703648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30423#issuecomment-336667742
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30419#discussion_r144704373
+X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could also remove "batch" from the from the list of programs to be wrapped in the atd service module. It probably never worked in the first place and now doesn't serve a purpose.
+> diff --git a/pkgs/development/libraries/v8/6_x.nix b/pkgs/development/libraries/v8/6_x.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, lib, fetchgit, fetchFromGitHub, gn, ninja, python, glib, pkgconfig
+> +{ stdenv, lib, cctools, fetchgit, fetchFromGitHub, gn, ninja, python, glib, pkgconfig
+
+It contains `libtool` which interestingly isn't in scope otherwise.
+
+Maybe I should name the argument here accordingly and do the rename in `all-packages.nix`!?
