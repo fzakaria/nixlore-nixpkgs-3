@@ -1,29 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: minor cleanup changes
-Date: Sat, 14 Oct 2017 16:33:40 +0000
-Message-ID: <30401.rc144697725@nixpkgs.nixlore.dev>
-In-Reply-To: <30401.rc144690130@nixpkgs.nixlore.dev>
-References: <30401@nixpkgs.nixlore.dev> <30401.rc144690130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/luksroot.nix: fallback to interactive password entry when no keyfile found
+Date: Sat, 14 Oct 2017 16:42:53 +0000
+Message-ID: <30416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30401#discussion_r144697725
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30416
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-> @@ -47,9 +51,9 @@ stdenv.mkDerivation rec {
->    # like pgpring, pgpewrap, ...
->    NIX_LDFLAGS = "-lidn";
->  
-> -  configureScript = "./prepare";
-> -
-> -  enableParallelBuilding = true;
-> +  postInstall = ''
-> +    ln -s $out/bin/neomutt $out/bin/mutt
+###### Motivation for this change
 
-Archlinux now has a [package](https://www.archlinux.org/packages/community-testing/x86_64/neomutt/) in community-testing (before, only a PKGBUILD in AUR).
-They also don't add a symlink or wrapper for `bin/mutt` there.
+being able to boot if the keyfile is missing but I know the passphrase
 
-I'd agree a wrapper issuing a deprecation warning might be something useful for 17.09, but simply a symlink is not enough IMHO, as users don't know they need to upgrade to the new name.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30416
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
