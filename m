@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/config/timezone: Disallow spaces
-Date: Sat, 14 Oct 2017 14:27:10 +0000
-Message-ID: <30258.merged.1507991230@nixpkgs.nixlore.dev>
-In-Reply-To: <30258@nixpkgs.nixlore.dev>
-References: <30258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Partition all-cabal-hashes into case-insensitive-safe components.
+Date: Sat, 14 Oct 2017 14:42:41 +0000
+Message-ID: <30290.c336639238@nixpkgs.nixlore.dev>
+In-Reply-To: <30290@nixpkgs.nixlore.dev>
+References: <30290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30258
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30290#issuecomment-336639238
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55bc53d1dd9f99e59a8f218e98b5e484e2e6eae8.
+> Just checked that tarball, it will have exactly the same issue.
+
+No, it won't, because we'll never extract it.
