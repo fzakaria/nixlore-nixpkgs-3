@@ -1,17 +1,15 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
-Date: Sat, 14 Oct 2017 06:38:32 +0000
-Message-ID: <30399.c336614647@nixpkgs.nixlore.dev>
-In-Reply-To: <30399@nixpkgs.nixlore.dev>
-References: <30399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: minor cleanup changes
+Date: Sat, 14 Oct 2017 06:48:45 +0000
+Message-ID: <30401.c336615076@nixpkgs.nixlore.dev>
+In-Reply-To: <30401@nixpkgs.nixlore.dev>
+References: <30401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-336614647
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30401#issuecomment-336615076
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I remember hearing that `fetchTarball` is not cached, which is why we chose the worse `NIX_PATH` approach. Is this no longer the case?
-
-Edit: I see that you're not using `fetchTarball` so it doesn't matter.
+Looks like the update was already merged in PR #30394.
