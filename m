@@ -1,23 +1,15 @@
-From: "stesie" <stesie@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] MacOS support for gn and v8_6_x
-Date: Sat, 14 Oct 2017 21:48:54 +0000
-Message-ID: <30419.rc144704478@nixpkgs.nixlore.dev>
-In-Reply-To: <30419.rc144703686@nixpkgs.nixlore.dev>
-References: <30419@nixpkgs.nixlore.dev> <30419.rc144703686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rofi: 1.3.1 -> 1.4.1
+Date: Sat, 14 Oct 2017 22:28:39 +0000
+Message-ID: <30420.merged.1508020119@nixpkgs.nixlore.dev>
+In-Reply-To: <30420@nixpkgs.nixlore.dev>
+References: <30420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30419#discussion_r144704478
-X-GitHub-Login: stesie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30420
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/v8/6_x.nix b/pkgs/development/libraries/v8/6_x.nix
-> @@ -11,6 +11,9 @@ let
->           else if stdenv.is64bit
->                then"x64"
->                else "ia32";
-> +
-> +  librarySuffix = if stdenv.isDarwin then "dylib" else "so";
-
-Ahh, thanks for pointing this out :) wasn't yet aware
+Merged into master as cceae9a56efc7d24964e8be09ddfce5cc7302fe8.
