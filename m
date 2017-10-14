@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] Organize KDE packages correctly
-Date: Wed, 04 Oct 2017 11:17:02 +0000
-Message-ID: <23239.c334124110@nixpkgs.nixlore.dev>
-In-Reply-To: <23239@nixpkgs.nixlore.dev>
-References: <23239@nixpkgs.nixlore.dev>
+Subject: Re: i686 swap problems in tests (master)
+Date: Sat, 14 Oct 2017 20:24:23 +0000
+Message-ID: <23107.c336664576@nixpkgs.nixlore.dev>
+In-Reply-To: <23107@nixpkgs.nixlore.dev>
+References: <23107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239#issuecomment-334124110
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23107#issuecomment-336664576
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When a package provides a program (not a library) and needs qt5 (not KDE libraries), is the choice to use libsForQt5.callPackage rather than callPackage just stylistic, or is it consequential?
-
-Whether KDE is needed or not, `libsForQt5.callPackage` guarantees that all dependencies are built with the same version of Qt. Using `callPackage`, one must check this condition by hand; in most cases that is quite simple, but I have seen a few cases that are not.
+The hibernate tests for i686 has been green for a while so this is fixed.
