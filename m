@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skim: init at 1.4.28
-Date: Sun, 08 Oct 2017 08:15:00 +0000
-Message-ID: <23630.closed.1507450500@nixpkgs.nixlore.dev>
-In-Reply-To: <23630@nixpkgs.nixlore.dev>
-References: <23630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add mpdscribble service
+Date: Sat, 14 Oct 2017 20:44:00 +0000
+Message-ID: <23660.c336666179@nixpkgs.nixlore.dev>
+In-Reply-To: <23660@nixpkgs.nixlore.dev>
+References: <23660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23630
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23660#issuecomment-336666179
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated ... this was stalled way to long. I'm sorry.
