@@ -1,23 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 5.4.0.1 -> 8.8.76.61628
-Date: Sat, 14 Oct 2017 17:02:19 +0000
-Message-ID: <30351.rc144698579@nixpkgs.nixlore.dev>
-In-Reply-To: <30351.rc144638715@nixpkgs.nixlore.dev>
-References: <30351@nixpkgs.nixlore.dev> <30351.rc144638715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqitch: fix on Darwin
+Date: Sat, 14 Oct 2017 17:09:31 +0000
+Message-ID: <30403.rc144698747@nixpkgs.nixlore.dev>
+In-Reply-To: <30403.rc144690158@nixpkgs.nixlore.dev>
+References: <30403@nixpkgs.nixlore.dev> <30403.rc144690158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30351#discussion_r144698579
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30403#discussion_r144698747
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-> @@ -4,7 +4,7 @@
->  
->  let
->  
-> -  version = "5.4.0.1";
-> +  version = "8.8.76.61628";
+> diff --git a/pkgs/development/tools/misc/sqitch/default.nix b/pkgs/development/tools/misc/sqitch/default.nix
+> @@ -11,7 +11,9 @@ stdenv.mkDerivation {
+>    installPhase = ''
+>      mkdir -p $out/bin
+>      for d in bin/sqitch etc lib share ; do
+> -      ln -s ${sqitchModule}/$d $out/$d
+> +      if [ -e ${sqitchModule}/$d ]; then
 
-I just started skype and can login without problems. We could add a separate version for unstable though.
+Yeah sure. The point is to prevent a share symlink from being created when it’s destination doesn’t exist (resulting in a collision).
