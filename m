@@ -1,46 +1,49 @@
 From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] check: 0.10.0 -> 0.11.0
-Date: Sat, 14 Oct 2017 20:13:27 +0000
-Message-ID: <30420.patch.30db0a66f477@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rofi: 1.3.1 -> 1.4.1
+Date: Sat, 14 Oct 2017 20:13:28 +0000
+Message-ID: <30420.patch.416fe660dffb@nixpkgs.nixlore.dev>
 In-Reply-To: <30420@nixpkgs.nixlore.dev>
 References: <30420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30420/commits/30db0a66f47759da6ef27944770fdd0b4da7ae5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30420/commits/416fe660dffbdb13d810f4412acb4d1490f4f460
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/check/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/rofi/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/check/default.nix b/pkgs/development/libraries/check/default.nix
-index 3bfcde57422d..1db991f63fee 100644
---- a/pkgs/development/libraries/check/default.nix
-+++ b/pkgs/development/libraries/check/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+index c5f4095e59a0..1e8320d75a3c 100644
+--- a/pkgs/applications/misc/rofi/default.nix
++++ b/pkgs/applications/misc/rofi/default.nix
+@@ -1,14 +1,15 @@
+ { stdenv, fetchurl, autoreconfHook, pkgconfig, libxkbcommon, pango, which, git
+ , cairo, glib, libxcb, xcbutil, xcbutilwm, xcbutilxrm, libstartup_notification
++, bison, flex, librsvg, check
+ }:
  
  stdenv.mkDerivation rec {
-   name = "check-${version}";
--  version = "0.10.0";
-+  version = "0.11.0";
+-  version = "1.3.1";
++  version = "1.4.1";
+   name = "rofi-${version}";
  
    src = fetchurl {
--    url = "mirror://sourceforge/check/${version}/check-${version}.tar.gz";
--    sha256 = "0lhhywf5nxl3dd0hdakra3aasl590756c9kmvyifb3vgm9k0gxgm";
-+    url = "https://github.com/libcheck/check/releases/download/${version}/check-${version}.tar.gz";
-+    sha256 = "05jn1pgb7hqb937xky2147nnq3r4qy5wwr79rddpax3bms5a9xr4";
+     url = "https://github.com/DaveDavenport/rofi/releases/download/${version}/${name}.tar.gz";
+-    sha256 = "09i3vd8k6zqphrm382fglsmxc4q6dg00xddzl96kakszgvdd4qfs";
++    sha256 = "19x11s71q24gjdnsjf1ar6raq1drav7qp3nzjkw8qajpgvjrxwcn";
    };
  
-   # Test can randomly fail: http://hydra.nixos.org/build/7243912
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-          can be used within source code editors and IDEs.
-       '';
+   preConfigure = ''
+@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
+   '';
  
--    homepage = http://check.sourceforge.net/;
-+    homepage = https://libcheck.github.io/check/;
- 
-     license = licenses.lgpl2Plus;
-     platforms = platforms.all;
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-  buildInputs = [ libxkbcommon pango cairo git
++  buildInputs = [ libxkbcommon pango cairo git bison flex librsvg check
+     libstartup_notification libxcb xcbutil xcbutilwm xcbutilxrm which
+   ];
+   doCheck = true;
