@@ -1,10 +1,12 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust build support: Find Cargo.lock file upwards in tree
-Date: Sat, 14 Oct 2017 15:45:04 +0000
-Message-ID: <30412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust build support: Find Cargo.lock file upwards in tree
+Date: Sat, 14 Oct 2017 15:45:05 +0000
+Message-ID: <30412.patch.06279b45db4c@nixpkgs.nixlore.dev>
+In-Reply-To: <30412@nixpkgs.nixlore.dev>
+References: <30412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30412/commits/06279b45db4c96b68a63597fa9991c4b453f7d86
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,12 +29,31 @@ above the `${sourceRoot}`.
 
 This change introduces a little helper to walk up the file tree and
 check for a file, starting with the current directory.
-
 ---
+ pkgs/build-support/rust/fetch-cargo-deps | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-This is not tested at all and only a proposal. @Mic92 and I discussed what needs to be done for this to work in https://github.com/NixOS/nixpkgs/issues/29981 and this is my first proposal.
-The helper function does not yet stop at `/nix/store/<dir>`, though.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30412
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/build-support/rust/fetch-cargo-deps b/pkgs/build-support/rust/fetch-cargo-deps
+index 3c7e034364f4..be7c6e35ceca 100755
+--- a/pkgs/build-support/rust/fetch-cargo-deps
++++ b/pkgs/build-support/rust/fetch-cargo-deps
+@@ -50,7 +50,18 @@ EOF
+     export CARGO_HOME=$out
+     cd $src
+ 
+-    if [[ ! -f Cargo.lock ]]; then
++    find_upwards() {
++        [[ "$(realpath "$1")" == "/" ]] && return 1
++        if [ -f "$1/$2" ]; then
++            echo "$1/$2"
++        else
++            find_upwards "../$1" "$2"
++        fi
++    }
++
++    cargo_lock=$(find_upwards . "Cargo.lock")
++
++    if [[ -z "$cargo_lock" ]]; then
+         echo
+         echo "ERROR: The Cargo.lock file doesn't exist"
+         echo
