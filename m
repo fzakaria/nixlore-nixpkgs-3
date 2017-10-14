@@ -1,36 +1,31 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqitch: fix on Darwin
-Date: Sat, 14 Oct 2017 07:15:08 +0000
-Message-ID: <30403.patch.b5610ed3f0cf@nixpkgs.nixlore.dev>
-In-Reply-To: <30403@nixpkgs.nixlore.dev>
-References: <30403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
+Date: Sat, 14 Oct 2017 07:24:21 +0000
+Message-ID: <30399.rc144688532@nixpkgs.nixlore.dev>
+In-Reply-To: <30399.patch.3a53c2fd1e5a@nixpkgs.nixlore.dev>
+References: <30399@nixpkgs.nixlore.dev> <30399.patch.3a53c2fd1e5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30403/commits/b5610ed3f0cfdad9a6c7d542e963659f63e4f3a7
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#discussion_r144688532
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #30389.
----
- pkgs/development/tools/misc/sqitch/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/doc/bootstrap.xml b/doc/bootstrap.xml
+> @@ -0,0 +1,128 @@
+> [...]
+> +    name = "nixpkgs-bootstrap-stage1";
+> +    builder = builtin-paths.shell;
+> +    args = [
+> +      (builtins.toFile "nixpkgs-unpacker" ''
+> +        "$coreutils/mkdir" -p "$out"
+> +        cd "$out"
+> +        "$gzip" -c -d "$tarball" > temporary.tar
+> +        "$tar" -xf temporary.tar --strip-components=1
 
-diff --git a/pkgs/development/tools/misc/sqitch/default.nix b/pkgs/development/tools/misc/sqitch/default.nix
-index b7b42b59653a..8328433a823f 100644
---- a/pkgs/development/tools/misc/sqitch/default.nix
-+++ b/pkgs/development/tools/misc/sqitch/default.nix
-@@ -11,7 +11,11 @@ stdenv.mkDerivation {
-   installPhase = ''
-     mkdir -p $out/bin
-     for d in bin/sqitch etc lib share ; do
--      ln -s ${sqitchModule}/$d $out/$d
-+      # make sure dest alreay exists before symlink
-+      # this prevents installing a broken link into the path
-+      if [ -e ${sqitchModule}/$d ]; then
-+        ln -s ${sqitchModule}/$d $out/$d
-+      fi
-     done
-   '';
-   dontStrip = true;
+instead of doing this in two steps, we can combine it into one (n.b.: this code should be tested):
+```bash
+"$gzip" -d < "$tarball" | "$tar" -x --strip-components=1
+```
+this idea courtesy of @cleverca22's similar bootstrapping expression for [IOHK](https://github.com/input-output-hk/iohk-ops/blob/staging/fetch-nixpkgs.nix#L13)
