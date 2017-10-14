@@ -1,53 +1,34 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "SuprDewd" <SuprDewd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] luksroot.nix: rename fallback to fallbackToPassword
-Date: Sat, 14 Oct 2017 16:42:56 +0000
-Message-ID: <30416.patch.b8a85fccd9db@nixpkgs.nixlore.dev>
-In-Reply-To: <30416@nixpkgs.nixlore.dev>
-References: <30416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] astroid: 0.9.1 -> 0.10.2
+Date: Sat, 14 Oct 2017 16:59:12 +0000
+Message-ID: <30417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30416/commits/b8a85fccd9db8f0fd9ac555605c728ca731b788e
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30417
+X-GitHub-Login: SuprDewd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/luksroot.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Also:
+- Use gmime3 instead of gmime2: https://github.com/astroidmail/astroid/issues/405
+- Remove adwaita-icon-theme, as it is not needed
+- Add SuprDewd as a maintainer
 
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index a5581b2bdc49..a23e0c60de98 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -5,7 +5,7 @@ with lib;
- let
-   luks = config.boot.initrd.luks;
- 
--  openCommand = name': { name, device, header, keyFile, keyFileSize, allowDiscards, yubikey, fallback, ... }: assert name' == name; ''
-+  openCommand = name': { name, device, header, keyFile, keyFileSize, allowDiscards, yubikey, fallbackToPassword, ... }: assert name' == name; ''
- 
-     # Wait for a target (e.g. device, keyFile, header, ...) to appear.
-     wait_target() {
-@@ -45,10 +45,10 @@ let
-           ${optionalString (header != null) "--header=${header}"} \
-           > /.luksopen_args
-         ${optionalString (keyFile != null) ''
--        ${optionalString fallback "if [ -e ${keyFile} ]; then"}
-+        ${optionalString fallbackToPassword "if [ -e ${keyFile} ]; then"}
-             echo " --key-file=${keyFile} ${optionalString (keyFileSize != null) "--keyfile-size=${toString keyFileSize}"}" \
-               >> /.luksopen_args
--        ${optionalString fallback ''
-+        ${optionalString fallbackToPassword ''
-         else
-             echo "keyfile ${keyFile} not found -- fallback to interactive unlocking"
-         fi
-@@ -332,7 +332,7 @@ in
-             '';
-           };
- 
--          fallback = mkOption {
-+          fallbackToPassword = mkOption {
-             default = false;
-             type = types.bool;
-             description = ''
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30417
+base-commit: 527f6e9c47190b3bcd54f0ee78e523947ee15502
