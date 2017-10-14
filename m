@@ -1,177 +1,33 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests: add gitolite test
-Date: Sat, 14 Oct 2017 14:38:19 +0000
-Message-ID: <30410.patch.10e79d43f61a@nixpkgs.nixlore.dev>
-In-Reply-To: <30410@nixpkgs.nixlore.dev>
-References: <30410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.git-annex-adapter: init at 0.2.0
+Date: Sat, 14 Oct 2017 14:54:25 +0000
+Message-ID: <30411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30410/commits/10e79d43f61a6f73e1ac4686c280ec44d041c2bc
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30411
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/release.nix        |   1 +
- nixos/tests/gitolite.nix | 139 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 140 insertions(+)
- create mode 100644 nixos/tests/gitolite.nix
+###### Motivation for this change
+Python 2 was disabled because there is only a wheel for py3 on PyPI.
+I tested that this works with a derivation for [git-annex-metadata-gui](https://github.com/alpernebbi/git-annex-metadata-gui) for which I will create a PR after this one has been merged.
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 5fa9e1f10d41..fecd8ce00e32 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -250,6 +250,7 @@ in rec {
-   tests.firewall = callTest tests/firewall.nix {};
-   tests.fleet = hydraJob (import tests/fleet.nix { system = "x86_64-linux"; });
-   #tests.gitlab = callTest tests/gitlab.nix {};
-+  tests.gitolite = callTest tests/gitolite.nix {};
-   tests.glance = callTest tests/glance.nix {};
-   tests.gocd-agent = callTest tests/gocd-agent.nix {};
-   tests.gocd-server = callTest tests/gocd-server.nix {};
-diff --git a/nixos/tests/gitolite.nix b/nixos/tests/gitolite.nix
-new file mode 100644
-index 000000000000..643ea4ff03ef
---- /dev/null
-+++ b/nixos/tests/gitolite.nix
-@@ -0,0 +1,139 @@
-+import ./make-test.nix ({ pkgs, ...}:
-+
-+let
-+  adminPrivateKey = pkgs.writeText "id_ed25519" ''
-+    -----BEGIN OPENSSH PRIVATE KEY-----
-+    b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
-+    QyNTUxOQAAACDu7qxYQAPdAU6RrhB3llk2N1v4PTwcVzcX1oX265uC3gAAAJBJiYxDSYmM
-+    QwAAAAtzc2gtZWQyNTUxOQAAACDu7qxYQAPdAU6RrhB3llk2N1v4PTwcVzcX1oX265uC3g
-+    AAAEDE1W6vMwSEUcF1r7Hyypm/+sCOoDmKZgPxi3WOa1mD2u7urFhAA90BTpGuEHeWWTY3
-+    W/g9PBxXNxfWhfbrm4LeAAAACGJmb0BtaW5pAQIDBAU=
-+    -----END OPENSSH PRIVATE KEY-----
-+  '';
-+
-+  adminPublicKey = pkgs.writeText "id_ed25519.pub" ''
-+    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO7urFhAA90BTpGuEHeWWTY3W/g9PBxXNxfWhfbrm4Le root@client
-+  '';
-+
-+  alicePrivateKey = pkgs.writeText "id_ed25519" ''
-+    -----BEGIN OPENSSH PRIVATE KEY-----
-+    b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
-+    QyNTUxOQAAACBbeWvHh/AWGWI6EIc1xlSihyXtacNQ9KeztlW/VUy8wQAAAJAwVQ5VMFUO
-+    VQAAAAtzc2gtZWQyNTUxOQAAACBbeWvHh/AWGWI6EIc1xlSihyXtacNQ9KeztlW/VUy8wQ
-+    AAAEB7lbfkkdkJoE+4TKHPdPQWBKLSx+J54Eg8DaTr+3KoSlt5a8eH8BYZYjoQhzXGVKKH
-+    Je1pw1D0p7O2Vb9VTLzBAAAACGJmb0BtaW5pAQIDBAU=
-+    -----END OPENSSH PRIVATE KEY-----
-+  '';
-+
-+  alicePublicKey = pkgs.writeText "id_ed25519.pub" ''
-+    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFt5a8eH8BYZYjoQhzXGVKKHJe1pw1D0p7O2Vb9VTLzB alice@client
-+  '';
-+
-+  bobPrivateKey = pkgs.writeText "id_ed25519" ''
-+    -----BEGIN OPENSSH PRIVATE KEY-----
-+    b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
-+    QyNTUxOQAAACCWTaJ1D9Xjxy6759FvQ9oXTes1lmWBciXPkEeqTikBMAAAAJDQBmNV0AZj
-+    VQAAAAtzc2gtZWQyNTUxOQAAACCWTaJ1D9Xjxy6759FvQ9oXTes1lmWBciXPkEeqTikBMA
-+    AAAEDM1IYYFUwk/IVxauha9kuR6bbRtT3gZ6ZA0GLb9txb/pZNonUP1ePHLrvn0W9D2hdN
-+    6zWWZYFyJc+QR6pOKQEwAAAACGJmb0BtaW5pAQIDBAU=
-+    -----END OPENSSH PRIVATE KEY-----
-+  '';
-+
-+  bobPublicKey = pkgs.writeText "id_ed25519.pub" ''
-+    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJZNonUP1ePHLrvn0W9D2hdN6zWWZYFyJc+QR6pOKQEw bob@client
-+  '';
-+
-+  gitoliteAdminConfSnippet = ''
-+    repo alice-project
-+        RW+     =   alice
-+  '';
-+in
-+{
-+  name = "gitolite";
-+
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ bjornfor ];
-+  };
-+
-+  nodes = {
-+
-+    server =
-+      { config, pkgs, lib, ... }:
-+      {
-+        services.gitolite = {
-+          enable = true;
-+          adminPubkey = builtins.readFile adminPublicKey;
-+        };
-+        services.openssh.enable = true;
-+      };
-+
-+    client =
-+      { config, pkgs, lib, ... }:
-+      {
-+        environment.systemPackages = [ pkgs.git ];
-+        programs.ssh.extraConfig = ''
-+          Host *
-+            UserKnownHostsFile /dev/null
-+            StrictHostKeyChecking no
-+            # there's nobody around that can input password
-+            PreferredAuthentications publickey
-+        '';
-+        users.extraUsers.alice = { isNormalUser = true; };
-+        users.extraUsers.bob = { isNormalUser = true; };
-+      };
-+
-+  };
-+
-+  testScript = ''
-+    startAll;
-+
-+    subtest "can setup ssh keys on system", sub {
-+      $client->mustSucceed("mkdir -p ~root/.ssh");
-+      $client->mustSucceed("cp ${adminPrivateKey} ~root/.ssh/id_ed25519");
-+      $client->mustSucceed("chmod 600 ~root/.ssh/id_ed25519");
-+
-+      $client->mustSucceed("sudo -u alice mkdir -p ~alice/.ssh");
-+      $client->mustSucceed("sudo -u alice cp ${alicePrivateKey} ~alice/.ssh/id_ed25519");
-+      $client->mustSucceed("sudo -u alice chmod 600 ~alice/.ssh/id_ed25519");
-+
-+      $client->mustSucceed("sudo -u bob mkdir -p ~bob/.ssh");
-+      $client->mustSucceed("sudo -u bob cp ${bobPrivateKey} ~bob/.ssh/id_ed25519");
-+      $client->mustSucceed("sudo -u bob chmod 600 ~bob/.ssh/id_ed25519");
-+    };
-+
-+    subtest "gitolite server starts", sub {
-+      $server->waitForUnit("gitolite-init.service");
-+      $server->waitForUnit("sshd.service");
-+      $client->mustSucceed('ssh gitolite@server info');
-+    };
-+
-+    subtest "admin can clone and configure gitolite-admin.git", sub {
-+      $client->mustSucceed('git clone gitolite@server:gitolite-admin.git');
-+      $client->mustSucceed("git config --global user.name 'System Administrator'");
-+      $client->mustSucceed("git config --global user.email root\@domain.example");
-+      $client->mustSucceed("cp ${alicePublicKey} gitolite-admin/keydir/alice.pub");
-+      $client->mustSucceed("cp ${bobPublicKey} gitolite-admin/keydir/bob.pub");
-+      $client->mustSucceed('(cd gitolite-admin && git add . && git commit -m "Add keys for alice, bob" && git push)');
-+      $client->mustSucceed("printf '${gitoliteAdminConfSnippet}' >> gitolite-admin/conf/gitolite.conf");
-+      $client->mustSucceed('(cd gitolite-admin && git add . && git commit -m "Add repo for alice" && git push)');
-+    };
-+
-+    subtest "non-admins cannot clone gitolite-admin.git", sub {
-+      $client->mustFail('sudo -i -u alice git clone gitolite@server:gitolite-admin.git');
-+      $client->mustFail('sudo -i -u bob git clone gitolite@server:gitolite-admin.git');
-+    };
-+
-+    subtest "non-admins can clone testing.git", sub {
-+      $client->mustSucceed('sudo -i -u alice git clone gitolite@server:testing.git');
-+      $client->mustSucceed('sudo -i -u bob git clone gitolite@server:testing.git');
-+    };
-+
-+    subtest "alice can clone alice-project.git", sub {
-+      $client->mustSucceed('sudo -i -u alice git clone gitolite@server:alice-project.git');
-+    };
-+
-+    subtest "bob cannot clone alice-project.git", sub {
-+      $client->mustFail('sudo -i -u bob git clone gitolite@server:alice-project.git');
-+    };
-+  '';
-+})
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30411
+base-commit: a8a38feeeb1efafcfea396f612a9a852e405f4b0
