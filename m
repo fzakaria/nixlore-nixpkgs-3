@@ -1,17 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] profanity: enable python and gpg support, parallel builds and enforcement of enabled features
-Date: Sat, 14 Oct 2017 04:46:56 +0000
-Message-ID: <30366.c336609782@nixpkgs.nixlore.dev>
-In-Reply-To: <30366@nixpkgs.nixlore.dev>
-References: <30366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
+Date: Sat, 14 Oct 2017 05:24:06 +0000
+Message-ID: <30399.rc144686773@nixpkgs.nixlore.dev>
+In-Reply-To: <30399.patch.3a53c2fd1e5a@nixpkgs.nixlore.dev>
+References: <30399@nixpkgs.nixlore.dev> <30399.patch.3a53c2fd1e5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30366#issuecomment-336609782
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#discussion_r144686773
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> python support
+> diff --git a/doc/bootstrap.xml b/doc/bootstrap.xml
+> @@ -0,0 +1,128 @@
+> [...]
+> +
+> +    inherit system;
+> +
+> +    inherit (builtin-paths) tar gzip coreutils;
+> +    tarball = stage1-tarball;
+> +  };
+> +
+> +  stage1 = import stage1-path { inherit system; };
 
-Does that mean Python bindings? In that case, can you add the package also to `python-packages.nix`. See https://github.com/NixOS/nixpkgs/pull/30167 as an example.
+We should probably set `config = {};` in the nixpkgs arguments here, to prevent nondeterminism caused by `~/.config/nixpkgs/config.nix`.
