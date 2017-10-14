@@ -1,33 +1,39 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kexectools: 2.0.14 -> 2.0.15
-Date: Sat, 14 Oct 2017 16:06:57 +0000
-Message-ID: <30413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kexectools: 2.0.14 -> 2.0.15
+Date: Sat, 14 Oct 2017 16:06:58 +0000
+Message-ID: <30413.patch.8e53ca98f20d@nixpkgs.nixlore.dev>
+In-Reply-To: <30413@nixpkgs.nixlore.dev>
+References: <30413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30413/commits/8e53ca98f20d8ee6408e80cc7409da5dbba6ba4f
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=876042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via `nixos/tests/kexec.nix`: the test fails at the same location as before
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kexectools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30413
-base-commit: 75e419173959f3e96a6569268f310e80f4f836b4
+diff --git a/pkgs/os-specific/linux/kexectools/default.nix b/pkgs/os-specific/linux/kexectools/default.nix
+index 206dc6889e8b..4a68160ce05a 100644
+--- a/pkgs/os-specific/linux/kexectools/default.nix
++++ b/pkgs/os-specific/linux/kexectools/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "kexec-tools-${version}";
+-  version = "2.0.14";
++  version = "2.0.15";
+ 
+   src = fetchurl {
+     urls = [
+       "mirror://kernel/linux/utils/kernel/kexec/${name}.tar.xz"
+       "http://horms.net/projects/kexec/kexec-tools/${name}.tar.xz"
+     ];
+-    sha256 = "1ihd3kzw8xnc5skq4pb633rr80007knjm4n1dd67a24xkplygcpz";
++    sha256 = "1rwl04y1mpb28yq5ynnk8j124dmhj5p8c4hcdn453sri2j37p6w9";
+   };
+ 
+   hardeningDisable = [ "format" "pic" "relro" ];
