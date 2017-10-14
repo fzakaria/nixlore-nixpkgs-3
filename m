@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: minor cleanup changes
-Date: Sat, 14 Oct 2017 06:56:27 +0000
-Message-ID: <30401.c336615427@nixpkgs.nixlore.dev>
-In-Reply-To: <30401@nixpkgs.nixlore.dev>
-References: <30401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
+Date: Sat, 14 Oct 2017 07:13:24 +0000
+Message-ID: <30399.c336616220@nixpkgs.nixlore.dev>
+In-Reply-To: <30399@nixpkgs.nixlore.dev>
+References: <30399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30401#issuecomment-336615427
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-336616220
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed. I'll change this into a cleanup PR then instead. Thanks for noticing @gebner !
+@vaibhavsagar Pretty much all of this rigmarole is because we want the semantics of `fetchTarball` but we want it to cache properly. Once Nix 1.12 is released, `fetchTarball` will have a `sha256` option, and most of this code will be obviated as a result.
