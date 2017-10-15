@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Build Tensorflow from source
-Date: Sun, 15 Oct 2017 20:08:02 +0000
-Message-ID: <30434.c336737791@nixpkgs.nixlore.dev>
-In-Reply-To: <30434@nixpkgs.nixlore.dev>
-References: <30434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo and sssd: Enable sssd support in sudo and building of sudo library in sssd
+Date: Sun, 15 Oct 2017 20:12:12 +0000
+Message-ID: <30445.c336738039@nixpkgs.nixlore.dev>
+In-Reply-To: <30445@nixpkgs.nixlore.dev>
+References: <30445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30434#issuecomment-336737791
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30445#issuecomment-336738039
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra ~20 minutes for pure CPU build and ~35 for CUDA-enabled one on my machine -- this is very subjective though, I didn't get any measurements.
-
-EDIT: this is on Intel(R) Core(TM) i7-4710MQ CPU @ 2.50GHz (Haswell laptop-grade i7).
+Then please squash them. (Easier to review etc.)
