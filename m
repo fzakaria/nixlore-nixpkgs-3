@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-dit: Remove me as maintainer
-Date: Sun, 15 Oct 2017 10:59:30 +0000
-Message-ID: <29735.closed.1508065170@nixpkgs.nixlore.dev>
-In-Reply-To: <29735@nixpkgs.nixlore.dev>
-References: <29735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Update Boost to 1.65 and make it default
+Date: Sun, 15 Oct 2017 11:33:41 +0000
+Message-ID: <29814.c336705448@nixpkgs.nixlore.dev>
+In-Reply-To: <29814@nixpkgs.nixlore.dev>
+References: <29814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29735
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29814#issuecomment-336705448
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Let's merge this in several days if noone objects; I'll be watching Hydra for possible fallout.
