@@ -1,46 +1,58 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] fontforge-fonttools: use $CC
-Date: Sun, 15 Oct 2017 20:33:17 +0000
-Message-ID: <30448.patch.4075187a8cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] Merge pull request #29158 from nlewo/ofxclient
+Date: Sun, 15 Oct 2017 20:33:18 +0000
+Message-ID: <30448.patch.45e518d8f015@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/4075187a8cfedb2246aa0b5aab5e05a39bca27f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/45e518d8f015c5bf348821cce473046b5a41451f
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2317a07fbb6254e11851f0137d65bc48fab4e6c3)
----
- pkgs/tools/misc/fontforge/fontforge-fonttools.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+pythonPackages.ofxclient and pythonPackages.osprofiler: remove argparse from requirements
 
-diff --git a/pkgs/tools/misc/fontforge/fontforge-fonttools.nix b/pkgs/tools/misc/fontforge/fontforge-fonttools.nix
-index c65d8ed375d2..551fc71b7a74 100644
---- a/pkgs/tools/misc/fontforge/fontforge-fonttools.nix
-+++ b/pkgs/tools/misc/fontforge/fontforge-fonttools.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchFromGitHub, zlib}:
-+{ stdenv, fetchFromGitHub, zlib }:
+(cherry picked from commit 6521a83efe84a8c15b277e782700f4cf1936d3f9)
+---
+ pkgs/top-level/python-packages.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3eeca337bc8a..590dd3633941 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15026,7 +15026,7 @@ in {
+     };
  
- stdenv.mkDerivation rec {
-   version = "20160404";
-@@ -11,14 +11,14 @@ stdenv.mkDerivation rec {
-     sha256 = "15nacq84n9gvlzp3slpmfrrbh57kfb6lbdlc46i7aqgci4qv6fg0";
+     propagatedBuildInputs = with self; [
+-      pbr argparse six webob
++      pbr six webob
+     ];
+     buildInputs = with self; [
+       oslosphinx coverage mock subunit testrepository testtools
+@@ -15034,6 +15034,7 @@ in {
+ 
+     patchPhase = ''
+       sed -i 's@python@${python.interpreter}@' .testr.conf
++      substituteInPlace requirements.txt --replace "argparse" ""
+     '';
    };
  
--  buildInputs = [zlib];
-+  buildInputs = [ zlib ];
+@@ -25589,10 +25590,14 @@ EOF
+       sha256 = "99ab03bffdb30d9ec98724898f428f8e73129483417d5892799a0f0d2249f233";
+     };
  
-   setSourceRoot = ''export sourceRoot="$(echo */contrib/fonttools)"'';
++    patchPhase = ''
++      substituteInPlace setup.py --replace '"argparse",' ""
++    '';
++
+     # ImportError: No module named tests
+     doCheck = false;
  
-   installPhase = ''
-     mkdir -p "$out"/{bin,share/doc/fontforge-fonttools}
-     for i in *.c; do
--      gcc "$i" -lz -lm --std=c99 -o "$out"/bin/$(basename "$i" .c)
-+      $CC "$i" -lz -lm --std=c99 -o "$out"/bin/$(basename "$i" .c)
-     done
-     cp README* "$out/share/doc/fontforge-fonttools"
-   '';
+-    propagatedBuildInputs = with self; [ ofxhome ofxparse beautifulsoup keyring argparse ];
++    propagatedBuildInputs = with self; [ ofxhome ofxparse beautifulsoup keyring ];
+   };
+ 
+   ofxhome = buildPythonPackage rec {
