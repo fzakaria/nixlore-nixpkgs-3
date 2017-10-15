@@ -1,40 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "Moritz Kiefer" <moritz.kiefer@purelyfunctional.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] mcomix: Disable test suite for now
-Date: Sun, 15 Oct 2017 20:32:18 +0000
-Message-ID: <30448.patch.13bc37120bf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] haskell/natural-transformation: add dependency on semigroups for GHC 7.10
+Date: Sun, 15 Oct 2017 20:32:19 +0000
+Message-ID: <30448.patch.aa527916dfd1@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/13bc37120bf5670e798e9e8adb269f57a6608048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/aa527916dfd120572e3ace5a596c8b1ffc9f28da
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regression introduced by
-94351197cd40d7e2d22e8a971e888b8333764cb5
-
-Exactly the same problem (and solution) that here:
-bd2aeb4883176554214bdf2af404b88eb09d83fa
-
-(cherry picked from commit 4912c68aca2ecd7f9950ab7d23d21703e1c0276e)
+(cherry picked from commit 243952d9d44ec42a05821849a7fdf0f101b8d126)
 ---
- pkgs/applications/graphics/mcomix/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/graphics/mcomix/default.nix b/pkgs/applications/graphics/mcomix/default.nix
-index 20c01f77bbf8..318c2caee6f1 100644
---- a/pkgs/applications/graphics/mcomix/default.nix
-+++ b/pkgs/applications/graphics/mcomix/default.nix
-@@ -11,6 +11,10 @@ python27Packages.buildPythonApplication rec {
- 
-     propagatedBuildInputs = with python27Packages; [ pygtk pillow ];
- 
-+    postPatch = ''
-+      sed -i -e '/test_suite/d' setup.py
-+    '';
-+
-     meta = {
-       description = "Image viewer designed to handle comic books";
- 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+index 18040e9fb3c7..656d21c739f9 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+@@ -199,6 +199,7 @@ self: super: {
+   semigroups = addBuildDepends (dontCheck super.semigroups) (with self; [hashable tagged text unordered-containers]);
+   texmath = addBuildDepend super.texmath self.network-uri;
+   yesod-auth-oauth2 = overrideCabal super.yesod-auth-oauth2 (drv: { testDepends = (drv.testDepends or []) ++ [ self.load-env self.yesod ]; });
++  natural-transformation = addBuildDepend super.natural-transformation self.semigroups;
+   # cereal must have `fail` in pre-ghc-8.0.x versions
+   # also tests require bytestring>=0.10.8.1
+   cereal = dontCheck (addBuildDepend super.cereal self.fail);
