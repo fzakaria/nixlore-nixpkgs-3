@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 17.03pre96925.1c50bdd -> stat --printf (unrecognized option)
-Date: Fri, 13 Oct 2017 10:12:51 +0000
-Message-ID: <21152.c336411422@nixpkgs.nixlore.dev>
-In-Reply-To: <21152@nixpkgs.nixlore.dev>
-References: <21152@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch/test issue with GNOME
+Date: Sun, 15 Oct 2017 02:47:14 +0000
+Message-ID: <21439.c336682189@nixpkgs.nixlore.dev>
+In-Reply-To: <21439@nixpkgs.nixlore.dev>
+References: <21439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21152#issuecomment-336411422
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21439#issuecomment-336682189
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Krofek, is this still an issue? Are you using the busybox shell?
+@teh are you still experiencing GDM changing every time you rebuild?
