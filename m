@@ -1,34 +1,31 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] consul: fix output cycle on darwin
-Date: Sun, 15 Oct 2017 20:33:02 +0000
-Message-ID: <30448.patch.f665a3723193@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] openbrf: fix build
+Date: Sun, 15 Oct 2017 20:33:03 +0000
+Message-ID: <30448.patch.4652e1c5e0e4@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/f665a3723193972377670e670ad60f929987d4c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/4652e1c5e0e43f43bf8072b335984ff9912c04ce
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc7b771fcfd13a78c858e68c78d58029c01fc2a3)
+(cherry picked from commit b3c35a397462f19aecd131ccbe4e999373c611c8)
 ---
- pkgs/servers/consul/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/misc/openbrf/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index 86995f440040..ebc2685c122f 100644
---- a/pkgs/servers/consul/default.nix
-+++ b/pkgs/servers/consul/default.nix
-@@ -21,6 +21,10 @@ buildGoPackage rec {
-     buildFlagsArray+=("-ldflags" "-X github.com/hashicorp/consul/version.GitDescribe=v${version} -X github.com/hashicorp/consul/version.Version=${version} -X github.com/hashicorp/consul/version.VersionPrerelease=")
+diff --git a/pkgs/applications/misc/openbrf/default.nix b/pkgs/applications/misc/openbrf/default.nix
+index be355652ecea..4aebd3bb2a96 100644
+--- a/pkgs/applications/misc/openbrf/default.nix
++++ b/pkgs/applications/misc/openbrf/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation {
+       --set-rpath "${stdenv.lib.makeLibraryPath [ qtbase glew stdenv.cc.cc mesa ]}" \
+       $out/share/openBrf/openBrf
+ 
++    mkdir -p "$out/bin"
+     ln -s "$out/share/openBrf/openBrf" "$out/bin/openBrf"
    '';
  
-+  preFixup = stdenv.lib.optionalString stdenv.isDarwin ''
-+    install_name_tool -delete_rpath $out/lib $bin/bin/consul
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Tool for service discovery, monitoring and configuration";
-     homepage = https://www.consul.io/;
