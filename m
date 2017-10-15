@@ -1,41 +1,41 @@
 From: "Daniel Kuehn" <daniel@kuehn.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sudo: Add optional dependency to SSSD, enabled by setting withSssd to true
-Date: Sun, 15 Oct 2017 18:22:36 +0000
-Message-ID: <30445.patch.fe580c22df73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sssd: Add optional bindings for building sssd library that sudo can use to fetch sudoers rules from SSSD
+Date: Sun, 15 Oct 2017 18:22:37 +0000
+Message-ID: <30445.patch.ebeae0624b71@nixpkgs.nixlore.dev>
 In-Reply-To: <30445@nixpkgs.nixlore.dev>
 References: <30445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30445/commits/fe580c22df73a8efd9b90c0652d1f10ceed584ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30445/commits/ebeae0624b717fafa30ba9ed734d711b25a07379
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sudo/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/sssd/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 6f662206350f..1b32ad710071 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -1,6 +1,7 @@
--{ stdenv, fetchurl, coreutils, pam, groff
-+{ stdenv, fetchurl, coreutils, pam, groff, sssd
- , sendmailPath ? "/run/wrappers/bin/sendmail"
- , withInsults ? false
-+, withSssd ? false
- }:
+diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+index ea49f9e40292..834476da0ca1 100644
+--- a/pkgs/os-specific/linux/sssd/default.nix
++++ b/pkgs/os-specific/linux/sssd/default.nix
+@@ -3,7 +3,8 @@
+   python, python3, pam, popt, talloc, tdb, tevent, pkgconfig, ldb, openldap,
+   pcre, kerberos, cifs_utils, glib, keyutils, dbus, fakeroot, libxslt, libxml2,
+   docbook_xml_xslt, ldap, systemd, nspr, check, cmocka, uid_wrapper,
+-  nss_wrapper, docbook_xml_dtd_44, ncurses, Po4a, http-parser, jansson }:
++  nss_wrapper, docbook_xml_dtd_44, ncurses, Po4a, http-parser, jansson
++  , withSudo ? false }:
  
- stdenv.mkDerivation rec {
-@@ -30,6 +31,9 @@ stdenv.mkDerivation rec {
-   ] ++ stdenv.lib.optional withInsults [
-     "--with-insults"
-     "--with-all-insults"
-+  ] ++ stdenv.lib.optional withSssd [
-+    "--with-sssd"
-+    "--with-sssd-lib=${sssd}/lib"
-   ];
+ let
+   docbookFiles = "${pkgs.docbook_xml_xslt}/share/xml/docbook-xsl/catalog.xml:${pkgs.docbook_xml_dtd_44}/xml/dtd/docbook/catalog.xml";
+@@ -41,6 +42,8 @@ stdenv.mkDerivation rec {
+       --with-ldb-lib-dir=$out/modules/ldb
+       --with-nscd=${glibc.bin}/sbin/nscd
+     )
++  '' + stdenv.lib.optionalString withSudo ''
++    configureFlagsArray+=("--with-sudo")
+   '';
  
-   configureFlagsArray = [
+   enableParallelBuilding = true;
