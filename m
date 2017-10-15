@@ -1,27 +1,15 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tor-browser cannot install extension via browser
-Date: Sun, 15 Oct 2017 16:57:13 +0000
-Message-ID: <30443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piwik: 3.1.1 -> 3.2.0
+Date: Sun, 15 Oct 2017 16:57:59 +0000
+Message-ID: <30424.merged.1508086679@nixpkgs.nixlore.dev>
+In-Reply-To: <30424@nixpkgs.nixlore.dev>
+References: <30424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30443
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30424
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The latest tor-browser-bundle-bin implements and extensible mechanism that allows adding extensions via nix.
-The current implementation replaces the `extensions` folder in the user's profile directory with a symlink to a `/nix/store` path.
-The extensible mechanism comes at a cost of disallowing installation of extensions through the browser, the most common use-case.
-
-Is there any possibility for a middle ground?
-I'd like to still be able to install addons through the browser.
-
-### Steps to reproduce
-Launch tor-browser
-Open add-ons menu
-Search and try to install any extension
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30443
+Merged into master as 58350ad44a9757922cb4676e36eb906e67affaa7.
