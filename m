@@ -1,68 +1,77 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] mfi: remove
-Date: Sun, 15 Oct 2017 20:31:54 +0000
-Message-ID: <30448.patch.2cfba179368c@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] tcpdump: 4.9.1 -> 4.9.2
+Date: Sun, 15 Oct 2017 20:31:55 +0000
+Message-ID: <30448.patch.670c641c03b9@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/2cfba179368c0d3d0630abb4a5ad27339f2aa428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/670c641c03b98e56a369e9116eb01d1c9817f0bd
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b6ffd5b216553c03e6e650644e3cb2f8539b752)
----
- pkgs/servers/mfi/default.nix    | 28 ----------------------------
- pkgs/top-level/all-packages.nix |  2 --
- 2 files changed, 30 deletions(-)
- delete mode 100644 pkgs/servers/mfi/default.nix
+This is a security release theoretically under emgargo, but leaked by
+Mageia and Fedora.
 
-diff --git a/pkgs/servers/mfi/default.nix b/pkgs/servers/mfi/default.nix
-deleted file mode 100644
-index e431ca993a90..000000000000
---- a/pkgs/servers/mfi/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ stdenv, fetchurl, unzip }:
--
--stdenv.mkDerivation rec {
--  name = "mfi-controller-${version}";
--  version = "2.1.11";
--
--  src = fetchurl {
--    url = "https://dl.ubnt.com/mfi/${version}/mFi.unix.zip";
--    sha256 = "0b9q6025zf9zjzq8dcmcyai8rslx67g52j41gacxsk9i5dspmw90";
--  };
--
--  buildInputs = [ unzip ];
--
--  dontBuild = true;
--
--  installPhase = ''
--    mkdir -p $out
--    cp -ar conf data dl lib webapps $out
--  '';
--
--  meta = with stdenv.lib; {
--    homepage = http://www.ubnt.com/;
--    description = "Controller for Ubiquiti mFi devices";
--    license = licenses.unfree;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ elitak ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 583e4f2d934f..a0f4dc96f43b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11297,8 +11297,6 @@ with pkgs;
+We have permission to deliver this prior to public release.
+
+(cherry picked from commit 993a83d3958214aa12f012d66f057a5c1d0a432b)
+---
+ pkgs/tools/networking/tcpdump/default.nix | 38 +++++++----------------
+ 1 file changed, 12 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/tools/networking/tcpdump/default.nix b/pkgs/tools/networking/tcpdump/default.nix
+index 69893f0a8320..8dba4b373a32 100644
+--- a/pkgs/tools/networking/tcpdump/default.nix
++++ b/pkgs/tools/networking/tcpdump/default.nix
+@@ -1,36 +1,22 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, libpcap, enableStatic ? false
++{ stdenv, fetchurl, fetchpatch, libpcap, enableStatic ? false
+ , hostPlatform
+ }:
  
-   meteor = callPackage ../servers/meteor/default.nix { };
+ stdenv.mkDerivation rec {
+   name = "tcpdump-${version}";
+-  version = "4.9.1";
++  version = "4.9.2";
  
--  mfi = callPackage ../servers/mfi { };
+-  src = fetchFromGitHub rec {
+-    owner = "the-tcpdump-group";
+-    repo = "tcpdump";
+-    rev = "${repo}-${version}";
+-    sha256 = "1vzrvn1q7x28h18yskqc390y357pzpg5xd3pzzj4xz3llnvsr64p";
++  # leaked embargoed security update
++  src = fetchurl {
++    url = "https://src.fedoraproject.org/lookaside/pkgs/tcpdump/tcpdump-4.9.2.tar.gz/sha512/e1bc19a5867d6e3628f3941bdf3ec831bf13784f1233ca1bccc46aac1702f47ee9357d7ff0ca62cddf211b3c8884488c21144cabddd92c861e32398cd8f7c44b/tcpdump-4.9.2.tar.gz";
++    sha256 = "0ygy0layzqaj838r5xd613iraz09wlfgpyh7pc6cwclql8v3b2vr";
+   };
 -
-   minio = callPackage ../servers/minio { };
+-  patches = [
+-    (fetchpatch {
+-      url = "http://www.tcpdump.org/pre-4.9.2/PUBLISHED-CVE-2017-11541.patch";
+-      sha256 = "1lqg4lbyddnv75wpj0rs2sxz4lb3d1vp8n385i27mrpcxw9qaxia";
+-    })
+-    (fetchpatch {
+-      url = "http://www.tcpdump.org/pre-4.9.2/PUBLISHED-CVE-2017-11542.patch";
+-      sha256 = "0vqgmw9i5vr3d4siyrh8mw60jdmp5r66rbjxfmbnwhlfjf4bwxz4";
+-    })
+-    (fetchpatch {
+-      url = "http://www.tcpdump.org/pre-4.9.2/PUBLISHED-CVE-2017-11543.patch";
+-      sha256 = "1vk9ncpx0qjja8l69xw5kkvgy9fkcii2n98diazv1yndln2cs26l";
+-    })
+-    (fetchpatch {
+-      url = "http://www.tcpdump.org/pre-4.9.2/PUBLISHED-OpenSSL-1.1-segfault.patch";
+-      sha256 = "0mw0jdj5nyg4sviqj7wxwf2492b2bdqmjrvf1k34ak417xfcvy1d";
+-    })
+-  ];
++  # src = fetchFromGitHub rec {
++  #   owner = "the-tcpdump-group";
++  #   repo = "tcpdump";
++  #   rev = "${repo}-${version}";
++  #   sha256 = "1vzrvn1q7x28h18yskqc390y357pzpg5xd3pzzj4xz3llnvsr64p";
++  # };
  
-   # Backwards compatibility.
+   buildInputs = [ libpcap ];
+ 
