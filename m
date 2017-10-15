@@ -1,40 +1,31 @@
-From: "Stefan Siegl" <stesie@brokenpipe.de>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plv8: 2.0.3 -> 2.1.0
-Date: Sun, 15 Oct 2017 13:52:01 +0000
-Message-ID: <30435.patch.0a58a2fe5379@nixpkgs.nixlore.dev>
-In-Reply-To: <30435@nixpkgs.nixlore.dev>
-References: <30435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abella: 2.0.2 -> 2.0.4
+Date: Sun, 15 Oct 2017 14:30:40 +0000
+Message-ID: <30436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30435/commits/0a58a2fe53794325b164717dad2ca07e69fd82b2
-X-GitHub-Login: stesie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30436
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/plv8/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/postgresql/plv8/default.nix b/pkgs/servers/sql/postgresql/plv8/default.nix
-index 158633735623..009f65b9d81c 100644
---- a/pkgs/servers/sql/postgresql/plv8/default.nix
-+++ b/pkgs/servers/sql/postgresql/plv8/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "plv8-${version}";
--  version = "2.0.3";
-+  version = "2.1.0";
- 
-   nativeBuildInputs = [ perl ];
-   buildInputs = [ v8 postgresql ];
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "plv8";
-     repo = "plv8";
-     rev = "v${version}";
--    sha256 = "0cn7ynckmdb08dkzjilvc55xz61d1jiya7yrnphizw404j84y3qc";
-+    sha256 = "1sfpxz0zcbinn6822j12lkwgrw9kfacrs83ic968rm489rl9w241";
-   };
- 
-   preConfigure = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30436
+base-commit: c100811d63da25deaa459af3bafd8c5adb463cc8
