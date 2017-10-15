@@ -1,41 +1,34 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] autotrace: fix darwin build
-Date: Sun, 15 Oct 2017 20:32:55 +0000
-Message-ID: <30448.patch.fc8634427a82@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] bigloo: use default stdenv
+Date: Sun, 15 Oct 2017 20:32:56 +0000
+Message-ID: <30448.patch.8926c064698c@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/fc8634427a824e6280ab12e56012df0834356bdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/8926c064698c0414d9d254191d90addbb945aa58
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a8382432d9d94b1595484c429a572cb23caf0a85)
+(cherry picked from commit 9e142e5a3ed4e8e115fd80bdd8348160e90b729d)
 ---
- pkgs/applications/graphics/autotrace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/autotrace/default.nix b/pkgs/applications/graphics/autotrace/default.nix
-index 2131589339c0..c0ce81b3b425 100644
---- a/pkgs/applications/graphics/autotrace/default.nix
-+++ b/pkgs/applications/graphics/autotrace/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, callPackage, libpng12, imagemagick,
--  autoreconfHook, glib, pstoedit, pkgconfig, gettext, darwin }:
-+  autoreconfHook, glib, pstoedit, pkgconfig, gettext, gd, darwin }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23720db64f0c..fbf8c9442bc6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5216,9 +5216,7 @@ with pkgs;
+     stdenv = overrideCC stdenv gcc49;
+   };
  
- # TODO: Figure out why the resultant binary is somehow linked against
- # libpng16.so.16 rather than libpng12.
-@@ -36,8 +36,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook glib autofig pkgconfig gettext ];
-   buildInputs = [ libpng12 imagemagick pstoedit ]
-     ++ stdenv.lib.optionals stdenv.isDarwin
--       (with darwin.apple_sdk.frameworks; [ApplicationServices]);
--    
-+       (with darwin.apple_sdk.frameworks; [ gd ApplicationServices ]);
-+
-   postUnpack = ''
-     pushd $sourceRoot
-     autofig autotrace-config.af
+-  bigloo = callPackage ../development/compilers/bigloo {
+-    stdenv = overrideCC stdenv gcc49;
+-  };
++  bigloo = callPackage ../development/compilers/bigloo { };
+ 
+   binaryen = callPackage ../development/compilers/binaryen { };
+ 
