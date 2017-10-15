@@ -1,61 +1,68 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] rosegarden: 15.08 -> 17.04
-Date: Sun, 15 Oct 2017 20:32:49 +0000
-Message-ID: <30448.patch.b0664831b736@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] dmtcp: 2.5.0 -> 2.5.1
+Date: Sun, 15 Oct 2017 20:32:50 +0000
+Message-ID: <30448.patch.36fd26a6ae8a@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/b0664831b7368e074816427962cb50201ffd9895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/36fd26a6ae8aff11f20c42cf12c8d616640fb1ac
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d325000abd3bcfb4ffa6eae56c3563cf8a4c5a6)
+(cherry picked from commit 04f456ef9409f7cfb7b53e9c8d9aaa4aeb14eb05)
 ---
- .../applications/audio/rosegarden/default.nix | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/dmtcp/default.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/audio/rosegarden/default.nix b/pkgs/applications/audio/rosegarden/default.nix
-index 00d7559cd58c..4fec0d0c37b4 100644
---- a/pkgs/applications/audio/rosegarden/default.nix
-+++ b/pkgs/applications/audio/rosegarden/default.nix
-@@ -1,24 +1,26 @@
--{ stdenv, fetchurl, qt4, pkgconfig, ladspaPlugins, ladspaH,
-+{ stdenv, fetchurl, cmake, qt4, pkgconfig, ladspaPlugins, ladspaH,
-   dssi, liblo, liblrdf, fftwSinglePrec, libsndfile,
-   libsamplerate, perl, makedepend, libjack2,
-   withLirc ? false, lirc ? null } :
+diff --git a/pkgs/os-specific/linux/dmtcp/default.nix b/pkgs/os-specific/linux/dmtcp/default.nix
+index e67e54f7b439..cedd5a1cb761 100644
+--- a/pkgs/os-specific/linux/dmtcp/default.nix
++++ b/pkgs/os-specific/linux/dmtcp/default.nix
+@@ -1,19 +1,21 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, bash, perl, python }:
  
- stdenv.mkDerivation (rec {
--  version = "15.08";
-+  version = "17.04";
-   name = "rosegarden-${version}";
-+
-   src = fetchurl {
-     url  = "mirror://sourceforge/rosegarden/${name}.tar.bz2";
--    sha256 = "1pk24bhpsmvn6rkqgll31na44w03banra1y7kiqd0gajlnw7wlls";
-+    sha256 = "1khfcj22asdhjh0jvhkqsz200wgmigkhsrcz09ffia5hqm0n32lq";
+ stdenv.mkDerivation rec {
+   name = "dmtcp-${version}";
+-  version = "2.5.0";
++  version = "2.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dmtcp";
+     repo = "dmtcp";
+     rev = version;
+-    sha256 = "08l774i8yp41j6kmzhj7x13475m5kdfhn678ydpm5cbg4l3dda3c";
++    sha256 = "1z6cc7avs2sj8csf7rapf7nbw0giva6xpj0cshv7p9s643y8yxmi";
    };
  
--  QTDIR=qt4;
--  
--  buildInputs = [ qt4 pkgconfig ladspaPlugins ladspaH dssi liblo liblrdf fftwSinglePrec
--                  libsndfile libsamplerate perl makedepend libjack2 ]
--		++ stdenv.lib.optional withLirc [ lirc ];
--  
--  #enableParallelBuilding = true; issues on hydra
--  
-+  QTDIR = qt4;
+   dontDisableStatic = true;
+ 
+   postPatch = ''
++    patchShebangs .
 +
-+  buildInputs = [
-+    cmake qt4 pkgconfig ladspaPlugins ladspaH dssi liblo liblrdf fftwSinglePrec
-+    libsndfile libsamplerate perl makedepend libjack2
-+  ] ++ stdenv.lib.optional withLirc [ lirc ];
-+
-+  enableParallelBuilding = true;
-+
-   meta = with stdenv.lib; {
-     homepage = http://www.rosegardenmusic.com/;
-     description = "Music composition and editing environment";
+     substituteInPlace configure \
+       --replace '#define ELF_INTERPRETER "$interp"' \
+                 "#define ELF_INTERPRETER \"$(cat $NIX_CC/nix-support/dynamic-linker)\""
+@@ -25,16 +27,13 @@ stdenv.mkDerivation rec {
+     substituteInPlace util/gdb-add-symbol-file \
+       --replace /bin/bash ${stdenv.shell}
+     substituteInPlace test/autotest.py \
+-      --replace /usr/bin/env $(type -p env) \
+-      --replace /bin/bash $(type -p bash) \
+-      --replace /usr/bin/perl $(type -p perl) \
+-      --replace /usr/bin/python $(type -p python) \
++      --replace /bin/bash ${bash}/bin/bash \
++      --replace /usr/bin/perl ${perl}/bin/perl \
++      --replace /usr/bin/python ${python}/bin/python \
+       --replace "os.environ['USER']" "\"nixbld1\"" \
+       --replace "os.getenv('USER')" "\"nixbld1\""
+   '';
+ 
+-  doCheck = false;
+-
+   meta = {
+     description = "Distributed MultiThreaded Checkpointing";
+     longDescription = ''
