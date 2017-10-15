@@ -1,23 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix munin_stats plugin when running munin-node only
-Date: Sun, 15 Oct 2017 13:30:58 +0000
-Message-ID: <30426.rc144719791@nixpkgs.nixlore.dev>
-In-Reply-To: <30426.patch.086c0e60d117@nixpkgs.nixlore.dev>
-References: <30426@nixpkgs.nixlore.dev> <30426.patch.086c0e60d117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astroid: 0.9.1 -> 0.10.2
+Date: Sun, 15 Oct 2017 13:48:54 +0000
+Message-ID: <30417.merged.1508075334@nixpkgs.nixlore.dev>
+In-Reply-To: <30417@nixpkgs.nixlore.dev>
+References: <30417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30426#discussion_r144719791
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30417
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/munin.nix b/nixos/modules/services/monitoring/munin.nix
-> @@ -193,6 +193,9 @@ in
->        };
->      };
->  
-> +    # munin_stats plugin breaks as of 2.0.33 when this doesn't exist
-> +    systemd.tmpfiles.rules = [ "d /var/run/munin 0755 munin munin -" ];
-
-Perhaps "serviceConfig.RuntimeDirectory=munin" is more appropriate here?
+Merged into master as 28b0dfac1e4b8ec06dec58b13a651488bfa45a85.
