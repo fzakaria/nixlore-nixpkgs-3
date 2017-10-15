@@ -1,24 +1,17 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't override haskellPackages.binary
-Date: Sun, 15 Oct 2017 11:57:52 +0000
-Message-ID: <30355.c336706734@nixpkgs.nixlore.dev>
-In-Reply-To: <30355@nixpkgs.nixlore.dev>
-References: <30355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/luksroot.nix: fallback to interactive password entry when no keyfile found
+Date: Sun, 15 Oct 2017 12:01:57 +0000
+Message-ID: <30416.c336706972@nixpkgs.nixlore.dev>
+In-Reply-To: <30416@nixpkgs.nixlore.dev>
+References: <30416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30355#issuecomment-336706734
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30416#issuecomment-336706972
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I need this because I'm trying to build Idris, which overrides `binary` in [`stack.yaml`](https://github.com/idris-lang/Idris-dev/blob/d6be6210f0e376b8824bff45ef2ee0fa93f02bfa/stack.yaml#L16). Let me try that second version and see if it gets me anywhere :smile:
-
-Edit: no luck with
-```nix
-with import <nixpkgs> {}; (haskellPackages.override {
-  overrides = self: super: {
-    binary = super.callHackage "binary" "0.8.5.1" {};
-  };
-}).binary
-```
+@abbradar not sure I understand your point about retries. The main problem is that if the luks device is not so important, and that the key goes missing, the system can't boot unattended anymore.
+That the user can ^C is (from that point of view) irrelevant.
+By the way, if a key is missing with the current bahavior for a "non-essential" drive, what happens ?
