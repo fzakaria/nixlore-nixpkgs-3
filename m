@@ -1,35 +1,33 @@
-From: "stesie" <stesie@users.noreply.github.com>
+From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update plv8 + build against V8 6.x
-Date: Sun, 15 Oct 2017 13:51:59 +0000
-Message-ID: <30435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] plv8: use v8_6_x
+Date: Sun, 15 Oct 2017 13:52:00 +0000
+Message-ID: <30435.patch.68d48aae7e9a@nixpkgs.nixlore.dev>
+In-Reply-To: <30435@nixpkgs.nixlore.dev>
+References: <30435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30435/commits/68d48aae7e9ab230f64ab7b93c6d80afbe4be3c9
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With #29726 I started to work on bringing V8 6.x to NixOS, by initially adding it next to `v8` package and now migrating stuff from `v8` towards `v8_6_x` gradually.
-
-This pull request updates plv8 to 2.1.0 release and switches to V8 6.x
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30435
-base-commit: 28b0dfac1e4b8ec06dec58b13a651488bfa45a85
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 66248545aa81..7161f723d355 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10126,7 +10126,9 @@ with pkgs;
+ 
+   pgroonga = callPackage ../servers/sql/postgresql/pgroonga {};
+ 
+-  plv8 = callPackage ../servers/sql/postgresql/plv8 {};
++  plv8 = callPackage ../servers/sql/postgresql/plv8 {
++    v8 = v8_6_x;
++  };
+ 
+   phonon = callPackage ../development/libraries/phonon {};
+ 
