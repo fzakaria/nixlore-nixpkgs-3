@@ -1,39 +1,50 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] service_identity: cosmetic changes
-Date: Sun, 15 Oct 2017 07:32:08 +0000
-Message-ID: <30429.patch.ee482f85bfb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gpgme: add withPython ? false to enable bindings
+Date: Sun, 15 Oct 2017 07:32:09 +0000
+Message-ID: <30429.patch.a8403b64f837@nixpkgs.nixlore.dev>
 In-Reply-To: <30429@nixpkgs.nixlore.dev>
 References: <30429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429/commits/ee482f85bfb28626c4dc115ee062cc032d3aef4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429/commits/a8403b64f837e0e12fc329fd313bc56e8ea94b6c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Useful for MUAs mostly, like alot
 ---
- pkgs/development/python-modules/service_identity/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/libraries/gpgme/default.nix | 2 --
+ pkgs/top-level/python-packages.nix           | 2 ++
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/service_identity/default.nix b/pkgs/development/python-modules/service_identity/default.nix
-index 779e974f15e3..93e172a4f606 100644
---- a/pkgs/development/python-modules/service_identity/default.nix
-+++ b/pkgs/development/python-modules/service_identity/default.nix
-@@ -13,8 +13,6 @@
- buildPythonPackage rec {
-   pname = "service_identity";
-   version = "17.0.0";
--  name = "${pname}-${version}";
--
- 
-   src = fetchFromGitHub {
-     owner = "pyca";
-@@ -33,6 +31,6 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Service identity verification for pyOpenSSL";
-     license = licenses.mit;
--    homepage = "https://service-identity.readthedocs.io";
-+    homepage = https://service-identity.readthedocs.io;
+diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+index 8958ce457412..68762e344bdb 100644
+--- a/pkgs/development/libraries/gpgme/default.nix
++++ b/pkgs/development/libraries/gpgme/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv, fetchurl, fetchpatch, libgpgerror, gnupg, pkgconfig, glib, pth, libassuan
+ , file, which
+ , autoreconfHook
+-# git can apparently be removed when setting some envvar
+ , git
+ , texinfo5
+ , qtbase ? null
+@@ -59,4 +58,3 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ fuuzetsu primeos ];
    };
  }
+-
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5c49b6bc0c8d..7ad86720bb6a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8173,6 +8173,8 @@ in {
+ 
+   google_gax = callPackage ../development/python-modules/google_gax { };
+ 
++  gpg = toPythonModule (pkgs.gpgme.override { withPython=true; });
++
+   grammalecte = callPackage ../development/python-modules/grammalecte { };
+ 
+   greenlet = buildPythonPackage rec {
