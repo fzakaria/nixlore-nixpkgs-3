@@ -1,35 +1,46 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] et: fix build with clang
-Date: Sun, 15 Oct 2017 20:33:16 +0000
-Message-ID: <30448.patch.830b12157114@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] fontforge-fonttools: use $CC
+Date: Sun, 15 Oct 2017 20:33:17 +0000
+Message-ID: <30448.patch.4075187a8cfe@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/830b1215711471a897a9b895fa052e93a1bdf30e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/4075187a8cfedb2246aa0b5aab5e05a39bca27f0
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c0e79833597730bde5998124950215e1ac901b3b)
+(cherry picked from commit 2317a07fbb6254e11851f0137d65bc48fab4e6c3)
 ---
- pkgs/applications/misc/et/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/misc/fontforge/fontforge-fonttools.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/et/default.nix b/pkgs/applications/misc/et/default.nix
-index 23b2a57ea33e..4a77423bea80 100644
---- a/pkgs/applications/misc/et/default.nix
-+++ b/pkgs/applications/misc/et/default.nix
-@@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libnotify gdk_pixbuf ];
-   nativeBuildInputs = [ pkgconfig ];
+diff --git a/pkgs/tools/misc/fontforge/fontforge-fonttools.nix b/pkgs/tools/misc/fontforge/fontforge-fonttools.nix
+index c65d8ed375d2..551fc71b7a74 100644
+--- a/pkgs/tools/misc/fontforge/fontforge-fonttools.nix
++++ b/pkgs/tools/misc/fontforge/fontforge-fonttools.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchFromGitHub, zlib}:
++{ stdenv, fetchFromGitHub, zlib }:
  
-+  prePatch = ''
-+    substituteInPlace Makefile \
-+        --replace ' = gcc' ' ?= gcc'
-+  '';
-+
+ stdenv.mkDerivation rec {
+   version = "20160404";
+@@ -11,14 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "15nacq84n9gvlzp3slpmfrrbh57kfb6lbdlc46i7aqgci4qv6fg0";
+   };
+ 
+-  buildInputs = [zlib];
++  buildInputs = [ zlib ];
+ 
+   setSourceRoot = ''export sourceRoot="$(echo */contrib/fonttools)"'';
+ 
    installPhase = ''
-     mkdir -p $out/bin
-     cp et $out/bin
+     mkdir -p "$out"/{bin,share/doc/fontforge-fonttools}
+     for i in *.c; do
+-      gcc "$i" -lz -lm --std=c99 -o "$out"/bin/$(basename "$i" .c)
++      $CC "$i" -lz -lm --std=c99 -o "$out"/bin/$(basename "$i" .c)
+     done
+     cp README* "$out/share/doc/fontforge-fonttools"
+   '';
