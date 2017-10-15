@@ -1,40 +1,46 @@
 From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] pythonPackages.wptserve: make python2-only (upstream uses relative import in the latest release)
-Date: Sun, 15 Oct 2017 20:32:13 +0000
-Message-ID: <30448.patch.3e70e3842ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] vacuum: 1.2.4 -> 1.3.0.20160104
+Date: Sun, 15 Oct 2017 20:32:14 +0000
+Message-ID: <30448.patch.9ba4e92fcebc@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/3e70e3842ca99d1f5b0925fe941dcca9b215c37d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/9ba4e92fcebce3a080c6517aff659d18d7c8a17e
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f20ccd4b5ed6be0e6421b011a394df8ec33b65cf)
+(cherry picked from commit fff500fc00963565f38f1341313903b16694980f)
 ---
- pkgs/development/python-modules/wptserve/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../networking/instant-messengers/vacuum/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wptserve/default.nix b/pkgs/development/python-modules/wptserve/default.nix
-index 44f3480aec67..d468955e27da 100644
---- a/pkgs/development/python-modules/wptserve/default.nix
-+++ b/pkgs/development/python-modules/wptserve/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , buildPythonPackage
- , fetchPypi
-+, isPy3k
+diff --git a/pkgs/applications/networking/instant-messengers/vacuum/default.nix b/pkgs/applications/networking/instant-messengers/vacuum/default.nix
+index 1f1a19394b31..9ed954cc7ec2 100644
+--- a/pkgs/applications/networking/instant-messengers/vacuum/default.nix
++++ b/pkgs/applications/networking/instant-messengers/vacuum/default.nix
+@@ -1,15 +1,17 @@
+-{ stdenv, lib, fetchurl
++{ stdenv, lib, fetchFromGitHub
+   , qt4, qmake4Hook, openssl
+   , xproto, libX11, libXScrnSaver, scrnsaverproto
+   , xz, zlib
  }:
+ stdenv.mkDerivation rec {
+   name = "vacuum-im-${version}";
+-  version = "1.2.4";
++  version = "1.3.0.20160104";
  
- buildPythonPackage rec {
-@@ -9,6 +10,8 @@ buildPythonPackage rec {
-   version = "1.4.0";
-   name = "${pname}-${version}";
+-  src = fetchurl {
+-    url = "https://googledrive.com/host/0B7A5K_290X8-d1hjQmJaSGZmTTA/vacuum-${version}.tar.gz";
+-    sha256 = "10qxpfbbaagqcalhk0nagvi5irbbz5hk31w19lba8hxf6pfylrhf";
++  src = fetchFromGitHub {
++    owner = "Vacuum-IM";
++    repo = "vacuum-im";
++    rev = "1.3.0.20160104-Alpha";
++    sha256 = "1jcw9c7s75y4c3m4skfc3cc0i519z39b23n997vj5mwcjplxyc76";
+   };
  
-+  disabled = isPy3k;
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "0rkq4dpl41hx64m3ad0bwn0r5i7sf8qpgazgkq905j3wgk5aaspg";
+   buildInputs = [
