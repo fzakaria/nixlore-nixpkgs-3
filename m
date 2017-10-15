@@ -1,33 +1,31 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "rardiol" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/installing-usb.xml: fix dead kernel parameter link docs.
-Date: Sun, 15 Oct 2017 21:29:17 +0000
-Message-ID: <30451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/installing-usb.xml: fix dead kernel parameter link docs.
+Date: Sun, 15 Oct 2017 21:29:18 +0000
+Message-ID: <30451.patch.73a8e002d405@nixpkgs.nixlore.dev>
+In-Reply-To: <30451@nixpkgs.nixlore.dev>
+References: <30451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30451/commits/73a8e002d405215ccb1052f7f89560b4f62a369c
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-dead link
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/installation/installing-usb.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30451
-base-commit: 19997f01007efe3124219befaf6467c15521706e
+diff --git a/nixos/doc/manual/installation/installing-usb.xml b/nixos/doc/manual/installation/installing-usb.xml
+index b97f989d902c..31d51816e39b 100644
+--- a/nixos/doc/manual/installation/installing-usb.xml
++++ b/nixos/doc/manual/installation/installing-usb.xml
+@@ -31,7 +31,7 @@ ISO, copy its contents verbatim to your drive, then either:
+     <para>Edit <filename>loader/entries/nixos-livecd.conf</filename> on the drive
+     and change the <literal>root=</literal> field in the <literal>options</literal>
+     line to point to your drive (see the documentation on <literal>root=</literal>
+-    in <link xlink:href="https://www.kernel.org/doc/Documentation/kernel-parameters.txt">
++    in <link xlink:href="https://www.kernel.org/doc/Documentation/admin-guide/kernel-parameters.txt">
+     the kernel documentation</link> for more details).</para>
+   </listitem>
+   <listitem>
