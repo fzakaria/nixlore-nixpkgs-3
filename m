@@ -1,33 +1,39 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "Ruben Maher" <r@rkm.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flow: 0.57.0 -> 0.57.2
-Date: Sun, 15 Oct 2017 23:20:47 +0000
-Message-ID: <30454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flow: 0.57.0 -> 0.57.2
+Date: Sun, 15 Oct 2017 23:20:48 +0000
+Message-ID: <30454.patch.ac42194ddfc1@nixpkgs.nixlore.dev>
+In-Reply-To: <30454@nixpkgs.nixlore.dev>
+References: <30454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30454/commits/ac42194ddfc1a06e31ec22d9321287fe44baa4b2
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New flow version!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/flow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30454
-base-commit: d5492433af0384893859ee0d4aa1b4f6cd12d355
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 347abc147294..2f9d4f48d3f1 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -3,14 +3,14 @@
+ with lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.57.0";
++  version = "0.57.2";
+   name = "flow-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "flow";
+     rev = "v${version}";
+-    sha256 = "1y2znwiwc3zkwz17a2m0m28dpknw7hpjd7ih4h7zf6p8nnqd3k6d";
++    sha256 = "04fqnan9m69rjwvm97p0br1wd862ldiybp0v2nqlm6giaaa691r0";
+   };
+ 
+   installPhase = ''
