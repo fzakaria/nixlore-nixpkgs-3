@@ -1,40 +1,32 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] ucl: only pass -stc=c90 when using gcc
-Date: Sun, 15 Oct 2017 20:31:41 +0000
-Message-ID: <30448.patch.a6c29020c176@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] tests: Fix hibernate
+Date: Sun, 15 Oct 2017 20:31:42 +0000
+Message-ID: <30448.patch.b50193f0ca3e@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/a6c29020c176e106166997cf33c580d251901b4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/b50193f0ca3e9a0d8db2bedfae628995653197d7
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also remove -fPIC, it's included in the hardening flags by default.
-
-(cherry picked from commit 51eafbe028d5daf4bfb23db2e60bed1d1b689862)
+(cherry picked from commit 024b501907eafbd89624e465ff21afbc96e9fec6)
 ---
- pkgs/development/libraries/ucl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/hibernate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ucl/default.nix b/pkgs/development/libraries/ucl/default.nix
-index ceb97b6088bc..aa983b1394b1 100644
---- a/pkgs/development/libraries/ucl/default.nix
-+++ b/pkgs/development/libraries/ucl/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl}:
-+{ stdenv, fetchurl }:
+diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+index db58a2f5c857..a95235887e89 100644
+--- a/nixos/tests/hibernate.nix
++++ b/nixos/tests/hibernate.nix
+@@ -37,7 +37,7 @@ import ./make-test.nix (pkgs: {
+       $machine->waitForShutdown;
+       $machine->start;
+       $probe->waitForUnit("network.target");
+-      $probe->waitUntilSucceeds("echo test | nc machine 4444");
++      $probe->waitUntilSucceeds("echo test | nc machine 4444 -q 0");
+     '';
  
- stdenv.mkDerivation {
-   name = "ucl-1.03";
-@@ -8,7 +8,7 @@ stdenv.mkDerivation {
-   };
- 
-   # needed to successfully compile with gcc 6
--  NIX_CFLAGS_COMPILE = "-std=c90 -fPIC";
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isGNU "-std=c90";
- 
-   meta = {
-     homepage = http://www.oberhumer.com/opensource/ucl/;
+ })
