@@ -1,46 +1,39 @@
 From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: writeShellScriptBin "Is a directory"
-Date: Sun, 15 Oct 2017 15:54:32 +0000
-Message-ID: <30440@nixpkgs.nixlore.dev>
+Subject: Darwin's locale
+Date: Sun, 15 Oct 2017 16:08:25 +0000
+Message-ID: <30441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30441
 X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that trivial-builders' `writeShellScriptBin` is not used anywhere in `nixpkgs` and is currently broken
+While packaging `pipenv` I realized it was affected the same issue as [this one](https://github.com/NixOS/nixpkgs/issues/11623)... I found a simple fix could've been to create a small binary with an hardcoded UTF8 encoding. (not a good thing to hardcode, but could be useful for non-configurable software)
 
-By invoking it like this:
+I then stumbled upon this issue: https://github.com/NixOS/nixpkgs/issues/30440
+but creating a shell script was not enough, since for `pipenv`'s vendored `click` the `locale` command has to be `exec`able.
 
-    pkgs.writeShellScriptBin "locale" ''
-      echo en_US.UTF-8
-    '';
-
-I get an error like:
-
-    building path(s) ‘/nix/store/891wcaj0vwy2ipv34g1kv7clzy9xriwk-locale’
-    /nix/store/891wcaj0vwy2ipv34g1kv7clzy9xriwk-locale: /nix/store/891wcaj0vwy2ipv34g1kv7clzy9xriwk-locale: Is a directory
-    builder for ‘/nix/store/77mpib3p732hncqdg74051al5b3gxqwi-locale.drv’ failed with exit code 126
-
-
-I suspect that the following patch might be enough to fix the problem (but I'm a bit in a hurry, and I haven't properly looked into it)
-
-```diff
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index 14553c33e0..32214db658 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -68,7 +68,7 @@ rec {
-         ${text}
-         '';
-       checkPhase = ''
--        ${stdenv.shell} -n $out
-+        ${stdenv.shell} -n $out/bin/${name}
-       '';
-     };
+I then came up with this:
+```nix
+localeHack = pkgs.runCommandCC "locale" {
+        source = ''
+           #include <stdio.h>
+           int main(){
+             printf("en_US.UTF-8");
+             return 0;
+           }
+        '';
+        buildInputs = [ pkgs.gcc ];
+      } ''
+        mkdir -p "$out/bin"
+        echo "$source" | gcc -Wall -o "$out/bin/$name" -xc -
+      '';
 ```
+(`localeHack` can then be added to the `buildInputs`)
+
+Unfortunately, I realized that it was then not enough, and the proper fix for `pipenv` is to change the `LC_ALL`, but since it might be useful to package other software, I'd still want to note this solution somewhere... maybe we could also package it before we'll actually need it? (or is something similar to it already present in nixpkg?)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30440
+GitHub: https://github.com/NixOS/nixpkgs/issues/30441
