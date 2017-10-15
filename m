@@ -1,34 +1,40 @@
 From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] pythonPackages.browsermob-proxy: make python2-only
-Date: Sun, 15 Oct 2017 20:32:11 +0000
-Message-ID: <30448.patch.66070e0c7092@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] pythonPackages.manifestparser: make python2-only
+Date: Sun, 15 Oct 2017 20:32:12 +0000
+Message-ID: <30448.patch.308d3752dff1@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/66070e0c709245b63c00c823675372881c8c8613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/308d3752dff176c9e9d30f970fc8fcbd8d6b9925
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad44a760050f79f92c69fff2d7724a34df93207d)
+(cherry picked from commit cca09d8067869cec535c2bcd3f7a760bdd314590)
 ---
- pkgs/top-level/python-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/marionette-harness/manifestparser.nix       | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb5dd7d0a50f..c728ebcfd205 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -145,7 +145,9 @@ in {
+diff --git a/pkgs/development/python-modules/marionette-harness/manifestparser.nix b/pkgs/development/python-modules/marionette-harness/manifestparser.nix
+index 9e418af8a71b..766e419e514c 100644
+--- a/pkgs/development/python-modules/marionette-harness/manifestparser.nix
++++ b/pkgs/development/python-modules/marionette-harness/manifestparser.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchPypi
++, isPy3k
+ }:
  
-   breathe = callPackage ../development/python-modules/breathe { };
+ buildPythonPackage rec {
+@@ -9,6 +10,8 @@ buildPythonPackage rec {
+   version = "1.1";
+   name = "${pname}-${version}";
  
--  browsermob-proxy = callPackage ../development/python-modules/browsermob-proxy {};
-+  browsermob-proxy = if ! isPy3k then
-+    callPackage ../development/python-modules/browsermob-proxy {}
-+  else throw "browsermob-proxy is not supported for ${python.executable}";
- 
-   bugseverywhere = callPackage ../applications/version-management/bugseverywhere {};
- 
++  disabled = isPy3k;
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "06cnj682ynacwpi63k1427vbf7ydnwh3dchc4b11yw8ii25wbc5d";
