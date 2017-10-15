@@ -1,41 +1,17 @@
-From: "Daniel Kuehn" <daniel@kuehn.se>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sssd: Add optional bindings for building sssd library that sudo can use to fetch sudoers rules from SSSD
-Date: Sun, 15 Oct 2017 18:22:37 +0000
-Message-ID: <30445.patch.ebeae0624b71@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo and sssd: Enable sssd support in sudo and building of sudo library in sssd
+Date: Sun, 15 Oct 2017 18:24:02 +0000
+Message-ID: <30445.c336730868@nixpkgs.nixlore.dev>
 In-Reply-To: <30445@nixpkgs.nixlore.dev>
 References: <30445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30445/commits/ebeae0624b717fafa30ba9ed734d711b25a07379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30445#issuecomment-336730868
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/sssd/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Replaces #30025 as I had forgotten to make a feature branch for it, thus polluting the PR with other work.
 
-diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-index ea49f9e40292..834476da0ca1 100644
---- a/pkgs/os-specific/linux/sssd/default.nix
-+++ b/pkgs/os-specific/linux/sssd/default.nix
-@@ -3,7 +3,8 @@
-   python, python3, pam, popt, talloc, tdb, tevent, pkgconfig, ldb, openldap,
-   pcre, kerberos, cifs_utils, glib, keyutils, dbus, fakeroot, libxslt, libxml2,
-   docbook_xml_xslt, ldap, systemd, nspr, check, cmocka, uid_wrapper,
--  nss_wrapper, docbook_xml_dtd_44, ncurses, Po4a, http-parser, jansson }:
-+  nss_wrapper, docbook_xml_dtd_44, ncurses, Po4a, http-parser, jansson
-+  , withSudo ? false }:
- 
- let
-   docbookFiles = "${pkgs.docbook_xml_xslt}/share/xml/docbook-xsl/catalog.xml:${pkgs.docbook_xml_dtd_44}/xml/dtd/docbook/catalog.xml";
-@@ -41,6 +42,8 @@ stdenv.mkDerivation rec {
-       --with-ldb-lib-dir=$out/modules/ldb
-       --with-nscd=${glibc.bin}/sbin/nscd
-     )
-+  '' + stdenv.lib.optionalString withSudo ''
-+    configureFlagsArray+=("--with-sudo")
-   '';
- 
-   enableParallelBuilding = true;
+@bjornfor Thanks for the catch
