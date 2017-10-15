@@ -1,269 +1,267 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] clblas: 20160505 -> 2.12
-Date: Sun, 15 Oct 2017 12:49:00 +0000
-Message-ID: <30433.patch.50a223b14462@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] python.pkgs.libgpuarray: -9998.0 -> 0.6.9
+Date: Sun, 15 Oct 2017 12:49:01 +0000
+Message-ID: <30433.patch.efd2444de566@nixpkgs.nixlore.dev>
 In-Reply-To: <30433@nixpkgs.nixlore.dev>
 References: <30433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30433/commits/50a223b1446224d4fb0144ecd13c2a2d9955a156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30433/commits/efd2444de5663df1cad443f41d4bfec4a1745f28
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/clblas/cuda/default.nix      | 73 -------------------
- .../science/math/clblas/cuda/platform.patch   | 34 ---------
- .../libraries/science/math/clblas/default.nix | 62 ++++++++++++++++
- .../science/math/clblas/platform.patch        | 34 +++++++++
- pkgs/top-level/all-packages.nix               |  5 +-
- 5 files changed, 97 insertions(+), 111 deletions(-)
- delete mode 100644 pkgs/development/libraries/science/math/clblas/cuda/default.nix
- delete mode 100644 pkgs/development/libraries/science/math/clblas/cuda/platform.patch
- create mode 100644 pkgs/development/libraries/science/math/clblas/default.nix
- create mode 100644 pkgs/development/libraries/science/math/clblas/platform.patch
+ .../libgpuarray/cuda/default.nix              | 129 ------------------
+ .../python-modules/libgpuarray/default.nix    |  81 +++++++++++
+ pkgs/top-level/python-packages.nix            |  10 +-
+ 3 files changed, 85 insertions(+), 135 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/libgpuarray/cuda/default.nix
+ create mode 100644 pkgs/development/python-modules/libgpuarray/default.nix
 
-diff --git a/pkgs/development/libraries/science/math/clblas/cuda/default.nix b/pkgs/development/libraries/science/math/clblas/cuda/default.nix
+diff --git a/pkgs/development/python-modules/libgpuarray/cuda/default.nix b/pkgs/development/python-modules/libgpuarray/cuda/default.nix
 deleted file mode 100644
-index ae568bc6db17..000000000000
---- a/pkgs/development/libraries/science/math/clblas/cuda/default.nix
+index a9c64cd7d7f8..000000000000
+--- a/pkgs/development/python-modules/libgpuarray/cuda/default.nix
 +++ /dev/null
-@@ -1,73 +0,0 @@
--{ stdenv
+@@ -1,129 +0,0 @@
+-{ stdenv 
+-, buildPythonPackage
 -, fetchFromGitHub
 -, cmake
--, gfortran
--, blas
--, boost
+-, cython
+-, numpy
+-, Mako
+-, six
+-, nose
+-, beaker
+-, memcached
+-, pkgconfig
+-, glibc
+-, clblas
+-, Babel
+-, pygments
+-, scipy
 -, python
--, ocl-icd
 -, cudatoolkit
 -, nvidia_x11
--, gtest
--}:
--
--stdenv.mkDerivation rec {
--  name = "clblas-cuda-${version}"; 
--  version = "git-20160505"; 
+-}: 
+-buildPythonPackage rec {
+-  name = "libgpuarray-cuda-${version}";
+-  version = "-9998.0"; 
 -
 -  src = fetchFromGitHub {
--    owner = "clMathLibraries"; 
--    repo = "clBLAS";
--    rev = "d20977ec4389c6b3751e318779410007c5e272f8";
--    sha256 = "1jna176cxznv7iz43svd6cjrbbf0fc2lrbpfpg4s08vc7xnwp0n4";
+-    owner = "Theano"; 
+-    repo = "libgpuarray";
+-    rev = "fc36a40526c0a8303ace6c574ffdefba7feafe17"; 
+-    sha256 = "1kb0k42addqjxiahlcbv6v6271yhsmz71j12186fpy60870i7zm7"; 
 -  }; 
 -
--  patches = [ ./platform.patch ]; 
--
--  postPatch = ''
--    sed -i -re 's/(set\(\s*Boost_USE_STATIC_LIBS\s+).*/\1OFF\ \)/g' src/CMakeLists.txt
--  '';
+-  doCheck = true;
 -
 -  configurePhase = ''
--    findInputs ${boost.dev} boost_dirs propagated-native-build-inputs
--
--    export BOOST_INCLUDEDIR=$(echo $boost_dirs | sed -e s/\ /\\n/g - | grep '\-dev')/include
--    export BOOST_LIBRARYDIR=$(echo $boost_dirs | sed -e s/\ /\\n/g - | grep -v '\-dev')/lib
--
--    mkdir -p Build
+-    mkdir -p Build/Install
 -    pushd Build
 -
--    export LD_LIBRARY_PATH="${stdenv.lib.makeLibraryPath [ blas nvidia_x11 ]}"
+-    cmake .. -DCMAKE_BUILD_TYPE=Release \
+-             -DCMAKE_INSTALL_PREFIX=./Install \
+-             -DCLBLAS_ROOT_DIR=${clblas}
 -
--    cmake ../src -DCMAKE_INSTALL_PREFIX=$out \
--                 -DCMAKE_BUILD_TYPE=Release \
--                 -DOPENCL_ROOT=${cudatoolkit} \
--                 -DUSE_SYSTEM_GTEST=ON
+-    popd
+-  ''; 
+-
+-  preBuild = ''
+-    pushd Build
+-    make 
+-    make install
+-
+-    function fixRunPath {
+-      p=$(patchelf --print-rpath $1)
+-      patchelf --set-rpath "$p:${stdenv.lib.makeLibraryPath [ cudatoolkit clblas nvidia_x11 ]}" $1
+-    }
+-
+-    fixRunPath Install/lib/libgpuarray.so
+-
+-    popd
+-  ''; 
+-
+-  setupPyBuildFlags = [ "-L $(pwd)/Build/Install/lib" "-I $(pwd)/Build/Install/include" ];
+-
+-  preInstall = ''
+-    cp -r Build/Install $out
+-  '';
+-
+-  postInstall = ''
+-    pushd $out/${python.sitePackages}/pygpu
+-    for f in $(find $out/pygpu -name "*.h"); do
+-      ln -s $f $(basename $f)
+-    done
+-    popd
+-  ''; 
+-  checkPhase = ''
+-    mkdir -p my_bin
+-    pushd my_bin
+-
+-    cat > libgpuarray_run_tests << EOF
+-#!/bin/sh
+-if [ \$# -eq 0 ]; then 
+-  echo "No argument provided."
+-  echo "Available tests:"
+-  ls $out/${python.sitePackages}/pygpu/tests | grep "test_"
+-  exit 1
+-else
+-  nosetests -v "$out/${python.sitePackages}/pygpu/tests/\$@"
+-fi
+-EOF
+-
+-    chmod +x libgpuarray_run_tests
+-    popd
+-
+-    cp -r my_bin $out/bin
 -  '';
 -
 -  dontStrip = true; 
 -
--  buildInputs = [
--    cmake
--    gfortran
--    blas
--    python
--    ocl-icd
+-  propagatedBuildInputs = [
+-    numpy
+-    scipy
+-    nose
+-    six
+-    Mako
+-  ];
+-
+-  buildInputs = [ 
+-    cmake 
+-    cython 
+-    beaker 
+-    memcached 
+-    pkgconfig 
+-    glibc 
+-    Babel 
+-    pygments 
+-    numpy.blas 
 -    cudatoolkit
 -    nvidia_x11
--    gtest
+-    clblas
 -  ]; 
 -
 -  meta = with stdenv.lib; {
--    homepage = https://github.com/clMathLibraries/clBLAS;
--    description = "A software library containing BLAS functions written in OpenCL";
--    longDescription = ''
--      This package contains a library of BLAS functions on top of OpenCL. 
--      The current version is linked to the NVIDIA OpenCL implementation provided by the CUDA toolkit. 
--    '';
--    license = licenses.asl20;
+-    homepage = https://github.com/Theano/libgpuarray;
+-    description = "Library to manipulate tensors on GPU.";
+-    license = licenses.free;
 -    maintainers = with maintainers; [ artuuge ];
 -    platforms = platforms.linux;
 -  };
 -
 -}
-diff --git a/pkgs/development/libraries/science/math/clblas/cuda/platform.patch b/pkgs/development/libraries/science/math/clblas/cuda/platform.patch
-deleted file mode 100644
-index 87404a426a4b..000000000000
---- a/pkgs/development/libraries/science/math/clblas/cuda/platform.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--diff --git a/src/library/tools/ktest/config.cpp b/src/library/tools/ktest/config.cpp
--index 8b20128..faf9bde 100644
----- a/src/library/tools/ktest/config.cpp
--+++ b/src/library/tools/ktest/config.cpp
--@@ -24,8 +24,6 @@
-- 
-- using namespace clMath;
-- 
---static const char DEFAULT_PLATFORM_NAME[] = "AMD Accelerated Parallel Processing";
---
-- Config::Config() :
--     defaultConfig_(""),
--     cpp_("ktest.cpp"),
--@@ -35,7 +33,10 @@ Config::Config() :
--     hasFuncID_(false), hasSubdims_(false),
--     skipAccuracy_(false)
-- {
---    setPlatform(DEFAULT_PLATFORM_NAME);
--+    platform_ = NULL;
--+    setPlatform("");
--+
--+    device_ = NULL;
--     setDevice("");
-- 
--     memset(&kargs_, 0, sizeof(kargs_));
--@@ -262,7 +263,7 @@ Config::setPlatform(const std::string& name)
--             continue;
--         }
--         if (name.empty()) {
---            found = (strcmp(pname, DEFAULT_PLATFORM_NAME) == 0);
--+	    found = true;
--         }
--         else {
--             found = (strcmp(pname, name.c_str()) == 0);
-diff --git a/pkgs/development/libraries/science/math/clblas/default.nix b/pkgs/development/libraries/science/math/clblas/default.nix
+diff --git a/pkgs/development/python-modules/libgpuarray/default.nix b/pkgs/development/python-modules/libgpuarray/default.nix
 new file mode 100644
-index 000000000000..40b02d303417
+index 000000000000..3c24c2ed24cb
 --- /dev/null
-+++ b/pkgs/development/libraries/science/math/clblas/default.nix
-@@ -0,0 +1,62 @@
-+{ stdenv
++++ b/pkgs/development/python-modules/libgpuarray/default.nix
+@@ -0,0 +1,81 @@
++{ stdenv 
++, lib
++, buildPythonPackage
 +, fetchFromGitHub
 +, cmake
-+, gfortran
-+, blas
-+, boost
++, cython
++, numpy
++, six
++, nose
++, Mako
 +, python
-+, ocl-icd
-+, opencl-headers
-+, gtest
-+}:
++, cudaSupport ? false, cudatoolkit
++, openclSupport ? true, ocl-icd, clblas
++}: 
 +
-+stdenv.mkDerivation rec {
-+  name = "clblas-${version}"; 
-+  version = "2.12";
++buildPythonPackage rec {
++  name = "libgpuarray-${version}";
++  version = "0.6.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "clMathLibraries"; 
-+    repo = "clBLAS";
++    owner = "Theano"; 
++    repo = "libgpuarray";
 +    rev = "v${version}";
-+    sha256 = "154mz52r5hm0jrp5fqrirzzbki14c1jkacj75flplnykbl36ibjs";
++    sha256 = "06z47ls42a37gbv0x7f3l1qvils7q0hvy02s95l530klgibp19s0";
 +  }; 
 +
-+  patches = [ ./platform.patch ]; 
++  # requires a GPU
++  doCheck = false;
 +
-+  postPatch = ''
-+    sed -i -re 's/(set\(\s*Boost_USE_STATIC_LIBS\s+).*/\1OFF\ \)/g' src/CMakeLists.txt
++  configurePhase = "cmakeConfigurePhase";
++
++  libraryPath = lib.makeLibraryPath (
++    []
++    ++ lib.optionals cudaSupport [ cudatoolkit.lib cudatoolkit.out ]
++    ++ lib.optionals openclSupport [ ocl-icd clblas ]
++  );
++
++  preBuild = ''
++    make -j$NIX_BUILD_CORES
++    make install
++
++    ls $out/lib
++    export NIX_CFLAGS_COMPILE="-L $out/lib -I $out/include $NIX_CFLAGS_COMPILE"
++
++    cd ..
++  ''; 
++
++  postFixup = ''
++    rm $out/lib/libgpuarray-static.a
++
++    function fixRunPath {
++      p=$(patchelf --print-rpath $1)
++      patchelf --set-rpath "$p:$libraryPath" $1
++    }
++
++    fixRunPath $out/lib/libgpuarray.so
 +  '';
 +
-+  preConfigure = ''
-+    cd src
-+  '';
-+
-+  cmakeFlags = [
-+    "-DUSE_SYSTEM_GTEST=ON"
++  propagatedBuildInputs = [
++    numpy
++    six
++    Mako
 +  ];
-+
-+  buildInputs = [
-+    cmake
-+    gfortran
-+    blas
-+    python
-+    ocl-icd
-+    opencl-headers
-+    boost
-+    gtest
-+  ]; 
 +
 +  enableParallelBuilding = true;
 +
++  buildInputs = [ 
++    cmake 
++    cython 
++    nose
++  ]; 
++
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/clMathLibraries/clBLAS";
-+    description = "A software library containing BLAS functions written in OpenCL";
-+    longDescription = ''
-+      This package contains a library of BLAS functions on top of OpenCL. 
-+    '';
-+    license = licenses.asl20;
++    homepage = "https://github.com/Theano/libgpuarray";
++    description = "Library to manipulate tensors on GPU.";
++    license = licenses.free;
 +    maintainers = with maintainers; [ artuuge ];
 +    platforms = platforms.linux;
 +  };
 +
 +}
-diff --git a/pkgs/development/libraries/science/math/clblas/platform.patch b/pkgs/development/libraries/science/math/clblas/platform.patch
-new file mode 100644
-index 000000000000..87404a426a4b
---- /dev/null
-+++ b/pkgs/development/libraries/science/math/clblas/platform.patch
-@@ -0,0 +1,34 @@
-+diff --git a/src/library/tools/ktest/config.cpp b/src/library/tools/ktest/config.cpp
-+index 8b20128..faf9bde 100644
-+--- a/src/library/tools/ktest/config.cpp
-++++ b/src/library/tools/ktest/config.cpp
-+@@ -24,8 +24,6 @@
-+ 
-+ using namespace clMath;
-+ 
-+-static const char DEFAULT_PLATFORM_NAME[] = "AMD Accelerated Parallel Processing";
-+-
-+ Config::Config() :
-+     defaultConfig_(""),
-+     cpp_("ktest.cpp"),
-+@@ -35,7 +33,10 @@ Config::Config() :
-+     hasFuncID_(false), hasSubdims_(false),
-+     skipAccuracy_(false)
-+ {
-+-    setPlatform(DEFAULT_PLATFORM_NAME);
-++    platform_ = NULL;
-++    setPlatform("");
-++
-++    device_ = NULL;
-+     setDevice("");
-+ 
-+     memset(&kargs_, 0, sizeof(kargs_));
-+@@ -262,7 +263,7 @@ Config::setPlatform(const std::string& name)
-+             continue;
-+         }
-+         if (name.empty()) {
-+-            found = (strcmp(pname, DEFAULT_PLATFORM_NAME) == 0);
-++	    found = true;
-+         }
-+         else {
-+             found = (strcmp(pname, name.c_str()) == 0);
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9b227ac5407..2ecba5c486ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18346,10 +18346,7 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d2026107b777..53469afd5931 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11129,14 +11129,12 @@ in {
+     };
+   });
  
-   blas = callPackage ../development/libraries/science/math/blas { };
- 
--  clblas-cuda = callPackage ../development/libraries/science/math/clblas/cuda {
+-  libgpuarray-cuda = callPackage ../development/python-modules/libgpuarray/cuda/default.nix rec {
+-    inherit (self) numpy scipy;
+-    inherit (pkgs.linuxPackages) nvidia_x11;
 -    cudatoolkit = pkgs.cudatoolkit75;
--    inherit (linuxPackages) nvidia_x11;
--  };
-+  clblas = callPackage ../development/libraries/science/math/clblas { };
+-    clblas = pkgs.clblas-cuda;
++  libgpuarray = callPackage ../development/python-modules/libgpuarray {
++    clblas = pkgs.clblas.override { boost = self.boost; };
++    cudaSupport = pkgs.config.cudaSupport or false;
+   };
  
-   jags = callPackage ../applications/science/math/jags { };
+-  libnacl = callPackage ../development/python-modules/libnacl/default.nix {
++  libnacl = callPackage ../development/python-modules/libnacl {
+     inherit (pkgs) libsodium;
+   };
  
