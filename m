@@ -1,68 +1,39 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] dmtcp: 2.5.0 -> 2.5.1
-Date: Sun, 15 Oct 2017 20:32:50 +0000
-Message-ID: <30448.patch.36fd26a6ae8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] rubygems: 2.6.10 -> 2.6.13
+Date: Sun, 15 Oct 2017 20:32:51 +0000
+Message-ID: <30448.patch.e7345735d30c@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/36fd26a6ae8aff11f20c42cf12c8d616640fb1ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/e7345735d30ce6dbe0ad35573c57e0c26270ae1b
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04f456ef9409f7cfb7b53e9c8d9aaa4aeb14eb05)
----
- pkgs/os-specific/linux/dmtcp/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+Fixes a number of CVEs:
 
-diff --git a/pkgs/os-specific/linux/dmtcp/default.nix b/pkgs/os-specific/linux/dmtcp/default.nix
-index e67e54f7b439..cedd5a1cb761 100644
---- a/pkgs/os-specific/linux/dmtcp/default.nix
-+++ b/pkgs/os-specific/linux/dmtcp/default.nix
-@@ -1,19 +1,21 @@
--{ stdenv, fetchFromGitHub }:
-+{ stdenv, fetchFromGitHub, bash, perl, python }:
- 
- stdenv.mkDerivation rec {
-   name = "dmtcp-${version}";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "dmtcp";
-     repo = "dmtcp";
-     rev = version;
--    sha256 = "08l774i8yp41j6kmzhj7x13475m5kdfhn678ydpm5cbg4l3dda3c";
-+    sha256 = "1z6cc7avs2sj8csf7rapf7nbw0giva6xpj0cshv7p9s643y8yxmi";
-   };
- 
-   dontDisableStatic = true;
- 
-   postPatch = ''
-+    patchShebangs .
-+
-     substituteInPlace configure \
-       --replace '#define ELF_INTERPRETER "$interp"' \
-                 "#define ELF_INTERPRETER \"$(cat $NIX_CC/nix-support/dynamic-linker)\""
-@@ -25,16 +27,13 @@ stdenv.mkDerivation rec {
-     substituteInPlace util/gdb-add-symbol-file \
-       --replace /bin/bash ${stdenv.shell}
-     substituteInPlace test/autotest.py \
--      --replace /usr/bin/env $(type -p env) \
--      --replace /bin/bash $(type -p bash) \
--      --replace /usr/bin/perl $(type -p perl) \
--      --replace /usr/bin/python $(type -p python) \
-+      --replace /bin/bash ${bash}/bin/bash \
-+      --replace /usr/bin/perl ${perl}/bin/perl \
-+      --replace /usr/bin/python ${python}/bin/python \
-       --replace "os.environ['USER']" "\"nixbld1\"" \
-       --replace "os.getenv('USER')" "\"nixbld1\""
-   '';
- 
--  doCheck = false;
--
-   meta = {
-     description = "Distributed MultiThreaded Checkpointing";
-     longDescription = ''
+- a DNS request hijacking vulnerability. (CVE-2017-0902)
+- an ANSI escape sequence vulnerability. (CVE-2017-0899)
+- a DoS vulnerability in the query command. (CVE-2017-0900)
+- a vulnerability in the gem installer that allowed a malicious gem to overwrite arbitrary files. (CVE-2017-0901)
+
+(cherry picked from commit 9f51b3c105a5302691552b166f3cbc0581bd85b4)
+---
+ pkgs/development/interpreters/ruby/rubygems-src.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/rubygems-src.nix b/pkgs/development/interpreters/ruby/rubygems-src.nix
+index 7658c303a1e9..99870e6ba2ca 100644
+--- a/pkgs/development/interpreters/ruby/rubygems-src.nix
++++ b/pkgs/development/interpreters/ruby/rubygems-src.nix
+@@ -1,6 +1,6 @@
+ { fetchurl
+-, version ? "2.6.10"
+-, sha256 ? "364c0eee8e0c9e8ab4879c5035832e5a27f0c97292d2264af5ae0020585280f0"
++, version ? "2.6.13"
++, sha256 ? "1j98ww8cz9y4wwshg7p4i4acrmls3ywkyj1nlkh4k3bywwm50hfh"
+ }:
+ fetchurl {
+   url = "http://production.cf.rubygems.org/rubygems/rubygems-${version}.tgz";
