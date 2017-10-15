@@ -1,67 +1,36 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] docker: Allow package selection in module
-Date: Sun, 15 Oct 2017 20:32:23 +0000
-Message-ID: <30448.patch.e8e8c9b9c169@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_046/100]_pinentry-mac:_no_=E2=80=98fill_plist=E2=80=99_s?= =?utf-8?q?tuff?=
+Date: Sun, 15 Oct 2017 20:32:24 +0000
+Message-ID: <30448.patch.147047d72be6@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/e8e8c9b9c1694a4769840fe02d0395bfdfe46747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/147047d72be61bb21c316104fb56ef17c31d7e59
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2bb57ef7761fc9d408bb27b2733d36c8640e0e4b)
----
- nixos/modules/virtualisation/docker.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+fixes #26774
 
-diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-index 5a8a0e27436f..a9a2095499a7 100644
---- a/nixos/modules/virtualisation/docker.nix
-+++ b/nixos/modules/virtualisation/docker.nix
-@@ -126,14 +126,23 @@ in
-         '';
-       };
-     };
-+
-+    package = mkOption {
-+      default = pkgs.docker;
-+      type = types.package;
-+      example = pkgs.docker-edge;
-+      description = ''
-+        Docker package to be used in the module.
-+      '';
-+    };
+(cherry picked from commit 7f860249e1d95947ff320ba047a7329168d29b42)
+---
+ pkgs/tools/security/pinentry-mac/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/pinentry-mac/default.nix b/pkgs/tools/security/pinentry-mac/default.nix
+index cd0060cbcb97..074d71c08308 100644
+--- a/pkgs/tools/security/pinentry-mac/default.nix
++++ b/pkgs/tools/security/pinentry-mac/default.nix
+@@ -6,8 +6,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "matthewbauer";
+     repo = "pinentry-mac";
+-    rev = "d60aa902644a1f0126ec50e79937423a3a7c3bc4";
+-    sha256 = "0xp4rdyj0mw6gg1z1wraggb1qlkjb5845mibrz3nj0l692da52nq";
++    rev = "6dfef256c8ea32d642fea847f27d800f024cf51e";
++    sha256 = "0g75302697gqcxyf2hyqzvcbd5pyss1bl2xvfd40wqav7dlyvj83";
    };
  
-   ###### implementation
- 
-   config = mkIf cfg.enable (mkMerge [{
--      environment.systemPackages = [ pkgs.docker ];
-+      environment.systemPackages = [ cfg.package ];
-       users.extraGroups.docker.gid = config.ids.gids.docker;
--      systemd.packages = [ pkgs.docker ];
-+      systemd.packages = [ cfg.package ];
- 
-       systemd.services.docker = {
-         wantedBy = optional cfg.enableOnBoot "multi-user.target";
-@@ -142,7 +151,7 @@ in
-           ExecStart = [
-             ""
-             ''
--              ${pkgs.docker}/bin/dockerd \
-+              ${cfg.package}/bin/dockerd \
-                 --group=docker \
-                 --host=fd:// \
-                 --log-driver=${cfg.logDriver} \
-@@ -180,7 +189,7 @@ in
-         serviceConfig.Type = "oneshot";
- 
-         script = ''
--          ${pkgs.docker}/bin/docker system prune -f ${toString cfg.autoPrune.flags}
-+          ${cfg.package}/bin/docker system prune -f ${toString cfg.autoPrune.flags}
-         '';
- 
-         startAt = optional cfg.autoPrune.enable cfg.autoPrune.dates;
+   buildInputs = [ xcbuild libiconv Cocoa ncurses ];
