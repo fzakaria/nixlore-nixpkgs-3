@@ -1,80 +1,67 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] Add XMonad test
-Date: Sun, 15 Oct 2017 20:32:22 +0000
-Message-ID: <30448.patch.00bf522d586b@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] docker: Allow package selection in module
+Date: Sun, 15 Oct 2017 20:32:23 +0000
+Message-ID: <30448.patch.e8e8c9b9c169@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/00bf522d586ba5945831cd78589a284fd3d8137c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/e8e8c9b9c1694a4769840fe02d0395bfdfe46747
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e153fa84a5ff88ee9f4b23e7b0d9685b5efde58c)
+(cherry picked from commit 2bb57ef7761fc9d408bb27b2733d36c8640e0e4b)
 ---
- nixos/release-combined.nix |  1 +
- nixos/release.nix          |  1 +
- nixos/tests/xmonad.nix     | 28 ++++++++++++++++++++++++++++
- 3 files changed, 30 insertions(+)
- create mode 100644 nixos/tests/xmonad.nix
+ nixos/modules/virtualisation/docker.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 54fd4a15ffcc..047860d3e495 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -115,6 +115,7 @@ in rec {
-         (all nixos.tests.slim)
-         (all nixos.tests.udisks2)
-         (all nixos.tests.xfce)
-+        (all nixos.tests.xmonad)
- 
-         nixpkgs.tarball
-         (all allSupportedNixpkgs.emacs)
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 254ed286c16e..dab273200db8 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -312,6 +312,7 @@ in rec {
-   tests.virtualbox = callSubTests tests/virtualbox.nix { system = "x86_64-linux"; };
-   tests.wordpress = callTest tests/wordpress.nix {};
-   tests.xfce = callTest tests/xfce.nix {};
-+  tests.xmonad = callTest tests/xmonad.nix {};
- 
- 
-   /* Build a bunch of typical closures so that Hydra can keep track of
-diff --git a/nixos/tests/xmonad.nix b/nixos/tests/xmonad.nix
-new file mode 100644
-index 000000000000..2e86f942a662
---- /dev/null
-+++ b/nixos/tests/xmonad.nix
-@@ -0,0 +1,28 @@
-+import ./make-test.nix ({ pkgs, ...} : {
-+  name = "xmonad";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ nequissimus ];
-+  };
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index 5a8a0e27436f..a9a2095499a7 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -126,14 +126,23 @@ in
+         '';
+       };
+     };
 +
-+  machine = { lib, pkgs, ... }: {
-+    imports = [ ./common/x11.nix ./common/user-account.nix ];
-+    services.xserver.displayManager.auto.user = "alice";
-+    services.xserver.windowManager.default = lib.mkForce "xmonad";
-+    services.xserver.windowManager.xmonad = {
-+      enable = true;
-+      enableContribAndExtras = true;
-+      extraPackages = with pkgs.haskellPackages; haskellPackages: [ xmobar ];
++    package = mkOption {
++      default = pkgs.docker;
++      type = types.package;
++      example = pkgs.docker-edge;
++      description = ''
++        Docker package to be used in the module.
++      '';
 +    };
-+  };
-+
-+  testScript = { nodes, ... }: ''
-+    $machine->waitForX;
-+    $machine->waitForFile("/home/alice/.Xauthority");
-+    $machine->succeed("xauth merge ~alice/.Xauthority");
-+    $machine->sleep(3);
-+    $machine->sendKeys("alt-shift-ret");
-+    $machine->waitForWindow(qr/machine.*alice/);
-+    $machine->sleep(1);
-+    $machine->screenshot("terminal");
-+  '';
-+})
+   };
+ 
+   ###### implementation
+ 
+   config = mkIf cfg.enable (mkMerge [{
+-      environment.systemPackages = [ pkgs.docker ];
++      environment.systemPackages = [ cfg.package ];
+       users.extraGroups.docker.gid = config.ids.gids.docker;
+-      systemd.packages = [ pkgs.docker ];
++      systemd.packages = [ cfg.package ];
+ 
+       systemd.services.docker = {
+         wantedBy = optional cfg.enableOnBoot "multi-user.target";
+@@ -142,7 +151,7 @@ in
+           ExecStart = [
+             ""
+             ''
+-              ${pkgs.docker}/bin/dockerd \
++              ${cfg.package}/bin/dockerd \
+                 --group=docker \
+                 --host=fd:// \
+                 --log-driver=${cfg.logDriver} \
+@@ -180,7 +189,7 @@ in
+         serviceConfig.Type = "oneshot";
+ 
+         script = ''
+-          ${pkgs.docker}/bin/docker system prune -f ${toString cfg.autoPrune.flags}
++          ${cfg.package}/bin/docker system prune -f ${toString cfg.autoPrune.flags}
+         '';
+ 
+         startAt = optional cfg.autoPrune.enable cfg.autoPrune.dates;
