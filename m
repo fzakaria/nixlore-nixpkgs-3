@@ -1,98 +1,70 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] treewide: use default compiler for cuda
-Date: Sun, 15 Oct 2017 12:48:58 +0000
-Message-ID: <30433.patch.378bfba02369@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] caffe: 1.0-rc5 -> 1.0
+Date: Sun, 15 Oct 2017 12:48:59 +0000
+Message-ID: <30433.patch.57f82de364d9@nixpkgs.nixlore.dev>
 In-Reply-To: <30433@nixpkgs.nixlore.dev>
 References: <30433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30433/commits/378bfba0236967aa3af336d686fb3f3b7950e7e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30433/commits/57f82de364d9f80914cfc63cbdfd8d3f731004b8
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix build with cudatoolkit9.
 ---
- pkgs/applications/misc/blender/default.nix        | 4 ++--
- pkgs/development/libraries/opencv/3.x.nix         | 4 ++--
- pkgs/development/libraries/opensubdiv/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                   | 2 --
- 4 files changed, 6 insertions(+), 8 deletions(-)
+ .../science/math/caffe/default.nix            | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 86b2ab6eb1ca..ccbcb2395026 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, stdenv_gcc5, lib, fetchurl, boost, cmake, ffmpeg, gettext, glew
-+{ stdenv, lib, fetchurl, boost, cmake, ffmpeg, gettext, glew
- , ilmbase, libXi, libX11, libXext, libXrender
- , libjpeg, libpng, libsamplerate, libsndfile
- , libtiff, mesa, openal, opencolorio, openexr, openimageio, openjpeg_1, python
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
+index cb28d38bf1d0..8dc3e3ce43dc 100644
+--- a/pkgs/applications/science/math/caffe/default.nix
++++ b/pkgs/applications/science/math/caffe/default.nix
+@@ -22,22 +22,23 @@ assert pythonSupport -> (python != null && numpy != null);
  
- with lib;
+ stdenv.mkDerivation rec {
+   name = "caffe-${version}";
+-  version = "1.0-rc5";
++  version = "1.0";
  
--(if cudaSupport then stdenv_gcc5 else stdenv).mkDerivation rec {
-+stdenv.mkDerivation rec {
-   name = "blender-2.79";
- 
-   src = fetchurl {
-diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-index 8596ab6de88f..46ee4ea565bb 100644
---- a/pkgs/development/libraries/opencv/3.x.nix
-+++ b/pkgs/development/libraries/opencv/3.x.nix
-@@ -16,7 +16,7 @@
- , enableGStreamer ? false, gst_all_1
- , enableEigen     ? true, eigen
- , enableOpenblas  ? true, openblas
--, enableCuda      ? false, cudatoolkit, gcc5
-+, enableCuda      ? false, cudatoolkit
- , enableTesseract ? false, tesseract, leptonica
- , AVFoundation, Cocoa, QTKit
- }:
-@@ -145,7 +145,7 @@ stdenv.mkDerivation rec {
-     # simply enabled automatically if contrib is built, and it detects
-     # tesseract & leptonica.
-     ++ lib.optionals enableTesseract [ tesseract leptonica ]
--    ++ lib.optionals enableCuda [ cudatoolkit gcc5 ]
-+    ++ lib.optional enableCuda cudatoolkit
-     ++ lib.optional buildContrib protobuf
-     ++ lib.optionals stdenv.isDarwin [ AVFoundation Cocoa QTKit ];
- 
-diff --git a/pkgs/development/libraries/opensubdiv/default.nix b/pkgs/development/libraries/opensubdiv/default.nix
-index 442a8444942a..64c4f57c7244 100644
---- a/pkgs/development/libraries/opensubdiv/default.nix
-+++ b/pkgs/development/libraries/opensubdiv/default.nix
-@@ -1,9 +1,9 @@
--{ lib, stdenv, stdenv_gcc5, fetchurl, fetchFromGitHub, cmake, pkgconfig, xorg, mesa_glu
-+{ lib, stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, xorg, mesa_glu
- , mesa_noglu, glew, ocl-icd, python3
- , cudaSupport ? false, cudatoolkit
- }:
- 
--(if cudaSupport then stdenv_gcc5 else stdenv).mkDerivation rec {
-+stdenv.mkDerivation rec {
-   name = "opensubdiv-${version}";
-   version = "3.2.0";
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 098fe11b3e25..c9b227ac5407 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10076,7 +10076,6 @@ with pkgs;
+   src = fetchFromGitHub {
+     owner = "BVLC";
+     repo = "caffe";
+-    rev = "rc5";
+-    sha256 = "0lfmmc0n6xvkpygvxclzrvd0zigb4yfc5612anv2ahlxpfi9031c";
++    rev = version;
++    sha256 = "104jp3cm823i3cdph7hgsnj6l77ygbwsy35mdmzhmsi4jxprd9j3";
    };
  
-   opensubdiv = callPackage ../development/libraries/opensubdiv {
--    stdenv_gcc5 = overrideCC stdenv gcc5;
-     cudaSupport = config.cudaSupport or false;
-     cmake = cmake_2_8;
-   };
-@@ -13814,7 +13813,6 @@ with pkgs;
-   bleachbit = callPackage ../applications/misc/bleachbit { };
+   enableParallelBuilding = true;
  
-   blender = callPackage  ../applications/misc/blender {
--    stdenv_gcc5 = overrideCC stdenv gcc5;
-     cudaSupport = config.cudaSupport or false;
-     python = python35;
-   };
+   nativeBuildInputs = [ cmake doxygen ];
+ 
+-  cmakeFlags = [ "-DCUDA_ARCH_NAME=All" ]
+-               ++ lib.optional (!cudaSupport) "-DCPU_ONLY=ON"
+-               ++ lib.optional (!pythonSupport) "-DBUILD_python=OFF";
++  cmakeFlags = [
++    "-DCUDA_ARCH_NAME=All"
++    (if pythonSupport then "-Dpython_version=${python.version}" else "-DBUILD_python=OFF")
++  ] ++ lib.optional (!cudaSupport) "-DCPU_ONLY=ON";
+ 
+   buildInputs = [ boost google-gflags glog protobuf hdf5-cpp lmdb leveldb snappy opencv atlas ]
+                 ++ lib.optional cudaSupport cudatoolkit
+@@ -49,6 +50,16 @@ stdenv.mkDerivation rec {
+   outputs = [ "bin" "out"];
+   propagatedBuildOutputs = []; # otherwise propagates out -> bin cycle
+ 
++  preConfigure = lib.optionalString (cudaSupport && lib.versionAtLeast cudatoolkit.version "9.0") ''
++    # CUDA 9.0 doesn't support sm_20
++    sed -i 's,20 21(20) ,,' cmake/Cuda.cmake
++  '' + lib.optionalString (python.isPy3 or false) ''
++    sed -i \
++      -e 's,"python-py''${boost_py_version}",python3,g' \
++      -e 's,''${Boost_PYTHON-PY''${boost_py_version}_FOUND},''${Boost_PYTHON3_FOUND},g' \
++      cmake/Dependencies.cmake
++  '';
++
+   postInstall = ''
+     # Internal static library.
+     rm $out/lib/libproto.a
