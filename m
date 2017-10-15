@@ -1,82 +1,40 @@
-From: "Balletie" <skip_meesie@hotmail.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] rtags: Fix configure phase errors
-Date: Sun, 15 Oct 2017 20:32:17 +0000
-Message-ID: <30448.patch.843b02c008dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] mcomix: Disable test suite for now
+Date: Sun, 15 Oct 2017 20:32:18 +0000
+Message-ID: <30448.patch.13bc37120bf5@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/843b02c008dd12574c4f7eba5882fe8762f9515e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/13bc37120bf5670e798e9e8adb269f57a6608048
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add pkgconfig as buildinput, so that the install path is correctly set
-with cmake. PkgConfig is an optional dependency for rtags, but they
-say it's necessary if you want to replace the prefix with
-CMAKE_INSTALL_PREFIX. See:
-https://github.com/Andersbakken/rtags/blob/caad9ac494f09960bd60a00061279efacc8d1d26/cmake/BashCompletion.cmake#L13
+Regression introduced by
+94351197cd40d7e2d22e8a971e888b8333764cb5
 
-Furthermore, I let the configurePhase of the rtags emacs package be a
-noop.
+Exactly the same problem (and solution) that here:
+bd2aeb4883176554214bdf2af404b88eb09d83fa
 
-(cherry picked from commit 311a1ee33a74c69dbb0dd31e5117a273316caff9)
+(cherry picked from commit 4912c68aca2ecd7f9950ab7d23d21703e1c0276e)
 ---
- pkgs/development/tools/rtags/default.nix | 14 +++++++-------
- pkgs/top-level/emacs-packages.nix        |  5 ++++-
- 2 files changed, 11 insertions(+), 8 deletions(-)
+ pkgs/applications/graphics/mcomix/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/tools/rtags/default.nix b/pkgs/development/tools/rtags/default.nix
-index 39ee3179e9c4..1825bbe81c30 100644
---- a/pkgs/development/tools/rtags/default.nix
-+++ b/pkgs/development/tools/rtags/default.nix
-@@ -1,17 +1,12 @@
--{ stdenv, lib, fetchgit, cmake, llvmPackages, openssl, writeScript, apple_sdk, bash, emacs }:
-+{ stdenv, lib, fetchgit, cmake, llvmPackages, openssl, writeScript, apple_sdk, bash, emacs, pkgconfig }:
+diff --git a/pkgs/applications/graphics/mcomix/default.nix b/pkgs/applications/graphics/mcomix/default.nix
+index 20c01f77bbf8..318c2caee6f1 100644
+--- a/pkgs/applications/graphics/mcomix/default.nix
++++ b/pkgs/applications/graphics/mcomix/default.nix
+@@ -11,6 +11,10 @@ python27Packages.buildPythonApplication rec {
  
- stdenv.mkDerivation rec {
-   name = "rtags-${version}";
-   version = "2.12";
+     propagatedBuildInputs = with python27Packages; [ pygtk pillow ];
  
--  buildInputs = [ cmake llvmPackages.llvm openssl llvmPackages.clang emacs ]
-+  buildInputs = [ cmake llvmPackages.llvm openssl llvmPackages.clang emacs pkgconfig ]
-     ++ lib.optionals stdenv.isDarwin [ apple_sdk.libs.xpc apple_sdk.frameworks.CoreServices ];
- 
--  preConfigure = ''
--    export LIBCLANG_CXXFLAGS="-isystem ${llvmPackages.clang.cc}/include $(llvm-config --cxxflags) -fexceptions" \
--           LIBCLANG_LIBDIR="${llvmPackages.clang.cc}/lib"
--  '';
--
- 
-   src = fetchgit {
-     rev = "refs/tags/v${version}";
-@@ -25,6 +20,11 @@ stdenv.mkDerivation rec {
-     '';
-   };
- 
-+  preConfigure = ''
-+    export LIBCLANG_CXXFLAGS="-isystem ${llvmPackages.clang.cc}/include $(llvm-config --cxxflags) -fexceptions" \
-+           LIBCLANG_LIBDIR="${llvmPackages.clang.cc}/lib"
-+  '';
++    postPatch = ''
++      sed -i -e '/test_suite/d' setup.py
++    '';
 +
-   enableParallelBuilding = true;
+     meta = {
+       description = "Image viewer designed to handle comic books";
  
-   meta = {
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 5c50fe383bb9..4734b51046fd 100644
---- a/pkgs/top-level/emacs-packages.nix
-+++ b/pkgs/top-level/emacs-packages.nix
-@@ -269,8 +269,11 @@ let
- 
-   rtags = melpaBuild rec {
-     pname = "rtags";
--    version = "2.0"; # really, it's some arbitrary git hash
-+    version = "2.12";
-     src = external.rtags.src;
-+
-+    configurePhase = ":";
-+
-     propagatedUserEnvPkgs = [ external.rtags ];
-     fileSpecs = [ "src/*.el" ];
-     inherit (external.rtags) meta;
