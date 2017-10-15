@@ -1,37 +1,35 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] atlassian-crowd: 2.12.0 -> 3.0.1
-Date: Sun, 15 Oct 2017 20:32:39 +0000
-Message-ID: <30448.patch.ba03b7195d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] searx: fix build
+Date: Sun, 15 Oct 2017 20:32:40 +0000
+Message-ID: <30448.patch.de7fb4896706@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/ba03b7195d13670224732773c12ca10ffc8cbb9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/de7fb489670697c17cdbe0305abccb20e805df67
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ad1d8939f019260e4befdebe95ed355a1f01ff2)
+(cherry picked from commit 5901a645a8b3b467035503dac5ba60d857f4d224)
 ---
- pkgs/servers/atlassian/crowd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/web-apps/searx/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/atlassian/crowd.nix b/pkgs/servers/atlassian/crowd.nix
-index 0d78f361525b..6d7b332da135 100644
---- a/pkgs/servers/atlassian/crowd.nix
-+++ b/pkgs/servers/atlassian/crowd.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
+index 0feae7d72411..1c5f52d4938e 100644
+--- a/pkgs/servers/web-apps/searx/default.nix
++++ b/pkgs/servers/web-apps/searx/default.nix
+@@ -17,7 +17,10 @@ pythonPackages.buildPythonApplication rec {
+       --replace 'certifi==2017.1.23' 'certifi' \
+       --replace 'lxml==3.7.3' 'lxml' \
+       --replace 'pyopenssl==16.2.0' 'pyopenssl' \
+-      --replace 'pygments==2.1.3' 'pygments>=2.1,<3.0'
++      --replace 'pygments==2.1.3' 'pygments>=2.1,<3.0' \
++      --replace 'flask==0.12' 'flask==0.12.*' \
++      --replace 'requests[socks]==2.13.0' 'requests[socks]==2.*' \
++      --replace 'python-dateutil==2.6.0' 'python-dateutil==2.6.*'
+   '';
  
- stdenv.mkDerivation rec {
-   name = "atlassian-crowd-${version}";
--  version = "2.12.0";
-+  version = "3.0.1";
- 
-   src = fetchurl {
-     url = "https://www.atlassian.com/software/crowd/downloads/binary/${name}.tar.gz";
--    sha256 = "1kfnsa25axlyhnapfza381p94pyfixh7j999qhpg3ii821n9sggm";
-+    sha256 = "17pz0rgzdv40sbvzb9w6xmdg598m6gs7gsznfnxcy1j011cgg1wr";
-   };
- 
-   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
+   propagatedBuildInputs = with pythonPackages; [
