@@ -1,68 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wordgrinder: init at 0.6
-Date: Sun, 15 Oct 2017 13:25:53 +0000
-Message-ID: <20607.c336711447@nixpkgs.nixlore.dev>
+Date: Sun, 15 Oct 2017 16:31:48 +0000
+Message-ID: <20607.c336723414@nixpkgs.nixlore.dev>
 In-Reply-To: <20607@nixpkgs.nixlore.dev>
 References: <20607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20607#issuecomment-336711447
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20607#issuecomment-336723414
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds _and_ runs both ncurses and X11 programs :
-```nix
-{ stdenv, fetchFromGitHub, pkgconfig, makeWrapper
-, lua52Packages, libXft, ncurses, readline, zlib }:
+@c0bw3b I love you :heart: 
 
-stdenv.mkDerivation rec {
-  name = "wordgrinder-${version}";
-  version = "0.6-db14181";
-
-  src = fetchFromGitHub {
-    repo = "wordgrinder";
-    owner = "davidgiven";
-    rev = "db141815e8bd1da6e684a1142a59492e516f3041";
-    sha256 = "1l1jqzcqiwnc8r1igfi7ay4pzzhdhss81znnmfr4rc1ia8bpdjc2";
-  };
-  
-  makeFlags = [
-    "PREFIX=$(out)"
-    "LUA_INCLUDE=${lua52Packages.lua}/include"
-    "LUA_LIB=${lua52Packages.lua}/lib/liblua.so"
-  ];
-  
-  nativeBuildInputs = [ pkgconfig makeWrapper ];
-  
-  buildInputs = [
-    libXft
-    lua52Packages.lua
-    ncurses
-    readline
-    zlib
-  ];
-  
-  # To be able to find <Xft.h>
-  NIX_CFLAGS_COMPILE = "-I${libXft.dev}/include/X11";
-  
-  # Binaries look for LuaFileSystem library (lfs.so) at runtime
-  postInstall = ''
-    wrapProgram $out/bin/wordgrinder --set LUA_CPATH "${lua52Packages.luafilesystem}/lib/lua/5.2/lfs.so";
-    wrapProgram $out/bin/xwordgrinder --set LUA_CPATH "${lua52Packages.luafilesystem}/lib/lua/5.2/lfs.so";
-  '';
-  
-  meta = with stdenv.lib; {
-    description = "Text-based word processor";
-    homepage = https://cowlark.com/wordgrinder;
-    license = licenses.mit;
-    maintainers = with maintainers; [ matthiasbeyer ];
-    platforms = with stdenv.lib.platforms; linux;
-  };
-}
-```
-It's the latest commit before the author started using `ninja-build` but the program still says v0.6 once built. Hence the version name `0.6-db14181` in there.
-
-@matthiasbeyer : you can take this and make it your own, I don't mind.
-It's Sunday and I'm too lazy to push my own PR... :p
+I will test this out and push as soon as I tested it! Thank you very much!
