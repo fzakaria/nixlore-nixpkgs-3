@@ -1,38 +1,36 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] linux: 4.9.47 -> 4.9.48
-Date: Sun, 15 Oct 2017 20:31:48 +0000
-Message-ID: <30448.patch.283d969a9c58@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python.pkgs.protobuf: fix build
+Date: Sun, 15 Oct 2017 20:31:49 +0000
+Message-ID: <30448.patch.4e6c92d54852@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/283d969a9c58e6cdfb1767dd1a9d87501cdda65e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/4e6c92d5485203bb8553b530e6385be7dafb5a12
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc8b228a89d62ba5754b35b816d376d3e4c0b3d9)
+(cherry picked from commit 4999aeb7b767ef5e6f259ba52b6d2c2743cf9ddc)
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/protobuf.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index faa61372fef1..81f4f2a95775 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,12 +1,12 @@
- { stdenv, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/development/python-modules/protobuf.nix b/pkgs/development/python-modules/protobuf.nix
+index 44b9ed70a185..4a67a3132eda 100644
+--- a/pkgs/development/python-modules/protobuf.nix
++++ b/pkgs/development/python-modules/protobuf.nix
+@@ -8,8 +8,10 @@ buildPythonPackage rec {
+   inherit (protobuf) name src;
+   inherit disabled doCheck;
  
- import ./generic.nix (args // rec {
--  version = "4.9.47";
-+  version = "4.9.48";
-   extraMeta.branch = "4.9";
+-  # work around python distutils compiling C++ with $CC
+-  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
++  NIX_CFLAGS_COMPILE =
++    # work around python distutils compiling C++ with $CC
++    optional stdenv.isDarwin "-I${libcxx}/include/c++/v1"
++    ++ optional (versionOlder protobuf.version "2.7.0") "-std=c++98";
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1ja14l9gy7cpj94zwacr3gi4vqzfv2k78556fxga8q4lsrwrdgkm";
-+    sha256 = "0y3s5xbh5axdvsx9iwz7sinbm7v6j2dvmj8dz46zj1mziwicagwq";
-   };
- 
-   kernelPatches = args.kernelPatches;
+   propagatedBuildInputs = [ protobuf google_apputils ];
+   buildInputs = [ google_apputils pyext ];
