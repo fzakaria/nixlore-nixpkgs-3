@@ -1,50 +1,34 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] kicad: 4.0.6 -> 4.0.7
-Date: Sun, 15 Oct 2017 20:33:07 +0000
-Message-ID: <30448.patch.cc601675e262@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] re2: fix dylib library id
+Date: Sun, 15 Oct 2017 20:33:08 +0000
+Message-ID: <30448.patch.ab0d74316631@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/cc601675e262f9300708c44d1ca97c4dbf5c6a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/ab0d7431663106a5b9634a23e89ca3e17bc7c2ce
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 15c18cef3da9fdfe11da1a9d2f461783760a658e)
+(cherry picked from commit 60585392726ca829c7cf92d82c7c8908004acedd)
 ---
- pkgs/applications/science/electronics/kicad/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/re2/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-index c7ca7516d179..4ebc25fa4e8f 100644
---- a/pkgs/applications/science/electronics/kicad/default.nix
-+++ b/pkgs/applications/science/electronics/kicad/default.nix
-@@ -3,22 +3,22 @@
- stdenv.mkDerivation rec {
-   name = "kicad-${version}";
-   series = "4.0";
--  version = "4.0.6";
-+  version = "4.0.7";
+diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
+index b2dfa8884e9e..08c95b422776 100644
+--- a/pkgs/development/libraries/re2/default.nix
++++ b/pkgs/development/libraries/re2/default.nix
+@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
  
-   srcs = [
-     (fetchurl {
-       url = "https://code.launchpad.net/kicad/${series}/${version}/+download/kicad-${version}.tar.xz";
--      sha256 = "1612lkr1p5sii2c4q8zdm6m4kmdylcq8hkd1mzr6b7l3g70sqz79";
-+      sha256 = "1hgxan9321szgyqnkflb0q60yjf4yvbcc4cpwhm0yz89qrvlq1q9";
-     })
+   preConfigure = ''
+     substituteInPlace Makefile --replace "/usr/local" "$out"
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
++    # Fixed in https://github.com/google/re2/commit/b2c9765b4a7afbea8b6be1dae548b6f4d5f39e42
++    substituteInPlace Makefile \
++        --replace '-dynamiclib' '-dynamiclib -Wl,-install_name,$(libdir)/libre2.so.$(SONAME)'
+   '';
  
-     (fetchurl {
-       url = "http://downloads.kicad-pcb.org/libraries/kicad-library-${version}.tar.gz";
--      sha256 = "16f47pd6f0ddsdxdrp327nr9v05gl8c24d0qypq2aqx5hdjmkp7f";
-+      sha256 = "1azb7v1y3l6j329r9gg7f4zlg0wz8nh4s4i5i0l9s4yh9r6i9zmv";
-     })
- 
-     (fetchurl {
-       url = "http://downloads.kicad-pcb.org/libraries/kicad-footprints-${version}.tar.gz";
--      sha256 = "0vmgqhdw05k5fdnqv42grnvlz7v75g9md82jp2d3dvw2zw050lfb";
-+      sha256 = "08qrz5zzsb5127jlnv24j0sgiryd5nqwg3lfnwi8j9a25agqk13j";
-     })
-   ];
- 
+   meta = {
