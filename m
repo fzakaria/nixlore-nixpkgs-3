@@ -1,15 +1,33 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sudo and sssd: Enable sssd support in sudo and building of sudo library in sssd
-Date: Sun, 15 Oct 2017 20:17:35 +0000
-Message-ID: <30445.c336738390@nixpkgs.nixlore.dev>
-In-Reply-To: <30445@nixpkgs.nixlore.dev>
-References: <30445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: 8.6.0 -> 8.7.0
+Date: Sun, 15 Oct 2017 20:20:21 +0000
+Message-ID: <30447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30445#issuecomment-336738390
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30447
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do
+###### Motivation for this change
+
+[Release Notes](https://nodejs.org/en/blog/release/v8.7.0/)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30447
+base-commit: 19997f01007efe3124219befaf6467c15521706e
