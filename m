@@ -1,89 +1,32 @@
-From: "Samuel Leathers" <sam@appliedtrust.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] xiphos: 4.0.3 -> 4.0.6
-Date: Sun, 15 Oct 2017 20:32:43 +0000
-Message-ID: <30448.patch.7e1f3592a4c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] factorio: fixup my eval fixup f9ea527a027
+Date: Sun, 15 Oct 2017 20:32:44 +0000
+Message-ID: <30448.patch.4fe48dd3563d@nixpkgs.nixlore.dev>
 In-Reply-To: <30448@nixpkgs.nixlore.dev>
 References: <30448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/7e1f3592a4c8b69bf3e2d2c8782a5e480224351c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30448/commits/4fe48dd3563d0b47d0f3fde63204ba400887a263
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4bfa7d891f6dc7f62a2213cc0dbc195e7f9f5cd9)
+(cherry picked from commit 3a93d9c516576223029698a3c4aafeb613d3eee5)
 ---
- pkgs/applications/misc/xiphos/default.nix | 22 ++++++++++++----------
- pkgs/top-level/all-packages.nix           |  5 +++--
- 2 files changed, 15 insertions(+), 12 deletions(-)
+ pkgs/games/factorio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/xiphos/default.nix b/pkgs/applications/misc/xiphos/default.nix
-index a9f786a2a084..ecd6ab8c2add 100644
---- a/pkgs/applications/misc/xiphos/default.nix
-+++ b/pkgs/applications/misc/xiphos/default.nix
-@@ -1,27 +1,29 @@
--{stdenv, fetchurl, pkgconfig
-+{stdenv, fetchFromGitHub, pkgconfig
- , python
- , intltool
- , docbook2x, docbook_xml_dtd_412, libxslt
- , sword, clucene_core, biblesync
- , gnome_doc_utils
- , libgsf, gconf
--, gtkhtml, libgtkhtml, libglade, scrollkeeper
-+, gtkhtml, libglade, scrollkeeper
- , webkitgtk
--, dbus_glib, enchant, isocodes, libuuid
-+, dbus_glib, enchant, isocodes, libuuid, icu
- }:
- 
- stdenv.mkDerivation rec {
-   name = "xiphos-${version}";  
--  version = "4.0.3-20150806";
-+  version = "4.0.6";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/project/gnomesword/Xiphos/4.0.3/${name}.tar.gz";
--    sha256 = "1xkvhpasdlda2rp0874znz158z4rjh1hpynwy13d96kjxq4npiqv";
-+  src = fetchFromGitHub {
-+    owner = "crosswire";
-+    repo = "xiphos";
-+    rev = "${version}";
-+    sha256 = "02xyy6rxxxaqbjbhdp813f0vp1jpfzqscjdbdc0qcd4yvi3baj5f";
+diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+index 5ca699c33176..f8d715ccc321 100644
+--- a/pkgs/games/factorio/default.nix
++++ b/pkgs/games/factorio/default.nix
+@@ -26,7 +26,7 @@ let
+       demo     = bdist { };
+     };
    };
+-  actual = binDists.${stdenv.system}.${releaseType} or throw "Factorio: unsupported platform";
++  actual = binDists.${stdenv.system}.${releaseType} or (throw "Factorio: unsupported platform");
  
-   buildInputs = [ pkgconfig python intltool docbook2x docbook_xml_dtd_412 libxslt
--                  sword clucene_core biblesync gnome_doc_utils libgsf gconf gtkhtml libgtkhtml
--                  libglade scrollkeeper webkitgtk dbus_glib enchant isocodes libuuid ];
-+                  sword clucene_core biblesync gnome_doc_utils libgsf gconf gtkhtml
-+                  libglade scrollkeeper webkitgtk dbus_glib enchant isocodes libuuid icu ];
- 
-   prePatch = ''
-     patchShebangs .;
-@@ -33,7 +35,7 @@ stdenv.mkDerivation rec {
-   '';
-   
-   configurePhase = ''
--    python waf configure --prefix=$out    
-+    python waf configure --prefix=$out --enable-webkit2
-   '';
-   
-   buildPhase = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 48db9ed21825..23720db64f0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16954,9 +16954,10 @@ with pkgs;
- 
-   xiphos = callPackage ../applications/misc/xiphos {
-     gconf = gnome2.GConf;
--    inherit (gnome2) gtkhtml libgtkhtml libglade scrollkeeper;
-+    inherit (gnome2) libglade scrollkeeper;
-+    gtkhtml = gnome2.gtkhtml4;
-+    webkitgtk = webkitgtk217x;
-     python = python27;
--    webkitgtk = webkitgtk24x-gtk2;
-   };
- 
-   xournal = callPackage ../applications/graphics/xournal {
+   bdistForArch = arch: { sha256 ? null
+                        , version ? "0.15.34"
