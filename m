@@ -1,24 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "richardipsum" <richardipsum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl: enable Kerberos in non-fetchurl builds
-Date: Mon, 16 Oct 2017 19:10:41 +0000
-Message-ID: <29785.rc144940086@nixpkgs.nixlore.dev>
-In-Reply-To: <29785.rc144725045@nixpkgs.nixlore.dev>
-References: <29785@nixpkgs.nixlore.dev> <29785.rc144725045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildLuaPackage: set makeFlags directly instead of through preBuild
+Date: Mon, 16 Oct 2017 19:51:10 +0000
+Message-ID: <29954.c337016250@nixpkgs.nixlore.dev>
+In-Reply-To: <29954@nixpkgs.nixlore.dev>
+References: <29954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29785#discussion_r144940086
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29954#issuecomment-337016250
+X-GitHub-Login: richardipsum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -179,7 +179,8 @@ with pkgs;
->  
->    # `fetchurl' downloads a file from the network.
->    fetchurl = import ../build-support/fetchurl {
-> -    inherit curl stdenv;
-> +    inherit stdenv;
-> +    curl = curl.override { gssSupport = false; };
+@orivej Hi! I have more incoming changes to this file (additional packages). Should I base them on this PR? Or can I just adopt the conventions adopted in this file and submit based on master?
 
-I would like to know the opinion of the other maintainers here.
+EDIT: I just read that you're on vacation currently, apologies for pinging you while on vacation.
