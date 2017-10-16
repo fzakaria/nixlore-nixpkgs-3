@@ -1,19 +1,16 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard - waiting for DNS before trying to start the interface
-Date: Mon, 16 Oct 2017 12:48:14 +0000
-Message-ID: <30459.c336876252@nixpkgs.nixlore.dev>
-In-Reply-To: <30459@nixpkgs.nixlore.dev>
-References: <30459@nixpkgs.nixlore.dev>
+Subject: Re: Patches for WPA/WPA2 KRACK
+Date: Mon, 16 Oct 2017 12:50:07 +0000
+Message-ID: <30466.c336876681@nixpkgs.nixlore.dev>
+In-Reply-To: <30466@nixpkgs.nixlore.dev>
+References: <30466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-336876252
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30466#issuecomment-336876681
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, you wanted to know in depth dns configuration. Since I don't run a dns server on the client, I assumed you meant the dns server that I use... so I gave you that.
-
-That's from the client, the information you requested:
-
-https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-336873587
+I thought about grabbing a single diff from the repository — there is 
+a single block of related changes. But not sure.
