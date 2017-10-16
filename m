@@ -1,16 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nginx module should allow config passed in as path
-Date: Mon, 16 Oct 2017 14:37:12 +0000
-Message-ID: <30475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crashdump module: fix evaluation.
+Date: Mon, 16 Oct 2017 14:43:23 +0000
+Message-ID: <30415.c336908931@nixpkgs.nixlore.dev>
+In-Reply-To: <30415@nixpkgs.nixlore.dev>
+References: <30415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30475
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30415#issuecomment-336908931
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, it's much more pleasant to go from a string to a path than the other way around, since `builtins.readFile` then forces import-from-derivation and other unpleasantness. The nginx module today unfortunately expects `config` and `appendConfig` to be strings, which means that if my config file comes from a derivation (e.g., `pkgs.substituteAll`) tha forces me to build during evaluation. It doesn't seem terribly hard to support the other use case by deferring the `writeText` a bit more.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30475
+I've got no experience with the crashdump module, but IMHO it'd be nice to have more info in the commit message than "fix evaluation", to help users/reviewers.
