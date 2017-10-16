@@ -1,20 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] MacOS support for gn and v8_6_x
-Date: Mon, 16 Oct 2017 05:27:16 +0000
-Message-ID: <30419.rc144757314@nixpkgs.nixlore.dev>
-In-Reply-To: <30419.rc144703648@nixpkgs.nixlore.dev>
-References: <30419@nixpkgs.nixlore.dev> <30419.rc144703648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lbdb: 0.38 -> 0.44
+Date: Mon, 16 Oct 2017 05:40:52 +0000
+Message-ID: <30421.rc144758415@nixpkgs.nixlore.dev>
+In-Reply-To: <30421.rc144715865@nixpkgs.nixlore.dev>
+References: <30421@nixpkgs.nixlore.dev> <30421.rc144715865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30419#discussion_r144757314
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30421#discussion_r144758415
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/v8/6_x.nix b/pkgs/development/libraries/v8/6_x.nix
-> @@ -1,4 +1,4 @@
-> -{ stdenv, lib, fetchgit, fetchFromGitHub, gn, ninja, python, glib, pkgconfig
-> +{ stdenv, lib, cctools, fetchgit, fetchFromGitHub, gn, ninja, python, glib, pkgconfig
+> diff --git a/pkgs/tools/misc/lbdb/default.nix b/pkgs/tools/misc/lbdb/default.nix
+> @@ -1,17 +1,39 @@
+> -{ stdenv, fetchurl, perl, finger_bsd }:
+> +{ stdenv, fetchurl, perl, perlPackages, finger_bsd, makeWrapper
+> +, abook ? null
+> +, gnupg ? null
+> +, goobook ? null
+> +, khard ? null
 
-I overhear people talk about this Darwin vs GNU libtool a lot (or is it just a really old version?). Maybe there is an attributes already?
+IMHO it doesn't make sense. At least on of them (AFAIK khard) will throw an error if no user configuration is available. But I am open to suggestions.
