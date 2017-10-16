@@ -1,15 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: fixes for KRACK
-Date: Mon, 16 Oct 2017 11:25:52 +0000
-Message-ID: <30468.c336858406@nixpkgs.nixlore.dev>
-In-Reply-To: <30468@nixpkgs.nixlore.dev>
-References: <30468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: minor cleanup changes
+Date: Mon, 16 Oct 2017 11:26:37 +0000
+Message-ID: <30401.rc144820239@nixpkgs.nixlore.dev>
+In-Reply-To: <30401.rc144690130@nixpkgs.nixlore.dev>
+References: <30401@nixpkgs.nixlore.dev> <30401.rc144690130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30468#issuecomment-336858406
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30401#discussion_r144820239
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe fetch the entire patchset (including attempts at hardening) from upstream git repo using fetchpatch?
+> diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+> @@ -47,9 +51,9 @@ stdenv.mkDerivation rec {
+>    # like pgpring, pgpewrap, ...
+>    NIX_LDFLAGS = "-lidn";
+>  
+> -  configureScript = "./prepare";
+> -
+> -  enableParallelBuilding = true;
+> +  postInstall = ''
+> +    ln -s $out/bin/neomutt $out/bin/mutt
+
+Ah, right - found it. Thanks!
