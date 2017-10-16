@@ -1,31 +1,64 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bgpdump: init at 2017-09-29
-Date: Mon, 16 Oct 2017 07:41:53 +0000
-Message-ID: <30461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bgpdump: init at 2017-09-29
+Date: Mon, 16 Oct 2017 07:41:54 +0000
+Message-ID: <30461.patch.dedc02d0f081@nixpkgs.nixlore.dev>
+In-Reply-To: <30461@nixpkgs.nixlore.dev>
+References: <30461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30461/commits/dedc02d0f08140d53829468e6daeef52af8ccb1c
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/bgpdump/default.nix | 25 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/networking/bgpdump/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30461
-base-commit: e55b99e840e713f840f4a6989211913707838708
+diff --git a/pkgs/tools/networking/bgpdump/default.nix b/pkgs/tools/networking/bgpdump/default.nix
+new file mode 100644
+index 000000000000..ac078a099403
+--- /dev/null
++++ b/pkgs/tools/networking/bgpdump/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchzip, autoconf, zlib, bzip2 }:
++
++stdenv.mkDerivation rec {
++  name = "bgpdump-2017-09-29";
++
++  src = fetchzip {
++    url = "https://bitbucket.org/ripencc/bgpdump/get/94a0e724b335.zip";
++    sha256 = "09g9vz2zc4nyzl669w1j7fxw21ifja6dxbp0xbqh6n7w3gpx2g88";
++  };
++
++  buildInputs = [ autoconf zlib bzip2 ];
++  configurePhase = ''
++    autoheader
++    autoconf
++    ./configure --prefix=$out
++  '';
++
++  meta = {
++    homepage = https://bitbucket.org/ripencc/bgpdump/wiki/Home;
++    description = ''Analyze dump files produced by Zebra/Quagga or MRT'';
++    license = stdenv.lib.licenses.hpnd;
++    maintainers = with stdenv.lib.maintainers; [ lewo ];
++    platforms = with stdenv.lib.platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7161f723d355..5d3f4ea26732 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13809,6 +13809,8 @@ with pkgs;
+     inherit (gnome2) zenity;
+   };
+ 
++  bgpdump = callPackage ../tools/networking/bgpdump { };
++
+   blackbox = callPackage ../applications/version-management/blackbox { };
+ 
+   bleachbit = callPackage ../applications/misc/bleachbit { };
