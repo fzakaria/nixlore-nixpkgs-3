@@ -1,19 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: init at v1.8.1
-Date: Mon, 16 Oct 2017 12:29:46 +0000
-Message-ID: <30450.c336871871@nixpkgs.nixlore.dev>
-In-Reply-To: <30450@nixpkgs.nixlore.dev>
-References: <30450@nixpkgs.nixlore.dev>
+Subject: Re: Wireguard - waiting for DNS before trying to start the interface
+Date: Mon, 16 Oct 2017 12:31:01 +0000
+Message-ID: <30459.c336872169@nixpkgs.nixlore.dev>
+In-Reply-To: <30459@nixpkgs.nixlore.dev>
+References: <30459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30450#issuecomment-336871871
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-336872169
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jamesthompson we don't have any explicit rule against binary packages but generally prefer builds from source wherever possible.
+Having a Turris Omni router. In it I run dnsmasq to resolve the server domain name (dyndns address) locally. So that it resolves properly from the lan and from the wan.
 
-On the necessity of this vs. the full k8s package, I'm wondering if we could just split the outputs from the main k8s package so folks like you wouldn't need to get the full thing, but we wouldn't be incurring additional maintenance by having two packages with essentially the same tool (but with separate version numbers needing to be bumped regularly, probably getting out of sync, etc.).
+The entry for dnsmasq in the /etc/hosts.add file in the TO router is:
 
-@offlinehacker @NeQuissimus any opinion on splitting `kubectl` into a separate output on the main k8s derivation?
+`10.0.0.10 wireguard.server.tld`
