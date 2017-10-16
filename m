@@ -1,15 +1,24 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages attempt to run `make check` while cross compiling
-Date: Sun, 15 Oct 2017 23:37:07 +0000
-Message-ID: <30437.c336750404@nixpkgs.nixlore.dev>
-In-Reply-To: <30437@nixpkgs.nixlore.dev>
-References: <30437@nixpkgs.nixlore.dev>
+Subject: Build several i686 packages on Hydra
+Date: Mon, 16 Oct 2017 00:08:45 +0000
+Message-ID: <30455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30437#issuecomment-336750404
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30455
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 and I discussed this. His plan was to just be explicit, setting `doCheck = stdenv.hostPlatform == stdenv.buildPlatform` where appropriate.
+## Issue description
+
+Several packages (drivers) can take advantage of being built on Hydra for i686 architecture because their architecture needs to match running binary (i.e. i686 driver is required for i686 program).
+
+Examples are: `vaapiIntel` `libvdpau-va-gl` `beignet`
+
+How can I make those build on Hydra given that by default we don't build i686 now? I feel something in `pkgs/top-level/release.nix` needs to be changed but not sure what.
+
+* Nixpkgs version: 3fe7cddc304abb86e61a750a4f807270c7ca7825
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30455
