@@ -1,30 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/30] reposurgeon: rely on propagated findXMLCatalogs hook
-Date: Mon, 16 Oct 2017 00:43:44 +0000
-Message-ID: <30457.patch.535af413cd2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/30] gnome3.rarian: remove unnecessary DocBook dependency
+Date: Mon, 16 Oct 2017 00:43:45 +0000
+Message-ID: <30457.patch.cf5e051b2813@nixpkgs.nixlore.dev>
 In-Reply-To: <30457@nixpkgs.nixlore.dev>
 References: <30457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30457/commits/535af413cd2f02b6cce6ac72ef2eb77dd0b533fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30457/commits/cf5e051b2813647b0d24c001a6321fc9c9d61d5c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/reposurgeon/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/desktops/gnome-3/desktop/rarian/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/reposurgeon/default.nix b/pkgs/applications/version-management/reposurgeon/default.nix
-index 238d527ce38e..c84426c473ff 100644
---- a/pkgs/applications/version-management/reposurgeon/default.nix
-+++ b/pkgs/applications/version-management/reposurgeon/default.nix
-@@ -33,7 +33,6 @@ in mkDerivation rec {
+diff --git a/pkgs/desktops/gnome-3/desktop/rarian/default.nix b/pkgs/desktops/gnome-3/desktop/rarian/default.nix
+index c6927111ed48..eeba7d03e137 100644
+--- a/pkgs/desktops/gnome-3/desktop/rarian/default.nix
++++ b/pkgs/desktops/gnome-3/desktop/rarian/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, pkgconfig, perl, perlXMLParser, libxml2, libxslt, docbook_xml_dtd_42}:
++{stdenv, fetchurl, pkgconfig, perl, perlXMLParser, libxml2, libxslt}:
  
-   preBuild = ''
-     makeFlagsArray=(
--      XML_CATALOG_FILES="${docbook_xml_dtd_412}/xml/dtd/docbook/catalog.xml ${docbook_xml_xslt}/xml/xsl/docbook/catalog.xml"
-       prefix="$out"
-       pyinclude="-I${python}/include/python2.7"
-       pylib="-L${python}/lib -lpython2.7"
+ stdenv.mkDerivation rec {
+   name = "rarian-0.8.1";
+@@ -8,8 +8,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ perl perlXMLParser libxml2 libxslt];
+-  configureFlags = "--with-xml-catalog=${docbook_xml_dtd_42}/xml/dtd/docbook/docbook.cat";
++  buildInputs = [ perl perlXMLParser libxml2 libxslt ];
+ 
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
