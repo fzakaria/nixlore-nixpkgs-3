@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 5.4.0.1 -> 8.8.76.61628
-Date: Mon, 16 Oct 2017 11:21:15 +0000
-Message-ID: <30351.rc144819410@nixpkgs.nixlore.dev>
-In-Reply-To: <30351.rc144638715@nixpkgs.nixlore.dev>
-References: <30351@nixpkgs.nixlore.dev> <30351.rc144638715@nixpkgs.nixlore.dev>
+Subject: Re: Patches for WPA/WPA2 KRACK
+Date: Mon, 16 Oct 2017 11:21:54 +0000
+Message-ID: <30466.c336857589@nixpkgs.nixlore.dev>
+In-Reply-To: <30466@nixpkgs.nixlore.dev>
+References: <30466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30351#discussion_r144819410
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30466#issuecomment-336857589
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-> @@ -4,7 +4,7 @@
->  
->  let
->  
-> -  version = "5.4.0.1";
-> +  version = "8.8.76.61628";
-
-`5.4.0.1` should be also in 17.09.
+Re: reactions: i had a different idea what «hooray» means…
