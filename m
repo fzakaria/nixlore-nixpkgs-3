@@ -1,33 +1,33 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vagrant: Adds bash-completion to the proper folder.
-Date: Mon, 16 Oct 2017 21:03:27 +0000
-Message-ID: <30482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vagrant: Adds bash-completion to the proper folder.
+Date: Mon, 16 Oct 2017 21:03:28 +0000
+Message-ID: <30482.patch.3f1b3b27ed02@nixpkgs.nixlore.dev>
+In-Reply-To: <30482@nixpkgs.nixlore.dev>
+References: <30482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30482/commits/3f1b3b27ed02874231a1f71f64bf1e6d741df3d3
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tab completion is a time-saver!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/vagrant/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30482
-base-commit: 155b163a78981d1ce7e53b1d473e1eace32b31f1
+diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
+index c61d521ecabc..40de6d8e65b5 100644
+--- a/pkgs/development/tools/vagrant/default.nix
++++ b/pkgs/development/tools/vagrant/default.nix
+@@ -126,6 +126,10 @@ in stdenv.mkDerivation rec {
+     cp -r usr/bin "$out"
+     wrapProgram "$out/bin/vagrant" --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libxml2 libxslt ]}" \
+                                    --prefix LD_LIBRARY_PATH : "$out/opt/vagrant/embedded/lib"
++
++    mkdir -p "$out/share/bash-completion/completions/"
++    cp "opt/vagrant/embedded/gems/gems/vagrant-$version/contrib/bash/completion.sh" \
++      "$out/share/bash-completion/completions/vagrant"
+   '';
+ 
+   preFixup = ''
