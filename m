@@ -1,29 +1,19 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard - waiting for DNS before trying to start the interface
-Date: Mon, 16 Oct 2017 12:20:02 +0000
-Message-ID: <30459.c336869682@nixpkgs.nixlore.dev>
-In-Reply-To: <30459@nixpkgs.nixlore.dev>
-References: <30459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl: init at v1.8.1
+Date: Mon, 16 Oct 2017 12:29:46 +0000
+Message-ID: <30450.c336871871@nixpkgs.nixlore.dev>
+In-Reply-To: <30450@nixpkgs.nixlore.dev>
+References: <30450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-336869682
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30450#issuecomment-336871871
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  In my systemd-networkd pull request 
+@jamesthompson we don't have any explicit rule against binary packages but generally prefer builds from source wherever possible.
 
-Any plans to finish that soon?
+On the necessity of this vs. the full k8s package, I'm wondering if we could just split the outputs from the main k8s package so folks like you wouldn't need to get the full thing, but we wouldn't be incurring additional maintenance by having two packages with essentially the same tool (but with separate version numbers needing to be bumped regularly, probably getting out of sync, etc.).
 
-Funny enough I changed the resolv algorithm a bit last night, actually:
-
-https://git.zx2c4.com/WireGuard/commit/?id=76a9bb3898fa7ce8574a32d587014ae91ab34703
-
-This is based on the discussion here:
-
-https://sourceware.org/glibc/wiki/NameResolver
-
-> From the perspective of the application that calls getaddrinfo() it perhaps doesn't matter that much since EAI_FAIL, EAI_NONAME and EAI_NODATA are all permanent failure codes and the causes are all permanent failures in the sense that there is no point in retrying later.
-
-However, it appears that @sjau is receiving EAI_NONAME, which means the above patch won't help. Why is @sjau receiving a _permanent error_ at this stage? @sjau - could you describe in depth your DNS configuration?
+@offlinehacker @NeQuissimus any opinion on splitting `kubectl` into a separate output on the main k8s derivation?
