@@ -1,27 +1,29 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "ibor" <ibor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: init at 0.1.1
-Date: Mon, 16 Oct 2017 15:38:26 +0000
-Message-ID: <30409.rc144883890@nixpkgs.nixlore.dev>
-In-Reply-To: <30409.rc144725565@nixpkgs.nixlore.dev>
-References: <30409@nixpkgs.nixlore.dev> <30409.rc144725565@nixpkgs.nixlore.dev>
+Subject: ocamlPackages.csv - download link invalid (17.09)
+Date: Mon, 16 Oct 2017 15:46:43 +0000
+Message-ID: <30476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30409#discussion_r144883890
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30476
+X-GitHub-Login: ibor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  configurePhase = ''
-> +    mkdir ${sourceRoot}/build
-> +    mkdir ${sourceRoot}/usr
-> +
-> +    cd ${sourceRoot}/build
-> +    cmake -DCMAKE_BUILD_TYPE=RELWITHDEBINFO \
-> +      -DDOWNLOAD_TITLE_SEQUENCES=OFF \
-> +      -DCMAKE_INSTALL_PREFIX=$out \
+ocamlPackages.csv-1.7 in nixos-17.09 cannot be installed due to a deprecated source URL.
+I could not find a valid download URL for 1.7, but 2.0 (which is in unstable) works fine.
+Should this be bumped?
 
-It seems like one can't write `$out` in `cmakeFlags`. The workarounds I found in the nixpkgs where working with adding this cmake-flag as a command in `preConfigure` which seems quite ugly for me.
+### Steps to reproduce
+nix-shell -p ocamlPackages.csv -I nixpkgs=https://github.com/NixOS/nixpkgs-channels/archive/nixos-17.09.tar.gz
+
+[...]
+trying https://math.umons.ac.be/anum/software/csv/csv-1.7.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 Not Found
+[...]
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30476
