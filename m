@@ -1,32 +1,40 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsMacport: 25.3-6.7 -> 25.3-6.8
-Date: Mon, 16 Oct 2017 19:18:19 +0000
-Message-ID: <30480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsMacport: 25.3-6.7 -> 25.3-6.8
+Date: Mon, 16 Oct 2017 19:18:20 +0000
+Message-ID: <30480.patch.a4203d0ffc67@nixpkgs.nixlore.dev>
+In-Reply-To: <30480@nixpkgs.nixlore.dev>
+References: <30480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30480/commits/a4203d0ffc6742602d20702073683fb3001051f7
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs/macport.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30480
-base-commit: 38ffe0e1f6bcce05c7f209666354f3487b512149
+diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
+index 421d0ddd9f69..70c723b40dae 100644
+--- a/pkgs/applications/editors/emacs/macport.nix
++++ b/pkgs/applications/editors/emacs/macport.nix
+@@ -6,7 +6,7 @@
+ stdenv.mkDerivation rec {
+   emacsVersion = "25.3";
+   emacsName = "emacs-${emacsVersion}";
+-  macportVersion = "6.7";
++  macportVersion = "6.8";
+   name = "emacs-mac-${emacsVersion}-${macportVersion}";
+ 
+   builder = ./builder.sh;
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+ 
+   macportSrc = fetchurl {
+     url = "ftp://ftp.math.s.chiba-u.ac.jp/emacs/${emacsName}-mac-${macportVersion}.tar.gz";
+-    sha256 = "0fivrasvigszr31w8wg8kb808hmqv2cc8klrm9n0hdxwg5fs5d0y";
++    sha256 = "167lgl76jz1bq6whb9ajshhw5v9bbw9ci4lji4qlmd5nrwnb7kqg";
+   };
+ 
+   hiresSrc = fetchurl {
