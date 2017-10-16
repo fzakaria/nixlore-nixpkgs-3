@@ -1,29 +1,25 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: minor cleanup changes
-Date: Mon, 16 Oct 2017 09:50:01 +0000
-Message-ID: <30401.rc144801076@nixpkgs.nixlore.dev>
-In-Reply-To: <30401.rc144690130@nixpkgs.nixlore.dev>
-References: <30401@nixpkgs.nixlore.dev> <30401.rc144690130@nixpkgs.nixlore.dev>
+Subject: Patches for WPA/WPA2 KRACK
+Date: Mon, 16 Oct 2017 09:55:48 +0000
+Message-ID: <30466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30401#discussion_r144801076
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30466
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-> @@ -47,9 +51,9 @@ stdenv.mkDerivation rec {
->    # like pgpring, pgpewrap, ...
->    NIX_LDFLAGS = "-lidn";
->  
-> -  configureScript = "./prepare";
-> -
-> -  enableParallelBuilding = true;
-> +  postInstall = ''
-> +    ln -s $out/bin/neomutt $out/bin/mutt
+A tracking issue for patching KRACK — https://www.krackattacks.com/
 
-> Also, is there a reason you removed enableParallelBuilding = true;?
-I didn't remove it - just moved it together with the other "build" options.
+Apparently, (almost?) all client WPA/WPA2 software needs patches.
 
-I'll rebase tonight against master.
+`wpa_supplicant`:
+> Linux's wpa_supplicant v2.6 is also vulnerable to the installation of an all-zero encryption key in the 4-way handshake.
+
+Upstream repository https://w1.fi/cgit/hostap/log/ seems to contain the needed patches (publically committed a bit more than ten hours ago), hopefully the release is coming soon…
+
+What other WPA/WPA2 client software do we have?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30466
