@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Patches for WPA/WPA2 KRACK
-Date: Mon, 16 Oct 2017 10:51:53 +0000
-Message-ID: <30466.c336851290@nixpkgs.nixlore.dev>
-In-Reply-To: <30466@nixpkgs.nixlore.dev>
-References: <30466@nixpkgs.nixlore.dev>
+Subject: Re: libinput fails to build on Nixos Unstable Small
+Date: Mon, 16 Oct 2017 10:56:44 +0000
+Message-ID: <30460.c336852367@nixpkgs.nixlore.dev>
+In-Reply-To: <30460@nixpkgs.nixlore.dev>
+References: <30460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30466#issuecomment-336851290
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30460#issuecomment-336852367
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What other WPA/WPA2 client software do we have?
-
-hostapd and wicd?
+Closing because of https://github.com/NixOS/nixpkgs/pull/29784#issuecomment-336839937
