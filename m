@@ -1,29 +1,17 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A GNOME Shell extension breaks GNOME Shell
-Date: Mon, 16 Oct 2017 07:56:06 +0000
-Message-ID: <30022.c336808814@nixpkgs.nixlore.dev>
-In-Reply-To: <30022@nixpkgs.nixlore.dev>
-References: <30022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libinput update
+Date: Mon, 16 Oct 2017 10:00:49 +0000
+Message-ID: <29784.c336839937@nixpkgs.nixlore.dev>
+In-Reply-To: <29784@nixpkgs.nixlore.dev>
+References: <29784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30022#issuecomment-336808814
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29784#issuecomment-336839937
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not yet made any upstream reports, but here is some new development of the story.
+Yes, it doesn't even [build](https://hydra.nixos.org/build/62623979).  That makes me wonder how much testing it has received.
 
-After upgrading today to `nixos-17.09.1716.68ef4b14bc`, GNOME Shell started kicking me out even with `system-monitor` extension disabled.  If i boot previous generation, GNOME Shell starts as before.
-
-I have not yet tried to find the exact cause this time.
-
-*Update.*
-
-Here are some quick observations:
-
-1. When `system-monitor` extension is disabled, i can log into GNOME Shell if network is disconnected. Once i plug in cable Ethernet or connect WiFi, i get kicked out to the login prompt.
-
-2. This happens even even if i disable *all* GNOME Shell extensions with Tweak Tool.
-
-3. This does not happen with a fresh user account.
+It's blocking channel tests, and we haven't had update for ~9 days now, so reverted for now: 88b853eb80e.
