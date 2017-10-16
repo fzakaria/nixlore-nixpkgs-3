@@ -1,30 +1,17 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] binutils: Make myself a maintainer
-Date: Mon, 16 Oct 2017 21:41:23 +0000
-Message-ID: <30484.patch.eaacf47ff45e@nixpkgs.nixlore.dev>
-In-Reply-To: <30484@nixpkgs.nixlore.dev>
-References: <30484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: disable POSIX compatibility
+Date: Mon, 16 Oct 2017 21:45:49 +0000
+Message-ID: <30483.r69710154@nixpkgs.nixlore.dev>
+In-Reply-To: <30483@nixpkgs.nixlore.dev>
+References: <30483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30484/commits/eaacf47ff45e3e2a1d90bca57c23d956d624eb5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30483#pullrequestreview-69710154
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/binutils/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index e38771acb9c2..83982b1376e9 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -110,6 +110,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = http://www.gnu.org/software/binutils/;
-     license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ ericson2314 ];
-     platforms = platforms.unix;
- 
-     /* Give binutils a lower priority than gcc-wrapper to prevent a
+You should make the same change in ld-wrapper.sh, but +1 on concept.
