@@ -1,35 +1,65 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc-wrapper: disable POSIX compatibility
-Date: Mon, 16 Oct 2017 21:35:47 +0000
-Message-ID: <30483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc-wrapper: disable POSIX compatibility
+Date: Mon, 16 Oct 2017 21:35:48 +0000
+Message-ID: <30483.patch.00a093a220f5@nixpkgs.nixlore.dev>
+In-Reply-To: <30483@nixpkgs.nixlore.dev>
+References: <30483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30483/commits/00a093a220f5d8e3f6405d18ec5f922aff78ad2f
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When `POSIXLY_CORRECT` environment variable is set the script runs in sh compatibility mode, which fails because we use process piping in [utils.sh](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/cc-wrapper/utils.sh#L36). This patch explicitly disables POSIX compatibility mode.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh       | 2 +-
+ pkgs/build-support/cc-wrapper/gnat-wrapper.sh     | 2 +-
+ pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh | 2 +-
+ pkgs/build-support/cc-wrapper/ld-wrapper.sh       | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-Checked by unsafe editing of script in Nix store and running the compiler on `configure` script which mysteriously failed before.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30483
-base-commit: 3d1dee36927f436eb558e6155a70f4e9cda87d1d
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index f1f56cf5cec4..d2cdbf6ce0cc 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -1,5 +1,5 @@
+ #! @shell@
+-set -eu -o pipefail
++set -eu -o pipefail +o posix
+ shopt -s nullglob
+ 
+ if (( "${NIX_DEBUG:-0}" >= 7 )); then
+diff --git a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
+index b15f1e461e5f..7a0eb28be636 100644
+--- a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
+@@ -1,5 +1,5 @@
+ #! @shell@
+-set -eu -o pipefail
++set -eu -o pipefail +o posix
+ shopt -s nullglob
+ 
+ if (( "${NIX_DEBUG:-0}" >= 7 )); then
+diff --git a/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh b/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh
+index 88e644dc54dc..0944d74e431b 100644
+--- a/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/gnatlink-wrapper.sh
+@@ -1,5 +1,5 @@
+ #! @shell@
+-set -eu -o pipefail
++set -eu -o pipefail +o posix
+ shopt -s nullglob
+ 
+ if (( "${NIX_DEBUG:-0}" >= 7 )); then
+diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+index 232e1245af07..ef618f9a86d4 100644
+--- a/pkgs/build-support/cc-wrapper/ld-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+@@ -1,5 +1,5 @@
+ #! @shell@
+-set -eu -o pipefail
++set -eu -o pipefail +o posix
+ shopt -s nullglob
+ 
+ if (( "${NIX_DEBUG:-0}" >= 7 )); then
