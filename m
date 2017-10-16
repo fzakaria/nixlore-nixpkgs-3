@@ -1,27 +1,17 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Build Tensorflow from source
-Date: Mon, 16 Oct 2017 00:51:08 +0000
-Message-ID: <30434.rc144738402@nixpkgs.nixlore.dev>
-In-Reply-To: <30434.rc144729998@nixpkgs.nixlore.dev>
-References: <30434@nixpkgs.nixlore.dev> <30434.rc144729998@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser cannot install extension via browser
+Date: Mon, 16 Oct 2017 01:26:40 +0000
+Message-ID: <30443.c336757820@nixpkgs.nixlore.dev>
+In-Reply-To: <30443@nixpkgs.nixlore.dev>
+References: <30443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30434#discussion_r144738402
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30443#issuecomment-336757820
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
-> @@ -109,32 +133,44 @@ in {
-> [...]
->      sha256 = "1v2ylzp34ijyhcxyh5p6i0cwawwbbdhni2l5l4qm21s1cx9ish88";
-> +    gcc = gcc49;
->    };
->  
->    cudatoolkit8 = common {
->      version = "8.0.61";
-> -    url = https://developer.nvidia.com/compute/cuda/8.0/Prod2/local_installers/cuda_8.0.61_375.26_linux-run;
-> +    url = "https://developer.nvidia.com/compute/cuda/8.0/Prod2/local_installers/cuda_8.0.61_375.26_linux-run";
+Just to clarify, I was referring to https://github.com/NixOS/nixpkgs/blob/7bf191337ef46e5ca5f5860419c8a85c446a5a45/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix#L305
 
-@edolstra https://github.com/NixOS/nixpkgs/pull/27809#issuecomment-319495100
+which seems to be absent from the source based build.
