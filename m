@@ -1,31 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/compton: use xrender by default
-Date: Mon, 16 Oct 2017 22:55:07 +0000
-Message-ID: <30486.patch.3918385f29e0@nixpkgs.nixlore.dev>
-In-Reply-To: <30486@nixpkgs.nixlore.dev>
-References: <30486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kt: 11.1.0 -> 12.1.0
+Date: Mon, 16 Oct 2017 22:58:59 +0000
+Message-ID: <30487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30486/commits/3918385f29e01e0f17eaf074d4832af581e8e687
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30487
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/compton.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
 
-diff --git a/nixos/modules/services/x11/compton.nix b/nixos/modules/services/x11/compton.nix
-index fcccf98c9cff..8701354b5285 100644
---- a/nixos/modules/services/x11/compton.nix
-+++ b/nixos/modules/services/x11/compton.nix
-@@ -182,7 +182,7 @@ in {
- 
-     backend = mkOption {
-       type = types.enum [ "glx" "xrender" ];
--      default = "glx";
-+      default = "xrender";
-       description = ''
-         Backend to use: <literal>glx</literal> or <literal>xrender</literal>.
-       '';
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30487
+base-commit: 2a036ca1a5eafdaed11be14d14a91c3b24508379
