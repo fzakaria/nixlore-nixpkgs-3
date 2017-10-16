@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS testing framework does not log stdout
-Date: Mon, 16 Oct 2017 18:40:10 +0000
-Message-ID: <30478.c336989445@nixpkgs.nixlore.dev>
-In-Reply-To: <30478@nixpkgs.nixlore.dev>
-References: <30478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-info: init
+Date: Mon, 16 Oct 2017 18:44:09 +0000
+Message-ID: <30397.c336990935@nixpkgs.nixlore.dev>
+In-Reply-To: <30397@nixpkgs.nixlore.dev>
+References: <30397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30478#issuecomment-336989445
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30397#issuecomment-336990935
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to use a "tee"? (So stdout would be logged but still available to the caller.)
-
-Or to put it differently, why is stderr logged? The caller might want to capture stderr too?
+I thought that it was obvious that it would be integrated into nix in the long run. Nixpkgs is much more amenable to change and experiment by the community. Once the command has stabilized it will be easy enough to implement an optimized version inside of nix directly.
