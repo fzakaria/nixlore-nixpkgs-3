@@ -1,26 +1,42 @@
 From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Orange Pi One - ARM install.
-Date: Mon, 16 Oct 2017 11:21:09 +0000
-Message-ID: <29569.c336857444@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2017 11:22:52 +0000
+Message-ID: <29569.c336857792@nixpkgs.nixlore.dev>
 In-Reply-To: <29569@nixpkgs.nixlore.dev>
 References: <29569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29569#issuecomment-336857444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29569#issuecomment-336857792
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem with my Orange Pi Zero but there is a .dts since kernel 4.13:
+My logs, from `journalctl --directory=var/log/journal -p err`:
 
-https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/sun8i-h2-plus-orangepi-zero.dts
-
-Which I've confirmed is in the image.
-
-My steps were:
-
-1. Download https://www.cs.helsinki.fi/u/tmtynkky/nixos-arm/installer/sd-image-armv7l-linux.img
-2. `sudo bash -c "pv sd-image-armv7l-linux.img > /dev/mmcblk0"`
-3. "[Building u-boot from your NixOS PC](https://nixos.wiki/wiki/NixOS_on_ARM#Building_u-boot_from_your_NixOS_PC)" using orangepi_zero_defconfig
-4. `sudo dd if=u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1024 seek=8 conv=notrunc`
+```
+-- Logs begin at Thu 1970-01-01 10:00:20 AEST, end at Thu 1970-01-01 10:15:34 AEST. --
+Jan 01 10:00:20 nixos kernel: /cpus/cpu@0 missing clock-frequency property
+Jan 01 10:00:20 nixos kernel: /cpus/cpu@1 missing clock-frequency property
+Jan 01 10:00:20 nixos kernel: /cpus/cpu@2 missing clock-frequency property
+Jan 01 10:00:20 nixos kernel: /cpus/cpu@3 missing clock-frequency property
+Jan 01 10:00:20 nixos kernel: dmi: Firmware registration failed.
+Jan 01 10:00:20 nixos systemd-modules-load[411]: Failed to find module 'snd_pcm_oss'
+Jan 01 10:00:21 nixos systemd-udevd[428]: Specified group 'kvm' unknown
+-- Reboot --
+Jan 01 10:00:23 nixos kernel: /cpus/cpu@0 missing clock-frequency property
+Jan 01 10:00:23 nixos kernel: /cpus/cpu@1 missing clock-frequency property
+Jan 01 10:00:23 nixos kernel: /cpus/cpu@2 missing clock-frequency property
+Jan 01 10:00:23 nixos kernel: /cpus/cpu@3 missing clock-frequency property
+Jan 01 10:00:23 nixos kernel: dmi: Firmware registration failed.
+Jan 01 10:00:23 nixos systemd-modules-load[436]: Failed to find module 'snd_pcm_oss'
+Jan 01 10:00:23 nixos systemd-udevd[456]: Specified group 'kvm' unknown
+-- Reboot --
+Jan 01 10:00:24 nixos dhcpcd[586]: no valid interfaces found
+-- Reboot --
+Jan 01 10:00:27 nixos dhcpcd[616]: no valid interfaces found
+-- Reboot --
+Jan 01 10:00:54 nixos dhcpcd[586]: timed out
+-- Reboot --
+Jan 01 10:00:57 nixos dhcpcd[616]: timed out
+```
