@@ -1,15 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "jamesthompson" <jamesthompson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Build Tensorflow from source
-Date: Mon, 16 Oct 2017 12:06:27 +0000
-Message-ID: <30434.c336866788@nixpkgs.nixlore.dev>
-In-Reply-To: <30434@nixpkgs.nixlore.dev>
-References: <30434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl: init at v1.8.1
+Date: Mon, 16 Oct 2017 12:09:04 +0000
+Message-ID: <30450.rc144828519@nixpkgs.nixlore.dev>
+In-Reply-To: <30450.rc144738261@nixpkgs.nixlore.dev>
+References: <30450@nixpkgs.nixlore.dev> <30450.rc144738261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30434#issuecomment-336866788
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30450#discussion_r144828519
+X-GitHub-Login: jamesthompson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you restart `nix-daemon` after your change? You set `build-use-sandbox = true`, correct?
+> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+> @@ -272,6 +272,7 @@
+>    ivan-tkatchev = "Ivan Tkatchev <tkatchev@gmail.com>";
+>    j-keck = "Jürgen Keck <jhyphenkeck@gmail.com>";
+>    jagajaga = "Arseniy Seroka <ars.seroka@gmail.com>";
+> +  jthompson = "James Thompson <jamesthompsonoxford@gmail.com>";
+
+Changed @vyp - Thanks for the heads up.
