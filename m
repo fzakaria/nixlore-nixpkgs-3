@@ -1,23 +1,31 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 5.4.0.1 -> 8.8.76.61628
-Date: Mon, 16 Oct 2017 07:33:34 +0000
-Message-ID: <30351.rc144772009@nixpkgs.nixlore.dev>
-In-Reply-To: <30351.rc144638715@nixpkgs.nixlore.dev>
-References: <30351@nixpkgs.nixlore.dev> <30351.rc144638715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bgpdump: init at 2017-09-29
+Date: Mon, 16 Oct 2017 07:41:53 +0000
+Message-ID: <30461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30351#discussion_r144772009
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30461
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-> @@ -4,7 +4,7 @@
->  
->  let
->  
-> -  version = "5.4.0.1";
-> +  version = "8.8.76.61628";
+###### Motivation for this change
 
-Which version? 5.4.0.1? Did you reinstalled it?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30461
+base-commit: e55b99e840e713f840f4a6989211913707838708
