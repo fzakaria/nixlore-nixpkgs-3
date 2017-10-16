@@ -1,19 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: init at v1.8.1
-Date: Mon, 16 Oct 2017 11:49:51 +0000
-Message-ID: <30450.c336863354@nixpkgs.nixlore.dev>
-In-Reply-To: <30450@nixpkgs.nixlore.dev>
-References: <30450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-info: init
+Date: Mon, 16 Oct 2017 11:52:02 +0000
+Message-ID: <30397.c336863798@nixpkgs.nixlore.dev>
+In-Reply-To: <30397@nixpkgs.nixlore.dev>
+References: <30397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30450#issuecomment-336863354
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30397#issuecomment-336863798
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to understand why you're packaging the prebuilt binary vs. building the code yourself. Can you elaborate on that?
+I don't think adding a separate command is the way to go, because then we would need to tell people to install a separate package just to get some trivial bits of info that Nix can easily provide. (E.g. why run `nix-build` several times when you can just print the value of `settings.sandboxMode`.)
 
-> As far as I can tell there is no hosted tarball archive for this binary, hence this binary install approach.
-
-Do you mean that they don't host the source anywhere? https://github.com/kubernetes/kubernetes/tree/master/pkg/kubectl would probably work fine with a `fetchFromGitHub` subdirectory or the like. We also have a full k8s package from @offlinehacker and others that might also include kubectl.
+IMHO it would be better to expand the output of `nix-store --version -v`.
