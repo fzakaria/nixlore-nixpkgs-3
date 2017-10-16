@@ -1,13 +1,13 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] curl: enable Kerberos in non-fetchurl builds
-Date: Mon, 16 Oct 2017 15:38:09 +0000
-Message-ID: <29785.rc144883800@nixpkgs.nixlore.dev>
+Date: Mon, 16 Oct 2017 19:10:41 +0000
+Message-ID: <29785.rc144940086@nixpkgs.nixlore.dev>
 In-Reply-To: <29785.rc144725045@nixpkgs.nixlore.dev>
 References: <29785@nixpkgs.nixlore.dev> <29785.rc144725045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29785#discussion_r144883800
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29785#discussion_r144940086
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    inherit stdenv;
 > +    curl = curl.override { gssSupport = false; };
 
-The other issue (kind of the same issue) is that if we add Kerberos support to the curl used in fetchurl, those Kerberos dependencies need to use fetchurlboot when building or there will be a circular dependency. Right?
-
-I can do that (change them to use fetchurlboot) if that is desired.
+I would like to know the opinion of the other maintainers here.
