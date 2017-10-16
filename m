@@ -1,78 +1,20 @@
-From: "Yann Hodique" <yann.hodique@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghq: 0.7.4 -> 0.8.0
-Date: Mon, 16 Oct 2017 04:23:10 +0000
-Message-ID: <30458.patch.b6d3d7cfc43a@nixpkgs.nixlore.dev>
-In-Reply-To: <30458@nixpkgs.nixlore.dev>
-References: <30458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] MacOS support for gn and v8_6_x
+Date: Mon, 16 Oct 2017 05:27:16 +0000
+Message-ID: <30419.rc144757314@nixpkgs.nixlore.dev>
+In-Reply-To: <30419.rc144703648@nixpkgs.nixlore.dev>
+References: <30419@nixpkgs.nixlore.dev> <30419.rc144703648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30458/commits/b6d3d7cfc43a408277f0da117c9f1a458a6d1129
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30419#discussion_r144757314
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/ghq/default.nix                |  4 ++--
- .../git-and-tools/ghq/deps.nix                   | 16 ++++++++--------
- 2 files changed, 10 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/development/libraries/v8/6_x.nix b/pkgs/development/libraries/v8/6_x.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, lib, fetchgit, fetchFromGitHub, gn, ninja, python, glib, pkgconfig
+> +{ stdenv, lib, cctools, fetchgit, fetchFromGitHub, gn, ninja, python, glib, pkgconfig
 
-diff --git a/pkgs/applications/version-management/git-and-tools/ghq/default.nix b/pkgs/applications/version-management/git-and-tools/ghq/default.nix
-index 4ba86a2a0866..84a441641dfa 100644
---- a/pkgs/applications/version-management/git-and-tools/ghq/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/ghq/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "ghq-${version}";
--  version = "0.7.4";
-+  version = "0.8.0";
- 
-   goPackagePath = "github.com/motemen/ghq";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "motemen";
-     repo = "ghq";
-     rev = "v${version}";
--    sha256 = "0x2agr7why8mcjhq2j8kh8d0gbwx2333zgf1ribc9fn14ryas1j2";
-+    sha256 = "1gdi0sbmq9kfi8hzd0dpgmhbmcf8q93jy3x08dd8smayrhbbwmld";
-   };
- 
-   goDeps = ./deps.nix;
-diff --git a/pkgs/applications/version-management/git-and-tools/ghq/deps.nix b/pkgs/applications/version-management/git-and-tools/ghq/deps.nix
-index ec54803a6e76..1df37aa0f21f 100644
---- a/pkgs/applications/version-management/git-and-tools/ghq/deps.nix
-+++ b/pkgs/applications/version-management/git-and-tools/ghq/deps.nix
-@@ -1,11 +1,11 @@
- [
-   {
--    goPackagePath = "github.com/codegangsta/cli";
-+    goPackagePath = "github.com/daviddengcn/go-colortext";
-     fetch = {
-       type = "git";
--      url = "https://github.com/codegangsta/cli";
--      rev = "0bdeddeeb0f650497d603c4ad7b20cfe685682f6";
--      sha256 = "1ny63c7bfwfrsp7vfkvb4i0xhq4v7yxqnwxa52y4xlfxs4r6v6fg";
-+      url = "https://github.com/daviddengcn/go-colortext";
-+      rev = "805cee6e0d43c72ba1d4e3275965ff41e0da068a";
-+      sha256 = "0z0ggqnprqchnd8zyrz99w53kr4sgv372lyx12z5nsh9q342pmyf";
-     };
-   }
-   {
-@@ -27,12 +27,12 @@
-     };
-   }
-   {
--    goPackagePath = "github.com/daviddengcn/go-colortext";
-+    goPackagePath = "github.com/urfave/cli";
-     fetch = {
-       type = "git";
--      url = "https://github.com/daviddengcn/go-colortext";
--      rev = "805cee6e0d43c72ba1d4e3275965ff41e0da068a";
--      sha256 = "0z0ggqnprqchnd8zyrz99w53kr4sgv372lyx12z5nsh9q342pmyf";
-+      url = "https://github.com/urfave/cli";
-+      rev = "f017f86fccc5a039a98f23311f34fdf78b014f78";
-+      sha256 = "1biq4wl4z8l0ycinb39mfavnk13d0qnqqdplqybl7klxmk67cvhv";
-     };
-   }
- ]
+I overhear people talk about this Darwin vs GNU libtool a lot (or is it just a really old version?). Maybe there is an attributes already?
