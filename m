@@ -1,17 +1,29 @@
-From: "jamesthompson" <jamesthompson@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: init at v1.8.1
-Date: Mon, 16 Oct 2017 12:15:02 +0000
-Message-ID: <30450.c336868592@nixpkgs.nixlore.dev>
-In-Reply-To: <30450@nixpkgs.nixlore.dev>
-References: <30450@nixpkgs.nixlore.dev>
+Subject: Re: Wireguard - waiting for DNS before trying to start the interface
+Date: Mon, 16 Oct 2017 12:20:02 +0000
+Message-ID: <30459.c336869682@nixpkgs.nixlore.dev>
+In-Reply-To: <30459@nixpkgs.nixlore.dev>
+References: <30459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30450#issuecomment-336868592
-X-GitHub-Login: jamesthompson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-336869682
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin  I just wanted this tool, not the entire kubernetes install as I am simply administering a kubernetes cluster on google container engine.
+>  In my systemd-networkd pull request 
 
-This is my first nixpkgs PR. I thought seeing as there were a bunch of other basically pre-compiled tools in the nixpkgs set, that downloading this one (despite not being compressed) would also be fine. Happy to build the kubectl binary from the github-hosted source as well if that is the preferred means of building these kinds of derivations. But then, I'm not reallly au fait with the the intrinsic weirdness of golang builds.
+Any plans to finish that soon?
+
+Funny enough I changed the resolv algorithm a bit last night, actually:
+
+https://git.zx2c4.com/WireGuard/commit/?id=76a9bb3898fa7ce8574a32d587014ae91ab34703
+
+This is based on the discussion here:
+
+https://sourceware.org/glibc/wiki/NameResolver
+
+> From the perspective of the application that calls getaddrinfo() it perhaps doesn't matter that much since EAI_FAIL, EAI_NONAME and EAI_NODATA are all permanent failure codes and the causes are all permanent failures in the sense that there is no point in retrying later.
+
+However, it appears that @sjau is receiving EAI_NONAME, which means the above patch won't help. Why is @sjau receiving a _permanent error_ at this stage? @sjau - could you describe in depth your DNS configuration?
