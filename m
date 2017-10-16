@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix "batch" command on NixOS
-Date: Mon, 16 Oct 2017 17:16:44 +0000
-Message-ID: <30423.c336957508@nixpkgs.nixlore.dev>
-In-Reply-To: <30423@nixpkgs.nixlore.dev>
-References: <30423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add gitolite test
+Date: Mon, 16 Oct 2017 17:25:53 +0000
+Message-ID: <30410.merged.1508174753@nixpkgs.nixlore.dev>
+In-Reply-To: <30410@nixpkgs.nixlore.dev>
+References: <30410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30423#issuecomment-336957508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30410
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied to master and cherry-picked to release-17.09.
+Merged into master as 10e79d43f61a6f73e1ac4686c280ec44d041c2bc.
