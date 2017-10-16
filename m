@@ -1,37 +1,34 @@
-From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nsswitch: use [NOTFOUND=return] for mdns
-Date: Mon, 16 Oct 2017 13:14:33 +0000
-Message-ID: <30472.patch.f6d8a969937f@nixpkgs.nixlore.dev>
-In-Reply-To: <30472@nixpkgs.nixlore.dev>
-References: <30472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [RDY] pygccxml + castxml + pybindgen
+Date: Mon, 16 Oct 2017 13:19:55 +0000
+Message-ID: <30473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30472/commits/f6d8a969937ff078651ac3582e726b185d9c794d
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30473
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 987aac7 and issue #18183 were intended to fix support for other
-things, but in the process, changed mdns_minimal to use the wrong return
-setting, resulting in permanent failures in early boot, affecting things
-like issue #30459.
+###### Motivation for this change
+I use the simulator www.nsnam.org in my work. I need these libraries in order to generate the python bindings castxml + pygccxml.
 
-Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Castxml linking stage fails because it can't find -ltinfo. Comments in the repository say it's not available. Not sure what to do.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/config/nsswitch.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
-index 97278238dcd5..7b36d4f1cbdf 100644
---- a/nixos/modules/config/nsswitch.nix
-+++ b/nixos/modules/config/nsswitch.nix
-@@ -18,7 +18,7 @@ let
- 
-   hostArray = [ "files" ]
-     ++ optionals mymachines [ "mymachines" ]
--    ++ optionals nssmdns [ "mdns_minimal [!UNAVAIL=return]" ]
-+    ++ optionals nssmdns [ "mdns_minimal [NOTFOUND=return]" ]
-     ++ optionals nsswins [ "wins" ]
-     ++ optionals resolved ["resolve [!UNAVAIL=return]"]
-     ++ [ "dns" ]
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30473
+base-commit: ced3a201e39397f5c7a311d40525088494ea7808
