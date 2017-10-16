@@ -1,32 +1,21 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: texlive build broken on master due to icu upgrade
-Date: Mon, 16 Oct 2017 23:00:22 +0000
-Message-ID: <30488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl: init at v1.8.1
+Date: Mon, 16 Oct 2017 23:06:40 +0000
+Message-ID: <30450.c337069387@nixpkgs.nixlore.dev>
+In-Reply-To: <30450@nixpkgs.nixlore.dev>
+References: <30450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30488
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30450#issuecomment-337069387
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building texlive:
+I also only need `kubectl` and currently I'm using
 
-    nix-build '<nixpkgs>' -A texlive
+```pkgs.kubernetes.override { components = [ "cmd/kubectl" ]; })```
 
-I get the following errors when xetex includes ICU:
-```
-In file included from /nix/store/x88k2myciki60yafz4bxrdsf42mw8wrf-icu4c-59.1-dev/include/unicode/utext.h:145:
-/nix/store/x88k2myciki60yafz4bxrdsf42mw8wrf-icu4c-59.1-dev/include/unicode/unistr.h:3025:7: error: delegating constructors are permitted only in C++11
-      UnicodeString(ConstChar16Ptr(text)) {}
-      ^~~~~~~~~~~~~
-/nix/store/x88k2myciki60yafz4bxrdsf42mw8wrf-icu4c-59.1-dev/include/unicode/unistr.h:3087:7: error: delegating constructors are permitted only in C++11
-      UnicodeString(ConstChar16Ptr(text), length) {}
-      ^~~~~~~~~~~~~
-/nix/store/x88k2myciki60yafz4bxrdsf42mw8wrf-icu4c-59.1-dev/include/unicode/unistr.h:3180:7: error: delegating constructors are permitted only in C++11
-      UnicodeString(Char16Ptr(buffer), buffLength, buffCapacity) {}
-      ^~~~~~~~~~~~~
-```
+and it works without problems. 
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30488
+It's slightly annoying that I have to compile and it takes a long time and lots of memory (I had to add a swapfile just to be able to compile this). But I think it'd be better if we just add this line to `all-packages.nix` and get binary caches from Hydra without depending on a prebuilt binary.
