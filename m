@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Partition all-cabal-hashes into case-insensitive-safe components.
-Date: Sun, 15 Oct 2017 22:15:00 +0000
-Message-ID: <30290.merged.1508105700@nixpkgs.nixlore.dev>
-In-Reply-To: <30290@nixpkgs.nixlore.dev>
-References: <30290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktop-managers: do not leak feh to PATH
+Date: Mon, 16 Oct 2017 00:07:20 +0000
+Message-ID: <30286.c336752174@nixpkgs.nixlore.dev>
+In-Reply-To: <30286@nixpkgs.nixlore.dev>
+References: <30286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30290
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30286#issuecomment-336752174
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ef3fc43a22f53cf2c00b9994569c28a83898829.
+@peterhoeg, reopen #17450?…
