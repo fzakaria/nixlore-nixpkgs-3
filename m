@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin 56.0 -> 56.0.1
-Date: Mon, 16 Oct 2017 09:45:47 +0000
-Message-ID: <30465.merged.1508147147@nixpkgs.nixlore.dev>
-In-Reply-To: <30465@nixpkgs.nixlore.dev>
-References: <30465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: minor cleanup changes
+Date: Mon, 16 Oct 2017 09:50:01 +0000
+Message-ID: <30401.rc144801076@nixpkgs.nixlore.dev>
+In-Reply-To: <30401.rc144690130@nixpkgs.nixlore.dev>
+References: <30401@nixpkgs.nixlore.dev> <30401.rc144690130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30465
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30401#discussion_r144801076
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as a572fafbb5ba49cfe4005a00547a3e8d76bb7fee.
+> diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+> @@ -47,9 +51,9 @@ stdenv.mkDerivation rec {
+>    # like pgpring, pgpewrap, ...
+>    NIX_LDFLAGS = "-lidn";
+>  
+> -  configureScript = "./prepare";
+> -
+> -  enableParallelBuilding = true;
+> +  postInstall = ''
+> +    ln -s $out/bin/neomutt $out/bin/mutt
+
+> Also, is there a reason you removed enableParallelBuilding = true;?
+I didn't remove it - just moved it together with the other "build" options.
+
+I'll rebase tonight against master.
