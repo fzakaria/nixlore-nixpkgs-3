@@ -1,45 +1,66 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] bfd, opcodes: Init separate derivations for binutils libraries
-Date: Mon, 16 Oct 2017 21:41:15 +0000
-Message-ID: <30484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] libiberty: Add dev output
+Date: Mon, 16 Oct 2017 21:41:16 +0000
+Message-ID: <30484.patch.c0a04ec2f537@nixpkgs.nixlore.dev>
+In-Reply-To: <30484@nixpkgs.nixlore.dev>
+References: <30484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30484/commits/c0a04ec2f537d21ab18d72d67cc65fe651598e14
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is intended to be reviewed commit by commit.
-
-On most distros, these are just built and distributed as part of binutils. We don't use binutils across the board, however, but rather switch between binutils and a cctools-binutils mashup, and change the
-outputs on binutils too. This creates a combinatorial conditional soup which is hard to maintain.
-
-My hope is to lower the the state space. While my patch isn't the most maintainable, they make downstream packages become more maintainable to compensate. The additional derivations themselves are completely platform-agnostic, always they always supports all possible target
-platforms, and always yield "out" and "dev" outputs. That, in turn, allows downstream packages to not worry about a dependency shape-shifting under them.
-
-In fact, the actual binutils package can avoid needing multiple outputs now that these serve the requisite libraries, so that also can become simpler on all platforms, too, removing the original wart this PR circumnavigates for now. Actually changing the binutils package to leverage is a mass rebuild, however, so I'll leave that for a separate PR.
-
-I do hope to upstream something like my patch too, but until then I'll make myself maintainer of these derivations.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built stdenv on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix                              |  1 +
+ pkgs/development/libraries/libiberty/default.nix | 11 +++++++----
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-CC @bgamari @orivej
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30484
-base-commit: 6e686ff36d8e676dfb06ae0a55ac0c6041becef8
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index a29d4d308e86..f09869cda2d0 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -205,6 +205,7 @@
+   eqyiel = "Ruben Maher <r@rkm.id.au>";
+   ericbmerritt = "Eric Merritt <eric@afiniate.com>";
+   ericsagnes = "Eric Sagnes <eric.sagnes@gmail.com>";
++  ericson2314 = "John Ericson <John.Ericson@Obsidian.Systems>";
+   erictapen = "Justin Humm <justin.humm@posteo.de>";
+   erikryb = "Erik Rybakken <erik.rybakken@math.ntnu.no>";
+   ertes = "Ertugrul Söylemez <esz@posteo.de>";
+diff --git a/pkgs/development/libraries/libiberty/default.nix b/pkgs/development/libraries/libiberty/default.nix
+index 1f5ab2cf0969..6608a3393b12 100644
+--- a/pkgs/development/libraries/libiberty/default.nix
++++ b/pkgs/development/libraries/libiberty/default.nix
+@@ -1,15 +1,18 @@
+-{ stdenv, lib, fetchurl, gcc, staticBuild ? false }:
++{ stdenv, fetchurl, gcc, staticBuild ? false }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libiberty-${gcc.cc.version}";
+ 
+   inherit (gcc.cc) src;
+ 
++  outputs = [ "out" "dev" ];
++
+   postUnpack = "sourceRoot=\${sourceRoot}/libiberty";
+ 
+-  configureFlags = [ "--enable-install-libiberty" ] ++ lib.optional (!staticBuild) "--enable-shared";
++  configureFlags = [ "--enable-install-libiberty" ]
++    ++ stdenv.lib.optional (!staticBuild) "--enable-shared";
+ 
+-  postInstall = lib.optionalString (!staticBuild) ''
++  postInstall = stdenv.lib.optionalString (!staticBuild) ''
+     cp pic/libiberty.a $out/lib*/libiberty.a
+   '';
+ 
+@@ -17,7 +20,7 @@ stdenv.mkDerivation rec {
+     homepage = http://gcc.gnu.org/;
+     license = licenses.lgpl2;
+     description = "Collection of subroutines used by various GNU programs";
+-    maintainers = with maintainers; [ abbradar ];
++    maintainers = with maintainers; [ abbradar ericson2314 ];
+     platforms = platforms.unix;
+   };
+ }
