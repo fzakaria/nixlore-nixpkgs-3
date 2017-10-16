@@ -1,30 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ltk: fix haskell-gi-overloading dependency
-Date: Mon, 16 Oct 2017 09:09:41 +0000
-Message-ID: <30462.c336826750@nixpkgs.nixlore.dev>
-In-Reply-To: <30462@nixpkgs.nixlore.dev>
-References: <30462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Build Tensorflow from source
+Date: Mon, 16 Oct 2017 09:13:18 +0000
+Message-ID: <30434.c336827674@nixpkgs.nixlore.dev>
+In-Reply-To: <30434@nixpkgs.nixlore.dev>
+References: <30434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30462#issuecomment-336826750
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30434#issuecomment-336827674
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm. This now fails when building `leksah` due to multiple versions of `haskell-gi-overloading` being pulled in:
+About single process: this seems to be a bug in our Bazel package then, I'll look at this later.
 
-```
-Warning: This package indirectly depends on multiple versions of the same
-package. This is highly likely to cause a compile failure.
-package ltk-0.16.1.0 requires haskell-gi-overloading-0.0
-package gi-pango-1.0.15 requires haskell-gi-overloading-1.0
-package gi-gtk-3.0.17 requires haskell-gi-overloading-1.0
-package gi-gobject-2.0.15 requires haskell-gi-overloading-1.0
-package gi-glib-2.0.14 requires haskell-gi-overloading-1.0
-package gi-gio-2.0.14 requires haskell-gi-overloading-1.0
-package gi-gdkpixbuf-2.0.14 requires haskell-gi-overloading-1.0
-package gi-gdk-3.0.14 requires haskell-gi-overloading-1.0
-package gi-cairo-1.0.14 requires haskell-gi-overloading-1.0
-package gi-atk-2.0.14 requires haskell-gi-overloading-1.0
-```
+About your setup: do you use single-user or multi-user Nix?
+
+Try to build it with `--keep-failed` and poke around in the build directory. Let's start with `ldd path/to/failed/binary`...
+
+EDIT: `patchelf --print-rpath path/to/failed/binary` will also be interesting.
