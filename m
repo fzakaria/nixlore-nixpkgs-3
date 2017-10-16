@@ -1,22 +1,32 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bgpdump: init at 2017-09-29
-Date: Mon, 16 Oct 2017 08:05:22 +0000
-Message-ID: <30461.rc144777830@nixpkgs.nixlore.dev>
-In-Reply-To: <30461.patch.869cea0329aa@nixpkgs.nixlore.dev>
-References: <30461@nixpkgs.nixlore.dev> <30461.patch.869cea0329aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Pipenv, update pew
+Date: Mon, 16 Oct 2017 08:10:36 +0000
+Message-ID: <30442.c336812100@nixpkgs.nixlore.dev>
+In-Reply-To: <30442@nixpkgs.nixlore.dev>
+References: <30442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30461#discussion_r144777830
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30442#issuecomment-336812100
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/bgpdump/default.nix b/pkgs/tools/networking/bgpdump/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchzip, autoconf, zlib, bzip2 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "bgpdump-94a0e724b335";
+Thank you
 
-The version should be in date format, so `2017-09-29`. In nix, the version number has to start with a digit, and commit hashes can start with letters, so using a date that points to when the commit happened is preferred to using the commit hash itself for 'unstable' versions.
+Sent from mobile. Please excuse my brevity.
+
+On 16 Oct 2017 9:01 am, "Jörg Thalheim" <notifications@github.com> wrote:
+
+> Closed #30442 <https://github.com/NixOS/nixpkgs/pull/30442> via e55b99e
+> <https://github.com/NixOS/nixpkgs/commit/e55b99e840e713f840f4a6989211913707838708>
+> .
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/30442#event-1294296396>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAt8wwMjGmytojvrydbXwxiutD5vI1Uyks5ssw1VgaJpZM4P5zYf>
+> .
+>
