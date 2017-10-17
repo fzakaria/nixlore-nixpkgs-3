@@ -1,32 +1,26 @@
-From: "Drew Hess" <src@drewhess.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel: Build Tegra PCI support.
-Date: Tue, 17 Oct 2017 22:55:25 +0000
-Message-ID: <30524.patch.5f23a8d496d9@nixpkgs.nixlore.dev>
-In-Reply-To: <30524@nixpkgs.nixlore.dev>
-References: <30524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proot: static by default, bump to 2017-10-15
+Date: Tue, 17 Oct 2017 23:03:25 +0000
+Message-ID: <30495.c337402244@nixpkgs.nixlore.dev>
+In-Reply-To: <30495@nixpkgs.nixlore.dev>
+References: <30495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30524/commits/5f23a8d496d99d4cd83e623155fc71525a52e099
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30495#issuecomment-337402244
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/platforms.nix | 3 +++
- 1 file changed, 3 insertions(+)
+I also run into many problems with using proot with nixpkgs caused by bash scripts failing during builds (configure scripts and some pieces of stdenv). Example:
+```
+~/nix/store/qa70drryzanjlz1wwshpz60vhmbrr87k-proot-5.1.0/bin/proot \
+  -b $HOME/nix:/nix nix-build . -p A nix-info
+```
+fails with
+```
+/nix/store/xy2lw4card1wml5s5s6qv1fx7gm702ib-patchelf-0.9/nix-support/setup-hook:
+xrealloc: jobs.c:773: cannot allocate 8388608 bytes (933888 bytes allocated)
+```
 
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 7aeb4d88e515..9ce697a1f7a9 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -545,6 +545,9 @@ rec {
-       # Cavium ThunderX stuff.
-       PCI_HOST_THUNDER_ECAM y
- 
-+      # Nvidia Tegra stuff.
-+      PCI_TEGRA y
-+
-       # The default (=y) forces us to have the XHCI firmware available in initrd,
-       # which our initrd builder can't currently do easily.
-       USB_XHCI_TEGRA m
+This seems to be a known problem: proot-me/PRoot#43. It seems like since release 5.1.0 in 2014 this problem was resolved, I guess, by https://github.com/proot-me/PRoot/commit/51b0d4153b39afbb4020c7bbf67abce07e19365b . It would be nice to have updated proot in nixpkgs, I think.
