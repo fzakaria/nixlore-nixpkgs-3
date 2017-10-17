@@ -1,77 +1,132 @@
 From: "Guillaume Bouchard" <guillaum.bouchard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] openfx: init at 1.4
-Date: Tue, 17 Oct 2017 11:37:24 +0000
-Message-ID: <30503.patch.d99e00c9d88f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] openexrid-unstable: init at 2017-09-17
+Date: Tue, 17 Oct 2017 11:37:25 +0000
+Message-ID: <30503.patch.afc6a8a25944@nixpkgs.nixlore.dev>
 In-Reply-To: <30503@nixpkgs.nixlore.dev>
 References: <30503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30503/commits/d99e00c9d88fa2f26ee192a2706153bd6d61668d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30503/commits/afc6a8a25944e5d980cdf41a6b7a22760ab2595e
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openfx/default.nix | 38 +++++++++++++++++++
+ .../libraries/openexrid-unstable/default.nix  | 50 +++++++++++++++++++
+ .../openexrid-unstable/openexrid.patch        | 35 +++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/openfx/default.nix
+ 3 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/libraries/openexrid-unstable/default.nix
+ create mode 100644 pkgs/development/libraries/openexrid-unstable/openexrid.patch
 
-diff --git a/pkgs/development/libraries/openfx/default.nix b/pkgs/development/libraries/openfx/default.nix
+diff --git a/pkgs/development/libraries/openexrid-unstable/default.nix b/pkgs/development/libraries/openexrid-unstable/default.nix
 new file mode 100644
-index 000000000000..42edb1958ce0
+index 000000000000..fcf4c2c2468f
 --- /dev/null
-+++ b/pkgs/development/libraries/openfx/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, unzip }:
++++ b/pkgs/development/libraries/openexrid-unstable/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv, fetchFromGitHub, unzip, re2, openfx, zlib, ilmbase, mesa, openexr }:
 +
 +stdenv.mkDerivation rec
 +{
-+  name = "openfx-${version}";
-+  version = "1.4";
++  name = "openexrid-unstable-${version}";
++  version = "2017-09-17";
 +
 +  src = fetchFromGitHub {
-+    owner = "ofxa";
-+    repo = "openfx";
-+    rev = "OFX_Release_1_4_TAG";
-+    sha256 = "0k9ggzr6bisn77mipjfvawg3mv4bz50b63v8f7w1jhldi1sfy548";
++    owner = "MercenariesEngineering";
++    repo = "openexrid";
++    rev = "bec0081548a096f9bcdd1504970c96264b0fc050";
++    sha256 = "0h4b74lv59p4hhrvrqdmlnchn2i0v5id4kl8xc7j26l9884q0383";
 +  };
 +
-+  buildInputs = [ unzip ];
++  outputs = [ "dev" "out" "lib" ];
 +
-+  outputs = [ "dev" "out" ];
++  patches = [ ./openexrid.patch ];
++
++  NIX_CFLAGS_COMPILE=''-I${ilmbase.dev}/include/OpenEXR
++                       -I${openexr.dev}/include/OpenEXR
++                       -I${openfx.dev}/include/OpenFX
++                      '';
++
++  buildInputs = [ unzip re2 openfx zlib ilmbase mesa openexr ];
 +
 +  enableParallelBuilding = true;
 +
 +  buildPhase = ''
-+      mkdir $dev
-+      mkdir $out
-+      '';
++      mkdir openexrid/release
 +
-+  installPhase = ''
-+     mkdir -p $dev/include/OpenFX/
-+     cp -r include/* $dev/include/OpenFX/
++      PREFIX=$out make -C openexrid install
++
++      mkdir $dev;
++      mkdir $lib;
 +  '';
 +
++  installPhase = ''
++      find $out
++      mv $out/include $dev/
++      mv $out/lib $lib/
++      '';
++
 +  meta = with stdenv.lib; {
-+    description = "Image processing plug-in standard";
-+    homepage = "http://openeffects.org/";
-+    license = licenses.bsd3;
-+    platforms = platforms.all;
++    description = "OpenEXR files able to isolate any object of a CG image with a perfect antialiazing";
++    homepage = "https://github.com/MercenariesEngineering/openexrid";
 +    maintainers = [ maintainers.guibou ];
++    platforms = platforms.all;
++    license = licenses.mit;
 +  };
 +}
+diff --git a/pkgs/development/libraries/openexrid-unstable/openexrid.patch b/pkgs/development/libraries/openexrid-unstable/openexrid.patch
+new file mode 100644
+index 000000000000..bbbf75b575dc
+--- /dev/null
++++ b/pkgs/development/libraries/openexrid-unstable/openexrid.patch
+@@ -0,0 +1,35 @@
++diff --git a/makefile b/makefile
++index 7a92771..31ef664 100644
++--- a/makefile
+++++ b/makefile
++@@ -8,8 +8,8 @@ _openexrid:
++ _openfx:
++ 	make -C openfx
++ 
++-_test: _openexrid
++-	make -C test
+++#_test: _openexrid
+++#	make -C test
++ 
++ clean:
++ 	make -C openfx clean
++diff --git a/makefile.config b/makefile.config
++index 0c6cdfa..0166c4c 100644
++--- a/makefile.config
+++++ b/makefile.config
++@@ -4,7 +4,7 @@
++ 
++ PREFIX ?= ~/openexrid
++ 
++-OFX_INCLUDE ?= /usr/include/openfx
+++OFX_INCLUDE ?= /usr/include/OpenFX
++ EXR_INCLUDE ?= /usr/include/OpenEXR
++ EXR_LIB ?= /usr/lib
++ RE2_INCLUDE ?= /usr/include
++@@ -13,5 +13,5 @@ RE2_LIB ?= /usr/lib
++ VERSION ?= release
++ CPPFLAGS += -O3 -Wall -DNDEBUG -fPIC -I $(EXR_INCLUDE) -I $(OFX_INCLUDE) -I $(RE2_INCLUDE) -Dlinux
++ LDFLAGS += -L$(EXR_LIB) -L$(RE2_LIB) -L../openexrid/$(VERSION) -lpthread
++-LDFLAGS += -Wl,-Bstatic -lopenexrid -lIlmImf -lIlmThread -lIex -lImath -lHalf -lz -lre2 -Wl,-Bdynamic
+++LDFLAGS += -lopenexrid -lIlmImf -lIlmThread -lIex -lImath -lHalf -lz -lre2 -Wl,-Bdynamic
++ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 78db19cc43f7..754392b5e99a 100644
+index 754392b5e99a..3fe803219451 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15890,6 +15890,8 @@ with pkgs;
+@@ -10032,6 +10032,8 @@ with pkgs;
  
-   opencpn = callPackage ../applications/misc/opencpn { };
+   openexr = callPackage ../development/libraries/openexr { };
  
-+  openfx = callPackage ../development/libraries/openfx {};
++  openexrid-unstable = callPackage ../development/libraries/openexrid-unstable { };
 +
-   openimageio = callPackage ../applications/graphics/openimageio { };
+   openldap = callPackage ../development/libraries/openldap { };
  
-   openjump = callPackage ../applications/misc/openjump { };
+   opencolorio = callPackage ../development/libraries/opencolorio { };
