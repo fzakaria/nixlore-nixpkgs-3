@@ -1,57 +1,25 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/sway: add module
-Date: Tue, 17 Oct 2017 01:49:31 +0000
-Message-ID: <30493.patch.f8085cb1dd8f@nixpkgs.nixlore.dev>
-In-Reply-To: <30493@nixpkgs.nixlore.dev>
-References: <30493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] display-managers: Import DBUS session bus address & Xauthority
+Date: Tue, 17 Oct 2017 01:52:43 +0000
+Message-ID: <30467.rc145011537@nixpkgs.nixlore.dev>
+In-Reply-To: <30467.rc145009449@nixpkgs.nixlore.dev>
+References: <30467@nixpkgs.nixlore.dev> <30467.rc145009449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30493/commits/f8085cb1dd8f86253e57330371f00147a98ac3ae
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30467#discussion_r145011537
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix   |  1 +
- nixos/modules/programs/sway.nix | 19 +++++++++++++++++++
- 2 files changed, 20 insertions(+)
- create mode 100644 nixos/modules/programs/sway.nix
+> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+> @@ -95,6 +95,10 @@ let
+>        # Tell systemd about our $DISPLAY. This is needed by the
+>        # ssh-agent unit.
+>        ${config.systemd.package}/bin/systemctl --user import-environment DISPLAY
+> +      ${config.systemd.package}/bin/systemctl --user import-environment XAUTHORITY
+> +
+> +      # Tell systemd about the dbus session bus address. This is required by user units using the session bus.
+> +      ${config.systemd.package}/bin/systemctl --user import-environment DBUS_SESSION_BUS_ADDRESS
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index a8cb957ffe21..e8fecafb2c83 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -99,6 +99,7 @@
-   ./programs/ssh.nix
-   ./programs/ssmtp.nix
-   ./programs/sysdig.nix
-+  ./programs/sway.nix
-   ./programs/thefuck.nix
-   ./programs/tmux.nix
-   ./programs/venus.nix
-diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-new file mode 100644
-index 000000000000..fc8a06d106ae
---- /dev/null
-+++ b/nixos/modules/programs/sway.nix
-@@ -0,0 +1,19 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+{
-+  options.programs.sway.enable = mkEnableOption "sway";
-+
-+  config = mkIf config.programs.sway.enable {
-+    environment.systemPackages = [ pkgs.sway pkgs.xwayland ];
-+    security.wrappers.sway = {
-+      source = "${pkgs.sway}/bin/sway";
-+      capabilities = "cap_sys_ptrace,cap_sys_tty_config=eip";
-+      owner = "root";
-+      group = "sway";
-+      permissions = "u+rx,g+rx";
-+    };
-+
-+    users.extraGroups.sway = {};
-+  };
-+}
+Yes it's possible but I wanted it on multiple lines for better clarity and commenting why every variable is necessary. I did merge DISPLAY and XAUTHORITY on the same line since they are very closely related.
