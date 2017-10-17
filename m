@@ -1,15 +1,19 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: enable dvb on Linux
-Date: Tue, 17 Oct 2017 08:38:31 +0000
-Message-ID: <30449.c337159958@nixpkgs.nixlore.dev>
-In-Reply-To: <30449@nixpkgs.nixlore.dev>
-References: <30449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] MacOS support for gn and v8_6_x
+Date: Tue, 17 Oct 2017 08:43:41 +0000
+Message-ID: <30419.rc145063763@nixpkgs.nixlore.dev>
+In-Reply-To: <30419@nixpkgs.nixlore.dev>
+References: <30419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30449#issuecomment-337159958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30419#discussion_r145063763
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was this enabled in mpv in 17.03?
+> diff --git a/pkgs/development/tools/build-managers/gn/apple_apsl.patch b/pkgs/development/tools/build-managers/gn/apple_apsl.patch
+> @@ -0,0 +1,786 @@
+> +diff -uNr a.orig/third_party/apple_apsl/CFBase.h a/third_party/apple_apsl/CFBase.h
+
+Is it possible to use `fetchpatch` here? This patch is quite big.
