@@ -1,21 +1,37 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package googleearth is broken
-Date: Tue, 17 Oct 2017 00:43:19 +0000
-Message-ID: <30491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cntk: init at 2.2
+Date: Tue, 17 Oct 2017 00:51:37 +0000
+Message-ID: <30492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30491
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30492
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result from trying to build `googleearth` on either unstable or 17.09:
+###### Motivation for this change
 
-```
-output path ‘/nix/store/mn9v2kwfzri1gq1cskwbj54bz01wnkvw-google-earth-stable_current_i386.deb’ has sha256 hash ‘16y3sv6cbg71r55kqdqj30szhgnsgk17jpf6j2w7qixl3n233z1b’ when ‘0gndbxrj3kgc2dhjqwjifr3cl85hgpm695z0wi01wvwzhrjqs0l2’ was expected
-cannot build derivation ‘/nix/store/fk7y8cwxljzqbkmmwmb3n85p0pr5sjnh-googleearth-7.1.4.1529.drv’: 1 dependencies couldn't be built
-```
+(Do not merge before https://github.com/NixOS/nixpkgs/pull/30433! Needs CUDA patches from there to work correctly)
+
+A deep learning toolkit, with support in Keras.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30491
+
+Tested by running an experiment in Keras with CUDA.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30492
+base-commit: 15bfc8c12a9410253d70986dab1129b6813e2cdc
