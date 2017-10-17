@@ -1,17 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Patches for WPA/WPA2 KRACK
-Date: Tue, 17 Oct 2017 09:40:32 +0000
-Message-ID: <30466.c337176801@nixpkgs.nixlore.dev>
-In-Reply-To: <30466@nixpkgs.nixlore.dev>
-References: <30466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RDY] pygccxml + castxml + pybindgen
+Date: Tue, 17 Oct 2017 09:41:27 +0000
+Message-ID: <30473.rc145078448@nixpkgs.nixlore.dev>
+In-Reply-To: <30473.r69822991@nixpkgs.nixlore.dev>
+References: <30473@nixpkgs.nixlore.dev> <30473.r69822991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30466#issuecomment-337176801
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30473#discussion_r145078448
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stefano-m run `nixos-version`.
-The part after the last dot in the version string is the commit short hash.
-It should match one of those @grahamc wrote.
+> diff --git a/pkgs/development/compilers/ghc/7.4.2-binary.nix b/pkgs/development/compilers/ghc/7.4.2-binary.nix
+> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+>      # GHC has dtrace probes, which causes ld to try to open /usr/lib/libdtrace.dylib
+>      # during linking
+>      stdenv.lib.optionalString stdenv.isDarwin ''
+> -      export NIX_LDFLAGS+=" -no_dtrace_dof"
+> +      export NIX_LDFLgGS+=" -no_dtrace_dof"
+
+Huh? That's probably not intentional?
