@@ -1,27 +1,26 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Build Tensorflow from source
-Date: Tue, 17 Oct 2017 15:35:48 +0000
-Message-ID: <30434.c337272555@nixpkgs.nixlore.dev>
-In-Reply-To: <30434@nixpkgs.nixlore.dev>
-References: <30434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bfd, opcodes: Init separate derivations for binutils libraries
+Date: Tue, 17 Oct 2017 15:46:01 +0000
+Message-ID: <30484.rc145172244@nixpkgs.nixlore.dev>
+In-Reply-To: <30484.rc144978757@nixpkgs.nixlore.dev>
+References: <30484@nixpkgs.nixlore.dev> <30484.rc144978757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30434#issuecomment-337272555
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30484#discussion_r145172244
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, can you allow `/bin/sh` in your sandbox? I think that's the problem.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7796,6 +7800,10 @@ with pkgs;
+>  
+>    belle-sip = callPackage ../development/libraries/belle-sip { };
+>  
+> +  libbfd = callPackage ../development/libraries/libbfd { };
+> +
+> +  binutilsOpcodes = callPackage ../development/libraries/binutils-opcodes { };
 
-`build-sandbox-paths =  /bin/sh` and also add all libraries that it depends on. You can do it by running:
-```
-with import <nixpkgs> {};
-stdenv.mkDerivation {
-  name = "foo";
-  buildCommand = ''
-    /bin/sh -c 'touch $out'
-  '';
-}
-```
-and fixing your `/bin/sh` until it works.
+> We don't do camelCase in package names anymore.
+
+Oh, glad I asked! I saw a vague trend but had no idea that was the policy. Kebob FTW!
