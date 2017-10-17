@@ -1,19 +1,27 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] plasma: 5.10.5 -> 5.11.1
-Date: Tue, 17 Oct 2017 19:28:15 +0000
-Message-ID: <30305.c337343629@nixpkgs.nixlore.dev>
-In-Reply-To: <30305@nixpkgs.nixlore.dev>
-References: <30305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libroxml: init at 2.3.0 and osm2xmap: init at 2.0 c1f7b68
+Date: Tue, 17 Oct 2017 20:37:37 +0000
+Message-ID: <30068.rc145248762@nixpkgs.nixlore.dev>
+In-Reply-To: <30068.patch.c8763ddc8720@nixpkgs.nixlore.dev>
+References: <30068@nixpkgs.nixlore.dev> <30068.patch.c8763ddc8720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30305#issuecomment-337343629
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30068#discussion_r145248762
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis I tried to find the commit that is responsible for the linker error. Git bisect says that the following commit is the first one, where the build fails: https://github.com/NixOS/nixpkgs/commit/d32f7f4bb3b6a80fa79f097881b92bcebf702478
+> diff --git a/pkgs/applications/misc/osm2xmap/default.nix b/pkgs/applications/misc/osm2xmap/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  makeFlags = [
+> +    "GIT_VERSION=$(version)"
+> +    "GIT_TIMESTAMP="
+> +    "SHAREDIR=$(out)/share"
+> +    "INSTALL_BINDIR=$(out)/bin"
+> +    "INSTALL_BINDIR=$(out)/share/man/man1"
+> +    "INSTALL_SHAREDIR=$(out)/share"
 
-This does not look that suspicious ^^
-
-Will you update to 5.11.1?
+I cleaned things up a bit here.
