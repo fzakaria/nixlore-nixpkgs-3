@@ -1,21 +1,19 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reinstate GHC v8.0.1
-Date: Tue, 17 Oct 2017 21:24:41 +0000
-Message-ID: <29791.c337376268@nixpkgs.nixlore.dev>
-In-Reply-To: <29791@nixpkgs.nixlore.dev>
-References: <29791@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.networkmanager_strongswan does not work with NetworkManager
+Date: Tue, 17 Oct 2017 21:59:59 +0000
+Message-ID: <29873.c337386143@nixpkgs.nixlore.dev>
+In-Reply-To: <29873@nixpkgs.nixlore.dev>
+References: <29873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29791#issuecomment-337376268
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29873#issuecomment-337386143
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti I'm confused.
+There's this bug report: https://bugzilla.opensuse.org/show_bug.cgi?id=1035555
 
-> Users who need older versions because of special interests can easily add it to their system by means of `override`.
+> I discovered that the file /etc/dbus-1/system.d/nm-strongswan-service.conf was present on Leap 42.2, but absent on Tumbleweed.  Copying this file from my 42.2 system resolved the issue.
 
-> It was generating maintenance costs that I was unwilling to take on.
-
-Is it easy, or isn't it?
+Maybe you could try to create that file (like `environment.etc."/dbus-1/system.d/nm-strongswan-service.conf" = { }`), I would have no idea what to put there though.  Maybe you can find an example of what it's supposed to look like from another distro?
