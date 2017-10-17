@@ -1,15 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Init create-elm-app, elm-oracle and elm-test
-Date: Tue, 17 Oct 2017 12:37:51 +0000
-Message-ID: <30320.c337217703@nixpkgs.nixlore.dev>
-In-Reply-To: <30320@nixpkgs.nixlore.dev>
-References: <30320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Semi-automated Emacs package updates
+Date: Tue, 17 Oct 2017 12:38:30 +0000
+Message-ID: <30509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30320#issuecomment-337217703
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30509
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar i was not aware that elm2nix works yet. How do i package them via elm in nixpkgs?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30509
+base-commit: b304695c7fe616fa29f845af7597d4b419330b64
