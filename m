@@ -1,23 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] docbook: put DTDs in $out/share/xml instead of $out/xml
-Date: Tue, 17 Oct 2017 12:46:55 +0000
-Message-ID: <30428.rc145118326@nixpkgs.nixlore.dev>
-In-Reply-To: <30428.patch.c8f65872b847@nixpkgs.nixlore.dev>
-References: <30428@nixpkgs.nixlore.dev> <30428.patch.c8f65872b847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmr-stak-cpu: init at 1.3.0
+Date: Tue, 17 Oct 2017 12:49:06 +0000
+Message-ID: <30511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30428#discussion_r145118326
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30511
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/builder.sh b/pkgs/data/sgml+xml/schemas/xml-dtd/docbook/builder.sh
-> @@ -1,7 +1,8 @@
->  source $stdenv/setup
->  
-> -mkdir -p $out/xml/dtd/docbook
-> -cd $out/xml/dtd/docbook
-> +dir=$out/share/${stdenv.lib.replaceStrings [ "-xml" ] [ "" ] name}/dtd
+###### Motivation for this change
+Package missing. It's an alt-coin (monero) pool miner, so I don't know if it suits here or in misc.
+Also, I don't know how to ensure that the donationLevel parameter is a double. I'm passing it as a string for now
 
-This would not work. You can use `${name/-xml/}` but people on IRC [recommend](https://botbot.me/freenode/nixos/2017-10-17/?msg=92400848&page=9) moving the builder to a Nix expression (`generic.nix`).
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30511
+base-commit: edc2796b1515e823ee431d05137dc293435aaca8
