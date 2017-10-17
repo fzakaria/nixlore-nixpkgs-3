@@ -1,20 +1,35 @@
-From: "bmabsout" <bmabsout@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireless interface not showing up for ralink usb
-Date: Tue, 17 Oct 2017 08:06:14 +0000
-Message-ID: <30422.c337151601@nixpkgs.nixlore.dev>
-In-Reply-To: <30422@nixpkgs.nixlore.dev>
-References: <30422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] higan: 104 -> 105
+Date: Tue, 17 Oct 2017 08:07:56 +0000
+Message-ID: <30499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30422#issuecomment-337151601
-X-GitHub-Login: bmabsout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30499
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This worked thank you! But shouldn't this be on by default? also I tried this hoping it works but it didn't
-```
-system.requiredKernelConfig = with config.lib.kernelConfig; [
-    (isYes "RT2800USB_RT53XX")
-];
-```
+###### Motivation for this change
+
+Version update
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+#
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30499
+base-commit: 9805818d2443ea663408561a82defb195b073dca
