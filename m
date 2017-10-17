@@ -1,23 +1,38 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Many packages used in computer animation industry
-Date: Tue, 17 Oct 2017 17:17:09 +0000
-Message-ID: <30503.rc145195521@nixpkgs.nixlore.dev>
-In-Reply-To: <30503.rc145179853@nixpkgs.nixlore.dev>
-References: <30503@nixpkgs.nixlore.dev> <30503.rc145179853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmr-stak-cpu: init at 1.3.0
+Date: Tue, 17 Oct 2017 17:17:51 +0000
+Message-ID: <30511.c337302967@nixpkgs.nixlore.dev>
+In-Reply-To: <30511@nixpkgs.nixlore.dev>
+References: <30511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30503#discussion_r145195521
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30511#issuecomment-337302967
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openexrid/default.nix b/pkgs/development/libraries/openexrid/default.nix
-> @@ -0,0 +1,50 @@
-> +{ stdenv, fetchFromGitHub, unzip, re2, openfx, zlib, ilmbase, mesa, openexr }:
-> +
-> +stdenv.mkDerivation rec
-> +{
-> +  name = "openexrid-${version}";
+It looks for in the current directory, so it's just a matter of copying it
 
-Corrected. Thank you.
+Il 17 ottobre 2017 18:49:02 CEST, "Jörg Thalheim" <notifications@github.com> ha scritto:
+>Its looks for its configuration in the same directory
+>
+>```
+>$ find /nix/store/9wmy1qpw8qrp94s0mvh3rdbpxi1gz68k-xmr-stak-cpu-1.3.0/
+>/nix/store/9wmy1qpw8qrp94s0mvh3rdbpxi1gz68k-xmr-stak-cpu-1.3.0/
+>/nix/store/9wmy1qpw8qrp94s0mvh3rdbpxi1gz68k-xmr-stak-cpu-1.3.0/bin
+>/nix/store/9wmy1qpw8qrp94s0mvh3rdbpxi1gz68k-xmr-stak-cpu-1.3.0/bin/xmr-stak-cpu
+>/nix/store/9wmy1qpw8qrp94s0mvh3rdbpxi1gz68k-xmr-stak-cpu-1.3.0/bin/config.txt
+>$ xmr-stak-cpu
+>[2017-10-17 17:04:39] : Failed to open config file config.txt.
+>```
+>
+>This needs to be fixed otherwise `config.txt` cannot be changed.
+>
+>--
+>You are receiving this because you authored the thread.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/30511#issuecomment-337281429
+
+--
+Inviato dal mio dispositivo Android con K-9 Mail. Perdonate la brevità.
