@@ -1,36 +1,63 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] usbmuxd service: init
-Date: Tue, 17 Oct 2017 18:02:07 +0000
-Message-ID: <30518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] usbmuxd service: init
+Date: Tue, 17 Oct 2017 18:02:08 +0000
+Message-ID: <30518.patch.f3df7da4f93d@nixpkgs.nixlore.dev>
+In-Reply-To: <30518@nixpkgs.nixlore.dev>
+References: <30518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30518/commits/f3df7da4f93d56f579eb5826cf518d515a80840a
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The usbmuxd daemon is required for accessing files on connected iOS devices (along with ifuse). Also apparently enabling it allows Plug-and-Play tethering for iPhones, which is awesome.
-
-This was tested by me and @grahamc, but it would be nice to have others try it out. Just run `sudo usbmuxd -f` in a terminal and connect your cellular iOS device, should work just like that.
-
-Since this easily provides internet access, it would be very handy to enable this in the installer media by default, I'm probably gonna do a PR for that after this is merged.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/hardware/usbmuxd.nix | 25 +++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/usbmuxd.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30518
-base-commit: 69607d76626ae006aee19433247d77870565f27e
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a8cb957ffe21..16af3200a4be 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -237,6 +237,7 @@
+   ./services/hardware/udev.nix
+   ./services/hardware/udisks2.nix
+   ./services/hardware/upower.nix
++  ./services/hardware/usbmuxd.nix
+   ./services/hardware/thermald.nix
+   ./services/logging/SystemdJournal2Gelf.nix
+   ./services/logging/awstats.nix
+diff --git a/nixos/modules/services/hardware/usbmuxd.nix b/nixos/modules/services/hardware/usbmuxd.nix
+new file mode 100644
+index 000000000000..4d7320953f07
+--- /dev/null
++++ b/nixos/modules/services/hardware/usbmuxd.nix
+@@ -0,0 +1,25 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++{
++  options.services.usbmuxd.enable = mkOption {
++    type = types.bool;
++    default = false;
++    description = ''
++      Enable the usbmuxd ("USB multiplexing daemon") service. This daemon is in
++      charge of multiplexing connections over USB to an iOS device. This is
++      needed for transferring data from and to iOS devices (see ifuse). Also
++      this may enable plug-n-play tethering for iPhones.
++    '';
++  };
++
++  config = mkIf config.services.usbmuxd.enable {
++    systemd.services.usbmuxd = {
++      description = "usbmuxd";
++      wantedBy = [ "multi-user.target" ];
++      unitConfig.Documentation = "man:usbmuxd(8)";
++      serviceConfig.ExecStart = "${pkgs.usbmuxd}/bin/usbmuxd -f";
++    };
++  };
++}
