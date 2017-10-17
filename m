@@ -1,86 +1,91 @@
 From: "Guillaume Bouchard" <guillaum.bouchard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] alembic: init at 1.7.4
-Date: Tue, 17 Oct 2017 11:37:22 +0000
-Message-ID: <30503.patch.db6e674bc8b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] partio: init at 1.1.0
+Date: Tue, 17 Oct 2017 11:37:23 +0000
+Message-ID: <30503.patch.3cbecaadc21e@nixpkgs.nixlore.dev>
 In-Reply-To: <30503@nixpkgs.nixlore.dev>
 References: <30503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30503/commits/db6e674bc8b078a9f540e3cecc9482b45e9f1ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30503/commits/3cbecaadc21e20ae54b347534b88b9566380b077
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/alembic/default.nix | 47 +++++++++++++++++++
+ pkgs/development/libraries/partio/default.nix | 52 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/libraries/alembic/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/libraries/partio/default.nix
 
-diff --git a/pkgs/development/libraries/alembic/default.nix b/pkgs/development/libraries/alembic/default.nix
+diff --git a/pkgs/development/libraries/partio/default.nix b/pkgs/development/libraries/partio/default.nix
 new file mode 100644
-index 000000000000..4ab09f5bb1d5
+index 000000000000..ed0f38f8538b
 --- /dev/null
-+++ b/pkgs/development/libraries/alembic/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv, fetchFromGitHub, unzip, cmake, openexr, hdf5 }:
++++ b/pkgs/development/libraries/partio/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv, fetchFromGitHub, unzip, cmake, freeglut, mesa, zlib, swig, python, doxygen, xorg }:
 +
 +stdenv.mkDerivation rec
 +{
-+  name = "alembic-${version}";
-+  version = "1.7.4";
++  name = "partio-${version}";
++  version = "1.1.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "alembic";
-+    repo = "alembic";
-+    rev = "${version}";
-+    sha256 = "00r6d8xk2sq5hdl5lp14nhyh1b2d68fxpzbm69fk6iq2f2gv0iqv";
++    owner = "wdas";
++    repo = "partio";
++    rev = "v${version}";
++    sha256 = "0z7n5ay21ca7g7xb80v6jmr96x9k7vm7zawawvmx71yj32rg1n34";
 +  };
 +
-+  outputs = [ "bin" "dev" "out" "lib" ];
++  outputs = [ "dev" "out" "lib" ];
 +
-+  buildInputs = [ unzip cmake openexr hdf5 ];
++  buildInputs = [ unzip cmake freeglut mesa zlib swig python doxygen xorg.libXi xorg.libXmu ];
 +
-+  sourceRoot = "${name}-src";
++  sourceRoot = "partio-v${version}-src";
 +
 +  enableParallelBuilding = true;
 +
 +  buildPhase = ''
-+    cmake -DUSE_HDF5=ON -DCMAKE_INSTALL_PREFIX=$out/ -DUSE_TESTS=OFF .
++    sed 's/ADD_LIBRARY (partio /ADD_LIBRARY (partio SHARED /' -i ../src/lib/CMakeLists.txt
++    CXXFLAGS="-std=c++11" cmake .
++    make partio
 +
-+    mkdir $out
-+    mkdir -p $bin/bin
-+    mkdir -p $dev/include
++    mkdir $dev
 +    mkdir -p $lib/lib
-+  '';
++    mkdir $out
++      '';
++
++  # TODO:
++  # Sexpr support
 +
 +  installPhase = ''
-+    make install
++    mkdir $dev/lib
++    mkdir -p $dev/include/partio
 +
-+    mv $out/bin $bin/
-+    mv $out/lib $lib/
-+    mv $out/include $dev/
++    mv lib/libpartio.so $lib/lib
++
++    mv ../src/lib/* $dev/include/partio
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "An open framework for storing and sharing scene data";
-+    homepage = "http://alembic.io/";
++    description = "C++ (with python bindings) library for easily reading/writing/manipulating common animation particle formats such as PDB, BGEO, PTC";
++    homepage = "https://www.disneyanimation.com/technology/partio.html";
 +    license = licenses.bsd3;
 +    platforms = platforms.all;
 +    maintainers = [ maintainers.guibou ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4bacea9dde83..0497dedf976e 100644
+index 0497dedf976e..78db19cc43f7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13621,6 +13621,8 @@ with pkgs;
+@@ -15724,6 +15724,8 @@ with pkgs;
+     ruby = ruby_2_1;
+   };
  
-   airwave = callPackage ../applications/audio/airwave/default.nix { };
- 
-+  alembic = callPackage ../development/libraries/alembic {};
++  partio = callPackage ../development/libraries/partio {};
 +
-   alchemy = callPackage ../applications/graphics/alchemy { };
+   pcmanfm = callPackage ../applications/misc/pcmanfm { };
  
-   alock = callPackage ../misc/screensavers/alock { };
+   pcmanfm-qt = lxqt.pcmanfm-qt;
