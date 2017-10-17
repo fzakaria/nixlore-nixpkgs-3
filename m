@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: Build Tegra PCI support.
-Date: Tue, 17 Oct 2017 23:31:46 +0000
-Message-ID: <30524.c337408717@nixpkgs.nixlore.dev>
-In-Reply-To: <30524@nixpkgs.nixlore.dev>
-References: <30524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.xserver: assert that either desktop- or window manager is not "none"
+Date: Tue, 17 Oct 2017 23:53:59 +0000
+Message-ID: <30517.c337413524@nixpkgs.nixlore.dev>
+In-Reply-To: <30517@nixpkgs.nixlore.dev>
+References: <30517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30524#issuecomment-337408717
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30517#issuecomment-337413524
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I will also poke the upstream Tegra maintainers to have this on by default...
+But what if we just want to use a plain X session?
