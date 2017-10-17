@@ -1,33 +1,30 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] proot: static by default, bump to 2017-10-15
-Date: Tue, 17 Oct 2017 03:01:21 +0000
-Message-ID: <30495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] proot: static by default
+Date: Tue, 17 Oct 2017 03:01:22 +0000
+Message-ID: <30495.patch.e53785ad95b1@nixpkgs.nixlore.dev>
+In-Reply-To: <30495@nixpkgs.nixlore.dev>
+References: <30495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30495/commits/e53785ad95b16310b1031897a674648464fe795b
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is no reason not to have it statically linked by default.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/proot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30495
-base-commit: 00e56fbbee06088bf3bf82169032f5f5778588b7
+diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
+index 640750b4f2d3..16ee4fccce81 100644
+--- a/pkgs/tools/system/proot/default.nix
++++ b/pkgs/tools/system/proot/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, fetchpatch
+ , talloc, docutils
+-, enableStatic ? false }:
++, enableStatic ? true }:
+ 
+ stdenv.mkDerivation rec {
+   name = "proot-${version}";
