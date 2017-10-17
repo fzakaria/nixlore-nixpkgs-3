@@ -1,15 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghq: 0.7.4 -> 0.8.0
-Date: Tue, 17 Oct 2017 01:42:58 +0000
-Message-ID: <30458.merged.1508204578@nixpkgs.nixlore.dev>
-In-Reply-To: <30458@nixpkgs.nixlore.dev>
-References: <30458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sway: 0.13.0 -> 0.14.0
+Date: Tue, 17 Oct 2017 01:49:28 +0000
+Message-ID: <30493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30458
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30493
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e935fbf43fb0d65a7e026e74b7f7f27b7b8ca19d.
+###### Motivation for this change
+comment said it segfaults, but worked fine for me.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30493
+base-commit: 8f5d8f7e5ef32b9485e6ad490b5e9763b7999496
