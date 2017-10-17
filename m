@@ -1,15 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bb: init at 1.3rc1
-Date: Tue, 17 Oct 2017 01:55:53 +0000
-Message-ID: <30464.merged.1508205353@nixpkgs.nixlore.dev>
-In-Reply-To: <30464@nixpkgs.nixlore.dev>
-References: <30464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] display-managers: Import DBUS session bus address & Xauthority
+Date: Tue, 17 Oct 2017 01:56:33 +0000
+Message-ID: <30467.rc145011901@nixpkgs.nixlore.dev>
+In-Reply-To: <30467.rc145009449@nixpkgs.nixlore.dev>
+References: <30467@nixpkgs.nixlore.dev> <30467.rc145009449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30467#discussion_r145011901
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eee77393b48fdae674a47ab27dfc7781d1de98ff.
+> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+> @@ -95,6 +95,10 @@ let
+>        # Tell systemd about our $DISPLAY. This is needed by the
+>        # ssh-agent unit.
+>        ${config.systemd.package}/bin/systemctl --user import-environment DISPLAY
+> +      ${config.systemd.package}/bin/systemctl --user import-environment XAUTHORITY
+> +
+> +      # Tell systemd about the dbus session bus address. This is required by user units using the session bus.
+> +      ${config.systemd.package}/bin/systemctl --user import-environment DBUS_SESSION_BUS_ADDRESS
+
+less commands -> faster
