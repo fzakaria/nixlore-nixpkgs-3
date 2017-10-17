@@ -1,73 +1,85 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.xserver: assert that either desktop- or window manager is not "none"
-Date: Tue, 17 Oct 2017 18:01:38 +0000
-Message-ID: <30517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.xserver: assert that either desktop- or window manager is not "none"
+Date: Tue, 17 Oct 2017 18:01:39 +0000
+Message-ID: <30517.patch.2752358e8a69@nixpkgs.nixlore.dev>
+In-Reply-To: <30517@nixpkgs.nixlore.dev>
+References: <30517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30517/commits/2752358e8a698456ea3a500f8d761a1eed8ed441
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-setting a DM or WM is something I tend to forget when I want to built test machines with an X11 inside, so this assertion might catch unexpected behavior when building machines with X.
-
-resolves #11064 (/cc @nbp )
-
-I tested this against the following expressions:
-``` nix
-{
-  # VMs without X11 still evaluate
-  empty = { pkgs, ... }: {
-  };
-
-  # needs to be commented out to avoid evaluation errors
-  # no DM/WM set, should break
-  onlyX11 = { pkgs, ... }: {
-    services.xserver.enable = true;
-  };
-
-  # DM set, evaluates
-  x11WithDM = { pkgs, ... }: {
-    services.xserver = {
-      enable = true;
-      desktopManager.plasma5.enable = true;
-      desktopManager.default = "plasma5";
-    };
-  };
-
-  # WM set, evaluates
-  x11WithWM = { pkgs, ... }: {
-    services.xserver = {
-      enable = true;
-      windowManager.i3.enable = true;
-      windowManager.default = "i3";
-    };
-  };
-
-  # plain X sessions must be enabled explicitly
-  x11Plain = { pkgs, ... }:{
-    services.xserver.enable = true;
-    services.xserver.plainX = true;
-  };
-}
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+resolves #11064
 ---
+ nixos/doc/manual/release-notes/rl-1803.xml           |  8 ++++++++
+ .../services/x11/desktop-managers/default.nix        |  4 ++--
+ nixos/modules/services/x11/xserver.nix               | 12 ++++++++++++
+ 3 files changed, 22 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30517
-base-commit: e080b87b26812e43e39be51fcd1281c63c5491a6
+diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+index 6fa14b553862..9327416cdc92 100644
+--- a/nixos/doc/manual/release-notes/rl-1803.xml
++++ b/nixos/doc/manual/release-notes/rl-1803.xml
+@@ -81,6 +81,14 @@ following incompatible changes:</para>
+       That means that old configuration is not overwritten by default when update to the znc options are made.
+     </para>
+   </listitem>
++  <listitem>
++    <para>
++      The option <option>services.xserver.desktopManager.default</option> is now <literal>none</literal> by default.
++      An assertion failure is thrown if WM's and DM's default are <literal>none</literal>.
++      To explicitly run a plain X session without and DM or WM, the newly introduced option <option>services.xserver.plainX</option>
++      must be set to true.
++    </para>
++  </listitem>
+ </itemizedlist>
+ 
+ </section>
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+index 13f339e3fbf3..b393167ae2c6 100644
+--- a/nixos/modules/services/x11/desktop-managers/default.nix
++++ b/nixos/modules/services/x11/desktop-managers/default.nix
+@@ -87,8 +87,8 @@ in
+ 
+       default = mkOption {
+         type = types.str;
+-        default = "";
+-        example = "none";
++        default = "none";
++        example = "plasma5";
+         description = "Default desktop manager loaded if none have been chosen.";
+         apply = defaultDM:
+           if defaultDM == "" && cfg.session.list != [] then
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index d4fe475690ce..58dc75bcb4e6 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -161,6 +161,15 @@ in
+         '';
+       };
+ 
++      plainX = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether the X11 session can be plain (without DM/WM) and
++          the Xsession script will be used as fallback or not.
++        '';
++      };
++
+       autorun = mkOption {
+         type = types.bool;
+         default = true;
+@@ -552,6 +561,9 @@ in
+                 + "${toString (length primaryHeads)} heads set to primary: "
+                 + concatMapStringsSep ", " (x: x.output) primaryHeads;
+       })
++      { assertion = cfg.desktopManager.default == "none" && cfg.windowManager.default == "none" -> cfg.plainX;
++        message = "Either the desktop manager or the window manager shouldn't be `none`! To explicitly allow this, you can also set `services.xserver.plainX` to `true`.";
++      }
+     ];
+ 
+     environment.etc =
