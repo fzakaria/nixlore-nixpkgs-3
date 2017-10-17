@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing man pages for packages with multiple outputs
-Date: Sat, 14 Oct 2017 00:48:49 +0000
-Message-ID: <24717.c336597405@nixpkgs.nixlore.dev>
-In-Reply-To: <24717@nixpkgs.nixlore.dev>
-References: <24717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] browserpass: init at 1.0.2
+Date: Tue, 17 Oct 2017 13:46:36 +0000
+Message-ID: <24803.c337236661@nixpkgs.nixlore.dev>
+In-Reply-To: <24803@nixpkgs.nixlore.dev>
+References: <24803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24717#issuecomment-336597405
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24803#issuecomment-337236661
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, that was just a suggestion.  One would have to add `withMan` definition, e.g. to `packageOverrides` :-)
+@ttuegel @pajowu 
+This is still not resolved, browserpass does not work for me on the most recent firefox package in NixOS 17.09
