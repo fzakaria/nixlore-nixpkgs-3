@@ -1,27 +1,23 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Many packages used in computer animation industry
-Date: Tue, 17 Oct 2017 11:45:05 +0000
-Message-ID: <30503.rc145104531@nixpkgs.nixlore.dev>
-In-Reply-To: <30503@nixpkgs.nixlore.dev>
-References: <30503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RDY] pygccxml + castxml + pybindgen
+Date: Tue, 17 Oct 2017 11:45:23 +0000
+Message-ID: <30473.rc145104582@nixpkgs.nixlore.dev>
+In-Reply-To: <30473.rc145078919@nixpkgs.nixlore.dev>
+References: <30473@nixpkgs.nixlore.dev> <30473.rc145078919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30503#discussion_r145104531
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30473#discussion_r145104582
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openexrid/default.nix b/pkgs/development/libraries/openexrid/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec
-> +{
-> +  name = "openexrid-${version}";
-> +  version = "2017-09-17";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/MercenariesEngineering/openexrid/archive/bec0081548a096f9bcdd1504970c96264b0fc050.zip";
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1221,7 +1221,7 @@ in {
+>    };
+>  
+>    batinfo = buildPythonPackage rec {
+> -    version = "0.3";
+> +    version = "-1.3";
 
-These fetches may be better with fetchFromGitHub
+typically typo mistake too. I will mark the PR as RFC once I make sure everything works. My last commit "Now works" was a shout of joy after sphalerite helped me solve sthg I 'd spent quite some time. thanks for the review
