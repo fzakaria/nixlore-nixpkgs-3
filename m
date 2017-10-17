@@ -1,17 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Build Tensorflow from source
-Date: Tue, 17 Oct 2017 08:51:21 +0000
-Message-ID: <30434.c337163428@nixpkgs.nixlore.dev>
-In-Reply-To: <30434@nixpkgs.nixlore.dev>
-References: <30434@nixpkgs.nixlore.dev>
+Subject: Re: Patches for WPA/WPA2 KRACK
+Date: Tue, 17 Oct 2017 08:53:26 +0000
+Message-ID: <30466.c337163967@nixpkgs.nixlore.dev>
+In-Reply-To: <30466@nixpkgs.nixlore.dev>
+References: <30466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30434#issuecomment-337163428
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30466#issuecomment-337163967
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jyp Strange! What happens to you with `sudo nix-build --option build-use-sandbox true -A tensorflow` (`sudo` is important but don't worry, it won't result in builds from `root`)?
+@grahamc how can one verify that the patches have been applied after a `nixos-rebuild`?
 
-EDIT: but just to be sure: `nix-daemon` works for you, i.e. builds are usually done from `nixbld*` users -- correct?
+Thanks.
