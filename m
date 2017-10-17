@@ -1,17 +1,33 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireless interface not showing up for ralink usb
-Date: Tue, 17 Oct 2017 15:03:28 +0000
-Message-ID: <30422.c337261738@nixpkgs.nixlore.dev>
-In-Reply-To: <30422@nixpkgs.nixlore.dev>
-References: <30422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs manual: remove reference to now defunct nixpkgs monitor
+Date: Tue, 17 Oct 2017 15:19:13 +0000
+Message-ID: <30514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30422#issuecomment-337261738
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30514
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it shouldn't be on by default because that option requires the module to be enabled first, which in turn would require the module to be enabled always; a strategy that would need to a bloated kernel when applied consistently.
+###### Motivation for this change
 
-A better alternative would be for a way to turn options on only when their respective modules are enabled. in pseudo-code: `if module x is enabled then enable options X, Y, and Z`
+I can't speak to its official status, or if there are plans to revive it, but AFAICT the monitor has been dead for a long time.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30514
+base-commit: b304695c7fe616fa29f845af7597d4b419330b64
