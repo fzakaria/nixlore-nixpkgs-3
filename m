@@ -1,42 +1,36 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Markus Mueller" <john.subscriber@markus.institute>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/49] mariadb: fix i686 build
-Date: Wed, 18 Oct 2017 15:58:22 +0000
-Message-ID: <30546.patch.39835789217f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/49] mariadb: fix socket path
+Date: Wed, 18 Oct 2017 15:58:23 +0000
+Message-ID: <30546.patch.23d5322ad329@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/39835789217f3028d9db0d287f30e0b5882f764e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/23d5322ad3291365f6e90f9de10674a67134b32e
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This also fixes mysql connections to localhost  in php because it gets
+the socket path from mysql_config.
 ---
- pkgs/servers/sql/mariadb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/mariadb/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 1eaf6c4e32eb..a1fa2ef30793 100644
+index a1fa2ef30793..b86463763587 100644
 --- a/pkgs/servers/sql/mariadb/default.nix
 +++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -128,9 +128,7 @@ everything = stdenv.mkDerivation (common // {
-   buildInputs = common.buildInputs ++ [
-     xz lzo lz4 bzip2 snappy
-     libxml2 boost judy libevent cracklib
--  ]
--    ++ optionals (stdenv.isLinux && !stdenv.isArm) [ numactl ]
--    ;
-+  ] ++ optionals (stdenv.isLinux && !stdenv.isArm) [ numactl ];
+@@ -177,7 +177,10 @@ connector-c = stdenv.mkDerivation rec {
+   };
  
-   cmakeFlags = common.cmakeFlags ++ [
-     "-DMYSQL_DATADIR=/var/lib/mysql"
-@@ -164,6 +162,8 @@ everything = stdenv.mkDerivation (common // {
-     rm -r "$out"/{mysql-test,sql-bench,data} # Don't need testing data
-     rm "$out"/share/man/man1/mysql-test-run.pl.1
-   '';
-+
-+  CXXFLAGS = optionalString stdenv.isi686 "-fpermissive";
- });
+   # outputs = [ "dev" "out" ]; FIXME: cmake variables don't allow that < 3.0
+-  cmakeFlags = [ "-DWITH_EXTERNAL_ZLIB=ON" ];
++  cmakeFlags = [
++    "-DWITH_EXTERNAL_ZLIB=ON"
++    "-DMYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock"
++  ];
  
- connector-c = stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+   propagatedBuildInputs = [ openssl zlib ];
