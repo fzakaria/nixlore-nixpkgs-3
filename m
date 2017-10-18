@@ -1,38 +1,22 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't override haskellPackages.cairo
-Date: Wed, 18 Oct 2017 06:32:33 +0000
-Message-ID: <30529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ltk: fix haskell-gi-overloading dependency
+Date: Wed, 18 Oct 2017 06:33:27 +0000
+Message-ID: <30462.rc145326048@nixpkgs.nixlore.dev>
+In-Reply-To: <30462.rc145242525@nixpkgs.nixlore.dev>
+References: <30462@nixpkgs.nixlore.dev> <30462.rc145242525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30529
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30462#discussion_r145326048
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -978,4 +978,7 @@ self: super: {
+>    # https://github.com/mgajda/json-autotype/issues/15
+>    json-autotype = doJailbreak super.json-autotype;
+>  
+> +  # foo
 
-Trying to override `cairo` in `haskellPackages` causes an infinite recursion error.
-
-### Steps to reproduce
-`default.nix`:
-```nix
-let haskellPackages = (import <nixpkgs> {}).haskellPackages.override {
-    overrides = self: super: rec {
-      cairo             = super.callHackage "cairo" "0.13.3.0" {};
-      gtk2hs-buildtools = super.callHackage "gtk2hs-buildtools" "0.13.2.2" {};
-    };
-  };
-in (haskellPackages.ghcWithPackages (p: [ p.cairo ])).cairo
-```
-Run `nix-build default.nix`
-
-## Technical details
-
-* System: Ubuntu 16.04.3 LTS
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: 17.09.1728.83388e7560
-* Sandboxing enabled: no
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30529
+This looks like a bug in the test suite. It's receiving a more elaborate install plan from Cabal than it expected, i.e. there are additional fields added into it. Maybe our version of Leksah doesn't work with Cabal 1.24.0.0? I'd ask upstream about this issue.
