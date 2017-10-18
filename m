@@ -1,20 +1,33 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Complete build on "wide" public cloud?
-Date: Wed, 18 Oct 2017 00:13:30 +0000
-Message-ID: <30525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udiskie: 1.7.1 -> 1.7.2
+Date: Wed, 18 Oct 2017 00:15:55 +0000
+Message-ID: <30526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30525
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30526
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a well-known way to build large nix expressions (e.g. whole nixpkgs) on "wide" public cloud compute resources? For example, to run each individual build in a separate Google Compute Engine preemptible VM instance, with thousands of VMs in total. Parallelism would be bounded only by the number of preemptible instances that are available on the cloud at the time and the dependencies between nix derivations.
+###### Motivation for this change
 
-I am curious about whether solution(s) for this already exist and how heavyweight they are (e.g. uses only basic nix commands, or requiring nixops, or requiring Hydra, etc.)
+###### Things done
 
-Generally musing that with preemptible VMs now being billed in one-second increments it may be time to consider a 1:1 scheduler from builds to machines both for simplicity (outsource scheduling to cloud provider) and for performance (more elastic capacity for lower build latency.)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+--
+
+I haven't actually tested whether this resolves #30506, but it looks like upstream fixed the issue with version 1.7.2. So @corpix could you test?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30525
+GitHub: https://github.com/NixOS/nixpkgs/pull/30526
+base-commit: ceb2b71f691e70aa36e4419d9556881502b6845c
