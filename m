@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ofxclient: 1.3.8 -> 2.0.3
-Date: Wed, 18 Oct 2017 12:22:05 +0000
-Message-ID: <30264.c337572632@nixpkgs.nixlore.dev>
-In-Reply-To: <30264@nixpkgs.nixlore.dev>
-References: <30264@nixpkgs.nixlore.dev>
+Subject: Re: "atom" package changed as "atom-beta" automatically
+Date: Wed, 18 Oct 2017 12:22:31 +0000
+Message-ID: <30198.c337572730@nixpkgs.nixlore.dev>
+In-Reply-To: <30198@nixpkgs.nixlore.dev>
+References: <30198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30264#issuecomment-337572632
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30198#issuecomment-337572730
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How does this affect `ledger-autosync`?
+Glad to hear
