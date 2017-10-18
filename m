@@ -1,24 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailnag: use setup.py
-Date: Wed, 18 Oct 2017 12:09:19 +0000
-Message-ID: <30501.rc145393924@nixpkgs.nixlore.dev>
-In-Reply-To: <30501.patch.5c06711c80d5@nixpkgs.nixlore.dev>
-References: <30501@nixpkgs.nixlore.dev> <30501.patch.5c06711c80d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: init at 0.1.1
+Date: Wed, 18 Oct 2017 12:10:17 +0000
+Message-ID: <30409.merged.1508328617@nixpkgs.nixlore.dev>
+In-Reply-To: <30409@nixpkgs.nixlore.dev>
+References: <30409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30501#discussion_r145393924
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30409
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/mailnag/default.nix b/pkgs/applications/networking/mailreaders/mailnag/default.nix
-> @@ -31,6 +33,10 @@ pythonPackages.buildPythonApplication rec {
->      pygobject3 dbus-python pyxdg
->    ];
->  
-> +  buildPhase = "";
-> +
-> +  installPhase = "python2 setup.py install --prefix=$out";
-
-Is this really needed? Our default builder builds wheels and installs those.
+Merged into master as 30c046b9c2319c8b9967fdd85e37fd23db7fa334.
