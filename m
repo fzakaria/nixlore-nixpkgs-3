@@ -1,33 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbmuxd service: init
-Date: Wed, 18 Oct 2017 06:44:28 +0000
-Message-ID: <30518.rc145327722@nixpkgs.nixlore.dev>
-In-Reply-To: <30518.rc145294917@nixpkgs.nixlore.dev>
-References: <30518@nixpkgs.nixlore.dev> <30518.rc145294917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.19.3 -> 0.20.0
+Date: Wed, 18 Oct 2017 07:17:06 +0000
+Message-ID: <30530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30518#discussion_r145327722
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30530
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/usbmuxd.nix b/nixos/modules/services/hardware/usbmuxd.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +      needed for transferring data from and to iOS devices (see ifuse). Also
-> +      this may enable plug-n-play tethering for iPhones.
-> +    '';
-> +  };
-> +
-> +  config = mkIf config.services.usbmuxd.enable {
-> +    systemd.services.usbmuxd = {
-> +      description = "usbmuxd";
+###### Motivation for this change
 
-I have tested this module, using it on my system (with unstable).
+https://github.com/ponylang/ponyc/issues/2286
 
-I tried to make it work with non-root, that is by having it being started by non-root, which gave me the problem that it wants to create `/var/run/usbmuxd.pid` (even when run in foreground), which isn't possible as non-root afaik. It complains if the file exists already and the location is hardcoded, would require patching to change it.
+###### Things done
 
-Now what I haven't tried is using its `-U <user>` which changes to the given user after startup, but since it still has root permissions at start anyways and the additional effort to create a user I decided it's not worth it. On second thought, `-U` would be a good idea, since the real danger of it isn't in usbmuxd itself, but in the devices you connect, which only happens after startup. I'll have a look at it again later today.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note: User needs to be in `disk` group.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30530
+base-commit: 00e56fbbee06088bf3bf82169032f5f5778588b7
