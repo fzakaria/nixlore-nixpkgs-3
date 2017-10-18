@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Wed, 18 Oct 2017 10:29:35 +0000
-Message-ID: <30429.rc145374583@nixpkgs.nixlore.dev>
-In-Reply-To: <30429@nixpkgs.nixlore.dev>
-References: <30429@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2017 10:31:23 +0000
+Message-ID: <30429.rc145374984@nixpkgs.nixlore.dev>
+In-Reply-To: <30429.rc145374583@nixpkgs.nixlore.dev>
+References: <30429@nixpkgs.nixlore.dev> <30429.rc145374583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#discussion_r145374583
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#discussion_r145374984
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.lgpl2;
 > +    platforms = platforms.linux;
 
-platform is already restricted to linux isn't it ?
+right, then `gpgme` is broken on darwin for unrelated reasons and we can ignore this build on travis.
