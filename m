@@ -1,21 +1,33 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
-Date: Wed, 18 Oct 2017 15:40:20 +0000
-Message-ID: <30399.c337634041@nixpkgs.nixlore.dev>
-In-Reply-To: <30399@nixpkgs.nixlore.dev>
-References: <30399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] powerdns: 4.0.3 -> 4.0.4
+Date: Wed, 18 Oct 2017 15:50:10 +0000
+Message-ID: <30545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-337634041
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30545
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti:
+###### Motivation for this change
 
-* Your example assumes that `nixpkgs` is on the `NIX_PATH`.  The bootstrap that @taktoa wrote works even with an empty or malformed `NIX_PATH`
-* I believe you want to use `fetchFromGitHub` instead of `fetchgit` because `fetchFromGitHub` is faster
-    * `fetchFromGitHub` takes advantage of the fact that GitHub's API lets you download a tarball for a specific revision instead of cloning a repository
-* Even if you use `fetchFromGitHub` you assume that it will never change
-    * We wrote this bootstrap derivation with the assumption that the builtins and builtin-paths would be more stable and forward-compatible than `fetchFromGitHub`
+cc @nhooyr for testing
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30545
+base-commit: 369cbba1408da0250b52219a82f220f7d5e2d98d
