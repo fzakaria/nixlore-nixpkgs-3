@@ -1,31 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Wed, 18 Oct 2017 14:36:56 +0000
-Message-ID: <30429.rc145434670@nixpkgs.nixlore.dev>
-In-Reply-To: <30429.rc145396248@nixpkgs.nixlore.dev>
-References: <30429@nixpkgs.nixlore.dev> <30429.rc145396248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udiskie: 1.7.1 -> 1.7.2
+Date: Wed, 18 Oct 2017 14:37:47 +0000
+Message-ID: <30526.c337613115@nixpkgs.nixlore.dev>
+In-Reply-To: <30526@nixpkgs.nixlore.dev>
+References: <30526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#discussion_r145434670
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30526#issuecomment-337613115
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-> @@ -4,7 +4,12 @@
-> [...]
->  
->  stdenv.mkDerivation rec {
-> -  name = "gpgme-1.9.0";
-> +  name = "gpgme-${version}";
-> +  version = "1.9.0";
-> +
-> +  passthru = {
-> +    pythonSourceRoot = "lang/python";
-
-While looking at clang package for an unrelated problem, I noticed it had a "python" output . Maybe I should do the same here instead ?
-```
-    outputs = [ "out" "python" ]
-      ++ stdenv.lib.optional enableManpages "man";
-```
+@corpix You're welcome but thank upstream, I just changed two lines. :smile:
