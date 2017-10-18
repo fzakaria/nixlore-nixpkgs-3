@@ -1,15 +1,27 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
-Date: Wed, 18 Oct 2017 16:18:45 +0000
-Message-ID: <30399.c337646068@nixpkgs.nixlore.dev>
-In-Reply-To: <30399@nixpkgs.nixlore.dev>
-References: <30399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitea: init at 1.2.1
+Date: Wed, 18 Oct 2017 16:28:21 +0000
+Message-ID: <30528.rc145469608@nixpkgs.nixlore.dev>
+In-Reply-To: <30528.rc145460851@nixpkgs.nixlore.dev>
+References: <30528@nixpkgs.nixlore.dev> <30528.rc145460851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-337646068
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30528#discussion_r145469608
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-another benefit of allowing it to work with an empty `NIX_PATH`, is that you can use that empty path to audit that you have removed every impure `<nixpkgs>` from the project, so when `NIX_PATH` isnt empty, you know that it will be ignored
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -0,0 +1,271 @@
+> [...]
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    systemd.services.gitea = {
+> +      description = "gitea (Gitea Service)";
+
+Gitea should be enough according to https://github.com/NixOS/nixpkgs/pull/28851/files#r136598912
