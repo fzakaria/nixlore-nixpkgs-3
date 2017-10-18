@@ -1,42 +1,45 @@
-From: "other-mickk" <other-mickk@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot use python3.pkgs.powerline in a Python environment
-Date: Wed, 18 Oct 2017 21:43:11 +0000
-Message-ID: <30555@nixpkgs.nixlore.dev>
+Subject: Re: Mixing incompatible Qt library (version 0x50902) with this library (version 0x50901)
+Date: Wed, 18 Oct 2017 21:46:18 +0000
+Message-ID: <30551.c337737631@nixpkgs.nixlore.dev>
+In-Reply-To: <30551@nixpkgs.nixlore.dev>
+References: <30551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30555
-X-GitHub-Login: other-mickk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30551#issuecomment-337737631
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+As I said in #30255, I experience the same problem with qutebrowser.
 
-Following the Python changes I've attempted to refactor my config in order to put all my Python packages in one big environment. Unfortunately powerline is not co-operating.
-
-### Steps to reproduce
-
-```bash
-$ nix-shell --pure -p 'python3.withPackages (ps: with ps; [ powerline ])'
-these derivations will be built:
-  /nix/store/dqwwhm5yfj8acg818l6bwzi1014myfxm-python3-3.6.2-env.drv
-building path(s) ‘/nix/store/xbnips5lzxa8fyfbhkwg0zdfs7skd6k3-python3-3.6.2-env’
-collision between `/nix/store/112b5mk5b0v4ni3wy163abz83n2ggnf3-python2.7-setuptools-36.4.0/bin/.easy_install-wrapped' and `/nix/store/zw592iby8g7hk0gbi06iq2dbdnd48j25-python3.6-setuptools-36.4.0/bin/.easy_install-wrapped'
-builder for ‘/nix/store/dqwwhm5yfj8acg818l6bwzi1014myfxm-python3-3.6.2-env.drv’ failed with exit code 25
-error: build of ‘/nix/store/dqwwhm5yfj8acg818l6bwzi1014myfxm-python3-3.6.2-env.drv’ failed
-/run/current-system/sw/bin/nix-shell: failed to build all dependencies
+But, if I install the *exact same* qutebrowser package in my user environment instead of the global one, it works:
 ```
+# ls -lah $(which qutebrowser)                                                                                                                                              ~
+Permissions Size User Date Modified Name
+lrwxrwxrwx    77 root 31 Dec  1969  /run/current-system/sw/bin/qutebrowser -> /nix/store/87dk7zl5cam1rz0j1912188vf9drmadi-qutebrowser-1.0.2/bin/qutebrowser
+# qutebrowser                                                                                                                                                               ~
+16:40:24 CRITICAL: Cannot mix incompatible Qt library (version 0x50901) with this library (version 0x50902)
+Fatal Python error: Aborted
 
-A quick look suggests that Powerline has some dependencies which pulls in some Python 2 stuff leading to the conflict above. It is in fact possible to build a Python 2 environment with the counterpart Powerline package.
+Current thread 0x00007f2ca7b63580 (most recent call first):
+  File "/nix/store/87dk7zl5cam1rz0j1912188vf9drmadi-qutebrowser-1.0.2/lib/python3.6/site-packages/qutebrowser/misc/sql.py", line 95 in init
+  File "/nix/store/87dk7zl5cam1rz0j1912188vf9drmadi-qutebrowser-1.0.2/lib/python3.6/site-packages/qutebrowser/app.py", line 444 in _init_modules
+  File "/nix/store/87dk7zl5cam1rz0j1912188vf9drmadi-qutebrowser-1.0.2/lib/python3.6/site-packages/qutebrowser/app.py", line 163 in init
+  File "/nix/store/87dk7zl5cam1rz0j1912188vf9drmadi-qutebrowser-1.0.2/lib/python3.6/site-packages/qutebrowser/app.py", line 137 in run
+  File "/nix/store/87dk7zl5cam1rz0j1912188vf9drmadi-qutebrowser-1.0.2/lib/python3.6/site-packages/qutebrowser/qutebrowser.py", line 186 in main
+  File "/nix/store/87dk7zl5cam1rz0j1912188vf9drmadi-qutebrowser-1.0.2/bin/..qutebrowser-wrapped-wrapped", line 12 in <module>
+[1]    1627 abort      qutebrowser
 
-It is still possible to do a 'normal' build of Powerline e.g. `nix-shell --pure -p python3.pkgs.powerline`, but when installed system-wide like so this understandably puts the executables in the path (great for e.g. shell status bars), but does not make the Python libraries available to the interpreter (a show-stopper for e.g. the Vim status bar).
+# nix-env -f /home/timo/nixpkgs -i qutebrowser                                                                                                                        (134) ~
+installing ‘qutebrowser-1.0.2’
 
-## Technical details
+# ls -lah $(which qutebrowser)                                                                                                                                              ~
+Permissions Size User Date Modified Name
+lrwxrwxrwx    77 root 31 Dec  1969  /run/current-system/sw/bin/qutebrowser -> /nix/store/87dk7zl5cam1rz0j1912188vf9drmadi-qutebrowser-1.0.2/bin/qutebrowser
 
-* System: NixOS 18.03pre118082.00e56fbbee (Impala)
-* Nix version: 1.11.15
-* Nixpkgs version: 18.03pre118082.00e56fbbee
-* Sandboxing enabled: no
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30555
+# qutebrowser --version                                                                                                                                                     ~
+qutebrowser v1.0.2
+```
+Regarding @ttuegel's remark about the user environment: I don't have anything installed in my user environment (and why could that even be the problem? Shouldn't the dependencies be independent of the environment?).
