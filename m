@@ -1,62 +1,33 @@
-From: "lesscodeless" <lesscodeless@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNAT Invalid command line option, can't compile Ada code
-Date: Wed, 18 Oct 2017 11:00:08 +0000
-Message-ID: <30533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spark: 2.1.0 -> 2.2.0
+Date: Wed, 18 Oct 2017 11:15:31 +0000
+Message-ID: <30534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30533
-X-GitHub-Login: lesscodeless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30534
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Compiling a trivial Ada application fails due to invalid command line options added by some nix-specific wrapper scripts.
+###### Motivation for this change
 
-In other Linux distributions 'gnatmake' is a binary file, in nix however it`s a wrapper script.
+Latest Spark 2.X release
 
-### Steps to reproduce
-```
-$ gnatmake hello.adb 
-gcc -c -I/nix/store/2dam02rdvc2bp5ghcd7x8ivrd2dwsl3p-gnat-4.5.4/lib/gcc/x86_64-unknown-linux-gnu/4.5.4/adainclude hello.adb
-/nix/store/w7n604zqlncab02gxyf5kld19wl5v8k6-gnat-wrapper-4.5.4/bin/gnatbind -aI/nix/store/2dam02rdvc2bp5ghcd7x8ivrd2dwsl3p-gnat-4.5.4/lib/gcc/x86_64-unknown-linux-gnu/4.5.4/adainclude -aO/nix/store/2dam02rdvc2bp5ghcd7x8ivrd2dwsl3p-gnat-4.5.4/lib/gcc/x86_64-unknown-linux-gnu/4.5.4/adalib -x hello.ali
-/nix/store/w7n604zqlncab02gxyf5kld19wl5v8k6-gnat-wrapper-4.5.4/bin/gnatlink hello.ali
-gnat1: warning: command line option "-Wformat" is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command line option "-Wformat-security" is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: error: unrecognized command line option "-fstack-protector-strong"
-gnatmake: *** link failed.
-```
-where 'hello.adb' is a simple "hello world" program with the following contents:
-```
-with Ada.Text_IO;
+###### Things done
 
-procedure Hello is
-begin
-  Ada.Text_IO.Put_Line("Hello");
-end;
-```
-## Technical details
-
-* System:
-```
-$ nixos-version 
-17.09.1756.c99239bca0 (Hummingbird)
-```
-* Nix version:
-```
-$ nix-env --version
-nix-env (Nix) 1.11.15
-```
-* Nixpkgs version:
-```
-$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"17.09.1756.c99239bca0"
-```
-* Sandboxing enabled:
-```
-$ grep build-use-sandbox /etc/nix/nix.conf
-build-use-sandbox = false
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30533
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30534
+base-commit: 00e56fbbee06088bf3bf82169032f5f5778588b7
