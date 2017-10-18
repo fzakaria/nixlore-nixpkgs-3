@@ -1,37 +1,79 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shmig: init at 2017-07-24
-Date: Wed, 18 Oct 2017 21:29:05 +0000
-Message-ID: <30554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shmig: init at 2017-07-24
+Date: Wed, 18 Oct 2017 21:29:06 +0000
+Message-ID: <30554.patch.02b15a418a86@nixpkgs.nixlore.dev>
+In-Reply-To: <30554@nixpkgs.nixlore.dev>
+References: <30554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30554/commits/02b15a418a86240ed5f9b61234f8594bab3f7e84
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`shmig` is a simple, shell-based database migration tool which is quite helpful.
-
-To avoid building several (possibly useless) derivations, I made the usage of MySQL, PgSQL and SQLite optional. These values are empty which causes the following error if you try to use them: `shmig: unknown database type: sqlite`.
-
-Using an override expression it is possible to enable support for one of these databases.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/database/shmig/default.nix          | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/tools/database/shmig/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30554
-base-commit: f13c421ff83a96db609a8c5879f543d7dd73c91d
+diff --git a/pkgs/development/tools/database/shmig/default.nix b/pkgs/development/tools/database/shmig/default.nix
+new file mode 100644
+index 000000000000..a397ba696977
+--- /dev/null
++++ b/pkgs/development/tools/database/shmig/default.nix
+@@ -0,0 +1,40 @@
++{ stdenv, fetchFromGitHub
++, withMySQL ? false, withPSQL ? false, withSQLite ? false
++, mariadb, postgresql, sqlite, gawk, which
++, lib
++}:
++
++stdenv.mkDerivation {
++  name = "shmig-2017-07-24";
++
++  src = fetchFromGitHub {
++    owner = "mbucc";
++    repo = "shmig";
++    rev = "aff54e03d13f8f95b422cf898505490a56152a4a";
++    sha256 = "08q94dka5yqkzkis3w7j1q8kc7d3kk7mb2drx8ms59jcqvp847j3";
++  };
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  postPatch = ''
++    patchShebangs .
++
++    substituteInPlace shmig \
++      --replace "\`which mysql\`" "${lib.optionalString withMySQL "${mariadb}/bin/mysql"}" \
++      --replace "\`which psql\`" "${lib.optionalString withPSQL "${postgresql}/bin/psql"}" \
++      --replace "\`which sqlite3\`" "${lib.optionalString withSQLite "${sqlite}/bin/sqlite3"}" \
++      --replace "awk" "${gawk}/bin/awk" \
++      --replace "which" "${which}/bin/which"
++  '';
++
++  preBuild = ''
++    mkdir -p $out/bin
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Minimalistic database migration tool with MySQL, PostgreSQL and SQLite support";
++    homepage = "https://github.com/mbucc/shmig";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ma27 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9a3674ee6c1..5c0ae179474e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6263,6 +6263,8 @@ with pkgs;
+ 
+   serpent = callPackage ../development/compilers/serpent { };
+ 
++  shmig = callPackage ../development/tools/database/shmig { };
++
+   smlnjBootstrap = callPackage ../development/compilers/smlnj/bootstrap.nix { };
+   smlnj = if stdenv.isDarwin
+             then callPackage ../development/compilers/smlnj { }
