@@ -1,27 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Wed, 18 Oct 2017 10:31:23 +0000
-Message-ID: <30429.rc145374984@nixpkgs.nixlore.dev>
-In-Reply-To: <30429.rc145374583@nixpkgs.nixlore.dev>
-References: <30429@nixpkgs.nixlore.dev> <30429.rc145374583@nixpkgs.nixlore.dev>
+Subject: Mark packages as broken when their dependencies cannot be met (was font-lock-plus missing from emacsPackages)
+Date: Wed, 18 Oct 2017 10:34:18 +0000
+Message-ID: <30532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#discussion_r145374984
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30532
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gpg/default.nix b/pkgs/development/python-modules/gpg/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    swig2
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://www.gnupg.org;
-> +    description = "GPG bindings for python";
-> +    license = licenses.lgpl2;
-> +    platforms = platforms.linux;
+## Issue description
+Package `font-lock-plus` missing from latest `melpa` generation.
+This breaks `all-the-icons` and all packages depending on it.
 
-right, then `gpgme` is broken on darwin for unrelated reasons and we can ignore this build on travis.
+### Steps to reproduce
+Try to use anything depending on `emacsPackages.font-lock-plus`.
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+18.03.git.16ff6c3456M (Impala)
+* Nix version: (run `nix-env --version`)
+nix-env (Nix) 1.11.15
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+18.03.git.16ff6c3456M
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+build-use-sandbox = true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30532
