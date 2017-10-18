@@ -1,40 +1,51 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/49] tora: use mysql.connector-c
-Date: Wed, 18 Oct 2017 15:58:55 +0000
-Message-ID: <30546.patch.774d0becb9d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/49] mysql55: add passthrus for compatibility
+Date: Wed, 18 Oct 2017 15:58:56 +0000
+Message-ID: <30546.patch.551d1542cd3f@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/774d0becb9d0094f99e2a35d8dec35e9e5210634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/551d1542cd3f7edf978255054cfafda28f366dea
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/tora/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/sql/mysql/5.5.x.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/tora/default.nix b/pkgs/development/tools/tora/default.nix
-index 578e759548a1..5b46b975cf7f 100644
---- a/pkgs/development/tools/tora/default.nix
-+++ b/pkgs/development/tools/tora/default.nix
-@@ -17,7 +17,7 @@ in mkDerivation rec {
+diff --git a/pkgs/servers/sql/mysql/5.5.x.nix b/pkgs/servers/sql/mysql/5.5.x.nix
+index 28e7824cd423..8f6ccd8c0d5b 100644
+--- a/pkgs/servers/sql/mysql/5.5.x.nix
++++ b/pkgs/servers/sql/mysql/5.5.x.nix
+@@ -3,7 +3,8 @@
  
-   nativeBuildInputs = [ cmake extra-cmake-modules makeWrapper ];
-   buildInputs = [
--    boost doxygen graphviz loki mysql openssl postgresql qscintillaLib qtbase
-+    boost doxygen graphviz loki mysql.connector-c openssl postgresql qscintillaLib qtbase
-   ];
+ # Note: zlib is not required; MySQL can use an internal zlib.
  
-   preConfigure = ''
-@@ -51,6 +51,8 @@ in mkDerivation rec {
-     "-lssl"
-   ];
+-stdenv.mkDerivation rec {
++let
++self = stdenv.mkDerivation rec {
+   name = "mysql-${version}";
+   version = "5.5.58";
  
-+  NIX_CFLAGS_COMPILE = [ "-L${mysql.connector-c}/lib/mysql" "-I${mysql.connector-c}/include/mysql" ];
-+
-   postFixup = ''
-     wrapProgram $out/bin/tora \
-       --prefix PATH : ${lib.getBin graphviz}/bin
+@@ -59,11 +60,16 @@ stdenv.mkDerivation rec {
+     rm $out/share/man/man1/mysql-test-run.pl.1
+   '';
+ 
+-  passthru.mysqlVersion = "5.5";
++  passthru = {
++    client = self;
++    connector-c = self;
++    server = self;
++    mysqlVersion = "5.5";
++  };
+ 
+   meta = {
+     homepage = http://www.mysql.com/;
+     description = "The world's most popular open source database";
+     platforms = stdenv.lib.platforms.unix;
+   };
+-}
++}; in self
