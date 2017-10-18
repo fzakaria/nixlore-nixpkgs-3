@@ -1,36 +1,34 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hadoop: 2.2.0 -> 2.8.1
-Date: Wed, 18 Oct 2017 14:18:04 +0000
-Message-ID: <30537.patch.cabc8d3ec9f1@nixpkgs.nixlore.dev>
-In-Reply-To: <30537@nixpkgs.nixlore.dev>
-References: <30537@nixpkgs.nixlore.dev>
+Subject: brick_0_28 fails because of wrong vty dependency
+Date: Wed, 18 Oct 2017 14:28:24 +0000
+Message-ID: <30538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30537/commits/cabc8d3ec9f16fd5685d434914147a0d03188062
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30538
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/hadoop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
-index 9af4cf3f0ed6..8922525ae59b 100644
---- a/pkgs/applications/networking/cluster/hadoop/default.nix
-+++ b/pkgs/applications/networking/cluster/hadoop/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
- 
--  name = "hadoop-2.2.0";
-+  name = "hadoop-2.8.1";
- 
-   src = fetchurl {
-     url = "mirror://apache/hadoop/common/${name}/${name}.tar.gz";
--    sha256 = "0r0kx8arsrvmcfy0693hpv4cz3i0razvk1xa3yhlf3ybb80a8106";
-+    sha256 = "1nbppl1jf24jsxxmkgzp0kbwl950f6pb8nj3rmjqab7gg1sm5gmm";
-   };
- 
-   buildInputs = [ makeWrapper ];
+I have a package that depends on brick_0_28. brick_0_28, however, fails to build because of the following error:
+
+    Setup: Encountered missing dependencies:
+    vty >=5.18.1
+
+There seems to be vty_5_18_1, but it's not used in the derivation for brick_0_28. 
+
+### Steps to reproduce
+
+Installing brick_0_28 should suffice.
+
+## Technical details
+
+* System: 18.03pre117327.3fe7cddc30 (Impala)
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: "18.03pre118082.00e56fbbee"
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30538
