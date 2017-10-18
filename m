@@ -1,36 +1,67 @@
-From: "Izorkin" <Izorkin@gmail.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/49] mariadb connector-c: 2.3.3 -> 2.3.4
-Date: Wed, 18 Oct 2017 15:58:43 +0000
-Message-ID: <30546.patch.1bae9230b309@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/49] libdbiDrivers: libmysql -> connector-c
+Date: Wed, 18 Oct 2017 15:58:44 +0000
+Message-ID: <30546.patch.5d081a7b56e9@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/1bae9230b309503880178c73056185e60d0d0119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/5d081a7b56e96e399141fdb72fe993c072abf72f
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mariadb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libdbi-drivers/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                       | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 08594376c141..9b041bc8703e 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -161,11 +161,11 @@ everything = stdenv.mkDerivation (common // {
+diff --git a/pkgs/development/libraries/libdbi-drivers/default.nix b/pkgs/development/libraries/libdbi-drivers/default.nix
+index 77c09f3ed158..700954467758 100644
+--- a/pkgs/development/libraries/libdbi-drivers/default.nix
++++ b/pkgs/development/libraries/libdbi-drivers/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, libdbi
+-, libmysql ? null, sqlite ? null, postgresql ? null
++, mysql ? null, sqlite ? null, postgresql ? null
+ }:
  
- connector-c = stdenv.mkDerivation rec {
-   name = "mariadb-connector-c-${version}";
--  version = "2.3.3";
-+  version = "2.3.4";
- 
-   src = fetchurl {
-     url = "https://downloads.mariadb.org/interstitial/connector-c-${version}/mariadb-connector-c-${version}-src.tar.gz/from/http%3A//ftp.hosteurope.de/mirror/archive.mariadb.org/?serve";
--    sha256 = "12a0j4r01vrdpvl53zq433fb74gd4mm4v5jqmnf4nrg76h0p39c2";
-+    sha256 = "1g1sq5knarxkfhpkcczr6qxmq12pid65cdkqnhnfs94av89hbswb";
-     name   = "mariadb-connector-c-${version}-src.tar.gz";
+ with stdenv.lib;
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0m680h8cc4428xin4p733azysamzgzcmv4psjvraykrsaz6ymlj3";
    };
  
+-  buildInputs = [ libdbi libmysql sqlite postgresql ];
++  buildInputs = [ libdbi sqlite postgresql ] ++ optional (mysql != null) mysql.connector-c;
+ 
+   postPatch = ''
+     sed -i '/SQLITE3_LIBS/ s/-lsqlite/-lsqlite3/' configure;
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     "--enable-libdbi"
+     "--with-dbi-incdir=${libdbi}/include"
+     "--with-dbi-libdir=${libdbi}/lib"
+-  ] ++ optionals (libmysql != null) [
++  ] ++ optionals (mysql != null) [
+     "--with-mysql"
+   ] ++ optionals (postgresql != null) [
+     "--with-pgsql"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 717471b815ff..cafeb59d5c9d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9178,12 +9178,12 @@ with pkgs;
+   libdbi = callPackage ../development/libraries/libdbi { };
+ 
+   libdbiDriversBase = callPackage ../development/libraries/libdbi-drivers {
+-    libmysql = null;
++    mysql = null;
+     sqlite = null;
+   };
+ 
+   libdbiDrivers = libdbiDriversBase.override {
+-    inherit sqlite libmysql;
++    inherit sqlite mysql;
+   };
+ 
+   libdbusmenu-glib = callPackage ../development/libraries/libdbusmenu { };
