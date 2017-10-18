@@ -1,53 +1,54 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] oraclejdk: 8u144 -> 8u151, 8u152
-Date: Wed, 18 Oct 2017 12:05:29 +0000
-Message-ID: <30536.patch.08075d57e853@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oraclejdk: 9 -> 9.0.1
+Date: Wed, 18 Oct 2017 12:05:30 +0000
+Message-ID: <30536.patch.5bf6a2bca5f4@nixpkgs.nixlore.dev>
 In-Reply-To: <30536@nixpkgs.nixlore.dev>
 References: <30536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30536/commits/08075d57e853a6b6ba71e64d4da5295e1c6aed4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30536/commits/5bf6a2bca5f4feb224f934fb5613f1498daef430
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/oraclejdk/jdk8cpu-linux.nix | 6 +++---
- pkgs/development/compilers/oraclejdk/jdk8psu-linux.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/oraclejdk/jdk9-linux.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/oraclejdk/jdk8cpu-linux.nix b/pkgs/development/compilers/oraclejdk/jdk8cpu-linux.nix
-index 0d12b3ac89b0..f8f37160a26f 100644
---- a/pkgs/development/compilers/oraclejdk/jdk8cpu-linux.nix
-+++ b/pkgs/development/compilers/oraclejdk/jdk8cpu-linux.nix
-@@ -1,9 +1,9 @@
- import ./jdk-linux-base.nix {
-   productVersion = "8";
--  patchVersion = "144";
-+  patchVersion = "151";
-   downloadUrl = http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html;
--  sha256_i686 = "1i5pginc65xl5vxzwid21ykakmfkqn59v3g01vpr94v28w30jk32";
--  sha256_x86_64 = "1r5axvr8dg2qmr4zjanj73sk9x50m7p0w3vddz8c6ckgav7438z8";
-+  sha256_i686 = "0w1snn9hxwvdnk77frhdzbsm6v30v99dy5zmpy8ij7yxd57z6ql0";
-+  sha256_x86_64 = "0zq2dxbxmshz080yskhc8y2wbqi0y0kl9girxjbb4rwk837010n7";
-   sha256_armv7l = "10r3nyssx8piyjaspravwgj2bnq4537041pn0lz4fk5b3473kgfb";
-   jceName = "jce_policy-8.zip";
-   jceDownloadUrl = http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html;
-diff --git a/pkgs/development/compilers/oraclejdk/jdk8psu-linux.nix b/pkgs/development/compilers/oraclejdk/jdk8psu-linux.nix
-index 0d12b3ac89b0..863621bf6b07 100644
---- a/pkgs/development/compilers/oraclejdk/jdk8psu-linux.nix
-+++ b/pkgs/development/compilers/oraclejdk/jdk8psu-linux.nix
-@@ -1,9 +1,9 @@
- import ./jdk-linux-base.nix {
-   productVersion = "8";
--  patchVersion = "144";
-+  patchVersion = "152";
-   downloadUrl = http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html;
--  sha256_i686 = "1i5pginc65xl5vxzwid21ykakmfkqn59v3g01vpr94v28w30jk32";
--  sha256_x86_64 = "1r5axvr8dg2qmr4zjanj73sk9x50m7p0w3vddz8c6ckgav7438z8";
-+  sha256_i686 = "0gjc7kcfx40f43z1w1qsn1fqxdz8d46wml2g11qgm55ishhv2q7w";
-+  sha256_x86_64 = "1gv1348hrgna9l3sssv3g9jzs37y1lkx05xq83chav9z1hs3p2r1";
-   sha256_armv7l = "10r3nyssx8piyjaspravwgj2bnq4537041pn0lz4fk5b3473kgfb";
-   jceName = "jce_policy-8.zip";
-   jceDownloadUrl = http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html;
+diff --git a/pkgs/development/compilers/oraclejdk/jdk9-linux.nix b/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
+index 7f0a5750c0e8..fbda96e14258 100644
+--- a/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
++++ b/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
+@@ -30,7 +30,7 @@ assert stdenv.system == "x86_64-linux";
+ assert swingSupport -> xorg != null;
+ 
+ let
+-  version = "9";
++  version = "9.0.1";
+ 
+   downloadUrlBase = http://www.oracle.com/technetwork/java/javase/downloads;
+ 
+@@ -63,19 +63,19 @@ let result = stdenv.mkDerivation rec {
+       requireFile {
+         name = "jdk-${version}_linux-x64_bin.tar.gz";
+         url =  "${downloadUrlBase}/jdk9-downloads-3848520.html";
+-        sha256 = "0vbgy7h9h089l3xh6sl57v57g28x1djyiigqs4z6gh7wahx7hv8w";
++        sha256 = "0560dc3icrwb0ifykshvzkr04b1jr153m26x1r8rp0nhjbzz1nic";
+       }
+     else if packageType == "JRE" then
+       requireFile {
+         name = "jre-${version}_linux-x64_bin.tar.gz";
+         url = "${downloadUrlBase}/jre9-downloads-3848532.html";
+-        sha256 = "18i4jjb6sby67xg5ql6dkk3ja1nackbb23g1bnp522450nclpxdb";
++        sha256 = "11pfcck8am48yv7riaj10g6h79xdiy8lm5a9wjqbm3g9cls9ar1w";
+       }
+     else if packageType == "ServerJRE" then
+       requireFile {
+         name = "serverjre-${version}_linux-x64_bin.tar.gz";
+         url = "${downloadUrlBase}/server-jre9-downloads-3848530.html";
+-        sha256 = "01bxi7lx13lhlpbifw93b6r7a9bayiykw8kzwlyyqi8pz3pw8c5h";
++        sha256 = "1biyks6jy0a2kksaj9qbsjifv34ym5mdw8akibmkwr1xh0wavygc";
+       }
+     else abort "unknown package Type ${packageType}";
+ 
