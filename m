@@ -1,39 +1,24 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mixing incompatible Qt library (version 0x50902) with this library (version 0x50901)
-Date: Wed, 18 Oct 2017 20:29:57 +0000
-Message-ID: <30551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.git-annex-adapter: init at 0.2.0
+Date: Wed, 18 Oct 2017 20:45:25 +0000
+Message-ID: <30411.rc145536860@nixpkgs.nixlore.dev>
+In-Reply-To: <30411.rc145395491@nixpkgs.nixlore.dev>
+References: <30411@nixpkgs.nixlore.dev> <30411.rc145395491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30551
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30411#discussion_r145536860
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/git-annex-adapter/default.nix b/pkgs/development/python-modules/git-annex-adapter/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, buildPythonPackage, isPy3k, fetchPypi, pygit2 }:
+> +
+> +buildPythonPackage rec {
+> +  name = "git-annex-adapter-${version}";
+> +  version = "0.2.0";
+> +  format = "wheel";
 
-In certain (mixed  17.09/unstable) setups, when both qt-5.9.2 and qt-5.9.1 are present, tools like VirtualBox or wpa_gui can't start and fail with this error:
-
-```
-Qt FATAL: Cannot mix incompatible Qt library (version 0x50902) with this library (version 0x50901)
-```
-
-This might be related to the fact that the recent update to 5.9.2 that still keeps qtwebkit at 5.9.1 (since qtwebkit-5.9.2 is not available):
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-5/5.9/srcs.nix#L285-L300
-
-### Steps to reproduce
-
-On 17.09, install dropbox from the unstable channel. wpa_gui and VirtualBox from stable will exhibit the error. 
-
-## Technical details
-
-* System: 17.09.1756.c99239bca0 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: "17.09.1756.c99239bca0"
-* Sandboxing enabled: false
-
-cc/ht @woffs
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30551
+Building right from GitHub now :)
