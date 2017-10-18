@@ -1,60 +1,71 @@
-From: "Izorkin" <Izorkin@gmail.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/49] mariadb: remove broken link file rcmysql
-Date: Wed, 18 Oct 2017 15:58:53 +0000
-Message-ID: <30546.patch.5c5132ac575c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/49] mysql module: cleanup obsolete checks
+Date: Wed, 18 Oct 2017 15:58:54 +0000
+Message-ID: <30546.patch.9ef940bc7a59@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/5c5132ac575c342ff21192fe376887cda46c23d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/9ef940bc7a5987ba01f9b339d30b4a2bd969363b
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mariadb/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ nixos/modules/services/databases/mysql.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 9b041bc8703e..66125b353783 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -83,7 +83,6 @@ common = rec { # attributes common to both builds
-   };
- };
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index a3bf4f9ba925..36d5340a306f 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -7,14 +7,12 @@ let
+   cfg = config.services.mysql;
  
+   mysql = cfg.package;
+-  
+-  isMariaDB = 
++
++  isMariaDB =
+     let
+       pName = _p: (builtins.parseDrvName (_p.name)).name;
+     in pName mysql == pName pkgs.mariadb;
+ 
+-  atLeast55 = versionAtLeast mysql.mysqlVersion "5.5";
 -
- client = stdenv.mkDerivation (common // {
-   name = "mariadb-client-${common.version}";
+   pidFile = "${cfg.pidDir}/mysqld.pid";
  
-@@ -97,9 +96,11 @@ client = stdenv.mkDerivation (common // {
+   mysqldOptions =
+@@ -28,13 +26,6 @@ let
+     ${optionalString (cfg.bind != null) "bind-address = ${cfg.bind}" }
+     ${optionalString (cfg.replication.role == "master" || cfg.replication.role == "slave") "log-bin=mysql-bin"}
+     ${optionalString (cfg.replication.role == "master" || cfg.replication.role == "slave") "server-id = ${toString cfg.replication.serverId}"}
+-    ${optionalString (cfg.replication.role == "slave" && !atLeast55)
+-    ''
+-      master-host = ${cfg.replication.masterHost}
+-      master-user = ${cfg.replication.masterUser}
+-      master-password = ${cfg.replication.masterPassword}
+-      master-port = ${toString cfg.replication.masterPort}
+-    ''}
+     ${optionalString (cfg.ensureUsers != [])
+     ''
+       plugin-load-add = auth_socket.so
+@@ -315,7 +306,7 @@ in
+                     fi
+                   '') cfg.initialDatabases}
  
-   preConfigure = common.preConfigure + ''
-     cmakeFlags="$cmakeFlags \
--      -DINSTALL_BINDIR=$bin/bin -DINSTALL_SCRIPTDIR=$bin/bin \
-+      -DINSTALL_BINDIR=$bin/bin \
-+      -DINSTALL_SCRIPTDIR=$bin/bin \
-       -DINSTALL_SUPPORTFILESDIR=$bin/share/mysql \
--      -DINSTALL_DOCDIR=$bin/share/doc/mysql -DINSTALL_DOCREADMEDIR=$bin/share/doc/mysql \
-+      -DINSTALL_DOCDIR=$bin/share/doc/mysql \
-+      -DINSTALL_DOCREADMEDIR=$bin/share/doc/mysql \
-       "
-   '';
+-                ${optionalString (cfg.replication.role == "master" && atLeast55)
++                ${optionalString (cfg.replication.role == "master")
+                   ''
+                     # Set up the replication master
  
-@@ -112,7 +113,6 @@ client = stdenv.mkDerivation (common // {
-   enableParallelBuilding = true; # the client should be OK
- });
+@@ -326,7 +317,7 @@ in
+                     ) | ${mysql}/bin/mysql -u root -N
+                   ''}
  
--
- everything = stdenv.mkDerivation (common // {
-   name = "mariadb-${common.version}";
+-                ${optionalString (cfg.replication.role == "slave" && atLeast55)
++                ${optionalString (cfg.replication.role == "slave")
+                   ''
+                     # Set up the replication slave
  
-@@ -154,6 +154,7 @@ everything = stdenv.mkDerivation (common // {
-   postInstall = common.postInstall + ''
-     rm -r "$out"/{mysql-test,sql-bench,data} # Don't need testing data
-     rm "$out"/share/man/man1/mysql-test-run.pl.1
-+    rm "$out"/bin/rcmysql
-   '';
- 
-   CXXFLAGS = optionalString stdenv.isi686 "-fpermissive";
