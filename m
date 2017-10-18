@@ -1,39 +1,15 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "ibor" <ibor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ponyc: 0.19.3 -> 0.20.0
-Date: Wed, 18 Oct 2017 07:17:07 +0000
-Message-ID: <30530.patch.1b7097831cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <30530@nixpkgs.nixlore.dev>
-References: <30530@nixpkgs.nixlore.dev>
+Subject: Re: ocamlPackages.csv - download link invalid (17.09)
+Date: Wed, 18 Oct 2017 07:21:29 +0000
+Message-ID: <30476.c337483013@nixpkgs.nixlore.dev>
+In-Reply-To: <30476@nixpkgs.nixlore.dev>
+References: <30476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30530/commits/1b7097831cf0cebca483bf46fda134ec580ef487
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30476#issuecomment-337483013
+X-GitHub-Login: ibor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ponylang/ponyc/issues/2286
----
- pkgs/development/compilers/ponyc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index 63c1d97006f3..8c744e7038e8 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation ( rec {
-   name = "ponyc-${version}";
--  version = "0.19.3";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "ponylang";
-     repo = "ponyc";
-     rev = version;
--    sha256 = "0aishczaasp877z1a17iq0vk6pp369bv7yz5mvinr7wm44930qr3";
-+    sha256 = "0shln9v0bp0q9qfipm3834vl284q5vwz9333yzgx46d0l2ivggyi";
-   };
- 
-   buildInputs = [ llvm makeWrapper which ];
+https://github.com/Chris00/ocaml-csv/releases lists source and release archives for most versions. For 1.7 it only provides the source archive (with a different checksum). That archive lacks e.g. setup.ml, which is used in our configuration phase. I asked the maintainer whether he can (re-)publish the original tarball: https://github.com/Chris00/ocaml-csv/issues/20
