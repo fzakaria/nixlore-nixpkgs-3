@@ -1,34 +1,34 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: brick_0_28 fails because of wrong vty dependency
-Date: Wed, 18 Oct 2017 14:28:24 +0000
-Message-ID: <30538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] googleearth: 7.1 -> 7.3 and move to Qt5
+Date: Wed, 18 Oct 2017 14:35:25 +0000
+Message-ID: <30539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30538
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30539
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This is still WIP as it launches with a black screen on a Yoga 2 Pro with intel
+graphics and a no-brand desktop using nVidia 650GTX and the nouveau driver but I'd be very interested to see if it runs for other people - especially @chris-martin ref #30491.
 
-I have a package that depends on brick_0_28. brick_0_28, however, fails to build because of the following error:
+Cc: @viric
 
-    Setup: Encountered missing dependencies:
-    vty >=5.18.1
+###### Things done
 
-There seems to be vty_5_18_1, but it's not used in the derivation for brick_0_28. 
-
-### Steps to reproduce
-
-Installing brick_0_28 should suffice.
-
-## Technical details
-
-* System: 18.03pre117327.3fe7cddc30 (Impala)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: "18.03pre118082.00e56fbbee"
-* Sandboxing enabled: false
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30538
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30539
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
