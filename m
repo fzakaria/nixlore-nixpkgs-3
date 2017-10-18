@@ -1,86 +1,73 @@
 From: "Dan Haraj" <dan@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] s2clientprotocol: init at 3.19.1.58600.0
-Date: Wed, 18 Oct 2017 21:16:39 +0000
-Message-ID: <30552.patch.ced67b114a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] sc2-headless: add pysc2 minigame map pack
+Date: Wed, 18 Oct 2017 21:16:40 +0000
+Message-ID: <30552.patch.bdce7d3a04ea@nixpkgs.nixlore.dev>
 In-Reply-To: <30552@nixpkgs.nixlore.dev>
 References: <30552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30552/commits/ced67b114a857b00367230fb53aa9fc4ea46b94b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30552/commits/bdce7d3a04ea3ebaebe033da13e3c6651845e45f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../s2clientprotocol/default.nix              | 27 +++++++++++++++++++
- .../s2clientprotocol/pure-version.patch       | 13 +++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 3 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/s2clientprotocol/default.nix
- create mode 100644 pkgs/development/python-modules/s2clientprotocol/pure-version.patch
+ .../science/machine-learning/sc2-headless/default.nix |  7 ++++++-
+ .../science/machine-learning/sc2-headless/maps.nix    | 11 +++++++++++
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/science/machine-learning/sc2-headless/maps.nix
 
-diff --git a/pkgs/development/python-modules/s2clientprotocol/default.nix b/pkgs/development/python-modules/s2clientprotocol/default.nix
+diff --git a/pkgs/applications/science/machine-learning/sc2-headless/default.nix b/pkgs/applications/science/machine-learning/sc2-headless/default.nix
+index c06bfc04e07c..517edd0d7799 100644
+--- a/pkgs/applications/science/machine-learning/sc2-headless/default.nix
++++ b/pkgs/applications/science/machine-learning/sc2-headless/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv
++, callPackage
+ , lib
+ , fetchurl
+ , unzip
+@@ -11,7 +12,8 @@ if !licenseAccepted then throw ''
+     by setting nixpkgs config option 'sc2-headless.accept_license = true;'
+   ''
+ else assert licenseAccepted;
+-stdenv.mkDerivation rec {
++let maps = callPackage ./maps.nix {};
++in stdenv.mkDerivation rec {
+   version = "3.17";
+   name = "sc2-headless-${version}";
+ 
+@@ -30,6 +32,8 @@ stdenv.mkDerivation rec {
+     mkdir -p $out
+     cp -r . "$out"
+     rm -r $out/Libs
++
++    cp -r "${maps.minigames}"/* "$out"/Maps/
+   '';
+ 
+   preFixup = ''
+@@ -50,5 +54,6 @@ stdenv.mkDerivation rec {
+       url = "https://blzdistsc2-a.akamaihd.net/AI_AND_MACHINE_LEARNING_LICENSE.html";
+       free = false;
+     };
++    maintainers = with lib.maintainers; [ danharaj ];
+   };
+ }
+diff --git a/pkgs/applications/science/machine-learning/sc2-headless/maps.nix b/pkgs/applications/science/machine-learning/sc2-headless/maps.nix
 new file mode 100644
-index 000000000000..3c24a7e522d0
+index 000000000000..4300a0a1b385
 --- /dev/null
-+++ b/pkgs/development/python-modules/s2clientprotocol/default.nix
-@@ -0,0 +1,27 @@
-+{ buildPythonPackage
-+, lib
-+, fetchPypi
-+, protobuf
++++ b/pkgs/applications/science/machine-learning/sc2-headless/maps.nix
+@@ -0,0 +1,11 @@
++{ fetchzip
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "s2clientprotocol";
-+  version = "3.19.1.58600.0";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "02jqwdfj5zpag4c5nf0707qmwk7sqm98yfgrd19rq6pi58zgl74f";
++{
++  minigames = fetchzip {
++    url = "https://github.com/deepmind/pysc2/releases/download/v1.2/mini_games.zip";
++    sha256 = "19f873ilcdsf50g2v0s2zzmxil1bqncsk8nq99bzy87h0i7khkla";
++    stripRoot = false;
 +  };
 +
-+  patches = [ ./pure-version.patch ];
-+
-+  buildInputs = [ protobuf ];
-+
-+  meta = {
-+    description = "StarCraft II - client protocol.";
-+    homepage = "https://github.com/Blizzard/sc2client-proto";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ danharaj ];
-+  };
 +}
-diff --git a/pkgs/development/python-modules/s2clientprotocol/pure-version.patch b/pkgs/development/python-modules/s2clientprotocol/pure-version.patch
-new file mode 100644
-index 000000000000..43675c3bb11c
---- /dev/null
-+++ b/pkgs/development/python-modules/s2clientprotocol/pure-version.patch
-@@ -0,0 +1,13 @@
-+diff --git a/setup.py b/setup.py
-+index 89131a8..19527df 100755
-+--- a/setup.py
-++++ b/setup.py
-+@@ -13,8 +13,6 @@ from distutils.spawn import find_executable
-+ from setuptools import setup
-+ from setuptools.command.build_py import build_py
-+ 
-+-import gameversion_autogen as ver
-+-
-+ SETUP_DIR = os.path.dirname(os.path.abspath(__file__))
-+ PROTO_DIR = os.path.join(SETUP_DIR, 's2clientprotocol')
-+ 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42245162f50d..8931f6b346fb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7184,6 +7184,7 @@ in {
-     meta.broken = true; # Tests fail, and no reverse-dependencies anyway
-   };
- 
-+  s2clientprotocol = callPackage ../development/python-modules/s2clientprotocol { };
- 
-   statsd = buildPythonPackage rec {
-     name = "statsd-${version}";
