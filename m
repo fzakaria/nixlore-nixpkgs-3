@@ -1,33 +1,39 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "xd1le" <elisp.vim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udiskie: 1.7.1 -> 1.7.2
-Date: Wed, 18 Oct 2017 00:15:55 +0000
-Message-ID: <30526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udiskie: 1.7.1 -> 1.7.2
+Date: Wed, 18 Oct 2017 00:15:56 +0000
+Message-ID: <30526.patch.ff3fde8f79b4@nixpkgs.nixlore.dev>
+In-Reply-To: <30526@nixpkgs.nixlore.dev>
+References: <30526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30526/commits/ff3fde8f79b465ecc195d71d239d49a86f1e9f12
 X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
---
-
-I haven't actually tested whether this resolves #30506, but it looks like upstream fixed the issue with version 1.7.2. So @corpix could you test?
-
+Closes #30506.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/30526
-base-commit: ceb2b71f691e70aa36e4419d9556881502b6845c
+ pkgs/applications/misc/udiskie/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/udiskie/default.nix b/pkgs/applications/misc/udiskie/default.nix
+index a3f6fb09f2b6..bcf43514f45e 100644
+--- a/pkgs/applications/misc/udiskie/default.nix
++++ b/pkgs/applications/misc/udiskie/default.nix
+@@ -4,13 +4,13 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   name = "udiskie-${version}";
+-  version = "1.7.1";
++  version = "1.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "coldfix";
+     repo = "udiskie";
+     rev = version;
+-    sha256 = "12d0fc88wlbh5vvsijvy3cwk37wagmg8193n9zcipr1ivmcmhx15";
++    sha256 = "1p732gi6lhwcqxvsa0pknb6jmhy3kgv3yzz7xzmdzhy47m312965";
+   };
+ 
+   buildInputs = [
