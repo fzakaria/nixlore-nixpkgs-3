@@ -1,35 +1,41 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/49] mysql57: backward compat
-Date: Wed, 18 Oct 2017 15:59:04 +0000
-Message-ID: <30546.patch.75c33eaa39a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/49] release-notes 18.03: add MariaDB update notes
+Date: Wed, 18 Oct 2017 15:59:05 +0000
+Message-ID: <30546.patch.e85e2f5db010@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/75c33eaa39a7da6e17fd01af1a20439cdf89ae04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/e85e2f5db0106bf41e9dbd0c9d161fed293d0b8d
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least PHP expects a libmysqlclient_r which was the thread-safe
-variant of libmysqlclient, but has been dropped since this is
-guaranteed for libmysqlclient now.
 ---
- pkgs/servers/sql/mysql/5.7.x.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-1803.xml | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/servers/sql/mysql/5.7.x.nix b/pkgs/servers/sql/mysql/5.7.x.nix
-index 6741808a63b9..0b2778218760 100644
---- a/pkgs/servers/sql/mysql/5.7.x.nix
-+++ b/pkgs/servers/sql/mysql/5.7.x.nix
-@@ -58,7 +58,8 @@ self = stdenv.mkDerivation rec {
-     sed -i -e "s|basedir=\"\"|basedir=\"$out\"|" $out/bin/mysql_install_db
-     install -vD $out/lib/*.a -t $static/lib
-     rm -r $out/mysql-test
--    rm $out/share/man/man1/mysql-test-run.pl.1
-+    rm $out/share/man/man1/mysql-test-run.pl.1 $out/lib/*.a
-+    ln -s libmysqlclient.so $out/lib/libmysqlclient_r.so
-   '';
- 
-   passthru = {
+diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+index 6329ec705821..62c8b86302fb 100644
+--- a/nixos/doc/manual/release-notes/rl-1803.xml
++++ b/nixos/doc/manual/release-notes/rl-1803.xml
+@@ -20,6 +20,18 @@ has the following highlights: </para>
+ <itemizedlist>
+   <listitem>
+     <para>
++      MariaDB 10.2, updated from 10.1, is now the default MySQL implementation. While upgrading a few changes
++      have been made to the infrastructure involved:
++      <itemizedlist>
++        <listitem>
++            <literal>libmysql</literal> has been deprecated, please use <literal>mysql.connector-c</literal>
++            instead, a compatibility passthru has been added to the MySQL packages.
++        </listitem>
++        <listitem>
++            The <literal>mysql57</literal> package has a new <literal>static</literal> output containing
++            the static libraries including <literal>libmysqld.a</literal>
++        </listitem>
++      </itemizedlist>
+     </para>
+   </listitem>
+ </itemizedlist>
