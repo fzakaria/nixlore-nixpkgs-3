@@ -1,40 +1,63 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/49] poco: libmysql -> connector-c
-Date: Wed, 18 Oct 2017 15:58:38 +0000
-Message-ID: <30546.patch.e9c9912a2b62@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/49] mariadb: replace to connector-c
+Date: Wed, 18 Oct 2017 15:58:39 +0000
+Message-ID: <30546.patch.9b1b771df051@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/e9c9912a2b625140166de9b9695f9ac143b6d5b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/9b1b771df051794154dbc2b7c8a7a583d318bdb1
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/poco/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/unixODBCDrivers/default.nix | 4 ++--
+ pkgs/development/pure-modules/glpk/default.nix         | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/poco/default.nix b/pkgs/development/libraries/poco/default.nix
-index 0788e3bc4046..407559137370 100644
---- a/pkgs/development/libraries/poco/default.nix
-+++ b/pkgs/development/libraries/poco/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, cmake, pkgconfig, zlib, pcre, expat, sqlite, openssl, unixODBC, libmysql }:
-+{ stdenv, fetchurl, cmake, pkgconfig, zlib, pcre, expat, sqlite, openssl, unixODBC, mysql }:
+diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
+index 233fdd902541..a0c7e662efa1 100644
+--- a/pkgs/development/libraries/unixODBCDrivers/default.nix
++++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
+@@ -37,10 +37,10 @@
+     };
+ 
+     nativeBuildInputs = [ cmake ];
+-    buildInputs = [ unixODBC mariadb.lib ];
++    buildInputs = [ unixODBC mariadb.connector-c ];
+ 
+     cmakeFlags = [
+-      "-DMARIADB_INCLUDE_DIR=${mariadb.lib}/include/mysql"
++      "-DMARIADB_INCLUDE_DIR=${mariadb.connector-c}/include/mariadb"
+     ];
+ 
+     preConfigure = ''
+diff --git a/pkgs/development/pure-modules/glpk/default.nix b/pkgs/development/pure-modules/glpk/default.nix
+index 4927ac445f44..df113b9cc4a3 100644
+--- a/pkgs/development/pure-modules/glpk/default.nix
++++ b/pkgs/development/pure-modules/glpk/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl,
+-  pkgconfig, pure, glpk, gmp, libtool, libmysql, libiodbc, zlib }:
++  pkgconfig, pure, glpk, gmp, libtool, mysql, libiodbc, zlib }:
  
  stdenv.mkDerivation rec {
-   name = "poco-${version}";
-@@ -12,10 +12,9 @@ stdenv.mkDerivation rec {
+   baseName = "glpk";
+@@ -12,13 +12,13 @@ stdenv.mkDerivation rec {
+   };
  
-   nativeBuildInputs = [ cmake pkgconfig ];
+   glpkWithExtras = lib.overrideDerivation glpk (attrs: {
+-    propagatedBuildInputs = [ gmp libtool libmysql libiodbc ];
++    propagatedBuildInputs = [ gmp libtool mysql.connector-c libiodbc ];
  
--  buildInputs = [ zlib pcre expat sqlite openssl unixODBC libmysql ];
-+  buildInputs = [ zlib pcre expat sqlite openssl unixODBC mysql.connector-c ];
+     CPPFLAGS = "-I${gmp.dev}/include";
  
-   cmakeFlags = [
--    "-DMYSQL_INCLUDE_DIR=${libmysql}/include/mysql"
-     "-DPOCO_UNBUNDLED=ON"
-   ];
- 
+     preConfigure = ''
+       substituteInPlace configure \
+-        --replace /usr/include/mysql ${lib.getDev libmysql}/include/mysql
++        --replace /usr/include/mysql ${mysql.connector-c}/include/mariadb
+     '';
+     configureFlags = [ "--enable-dl"
+                        "--enable-odbc"
