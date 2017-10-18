@@ -1,63 +1,50 @@
-From: "Izorkin" <Izorkin@gmail.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/49] mariadb: replace to connector-c
-Date: Wed, 18 Oct 2017 15:58:39 +0000
-Message-ID: <30546.patch.9b1b771df051@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/49] mysql57: add dummy connector-c passthru
+Date: Wed, 18 Oct 2017 15:58:40 +0000
+Message-ID: <30546.patch.2b0b4da48f4d@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/9b1b771df051794154dbc2b7c8a7a583d318bdb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/2b0b4da48f4da1376babc5e332c18d21beaef4f1
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+for mariadb compat
 ---
- pkgs/development/libraries/unixODBCDrivers/default.nix | 4 ++--
- pkgs/development/pure-modules/glpk/default.nix         | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/sql/mysql/5.7.x.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
-index 233fdd902541..a0c7e662efa1 100644
---- a/pkgs/development/libraries/unixODBCDrivers/default.nix
-+++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
-@@ -37,10 +37,10 @@
-     };
+diff --git a/pkgs/servers/sql/mysql/5.7.x.nix b/pkgs/servers/sql/mysql/5.7.x.nix
+index 687993e0dc57..0098353808fa 100644
+--- a/pkgs/servers/sql/mysql/5.7.x.nix
++++ b/pkgs/servers/sql/mysql/5.7.x.nix
+@@ -3,7 +3,8 @@
  
-     nativeBuildInputs = [ cmake ];
--    buildInputs = [ unixODBC mariadb.lib ];
-+    buildInputs = [ unixODBC mariadb.connector-c ];
+ # Note: zlib is not required; MySQL can use an internal zlib.
  
-     cmakeFlags = [
--      "-DMARIADB_INCLUDE_DIR=${mariadb.lib}/include/mysql"
-+      "-DMARIADB_INCLUDE_DIR=${mariadb.connector-c}/include/mariadb"
-     ];
+-stdenv.mkDerivation rec {
++let
++self = stdenv.mkDerivation rec {
+   name = "mysql-${version}";
+   version = "5.7.20";
  
-     preConfigure = ''
-diff --git a/pkgs/development/pure-modules/glpk/default.nix b/pkgs/development/pure-modules/glpk/default.nix
-index 4927ac445f44..df113b9cc4a3 100644
---- a/pkgs/development/pure-modules/glpk/default.nix
-+++ b/pkgs/development/pure-modules/glpk/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl,
--  pkgconfig, pure, glpk, gmp, libtool, libmysql, libiodbc, zlib }:
-+  pkgconfig, pure, glpk, gmp, libtool, mysql, libiodbc, zlib }:
+@@ -54,11 +55,14 @@ stdenv.mkDerivation rec {
+     rm $out/share/man/man1/mysql-test-run.pl.1
+   '';
  
- stdenv.mkDerivation rec {
-   baseName = "glpk";
-@@ -12,13 +12,13 @@ stdenv.mkDerivation rec {
+-  passthru.mysqlVersion = "5.7";
++  passthru = {
++    connector-c = self;
++    mysqlVersion = "5.7";
++  };
+ 
+   meta = {
+     homepage = http://www.mysql.com/;
+     description = "The world's most popular open source database";
+     platforms = stdenv.lib.platforms.unix;
    };
- 
-   glpkWithExtras = lib.overrideDerivation glpk (attrs: {
--    propagatedBuildInputs = [ gmp libtool libmysql libiodbc ];
-+    propagatedBuildInputs = [ gmp libtool mysql.connector-c libiodbc ];
- 
-     CPPFLAGS = "-I${gmp.dev}/include";
- 
-     preConfigure = ''
-       substituteInPlace configure \
--        --replace /usr/include/mysql ${lib.getDev libmysql}/include/mysql
-+        --replace /usr/include/mysql ${mysql.connector-c}/include/mariadb
-     '';
-     configureFlags = [ "--enable-dl"
-                        "--enable-odbc"
+-}
++}; in self
