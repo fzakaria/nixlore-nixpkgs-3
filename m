@@ -1,49 +1,36 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/49] postfix: libmysql -> mysql.connector-c
-Date: Wed, 18 Oct 2017 15:58:42 +0000
-Message-ID: <30546.patch.f6cd508d65c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/49] mariadb connector-c: 2.3.3 -> 2.3.4
+Date: Wed, 18 Oct 2017 15:58:43 +0000
+Message-ID: <30546.patch.1bae9230b309@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/f6cd508d65c1e90c5fde6e299f0b3c96ea9bc8bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/1bae9230b309503880178c73056185e60d0d0119
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/postfix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/mariadb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index c92507b4167d..bf1a1e782a5a 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, makeWrapper, gnused, db, openssl, cyrus_sasl, libnsl
- , coreutils, findutils, gnugrep, gawk, icu, pcre
- , withPgSQL ? false, postgresql
--, withMySQL ? false, libmysql
-+, withMySQL ? false, mysql
- , withSQLite ? false, sqlite
- , withLDAP ? false, openldap
- }:
-@@ -11,7 +11,7 @@ let
-     "-DUSE_TLS" "-DUSE_SASL_AUTH" "-DUSE_CYRUS_SASL" "-I${cyrus_sasl.dev}/include/sasl"
-     "-DHAS_DB_BYPASS_MAKEDEFS_CHECK"
-    ] ++ lib.optional withPgSQL "-DHAS_PGSQL"
--     ++ lib.optionals withMySQL [ "-DHAS_MYSQL" "-I${lib.getDev libmysql}/include/mysql" ]
-+     ++ lib.optionals withMySQL [ "-DHAS_MYSQL" "-I${mysql.connector-c}/include/mysql" "-L${mysql.connector-c}/lib/mysql" ]
-      ++ lib.optional withSQLite "-DHAS_SQLITE"
-      ++ lib.optional withLDAP "-DHAS_LDAP");
-    auxlibs = lib.concatStringsSep " " ([
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ db openssl cyrus_sasl icu libnsl pcre ]
-                 ++ lib.optional withPgSQL postgresql
--                ++ lib.optional withMySQL libmysql
-+                ++ lib.optional withMySQL mysql.connector-c
-                 ++ lib.optional withSQLite sqlite
-                 ++ lib.optional withLDAP openldap;
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 08594376c141..9b041bc8703e 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -161,11 +161,11 @@ everything = stdenv.mkDerivation (common // {
+ 
+ connector-c = stdenv.mkDerivation rec {
+   name = "mariadb-connector-c-${version}";
+-  version = "2.3.3";
++  version = "2.3.4";
+ 
+   src = fetchurl {
+     url = "https://downloads.mariadb.org/interstitial/connector-c-${version}/mariadb-connector-c-${version}-src.tar.gz/from/http%3A//ftp.hosteurope.de/mirror/archive.mariadb.org/?serve";
+-    sha256 = "12a0j4r01vrdpvl53zq433fb74gd4mm4v5jqmnf4nrg76h0p39c2";
++    sha256 = "1g1sq5knarxkfhpkcczr6qxmq12pid65cdkqnhnfs94av89hbswb";
+     name   = "mariadb-connector-c-${version}-src.tar.gz";
+   };
  
