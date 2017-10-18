@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radeon issue with latest kernel?
-Date: Wed, 18 Oct 2017 12:05:49 +0000
-Message-ID: <30188.c337568922@nixpkgs.nixlore.dev>
-In-Reply-To: <30188@nixpkgs.nixlore.dev>
-References: <30188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ofxclient: 1.3.8 -> 2.0.3
+Date: Wed, 18 Oct 2017 12:22:05 +0000
+Message-ID: <30264.c337572632@nixpkgs.nixlore.dev>
+In-Reply-To: <30264@nixpkgs.nixlore.dev>
+References: <30264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30188#issuecomment-337568922
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30264#issuecomment-337572632
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jup, reboot into latest nixos-unstable worked. I guess I can close this issue now?
+How does this affect `ledger-autosync`?
