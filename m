@@ -1,22 +1,17 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rabbit MQ management UI is not accessing when running with nixos 17.09 + docker 17.09
-Date: Wed, 18 Oct 2017 14:22:34 +0000
-Message-ID: <30289.c337607953@nixpkgs.nixlore.dev>
-In-Reply-To: <30289@nixpkgs.nixlore.dev>
-References: <30289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deja-dup:add dconf dependency
+Date: Wed, 18 Oct 2017 14:29:19 +0000
+Message-ID: <30271.c337610254@nixpkgs.nixlore.dev>
+In-Reply-To: <30271@nixpkgs.nixlore.dev>
+References: <30271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30289#issuecomment-337607953
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30271#issuecomment-337610254
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Took latest `ubuntu 17.04`, installed latest `docker ce 17.09`. Tried same scenario:
+> Also,as the dconf backend is the default,I expect that it is the one with less bugs,and I don't have problems in running it
 
-1. init single noded swarm node
-2. create overlay network
-3. start a rabbitmq service on that network exposing `15672` port
-4. open browser and navigate to `http://127.0.0.1:15672`
-
-All works! I think there is something in NixOS in the end of the day :(
+I would expect apps to use platform-specific backend, i.e. dconf on GNOME, registry on Windows and whatever on KDE.
