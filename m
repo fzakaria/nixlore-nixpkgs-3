@@ -1,27 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
-Date: Wed, 18 Oct 2017 12:35:36 +0000
-Message-ID: <30429.rc145399961@nixpkgs.nixlore.dev>
-In-Reply-To: <30429.rc145396248@nixpkgs.nixlore.dev>
-References: <30429@nixpkgs.nixlore.dev> <30429.rc145396248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meliae: init at 0.4.0
+Date: Wed, 18 Oct 2017 12:36:33 +0000
+Message-ID: <30508.r70193083@nixpkgs.nixlore.dev>
+In-Reply-To: <30508@nixpkgs.nixlore.dev>
+References: <30508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#discussion_r145399961
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30508#pullrequestreview-70193083
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-> @@ -4,7 +4,12 @@
-> [...]
->  
->  stdenv.mkDerivation rec {
-> -  name = "gpgme-1.9.0";
-> +  name = "gpgme-${version}";
-> +  version = "1.9.0";
-> +
-> +  passthru = {
-> +    pythonSourceRoot = "lang/python";
+Changes requested.
 
-If gpgme next updates changes the path, it makes more sense to change the path in gpgme derviation then in the related ones imo. No strong opinion though.
+Test runner doesn't find any tests. Either fix the test discovery, or, if there are no tests, disable tests and include a comment about it.
