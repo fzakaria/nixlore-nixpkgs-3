@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zzamboni" <zzamboni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] puddletag: 2.5.0 -> 3.0.0b1
-Date: Mon, 14 Dec 2026 15:05:24 +0000
-Message-ID: <602353.patch.7be2c02a5069@nixpkgs.nixlore.dev>
-In-Reply-To: <602353@nixpkgs.nixlore.dev>
-References: <602353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asciidoctor: 1.5.5 -> 1.5.6.1
+Date: Wed, 18 Oct 2017 23:58:17 +0000
+Message-ID: <30556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602353/commits/7be2c02a506927d483de1dfc9572237dce5b35e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30556
+X-GitHub-Login: zzamboni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/puddletag/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/by-name/pu/puddletag/package.nix b/pkgs/by-name/pu/puddletag/package.nix
-index 39435e10899b..616065c2c7b6 100644
---- a/pkgs/by-name/pu/puddletag/package.nix
-+++ b/pkgs/by-name/pu/puddletag/package.nix
-@@ -11,14 +11,14 @@ let
- in
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "puddletag";
--  version = "2.5.0";
-+  version = "3.0.0b1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "puddletag";
-     repo = "puddletag";
-     tag = finalAttrs.version;
--    hash = "sha256-Per+olIi2yd2cNRO22Fi6cC7/90AqRP1NpRK1XU1i0A=";
-+    hash = "sha256-nXvR4frVvxmQG0tRQwlxDjRsjDoOinlrj0VmY6uzfuo=";
-   };
- 
-   pythonRelaxDeps = true;
+Upgrade asciidoctor from 1.5.5 to 1.5.6.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30556
+base-commit: 43ebfb5016945390bf5854dfd37ef9b6a5ef8a98
