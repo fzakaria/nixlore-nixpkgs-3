@@ -1,51 +1,35 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/49] php: clean up mysql/mariadb handling
-Date: Wed, 18 Oct 2017 15:59:03 +0000
-Message-ID: <30546.patch.1f99b4d0cbf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/49] mysql57: backward compat
+Date: Wed, 18 Oct 2017 15:59:04 +0000
+Message-ID: <30546.patch.75c33eaa39a7@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/1f99b4d0cbf9a312d7cc19eab4ff73e1a35dedff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/75c33eaa39a7da6e17fd01af1a20439cdf89ae04
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+At least PHP expects a libmysqlclient_r which was the thread-safe
+variant of libmysqlclient, but has been dropped since this is
+guaranteed for libmysqlclient now.
 ---
- pkgs/development/interpreters/php/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/servers/sql/mysql/5.7.x.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index e397f4af297b..3eedf19a312b 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -12,9 +12,8 @@ let
-     { version, sha256 }:
+diff --git a/pkgs/servers/sql/mysql/5.7.x.nix b/pkgs/servers/sql/mysql/5.7.x.nix
+index 6741808a63b9..0b2778218760 100644
+--- a/pkgs/servers/sql/mysql/5.7.x.nix
++++ b/pkgs/servers/sql/mysql/5.7.x.nix
+@@ -58,7 +58,8 @@ self = stdenv.mkDerivation rec {
+     sed -i -e "s|basedir=\"\"|basedir=\"$out\"|" $out/bin/mysql_install_db
+     install -vD $out/lib/*.a -t $static/lib
+     rm -r $out/mysql-test
+-    rm $out/share/man/man1/mysql-test-run.pl.1
++    rm $out/share/man/man1/mysql-test-run.pl.1 $out/lib/*.a
++    ln -s libmysqlclient.so $out/lib/libmysqlclient_r.so
+   '';
  
-     let php7 = lib.versionAtLeast version "7.0";
--        mysqlHeaders = mysql.connector-c or mysql;
-         mysqlndSupport = config.php.mysqlnd or false;
--        mysqlBuildInputs = lib.optional (!mysqlndSupport) mysqlHeaders;
-+        mysqlBuildInputs = lib.optional (!mysqlndSupport) mysql.connector-c;
- 
-     in composableDerivation.composableDerivation {} (fixed: {
- 
-@@ -121,7 +120,7 @@ let
-         };
- 
-         mysqli = {
--          configureFlags = ["--with-mysqli=${if mysqlndSupport then "mysqlnd" else "${mysqlHeaders}/bin/mysql_config"}"];
-+          configureFlags = ["--with-mysqli=${if mysqlndSupport then "mysqlnd" else "${mysql.connector-c}/bin/mysql_config"}"];
-           buildInputs = mysqlBuildInputs;
-         };
- 
-@@ -132,7 +131,7 @@ let
-         };
- 
-         pdo_mysql = {
--          configureFlags = ["--with-pdo-mysql=${if mysqlndSupport then "mysqlnd" else mysqlHeaders}"];
-+          configureFlags = ["--with-pdo-mysql=${if mysqlndSupport then "mysqlnd" else mysql.connector-c}"];
-           buildInputs = mysqlBuildInputs;
-         };
- 
+   passthru = {
