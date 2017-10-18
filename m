@@ -1,492 +1,255 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/49] treewide: libmysql -> mysql.connector-c
-Date: Wed, 18 Oct 2017 15:58:47 +0000
-Message-ID: <30546.patch.637294357757@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/49] treewide: generalise for both mysql & mariadb
+Date: Wed, 18 Oct 2017 15:58:48 +0000
+Message-ID: <30546.patch.9d6e2e87d36a@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/6372943577578ee0ae396b23e488327fbd79db5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546/commits/9d6e2e87d36ab3efd5166b3fc87edd37fcf82d55
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/kexi/default.nix              |  4 ++--
- pkgs/development/compilers/gerbil/default.nix          |  6 ++++--
- pkgs/development/compilers/neko/default.nix            |  4 ++--
- pkgs/development/libraries/cppdb/default.nix           |  6 +++---
- pkgs/development/libraries/kdb/default.nix             |  4 ++--
- pkgs/development/libraries/unixODBCDrivers/default.nix |  8 --------
- pkgs/development/libraries/wt/default.nix              |  6 +++---
- pkgs/development/tools/misc/sysbench/default.nix       |  6 +++---
- pkgs/games/zod/default.nix                             |  6 +++---
- pkgs/servers/clickhouse/default.nix                    |  9 +++++++--
- pkgs/servers/freeradius/default.nix                    |  6 +++---
- pkgs/servers/mail/dovecot/default.nix                  |  4 ++--
- pkgs/servers/mail/opensmtpd/extras.nix                 | 10 ++++++----
- pkgs/tools/backup/bareos/default.nix                   |  6 +++---
- pkgs/tools/security/thc-hydra/default.nix              |  4 ++--
- pkgs/tools/system/collectd/default.nix                 |  7 ++++---
- pkgs/tools/system/rsyslog/default.nix                  |  9 +++++----
- pkgs/top-level/all-packages.nix                        |  3 +--
- 18 files changed, 55 insertions(+), 53 deletions(-)
+ pkgs/development/compilers/hhvm/default.nix                  | 4 ++--
+ pkgs/development/libraries/opendbx/default.nix               | 4 ++--
+ pkgs/development/libraries/qt-3/default.nix                  | 2 +-
+ pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix | 4 ++--
+ pkgs/development/lisp-modules/shell.nix                      | 4 ++--
+ pkgs/development/pure-modules/glpk/default.nix               | 2 +-
+ pkgs/development/tools/database/shmig/default.nix            | 4 ++--
+ pkgs/servers/dns/powerdns/default.nix                        | 4 ++--
+ pkgs/servers/sql/mysql/5.7.x.nix                             | 2 ++
+ pkgs/tools/backup/bareos/default.nix                         | 2 +-
+ pkgs/tools/backup/mydumper/default.nix                       | 4 ++--
+ pkgs/tools/networking/mailutils/default.nix                  | 4 ++--
+ pkgs/tools/networking/snabb/default.nix                      | 4 ++--
+ 13 files changed, 23 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/applications/office/kexi/default.nix b/pkgs/applications/office/kexi/default.nix
-index 66aee6bd9628..8463703c0179 100644
---- a/pkgs/applications/office/kexi/default.nix
-+++ b/pkgs/applications/office/kexi/default.nix
-@@ -4,7 +4,7 @@
-   breeze-icons, karchive, kcodecs, kcompletion, kconfig, kconfigwidgets, kcoreaddons,
-   kcrash, kguiaddons, ki18n, kiconthemes, kitemviews, kio, ktexteditor, ktextwidgets,
-   kwidgetsaddons, kxmlgui,
--  kdb, kproperty, kreport, lcms2, libmysql, marble, postgresql
-+  kdb, kproperty, kreport, lcms2, mysql, marble, postgresql
- }:
- 
- mkDerivation rec {
-@@ -24,7 +24,7 @@ mkDerivation rec {
-     breeze-icons karchive kcodecs kcompletion kconfig kconfigwidgets kcoreaddons
-     kcrash kguiaddons ki18n kiconthemes kitemviews kio ktexteditor ktextwidgets
-     kwidgetsaddons kxmlgui
--    kdb kproperty kreport lcms2 libmysql marble postgresql
-+    kdb kproperty kreport lcms2 mysql.connector-c marble postgresql
-   ];
- 
-   propagatedUserEnvPkgs = [ kproperty ];
-diff --git a/pkgs/development/compilers/gerbil/default.nix b/pkgs/development/compilers/gerbil/default.nix
-index 622107c75345..23089ddda4e8 100644
---- a/pkgs/development/compilers/gerbil/default.nix
-+++ b/pkgs/development/compilers/gerbil/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, fetchgit, gambit,
-   coreutils, rsync, bash,
--  openssl, zlib, sqlite, libxml2, libyaml, libmysql, lmdb, leveldb }:
-+  openssl, zlib, sqlite, libxml2, libyaml, mysql, lmdb, leveldb }:
- 
- # TODO: distinct packages for gerbil-release and gerbil-devel
- 
-@@ -17,9 +17,11 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     gambit
-     coreutils rsync bash
--    openssl zlib sqlite libxml2 libyaml libmysql lmdb leveldb
-+    openssl zlib sqlite libxml2 libyaml mysql.connector-c lmdb leveldb
-   ];
- 
-+  NIX_CFLAGS_COMPILE = [ "-I${mysql.connector-c}/include/mysql" "-L${mysql.connector-c}/lib/mysql" ];
-+
-   postPatch = ''
-     echo '(define (gerbil-version-string) "v${version}")' > src/gerbil/runtime/gx-version.scm
- 
-diff --git a/pkgs/development/compilers/neko/default.nix b/pkgs/development/compilers/neko/default.nix
-index 236273bf6bec..4dce11f93b13 100644
---- a/pkgs/development/compilers/neko/default.nix
-+++ b/pkgs/development/compilers/neko/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, boehmgc, zlib, sqlite, pcre, cmake, pkgconfig
--, git, apacheHttpd, apr, aprutil, mariadb, mbedtls, openssl, pkgs, gtk2, libpthreadstubs
-+, git, apacheHttpd, apr, aprutil, mysql, mbedtls, openssl, pkgs, gtk2, libpthreadstubs
- }:
- 
- stdenv.mkDerivation rec {
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkgconfig git ];
-   buildInputs =
-     [ boehmgc zlib sqlite pcre apacheHttpd apr aprutil
--      mariadb.client mbedtls openssl libpthreadstubs ]
-+      mysql.connector-c mbedtls openssl libpthreadstubs ]
-       ++ stdenv.lib.optional stdenv.isLinux gtk2
-       ++ stdenv.lib.optionals stdenv.isDarwin [ pkgs.darwin.apple_sdk.frameworks.Security
-                                                 pkgs.darwin.apple_sdk.frameworks.Carbon];
-diff --git a/pkgs/development/libraries/cppdb/default.nix b/pkgs/development/libraries/cppdb/default.nix
-index 72fa309b721f..07c6e1490e7e 100644
---- a/pkgs/development/libraries/cppdb/default.nix
-+++ b/pkgs/development/libraries/cppdb/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, cmake, sqlite, libmysql, postgresql, unixODBC }:
-+{ stdenv, fetchurl, cmake, sqlite, mysql, postgresql, unixODBC }:
- 
- stdenv.mkDerivation rec {
-   name = "cppdb";
-@@ -11,9 +11,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  buildInputs = [ cmake sqlite libmysql postgresql unixODBC ];
-+  buildInputs = [ cmake sqlite mysql.connector-c postgresql unixODBC ];
- 
-   cmakeFlags = [ "--no-warn-unused-cli" ];
-+  NIX_CFLAGS_COMPILE = [ "-I${mysql.connector-c}/include/mysql" "-L${mysql.connector-c}/lib/mysql" ];
- 
-   meta = with stdenv.lib; {
-     homepage = http://cppcms.com/sql/cppdb/;
-@@ -23,4 +24,3 @@ stdenv.mkDerivation rec {
-     maintainers = [ maintainers.juliendehos ];
-   };
- }
--
-diff --git a/pkgs/development/libraries/kdb/default.nix b/pkgs/development/libraries/kdb/default.nix
-index 399d5914c2de..e85190cdfcec 100644
---- a/pkgs/development/libraries/kdb/default.nix
-+++ b/pkgs/development/libraries/kdb/default.nix
-@@ -1,7 +1,7 @@
- {
-   mkDerivation, lib, fetchurl,
-   extra-cmake-modules,
--  qtbase, qttranslations, kcoreaddons, python2, sqlite, postgresql, libmysql
-+  qtbase, qttranslations, kcoreaddons, python2, sqlite, postgresql, mysql
- }:
- 
- mkDerivation rec {
-@@ -16,7 +16,7 @@ mkDerivation rec {
- 
-   nativeBuildInputs = [ extra-cmake-modules ];
- 
--  buildInputs = [ qttranslations kcoreaddons python2 sqlite postgresql libmysql ];
-+  buildInputs = [ qttranslations kcoreaddons python2 sqlite postgresql mysql.connector-c ];
- 
-   propagatedBuildInputs = [ qtbase ];
- 
-diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
-index a0c7e662efa1..badcb7e661bb 100644
---- a/pkgs/development/libraries/unixODBCDrivers/default.nix
-+++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
-@@ -43,13 +43,6 @@
-       "-DMARIADB_INCLUDE_DIR=${mariadb.connector-c}/include/mariadb"
-     ];
- 
--    preConfigure = ''
--      sed -i \
--        -e 's,mariadb_config,mysql_config,g' \
--        -e 's,libmariadbclient,libmysqlclient,g' \
--        cmake/FindMariaDB.cmake
--    '';
--
-     passthru = {
-       fancyName = "MariaDB";
-       driver = "lib/libmyodbc3-3.51.12.so";
-@@ -60,7 +53,6 @@
-       homepage =  https://downloads.mariadb.org/connector-odbc/;
-       license = licenses.gpl2;
-       platforms = platforms.linux;
--      broken = true;
-     };
-   };
- 
-diff --git a/pkgs/development/libraries/wt/default.nix b/pkgs/development/libraries/wt/default.nix
-index 573b02d7c581..1d0bd20f66f0 100644
---- a/pkgs/development/libraries/wt/default.nix
-+++ b/pkgs/development/libraries/wt/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, cmake, boost, pkgconfig, doxygen, qt48Full, libharu
--, pango, fcgi, firebird, libmysql, postgresql, graphicsmagick, glew, openssl
-+, pango, fcgi, firebird, mysql, postgresql, graphicsmagick, glew, openssl
- , pcre
+diff --git a/pkgs/development/compilers/hhvm/default.nix b/pkgs/development/compilers/hhvm/default.nix
+index 2f84387a8888..a66b2264f073 100644
+--- a/pkgs/development/compilers/hhvm/default.nix
++++ b/pkgs/development/compilers/hhvm/default.nix
+@@ -2,7 +2,7 @@
+ , pcre, libevent, gd, curl, libxml2, icu, flex, bison, openssl, zlib, php
+ , expat, libcap, oniguruma, libdwarf, libmcrypt, tbb, gperftools, glog, libkrb5
+ , bzip2, openldap, readline, libelf, uwimap, binutils, cyrus_sasl, pam, libpng
+-, libxslt, freetype, gdb, git, perl, mariadb, gmp, libyaml, libedit
++, libxslt, freetype, gdb, git, perl, mysql, gmp, libyaml, libedit
+ , libvpx, imagemagick, fribidi, gperf, which, ocamlPackages
  }:
  
 @@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
-     cmake boost doxygen qt48Full libharu
--    pango fcgi firebird libmysql postgresql graphicsmagick glew
-+    pango fcgi firebird mysql.connector-c postgresql graphicsmagick glew
-     openssl pcre
-   ];
+   };
  
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     "-DWT_WRASTERIMAGE_IMPLEMENTATION=GraphicsMagick"
-     "-DWT_CPP_11_MODE=-std=c++11"
-     "-DGM_PREFIX=${graphicsmagick}"
--    "-DMYSQL_PREFIX=${libmysql}"
-+    "-DMYSQL_PREFIX=${mysql.connector-c}"
-     "--no-warn-unused-cli"
-   ];
+   buildInputs =
+-    [ cmake pkgconfig boost libunwind mariadb.client libmemcached pcre gdb git perl
++    [ cmake pkgconfig boost libunwind mysql.connector-c libmemcached pcre gdb git perl
+       libevent gd curl libxml2 icu flex bison openssl zlib php expat libcap
+       oniguruma libdwarf libmcrypt tbb gperftools bzip2 openldap readline
+       libelf uwimap binutils cyrus_sasl pam glog libpng libxslt libkrb5
+diff --git a/pkgs/development/libraries/opendbx/default.nix b/pkgs/development/libraries/opendbx/default.nix
+index 6a027dc9bd46..48ec5141e34f 100644
+--- a/pkgs/development/libraries/opendbx/default.nix
++++ b/pkgs/development/libraries/opendbx/default.nix
+@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
+   };
  
-diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
-index 45a31ad66f20..612df55471ba 100644
---- a/pkgs/development/tools/misc/sysbench/default.nix
-+++ b/pkgs/development/tools/misc/sysbench/default.nix
-@@ -1,11 +1,11 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, vim, libmysql,
--  libaio }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, vim, mysql
-+, libaio }:
- 
- stdenv.mkDerivation rec {
-   name = "sysbench-1.0.6";
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  buildInputs = [ vim libmysql libaio ];
-+  buildInputs = [ vim mysql.connector-c libaio ];
- 
-   src = fetchFromGitHub {
-     owner = "akopytov";
-diff --git a/pkgs/games/zod/default.nix b/pkgs/games/zod/default.nix
-index f795a2ea3a25..da2f256aeb71 100644
---- a/pkgs/games/zod/default.nix
-+++ b/pkgs/games/zod/default.nix
-@@ -1,5 +1,5 @@
- { fetchurl, stdenv, unrar, unzip, SDL, SDL_image, SDL_ttf, SDL_mixer
--, libmysql, makeWrapper }:
-+, mysql, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   name = "zod-engine-2011-03-18";
-@@ -24,9 +24,9 @@ stdenv.mkDerivation rec {
-     sourceRoot=`pwd`/src
+   preConfigure = ''
+-    export CPPFLAGS="-I${mysql.connector-c}/include/mariadb"
+-    export LDFLAGS="-L${mysql.connector-c}/lib/mariadb -L${postgresql}/lib"
++    export CPPFLAGS="-I${mysql.connector-c}/include/mysql"
++    export LDFLAGS="-L${mysql.connector-c}/lib/mysql -L${postgresql}/lib"
+     configureFlagsArray=(--with-backends="mysql pgsql sqlite3")
    '';
  
--  buildInputs = [ unrar unzip SDL SDL_image SDL_ttf SDL_mixer libmysql makeWrapper ];
-+  buildInputs = [ unrar unzip SDL SDL_image SDL_ttf SDL_mixer mysql.connector-c makeWrapper ];
+diff --git a/pkgs/development/libraries/qt-3/default.nix b/pkgs/development/libraries/qt-3/default.nix
+index 92cdc1f918aa..1bc4fd1085e1 100644
+--- a/pkgs/development/libraries/qt-3/default.nix
++++ b/pkgs/development/libraries/qt-3/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation {
+       -I${randrproto}/include" else "-no-xrandr"}
+     ${if xineramaSupport then "-xinerama -L${libXinerama.out}/lib -I${libXinerama.dev}/include" else "-no-xinerama"}
+     ${if cursorSupport then "-L${libXcursor.out}/lib -I${libXcursor.dev}/include" else ""}
+-    ${if mysqlSupport then "-qt-sql-mysql -L${mysql.connector-c}/lib/mariadb -I${mysql.connector-c}/include/mariadb" else ""}
++    ${if mysqlSupport then "-qt-sql-mysql -L${mysql.connector-c}/lib/mysql -I${mysql.connector-c}/include/mysql" else ""}
+     ${if xftSupport then "-xft
+       -L${libXft.out}/lib -I${libXft.dev}/include
+       -L${libXft.freetype.out}/lib -I${libXft.freetype.dev}/include
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
+index 6ca3a608934b..f2efa1ab1b4b 100644
+--- a/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
++++ b/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
+@@ -56,8 +56,8 @@ in
+     propagatedBuildInputs = with pkgs; [mysql postgresql sqlite zlib];
+     overrides = y: (x.overrides y) // {
+       preConfigure = ((x.overrides y).preConfigure or "") + ''
+-        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${pkgs.mysql.connector-c}/include/mariadb"
+-        export NIX_LDFLAGS="$NIX_LDFLAGS -L${pkgs.mysql.connector-c}/lib/mariadb"
++        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${pkgs.mysql.connector-c}/include/mysql"
++        export NIX_LDFLAGS="$NIX_LDFLAGS -L${pkgs.mysql.connector-c}/lib/mysql"
+       '';
+     };
+   };
+diff --git a/pkgs/development/lisp-modules/shell.nix b/pkgs/development/lisp-modules/shell.nix
+index b29ba53159e6..d3cb7b36aeeb 100644
+--- a/pkgs/development/lisp-modules/shell.nix
++++ b/pkgs/development/lisp-modules/shell.nix
+@@ -5,11 +5,11 @@ self = rec {
+   env = buildEnv { name = name; paths = buildInputs; };
+   buildInputs = [
+     gcc stdenv
+-    openssl fuse libuv mariadb libfixposix libev sqlite
++    openssl fuse libuv mysql.connector-c libfixposix libev sqlite
+     freetds
+     lispPackages.quicklisp-to-nix lispPackages.quicklisp-to-nix-system-info
+   ];
+   CPATH = "${libfixposix}/include";
+-  LD_LIBRARY_PATH = "${openssl.out}/lib:${fuse}/lib:${libuv}/lib:${libev}/lib:${mariadb}/lib:${postgresql.lib}/lib:${sqlite.out}/lib:${libfixposix}/lib:${freetds}/lib";
++  LD_LIBRARY_PATH = "${openssl.out}/lib:${fuse}/lib:${libuv}/lib:${libev}/lib:${mysql.connector-c}/lib:${postgresql.lib}/lib:${sqlite.out}/lib:${libfixposix}/lib:${freetds}/lib";
+ };
+ in stdenv.mkDerivation self
+diff --git a/pkgs/development/pure-modules/glpk/default.nix b/pkgs/development/pure-modules/glpk/default.nix
+index df113b9cc4a3..e86f08b57ca9 100644
+--- a/pkgs/development/pure-modules/glpk/default.nix
++++ b/pkgs/development/pure-modules/glpk/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
  
--  NIX_LDFLAGS = "-L${stdenv.lib.getLib libmysql}/lib/mysql";
-+  NIX_LDFLAGS = "-L${mysql.connector-c}/lib/mysql";
- 
-   installPhase = ''
-     mkdir -p $out/bin $out/share/zod
-diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index f9b7a24273ff..f4a6b47a45a4 100644
---- a/pkgs/servers/clickhouse/default.nix
-+++ b/pkgs/servers/clickhouse/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchFromGitHub, cmake, libtool, boost, double-conversion, gperftools, icu, libmysql, lz4, openssl, poco, re2, rdkafka, readline, sparsehash, unixODBC, zookeeper_mt, zstd }:
-+{ stdenv, fetchFromGitHub, cmake, libtool, boost, double-conversion, gperftools
-+, icu, mysql, lz4, openssl, poco, re2, rdkafka, readline, sparsehash, unixODBC
-+, zookeeper_mt, zstd }:
- 
- stdenv.mkDerivation rec {
-   name = "clickhouse-${version}";
-@@ -16,7 +18,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake libtool ];
- 
--  buildInputs = [ boost double-conversion gperftools icu libmysql lz4 openssl poco re2 rdkafka readline sparsehash unixODBC zookeeper_mt zstd ];
-+  buildInputs = [
-+    boost double-conversion gperftools icu mysql.connector-c lz4 openssl poco
-+    re2 rdkafka readline sparsehash unixODBC zookeeper_mt zstd
-+  ];
- 
-   cmakeFlags = [ "-DENABLE_TESTS=OFF" "-DUNBUNDLED=ON" "-DUSE_STATIC_LIBRARIES=OFF" ];
- 
-diff --git a/pkgs/servers/freeradius/default.nix b/pkgs/servers/freeradius/default.nix
-index db9d11219923..bf74ca81ced8 100644
---- a/pkgs/servers/freeradius/default.nix
-+++ b/pkgs/servers/freeradius/default.nix
-@@ -13,7 +13,7 @@
- , withMemcached ? false
- , hiredis
- , withRedis ? false
--, libmysql
-+, mysql
- , withMysql ? false
- , json_c
- , withJson ? false
-@@ -29,7 +29,7 @@ assert withPcap -> libpcap != null;
- assert withCap -> libcap != null;
- assert withMemcached -> libmemcached != null;
- assert withRedis -> hiredis != null;
--assert withMysql -> libmysql != null;
-+assert withMysql -> mysql != null;
- assert withYubikey -> libyubikey != null;
- assert withCollectd -> collectd != null;
- 
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-     ++ optional withCap libcap
-     ++ optional withMemcached libmemcached
-     ++ optional withRedis hiredis
--    ++ optional withMysql libmysql
-+    ++ optional withMysql mysql.connector-c
-     ++ optional withJson json_c
-     ++ optional withYubikey libyubikey
-     ++ optional withCollectd collectd;
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index ab1808c06477..e2d1f448b321 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -2,7 +2,7 @@
- , bzip2, zlib, inotify-tools, pam, libcap
- , clucene_core_2, icu, openldap
- # Auth modules
--, withMySQL ? false, libmysql
-+, withMySQL ? false, mysql
- , withPgSQL ? false, postgresql
- , withSQLite ? true, sqlite
+     preConfigure = ''
+       substituteInPlace configure \
+-        --replace /usr/include/mysql ${mysql.connector-c}/include/mariadb
++        --replace /usr/include/mysql ${mysql.connector-c}/include/mysql
+     '';
+     configureFlags = [ "--enable-dl"
+                        "--enable-odbc"
+diff --git a/pkgs/development/tools/database/shmig/default.nix b/pkgs/development/tools/database/shmig/default.nix
+index a397ba696977..49e90ce64c87 100644
+--- a/pkgs/development/tools/database/shmig/default.nix
++++ b/pkgs/development/tools/database/shmig/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub
+ , withMySQL ? false, withPSQL ? false, withSQLite ? false
+-, mariadb, postgresql, sqlite, gawk, which
++, mysql, postgresql, sqlite, gawk, which
+ , lib
  }:
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ perl pkgconfig ];
-   buildInputs = [ openssl bzip2 zlib clucene_core_2 icu openldap ]
-     ++ lib.optionals (stdenv.isLinux) [ systemd pam libcap inotify-tools ]
--    ++ lib.optional withMySQL libmysql
-+    ++ lib.optional withMySQL mysql.connector-c
-     ++ lib.optional withPgSQL postgresql
-     ++ lib.optional withSQLite sqlite;
  
-diff --git a/pkgs/servers/mail/opensmtpd/extras.nix b/pkgs/servers/mail/opensmtpd/extras.nix
-index 5e5170afbc79..5e87a1fb0995 100644
---- a/pkgs/servers/mail/opensmtpd/extras.nix
-+++ b/pkgs/servers/mail/opensmtpd/extras.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, openssl, libevent, libasr,
--  python2, pkgconfig, lua5, perl, mariadb, postgresql, sqlite, hiredis }:
-+  python2, pkgconfig, lua5, perl, mysql, postgresql, sqlite, hiredis }:
-+
+@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+     patchShebangs .
+ 
+     substituteInPlace shmig \
+-      --replace "\`which mysql\`" "${lib.optionalString withMySQL "${mariadb}/bin/mysql"}" \
++      --replace "\`which mysql\`" "${lib.optionalString withMySQL "${mysql.client}/bin/mysql"}" \
+       --replace "\`which psql\`" "${lib.optionalString withPSQL "${postgresql}/bin/psql"}" \
+       --replace "\`which sqlite3\`" "${lib.optionalString withSQLite "${sqlite}/bin/sqlite3"}" \
+       --replace "awk" "${gawk}/bin/awk" \
+diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
+index d7556a39ee92..79fff80b0b8c 100644
+--- a/pkgs/servers/dns/powerdns/default.nix
++++ b/pkgs/servers/dns/powerdns/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig,
+   boost, libyamlcpp, libsodium, sqlite, protobuf,
+-  libmysql, postgresql, lua, openldap, geoip, curl
++  mysql57, postgresql, lua, openldap, geoip, curl
+ }:
+ 
  stdenv.mkDerivation rec {
-   name = "opensmtpd-extras-${version}";
-   version = "5.7.1";
-@@ -11,7 +12,7 @@ stdenv.mkDerivation rec {
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   };
  
    nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ openssl libevent
--    libasr python2 lua5 perl mariadb.client postgresql sqlite hiredis ];
-+    libasr python2 lua5 perl mysql.connector-c postgresql sqlite hiredis ];
+-  buildInputs = [ boost libmysql postgresql lua openldap sqlite protobuf geoip libyamlcpp libsodium curl ];
++  buildInputs = [ boost mysql57.connector-c postgresql lua openldap sqlite protobuf geoip libyamlcpp libsodium curl ];
  
-   configureFlags = [
-     "--sysconfdir=/etc"
-@@ -54,7 +55,7 @@ stdenv.mkDerivation rec {
-     "--with-perl=${perl}"
-     "--with-filter-perl"
+   # nix destroy with-modules arguments, when using configureFlags
+   preConfigure = ''
+diff --git a/pkgs/servers/sql/mysql/5.7.x.nix b/pkgs/servers/sql/mysql/5.7.x.nix
+index 0098353808fa..ae3fa40a8945 100644
+--- a/pkgs/servers/sql/mysql/5.7.x.nix
++++ b/pkgs/servers/sql/mysql/5.7.x.nix
+@@ -56,7 +56,9 @@ self = stdenv.mkDerivation rec {
+   '';
  
--  ] ++ stdenv.lib.optional (mariadb != null) [
-+  ] ++ stdenv.lib.optional (mysql != null) [
-     "--with-table-mysql"
+   passthru = {
++    client = self;
+     connector-c = self;
++    server = self;
+     mysqlVersion = "5.7";
+   };
  
-   ] ++ stdenv.lib.optional (postgresql != null) [
-@@ -67,7 +68,8 @@ stdenv.mkDerivation rec {
-     "--with-table-redis"
-   ];
- 
--  NIX_CFLAGS_COMPILE = stdenv.lib.optional (hiredis != null) [ "-I${hiredis}/include/hiredis" ];
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optional (hiredis != null) "-I${hiredis}/include/hiredis" ++
-+    stdenv.lib.optional (mysql != null) "-L${mysql.connector-c}/lib/mysql";
- 
-   meta = with stdenv.lib; {
-     homepage = https://www.opensmtpd.org/;
 diff --git a/pkgs/tools/backup/bareos/default.nix b/pkgs/tools/backup/bareos/default.nix
-index 7fa28c5f79bc..82d379c49d6a 100644
+index 82d379c49d6a..4af20f76449a 100644
 --- a/pkgs/tools/backup/bareos/default.nix
 +++ b/pkgs/tools/backup/bareos/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchFromGitHub, pkgconfig, nettools, gettext, libtool, flex
- , readline ? null, openssl ? null, python2 ? null, ncurses ? null, rocksdb
--, sqlite ? null, postgresql ? null, libmysql ? null, zlib ? null, lzo ? null
-+, sqlite ? null, postgresql ? null, mysql ? null, zlib ? null, lzo ? null
- , jansson ? null, acl ? null, glusterfs ? null, libceph ? null, libcap ? null
- }:
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+     nettools gettext readline openssl python2 flex ncurses sqlite postgresql
+-    libmysql zlib lzo jansson acl glusterfs libceph libcap rocksdb
++    mysql.connector-c zlib lzo jansson acl glusterfs libceph libcap rocksdb
+   ];
  
--assert sqlite != null || postgresql != null || libmysql != null;
-+assert sqlite != null || postgresql != null || mysql != null;
+   postPatch = ''
+diff --git a/pkgs/tools/backup/mydumper/default.nix b/pkgs/tools/backup/mydumper/default.nix
+index 5b1f8f3fd5cb..da8805bc226e 100644
+--- a/pkgs/tools/backup/mydumper/default.nix
++++ b/pkgs/tools/backup/mydumper/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig
+-, glib, zlib, pcre, mariadb, libressl, }:
++, glib, zlib, pcre, mysql, libressl }:
  
- with stdenv.lib;
- let
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-     ++ optional (openssl != null) "--with-openssl=${openssl.dev}"
-     ++ optional (sqlite != null) "--with-sqlite3=${sqlite.dev}"
-     ++ optional (postgresql != null) "--with-postgresql=${postgresql}"
--    ++ optional (libmysql != null) "--with-mysql=${libmysql}"
-+    ++ optional (mysql != null) "--with-mysql=${mysql.connector-c}"
-     ++ optional (zlib != null) "--with-zlib=${zlib.dev}"
-     ++ optional (lzo != null) "--with-lzo=${lzo}"
-     ++ optional (jansson != null) "--with-jansson=${jansson}"
-diff --git a/pkgs/tools/security/thc-hydra/default.nix b/pkgs/tools/security/thc-hydra/default.nix
-index e8eb3aacd3e9..9a7a245b8134 100644
---- a/pkgs/tools/security/thc-hydra/default.nix
-+++ b/pkgs/tools/security/thc-hydra/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, zlib, openssl, ncurses, libidn, pcre, libssh, libmysql, postgresql
-+{ stdenv, lib, fetchurl, zlib, openssl, ncurses, libidn, pcre, libssh, mysql, postgresql
- , withGUI ? false, makeWrapper, pkgconfig, gtk2 }:
+ stdenv.mkDerivation rec {
+   version = "0.9.3";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
  
- let
-@@ -23,7 +23,7 @@ in stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkgconfig ];
+ 
+-  buildInputs = [ glib zlib pcre mariadb.client.dev libressl ];
++  buildInputs = [ glib zlib pcre mysql.connector-c libressl ];
+ 
+   meta = with stdenv.lib; {
+     description = ''High-perfomance MySQL backup tool'';
+diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
+index 4684c210c6eb..6f47b4b55766 100644
+--- a/pkgs/tools/networking/mailutils/default.nix
++++ b/pkgs/tools/networking/mailutils/default.nix
+@@ -54,14 +54,14 @@ in stdenv.mkDerivation rec {
+     sed -i -e '/chown root:mail/d' \
+            -e 's/chmod [24]755/chmod 0755/' \
+       */Makefile{.in,.am}
+-    sed -i 's:/usr/lib/mysql:${mysql.connector-c}/lib/mariadb:' configure.ac
++    sed -i 's:/usr/lib/mysql:${mysql.connector-c}/lib/mysql:' configure.ac
+     sed -i 's/0\.18/0.19/' configure.ac
+     sed -i -e 's:mysql/mysql.h:mysql.h:' \
+            -e 's:mysql/errmsg.h:errmsg.h:' \
+       sql/mysql.c
    '';
  
-   nativeBuildInputs = lib.optionals withGUI [ pkgconfig makeWrapper ];
--  buildInputs = [ zlib openssl ncurses libidn pcre libssh libmysql postgresql ]
-+  buildInputs = [ zlib openssl ncurses libidn pcre libssh mysql.connector-c postgresql ]
-                 ++ lib.optional withGUI gtk2;
+-  NIX_CFLAGS_COMPILE = "-L${mysql.connector-c}/lib/mariadb -I${mysql.connector-c}/include/mariadb";
++  NIX_CFLAGS_COMPILE = "-L${mysql.connector-c}/lib/mysql -I${mysql.connector-c}/include/mysql";
  
-   postInstall = lib.optionalString withGUI ''
-diff --git a/pkgs/tools/system/collectd/default.nix b/pkgs/tools/system/collectd/default.nix
-index ddfd8cbbc01f..4c9ebc460819 100644
---- a/pkgs/tools/system/collectd/default.nix
-+++ b/pkgs/tools/system/collectd/default.nix
-@@ -20,7 +20,7 @@
- , libtool ? null
- , lm_sensors ? null
- , lvm2 ? null
--, libmysql ? null
-+, mysql ? null
- , postgresql ? null
- , protobufc ? null
- , python ? null
-@@ -50,9 +50,10 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     curl libdbi libgcrypt libmemcached
-     cyrus_sasl libnotify gdk_pixbuf liboping libpcap libvirt
--    libxml2 libmysql postgresql protobufc rrdtool
-+    libxml2 postgresql protobufc rrdtool
-     varnish yajl jdk libtool python hiredis libmicrohttpd
--  ] ++ stdenv.lib.optionals stdenv.isLinux [
-+  ] ++ stdenv.lib.optional (mysql != null) mysql.connector-c
-+  ++ stdenv.lib.optionals stdenv.isLinux [
-     iptables libatasmart libcredis libmodbus libsigrok
-     lm_sensors lvm2 rabbitmq-c udev net_snmp libmnl
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [
-diff --git a/pkgs/tools/system/rsyslog/default.nix b/pkgs/tools/system/rsyslog/default.nix
-index e642b91c3d96..a6999942e0c6 100644
---- a/pkgs/tools/system/rsyslog/default.nix
-+++ b/pkgs/tools/system/rsyslog/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, autoreconfHook, libestr, json_c, zlib, pythonPackages, fastJson
--, libkrb5 ? null, systemd ? null, jemalloc ? null, libmysql ? null, postgresql ? null
-+, libkrb5 ? null, systemd ? null, jemalloc ? null, mysql ? null, postgresql ? null
- , libdbi ? null, net_snmp ? null, libuuid ? null, curl ? null, gnutls ? null
- , libgcrypt ? null, liblognorm ? null, openssl ? null, librelp ? null, libksi ? null
- , libgt ? null, liblogging ? null, libnet ? null, hadoop ? null, rdkafka ? null
-@@ -22,11 +22,12 @@ stdenv.mkDerivation rec {
+   preCheck = ''
+     # Add missing test files
+diff --git a/pkgs/tools/networking/snabb/default.nix b/pkgs/tools/networking/snabb/default.nix
+index f3baddd2653c..46580c0b802c 100644
+--- a/pkgs/tools/networking/snabb/default.nix
++++ b/pkgs/tools/networking/snabb/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, bash, makeWrapper, git, mariadb, diffutils, which, coreutils, procps, nettools }:
++{ stdenv, lib, fetchFromGitHub, bash, makeWrapper, git, mysql, diffutils, which, coreutils, procps, nettools }:
  
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
-   buildInputs = [
--    fastJson libestr json_c zlib pythonPackages.docutils libkrb5 jemalloc libmysql
-+    fastJson libestr json_c zlib pythonPackages.docutils libkrb5 jemalloc 
-     postgresql libdbi net_snmp libuuid curl gnutls libgcrypt liblognorm openssl
-     librelp libgt libksi liblogging libnet hadoop rdkafka libmongo-client czmq
-     rabbitmq-c hiredis
--  ] ++ stdenv.lib.optional stdenv.isLinux systemd;
-+  ] ++ stdenv.lib.optional (mysql != null) mysql.connector-c
-+    ++ stdenv.lib.optional stdenv.isLinux systemd;
+ stdenv.mkDerivation rec {
+   name = "snabb-${version}";
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     done
  
-   hardeningDisable = [ "format" ];
- 
-@@ -49,7 +50,7 @@ stdenv.mkDerivation rec {
-     (mkFlag false                     "valgrind")
-     (mkFlag false                     "diagtools")
-     (mkFlag true                      "usertools")
--    (mkFlag (libmysql != null)        "mysql")
-+    (mkFlag (mysql != null)           "mysql")
-     (mkFlag (postgresql != null)      "pgsql")
-     (mkFlag (libdbi != null)          "libdbi")
-     (mkFlag (net_snmp != null)        "snmp")
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f852c98334a6..ed4ef0805457 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1254,7 +1254,7 @@ with pkgs;
-     libkrb5 = null;
-     systemd = null;
-     jemalloc = null;
--    libmysql = null;
-+    mysql = null;
-     postgresql = null;
-     libdbi = null;
-     net_snmp = null;
-@@ -1508,7 +1508,6 @@ with pkgs;
-   convertlit = callPackage ../tools/text/convertlit { };
- 
-   collectd = callPackage ../tools/system/collectd {
--    libmysql = mysql.connector-c;
-     libsigrok = libsigrok-0-3-0; # not compatible with >= 0.4.0 yet
-   };
+     # We need a way to pass $PATH to the scripts
+-    sed -i '2iexport PATH=${stdenv.lib.makeBinPath [ git mariadb which procps coreutils ]}' src/program/snabbnfv/neutron_sync_master/neutron_sync_master.sh.inc
++    sed -i '2iexport PATH=${stdenv.lib.makeBinPath [ git mysql.client which procps coreutils ]}' src/program/snabbnfv/neutron_sync_master/neutron_sync_master.sh.inc
+     sed -i '2iexport PATH=${stdenv.lib.makeBinPath [ git coreutils diffutils nettools ]}' src/program/snabbnfv/neutron_sync_agent/neutron_sync_agent.sh.inc
+   '';
  
