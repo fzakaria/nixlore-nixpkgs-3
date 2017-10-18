@@ -1,25 +1,26 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway: 0.13.0 -> 0.14.0
-Date: Wed, 18 Oct 2017 02:06:58 +0000
-Message-ID: <30493.c337439145@nixpkgs.nixlore.dev>
-In-Reply-To: <30493@nixpkgs.nixlore.dev>
-References: <30493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
+Date: Wed, 18 Oct 2017 03:09:13 +0000
+Message-ID: <30429.c337447642@nixpkgs.nixlore.dev>
+In-Reply-To: <30429@nixpkgs.nixlore.dev>
+References: <30429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30493#issuecomment-337439145
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-337447642
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-using `programs.sway.enable = true;` I get a segfault as well, but if I just put sway and xwayland in `environment.systemPackages` it works fine for me. Here's the configuration.nix I used: https://gist.github.com/anonymous/6fab3b96d18cf6c808fafc5d0eeb05a5. Command to install was `sudo nixos-rebuild switch -I nixpkgs=/home/sam/nixpkgs`
-
-proof of newer version of sway running:
-
+2nd failure seems to be unrelated to PR (network failure). The one on macos I am not sure why it fails on why it installs this peculiar set of applications . How can I run that test locally ?
 ```
-sam      28275  1.0  1.5 252592 62856 tty1     S+   21:58   0:03 /run/current-system/sw/bin/sway                                                   
-sam      28277  0.0  0.0 177456  1232 tty1     S+   21:58   0:00 /run/current-system/sw/bin/sway                                                   
-sam      28279  0.0  0.5 150456 22384 tty1     S+   21:58   0:00 swaybg 0 /nix/store/r4g9pwhs6biyfsyaxxa2vnwbhlfwi8a0-sway-0.14.0/share/sway/Sway_Wallpaper_Blue_1920x1080.png fill
-$ ls -hal `which sway`                                                                                                                             
-lrwxrwxrwx 1 root root 64 Dec 31  1969 /run/current-system/sw/bin/sway -> /nix/store/r4g9pwhs6biyfsyaxxa2vnwbhlfwi8a0-sway-0.14.0/bin/sway         
+rm: missing operand
+
+Try 'rm --help' for more information.
+
+builder for ‘/nix/store/l0388f94ajl8shsjnnmj5jqyxdvx23cg-gpgme-1.9.0.drv’ failed with exit code 123
+
+error: build of ‘/nix/store/l0388f94ajl8shsjnnmj5jqyxdvx23cg-gpgme-1.9.0.drv’ failed
+
+The invocation of "nix-build -A nasty -A sylpheed -A python27Packages.notmuch -A libsForQt5.qgpgme -A python36Packages.afew -A notmuch -A gpgstats -A gmime3 -A sup -A gpgme -A grepm -A python36Packages.notmuch -A muchsync -A neomutt -A dar -A mutt -A python27Packages.afew -A mutt-with-sidebar -A minikube -A python36Packages.pygpgme -A python27Packages.pygpgme -A libsForQt56.qgpgme /Users/travis/.nox/nixpkgs" failed
 ```
