@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea: init at 1.2.1
-Date: Wed, 18 Oct 2017 12:47:38 +0000
-Message-ID: <30528.c337578967@nixpkgs.nixlore.dev>
-In-Reply-To: <30528@nixpkgs.nixlore.dev>
-References: <30528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
+Date: Wed, 18 Oct 2017 13:55:17 +0000
+Message-ID: <30429.c337598995@nixpkgs.nixlore.dev>
+In-Reply-To: <30429@nixpkgs.nixlore.dev>
+References: <30429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30528#issuecomment-337578967
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#issuecomment-337598995
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a possibility at this point, but I'd be wary the further the fork diverges, the more things would be different. In this particular case, the systemd pre-start script needed to copy some locales over into the state directory to get the service to run. I also don't think upstream has any intention on keeping compatibility with gogs going forward.
+I've addressed your comments locally . Should I squash the history into to 2 commits ("gpg init" then "alot update") ?
