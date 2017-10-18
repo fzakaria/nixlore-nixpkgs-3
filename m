@@ -1,15 +1,15 @@
-From: "nhooyr" <nhooyr@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powerdns: 4.0.3 -> 4.0.4
-Date: Wed, 18 Oct 2017 16:13:29 +0000
-Message-ID: <30545.c337644562@nixpkgs.nixlore.dev>
-In-Reply-To: <30545@nixpkgs.nixlore.dev>
-References: <30545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
+Date: Wed, 18 Oct 2017 16:18:45 +0000
+Message-ID: <30399.c337646068@nixpkgs.nixlore.dev>
+In-Reply-To: <30399@nixpkgs.nixlore.dev>
+References: <30399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30545#issuecomment-337644562
-X-GitHub-Login: nhooyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-337646068
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use nix anymore (right now at least) so I cannot test this. Sorry!
+another benefit of allowing it to work with an empty `NIX_PATH`, is that you can use that empty path to audit that you have removed every impure `<nixpkgs>` from the project, so when `NIX_PATH` isnt empty, you know that it will be ignored
