@@ -1,15 +1,19 @@
-From: "kquick" <kquick@users.noreply.github.com>
+From: "ibor" <ibor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Libabc: add new libabc package
-Date: Thu, 19 Oct 2017 07:15:55 +0000
-Message-ID: <30566.c337820485@nixpkgs.nixlore.dev>
-In-Reply-To: <30566@nixpkgs.nixlore.dev>
-References: <30566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.csv: Fix source URL
+Date: Thu, 19 Oct 2017 07:27:00 +0000
+Message-ID: <30570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30566#issuecomment-337820485
-X-GitHub-Login: kquick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30570
+X-GitHub-Login: ibor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vyp: extraneous line removed.
+(upstream migrated to GitHub)
+
+See https://github.com/NixOS/nixpkgs/issues/30476
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30570
+base-commit: 0990021874427a7be0b2cf98c0a948c8debd7eec
