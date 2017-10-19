@@ -1,21 +1,18 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: 1.1.16 -> 1.1.17, build with stack protector
-Date: Thu, 19 Oct 2017 21:12:14 +0000
-Message-ID: <30591.c338039509@nixpkgs.nixlore.dev>
-In-Reply-To: <30591@nixpkgs.nixlore.dev>
-References: <30591@nixpkgs.nixlore.dev>
+Subject: Minecraft: manual configuration needed
+Date: Thu, 19 Oct 2017 21:19:51 +0000
+Message-ID: <30592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30591#issuecomment-338039509
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30592
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested bootstrap-tools with:
+https://github.com/NixOS/nixpkgs/blob/acd80042a475f2b44dd2adc54e75f3f294ede1f1/nixos/modules/services/games/minecraft-server.nix#L16-L17
 
-```
-$ nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
-```
+describes, that the server port is fixed, but it can be specified by the server config file.
 
-since musl is used there.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30592
