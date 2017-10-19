@@ -1,102 +1,108 @@
 From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] tokenserver: move to python-modules
-Date: Thu, 19 Oct 2017 22:20:20 +0000
-Message-ID: <30594.patch.22f6ac6cd164@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] syncserver: move to python-modules
+Date: Thu, 19 Oct 2017 22:20:21 +0000
+Message-ID: <30594.patch.426f275f6bd9@nixpkgs.nixlore.dev>
 In-Reply-To: <30594@nixpkgs.nixlore.dev>
 References: <30594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30594/commits/22f6ac6cd1649a7f20ef53fabdcc1c55c7511a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30594/commits/426f275f6bd9c8f260eb0821268a8fa67622843c
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tokenserver/default.nix    | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 ++----------
- 2 files changed, 38 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/tokenserver/default.nix
+ .../python-modules/syncserver/default.nix     | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +-----------
+ 2 files changed, 41 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/syncserver/default.nix
 
-diff --git a/pkgs/development/python-modules/tokenserver/default.nix b/pkgs/development/python-modules/tokenserver/default.nix
+diff --git a/pkgs/development/python-modules/syncserver/default.nix b/pkgs/development/python-modules/syncserver/default.nix
 new file mode 100644
-index 000000000000..af7acbc0218e
+index 000000000000..e050bcf54043
 --- /dev/null
-+++ b/pkgs/development/python-modules/tokenserver/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/syncserver/default.nix
+@@ -0,0 +1,39 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchgit
-+, testfixtures
++, isPy27
++, unittest2
 +, cornice
++, gunicorn
++, pyramid
++, requests
++, simplejson
++, sqlalchemy
 +, mozsvc
-+, pybrowserid
-+, tokenlib
-+, pymysql
-+, umemcache
-+, hawkauthlib
-+, alembic
-+, pymysqlsa
-+, paste
-+, boto
++, tokenserver
++, serversyncstorage
++, configparser
 +}:
 +
 +buildPythonPackage rec {
-+  name = "tokenserver-${version}";
-+  version = "1.2.27";
++  name = "syncserver-${version}";
++  version = "1.6.0";
++  disabled = ! isPy27;
 +
 +  src = fetchgit {
-+    url = https://github.com/mozilla-services/tokenserver.git;
++    url = https://github.com/mozilla-services/syncserver.git;
 +    rev = "refs/tags/${version}";
-+    sha256 = "0il3bgjld495g9gxvvrm56kpan5swaizzg216qz3zxmb6w9ly3fm";
++    sha256 = "1fsiwihgq3z5b5kmssxxil5g2abfvsf6wfikzyvi4sy8hnym77mb";
 +  };
 +
-+  doCheck = false;
-+  buildInputs = [ testfixtures ];
-+  propagatedBuildInputs = [ cornice mozsvc pybrowserid tokenlib
-+    pymysql umemcache hawkauthlib alembic pymysqlsa paste boto ];
++  buildInputs = [ unittest2 ];
++  propagatedBuildInputs = [
++    cornice gunicorn pyramid requests simplejson sqlalchemy mozsvc tokenserver
++    serversyncstorage configparser
++  ];
 +
 +  meta = {
++    maintainers = [ ];
 +    platforms = stdenv.lib.platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a06716e269c0..aad4fd2051f3 100644
+index aad4fd2051f3..dc237d2f4b6b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -354,6 +354,8 @@ in {
+@@ -350,6 +350,8 @@ in {
+ 
+   supervise_api = callPackage ../development/python-modules/supervise_api { };
+ 
++  syncserver = callPackage ../development/python-modules/syncserver {};
++
+   tables = callPackage ../development/python-modules/tables {
      hdf5 = pkgs.hdf5.override { zlib = pkgs.zlib; };
    };
- 
-+  tokenserver = callPackage ../development/python-modules/tokenserver {};
-+
-   unifi = callPackage ../development/python-modules/unifi { };
- 
-   pyunbound = callPackage ../tools/networking/unbound/python.nix { };
-@@ -21238,26 +21240,6 @@ EOF
-     '';
+@@ -22190,29 +22192,6 @@ EOF
+     };
    };
  
--  tokenserver = buildPythonPackage rec {
--    name = "tokenserver-${version}";
--    version = "1.2.27";
+-  syncserver = buildPythonPackage rec {
+-    name = "syncserver-${version}";
+-    version = "1.6.0";
+-    disabled = ! isPy27;
 -
 -    src = pkgs.fetchgit {
--      url = https://github.com/mozilla-services/tokenserver.git;
+-      url = https://github.com/mozilla-services/syncserver.git;
 -      rev = "refs/tags/${version}";
--      sha256 = "0il3bgjld495g9gxvvrm56kpan5swaizzg216qz3zxmb6w9ly3fm";
+-      sha256 = "1fsiwihgq3z5b5kmssxxil5g2abfvsf6wfikzyvi4sy8hnym77mb";
 -    };
 -
--    doCheck = false;
--    buildInputs = [ self.testfixtures ];
--    propagatedBuildInputs = with self; [ cornice mozsvc pybrowserid tokenlib
--      pymysql umemcache hawkauthlib alembic pymysqlsa paste boto ];
+-    buildInputs = with self; [ unittest2 ];
+-    propagatedBuildInputs = with self; [
+-      cornice gunicorn pyramid requests simplejson sqlalchemy mozsvc tokenserver
+-      serversyncstorage configparser
+-    ];
 -
 -    meta = {
+-      maintainers = [ ];
 -      platforms = platforms.all;
 -    };
 -  };
 -
-   testfixtures = callPackage ../development/python-modules/testfixtures {};
- 
-   tissue = buildPythonPackage rec {
+   serversyncstorage = buildPythonPackage rec {
+     name = "serversyncstorage-${version}";
+     version = "1.6.11";
