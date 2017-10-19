@@ -1,33 +1,82 @@
-From: "kquick" <kquick@users.noreply.github.com>
+From: "Kevin Quick" <quick@sparq.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] modex: add modex analysis tool package
-Date: Thu, 19 Oct 2017 07:32:36 +0000
-Message-ID: <30571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] modex: add modex analysis tool package
+Date: Thu, 19 Oct 2017 07:32:37 +0000
+Message-ID: <30571.patch.dbe3373d5388@nixpkgs.nixlore.dev>
+In-Reply-To: <30571@nixpkgs.nixlore.dev>
+References: <30571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30571/commits/dbe3373d5388a10d1c03736ee8e84e371e254534
 X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add new tool not currently in nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/modex/default.nix          | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/modex/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30571
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/development/tools/analysis/modex/default.nix b/pkgs/development/tools/analysis/modex/default.nix
+new file mode 100644
+index 000000000000..d0ce9190981a
+--- /dev/null
++++ b/pkgs/development/tools/analysis/modex/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchurl, bison, flex }:
++
++stdenv.mkDerivation rec {
++  version = "2.10";
++  name = "modex-${version}";
++
++  src = fetchurl {
++    url = "http://spinroot.com/modex/modex${version}.tar.gz";
++    sha256 = "1iz41w926jgx7b42cmfv7v3i4qwdldababqv60f54bisvrq7psws";
++  };
++
++  preConfigure = ''
++    substituteInPlace makefile --replace /usr/local/modex $out/share/modex
++    substituteInPlace makefile --replace /usr/local $out
++    substituteInPlace xtract.c --replace /usr/local $out/share
++    '';
++
++  sourceRoot = "Src2.10";
++
++  preInstall = ''
++    mkdir -p $out/bin
++    mkdir -p $out/share/modex/Examples
++    mkdir -p $out/share/modex/Manual
++    '';
++
++  postInstall = ''
++    install -m755 ../Scripts/verify $out/bin/
++    install -m644 ../Examples/* $out/share/modex/Examples/
++    install -m644 ../Manual/* $out/share/modex/Manual/
++    '';
++  
++  propagatedBuildInputs = [ ];
++
++  buildInputs = [ bison flex ];
++
++  meta = {
++    description = "Mechanical extraction of verification models from implementation level C code for spin.";
++    platforms = stdenv.lib.platforms.all;
++    license = stdenv.lib.licenses.free;
++    homepage = "http://spinroot.com/modex";
++    maintainers = [ stdenv.lib.maintainers.kquick ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 515698b1c12f..36106156fec8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7378,6 +7378,8 @@ with pkgs;
+ 
+   moby = callPackage ../development/tools/misc/moby { };
+ 
++  modex = callPackage ../development/tools/analysis/modex { };
++
+   msgpack-tools = callPackage ../development/tools/msgpack-tools { };
+ 
+   msitools = callPackage ../development/tools/misc/msitools { };
