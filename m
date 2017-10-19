@@ -1,44 +1,38 @@
 From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] tokenserver: 1.2.11 -> 1.2.27
-Date: Thu, 19 Oct 2017 22:20:17 +0000
-Message-ID: <30594.patch.2c6ac939f8aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] syncserver: 1.5.2 -> 1.6.0
+Date: Thu, 19 Oct 2017 22:20:18 +0000
+Message-ID: <30594.patch.91c64066dbbc@nixpkgs.nixlore.dev>
 In-Reply-To: <30594@nixpkgs.nixlore.dev>
 References: <30594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30594/commits/2c6ac939f8aa24675f1930e25536463f10af1145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30594/commits/91c64066dbbccab434f087f5186df2bb273d9051
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7059f1749c2c..93a44976b4fa 100644
+index 93a44976b4fa..79470dfb8a8b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21240,17 +21240,18 @@ EOF
+@@ -22210,13 +22210,13 @@ EOF
  
-   tokenserver = buildPythonPackage rec {
-     name = "tokenserver-${version}";
--    version = "1.2.11";
-+    version = "1.2.27";
+   syncserver = buildPythonPackage rec {
+     name = "syncserver-${version}";
+-    version = "1.5.2";
++    version = "1.6.0";
+     disabled = ! isPy27;
  
      src = pkgs.fetchgit {
-       url = https://github.com/mozilla-services/tokenserver.git;
+       url = https://github.com/mozilla-services/syncserver.git;
        rev = "refs/tags/${version}";
--      sha256 = "1cvkvxcday1qc3zyarasj3l7322w8afhrcxcsvb5wac1ryh1w6y2";
-+      sha256 = "0il3bgjld495g9gxvvrm56kpan5swaizzg216qz3zxmb6w9ly3fm";
+-      sha256 = "1pk4rvwvsd1vxbpzg39hxqi8pi9v6b4s6m0mqbpg88s6s7i6ks3m";
++      sha256 = "1fsiwihgq3z5b5kmssxxil5g2abfvsf6wfikzyvi4sy8hnym77mb";
      };
  
-     doCheck = false;
-     buildInputs = [ self.testfixtures ];
--    propagatedBuildInputs = with self; [ cornice mozsvc pybrowserid tokenlib ];
-+    propagatedBuildInputs = with self; [ cornice mozsvc pybrowserid tokenlib
-+      pymysql umemcache hawkauthlib alembic pymysqlsa paste boto ];
- 
-     meta = {
-       platforms = platforms.all;
+     buildInputs = with self; [ unittest2 ];
