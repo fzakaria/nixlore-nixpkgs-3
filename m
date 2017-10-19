@@ -1,52 +1,53 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "b123400" <b123400@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pythonPackages.python-fontconfig: use makeFontsCache for test
-Date: Thu, 19 Oct 2017 10:34:14 +0000
-Message-ID: <30576.patch.c5e629a6680d@nixpkgs.nixlore.dev>
-In-Reply-To: <30576@nixpkgs.nixlore.dev>
-References: <30576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildNodePackage: Fix impure packages patching
+Date: Thu, 19 Oct 2017 10:59:52 +0000
+Message-ID: <30577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30576/commits/c5e629a6680da38e22191465e178af8e1c8b200a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30577
+X-GitHub-Login: b123400
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-fontconfig/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/python-fontconfig/default.nix b/pkgs/development/python-modules/python-fontconfig/default.nix
-index 42192220f89a..35352f2d6470 100644
---- a/pkgs/development/python-modules/python-fontconfig/default.nix
-+++ b/pkgs/development/python-modules/python-fontconfig/default.nix
-@@ -1,6 +1,10 @@
--{ lib, buildPythonPackage, fetchPypi, fontconfig, python, freefont_ttf }:
-+{ lib, buildPythonPackage, fetchPypi, fontconfig, python, freefont_ttf, makeFontsConf }:
- 
--buildPythonPackage rec {
-+let
-+  fontsConf = makeFontsConf {
-+    fontDirectories = [ freefont_ttf ];
-+  };
-+in buildPythonPackage rec {
-   pname = "Python-fontconfig";
-   version = "0.5.1";
-   name = "${pname}-${version}";
-@@ -10,11 +14,13 @@ buildPythonPackage rec {
-     sha256 = "154rfd0ygcbj9y8m32n537b457yijpfx9dvmf76vi0rg4ikf7kxp";
-   };
- 
--  propagatedBuildInputs = [ fontconfig ];
-+  FONTCONFIG_FILE = fontsConf;
- 
--  buildInputs = [ freefont_ttf ];
-+  propagatedBuildInputs = [ fontconfig ];
- 
--  checkPhase = "echo y | ${python.interpreter} test/test.py";
-+  checkPhase = ''
-+    echo y | ${python.interpreter} test/test.py
-+  '';
- 
-   meta = {
-     homepage = https://github.com/Vayn/python-fontconfig;
+`buildNodePackage` replaces impure version specs in `package.json` before `npm install`.
+
+It currently changes package like these:
+```
+{
+  "dependencies": {
+    "package1":"latest"
+  }
+}
+```
+To:
+```
+{
+  "dependencies": {
+    "package1":"*"
+  }
+}
+```
+such that packages fetched by nix is used, pureness is maintained.
+
+However it does not handle the case of empty version string (""), which is same as "latest".
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30577
+base-commit: 6f9c76662ba8ca4ac78ef34cc2178250829a1d47
