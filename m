@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mailnag: use setup.py
-Date: Thu, 19 Oct 2017 13:22:11 +0000
-Message-ID: <30501.rc145697211@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2017 13:24:57 +0000
+Message-ID: <30501.rc145698020@nixpkgs.nixlore.dev>
 In-Reply-To: <30501.rc145393924@nixpkgs.nixlore.dev>
 References: <30501@nixpkgs.nixlore.dev> <30501.rc145393924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30501#discussion_r145697211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30501#discussion_r145698020
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = "python2 setup.py install --prefix=$out";
 
-That's because of https://github.com/NixOS/nixpkgs/issues/23438.
+Which is an upstream issue https://github.com/pypa/setuptools/issues/130
+(Note the name iElectric, that's '@'domenkozar )
