@@ -1,15 +1,18 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] googleearth: 7.1 -> 7.3 and move to Qt5
-Date: Thu, 19 Oct 2017 08:32:05 +0000
-Message-ID: <30539.c337837718@nixpkgs.nixlore.dev>
-In-Reply-To: <30539@nixpkgs.nixlore.dev>
-References: <30539@nixpkgs.nixlore.dev>
+Subject: Re: Mixing incompatible Qt library (version 0x50902) with this library (version 0x50901)
+Date: Thu, 19 Oct 2017 09:09:50 +0000
+Message-ID: <30551.c337847565@nixpkgs.nixlore.dev>
+In-Reply-To: <30551@nixpkgs.nixlore.dev>
+References: <30551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30539#issuecomment-337837718
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30551#issuecomment-337847565
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Googling for "google earth black screen linux" unfortunately gives quite a few hits with no definitive solution. Since we cannot build the old version (7.1) as all the download links now point to 7.3 upstream, I'd be inclined to mark this as broken unless somebody has some really bright ideas.
+FYI there is a thread on Archlinux forum on this issue:
+https://bbs.archlinux.org/viewtopic.php?id=227943
+
+It seems that @yrashk is right about the root cause of the problem: the mix of two Qt version.
