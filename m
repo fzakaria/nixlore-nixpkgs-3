@@ -1,24 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailnag: use setup.py
-Date: Thu, 19 Oct 2017 13:42:10 +0000
-Message-ID: <30501.rc145702948@nixpkgs.nixlore.dev>
-In-Reply-To: <30501.rc145393924@nixpkgs.nixlore.dev>
-References: <30501@nixpkgs.nixlore.dev> <30501.rc145393924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway: 0.13.0 -> 0.14.0
+Date: Thu, 19 Oct 2017 13:56:21 +0000
+Message-ID: <30493.c337915639@nixpkgs.nixlore.dev>
+In-Reply-To: <30493@nixpkgs.nixlore.dev>
+References: <30493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30501#discussion_r145702948
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30493#issuecomment-337915639
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/mailnag/default.nix b/pkgs/applications/networking/mailreaders/mailnag/default.nix
-> @@ -31,6 +33,10 @@ pythonPackages.buildPythonApplication rec {
->      pygobject3 dbus-python pyxdg
->    ];
->  
-> +  buildPhase = "";
-> +
-> +  installPhase = "python2 setup.py install --prefix=$out";
-
-@FRidh Ok. What would be the temporary fix? Because at this stage the package is broken.
+@Mic92 I tried propagating the `buildInputs` for wlc, and it works for me now! Can you test?
