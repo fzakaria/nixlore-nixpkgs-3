@@ -1,52 +1,50 @@
-From: "glaebhoerl" <glaebhoerl@users.noreply.github.com>
+From: "other-mickk" <other-mickk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDevelop can't find qdbus
-Date: Thu, 19 Oct 2017 17:14:46 +0000
-Message-ID: <30585@nixpkgs.nixlore.dev>
+Subject: virtualenvwrapper wrapper in a Python environment
+Date: Thu, 19 Oct 2017 17:27:16 +0000
+Message-ID: <30586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30585
-X-GitHub-Login: glaebhoerl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30586
+X-GitHub-Login: other-mickk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-```
-$ kdevelop! -s "{0b43abee-b9ca-4c21-87ea-85efc2154220}"
-which: no qdbus in (/nix/store/zx4vl80ndps9jciiwmxp4xyic26i1749-qttools-5.9.1/bin:/nix/store/qgbikwdx1bn1jm5nnvr8fif40d9cff7d-kde-cli-tools-5.10.5/bin:/home/glaebhoerl/bin:/run/wrappers/bin:/etc/per-user-pkgs/glaebhoerl/bin:/home/glaebhoerl/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin)
-Error: The qdbus utility is missing.
-$ ls /nix/store/zx4vl80ndps9jciiwmxp4xyic26i1749-qttools-5.9.1/bin
-ls: cannot access '/nix/store/zx4vl80ndps9jciiwmxp4xyic26i1749-qttools-5.9.1/bin': No such file or directory
-$ ls /nix/store/zx4vl80ndps9jciiwmxp4xyic26i1749-qttools-5.9.1/
-lib/         nix-support/ phrasebooks/ 
-$ ls /nix/store/qgbikwdx1bn1jm5nnvr8fif40d9cff7d-kde-cli-tools-5.10.5/bin
-kbroadcastnotification  kcmshell5  kdecp5  kdemv5  kde-open5  keditfiletype5  kioclient5  kmimetypefinder5  kstart5  ksvgtopng5  ktraderclient5
-```
+I'm not sure how virtualenvwrapper is meant to be used in a Python environment:
 
-`kdevelop.nix` contains the lines:
+- sourcing with e.g. `source $(command -v virtualenvwrapper.sh)` (the intended usage) immediately ends the shell
+- running `virtualenvwrapper.sh` directly does not set the shell commands etc. (as expected)
 
-```
-  postInstall = ''
-    # The kdevelop! script (shell environment) needs qdbus and kioclient5 in PATH.
-    wrapProgram "$out/bin/kdevelop!" --prefix PATH ":" "${qttools}/bin:${kde-cli-tools}/bin"
+On a non-environment install sourcing the script behaves as expected. I believe the difference is that as part of the Python `buildEnv` process the script is wrapped as if it were a more traditional executable:
+
+```bash
+$ cat $(command -v virtualenvwrapper.sh)
+#! /nix/store/h404wfcz8rzzlq8vr4z7plcijwzfci72-bash-4.4-p12/bin/bash -e
+export PYTHONHOME="/nix/store/r9k7vl4g45j0vycmx99w8iypvm3646bp-python3-3.6.2-env"
+export PYTHONNOUSERSITE="true"
+exec "/nix/store/v2771vzbpmflbmgbf06ls8l3sf3z5wal-python3.6-virtualenvwrapper-4.3/bin/virtualenvwrapper.sh"  "${extraFlagsArray[@]}" "$@"
 ```
 
-maybe this is no longer correct?
-
-Edit: based on grepping /nix/store it seems it has moved here: `/nix/store/6js8gxdx98ky8jg8adcpva9sm56198vv-qttools-5.9.1-bin/bin/qdbus`
-
+When sourced, that final `exec` ends the interactive session.
 
 ### Steps to reproduce
 
-Start KDevelop, open the built-in konsole panel.
+```bash
+$ nix-shell --command bash --pure -p bashInteractive 'python3.withPackages (ps: with ps; [ virtualenvwrapper ])'
+(nix)$ source $(command -v virtualenvwrapper.sh)
+$ # nix-shell session ended prematurely
+```
+
+Compare with a non-environment install: `nix-shell --command bash --pure -p bashInteractive python3.pkgs.virtualenvwrapper`, which does not end the session prematurely.
 
 ## Technical details
 
-* System: `17.09.1756.c99239bca0 (Hummingbird)`
-* Nix version: `nix-env (Nix) 1.11.15`
-* Nixpkgs version: `"17.09.1756.c99239bca0"`
-* Sandboxing enabled: `build-use-sandbox = false`
+* System: NixOS 18.03pre118082.00e56fbbee (Impala)
+* Nix version: 1.11.15
+* Nixpkgs version: 18.03pre118082.00e56fbbee
+* Sandboxing enabled: no
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30585
+GitHub: https://github.com/NixOS/nixpkgs/issues/30586
