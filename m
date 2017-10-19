@@ -1,35 +1,46 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "James Earl Douglas" <james@earldouglas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jenkins: add an option for the package
-Date: Thu, 19 Oct 2017 18:22:24 +0000
-Message-ID: <30588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jenkins: add an option for the package
+Date: Thu, 19 Oct 2017 18:22:25 +0000
+Message-ID: <30588.patch.a5ffa0eab748@nixpkgs.nixlore.dev>
+In-Reply-To: <30588@nixpkgs.nixlore.dev>
+References: <30588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30588/commits/a5ffa0eab74815329b18c08fd5c184c25c375554
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This allows NixOS configuration to specify the desired Jenkins package.
-
-###### Motivation for this change
-
-Jenkins releases new versions frequently, often for security fixes, and it's not feasible for nixpkgs to always keep up.  This change allows users to use any version they like, even if it's ahead of what's in the channel.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../services/continuous-integration/jenkins/default.nix  | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30588
-base-commit: 1923cabeb4dae8fe9e6655d375cbd638965b1b9d
+diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
+index c14aa4167231..0dd59e4fb444 100644
+--- a/nixos/modules/services/continuous-integration/jenkins/default.nix
++++ b/nixos/modules/services/continuous-integration/jenkins/default.nix
+@@ -78,6 +78,13 @@ in {
+         '';
+       };
+ 
++      package = mkOption {
++        default = pkgs.jenkins;
++        defaultText = "pkgs.jenkins";
++        type = types.package;
++        description = "Jenkins package to use.";
++      };
++
+       packages = mkOption {
+         default = [ pkgs.stdenv pkgs.git pkgs.jdk config.programs.ssh.package pkgs.nix ];
+         defaultText = "[ pkgs.stdenv pkgs.git pkgs.jdk config.programs.ssh.package pkgs.nix ]";
+@@ -194,7 +201,7 @@ in {
+         '';
+ 
+       script = ''
+-        ${pkgs.jdk}/bin/java ${concatStringsSep " " cfg.extraJavaOptions} -jar ${pkgs.jenkins}/webapps/jenkins.war --httpListenAddress=${cfg.listenAddress} \
++        ${pkgs.jdk}/bin/java ${concatStringsSep " " cfg.extraJavaOptions} -jar ${cfg.package}/webapps/jenkins.war --httpListenAddress=${cfg.listenAddress} \
+                                                   --httpPort=${toString cfg.port} \
+                                                   --prefix=${cfg.prefix} \
+                                                   ${concatStringsSep " " cfg.extraOptions}
