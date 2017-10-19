@@ -1,24 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailnag: use setup.py
-Date: Thu, 19 Oct 2017 07:34:38 +0000
-Message-ID: <30501.rc145618909@nixpkgs.nixlore.dev>
-In-Reply-To: <30501.rc145393924@nixpkgs.nixlore.dev>
-References: <30501@nixpkgs.nixlore.dev> <30501.rc145393924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] googleearth: 7.1 -> 7.3 and move to Qt5
+Date: Thu, 19 Oct 2017 08:32:05 +0000
+Message-ID: <30539.c337837718@nixpkgs.nixlore.dev>
+In-Reply-To: <30539@nixpkgs.nixlore.dev>
+References: <30539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30501#discussion_r145618909
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30539#issuecomment-337837718
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/mailnag/default.nix b/pkgs/applications/networking/mailreaders/mailnag/default.nix
-> @@ -31,6 +33,10 @@ pythonPackages.buildPythonApplication rec {
->      pygobject3 dbus-python pyxdg
->    ];
->  
-> +  buildPhase = "";
-> +
-> +  installPhase = "python2 setup.py install --prefix=$out";
-
-@FRidh Without these it doesn't work correctly. cc @bkchr @dezgeg https://github.com/nixos/nixpkgs/commit/5b91f125aa58fb0243c8e7a5f9f8c06254490f16
+Googling for "google earth black screen linux" unfortunately gives quite a few hits with no definitive solution. Since we cannot build the old version (7.1) as all the download links now point to 7.3 upstream, I'd be inclined to mark this as broken unless somebody has some really bright ideas.
