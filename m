@@ -1,27 +1,34 @@
 From: "kquick" <kquick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Libabc: add new libabc package
-Date: Thu, 19 Oct 2017 07:06:37 +0000
-Message-ID: <30566.rc145613952@nixpkgs.nixlore.dev>
-In-Reply-To: <30566.rc145608170@nixpkgs.nixlore.dev>
-References: <30566@nixpkgs.nixlore.dev> <30566.rc145608170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchgitrev: fix parsing and add certs for https://github.com fetching
+Date: Thu, 19 Oct 2017 07:14:21 +0000
+Message-ID: <30569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30566#discussion_r145613952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30569
 X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/abc/libabc.nix b/pkgs/applications/science/logic/abc/libabc.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  src = fetchhg {
-> +    url    = "https://bitbucket.org/alanmi/abc";
-> +    rev    = "a2e5bc66a68a72ccd267949e5c9973dd18f8932a";
-> +    sha256 = "09yvhj53af91nc54gmy7cbp7yljfcyj68a87494r5xvdfnsj11gy";
-> +  };
-> +
-> +  buildInputs = [ ];
+###### Motivation for this change
 
-Actually, I was being explicit, but I can remove that and update this pull request shortly.
+Fix fetchgitrevision to work properly.  There appear to be no current uses of this in the nixpkgs repo, but attempts to use it locally failed until the patches in this PR were applied.
+
+###### Things done
+
+- [] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+     *Note* this was tested without using sandbox: when sandboxing is enabled, uses of fetchgitrevision fail with a DNS lookup error for github.com.  I believe this is a side-effect of sandboxing and unrelated to the changes here.
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30569
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
