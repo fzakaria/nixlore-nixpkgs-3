@@ -1,31 +1,17 @@
-From: "Kevin Quick" <quick@sparq.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Restrict build to linux platforms.
-Date: Thu, 19 Oct 2017 07:32:41 +0000
-Message-ID: <30571.patch.aadc9b3eed26@nixpkgs.nixlore.dev>
-In-Reply-To: <30571@nixpkgs.nixlore.dev>
-References: <30571@nixpkgs.nixlore.dev>
+Subject: Re: man cmake/man ctest don't work
+Date: Thu, 19 Oct 2017 07:36:56 +0000
+Message-ID: <30561.c337824776@nixpkgs.nixlore.dev>
+In-Reply-To: <30561@nixpkgs.nixlore.dev>
+References: <30561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30571/commits/aadc9b3eed26db6cdb1831a4048b31dc4d8a6d56
-X-GitHub-Login: kquick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30561#issuecomment-337824776
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/modex/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+See #24717
 
-diff --git a/pkgs/development/tools/analysis/modex/default.nix b/pkgs/development/tools/analysis/modex/default.nix
-index 556450a4eab4..e5e375ec8230 100644
---- a/pkgs/development/tools/analysis/modex/default.nix
-+++ b/pkgs/development/tools/analysis/modex/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Mechanical extraction of verification models from implementation level C code for spin";
--    platforms = stdenv.lib.platforms.all;
-+    platforms = stdenv.lib.platforms.linux;
-     license = {
-       fullName = "Educational, notice must be maintained, non-monetizable";
-       location = "tarball extracted $sourceRoot/modex.c";
+Edit: Never mind it is a single output derivation, just missing [`--sphinx-man` configureFlag](https://gitlab.kitware.com/cmake/cmake/blob/c412f40b5ac35ea7ca95ad45cc90d088e09fcb11/bootstrap#L575).
