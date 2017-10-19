@@ -1,34 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bazel 0.4 doesn't build on Darwin
-Date: Thu, 19 Oct 2017 20:44:24 +0000
-Message-ID: <30590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musl: 1.1.16 -> 1.1.17, build with stack protector
+Date: Thu, 19 Oct 2017 21:11:22 +0000
+Message-ID: <30591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30590
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30591
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-We didn't have it working before TensorFlow started to build from source, but we need it now to fix TensorFlow on Darwin. Unfortunately I don't have a Mac so I can't tackle this problem efficiently. Current error on Hydra:
-```
-🍃  Building Bazel from scratch......./usr/bin/xcrun clang -fobjc-arc -framework CoreServices -framework Foundation -o /private/tmp/nix-build-bazel-0.4.5.drv-0/bazel_6mTHoLID/archive/_embedded_binaries/xcode-locator tools/osx/xcode_locator.m
-xcode-select: error: no developer tools were found at '/Applications/Xcode.app', and no install could be requested (perhaps no UI is present), please install manually from 'developer.apple.com'.
-/nix/store/ncvjpvcpsixl8vx2g8nm71m25xyhx67w-stdenv-darwin/setup: line 1055: ./output/bazel: No such file or directory
-```
-How should this be fixed?
+Release notes:
+http://www.openwall.com/lists/musl/2017/10/19/1
 
-Worst case I'll retain TensorFlow binary packages specially for Darwin.
+###### Things done
 
-### Steps to reproduce
-
-1. `nix-build -A bazel_0_4`
-
-## Technical details
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`) 9a84b52c931ab4e419adb29e04877dd5e41a2f77
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30590
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30591
+base-commit: acd80042a475f2b44dd2adc54e75f3f294ede1f1
