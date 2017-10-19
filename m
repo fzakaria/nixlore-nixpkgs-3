@@ -1,15 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uftp: 4.9.3 -> 4.9.4
-Date: Thu, 19 Oct 2017 14:29:40 +0000
-Message-ID: <30575.closed.1508423380@nixpkgs.nixlore.dev>
-In-Reply-To: <30575@nixpkgs.nixlore.dev>
-References: <30575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.python-fontconfig: init at 0.5.1
+Date: Thu, 19 Oct 2017 14:45:17 +0000
+Message-ID: <30576.c337930933@nixpkgs.nixlore.dev>
+In-Reply-To: <30576@nixpkgs.nixlore.dev>
+References: <30576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30575
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30576#issuecomment-337930933
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You can set up a cache with
+```
+    fontsConf = pkgs.makeFontsCache {
+      fontDirectories = [
+        "${pkgs.ghostscript}/share/ghostscript/fonts"
+      ];
+    };
+```
+and
+```
+export FONTCONFIG_FILE=${fontsConf}
+```
+or just disable the test.
