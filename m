@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update CODEOWNERS to use darwin-maintainers team
-Date: Thu, 19 Oct 2017 21:37:50 +0000
-Message-ID: <30341.merged.1508449070@nixpkgs.nixlore.dev>
-In-Reply-To: <30341@nixpkgs.nixlore.dev>
-References: <30341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pysc2: init at 1.2
+Date: Thu, 19 Oct 2017 21:41:12 +0000
+Message-ID: <30552.c338046125@nixpkgs.nixlore.dev>
+In-Reply-To: <30552@nixpkgs.nixlore.dev>
+References: <30552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30341
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30552#issuecomment-338046125
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c43d2a9198503f8c57e9a7a223a077d2a718df1.
+@FRidh yes, i intend on maintaining these packages. i've added myself to the maintainers list and marked myself as each package's maintainer accordingly.
