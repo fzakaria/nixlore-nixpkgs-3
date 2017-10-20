@@ -1,39 +1,33 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: system-config-printer can't find urllib3
-Date: Fri, 20 Oct 2017 02:57:01 +0000
-Message-ID: <30596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] root: 6.10.04 -> 6.10.08
+Date: Fri, 20 Oct 2017 03:19:29 +0000
+Message-ID: <30597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30596
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30597
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I have system-config-printer installed via home-manager yet when I try to launch it, I get
-```~
-Traceback (most recent call last):
-  File "/nix/store/n98kgmh96iljgr4dw9x9r1qpnclvnlwh-system-config-printer-1.5.9/share/system-config-printer/system-config-printer.py", line 77, in <module>
-    import cupshelpers
-  File "/nix/store/n98kgmh96iljgr4dw9x9r1qpnclvnlwh-system-config-printer-1.5.9/lib/python3.6/site-packages/cupshelpers/__init__.py", line 60, in <module>
-    from . import openprinting
-  File "/nix/store/n98kgmh96iljgr4dw9x9r1qpnclvnlwh-system-config-printer-1.5.9/lib/python3.6/site-packages/cupshelpers/openprinting.py", line 22, in <module>
-    import requests, urllib.request, urllib.parse, urllib.error, platform, threading, tempfile, traceback
-  File "/nix/store/vj59nc1fbpxkf8br1jzaa42vslki5wcw-python3.6-requests-2.18.4/lib/python3.6/site-packages/requests/__init__.py", line 43, in <module>
-    import urllib3
-ModuleNotFoundError: No module named 'urllib3'
-```
-though requests appear in the package
-```
-  pythonPath = with pythonPackages;
-    [ pycups pycurl dbus-python pygobject3 requests pycairo pysmbc ];
-```
-## Technical details
-nixos-version=18.03.git.3999ff9 (Impala)
-nix version: nix-env (Nix) 1.11.15
-Nixpkgs version: "18.03.git.8bed062ba0"
-sandboxing disabled
+###### Motivation for this change
+
+Upgrade to the latest production release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30596
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30597
+base-commit: 5da5af56e11ea26841d0c3226dc27c0dc720b3c9
