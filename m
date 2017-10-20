@@ -1,47 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python.pkgs.rivet: add bindings for rivet
-Date: Fri, 20 Oct 2017 12:44:26 +0000
-Message-ID: <30606.patch.985f0ce15dc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python.pkgs.buildPythonPackage: do not pass attributes that stdenv.mkDerivation does not use
+Date: Fri, 20 Oct 2017 12:44:27 +0000
+Message-ID: <30606.patch.209ee2f20f10@nixpkgs.nixlore.dev>
 In-Reply-To: <30606@nixpkgs.nixlore.dev>
 References: <30606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30606/commits/985f0ce15dc1e19a200959450dff8add32bdeac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30606/commits/209ee2f20f10bd9cd895b7e2df5161c163233365
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/physics/rivet/default.nix | 2 --
- pkgs/top-level/python-packages.nix                   | 4 ++++
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ .../development/interpreters/python/mk-python-derivation.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
-index 454c868dfcd2..3e80e5758522 100644
---- a/pkgs/development/libraries/physics/rivet/default.nix
-+++ b/pkgs/development/libraries/physics/rivet/default.nix
-@@ -11,8 +11,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 18d59d2189fa..b7327706d246 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -54,11 +54,12 @@ if disabled
+ then throw "${name} not supported for interpreter ${python.executable}"
+ else
  
-   postPatch = "patchShebangs ./src/Analyses/cat_with_lines";
+-python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled" "checkInputs" "pythonModule"] // {
++python.stdenv.mkDerivation (builtins.removeAttrs attrs [
++    "disabled" "checkInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts"
++  ] // {
  
--  pythonPath = []; # python wrapper support
--
-   patches = [
-     ./darwin.patch # configure relies on impure sw_vers to -Dunix
-   ];
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5e80a375524..e27065d19732 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17200,6 +17200,10 @@ in {
+   name = namePrefix + name;
  
-   readme_renderer = callPackage ../development/python-modules/readme_renderer { };
+-  inherit pythonPath;
  
-+  rivet = disabledIf isPy3k (toPythonModule (pkgs.rivet.override {
-+    python2 = python;
-+  }));
-+
-   rjsmin = callPackage ../development/python-modules/rjsmin { };
- 
-   pysolr = buildPythonPackage rec {
+   buildInputs = [ wrapPython ] ++ buildInputs ++ pythonPath
+     ++ [ (ensureNewerSourcesHook { year = "1980"; }) ]
