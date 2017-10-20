@@ -1,15 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: init at 0.1.1
-Date: Fri, 20 Oct 2017 15:40:34 +0000
-Message-ID: <30598.c338243264@nixpkgs.nixlore.dev>
-In-Reply-To: <30598@nixpkgs.nixlore.dev>
-References: <30598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] szip: 2.1 -> 2.1.1
+Date: Fri, 20 Oct 2017 15:41:23 +0000
+Message-ID: <30611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30598#issuecomment-338243264
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30611
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It only happens when evaling the tarball for darwin, so I guess `cc.libc` is not uniform across all the archs. You can try using `getDev stdenv.cc.libc` or `stdenv.cc.libc_dev` (the same thing), they should be more robust than accessing `.dev` directly.
+###### Motivation for this change
+
+Version 2.1 is not available anymore upstream. Replaced by version 2.1.1
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30611
+base-commit: ae8d9cbf71b0994f8be1642269bd9b84fdd094b7
