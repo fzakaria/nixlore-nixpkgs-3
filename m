@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway: 0.13.0 -> 0.14.0
-Date: Fri, 20 Oct 2017 07:57:03 +0000
-Message-ID: <30493.c338134718@nixpkgs.nixlore.dev>
-In-Reply-To: <30493@nixpkgs.nixlore.dev>
-References: <30493@nixpkgs.nixlore.dev>
+Subject: Re: Patches for WPA/WPA2 KRACK
+Date: Fri, 20 Oct 2017 08:49:20 +0000
+Message-ID: <30466.c338146514@nixpkgs.nixlore.dev>
+In-Reply-To: <30466@nixpkgs.nixlore.dev>
+References: <30466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30493#issuecomment-338134718
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30466#issuecomment-338146514
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus Perhaps something is wrong with your setup. If not using your patch:
-> If I enable it and remove everything I have that is XMonad and XServer related, I land on a plain tty1 prompt upon reboot.
-I log in, I say sway and it complains about X not running.
-
-If you disable xserver, then your should add `hardware.opengl.enable = true;` to your config. But actually you don't need to disable xserver and xmonad to test sway. Just switch to console tty, login and run sway command.
+[wpa_supplicant 2.6 has been released on 2016-10-02](https://w1.fi/cgit/hostap/plain/wpa_supplicant/ChangeLog), are there any plans to land this on NixOS 17.09? Would it be worth opening a new issue?
