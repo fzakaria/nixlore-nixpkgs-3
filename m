@@ -1,15 +1,17 @@
-From: "cbarrett" <cbarrett@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] linuxkit-builder
-Date: Thu, 19 Oct 2017 22:09:46 +0000
-Message-ID: <29628.c338052129@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2017 02:19:03 +0000
+Message-ID: <29628.c338087606@nixpkgs.nixlore.dev>
 In-Reply-To: <29628@nixpkgs.nixlore.dev>
 References: <29628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29628#issuecomment-338052129
-X-GitHub-Login: cbarrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29628#issuecomment-338087606
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI I gave this a try today and was running into a puzzling error that /Users/cbarrett/default.nix did not exist. I can provide full logs later tonight. I also saw a warning about a nix-daemon related group being missing (had to turn that off).
+@LnL7, I think my issue has to do with file permissions or similar. I've been successful using [this config](https://github.com/yurrriq/dotfiles/blob/4e09c142ffac4ec5903a94b57bcd26421df2128b/darwin-configuration.nix#L379-L382) and the following permissions. I'll have to check the setup on my work machine.
+
+> -rw------- 1 mohacker 1.7K Mar 13  2017 /Users/mohacker/.ssh/docker_rsa
