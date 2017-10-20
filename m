@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.django: make gdal support optional
-Date: Fri, 20 Oct 2017 07:45:51 +0000
-Message-ID: <30254.merged.1508485551@nixpkgs.nixlore.dev>
-In-Reply-To: <30254@nixpkgs.nixlore.dev>
-References: <30254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Rust 1.20.0
+Date: Fri, 20 Oct 2017 10:38:24 +0000
+Message-ID: <30088.c338171345@nixpkgs.nixlore.dev>
+In-Reply-To: <30088@nixpkgs.nixlore.dev>
+References: <30088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30254
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#issuecomment-338171345
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f43dd3b3b944c8a236b42e87eac67aae7e62407.
+It's working but programs who depend one git are still problematic. The issue is that the .cargo/config should contain an override for all the targets.
+
+Is it acceptable for now to mark all these packages as broken and move on?
