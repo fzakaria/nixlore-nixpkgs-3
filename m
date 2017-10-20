@@ -1,17 +1,17 @@
-From: "janisozaur" <janisozaur@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: init at 0.1.1
-Date: Fri, 20 Oct 2017 10:12:12 +0000
-Message-ID: <30409.c338165897@nixpkgs.nixlore.dev>
-In-Reply-To: <30409@nixpkgs.nixlore.dev>
-References: <30409@nixpkgs.nixlore.dev>
+Subject: Re: Patches for WPA/WPA2 KRACK
+Date: Fri, 20 Oct 2017 11:14:08 +0000
+Message-ID: <30466.c338177999@nixpkgs.nixlore.dev>
+In-Reply-To: <30466@nixpkgs.nixlore.dev>
+References: <30466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30409#issuecomment-338165897
-X-GitHub-Login: janisozaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30466#issuecomment-338177999
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice to see this merged! You may want to update the list here: https://github.com/OpenRCT2/OpenRCT2#2-downloading-the-game-pre-built
+D'Oh! I meant *2.7* which clearly is not out yet... I even copy-pasted the 2016 date!
 
-The other PR, https://github.com/NixOS/nixpkgs/pull/16685, had some `innoextract`-based package to automatically fetch the assets from https://gog.com, any chance of reviving this?
+Apologies.
