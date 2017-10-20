@@ -1,33 +1,40 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "Guillaume Bouchard" <guillaum.bouchard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] szip: 2.1 -> 2.1.1
-Date: Fri, 20 Oct 2017 15:41:23 +0000
-Message-ID: <30611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] szip: 2.1 -> 2.1.1
+Date: Fri, 20 Oct 2017 15:41:24 +0000
+Message-ID: <30611.patch.43b1fb05c1a6@nixpkgs.nixlore.dev>
+In-Reply-To: <30611@nixpkgs.nixlore.dev>
+References: <30611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30611/commits/43b1fb05c1a6fd9012455caded31c8ca274c6808
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version 2.1 is not available anymore upstream. Replaced by version 2.1.1
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Version bump because version 2.1 is now unavailable on the official
+source, replaced by version 2.1.1.
 ---
+ pkgs/development/libraries/szip/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30611
-base-commit: ae8d9cbf71b0994f8be1642269bd9b84fdd094b7
+diff --git a/pkgs/development/libraries/szip/default.nix b/pkgs/development/libraries/szip/default.nix
+index 2ad2ed55d7c0..b74c58a2e38c 100644
+--- a/pkgs/development/libraries/szip/default.nix
++++ b/pkgs/development/libraries/szip/default.nix
+@@ -1,10 +1,11 @@
+ { stdenv, fetchurl }:
+     
+-stdenv.mkDerivation {
+-  name = "szip-2.1";
++stdenv.mkDerivation rec {
++  name = "szip-${version}";
++  version = "2.1.1";
+   src = fetchurl {
+-    url = ftp://ftp.hdfgroup.org/lib-external/szip/2.1/src/szip-2.1.tar.gz;
+-    sha256 = "1vym7r4by02m0yqj10023xyps5b21ryymnxb4nb2gs32arfxj5m8";
++    url = "ftp://ftp.hdfgroup.org/lib-external/szip/${version}/src/szip-${version}.tar.gz";
++    sha256 = "1a8415a7xifagb22aq9dmy7b2s5l0y6diany3b4qigylw6adlzc9";
+   };
+ 
+   meta = {
