@@ -1,15 +1,16 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam no longer works
-Date: Fri, 20 Oct 2017 08:25:50 +0000
-Message-ID: <30599.c338141098@nixpkgs.nixlore.dev>
-In-Reply-To: <30599@nixpkgs.nixlore.dev>
-References: <30599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Libabc: add new libabc package
+Date: Fri, 20 Oct 2017 08:39:43 +0000
+Message-ID: <30566.c338144349@nixpkgs.nixlore.dev>
+In-Reply-To: <30566@nixpkgs.nixlore.dev>
+References: <30566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30599#issuecomment-338141098
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30566#issuecomment-338144349
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't seen `pinned_libs_*` before; it seems like some new feature from Steam. I'll investigate.
+I prefer the combined version since the project is otherwise build twice.
+We prefer shared libraries in nixpkgs. By using `outputs = ["out" "dev" "lib"];` the package can be splitted further to not include the executable. `enableParallelBuilding` did not had an effect in the build - it still used `-j1`. The maintainer thing was just a copy'n'paste error in doubt we can keep both. We can use an alias in `pkgs/top-level/aliases.nix` to link `abc-verifier` to `abc`.
