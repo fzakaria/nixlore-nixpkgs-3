@@ -1,15 +1,18 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rust 1.20.0
-Date: Fri, 20 Oct 2017 12:36:39 +0000
-Message-ID: <30088.c338194350@nixpkgs.nixlore.dev>
-In-Reply-To: <30088@nixpkgs.nixlore.dev>
-References: <30088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Qt4: Fix Darwin build
+Date: Fri, 20 Oct 2017 16:09:14 +0000
+Message-ID: <30238.c338251151@nixpkgs.nixlore.dev>
+In-Reply-To: <30238@nixpkgs.nixlore.dev>
+References: <30238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30088#issuecomment-338194350
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30238#issuecomment-338251151
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once we have https://github.com/alexcrichton/cargo-vendor/pull/53 it will be easier to generate the .cargo/config and store it alongside the vendor output
+~~I may need to add fix-darwin-frameworks as a build step to fix potential cf issues. 
+Currently experiencing problems with pyqt4 segfaulting since qt / python use different cfs since the `fixDarwinFrameworks` hook only seems to operate on .dylib not contents of  .framework~~
+
+Turns out to just be a configuration issue on my end.
