@@ -1,37 +1,33 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi: 1.4.1 -> 1.4.2
-Date: Fri, 20 Oct 2017 21:53:56 +0000
-Message-ID: <30621.patch.41cd1df3b287@nixpkgs.nixlore.dev>
-In-Reply-To: <30621@nixpkgs.nixlore.dev>
-References: <30621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxinator: 0.9.0 -> 0.10.0
+Date: Fri, 20 Oct 2017 22:03:33 +0000
+Message-ID: <30622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30621/commits/41cd1df3b2876e678d1c23ceb84feef8542f2887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30622
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rofi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
-index 1e8320d75a3c..bdf14c03bcc2 100644
---- a/pkgs/applications/misc/rofi/default.nix
-+++ b/pkgs/applications/misc/rofi/default.nix
-@@ -4,12 +4,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.4.1";
-+  version = "1.4.2";
-   name = "rofi-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/DaveDavenport/rofi/releases/download/${version}/${name}.tar.gz";
--    sha256 = "19x11s71q24gjdnsjf1ar6raq1drav7qp3nzjkw8qajpgvjrxwcn";
-+    sha256 = "0ys7grazqz5hw3nx2393df54ykcd5gw0zn66kik5fvzijpg3qfcx";
-   };
- 
-   preConfigure = ''
+Update tmuxinator to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30622
+base-commit: 1d317bd84a13f73f0f05346dca6c048896aa91d0
