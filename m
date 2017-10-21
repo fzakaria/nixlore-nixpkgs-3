@@ -1,31 +1,15 @@
-From: "David Izquierdo" <david@izquierdofernandez.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] steam-runtime-wrapped: switch curl to use gnutls
-Date: Sat, 21 Oct 2017 14:34:01 +0000
-Message-ID: <30653.patch.92801e773009@nixpkgs.nixlore.dev>
-In-Reply-To: <30653@nixpkgs.nixlore.dev>
-References: <30653@nixpkgs.nixlore.dev>
+Subject: Re: Cask install doesn't install deps already installed by nix
+Date: Sat, 21 Oct 2017 14:36:48 +0000
+Message-ID: <30567.c338407029@nixpkgs.nixlore.dev>
+In-Reply-To: <30567@nixpkgs.nixlore.dev>
+References: <30567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30653/commits/92801e7730097bcdca781dcb61a6b10a91339753
-X-GitHub-Login: DIzFer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30567#issuecomment-338407029
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/runtime-wrapped.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/games/steam/runtime-wrapped.nix b/pkgs/games/steam/runtime-wrapped.nix
-index 4c3faa074187..73c010d645fa 100644
---- a/pkgs/games/steam/runtime-wrapped.nix
-+++ b/pkgs/games/steam/runtime-wrapped.nix
-@@ -26,7 +26,7 @@ let
-     xlibs.libICE
-     gnome2.GConf
-     freetype
--    curl
-+    (curl.override { gnutlsSupport = true; sslSupport = false; })
-     nspr
-     nss
-     fontconfig
+This was embarrassing. This wasn't an issue with Cask. Cask isn't installing request because it's already installed and doesn't need it. The no such file or directory is due to a broken shebang in buttercup that I install with cask (therefore it can't be fixed by nix). I've put a pull request here to resolve this issue. https://github.com/jorgenschaefer/emacs-buttercup/pull/117
