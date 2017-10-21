@@ -1,16 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] browserpass: init at 1.0.2
-Date: Tue, 17 Oct 2017 13:46:36 +0000
-Message-ID: <24803.c337236661@nixpkgs.nixlore.dev>
-In-Reply-To: <24803@nixpkgs.nixlore.dev>
-References: <24803@nixpkgs.nixlore.dev>
+Subject: Re: closure size: network-manager module pulls in nm-applet
+Date: Sat, 21 Oct 2017 14:58:41 +0000
+Message-ID: <24860.c338408395@nixpkgs.nixlore.dev>
+In-Reply-To: <24860@nixpkgs.nixlore.dev>
+References: <24860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24803#issuecomment-337236661
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24860#issuecomment-338408395
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel @pajowu 
-This is still not resolved, browserpass does not work for me on the most recent firefox package in NixOS 17.09
+Caused by a transitive dependency from one or more of these https://github.com/NixOS/nixpkgs/blob/ff3fd1027c276d54215986cd7e82b3a2037df6f3/nixos/modules/services/networking/networkmanager.nix#L130-L134
