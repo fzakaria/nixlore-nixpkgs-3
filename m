@@ -1,37 +1,47 @@
-From: "jmitchell" <jmitchell@users.noreply.github.com>
+From: "Jacob Mitchell" <jacob.mitchell@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vault: 0.8.1 -> 0.8.3
-Date: Sat, 21 Oct 2017 20:54:19 +0000
-Message-ID: <30664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vault: 0.8.1 -> 0.8.3
+Date: Sat, 21 Oct 2017 20:54:20 +0000
+Message-ID: <30664.patch.57b27f286775@nixpkgs.nixlore.dev>
+In-Reply-To: <30664@nixpkgs.nixlore.dev>
+References: <30664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30664/commits/57b27f2867758110e03911a2821194735f537062
 X-GitHub-Login: jmitchell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-v0.8.1 doesn't support the `kv` backend described in the [mount a backend](https://www.vaultproject.io/intro/getting-started/secret-backends.html#mount-a-backend) documentation. After upgrading to 0.8.3 the new feature works as expected.
-
-The `mkdir -p` addition is necessary because of [this upstream change](https://github.com/hashicorp/vault/pull/3288).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip --against b591b5cf5b4c1684404bfacb04b8449eb651c378"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/vault/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-cc @rushmorem @offline @pradeepchhetri
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30664
-base-commit: 2f3786e7ef1b246988136089b63d922f627aa7bc
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index 7ca4d8bd1c17..bfb0dd11b8ed 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
+@@ -9,13 +9,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   name = "vault-${version}";
+-  version = "0.8.1";
++  version = "0.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    sha256 = "19y688nvi0vr7cdnaa5sy2m65xicjwi5qgkgzyjvb7r3zb0dnli1";
++    sha256 = "1dcmqbcdkj42614am2invb6wf8v29z4sp4d354a4d83rwhyb0qly";
+   };
+ 
+   nativeBuildInputs = [ go gox removeReferencesTo ];
+@@ -27,6 +27,8 @@ in stdenv.mkDerivation rec {
+     mkdir -p src/github.com/hashicorp
+     ln -s $(pwd) src/github.com/hashicorp/vault
+ 
++    mkdir -p .git/hooks
++
+     GOPATH=$(pwd) make
+   '';
+ 
