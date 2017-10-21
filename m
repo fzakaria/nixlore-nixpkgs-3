@@ -1,56 +1,48 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "krofek" <krofek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] putty: 0.67 -> 0.70
-Date: Sat, 21 Oct 2017 16:18:12 +0000
-Message-ID: <30658.patch.0d93d79167aa@nixpkgs.nixlore.dev>
-In-Reply-To: <30658@nixpkgs.nixlore.dev>
-References: <30658@nixpkgs.nixlore.dev>
+Subject: Teamviewer daemon not running
+Date: Sat, 21 Oct 2017 16:39:24 +0000
+Message-ID: <30659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30658/commits/0d93d79167aabb314ee633416cc3c824d0098244
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30659
+X-GitHub-Login: krofek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+ use stable src URL and add a mirror
----
- .../networking/remote/putty/default.nix         | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
-index 6b765a0c9f16..4c1ddcef5cc8 100644
---- a/pkgs/applications/networking/remote/putty/default.nix
-+++ b/pkgs/applications/networking/remote/putty/default.nix
-@@ -1,12 +1,16 @@
--{ stdenv, fetchurl, ncurses, gtk2, pkgconfig, autoconf, automake, perl, halibut, libtool }:
-+{ stdenv, fetchurl, autoconf, automake, pkgconfig, libtool
-+, gtk2, halibut, ncurses, perl }:
- 
- stdenv.mkDerivation rec {
--  version = "0.67";
-+  version = "0.70";
-   name = "putty-${version}";
- 
-   src = fetchurl {
--    url = "http://the.earth.li/~sgtatham/putty/latest/${name}.tar.gz";
--    sha256 = "0isak6dy5vmfzf9ckcq6jvhgrn3xfmfcmziaa7g2jqm4x1c286c0";
-+    urls = [
-+      "https://the.earth.li/~sgtatham/putty/${version}/${name}.tar.gz"
-+      "ftp://ftp.wayne.edu/putty/putty-website-mirror/${version}/${name}.tar.gz"
-+    ];
-+    sha256 = "1gmhwwj1y7b5hgkrkxpf4jddjpk9l5832zq5ibhsiicndsfs92mv";
-   };
- 
-   preConfigure = ''
-@@ -19,8 +23,9 @@ stdenv.mkDerivation rec {
-     cd unix
-   '';
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ gtk2 ncurses autoconf automake perl halibut libtool ];
-+  nativeBuildInputs = [ autoconf automake halibut libtool perl pkgconfig ];
-+  buildInputs = [ gtk2 ncurses ];
-+  enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
-     description = "A Free Telnet/SSH Client";
+> services.teamviewer.enable = true
+
+Latest teamviewer installed correctly but I keep on recieving Teamviewer daemon is not running error upon running the gui.
+The service is running correctly: systemctl status teamviewerd (active -> running).
+
+> teamviewerd.service - TeamViewer remote control daemon
+   Loaded: loaded (/nix/store/2d17ncldgqss252yayd5zrkl28mbr3gz-unit-teamviewerd.service/teamviewerd.service; enabled; vendor preset: enabled)
+   Active: active (running) since Sat 2017-10-21 18:03:18 CEST; 31min ago
+  Process: 9029 ExecStart=/nix/store/9pcp93zh8zad22rc2gvsv12gls67hy1y-teamviewer-12.0.85001/bin/teamviewerd -d (code=exited, status=0/SUCCESS)
+  Process: 9027 ExecStartPre=/nix/store/zmh1jdi1nl93axj06c0l0y8k80zc2axj-unit-script/bin/teamviewerd-pre-start (code=exited, status=0/SUCCESS)
+ Main PID: 9031 (teamviewerd)
+    Tasks: 16 (limit: 4915)
+   CGroup: /system.slice/teamviewerd.service
+           └─9031 /nix/store/9pcp93zh8zad22rc2gvsv12gls67hy1y-teamviewer-12.0.85001/bin/teamviewerd -d
+Oct 21 18:03:18 krofox systemd[1]: Starting TeamViewer remote control daemon...
+Oct 21 18:03:18 krofox systemd[1]: teamviewerd.service: PID file /run/teamviewerd.pid not readable (yet?) after start: No such file or directory
+Oct 21 18:03:18 krofox systemd[1]: Started TeamViewer remote control daemon.
+
+The version is newer than in the nixpkgs since I tried updating to a newer version to see if the error persists.
+Is anyone else running into this issue?
+
+### Steps to reproduce
+
+services.teamviewer.enable = true;
+
+## Technical details
+
+* System: 18.03.git.dddd31d (Impala)
+* Nix version:  1.11.15
+* Nixpkgs version: 18.03.git.dddd31d56bM
+* Sandboxing enabled: build-use-sandbox = false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30659
