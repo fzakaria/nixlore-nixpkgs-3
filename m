@@ -1,31 +1,36 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xosview2: init at 2.2.2
-Date: Sat, 21 Oct 2017 05:27:18 +0000
-Message-ID: <30629.rc146097202@nixpkgs.nixlore.dev>
-In-Reply-To: <30629.patch.5bc4ef873717@nixpkgs.nixlore.dev>
-References: <30629@nixpkgs.nixlore.dev> <30629.patch.5bc4ef873717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] redshift: allow using geoclue2 as the location provider
+Date: Sat, 21 Oct 2017 05:30:19 +0000
+Message-ID: <30634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30629#discussion_r146097202
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30634
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xosview2/default.nix b/pkgs/tools/X11/xosview2/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +      Since xosview renders all graphics with core X11 drawing methods, you can
-> +      run it on one machine and display it on another. This works even if your
-> +      other host is an operating system not running an X server inside a
-> +      virtual machine running on a physically different host. If you can
-> +      connect to it on a network, then you can popup an xosview instance and
-> +      monitor what is going on.
-> +    '';
+###### Motivation for this change
+This means it will pick up your location automatically, rather than requiring you to manually enter latitude and longitude. Useful if you're travelling or just lazy.
 
-As mentioned at https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes, `description` should be a short one line description, so maybe just the first sentence:
+Two questions:
+- Should the provider option be an enum? Currently there are only two options given by redshift, but accepting any string is a bit more "forwards-compatible" at the cost of discoverability.
+- I think "geoclue2" should really be the default provider - that will provide good behaviour for most people out of the box. But that would break existing configs which set latitude and longitude (that would conflict with the new default provider). Thoughts?
 
-    description = "Lightweight program that gathers information from your operating system and displays it in graphical form";
+###### Things done
 
-You could additionally put the whole thing under `longDescription` if you'd like to.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30634
+base-commit: b3b9ff4ba5e9e12f4111e1e37d9c0454f0388483
