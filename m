@@ -1,34 +1,35 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "hhomar" <hhomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cask install doesn't install deps already installed by nix
-Date: Sat, 21 Oct 2017 15:04:20 +0000
-Message-ID: <30567.c338408772@nixpkgs.nixlore.dev>
-In-Reply-To: <30567@nixpkgs.nixlore.dev>
-References: <30567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-themes-standard: 3.22.1 -> 3.22.3
+Date: Sat, 21 Oct 2017 15:21:10 +0000
+Message-ID: <30655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30567#issuecomment-338408772
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30655
+X-GitHub-Login: hhomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because buttercup is installed by cask in the project's dir and not by nix.
-Maybe buttercup can be installed by nix. I don't know if Cask would find
-the script then. But I think it would.
+###### Motivation for this change
 
-But I'm also not interested to have buttercup as part of my global
-environment.
+This update fixes an issue with the Adwaita-dark theme:
 
-On Sat, 21 Oct 2017, 17:00 vyp, <notifications@github.com> wrote:
+https://git.gnome.org/browse/gnome-themes-standard/commit/?id=ae703a57261c26ad9f7dd328fd110046a7456bbd
 
-> I wondering if maybe fixupPhase for patching shebangs is a better
-> solution, and why it doesn't already fix it.
->
-> —
-> You are receiving this because you modified the open/close state.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/30567#issuecomment-338408513>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAcMko8ijamPXiwp0X-08q-NSlwKfBu3ks5sugcDgaJpZM4P-vzT>
-> .
->
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30655
+base-commit: a86fe917b947acf18cf8c630c55f877389fa6fad
