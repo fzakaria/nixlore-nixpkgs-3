@@ -1,113 +1,201 @@
 From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unified-remote: init at 3.6.0.745
-Date: Sat, 21 Oct 2017 22:19:57 +0000
-Message-ID: <30668.patch.cc134420bee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/unified-remote: create service
+Date: Sat, 21 Oct 2017 22:19:58 +0000
+Message-ID: <30668.patch.50bbd596597a@nixpkgs.nixlore.dev>
 In-Reply-To: <30668@nixpkgs.nixlore.dev>
 References: <30668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30668/commits/cc134420bee1a065668b028e2ffeb00f1294238d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30668/commits/50bbd596597ad88d2a1d40f0ae87256021d2f2ed
 X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/unified-remote/default.nix | 74 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 +
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/servers/unified-remote/default.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/web-apps/unified-remote.nix      | 123 ++++++++++++++++++
+ nixos/tests/unified-remote.nix                |  32 +++++
+ 3 files changed, 156 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/unified-remote.nix
+ create mode 100644 nixos/tests/unified-remote.nix
 
-diff --git a/pkgs/servers/unified-remote/default.nix b/pkgs/servers/unified-remote/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 6f00a97dd3ff..0b1f8773c0a5 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -606,6 +606,7 @@
+   ./services/web-apps/tt-rss.nix
+   ./services/web-apps/selfoss.nix
+   ./services/web-apps/quassel-webserver.nix
++  ./services/web-apps/unified-remote.nix
+   ./services/web-servers/apache-httpd/default.nix
+   ./services/web-servers/caddy.nix
+   ./services/web-servers/fcgiwrap.nix
+diff --git a/nixos/modules/services/web-apps/unified-remote.nix b/nixos/modules/services/web-apps/unified-remote.nix
 new file mode 100644
-index 000000000000..bcd14c571cf1
+index 000000000000..85ec1e6689b1
 --- /dev/null
-+++ b/pkgs/servers/unified-remote/default.nix
-@@ -0,0 +1,74 @@
-+{ pkgs
-+, stdenv
-+, dpkg
-+, patchelf
-+, makeWrapper
-+, fetchurl
-+, bluez
-+, libX11
-+, libXtst
++++ b/nixos/modules/services/web-apps/unified-remote.nix
+@@ -0,0 +1,123 @@
++{ config, pkgs, lib, ... }:
 +
-+# Unified Remote's download page only provides the latest.
-+#
-+#  Pass in the version and sha256 to allow easy overriding on updates
-+#  without waiting for nixpkgs to propagate the changes.
-+, pkgVersion ? "3.6.0.745"
-+, pkgSha256 ? "92c1c8828bc9337fa84036cda8a880ed913b81e12a10a8835d034367af2f75a6"
-+
-+, ... }:
-+
-+
-+assert stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux";
++with lib;
 +
 +let
-+  arch = if stdenv.system == "i686-linux"
-+    then "x86"
-+    else "x64";
++
++  cfg = config.services.unified-remote;
++  remotesPath = "${cfg.stateDir}/remotes";
++
 +in
 +
-+stdenv.mkDerivation {
-+  name = "unified-remote-${pkgVersion}";
-+  src = fetchurl {
-+    url = "https://www.unifiedremote.com/download/linux-${arch}-deb";
-+    sha256 = pkgSha256;
++{
++  options = {
++    services.unified-remote = {
++
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        example = true;
++        description = ''
++          Whether to enable Unified Remote server.
++          Set this along with <code>openFirewall</code>.
++        '';
++      };
++
++      stateDir = mkOption {
++        type = types.path;
++        default = "/var/lib/unified-remote";
++        description = "Path to the state directory.";
++      };
++
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Open the firewall. This should be set else Unified Remote cannot be used.";
++      };
++
++      remotesPort = mkOption {
++        type = types.int;
++        default = 9512;
++        description = "TCP port to access the remotes. Only configures the firewall.";
++      };
++
++      discoveryPort = mkOption {
++        type = types.int;
++        default = 9511;
++        description = "UDP port for autodiscovery. Only configures the firewall.";
++      };
++
++      webPort = mkOption {
++        type = types.int;
++        default = 9510;
++        description = "TCP port for the web server. Only configures the firewall.";
++      };
++
++      pkg = mkOption {
++        type = types.package;
++        default = pkgs.unified-remote;
++        description = "The Unified Remote derivation to use.";
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = "unified-remote";
++        description = "The user to run Unified Remote as.";
++      };
++
++      uinputGroup = mkOption {
++        type = types.str;
++        default = "uinput";
++        description = "The group to enable access to /dev/uinput";
++      };
++
++    };
 +  };
 +
-+  nativeBuildInputs = [ dpkg patchelf makeWrapper ];
-+  buildInputs = [ bluez libX11 ];
++  config = mkMerge [
 +
-+  buildCommand = ''
-+    mkdir -p $out
-+    dpkg -x $src $out
-+    mv $out/opt/urserver $out/bin
-+    rmdir $out/opt
-+    mv $out/bin/urserver-autostart.desktop $out/usr/share/applications
++    (mkIf cfg.enable {
++      boot.kernelModules = [ "uinput" ];
 +
-+    for name in urserver urserver-autostart; do
-+      path=$out/usr/share/applications/$name.desktop
-+      substituteInPlace "$path" --replace /opt/urserver $out/bin
-+    done
++      services.udev.extraRules = ''
++        KERNEL=="uinput", GROUP="${cfg.uinputGroup}", MODE="0660", TAG+="unified-remote"
++      '';
 +
-+    patchelf \
-+      --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-+      $out/bin/urserver
++      users.users."${cfg.user}" = {
++        extraGroups = [ cfg.uinputGroup ];
++        isSystemUser = true;
++        home = cfg.stateDir;
++        createHome = true;
++      };
 +
-+    mkdir $out/lib
++      users.groups = builtins.listToAttrs [
++        { name = cfg.uinputGroup; value = {}; }
++      ];
 +
-+    ln -s "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc ]}/libstdc++.so.6" $out/lib/
-+    ln -s "${stdenv.lib.makeLibraryPath [ bluez ]}/libbluetooth.so.3" $out/lib/
-+    ln -s "${stdenv.lib.makeLibraryPath [ libX11 ]}/libX11.so.6" $out/lib
-+    ln -s "${stdenv.lib.makeLibraryPath [ libXtst ]}/libXtst.so.6" $out/lib
++      systemd.services.unified-remote = {
++        enable = true;
++        description = "Unified Remote server";
++        wantedBy = [ "multi-user.target" ];
++        path = [ pkgs.unified-remote pkgs.rsync ];
++        serviceConfig.User = cfg.user;
++        serviceConfig.Type = "forking";
++        serviceConfig.PIDFile = "${cfg.stateDir}/pid";
++        script = ''
++          rsync --chmod=D0700,F0600 -r --delete "${pkgs.unified-remote}/bin/remotes/" "${remotesPath}"
++          urserver \
++            --daemon \
++            --pidfile "${cfg.stateDir}"/pid \
++            --remotes "${remotesPath}"
++        '';
++      };
 +
-+    wrapProgram $out/bin/urserver --prefix LD_LIBRARY_PATH : $out/lib
++    })
 +
-+  '';
++    (mkIf cfg.openFirewall {
++      networking.firewall.allowedTCPPorts = [ cfg.remotesPort cfg.webPort ];
++      networking.firewall.allowedUDPPorts = [ cfg.remotesPort cfg.discoveryPort ];
++    })
 +
-+  meta = with stdenv.lib; {
-+    homepage = https://www.unifiedremote.com;
-+    description = "Turn your smartphone into a universal remote control";
-+    license = licenses.unfree;
-+    maintainers = [ maintainers.badi ];
-+    platforms = platforms.unix;
-+  };
++    ];
 +
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a961dd1ce00..810c66ce268d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12011,6 +12011,8 @@ with pkgs;
- 
-   unifi = callPackage ../servers/unifi { };
- 
-+  unified-remote = callPackage ../servers/unified-remote {};
+diff --git a/nixos/tests/unified-remote.nix b/nixos/tests/unified-remote.nix
+new file mode 100644
+index 000000000000..6bb1512ac3cb
+--- /dev/null
++++ b/nixos/tests/unified-remote.nix
+@@ -0,0 +1,32 @@
++import ./make-test.nix {
++  name = "unified-remote";
 +
-   virtuoso6 = callPackage ../servers/sql/virtuoso/6.x.nix { };
- 
-   virtuoso7 = callPackage ../servers/sql/virtuoso/7.x.nix { };
++  nodes = {
++    server = { pkgs, ... }:
++    {
++      networking.firewall.enable = true;
++      nixpkgs.config.allowUnfree = true;
++      services.unified-remote.enable = true;
++      services.unified-remote.openFirewall = true;
++    };
++    client = { pkgs, ... }:
++    {
++    };
++  };
++
++  testScript = { nodes, ... }:
++    let cfg = nodes.server.config.services.unified-remote;
++        inherit (builtins) toString;
++    in
++    ''
++      $server->waitForUnit('network-online.target');
++      $server->waitForUnit('unified-remote.service');
++      $client->waitForUnit('multi-user.target');
++      $server->waitForUnit('network-online.target');
++      $client->succeed('nc -w 1 -z server ${toString cfg.remotesPort}');
++      $client->succeed('nc -w 1 -z -u server ${toString cfg.remotesPort}');
++      $client->succeed('nc -w 1 -z server ${toString cfg.webPort}');
++      $client->succeed('nc -w 1 -z -u server ${toString cfg.discoveryPort}');
++      $client->succeed('curl --connect-timeout 1 http://server:${toString cfg.webPort}/web');
++    '';
++}
