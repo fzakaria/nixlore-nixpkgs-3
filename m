@@ -1,27 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhttpseverywhere: 0.4.5 -> 0.6.5
-Date: Sat, 21 Oct 2017 14:52:38 +0000
-Message-ID: <30352.rc146107186@nixpkgs.nixlore.dev>
-In-Reply-To: <30352.rc144467833@nixpkgs.nixlore.dev>
-References: <30352@nixpkgs.nixlore.dev> <30352.rc144467833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electrum: excluded plugins into arguments
+Date: Sat, 21 Oct 2017 15:58:03 +0000
+Message-ID: <30387.c338412282@nixpkgs.nixlore.dev>
+In-Reply-To: <30387@nixpkgs.nixlore.dev>
+References: <30387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30352#discussion_r146107186
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30387#issuecomment-338412282
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libhttpseverywhere/meson.patch b/pkgs/development/libraries/libhttpseverywhere/meson.patch
-> @@ -0,0 +1,21 @@
-> [...]
-> +                    '--force', '--pkg', 'gee-0.8', '--pkg', 'json-glib-1.0', '--pkg', 'libarchive', '--pkg', 'libsoup-2.4'],
-> +-                   output: 'devhelp',
-> ++                   output: 'devdoc',
-> +                    build_by_default: true)
-> +-  install_subdir(meson.current_build_dir()+'/devhelp/httpseverywhere-'+api+'/httpseverywhere-'+api,
-> +-                 install_dir: get_option('datadir')+'/devhelp/books')
-> ++  install_subdir(meson.current_build_dir()+'/devdoc/httpseverywhere-'+api+'/httpseverywhere-'+api,
-> ++                 install_dir: get_option('datadir')+'/devdoc/books')
+One possibility is
 
-`get_variable` does not do, what we want here. There seems to be no possibility to access environment variables in meson, somehow. Any pointers or ideas?
+```nix
+packageOverrides = super: {
+  electrum = super.electrum.override { plugins = [ "foo" "bar" ]; };
+}
+```
+
+and in the package expression do
+
+```nix
+{ plugins ? [ ], ... }:
+let
+  pluginPackages = { "foo" = [ package1 package2 ]; ... };
+  # ...
+in
+# ...
+buildPythonApplication rec {
+   # ...
+   buildInputs = [ /* ... */ ] ++ concatMap (x: getAttr x pluginPackages) plugins;
+   # ...
+}
+```
+
+But I think it's simpler to just provide a default batteries included variant and a minimal variant, where the former is derived from the latter by passing additional build inputs via override.
