@@ -1,15 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2017.10.01 -> 2017.10.20
-Date: Sat, 21 Oct 2017 12:49:29 +0000
-Message-ID: <30619.merged.1508590169@nixpkgs.nixlore.dev>
-In-Reply-To: <30619@nixpkgs.nixlore.dev>
-References: <30619@nixpkgs.nixlore.dev>
+Subject: KDE Wayland session uses llvmpipe for OpenGL, not hardware acceleration
+Date: Sat, 21 Oct 2017 13:02:06 +0000
+Message-ID: <30649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30619
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30649
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f2d1ac92b4be88fceb64b4a0eee4847ce987826.
+## Issue description
+
+Running a wayland session with `export $(dbus-launch); startplasmacompositor` on a tty, everything seems to work, but OpenGL applications are quite slow. Running `glxinfo` reveals that they are using `llvmpipe`. (This might just be an XWayland thing, but I'm not sure.) Firefox (on XWayland) also says it is using llvmpipe.
+
+I have an AMD GPU and have the following opengl-related options enabled:
+
+```
+services.xserver.enable = true;
+services.xserver.videoDrivers = [ "amdgpu" ];                                                        
+hardware.opengl.driSupport32Bit = true;
+```
+
+### Steps to reproduce
+
+1. Start KDE with `export $(dbus-launch); startplasmacompositor`.
+2. Run `glxinfo` in a terminal to see that it is using llvmpipe.
+
+## Technical details
+
+* System: 18.03pre118265.df528e4472 (Impala)
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: 18.03pre118265.df528e4472
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30649
