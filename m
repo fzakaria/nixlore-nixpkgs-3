@@ -1,35 +1,35 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: setup CMAKE_FRAMEWORK_PATH
-Date: Sat, 21 Oct 2017 07:31:45 +0000
-Message-ID: <30640.patch.24eb66569527@nixpkgs.nixlore.dev>
-In-Reply-To: <30640@nixpkgs.nixlore.dev>
-References: <30640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghcjs: Do not mark as broken
+Date: Sat, 21 Oct 2017 07:34:09 +0000
+Message-ID: <30641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30640/commits/24eb66569527ec84eb35cd80ce407f2106c3a368
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30641
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This tells cmake how to find macOS frameworks.
+###### Motivation for this change
 
-Fixes #26197
+The problem that caused the build failure has been fixed in #30214.
+
+###### Things done
+
+Remove `broken = true` from `ghcjs`.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/build-managers/cmake/setup-hook.sh | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index bf876e81cda5..331f907ae612 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -84,6 +84,9 @@ makeCmakeFindLibs(){
-         -L*)
-           export CMAKE_LIBRARY_PATH="$CMAKE_LIBRARY_PATH${CMAKE_LIBRARY_PATH:+:}${flag:2}"
-           ;;
-+        -F*)
-+          export CMAKE_FRAMEWORK_PATH="$CMAKE_FRAMEWORK_PATH${CMAKE_FRAMEWORK_PATH:+:}${flag:2}"
-+          ;;
-         -isystem)
-           isystem_seen=1
-           ;;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30641
+base-commit: df528e44720419cabe47aca83fb047114c2d2438
