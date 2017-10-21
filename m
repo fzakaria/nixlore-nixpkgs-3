@@ -1,22 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "SeanZicari" <SeanZicari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Zero Repology Problems [ZRP] for 18.03
-Date: Sat, 21 Oct 2017 05:55:41 +0000
-Message-ID: <30636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xosview2: init at 2.2.2
+Date: Sat, 21 Oct 2017 05:55:50 +0000
+Message-ID: <30629.c338366567@nixpkgs.nixlore.dev>
+In-Reply-To: <30629@nixpkgs.nixlore.dev>
+References: <30629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30636
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30629#issuecomment-338366567
+X-GitHub-Login: SeanZicari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all,
-
-Repology publishes a list of `problems' in repositories. Mostly they're issues with homepage redirects and 404s but probably worth looking into.
-
-https://repology.org/repository/nix_unstable/problems
-
-Might be a good beginner issue for anyone wanting to help out.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30636
+@vyp Is there a way to manually trigger the build? Seems like it's not starting up again.
