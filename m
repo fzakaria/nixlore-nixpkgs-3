@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redshift: allow using geoclue2 as the location provider
-Date: Sat, 21 Oct 2017 10:25:45 +0000
-Message-ID: <30634.c338381491@nixpkgs.nixlore.dev>
-In-Reply-To: <30634@nixpkgs.nixlore.dev>
-References: <30634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r-modules: Fix a number of popular R packages
+Date: Sat, 21 Oct 2017 10:29:22 +0000
+Message-ID: <30625.merged.1508581762@nixpkgs.nixlore.dev>
+In-Reply-To: <30625@nixpkgs.nixlore.dev>
+References: <30625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30634#issuecomment-338381491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30625
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good work :)
+Merged into master as 8870d1a67da3c70dd37448d2e3190696f560a3bf.
