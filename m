@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sudo and sssd: Enable sssd support in sudo and building of sudo library in sssd
-Date: Sat, 21 Oct 2017 18:27:40 +0000
-Message-ID: <30445.closed.1508610460@nixpkgs.nixlore.dev>
-In-Reply-To: <30445@nixpkgs.nixlore.dev>
-References: <30445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
+Date: Sat, 21 Oct 2017 19:36:37 +0000
+Message-ID: <30399.c338427211@nixpkgs.nixlore.dev>
+In-Reply-To: <30399@nixpkgs.nixlore.dev>
+References: <30399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30445
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-338427211
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@domenkozar: How will this be superseded by Nix 1.12?
