@@ -1,30 +1,29 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fish prints error on startup
-Date: Sat, 21 Oct 2017 10:23:57 +0000
-Message-ID: <30645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redshift: allow using geoclue2 as the location provider
+Date: Sat, 21 Oct 2017 10:25:32 +0000
+Message-ID: <30634.rc146102381@nixpkgs.nixlore.dev>
+In-Reply-To: <30634.patch.45ad182e403b@nixpkgs.nixlore.dev>
+References: <30634@nixpkgs.nixlore.dev> <30634.patch.45ad182e403b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30645
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30634#discussion_r146102381
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-On startup, fish prints `set: Tried to change the read-only variable “_”` both in my terminal emulator and the ttys ~~, but not in the terminal emulator when the Xsession is started via slim. On lightdm or manual start through startx however the error persists.~~
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -19,18 +19,31 @@ in {
+> [...]
+> +    };
+> +
+> +    provider = mkOption {
+> +      type = types.str;
+> +      default = "manual";
+> +      description = ''
+> +        The location provider to use for determining your location. Set to
+> +        <literal>manual</literal> if you are providing latitude/longitude.
 
-### Steps to reproduce
-Setup fish as default shell via
-`programs.fish.enable = true ;` and `users.extraUsers.<username>.shell = pkgs.fish;`
+Also mention `geoclue2` as supported.
 
-Start a terminal emulator with fish as shell.
-
-## Technical details
-
-* System: (NixOS: `17.09.1756.c99239bca0 (Hummingbird)`)
-* Nix version: (run `nix-env (Nix) 1.11.15`)
-* Nixpkgs version: (run `"17.09.1756.c99239bca0"`)
-* Sandboxing enabled: (run `build-use-sandbox = false`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30645
+I suggest it's `enum` type of what we support since each provider needs extra Nix configuration.
