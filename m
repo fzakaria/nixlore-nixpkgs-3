@@ -1,94 +1,27 @@
-From: "Michael Peyton Jones" <me@michaelpj.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] redshift: allow using geoclue2 loation provider
-Date: Sat, 21 Oct 2017 05:30:21 +0000
-Message-ID: <30634.patch.45ad182e403b@nixpkgs.nixlore.dev>
-In-Reply-To: <30634@nixpkgs.nixlore.dev>
-References: <30634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xosview2: init at 2.2.2
+Date: Sat, 21 Oct 2017 05:34:24 +0000
+Message-ID: <30629.rc146097263@nixpkgs.nixlore.dev>
+In-Reply-To: <30629.patch.5bc4ef873717@nixpkgs.nixlore.dev>
+References: <30629@nixpkgs.nixlore.dev> <30629.patch.5bc4ef873717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30634/commits/45ad182e403bb4ab9a5c565038bace640a33ead9
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30629#discussion_r146097263
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/redshift.nix | 44 +++++++++++++++++++++----
- 1 file changed, 38 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/tools/X11/xosview2/default.nix b/pkgs/tools/X11/xosview2/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +      other host is an operating system not running an X server inside a
+> +      virtual machine running on a physically different host. If you can
+> +      connect to it on a network, then you can popup an xosview instance and
+> +      monitor what is going on.
+> +    '';
+> +    homepage = "http://xosview.sourceforge.net/index.html";
+> +    license = stdenv.lib.licenses.gpl1;
+> +    maintainers = [ stdenv.lib.maintainers.seanz ];
 
-diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
-index 992709ed0000..30d853841ea4 100644
---- a/nixos/modules/services/x11/redshift.nix
-+++ b/nixos/modules/services/x11/redshift.nix
-@@ -19,18 +19,31 @@ in {
-     };
- 
-     latitude = mkOption {
--      type = types.str;
-+      type = types.nullOr types.str;
-+      default = null;
-       description = ''
-         Your current latitude, between
--        <literal>-90.0</literal> and <literal>90.0</literal>.
-+        <literal>-90.0</literal> and <literal>90.0</literal>. Must be provided
-+        along with longitude.
-       '';
-     };
- 
-     longitude = mkOption {
--      type = types.str;
-+      type = types.nullOr types.str;
-+      default = null;
-       description = ''
-         Your current longitude, between
--        between <literal>-180.0</literal> and <literal>180.0</literal>.
-+        between <literal>-180.0</literal> and <literal>180.0</literal>. Must be
-+        provided along with latitude.
-+      '';
-+    };
-+
-+    provider = mkOption {
-+      type = types.enum [ "manual" "geoclue2" ];
-+      default = "manual";
-+      description = ''
-+        The location provider to use for determining your location. If set to
-+        <literal>manual</literal> you must also provide latitude/longitude.
-       '';
-     };
- 
-@@ -93,14 +106,33 @@ in {
-   };
- 
-   config = mkIf cfg.enable {
--    systemd.user.services.redshift = {
-+    assertions = [ 
-+      {
-+        assertion = 
-+          if cfg.provider == "manual"
-+          then (cfg.latitude != null && cfg.longitude != null) 
-+          else (cfg.latitude == null && cfg.longitude == null);
-+        message = "Latitude and longitude must be provided together, and with provider set to null.";
-+      }
-+    ];
-+
-+    services.geoclue2.enable = mkIf (cfg.provider == "geoclue2") true;
-+
-+    systemd.user.services.redshift = 
-+    let
-+      providerString = 
-+        if cfg.provider == "manual"
-+        then "${cfg.latitude}:${cfg.longitude}"
-+        else cfg.provider;
-+    in
-+    {
-       description = "Redshift colour temperature adjuster";
-       wantedBy = [ "graphical-session.target" ];
-       partOf = [ "graphical-session.target" ];
-       serviceConfig = {
-         ExecStart = ''
-           ${cfg.package}/bin/redshift \
--            -l ${cfg.latitude}:${cfg.longitude} \
-+            -l ${providerString} \
-             -t ${toString cfg.temperature.day}:${toString cfg.temperature.night} \
-             -b ${toString cfg.brightness.day}:${toString cfg.brightness.night} \
-             ${lib.strings.concatStringsSep " " cfg.extraOptions}
+`seanz` here needs to be updated to `SeanZicari`. :wink:
