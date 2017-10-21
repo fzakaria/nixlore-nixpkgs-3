@@ -1,27 +1,31 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xosview2: init at 2.2.2
-Date: Sat, 21 Oct 2017 03:58:39 +0000
-Message-ID: <30629.rc146095955@nixpkgs.nixlore.dev>
-In-Reply-To: <30629.patch.5bc4ef873717@nixpkgs.nixlore.dev>
-References: <30629@nixpkgs.nixlore.dev> <30629.patch.5bc4ef873717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-beta-bin: 57.0b6 -> 57.0b10
+Date: Sat, 21 Oct 2017 04:28:45 +0000
+Message-ID: <30630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30629#discussion_r146095955
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30630
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xosview2/default.nix b/pkgs/tools/X11/xosview2/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    meta = {
-> +        description = "";
-> +        homepage = "http://xosview.sourceforge.net/index.html";
-> +        license = stdenv.lib.licenses.gpl1;
-> +        maintainers = [ stdenv.lib.maintainers.seanz ];
-> +        platforms = stdenv.lib.platforms.all;
-> +    };
-> +}
+###### Motivation for this change
 
-Use 2 space indentation for the file to be consistent with other nix expressions in nixpkgs.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30630
+base-commit: df528e44720419cabe47aca83fb047114c2d2438
