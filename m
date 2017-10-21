@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redshift: allow using geoclue2 as the location provider
-Date: Sat, 21 Oct 2017 21:34:15 +0000
-Message-ID: <30634.merged.1508621655@nixpkgs.nixlore.dev>
-In-Reply-To: <30634@nixpkgs.nixlore.dev>
-References: <30634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 0.8.1 -> 0.8.3
+Date: Sat, 21 Oct 2017 21:39:46 +0000
+Message-ID: <30664.r71017849@nixpkgs.nixlore.dev>
+In-Reply-To: <30664@nixpkgs.nixlore.dev>
+References: <30664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30634
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30664#pullrequestreview-71017849
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ac89a612c90378bb0acb4d9d939bf3f8822da42.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
