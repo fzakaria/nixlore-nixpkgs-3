@@ -1,19 +1,21 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Upgrade Kubernetes to 1.8
-Date: Sat, 21 Oct 2017 07:21:23 +0000
-Message-ID: <30639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: setup CMAKE_FRAMEWORK_PATH
+Date: Sat, 21 Oct 2017 07:31:44 +0000
+Message-ID: <30640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30639
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30640
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Upgrade Kubernetes to 1.8. It's been out for a while now.
+###### Motivation for this change
 
-I imagine some people are already working on this (probably @offlinehacker or @NeQuissimus) but it would be nice to track any progress. :)
+This tells cmake how to find macOS frameworks. Same usage as for libraries or includes.
+
+Fixes #26197
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30639
+GitHub: https://github.com/NixOS/nixpkgs/pull/30640
+base-commit: 7b4db5da18b6ed3e00b0433ddb46f724b63dfa63
