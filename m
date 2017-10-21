@@ -1,18 +1,33 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Python: indicate whether a derivation provides a Python module
-Date: Sat, 21 Oct 2017 09:25:19 +0000
-Message-ID: <30606.c338378092@nixpkgs.nixlore.dev>
-In-Reply-To: <30606@nixpkgs.nixlore.dev>
-References: <30606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulsemixer: init at 1.3.0-license
+Date: Sat, 21 Oct 2017 09:33:07 +0000
+Message-ID: <30644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30606#issuecomment-338378092
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30644
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to clean up some space and disable some packages that were too long to recompile but finally ended up ok. It fixed the problem for me (1st version of the PR, you 've pushed a new version since then but I can't recompile on every push sry xD).
-`Also, non-python dependencies should not be added to PYTHONPATH.`
-couldn't buildInputs identify python packages via checking for isPython in the atttSet ? 
-Not sure what to do but  ditching (i.e., automate the generation) pythonPath for buildInputs would make packaging easier.
+###### Motivation for this change
+
+A nice cmdline pulseaudio mixer.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30644
+base-commit: 8a28d840e995a1914b3224d47020bb5d6a396aca
