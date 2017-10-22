@@ -1,17 +1,15 @@
-From: "syslino" <syslino@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PCF fonts no longer selectable via lxappearance or via termite config
-Date: Sat, 14 Oct 2017 08:39:25 +0000
-Message-ID: <22607.c336620542@nixpkgs.nixlore.dev>
-In-Reply-To: <22607@nixpkgs.nixlore.dev>
-References: <22607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
+Date: Sun, 22 Oct 2017 06:18:20 +0000
+Message-ID: <22789.c338454754@nixpkgs.nixlore.dev>
+In-Reply-To: <22789@nixpkgs.nixlore.dev>
+References: <22789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22607#issuecomment-336620542
-X-GitHub-Login: syslino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#issuecomment-338454754
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just found this and thought it might be worth mentioning.
-I had to delete `/etc/fonts/conf.d/70-no-bitmaps.conf` to get terminus/tewi fonts recognized by fontconfig on my arch box.
-Hope this helps!
+Will this lead to allowing NixOS being a freeipa server as well?
