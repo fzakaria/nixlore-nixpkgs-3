@@ -1,31 +1,42 @@
-From: "Erick Gonzalez" <erick@codemonkeylabs.de>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strongSwan: Enable EAP Radius plugin for remote authentication of dial in ipsec clients
-Date: Sun, 22 Oct 2017 09:48:23 +0000
-Message-ID: <30681.patch.4716a077cb0d@nixpkgs.nixlore.dev>
-In-Reply-To: <30681@nixpkgs.nixlore.dev>
-References: <30681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] alembic: use threadsafe hdf5
+Date: Sun, 22 Oct 2017 10:00:17 +0000
+Message-ID: <30682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30681/commits/4716a077cb0d31b5d6d68e54b31c8ec0824787a3
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30682
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/strongswan/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
-index 641e12388728..7ef278e359cc 100644
---- a/pkgs/tools/networking/strongswan/default.nix
-+++ b/pkgs/tools/networking/strongswan/default.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
-       "--enable-eap-sim" "--enable-eap-sim-file" "--enable-eap-simaka-pseudonym"
-       "--enable-eap-simaka-reauth" "--enable-eap-identity" "--enable-eap-md5"
-       "--enable-eap-gtc" "--enable-eap-aka" "--enable-eap-aka-3gpp2"
--      "--enable-eap-mschapv2" "--enable-xauth-eap" "--enable-ext-auth"
-+      "--enable-eap-mschapv2" "--enable-eap-radius" "--enable-xauth-eap" "--enable-ext-auth"
-       "--enable-forecast" "--enable-connmark" "--enable-acert"
-       "--enable-pkcs11" "--enable-eap-sim-pcsc" "--enable-dnscert" "--enable-unbound"
-       "--enable-af-alg" "--enable-xauth-pam" "--enable-chapoly" ]
+Allowing `alembic` (and perhaps other libraries) to load `hdf5` encoded files in a concurrent manner. To achieve this, this change:
+
+- Enables thread-safe support in `hdf5` in a separate package `hdf5-threadsafe`.
+- Use the later for the `alembic` package
+
+###### Discussion
+
+By default, `hdf5` is not thread-safe hence `--enable-threadsafe` is mandatory to load `alembic` file (using `hdf5`) in a concurrent context.
+
+However this change is not benign for all `hdf5` users: the High Level (`hl`) library included in `hdf5` does not officially support thread safety. The recommended way is to `--disable-hl`. However this may not be acceptable for some users of hdf5 (actually 21 derivation in nixpkgs). So I do not propose this for the default hdf5 derivation.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30682
+base-commit: f9a0769e024a10ab910767a8db31410794d4dba0
