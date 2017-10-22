@@ -1,33 +1,56 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/postfix: support alternate smtp ports when relaying
-Date: Sun, 22 Oct 2017 12:40:18 +0000
-Message-ID: <30685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] postfix: support alternate smtp ports when relaying
+Date: Sun, 22 Oct 2017 12:40:19 +0000
+Message-ID: <30685.patch.bcd93cc64410@nixpkgs.nixlore.dev>
+In-Reply-To: <30685@nixpkgs.nixlore.dev>
+References: <30685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30685/commits/bcd93cc64410d6395c64f18c5c512507df3b3f2f
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds an option `services.postfix.relayPort` to support using an alternative smtp port when using a regular relay.
-
-###### Things done
-Tested ability to send via relay with and without `relayPort` set.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/postfix.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30685
-base-commit: 26e4f6f4f8a0466432e4eaa750076c96e7a65ca5
+diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+index 1fef9ac6ec90..b8c646ec4de2 100644
+--- a/nixos/modules/services/mail/postfix.nix
++++ b/nixos/modules/services/mail/postfix.nix
+@@ -60,11 +60,11 @@ let
+     manpage_directory    = "${pkgs.postfix}/share/man";
+     html_directory       = "${pkgs.postfix}/share/postfix/doc/html";
+     shlib_directory      = false;
+-    relayhost            = if cfg.lookupMX || cfg.relayHost == ""
+-                             then cfg.relayHost
+-                             else
+-			       "[${cfg.relayHost}]"
+-			       + optionalString (cfg.relayPort != null) ":${toString cfg.relayPort}";
++    relayhost            = if cfg.relayHost == "" then "" else
++                             if cfg.lookupMX
++                             then "${cfg.relayHost}:${toString cfg.relayPort}"
++                             else "[${cfg.relayHost}]:${toString cfg.relayPort}"
++
+     mail_spool_directory = "/var/spool/mail/";
+     setgid_group         = setgidGroup;
+   }
+@@ -461,13 +461,10 @@ in
+       };
+ 
+       relayPort = mkOption {
+-        type = types.nullOr types.int;
+-        default = null;
+-        example = 587;
++        type = types.int;
++        default = 25;
+         description = "
+-          Specify an optional port for outbound mail relay. (Note:
+-          only used if an explicit <option>relayHost</option> is
+-          defined.)
++          SMTP port for relay mail relay.
+         ";
+       };
+ 
