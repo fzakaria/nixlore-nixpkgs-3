@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcap: already patch Make.Rules in prePatch
-Date: Sun, 22 Oct 2017 19:23:14 +0000
-Message-ID: <30695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcap: already patch Make.Rules in prePatch
+Date: Sun, 22 Oct 2017 19:23:15 +0000
+Message-ID: <30695.patch.a505abc9487a@nixpkgs.nixlore.dev>
+In-Reply-To: <30695@nixpkgs.nixlore.dev>
+References: <30695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30695/commits/a505abc9487ad2d6a069a9f236fc4156b7dd7c91
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Make.Rules gets already included during compilation, so set paths before
 invoking make. This fixes wrong paths in libcap.pc.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/libcap/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30695
-base-commit: f906d6d18e87f4e2ee8a47d4f6040c77fd6c7f1e
+diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
+index 1cc8ab60d75a..17cd40e427b9 100644
+--- a/pkgs/os-specific/linux/libcap/default.nix
++++ b/pkgs/os-specific/linux/libcap/default.nix
+@@ -30,9 +30,8 @@ stdenv.mkDerivation rec {
+ 
+     # ensure capsh can find bash in $PATH
+     substituteInPlace progs/capsh.c --replace execve execvpe
+-  '';
+ 
+-  preInstall = ''
++    # set prefixes
+     substituteInPlace Make.Rules \
+       --replace 'prefix=/usr' "prefix=$lib" \
+       --replace 'exec_prefix=' "exec_prefix=$out" \
