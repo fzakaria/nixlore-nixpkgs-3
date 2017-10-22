@@ -1,32 +1,38 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepassx-community: 2.2.1 -> 2.2.2
-Date: Sun, 22 Oct 2017 15:48:01 +0000
-Message-ID: <30692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepassx-community: 2.2.1 -> 2.2.2
+Date: Sun, 22 Oct 2017 15:48:02 +0000
+Message-ID: <30692.patch.c1105ad9b4b0@nixpkgs.nixlore.dev>
+In-Reply-To: <30692@nixpkgs.nixlore.dev>
+References: <30692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30692/commits/c1105ad9b4b0e2c3e048e3cbed5b2bad4c7eefbb
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-keepassx-community 2.2.2 is available.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/keepassx/community.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30692
-base-commit: 94e88d6baece38e7d4ede621e6bf11fb73eccf92
+diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+index 5de202f8f731..0444b1d96d2c 100644
+--- a/pkgs/applications/misc/keepassx/community.nix
++++ b/pkgs/applications/misc/keepassx/community.nix
+@@ -7,13 +7,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "keepassx-community-${version}";
+-  version = "2.2.1";
++  version = "2.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "keepassxreboot";
+     repo = "keepassxc";
+     rev = "${version}";
+-    sha256 = "1g9qz81i7rsfywl03bwl3cg7q91vp24519b91y5liiyrqrq0zx94";
++    sha256 = "01pqpa3vzk2q1vrj2lqayr7a3nzpnj176yhnqbrwlm3s9rga4wzn";
+   };
+ 
+   cmakeFlags = [ 
