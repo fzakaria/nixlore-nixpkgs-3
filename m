@@ -1,33 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Erick Gonzalez" <erick@codemonkeylabs.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_strongSwan:_Enable_EAP_Radius_plugin_for_remote_aut?= =?utf-8?q?hentication_of_dia=E2=80=A6?=
-Date: Sun, 22 Oct 2017 09:48:22 +0000
-Message-ID: <30681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strongSwan: Enable EAP Radius plugin for remote authentication of dial in ipsec clients
+Date: Sun, 22 Oct 2017 09:48:23 +0000
+Message-ID: <30681.patch.4716a077cb0d@nixpkgs.nixlore.dev>
+In-Reply-To: <30681@nixpkgs.nixlore.dev>
+References: <30681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30681/commits/4716a077cb0d31b5d6d68e54b31c8ec0824787a3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-strongSwan (IPsec) nix package does not include the eap radius plugin. This is essential for gateways authenticating IPsec clients with a RADIUS backend, which is pretty much the only way to manage a centralized user remote access base
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions (Ubuntu)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/strongswan/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30681
-base-commit: f94d6f7f54951416c938cc6a6a638e62d1c57895
+diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+index 641e12388728..7ef278e359cc 100644
+--- a/pkgs/tools/networking/strongswan/default.nix
++++ b/pkgs/tools/networking/strongswan/default.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+       "--enable-eap-sim" "--enable-eap-sim-file" "--enable-eap-simaka-pseudonym"
+       "--enable-eap-simaka-reauth" "--enable-eap-identity" "--enable-eap-md5"
+       "--enable-eap-gtc" "--enable-eap-aka" "--enable-eap-aka-3gpp2"
+-      "--enable-eap-mschapv2" "--enable-xauth-eap" "--enable-ext-auth"
++      "--enable-eap-mschapv2" "--enable-eap-radius" "--enable-xauth-eap" "--enable-ext-auth"
+       "--enable-forecast" "--enable-connmark" "--enable-acert"
+       "--enable-pkcs11" "--enable-eap-sim-pcsc" "--enable-dnscert" "--enable-unbound"
+       "--enable-af-alg" "--enable-xauth-pam" "--enable-chapoly" ]
