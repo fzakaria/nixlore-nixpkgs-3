@@ -1,15 +1,15 @@
-From: "krofek" <krofek@users.noreply.github.com>
+From: "jnugh" <jnugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 17.03pre96925.1c50bdd -> stat --printf (unrecognized option)
-Date: Sat, 21 Oct 2017 16:22:00 +0000
-Message-ID: <21152.c338414161@nixpkgs.nixlore.dev>
-In-Reply-To: <21152@nixpkgs.nixlore.dev>
-References: <21152@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch/test issue with GNOME
+Date: Sun, 22 Oct 2017 19:47:46 +0000
+Message-ID: <21439.c338503969@nixpkgs.nixlore.dev>
+In-Reply-To: <21439@nixpkgs.nixlore.dev>
+References: <21439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21152#issuecomment-338414161
-X-GitHub-Login: krofek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21439#issuecomment-338503969
+X-GitHub-Login: jnugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, it looks like the issue is fixed.
+This happens to me as well, as long as gdm is enabled every rebuild (I do not even have to change my config) kills my graphical environment.
