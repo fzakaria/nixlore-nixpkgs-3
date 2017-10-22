@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "castilma" <castilma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: skype: trying to read terms of service doesn't work out of the box
-Date: Sat, 09 Sep 2017 15:33:54 +0000
-Message-ID: <8846.closed.1504971234@nixpkgs.nixlore.dev>
-In-Reply-To: <8846@nixpkgs.nixlore.dev>
-References: <8846@nixpkgs.nixlore.dev>
+Subject: Re: pidgin: better plugin support
+Date: Sun, 22 Oct 2017 01:04:30 +0000
+Message-ID: <8999.c338443068@nixpkgs.nixlore.dev>
+In-Reply-To: <8999@nixpkgs.nixlore.dev>
+References: <8999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8846
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8999#issuecomment-338443068
+X-GitHub-Login: castilma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+for me, pidgin-with-plugins and pidginotr (installed through nix-env) did not simply work(it wasnt listed under 'plugins'). if someone else has troubles installing it: with help from #nixos i succeded with #13248.
+
+not sure, if thats the kind of problem you want to remove with this issue, though.
