@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postfix: support alternate smtp ports when relaying
-Date: Sun, 22 Oct 2017 13:09:00 +0000
-Message-ID: <30685.c338476070@nixpkgs.nixlore.dev>
-In-Reply-To: <30685@nixpkgs.nixlore.dev>
-References: <30685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam: add optional pam_gnome_keyring integration
+Date: Sun, 22 Oct 2017 13:09:17 +0000
+Message-ID: <30686.c338476089@nixpkgs.nixlore.dev>
+In-Reply-To: <30686@nixpkgs.nixlore.dev>
+References: <30686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30685#issuecomment-338476070
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30686#issuecomment-338476089
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, actually, this changes the logic. Set to WIP while I figure out the consequences...
+Ref. https://github.com/NixOS/nixpkgs/issues/21859, https://github.com/NixOS/nixpkgs/issues/17044, https://github.com/NixOS/nixpkgs/pull/21860, https://github.com/NixOS/nixpkgs/issues/20608, https://github.com/NixOS/nixpkgs/issues/20608
