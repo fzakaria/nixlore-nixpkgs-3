@@ -1,20 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.{ssreflect,mathcomp}: 1.6.1 -> 1.6.2
-Date: Sun, 22 Oct 2017 20:41:00 +0000
-Message-ID: <30690.c338507454@nixpkgs.nixlore.dev>
-In-Reply-To: <30690@nixpkgs.nixlore.dev>
-References: <30690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avian: add meta.maintainers
+Date: Sun, 22 Oct 2017 20:54:28 +0000
+Message-ID: <30697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30690#issuecomment-338507454
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30697
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `mathcomp` for Coq 8.4:
-```
-nix-build-coq8.4-mathcomp-1.6.2.drv-0/math-comp-mathcomp-1.6.2/mathcomp/ssreflect/eqtype.v", line 3, characters 0-44:
-Error: Cannot find library mathcomp.ssreflect.ssreflect in loadpath
-make[1]: *** [Makefile.coq:404: ssreflect/eqtype.vo] Error 1
-```
+###### Motivation for this change
+
+Improve maintainability by assigning a maintainer.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30697
+base-commit: 2d59a6215ca678ce949c64f50bea0f2b8f1ab432
