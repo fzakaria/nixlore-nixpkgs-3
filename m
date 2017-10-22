@@ -1,34 +1,79 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "Milan Svoboda" <milan.svoboda@centrum.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kitty: init at 0.4.2
-Date: Sun, 22 Oct 2017 12:53:14 +0000
-Message-ID: <30687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add new application: terminal kitty (opengl, c, python)
+Date: Sun, 22 Oct 2017 12:53:15 +0000
+Message-ID: <30687.patch.f9881aeb4304@nixpkgs.nixlore.dev>
+In-Reply-To: <30687@nixpkgs.nixlore.dev>
+References: <30687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30687/commits/f9881aeb4304d2ffc53185a077db5224fe28cfc1
 X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/kovidgoyal/kitty.git
-
-###### Motivation for this change
-Adding new application: terminal kitty (opengl, c, python)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/kitty/default.nix | 39 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/misc/kitty/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30687
-base-commit: 0f0f0cbc6fb11f8537c3fe293a8451174106274c
+diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+new file mode 100644
+index 000000000000..a029de530f0b
+--- /dev/null
++++ b/pkgs/applications/misc/kitty/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchFromGitHub, pkgs, python3Packages, glfw, libunistring, glew, fontconfig, zlib, pkgconfig, ncurses, imagemagick, makeWrapper }:
++
++with python3Packages;
++buildPythonApplication rec {
++  version = "0.4.0";
++  name = "kitty-${version}";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "kovidgoyal";
++    repo = "kitty";
++    rev = "v${version}";
++    sha256 = "1gvr9l3bgbf87b2ih36zfi5qcga925vjjr8snbak7sgxqzifimij";
++  };
++
++  buildInputs = [ pkgconfig glew fontconfig glfw ncurses libunistring ];
++
++  buildPhase = ''
++    python3 setup.py linux-package
++  '';
++
++  installPhase = ''
++    cd linux-package
++    mkdir -p $out/bin/
++    mkdir -p $out/lib/
++    mkdir -p $out/share
++    cp -r bin/* $out/bin
++    cp -r share/* $out/share/
++    cp -r lib/* $out/lib/
++
++    wrapProgram "$out/bin/kitty" --set PATH "$out/bin:/run/wrappers/bin:/run/current-system/sw/bin:${stdenv.lib.makeBinPath [ imagemagick ]}"
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/kovidgoyal/kitty;
++    description = "A modern, hackable, featureful, OpenGL based terminal emulator";
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 49fb69b9e3d0..7827eb12c32f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15277,6 +15277,8 @@ with pkgs;
+ 
+   kipi-plugins = libsForQt5.callPackage ../applications/graphics/kipi-plugins { };
+ 
++  kitty = callPackage ../applications/misc/kitty { };
++
+   kiwix = callPackage ../applications/misc/kiwix { };
+ 
+   kmplayer = libsForQt5.callPackage ../applications/video/kmplayer { };
