@@ -1,52 +1,32 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] astah-community: nitpicks
-Date: Sun, 22 Oct 2017 15:38:43 +0000
-Message-ID: <30691.patch.ea636179f5b0@nixpkgs.nixlore.dev>
-In-Reply-To: <30691@nixpkgs.nixlore.dev>
-References: <30691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepassx-community: 2.2.1 -> 2.2.2
+Date: Sun, 22 Oct 2017 15:48:01 +0000
+Message-ID: <30692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30691/commits/ea636179f5b04f0cfdc20988a2d9e4095bf9990b
-X-GitHub-Login: CrazedProgrammer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30692
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/astah-community/default.nix         | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+###### Motivation for this change
+keepassx-community 2.2.2 is available.
 
-diff --git a/pkgs/applications/graphics/astah-community/default.nix b/pkgs/applications/graphics/astah-community/default.nix
-index bd55cb9468d4..72d367d8fea2 100644
---- a/pkgs/applications/graphics/astah-community/default.nix
-+++ b/pkgs/applications/graphics/astah-community/default.nix
-@@ -37,20 +37,22 @@ stdenv.mkDerivation {
-     sha256 = "1lkl30jdjiarvh2ap9rjabvrq9qhrlmfrasv3vvkag22y9w4l499";
-   };
- 
--  buildInputs = [ unzip makeWrapper ];
-+  nativeBuildInputs = [ unzip makeWrapper ];
- 
-   installPhase = ''
--    mkdir -p $out/share
--    mkdir -p $out/share/pixmaps
--    mkdir -p $out/share/mime/packages
--    mkdir -p $out/bin
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,share}
-     cp -r . $out/share/astah
-     cp -r ${desktopItem}/share/applications $out/share/applications
--    cp ${desktopIcon} $out/share/pixmaps/${name}.png
--    cp ${mimeXml} $out/share/mime/packages/${name}.xml
-+
-+    install -D ${desktopIcon} $out/share/pixmaps/${name}.png
-+    install -D ${mimeXml} $out/share/mime/packages/${name}.xml
- 
-     makeWrapper ${jre}/bin/java $out/bin/astah \
-       --add-flags "-jar $out/share/astah/astah-community.jar"
-+
-+    runHook postInstall
-   '';
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30692
+base-commit: 94e88d6baece38e7d4ede621e6bf11fb73eccf92
