@@ -1,25 +1,39 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Libabc: add new libabc package
-Date: Sun, 22 Oct 2017 00:12:32 +0000
-Message-ID: <30566.c338441326@nixpkgs.nixlore.dev>
-In-Reply-To: <30566@nixpkgs.nixlore.dev>
-References: <30566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.couchbase: remove warnings on php startup
+Date: Sun, 22 Oct 2017 00:39:37 +0000
+Message-ID: <30669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30566#issuecomment-338441326
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30669
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @kquick,
+###### Motivation for this change
 
-I apologize for getting back to you late. I had way too many Nixpkgs notifications, so I ignored them for a time. Thank you for the manual ping, I'm back in action now!
+On PHP Startup you got following warnings:
+```
+[cb,WARN] (pcbc/ext L:418) igbinary serializer is not found
+[cb,WARN] (pcbc/ext L:425) zlib compressor is not found
+```
+I want to remove these, Additionally needed is that the `igbinary.so` is loaded before `couchbase.so` in `php.ini`.
 
-I agree with @Mic92 actually that having them both in the same place would be ideal, using the new shared output functionality. The main reason is: it's simply a lot easier to maintain for everyone when I won't have to go through and maintain multiple copies. (The `yosys` package actually uses its own variant of `abc`, but this is luckily less annoying since it abstracts away the details...)
 
-However, `abc` has a very weird build system (I was actually fighting it on Windows recently); for example, I don't think the static Makefile variant actually builds shared objects, but we tend to like those for our `-dev` packages, but the CMake build was less reliable for me. It's all a bit odd...
+###### Things done
 
-In any case, if you have something that works for you now, I might be able to test @Mic92's changes and write up a  patch and have you test it, if that's OK.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Also: The reason I named the `abc` package `abc-verifier` is because there was already some bizarre `abc` package (some kind of weird "Aspect Oriented" thing, IIRC?) that was effectively unmaintained, but I was hesitant about just blindly renaming it. However, I removed that quite a while ago, I think, meaning that anyone who encountered it would have already hit that issue at least. `abc-verifier` isn't an especially good name, either, IMO, though... But I'm not entirely sure how many users there *really* are, so I'm sort of ambivalent on changing it, honestly. Most people probably use the expr name rather than the `.name` attribute to resolve their packages...
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30669
+base-commit: e458c44c2b7b2815104d4bf9894a08a41ae0cf6d
