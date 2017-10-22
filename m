@@ -1,31 +1,21 @@
-From: =?utf-8?q?M=C3=A1rton_Boros?= <martonboros@gmail.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitlab: fix startup script The preStart script used a hardcoded "git" user instead of the cfg value.
-Date: Sun, 22 Oct 2017 12:12:51 +0000
-Message-ID: <30684.patch.c5d062ddc084@nixpkgs.nixlore.dev>
-In-Reply-To: <30684@nixpkgs.nixlore.dev>
-References: <30684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: 3.2.0 -> 3.3.0
+Date: Sun, 22 Oct 2017 12:31:05 +0000
+Message-ID: <30646.c338473834@nixpkgs.nixlore.dev>
+In-Reply-To: <30646@nixpkgs.nixlore.dev>
+References: <30646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30684/commits/c5d062ddc084dec71935008127d053b43834024e
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30646#issuecomment-338473834
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitlab.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is the issue that we're running into: https://github.com/opencv/opencv_contrib/issues/823
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 14c184c3d685..fc21ad07dabd 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -641,7 +641,7 @@ in {
-         chmod -R ug-s ${cfg.statePath}/repositories
-         find ${cfg.statePath}/repositories -type d -print0 | xargs -0 chmod g+s
-         chmod 770 ${cfg.statePath}/uploads
--        chown -R git ${cfg.statePath}/uploads
-+        chown -R ${cfg.user} ${cfg.statePath}/uploads
-         find ${cfg.statePath}/uploads -type f -exec chmod 0644 {} \;
-         find ${cfg.statePath}/uploads -type d -not -path ${cfg.statePath}/uploads -exec chmod 0770 {} \;
-       '';
+I tried the last suggestion in that issue which is to [patch caffe](https://github.com/BVLC/caffe/pull/5624) to rename libproto.a -> libcaffeproto.a. Unfortunately that didn't help.
+
+So for now I disabled the troublesome `dnn_modern` contrib module.
+
+I will squash [all commits](https://github.com/NixOS/nixpkgs/compare/master...LumiGuide:opencv-3.3.0-protobuf-fix-2) into a single commit and do a force push.
