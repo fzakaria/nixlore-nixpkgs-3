@@ -1,20 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] steam-chrootenv: change curl to gnutls, add libtbb
-Date: Sun, 22 Oct 2017 19:21:24 +0000
-Message-ID: <30653.c338502110@nixpkgs.nixlore.dev>
-In-Reply-To: <30653@nixpkgs.nixlore.dev>
-References: <30653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcap: already patch Make.Rules in prePatch
+Date: Sun, 22 Oct 2017 19:23:14 +0000
+Message-ID: <30695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30653#issuecomment-338502110
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30695
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I understand correctly that the problem is that game doesn't launch with `nativeOnly = true` without the patch? Then those two libraries should be moved to [runtime-wrapped.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/steam/runtime-wrapped.nix#L9) instead. `curl` here is only used as an executable (EDIT: and as a library but only on the first stage of Steam loading), so the proper fix should be:
+Make.Rules gets already included during compilation, so set paths before
+invoking make. This fixes wrong paths in libcap.pc.
 
-1. Replace `curl` in `runtime-wrapped.nix` (but not in `chrootenv.nix`);
-2. Add `libtbb` to `runtime-wrapped.nix`.
+###### Motivation for this change
 
-Can you confirm that works for you?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30695
+base-commit: f906d6d18e87f4e2ee8a47d4f6040c77fd6c7f1e
