@@ -1,34 +1,33 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: torcs : geometry.cpp:373:15: error: 'isnan' was not declared in this scope
-Date: Sun, 22 Oct 2017 09:44:09 +0000
-Message-ID: <30680@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_strongSwan:_Enable_EAP_Radius_plugin_for_remote_aut?= =?utf-8?q?hentication_of_dia=E2=80=A6?=
+Date: Sun, 22 Oct 2017 09:48:22 +0000
+Message-ID: <30681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30680
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30681
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`torcs` failed to build with `geometry.cpp:373:15: error: 'isnan' was not declared in this scope` 
+###### Motivation for this change
 
-Full building log [torcs_log.txt](https://github.com/NixOS/nixpkgs/files/1404764/torcs_log.txt)
+strongSwan (IPsec) nix package does not include the eap radius plugin. This is essential for gateways authenticating IPsec clients with a RADIUS backend, which is pretty much the only way to manage a centralized user remote access base
 
-[patch](https://sourceforge.net/p/torcs/support-requests/11/) exists but I am not sure how to apply it correctly. Could be easy for anyone who know the process.
+###### Things done
 
-### Steps to reproduce
-    $ cd /nix/nixpkgs/; git rev-parse HEAD
-    6d86fcb86de75a307684cf2e6b8a518bd458427c
-
-    $ nix-shell -I nixpkgs=/nix/nixpkgs -p torcs 2>&1 | tee torcs_log.txt
-
-## Technical details
-
- * System: NixOS: 18.03.git.00e56fb (Impala)
- * Nix version: nix-env (Nix) 1.11.15
- * Nixpkgs version: "18.03pre117327.3fe7cddc30"
- * Sandboxing enabled: build-use-sandbox = true
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions (Ubuntu)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30680
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30681
+base-commit: f94d6f7f54951416c938cc6a6a638e62d1c57895
