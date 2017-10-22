@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Plasma: Experimental Wayland support
-Date: Sun, 22 Oct 2017 16:51:04 +0000
-Message-ID: <30610.c338491814@nixpkgs.nixlore.dev>
-In-Reply-To: <30610@nixpkgs.nixlore.dev>
-References: <30610@nixpkgs.nixlore.dev>
+Subject: Re: How to prevent a requireFile derivation from being garbage-collected?
+Date: Sun, 22 Oct 2017 16:52:39 +0000
+Message-ID: <30609.c338491927@nixpkgs.nixlore.dev>
+In-Reply-To: <30609@nixpkgs.nixlore.dev>
+References: <30609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30610#issuecomment-338491814
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30609#issuecomment-338491927
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yoga 2 Pro with intel graphics and the modesetting driver
-
-BTW, remember `modesetting` is an Xorg driver, so that shouldn't have any effect. AFAICT, the KWin compositor uses KMS+Mesa in all cases.
+Its a build-time dependency. Would you then want to store *all* build-time dependencies as well? You can also install this derivation in your profile with `nix-env -i`.
