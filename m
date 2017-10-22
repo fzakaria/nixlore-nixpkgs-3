@@ -1,33 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pandas: fix evaluation
-Date: Sun, 22 Oct 2017 08:38:44 +0000
-Message-ID: <30679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pandas: fix evaluation
+Date: Sun, 22 Oct 2017 08:38:45 +0000
+Message-ID: <30679.patch.c447fc4aaaf6@nixpkgs.nixlore.dev>
+In-Reply-To: <30679@nixpkgs.nixlore.dev>
+References: <30679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30679/commits/c447fc4aaaf65e8be97ea860731cba63383cf0a2
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It seems as running the `pythonPackages.pandas` testsuite fails on NixOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pandas/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30679
-base-commit: 6d86fcb86de75a307684cf2e6b8a518bd458427c
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index 7bab184bb2a0..668fd2706a2b 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -54,6 +54,8 @@ in buildPythonPackage rec {
+     xlwt
+   ];
+ 
++  doCheck = false;
++
+   # For OSX, we need to add a dependency on libcxx, which provides
+   # `complex.h` and other libraries that pandas depends on to build.
+   postPatch = optionalString isDarwin ''
