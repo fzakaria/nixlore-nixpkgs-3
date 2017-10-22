@@ -1,21 +1,33 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: 3.2.0 -> 3.3.0
-Date: Sun, 22 Oct 2017 12:31:05 +0000
-Message-ID: <30646.c338473834@nixpkgs.nixlore.dev>
-In-Reply-To: <30646@nixpkgs.nixlore.dev>
-References: <30646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/postfix: support alternate smtp ports when relaying
+Date: Sun, 22 Oct 2017 12:40:18 +0000
+Message-ID: <30685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30646#issuecomment-338473834
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30685
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the issue that we're running into: https://github.com/opencv/opencv_contrib/issues/823
+###### Motivation for this change
+Adds an option `services.postfix.relayPort` to support using an alternative smtp port when using a regular relay.
 
-I tried the last suggestion in that issue which is to [patch caffe](https://github.com/BVLC/caffe/pull/5624) to rename libproto.a -> libcaffeproto.a. Unfortunately that didn't help.
+###### Things done
+Tested ability to send via relay with and without `relayPort` set.
 
-So for now I disabled the troublesome `dnn_modern` contrib module.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I will squash [all commits](https://github.com/NixOS/nixpkgs/compare/master...LumiGuide:opencv-3.3.0-protobuf-fix-2) into a single commit and do a force push.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30685
+base-commit: 26e4f6f4f8a0466432e4eaa750076c96e7a65ca5
