@@ -1,17 +1,35 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 61.0.3163.100 -> 62.0.3202.62
-Date: Sun, 22 Oct 2017 19:39:23 +0000
-Message-ID: <30603.c338503386@nixpkgs.nixlore.dev>
-In-Reply-To: <30603@nixpkgs.nixlore.dev>
-References: <30603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] torcs: fix build & cleanups
+Date: Sun, 22 Oct 2017 20:30:49 +0000
+Message-ID: <30696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30603#issuecomment-338503386
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30696
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've disabled using system harfbuzz for dev version for now. I don't have time to wait for it to be built to finish right now though, but it passed main pain points there.
+###### Motivation for this change
 
-@bendlas Can you also cherry-pick these commits to release-17.09? I'd love to finally see new Chrome on my system (it's funny how to upgrade Chrome in pkgs one has to fight with weirdness of Chromium builds).
+Please refer to individual commit messages, fixes https://github.com/NixOS/nixpkgs/issues/30680.
+
+/cc maintainer @viric and @wizzup author of https://github.com/NixOS/nixpkgs/issues/30680
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30696
+base-commit: 4ace0daa21c69b80ff896b497c55ba0db06eace8
