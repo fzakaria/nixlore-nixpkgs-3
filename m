@@ -1,33 +1,20 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] torcs: clean up compiler warnings
-Date: Sun, 22 Oct 2017 20:30:52 +0000
-Message-ID: <30696.patch.a94d01414917@nixpkgs.nixlore.dev>
-In-Reply-To: <30696@nixpkgs.nixlore.dev>
-References: <30696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.{ssreflect,mathcomp}: 1.6.1 -> 1.6.2
+Date: Sun, 22 Oct 2017 20:41:00 +0000
+Message-ID: <30690.c338507454@nixpkgs.nixlore.dev>
+In-Reply-To: <30690@nixpkgs.nixlore.dev>
+References: <30690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30696/commits/a94d014149173c1a2b1c005ed3e22bd86413d643
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30690#issuecomment-338507454
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/torcs/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/games/torcs/default.nix b/pkgs/games/torcs/default.nix
-index 3a4b8bdb0213..1b6ad5b34c32 100644
---- a/pkgs/games/torcs/default.nix
-+++ b/pkgs/games/torcs/default.nix
-@@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
-       url = "https://anonscm.debian.org/git/pkg-games/torcs.git/plain/debian/patches/format-argument.patch";
-       sha256 = "04advcx88yh23ww767iysydzhp370x7cqp2wf9hk2y1qvw7mxsja";
-     })
-+    (fetchpatch {
-+      url = "https://anonscm.debian.org/git/pkg-games/torcs.git/plain/debian/patches/glibc-default-source.patch";
-+      sha256 = "0k4hgpddnhv68mdc9ics7ah8q54j60g394d7zmcmzg6l3bjd9pyp";
-+    })
-   ];
- 
-   postPatch = ''
+This breaks `mathcomp` for Coq 8.4:
+```
+nix-build-coq8.4-mathcomp-1.6.2.drv-0/math-comp-mathcomp-1.6.2/mathcomp/ssreflect/eqtype.v", line 3, characters 0-44:
+Error: Cannot find library mathcomp.ssreflect.ssreflect in loadpath
+make[1]: *** [Makefile.coq:404: ssreflect/eqtype.vo] Error 1
+```
