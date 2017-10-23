@@ -1,27 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] lib/types: add signed/unsigned integer types
-Date: Sun, 22 Oct 2017 11:41:53 +0000
-Message-ID: <27965.rc146129006@nixpkgs.nixlore.dev>
-In-Reply-To: <27965.rc146128844@nixpkgs.nixlore.dev>
-References: <27965@nixpkgs.nixlore.dev> <27965.rc146128844@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2017 02:06:20 +0000
+Message-ID: <27965.rc146154803@nixpkgs.nixlore.dev>
+In-Reply-To: <27965.rc146128640@nixpkgs.nixlore.dev>
+References: <27965@nixpkgs.nixlore.dev> <27965.rc146128640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r146129006
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r146154803
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/types.nix b/lib/types.nix
-> @@ -107,17 +107,64 @@ rec {
+> @@ -107,22 +107,83 @@ rec {
 > [...]
-> +        # unsigned64 = unsign 64 18446744073709551616;
-> +
-> +        signed = int;
-> +        signed8 = sign 8 256;
-> +        signed16 = sign 16 65536;
-> +        signed32 = sign 32 4294967296;
-> 
-> -    intBetween = min: max:
+> +        betweenDesc = lowest: highest:
+> +          "${toString lowest} and ${toString highest} (both inclusive)";
+> +        between = lowest: highest: assert lowest <= highest;
+> +          addCheck int (x: x >= lowest && x <= highest) // {
+> +            name = "intBetween";
+> +            description = "Integer between ${betweenDesc lowest highest}.";
+> +          };
+> +        ign = lowest: highest: name: docStart:
 
-Oh, it seems you put it back.
+Helper w/ cute name only used internally in `sign` and `unsign` directly below.
