@@ -1,25 +1,32 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xl2tpd: add the xl2tpOptions
+Subject: [PATCH 1/1] open-vm-tools: Fix rebooting on NixOS
 Date: Mon, 23 Oct 2017 12:00:46 +0000
-Message-ID: <30677.c338636472@nixpkgs.nixlore.dev>
-In-Reply-To: <30677@nixpkgs.nixlore.dev>
-References: <30677@nixpkgs.nixlore.dev>
+Message-ID: <30718.patch.7144f88c482d@nixpkgs.nixlore.dev>
+In-Reply-To: <30718@nixpkgs.nixlore.dev>
+References: <30718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30677#issuecomment-338636472
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30718/commits/7144f88c482df8baf1d045f47f8f8d1ed9090175
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I don't use networkmanager and installing it will just change too
-much of my usual settings (I mean, how much of networkmanager's config
-can be declared in a .nix file?)
+---
+ pkgs/applications/virtualization/open-vm-tools/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Le 23/10/17 à 11:43, obadz a écrit:
-> Do you want to try the networkmanager module for client side instead?
-> 
-> -- 
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/30677#issuecomment-338632590
+diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
+index bc280823a3ce..c7f8ea696b57 100644
+--- a/pkgs/applications/virtualization/open-vm-tools/default.nix
++++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
+@@ -36,6 +36,9 @@ stdenv.mkDerivation rec {
+ 
+      # Avoid a glibc >= 2.25 deprecation warning that gets fatal via -Werror.
+      sed 1i'#include <sys/sysmacros.h>' -i lib/wiper/wiperPosix.c
++
++     # Make reboot work, shutdown is not in /sbin on NixOS
++     sed -i 's,/sbin/shutdown,shutdown,' lib/system/systemLinux.c
+   '';
+ 
+   configureFlags = [ "--without-kernel-modules" "--without-xmlsecurity" ]
