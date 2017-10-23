@@ -1,24 +1,15 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xpointerbarrier: init at 17.10
-Date: Mon, 23 Oct 2017 13:40:30 +0000
-Message-ID: <30721.rc146267327@nixpkgs.nixlore.dev>
-In-Reply-To: <30721.rc146258506@nixpkgs.nixlore.dev>
-References: <30721@nixpkgs.nixlore.dev> <30721.rc146258506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] steam-chrootenv: change curl to gnutls, add libtbb
+Date: Mon, 23 Oct 2017 13:42:14 +0000
+Message-ID: <30653.c338662662@nixpkgs.nixlore.dev>
+In-Reply-To: <30653@nixpkgs.nixlore.dev>
+References: <30653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30721#discussion_r146267327
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30653#issuecomment-338662662
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xpointerbarrier/default.nix b/pkgs/tools/X11/xpointerbarrier/default.nix
-> @@ -0,0 +1,22 @@
-> +{ stdenv, xorg, fetchurl }:
-> +stdenv.mkDerivation rec {
-> +  name = "xpointerbarrier-${version}";
-> +  version = "17.10";
-> +
-> +  src = fetchurl {
-
-Sure. I've amended commit.
+Right, should have clarified the circumstances under which it doesn't work. Will check if it works in runtime-wrapped this afternoon.
