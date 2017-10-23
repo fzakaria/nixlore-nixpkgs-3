@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] glusterfs: Glusterfs 3.12 and service cherry-picks
-Date: Mon, 23 Oct 2017 14:47:05 +0000
-Message-ID: <29952.c338683312@nixpkgs.nixlore.dev>
-In-Reply-To: <29952@nixpkgs.nixlore.dev>
-References: <29952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-receiver: 13.4.0 -> 13.7.0
+Date: Mon, 23 Oct 2017 17:04:21 +0000
+Message-ID: <30029.c338727793@nixpkgs.nixlore.dev>
+In-Reply-To: <30029@nixpkgs.nixlore.dev>
+References: <30029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29952#issuecomment-338683312
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30029#issuecomment-338727793
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz OK, thank you!
+Done in 26122b368a
