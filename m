@@ -1,17 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen: 4.6.1 -> 4.6.2
-Date: Mon, 23 Oct 2017 14:13:49 +0000
-Message-ID: <30724.c338672567@nixpkgs.nixlore.dev>
-In-Reply-To: <30724@nixpkgs.nixlore.dev>
-References: <30724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-crypt: add runtime dependencies to PATH
+Date: Mon, 23 Oct 2017 14:24:59 +0000
+Message-ID: <30714.c338676066@nixpkgs.nixlore.dev>
+In-Reply-To: <30714@nixpkgs.nixlore.dev>
+References: <30714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30724#issuecomment-338672567
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30714#issuecomment-338676066
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
-
-backported to `release-17.09` as 6b8036dd2f837ba31148ddcd9d06280991a4e54a
+@grahamc could you also cherry pick this to 17.09 please?
