@@ -1,15 +1,34 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd user services shouldn't run as root and other "non-interactive" users
-Date: Mon, 23 Oct 2017 13:03:22 +0000
-Message-ID: <30712.c338651749@nixpkgs.nixlore.dev>
-In-Reply-To: <30712@nixpkgs.nixlore.dev>
-References: <30712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xpointerbarrier: init at 17.10
+Date: Mon, 23 Oct 2017 13:03:43 +0000
+Message-ID: <30721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30712#issuecomment-338651749
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30721
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd say this should be configurable.
+###### Motivation for this change
+
+This utility may be useful for multi-monitor setups.
+Also, add myself to `maintainers.nix`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30721
+base-commit: 681c8006f5ea89f949880b6bc05d29a5422c6320
