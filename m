@@ -1,35 +1,43 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "Hoang Xuan Phu" <phuhimself@phunehehe.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-crypt: add runtime dependencies to PATH
-Date: Mon, 23 Oct 2017 10:57:05 +0000
-Message-ID: <30714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-crypt: add runtime dependencies to PATH
+Date: Mon, 23 Oct 2017 10:57:06 +0000
+Message-ID: <30714.patch.acbe3a869c15@nixpkgs.nixlore.dev>
+In-Reply-To: <30714@nixpkgs.nixlore.dev>
+References: <30714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30714/commits/acbe3a869c15a94c89f409f81b3e9cfc89d7f3a3
 X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+git-crypt won't work if git and git-crypt are not in PATH. This surfaced
+after dbb8958. Test like this:
 
-git-crypt won't work if git and git-crypt are not in PATH. This surfaced after dbb8958fefd486a3eb53c8db1af7e2452047a608. Test like this:
 ```
 PATH= $(nix-build --no-out-link '<nixpkgs>' --attr git-crypt)/bin/git-crypt unlock
 ```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git-crypt/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30714
-base-commit: f4801e59f2b3428a424d2c64e5311438c3b3fd54
+diff --git a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
+index 98cce6178335..0d6b206cb4a4 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, openssl, gnupg1compat, makeWrapper }:
++{ fetchFromGitHub, git, gnupg1compat, makeWrapper, openssl, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+ 
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     make install PREFIX=$out
+-    wrapProgram $out/bin/* --prefix PATH : ${gnupg1compat}/bin
++    wrapProgram $out/bin/* --prefix PATH : $out/bin:${git}/bin:${gnupg1compat}/bin
+   '';
+ 
+   meta = with stdenv.lib; {
