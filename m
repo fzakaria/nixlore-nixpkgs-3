@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] avian: add meta.maintainers
-Date: Sun, 22 Oct 2017 23:40:15 +0000
-Message-ID: <30697.rc146148688@nixpkgs.nixlore.dev>
-In-Reply-To: <30697.patch.7562ed51f6ff@nixpkgs.nixlore.dev>
-References: <30697@nixpkgs.nixlore.dev> <30697.patch.7562ed51f6ff@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2017 00:32:17 +0000
+Message-ID: <30697.rc146150460@nixpkgs.nixlore.dev>
+In-Reply-To: <30697.rc146148688@nixpkgs.nixlore.dev>
+References: <30697@nixpkgs.nixlore.dev> <30697.rc146148688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30697#discussion_r146148688
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30697#discussion_r146150460
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 > -{ stdenv, fetchFromGitHub, zlib, jdk }:
 > +{ stdenv, fetchFromGitHub, zlib, jdk, lib }:
 
-`lib` is also available as `stdenv.lib`
+👍
