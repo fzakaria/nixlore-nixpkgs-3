@@ -1,17 +1,19 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix-receiver: 13.4.0 -> 13.7.0
-Date: Mon, 23 Oct 2017 10:20:55 +0000
-Message-ID: <30029.c338614709@nixpkgs.nixlore.dev>
-In-Reply-To: <30029@nixpkgs.nixlore.dev>
-References: <30029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] glusterfs: Glusterfs 3.12 and service cherry-picks
+Date: Mon, 23 Oct 2017 13:47:27 +0000
+Message-ID: <29952.c338664292@nixpkgs.nixlore.dev>
+In-Reply-To: <29952@nixpkgs.nixlore.dev>
+References: <29952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30029#issuecomment-338614709
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29952#issuecomment-338664292
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay. This still doesn't work for me. @jensbin, did you have the error with 13.5 and 13.6 but not 13.7? Or did you never encounter the error described in https://discussions.citrix.com/topic/385459-ssl-error-with-135-works-with-134/?p=1977735 ?
+@nh2 As release manager, I regularly go through the changes in master and pick relevant fixes to the release branch. Unfortunately, I was a bit busy the last few weeks so I wasn't also monitoring incoming pull requests. Sorry about that.
 
-Anyway, I'll refactor so version can be passed by arg.
+There isn't any kind of notification from github when commits are picked. However, if a PR or issue is mentioned in the commit message, cherry-picking the commit triggers a message. No notification via email, though.
+
+After trying to merge this, there is no diff to release-17.09, so we can safely close this. Thanks a lot for your efforts!
