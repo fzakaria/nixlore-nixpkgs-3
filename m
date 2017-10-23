@@ -1,15 +1,15 @@
 From: "maximedenes" <maximedenes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.dpdgraph: remove support for coq 8.7
-Date: Mon, 23 Oct 2017 20:22:29 +0000
-Message-ID: <30698.c338784841@nixpkgs.nixlore.dev>
-In-Reply-To: <30698@nixpkgs.nixlore.dev>
-References: <30698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.{ssreflect,mathcomp}: 1.6.1 -> 1.6.2
+Date: Mon, 23 Oct 2017 20:29:33 +0000
+Message-ID: <30690.c338786725@nixpkgs.nixlore.dev>
+In-Reply-To: <30690@nixpkgs.nixlore.dev>
+References: <30690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30698#issuecomment-338784841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30690#issuecomment-338786725
 X-GitHub-Login: maximedenes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jwiegley Indeed, many coq packages are broken (as in evaluate but don't build), and I think a clean up would be good, so I'd like to try the approach suggested by @vbgl.
+Indeed, this is an upstream regression. I reported it, a new release is going to happen in the coming days. I'll update this PR once it is available. Better not merge it until then.
