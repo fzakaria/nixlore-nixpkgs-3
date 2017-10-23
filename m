@@ -1,15 +1,15 @@
-From: "csingley" <csingley@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/modules/services/misc/nzbget: systemd unit PreStart fixes nzbget.conf paths broken by upgrade / garbage collection cycle
-Date: Mon, 23 Oct 2017 14:21:53 +0000
-Message-ID: <30144.c338675065@nixpkgs.nixlore.dev>
-In-Reply-To: <30144@nixpkgs.nixlore.dev>
-References: <30144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] plasma: 5.10.5 -> 5.11.1
+Date: Mon, 23 Oct 2017 15:30:34 +0000
+Message-ID: <30305.c338698048@nixpkgs.nixlore.dev>
+In-Reply-To: <30305@nixpkgs.nixlore.dev>
+References: <30305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30144#issuecomment-338675065
-X-GitHub-Login: csingley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30305#issuecomment-338698048
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the latest commit on this PR is somewhat more polite.  Instead of summarily overwriting the config file, it just checks the paths in the config file; if they're broken it overrides them with paths to the currently-installed nzbget derivation.
+Has anybody else been unable to launch KDE since the upgrade to plasma 5.11? I have 2 machines here and while one is perfectly fine, the other just shows a black screen after logging in from sddm. I need to manually wipe /var/lib/sddm/.cache/sddm-greeter/qmlcache for sddm to come up despite @ttuegel ```rm``` in the setup script as well. All I see is ```kded5``` core dumping.
