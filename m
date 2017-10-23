@@ -1,21 +1,31 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tomahawk Segmentation Fault on start
-Date: Sat, 23 Sep 2017 07:47:28 +0000
-Message-ID: <19238.c331617936@nixpkgs.nixlore.dev>
-In-Reply-To: <19238@nixpkgs.nixlore.dev>
-References: <19238@nixpkgs.nixlore.dev>
+Subject: Re: K3b doesn't work
+Date: Mon, 23 Oct 2017 07:30:37 +0000
+Message-ID: <19154.c338571205@nixpkgs.nixlore.dev>
+In-Reply-To: <19154@nixpkgs.nixlore.dev>
+References: <19154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19238#issuecomment-331617936
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-338571205
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pjones: This might have to do with this:
+Still doesn't work in Nixos Small Unstable; running it as root (gksu k3b) works.
 
-```
-ld: warning: libboost_system.so.1.55.0, needed by /nix/store/ng531agna9jxvsdvbk43lqnyaq6ljp69-lucene++-3.0.7/lib/liblucene++.so, may conflict with libboost_system.so.1.62.0
-```
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
 
-Can you try whether it works when you override tomahawk with boost155 (eg. `tomahawk.override { boost = boost155; }`)?
+`18.03pre118346.5f8bbb96f8 (Impala)`
+
+* Nix version: (run `nix-env --version`)
+
+`nix-env (Nix) 1.11.15`
+
+* Nixpkgs version: (run `nix-instantiate --eval "<nixpkgs>" -A lib.nixpkgsVersion`)
+
+`"18.03pre118346.5f8bbb96f8"`
+
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+`build-use-sandbox = false`
