@@ -1,17 +1,31 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Moritz Kiefer" <moritz.kiefer@purelyfunctional.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghcjsHEAD: bump ghcjs shims
-Date: Mon, 23 Oct 2017 15:06:17 +0000
-Message-ID: <30726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghcjsHEAD: bump ghcjs shims
+Date: Mon, 23 Oct 2017 15:06:18 +0000
+Message-ID: <30726.patch.9b3ae2ecb47f@nixpkgs.nixlore.dev>
+In-Reply-To: <30726@nixpkgs.nixlore.dev>
+References: <30726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30726/commits/9b3ae2ecb47f845a89d98d451c48759bcdacddb6
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cocreature @peti here's the fix for  https://github.com/NixOS/nixpkgs/pull/30711#issuecomment-338626434.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/30726
-base-commit: 6b8036dd2f837ba31148ddcd9d06280991a4e54a
+ pkgs/development/compilers/ghcjs/head_shims.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghcjs/head_shims.nix b/pkgs/development/compilers/ghcjs/head_shims.nix
+index 68b03d057397..a9a7f8d45e27 100644
+--- a/pkgs/development/compilers/ghcjs/head_shims.nix
++++ b/pkgs/development/compilers/ghcjs/head_shims.nix
+@@ -2,6 +2,6 @@
+ fetchFromGitHub {
+   owner = "ghcjs";
+   repo = "shims";
+-  rev = "f67394c559ac921a768b12f141499119563b8bf3";
+-  sha256 = "1lz86qmkxkfch1yk9a62admw7jsd34sqcrskgpq28hbhjpgzf1lv";
++  rev = "85395dce971e23a39e5f93af4ed139ca36d4e448";
++  sha256 = "1kqgik75jx681s1kjx1s7dryigr3m940c3zb9vy0r3psxrw6sf2g";
+ }
