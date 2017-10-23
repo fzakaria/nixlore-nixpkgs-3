@@ -1,15 +1,34 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "bddap" <bddap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.85 -> 2.86
-Date: Mon, 23 Oct 2017 23:17:41 +0000
-Message-ID: <30741.merged.1508800661@nixpkgs.nixlore.dev>
-In-Reply-To: <30741@nixpkgs.nixlore.dev>
-References: <30741@nixpkgs.nixlore.dev>
+Subject: Expired source urls for xen hypervisor.
+Date: Mon, 23 Oct 2017 23:33:07 +0000
+Message-ID: <30745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30741
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30745
+X-GitHub-Login: bddap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c70d5b8657b9caed07903ea3077f191cace02ffb.
+## Issue description
+
+`bits.xensource.com` is no longer operational so the following expressions will break:
+
+https://github.com/NixOS/nixpkgs/blob/9dfc2900271e38fda67c9bc24b03620a93ec1e96/pkgs/applications/virtualization/xen/4.8.nix#L40
+https://github.com/NixOS/nixpkgs/blob/9dfc2900271e38fda67c9bc24b03620a93ec1e96/pkgs/applications/virtualization/xen/4.5.nix#L40
+
+### Steps to reproduce
+
+```
+curl http://bits.xensource.com/oss-xen/release/4.5.5/xen-4.5.5.tar.gz > /dev/null
+```
+
+## Technical details
+
+* System: 17.09.1789.8fefa85f5c (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: 17.09.1789.8fefa85f5c
+* Sandboxing enabled: build-use-sandbox = false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30745
