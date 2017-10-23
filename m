@@ -1,39 +1,33 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotwell: 0.26.2 -> 0.27.0
-Date: Mon, 23 Oct 2017 21:14:39 +0000
-Message-ID: <30740.patch.73448483339e@nixpkgs.nixlore.dev>
-In-Reply-To: <30740@nixpkgs.nixlore.dev>
-References: <30740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jenkins: 2.85 -> 2.86
+Date: Mon, 23 Oct 2017 21:37:04 +0000
+Message-ID: <30741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30740/commits/73448483339eed15a227d33384f72aa9ad368477
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30741
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/shotwell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
-index 3f31b86fe492..a3be867d6ed1 100644
---- a/pkgs/applications/graphics/shotwell/default.nix
-+++ b/pkgs/applications/graphics/shotwell/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   version = "${major}.${minor}";
--  major = "0.26";
--  minor = "2";
-+  major = "0.27";
-+  minor = "0";
-   name = "shotwell-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/shotwell/${major}/${name}.tar.xz";
--    sha256 = "0frjqa6nmh025clwnb74z2rzbdq65wjcp2lf9csgcbkpahyjhrag";
-+    sha256 = "03vwp314kckr67p7shrysqpr95hc3326lk3bv40g11i9clsik1a2";
-   };
- 
-   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/glib-2.0 -I${glib.out}/lib/glib-2.0/include";
+Update to the latest Jenkins for features, bug fixes, and security.  Gets rid of the nag message in Jenkins about downloading the latest jenkins.war file.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30741
+base-commit: 63f7456f6ac63ec03268eb85766153cdb9b6d444
