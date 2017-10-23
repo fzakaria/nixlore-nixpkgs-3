@@ -1,27 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipget: init at 0.2.5
-Date: Mon, 23 Oct 2017 11:16:24 +0000
-Message-ID: <30704.rc146234240@nixpkgs.nixlore.dev>
-In-Reply-To: <30704.rc146156597@nixpkgs.nixlore.dev>
-References: <30704@nixpkgs.nixlore.dev> <30704.rc146156597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xl2tpd: add the xl2tpOptions
+Date: Mon, 23 Oct 2017 11:23:28 +0000
+Message-ID: <30677.c338628322@nixpkgs.nixlore.dev>
+In-Reply-To: <30677@nixpkgs.nixlore.dev>
+References: <30677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30704#discussion_r146234240
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30677#issuecomment-338628322
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ipget/default.nix b/pkgs/applications/networking/ipget/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  extraSrcPaths = [
-> +    (fetchgx {
-> +      inherit name src;
-> +      sha256 = "1d4w8zl5mcppn3d4bl7qdkiqlf8gi3z2a62nygx17bqpa3da8cf3";
-> +    })
-> +  ];
-> + 
-> +  goDeps = ../../../tools/package-management/gx/deps.nix;
+Hmm, sure, there should be a way. This will require much more work though. I'll try and come up with something more detailed, and keeping your options.
 
-So `go2nix` would need to support `gx` to be used here.
+I proposed this, because I've seen it implemented in other modules this way.
+
+In any case, I'll have to eliminate some of the defaults.
