@@ -1,38 +1,21 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] screen: 4.6.1 -> 4.6.2
-Date: Mon, 23 Oct 2017 14:00:35 +0000
-Message-ID: <30724.patch.131b7c289064@nixpkgs.nixlore.dev>
-In-Reply-To: <30724@nixpkgs.nixlore.dev>
-References: <30724@nixpkgs.nixlore.dev>
+Subject: dockerTools: custom pre- and post-procesing for docker images
+Date: Mon, 23 Oct 2017 14:01:49 +0000
+Message-ID: <30725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30724/commits/131b7c28906426f0a31427ec4f07602bdcb072cc
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30725
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://lists.gnu.org/archive/html/info-gnu/2017-10/msg00006.html
-for release information
----
- pkgs/tools/misc/screen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently docker images are built as .tar archives. I'd like to compress them after build (and decompress in next `buildImage`) before storing to `/nix/store`, because disk space can inflate fast when I have many images around. For this I'd like `dockerTools.buildImage` to support:
 
-diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
-index 6ef042abb159..156db640acdf 100644
---- a/pkgs/tools/misc/screen/default.nix
-+++ b/pkgs/tools/misc/screen/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "screen-${version}";
--  version = "4.6.1";
-+  version = "4.6.2";
- 
-   src = fetchurl {
-     url = "mirror://gnu/screen/${name}.tar.gz";
--    sha256 = "0r3wpfxnr5kw73b8ndja26jk03nfbks06iyfmgb5aqb2rdkazadb";
-+    sha256 = "0fps0fsipfbh7c2cnp7rjw9n79j0ysq21mk8hzifa33a1r924s8v";
-   };
- 
-   configureFlags= [
+- `postProcess` argument (for example, `${pkgs.gzip}/bin/gzip -1 $image`)
+- `preProcess` argument (for example, `tar -tzf $image && ${pkgs.gzip}/bin/gunzip $image`)
+
+Main benefits are reduce store size (and therefore network transfers) and less problems with https://github.com/NixOS/nix/issues/358
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30725
