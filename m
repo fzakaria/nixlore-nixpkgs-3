@@ -1,16 +1,33 @@
-From: "Centzilius" <Centzilius@users.noreply.github.com>
+From: "jammerful" <jammerful@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [gdm] LDAP authentication does not work
-Date: Mon, 23 Oct 2017 22:29:40 +0000
-Message-ID: <30743.c338815620@nixpkgs.nixlore.dev>
-In-Reply-To: <30743@nixpkgs.nixlore.dev>
-References: <30743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makeself: 2.2.0 -> 2.3.1
+Date: Mon, 23 Oct 2017 23:06:18 +0000
+Message-ID: <30744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30743#issuecomment-338815620
-X-GitHub-Login: Centzilius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30744
+X-GitHub-Login: jammerful
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be related to #21860 and #17044.
-(Sorry for creating this issue... I did not find these before creating it)
+###### Motivation for this change
+
+Version 2.3 has new feature I need.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30744
+base-commit: c70d5b8657b9caed07903ea3077f191cace02ffb
