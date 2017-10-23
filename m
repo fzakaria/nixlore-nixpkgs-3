@@ -1,15 +1,17 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xl2tpd: add the xl2tpOptions
-Date: Mon, 23 Oct 2017 10:49:05 +0000
-Message-ID: <30677.c338621101@nixpkgs.nixlore.dev>
-In-Reply-To: <30677@nixpkgs.nixlore.dev>
-References: <30677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd user services shouldn't run as root and other "non-interactive" users
+Date: Mon, 23 Oct 2017 10:53:47 +0000
+Message-ID: <30712.c338622140@nixpkgs.nixlore.dev>
+In-Reply-To: <30712@nixpkgs.nixlore.dev>
+References: <30712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30677#issuecomment-338621101
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30712#issuecomment-338622140
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpotier, is there really no way for you to add the options you care about to the module rather than provide a string-based fallback?
+By "non-interactive" I meant "not a human doing general purpose stuff". I'm not sure if having ```ssh-agent``` running as root has its uses but keybase/kbfs definitely shouldn't be running.
+
+In any case, this PR doesn't change anything about the definition of root - it only disables the 3 mentioned user units for root.
