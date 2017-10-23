@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pysc2: init at 1.2
-Date: Mon, 23 Oct 2017 18:39:05 +0000
-Message-ID: <30552.rc146356369@nixpkgs.nixlore.dev>
-In-Reply-To: <30552.patch.6a70e7f7c84e@nixpkgs.nixlore.dev>
-References: <30552@nixpkgs.nixlore.dev> <30552.patch.6a70e7f7c84e@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2017 18:40:45 +0000
+Message-ID: <30552.rc146356822@nixpkgs.nixlore.dev>
+In-Reply-To: <30552.rc146356369@nixpkgs.nixlore.dev>
+References: <30552@nixpkgs.nixlore.dev> <30552.rc146356369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30552#discussion_r146356369
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30552#discussion_r146356822
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  pysc2 = callPackage ../development/python-modules/pysc2 { };
 
-Is this supposed to be used as a library or a command line application?
+Both. The package comes with scripts for running a machine learning agent as a player in a Starcraft 2 scenario, but it is also a library for creating such an agent.
