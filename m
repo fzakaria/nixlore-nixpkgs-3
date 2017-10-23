@@ -1,17 +1,24 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meritous: init at 1.4
-Date: Mon, 23 Oct 2017 13:38:42 +0000
-Message-ID: <30706.r71182227@nixpkgs.nixlore.dev>
-In-Reply-To: <30706@nixpkgs.nixlore.dev>
-References: <30706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpointerbarrier: init at 17.10
+Date: Mon, 23 Oct 2017 13:40:30 +0000
+Message-ID: <30721.rc146267327@nixpkgs.nixlore.dev>
+In-Reply-To: <30721.rc146258506@nixpkgs.nixlore.dev>
+References: <30721@nixpkgs.nixlore.dev> <30721.rc146258506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30706#pullrequestreview-71182227
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30721#discussion_r146267327
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/X11/xpointerbarrier/default.nix b/pkgs/tools/X11/xpointerbarrier/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, xorg, fetchurl }:
+> +stdenv.mkDerivation rec {
+> +  name = "xpointerbarrier-${version}";
+> +  version = "17.10";
+> +
+> +  src = fetchurl {
 
-This looks good (haven't tested the package, just reviewing the commit). Can you please change your username in maintainers to match your github username?
+Sure. I've amended commit.
