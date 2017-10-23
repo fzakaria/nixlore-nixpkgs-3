@@ -1,36 +1,15 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marp: 0.0.10 -> 0.0.11
-Date: Mon, 23 Oct 2017 16:57:54 +0000
-Message-ID: <30730.patch.a15cb742b967@nixpkgs.nixlore.dev>
-In-Reply-To: <30730@nixpkgs.nixlore.dev>
-References: <30730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postfix: allow dollar parameters in lists
+Date: Mon, 23 Oct 2017 17:09:41 +0000
+Message-ID: <30612.c338729352@nixpkgs.nixlore.dev>
+In-Reply-To: <30612@nixpkgs.nixlore.dev>
+References: <30612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30730/commits/a15cb742b9675c0d8e7932ff4cabfbaf467b7383
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30612#issuecomment-338729352
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/marp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/office/marp/default.nix b/pkgs/applications/office/marp/default.nix
-index 0e53d58a083b..c5dc9198740f 100644
---- a/pkgs/applications/office/marp/default.nix
-+++ b/pkgs/applications/office/marp/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "marp-${version}";
--  version = "0.0.10";
-+  version = "0.0.11";
- 
-   src = fetchurl {
-     url = "https://github.com/yhatt/marp/releases/download/v${version}/${version}-Marp-linux-x64.tar.gz";
--    sha256 = "0x4qldbyvq88cs12znxv33bb0nxr3wxcwhyr97pkjrjc2cn7nphx";
-+    sha256 = "06kka6kxrj35w23n34in6ks3vax9arl756jg720jhfy14vavyk0f";
-   };
-   sourceRoot = ".";
- 
+@qknight: Won't that break some users configs? Can it be considered a bugfix? I don't know :-)
