@@ -1,15 +1,18 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notepadqq: 0.53.0 -> 1.2.0
-Date: Mon, 23 Oct 2017 18:46:12 +0000
-Message-ID: <30722.c338758488@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2017 18:46:20 +0000
+Message-ID: <30722.c338758518@nixpkgs.nixlore.dev>
 In-Reply-To: <30722@nixpkgs.nixlore.dev>
 References: <30722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30722#issuecomment-338758488
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30722#issuecomment-338758518
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg notepadqq
+```
+/nix/store/dvmdc1y95966qkxa6hl9k02dpi1b4p64-notepadqq-1.2.0
+
+```
