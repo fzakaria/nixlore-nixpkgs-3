@@ -1,22 +1,17 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meritous: init at 1.4
-Date: Mon, 23 Oct 2017 13:37:00 +0000
-Message-ID: <30706.rc146266319@nixpkgs.nixlore.dev>
-In-Reply-To: <30706.r71182227@nixpkgs.nixlore.dev>
-References: <30706@nixpkgs.nixlore.dev> <30706.r71182227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd user services shouldn't run as root and other "non-interactive" users
+Date: Mon, 23 Oct 2017 13:38:12 +0000
+Message-ID: <30712.c338661443@nixpkgs.nixlore.dev>
+In-Reply-To: <30712@nixpkgs.nixlore.dev>
+References: <30712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30706#discussion_r146266319
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30712#issuecomment-338661443
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-> @@ -31,6 +31,7 @@
->    ak = "Alexander Kjeldaas <ak@formalprivacy.com>";
->    akaWolf = "Artjom Vejsel <akawolf0@gmail.com>";
->    akc = "Anders Claesson <akc@akc.is>";
-> +  alex = "Alex Vorobiev <alexander.vorobiev@gmail.com";
+There are even more user services where this change would be useful. For instance, btsync, gpg-agent and pulseaudio. Maybe we should give each user service an extra option to set for which users the service is started. On the other hand we do have `ConditionUser` which can be overridden in any NixOS config but this is an implementation detail.
 
-this should typically be set to your github username.
+For most user services I agree that it doesn't make much sense to run them as root or other non-interactive users. I think this should be the default for all our user services.
