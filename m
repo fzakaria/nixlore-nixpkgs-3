@@ -1,26 +1,17 @@
-From: "taktoa" <taktoa@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
-Date: Mon, 23 Oct 2017 18:20:52 +0000
-Message-ID: <30399.c338750971@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2017 18:34:41 +0000
+Message-ID: <30399.c338755114@nixpkgs.nixlore.dev>
 In-Reply-To: <30399@nixpkgs.nixlore.dev>
 References: <30399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-338750971
-X-GitHub-Login: taktoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-338755114
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gabriel439
-The code with the `assert` was intended for a hypothetical future version of Nix 1.11 in which the `fetchTarball` command works as it does in Nix 1.12. I don't know if we should be promulgating code that is designed to handle versions of Nix 1.11 other than the most recent version.
+@taktoa: I think it's better to be conservative about when we enable the `fetchTarball` path, even if that means that we miss a few cases like `1.12pre5619_346aeee1` or a hypothetical `1.11.*` version that supports `fetchTarball` with a hash.  More generally, I'd prefer to recommend code that is slightly less optimal and always succeeds rather than slightly more optimal but sometimes fails in certain corner cases.  These little corner case failures add up in the Nix ecosystem and ruin the user experience so I don't want to add to the pile
 
-The more complex version test is because of the following issue with the `nixUnstable` prerelease:
-```
-nix-repl> builtins.nixVersion
-"1.12pre5619_346aeee1"
-nix-repl> builtins.compareVersions "1.12" "1.12.1
--1
-nix-repl> builtins.compareVersions "1.12" builtins.nixVersion
-1
-```
+The code is sufficiently self-describing that users can easily delete the pre-Nix-1.12 fallback case if they care enough
