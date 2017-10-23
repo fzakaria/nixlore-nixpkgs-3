@@ -1,26 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools: custom pre- and post-procesing for docker images
-Date: Mon, 23 Oct 2017 20:41:07 +0000
-Message-ID: <30725.c338789906@nixpkgs.nixlore.dev>
-In-Reply-To: <30725@nixpkgs.nixlore.dev>
-References: <30725@nixpkgs.nixlore.dev>
+Subject: Re: Clang can't find C++ header files
+Date: Mon, 23 Oct 2017 20:41:42 +0000
+Message-ID: <30670.c338790085@nixpkgs.nixlore.dev>
+In-Reply-To: <30670@nixpkgs.nixlore.dev>
+References: <30670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30725#issuecomment-338789906
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30670#issuecomment-338790085
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or even
-```
-/nix/store/$image/manifest.json
-/nix/store/$image/layer1 -> /nix/store/$layer1
-/nix/store/$image/layer2 -> /nix/store/$layer2
-/nix/store/$image/layer3 -> /nix/store/$layer3
-```
-Then loading image would be like
-```
-docker load < $(tar -ch /nix/store/$image)
-```
-And if we set default `postProcess` to `tar -ch $image` we will even have backward compatible API.
+@abbradar Err are you using `-unwrapped` with respect to the proposed `ccWithPackages` wrapper, or existing `cc-wrapper`? If you mean the former, yeah I think we are thinking the same thing.
