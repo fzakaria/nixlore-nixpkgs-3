@@ -1,27 +1,32 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipget: init at 0.2.5
-Date: Mon, 23 Oct 2017 03:45:41 +0000
-Message-ID: <30704.rc146161522@nixpkgs.nixlore.dev>
-In-Reply-To: <30704.rc146156597@nixpkgs.nixlore.dev>
-References: <30704@nixpkgs.nixlore.dev> <30704.rc146156597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meritous: init at 1.4
+Date: Mon, 23 Oct 2017 05:22:07 +0000
+Message-ID: <30706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30704#discussion_r146161522
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30706
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ipget/default.nix b/pkgs/applications/networking/ipget/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  extraSrcPaths = [
-> +    (fetchgx {
-> +      inherit name src;
-> +      sha256 = "1d4w8zl5mcppn3d4bl7qdkiqlf8gi3z2a62nygx17bqpa3da8cf3";
-> +    })
-> +  ];
-> + 
-> +  goDeps = ../../../tools/package-management/gx/deps.nix;
+###### Motivation for this change
+Action-adventure dungeon crawl game
 
-I have a hunch that these missing dependencies are really just dependencies  of ```gx``` that are somehow leaking through into the ```ipget``` build.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30706
+base-commit: c70d5b8657b9caed07903ea3077f191cace02ffb
