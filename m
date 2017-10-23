@@ -1,23 +1,73 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xserver: assert that either desktop- or window manager is not "none"
-Date: Mon, 23 Oct 2017 17:16:10 +0000
-Message-ID: <30517.c338731207@nixpkgs.nixlore.dev>
-In-Reply-To: <30517@nixpkgs.nixlore.dev>
-References: <30517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
+Date: Mon, 23 Oct 2017 17:52:04 +0000
+Message-ID: <30399.c338742435@nixpkgs.nixlore.dev>
+In-Reply-To: <30399@nixpkgs.nixlore.dev>
+References: <30399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30517#issuecomment-338731207
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-338742435
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased onto latest master which should fix the build.
+@taktoa: Here's the simpler version I've got after your feedback:
+```nix
+# This file provides a way to fetch `nixpkgs` with an empty `NIX_PATH`.  This
+# comes in handy if you want to remove impure references to the `NIX_PATH` from
+# your code base
+#
+# To use this code, save this to a `fetchNixpkgs.nix` file within your project
+# and then referencing this file like so:
+#
+# ```nix
+# let
+#   fetchNixpkgs = import ./fetchNixpkgs.nix;
+#
+#   nixpkgs = fetchNixpkgs {
+#      rev = "76d649b59484607901f0c1b8f737d8376a904019";
+#
+#      sha256 = "01c2f4mj4ahir0sxk9kxbymg2pki1pc9a3y6r9x6ridry75fzb8h";
+#   };
+#
+#   pkgs = import nixpkgs {};
+#
+# in
+#   ...
+# ```
 
-> Yeah, I think this is a decent compromise. I would prefer a name more along the lines of allowXSessionFile or allowXSessionOverride but it doesn't really matter.
+{ rev, sha256 }:
 
-I don't like this as setting a DM/WM doesn't prohibit overriding the XSession file. The only reason why this option exists is to "tell" Nix whether plain X sessions without a DM/WM are allowed.
+with rec {
+  system = builtins.currentSystem;
 
->  (only just have time for making short responses from my phone when traveling tbh, if you're curious)
+  tarball = import <nix/fetchurl.nix> {
+    url = "https://github.com/NixOS/nixpkgs/archive/${rev}.tar.gz";
+    inherit sha256;
+  };
 
-ok, I'll try to summarize it for you: I added an option `services.xserver.plainX` (default=false) which allows to set neither a WM nor a DM if true.
+  script = builtins.toFile "nixpkgs-unpacker" ''
+    "$coreutils/mkdir" "$out"
+    cd "$out"
+    "$gzip" --decompress < "$tarball" | "$tar" --extract --strip-components=1
+  '';
+
+  builtin-paths = import <nix/config.nix>;
+
+  nixpkgs = builtins.derivation {
+    name = "nixpkgs-${builtins.substring 0 6 rev}";
+
+    builder = builtin-paths.shell;
+
+    args = [ script ];
+
+    inherit tarball system;
+
+    inherit (builtin-paths) tar gzip coreutils;
+  };
+};
+
+nixpkgs
+```
+The only thing missing is suggesting the user to upgrade to a better script for Nix 1.12 and later, mainly because I'd like to first complete the better version of the script so that the suggestion can link to it
