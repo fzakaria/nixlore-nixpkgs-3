@@ -1,32 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "newfie2004" <newfie2004@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ltk: fix haskell-gi-overloading dependency
-Date: Mon, 23 Oct 2017 14:35:34 +0000
-Message-ID: <30462.rc146286070@nixpkgs.nixlore.dev>
-In-Reply-To: <30462.rc146271788@nixpkgs.nixlore.dev>
-References: <30462@nixpkgs.nixlore.dev> <30462.rc146271788@nixpkgs.nixlore.dev>
+Subject: Re: Patches for WPA/WPA2 KRACK
+Date: Mon, 23 Oct 2017 14:40:11 +0000
+Message-ID: <30466.c338681123@nixpkgs.nixlore.dev>
+In-Reply-To: <30466@nixpkgs.nixlore.dev>
+References: <30466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30462#discussion_r146286070
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30466#issuecomment-338681123
+X-GitHub-Login: newfie2004
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -973,4 +973,13 @@ self: super: {
->    amqp-utils = super.amqp-utils.override {
->      amqp = dontCheck super.amqp_0_18_1;
->    };
-> +
-> +  # depends on haskell-gi-overloading-0.0
-> +  ltk = doJailbreak super.ltk;
+I am running wpa_supplicant 2.6 and need to apply the patches listed in http://w1.fi/security/2017-1/. My questions are:
+ 1. What is the difference between the 000 patches and the rebase patches?
+ 2. If I am running the 2.6 wpa_supplicant do I need all 16 patches or just the rebase versions?
 
-Well, I didn't do much haskell at all so far, so this all is magic to me :-D
-
-I only came across this when changing an input much further down the chain, which triggered a rebuild of `ltk` and all the things behind it.
-
-Building `ltk` seems to have always failed, due to the package from hackage depending on `haskell-gi-overloading`, which seems to not satisfy `haskell-gi-overloading-0.0`, which is why I jailbreaked it to use `0.1`
-
-Using both `haskell-gi-overloading-0.0` and `haskell-gi-overloading-0.1` fails when building `leksah`, see comment 2 of this PR, so that's why I jailbreaked `leksah` too, to build both with 0.1, which apparently makes `leksah` build and run.
-
-So what would be the right way to fix this? Overriding `libraryHaskellDepends` for package `ltk` to the `0.1` version? I fear this will still lead to similar problems as in comment 2.
+Thanks so much
