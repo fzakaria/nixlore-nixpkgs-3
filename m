@@ -1,36 +1,15 @@
-From: "James Earl Douglas" <james@earldouglas.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.85 -> 2.86
-Date: Mon, 23 Oct 2017 21:37:05 +0000
-Message-ID: <30741.patch.2c39cb9f40c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.85 -> 2.86
+Date: Mon, 23 Oct 2017 21:37:33 +0000
+Message-ID: <30741.c338804357@nixpkgs.nixlore.dev>
 In-Reply-To: <30741@nixpkgs.nixlore.dev>
 References: <30741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30741/commits/2c39cb9f40c397576ee61c1f8f922eff80707ce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30741#issuecomment-338804357
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 1c5950a04c27..de0321109d7d 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "jenkins-${version}";
--  version = "2.85";
-+  version = "2.86";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
--    sha256 = "0z8rv6fxsvnw71f8s711n9s60r8jd43bigy9rqz5805k3xa68whr";
-+    sha256 = "198fcj2wkz8qxawk3mq29kwl51pxlbd7ivndcpvdvg42g0caqyi0";
-   };
- 
-   buildCommand = ''
+~Oops, I included an unrelated commit in this PR.  Stand by for rebase...~ Done.
