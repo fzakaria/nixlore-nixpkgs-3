@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zorba glib-2.0 not found
-Date: Mon, 23 Oct 2017 00:44:24 +0000
-Message-ID: <30683.c338522152@nixpkgs.nixlore.dev>
-In-Reply-To: <30683@nixpkgs.nixlore.dev>
-References: <30683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lastpass-cli: 1.1.1 -> 1.2.1
+Date: Mon, 23 Oct 2017 00:57:20 +0000
+Message-ID: <30703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30683#issuecomment-338522152
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30703
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try `glib.dev`, the pkgconfig files are in there.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30703
+base-commit: 2d59a6215ca678ce949c64f50bea0f2b8f1ab432
