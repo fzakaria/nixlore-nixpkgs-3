@@ -1,64 +1,33 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-env silently collides propagated-user-env-packages
-Date: Tue, 24 Oct 2017 19:18:17 +0000
-Message-ID: <30775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] robo3t: change .desktop name
+Date: Tue, 24 Oct 2017 19:19:42 +0000
+Message-ID: <30776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30775
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30776
+X-GitHub-Login: emanueleperuffo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-collisions that occur while trying to obey `nix-support/propagated-user-env-packages` are silently ignored
+###### Motivation for this change
+Gnome does not permit to add the application to favorites if the .desktop name is different than the binary name.
+See https://unix.stackexchange.com/questions/58824/how-do-i-add-eclipse-to-my-gnome-shell-favorites.
 
-as an example:
-```
-[clever@laptop:~]$ cat /nix/store/xi66kayy945y4ycc6fim4bffap935d6x-wpa_gui-2.6/nix-support/propagated-user-env-packages 
- /nix/store/fhsiyhrssrzwdhx2dgy1ghadpmwq0lks-qtbase-5.9.0-bin
-[clever@laptop:~]$ cat /nix/store/k60z1dnzw2vrp6hv3y79bbzd8w1zv218-wireshark-qt-2.4.1/nix-support/propagated-user-env-packages
-/nix/store/w24yh0wxh1s4d8bq7qkgd65fmv4zmlbq-qtbase-5.9.1-bin ...
-```
-wpa-gui depends on 5.9.0
-wireshark depends on 5.9.1
-```
-[clever@laptop:~]$ nix-store -qR .nix-profile | grep qt
+###### Things done
 
-[clever@laptop:~]$ 
-```
-nothing in my profile depends on anything QT related
-```
-[clever@laptop:~]$ nix-env -i /nix/store/xi66kayy945y4ycc6fim4bffap935d6x-wpa_gui-2.6
-installing ‘wpa_gui-2.6’
-[clever@laptop:~]$ ls -l .nix-profile/lib/qt-5.9
-lrwxrwxrwx 1 root root 71 Dec 31  1969 .nix-profile/lib/qt-5.9 -> /nix/store/fhsiyhrssrzwdhx2dgy1ghadpmwq0lks-qtbase-5.9.0-bin/lib/qt-5.9
-```
-the 5.9.0 libraries are now in my profile
-```
-[clever@laptop:~]$ nix-env -i /nix/store/k60z1dnzw2vrp6hv3y79bbzd8w1zv218-wireshark-qt-2.4.1
-installing ‘wireshark-qt-2.4.1’
-[clever@laptop:~]$ ls -l .nix-profile/lib/qt-5.9
-total 17
-dr-xr-xr-x 11 root root 16 Dec 31  1969 plugins
-[clever@laptop:~]$ ls -l .nix-profile/lib/qt-5.9/plugins/platforms/
-total 2
-lrwxrwxrwx 1 root root 104 Dec 31  1969 libqminimal.so -> /nix/store/fhsiyhrssrzwdhx2dgy1ghadpmwq0lks-qtbase-5.9.0-bin/lib/qt-5.9/plugins/platforms/libqminimal.so
-```
-the 5.9.0 libraries are still in my profile
-```
-[clever@laptop:~]$ wireshark 
-Cannot mix incompatible Qt library (version 0x50900) with this library (version 0x50901)
-```
-and they break wireshark
-```
-[clever@laptop:~]$ nix-env -e wpa_gui
-uninstalling ‘wpa_gui-2.6’
-building path(s) ‘/nix/store/dxns08cqfyacwm5dahhzyb97f0kz9ggb-user-environment’
-created 514 symlinks in user environment
-
-[clever@laptop:~]$ wireshark 
-```
-removing wpa_gui restores the ability to run wireshark
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30775
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30776
+base-commit: 9b7bf9cd912541c1fac78eb5f27d6e853ac6808c
