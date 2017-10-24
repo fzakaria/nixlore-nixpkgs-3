@@ -1,41 +1,30 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Anti-aliasing disabled in konsole when running as a wayland session
-Date: Tue, 24 Oct 2017 07:19:16 +0000
-Message-ID: <30752@nixpkgs.nixlore.dev>
+Subject: First-class Wayland support in Nixpkgs - meta/tracking issue
+Date: Tue, 24 Oct 2017 07:20:03 +0000
+Message-ID: <30753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30753
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Refer to this project instead: https://github.com/NixOS/nixpkgs/projects/11
+
+
+
 ## Issue description
 
-Fonts are *really* ugly in konsole when running in a wayland session due to anti-aliasing being disabled despite having enabled it in systemsettings5.
+Eventually we will (will we?) move to Wayland instead of X so let's gather all the issues here that are related to that. The added benefit is that it should make it easier to get more people to try out wayland.
 
+- [ ] Anti-aliasing disabled in konsole when running as a wayland session, #30752
+- [ ] KDE Wayland session uses llvmpipe for OpenGL, not hardware acceleration, #30649 
+- [ ] SDL: wayland support, #30827 
+- [ ] xwayland: enable acceleration with help of glamor, #30828
 
-### Steps to reproduce
-
-1. Run ```startplasmacompositor```
-2. Enable anti-aliasing
-3. Run konsole
-4. Cry out in pain
-
-I'll add more details.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.9, NixOS, 18.03.git.e91a36be9cM (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-18.03pre114421.799435b7ca"`
- - channels(peter): `""`
- - nixpkgs: `/home/peter/src/active/nixpkgs_unstable`
-
-Cc: @ttuegel
+References:
+ - #30493
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30752
+GitHub: https://github.com/NixOS/nixpkgs/issues/30753
