@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update cockroachdb to v1.1.1 and enable build on darwin
-Date: Tue, 24 Oct 2017 22:03:16 +0000
-Message-ID: <30746.c339147934@nixpkgs.nixlore.dev>
-In-Reply-To: <30746@nixpkgs.nixlore.dev>
-References: <30746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk : init at 2.0.3
+Date: Tue, 24 Oct 2017 22:07:26 +0000
+Message-ID: <30750.c339149248@nixpkgs.nixlore.dev>
+In-Reply-To: <30750@nixpkgs.nixlore.dev>
+References: <30750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30746#issuecomment-339147934
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30750#issuecomment-339149248
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
+@copumpkin done
