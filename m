@@ -1,30 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix coreclr and upgrade to 2.0.0
-Date: Tue, 24 Oct 2017 15:38:46 +0000
-Message-ID: <30156.r71568137@nixpkgs.nixlore.dev>
-In-Reply-To: <30156@nixpkgs.nixlore.dev>
-References: <30156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [NixOS-17.09] Fix graphite crash by upgrading from 0.9.15 -> 1.0.2
+Date: Tue, 24 Oct 2017 21:31:28 +0000
+Message-ID: <30277.rc146698774@nixpkgs.nixlore.dev>
+In-Reply-To: <30277.rc145393088@nixpkgs.nixlore.dev>
+References: <30277@nixpkgs.nixlore.dev> <30277.rc145393088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30156#pullrequestreview-71568137
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30277#discussion_r146698774
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8304,14 +8304,14 @@ in {
+> [...]
+>  
+>      src = pkgs.fetchurl {
+>        url = "mirror://pypi/d/django-tagging/${name}.tar.gz";
+> -      sha256 = "03zlbq13rydfh28wh0jk3x3cjk9x6jjmqnx1i3ngjmfwbxf8x6j1";
+> +      sha256 = "0617azpmp6jpg3d88v2ir97qrc9aqcs2s9gyvv9bgf2cp55khxhs";
+>      };
+> -    propagatedBuildInputs = with self; [ django ];
+> +    propagatedBuildInputs = with self; [ django_1_8 ];
 
-```
-shrinking /nix/store/32873lyx0d0nc8d5jkv4ghjdzhn4y9dg-coreclr-2.0.0/share/dotnet/System.Globalization.Native.so
-shrinking /nix/store/32873lyx0d0nc8d5jkv4ghjdzhn4y9dg-coreclr-2.0.0/share/dotnet/libsuperpmi-shim-counter.so
-shrinking /nix/store/32873lyx0d0nc8d5jkv4ghjdzhn4y9dg-coreclr-2.0.0/share/dotnet/libsuperpmi-shim-collector.so
-shrinking /nix/store/32873lyx0d0nc8d5jkv4ghjdzhn4y9dg-coreclr-2.0.0/share/dotnet/libprotononjit.so
-shrinking /nix/store/32873lyx0d0nc8d5jkv4ghjdzhn4y9dg-coreclr-2.0.0/share/dotnet/createdump
-shrinking /nix/store/32873lyx0d0nc8d5jkv4ghjdzhn4y9dg-coreclr-2.0.0/share/dotnet/libsos.so
-stripping (with flags -S) in /nix/store/32873lyx0d0nc8d5jkv4ghjdzhn4y9dg-coreclr-2.0.0/bin
-patching script interpreter paths in /nix/store/32873lyx0d0nc8d5jkv4ghjdzhn4y9dg-coreclr-2.0.0
-checking for references to /tmp/nix-build-coreclr-2.0.0.drv-0 in /nix/store/32873lyx0d0nc8d5jkv4ghjdzhn4y9dg-coreclr-2.0.0...
-/nix/store/32873lyx0d0nc8d5jkv4ghjdzhn4y9dg-coreclr-2.0.0
-```
-
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+@FRidh good point. Will you be at NixCon this weekend? If so, it would be cool if you could explain to me how to accomplish this.
