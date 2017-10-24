@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: torcs,nvidia -- libGL error: unable to load driver: swrast_dri.so
-Date: Tue, 24 Oct 2017 07:55:34 +0000
-Message-ID: <30749.c338906073@nixpkgs.nixlore.dev>
-In-Reply-To: <30749@nixpkgs.nixlore.dev>
-References: <30749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] msmtp: compiles with keyring support by default
+Date: Tue, 24 Oct 2017 07:56:07 +0000
+Message-ID: <30584.merged.1508831767@nixpkgs.nixlore.dev>
+In-Reply-To: <30584@nixpkgs.nixlore.dev>
+References: <30584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30749#issuecomment-338906073
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30584
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapping with mesa path in the expression only makes things worse.  I would certainly remove it.  The OS is who should be adding libGL into LD_LIBRARY_PATH.
+Merged into master as cd4df565ef77e40eddc98e2d6343ca83b109b358.
