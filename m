@@ -1,27 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] documentation: cross-compilation - partial rewrite
-Date: Tue, 24 Oct 2017 19:26:40 +0000
-Message-ID: <29418.rc146667271@nixpkgs.nixlore.dev>
-In-Reply-To: <29418.patch.467d22c15b58@nixpkgs.nixlore.dev>
-References: <29418@nixpkgs.nixlore.dev> <29418.patch.467d22c15b58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clang-stdenv: move libstdcxxHook to cc-wrapper
+Date: Tue, 24 Oct 2017 21:14:25 +0000
+Message-ID: <29246.c339133708@nixpkgs.nixlore.dev>
+In-Reply-To: <29246@nixpkgs.nixlore.dev>
+References: <29246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29418#discussion_r146667271
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29246#issuecomment-339133708
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
-> @@ -52,30 +52,33 @@
-> [...]
->          <listitem>
->            <para>
-> -            The "target platform" is black sheep.
-> -            The other two intrinsically apply to all compiled software—or any build process with a notion of "build-time" followed by "run-time".
-> -            The target platform only applies to programming tools, and even then only is a good for for some of them.
-> -            Briefly, GCC, Binutils, GHC, and certain other tools are written in such a way such that a single build can only compile code for a single platform.
-> -            Thus, when building them, one must think ahead about which platforms they wish to use the tool to produce machine code for, and build binaries for each.
-> +            The "target platform" attribute is harder to understand.
+I bisected a problem I'm having in one of my local environments to this commit.
 
-It's not that its just hard to understand, but actually a flawed concept. It's hard to understand because it's bad, but not yet avoidable.
+```
+$ nix-shell -p gcc -p clang --command 'echo "int main() { return 0; }" | c++ -x c++ -'
+g++: error: unrecognized command line option ‘-stdlib=libstdc++’; did you mean ‘-static-libstdc++’?
+```
+
+I only just started looking into it, but I thought I'd check if anyone had any thoughts.  I'm creating an environment with gcc for building, and clang for tooling.
