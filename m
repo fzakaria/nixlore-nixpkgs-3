@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mixing incompatible Qt library (version 0x50902) with this library (version 0x50901)
-Date: Tue, 24 Oct 2017 07:48:11 +0000
-Message-ID: <30551.c338904280@nixpkgs.nixlore.dev>
-In-Reply-To: <30551@nixpkgs.nixlore.dev>
-References: <30551@nixpkgs.nixlore.dev>
+Subject: Re: Update the version of Terminator terminal to 1.91 up from 1.0
+Date: Tue, 24 Oct 2017 09:04:35 +0000
+Message-ID: <30463.c338924337@nixpkgs.nixlore.dev>
+In-Reply-To: <30463@nixpkgs.nixlore.dev>
+References: <30463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30551#issuecomment-338904280
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30463#issuecomment-338924337
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this with VirtualBox, too. :-( I can’t find what is causing it.
+If you want to take a stab a PR, that would great - we're here to help!
