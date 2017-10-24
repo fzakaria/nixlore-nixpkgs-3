@@ -1,27 +1,34 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notify-desktop: init at 0.2.0
-Date: Tue, 24 Oct 2017 08:46:04 +0000
-Message-ID: <30747.rc146491917@nixpkgs.nixlore.dev>
-In-Reply-To: <30747.patch.f832665e10bd@nixpkgs.nixlore.dev>
-References: <30747@nixpkgs.nixlore.dev> <30747.patch.f832665e10bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graylog: 2.3.1 -> 2.3.2
+Date: Tue, 24 Oct 2017 08:52:06 +0000
+Message-ID: <30754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30747#discussion_r146491917
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30754
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/notify-desktop/default.nix b/pkgs/tools/misc/notify-desktop/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  buildInputs = [ dbus pkgconfig ];
-> +
-> +  installPhase = ''mkdir -p $out/bin
-> +  install -m 755 bin/notify-desktop $out/bin/notify-desktop'';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Little application that lets you send desktop notifications with one command.";
+###### Motivation for this change
+Bugfixes: https://www.graylog.org/blog/102-announcing-graylog-v2-3-2
 
-Remove period from end of description. See [8.1. Standard meta-attributes](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes).
+This commit also cleanly applies on the release-17.09 branch and can be cherry-picked for backport in 17.09.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30754
+base-commit: cd4df565ef77e40eddc98e2d6343ca83b109b358
