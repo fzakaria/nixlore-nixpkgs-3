@@ -1,31 +1,35 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avfs: 1.0.4 -> 1.0.5
-Date: Tue, 24 Oct 2017 18:36:53 +0000
-Message-ID: <30773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avfs: 1.0.4 -> 1.0.5
+Date: Tue, 24 Oct 2017 18:36:54 +0000
+Message-ID: <30773.patch.a76a3cab010f@nixpkgs.nixlore.dev>
+In-Reply-To: <30773@nixpkgs.nixlore.dev>
+References: <30773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30773/commits/a76a3cab010f7a46ceaf67d0c561327de75c3256
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.0.5](https://sourceforge.net/p/avf/mailman/message/35820594/)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/30773
-base-commit: 9b7bf9cd912541c1fac78eb5f27d6e853ac6808c
+ pkgs/tools/filesystems/avfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/avfs/default.nix b/pkgs/tools/filesystems/avfs/default.nix
+index f1faf69ed589..3f596947f883 100644
+--- a/pkgs/tools/filesystems/avfs/default.nix
++++ b/pkgs/tools/filesystems/avfs/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "avfs-${version}";
+-  version = "1.0.4";
++  version = "1.0.5";
+   src = fetchurl {
+     url = "mirror://sourceforge/avf/${version}/${name}.tar.bz2";
+-    sha256 = "005iw01ppjslfzbbx52dhmp1f7a8d071s5pxvjlk11zdv4h22rbb";
++    sha256 = "0xh1wpd8z3m5jmmv24fg4pvqhpnhygs2385qn5473hwk84gnpkp5";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
