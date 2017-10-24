@@ -1,35 +1,40 @@
-From: "nocoolnametom" <nocoolnametom@users.noreply.github.com>
+From: "Tom Doggett" <nocoolnametom@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtv: 1.18.0 -> 1.19.0
-Date: Tue, 24 Oct 2017 23:14:43 +0000
-Message-ID: <30781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtv: 1.18.0 -> 1.19.0
+Date: Tue, 24 Oct 2017 23:14:44 +0000
+Message-ID: <30781.patch.4737ee09e216@nixpkgs.nixlore.dev>
+In-Reply-To: <30781@nixpkgs.nixlore.dev>
+References: <30781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30781/commits/4737ee09e216ac50631278f2f49387333543f547
 X-GitHub-Login: nocoolnametom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Updated version and GitHub SHA for the most recent version.
-
-###### Motivation for this change
-
-Reddit's API changes and broke comment pulling for versions ≤1.18.0.  The most recent version updates the package to pull comments correctly.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/rtv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30781
-base-commit: 4bf221932e568f0c1ede77f60f6bc2a7786ed3e1
+diff --git a/pkgs/applications/misc/rtv/default.nix b/pkgs/applications/misc/rtv/default.nix
+index 7e16da68f471..02af4c28d593 100644
+--- a/pkgs/applications/misc/rtv/default.nix
++++ b/pkgs/applications/misc/rtv/default.nix
+@@ -2,14 +2,14 @@
+ 
+ with pythonPackages;
+ buildPythonApplication rec {
+-  version = "1.18.0";
++  version = "1.19.0";
+   name = "rtv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "michael-lazar";
+     repo = "rtv";
+     rev = "v${version}";
+-    sha256 = "00d2s29sp68hw8ljjmzn5dc5ly2s3c7qf0azwizgd3b40zlfgzcg";
++    sha256 = "19rnw9cac06ns10vqn2cj0v61ycrj9g1ysa3hncamwxxibmkycp7";
+   };
+ 
+   # Tests try to access network
