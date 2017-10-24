@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efl: 1.20.4 -> 1.20.5
-Date: Tue, 24 Oct 2017 20:24:25 +0000
-Message-ID: <30771.merged.1508876665@nixpkgs.nixlore.dev>
-In-Reply-To: <30771@nixpkgs.nixlore.dev>
-References: <30771@nixpkgs.nixlore.dev>
+Subject: Re: Accessibility: blind user unable to install nixos
+Date: Tue, 24 Oct 2017 21:18:28 +0000
+Message-ID: <30760.c339134833@nixpkgs.nixlore.dev>
+In-Reply-To: <30760@nixpkgs.nixlore.dev>
+References: <30760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30771
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30760#issuecomment-339134833
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0ce917c7764db5640d948283eb24e8bae0bfa81.
+IIRC if you add `console=ttyS0 console=tty0` to the bootargs it would work both ways (i.e. serial AND the screen) by default, with the stage-1 output going to the screen (`tty0`).
