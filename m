@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk : init at 2.0.3
-Date: Tue, 24 Oct 2017 15:29:00 +0000
-Message-ID: <30750.c339030342@nixpkgs.nixlore.dev>
-In-Reply-To: <30750@nixpkgs.nixlore.dev>
-References: <30750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lastpass-cli: 1.1.1 -> 1.2.1
+Date: Tue, 24 Oct 2017 15:34:52 +0000
+Message-ID: <30703.merged.1508859292@nixpkgs.nixlore.dev>
+In-Reply-To: <30703@nixpkgs.nixlore.dev>
+References: <30703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30750#issuecomment-339030342
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30703
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anything refer to this file?
+Merged into master as cf8e966e00f3e378ebe152908a22dfad0fba4eec.
