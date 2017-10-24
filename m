@@ -1,50 +1,30 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mesa-noglu-17.1.8-drivers: segfault in i915_dri.so
-Date: Tue, 24 Oct 2017 11:37:45 +0000
-Message-ID: <30758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotwell: 0.26.2 -> 0.27.0
+Date: Tue, 24 Oct 2017 11:41:29 +0000
+Message-ID: <30740.r71485990@nixpkgs.nixlore.dev>
+In-Reply-To: <30740@nixpkgs.nixlore.dev>
+References: <30740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30758
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30740#pullrequestreview-71485990
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-several applications (shotcut, mpv (when fullscreen in xmonad), qutebrowser (with --backend webengine), glxgears) segfault at 0x00007f9cedecb72a in calculate_vertex_layout () from /run/opengl-driver/lib/dri/i915_dri.so
-
-This happens on both a x86_64 workstation and a i686 laptop.
-
-/run/opengl-driver/lib/dri/i915_dri.so is a softlink to gallium_dri.so, which is in mesa-noglu-17.1.8-drivers.
-
-Hardware:
-
-`VGA compatible controller [0300]: Intel Corporation 82G33/G31 Express Integrated Graphics Controller [8086:29c2] (rev 10)`
-
-### Steps to reproduce
-```
-$ nix-shell -p glxinfo --run glxgears
-[...]
-Segmentation fault
-```
-Backtrace:
-```
-#0  0x00007f6eca07072a in calculate_vertex_layout () from /run/opengl-driver/lib/dri/i915_dri.so
-#1  0x00007f6eca070bf6 in i915_update_derived () from /run/opengl-driver/lib/dri/i915_dri.so
-#2  0x00007f6eca063f7a in i915_clear_render () from /run/opengl-driver/lib/dri/i915_dri.so
-#3  0x00007f6ec9daa891 in st_Clear () from /run/opengl-driver/lib/dri/i915_dri.so
-#4  0x00000000004026be in draw ()
-#5  0x0000000000401e58 in main ()
+Approved.
 
 ```
+shrinking /nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0/lib/shotwell/plugins/builtin/shotwell-transitions.so
+shrinking /nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0/lib/shotwell/plugins/builtin/shotwell-publishing-extras.so
+shrinking /nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0/bin/.shotwell-wrapped
+shrinking /nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0/libexec/shotwell/.shotwell-video-thumbnailer-wrapped
+gzipping man pages under /nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0/share/man/
+stripping (with flags -S) in /nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0/lib  /nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0/libexec  /nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0/bin
+patching script interpreter paths in /nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0
+/nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0/libexec/shotwell/.shotwell-settings-migrator-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/h404wfcz8rzzlq8vr4z7plcijwzfci72-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-shotwell-0.27.0.drv-0 in /nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0...
+/nix/store/hvw6sf4rjdw2q2cmkgbvmyndj3zgna29-shotwell-0.27.0
+```
 
-## Technical details
-
-* System: NixOS 17.09.1919.6698e68aee (Hummingbird)
-* Nix version: 1.11.15
-* Nixpkgs version: 17.09.1919.6698e68aee
-* Sandboxing enabled: no
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30758
+Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
