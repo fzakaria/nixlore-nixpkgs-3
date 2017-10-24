@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: 3.2.0 -> 3.3.0
-Date: Tue, 24 Oct 2017 10:56:40 +0000
-Message-ID: <30646.merged.1508842600@nixpkgs.nixlore.dev>
-In-Reply-To: <30646@nixpkgs.nixlore.dev>
-References: <30646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notepadqq: 0.53.0 -> 1.2.0
+Date: Tue, 24 Oct 2017 11:00:27 +0000
+Message-ID: <30722.merged.1508842827@nixpkgs.nixlore.dev>
+In-Reply-To: <30722@nixpkgs.nixlore.dev>
+References: <30722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30646
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30722
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4663bfa40e48f2e4ed9de1ffb31a37dc45ef19c0.
+Merged into master as 1c80abb524321daf8fabe6dc1777154069957895.
