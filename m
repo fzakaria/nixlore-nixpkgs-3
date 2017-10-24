@@ -1,36 +1,35 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: 7.56.0 -> 7.56.1
-Date: Tue, 24 Oct 2017 16:00:51 +0000
-Message-ID: <30765.patch.0e57663fb641@nixpkgs.nixlore.dev>
-In-Reply-To: <30765@nixpkgs.nixlore.dev>
-References: <30765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite: 3.20.0 -> 3.20.1
+Date: Tue, 24 Oct 2017 16:02:17 +0000
+Message-ID: <30766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30765/commits/0e57663fb6418dfa62cc41c22bb028b106a1ab96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30766
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index c01dbbaa3a71..d67b34371fe2 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -21,11 +21,11 @@ assert scpSupport -> libssh2 != null;
- assert c-aresSupport -> c-ares != null;
- 
- stdenv.mkDerivation rec {
--  name = "curl-7.56.0";
-+  name = "curl-7.56.1";
- 
-   src = fetchurl {
-     url = "http://curl.haxx.se/download/${name}.tar.bz2";
--    sha256 = "1pvr2bqfhk46bzq2x2hskmnq3wc8qxlps7apm9q1qiixb9ra8q6y";
-+    sha256 = "142zidvlmrz31yx480nrhh47hl01d7jbaagin23pspl7cw1ng515";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+Update sqlite to last version in staging branch
+
+> https://www.sqlite.org/releaselog/3_20_1.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30766
+base-commit: 4d92b5fb928d090b1faee93e2811f9c7f68085f4
