@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should "emacsWrapper" also wrap PATH and PYTHONPATH?
-Date: Tue, 24 Oct 2017 10:32:31 +0000
-Message-ID: <30705.c338947199@nixpkgs.nixlore.dev>
-In-Reply-To: <30705@nixpkgs.nixlore.dev>
-References: <30705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lastpass-cli: 1.1.1 -> 1.2.1
+Date: Tue, 24 Oct 2017 10:41:16 +0000
+Message-ID: <30703.c338949224@nixpkgs.nixlore.dev>
+In-Reply-To: <30703@nixpkgs.nixlore.dev>
+References: <30703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30705#issuecomment-338947199
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30703#issuecomment-338949224
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also use direnv and emacs-direnv to load all the required tools into the path for emacs. That works relative good.
+@grahamcofborg lastpass-cli
