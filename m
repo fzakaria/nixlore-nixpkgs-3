@@ -1,27 +1,34 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk : init at 2.0.3
-Date: Tue, 24 Oct 2017 07:25:58 +0000
-Message-ID: <30750.rc146472155@nixpkgs.nixlore.dev>
-In-Reply-To: <30750.patch.6b1b8487df4c@nixpkgs.nixlore.dev>
-References: <30750@nixpkgs.nixlore.dev> <30750.patch.6b1b8487df4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] msmtp: compiles with keyring support by default
+Date: Tue, 24 Oct 2017 07:26:05 +0000
+Message-ID: <30584.rc146472178@nixpkgs.nixlore.dev>
+In-Reply-To: <30584.rc146121853@nixpkgs.nixlore.dev>
+References: <30584@nixpkgs.nixlore.dev> <30584.rc146121853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30750#discussion_r146472155
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30584#discussion_r146472178
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +, zlib
-> +, curl
-> +, patchelf
-> +}:
-> +
-> +let
-> +  rpath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc libunwind libuuid icu openssl zlib curl ];
-> +  version = "2.0.3";
+> diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
+> @@ -1,5 +1,6 @@
+>  { stdenv, lib, fetchurl, autoreconfHook, pkgconfig
+>  , openssl, netcat-gnu, gnutls, gsasl, libidn, Security
+> +, libsecret, withKeyring ? true
 
-`version` should be an attribute inside `mkDerivation`.
+> you would prefer with withKeyring ? and the libsecret ?
+
+```, withKeyring ? true, libsecret ? null```
+
+and then:
+```
+  buildInputs = [ openssl gnutls gsasl libidn ]
+    ++ stdenv.lib.optional withKeyring     libsecret
+    ++ stdenv.lib.optional stdenv.isDarwin Security;
+```
+
+> which maintainer should I listen to :D ?
+
+Me of course! Why would you even ask that?!?! 😃
