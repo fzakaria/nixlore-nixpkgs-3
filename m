@@ -1,30 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lastpass-cli: 1.1.1 -> 1.2.1
-Date: Tue, 24 Oct 2017 11:49:12 +0000
-Message-ID: <30703.r71488055@nixpkgs.nixlore.dev>
-In-Reply-To: <30703@nixpkgs.nixlore.dev>
-References: <30703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pptp: correct reference to ${iproute}/bin/ip
+Date: Tue, 24 Oct 2017 11:51:45 +0000
+Message-ID: <30759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30703#pullrequestreview-71488055
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30759
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-```
-'/tmp/nix-build-lastpass-cli-1.2.1.drv-0/lastpass-cli-v1.2.1-src/build/lpass.1' -> '/nix/store/272ic6642hfqj25q5kj6qpiha29b9xwx-lastpass-cli-1.2.1/share/man/man1/lpass.1'
-[100%] Built target install-doc
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/272ic6642hfqj25q5kj6qpiha29b9xwx-lastpass-cli-1.2.1
-shrinking /nix/store/272ic6642hfqj25q5kj6qpiha29b9xwx-lastpass-cli-1.2.1/bin/lpass
-gzipping man pages under /nix/store/272ic6642hfqj25q5kj6qpiha29b9xwx-lastpass-cli-1.2.1/share/man/
-stripping (with flags -S) in /nix/store/272ic6642hfqj25q5kj6qpiha29b9xwx-lastpass-cli-1.2.1/bin
-patching script interpreter paths in /nix/store/272ic6642hfqj25q5kj6qpiha29b9xwx-lastpass-cli-1.2.1
-checking for references to /tmp/nix-build-lastpass-cli-1.2.1.drv-0 in /nix/store/272ic6642hfqj25q5kj6qpiha29b9xwx-lastpass-cli-1.2.1...
-/nix/store/272ic6642hfqj25q5kj6qpiha29b9xwx-lastpass-cli-1.2.1
-```
+A reference to /bin/ip was left hanging, causing failure when establishing a connection caused
+pptp to try and manipulate routes.
 
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-
+nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested establishing a pptp connection.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30759
+base-commit: 5715f276da428b17200e922003731cf89a4620d4
