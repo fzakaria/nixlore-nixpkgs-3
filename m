@@ -1,33 +1,17 @@
-From: "Emanuele Peruffo" <info@emanueleperuffo.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] robo3t: change .desktop name
-Date: Tue, 24 Oct 2017 19:19:43 +0000
-Message-ID: <30776.patch.f402c3aa78f0@nixpkgs.nixlore.dev>
-In-Reply-To: <30776@nixpkgs.nixlore.dev>
-References: <30776@nixpkgs.nixlore.dev>
+Subject: Re: How to prevent a requireFile derivation from being garbage-collected?
+Date: Tue, 24 Oct 2017 19:36:46 +0000
+Message-ID: <30609.c339106524@nixpkgs.nixlore.dev>
+In-Reply-To: <30609@nixpkgs.nixlore.dev>
+References: <30609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30776/commits/f402c3aa78f0d6ad21fac8ef9dea288dcccabc3e
-X-GitHub-Login: emanueleperuffo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30609#issuecomment-339106524
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gnome does not permit to add the application to favorites if the .desktop name is different than the binary name.
-See https://unix.stackexchange.com/questions/58824/how-do-i-add-eclipse-to-my-gnome-shell-favorites.
----
- pkgs/applications/misc/robo3t/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No, certainly not all. But I don't think thats the same: requireFile requires manual intervention, while most other build-time dependencies do not.
 
-diff --git a/pkgs/applications/misc/robo3t/default.nix b/pkgs/applications/misc/robo3t/default.nix
-index 5ebb2b1189a3..fc7ff4842394 100644
---- a/pkgs/applications/misc/robo3t/default.nix
-+++ b/pkgs/applications/misc/robo3t/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   desktopItem = makeDesktopItem {
--    name = "Robo3T";
-+    name = "robo3t";
-     exec = "robo3t";
-     icon = icon;
-     comment = "Query GUI for mongodb";
+As a workaround I could add a `keepSource` option to the package, which would then just write the path of the source in a file in the out directory. Would that be accepted in the nixpkgs repo?
