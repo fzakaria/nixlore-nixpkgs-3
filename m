@@ -1,23 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] msmtp: compiles with keyring support by default
-Date: Tue, 24 Oct 2017 07:17:25 +0000
-Message-ID: <30584.rc146470678@nixpkgs.nixlore.dev>
-In-Reply-To: <30584.rc146121853@nixpkgs.nixlore.dev>
-References: <30584@nixpkgs.nixlore.dev> <30584.rc146121853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] callCabal2nix: Don't rebuild unchanged cabal file (Fixed #23880)
+Date: Tue, 24 Oct 2017 07:18:37 +0000
+Message-ID: <30751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30584#discussion_r146470678
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30751
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-> @@ -1,5 +1,6 @@
->  { stdenv, lib, fetchurl, autoreconfHook, pkgconfig
->  , openssl, netcat-gnu, gnutls, gsasl, libidn, Security
-> +, libsecret, withKeyring ? true
+###### Motivation for this change
 
-not sure I got your last sentence: so you would prefer with withKeyring ? and the libsecret ? null is just to hint at thepackage being optional ?
-which maintainer should I listen to :D ?
-I prefer the withKeyring approach (explicit over implicit)
+#23880 caused #24245 and was reverted. This PR fixes the issue by only applying `filterSource` on sources of type `path`. I'm usually weary of these dynamically typed things, but I think it's worth it in this case. Editing haskell files should not result in the cabal file being reevaluated by `cabal2nix`, and it definitely shouldn't cause the entire source tree to be copied into the nix store.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30751
+base-commit: d754f7c9ce998a808b77c4a280dec7f8495114b4
