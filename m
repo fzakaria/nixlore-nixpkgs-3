@@ -1,15 +1,16 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_opendkim:_automated_key_generation_(no_manual_c?= =?utf-8?q?hanges_for_service_ini=E2=80=A6?=
-Date: Mon, 23 Oct 2017 13:57:06 +0000
-Message-ID: <29365.c338667283@nixpkgs.nixlore.dev>
-In-Reply-To: <29365@nixpkgs.nixlore.dev>
-References: <29365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC/RDY] kernelmptcp: 0.91.3 -> 0.92.1
+Date: Tue, 24 Oct 2017 06:58:35 +0000
+Message-ID: <29226.c338893084@nixpkgs.nixlore.dev>
+In-Reply-To: <29226@nixpkgs.nixlore.dev>
+References: <29226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29365#issuecomment-338667283
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#issuecomment-338893084
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 17.09: b0dba8f02214525e084f76b9ce21af62befe0e1a
+Any update ? the old kernel is troublesome with setuid https://github.com/NixOS/nixops/issues/745
+The CI seems ok (2nd job got cancelled).
