@@ -1,37 +1,33 @@
-From: "plutotulp" <plutotulp@users.noreply.github.com>
+From: "Erlend Pedersen" <erlendpe@online.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plymouth service: fix symlink to defaults
-Date: Tue, 24 Oct 2017 18:40:06 +0000
-Message-ID: <30774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plymouth service: fix symlink to defaults
+Date: Tue, 24 Oct 2017 18:40:07 +0000
+Message-ID: <30774.patch.3f013b806b4e@nixpkgs.nixlore.dev>
+In-Reply-To: <30774@nixpkgs.nixlore.dev>
+References: <30774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30774/commits/3f013b806b4e9db1c6d8190d1bf6189d80ba736d
 X-GitHub-Login: plutotulp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Symlink for plymouthd.defaults was pointing to nonexisting target, seemingly
-because of a spelling error. I don't know that fixing the symlink actually makes a difference for the service, but /etc/plymouth certainly looks tidier :)
-
-Be gentle, this is my first PR ever.
-
-###### Motivation for this change
-I just had a look around in /etc/plymouth and noticed that plymouthd.defaults was a dangling symlink.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Symlink for plymouthd.defaults was pointing to nonexisting target
+because of a spelling error.
 ---
+ nixos/modules/system/boot/plymouth.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30774
-base-commit: 9b7bf9cd912541c1fac78eb5f27d6e853ac6808c
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index d45b1686c1ea..0938d22a45b8 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -72,7 +72,7 @@ in
+     environment.systemPackages = [ plymouth ];
+ 
+     environment.etc."plymouth/plymouthd.conf".source = configFile;
+-    environment.etc."plymouth/plymouthd.defaults".source = "${plymouth}/share/plymouth/plymouth.defaults";
++    environment.etc."plymouth/plymouthd.defaults".source = "${plymouth}/share/plymouth/plymouthd.defaults";
+     environment.etc."plymouth/logo.png".source = cfg.logo;
+     environment.etc."plymouth/themes".source = "${themesEnv}/share/plymouth/themes";
+     # XXX: Needed because we supply a different set of plugins in initrd.
