@@ -1,37 +1,41 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite3_analyzer: 3.20.0 -> 3.20.1
-Date: Tue, 24 Oct 2017 16:07:24 +0000
-Message-ID: <30768.patch.7b810bb05fd9@nixpkgs.nixlore.dev>
-In-Reply-To: <30768@nixpkgs.nixlore.dev>
-References: <30768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rofi-pass: 1.5.1 -> 1.5.2
+Date: Tue, 24 Oct 2017 16:08:35 +0000
+Message-ID: <30769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30768/commits/7b810bb05fd94a58095eaa704abae4cd7c659d08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30769
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sqlite/sqlite3_analyzer.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix b/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix
-index f6a96df3eb61..d971587ee6ee 100644
---- a/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix
-+++ b/pkgs/development/libraries/sqlite/sqlite3_analyzer.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, unzip, tcl }:
- 
- stdenv.mkDerivation {
--  name = "sqlite3_analyzer-3.20.0";
-+  name = "sqlite3_analyzer-3.20.1";
- 
-   src = fetchurl {
--    url = "https://www.sqlite.org/2017/sqlite-src-3200000.zip";
--    sha256 = "1vjbc5i95wildrdfzalrsgai1ziz4m4gbah4wm8qc4jxm1vqwdab";
-+    url = "https://www.sqlite.org/2017/sqlite-src-3200100.zip";
-+    sha256 = "0aicmapa99141hjncyxwg66ndhr16nwpbqy27x79fg1ikzhwlnv6";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Update rofi-pass to the last version
+
+>
+> Just a small bugfix release, because 1.5.1 did not actually use options set in _rofi function.
+>
+> Apart from this it's now possible to
+>
+>     set a custom delay.
+>     hide the help menu.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30769
+base-commit: cf8e966e00f3e378ebe152908a22dfad0fba4eec
