@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kitty: init at 0.4.2
-Date: Wed, 25 Oct 2017 08:21:22 +0000
-Message-ID: <30687.rc146784252@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2017 08:22:12 +0000
+Message-ID: <30687.rc146784444@nixpkgs.nixlore.dev>
 In-Reply-To: <30687.patch.567af369481f@nixpkgs.nixlore.dev>
 References: <30687@nixpkgs.nixlore.dev> <30687.patch.567af369481f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30687#discussion_r146784252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30687#discussion_r146784444
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
 > @@ -0,0 +1,39 @@
 > [...]
-> +    mkdir -p $out/bin/
-> +    mkdir -p $out/lib/
-> +    mkdir -p $out/share
-> +    cp -r bin/* $out/bin
-> +    cp -r share/* $out/share/
-> +    cp -r lib/* $out/lib/
+> +  src = fetchFromGitHub {
+> +    owner = "kovidgoyal";
+> +    repo = "kitty";
+> +    rev = "v${version}";
+> +    sha256 = "1gvr9l3bgbf87b2ih36zfi5qcga925vjjr8snbak7sgxqzifimij";
+> +  };
 > +
-> +    wrapProgram "$out/bin/kitty" --set PATH "$out/bin:/run/wrappers/bin:/run/current-system/sw/bin:${stdenv.lib.makeBinPath [ imagemagick ]}"
+> +  buildInputs = [ pkgconfig glew fontconfig glfw ncurses libunistring ];
 
-why `--set` instead of `--prefix`?
+`pkgconfig` goes to `nativeBuildInputs`.
