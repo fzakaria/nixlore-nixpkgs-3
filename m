@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xpointerbarrier: init at 17.10
-Date: Wed, 25 Oct 2017 02:11:52 +0000
-Message-ID: <30721.merged.1508897512@nixpkgs.nixlore.dev>
-In-Reply-To: <30721@nixpkgs.nixlore.dev>
-References: <30721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marp: 0.0.10 -> 0.0.11
+Date: Wed, 25 Oct 2017 02:12:44 +0000
+Message-ID: <30730.merged.1508897564@nixpkgs.nixlore.dev>
+In-Reply-To: <30730@nixpkgs.nixlore.dev>
+References: <30730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30730
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6df1cccfdf58a8b31aac55c7bb7ff58e28e2ca88.
+Merged into master as 00308bb7010a749529fed18863614caeca242fb3.
