@@ -1,15 +1,27 @@
-From: "xelxebar" <xelxebar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build fails with compilation error: webkit-2.4.11
-Date: Wed, 25 Oct 2017 18:08:39 +0000
-Message-ID: <30782.c339419795@nixpkgs.nixlore.dev>
-In-Reply-To: <30782@nixpkgs.nixlore.dev>
-References: <30782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add pythonPackages.root_numpy, bump python2Packages.rootpy
+Date: Wed, 25 Oct 2017 18:11:48 +0000
+Message-ID: <30780.rc146941293@nixpkgs.nixlore.dev>
+In-Reply-To: <30780.rc146817948@nixpkgs.nixlore.dev>
+References: <30780@nixpkgs.nixlore.dev> <30780.rc146817948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30782#issuecomment-339419795
-X-GitHub-Login: xelxebar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30780#discussion_r146941293
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh shoot. I didn't realize that issue was relevant. Thanks for the swift handling.
+> diff --git a/pkgs/development/python-modules/rootpy/default.nix b/pkgs/development/python-modules/rootpy/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  disabled = isPy3k;
+> +
+> +  propagatedBuildInputs = [ matplotlib numpy root root_numpy tables ];
+> +
+> +  meta = with lib; {
+> +    homepage = http://www.rootpy.org;
+> +    license = licenses.gpl3;
+
+@vyp They've changed license. Thanks!
