@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Package some security/pentesting tools
-Date: Tue, 24 Oct 2017 15:11:17 +0000
-Message-ID: <30542.c339024230@nixpkgs.nixlore.dev>
-In-Reply-To: <30542@nixpkgs.nixlore.dev>
-References: <30542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq nixos: make sure it always runs
+Date: Wed, 25 Oct 2017 02:07:28 +0000
+Message-ID: <30319.merged.1508897248@nixpkgs.nixlore.dev>
+In-Reply-To: <30319@nixpkgs.nixlore.dev>
+References: <30319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30542#issuecomment-339024230
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30319
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nitpick alert - dnsenum and fierce do not run the preInstall/postInstall hooks. Otherwise looks good.
+Merged into master as fd9ae9226d1583f3d68fa585e0f18233b6f37ed9.
