@@ -1,27 +1,18 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireless: add manual network configuration
-Date: Wed, 25 Oct 2017 21:35:25 +0000
-Message-ID: <30516.rc146993714@nixpkgs.nixlore.dev>
-In-Reply-To: <30516.rc146788706@nixpkgs.nixlore.dev>
-References: <30516@nixpkgs.nixlore.dev> <30516.rc146788706@nixpkgs.nixlore.dev>
+Subject: Re: NixOS in Windows Store for Windows Subsystem for Linux (WSL)
+Date: Wed, 25 Oct 2017 22:05:19 +0000
+Message-ID: <30391.c339486524@nixpkgs.nixlore.dev>
+In-Reply-To: <30391@nixpkgs.nixlore.dev>
+References: <30391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30516#discussion_r146993714
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-339486524
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-> @@ -70,6 +73,32 @@ in {
-> [...]
-> +                identity="user@example.com"
-> +                password="secret"
-> +              '';
-> +              description = ''
-> +                Use this option to configure advanced authentication methods like EAP.
-> +                See wpa_supplicant.conf(5) for example configurations.
-> +
-> +                Mutually exclusive with <varname>psk</varname> and <varname>pskRaw</varname>.
+By the way, I have a permssion denied just after the creation of `/nix` when I try to install `nix` on WSL
+![nix](https://user-images.githubusercontent.com/93115/32025618-4069ee6a-b9e1-11e7-88ae-5c7d18c411c5.PNG)
 
-@fpletz done.
+Any idea ?
