@@ -1,15 +1,32 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 5.11.1 shows black screen after login through sddm
-Date: Wed, 25 Oct 2017 15:54:19 +0000
-Message-ID: <30789.c339378300@nixpkgs.nixlore.dev>
-In-Reply-To: <30789@nixpkgs.nixlore.dev>
-References: <30789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox-beta-bin: 57.0b10 -> 57.0b11
+Date: Wed, 25 Oct 2017 16:03:13 +0000
+Message-ID: <30797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30789#issuecomment-339378300
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30797
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a fix for myself: I had some packages installed in my profile (installed with nix-env). Some of them were referring to Qt libraries and those weren't upgraded when the system KDE was upgraded. Thus, under my profile, there were two different versions of Qt available (both for KDE and for my profile packages) and this caused KDE to fail. To fix it, I just uninstalled all packages in my profile (`nix-env -e '.*'`). But probably it's sufficient to upgrade them, or at least just remove those that refer to the older Qt version.
+###### Motivation for this change
+New Firefox beta
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30797
+base-commit: 63bbada520fff237adf97dd5c846371df4e06c64
