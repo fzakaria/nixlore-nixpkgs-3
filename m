@@ -1,33 +1,34 @@
-From: "zraexy" <zraexy@users.noreply.github.com>
+From: "zraexy" <zraexy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmplayer: fix desktop file exec
-Date: Wed, 25 Oct 2017 07:20:28 +0000
-Message-ID: <30784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmplayer: fix desktop file exec
+Date: Wed, 25 Oct 2017 07:20:29 +0000
+Message-ID: <30784.patch.9e1ef99fc22a@nixpkgs.nixlore.dev>
+In-Reply-To: <30784@nixpkgs.nixlore.dev>
+References: <30784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30784/commits/9e1ef99fc22a7ed3cf9eef7c6696421c32a7329d
 X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix so that `kmplayer` can be launched via the desktop file
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/kmplayer/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30784
-base-commit: c29f701db8f7a06fc98aeba27af924a4c7b8ef5b
+diff --git a/pkgs/applications/video/kmplayer/default.nix b/pkgs/applications/video/kmplayer/default.nix
+index f0d7fa353707..88055f2a8241 100644
+--- a/pkgs/applications/video/kmplayer/default.nix
++++ b/pkgs/applications/video/kmplayer/default.nix
+@@ -21,6 +21,11 @@ mkDerivation rec {
+     ./no-docs.patch # Don't build docs due to errors (kdelibs4support propagates kdoctools)
+   ];
+ 
++  postPatch = ''
++    sed -i src/kmplayer.desktop \
++      -e "s,^Exec.*,Exec=$out/bin/kmplayer -qwindowtitle %c %i %U,"
++  '';
++
+   nativeBuildInputs = [ extra-cmake-modules makeWrapper ];
+ 
+   buildInputs = [
