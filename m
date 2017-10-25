@@ -1,27 +1,32 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xosview2: init at 2.2.2
-Date: Wed, 25 Oct 2017 09:11:05 +0000
-Message-ID: <30629.rc146795817@nixpkgs.nixlore.dev>
-In-Reply-To: <30629.patch.5bc4ef873717@nixpkgs.nixlore.dev>
-References: <30629@nixpkgs.nixlore.dev> <30629.patch.5bc4ef873717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Document nixos-help more obviously
+Date: Wed, 25 Oct 2017 09:22:07 +0000
+Message-ID: <30787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30629#discussion_r146795817
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30787
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xosview2/default.nix b/pkgs/tools/X11/xosview2/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    name = "${name}.tar.gz";
-> +  };
-> +
-> +  doCheck = false;
-> +
-> +  buildInputs = [ xorg.libX11 ];
-> +
-> +  meta = {
+###### Motivation for this change
+#30760
 
-If you do ```meta = with stdenv.lib; { ``` instead you can get rid of all the ```stdenv.lib.``` stuff below.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30787
+base-commit: ff63d3811fd74abd35d01b2a69570260830f6941
