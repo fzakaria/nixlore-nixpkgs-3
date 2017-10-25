@@ -1,20 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] DO NOT MERGE: testing to see if we got assimilated
-Date: Wed, 25 Oct 2017 12:45:06 +0000
-Message-ID: <30777.c339317774@nixpkgs.nixlore.dev>
-In-Reply-To: <30777@nixpkgs.nixlore.dev>
-References: <30777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] firefox: 56.0.1 -> 56.0.2, firefox-esr: 52.4.0esr -> 52.4.1esr
+Date: Wed, 25 Oct 2017 13:06:35 +0000
+Message-ID: <30791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30777#issuecomment-339317774
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30791
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assimilating PRs?
+###### Motivation for this change
 
-It looks like it can do test builds in some way that is saner than what
-TravisCI does, and it seems to be able to label reverse-dependency set
-size. Eventually, in the happy bright future it will probably merge by
-approval from non-committer package maintainers, but I don't know.
+The release note is not updated yet.
+
+https://www.mozilla.org/en-US/firefox/56.0.2/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30791
+base-commit: fdb4bec67109740731531a518aeb05f33d342afd
