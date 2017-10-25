@@ -1,34 +1,28 @@
-From: "zraexy" <zraexy@gmail.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kmplayer: fix desktop file exec
-Date: Wed, 25 Oct 2017 07:20:29 +0000
-Message-ID: <30784.patch.9e1ef99fc22a@nixpkgs.nixlore.dev>
-In-Reply-To: <30784@nixpkgs.nixlore.dev>
-References: <30784@nixpkgs.nixlore.dev>
+Subject: Names of Language Specific Packages (such as nodePackages)
+Date: Wed, 25 Oct 2017 07:29:08 +0000
+Message-ID: <30785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30784/commits/9e1ef99fc22a7ed3cf9eef7c6696421c32a7329d
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30785
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kmplayer/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+I noticed that packages that are part of languages like nodePackages are not searchable/discoverable using the standard search.
 
-diff --git a/pkgs/applications/video/kmplayer/default.nix b/pkgs/applications/video/kmplayer/default.nix
-index f0d7fa353707..88055f2a8241 100644
---- a/pkgs/applications/video/kmplayer/default.nix
-+++ b/pkgs/applications/video/kmplayer/default.nix
-@@ -21,6 +21,11 @@ mkDerivation rec {
-     ./no-docs.patch # Don't build docs due to errors (kdelibs4support propagates kdoctools)
-   ];
- 
-+  postPatch = ''
-+    sed -i src/kmplayer.desktop \
-+      -e "s,^Exec.*,Exec=$out/bin/kmplayer -qwindowtitle %c %i %U,"
-+  '';
-+
-   nativeBuildInputs = [ extra-cmake-modules makeWrapper ];
- 
-   buildInputs = [
+Like there's no way to find `js-beautify` on https://nixos.org/nixos/packages.html
+
+But it's not only a website problem.
+
+These packages doesn't seem installable without a direct attribute path: `nix-env -iA 'pkgs.nodePackages.js-beautify'`.
+
+The only way to find out about these packages is to search through the nixpkgs codebase. This is not very user friendly.
+
+Another issue is that when you delete them, a name is actually assigned to them. In the case of `js-beautify` it is given a name of: `node-js-beautify`. You can find this out by doing `nix-env -q --installed`.
+
+This allows the package to be uninstalled by name `nix-env -e node-js-beautify`. But if we can auto-assign names for uninstalling, couldn't we also auto-assign namespaced names for installation? Is the problem of name collision different when installing vs uninstalling?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30785
