@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fileSystems.<name>.autoFormat doesn't work for certain fsType's without specifying formatOptions
-Date: Wed, 25 Oct 2017 08:46:47 +0000
-Message-ID: <29140.closed.1508921207@nixpkgs.nixlore.dev>
-In-Reply-To: <29140@nixpkgs.nixlore.dev>
-References: <29140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] documentation: cross-compilation - partial rewrite
+Date: Wed, 25 Oct 2017 11:15:29 +0000
+Message-ID: <29418.c339296567@nixpkgs.nixlore.dev>
+In-Reply-To: <29418@nixpkgs.nixlore.dev>
+References: <29418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29140
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29418#issuecomment-339296567
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Ericson2314 I have integrated your remarks into a new (now squashed) commit.
