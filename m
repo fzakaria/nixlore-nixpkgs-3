@@ -1,27 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] gutenberg: init at v0.2.1
-Date: Wed, 25 Oct 2017 08:17:29 +0000
-Message-ID: <30737.rc146783420@nixpkgs.nixlore.dev>
-In-Reply-To: <30737.patch.c599665e2228@nixpkgs.nixlore.dev>
-References: <30737@nixpkgs.nixlore.dev> <30737.patch.c599665e2228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kitty: init at 0.4.2
+Date: Wed, 25 Oct 2017 08:21:22 +0000
+Message-ID: <30687.rc146784252@nixpkgs.nixlore.dev>
+In-Reply-To: <30687.patch.567af369481f@nixpkgs.nixlore.dev>
+References: <30687@nixpkgs.nixlore.dev> <30687.patch.567af369481f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30737#discussion_r146783420
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30687#discussion_r146784252
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gutenberg/default.nix b/pkgs/applications/misc/gutenberg/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
+> +    mkdir -p $out/bin/
+> +    mkdir -p $out/lib/
+> +    mkdir -p $out/share
+> +    cp -r bin/* $out/bin
+> +    cp -r share/* $out/share/
+> +    cp -r lib/* $out/lib/
 > +
-> +  buildInputs = [ cmake ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "An opinionated static site generator with everything built-in";
-> +    homepage = https://www.getgutenberg.io/;
-> +    license = licenses.mit;
-> +    platforms = platforms.all;
+> +    wrapProgram "$out/bin/kitty" --set PATH "$out/bin:/run/wrappers/bin:/run/current-system/sw/bin:${stdenv.lib.makeBinPath [ imagemagick ]}"
 
-No maintainer?
+why `--set` instead of `--prefix`?
