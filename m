@@ -1,15 +1,27 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mixing incompatible Qt library (version 0x50902) with this library (version 0x50901)
-Date: Wed, 25 Oct 2017 08:59:54 +0000
-Message-ID: <30551.c339263286@nixpkgs.nixlore.dev>
-In-Reply-To: <30551@nixpkgs.nixlore.dev>
-References: <30551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbmuxd service: init
+Date: Wed, 25 Oct 2017 09:08:15 +0000
+Message-ID: <30518.rc146795175@nixpkgs.nixlore.dev>
+In-Reply-To: <30518.rc146105914@nixpkgs.nixlore.dev>
+References: <30518@nixpkgs.nixlore.dev> <30518.rc146105914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30551#issuecomment-339263286
-X-GitHub-Login: oyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30518#discussion_r146795175
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem here.
+> diff --git a/nixos/modules/services/hardware/usbmuxd.nix b/nixos/modules/services/hardware/usbmuxd.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +        Enable the usbmuxd ("USB multiplexing daemon") service. This daemon is
+> +        in charge of multiplexing connections over USB to an iOS device. This is
+> +        needed for transferring data from and to iOS devices (see ifuse). Also
+> +        this may enable plug-n-play tethering for iPhones.
+> +      '';
+> +    };
+> +
+> +    user = mkOption {
+
+Can you try it out with ```DynamicUser = true;``` then?
