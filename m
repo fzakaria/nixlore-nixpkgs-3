@@ -1,23 +1,19 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/unified-remote: init at 3.6.0.745
-Date: Wed, 25 Oct 2017 03:32:54 +0000
-Message-ID: <30668.c339203847@nixpkgs.nixlore.dev>
-In-Reply-To: <30668@nixpkgs.nixlore.dev>
-References: <30668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk : init at 2.0.3
+Date: Wed, 25 Oct 2017 04:38:09 +0000
+Message-ID: <30750.c339212129@nixpkgs.nixlore.dev>
+In-Reply-To: <30750@nixpkgs.nixlore.dev>
+References: <30750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30668#issuecomment-339203847
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30750#issuecomment-339212129
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your comments @edolstra. I appreciate your concern and would be happy continuing to maintain these patches out of tree for now.
+@copumpkin, I have tried it in the first place, but it has a big number of nuget dependences which will only make it more difficult for creating sandboxed package. On the other hand, there is a pre built version of sdk also for Windows and Mac OS, so it should be possible to pull it to and patch (probably differently for Darwin).
 
-There are a couple flaws with the PR:
+Even though it is doable to build sources, I simply thought that it is not practical to spend so much time on it now.
 
-1. The unfree license
-2. Opacity of the upstream update process
-
-That said, my experience using NixOS plus this service for a couple months has been positive.
-A single data point is probably not a good enough reason to merge though.
+Can you please name benefits for doing it, granted that we will end up downloading many more pre built packages for that? If not download then build with mono, which is not in the perfect condition either in NixOS at the moment.
