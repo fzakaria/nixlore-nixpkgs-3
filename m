@@ -1,94 +1,82 @@
-From: "ylwghst" <ylwghst@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to run Grub2 on Apple Mac machines
-Date: Wed, 25 Oct 2017 14:45:05 +0000
-Message-ID: <30795@nixpkgs.nixlore.dev>
+Subject: Issue when setting primary display with xrandrHeads
+Date: Wed, 25 Oct 2017 15:25:04 +0000
+Message-ID: <30796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30795
-X-GitHub-Login: ylwghst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30796
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Grub 2 doesn't run after it's built on Mac.
-I wasn't able to run grub2 on my Apple MacBook Mid 2010.
+With this configuration
 
-After successful fresh NixOS install using nixos-install with only grub2 boot loader declared in configuration.nix there is no boot option to select partition with grub2 installed after reboot while holding option key. Grub2 files are present in /boot but the default apple bootloader can't run grubx64.efi. I'm not able to get in NixOS.
+```nix
+{
+# ...
+services.xserver.xrandrHeads = [ "HDMI1" "HDMI2" ];
+}
+```
 
-I can still use thee systemd-boot which works properly. If I declare only systemd-boot before the nixos-install process then successfully build, systemd-boot partition will be visible in default apple bootloader menu. I can select it and boot into systemd-bootloader and then into NixOS.
+or the equivalent:
 
-If decide to try install grub2 again from already running NixOS by changing the configuration.nix where I remove systemd-bootloader and declare only grub2 it will properly install all grub2 files in to /boot. After build systemd-boot files will remain in /boot too. The machine will still show a nixos boot partition in the default apple bootloader and I'm able to select it however it will run systemd-boot, not grub2.
+```nix
+{
+# ...
+services.xserver.xrandrHeads = [ { output = "HDMI1"; primary = true; } "HDMI2" ];
+}
+```
 
-NVRAM EFI variables (efibootmgr) are always properly changed during the build process. As I was experimenting the order or any other settings of boot nums doesn't really have any effect on Apple Mac machines. The Mac will always boot first the apple default firmware bootloader which has its own partition. User can then select which partition wants to boot. A partition with OS X or partition with another efi bootloader installed.
+`xrandr --current` reports:
 
-### Why Grub2 doesn't run?
+```
+Screen 0: minimum 8 x 8, current 3840 x 1200, maximum 32767 x 32767
+DP1 disconnected primary (normal left inverted right x axis y axis)
+HDMI1 connected 1920x1200+0+0 (normal left inverted right x axis y axis) 520mm x 320mm
+   1920x1200     59.95*+
+   ...
+HDMI2 connected 1920x1080+1920+0 (normal left inverted right x axis y axis) 510mm x 290mm
+   1920x1080     60.00*+  60.00    50.00    50.00    59.94  
+   ...
+HDMI3 disconnected (normal left inverted right x axis y axis)
+VIRTUAL1 disconnected (normal left inverted right x axis y axis)
+```
 
-Mac completely ignores how EFI system variables are set (boot order).
+while I would expect it to report:
 
-Mac is starting .efi from this location
+```
+Screen 0: minimum 8 x 8, current 3840 x 1200, maximum 32767 x 32767
+DP1 disconnected (normal left inverted right x axis y axis)
+HDMI1 connected primary 1920x1200+0+0 (normal left inverted right x axis y axis) 520mm x 320mm
+   1920x1200     59.95*+
+   ...
+HDMI2 connected 1920x1080+1920+0 (normal left inverted right x axis y axis) 510mm x 290mm
+   1920x1080     60.00*+  60.00    50.00    50.00    59.94  
+   ...
+HDMI3 disconnected (normal left inverted right x axis y axis)
+VIRTUAL1 disconnected (normal left inverted right x axis y axis)
+```
 
-`/boot/EFI/BOOT/BOOTX64.efi`
+like when I first run:
 
-The Grub2 is installed only into
+```
+xrandr --output HDMI1 --auto --primary --output HDMI2 --auto --right-of HDMI1
+```
 
-```/boot/EFI/grub/grubx64.efi```
+Why is `DP1` set as the primary display in the first case?
 
-If I copy grubx64.efi into /boot/EFI/BOOT/ and change it's name then It will properly load grub2 after I select the partition from apple default bootloader
+### Steps to reproduce
 
-```sudo cp /boot/EFI/grub/grubx64.efi /boot/EFI/BOOT/BOOTX64.efi```
-
-with all it's files and configurations located in
-
-```/boot/grub```
-
-### How can I get Grub2 work? How should I build it?
-
-On Mac platform it's necessary to include this in your configuration.nix:
-
-```boot.loader.grub.efiInstallAsRemovable = true;```
-
-> If you turn this feature on, GRUB will install itself in a special location within efiSysMountPoint (namely EFI/boot/boot$arch.efi) which the firmwares are hardcoded to try first, regardless of NVRAM EFI variables.
-
-Sample configuration:
-
- ```
-boot.loader.grub = {
-     enable = true;
-     efiSupport = true;
-     efiInstallAsRemovable = true;
-     device = "yourbootdevicehere";
-  }; 
- ```
-
-**Have you experienced same problem while installing grub2 on Mac?
-Please leave a commnet.**
-
-### Steps to reproduce on Apple Mac
-
-1. Run NixOS live-cd
-1. Declare grub2 boot loader in configuration.nix
-2. Build with nixos-install
-3. Try boot into new installation.
-
-or
-
-1. Run NixOS live-cd
-1. Declare systemd boot loader in configuration.nix
-2. Build with nixos-install
-3. Boot into new nixos-installation
-4. Remove systemd-boot from configuration.nix
-5. Declare grub2-bootloader instead.
-6. Build with nixos-rebuild
-7. Try boot into grub2
+I can provide more information on my setup if this bug is not easy to reproduce.
 
 ## Technical details
 
-* System: 17.09.1813.bf3dbc2b38 (Hummingbird)
+* System: 17.09.1716.68ef4b14bc
 * Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: "17.09.1813.bf3dbc2b38"
-* Sandboxing enabled: build-use-sandbox = false
+* Sandboxing enabled: build-use-sandbox = true
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30795
+GitHub: https://github.com/NixOS/nixpkgs/issues/30796
