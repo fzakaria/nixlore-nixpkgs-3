@@ -1,32 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uvcdynctrl: init at 0.2
-Date: Wed, 25 Oct 2017 23:05:33 +0000
-Message-ID: <30806.rc147010476@nixpkgs.nixlore.dev>
-In-Reply-To: <30806.patch.bca26dbc6757@nixpkgs.nixlore.dev>
-References: <30806@nixpkgs.nixlore.dev> <30806.patch.bca26dbc6757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luajit: do not override INSTALL_INC
+Date: Wed, 25 Oct 2017 23:13:14 +0000
+Message-ID: <30808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30806#discussion_r147010476
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30808
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/uvcdynctrl/default.nix b/pkgs/os-specific/linux/uvcdynctrl/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "cshorler";
-> +    repo = "webcam-tools";
-> +    rev = "bee2ef3c9e350fd859f08cd0e6745871e5f55cb9";
-> +    sha256 = "0s15xxgdx8lnka7vi8llbf6b0j4rhbjl6yp0qxaihysf890xj73s";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake pkgconfig libxml2 ];
+Overriding INSTALL_INC caused luajit to be installed directly into the
+`include/` directory instead of `include/luajit-${version}` as normally
+expected. Previously the path indicated in the pkg-config file also did
+not match the actual header file location.
 
-`libxml2` is declared a native build input?
+Since `luajit` is expected to work as a drop-in replacement for standard lua the include files in `include/` are retained via symlinks to the sub-directory.
 
-```console
-$ ldd /nix/store/1xjd4bv819nm40aw9xcg1pdy3yjvnc8w-uvcdynctrl-0.2/bin/uvcdynctrl-0.3.0 | grep xml
-        libxml2.so.2 => /nix/store/plp8nl7bm74b830q05ncp53x61d7di93-libxml2-2.9.5/lib/libxml2.so.2 (0x00007fc203983000)
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  **This changes tries to recompile everything that could possible be bundled with `luajit`. Many of those packages already failed before this change so I am not able to guarantee that everything does still compile/execute.**
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30808
+base-commit: 1e3995d3ea35f9e4f36bcd18235958759deeb64a
