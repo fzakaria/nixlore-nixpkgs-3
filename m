@@ -1,32 +1,34 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Document nixos-help more obviously
-Date: Wed, 25 Oct 2017 09:22:07 +0000
-Message-ID: <30787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos manual: suggest nixos-help as well
+Date: Wed, 25 Oct 2017 09:22:08 +0000
+Message-ID: <30787.patch.0ddc8a303bec@nixpkgs.nixlore.dev>
+In-Reply-To: <30787@nixpkgs.nixlore.dev>
+References: <30787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30787/commits/0ddc8a303bec3df0e0a6c8f4e47d49134dedd72a
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#30760
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Part of improving #30760: users on a serial console can't switch ttys,
+so providing another method to access the manual is useful.
 ---
+ nixos/doc/manual/installation/installing.xml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30787
-base-commit: ff63d3811fd74abd35d01b2a69570260830f6941
+diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
+index 8c37643c08f5..94d8e9d2e1a3 100644
+--- a/nixos/doc/manual/installation/installing.xml
++++ b/nixos/doc/manual/installation/installing.xml
+@@ -16,7 +16,8 @@
+   hardware.</para></listitem>
+ 
+   <listitem><para>The NixOS manual is available on virtual console 8
+-  (press Alt+F8 to access).</para></listitem>
++  (press Alt+F8 to access) or by running <command>nixos-help</command>.
++  </para></listitem>
+ 
+   <listitem><para>You get logged in as <literal>root</literal>
+   (with empty password).</para></listitem>
