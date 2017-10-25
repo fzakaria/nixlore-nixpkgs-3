@@ -1,43 +1,38 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pypi2nix: use fetchFromGitHub
-Date: Wed, 25 Oct 2017 13:33:02 +0000
-Message-ID: <30792.patch.e44de64750ca@nixpkgs.nixlore.dev>
-In-Reply-To: <30792@nixpkgs.nixlore.dev>
-References: <30792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: 27.0.0.170 -> 27.0.0.183
+Date: Wed, 25 Oct 2017 13:44:00 +0000
+Message-ID: <30793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30792/commits/e44de64750cae1d094620050082d79ea7d7a69f7
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30793
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pypi2nix/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/pypi2nix/default.nix b/pkgs/development/tools/pypi2nix/default.nix
-index cf839072ee65..5bcbacff4b93 100644
---- a/pkgs/development/tools/pypi2nix/default.nix
-+++ b/pkgs/development/tools/pypi2nix/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pythonPackages, zip, makeWrapper, nix, nix-prefetch-git
-+{ stdenv, fetchFromGitHub, fetchurl, pythonPackages, zip, makeWrapper, nix, nix-prefetch-git
- , nix-prefetch-hg
- }:
- 
-@@ -6,9 +6,11 @@ let
- 
-   version = "1.8.1";
- 
--  src = fetchurl {
--    url = "https://github.com/garbas/pypi2nix/archive/v${version}.tar.gz";
--    sha256 = "1ynqfm77a2icbqx2y7srgx8agzxqc7y171h9f36mabjh2ph0p02a";
-+  src = fetchFromGitHub {
-+    owner = "garbas";
-+    repo = "pypi2nix";
-+    rev = "v${version}";
-+    sha256 = "039a2ys7ijzi2sa2haa6a8lbhncvd1wfsi6gcy9vm02gi31ghzyb";
-   };
- 
-   click = fetchurl {
+The release note is not updated yet.
+
+https://helpx.adobe.com/flash-player/release-note/fp_27_air_27_release_notes.html
+https://helpx.adobe.com/security.html
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested only flashplayer for Firefox.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30793
+base-commit: 8f349a3bf3cc9a2a4733a25d66cd06309bb4d586
