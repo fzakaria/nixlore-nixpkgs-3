@@ -1,25 +1,15 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alembic: use threadsafe hdf5
-Date: Wed, 25 Oct 2017 20:39:21 +0000
-Message-ID: <30682.rc146980150@nixpkgs.nixlore.dev>
-In-Reply-To: <30682.rc146782950@nixpkgs.nixlore.dev>
-References: <30682@nixpkgs.nixlore.dev> <30682.rc146782950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 27.0.0.170 -> 27.0.0.183
+Date: Wed, 25 Oct 2017 21:01:51 +0000
+Message-ID: <30793.merged.1508965311@nixpkgs.nixlore.dev>
+In-Reply-To: <30793@nixpkgs.nixlore.dev>
+References: <30793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30682#discussion_r146980150
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30793
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13649,7 +13656,9 @@ with pkgs;
->  
->    airwave = callPackage ../applications/audio/airwave/default.nix { };
->  
-> -  alembic = callPackage ../development/libraries/alembic {};
-> +  alembic = callPackage ../development/libraries/alembic {
-> +    hdf5 = hdf5-threadsafe;
-> +  };
-
-You mean to directly use `hdf5-threadsafe` inside `alembic`? Yes, that's a solution. I'll update the PR with this.
+Merged into master as 5c0ebf550c66cb3aa45708a43ece6b8f4aa0f48c.
