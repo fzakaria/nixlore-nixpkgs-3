@@ -1,23 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: do not map `install_requires` to `propagatedBuildInputs`
-Date: Wed, 25 Oct 2017 19:45:14 +0000
-Message-ID: <30804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible_2_3: 2.3.1.0 -> 2.3.2.0
+Date: Wed, 25 Oct 2017 19:48:12 +0000
+Message-ID: <30803.merged.1508960892@nixpkgs.nixlore.dev>
+In-Reply-To: <30803@nixpkgs.nixlore.dev>
+References: <30803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30804
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30803
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Currently we map entries in `install_requires` of `setup()` to `propagatedBuildInputs`. We should not do this because:
-
-- we need to be sure we have Python modules for the correct interpreter version (#30606)
-- to circumvent certain circular dependencies (https://github.com/testing-cabal/testtools/issues/236#issuecomment-339437198)
-
-A better solution would be to use e.g. `passthru.install_requires` and letting `buildPythonPackage` recursively add the packages to `buildInputs`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30804
+Merged into master as 6a2dc553373629df14bead9938328036fe3e2bef.
