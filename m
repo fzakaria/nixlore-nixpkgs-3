@@ -1,25 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alembic: use threadsafe hdf5
-Date: Wed, 25 Oct 2017 08:15:29 +0000
-Message-ID: <30682.rc146782950@nixpkgs.nixlore.dev>
-In-Reply-To: <30682.patch.146d5ce994f4@nixpkgs.nixlore.dev>
-References: <30682@nixpkgs.nixlore.dev> <30682.patch.146d5ce994f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update jupyter and enable a few tests
+Date: Wed, 25 Oct 2017 08:16:28 +0000
+Message-ID: <30762.rc146783192@nixpkgs.nixlore.dev>
+In-Reply-To: <30762.patch.c581dbfab342@nixpkgs.nixlore.dev>
+References: <30762@nixpkgs.nixlore.dev> <30762.patch.c581dbfab342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30682#discussion_r146782950
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30762#discussion_r146783192
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13649,7 +13656,9 @@ with pkgs;
+> diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
+> @@ -21,32 +22,39 @@
+> [...]
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "1cea3bbbd03c8e5842a1403347a8cc8134486b3ce081a2e5b1952a00ea66ed54";
+> +    sha256 = "1sh3jkkmjzv17c3r8ii3kfhpxi6dkjk846b2lfy71g9qwqdcvbvz";
+>    };
 >  
->    airwave = callPackage ../applications/audio/airwave/default.nix { };
->  
-> -  alembic = callPackage ../development/libraries/alembic {};
-> +  alembic = callPackage ../development/libraries/alembic {
-> +    hdf5 = hdf5-threadsafe;
-> +  };
+> -  LC_ALL = "en_US.UTF-8";
+> +  LC_ALL = "en_US.utf8";
 
-Since ```hdf5-threadsafe``` is in all-packages.nix why not just pass that in directly instead of overriding hdf5? This makes things more explicit for alembic and easier to understand.
+Is `en_US.utf8` a valid identifier?
