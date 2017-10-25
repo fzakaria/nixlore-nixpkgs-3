@@ -1,15 +1,20 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prometheus-node-exporter: 0.14.0 -> 0.15.0
-Date: Wed, 25 Oct 2017 15:51:05 +0000
-Message-ID: <30535.c339377262@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2017 15:56:53 +0000
+Message-ID: <30535.c339379120@nixpkgs.nixlore.dev>
 In-Reply-To: <30535@nixpkgs.nixlore.dev>
 References: <30535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30535#issuecomment-339377262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30535#issuecomment-339379120
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using DynamicUser breaks the systemd and logind collectors. I've reverted this change to use the nobody user again for now: 63bbada520fff237adf97dd5c846371df4e06c64
+This is the error:
+
+```
+time="2017-10-25T15:56:05Z" level=error msg="ERROR: logind collector failed after 0.001064s: unable to connect to dbus: dbus: authentication failed" source="collector.go:123"
+time="2017-10-25T15:56:05Z" level=error msg="ERROR: systemd collector failed after 0.001223s: couldn't get units states: couldn't get dbus connection: dbus: authentication failed" source="collector.go:123"
+```
