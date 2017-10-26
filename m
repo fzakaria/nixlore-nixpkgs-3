@@ -1,15 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncmpcpp: 0.8 -> 0.8.1
-Date: Thu, 26 Oct 2017 10:25:42 +0000
-Message-ID: <30818.merged.1509013542@nixpkgs.nixlore.dev>
-In-Reply-To: <30818@nixpkgs.nixlore.dev>
-References: <30818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Go: 1.9.1 -> 1.9.2 && Go: 1.8.4 -> 1.8.5
+Date: Thu, 26 Oct 2017 10:32:00 +0000
+Message-ID: <30820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30818
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30820
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f233575b20d14fd434394dc1bd8783ce660937ec.
+###### Motivation for this change
+Golang bugfix releases
+
+Needs backport to 17.09
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30820
+base-commit: f233575b20d14fd434394dc1bd8783ce660937ec
