@@ -1,38 +1,49 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go: 1.8.4 -> 1.8.5
-Date: Thu, 26 Oct 2017 10:32:01 +0000
-Message-ID: <30820.patch.1d1e0920d95a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] go: 1.9.1 -> 1.9.2
+Date: Thu, 26 Oct 2017 10:32:02 +0000
+Message-ID: <30820.patch.df04f0cb63f8@nixpkgs.nixlore.dev>
 In-Reply-To: <30820@nixpkgs.nixlore.dev>
 References: <30820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30820/commits/1d1e0920d95af2127d92bfdc9650c673622a8eb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30820/commits/df04f0cb63f8df815ec95d284317373a14876b61
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/go/1.8.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/go/1.9.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.8.nix b/pkgs/development/compilers/go/1.8.nix
-index 838032c96984..538c20bac72a 100644
---- a/pkgs/development/compilers/go/1.8.nix
-+++ b/pkgs/development/compilers/go/1.8.nix
+diff --git a/pkgs/development/compilers/go/1.9.nix b/pkgs/development/compilers/go/1.9.nix
+index a90985c2525a..50fa2d976273 100644
+--- a/pkgs/development/compilers/go/1.9.nix
++++ b/pkgs/development/compilers/go/1.9.nix
 @@ -25,13 +25,13 @@ in
  
  stdenv.mkDerivation rec {
    name = "go-${version}";
--  version = "1.8.4";
-+  version = "1.8.5";
+-  version = "1.9.1";
++  version = "1.9.2";
  
    src = fetchFromGitHub {
      owner = "golang";
      repo = "go";
      rev = "go${version}";
--    sha256 = "0p0m63y39pja3fkj43sdq0qv8kqljkz7d58bf9jbw0rjw2c9ml4a";
-+    sha256 = "1ab021l3v29ciaxp738cjpbkh1chlsl6928672q3i82anmdzn5m5";
+-    sha256 = "1p226lgsmiwgcvmiakac9i08304cq5ick23vmsk1vjcsh6dvz9i3";
++    sha256 = "07p4ld07r2nml2bsbfb8h51hqilbqyhhdlia99y1gk7ibvhybv8i";
    };
  
    # perl is used for testing go vet
+@@ -123,10 +123,6 @@ stdenv.mkDerivation rec {
+         url = "https://github.com/golang/go/commit/29415eb2b92e78481897c4161ba99f5b09fa6102.patch";
+         sha256 = "01jkm4b2dazzjnfla7rdd0w2clzplga3zza6ybpmkjkk3i4bp73d";
+       })
+-      (fetchpatch {
+-        url = "https://github.com/golang/go/commit/27e80f7c4d8001598367e15a1617fa524bd0fb11.patch";
+-        sha256 = "1250nrc79jwcagkjqffn5srn78isykvjhvmqhwipwyqb99q85wcz";
+-      })
+     ];
+ 
+   postPatch = optionalString stdenv.isDarwin ''
