@@ -1,21 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Repology Problems [ZRP] for 18.03
-Date: Thu, 26 Oct 2017 17:25:45 +0000
-Message-ID: <30636.c339738885@nixpkgs.nixlore.dev>
-In-Reply-To: <30636@nixpkgs.nixlore.dev>
-References: <30636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] (jira-cli) init at 2.2
+Date: Thu, 26 Oct 2017 17:34:28 +0000
+Message-ID: <30833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30636#issuecomment-339738885
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30833
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically it breaks down into:
-1. dead pages
-2. hosted on Google Code
-3. misc and not really that bad (includes http->https redirect)
-
-@mimadrid did you start some work on your side? 
-I'm willing to tackle the "Google Code" category. It should be ok to find a new homepage or mark as broken for most cases.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30833
+base-commit: 6a5b1fd72e41de368b227b06c547eee294763611
