@@ -1,15 +1,55 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: all-cabal-hashes on release-17.09 is four months out of date
-Date: Thu, 26 Oct 2017 19:18:06 +0000
-Message-ID: <30832.c339771471@nixpkgs.nixlore.dev>
-In-Reply-To: <30832@nixpkgs.nixlore.dev>
-References: <30832@nixpkgs.nixlore.dev>
+Subject: Factorio build isn't allowed with allowUnfree set.
+Date: Thu, 26 Oct 2017 19:40:21 +0000
+Message-ID: <30836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30832#issuecomment-339771471
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30836
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought the general policy of release branches was to only get critical updates. Lots of packages are already out of date in 17.09, but that's sort of the price to pay for stability (in the absence of massive continuous testing efforts, which we can't afford)
+## Issue description
+
+It appears the allowUnfree handling is broken somehow for at least the Factorio derivation.
+```
+root@lenovo /e/nixos (master)> nixos-rebuild switch -j 8
+building Nix...
+building the system configuration...
+error: Package ‘factorio-alpha-0.15.34’ in /nix/store/cw6xscxg5y6vriyc2brg05h23vk3yj64-nixos-17.09.1813.bf3dbc2b38/nixos/pkgs/games/factorio/default.nix:90 has an unfree license (‘unfree’), refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+(use ‘--show-trace’ to show detailed location information)
+root@lenovo /e/nixos (master) [1]> nix-repl '<nixpkgs>' '<nixpkgs/nixos>'
+Welcome to Nix version 1.11.15. Type :? for help.
+
+Loading ‘<nixpkgs>’...
+Added 7870 variables.
+
+Loading ‘<nixpkgs/nixos>’...
+Added 5 variables.
+
+nix-repl> config.nixpkgs.config.allowUnfree
+true
+```
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+`17.09.1756.c99239bca0 (Hummingbird)`
+* Nix version: (run `nix-env --version`)
+`nix-env (Nix) 1.11.15`
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+`"17.09.1813.bf3dbc2b38"`
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+`build-use-sandbox = false`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30836
