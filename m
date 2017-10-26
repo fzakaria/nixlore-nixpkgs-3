@@ -1,29 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhttpseverywhere: 0.4.5 -> 0.6.5
-Date: Wed, 25 Oct 2017 23:42:38 +0000
-Message-ID: <30352.rc147015796@nixpkgs.nixlore.dev>
-In-Reply-To: <30352.rc144467833@nixpkgs.nixlore.dev>
-References: <30352@nixpkgs.nixlore.dev> <30352.rc144467833@nixpkgs.nixlore.dev>
+Subject: Re: Mixing incompatible Qt library (version 0x50902) with this library (version 0x50901)
+Date: Thu, 26 Oct 2017 09:55:13 +0000
+Message-ID: <30551.c339614727@nixpkgs.nixlore.dev>
+In-Reply-To: <30551@nixpkgs.nixlore.dev>
+References: <30551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30352#discussion_r147015796
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30551#issuecomment-339614727
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libhttpseverywhere/meson.patch b/pkgs/development/libraries/libhttpseverywhere/meson.patch
-> @@ -0,0 +1,21 @@
-> [...]
-> +                    '--force', '--pkg', 'gee-0.8', '--pkg', 'json-glib-1.0', '--pkg', 'libarchive', '--pkg', 'libsoup-2.4'],
-> +-                   output: 'devhelp',
-> ++                   output: 'devdoc',
-> +                    build_by_default: true)
-> +-  install_subdir(meson.current_build_dir()+'/devhelp/httpseverywhere-'+api+'/httpseverywhere-'+api,
-> +-                 install_dir: get_option('datadir')+'/devhelp/books')
-> ++  install_subdir(meson.current_build_dir()+'/devdoc/httpseverywhere-'+api+'/httpseverywhere-'+api,
-> ++                 install_dir: get_option('datadir')+'/devdoc/books')
+If I have `virtualisation.virtualbox.host.enable = true` it provides me with `/run/wrappers/bin/VirtualBox`. Then, when I run it:
 
-Hmm, apparently meson does not offer access to env vars: https://github.com/mesonbuild/meson/issues/9
+    sudo strace VirtualBox
 
-For now we should probably just add the `outputs` attribute and move `share/devhelp/books` to `$devdoc` in the [setup hook](https://github.com/NixOS/nixpkgs/blob/6bbc3a0b245ccf392a8ddbce41b372c17409f0e9/pkgs/build-support/setup-hooks/multiple-outputs.sh#L137).
+I get https://gist.github.com/ebzzry/3dba05831d2652b37e6065d6899cd232.
+
+When I install VirtualBox via nix-env, then run it:
+
+    ~/.nix-profile/bin/VirtualBox
+
+I get
+
+![this](https://i.imgur.com/imdaD9D.png)
+
+and
+
+![this](https://i.imgur.com/lMaJSqt.png).
