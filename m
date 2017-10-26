@@ -1,33 +1,38 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] borgbackup: 1.1.0 -> 1.1.1
-Date: Thu, 26 Oct 2017 15:14:53 +0000
-Message-ID: <30829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] borgbackup: 1.1.0 -> 1.1.1
+Date: Thu, 26 Oct 2017 15:14:54 +0000
+Message-ID: <30829.patch.8f3a2d699121@nixpkgs.nixlore.dev>
+In-Reply-To: <30829@nixpkgs.nixlore.dev>
+References: <30829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30829/commits/8f3a2d699121461a2b359b12e792d32b6083bc2c
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/borg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30829
-base-commit: 948934864dbf063e742456aa079aa65c0cd7321b
+diff --git a/pkgs/tools/backup/borg/default.nix b/pkgs/tools/backup/borg/default.nix
+index 4ff61d1ac954..219283de4cc8 100644
+--- a/pkgs/tools/backup/borg/default.nix
++++ b/pkgs/tools/backup/borg/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "borgbackup-${version}";
+-  version = "1.1.0";
++  version = "1.1.1";
+   namePrefix = "";
+ 
+   src = fetchurl {
+     url = "https://github.com/borgbackup/borg/releases/download/"
+       + "${version}/${name}.tar.gz";
+-    sha256 = "0vwyg0b4kxb0rspqwhvgi5c78dzimgkydf03wif27a40qhh1235l";
++    sha256 = "0iik5lq349cl87imlwra2pp0j36wjhpn8r1d3778azvvqpyjq2d5";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [
