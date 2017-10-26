@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt-extras: init at 77686b3
-Date: Thu, 26 Oct 2017 12:51:44 +0000
-Message-ID: <30811.c339655501@nixpkgs.nixlore.dev>
-In-Reply-To: <30811@nixpkgs.nixlore.dev>
-References: <30811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 4.5.2 -> 4.6.0
+Date: Thu, 26 Oct 2017 13:02:06 +0000
+Message-ID: <30823.c339658491@nixpkgs.nixlore.dev>
+In-Reply-To: <30823@nixpkgs.nixlore.dev>
+References: <30823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30811#issuecomment-339655501
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30823#issuecomment-339658491
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@GrahamcOfBorg grafana
