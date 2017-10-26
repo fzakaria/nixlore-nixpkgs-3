@@ -1,34 +1,38 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Go: 1.9.1 -> 1.9.2 && Go: 1.8.4 -> 1.8.5
-Date: Thu, 26 Oct 2017 10:32:00 +0000
-Message-ID: <30820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go: 1.8.4 -> 1.8.5
+Date: Thu, 26 Oct 2017 10:32:01 +0000
+Message-ID: <30820.patch.1d1e0920d95a@nixpkgs.nixlore.dev>
+In-Reply-To: <30820@nixpkgs.nixlore.dev>
+References: <30820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30820/commits/1d1e0920d95af2127d92bfdc9650c673622a8eb0
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Golang bugfix releases
-
-Needs backport to 17.09
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/go/1.8.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30820
-base-commit: f233575b20d14fd434394dc1bd8783ce660937ec
+diff --git a/pkgs/development/compilers/go/1.8.nix b/pkgs/development/compilers/go/1.8.nix
+index 838032c96984..538c20bac72a 100644
+--- a/pkgs/development/compilers/go/1.8.nix
++++ b/pkgs/development/compilers/go/1.8.nix
+@@ -25,13 +25,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "go-${version}";
+-  version = "1.8.4";
++  version = "1.8.5";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "go";
+     rev = "go${version}";
+-    sha256 = "0p0m63y39pja3fkj43sdq0qv8kqljkz7d58bf9jbw0rjw2c9ml4a";
++    sha256 = "1ab021l3v29ciaxp738cjpbkh1chlsl6928672q3i82anmdzn5m5";
+   };
+ 
+   # perl is used for testing go vet
