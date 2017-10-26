@@ -1,49 +1,31 @@
-From: "adisbladis" <adis@blad.is>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go: 1.9.1 -> 1.9.2
-Date: Thu, 26 Oct 2017 10:32:02 +0000
-Message-ID: <30820.patch.df04f0cb63f8@nixpkgs.nixlore.dev>
-In-Reply-To: <30820@nixpkgs.nixlore.dev>
-References: <30820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-hub: 0.11.1 -> 1.0.0
+Date: Thu, 26 Oct 2017 10:32:12 +0000
+Message-ID: <30821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30820/commits/df04f0cb63f8df815ec95d284317373a14876b61
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30821
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.9.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/go/1.9.nix b/pkgs/development/compilers/go/1.9.nix
-index a90985c2525a..50fa2d976273 100644
---- a/pkgs/development/compilers/go/1.9.nix
-+++ b/pkgs/development/compilers/go/1.9.nix
-@@ -25,13 +25,13 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "go";
-     rev = "go${version}";
--    sha256 = "1p226lgsmiwgcvmiakac9i08304cq5ick23vmsk1vjcsh6dvz9i3";
-+    sha256 = "07p4ld07r2nml2bsbfb8h51hqilbqyhhdlia99y1gk7ibvhybv8i";
-   };
- 
-   # perl is used for testing go vet
-@@ -123,10 +123,6 @@ stdenv.mkDerivation rec {
-         url = "https://github.com/golang/go/commit/29415eb2b92e78481897c4161ba99f5b09fa6102.patch";
-         sha256 = "01jkm4b2dazzjnfla7rdd0w2clzplga3zza6ybpmkjkk3i4bp73d";
-       })
--      (fetchpatch {
--        url = "https://github.com/golang/go/commit/27e80f7c4d8001598367e15a1617fa524bd0fb11.patch";
--        sha256 = "1250nrc79jwcagkjqffn5srn78isykvjhvmqhwipwyqb99q85wcz";
--      })
-     ];
- 
-   postPatch = optionalString stdenv.isDarwin ''
+To update the git-hub package.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30821
+base-commit: 000b68c22606fc244456e09c92c83663614a96d9
