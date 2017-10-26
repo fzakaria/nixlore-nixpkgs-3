@@ -1,28 +1,33 @@
-From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robo3t: change .desktop name
-Date: Thu, 26 Oct 2017 07:47:49 +0000
-Message-ID: <30776.c339581183@nixpkgs.nixlore.dev>
-In-Reply-To: <30776@nixpkgs.nixlore.dev>
-References: <30776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] security.sudo: introduce `package` option
+Date: Thu, 26 Oct 2017 08:42:59 +0000
+Message-ID: <30815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30776#issuecomment-339581183
-X-GitHub-Login: emanueleperuffo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30815
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea!
+###### Motivation for this change
 
-You can test it yourself if you have gnome.
-You'll notice that when you open Robo3T and right click on it's dock icon there's no 'Add to Favorites'.
+This makes it way easier to override the sudo package when using the `security.sudo` module.
 
-Now try to copy /run/current-system/sw/share/applications/Robo3T.desktop to ~/.local/share/applications/robo3t.desktop and restart gnome-shell.
+###### Things done
 
-Now there are 2 icons in gnome. Open the right one. I have tried both because I couldn't distinguish.
-You'll notice that when you right click the dock icon you can now see 'Add to Favorites'.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-To be sure this happens for real, rename ~/.local/share/applications/robo3t.desktop to ~/.local/share/applications/Robo3T.desktop and restart gnome-shell.
+---
 
-Now open again the right Robo3T application, or try both.
-You'll notice that when you right click on dock there's no 'Add to Favorites' again.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30815
+base-commit: 69516040110334cfafa05a9355626a0bd8190d0d
