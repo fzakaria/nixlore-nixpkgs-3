@@ -1,27 +1,22 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsawk: init at 1.5-pre
-Date: Thu, 26 Oct 2017 00:13:32 +0000
-Message-ID: <30810.rc147019902@nixpkgs.nixlore.dev>
-In-Reply-To: <30810.patch.b72fcce2d993@nixpkgs.nixlore.dev>
-References: <30810@nixpkgs.nixlore.dev> <30810.patch.b72fcce2d993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 27.0.0.170 -> 27.0.0.183
+Date: Thu, 26 Oct 2017 00:19:20 +0000
+Message-ID: <30793.c339512464@nixpkgs.nixlore.dev>
+In-Reply-To: <30793@nixpkgs.nixlore.dev>
+References: <30793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30810#discussion_r147019902
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30793#issuecomment-339512464
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/jsawk/default.nix b/pkgs/tools/text/jsawk/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    wrapProgram $out/bin/jsawk \
-> +      --prefix PATH : "${spidermonkey}/bin"
-> +  '';
-> +
-> +  meta = {
-> +    description = "Jsawk is like awk, but for JSON";
-> +    homepage = https://github.com/micha/jsawk;
-> +    license = "unknown";
+It was not a vulnerability.
 
-I can't find a license specified. What should the value be here?
+> October 25, 2017
+> 
+> Flash Player
+> - Flash Player crash after logging into VMWare Vsphere web client (FP-4198653)
+
+https://helpx.adobe.com/flash-player/release-note/fp_27_air_27_release_notes.html
