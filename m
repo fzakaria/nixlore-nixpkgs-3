@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nghttp2 => 1.24.0 + --enable-app
-Date: Tue, 24 Oct 2017 19:45:15 +0000
-Message-ID: <28376.c339108762@nixpkgs.nixlore.dev>
-In-Reply-To: <28376@nixpkgs.nixlore.dev>
-References: <28376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nixpkgs config: NIXPKGS_CONFIG -> <nixpkgs-config>
+Date: Thu, 26 Oct 2017 02:27:31 +0000
+Message-ID: <28240.c339531374@nixpkgs.nixlore.dev>
+In-Reply-To: <28240@nixpkgs.nixlore.dev>
+References: <28240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28376#issuecomment-339108762
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28240#issuecomment-339531374
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's just `curlFull.dev` depending on it due to putting it into `propagatedBuildInputs`.  EDIT: I tend to count `.dev` outputs more like build-time dependencies, as they shouldn't normally make it into runtime closures...
+Do we think this is still desirable? I think so, but I don't feel strongly about it.
