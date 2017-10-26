@@ -1,22 +1,33 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 27.0.0.170 -> 27.0.0.183
-Date: Thu, 26 Oct 2017 00:19:20 +0000
-Message-ID: <30793.c339512464@nixpkgs.nixlore.dev>
-In-Reply-To: <30793@nixpkgs.nixlore.dev>
-References: <30793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbt-extras: init at 77686b3
+Date: Thu, 26 Oct 2017 00:31:51 +0000
+Message-ID: <30811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30793#issuecomment-339512464
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30811
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was not a vulnerability.
+Fixes #21783
 
-> October 25, 2017
-> 
-> Flash Player
-> - Flash Player crash after logging into VMWare Vsphere web client (FP-4198653)
+###### Motivation for this change
 
-https://helpx.adobe.com/flash-player/release-note/fp_27_air_27_release_notes.html
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30811
+base-commit: 9d74f33416c7610559c7931d4ced37764526785b
