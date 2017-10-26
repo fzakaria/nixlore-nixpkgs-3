@@ -1,34 +1,40 @@
-From: "Clemens Fruhwirth" <clemens@endorphin.org>
+From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python-trezor: Move mnemonic dependency to propagatedBuildInputs
-Date: Thu, 26 Oct 2017 21:02:27 +0000
-Message-ID: <30839.patch.160e914f502d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python.pkgs.libagent: add missing unidecode lib
+Date: Thu, 26 Oct 2017 21:02:28 +0000
+Message-ID: <30839.patch.65d115dd7dec@nixpkgs.nixlore.dev>
 In-Reply-To: <30839@nixpkgs.nixlore.dev>
 References: <30839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30839/commits/160e914f502df0740a7e04cd477ae0b9d109da58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30839/commits/65d115dd7decad85a04bea563c6a1b9ff9075adb
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trezor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/libagent/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-index c473403f53d5..cb4b63ade81d 100644
---- a/pkgs/development/python-modules/trezor/default.nix
-+++ b/pkgs/development/python-modules/trezor/default.nix
-@@ -12,9 +12,9 @@ buildPythonPackage rec {
-     sha256 = "6bdb69fc125ba705854e21163be6c7da3aa17c2a3a84f40b6d8a3f6e4a8cb314";
-   };
+diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
+index 5318142fe706..84c0a613854e 100644
+--- a/pkgs/development/python-modules/libagent/default.nix
++++ b/pkgs/development/python-modules/libagent/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchPypi, buildPythonPackage, ed25519, ecdsa
+-, semver, keepkey, trezor, mnemonic, ledgerblue
++, semver, keepkey, trezor, mnemonic, ledgerblue, unidecode
+ }:
  
--  propagatedBuildInputs = [ protobuf hidapi requests ];
-+  propagatedBuildInputs = [ protobuf hidapi requests mnemonic ];
+ buildPythonPackage rec {
+@@ -17,6 +17,10 @@ buildPythonPackage rec {
+     trezor mnemonic ledgerblue
+   ];
  
--  buildInputs = [ ecdsa mnemonic ];
-+  buildInputs = [ ecdsa ];
- 
-   # There are no actual tests: "ImportError: No module named tests"
-   doCheck = false;
++  propagatedBuildInputs = [
++    unidecode
++  ];
++
+   meta = with stdenv.lib; {
+     description = "Using hardware wallets as SSH/GPG agent";
+     homepage = https://github.com/romanz/trezor-agent;
