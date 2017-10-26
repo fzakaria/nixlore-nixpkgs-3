@@ -1,93 +1,41 @@
-From: "Judson" <nyarly@gmail.com>
+From: "ScottFreeCode" <ScottFreeCode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jira_cli: init at 2.2
-Date: Thu, 26 Oct 2017 17:34:31 +0000
-Message-ID: <30833.patch.51f4a46af29c@nixpkgs.nixlore.dev>
-In-Reply-To: <30833@nixpkgs.nixlore.dev>
-References: <30833@nixpkgs.nixlore.dev>
+Subject: bcc nix expression file syntax error
+Date: Thu, 26 Oct 2017 17:49:58 +0000
+Message-ID: <30834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30833/commits/51f4a46af29c4dc47659e687799146a2ac6c04af
-X-GitHub-Login: nyarly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30834
+X-GitHub-Login: ScottFreeCode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jira_cli/default.nix | 32 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- pkgs/top-level/python-packages.nix          |  3 ++
- 3 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/tools/jira_cli/default.nix
+## Issue description
 
-diff --git a/pkgs/development/tools/jira_cli/default.nix b/pkgs/development/tools/jira_cli/default.nix
-new file mode 100644
-index 000000000000..37b76c50e902
---- /dev/null
-+++ b/pkgs/development/tools/jira_cli/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, libffi, openssl, pythonPackages }:
-+let
-+  inherit (pythonPackages) fetchPypi buildPythonApplication vcrpy mock hiro;
-+in
-+  buildPythonApplication rec {
-+    pname = "jira-cli";
-+    version = "2.2";
-+    src = fetchPypi {
-+      inherit pname version;
-+      sha256 = "314118d5d851394ebf910122fd7ce871f63581393968c71456441eb56be3b112";
-+    };
-+
-+    postPatch = ''
-+      substituteInPlace requirements/main.txt --replace "argparse" ""
-+    '';
-+
-+    # Tests rely on VCR cassettes being written during tests. R/O nix store prevents this.
-+    doCheck = false;
-+    checkInputs = with pythonPackages; [ vcrpy mock hiro ];
-+    buildInputs = [ libffi openssl ];
-+    propagatedBuildInputs = with pythonPackages; [
-+      argparse ordereddict requests six suds-jurko termcolor keyring
-+      jira  keyrings-alt
-+    ];
-+
-+    meta = with stdenv.lib; {
-+      description = "A command line interface to Jira";
-+      homepage = http://github.com/alisaifee/jira-cli;
-+      maintainers = with maintainers; [ nyarly ];
-+      license = licenses.mit;
-+    };
-+  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a386721febb..702dfd5d4731 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3150,6 +3150,8 @@ with pkgs;
-   jing = self.jing-trang;
-   jing-trang = callPackage ../tools/text/xml/jing-trang { };
- 
-+  jira-cli = callPackage ../development/tools/jira_cli { };
-+ 
-   jl = haskellPackages.callPackage ../development/tools/jl { };
- 
-   jmespath = callPackage ../development/tools/jmespath { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c9033c3d825d..15737f335c29 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2994,6 +2994,8 @@ in {
- 
-   };
- 
-+  hiro = callPackage ../development/python-modules/hiro {};
-+
-   hglib = callPackage ../development/python-modules/hglib {};
- 
-   humanize = buildPythonPackage rec {
-@@ -5070,6 +5072,7 @@ in {
-     };
-   };
- 
-+  keyrings-alt = callPackage ../development/python-modules/keyrings-alt {};
- 
-   SPARQLWrapper = buildPythonPackage rec {
-     name = "SPARQLWrapper-${version}";
+Getting "error: syntax error, unexpected $undefined, expecting IND_STR or DOLLAR_CURLY or IND_STRING_CLOSE, at /nix/store/.../nixpkgs/pkgs/os-specific/linux/bcc/default.nix:29:27" when running various `nix-env` commands after recent `nix-channel --update` on MacOS.
+
+Looks like this line is from https://github.com/NixOS/nixpkgs/commit/8ee94216d37e4205a0eb3bb6387cb234b8f2ab0d#diff-c74e966bd35a02adf1e310fbcf2c8dd5R29
+
+(In my Nix novice mind this raises questions about whether and when it's appropriate to pull in other OS's os-specific packages/expressions and whether postinstall actions should be messing up things other than installing that package, but I can imagine things like cross-compilation or parsing the whole expression where this might be correct for all I know, so... :man_shrugging:)
+
+### Steps to reproduce
+
+On a Mac (or a machine subscribed to he affected channel[s]?), `nix-channel --update` followed by `nix-env -qc`.
+
+## Technical details
+
+* System: Mac OS X 10.12.6 Sierra
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "18.03pre118635.ed0f558fb0"
+* Sandboxing enabled: grep: /etc/nix/nix.conf: No such file or directory
+
+### additional technical notes
+
+(I have a feeling I could find a Mac equivalent of `/etc/nix/nix.conf` if I looked around enough in my system or the documentation, but it didn't come up with some naive `find` searches and I need to go get other suff done at the moment; sorry! If I have time I'll see if I can find it.)
+
+The output for the "Nixpkgs version" entry above reminds me of the `pre` version number I have previously seen when looking at whether a new `nix` update is available. I'd been ignoring that assuming that it was a beta or release-candidate and I'd upgrade when a stable version came out, but maybe that `pre` thing is just how Nix is versioned on Mac and I should have updated it? I suppose -- in theory -- I *should* be able to upgrade Nix and roll it back if it manages itself through the same package system, so let me know if I should try that to see if it resolves this error.
+
+Also let me know if there's any other system/environment setup/conditions I should look at; I don't think I customized much if anything, but I can imagine there being things to double-check in obscure and/or edge cases.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30834
