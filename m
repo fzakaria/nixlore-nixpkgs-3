@@ -1,37 +1,36 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mysql: package updates
-Date: Thu, 26 Oct 2017 18:54:38 +0000
-Message-ID: <30835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mysql55: 5.5.57 -> 5.5.58
+Date: Thu, 26 Oct 2017 18:54:39 +0000
+Message-ID: <30835.patch.61efe055e8f6@nixpkgs.nixlore.dev>
+In-Reply-To: <30835@nixpkgs.nixlore.dev>
+References: <30835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30835/commits/61efe055e8f68615da96a449d27df1d3aa07fd72
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream releases are available.
-
-- [5.5 changelog](https://dev.mysql.com/doc/relnotes/mysql/5.5/en/news-5-5-58.html)
-- [5.7 changelog](https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-20.html)
-- [summary of security fixes](http://www.oracle.com/technetwork/security-advisory/cpuoct2017-3236626.html#AppendixMSQL)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/mysql/5.5.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30835
-base-commit: 79aa720020edf67f5df675910fe997245b73fdbf
+diff --git a/pkgs/servers/sql/mysql/5.5.x.nix b/pkgs/servers/sql/mysql/5.5.x.nix
+index 6a85d956a0c2..28e7824cd423 100644
+--- a/pkgs/servers/sql/mysql/5.5.x.nix
++++ b/pkgs/servers/sql/mysql/5.5.x.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mysql-${version}";
+-  version = "5.5.57";
++  version = "5.5.58";
+ 
+   src = fetchurl {
+     url = "mirror://mysql/MySQL-5.5/${name}.tar.gz";
+-    sha256 = "113kynpfj45fffr62xack2657pds8mkhsgg77zj94ksj3qrbvhn1";
++    sha256 = "1f890376ld1qapl038sjh2ialdizys3sj96vfn4mqmb1ybx14scv";
+   };
+ 
+   patches = if stdenv.isCygwin then [
