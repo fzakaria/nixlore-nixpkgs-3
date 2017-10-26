@@ -1,15 +1,30 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-trezor broken by non-propagated mnemonic dependency
-Date: Thu, 26 Oct 2017 16:48:42 +0000
-Message-ID: <30831.c339728543@nixpkgs.nixlore.dev>
-In-Reply-To: <30831@nixpkgs.nixlore.dev>
-References: <30831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Go: 1.9.1 -> 1.9.2 && Go: 1.8.4 -> 1.8.5
+Date: Thu, 26 Oct 2017 17:03:50 +0000
+Message-ID: <30820.c339732862@nixpkgs.nixlore.dev>
+In-Reply-To: <30820@nixpkgs.nixlore.dev>
+References: <30820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30831#issuecomment-339728543
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30820#issuecomment-339732862
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, the non-propagation of mnemonic/pkbdf2 also breaks trezor support in Electrum. Given that I'll rename the issue that trezor lib is in general broken for all users.
+Not yet, but soon. Also borg is turned off for most of today.
+
+Graham
+On Thu, Oct 26, 2017 at 10:11 AM adisbladis <notifications@github.com>
+wrote:
+
+> @NeQuissimus <https://github.com/nequissimus> Thanks :)
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/30820#issuecomment-339678871>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAErrONWN8lQ-JARSX3MgdeG9LAquXyiks5swJL6gaJpZM4QHWWh>
+> .
+>
