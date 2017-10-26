@@ -1,31 +1,39 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zam-plugins: 3.8 -> 3.9
-Date: Thu, 26 Oct 2017 13:43:28 +0000
-Message-ID: <30825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zam-plugins: 3.8 -> 3.9
+Date: Thu, 26 Oct 2017 13:43:29 +0000
+Message-ID: <30825.patch.af5a75aeab28@nixpkgs.nixlore.dev>
+In-Reply-To: <30825@nixpkgs.nixlore.dev>
+References: <30825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30825/commits/af5a75aeab28f512afc2ee729875020f2cfb80b1
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/zam-plugins/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30825
-base-commit: beb4f227ce83edf30f2056653e4dda2f07042d20
+diff --git a/pkgs/applications/audio/zam-plugins/default.nix b/pkgs/applications/audio/zam-plugins/default.nix
+index 6067c5b1c75c..f81aad4e2af1 100644
+--- a/pkgs/applications/audio/zam-plugins/default.nix
++++ b/pkgs/applications/audio/zam-plugins/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zam-plugins-${version}";
+-  version = "3.8";
++  version = "3.9";
+ 
+   src = fetchgit {
+     url = "https://github.com/zamaudio/zam-plugins.git";
+     deepClone = true;
+-    rev = "830ab2e9dd1db8cf56d12c71057157e5d8e9fd74";
+-    sha256 = "1hyly5inis59cvh0r7lyi203h8v5jh84ca9jpaljm53cvw6d93px";
++    rev = "4976cf204074c1dfaf344821e83e8d896b35107d";
++    sha256 = "1xgwl51sf2hgc5ikcnycyxaw9vy82lrcswn07b6av6i67qclm8f8";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
