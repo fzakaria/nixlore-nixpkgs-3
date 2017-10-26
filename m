@@ -1,46 +1,32 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "troilusc" <troilusc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncmpcpp: 0.8 -> 0.8.1
-Date: Thu, 26 Oct 2017 09:51:18 +0000
-Message-ID: <30818.patch.0e1b067a6447@nixpkgs.nixlore.dev>
-In-Reply-To: <30818@nixpkgs.nixlore.dev>
-References: <30818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudnn: cudnn_cudatoolkit9 update sha256
+Date: Thu, 26 Oct 2017 10:04:45 +0000
+Message-ID: <30819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30818/commits/0e1b067a6447addc5baeb06687fa7ddc52189ed7
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30819
+X-GitHub-Login: troilusc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ncmpcpp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+I've download `cudnn-9.0-linux-x64-v7.tgz` from Nvidia twice. And I get a different hash from the one provided by nixos. It can be successfully built on my local machine.
 
-diff --git a/pkgs/applications/audio/ncmpcpp/default.nix b/pkgs/applications/audio/ncmpcpp/default.nix
-index 1923377e56a2..4452ab23cd5e 100644
---- a/pkgs/applications/audio/ncmpcpp/default.nix
-+++ b/pkgs/applications/audio/ncmpcpp/default.nix
-@@ -12,11 +12,11 @@ assert taglibSupport -> (taglib != null);
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "ncmpcpp-${version}";
--  version = "0.8";
-+  version = "0.8.1";
- 
-   src = fetchurl {
--    url = "http://ncmpcpp.rybczak.net/stable/${name}.tar.bz2";
--    sha256 = "0nj6ky805a55acj0w57sbn3vfmmkbqp97rhbi0q9848n10f2l3rg";
-+    url = "https://ncmpcpp.rybczak.net/stable/${name}.tar.bz2";
-+    sha256 = "1zw8d07b2bkssbsybg6jnmpq001w525viajrnz4jvfml3l55gyad";
-   };
- 
-   configureFlags = [ "BOOST_LIB_SUFFIX=" ]
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "A featureful ncurses based MPD client inspired by ncmpc";
--    homepage    = http://ncmpcpp.rybczak.net/;
-+    homepage    = https://ncmpcpp.rybczak.net/;
-     license     = licenses.gpl2Plus;
-     maintainers = with maintainers; [ jfrankenau koral lovek323 mornfall ];
-     platforms   = platforms.all;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30819
+base-commit: 31db63bd745e0ec4c126c5affd4e63e3685c1581
