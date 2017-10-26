@@ -1,27 +1,15 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: all-cabal-hashes on release-17.09 is four months out of date
-Date: Thu, 26 Oct 2017 16:24:43 +0000
-Message-ID: <30832@nixpkgs.nixlore.dev>
+Subject: Re: python-trezor broken by non-propagated mnemonic dependency
+Date: Thu, 26 Oct 2017 16:48:42 +0000
+Message-ID: <30831.c339728543@nixpkgs.nixlore.dev>
+In-Reply-To: <30831@nixpkgs.nixlore.dev>
+References: <30831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30832
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30831#issuecomment-339728543
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The [`all-cabal-hashes`](https://github.com/NixOS/nixpkgs-channels/blob/91375ce951db616711a7f23e9d1724dedf793cda/pkgs/data/misc/hackage/default.nix) package on 17.09 is four months out of date. The [corresponding package on `master`](https://github.com/NixOS/nixpkgs/blob/e6a3089ec4c7599a8fddd235d550bb30ef9ad261/pkgs/data/misc/hackage/default.nix) is only 12 days old. Can it be cherry-picked to `release-17.09` please :smiley:?
-
-### Steps to reproduce
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30832
+Btw, the non-propagation of mnemonic/pkbdf2 also breaks trezor support in Electrum. Given that I'll rename the issue that trezor lib is in general broken for all users.
