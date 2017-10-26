@@ -1,31 +1,33 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arp-scan: fix homepage url
-Date: Thu, 26 Oct 2017 21:43:51 +0000
-Message-ID: <30844.patch.3890e7e25c36@nixpkgs.nixlore.dev>
-In-Reply-To: <30844@nixpkgs.nixlore.dev>
-References: <30844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 389-ds-base: fix homepage url
+Date: Thu, 26 Oct 2017 21:44:45 +0000
+Message-ID: <30845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30844/commits/3890e7e25c36f6396aae0b06d2df76ef094c0e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30845
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/arp-scan/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/arp-scan/default.nix b/pkgs/tools/misc/arp-scan/default.nix
-index f8adedc7c241..760757190c32 100644
---- a/pkgs/tools/misc/arp-scan/default.nix
-+++ b/pkgs/tools/misc/arp-scan/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-       Arp-scan is a command-line tool that uses the ARP protocol to discover
-       and fingerprint IP hosts on the local network.
-     '';
--    homepage = http://www.nta-monitor.com/tools-resources/security-tools/arp-scan;
-+    homepage = http://www.nta-monitor.com/wiki/index.php/Arp-scan_Documentation;
-     license = licenses.gpl3;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.bjornfor ];
+Fix homepage url. Related to #30636.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30845
+base-commit: 8f17abf29c769e6914ed585e7e56601c58877e2d
