@@ -1,19 +1,29 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Names of Language Specific Packages (such as nodePackages)
-Date: Thu, 26 Oct 2017 07:10:14 +0000
-Message-ID: <30785.c339573022@nixpkgs.nixlore.dev>
-In-Reply-To: <30785@nixpkgs.nixlore.dev>
-References: <30785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpg321: add pkg option to set libao default audio driver
+Date: Thu, 26 Oct 2017 07:32:38 +0000
+Message-ID: <30812.rc147063789@nixpkgs.nixlore.dev>
+In-Reply-To: <30812.patch.0daf2e22cb5b@nixpkgs.nixlore.dev>
+References: <30812@nixpkgs.nixlore.dev> <30812.patch.0daf2e22cb5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30785#issuecomment-339573022
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30812#discussion_r147063789
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested it, it produces a 19 MiB cache file in ~/.cache/nix-index/files.
+> diff --git a/pkgs/applications/audio/mpg321/default.nix b/pkgs/applications/audio/mpg321/default.nix
+> @@ -12,6 +16,8 @@ stdenv.mkDerivation rec {
+>    hardeningDisable = [ "format" ];
+>  
+>    configureFlags = [
+> +    (stdenv.lib.optional (defaultAudio != null)
+> +      "--with-default-audio=${defaultAudio}")
 
-However it actually doesn't find the nodePackages.js-beautify. It does find the python packaged version of js-beautify as it is installable from python packages and from node packages.
-
-Due to how there's no standard in packaging up language libraries, I'm guessing the python ecosystem is more searchable than the node packages ecosystem.
+The `optional` function returns a list so I think this actually should be something like
+```
+  configureFlags = [
+    ("--enable-alsa=" + (if stdenv.isLinux then "yes" else "no"))
+  ] ++ stdenv.lib.optional (defaultAudio != null)
+    "--with-default-audio=${defaultAudio}";
+```
