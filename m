@@ -1,57 +1,33 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hmatrix: broken libgfortran linkage
-Date: Fri, 27 Oct 2017 16:25:16 +0000
-Message-ID: <30867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 10.0.2 -> 10.1.0
+Date: Fri, 27 Oct 2017 16:35:25 +0000
+Message-ID: <30868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30867
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30868
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I compile self little package with `hmatrix` in dependencies and get troubles with linkage:
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v10.1.0/CHANGELOG.md
 
-```
-.../lts-9.10/8.0.2/bin/robodist: error while loading shared libraries: libgfortran.so.3: cannot open shared object file: No such file or directory
-```
+###### Things done
 
-```bash
-$ ldd executable
-        linux-vdso.so.1 (0x00007ffe9feea000)
-        libblas.so => /nix/store/wgryyb0rx955fimy9qk2k74cw0092m44-blas-3.5.0/lib/libblas.so (0x00007fd9f29bb000)
-        libm.so.6 => /nix/store/xzx1bv1d7z4mgg6sg6ly0jx609qvka4x-glibc-2.25-49/lib/libm.so.6 (0x00007fd9f26a8000)
-        libgmp.so.10 => /nix/store/h4hz48cvx05f1gw6mcqrdkxvq8b2s2d5-gmp-6.1.2/lib/libgmp.so.10 (0x00007fd9f2415000)
-        librt.so.1 => /nix/store/xzx1bv1d7z4mgg6sg6ly0jx609qvka4x-glibc-2.25-49/lib/librt.so.1 (0x00007fd9f220d000)
-        libdl.so.2 => /nix/store/xzx1bv1d7z4mgg6sg6ly0jx609qvka4x-glibc-2.25-49/lib/libdl.so.2 (0x00007fd9f2009000)
-        libpthread.so.0 => /nix/store/xzx1bv1d7z4mgg6sg6ly0jx609qvka4x-glibc-2.25-49/lib/libpthread.so.0 (0x00007fd9f1deb000)
-        libc.so.6 => /nix/store/xzx1bv1d7z4mgg6sg6ly0jx609qvka4x-glibc-2.25-49/lib/libc.so.6 (0x00007fd9f1a4c000)
-        /nix/store/xzx1bv1d7z4mgg6sg6ly0jx609qvka4x-glibc-2.25-49/lib/ld-linux-x86-64.so.2 (0x00007fd9f2c11000)
-        libgfortran.so.3 => not found
-        libgfortran.so.3 => /nix/store/b2dny33b8sdx6rw2l1gfa00a244nm37s-gfortran-6.4.0-lib/lib/libgfortran.so.3 (0x00007fd9f1727000)
-        libgcc_s.so.1 => /nix/store/xzx1bv1d7z4mgg6sg6ly0jx609qvka4x-glibc-2.25-49/lib/libgcc_s.so.1 (0x00007fd9f1511000)
-        libquadmath.so.0 => /nix/store/b2dny33b8sdx6rw2l1gfa00a244nm37s-gfortran-6.4.0-lib/lib/libquadmath.so.0 (0x00007fd9f12d2000)
-```
-
-In my opinion linkage broken in
-
-```
-       libgfortran.so.3 => not found
-       libgfortran.so.3 => /nix/store/b2dny33b8sdx6rw2l1gfa00a244nm37s-gfortran-6.4.0-lib/lib/libgfortran.so.3 (0x00007fd9f1727000)
-```
-
-### Steps to reproduce
-
-Compile haskell executable with hmatrix as dependency.
-
-## Technical details
-
-* System: 17.09.1869.cd9ce6dd60 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: 17.09.1869.cd9ce6dd60
-* Sandboxing enabled: build-use-sandbox = false
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30867
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30868
+base-commit: a924cd2bebf71ac17dc5645246c9d8fe5b02814c
