@@ -1,15 +1,32 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 62.0.3202.62 -> 62.0.3202.75
-Date: Fri, 27 Oct 2017 13:53:09 +0000
-Message-ID: <30863.c339977679@nixpkgs.nixlore.dev>
-In-Reply-To: <30863@nixpkgs.nixlore.dev>
-References: <30863@nixpkgs.nixlore.dev>
+Subject: mlocate incorrectly warns about lack of user support
+Date: Fri, 27 Oct 2017 13:57:22 +0000
+Message-ID: <30864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30863#issuecomment-339977679
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30864
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds are not fully tested, only up to start of main build part (836/29358 of third ninja run).
+## Issue description
+
+`nixos-rebuild switch` prints `trace: warning: mlocate does not support searching as user other than root`
+
+The message seems misleading as everything works as expected, even as a regular user.
+
+### Steps to reproduce
+    services.locate = {
+      enable = true;
+      locate = pkgs.mlocate;
+    };
+
+## Technical details
+
+* System: (NixOS: `17.09.git.e1b01a0 (Hummingbird)`)
+* Nix version: (`nix-env (Nix) 1.11.15`)
+* Nixpkgs version: (`17.09.1547.2231575a7d`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30864
