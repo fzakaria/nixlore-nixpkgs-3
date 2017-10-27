@@ -1,12 +1,12 @@
 From: "Christopher Singley" <csingley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] Revert accidental changes to nzbget.nix
-Date: Fri, 27 Oct 2017 04:23:41 +0000
-Message-ID: <30850.patch.80a45697bd96@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] nixos/rtorrent: init rtorrent tmux service
+Date: Fri, 27 Oct 2017 04:23:42 +0000
+Message-ID: <30850.patch.86d5553f3d34@nixpkgs.nixlore.dev>
 In-Reply-To: <30850@nixpkgs.nixlore.dev>
 References: <30850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30850/commits/80a45697bd967ba66801a831b50e324f92d26a8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30850/commits/86d5553f3d340112d8c8c6211055848ffb173840
 X-GitHub-Login: csingley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
