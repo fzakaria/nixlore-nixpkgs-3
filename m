@@ -1,36 +1,89 @@
 From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.topkg: 0.8.1 -> 0.9.1
-Date: Fri, 27 Oct 2017 07:40:16 +0000
-Message-ID: <30857.patch.351a32b251db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.reason: 2.0.0 -> 3.0.0
+Date: Fri, 27 Oct 2017 07:40:17 +0000
+Message-ID: <30857.patch.341cc40d0a86@nixpkgs.nixlore.dev>
 In-Reply-To: <30857@nixpkgs.nixlore.dev>
 References: <30857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30857/commits/351a32b251dbc3113e159b74846c04d9c5c8caff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30857/commits/341cc40d0a869708e73adeeb7f32938451dc8d9f
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/topkg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/reason/default.nix | 44 ++++++-------------
+ 1 file changed, 14 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/topkg/default.nix b/pkgs/development/ocaml-modules/topkg/default.nix
-index fa238a84b35c..ecd806ecadc9 100644
---- a/pkgs/development/ocaml-modules/topkg/default.nix
-+++ b/pkgs/development/ocaml-modules/topkg/default.nix
-@@ -6,11 +6,11 @@ else
+diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
+index e364f536c889..a4f0442d9d1b 100644
+--- a/pkgs/development/compilers/reason/default.nix
++++ b/pkgs/development/compilers/reason/default.nix
+@@ -1,41 +1,20 @@
+ { stdenv, makeWrapper, buildOcaml, fetchFromGitHub,
+   ocaml, opam, topkg, menhir, merlin_extend, ppx_tools_versioned, utop }:
  
- stdenv.mkDerivation rec {
-   name = "ocaml${ocaml.version}-topkg-${version}";
--  version = "0.8.1";
-+  version = "0.9.1";
- 
-   src = fetchurl {
-     url = "http://erratique.ch/software/topkg/releases/topkg-${version}.tbz";
--    sha256 = "18rrh6fmf708z7dd30amljmcgaypj3kk49jrmrj68r4wnw8004j8";
-+    sha256 = "1slrzbmyp81xhgsfwwqs2d6gxzvqx0gcp34rq00h5iblhcq7myx6";
+-let 
+-  version = "2.0.0";
++buildOcaml rec {
++  name = "reason";
++  version = "3.0.0";
++
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "reason";
+     rev = version;
+-    sha256 = "0l3lwfvppplah707rq5nqjav2354lq6d7xfflfigkzhn74hlx6iy";
++    sha256 = "0vj3y9vlm9gqvj9grmb9n487avbrj4q5611m7wv1bsdpndvv96jr";
    };
+-  meta = with stdenv.lib; {
+-    homepage = https://facebook.github.io/reason/;
+-    description = "Facebook's friendly syntax to OCaml";
+-    license = licenses.bsd3;
+-    maintainers = [ maintainers.volth ];
+-  };
+-
+-  reason-parser = buildOcaml {
+-    name = "reason-parser";
+-    inherit version src meta;
+-    sourceRoot = "reason-${version}-src/reason-parser";
  
-   nativeBuildInputs = [ opam ];
+-    minimumSupportedOcamlVersion = "4.02";
++  propagatedBuildInputs = [ menhir merlin_extend ppx_tools_versioned ];
+ 
+-    propagatedBuildInputs = [ menhir merlin_extend ppx_tools_versioned ];
+-    buildInputs = [ opam topkg ];
+-
+-    createFindlibDestdir = true;
+-
+-    inherit (topkg) installPhase;
+-  };
+-in
+-buildOcaml {
+-  name = "reason";
+-  inherit version src meta;
+-
+-  buildInputs = [ makeWrapper opam topkg reason-parser utop ];
++  buildInputs = [ makeWrapper opam topkg utop menhir opam topkg ];
+ 
+   buildFlags = [ "build" ]; # do not "make tests" before reason lib is installed
+ 
+@@ -48,10 +27,15 @@ buildOcaml {
+   installPhase = ''
+     ${topkg.installPhase}
+ 
+-    wrapProgram $out/bin/reup \
+-      --prefix PATH : "${opam}/bin"
+     wrapProgram $out/bin/rtop \
+       --prefix PATH : "${utop}/bin" \
+       --set OCAMLPATH $out/lib/ocaml/${ocaml.version}/site-lib:$OCAMLPATH
+   '';
++
++  meta = with stdenv.lib; {
++    homepage = https://facebook.github.io/reason/;
++    description = "Facebook's friendly syntax to OCaml";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.volth ];
++  };
+ }
