@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bcc nix expression file syntax error
-Date: Fri, 27 Oct 2017 23:14:17 +0000
-Message-ID: <30834.c340118889@nixpkgs.nixlore.dev>
-In-Reply-To: <30834@nixpkgs.nixlore.dev>
-References: <30834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.15.4
+Date: Fri, 27 Oct 2017 23:27:24 +0000
+Message-ID: <30871.c340120375@nixpkgs.nixlore.dev>
+In-Reply-To: <30871@nixpkgs.nixlore.dev>
+References: <30871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30834#issuecomment-340118889
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30871#issuecomment-340120375
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is it possible to make nix-env -qc ignore pre versions (e.g. by providing some additional flag to the command)?
-
-AFAIK `nix-env -q` always ignores package priorities. Maybe we should rename unstable Nix to `nix-unstable` so that the pre version does not shadow the stable version: #30880
+This seems to rebuild quite a lot, so I'll close this PR and file one against staging instead.
