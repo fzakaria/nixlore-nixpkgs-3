@@ -1,15 +1,26 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS in Windows Store for Windows Subsystem for Linux (WSL)
-Date: Fri, 27 Oct 2017 06:03:42 +0000
-Message-ID: <30391.c339880980@nixpkgs.nixlore.dev>
-In-Reply-To: <30391@nixpkgs.nixlore.dev>
-References: <30391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: minor cleanup changes
+Date: Fri, 27 Oct 2017 06:05:06 +0000
+Message-ID: <30401.rc147328766@nixpkgs.nixlore.dev>
+In-Reply-To: <30401.rc144690130@nixpkgs.nixlore.dev>
+References: <30401@nixpkgs.nixlore.dev> <30401.rc144690130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30391#issuecomment-339880980
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30401#discussion_r147328766
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar yes it is. Thanks ! Everything works fine for me except for the sluggishness.
+> diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+> @@ -47,9 +51,9 @@ stdenv.mkDerivation rec {
+>    # like pgpring, pgpewrap, ...
+>    NIX_LDFLAGS = "-lidn";
+>  
+> -  configureScript = "./prepare";
+> -
+> -  enableParallelBuilding = true;
+> +  postInstall = ''
+> +    ln -s $out/bin/neomutt $out/bin/mutt
+
+LGTM.
