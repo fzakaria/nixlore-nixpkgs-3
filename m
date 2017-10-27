@@ -1,15 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "csingley" <csingley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fd: 4.0.0 -> 5.0.0
-Date: Fri, 27 Oct 2017 02:46:30 +0000
-Message-ID: <30840.c339857569@nixpkgs.nixlore.dev>
-In-Reply-To: <30840@nixpkgs.nixlore.dev>
-References: <30840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] plexpy: init at 1.4.25
+Date: Fri, 27 Oct 2017 02:57:52 +0000
+Message-ID: <30847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30840#issuecomment-339857569
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30847
+X-GitHub-Login: csingley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good. man page works too and I love it !
+###### Motivation for this change
+PlexPy is a monitoring daemon for Plex Media Server, which is already in nixpkgs.  It's popular with Plex users because it adds significant functionality.  It's pretty good code and it's actively maintained.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30847
+base-commit: 14291c2723aaa0c3d369258e5b47ad40b2382133
