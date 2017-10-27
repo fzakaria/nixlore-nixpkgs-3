@@ -1,27 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dandedrick" <dandedrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib/types: add signed/unsigned integer types
-Date: Mon, 23 Oct 2017 02:06:20 +0000
-Message-ID: <27965.rc146154803@nixpkgs.nixlore.dev>
-In-Reply-To: <27965.rc146128640@nixpkgs.nixlore.dev>
-References: <27965@nixpkgs.nixlore.dev> <27965.rc146128640@nixpkgs.nixlore.dev>
+Subject: Re: Perl i686 broken on staging
+Date: Fri, 27 Oct 2017 13:40:12 +0000
+Message-ID: <27745.c339974262@nixpkgs.nixlore.dev>
+In-Reply-To: <27745@nixpkgs.nixlore.dev>
+References: <27745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r146154803
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27745#issuecomment-339974262
+X-GitHub-Login: dandedrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -107,22 +107,83 @@ rec {
-> [...]
-> +        betweenDesc = lowest: highest:
-> +          "${toString lowest} and ${toString highest} (both inclusive)";
-> +        between = lowest: highest: assert lowest <= highest;
-> +          addCheck int (x: x >= lowest && x <= highest) // {
-> +            name = "intBetween";
-> +            description = "Integer between ${betweenDesc lowest highest}.";
-> +          };
-> +        ign = lowest: highest: name: docStart:
+For anyone who might stumble across this looking for answers I thought I would share what I found here. This indeed was a parallel build issue with perl. I hit this issue and tracked it down to a missing dependency/race. I've submitted a patch to perl that should fix this issue here: https://rt.perl.org/Public/Bug/Display.html?id=132360
 
-Helper w/ cute name only used internally in `sign` and `unsign` directly below.
+I wasn't actually doing anything with nixos but I thought I would bring some closure to this since it was the only case I could find of someone else running into this issue.
