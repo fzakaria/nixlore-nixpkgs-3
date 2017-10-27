@@ -1,17 +1,41 @@
-From: "ssgen" <ssgen@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 5.11.1 shows black screen after login through sddm
-Date: Fri, 27 Oct 2017 07:20:48 +0000
-Message-ID: <30789.c339893583@nixpkgs.nixlore.dev>
-In-Reply-To: <30789@nixpkgs.nixlore.dev>
-References: <30789@nixpkgs.nixlore.dev>
+Subject: GNUPG Module should create a .gnupg folder in root.
+Date: Fri, 27 Oct 2017 07:23:02 +0000
+Message-ID: <30856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30789#issuecomment-339893583
-X-GitHub-Login: ssgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30856
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had the same problem - solved by deleting /var/lib/sddm/.cache as suggested by:
-https://bbs.archlinux.org/viewtopic.php?id=222486
-Regards
+If you enable gnupg:
+
+```
+programs.gnupg.agent.enable = true;
+programs.gnupg.agent.enableSSHSupport = true;
+```
+
+Then if you try to switch to root login shell:
+
+```
+sudo --login
+```
+
+Gnupg complains about: 
+
+```
+gpg-connect-agent: failed to create temporary file '/root/.gnupg/.#lk0x00000000019ff5b0.matrix-central.17464': No such file or directory
+gpg-connect-agent: can't connect to the agent: No such file or directory
+gpg-connect-agent: error sending standard options: No agent running
+```
+
+It can be fixed by creating `/root/.gnupg`.
+
+Maybe activating the module should ensure that the directory `/root/.gnupg` exists?
+
+Alternatively this could be sent upstream to create the `.gnupg` directory if it doesn't exist.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30856
