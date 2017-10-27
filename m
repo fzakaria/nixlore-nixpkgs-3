@@ -1,58 +1,91 @@
 From: "Christopher Singley" <csingley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] Renumber rtorrent uid/gid
-Date: Fri, 27 Oct 2017 04:23:40 +0000
-Message-ID: <30850.patch.acd98d7a9356@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] Revert accidental changes to nzbget.nix
+Date: Fri, 27 Oct 2017 04:23:41 +0000
+Message-ID: <30850.patch.80a45697bd96@nixpkgs.nixlore.dev>
 In-Reply-To: <30850@nixpkgs.nixlore.dev>
 References: <30850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30850/commits/acd98d7a93564dec1430170a01dc458476aed709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30850/commits/80a45697bd967ba66801a831b50e324f92d26a8c
 X-GitHub-Login: csingley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/ids.nix                  | 2 ++
- nixos/modules/services/torrent/rtorrent.nix | 5 +++--
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/nzbget.nix | 51 ++++++--------------------
+ 1 file changed, 12 insertions(+), 39 deletions(-)
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 7d9d9984cf28..38232a4d0326 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -299,6 +299,7 @@
-       kanboard = 281;
-       pykms = 282;
-       kodi = 283;
-+      rtorrent = 284;
+diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
+index aedc0c416f11..b39511624c80 100644
+--- a/nixos/modules/services/misc/nzbget.nix
++++ b/nixos/modules/services/misc/nzbget.nix
+@@ -42,49 +42,21 @@ in
+         p7zip
+       ];
+       preStart = ''
+-        datadir=/var/lib/nzbget
+-        cfgtemplate=${cfg.package}/share/nzbget/nzbget.conf
+-
+-        test -d $datadir || {
+-          echo "Creating nzbget data directory in $datadir"
+-          mkdir -p $datadir
++        test -d /var/lib/nzbget || {
++          echo "Creating nzbget state directoy in /var/lib/"
++          mkdir -p /var/lib/nzbget
+         }
+-
+-        test -f $configfile || {
+-          echo "nzbget.conf not found. Copying default config $cfgtemplate to $configfile"
+-          cp $cfgtemplate $configfile
+-          echo "Setting $configfile permissions to 0700 (needs to be written and contains plaintext credentials)"
+-          chmod 0700 $configfile
++        test -f /var/lib/nzbget/nzbget.conf || {
++          echo "nzbget.conf not found. Copying default config to /var/lib/nzbget/nzbget.conf"
++          cp ${cfg.package}/share/nzbget/nzbget.conf /var/lib/nzbget/nzbget.conf
++          echo "Setting file mode of nzbget.conf to 0700 (needs to be written and contains plaintext credentials)"
++          chmod 0700 /var/lib/nzbget/nzbget.conf
+           echo "Setting temporary \$MAINDIR variable in default config required in order to allow nzbget to complete initial start"
+           echo "Remember to change this to a proper value once NZBGet startup has been completed"
+-          sed -i -e 's/MainDir=.*/MainDir=\/tmp/g' $configfile
++          sed -i -e 's/MainDir=.*/MainDir=\/tmp/g' /var/lib/nzbget/nzbget.conf
+         }
+-
+-        echo "Ensuring proper ownership of $datadir (${cfg.user}:${cfg.group})."
+-        chown -R ${cfg.user}:${cfg.group} $datadir
+-      '';
+-
+-      script = ''
+-        configfile=/var/lib/nzbget/nzbget.conf
+-        args="--daemon --configfile $configfile"
+-
+-        # The script in preStart (above) copies nzbget's config template to datadir on first run,
+-        # containing paths that point to the nzbget derivation installed at the time.
+-        # These paths break when nzbget is upgraded & the original derivation is garbage collected.
+-        # If such broken paths are found in the config file, override them to point to the
+-        # currently installed nzbget derivation.
+-        cfgfallback () {
+-          local hit=`grep -Po "(?<=^$1=).*+" "$configfile" | sed 's/[ \t]*$//'`  # Strip trailing whitespace
+-          ( test $hit && test -e $hit ) || {
+-            echo "In $configfile, valid $1 not found; falling back to $1=$2"
+-            args+=" -o $1=$2"
+-          }
+-        }
+-
+-        cfgfallback ConfigTemplate ${cfg.package}/share/nzbget/nzbget.conf
+-        cfgfallback WebDir ${cfg.package}/share/nzbget/webui
+-
+-        ${cfg.package}/bin/nzbget $args
++        echo "Ensuring proper ownership of /var/lib/nzbget (${cfg.user}:${cfg.group})."
++        chown -R ${cfg.user}:${cfg.group} /var/lib/nzbget
+       '';
  
-       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
- 
-@@ -567,6 +568,7 @@
-       kanboard = 281;
-       pykms = 282;
-       kodi = 283;
-+      rtorrent = 284;
- 
-       # When adding a gid, make sure it doesn't match an existing
-       # uid. Users and groups with the same name should have equal
-diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
-index c20c182b81ba..a0caea232f56 100644
---- a/nixos/modules/services/torrent/rtorrent.nix
-+++ b/nixos/modules/services/torrent/rtorrent.nix
-@@ -74,11 +74,12 @@ in
- 
-   config = mkIf (cfg.enable || cfg.install) {
-     users.groups = mkIf (cfg.enable && cfg.group == "rtorrent") {
--      rtorrent = { gid = 276; };
-+      rtorrent.gid = config.ids.gids.rtorrent; 
+       serviceConfig = {
+@@ -92,6 +64,7 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         PermissionsStartOnly = "true";
++        ExecStart = "${cfg.package}/bin/nzbget --daemon --configfile /var/lib/nzbget/nzbget.conf";
+         Restart = "on-failure";
+       };
      };
-     users.extraUsers = mkIf (cfg.enable && cfg.user == "rtorrent") {
-       rtorrent = {
--        uid = 276; group = cfg.group;
-+        uid = config.ids.uids.rtorrent;
-+        group = cfg.group;
-         shell = pkgs.bashInteractive;
-         home = cfg.dataDir;
-         createHome = true;
