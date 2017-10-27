@@ -1,25 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "4goodapp" <4goodapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Factorio build isn't allowed with allowUnfree set.
-Date: Fri, 27 Oct 2017 21:34:48 +0000
-Message-ID: <30836.c340094734@nixpkgs.nixlore.dev>
-In-Reply-To: <30836@nixpkgs.nixlore.dev>
-References: <30836@nixpkgs.nixlore.dev>
+Subject: GRUB bootloader after installing NixOS.
+Date: Fri, 27 Oct 2017 21:47:00 +0000
+Message-ID: <30876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30836#issuecomment-340094734
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30876
+X-GitHub-Login: 4goodapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
+## Issue description
+@srhb 
+Specially for noob like me, It would be great to add in the manual How to boot into your other sytems, if you have any , after installing NixOS. Otherwise NixOS will overide the existing bootloader and you may have hard time to know how deal with that if you don't have enough experience with boot/GRUB stuff.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
+So I think something like this would be great:
 
-```
-Did you do a) or b) ?
+*12. If you Already have any system running on your machine before installing NixOS, you may want to get back/boot on them after you finish installing/testing NixOS. So to do that, It's very easy, just add `boot.loader.grub.useOSProber = true;` in your configuration.nix file.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30876
