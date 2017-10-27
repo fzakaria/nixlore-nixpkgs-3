@@ -1,35 +1,37 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shotwell: 0.27.0 -> 0.27.1
-Date: Fri, 27 Oct 2017 22:06:49 +0000
-Message-ID: <30878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shotwell: 0.27.0 -> 0.27.1
+Date: Fri, 27 Oct 2017 22:06:50 +0000
+Message-ID: <30878.patch.51babe0fa88e@nixpkgs.nixlore.dev>
+In-Reply-To: <30878@nixpkgs.nixlore.dev>
+References: <30878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30878/commits/51babe0fa88ecaec80917ece4e84d9cef39c7eb5
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update shotwell to the last version
-
-https://git.gnome.org/browse/shotwell/diff/NEWS?id=eed20d153fe8d6959947191aa9a99e060c36280b
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/shotwell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30878
-base-commit: 7ce848309e6d64820af1e96045c5386992e90a4a
+diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
+index a3be867d6ed1..b0a6f7caf885 100644
+--- a/pkgs/applications/graphics/shotwell/default.nix
++++ b/pkgs/applications/graphics/shotwell/default.nix
+@@ -8,12 +8,12 @@
+ stdenv.mkDerivation rec {
+   version = "${major}.${minor}";
+   major = "0.27";
+-  minor = "0";
++  minor = "1";
+   name = "shotwell-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/shotwell/${major}/${name}.tar.xz";
+-    sha256 = "03vwp314kckr67p7shrysqpr95hc3326lk3bv40g11i9clsik1a2";
++    sha256 = "1jav7qv0s1v6wvd7x2ri85hjqnbswq883pnd228qhd6bhjbryp89";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/glib-2.0 -I${glib.out}/lib/glib-2.0/include";
