@@ -1,97 +1,215 @@
 From: "Christopher Singley" <csingley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] nzbget service: override broken WebDir/ConfigTemplate in nzbget.conf
-Date: Fri, 27 Oct 2017 04:23:27 +0000
-Message-ID: <30850.patch.e3a62129c2fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] rtorrent service - rtorrent user gets bash shell
+Date: Fri, 27 Oct 2017 04:23:28 +0000
+Message-ID: <30850.patch.837c930e096b@nixpkgs.nixlore.dev>
 In-Reply-To: <30850@nixpkgs.nixlore.dev>
 References: <30850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30850/commits/e3a62129c2fe38fdd10c1cf13cd9b3b8d02a89bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30850/commits/837c930e096be62a5a912fd2c2c09e2288abb9c9
 X-GitHub-Login: csingley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/nzbget.nix | 50 ++++++++++++++------------
- 1 file changed, 27 insertions(+), 23 deletions(-)
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/torrent/rtorrent.nix | 177 ++++++++++++++++++++
+ 2 files changed, 178 insertions(+)
+ create mode 100644 nixos/modules/services/torrent/rtorrent.nix
 
-diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
-index d63a54a049f0..aedc0c416f11 100644
---- a/nixos/modules/services/misc/nzbget.nix
-+++ b/nixos/modules/services/misc/nzbget.nix
-@@ -43,34 +43,16 @@ in
-       ];
-       preStart = ''
-         datadir=/var/lib/nzbget
--        configfile=$datadir/nzbget.conf
--        cfgtemplate_pkg=${cfg.package}/share/nzbget/nzbget.conf
--        webdir_pkg=${cfg.package}/share/nzbget/webui
-+        cfgtemplate=${cfg.package}/share/nzbget/nzbget.conf
- 
-         test -d $datadir || {
-           echo "Creating nzbget data directory in $datadir"
-           mkdir -p $datadir
-         }
- 
--        test -f $configfile && {
--          # nzbget expects config to have a stable reference to resources in
--          # /usr or /etc.  Instead our config references /nix/store (a moving
--          # target), which breaks after an upgrade/ garbage collection cycle.
--          # To fix this, at runtime we have the server rewrite broken links
--          # to point at the current installation under /nix/store.
--          webdir=`grep -Po '(?<=^WebDir=).*+' $configfile`
--          test -d $webdir || {
--            echo "In $configfile, updating broken WebDir=$webdir to $webdir_pkg"
--            sed -i "s|$webdir|$webdir_pkg|g" $configfile
--          }
--          cfgtemplate=`grep -Po '(?<=^ConfigTemplate=).*+' $configfile`
--          test -f $cfgtemplate || {
--            echo "In $configfile, updating broken ConfigTemplate=$cfgtemplate to $cfgtemplate_pkg"
--            sed -i "s|$cfgtemplate|$cfgtemplate_pkg|g" $configfile
--          }
--        } || {
--          echo "nzbget.conf not found. Copying default config $cfgtemplate_pkg to $configfile"
--          cp $cfgtemplate_pkg $configfile
-+        test -f $configfile || {
-+          echo "nzbget.conf not found. Copying default config $cfgtemplate to $configfile"
-+          cp $cfgtemplate $configfile
-           echo "Setting $configfile permissions to 0700 (needs to be written and contains plaintext credentials)"
-           chmod 0700 $configfile
-           echo "Setting temporary \$MAINDIR variable in default config required in order to allow nzbget to complete initial start"
-@@ -82,12 +64,34 @@ in
-         chown -R ${cfg.user}:${cfg.group} $datadir
-       '';
- 
-+      script = ''
-+        configfile=/var/lib/nzbget/nzbget.conf
-+        args="--daemon --configfile $configfile"
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b3477fba8ae1..ad360229e69c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -588,6 +588,7 @@
+   ./services/torrent/flexget.nix
+   ./services/torrent/opentracker.nix
+   ./services/torrent/peerflix.nix
++  ./services/torrent/rtorrent.nix
+   ./services/torrent/transmission.nix
+   ./services/ttys/agetty.nix
+   ./services/ttys/gpm.nix
+diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
+new file mode 100644
+index 000000000000..aa91bd3e3846
+--- /dev/null
++++ b/nixos/modules/services/torrent/rtorrent.nix
+@@ -0,0 +1,177 @@
++{ config, pkgs, lib, ... }:
 +
-+        # The script in preStart (above) copies nzbget's config template to datadir on first run,
-+        # containing paths that point to the nzbget derivation installed at the time.
-+        # These paths break when nzbget is upgraded & the original derivation is garbage collected.
-+        # If such broken paths are found in the config file, override them to point to the
-+        # currently installed nzbget derivation.
-+        cfgfallback () {
-+          local hit=`grep -Po "(?<=^$1=).*+" "$configfile" | sed 's/[ \t]*$//'`  # Strip trailing whitespace
-+          ( test $hit && test -e $hit ) || {
-+            echo "In $configfile, valid $1 not found; falling back to $1=$2"
-+            args+=" -o $1=$2"
-+          }
-+        }
++with lib;
 +
-+        cfgfallback ConfigTemplate ${cfg.package}/share/nzbget/nzbget.conf
-+        cfgfallback WebDir ${cfg.package}/share/nzbget/webui
++let
++  cfg = config.services.rtorrent;
++in
++{
++  options = {
++    services.rtorrent = {
++      enable = mkEnableOption "rtorrent system daemon (via tmux)";
 +
-+        ${cfg.package}/bin/nzbget $args
-+      '';
++      dataDir = mkOption {
++        type = types.str;
++        default = "/var/lib/rtorrent";
++        description = "The directory where rtorrent stores its data files.";
++      };
 +
-       serviceConfig = {
-         Type = "forking";
-         User = cfg.user;
-         Group = cfg.group;
-         PermissionsStartOnly = "true";
--        ExecStart = "${cfg.package}/bin/nzbget --daemon --configfile /var/lib/nzbget/nzbget.conf";
-         Restart = "on-failure";
-       };
-     };
++      configFile = mkOption {
++        type = types.str;
++        default = "/var/lib/rtorrent/rtorrent.rc";
++        description = "The location of rtorrent's config file.";
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = "rtorrent";
++        description = "User account under which rtorrent runs.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "rtorrent";
++        description = "Group under which rtorrent runs.";
++      };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.rtorrent;
++        defaultText = "pkgs.rtorrent";
++        description = "The rtorrent package to use.";
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    users.groups = mkIf (cfg.group == "rtorrent") {
++      rtorrent = { gid = 276; };
++    };
++    users.extraUsers = mkIf (cfg.user == "rtorrent") {
++      rtorrent = { uid = 276; group = cfg.group; shell = pkgs.bashInteractive; };
++    };
++
++    systemd.services.rtorrent = {
++    enable = true;
++      description = "rTorrent system daemon (via tmux)";
++      documentation = [
++        "https://wiki.archlinux.org/index.php/RTorrent#systemd_service_file_with_tmux_or_screen"
++      ];
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "forking";
++        KillMode = "none";
++        User = cfg.user;
++        Group = cfg.group;
++        PermissionsStartOnly = "true";
++        ExecStart = "${pkgs.tmux}/bin/tmux new-session -s rtorrent -n rtorrent -d -c ${cfg.dataDir} ${cfg.package}/bin/rtorrent -n -o import=${cfg.configFile}";
++        ExecStop = "${pkgs.bash}/bin/bash -c \"${pkgs.tmux}/bin/tmux send-keys -t rtorrent C-q && while pidof rtorrent > /dev/null; do sleep 0.5; done\"";
++        WorkingDirectory = "${cfg.dataDir}";
++        Restart = "on-failure";
++      };
++
++      preStart = ''
++test -d "${cfg.dataDir}" || {
++  echo "Creating initial rtorrent data directory in \"${cfg.dataDir}\"."
++  mkdir -p "${cfg.dataDir}"
++  chown ${cfg.user}:${cfg.group} "${cfg.dataDir}"
++}
++
++test -f "${cfg.configFile}" || {
++  echo "creating default rtorrent config file at \"${cfg.configFile}\"."
++  cat > "${cfg.configFile}" << EOF
++# See https://github.com/rakshasa/rtorrent/wiki/CONFIG-Template
++
++# Instance layout (base paths)
++method.insert = cfg.basedir, private|const|string, (cat,"${cfg.dataDir}")
++method.insert = cfg.watch,   private|const|string, (cat,(cfg.basedir),"watch/")
++method.insert = cfg.logs,    private|const|string, (cat,(cfg.basedir),"log/")
++method.insert = cfg.logfile, private|const|string, (cat,(cfg.logs),"rtorrent-",(system.time),".log")
++
++# Create instance directories
++execute.throw = bash, -c, (cat,\
++    "builtin cd \"", (cfg.basedir), "\" ",\
++    "&& mkdir -p .session download log watch/{load,start}")
++
++# Listening port for incoming peer traffic (fixed; you can also randomize it)
++network.port_range.set = 50000-50000
++network.port_random.set = no
++
++# Tracker-less torrent and UDP tracker support
++# (conservative settings for 'private' trackers, change for 'public')
++dht.mode.set = disable
++protocol.pex.set = no
++trackers.use_udp.set = no
++
++# Peer settings
++throttle.max_uploads.set = 100
++throttle.max_uploads.global.set = 250
++
++throttle.min_peers.normal.set = 20
++throttle.max_peers.normal.set = 60
++throttle.min_peers.seed.set = 30
++throttle.max_peers.seed.set = 80
++trackers.numwant.set = 80
++
++protocol.encryption.set = allow_incoming,try_outgoing,enable_retry
++
++# Limits for file handle resources, this is optimized for
++# an `ulimit` of 1024 (a common default). You MUST leave
++# a ceiling of handles reserved for rTorrent's internal needs!
++network.http.max_open.set = 50
++network.max_open_files.set = 600
++network.max_open_sockets.set = 300
++
++# Memory resource usage (increase if you have a large number of items loaded,
++# and/or the available resources to spend)
++pieces.memory.max.set = 1800M
++network.xmlrpc.size_limit.set = 4M
++
++# Basic operational settings (no need to change these)
++session.path.set = (cat, (cfg.basedir), ".session/")
++directory.default.set = (cat, (cfg.basedir), "download/")
++log.execute = (cat, (cfg.logs), "execute.log")
++##log.xmlrpc = (cat, (cfg.logs), "xmlrpc.log")
++execute.nothrow = bash, -c, (cat, "echo >",\
++    (session.path), "rtorrent.pid", " ", (system.pid))
++
++# Other operational settings (check & adapt)
++encoding.add = utf8
++system.umask.set = 0027
++system.cwd.set = (directory.default)
++network.http.dns_cache_timeout.set = 25
++##network.http.capath.set = "/etc/ssl/certs"
++##network.http.ssl_verify_peer.set = 0
++##network.http.ssl_verify_host.set = 0
++##pieces.hash.on_completion.set = no
++##keys.layout.set = qwerty
++
++##view.sort_current = seeding, greater=d.ratio=
++schedule2 = monitor_diskspace, 15, 60, ((close_low_diskspace, 1000M))
++
++# Some additional values and commands
++method.insert = system.startup_time, value|const, (system.time)
++method.insert = d.data_path, simple,\
++    "if=(d.is_multi_file),\
++        (cat, (d.directory), /),\
++        (cat, (d.directory), /, (d.name))"
++method.insert = d.session_file, simple, "cat=(session.path), (d.hash), .torrent"
++
++# Watch directories (add more as you like, but use unique schedule names)
++schedule2 = watch_start, 10, 10, ((load.start, (cat, (cfg.watch), "start/*.torrent")))
++schedule2 = watch_load, 11, 10, ((load.normal, (cat, (cfg.watch), "load/*.torrent")))
++
++# Logging:
++#   Levels = critical error warn notice info debug
++#   Groups = connection_* dht_* peer_* rpc_* storage_* thread_* tracker_* torrent_*
++print = (cat, "Logging to ", (cfg.logfile))
++log.open_file = "log", (cfg.logfile)
++log.add_output = "info", "log"
++##log.add_output = "tracker_debug", "log"
++EOF
++}
++     '';
++    };
++  };
++}
