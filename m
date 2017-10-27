@@ -1,15 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postfix: support alternate smtp ports when relaying
-Date: Fri, 27 Oct 2017 10:24:28 +0000
-Message-ID: <30685.c339934383@nixpkgs.nixlore.dev>
-In-Reply-To: <30685@nixpkgs.nixlore.dev>
-References: <30685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nodejs security releases (fixes CVE--2017-14919)
+Date: Fri, 27 Oct 2017 10:55:05 +0000
+Message-ID: <30849.c339940313@nixpkgs.nixlore.dev>
+In-Reply-To: <30849@nixpkgs.nixlore.dev>
+References: <30849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30685#issuecomment-339934383
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30849#issuecomment-339940313
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb looks good but i can't test it at the moment. did you test it?
+Yup, already on it. :)
