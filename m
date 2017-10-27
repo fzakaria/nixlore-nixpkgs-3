@@ -1,41 +1,33 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNUPG Module should create a .gnupg folder in root.
-Date: Fri, 27 Oct 2017 07:23:02 +0000
-Message-ID: <30856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.reason: 2.0.0 -> 3.0.0, ocamlPackages.topkg: 0.8.1 -> 0.9.1
+Date: Fri, 27 Oct 2017 07:40:15 +0000
+Message-ID: <30857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30856
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30857
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you enable gnupg:
+###### Motivation for this change
 
-```
-programs.gnupg.agent.enable = true;
-programs.gnupg.agent.enableSSHSupport = true;
-```
+https://github.com/facebook/reason/blob/master/HISTORY.md#300
 
-Then if you try to switch to root login shell:
+###### Things done
 
-```
-sudo --login
-```
-
-Gnupg complains about: 
-
-```
-gpg-connect-agent: failed to create temporary file '/root/.gnupg/.#lk0x00000000019ff5b0.matrix-central.17464': No such file or directory
-gpg-connect-agent: can't connect to the agent: No such file or directory
-gpg-connect-agent: error sending standard options: No agent running
-```
-
-It can be fixed by creating `/root/.gnupg`.
-
-Maybe activating the module should ensure that the directory `/root/.gnupg` exists?
-
-Alternatively this could be sent upstream to create the `.gnupg` directory if it doesn't exist.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30856
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30857
+base-commit: f5c74a2cae718972e29fb15089750969f8b9a2fb
