@@ -1,17 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ipython: 6.1.0 -> 6.2.1
-Date: Fri, 27 Oct 2017 11:17:32 +0000
-Message-ID: <30853.c339944427@nixpkgs.nixlore.dev>
-In-Reply-To: <30853@nixpkgs.nixlore.dev>
-References: <30853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plexpy: init at 1.4.25
+Date: Fri, 27 Oct 2017 11:18:39 +0000
+Message-ID: <30847.rc147385608@nixpkgs.nixlore.dev>
+In-Reply-To: <30847.patch.e697f10fc4e5@nixpkgs.nixlore.dev>
+References: <30847@nixpkgs.nixlore.dev> <30847.patch.e697f10fc4e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30853#issuecomment-339944427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30847#discussion_r147385608
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are moving Python expressions out of `pkgs/top-level/python-packages.nix` into `pkgs/development/python-modules/<module>/default.nix`.
+> diff --git a/pkgs/servers/plexpy/default.nix b/pkgs/servers/plexpy/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "JonnyWong16";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0a4ynrfamlwkgqil4n61v47p21czxpjdzg0mias4kdjam2nnwnjx";
+> +  };
+> +
+> +  phases = "unpackPhase installPhase fixupPhase";
 
-Please move the expression there, and call it from `pkgs/top-level/python-packages.nix` using `callPackage ../development/python-modules/<package> { };`.
+Don't set phases. Instead, if you do not need a certain phase, you could write `buildPhase = ":";`.
