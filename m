@@ -1,33 +1,36 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.reason: 2.0.0 -> 3.0.0, ocamlPackages.topkg: 0.8.1 -> 0.9.1
-Date: Fri, 27 Oct 2017 07:40:15 +0000
-Message-ID: <30857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.topkg: 0.8.1 -> 0.9.1
+Date: Fri, 27 Oct 2017 07:40:16 +0000
+Message-ID: <30857.patch.351a32b251db@nixpkgs.nixlore.dev>
+In-Reply-To: <30857@nixpkgs.nixlore.dev>
+References: <30857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30857/commits/351a32b251dbc3113e159b74846c04d9c5c8caff
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/facebook/reason/blob/master/HISTORY.md#300
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/topkg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30857
-base-commit: f5c74a2cae718972e29fb15089750969f8b9a2fb
+diff --git a/pkgs/development/ocaml-modules/topkg/default.nix b/pkgs/development/ocaml-modules/topkg/default.nix
+index fa238a84b35c..ecd806ecadc9 100644
+--- a/pkgs/development/ocaml-modules/topkg/default.nix
++++ b/pkgs/development/ocaml-modules/topkg/default.nix
+@@ -6,11 +6,11 @@ else
+ 
+ stdenv.mkDerivation rec {
+   name = "ocaml${ocaml.version}-topkg-${version}";
+-  version = "0.8.1";
++  version = "0.9.1";
+ 
+   src = fetchurl {
+     url = "http://erratique.ch/software/topkg/releases/topkg-${version}.tbz";
+-    sha256 = "18rrh6fmf708z7dd30amljmcgaypj3kk49jrmrj68r4wnw8004j8";
++    sha256 = "1slrzbmyp81xhgsfwwqs2d6gxzvqx0gcp34rq00h5iblhcq7myx6";
+   };
+ 
+   nativeBuildInputs = [ opam ];
