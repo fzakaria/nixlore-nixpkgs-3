@@ -1,18 +1,36 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd user services shouldn't run as root and other "non-interactive" users
-Date: Fri, 27 Oct 2017 10:08:06 +0000
-Message-ID: <30712.c339931001@nixpkgs.nixlore.dev>
-In-Reply-To: <30712@nixpkgs.nixlore.dev>
-References: <30712@nixpkgs.nixlore.dev>
+Subject: emacs service doesn't update
+Date: Fri, 27 Oct 2017 10:12:36 +0000
+Message-ID: <30860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30712#issuecomment-339931001
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30860
+X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I had in mind was having something like `runAsRoot` boolean option, or, even better, similar to what @fpletz proposed having something like a `users` option, where you could define the users to run the service for, or, other way round, having a `services` option in user definition, where the services, that should run would be cofigured.
-Another idea was that maybe it could be abstracted somehow... like being able to specify non-interactive users, for whom "interactive" services would not get started.
+## Issue description
+After I added some packages to `emacsWithPackages` and run `nixos-rebuild switch` in standard emacs the packages work but in clientmode theire don't. I already tried to restart the service and reboot my computer.
 
-By the way, shouldn't all `systemd.user.services` only run for non-root users anyway?
+
+### Steps to reproduce
+- add emacs.nix mine is [this](https://github.com/StillerHarpo/nixosconfiguration/blob/master/emacs.nix)
+- add `emacs = {
+     enable=true;
+     package = import ./emacs.nix;
+ };` to nixosconfiguration
+- add some packages to emacs.nix
+- run `nixos-rebuild switch`
+
+
+
+## Technical details
+
+* System: 17.03.1820.a0e6a891ee (Gorilla)
+* Nix version: nix-env (Nix) 1.11.14
+* Nixpkgs version: "17.03.1820.a0e6a891ee"
+* Sandboxing enabled: build-use-sandbox = false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/30860
