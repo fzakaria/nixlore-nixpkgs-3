@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: pymysql 0.6.6 -> 0.7.11
-Date: Fri, 27 Oct 2017 11:17:11 +0000
-Message-ID: <30858.c339944364@nixpkgs.nixlore.dev>
-In-Reply-To: <30858@nixpkgs.nixlore.dev>
-References: <30858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ipython: 6.1.0 -> 6.2.1
+Date: Fri, 27 Oct 2017 11:17:32 +0000
+Message-ID: <30853.c339944427@nixpkgs.nixlore.dev>
+In-Reply-To: <30853@nixpkgs.nixlore.dev>
+References: <30853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30858#issuecomment-339944364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30853#issuecomment-339944427
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
