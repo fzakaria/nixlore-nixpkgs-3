@@ -1,28 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plexpy: init at 1.4.25
-Date: Fri, 27 Oct 2017 06:48:22 +0000
-Message-ID: <30847.rc147333861@nixpkgs.nixlore.dev>
-In-Reply-To: <30847.patch.95dc36235ce2@nixpkgs.nixlore.dev>
-References: <30847@nixpkgs.nixlore.dev> <30847.patch.95dc36235ce2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream: fix homepage url
+Date: Fri, 27 Oct 2017 06:49:26 +0000
+Message-ID: <30841.c339888072@nixpkgs.nixlore.dev>
+In-Reply-To: <30841@nixpkgs.nixlore.dev>
+References: <30841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30847#discussion_r147333861
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30841#issuecomment-339888072
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/plexpy.nix b/nixos/modules/services/misc/plexpy.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +     '';
-> +      serviceConfig = {
-> +        Type = "forking";
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        PermissionsStartOnly = "true";
-> +        GuessMainPID = "false";
-> +        ExecStart = "${cfg.package}/bin/plexpy --datadir ${cfg.dataDir} --config ${cfg.configFile} --port ${toString cfg.port} --pidfile ${cfg.dataDir}/plexpy.pid --daemon --nolaunch";
-
-Should probably not run as a daemon. It looks to me like plexpy supports running in the foreground.
-Change this and set `Type = "simple";`.
+Thanks a lot for the advice @matthewbauer. I thought it was better in that way for a more easily tracking to the metabug.
