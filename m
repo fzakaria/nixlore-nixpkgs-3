@@ -1,15 +1,15 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: all-cabal-hashes on release-17.09 is four months out of date
-Date: Fri, 27 Oct 2017 01:41:59 +0000
-Message-ID: <30832.c339848412@nixpkgs.nixlore.dev>
-In-Reply-To: <30832@nixpkgs.nixlore.dev>
-References: <30832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: 4.0.0 -> 5.0.0
+Date: Fri, 27 Oct 2017 02:46:30 +0000
+Message-ID: <30840.c339857569@nixpkgs.nixlore.dev>
+In-Reply-To: <30840@nixpkgs.nixlore.dev>
+References: <30840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30832#issuecomment-339848412
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30840#issuecomment-339857569
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`all-cabal-hashes` is just a listing of the most recent packages on Hackage that allows developers to use `callHackage <name> <version>` elsewhere. I don't see how updating it would have any impact on stability. What do you think @peti?
+Looks good. man page works too and I love it !
