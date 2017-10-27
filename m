@@ -1,215 +1,36 @@
 From: "Christopher Singley" <csingley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] rtorrent service - rtorrent user gets bash shell
-Date: Fri, 27 Oct 2017 04:23:28 +0000
-Message-ID: <30850.patch.837c930e096b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] rtorrent service - cosmetics to align closer with Arch's wiki
+Date: Fri, 27 Oct 2017 04:23:29 +0000
+Message-ID: <30850.patch.eec11ce92996@nixpkgs.nixlore.dev>
 In-Reply-To: <30850@nixpkgs.nixlore.dev>
 References: <30850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30850/commits/837c930e096be62a5a912fd2c2c09e2288abb9c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30850/commits/eec11ce92996431d7117e6e430f895cf14919dad
 X-GitHub-Login: csingley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix               |   1 +
- nixos/modules/services/torrent/rtorrent.nix | 177 ++++++++++++++++++++
- 2 files changed, 178 insertions(+)
- create mode 100644 nixos/modules/services/torrent/rtorrent.nix
+ nixos/modules/services/torrent/rtorrent.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b3477fba8ae1..ad360229e69c 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -588,6 +588,7 @@
-   ./services/torrent/flexget.nix
-   ./services/torrent/opentracker.nix
-   ./services/torrent/peerflix.nix
-+  ./services/torrent/rtorrent.nix
-   ./services/torrent/transmission.nix
-   ./services/ttys/agetty.nix
-   ./services/ttys/gpm.nix
 diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
-new file mode 100644
-index 000000000000..aa91bd3e3846
---- /dev/null
+index aa91bd3e3846..f7405e853fad 100644
+--- a/nixos/modules/services/torrent/rtorrent.nix
 +++ b/nixos/modules/services/torrent/rtorrent.nix
-@@ -0,0 +1,177 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.rtorrent;
-+in
-+{
-+  options = {
-+    services.rtorrent = {
-+      enable = mkEnableOption "rtorrent system daemon (via tmux)";
-+
-+      dataDir = mkOption {
-+        type = types.str;
-+        default = "/var/lib/rtorrent";
-+        description = "The directory where rtorrent stores its data files.";
-+      };
-+
-+      configFile = mkOption {
-+        type = types.str;
-+        default = "/var/lib/rtorrent/rtorrent.rc";
-+        description = "The location of rtorrent's config file.";
-+      };
-+
-+      user = mkOption {
-+        type = types.str;
-+        default = "rtorrent";
-+        description = "User account under which rtorrent runs.";
-+      };
-+
-+      group = mkOption {
-+        type = types.str;
-+        default = "rtorrent";
-+        description = "Group under which rtorrent runs.";
-+      };
-+
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.rtorrent;
-+        defaultText = "pkgs.rtorrent";
-+        description = "The rtorrent package to use.";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    users.groups = mkIf (cfg.group == "rtorrent") {
-+      rtorrent = { gid = 276; };
-+    };
-+    users.extraUsers = mkIf (cfg.user == "rtorrent") {
-+      rtorrent = { uid = 276; group = cfg.group; shell = pkgs.bashInteractive; };
-+    };
-+
-+    systemd.services.rtorrent = {
-+    enable = true;
-+      description = "rTorrent system daemon (via tmux)";
-+      documentation = [
-+        "https://wiki.archlinux.org/index.php/RTorrent#systemd_service_file_with_tmux_or_screen"
-+      ];
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        Type = "forking";
-+        KillMode = "none";
-+        User = cfg.user;
-+        Group = cfg.group;
+@@ -64,11 +64,11 @@ in
+         KillMode = "none";
+         User = cfg.user;
+         Group = cfg.group;
+-        PermissionsStartOnly = "true";
+-        ExecStart = "${pkgs.tmux}/bin/tmux new-session -s rtorrent -n rtorrent -d -c ${cfg.dataDir} ${cfg.package}/bin/rtorrent -n -o import=${cfg.configFile}";
++        ExecStart = "${pkgs.tmux}/bin/tmux new-session -c ${cfg.dataDir} -s rtorrent -n rtorrent -d ${cfg.package}/bin/rtorrent -n -o import=${cfg.configFile}";
+         ExecStop = "${pkgs.bash}/bin/bash -c \"${pkgs.tmux}/bin/tmux send-keys -t rtorrent C-q && while pidof rtorrent > /dev/null; do sleep 0.5; done\"";
+         WorkingDirectory = "${cfg.dataDir}";
+         Restart = "on-failure";
 +        PermissionsStartOnly = "true";
-+        ExecStart = "${pkgs.tmux}/bin/tmux new-session -s rtorrent -n rtorrent -d -c ${cfg.dataDir} ${cfg.package}/bin/rtorrent -n -o import=${cfg.configFile}";
-+        ExecStop = "${pkgs.bash}/bin/bash -c \"${pkgs.tmux}/bin/tmux send-keys -t rtorrent C-q && while pidof rtorrent > /dev/null; do sleep 0.5; done\"";
-+        WorkingDirectory = "${cfg.dataDir}";
-+        Restart = "on-failure";
-+      };
-+
-+      preStart = ''
-+test -d "${cfg.dataDir}" || {
-+  echo "Creating initial rtorrent data directory in \"${cfg.dataDir}\"."
-+  mkdir -p "${cfg.dataDir}"
-+  chown ${cfg.user}:${cfg.group} "${cfg.dataDir}"
-+}
-+
-+test -f "${cfg.configFile}" || {
-+  echo "creating default rtorrent config file at \"${cfg.configFile}\"."
-+  cat > "${cfg.configFile}" << EOF
-+# See https://github.com/rakshasa/rtorrent/wiki/CONFIG-Template
-+
-+# Instance layout (base paths)
-+method.insert = cfg.basedir, private|const|string, (cat,"${cfg.dataDir}")
-+method.insert = cfg.watch,   private|const|string, (cat,(cfg.basedir),"watch/")
-+method.insert = cfg.logs,    private|const|string, (cat,(cfg.basedir),"log/")
-+method.insert = cfg.logfile, private|const|string, (cat,(cfg.logs),"rtorrent-",(system.time),".log")
-+
-+# Create instance directories
-+execute.throw = bash, -c, (cat,\
-+    "builtin cd \"", (cfg.basedir), "\" ",\
-+    "&& mkdir -p .session download log watch/{load,start}")
-+
-+# Listening port for incoming peer traffic (fixed; you can also randomize it)
-+network.port_range.set = 50000-50000
-+network.port_random.set = no
-+
-+# Tracker-less torrent and UDP tracker support
-+# (conservative settings for 'private' trackers, change for 'public')
-+dht.mode.set = disable
-+protocol.pex.set = no
-+trackers.use_udp.set = no
-+
-+# Peer settings
-+throttle.max_uploads.set = 100
-+throttle.max_uploads.global.set = 250
-+
-+throttle.min_peers.normal.set = 20
-+throttle.max_peers.normal.set = 60
-+throttle.min_peers.seed.set = 30
-+throttle.max_peers.seed.set = 80
-+trackers.numwant.set = 80
-+
-+protocol.encryption.set = allow_incoming,try_outgoing,enable_retry
-+
-+# Limits for file handle resources, this is optimized for
-+# an `ulimit` of 1024 (a common default). You MUST leave
-+# a ceiling of handles reserved for rTorrent's internal needs!
-+network.http.max_open.set = 50
-+network.max_open_files.set = 600
-+network.max_open_sockets.set = 300
-+
-+# Memory resource usage (increase if you have a large number of items loaded,
-+# and/or the available resources to spend)
-+pieces.memory.max.set = 1800M
-+network.xmlrpc.size_limit.set = 4M
-+
-+# Basic operational settings (no need to change these)
-+session.path.set = (cat, (cfg.basedir), ".session/")
-+directory.default.set = (cat, (cfg.basedir), "download/")
-+log.execute = (cat, (cfg.logs), "execute.log")
-+##log.xmlrpc = (cat, (cfg.logs), "xmlrpc.log")
-+execute.nothrow = bash, -c, (cat, "echo >",\
-+    (session.path), "rtorrent.pid", " ", (system.pid))
-+
-+# Other operational settings (check & adapt)
-+encoding.add = utf8
-+system.umask.set = 0027
-+system.cwd.set = (directory.default)
-+network.http.dns_cache_timeout.set = 25
-+##network.http.capath.set = "/etc/ssl/certs"
-+##network.http.ssl_verify_peer.set = 0
-+##network.http.ssl_verify_host.set = 0
-+##pieces.hash.on_completion.set = no
-+##keys.layout.set = qwerty
-+
-+##view.sort_current = seeding, greater=d.ratio=
-+schedule2 = monitor_diskspace, 15, 60, ((close_low_diskspace, 1000M))
-+
-+# Some additional values and commands
-+method.insert = system.startup_time, value|const, (system.time)
-+method.insert = d.data_path, simple,\
-+    "if=(d.is_multi_file),\
-+        (cat, (d.directory), /),\
-+        (cat, (d.directory), /, (d.name))"
-+method.insert = d.session_file, simple, "cat=(session.path), (d.hash), .torrent"
-+
-+# Watch directories (add more as you like, but use unique schedule names)
-+schedule2 = watch_start, 10, 10, ((load.start, (cat, (cfg.watch), "start/*.torrent")))
-+schedule2 = watch_load, 11, 10, ((load.normal, (cat, (cfg.watch), "load/*.torrent")))
-+
-+# Logging:
-+#   Levels = critical error warn notice info debug
-+#   Groups = connection_* dht_* peer_* rpc_* storage_* thread_* tracker_* torrent_*
-+print = (cat, "Logging to ", (cfg.logfile))
-+log.open_file = "log", (cfg.logfile)
-+log.add_output = "info", "log"
-+##log.add_output = "tracker_debug", "log"
-+EOF
-+}
-+     '';
-+    };
-+  };
-+}
+       };
+ 
+       preStart = ''
