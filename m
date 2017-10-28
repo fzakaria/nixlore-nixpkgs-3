@@ -1,37 +1,55 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] strace: Enable cross-compilation
-Date: Sat, 28 Oct 2017 00:07:25 +0000
-Message-ID: <30882.patch.22108273e53c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] util-linux: A bit of cleanup
+Date: Sat, 28 Oct 2017 00:07:26 +0000
+Message-ID: <30882.patch.1955e2f6b405@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/22108273e53c0938b077d8dc9239bc5fb50e3430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/1955e2f6b405ad546079ee83f93d72647af39910
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Previously cross-compilation broke; apparently the --with-systemdsystemunitdir
+flag wasn't making it to configure. I don't know why, but this cleanup seems to
+fix it.
 ---
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/util-linux/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index 80d1a75e801d..8f808f31dbb6 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, perl, libunwind }:
-+{ stdenv, buildPackages, fetchurl, perl, libunwind }:
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index e8a2b3428496..65135f710804 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -28,15 +28,6 @@ in stdenv.mkDerivation rec {
+       --replace "/bin/umount" "$out/bin/umount"
+   '';
  
- stdenv.mkDerivation rec {
-   name = "strace-${version}";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0dsw6xcfrmygidp1dj2ch8cl8icrar7789snkb2r8gh78kdqhxjw";
-   };
+-  crossAttrs = {
+-    # Work around use of `AC_RUN_IFELSE'.
+-    preConfigure = "export scanf_cv_type_modifier=ms";
+-  };
+-
+-  preConfigure = lib.optionalString (systemd != null) ''
+-    configureFlags+=" --with-systemd --with-systemdsystemunitdir=$bin/lib/systemd/system/"
+-  '';
+-
+   # !!! It would be better to obtain the path to the mount helpers
+   # (/sbin/mount.*) through an environment variable, but that's
+   # somewhat risky because we have to consider that mount can setuid
+@@ -49,7 +40,12 @@ in stdenv.mkDerivation rec {
+     "--enable-fs-paths-default=/run/wrappers/bin:/var/run/current-system/sw/bin:/sbin"
+     "--disable-makeinstall-setuid" "--disable-makeinstall-chown"
+   ]
+-    ++ lib.optional (ncurses == null) "--without-ncurses";
++    ++ lib.optional (ncurses == null) "--without-ncurses"
++    ++ lib.optional (systemd != null) "--with-systemd --with-systemdsystemunitdir=$bin/lib/systemd/system/"
++    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++      # Work around use of `AC_RUN_IFELSE'.
++      "scanf_cv_type_modifier=ms"
++    ];
  
--  nativeBuildInputs = [ perl ];
-+  nativeBuildInputs = [ perl buildPackages.stdenv.cc ];
- 
-   buildInputs = [ libunwind ]; # support -k
+   makeFlags = "usrbin_execdir=$(bin)/bin usrsbin_execdir=$(bin)/sbin";
  
