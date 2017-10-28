@@ -1,35 +1,33 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udiskie: build for python 3 by default
-Date: Sat, 28 Oct 2017 10:27:48 +0000
-Message-ID: <30886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udiskie: build for python 3 by default
+Date: Sat, 28 Oct 2017 10:27:49 +0000
+Message-ID: <30886.patch.937fe662580d@nixpkgs.nixlore.dev>
+In-Reply-To: <30886@nixpkgs.nixlore.dev>
+References: <30886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30886/commits/937fe662580d9d71023bbc0e7fd4391ea27eb533
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use Python3 for udiskie, on one hand for using the "better" python version :p, on the other hand, python 2 support will be phased out soon(tm).
-
-https://github.com/coldfix/udiskie/blob/a6946743a0eb1f627fb67bab31e745d2d7a22843/README.rst
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30886
-base-commit: 632b071279c12c4d3e06f1edeaec4e196c1fa425
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b219f6be7c7..4ee8ee451176 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16385,7 +16385,9 @@ with pkgs;
+ 
+   udevil = callPackage ../applications/misc/udevil {};
+ 
+-  udiskie = callPackage ../applications/misc/udiskie { };
++  udiskie = callPackage ../applications/misc/udiskie {
++    pythonPackages = python3Packages;
++  };
+ 
+   sakura = callPackage ../applications/misc/sakura {
+     vte = gnome3.vte;
