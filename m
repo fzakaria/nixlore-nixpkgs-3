@@ -1,15 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dkellner" <dkellner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i686 swap problems in tests (master)
-Date: Sat, 14 Oct 2017 20:24:23 +0000
-Message-ID: <23107.closed.1508012663@nixpkgs.nixlore.dev>
-In-Reply-To: <23107@nixpkgs.nixlore.dev>
-References: <23107@nixpkgs.nixlore.dev>
+Subject: Re: Configuring St in /etc/nixos/configuration.nix
+Date: Sat, 28 Oct 2017 23:24:08 +0000
+Message-ID: <23200.c340226376@nixpkgs.nixlore.dev>
+In-Reply-To: <23200@nixpkgs.nixlore.dev>
+References: <23200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23107
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23200#issuecomment-340226376
+X-GitHub-Login: dkellner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+For me, it's working with
+```
+environment.systemPackages = with pkgs; [
+  (st.override { conf = builtins.readFile ./st-config.h; })
+];
+```
+nixos-version: 17.09.1880.ac2bb5684c (Hummingbird)
