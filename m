@@ -1,108 +1,57 @@
-From: "Kier Davis" <kierdavis@gmail.com>
+From: "ylwghst" <ylwghst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boinc service: use an FHS environment
-Date: Sat, 28 Oct 2017 21:40:56 +0000
-Message-ID: <30908.patch.9fad70f1de99@nixpkgs.nixlore.dev>
-In-Reply-To: <30908@nixpkgs.nixlore.dev>
-References: <30908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wxwidgets: fix assertion using hide in destroy
+Date: Sat, 28 Oct 2017 21:46:45 +0000
+Message-ID: <30909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30908/commits/9fad70f1de9918ad6a280fe8ac243173b0329789
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30909
+X-GitHub-Login: ylwghst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While BOINC itself is open source, many of the project applications
-it runs are not. Additionally, these project applications are
-checksummed before they are run, so they can't be patched. This
-means we can't make the project applications find required binaries/libraries
-on a NixOS system. The solution is therefore to make said binaries
-and libraries appear in the expected locations, by wrapping BOINC
-in an FHS-compatible environment [1].
+###### Motivation for this change
 
-An `extraEnvPackages` is also added to allow more packages to
-be added into this environment. The documentation for this option
-describes some practical use cases for it.
+I have been experiencing errors while using FileZilla due to the bug in wxwidgets library.
+Annoying pop up with error message is appearing every time FileZilla is started.
 
-[1] https://nixos.org/nixpkgs/manual/#sec-fhs-environments
+>
+>  wxTopLevelWindowBase::Destroy calls Hide on itself if there is at least one other top level window.
+> Unfortunately calling Hide on a window that has not yet been created causes an assertion on wxGTK.
+> It is very easy to reproduce with this snippet you could for example add to the minimal sample in
+>
+> MyFrame::OnAbout:
+> (new wxDialog)->Destroy();
+>
+> Both WX_3_0_BRANCH and master are affected by this issue.
+>
+>
 
-Version 2: fixed Docbook list formatting, minor rewording
+The error messages is here: https://gist.github.com/anonymous/38f27cbdc43c96a9c7fe063c3a10a08c
 
-Version 3: rebase onto master (9c048f4fb66adc33c6b379f2edefcb615fd53de6)
+The bug is tracked here: https://trac.wxwidgets.org/ticket/17942
 
-Version 4: fix usage of targetPkgs argument to buildFHSUserEnv
+Patch source available here: https://trac.wxwidgets.org/attachment/ticket/17942/fix_assertion_using_hide_in_destroy.diff
+
+>
+> I have attached a patch for this issue. With it, Hide is only called if the window is actually shown.
+>
+> The attached patch has been created against WX_3_0_BRANCH but also applies cleanly against master.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [+] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [+] Tested execution of all binary files (usually in `./result/bin/`)
+- [+] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../services/computing/boinc/client.nix       | 46 ++++++++++++++++++-
- 1 file changed, 45 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-index e43b6bbb2536..8abe3c5b8c9b 100644
---- a/nixos/modules/services/computing/boinc/client.nix
-+++ b/nixos/modules/services/computing/boinc/client.nix
-@@ -6,6 +6,13 @@ let
-   cfg = config.services.boinc;
-   allowRemoteGuiRpcFlag = optionalString cfg.allowRemoteGuiRpc "--allow_remote_gui_rpc";
- 
-+  fhsEnv = pkgs.buildFHSUserEnv {
-+    name = "boinc-fhs-env";
-+    targetPkgs = pkgs': [ cfg.package ] ++ cfg.extraEnvPackages;
-+    runScript = "/bin/boinc_client";
-+  };
-+  fhsEnvExecutable = "${fhsEnv}/bin/${fhsEnv.name}";
-+
- in
-   {
-     options.services.boinc = {
-@@ -49,6 +56,43 @@ in
-           See also: <link xlink:href="http://boinc.berkeley.edu/wiki/Controlling_BOINC_remotely#Remote_access"/>
-         '';
-       };
-+
-+      extraEnvPackages = mkOption {
-+        type = types.listOf types.package;
-+        default = [];
-+        example = "[ pkgs.virtualbox ]";
-+        description = ''
-+          Additional packages to make available in the environment in which
-+          BOINC will run. Common choices are:
-+          <variablelist>
-+            <varlistentry>
-+              <term><varname>pkgs.virtualbox</varname></term>
-+              <listitem><para>
-+                The VirtualBox virtual machine framework. Required by some BOINC
-+                projects, such as ATLAS@home.
-+              </para></listitem>
-+            </varlistentry>
-+            <varlistentry>
-+              <term><varname>pkgs.ocl-icd</varname></term>
-+              <listitem><para>
-+                OpenCL infrastructure library. Required by BOINC projects that
-+                use OpenCL, in addition to a device-specific OpenCL driver.
-+              </para></listitem>
-+            </varlistentry>
-+            <varlistentry>
-+              <term><varname>pkgs.linuxPackages.nvidia_x11</varname></term>
-+              <listitem><para>
-+                Provides CUDA libraries. Required by BOINC projects that use
-+                CUDA. Note that this requires an NVIDIA graphics device to be
-+                present on the system.
-+              </para><para>
-+                Also provides OpenCL drivers for NVIDIA GPUs;
-+                <varname>pkgs.ocl-icd</varname> is also needed in this case.
-+              </para></listitem>
-+            </varlistentry>
-+          </variablelist>
-+        '';
-+      };
-     };
- 
-     config = mkIf cfg.enable {
-@@ -70,7 +114,7 @@ in
-           chown boinc ${cfg.dataDir}
-         '';
-         script = ''
--          ${cfg.package}/bin/boinc_client --dir ${cfg.dataDir} --redirectio ${allowRemoteGuiRpcFlag}
-+          ${fhsEnvExecutable} --dir ${cfg.dataDir} --redirectio ${allowRemoteGuiRpcFlag}
-         '';
-         serviceConfig = {
-           PermissionsStartOnly = true; # preStart must be run as root
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30909
+base-commit: ed8e485c5dd4af5cbf99938fd6d9c8ebf8f76049
