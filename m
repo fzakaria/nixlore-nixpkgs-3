@@ -1,17 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "roymarantz" <roymarantz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use patchelfUnstable in chromium/plugins.nix
-Date: Sat, 28 Oct 2017 13:50:22 +0000
-Message-ID: <29640.c340192281@nixpkgs.nixlore.dev>
-In-Reply-To: <29640@nixpkgs.nixlore.dev>
-References: <29640@nixpkgs.nixlore.dev>
+Subject: Re: documentation error in "14.4. Manual CA management"
+Date: Sat, 28 Oct 2017 22:20:38 +0000
+Message-ID: <29993.c340223659@nixpkgs.nixlore.dev>
+In-Reply-To: <29993@nixpkgs.nixlore.dev>
+References: <29993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29640#issuecomment-340192281
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29993#issuecomment-340223659
+X-GitHub-Login: roymarantz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next step would be to verify via strace, whether the segfault actually happens, when loading `libwidevinecdm.so`. If so, maybe our `ldd` has an issue similar to our `patchelf` in https://github.com/NixOS/nixpkgs/issues/22333
-
-Does that sound plausible, @edolstra ?
+Perhaps my confusion is what certificates have to to with a todo list application although upon rereading the docs I see that certificates are used for authentication.  Please close this issue since it is obvious my confusion and lack of understanding of what (and how) taskserver is doing.
