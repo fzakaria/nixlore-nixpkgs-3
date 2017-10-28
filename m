@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python2nix: old/wrong/missing dependency?
-Date: Sat, 28 Oct 2017 10:43:22 +0000
-Message-ID: <30887.c340178292@nixpkgs.nixlore.dev>
-In-Reply-To: <30887@nixpkgs.nixlore.dev>
-References: <30887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 10.0.2 -> 10.1.0
+Date: Sat, 28 Oct 2017 10:49:41 +0000
+Message-ID: <30868.merged.1509187781@nixpkgs.nixlore.dev>
+In-Reply-To: <30868@nixpkgs.nixlore.dev>
+References: <30868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30887#issuecomment-340178292
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30868
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an old package that, as far as I know, is no longer developed/maintained, and should therefore be removed.
+Merged into master as 1f765718a60da566a6290857c35aef8ce8ee6a72.
