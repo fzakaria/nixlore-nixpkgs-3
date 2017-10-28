@@ -1,60 +1,49 @@
-From: "Francois-Rene Rideau" <fare@tunes.org>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] gambit: 4.8.8-435-gd1991ba7 -> 4.8.9
-Date: Sat, 28 Oct 2017 00:06:20 +0000
-Message-ID: <30882.patch.b5f475c9b500@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] mbpfan: 2.0.1 -> 2.0.2
+Date: Sat, 28 Oct 2017 00:06:21 +0000
+Message-ID: <30882.patch.e01ecc288a02@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/b5f475c9b500247aee1c655292289a8aaa6d4f83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/e01ecc288a02cdf4c87c6ac00500c03dbba57ec9
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gambit/bootstrap.nix | 6 +++---
- pkgs/development/compilers/gambit/default.nix   | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Semi-automatic update. These checks were performed:
 
-diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
-index e645ecb41bd2..7376aec27501 100644
---- a/pkgs/development/compilers/gambit/bootstrap.nix
-+++ b/pkgs/development/compilers/gambit/bootstrap.nix
+- built on NixOS
+- ran `/nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2/bin/mbpfan -h` got 0 exit code
+- ran `/nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2/bin/mbpfan --help` got 0 exit code
+- ran `/nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2/bin/mbpfan -V` and found version 2.0.2
+- ran `/nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2/bin/mbpfan --version` and found version 2.0.2
+- ran `/nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2/bin/mbpfan -h` and found version 2.0.2
+- ran `/nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2/bin/mbpfan --help` and found version 2.0.2
+- found 2.0.2 in filename of file in /nix/store/pn2g5kbmbjdi9z60cn2fwzpbcidvz7ks-mbpfan-2.0.2
+
+cc "@cstrahan"
+---
+ pkgs/os-specific/linux/mbpfan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/mbpfan/default.nix b/pkgs/os-specific/linux/mbpfan/default.nix
+index 200654909c28..a825314683ea 100644
+--- a/pkgs/os-specific/linux/mbpfan/default.nix
++++ b/pkgs/os-specific/linux/mbpfan/default.nix
 @@ -2,12 +2,12 @@
  
  stdenv.mkDerivation rec {
-   name    = "gambit-bootstrap-${version}";
--  version = "4.8.8";
--  tarball_version = "v4_8_8";
-+  version = "4.8.9";
-+  tarball_version = "v4_8_9";
- 
-   src = fetchurl {
-     url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-${tarball_version}-devel.tgz";
--    sha256 = "075k2z04d6svxqf9paj3xvp0mm0xzy0vbma1y61s0lkywdim8xjz";
-+    sha256 = "b7f86c794711792ca556ce41f8bc7043dffc395c01bb6d8d119bc2f454f89fbf";
+   name = "mbpfan-${version}";
+-  version = "2.0.1";
++  version = "2.0.2";
+   src = fetchFromGitHub {
+     owner = "dgraziotin";
+     repo = "mbpfan";
+     rev = "v${version}";
+-    sha256 = "1iri1py9ym0zz7fcacbf0d9y3i3ay77jmajckchagamkfha16zyp";
++    sha256 = "1l8fj92jxfp0sldvznsdsm3pn675b35clq3371h6d5wk4jx67fvg";
    };
- 
-   buildInputs = [ autoconf ];
-diff --git a/pkgs/development/compilers/gambit/default.nix b/pkgs/development/compilers/gambit/default.nix
-index 7466c85ca6ed..95e8dba762a2 100644
---- a/pkgs/development/compilers/gambit/default.nix
-+++ b/pkgs/development/compilers/gambit/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   name    = "gambit-${version}";
--  version = "4.8.8-435-gd1991ba7";
-+  version = "4.8.9";
-   bootstrap = import ./bootstrap.nix ( pkgs );
- 
-   src = fetchgit {
-     url = "https://github.com/feeley/gambit.git";
--    rev = "d1991ba7e90ed0149964320f7cafa1a8289e61f0";
--    sha256 = "02harwcsqxxcxgn2yc1y9kyxdp32mampyvnbxrzg2jzfmnp5g6cm";
-+    rev = "dd54a71dfc0bd09813592f1645d755867a02195d";
-+    sha256 = "120kg73k39gshrwas8a3xcrxgnq1c7ww92wgy4d3mmrwy3j9nzzc";
-   };
- 
-   # Use makeStaticLibraries to enable creation of statically linked binaries
+   installPhase = ''
+     mkdir -p $out/bin $out/etc
