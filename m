@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x32 abi in future?
-Date: Tue, 15 Aug 2017 22:53:46 +0000
-Message-ID: <1579.c322611284@nixpkgs.nixlore.dev>
-In-Reply-To: <1579@nixpkgs.nixlore.dev>
-References: <1579@nixpkgs.nixlore.dev>
+Subject: Re: Define a standard way/location for non-standard(eg. html) package documentation
+Date: Sat, 28 Oct 2017 22:05:11 +0000
+Message-ID: <1684.c340222899@nixpkgs.nixlore.dev>
+In-Reply-To: <1684@nixpkgs.nixlore.dev>
+References: <1684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1579#issuecomment-322611284
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1684#issuecomment-340222899
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heheh, I wish it was! But still getting the stdenvs to build, and then I need to rewrite the docs, and finally others need to review.
+@vcunat @domenkozar can this issue be closed?
