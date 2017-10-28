@@ -1,16 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 62.0.3202.62 -> 62.0.3202.75
-Date: Sat, 28 Oct 2017 10:53:21 +0000
-Message-ID: <30863.c340181609@nixpkgs.nixlore.dev>
-In-Reply-To: <30863@nixpkgs.nixlore.dev>
-References: <30863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastlane: 2.61.0 -> 2.62.1
+Date: Sat, 28 Oct 2017 10:56:29 +0000
+Message-ID: <30848.merged.1509188189@nixpkgs.nixlore.dev>
+In-Reply-To: <30848@nixpkgs.nixlore.dev>
+References: <30848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30863#issuecomment-340181609
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30848
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, thank you!
-Feel free to tag me right away, in a new PR
+Merged into master as 330b4336bd9ecdf22b061bad353f70604230c445.
