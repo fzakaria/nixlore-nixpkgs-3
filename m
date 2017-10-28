@@ -1,10 +1,12 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "Kier Davis" <kierdavis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boinc service: use an FHS environment (CI now passing)
-Date: Sat, 28 Oct 2017 21:40:55 +0000
-Message-ID: <30908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boinc service: use an FHS environment
+Date: Sat, 28 Oct 2017 21:40:56 +0000
+Message-ID: <30908.patch.9fad70f1de99@nixpkgs.nixlore.dev>
+In-Reply-To: <30908@nixpkgs.nixlore.dev>
+References: <30908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30908/commits/9fad70f1de9918ad6a280fe8ac243173b0329789
 X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,24 +26,83 @@ describes some practical use cases for it.
 
 [1] https://nixos.org/nixpkgs/manual/#sec-fhs-environments
 
-###### Motivation for this change
+Version 2: fixed Docbook list formatting, minor rewording
 
-See above.
+Version 3: rebase onto master (9c048f4fb66adc33c6b379f2edefcb615fd53de6)
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Version 4: fix usage of targetPkgs argument to buildFHSUserEnv
 ---
+ .../services/computing/boinc/client.nix       | 46 ++++++++++++++++++-
+ 1 file changed, 45 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30908
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
+index e43b6bbb2536..8abe3c5b8c9b 100644
+--- a/nixos/modules/services/computing/boinc/client.nix
++++ b/nixos/modules/services/computing/boinc/client.nix
+@@ -6,6 +6,13 @@ let
+   cfg = config.services.boinc;
+   allowRemoteGuiRpcFlag = optionalString cfg.allowRemoteGuiRpc "--allow_remote_gui_rpc";
+ 
++  fhsEnv = pkgs.buildFHSUserEnv {
++    name = "boinc-fhs-env";
++    targetPkgs = pkgs': [ cfg.package ] ++ cfg.extraEnvPackages;
++    runScript = "/bin/boinc_client";
++  };
++  fhsEnvExecutable = "${fhsEnv}/bin/${fhsEnv.name}";
++
+ in
+   {
+     options.services.boinc = {
+@@ -49,6 +56,43 @@ in
+           See also: <link xlink:href="http://boinc.berkeley.edu/wiki/Controlling_BOINC_remotely#Remote_access"/>
+         '';
+       };
++
++      extraEnvPackages = mkOption {
++        type = types.listOf types.package;
++        default = [];
++        example = "[ pkgs.virtualbox ]";
++        description = ''
++          Additional packages to make available in the environment in which
++          BOINC will run. Common choices are:
++          <variablelist>
++            <varlistentry>
++              <term><varname>pkgs.virtualbox</varname></term>
++              <listitem><para>
++                The VirtualBox virtual machine framework. Required by some BOINC
++                projects, such as ATLAS@home.
++              </para></listitem>
++            </varlistentry>
++            <varlistentry>
++              <term><varname>pkgs.ocl-icd</varname></term>
++              <listitem><para>
++                OpenCL infrastructure library. Required by BOINC projects that
++                use OpenCL, in addition to a device-specific OpenCL driver.
++              </para></listitem>
++            </varlistentry>
++            <varlistentry>
++              <term><varname>pkgs.linuxPackages.nvidia_x11</varname></term>
++              <listitem><para>
++                Provides CUDA libraries. Required by BOINC projects that use
++                CUDA. Note that this requires an NVIDIA graphics device to be
++                present on the system.
++              </para><para>
++                Also provides OpenCL drivers for NVIDIA GPUs;
++                <varname>pkgs.ocl-icd</varname> is also needed in this case.
++              </para></listitem>
++            </varlistentry>
++          </variablelist>
++        '';
++      };
+     };
+ 
+     config = mkIf cfg.enable {
+@@ -70,7 +114,7 @@ in
+           chown boinc ${cfg.dataDir}
+         '';
+         script = ''
+-          ${cfg.package}/bin/boinc_client --dir ${cfg.dataDir} --redirectio ${allowRemoteGuiRpcFlag}
++          ${fhsEnvExecutable} --dir ${cfg.dataDir} --redirectio ${allowRemoteGuiRpcFlag}
+         '';
+         serviceConfig = {
+           PermissionsStartOnly = true; # preStart must be run as root
