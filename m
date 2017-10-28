@@ -1,62 +1,78 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] [RFC] A large batch of cross-compilation fixes
-Date: Sat, 28 Oct 2017 00:06:15 +0000
-Message-ID: <30882@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] pythonPackages.websocket_client: 0.40.0 -> 0.47.0
+Date: Sat, 28 Oct 2017 00:06:16 +0000
+Message-ID: <30882.patch.eaa94b29ee9d@nixpkgs.nixlore.dev>
+In-Reply-To: <30882@nixpkgs.nixlore.dev>
+References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/eaa94b29ee9d2af6da612719e7f851d5f781b1f7
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-*Note:* The prefix of commits authored by @Ericson2314 can be ignored for the purposes of this pull request. These are prerequisites for this work but I'll leave upstreaming these to @Ericson2314.
-
-
-###### Motivation for this change
-Allow Nix to cross-compile a basic system environment.
-
-###### Things done
-The only testing I have done thusfar is to build `systemd` and its dependencies with the following overlay:
-```nix
-self: super:                                                                                                                                                                                                                                                                                                                 
-                                                                                                                                                                                                                                                                                                                             
-let                                                                                                                                                                                                                                                                                                                          
-  pkgs = self.pkgs;                                                                                                                                                                                                                                                                                                          
-  callPackage = self.pkgs.callPackage;                                                                                                                                                                                                                                                                                       
-in rec {                                                                                                                                                                                                                                                                                                                     
-  # guile 2.2 doesn't cross compile. See https://debbugs.gnu.org/cgi/bugreport.cgi?bug=28920                                                                                                                                                                                                                                 
-  guile = super.guile_2_0;                                                                                                                                                                                                                                                                                                   
-                                                                                                                                                                                                                                                                                                                             
-  # We really don't need libapparmor and it is a pain to cross compile due to                                                                                                                                                                                                                                                
-  # its perl bindings                                                                                                                                                                                                                                                                                                        
-  systemd = super.systemd.override { libapparmor = null; };                                                                                                                                                                                                                                                                  
-}                                                                                                 
-```
-That being said, this was no small feat. I would like to start getting pieces of this work upstream but I'm a bit uncertain as to how to go about this as there are a few open questions. Namely,
-
- 1. Are we okay with continuing to pepper expressions with `doCheck = stdenv.buildPlatform == stdenv.hostPlatform`?
- 2. Why have I needed to add so many `buildPackages.` to `nativeBuildInputs`? Shouldn't this be redundant? Is there perhaps a bug, @Ericson2314?
- 3. How do we guarantee that things like `fetchurl` always use build packages? Is the approach I took here acceptable? It seems something similar will need to be done with `unpackCmd`.
- 4. Is the `Always search DT_RPATH` hack acceptable?
- 5. Some packages' `configure` scripts have tests that want to run host programs on the build machine. This obviously isn't possible so I provide these test results manually (see, for instance, the `krb5` expression). These are of course guesses, but I believe they should apply in most sensible environments. Is this acceptable?
-
-Whatever reviews you can offer are greatly appreciated but I really just wanted to raise a flag so people know this work exists.
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../websockets_client/default.nix             | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +------------
+ 2 files changed, 25 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/websockets_client/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30882
-base-commit: 089aaa19021bb1f985c0bc97bda18a5c2185f0c4
+diff --git a/pkgs/development/python-modules/websockets_client/default.nix b/pkgs/development/python-modules/websockets_client/default.nix
+new file mode 100644
+index 000000000000..dd6e9200db52
+--- /dev/null
++++ b/pkgs/development/python-modules/websockets_client/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchPypi, six }:
++buildPythonPackage rec {
++  pname = "websocket_client";
++  version = "0.47.0";
++
++  src = fetchPypi {
++    inherit version pname;
++    sha256 = "0jb1446053ryp5p25wsr1hjfdzwfm04a6f3pzpcb63bfz96xqlx4";
++  };
++
++  prePatch = ''
++    # ssl.match_hostname exists in python2.7 version maintained in nixpkgs,
++    # the dependency is not necessary.
++    sed -e "s/\['backports.ssl_match_hostname'\]/\[\]/" -i setup.py
++  '';
++
++  propagatedBuildInputs = [ six ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/liris/websocket-client;
++    description = "Websocket client for python";
++    license = licenses.lgpl2;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d05c172ed38c..7ef5452863cb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18590,22 +18590,7 @@ EOF
+   };
+ 
+ 
+-  websocket_client = buildPythonPackage rec {
+-    name = "websocket_client-0.40.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/w/websocket-client/${name}.tar.gz";
+-      sha256 = "1yz67wdjijrvwpx0a0f6wdfy8ajsvr9xbj5514ld452fqnh19b20";
+-    };
+-
+-    propagatedBuildInputs = with self; [ six backports_ssl_match_hostname unittest2 argparse ];
+-
+-    meta = {
+-      homepage = https://github.com/liris/websocket-client;
+-      description = "Websocket client for python";
+-      license = licenses.lgpl2;
+-    };
+-  };
++  websocket_client = callPackage ../development/python-modules/websockets_client { };
+ 
+ 
+   webhelpers = buildPythonPackage rec {
