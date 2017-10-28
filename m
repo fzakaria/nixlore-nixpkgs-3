@@ -1,32 +1,18 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kismet:missing kismet_capture binary
-Date: Sat, 28 Oct 2017 09:50:36 +0000
-Message-ID: <30885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 62.0.3202.62 -> 62.0.3202.75
+Date: Sat, 28 Oct 2017 09:54:18 +0000
+Message-ID: <30863.c340166279@nixpkgs.nixlore.dev>
+In-Reply-To: <30863@nixpkgs.nixlore.dev>
+References: <30863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30885
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30863#issuecomment-340166279
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-the package kismet is included,but the kismet_capture binary is not included
-It should also be setuid
+Pulled into master https://github.com/NixOS/nixpkgs/commit/da3c404e58fad73763b34e1e4a1d798edc15b46b
+and stable https://github.com/NixOS/nixpkgs/commit/8945fb1c790a6765ac48e60837311aa9a521c9b9
 
-### Steps to reproduce
-
-1. Install kismet
-2. Run `kismet` on the command line
-
-
-
-## Technical details
-
-* System: 18.03pre118381.4068703502 (Impala)
-* Nix version:nix-env (Nix) 1.12pre5663_c7af84ce
-* Nixpkgs version:18.03pre118381.4068703502
-* Sandboxing enabled: yes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30885
+Thanks for taking care of this and for also including the fixes from previous PR
