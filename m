@@ -1,24 +1,45 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Derivation platform checking compares against wrong machine
-Date: Sat, 28 Oct 2017 16:38:54 +0000
-Message-ID: <30902@nixpkgs.nixlore.dev>
+Subject: [NixOS] Missing after= and requires=/wants= in some systemd units
+Date: Sat, 28 Oct 2017 16:40:52 +0000
+Message-ID: <30903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30902
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30903
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+Units that depends on network to properly start (eg. dhcpd4, ssh (configurations with BindAddr configured, openvpn) do not contain proper systemd scheduling such as after= and requires=/wants= and thus fail to start.
 
-The logic in `pkgs/stdenv/generic/check-meta.nix` for checking the `meta.platforms` attribute currently compares `meta.platforms` against the `stdenv.system` attribute. In my cross-compilation environment `stdenv.system` is the double of my build platform, `x86_64-linux`.
+Units associated with programs which need IP addresses to be assigned before start should have the following configuration set in `systemd.services.xxx`:
+```
+requires = [ "network-online.target" ];
+after = [ "network-online.target" ];
+```
+or
+```
+wants = [ "network-online.target" ];
+after = [ "network-online.target" ];
+```
+See https://www.freedesktop.org/software/systemd/man/systemd.unit.html for relevant configuration.
 
-It seems to me like this should rather be compared against `stdenv.hostPlatform.system`. Unfortunately, this attribute has slightly different semantics than `stdenv.system`. For instance, in the case of `armv7l-hf-multiplatform` it is `arm-linux` whereas the value expected by `uboot` is something like `armv7l-linux`. 
+Note that this started since 17.09 (was previously working on 17.03 with same configuration).
 
-How much detail should `meta.system` capture?
+### Steps to reproduce
+1. Configure nixos to use systemd-networkd `networking.useNetworkd = true;`
+1. For ssh, configure a bindAddr with `services.openssh.listenAddresses = []`
+1. Rebuild configuration and reboot machine
+1. SSH service fails with "Cannot assign requested address"
 
-Pinging @Ericson2314.
+
+## Technical details
+
+* System: NixOS 17.09.1756.c99239bca0 (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: "17.09.1756.c99239bca0"
+* Sandboxing enabled: build-use-sandbox = false
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30902
+GitHub: https://github.com/NixOS/nixpkgs/issues/30903
