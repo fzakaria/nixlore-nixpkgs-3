@@ -1,19 +1,33 @@
-From: "Ingo Blechschmidt" <iblech@speicherleck.de>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: use https addresses where possible
-Date: Sat, 28 Oct 2017 20:33:55 +0000
-Message-ID: <30906.patch.e5399ee39f3c@nixpkgs.nixlore.dev>
-In-Reply-To: <30906@nixpkgs.nixlore.dev>
-References: <30906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers.nix: fix tiny typo
+Date: Sat, 28 Oct 2017 20:43:22 +0000
+Message-ID: <30907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30906/commits/e5399ee39f3cdb1fa23720d61350dfb1daf92b01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30907
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
+Just a trivial typo fix.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-[nixlore: this commit changes 2230 files, too many to show as a patch.]
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e5399ee39f3cdb1fa23720d61350dfb1daf92b01.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30907
+base-commit: ed8e485c5dd4af5cbf99938fd6d9c8ebf8f76049
