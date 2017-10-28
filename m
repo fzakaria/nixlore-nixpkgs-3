@@ -1,36 +1,34 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] git: Documentation builders are nativeBuildInputs
-Date: Sat, 28 Oct 2017 00:07:55 +0000
-Message-ID: <30882.patch.462d058f0e7a@nixpkgs.nixlore.dev>
-In-Reply-To: <30882@nixpkgs.nixlore.dev>
-References: <30882@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Don't run tests when cross-compiling
+Date: Sat, 28 Oct 2017 00:37:41 +0000
+Message-ID: <30883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/462d058f0e7ae34c18e42fe2fbc84ad4445eba6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30883
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git/default.nix         | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
+A step towards basic cross compilation (see #30882 for the next step).
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index debb885a4f3c..2a35796bc428 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -43,10 +43,11 @@ stdenv.mkDerivation {
-     done
-   '';
- 
-+  nativeBuildInputs =
-+    stdenv.lib.optionals withManual [ asciidoc texinfo xmlto docbook2x
-+         docbook_xsl docbook_xml_dtd_45 libxslt ];
-   buildInputs = [curl openssl zlib expat gettext cpio makeWrapper libiconv]
-     ++ stdenv.lib.optional perlSupport perl
--    ++ stdenv.lib.optionals withManual [ asciidoc texinfo xmlto docbook2x
--         docbook_xsl docbook_xml_dtd_45 libxslt ]
-     ++ stdenv.lib.optionals guiSupport [tcl tk]
-     ++ stdenv.lib.optionals withpcre2 [ pcre2 ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.Security ];
+This only handles a small fraction of cases which will ultimately need to be handled. That being said, it's a large enough fraction to compile everything up to `systemd`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30883
+base-commit: 839a4794c025f20b7d801991bff3dbc297a25ddd
