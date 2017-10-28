@@ -1,36 +1,31 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] libidn2: Enable cross-compilation
-Date: Sat, 28 Oct 2017 00:07:45 +0000
-Message-ID: <30882.patch.431b9601d8fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] libuv: Disable tests when cross-compiling
+Date: Sat, 28 Oct 2017 00:07:46 +0000
+Message-ID: <30882.patch.10116dec55db@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/431b9601d8fb91ce6ddf22fe53a7c9cfb7f4d1e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/10116dec55db00dd12a777ab0fbb6823c765362f
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libidn2/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libuv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libidn2/default.nix b/pkgs/development/libraries/libidn2/default.nix
-index 521fe00b56d7..3dd8ca27e619 100644
---- a/pkgs/development/libraries/libidn2/default.nix
-+++ b/pkgs/development/libraries/libidn2/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, libiconv, libunistring, help2man, ronn }:
-+{ fetchurl, stdenv, buildPackages, libiconv, libunistring, help2man, ronn }:
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 59fd95eefeee..9ccc88b51dd7 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+   # These should be turned back on, but see https://github.com/NixOS/nixpkgs/issues/23651
+   # For now the tests are just breaking large swaths of the nixpkgs binary cache for Darwin,
+   # and I'd rather have everything else work at all than have stronger assurance here.
+-  doCheck = !stdenv.isDarwin;
++  doCheck = !stdenv.isDarwin && stdenv.buildPlatform == stdenv.hostPlatform;
  
- with stdenv.lib;
- 
-@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ libunistring ronn ]
-     ++ optionals stdenv.isDarwin [ libiconv help2man ];
-+  nativeBuildInputs = [ buildPackages.stdenv.cc ];
- 
-   meta = {
-     homepage = "https://www.gnu.org/software/libidn/#libidn2";
+   meta = with lib; {
+     description = "A multi-platform support library with a focus on asynchronous I/O";
