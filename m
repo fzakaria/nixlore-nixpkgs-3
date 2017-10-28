@@ -1,48 +1,32 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] ed: Fix executable name
-Date: Sat, 28 Oct 2017 00:06:58 +0000
-Message-ID: <30882.patch.7419128a322e@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] [HACK] ld-wrapper: Pass -rpath-link as well
+Date: Sat, 28 Oct 2017 00:06:59 +0000
+Message-ID: <30882.patch.e305c2f4cb08@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/7419128a322e0a5f85b8988705cc0a9d7ab20e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/e305c2f4cb084ac3cdcb56e33dbdd78c4f3910fe
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7bdacad8b39568611e84da5aa3b37e4e70641012 broke the `ed` derivation for
-cross-compilation, making it install ed with,
-
-    install -m 755 ./ed "/nix/store/$hash-ed-1.14.2x86_64-unknown-linux-gnu-/bin/ed"
-
-Clearly this is nonsense.
+We should probably only do this when cross-compiling.
 ---
- pkgs/applications/editors/ed/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/build-support/bintools-wrapper/ld-wrapper.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/ed/default.nix b/pkgs/applications/editors/ed/default.nix
-index 832dc3c0e799..3ee9188f1268 100644
---- a/pkgs/applications/editors/ed/default.nix
-+++ b/pkgs/applications/editors/ed/default.nix
-@@ -11,10 +11,19 @@ stdenv.mkDerivation (rec {
-     sha256 = "1nqhk3n1s1p77g2bjnj55acicsrlyb2yasqxqwpx0w0djfx64ygm";
-   };
- 
-+  unpackCmd = "tar --lzip -xf";
-+
-   nativeBuildInputs = [ lzip ];
- 
-   doCheck = true; # not cross;
- 
-+  installFlags = [ "DESTDIR=$(out)" ];
-+
-+  configureFlags = [
-+    "--exec-prefix=${stdenv.cc.targetPrefix}"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+  ];
-+
-   meta = {
-     description = "An implementation of the standard Unix editor";
- 
+diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+index 991ed0fe263c..5d9f9416cdb6 100644
+--- a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
++++ b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+@@ -170,7 +170,7 @@ if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ]; then
+                 # should be found in a later directory, so we add all
+                 # directories that contain any of the libraries to rpath.
+                 rpaths["$dir"]=1
+-                extraAfter+=(-rpath "$dir")
++                extraAfter+=(-rpath "$dir" -rpath-link "$dir")
+                 break
+             fi
+         done
