@@ -1,15 +1,31 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 62.0.3202.62 -> 62.0.3202.75
-Date: Sat, 28 Oct 2017 09:45:54 +0000
-Message-ID: <30863.c340165847@nixpkgs.nixlore.dev>
-In-Reply-To: <30863@nixpkgs.nixlore.dev>
-References: <30863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] e17gtk: 3.22.1 -> 3.22.2
+Date: Sat, 28 Oct 2017 09:49:22 +0000
+Message-ID: <30884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30863#issuecomment-340165847
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30884
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Yes, I've already backported couple of patches from master there.
+###### Motivation for this change
+
+Update to version [3.22.2](https://github.com/tsujan/E17gtk/releases/tag/V3.22.2)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30884
+base-commit: da3c404e58fad73763b34e1e4a1d798edc15b46b
