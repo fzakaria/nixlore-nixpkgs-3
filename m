@@ -1,12 +1,12 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] mg: 20170828 -> 20171014
-Date: Sat, 28 Oct 2017 00:06:27 +0000
-Message-ID: <30882.patch.f361bebda65e@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] minisign: 0.7 -> 0.8
+Date: Sat, 28 Oct 2017 00:06:28 +0000
+Message-ID: <30882.patch.9c51e9f87c21@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/f361bebda65ea1cc345e587849e4baa24fe948c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/9c51e9f87c213bbd5b9f59a9563d20e07f465aa8
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,26 +15,33 @@ Content-Transfer-Encoding: 8bit
 Semi-automatic update. These checks were performed:
 
 - built on NixOS
-- found 20171014 in filename of file in /nix/store/wj43g856p6igcns8gw3infsw9a2dd2a5-mg-20171014
+- ran `/nix/store/3022qnvnd3j3zrz8qbyvv0izffbc17kj-minisign-0.8/bin/minisign -v` and found version 0.8
+- ran `/nix/store/3022qnvnd3j3zrz8qbyvv0izffbc17kj-minisign-0.8/bin/minisign --version` and found version 0.8
+- found 0.8 with grep in /nix/store/3022qnvnd3j3zrz8qbyvv0izffbc17kj-minisign-0.8
+- found 0.8 in filename of file in /nix/store/3022qnvnd3j3zrz8qbyvv0izffbc17kj-minisign-0.8
+
+cc "@joachifm"
 ---
- pkgs/applications/editors/mg/default.nix | 4 ++--
+ pkgs/tools/security/minisign/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/mg/default.nix b/pkgs/applications/editors/mg/default.nix
-index f4bdee830e19..d0367d7c3051 100644
---- a/pkgs/applications/editors/mg/default.nix
-+++ b/pkgs/applications/editors/mg/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/security/minisign/default.nix b/pkgs/tools/security/minisign/default.nix
+index 6a8f6d79fe1c..f5bc7a60839e 100644
+--- a/pkgs/tools/security/minisign/default.nix
++++ b/pkgs/tools/security/minisign/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   name = "mg-${version}";
--  version = "20170828";
-+  version = "20171014";
+   name = "minisign-${version}";
+-  version = "0.7";
++  version = "0.8";
  
-   src = fetchurl {
-     url = "http://homepage.boetes.org/software/mg/${name}.tar.gz";
--    sha256 = "139nc58l5ifj3d3478nhqls0lic52skmxfxggznzxaz9camqd20z";
-+    sha256 = "0hakfikzsml7z0hja8m8mcahrmfy2piy81bq9nccsjplyfc9clai";
+   src = fetchFromGitHub {
+     repo = "minisign";
+     owner = "jedisct1";
+     rev = version;
+-    sha256 = "15w8fgplkxiw9757qahwmgnl4bwx9mm0rnwp1izs2jcy1wy35vp8";
++    sha256 = "0rgg9jb5108hd5psivlrfd8cxnjylawm0glcry8ba6zlmkv949r8";
    };
  
-   enableParallelBuilding = true;
+   nativeBuildInputs = [ cmake ];
