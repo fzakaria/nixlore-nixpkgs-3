@@ -1,33 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] base profile: add mkpasswd to system packages
-Date: Sat, 28 Oct 2017 15:01:21 +0000
-Message-ID: <30900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] base profile: add mkpasswd to system packages
+Date: Sat, 28 Oct 2017 15:01:22 +0000
+Message-ID: <30900.patch.540ecd49d8fa@nixpkgs.nixlore.dev>
+In-Reply-To: <30900@nixpkgs.nixlore.dev>
+References: <30900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30900/commits/540ecd49d8fa59749930043e0ab37c4b625be7ce
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Allows the user to generate password hashes for the installed system easier.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/profiles/base.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30900
-base-commit: d541169e1a28d22f591ad7ca0edc48f76fa8eff4
+diff --git a/nixos/modules/profiles/base.nix b/nixos/modules/profiles/base.nix
+index 3bf06a951193..52481d90eab9 100644
+--- a/nixos/modules/profiles/base.nix
++++ b/nixos/modules/profiles/base.nix
+@@ -17,6 +17,7 @@
+     pkgs.ddrescue
+     pkgs.ccrypt
+     pkgs.cryptsetup # needed for dm-crypt volumes
++    pkgs.mkpasswd # for generating password files
+ 
+     # Some networking tools.
+     pkgs.fuse
