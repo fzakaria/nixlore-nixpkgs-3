@@ -1,42 +1,27 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python2nix: old/wrong/missing dependency?
-Date: Sat, 28 Oct 2017 10:35:19 +0000
-Message-ID: <30887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udiskie: build for python 3 by default
+Date: Sat, 28 Oct 2017 10:35:28 +0000
+Message-ID: <30886.c340175266@nixpkgs.nixlore.dev>
+In-Reply-To: <30886@nixpkgs.nixlore.dev>
+References: <30886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30887
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30886#issuecomment-340175266
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> Use Python3 for udiskie, on one hand for using the "better" python version :p, 
 
-python2nix doesn't work on stable-17.09.
-```
-> python2nix
-Traceback (most recent call last):
-  File "/nix/store/z313xd7cpglh486jd08ckxgsjrgifijm-python2nix-20140927/bin/.python2nix-wrapped", line 8, in <module>
-    from python2nix import main
-  File "/nix/store/z313xd7cpglh486jd08ckxgsjrgifijm-python2nix-20140927/lib/python2.7/site-packages/python2nix/__init__.py", line 5, in <module>
-    from python2nix import pip_deps
-  File "/nix/store/z313xd7cpglh486jd08ckxgsjrgifijm-python2nix-20140927/lib/python2.7/site-packages/python2nix/pip_deps.py", line 15, in <module>
-    from pip.log import logger
-ImportError: No module named log
-```
-### Steps to reproduce
+If a package works with both 2 and 3, then it should depend on `python`. If it needs a more specific version, e.g. 3.x, then it should depend on `python3`.
 
-Run
-```
-> nix-env -i python2nix
-> python2nix
-```
-## Technical details
+> on the other hand, python 2 support will be phased out soon(tm).
 
-* System: 17.09.1880.ac2bb5684c (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: 17.09.1880.ac2bb5684c
-* Sandboxing enabled: yes
+We can change to `python3` explicitly as soon as the package is really broken with Python 2.x.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30887
+> What is the process to remove a package permanently? The python2Packages.udiskie will not work anymore soon.
+
+As soon as it won't work anymore, we mark the Python module as `disabled = !isPy3k;`.
+
+I am closing this PR because these changes should be done when a new version is introduced that actually requires them.
