@@ -1,32 +1,47 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] libnl: Enable parallel building
-Date: Sat, 28 Oct 2017 00:07:27 +0000
-Message-ID: <30882.patch.e56045e1acbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] libnfsidmap: Fix setting of configureFlags
+Date: Sat, 28 Oct 2017 00:07:28 +0000
+Message-ID: <30882.patch.d1a6e26d4934@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/e56045e1acbdc5aed458ffe5034391b7de1b9102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/d1a6e26d493403a19d757e9a7d91ca0bcaef441d
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a long enough derivation to make this worthwhile.
+The previous construction broke cross-compilation.
 ---
- pkgs/os-specific/linux/libnl/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/libnfsidmap/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
-index f66df8163ff1..c79a4314d6f1 100644
---- a/pkgs/os-specific/linux/libnl/default.nix
-+++ b/pkgs/os-specific/linux/libnl/default.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation {
-       sha256 = "0dd7xxikib201i99k2if066hh7gwf2i4ffckrjplq6lr206jn00r";
-     });
+diff --git a/pkgs/development/libraries/libnfsidmap/default.nix b/pkgs/development/libraries/libnfsidmap/default.nix
+index 74562ebe1326..0fef6c50434a 100644
+--- a/pkgs/development/libraries/libnfsidmap/default.nix
++++ b/pkgs/development/libraries/libnfsidmap/default.nix
+@@ -2,16 +2,18 @@
  
-+  enableParallelBuilding = true;
+ stdenv.mkDerivation rec {
+   name = "libnfsidmap-0.25";
+-  
 +
-   nativeBuildInputs = [ autoreconfHook bison flex pkgconfig ];
+   src = fetchurl {
+     url = "http://www.citi.umich.edu/projects/nfsv4/linux/libnfsidmap/${name}.tar.gz";
+     sha256 = "1kzgwxzh83qi97rblcm9qj80cdvnv8kml2plz0q103j0hifj8vb5";
+   };
  
-   meta = with lib; {
+-  preConfigure =
+-    ''
+-      configureFlags="--with-pluginpath=$out/lib/libnfsidmap"
+-    '';
++  configureFlags = [
++    "--with-pluginpath=$out/lib/libnfsidmap"
++  ] ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "ac_cv_func_malloc_0_nonnull=yes"
++    "ac_cv_func_realloc_0_nonnull=yes"
++  ];
+ 
+   meta = {
+     homepage = http://www.citi.umich.edu/projects/nfsv4/linux/;
