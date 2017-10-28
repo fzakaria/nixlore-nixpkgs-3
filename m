@@ -1,33 +1,33 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] curl: Fix toolchain paths
-Date: Sat, 28 Oct 2017 00:07:17 +0000
-Message-ID: <30882.patch.ab5c76fbaf35@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] kernel: Enable cross compiling
+Date: Sat, 28 Oct 2017 00:07:18 +0000
+Message-ID: <30882.patch.c4f96bb8258d@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/ab5c76fbaf35a5dddcbb5bb0b6c41c1245c118e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/c4f96bb8258d7963f9adffb1c9af01281d53dad2
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/perf.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index b4d0e86c4859..52734a0037be 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -73,8 +73,8 @@ stdenv.mkDerivation rec {
-     ++ stdenv.lib.optional c-aresSupport "--enable-ares=${c-ares}"
-     ++ stdenv.lib.optional gssSupport "--with-gssapi=${kerberos.dev}";
+diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
+index 06552eb35799..043dff70acc7 100644
+--- a/pkgs/os-specific/linux/kernel/perf.nix
++++ b/pkgs/os-specific/linux/kernel/perf.nix
+@@ -49,6 +49,10 @@ stdenv.mkDerivation {
+       "-Wno-error=unused-const-variable" "-Wno-error=misleading-indentation"
+     ];
  
--  CXX = "c++";
--  CXXCPP = "c++ -E";
-+  CXX = "${stdenv.cc.targetPrefix}c++";
-+  CXXCPP = "${stdenv.cc.targetPrefix}c++ -E";
++  makeFlags = if hostPlatform == buildPlatform
++    then null
++    else "CROSS_COMPILE=${stdenv.cc.prefix}";
++
+   separateDebugInfo = true;
+   installFlags = "install install-man ASCIIDOC8=1";
  
-   postInstall = ''
-     moveToOutput bin/curl-config "$dev"
