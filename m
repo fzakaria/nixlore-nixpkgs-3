@@ -1,75 +1,30 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] uboot: Make it build
-Date: Sat, 28 Oct 2017 00:07:22 +0000
-Message-ID: <30882.patch.c4dbc382660f@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] vim: Fix cross-compilation
+Date: Sat, 28 Oct 2017 00:07:23 +0000
+Message-ID: <30882.patch.8daeb5443987@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/c4dbc382660fffd14caff53d5921f823d33c5775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/8daeb5443987df17d984ebc0557a93fc0faa0cf9
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that u-boot has a bug wherein it fails to link when configured with
-allnoconfig. The easiest workaround is just to configure such that the needed
-objects are built.
 ---
- pkgs/misc/uboot/default.nix | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ pkgs/applications/editors/vim/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 2f888b9fe523..181e2e6874fb 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -4,13 +4,14 @@
+diff --git a/pkgs/applications/editors/vim/default.nix b/pkgs/applications/editors/vim/default.nix
+index 067179974b1e..82151d5a3437 100644
+--- a/pkgs/applications/editors/vim/default.nix
++++ b/pkgs/applications/editors/vim/default.nix
+@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
+     "ac_cv_sizeof_int=4"
+     "vim_cv_memmove_handles_overlap=yes"
+     "vim_cv_memmove_handles_overlap=yes"
++    "vim_cv_tgent=zero"
+   ];
  
- let
-   buildUBoot = { targetPlatforms
--            , filesToInstall
--            , installDir ? "$out"
--            , defconfig
-+               , filesToInstall
-+               , installDir ? "$out"
-+               , defconfig
-             , extraMakeFlags ? []
--            , extraMeta ? {}
--            , ... } @ args:
--           stdenv.mkDerivation (rec {
-+               , extraMeta ? {}
-+               , otherConfig ? ""
-+               , ... } @ args:
-+            stdenv.mkDerivation (rec {
- 
-     name = "uboot-${defconfig}-${version}";
-     version = "2017.09";
-@@ -50,7 +51,10 @@ let
-     makeFlags = [ "DTC=dtc" ] ++ extraMakeFlags;
- 
-     configurePhase = ''
--      make ${defconfig}
-+      make $makeFlags ${defconfig}
-+      # Apply otherConfig
-+      echo "${otherConfig}" >> .config
-+      make $makeFlags oldconfig
-     '';
- 
-     installPhase = ''
-@@ -88,6 +92,16 @@ in rec {
- 
-   ubootTools = buildUBoot rec {
-     defconfig = "allnoconfig";
-+    # This is necessary otherwise the build fails with undefined symbols at link-time.
-+    # This is likely a bug in u-boot.
-+    otherConfig = ''
-+      CONFIG_FIT=y
-+      CONFIG_FIT_SIGNATURE=y
-+      CONFIG_FIT_ENABLE_SHA256_SUPPORT=y
-+      CONFIG_FIT_VERBOSE=y
-+      CONFIG_FIT_BEST_MATCH=y
-+      CONFIG_SPL_RSA=y
-+    '';
-     installDir = "$out/bin";
-     buildFlags = "tools NO_SDL=1";
-     dontStrip = false;
+   postInstall = ''
