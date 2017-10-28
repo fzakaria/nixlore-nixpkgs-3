@@ -1,27 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ltk: fix haskell-gi-overloading dependency
-Date: Sat, 28 Oct 2017 00:32:56 +0000
-Message-ID: <30462.rc147540361@nixpkgs.nixlore.dev>
-In-Reply-To: <30462.rc146350229@nixpkgs.nixlore.dev>
-References: <30462@nixpkgs.nixlore.dev> <30462.rc146350229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electrum: excluded plugins into arguments
+Date: Sat, 28 Oct 2017 08:20:31 +0000
+Message-ID: <30387.c340159157@nixpkgs.nixlore.dev>
+In-Reply-To: <30387@nixpkgs.nixlore.dev>
+References: <30387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30462#discussion_r147540361
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30387#issuecomment-340159157
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -973,4 +973,13 @@ self: super: {
-> [...]
->      amqp = dontCheck super.amqp_0_18_1;
->    };
-> +
-> +  # depends on haskell-gi-overloading-0.0
-> +  ltk = doJailbreak super.ltk;
-> +
-> +  # tests fail
-> +  leksah-server = dontCheck super.leksah-server;
+Are plugins always Python packages? And does a plugin require/constitute an individual package (with dependencies) or multiple independent packages?
 
-I opened https://github.com/leksah/leksah-server/issues/15. Also tried https://github.com/leksah/leksah-server/commit/c9bec9012db4cde04cb47e13849010a1d2d8f85e, but output still looks the same after applying this patch.
+You have to make sure Python plugins/packages are build using the same interpreter as the rest of the package. You could solve this with using a lambda:
+
+```
+{ ...
+, python
+, plugins = (ps: with ps; [ keepkey trezor ])
+}
+
+let
+  p = plugins python.pkgs;
+in {
+...
+... + p;
+}
+```
+At the same, there should ideally be the possibility to use plugins that are not yet part of `python.pkgs`. But that can be done by overriding the Python package set.
+
+Finally, don't over-engineer this :)
