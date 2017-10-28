@@ -1,37 +1,33 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stack2nix is broken
-Date: Sat, 28 Oct 2017 15:00:33 +0000
-Message-ID: <30899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] base profile: add mkpasswd to system packages
+Date: Sat, 28 Oct 2017 15:01:21 +0000
+Message-ID: <30900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30899
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30900
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Currently when I try to build `stack2nix` it fails:
-```
-Configuring stack2nix-0.1.3.0...
-Setup: Encountered missing dependencies:
-Glob >=0.7.14 && <0.8, data-fix ==0.0.4
-builder for ‘/nix/store/jy5x91fk2pji64wac5hx6f7jbs28kpk6-stack2nix-0.1.3.0.drv’ failed with exit code 1
-error: build of ‘/nix/store/jy5x91fk2pji64wac5hx6f7jbs28kpk6-stack2nix-0.1.3.0.drv’ failed
-```
-I'm not currently using stack2nix myself, but someone on Reddit was giving NixOS a try and ran into this problem. See: https://www.reddit.com/r/NixOS/comments/77s5t0/generating_a_nix_package_from_a_stack_project/dot54ew/?context=3
+Allows the user to generate password hashes for the installed system easier.
 
-### Steps to reproduce
-```
-nix-build -A stack2nix '<nixpkgs>'
-```
-## Technical details
+###### Things done
 
-* System: NixOS
-* Nix version: nix-env (Nix) 1.12pre4911_b30d1e7
-* Nixpkgs version: 17.09.1756.c99239bca0
-* Sandboxing enabled: `build-use-sandbox = true`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30899
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30900
+base-commit: d541169e1a28d22f591ad7ca0edc48f76fa8eff4
