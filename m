@@ -1,31 +1,36 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] mmc-utils: Enable cross-compilation
-Date: Sat, 28 Oct 2017 00:07:39 +0000
-Message-ID: <30882.patch.94ef0596730c@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] uboot: Update to 2017.11
+Date: Sat, 28 Oct 2017 00:07:40 +0000
+Message-ID: <30882.patch.eab6818c4a07@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/94ef0596730c1719e3f88376ae64091728ac75a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/eab6818c4a0749ed2e615e4e40084093f3a05ccd
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/mmc-utils/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/misc/uboot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/mmc-utils/default.nix b/pkgs/os-specific/linux/mmc-utils/default.nix
-index a17f687a2550..b491d5bbda7e 100644
---- a/pkgs/os-specific/linux/mmc-utils/default.nix
-+++ b/pkgs/os-specific/linux/mmc-utils/default.nix
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0hkdzc71pdnscbpdpgwljcchiyancarldjyd0w609sy18bky833x";
-   };
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 181e2e6874fb..f064b13833c7 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -14,11 +14,11 @@ let
+             stdenv.mkDerivation (rec {
  
-+  makeFlags = "CC=${stdenv.cc.targetPrefix}cc";
-+
-   installPhase = ''
-     make install prefix=$out
-     mkdir -p $out/share/man/man1
+     name = "uboot-${defconfig}-${version}";
+-    version = "2017.09";
++    version = "2017.11";
+ 
+     src = fetchurl {
+       url = "ftp://ftp.denx.de/pub/u-boot/u-boot-${version}.tar.bz2";
+-      sha256 = "0i4p12ar0zgyxs8hiqgp6p6shvbw4ikkvryd4mh70bppyln5zldj";
++      sha256 = "01bcsah5imy6m3fbjwhqywxg0pfk5fl8ks9ylb7kv3zmrb9qy0ba";
+     };
+ 
+     patches = [
