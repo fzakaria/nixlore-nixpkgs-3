@@ -1,50 +1,34 @@
-From: "castilma" <castilma@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clementineFree segfaults
-Date: Sat, 28 Oct 2017 14:06:47 +0000
-Message-ID: <30894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ahoviewer: 1.4.8 -> 1.4.9
+Date: Sat, 28 Oct 2017 14:16:46 +0000
+Message-ID: <30895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30894
-X-GitHub-Login: castilma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30895
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
+New upstream version.
+Also, add myself to maintainers.
 
+###### Things done
 
-### Steps to reproduce
-1. nix-env -iA nixos.clementineFree
-2. try to play a vorbis/opus file. (no format works for me, but mp3 and the like probably don't work because of "Free" in the package name.)
-result:
-```
-...
-(clementine:7138): GStreamer-CRITICAL **: gst_object_unref: assertion 'object != NULL' failed
-Segmentation fault
-```
-
-this is pretty similar to #10326.
-after that i tried installing gstreamer packages. (even though this should only be necessary for additional plugins, right?)
-```
-$ nix-env -q |grep gst
-gst-plugins-bad-1.10.4
-gst-plugins-base-1.10.4
-gst-plugins-good-1.10.4
-gst-plugins-ugly-1.10.4
-gstreamer-1.10.4
-gstreamermm-1.8.0
-qt-gstreamer-0.10.3
-```
-still the same result.
-
-
-## Technical details
-
-* System: 17.03.1931.8b8977f9ff (Gorilla)
-* Nix version: nix-env (Nix) 1.11.14
-* Nixpkgs version: "17.03.1931.8b8977f9ff"
-* Sandboxing enabled: build-use-sandbox = false
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30894
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30895
+base-commit: eb3f736afdc3c288a33f35c18d08ad289009b876
