@@ -1,54 +1,80 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] swig: Enable cross-compilation
-Date: Sat, 28 Oct 2017 00:07:07 +0000
-Message-ID: <30882.patch.f84780d7875e@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] guile: Enable cross compilation
+Date: Sat, 28 Oct 2017 00:07:08 +0000
+Message-ID: <30882.patch.90d38ca57366@nixpkgs.nixlore.dev>
 In-Reply-To: <30882@nixpkgs.nixlore.dev>
 References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/f84780d7875e47232907be08ff1120b490890799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882/commits/90d38ca573662ad29679c075e98180fe94c2fdd4
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/swig/2.x.nix | 7 ++++---
- pkgs/development/tools/misc/swig/3.x.nix | 4 ++--
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ .../interpreters/guile/default.nix            | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/swig/2.x.nix b/pkgs/development/tools/misc/swig/2.x.nix
-index cf7573de45bc..bf0730362c35 100644
---- a/pkgs/development/tools/misc/swig/2.x.nix
-+++ b/pkgs/development/tools/misc/swig/2.x.nix
-@@ -11,10 +11,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0khm9gh5pczfcihr0pbicaicc4v9kjm5ip2alvkhmbb3ga6njkcm";
+diff --git a/pkgs/development/interpreters/guile/default.nix b/pkgs/development/interpreters/guile/default.nix
+index e10c5fbb5684..d407e62eaf33 100644
+--- a/pkgs/development/interpreters/guile/default.nix
++++ b/pkgs/development/interpreters/guile/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, libtool, readline, gmp, pkgconfig, boehmgc, libunistring
++{ fetchurl, stdenv, lib, buildPackages, libtool, readline, gmp, pkgconfig, boehmgc, libunistring
+ , libffi, gawk, makeWrapper, fetchpatch, coverageAnalysis ? null, gnu ? null
+ , hostPlatform
+ }:
+@@ -20,7 +20,9 @@
+   outputs = [ "out" "dev" "info" ];
+   setOutputFlags = false; # $dev gets into the library otherwise
+ 
+-  nativeBuildInputs = [ makeWrapper gawk pkgconfig ];
++  nativeBuildInputs = [ makeWrapper gawk pkgconfig ]
++    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
++       [ buildPackages.guile buildPackages.stdenv.cc ];
+   buildInputs = [ readline libtool libunistring libffi ];
+ 
+   propagatedBuildInputs = [ gmp boehmgc ]
+@@ -30,9 +32,6 @@
+     # see below.
+     ++ [ libtool libunistring ];
+ 
+-  # A native Guile 2.0 is needed to cross-build Guile.
+-  selfNativeBuildInput = true;
+-
+   enableParallelBuilding = true;
+ 
+   patches = [
+@@ -46,8 +45,15 @@
+   # don't have "libgcc_s.so.1" on darwin
+   LDFLAGS = stdenv.lib.optionalString (!stdenv.isDarwin) "-lgcc_s";
+ 
+-  configureFlags = [ "--with-libreadline-prefix=${readline.dev}" ]
+-    ++ stdenv.lib.optionals stdenv.isSunOS [
++  configureFlags = [
++    "--with-libreadline-prefix=${readline.dev}"
++  ] ++ stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "CC_FOR_BUILD=${buildPackages.stdenv.cc.targetPrefix}gcc"
++    "GUILE_FOR_BUILD=${lib.getBin buildPackages.guile}/bin/guile"
++    "--with-libgmp-prefix=${gmp.dev}"
++    "--with-libltdl-prefix=${libtool}"
++    "--with-libunistring-prefix=${libunistring}"
++  ] ++ stdenv.lib.optionals stdenv.isSunOS [
+       # Make sure the right <gmp.h> is found, and not the incompatible
+       # /usr/include/mp.h from OpenSolaris.  See
+       # <https://lists.gnu.org/archive/html/hydra-users/2012-08/msg00000.html>
+@@ -60,6 +66,7 @@
+       # See below.
+       "--without-threads"
+     ];
++  configurePlatforms = [ "build" "host" "target" ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
+@@ -108,4 +115,3 @@
+     '';
    };
- 
--  nativeBuildInputs = [ autoreconfHook bison ];
--  buildInputs = [ pcre ];
-+  # Configure needs to the pcre-config script
-+  nativeBuildInputs = [ autoreconfHook bison pcre.crossDrv.dev ];
-+  buildInputs = [ pcre.crossDrv ];
- 
--  configureFlags = "--without-tcl";
-+  configureFlags = "--without-tcl --with-pcre=${lib.getLib pcre}";
- 
-   postPatch = ''
-     # Disable ccache documentation as it need yodl
-diff --git a/pkgs/development/tools/misc/swig/3.x.nix b/pkgs/development/tools/misc/swig/3.x.nix
-index a32a3bacae81..01ea950b702b 100644
---- a/pkgs/development/tools/misc/swig/3.x.nix
-+++ b/pkgs/development/tools/misc/swig/3.x.nix
-@@ -12,9 +12,9 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ autoreconfHook bison ];
--  buildInputs = [ pcre ];
-+  buildInputs = [ pcre pcre.dev ];
- 
--  configureFlags = "--without-tcl";
-+  configureFlags = "--without-tcl --with-pcre=${lib.getLib pcre}";
- 
-   postPatch = ''
-     # Disable ccache documentation as it need yodl
+ })
+-
