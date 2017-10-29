@@ -1,13 +1,13 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mankarse" <Mankarse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tbb: clang support
-Date: Sun, 29 Oct 2017 06:28:17 +0000
-Message-ID: <30918.rc147571795@nixpkgs.nixlore.dev>
-In-Reply-To: <30918.patch.49e66285b279@nixpkgs.nixlore.dev>
-References: <30918@nixpkgs.nixlore.dev> <30918.patch.49e66285b279@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2017 06:50:56 +0000
+Message-ID: <30918.rc147572129@nixpkgs.nixlore.dev>
+In-Reply-To: <30918.rc147571795@nixpkgs.nixlore.dev>
+References: <30918@nixpkgs.nixlore.dev> <30918.rc147571795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30918#discussion_r147571795
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30918#discussion_r147572129
+X-GitHub-Login: Mankarse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  makeFlags = concatStringsSep " " (
 > +    optional (compiler != null) "compiler=${compiler}" ++
 
-How is that used by the build? If it's just for the binary $CC or cc can be used.
+This is used to select a makefile (which then determines the binary). It needs to have a specific name in ["gcc", "clang", "icc", "suncc", etc]. I'm not sure how to do this with $CC or cc as you suggested.
