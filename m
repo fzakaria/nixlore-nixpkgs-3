@@ -1,95 +1,98 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] pythonPackages.pyev: move to python-modules/
-Date: Sun, 29 Oct 2017 15:14:14 +0000
-Message-ID: <30932.patch.140243639529@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] pythonPackages.llfuse: move to python-modules/
+Date: Sun, 29 Oct 2017 15:14:15 +0000
+Message-ID: <30932.patch.adac3e43fd27@nixpkgs.nixlore.dev>
 In-Reply-To: <30932@nixpkgs.nixlore.dev>
 References: <30932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/140243639529209db37f7c79c8c44dea1db90542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/adac3e43fd271dbb9c50cd2f9d42588b5b93e9bb
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyev/default.nix           | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 29 +------------------
- 2 files changed, 30 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyev/default.nix
+ .../python-modules/llfuse/default.nix         | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 29 ++---------------
+ 2 files changed, 34 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/llfuse/default.nix
 
-diff --git a/pkgs/development/python-modules/pyev/default.nix b/pkgs/development/python-modules/pyev/default.nix
+diff --git a/pkgs/development/python-modules/llfuse/default.nix b/pkgs/development/python-modules/llfuse/default.nix
 new file mode 100644
-index 000000000000..db06fedd68cc
+index 000000000000..7c907d1e5ef3
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyev/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, buildPythonPackage, libev }:
++++ b/pkgs/development/python-modules/llfuse/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchurl, buildPythonPackage, pkgconfig, pytest, fuse, attr, which
++, contextlib2
++}:
 +
 +buildPythonPackage rec {
-+  name = "pyev-0.9.0";
++  name = "llfuse-1.0";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/p/pyev/${name}.tar.gz";
-+    sha256 = "0rf603lc0s6zpa1nb25vhd8g4y337wg2wyz56i0agsdh7jchl0sx";
++    url = "mirror://pypi/l/llfuse/${name}.tar.bz2";
++    sha256 = "1li7q04ljrvwharw4fblcbfhvk6s0l3lnv8yqb4c22lcgbkiqlps";
 +  };
 +
-+  buildInputs = [ libev ];
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ pytest fuse attr which ];
 +
-+  libEvSharedLibrary =
-+    if !stdenv.isDarwin
-+    then "${libev}/lib/libev.so.4"
-+    else "${libev}/lib/libev.4.dylib";
++  propagatedBuildInputs = [ contextlib2 ];
 +
-+  postPatch = ''
-+    test -f "${libEvSharedLibrary}" || { echo "ERROR: File ${libEvSharedLibrary} does not exist, please fix nix expression for pyev"; exit 1; }
-+    sed -i -e "s|libev_dll_name = find_library(\"ev\")|libev_dll_name = \"${libEvSharedLibrary}\"|" setup.py
++  checkPhase = ''
++    py.test
 +  '';
 +
++  # FileNotFoundError: [Errno 2] No such file or directory: '/usr/bin'
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "Python bindings for libev";
-+    homepage = https://code.google.com/p/pyev/;
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.bjornfor ];
++    description = "Python bindings for the low-level FUSE API";
++    homepage = https://code.google.com/p/python-llfuse/;
++    license = licenses.lgpl2Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ bjornfor ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5b5071cab2d0..cb03a13f6e08 100644
+index cb03a13f6e08..d83ac0df11b0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16274,34 +16274,7 @@ in {
-     };
-   };
+@@ -10938,33 +10938,8 @@ in {
  
--
--  pyev = buildPythonPackage rec {
--    name = "pyev-0.9.0";
+   livereload = callPackage ../development/python-modules/livereload { };
+ 
+-  llfuse = buildPythonPackage rec {
+-    name = "llfuse-1.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pyev/${name}.tar.gz";
--      sha256 = "0rf603lc0s6zpa1nb25vhd8g4y337wg2wyz56i0agsdh7jchl0sx";
+-      url = "mirror://pypi/l/llfuse/${name}.tar.bz2";
+-      sha256 = "1li7q04ljrvwharw4fblcbfhvk6s0l3lnv8yqb4c22lcgbkiqlps";
 -    };
 -
--    buildInputs = [ pkgs.libev ];
+-    nativeBuildInputs = [ pkgs.pkgconfig ];
+-    buildInputs = with self; [ pytest pkgs.fuse pkgs.attr pkgs.which ];
 -
--    libEvSharedLibrary =
--      if !stdenv.isDarwin
--      then "${pkgs.libev}/lib/libev.so.4"
--      else "${pkgs.libev}/lib/libev.4.dylib";
+-    propagatedBuildInputs = with self; [ contextlib2 ];
 -
--    postPatch = ''
--      test -f "${libEvSharedLibrary}" || { echo "ERROR: File ${libEvSharedLibrary} does not exist, please fix nix expression for pyev"; exit 1; }
--      sed -i -e "s|libev_dll_name = find_library(\"ev\")|libev_dll_name = \"${libEvSharedLibrary}\"|" setup.py
+-    checkPhase = ''
+-      py.test
 -    '';
 -
+-    # FileNotFoundError: [Errno 2] No such file or directory: '/usr/bin'
+-    doCheck = false;
+-
 -    meta = {
--      description = "Python bindings for libev";
--      homepage = https://code.google.com/p/pyev/;
--      license = licenses.gpl3;
--      maintainers = [ maintainers.bjornfor ];
+-      description = "Python bindings for the low-level FUSE API";
+-      homepage = https://code.google.com/p/python-llfuse/;
+-      license = licenses.lgpl2Plus;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ bjornfor ];
 -    };
--  };
-+  pyev = callPackage ../development/python-modules/pyev { };
++  llfuse = callPackage ../development/python-modules/llfuse {
++    fuse = pkgs.fuse;  # use "real" fuse, not the python module
+   };
  
-   pyexcelerator = buildPythonPackage rec {
-     name = "pyexcelerator-${version}";
+   locustio = buildPythonPackage rec {
