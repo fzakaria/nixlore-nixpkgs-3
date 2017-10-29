@@ -1,45 +1,50 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/26] pythonpackages.rtslib_fb: Remove outdated package
-Date: Sun, 29 Oct 2017 08:03:03 +0000
-Message-ID: <30919.patch.2170a73d5c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/26] pythonpackages.targetcli_fb: Remove outdated package
+Date: Sun, 29 Oct 2017 08:03:04 +0000
+Message-ID: <30919.patch.cb7caad4e965@nixpkgs.nixlore.dev>
 In-Reply-To: <30919@nixpkgs.nixlore.dev>
 References: <30919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/2170a73d5c3a666790a0cb3bc128801b24c0f4a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/cb7caad4e96550f5ea88a412c6e9d4f848ae5413
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ----------------
- 1 file changed, 16 deletions(-)
+ pkgs/top-level/python-packages.nix | 21 ---------------------
+ 1 file changed, 21 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5e839de23989..9c0d4d4de31d 100644
+index 9c0d4d4de31d..e4ebf1813536 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18225,22 +18225,6 @@ in {
-     };
-   };
+@@ -19957,27 +19957,6 @@ in {
  
--  rtslib_fb = buildPythonPackage rec {
--    version = "2.1.fb43";
--    name = "rtslib-fb-${version}";
+   tabulate = callPackage ../development/python-modules/tabulate { };
+ 
+-  targetcli_fb = buildPythonPackage rec {
+-    version = "2.1.fb33";
+-    name = "targetcli-fb-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/agrover/rtslib-fb/archive/v${version}.tar.gz";
--      sha256 = "1b59vyy12g6rix9l2fxx0hjiq33shkb79v57gwffs57vh74wc53v";
+-      url = "https://github.com/agrover/targetcli-fb/archive/v${version}.tar.gz";
+-      sha256 = "1zcm0agdpf866020b43fl8zyyyzz6r74mn1sz4xpaa0pinpwjk42";
 -    };
 -
+-    propagatedBuildInputs = with self; [
+-      configshell_fb
+-      rtslib_fb
+-    ];
+-
 -    meta = {
--      description = "A Python object API for managing the Linux LIO kernel target";
--      homepage = "https://github.com/agrover/rtslib-fb";
+-      description = "A command shell for managing the Linux LIO kernel target";
+-      homepage = "https://github.com/agrover/targetcli-fb";
 -      platforms = platforms.linux;
 -    };
 -  };
 -
-   s3transfer = buildPythonPackage rec {
-     version = "0.1.10";
-     name = "s3transfer-${version}";
+   taskw = buildPythonPackage rec {
+     version = "1.0.3";
+     name = "taskw-${version}";
