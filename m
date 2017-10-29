@@ -1,52 +1,48 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/26] pythonpackages.pymacs: Remove package, does not seem to be maintained upstream
-Date: Sun, 29 Oct 2017 08:02:48 +0000
-Message-ID: <30919.patch.88683da1157e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/26] pythonpackages.ropemode: Remove outdated package, far behind upstream
+Date: Sun, 29 Oct 2017 08:02:49 +0000
+Message-ID: <30919.patch.d1144c05ec0e@nixpkgs.nixlore.dev>
 In-Reply-To: <30919@nixpkgs.nixlore.dev>
 References: <30919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/88683da1157ea23835a83bd4ee864aa882177c72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/d1144c05ec0e965915cbf18196342d3dc2de9084
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 23 -----------------------
- 1 file changed, 23 deletions(-)
+ pkgs/top-level/python-packages.nix | 19 -------------------
+ 1 file changed, 19 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1311e0491cd4..05374eb8c54c 100644
+index 05374eb8c54c..068b85668a41 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17006,29 +17006,6 @@ in {
-     };
+@@ -18206,25 +18206,6 @@ in {
+      };
    };
  
--  pymacs = buildPythonPackage rec {
--    version = "0.25";
--    name = "pymacs-${version}";
--    disabled = isPy3k || isPyPy;
+-  ropemode = buildPythonPackage rec {
+-    version = "0.2";
+-    name = "ropemode-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/pinard/Pymacs/tarball/v${version}";
--      name = "${name}.tar.gz";
--      sha256 = "1hmy76c5igm95rqbld7gvk0az24smvc8hplfwx2f5rhn6frj3p2i";
+-      url = "mirror://pypi/r/ropemode/${name}.tar.gz";
+-      sha256 = "0jw6h1wvk6wk0wknqdf7s9pw76m8472jv546lqdd88jbl2scgcjl";
 -    };
 -
--    configurePhase = "make";
+-    propagatedBuildInputs = with self; [ rope ];
 -
--    doCheck = false;
--
--    meta = {
--      description = "Emacs Lisp to Python interface";
--      homepage = http://pymacs.progiciels-bpi.ca;
--      license = licenses.gpl2;
--      maintainers = with maintainers; [ goibhniu ];
--    };
+-     meta = {
+-       description = "A plugin for performing python refactorings in emacs";
+-       homepage = http://rope.sf.net;
+-       maintainers = with maintainers; [ goibhniu ];
+-       license = licenses.gpl2;
+-     };
 -  };
 -
-   pypcap = callPackage ../development/python-modules/pypcap {};
+   ropper = callPackage ../development/python-modules/ropper { };
  
-   pyplatec = buildPythonPackage rec {
+   routes = buildPythonPackage rec {
