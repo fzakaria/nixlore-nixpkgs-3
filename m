@@ -1,53 +1,46 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/26] pythonpackages.configshell_fb: Remove outdated package
-Date: Sun, 29 Oct 2017 08:03:05 +0000
-Message-ID: <30919.patch.7d6a912bfeeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/26] pythonpackages.nose-selecttests: Remove outdated package
+Date: Sun, 29 Oct 2017 08:03:06 +0000
+Message-ID: <30919.patch.b2de5a9373d8@nixpkgs.nixlore.dev>
 In-Reply-To: <30919@nixpkgs.nixlore.dev>
 References: <30919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/7d6a912bfeeb37f62735c579cc1c8935dee14f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/b2de5a9373d890622eb44849626299ca29dd1370
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 24 ------------------------
- 1 file changed, 24 deletions(-)
+ pkgs/top-level/python-packages.nix | 17 -----------------
+ 1 file changed, 17 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e4ebf1813536..72cc1b282d19 100644
+index 72cc1b282d19..a637ef4e2184 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2981,30 +2981,6 @@ in {
-   });
+@@ -12467,23 +12467,6 @@ in {
  
+   nose-exclude = callPackage ../development/python-modules/nose-exclude { };
  
--  configshell_fb = buildPythonPackage rec {
--    version = "1.1.fb10";
--    name = "configshell-fb-${version}";
+-  nose-selecttests = buildPythonPackage rec {
+-    version = "0.4";
+-    name = "nose-selecttests-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/agrover/configshell-fb/archive/v${version}.tar.gz";
--      sha256 = "1dd87xvm98nk3jzybb041gjdahi2z9b53pwqhyxcfj4a91y82ndy";
+-      url = "mirror://pypi/n/nose-selecttests/${name}.zip";
+-      sha256 = "0lgrfgp3sq8xi8d9grrg0z8jsyk0wl8a3rxw31hb7vdncin5b7n5";
 -    };
 -
--    propagatedBuildInputs = with self; [
--      pyparsing
--      urwid
--    ];
--
--    # Fails on python 3 due to a None value where a string is expected
--    doCheck = !isPy3k;
+-    propagatedBuildInputs = with self; [ nose ];
 -
 -    meta = {
--      description = "A Python library for building configuration shells";
--      homepage = "https://github.com/agrover/configshell-fb";
--      platforms = platforms.linux;
+-      description = "Simple nose plugin that enables developers to run subset of collected tests to spare some waiting time for better things";
 -    };
 -  };
 -
-   confluent-kafka = callPackage ../development/python-modules/confluent-kafka {};
- 
-   construct = callPackage ../development/python-modules/construct {};
+-
+   nose2 = if isPy26 then null else (buildPythonPackage rec {
+     name = "nose2-0.5.0";
+     src = pkgs.fetchurl {
