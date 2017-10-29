@@ -1,42 +1,36 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] pythonPackages.pyusb: 1.0.0 -> 1.0.2
-Date: Sun, 29 Oct 2017 15:14:20 +0000
-Message-ID: <30932.patch.82ababbd8336@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] pythonPackages.usbtmc: 0.6 -> 0.8
+Date: Sun, 29 Oct 2017 15:14:21 +0000
+Message-ID: <30932.patch.ccc1f9a54066@nixpkgs.nixlore.dev>
 In-Reply-To: <30932@nixpkgs.nixlore.dev>
 References: <30932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/82ababbd833651d319e604091edc4d585f9035e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/ccc1f9a5406688e00100f9594e49a01c10a8dde1
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, fetchurl -> fetchPypi.
 ---
- pkgs/development/python-modules/pyusb/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/usbtmc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyusb/default.nix b/pkgs/development/python-modules/pyusb/default.nix
-index 0651192344ad..6ba6794bfd13 100644
---- a/pkgs/development/python-modules/pyusb/default.nix
-+++ b/pkgs/development/python-modules/pyusb/default.nix
-@@ -1,11 +1,13 @@
--{ stdenv, fetchurl, buildPythonPackage, libusb, libusb1 }:
-+{ stdenv, fetchPypi, buildPythonPackage, libusb, libusb1 }:
+diff --git a/pkgs/development/python-modules/usbtmc/default.nix b/pkgs/development/python-modules/usbtmc/default.nix
+index 3d1fa3be41fb..0c6842749073 100644
+--- a/pkgs/development/python-modules/usbtmc/default.nix
++++ b/pkgs/development/python-modules/usbtmc/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  name = "pyusb-1.0.0";
-+  pname = "pyusb";
-+  version = "1.0.2";
-+  name = "${pname}-${version}";
+   name = "usbtmc-${version}";
+-  version = "0.6";
++  version = "0.8";
  
--  src = fetchurl {
--    url = "https://pypi.python.org/packages/8a/19/66fb48a4905e472f5dfeda3a1bafac369fbf6d6fc5cf55b780864962652d/PyUSB-1.0.0.tar.gz";
--    sha256 = "0s2k4z06fapd5vp1gnrlf8a9sjpc03p9974lzw5k6ky39akzyd2v";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0qkk2jn270jwwl1x26hmdhb14m9kkbrzzwzizdjcl1a29b6756sf";
+   src = fetchurl {
+     url = "https://github.com/python-ivi/python-usbtmc/archive/v${version}.tar.gz";
+-    sha256 = "1wnw6ndc3s1i8zpbikz5zc40ijvpraqdb0xn8zmqlyn95xxfizw2";
++    sha256 = "14f4j77ljr45crnjwlp1dqbxwa45s20y2fpq5rg59r60w15al4yw";
    };
  
-   # Fix the USB backend library lookup
+   propagatedBuildInputs = [ pyusb ];
