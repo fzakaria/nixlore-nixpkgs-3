@@ -1,78 +1,60 @@
 From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bignums: init at various versions
-Date: Sun, 29 Oct 2017 18:08:36 +0000
-Message-ID: <30934.patch.29ffff27c6ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] coqPackages.math-classes: 1.0.6 -> 1.0.7
+Date: Sun, 29 Oct 2017 18:08:37 +0000
+Message-ID: <30934.patch.49c5a75cfbd8@nixpkgs.nixlore.dev>
 In-Reply-To: <30934@nixpkgs.nixlore.dev>
 References: <30934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30934/commits/29ffff27c6ce40a9fcc1057615895dedddd75e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30934/commits/49c5a75cfbd8cd4c84cf0b8b939ca4be42d26785
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bignums used to be part of the standard library of Coq.
-We provide a version for Coq 8.6, and one for Coq 8.7.
+This version introduces compatibility with Coq 8.7.
 ---
- .../coq-modules/bignums/default.nix           | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/coq-modules/bignums/default.nix
+ .../coq-modules/math-classes/default.nix      | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/bignums/default.nix b/pkgs/development/coq-modules/bignums/default.nix
-new file mode 100644
-index 000000000000..5762da66fedd
---- /dev/null
-+++ b/pkgs/development/coq-modules/bignums/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, coq }:
-+
-+let rev_and_sha = {
-+  "8.6" = {
-+    rev = "v8.6.0";
-+    sha256 = "0553pcsy21cyhmns6k9qggzb67az8kl31d0lwlnz08bsqswigzrj";
-+  };
-+  "8.7" = {
-+    rev = "V8.7.0";
-+    sha256 = "11c4sdmpd3l6jjl4v6k213z9fhrmmm1xnly3zmzam1wrrdif4ghl";
-+  };
-+};
-+in
-+
-+if ! (rev_and_sha ? "${coq.coq-version}") then
-+  throw "bignums is not available for Coq ${coq.coq-version}"
-+else with rev_and_sha."${coq.coq-version}";
-+
+diff --git a/pkgs/development/coq-modules/math-classes/default.nix b/pkgs/development/coq-modules/math-classes/default.nix
+index 0e7549623e7a..d045ec4223b2 100644
+--- a/pkgs/development/coq-modules/math-classes/default.nix
++++ b/pkgs/development/coq-modules/math-classes/default.nix
+@@ -1,21 +1,22 @@
+-{ stdenv, fetchurl, coq }:
++{ stdenv, fetchFromGitHub, coq, coqPackages }:
+ 
+-stdenv.mkDerivation {
+-  name = "coq${coq.coq-version}-math-classes-1.0.6";
++if ! stdenv.lib.versionAtLeast coq.coq-version "8.6" then
++  throw "Math-Classes requires Coq 8.6 or later."
++else
+ 
+-  src = fetchurl {
+-    url = https://github.com/math-classes/math-classes/archive/1.0.6.tar.gz;
+-    sha256 = "071hgjk4bz2ybci7dp2mw7xqmxmm2zph7kj28xcdg28iy796lf02";
+-  };
 +stdenv.mkDerivation rec {
 +
-+  name = "coq${coq.coq-version}-bignums";
-+
-+  src = fetchFromGitHub {
-+    owner = "coq";
-+    repo = "bignums";
-+    inherit rev sha256;
-+  };
-+
-+  buildInputs = [ coq.ocaml coq.camlp5 coq.findlib coq ];
-+
-+  installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
-+
-+  meta = with stdenv.lib; {
-+    license = licenses.lgpl2;
-+    platforms = coq.meta.platforms;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44369de22151..d3a8fdce4ebb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18606,6 +18606,7 @@ with pkgs;
-     coqPackages = self;
++  name = "coq${coq.coq-version}-math-classes-${version}";
++  version = "1.0.7";
  
-     autosubst = callPackage ../development/coq-modules/autosubst {};
-+    bignums = callPackage ../development/coq-modules/bignums {};
-     coq-ext-lib = callPackage ../development/coq-modules/coq-ext-lib {};
-     coquelicot = callPackage ../development/coq-modules/coquelicot {};
-     dpdgraph = callPackage ../development/coq-modules/dpdgraph {};
+-  # src = fetchFromGitHub {
+-  #   owner  = "math-classes";
+-  #   repo   = "math-classes";
+-  #   rev    = "1d426a08c2fbfd68bd1b3622fe8f31dd03712e6c";
+-  #   sha256 = "3kjc2wzb6n9hcqb2ijx2pckn8jk5g09crrb87yb4s9m0mrw79smr";
+-  # };
++  src = fetchFromGitHub {
++    owner = "math-classes";
++    repo = "math-classes";
++    rev = version;
++    sha256 = "0wgnczacvkb2pc3vjbni9bwjijfyd5jcdnyyjg8185hkf9zzabgi";
++  };
+ 
+-  buildInputs = [ coq ];
++  buildInputs = [ coq coqPackages.bignums ];
+   enableParallelBuilding = true;
+   installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
+ 
