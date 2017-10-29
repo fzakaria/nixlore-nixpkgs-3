@@ -1,40 +1,31 @@
-From: "Jon Banafato" <jon@jonafato.com>
+From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corebird: 1.6 -> 1.7.1
-Date: Sun, 29 Oct 2017 18:14:26 +0000
-Message-ID: <30935.patch.defebc885019@nixpkgs.nixlore.dev>
-In-Reply-To: <30935@nixpkgs.nixlore.dev>
-References: <30935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emojione: add fontconfig module
+Date: Sun, 29 Oct 2017 18:53:42 +0000
+Message-ID: <30936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30935/commits/defebc885019e0219f93ded13d7dc9528fbe77e6
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30936
+X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update corebird to the latest release.
----
- pkgs/applications/networking/corebird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+It add a new NixOS option to add emojjione's config to fontconfig. When enabled emoji characters are render with only one font –emojione– and not several as it is currently. It can be seen here: http://getemoji.com/
+###### Things done
 
-diff --git a/pkgs/applications/networking/corebird/default.nix b/pkgs/applications/networking/corebird/default.nix
-index 412335094ff3..54fc72fbfae4 100644
---- a/pkgs/applications/networking/corebird/default.nix
-+++ b/pkgs/applications/networking/corebird/default.nix
-@@ -3,14 +3,14 @@
- , glib_networking }:
- 
- stdenv.mkDerivation rec {
--  version = "1.6";
-+  version = "1.7.1";
-   name = "corebird-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "baedert";
-     repo = "corebird";
-     rev = version;
--    sha256 = "1bxjlamdy5d2j3xdahmxf6lwc7f6xdfxbzi712ppvh1dwggw654v";
-+    sha256 = "1g6wkzrl6j0mmgafpv0jpqa906s1x7p5hmiqdgs9qwm7q2wlwrqd";
-   };
- 
-   preConfigure = ''
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30936
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
