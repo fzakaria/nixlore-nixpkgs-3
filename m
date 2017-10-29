@@ -1,17 +1,33 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: remove $out/bin/__pycache__ in fixup phase
-Date: Sun, 29 Oct 2017 03:44:45 +0000
-Message-ID: <30915.c340235498@nixpkgs.nixlore.dev>
-In-Reply-To: <30915@nixpkgs.nixlore.dev>
-References: <30915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update nix-prefetch-git
+Date: Sun, 29 Oct 2017 04:02:41 +0000
+Message-ID: <30917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30915#issuecomment-340235498
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30917
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These files could be avoided in the first place by creating an environment variable called `$PYTHONDONTWRITEBYTECODE`.
+s/understand/understood/
 
-Maybe this is a better fix?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30917
+base-commit: 2ede55a37b1b6c93cd776ec4032458e656dfd70a
