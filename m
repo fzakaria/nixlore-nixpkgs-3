@@ -1,45 +1,50 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/26] pythonpackages.doxypy: Remove outdated package
-Date: Sun, 29 Oct 2017 08:02:57 +0000
-Message-ID: <30919.patch.1b55fc59228f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/26] pythonpackages.requests_oauth2: Remove dead package
+Date: Sun, 29 Oct 2017 08:02:58 +0000
+Message-ID: <30919.patch.495b099818a8@nixpkgs.nixlore.dev>
 In-Reply-To: <30919@nixpkgs.nixlore.dev>
 References: <30919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/1b55fc59228f23ac5aa3d50021332a93ac8c1ad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/495b099818a88f35f5df9248b34dc72a4793ffa4
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ----------------
- 1 file changed, 16 deletions(-)
+ pkgs/top-level/python-packages.nix | 21 ---------------------
+ 1 file changed, 21 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c8f33b87715e..c256c1d23c34 100644
+index c256c1d23c34..b5034a807396 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8371,22 +8371,6 @@ in {
+@@ -17762,27 +17762,6 @@ in {
      };
    };
  
--  doxypy = buildPythonPackage rec {
--    name = "doxypy-0.4.2";
+-  requests_oauth2 = buildPythonPackage rec {
+-    name = "requests-oauth2-0.1.1";
+-    # python3 does not support relative imports
+-    disabled = isPy3k;
 -
 -    src = pkgs.fetchurl {
--      url = "http://code.foosel.org/files/${name}.tar.gz";
--      sha256 = "1afmb30zmy7942b53qa5vd3js883wwqqls35n8xfb3rnj0qnll8g";
+-      url = https://github.com/maraujop/requests-oauth2/archive/0.1.1.tar.gz;
+-      sha256 = "1aij66qg9j5j4vzyh64nbg72y7pcafgjddxsi865racsay43xfqg";
 -    };
+-
+-    propagatedBuildInputs = with self; [ requests ];
+-    # no tests in tarball
+-    doCheck = false;
 -
 -    meta = {
--      homepage = http://code.foosel.org/doxypy;
--      description = "An input filter for Doxygen";
+-      description = "Python's Requests OAuth2 (Open Authentication) plugin";
+-      homepage = https://github.com/maraujop/requests-oauth2;
 -    };
--
--    doCheck = false;
 -  };
 -
+-
+   restview = callPackage ../development/python-modules/restview { };
  
-   dtopt = buildPythonPackage rec {
-     name = "dtopt-0.1";
+   readme = buildPythonPackage rec {
