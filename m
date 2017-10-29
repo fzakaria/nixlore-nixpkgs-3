@@ -1,15 +1,17 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix gitlab
-Date: Sun, 29 Oct 2017 23:13:23 +0000
-Message-ID: <30939.c340311140@nixpkgs.nixlore.dev>
-In-Reply-To: <30939@nixpkgs.nixlore.dev>
-References: <30939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua5_3: 5.3.0 -> 5.3.4
+Date: Sun, 29 Oct 2017 23:20:49 +0000
+Message-ID: <30928.r72714742@nixpkgs.nixlore.dev>
+In-Reply-To: <30928@nixpkgs.nixlore.dev>
+References: <30928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30939#issuecomment-340311140
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30928#pullrequestreview-72714742
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah as I said I updated the gitlab test (needs a lot of updating), but the gitlab service doesn't start in 30 min in qemu... bundle runs for a long time. I'll check back if I get it up.
+Approved.
+
+Reviewed-by: vyp <vyp@users.noreply.github.com>
