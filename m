@@ -1,53 +1,74 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/23] pythonPackages.nwdiag: move to python-modules/
-Date: Sun, 29 Oct 2017 15:14:05 +0000
-Message-ID: <30932.patch.afd4a17ee5ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/23] pythonPackages.Pyro: move to python-modules/
+Date: Sun, 29 Oct 2017 15:14:06 +0000
+Message-ID: <30932.patch.6de28d760ace@nixpkgs.nixlore.dev>
 In-Reply-To: <30932@nixpkgs.nixlore.dev>
 References: <30932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/afd4a17ee5abada65616b0f3566813c08b7c4376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/6de28d760acec6f664ad5f20d508594cd62a894c
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 24 +-----------------------
- 1 file changed, 1 insertion(+), 23 deletions(-)
+ .../python-modules/pyro/default.nix           | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +-----------------
+ 2 files changed, 20 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyro/default.nix
 
+diff --git a/pkgs/development/python-modules/pyro/default.nix b/pkgs/development/python-modules/pyro/default.nix
+new file mode 100644
+index 000000000000..dbad83bef7e7
+--- /dev/null
++++ b/pkgs/development/python-modules/pyro/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchurl, buildPythonPackage, isPy3k }:
++
++buildPythonPackage rec {
++  name = "Pyro-3.16";
++  disabled = isPy3k;
++
++  src = fetchurl {
++    url = "mirror://pypi/P/Pyro/${name}.tar.gz";
++    sha256 = "1bed508453ef7a7556b51424a58101af2349b662baab7e7331c5cb85dbe7e578";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Distributed object middleware for Python (IPC/RPC)";
++    homepage = http://pythonhosted.org/Pyro/;
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ bjornfor ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 625dfba69aa7..9b14717bd006 100644
+index 9b14717bd006..6359f3e16d8c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13012,29 +13012,7 @@ in {
+@@ -16818,23 +16818,7 @@ in {
+     };
+   });
  
-   numtraits = callPackage ../development/python-modules/numtraits { };
- 
--  nwdiag = buildPythonPackage rec {
--    name = "nwdiag-1.0.3";
+-  Pyro = buildPythonPackage (rec {
+-    name = "Pyro-3.16";
+-    disabled = isPy3k;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/n/nwdiag/${name}.tar.gz";
--      sha256 = "0n7ary1fngxk8bk15vabc8fhnmxlh098piciwaviwn7l4a5q1zys";
+-      url = "mirror://pypi/P/Pyro/${name}.tar.gz";
+-      sha256 = "1bed508453ef7a7556b51424a58101af2349b662baab7e7331c5cb85dbe7e578";
 -    };
--
--    buildInputs = with self; [ pep8 nose unittest2 docutils ];
--
--    propagatedBuildInputs = with self; [ blockdiag ];
--
--    # tests fail
--    doCheck = false;
 -
 -    meta = {
--      description = "Generate network-diagram image from spec-text file (similar to Graphviz)";
--      homepage = http://blockdiag.com/;
--      license = licenses.asl20;
--      platforms = platforms.linux;
+-      description = "Distributed object middleware for Python (IPC/RPC)";
+-      homepage = http://pythonhosted.org/Pyro/;
+-      license = licenses.mit;
+-      platforms = platforms.unix;
 -      maintainers = with maintainers; [ bjornfor ];
 -    };
--  };
-+  nwdiag = callPackage ../development/python-modules/nwdiag { };
+-  });
++  Pyro = callPackage ../development/python-modules/pyro { };
  
-   dynd = buildPythonPackage rec {
-     version = "0.7.2";
+   pyrsistent = buildPythonPackage (rec {
+     name = "pyrsistent-0.11.12";
