@@ -1,59 +1,58 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] pythonpackages.taskcoach: Remove outdated package, far behind upstream
-Date: Sun, 29 Oct 2017 08:02:51 +0000
-Message-ID: <30919.patch.8b8dd0926fe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] pythonpackages.ledger-autosync: Remove outdated package
+Date: Sun, 29 Oct 2017 08:02:52 +0000
+Message-ID: <30919.patch.e86b3a07d188@nixpkgs.nixlore.dev>
 In-Reply-To: <30919@nixpkgs.nixlore.dev>
 References: <30919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/8b8dd0926fe3f5ea8605813056264d4dea32ae06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/e86b3a07d188950f2c46af7c09df9ab16c6f4aed
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 30 ------------------------------
- 1 file changed, 30 deletions(-)
+ pkgs/top-level/python-packages.nix | 29 -----------------------------
+ 1 file changed, 29 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86db6ec7a289..c3e982e173c4 100644
+index c3e982e173c4..de172153208a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20169,36 +20169,6 @@ in {
+@@ -6186,35 +6186,6 @@ in {
      };
    };
  
--  taskcoach = buildPythonPackage rec {
--    name = "TaskCoach-1.3.22";
--    disabled = isPy3k;
--
+-  ledger-autosync = buildPythonPackage rec {
+-    name = "ledger-autosync-${version}";
+-    version = "0.2.3";
 -    src = pkgs.fetchurl {
--      url = "mirror://sourceforge/taskcoach/${name}.tar.gz";
--      sha256 = "1ddx56bqmh347synhgjq625ijv5hqflr0apxg0nl4jqdsqk1zmxh";
+-      url = "mirror://pypi/l/ledger-autosync/ledger-autosync-${version}.tar.gz";
+-      sha256 = "f19fa66e656309825887171d84a462e64676b1cc36b62e4dd8679ff63926a469";
 -    };
 -
--    propagatedBuildInputs = with self; [ wxPython ];
+-    propagatedBuildInputs = with self; [ ofxclient ];
 -
--    # I don't know why I need to add these libraries. Shouldn't they
--    # be part of wxPython?
--    postInstall = ''
--      libspaths=${with pkgs.xorg; pkgs.lib.makeLibraryPath [ libSM libXScrnSaver ]}
--      wrapProgram $out/bin/taskcoach.py \
--        --prefix LD_LIBRARY_PATH : $libspaths
--    '';
+-    buildInputs = with self; [
+-      mock
+-      nose
+-      # Used at runtime to translate ofx entries to the ledger
+-      # format. In fact, user could use either ledger or hledger.
+-      pkgs.which
+-      pkgs.ledger ];
 -
--    # error: invalid command 'test'
+-    # Tests are disable since they require hledger and python-ledger
 -    doCheck = false;
 -
 -    meta = {
--      homepage = http://taskcoach.org/;
--      description = "Todo manager to keep track of personal tasks and todo lists";
--      license = licenses.gpl3Plus;
--      broken = stdenv.isDarwin;
+-      homepage = https://gitlab.com/egh/ledger-autosync;
+-      description = "ledger-autosync is a program to pull down transactions from your bank and create ledger transactions for them";
+-      license = licenses.gpl3;
+-      maintainers = with maintainers; [ lewo ];
 -    };
 -  };
 -
-   taskw = buildPythonPackage rec {
-     version = "1.0.3";
-     name = "taskw-${version}";
+   libsexy = callPackage ../development/python-modules/libsexy {
+     libsexy = pkgs.libsexy;
+   };
