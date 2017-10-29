@@ -1,12 +1,12 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/26] pythonpackages.trac: Remove outdated package
-Date: Sun, 29 Oct 2017 08:03:01 +0000
-Message-ID: <30919.patch.938369861a7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/26] pythonpackages.redNotebook: Remove outdated package
+Date: Sun, 29 Oct 2017 08:03:02 +0000
+Message-ID: <30919.patch.33a56ef0a68c@nixpkgs.nixlore.dev>
 In-Reply-To: <30919@nixpkgs.nixlore.dev>
 References: <30919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/938369861a7fcf9bee1820753a9f8aadf4a52fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/33a56ef0a68cc06298556d866b24f1f2a8286639
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,36 +17,36 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 23 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d382e0d5b4b9..36e7c72b213f 100644
+index 36e7c72b213f..5e839de23989 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20355,29 +20355,6 @@ in {
+@@ -22963,29 +22963,6 @@ EOF
      };
    };
  
--  trac = buildPythonPackage {
--    name = "trac-1.0.1";
--    disabled = isPy3k;
+-
+-  redNotebook = buildPythonPackage rec {
+-    name = "rednotebook-1.8.1";
 -
 -    src = pkgs.fetchurl {
--      url = http://ftp.edgewall.com/pub/trac/Trac-1.0.1.tar.gz;
--      sha256 = "1nqa95fcnkpyq4jk6az7l7sqgm3b3pjq3bx1n7y4v3bad5jr1m4x";
+-      url = "mirror://sourceforge/rednotebook/${name}.tar.gz";
+-      sha256 = "00b7s4xpqpxsbzjvjx9qsx5d84m9pvn383c5di1nsfh35pig0rzn";
 -    };
 -
--    # couple of failing tests
+-    # no tests available
 -    doCheck = false;
 -
--    PYTHON_EGG_CACHE = "`pwd`/.egg-cache";
--
--    propagatedBuildInputs = with self; [ genshi ];
+-    propagatedBuildInputs = with self; [ pygtk pywebkitgtk pyyaml chardet ];
 -
 -    meta = {
--      description = "Enhanced wiki and issue tracking system for software development projects";
--
--      license = "BSD";
+-      homepage = http://rednotebook.sourceforge.net/index.html;
+-      description = "A modern journal that includes a calendar navigation, customizable templates, export functionality and word clouds";
+-      license = licenses.gpl2;
+-      maintainers = with maintainers; [ tstrobel ];
 -    };
 -  };
 -
-   traits = buildPythonPackage rec {
-     name = "traits-${version}";
-     version = "4.5.0";
+-
+   uncertainties = callPackage ../development/python-modules/uncertainties { };
+ 
+   funcy = buildPythonPackage rec {
