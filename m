@@ -1,80 +1,108 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] pythonPackages.dpkt: move to python-modules/
-Date: Sun, 29 Oct 2017 15:14:03 +0000
-Message-ID: <30932.patch.34dbc6c01cc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] pythonPackages.gevent: move to python-modules/
+Date: Sun, 29 Oct 2017 15:14:04 +0000
+Message-ID: <30932.patch.9e76c950a70f@nixpkgs.nixlore.dev>
 In-Reply-To: <30932@nixpkgs.nixlore.dev>
 References: <30932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/34dbc6c01cc0adb64f2e825032ba63e8670c113b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/9e76c950a70f0482abe10b9a34ce43edfae5031a
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dpkt/default.nix           | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +-----------------
- 2 files changed, 23 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/dpkt/default.nix
+ .../python-modules/gevent/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 35 +-----------------
+ 2 files changed, 37 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gevent/default.nix
 
-diff --git a/pkgs/development/python-modules/dpkt/default.nix b/pkgs/development/python-modules/dpkt/default.nix
+diff --git a/pkgs/development/python-modules/gevent/default.nix b/pkgs/development/python-modules/gevent/default.nix
 new file mode 100644
-index 000000000000..87b5bd6b8128
+index 000000000000..8a3d3b3d09b7
 --- /dev/null
-+++ b/pkgs/development/python-modules/dpkt/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl, buildPythonPackage, isPy3k }:
++++ b/pkgs/development/python-modules/gevent/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchurl, buildPythonPackage, isPyPy, python, libev, greenlet }:
 +
 +buildPythonPackage rec {
-+  name = "dpkt-1.8";
-+  disabled = isPy3k;
++  name = "gevent-1.1.2";
 +
 +  src = fetchurl {
-+    url = "https://dpkt.googlecode.com/files/${name}.tar.gz";
-+    sha256 = "01q5prynymaqyfsfi2296xncicdpid2hs3yyasim8iigvkwy4vf5";
++    url = "mirror://pypi/g/gevent/${name}.tar.gz";
++    sha256 = "cb15cf73d69a2eeefed330858f09634e2c50bf46da9f9e7635730fcfb872c02c";
 +  };
 +
-+  # error: invalid command 'test'
++  # Why do we have this patch?
++  postPatch = ''
++    substituteInPlace libev/ev.c --replace \
++      "ecb_inline void ecb_unreachable (void) ecb_noreturn" \
++      "ecb_inline ecb_noreturn void ecb_unreachable (void)"
++  '';
++
++  buildInputs = [ libev ];
++  propagatedBuildInputs = stdenv.lib.optionals (!isPyPy) [ greenlet ];
++
++  checkPhase = ''
++    cd greentest
++    ${python.interpreter} testrunner.py
++  '';
++
++  # Bunch of failures.
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Fast, simple packet creation / parsing, with definitions for the basic TCP/IP protocols";
-+    homepage = https://code.google.com/p/dpkt/;
-+    license = licenses.bsd3;
++    description = "Coroutine-based networking library";
++    homepage = http://www.gevent.org/;
++    license = licenses.mit;
++    platforms = platforms.unix;
 +    maintainers = with maintainers; [ bjornfor ];
-+    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bfaae8485a38..02b4239349c3 100644
+index 02b4239349c3..625dfba69aa7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4906,26 +4906,7 @@ in {
+@@ -9445,40 +9445,7 @@ in {
      };
    };
  
--  dpkt = buildPythonPackage rec {
--    name = "dpkt-1.8";
--    disabled = isPy3k;
+-  gevent = buildPythonPackage rec {
+-    name = "gevent-1.1.2";
 -
 -    src = pkgs.fetchurl {
--      url = "https://dpkt.googlecode.com/files/${name}.tar.gz";
--      sha256 = "01q5prynymaqyfsfi2296xncicdpid2hs3yyasim8iigvkwy4vf5";
+-      url = "mirror://pypi/g/gevent/${name}.tar.gz";
+-      sha256 = "cb15cf73d69a2eeefed330858f09634e2c50bf46da9f9e7635730fcfb872c02c";
 -    };
 -
--    # error: invalid command 'test'
+-    # Why do we have this patch?
+-    postPatch = ''
+-      substituteInPlace libev/ev.c --replace \
+-        "ecb_inline void ecb_unreachable (void) ecb_noreturn" \
+-        "ecb_inline ecb_noreturn void ecb_unreachable (void)"
+-    '';
+-
+-    buildInputs = with self; [ pkgs.libev ];
+-    propagatedBuildInputs = with self; optionals (!isPyPy) [ greenlet ];
+-
+-    checkPhase = ''
+-      cd greentest
+-      ${python.interpreter} testrunner.py
+-    '';
+-
+-    # Bunch of failures.
 -    doCheck = false;
 -
 -    meta = {
--      description = "Fast, simple packet creation / parsing, with definitions for the basic TCP/IP protocols";
--      homepage = https://code.google.com/p/dpkt/;
--      license = licenses.bsd3;
+-      description = "Coroutine-based networking library";
+-      homepage = http://www.gevent.org/;
+-      license = licenses.mit;
+-      platforms = platforms.unix;
 -      maintainers = with maintainers; [ bjornfor ];
--      platforms = platforms.all;
 -    };
 -  };
-+  dpkt = callPackage ../development/python-modules/dpkt {};
++  gevent = callPackage ../development/python-modules/gevent { };
  
-   urllib3 = callPackage ../development/python-modules/urllib3 {};
- 
+   geventhttpclient = buildPythonPackage rec {
+     name = "geventhttpclient-${version}";
