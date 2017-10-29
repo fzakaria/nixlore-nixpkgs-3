@@ -1,23 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "fmthoma" <fmthoma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: clang support
-Date: Sun, 29 Oct 2017 11:53:33 +0000
-Message-ID: <30918.rc147578637@nixpkgs.nixlore.dev>
-In-Reply-To: <30918.rc147571795@nixpkgs.nixlore.dev>
-References: <30918@nixpkgs.nixlore.dev> <30918.rc147571795@nixpkgs.nixlore.dev>
+Subject: Re: dmenu: Build fails on 17.09
+Date: Sun, 29 Oct 2017 11:58:38 +0000
+Message-ID: <30924.c340256785@nixpkgs.nixlore.dev>
+In-Reply-To: <30924@nixpkgs.nixlore.dev>
+References: <30924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30918#discussion_r147578637
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30924#issuecomment-340256785
+X-GitHub-Login: fmthoma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
-> @@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
->      sha256 = "1lygz07va6hsv2vlx9zwz5d2n81rxsdhmh0pqxgj8n1bvb1rp0qw";
->    };
->  
-> +  makeFlags = concatStringsSep " " (
-> +    optional (compiler != null) "compiler=${compiler}" ++
-
-ah, nevermind the comment then.
+@pbogdan Ouch, you're right. I completely forgot that I have some overrides defined for `dmenu`. Feeling embarrassed... But thanks for pointing this out!
