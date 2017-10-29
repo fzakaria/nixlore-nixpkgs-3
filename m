@@ -1,76 +1,34 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulnix: 1.2.2 -> 1.3.4
-Date: Sun, 29 Oct 2017 14:54:00 +0000
-Message-ID: <30931.patch.afc66e121d12@nixpkgs.nixlore.dev>
-In-Reply-To: <30931@nixpkgs.nixlore.dev>
-References: <30931@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] Move my python packages to python-modules/
+Date: Sun, 29 Oct 2017 15:13:58 +0000
+Message-ID: <30932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30931/commits/afc66e121d124a2229b56aa37102034136c70f7e
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build needs the ZODB fix in PR #30925 to succeed.
----
- lib/maintainers.nix                    |  1 +
- pkgs/tools/security/vulnix/default.nix | 14 +++++++-------
- 2 files changed, 8 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Easier maintenance.
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 29b7b589fefb..7c3a845c00c9 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -116,6 +116,7 @@
-   christopherpoole = "Christopher Mark Poole <mail@christopherpoole.net>";
-   ciil = "Simon Lackerbauer <simon@lackerbauer.com>";
-   ckampka = "Christian Kampka <christian@kampka.net>";
-+  ckauhaus = "Christian Kauhaus <christian@kauhaus.de>";
-   cko = "Christine Koppelt <christine.koppelt@gmail.com>";
-   cleverca22 = "Michael Bishop <cleverca22@gmail.com>";
-   cmcdragonkai = "Roger Qiu <roger.qiu@matrix.ai>";
-diff --git a/pkgs/tools/security/vulnix/default.nix b/pkgs/tools/security/vulnix/default.nix
-index 1beb2268fc6c..c86891d8ccd8 100644
---- a/pkgs/tools/security/vulnix/default.nix
-+++ b/pkgs/tools/security/vulnix/default.nix
-@@ -3,19 +3,15 @@
- pythonPackages.buildPythonApplication rec {
-   name = "${pname}-${version}";
-   pname = "vulnix";
--  version = "1.2.2";
-+  version = "1.3.4";
- 
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "1ia9plziwach0bxnlcd33q30kcsf8sv0nf2jc78gsmrqnxjabr12";
-+    sha256 = "1js1i86pgkkqc9yzp1rck7rmaz79klv4048r9z7v56fam0a6sg05";
-   };
- 
-   buildInputs = with pythonPackages; [ flake8 pytest pytestcov ];
- 
--  postPatch = ''
--    sed -i -e 's/==\([^=]\+\)/>=\1/g' setup.py
--  '';
--
-   propagatedBuildInputs = [
-     nix
-   ] ++ (with pythonPackages; [
-@@ -27,12 +23,16 @@ pythonPackages.buildPythonApplication rec {
-     zodb
-   ]);
- 
-+  postPatch = ''
-+    sed -i -e 's/==\([^=]\+\)/>=\1/g' setup.py
-+  '';
-+
-   checkPhase = "py.test";
- 
-   meta = with stdenv.lib; {
-     description = "NixOS vulnerability scanner";
-     homepage = https://github.com/flyingcircusio/vulnix;
-     license = licenses.bsd2;
--    maintainers = with maintainers; [ plumps ];
-+    maintainers = with maintainers; [ ckauhaus plumps ];
-   };
- }
+Also, I'm adding a few package updates here too, which I feel are safe.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30932
+base-commit: af65f13e6803a97373cc3e749f64a77a83aa6d7f
