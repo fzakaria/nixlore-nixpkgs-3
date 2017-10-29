@@ -1,38 +1,42 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] pythonPackages.construct: 2.8.10 -> 2.8.16
-Date: Sun, 29 Oct 2017 15:14:17 +0000
-Message-ID: <30932.patch.454ad93a358a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] pythonPackages.pycollada: 0.4.1 -> 0.5
+Date: Sun, 29 Oct 2017 15:14:18 +0000
+Message-ID: <30932.patch.5065f0f258b4@nixpkgs.nixlore.dev>
 In-Reply-To: <30932@nixpkgs.nixlore.dev>
 References: <30932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/454ad93a358a99e2c1c9dd7c45fd0568f93fad85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/5065f0f258b4d91a2a05bfbb7695f499e5f76de8
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* fetchurl -> fetchPypi
 ---
- pkgs/development/python-modules/construct/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/pycollada/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/construct/default.nix b/pkgs/development/python-modules/construct/default.nix
-index 1845d7ec94f7..9d8e61d1f450 100644
---- a/pkgs/development/python-modules/construct/default.nix
-+++ b/pkgs/development/python-modules/construct/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pycollada/default.nix b/pkgs/development/python-modules/pycollada/default.nix
+index fec32b86aaf3..948d9741bd8b 100644
+--- a/pkgs/development/python-modules/pycollada/default.nix
++++ b/pkgs/development/python-modules/pycollada/default.nix
+@@ -1,11 +1,13 @@
+-{ stdenv, fetchurl, buildPythonPackage, numpy, isPy3k, dateutil, dateutil_1_5 }:
++{ stdenv, fetchPypi, buildPythonPackage, numpy, isPy3k, dateutil, dateutil_1_5 }:
  
  buildPythonPackage rec {
-   name = "construct-${version}";
--  version = "2.8.10";
-+  version = "2.8.16";
+-  name = "pycollada-0.4.1";
++  pname = "pycollada";
++  version = "0.5";
++  name = "${pname}-${version}";
  
-   src = fetchFromGitHub {
-     owner = "construct";
-     repo = "construct";
-     rev = "v${version}";
--    sha256 = "1xfmmc5pihn3ql9f7blrciy06y2bwczqvkbcpvh96dmgqwc3wys3";
-+    sha256 = "0lzz1dy419n254qccch7yx4nkpwd0fsyjhnsnaf6ysgwzqxxv63j";
+-  src = fetchurl {
+-    url = "mirror://pypi/p/pycollada/${name}.tar.gz";
+-    sha256 = "0i50lh98550pwr95zgzrgiqzsspm09wl52xlv83y5nrsz4mblylv";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1g96maw2c25l4i3ks51784h33zf7s18vrn6iyz4ca34iy4sl7yq9";
    };
  
-   propagatedBuildInputs = [ six ];
+   buildInputs = [ numpy ] ++ (if isPy3k then [dateutil] else [dateutil_1_5]);
