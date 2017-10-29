@@ -1,17 +1,15 @@
-From: "casey" <casey@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: remove $out/bin/__pycache__ in fixup phase
-Date: Sun, 29 Oct 2017 07:15:23 +0000
-Message-ID: <30915.c340242482@nixpkgs.nixlore.dev>
-In-Reply-To: <30915@nixpkgs.nixlore.dev>
-References: <30915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chez: 9.4 -> 9.5
+Date: Sun, 29 Oct 2017 07:19:07 +0000
+Message-ID: <30914.c340242621@nixpkgs.nixlore.dev>
+In-Reply-To: <30914@nixpkgs.nixlore.dev>
+References: <30914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30915#issuecomment-340242482
-X-GitHub-Login: casey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30914#issuecomment-340242621
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My concern with that is that we actually want `.pyc` files for libraries, since they speed up execution. (They also speed up execution for binaries, but they shouldn't be in `bin`.)
-
-Happy to do it with an environment variable though, if that's not a concern.
+@GrahamcOfBorg chez
