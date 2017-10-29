@@ -1,50 +1,53 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/26] pythonpackages.targetcli_fb: Remove outdated package
-Date: Sun, 29 Oct 2017 08:03:04 +0000
-Message-ID: <30919.patch.cb7caad4e965@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/26] pythonpackages.configshell_fb: Remove outdated package
+Date: Sun, 29 Oct 2017 08:03:05 +0000
+Message-ID: <30919.patch.7d6a912bfeeb@nixpkgs.nixlore.dev>
 In-Reply-To: <30919@nixpkgs.nixlore.dev>
 References: <30919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/cb7caad4e96550f5ea88a412c6e9d4f848ae5413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/7d6a912bfeeb37f62735c579cc1c8935dee14f3b
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 21 ---------------------
- 1 file changed, 21 deletions(-)
+ pkgs/top-level/python-packages.nix | 24 ------------------------
+ 1 file changed, 24 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c0d4d4de31d..e4ebf1813536 100644
+index e4ebf1813536..72cc1b282d19 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19957,27 +19957,6 @@ in {
+@@ -2981,30 +2981,6 @@ in {
+   });
  
-   tabulate = callPackage ../development/python-modules/tabulate { };
  
--  targetcli_fb = buildPythonPackage rec {
--    version = "2.1.fb33";
--    name = "targetcli-fb-${version}";
+-  configshell_fb = buildPythonPackage rec {
+-    version = "1.1.fb10";
+-    name = "configshell-fb-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/agrover/targetcli-fb/archive/v${version}.tar.gz";
--      sha256 = "1zcm0agdpf866020b43fl8zyyyzz6r74mn1sz4xpaa0pinpwjk42";
+-      url = "https://github.com/agrover/configshell-fb/archive/v${version}.tar.gz";
+-      sha256 = "1dd87xvm98nk3jzybb041gjdahi2z9b53pwqhyxcfj4a91y82ndy";
 -    };
 -
 -    propagatedBuildInputs = with self; [
--      configshell_fb
--      rtslib_fb
+-      pyparsing
+-      urwid
 -    ];
 -
+-    # Fails on python 3 due to a None value where a string is expected
+-    doCheck = !isPy3k;
+-
 -    meta = {
--      description = "A command shell for managing the Linux LIO kernel target";
--      homepage = "https://github.com/agrover/targetcli-fb";
+-      description = "A Python library for building configuration shells";
+-      homepage = "https://github.com/agrover/configshell-fb";
 -      platforms = platforms.linux;
 -    };
 -  };
 -
-   taskw = buildPythonPackage rec {
-     version = "1.0.3";
-     name = "taskw-${version}";
+   confluent-kafka = callPackage ../development/python-modules/confluent-kafka {};
+ 
+   construct = callPackage ../development/python-modules/construct {};
