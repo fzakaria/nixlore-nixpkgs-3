@@ -1,15 +1,15 @@
-From: "roastiek" <roastiek@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_LibreOffice_doesn=E2=80=99t_see_installed_Aspell_dictionari?= =?utf-8?q?es?=
-Date: Sun, 29 Oct 2017 13:46:41 +0000
-Message-ID: <30920.c340263507@nixpkgs.nixlore.dev>
-In-Reply-To: <30920@nixpkgs.nixlore.dev>
-References: <30920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update bpython to 0.17
+Date: Sun, 29 Oct 2017 14:16:48 +0000
+Message-ID: <30922.merged.1509286608@nixpkgs.nixlore.dev>
+In-Reply-To: <30922@nixpkgs.nixlore.dev>
+References: <30922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30920#issuecomment-340263507
-X-GitHub-Login: roastiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30922
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first look, LibreOffice supports only dictionaries for hunspell. Aspell is not even in LibbreOffice dependencies.
+Merged into master as d6532711a122c3277f65c6522c9bf9f4067176c2.
