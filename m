@@ -1,77 +1,95 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] pythonPackages.usbtmc: move to python-modules/
-Date: Sun, 29 Oct 2017 15:14:13 +0000
-Message-ID: <30932.patch.05bf2bdba12c@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] pythonPackages.pyev: move to python-modules/
+Date: Sun, 29 Oct 2017 15:14:14 +0000
+Message-ID: <30932.patch.140243639529@nixpkgs.nixlore.dev>
 In-Reply-To: <30932@nixpkgs.nixlore.dev>
 References: <30932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/05bf2bdba12c7d0870706e1424ffd6a36b26bd84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/140243639529209db37f7c79c8c44dea1db90542
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/usbtmc/default.nix         | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +------------------
- 2 files changed, 21 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/usbtmc/default.nix
+ .../python-modules/pyev/default.nix           | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 29 +------------------
+ 2 files changed, 30 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyev/default.nix
 
-diff --git a/pkgs/development/python-modules/usbtmc/default.nix b/pkgs/development/python-modules/usbtmc/default.nix
+diff --git a/pkgs/development/python-modules/pyev/default.nix b/pkgs/development/python-modules/pyev/default.nix
 new file mode 100644
-index 000000000000..3d1fa3be41fb
+index 000000000000..db06fedd68cc
 --- /dev/null
-+++ b/pkgs/development/python-modules/usbtmc/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchurl, buildPythonPackage, pyusb }:
++++ b/pkgs/development/python-modules/pyev/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, buildPythonPackage, libev }:
 +
 +buildPythonPackage rec {
-+  name = "usbtmc-${version}";
-+  version = "0.6";
++  name = "pyev-0.9.0";
 +
 +  src = fetchurl {
-+    url = "https://github.com/python-ivi/python-usbtmc/archive/v${version}.tar.gz";
-+    sha256 = "1wnw6ndc3s1i8zpbikz5zc40ijvpraqdb0xn8zmqlyn95xxfizw2";
++    url = "mirror://pypi/p/pyev/${name}.tar.gz";
++    sha256 = "0rf603lc0s6zpa1nb25vhd8g4y337wg2wyz56i0agsdh7jchl0sx";
 +  };
 +
-+  propagatedBuildInputs = [ pyusb ];
++  buildInputs = [ libev ];
++
++  libEvSharedLibrary =
++    if !stdenv.isDarwin
++    then "${libev}/lib/libev.so.4"
++    else "${libev}/lib/libev.4.dylib";
++
++  postPatch = ''
++    test -f "${libEvSharedLibrary}" || { echo "ERROR: File ${libEvSharedLibrary} does not exist, please fix nix expression for pyev"; exit 1; }
++    sed -i -e "s|libev_dll_name = find_library(\"ev\")|libev_dll_name = \"${libEvSharedLibrary}\"|" setup.py
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Python implementation of the USBTMC instrument control protocol";
-+    homepage = http://alexforencich.com/wiki/en/python-usbtmc/start;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ bjornfor ];
++    description = "Python bindings for libev";
++    homepage = https://code.google.com/p/pyev/;
++    license = licenses.gpl3;
++    maintainers = [ maintainers.bjornfor ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2f7e51ee1179..5b5071cab2d0 100644
+index 5b5071cab2d0..cb03a13f6e08 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22839,25 +22839,7 @@ EOF
+@@ -16274,34 +16274,7 @@ in {
      };
    };
  
 -
--  usbtmc = buildPythonPackage rec {
--    name = "usbtmc-${version}";
--    version = "0.6";
+-  pyev = buildPythonPackage rec {
+-    name = "pyev-0.9.0";
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/python-ivi/python-usbtmc/archive/v${version}.tar.gz";
--      sha256 = "1wnw6ndc3s1i8zpbikz5zc40ijvpraqdb0xn8zmqlyn95xxfizw2";
+-      url = "mirror://pypi/p/pyev/${name}.tar.gz";
+-      sha256 = "0rf603lc0s6zpa1nb25vhd8g4y337wg2wyz56i0agsdh7jchl0sx";
 -    };
 -
--    propagatedBuildInputs = with self; [ pyusb ];
+-    buildInputs = [ pkgs.libev ];
+-
+-    libEvSharedLibrary =
+-      if !stdenv.isDarwin
+-      then "${pkgs.libev}/lib/libev.so.4"
+-      else "${pkgs.libev}/lib/libev.4.dylib";
+-
+-    postPatch = ''
+-      test -f "${libEvSharedLibrary}" || { echo "ERROR: File ${libEvSharedLibrary} does not exist, please fix nix expression for pyev"; exit 1; }
+-      sed -i -e "s|libev_dll_name = find_library(\"ev\")|libev_dll_name = \"${libEvSharedLibrary}\"|" setup.py
+-    '';
 -
 -    meta = {
--      description = "Python implementation of the USBTMC instrument control protocol";
--      homepage = http://alexforencich.com/wiki/en/python-usbtmc/start;
--      license = licenses.mit;
--      maintainers = with maintainers; [ bjornfor ];
+-      description = "Python bindings for libev";
+-      homepage = https://code.google.com/p/pyev/;
+-      license = licenses.gpl3;
+-      maintainers = [ maintainers.bjornfor ];
 -    };
 -  };
-+  usbtmc = callPackage ../development/python-modules/usbtmc {};
++  pyev = callPackage ../development/python-modules/pyev { };
  
-   txgithub = buildPythonPackage rec {
-     name = "${pname}-${version}";
+   pyexcelerator = buildPythonPackage rec {
+     name = "pyexcelerator-${version}";
