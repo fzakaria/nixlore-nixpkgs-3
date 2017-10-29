@@ -1,49 +1,38 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] pythonPackages.autopep8: 1.0.4 -> 1.3.3
-Date: Sun, 29 Oct 2017 15:14:16 +0000
-Message-ID: <30932.patch.41b89d15779c@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] pythonPackages.construct: 2.8.10 -> 2.8.16
+Date: Sun, 29 Oct 2017 15:14:17 +0000
+Message-ID: <30932.patch.454ad93a358a@nixpkgs.nixlore.dev>
 In-Reply-To: <30932@nixpkgs.nixlore.dev>
 References: <30932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/41b89d15779c74e9a705841c0bb54f375575ca27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/454ad93a358a99e2c1c9dd7c45fd0568f93fad85
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pep8 package is renamed to pycodestyle and autopep8 references the
-new name.
-
-(Also, fetchurl -> fetchPypi.)
 ---
- .../python-modules/autopep8/default.nix            | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/construct/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
-index 6dc091624c50..06ad939cfa8b 100644
---- a/pkgs/development/python-modules/autopep8/default.nix
-+++ b/pkgs/development/python-modules/autopep8/default.nix
-@@ -1,14 +1,16 @@
--{ stdenv, fetchurl, buildPythonPackage, pep8 }:
-+{ stdenv, fetchPypi, buildPythonPackage, pycodestyle }:
+diff --git a/pkgs/development/python-modules/construct/default.nix b/pkgs/development/python-modules/construct/default.nix
+index 1845d7ec94f7..9d8e61d1f450 100644
+--- a/pkgs/development/python-modules/construct/default.nix
++++ b/pkgs/development/python-modules/construct/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
--  name = "autopep8-1.0.4";
-+  pname = "autopep8";
-+  version = "1.3.3";
-+  name = "${pname}-${version}";
+   name = "construct-${version}";
+-  version = "2.8.10";
++  version = "2.8.16";
  
--  src = fetchurl {
--    url = "mirror://pypi/a/autopep8/${name}.tar.gz";
--    sha256 = "17lydqm8y9a5qadp6iifxrb5mb0g9fr1vxn5qy1fjpyhazxaw8n1";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0c1gl648g2xnz3j0rsp71ld4i32zlglmqjvqf4q8r08jp3zpny7z";
+   src = fetchFromGitHub {
+     owner = "construct";
+     repo = "construct";
+     rev = "v${version}";
+-    sha256 = "1xfmmc5pihn3ql9f7blrciy06y2bwczqvkbcpvh96dmgqwc3wys3";
++    sha256 = "0lzz1dy419n254qccch7yx4nkpwd0fsyjhnsnaf6ysgwzqxxv63j";
    };
  
--  propagatedBuildInputs = [ pep8 ];
-+  propagatedBuildInputs = [ pycodestyle ];
- 
-   # One test fails:
-   # FAIL: test_recursive_should_not_crash_on_unicode_filename (test.test_autopep8.CommandLineTests)
+   propagatedBuildInputs = [ six ];
