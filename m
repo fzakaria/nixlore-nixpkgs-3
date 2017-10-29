@@ -1,36 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: 4.8.1 -> 4.8.2; apply XSAs
-Date: Sun, 29 Oct 2017 09:51:44 +0000
-Message-ID: <30896.c340249763@nixpkgs.nixlore.dev>
-In-Reply-To: <30896@nixpkgs.nixlore.dev>
-References: <30896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vdirsyncer: added requests_oauthlib to propagatedBuildInputs
+Date: Sun, 29 Oct 2017 10:02:42 +0000
+Message-ID: <30921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30896#issuecomment-340249763
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30921
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah let’s apply them. we do or will run qemu on arm. Thanks for taking a
-look!
-On Sun, Oct 29, 2017 at 10:48 michalpalka <notifications@github.com> wrote:
+###### Motivation for this change
 
-> Thanks a lot @NeQuissimus <https://github.com/nequissimus> 👍
->
-> Some comments:
->
->    - We might not need XSA-233, because we are using oxenstored
->    - Similarly, XSA-235 and XSA-245 seem to only affect ARM
->
-> It's probably a good idea to apply them anyway. What would you say
-> @grahamc <https://github.com/grahamc>?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/30896#issuecomment-340249538>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAErrIhDUZcR2HWpNZKtcsV6KHgeIPsrks5sxEn0gaJpZM4QJ9aH>
-> .
->
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30921
+base-commit: 0b93dbe9d63895e1ba845bc15dcd5f107958097a
