@@ -1,33 +1,39 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mupdf: correct license meta information
-Date: Sun, 29 Oct 2017 16:20:59 +0000
-Message-ID: <30933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mupdf: correct license meta information
+Date: Sun, 29 Oct 2017 16:21:00 +0000
+Message-ID: <30933.patch.3afcba3e0a92@nixpkgs.nixlore.dev>
+In-Reply-To: <30933@nixpkgs.nixlore.dev>
+References: <30933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30933/commits/3afcba3e0a92522e42d3243df9235c30de4889e6
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The website of MuPDF says that MuPDF is licensed under the terms of the GNU
+Affero General Public License. However, I didn't see which version of that
+license they mean.
 
-The license stated in the Nix file, GPL >= 3, is not the license which MuPDF is really distributed under. It's AGPL >= 3.
+A clear statement that MuPDF is licensed under the terms of AGPL >= 3 is
+included in the README file of their Git repository:
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+    git://git.ghostscript.com/mupdf.git
 ---
+ pkgs/applications/misc/mupdf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30933
-base-commit: 91d3da04ad1999953e7e89baf73aedd3730d4b8e
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index a111e76df0c2..b50d99466f89 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -103,7 +103,7 @@ stdenv.mkDerivation rec {
+     homepage = http://mupdf.com;
+     repositories.git = git://git.ghostscript.com/mupdf.git;
+     description = "Lightweight PDF, XPS, and E-book viewer and toolkit written in portable C";
+-    license = licenses.gpl3Plus;
++    license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ viric vrthra fpletz ];
+     platforms = platforms.linux;
+   };
