@@ -1,92 +1,84 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] pythonPackages.construct: move to python-modules/
-Date: Sun, 29 Oct 2017 15:14:01 +0000
-Message-ID: <30932.patch.0bc9f75dc164@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] pythonPackages.pycollada: move to python-modules/
+Date: Sun, 29 Oct 2017 15:14:02 +0000
+Message-ID: <30932.patch.95f29282fb57@nixpkgs.nixlore.dev>
 In-Reply-To: <30932@nixpkgs.nixlore.dev>
 References: <30932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/0bc9f75dc16442abab86abcbab67dfe885378f95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/95f29282fb57060adc8f7083ad0b4e3348ddf643
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/construct/default.nix      | 27 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +------------------
- 2 files changed, 28 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/construct/default.nix
+ .../python-modules/pycollada/default.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +-----------------
+ 2 files changed, 25 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pycollada/default.nix
 
-diff --git a/pkgs/development/python-modules/construct/default.nix b/pkgs/development/python-modules/construct/default.nix
+diff --git a/pkgs/development/python-modules/pycollada/default.nix b/pkgs/development/python-modules/pycollada/default.nix
 new file mode 100644
-index 000000000000..1845d7ec94f7
+index 000000000000..fec32b86aaf3
 --- /dev/null
-+++ b/pkgs/development/python-modules/construct/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, six, pythonOlder }:
++++ b/pkgs/development/python-modules/pycollada/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl, buildPythonPackage, numpy, isPy3k, dateutil, dateutil_1_5 }:
 +
 +buildPythonPackage rec {
-+  name = "construct-${version}";
-+  version = "2.8.10";
++  name = "pycollada-0.4.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "construct";
-+    repo = "construct";
-+    rev = "v${version}";
-+    sha256 = "1xfmmc5pihn3ql9f7blrciy06y2bwczqvkbcpvh96dmgqwc3wys3";
++  src = fetchurl {
++    url = "mirror://pypi/p/pycollada/${name}.tar.gz";
++    sha256 = "0i50lh98550pwr95zgzrgiqzsspm09wl52xlv83y5nrsz4mblylv";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
++  buildInputs = [ numpy ] ++ (if isPy3k then [dateutil] else [dateutil_1_5]);
 +
-+  # Tests fail with the following error on Python 3.5+
-+  # TypeError: not all arguments converted during string formatting
-+  doCheck = pythonOlder "3.5";
++  # Some tests fail because they refer to test data files that don't exist
++  # (upstream packaging issue)
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Powerful declarative parser (and builder) for binary data";
-+    homepage = http://construct.readthedocs.org/;
-+    license = licenses.mit;
-+    platforms = platforms.linux;
++    description = "Python library for reading and writing collada documents";
++    homepage = http://pycollada.github.io/;
++    license = "BSD"; # they don't specify which BSD variant
++    platforms = with platforms; linux ++ darwin;
 +    maintainers = with maintainers; [ bjornfor ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 67ea140586d1..472f84c274de 100644
+index 472f84c274de..bfaae8485a38 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3044,33 +3044,7 @@ in {
+@@ -3643,28 +3643,7 @@ in {
  
-   confluent-kafka = callPackage ../development/python-modules/confluent-kafka {};
+   cffi = callPackage ../development/python-modules/cffi { };
  
+-  pycollada = buildPythonPackage rec {
+-    name = "pycollada-0.4.1";
 -
--  construct = buildPythonPackage rec {
--    name = "construct-${version}";
--    version = "2.8.10";
--
--    src = pkgs.fetchFromGitHub {
--      owner = "construct";
--      repo = "construct";
--      rev = "v${version}";
--      sha256 = "1xfmmc5pihn3ql9f7blrciy06y2bwczqvkbcpvh96dmgqwc3wys3";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pycollada/${name}.tar.gz";
+-      sha256 = "0i50lh98550pwr95zgzrgiqzsspm09wl52xlv83y5nrsz4mblylv";
 -    };
 -
--    propagatedBuildInputs = with self; [ six ];
+-    buildInputs = with self; [ numpy ] ++ (if isPy3k then [dateutil] else [dateutil_1_5]);
 -
--    # Tests fail with the following error on Python 3.5+
--    # TypeError: not all arguments converted during string formatting
--    doCheck = pythonOlder "3.5";
+-    # Some tests fail because they refer to test data files that don't exist
+-    # (upstream packaging issue)
+-    doCheck = false;
 -
 -    meta = {
--      description = "Powerful declarative parser (and builder) for binary data";
--      homepage = http://construct.readthedocs.org/;
--      license = licenses.mit;
--      platforms = platforms.linux;
+-      description = "Python library for reading and writing collada documents";
+-      homepage = http://pycollada.github.io/;
+-      license = "BSD"; # they don't specify which BSD variant
+-      platforms = with platforms; linux ++ darwin;
 -      maintainers = with maintainers; [ bjornfor ];
 -    };
 -  };
--
-+  construct = callPackage ../development/python-modules/construct {};
++  pycollada = callPackage ../development/python-modules/pycollada { };
  
-   consul = buildPythonPackage (rec {
-     name = "python-consul-0.7.0";
+   pycontracts = buildPythonPackage rec {
+     version = "1.7.9";
