@@ -1,100 +1,92 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] pythonPackages.robotframework-ride: move to python-modules/
-Date: Sun, 29 Oct 2017 15:14:09 +0000
-Message-ID: <30932.patch.fb3973a43e54@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] pythonPackages.seqdiag: move to python-modules/
+Date: Sun, 29 Oct 2017 15:14:10 +0000
+Message-ID: <30932.patch.628e1b9b4ee5@nixpkgs.nixlore.dev>
 In-Reply-To: <30932@nixpkgs.nixlore.dev>
 References: <30932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/fb3973a43e5475c63463fc30fbdbf3e3cecf7c68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30932/commits/628e1b9b4ee59ba992af37c8d8786e1957d07849
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../robotframework-ride/default.nix           | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 31 +-----------------
- 2 files changed, 33 insertions(+), 30 deletions(-)
- create mode 100644 pkgs/development/python-modules/robotframework-ride/default.nix
+ .../python-modules/seqdiag/default.nix        | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 26 +----------------
+ 2 files changed, 30 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/python-modules/seqdiag/default.nix
 
-diff --git a/pkgs/development/python-modules/robotframework-ride/default.nix b/pkgs/development/python-modules/robotframework-ride/default.nix
+diff --git a/pkgs/development/python-modules/seqdiag/default.nix b/pkgs/development/python-modules/seqdiag/default.nix
 new file mode 100644
-index 000000000000..a9b536fc76ed
+index 000000000000..98a81873a718
 --- /dev/null
-+++ b/pkgs/development/python-modules/robotframework-ride/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchurl, buildPythonPackage, isPy3k, pygments, wxPython }:
++++ b/pkgs/development/python-modules/seqdiag/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, buildPythonPackage, pep8, nose, unittest2, docutils
++, blockdiag
++}:
 +
 +buildPythonPackage rec {
-+  version = "1.2.3";
-+  name = "robotframework-ride-${version}";
-+  disabled = isPy3k;
++  name = "seqdiag-0.9.4";
 +
 +  src = fetchurl {
-+    url = "https://robotframework-ride.googlecode.com/files/${name}.tar.gz";
-+    sha256 = "1lf5f4x80f7d983bmkx12sxcizzii21kghs8kf63a1mj022a5x5j";
++    url = "mirror://pypi/s/seqdiag/${name}.tar.gz";
++    sha256 = "1qa7d0m1wahvmrj95rxkb6128cbwd4w3gy8gbzncls66h46bifiz";
 +  };
 +
-+  propagatedBuildInputs = [ pygments wxPython ];
++  buildInputs = [ pep8 nose unittest2 docutils ];
 +
-+  # ride_postinstall.py checks that needed deps are installed and creates a
-+  # desktop shortcut. We don't really need it and it clutters up bin/ so
-+  # remove it.
-+  postInstall = ''
-+    rm -f "$out/bin/ride_postinstall.py"
-+  '';
++  propagatedBuildInputs = [ blockdiag ];
 +
-+  # error: invalid command 'test'
++  # Tests fail:
++  #   ...
++  #   ERROR: Failure: OSError ([Errno 2] No such file or directory: '/tmp/nix-build-python2.7-seqdiag-0.9.0.drv-0/seqdiag-0.9.0/src/seqdiag/tests/diagrams/')
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Light-weight and intuitive editor for Robot Framework test case files";
-+    homepage = https://code.google.com/p/robotframework-ride/;
++    description = "Generate sequence-diagram image from spec-text file (similar to Graphviz)";
++    homepage = http://blockdiag.com/;
 +    license = licenses.asl20;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ bjornfor ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dc8559acd486..d20c8fdd3ce4 100644
+index d20c8fdd3ce4..0be1c2e484b0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18293,36 +18293,7 @@ in {
+@@ -18636,31 +18636,7 @@ in {
+     };
+   };
  
-   robotsuite = callPackage ../development/python-modules/robotsuite { };
- 
--  robotframework-ride = buildPythonPackage rec {
--    version = "1.2.3";
--    name = "robotframework-ride-${version}";
--    disabled = isPy3k;
+-  seqdiag = buildPythonPackage rec {
+-    name = "seqdiag-0.9.4";
 -
 -    src = pkgs.fetchurl {
--      url = "https://robotframework-ride.googlecode.com/files/${name}.tar.gz";
--      sha256 = "1lf5f4x80f7d983bmkx12sxcizzii21kghs8kf63a1mj022a5x5j";
+-      url = "mirror://pypi/s/seqdiag/${name}.tar.gz";
+-      sha256 = "1qa7d0m1wahvmrj95rxkb6128cbwd4w3gy8gbzncls66h46bifiz";
 -    };
 -
--    propagatedBuildInputs = with self; [ pygments wxPython ];
+-    buildInputs = with self; [ pep8 nose unittest2 docutils ];
 -
--    # ride_postinstall.py checks that needed deps are installed and creates a
--    # desktop shortcut. We don't really need it and it clutters up bin/ so
--    # remove it.
--    postInstall = ''
--      rm -f "$out/bin/ride_postinstall.py"
--    '';
+-    propagatedBuildInputs = with self; [ blockdiag ];
 -
--    # error: invalid command 'test'
+-    # Tests fail:
+-    #   ...
+-    #   ERROR: Failure: OSError ([Errno 2] No such file or directory: '/tmp/nix-build-python2.7-seqdiag-0.9.0.drv-0/seqdiag-0.9.0/src/seqdiag/tests/diagrams/')
 -    doCheck = false;
 -
 -    meta = {
--      description = "Light-weight and intuitive editor for Robot Framework test case files";
--      homepage = https://code.google.com/p/robotframework-ride/;
+-      description = "Generate sequence-diagram image from spec-text file (similar to Graphviz)";
+-      homepage = http://blockdiag.com/;
 -      license = licenses.asl20;
 -      platforms = platforms.linux;
 -      maintainers = with maintainers; [ bjornfor ];
 -    };
 -  };
-+  robotframework-ride = callPackage ../development/python-modules/robotframework-ride { };
++  seqdiag = callPackage ../development/python-modules/seqdiag { };
  
-   robotframework-requests = buildPythonPackage rec {
-     version = "0.4.6";
+   pysendfile = buildPythonPackage rec {
+     name = "pysendfile-${version}";
