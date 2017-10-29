@@ -1,20 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "michalpalka" <michalpalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] WIP: Python packages cleanup
-Date: Sun, 29 Oct 2017 09:48:25 +0000
-Message-ID: <30919.rc147575716@nixpkgs.nixlore.dev>
-In-Reply-To: <30919.rc147574940@nixpkgs.nixlore.dev>
-References: <30919@nixpkgs.nixlore.dev> <30919.rc147574940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: 4.8.1 -> 4.8.2; apply XSAs
+Date: Sun, 29 Oct 2017 09:48:33 +0000
+Message-ID: <30896.c340249538@nixpkgs.nixlore.dev>
+In-Reply-To: <30896@nixpkgs.nixlore.dev>
+References: <30896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919#discussion_r147575716
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30896#issuecomment-340249538
+X-GitHub-Login: michalpalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix b/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
-> @@ -1,7 +1,12 @@
-> -{stdenv, fetchurl, python27Packages, file }:
-> +{ stdenv, fetchurl, python27Packages, file, pkgs }:
+Thanks a lot @NeQuissimus 👍
 
-Right, I see. In any case, functions should preferably have exact arguments instead of package sets.
+Some comments:
+* We might not need XSA-233, because we are using oxenstored
+* Similarly, XSA-235 and XSA-245 seem to only affect ARM
+
+It's probably a good idea to apply them anyway. What would you say @grahamc?
