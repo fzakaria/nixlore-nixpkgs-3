@@ -1,30 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZODB: fix broken tests in 5.3.0
-Date: Sun, 29 Oct 2017 11:47:26 +0000
-Message-ID: <30925.r72695023@nixpkgs.nixlore.dev>
-In-Reply-To: <30925@nixpkgs.nixlore.dev>
-References: <30925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite: 3.20.1 -> 3.21.0
+Date: Sun, 29 Oct 2017 11:48:44 +0000
+Message-ID: <30927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30925#pullrequestreview-72695023
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30927
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-```
-Doctest: ZODB.FileStorage.tests.pack_keep_old ... ok
-pack_with_repeated_blob_records (ZODB.FileStorage.tests)
-Doctest: ZODB.FileStorage.tests.pack_with_repeated_blob_records ... ok
+Update sqlite to the last version in staging
+https://www.sqlite.org/releaselog/3_21_0.html
 
-----------------------------------------------------------------------
-Ran 1163 tests in 160.377s
+###### Things done
 
-OK
-/nix/store/9d9xnhbp417pw5yyvaip9q42d9c91nf9-python2.7-ZODB-5.3.0
-/nix/store/i00a4na43ahab7spz4ji0zpfg2h66c0r-python3.6-ZODB-5.3.0
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30927
+base-commit: 2da692dfc17a15cc18e9609889cfc38b991499c6
