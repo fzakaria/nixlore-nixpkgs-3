@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update bpython to 0.17
-Date: Sun, 29 Oct 2017 11:29:57 +0000
-Message-ID: <30922.rc147578138@nixpkgs.nixlore.dev>
-In-Reply-To: <30922.rc147577658@nixpkgs.nixlore.dev>
-References: <30922@nixpkgs.nixlore.dev> <30922.rc147577658@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2017 11:30:00 +0000
+Message-ID: <30922.rc147578140@nixpkgs.nixlore.dev>
+In-Reply-To: <30922.rc147577641@nixpkgs.nixlore.dev>
+References: <30922@nixpkgs.nixlore.dev> <30922.rc147577641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30922#discussion_r147578138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30922#discussion_r147578140
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/curtsies/default.nix b/pkgs/development/python-modules/curtsies/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/development/python-modules/pyte/default.nix b/pkgs/development/python-modules/pyte/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +  '';
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1an54hvyjm8gncx8cgabz9mkpgjkdb0bkyjlkh7g7f94nr3wnfl7";
+> +  };
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Curses-like terminal wrapper, with colored strings!";
-> +    homepage = https://pypi.python.org/pypi/curtsies;
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ flokli ];
-> +    platforms = platforms.all;
+> +  propagatedBuildInputs = [ wcwidth ];
+> +
+> +  buildInputs = [ pytest pytestrunner ];
 
 done
