@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] WIP: Python packages cleanup
-Date: Sun, 29 Oct 2017 13:01:40 +0000
-Message-ID: <30919.c340260771@nixpkgs.nixlore.dev>
-In-Reply-To: <30919@nixpkgs.nixlore.dev>
-References: <30919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdm: remove "getty@tty1.service" conflict definition
+Date: Sun, 29 Oct 2017 13:08:39 +0000
+Message-ID: <30893.c340261194@nixpkgs.nixlore.dev>
+In-Reply-To: <30893@nixpkgs.nixlore.dev>
+References: <30893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919#issuecomment-340260771
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30893#issuecomment-340261194
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis I mostly agree with you, but I do want to add the following. Many of us that have been using Nixpkgs for some time are listed as maintainers for a lot of packages. That's mostly because we have (or had) a need for that package, and simply want to be warned when they are touched. Ideally, each of us would maintain fewer packages, but as is I think obvious, we just do not have that many maintainers, but still we have a need of the packages.
+also backported to 17.09 in a47a5a74172c640cde1a95a3c0bcda2afa264725
