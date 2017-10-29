@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-scrypt: init at 1.2
-Date: Sun, 29 Oct 2017 21:53:14 +0000
-Message-ID: <30930.c340303834@nixpkgs.nixlore.dev>
-In-Reply-To: <30930@nixpkgs.nixlore.dev>
-References: <30930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix gitlab
+Date: Sun, 29 Oct 2017 21:53:21 +0000
+Message-ID: <30939.c340303859@nixpkgs.nixlore.dev>
+In-Reply-To: <30939@nixpkgs.nixlore.dev>
+References: <30939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30930#issuecomment-340303834
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30939#issuecomment-340303859
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg luaPackages.lua-scrypt
+Can you maybe try running the `nix-build nixos/tests/gitlab.nix`?
