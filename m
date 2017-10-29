@@ -1,84 +1,84 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] pythonPackages.fuse: Move to python-modules
-Date: Sun, 29 Oct 2017 08:02:45 +0000
-Message-ID: <30919.patch.286ca78bf77d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] pythonPackages.pylibacl: 0.5.1 -> 0.5.3
+Date: Sun, 29 Oct 2017 08:02:46 +0000
+Message-ID: <30919.patch.552922cf538f@nixpkgs.nixlore.dev>
 In-Reply-To: <30919@nixpkgs.nixlore.dev>
 References: <30919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/286ca78bf77dec222137d83f900a67759b04d1f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30919/commits/552922cf538f2ab77c5c950b8abb3bda6a4a8bb2
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-fuse/default.nix    | 27 +++++++++++++++++++
+ .../python-modules/pylibacl/default.nix       | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            | 20 +-------------
  2 files changed, 28 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/python-fuse/default.nix
+ create mode 100644 pkgs/development/python-modules/pylibacl/default.nix
 
-diff --git a/pkgs/development/python-modules/python-fuse/default.nix b/pkgs/development/python-modules/python-fuse/default.nix
+diff --git a/pkgs/development/python-modules/pylibacl/default.nix b/pkgs/development/python-modules/pylibacl/default.nix
 new file mode 100644
-index 000000000000..d9debce6aecb
+index 000000000000..97fbe28e50d7
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-fuse/default.nix
++++ b/pkgs/development/python-modules/pylibacl/default.nix
 @@ -0,0 +1,27 @@
 +{ lib
-+, pkgconfig
-+, fetchurl
-+, fuse
 +, buildPythonPackage
-+, isPy3k
++, fetchPypi
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+    baseName = "fuse";
-+    version = "0.2.1";
-+    name = "${baseName}-${version}";
-+    disabled = isPy3k;
++  pname = "pylibacl";
++  version = "0.5.3";
++  name = pname + "-" + version;
 +
-+    src = fetchurl {
-+      url = "mirror://sourceforge/fuse/fuse-python-${version}.tar.gz";
-+      sha256 = "06rmp1ap6flh64m81j0n3a357ij2vj9zwcvvw0p31y6hz1id9shi";
-+    };
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0c3xw1s5bh6jnsc0wwyxnn6kn6x6rpbmmi05ap1f81fyqlgrzgj0";
++  };
 +
-+    nativeBuildInputs = [ pkgconfig ];
-+    buildInputs = [ fuse ];
++  # ERROR: testExtended (tests.test_acls.AclExtensions)
++  # IOError: [Errno 0] Error
++  doCheck = false;
 +
-+    meta = {
-+      description = "Python bindings for FUSE";
-+      license = lib.licenses.lgpl21;
-+    };
++  buildInputs = with pkgs; [ acl ];
++
++  meta = {
++    description = "A Python extension module for POSIX ACLs, it can be used to query, list, add, and remove ACLs from files and directories under operating systems that support them";
++    license = lib.licenses.lgpl21Plus;
++  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1e90fb1ae723..2d4604e1a748 100644
+index 2d4604e1a748..a8e0e704ef53 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9253,25 +9253,7 @@ in {
+@@ -16986,25 +16986,7 @@ in {
      };
    };
  
--  fuse = buildPythonPackage (rec {
--    baseName = "fuse";
--    version = "0.2.1";
--    name = "${baseName}-${version}";
--    disabled = isPy3k;
+-  pylibacl = buildPythonPackage (rec {
+-    name = "pylibacl-0.5.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://sourceforge/fuse/fuse-python-${version}.tar.gz";
--      sha256 = "06rmp1ap6flh64m81j0n3a357ij2vj9zwcvvw0p31y6hz1id9shi";
+-      url = "https://github.com/downloads/iustin/pylibacl/${name}.tar.gz";
+-      sha256 = "1idks7j9bn62xzsaxkvhl7bdq6ws8kv8aa0wahfh7724qlbbcf1k";
 -    };
 -
--    nativeBuildInputs = [ pkgs.pkgconfig ];
--    buildInputs = with self; [ pkgs.fuse ];
+-    # ERROR: testExtended (tests.test_acls.AclExtensions)
+-    # IOError: [Errno 0] Error
+-    doCheck = false;
+-
+-    buildInputs = with self; [ pkgs.acl ];
 -
 -    meta = {
--      description = "Python bindings for FUSE";
--      license = licenses.lgpl21;
+-      description = "A Python extension module for POSIX ACLs, it can be used to query, list, add, and remove ACLs from files and directories under operating systems that support them";
+-      license = licenses.lgpl21Plus;
 -    };
 -  });
-+  fuse = callPackage ../development/python-modules/python-fuse { };
++  pylibacl = callPackage ../development/python-modules/pylibacl { };
  
-   fusepy = buildPythonPackage rec {
-     name = "fusepy-2.0.4";
+   pyliblo = buildPythonPackage rec {
+     name = "pyliblo-${version}";
