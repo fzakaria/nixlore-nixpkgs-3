@@ -1,22 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdm: remove "getty@tty1.service" conflict definition
-Date: Sun, 29 Oct 2017 10:59:50 +0000
-Message-ID: <30893.rc147577636@nixpkgs.nixlore.dev>
-In-Reply-To: <30893.rc147577433@nixpkgs.nixlore.dev>
-References: <30893@nixpkgs.nixlore.dev> <30893.rc147577433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update bpython to 0.17
+Date: Sun, 29 Oct 2017 11:00:21 +0000
+Message-ID: <30922.rc147577641@nixpkgs.nixlore.dev>
+In-Reply-To: <30922.patch.208e5c99c46f@nixpkgs.nixlore.dev>
+References: <30922@nixpkgs.nixlore.dev> <30922.patch.208e5c99c46f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30893#discussion_r147577636
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30922#discussion_r147577641
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-> @@ -125,7 +125,6 @@ in
->        "getty@tty1.service"
->      ];
->  
-> -    systemd.services.display-manager.conflicts = [ "getty@tty1.service" ];
+> diff --git a/pkgs/development/python-modules/pyte/default.nix b/pkgs/development/python-modules/pyte/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1an54hvyjm8gncx8cgabz9mkpgjkdb0bkyjlkh7g7f94nr3wnfl7";
+> +  };
+> +
+> +  propagatedBuildInputs = [ wcwidth ];
+> +
+> +  buildInputs = [ pytest pytestrunner ];
 
-But what if @GDM_INITIAL_VT@ is != 1. Would that fix it too?
+checkInputs
