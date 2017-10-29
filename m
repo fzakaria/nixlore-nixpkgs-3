@@ -1,67 +1,66 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pyte: init at 0.7.0
-Date: Sun, 29 Oct 2017 10:32:32 +0000
-Message-ID: <30922.patch.208e5c99c46f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] curtsies: init at 0.2.11
+Date: Sun, 29 Oct 2017 10:32:33 +0000
+Message-ID: <30922.patch.11bba268fe88@nixpkgs.nixlore.dev>
 In-Reply-To: <30922@nixpkgs.nixlore.dev>
 References: <30922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30922/commits/208e5c99c46fd9d9f2300931a44cd698edc8d0b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30922/commits/11bba268fe886968617c20c2c394139e7c92b807
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyte/default.nix           | 28 +++++++++++++++++++
+ .../python-modules/curtsies/default.nix       | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyte/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/curtsies/default.nix
 
-diff --git a/pkgs/development/python-modules/pyte/default.nix b/pkgs/development/python-modules/pyte/default.nix
+diff --git a/pkgs/development/python-modules/curtsies/default.nix b/pkgs/development/python-modules/curtsies/default.nix
 new file mode 100644
-index 000000000000..2bd710705815
+index 000000000000..a1e5f2352356
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyte/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pytest, pytestrunner, wcwidth }:
++++ b/pkgs/development/python-modules/curtsies/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, buildPythonPackage, fetchPypi, blessings, mock, nose, pyte, pytest, wcwidth }:
 +
 +buildPythonPackage rec {
-+  pname = "pyte";
-+  version = "0.7.0";
++  pname = "curtsies";
++  version = "0.2.11";
 +  name  = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1an54hvyjm8gncx8cgabz9mkpgjkdb0bkyjlkh7g7f94nr3wnfl7";
++    sha256 = "1vljmw3sy6lrqahhpyg4gk13mzcx3mwhvg8s41698ms3cpgkjipc";
 +  };
 +
-+  propagatedBuildInputs = [ wcwidth ];
++  propagatedBuildInputs = [ blessings wcwidth pyte ];
 +
-+  checkInputs = [ pytest pytestrunner ];
++  checkInputs = [ nose mock pytest ];
 +
-+  # tries to write to os.path.dirname(__file__) in test_input_output
 +  checkPhase = ''
-+    py.test -k "not test_input_output"
++    py.test
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Simple VTXXX-compatible linux terminal emulator";
-+    homepage = https://github.com/selectel/pyte;
-+    license = licenses.lgpl3;
++    description = "Curses-like terminal wrapper, with colored strings!";
++    homepage = https://pypi.python.org/pypi/curtsies;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ flokli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cf670a40c6cc..7887cd757549 100644
+index 7887cd757549..de92d478c222 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12493,6 +12493,8 @@ in {
-     };
+@@ -3367,6 +3367,8 @@ in {
+     doCheck = false;
    };
  
-+  pyte = callPackage ../development/python-modules/pyte { };
++  curtsies = callPackage ../development/python-modules/curtsies { };
 +
-   graphviz = buildPythonPackage rec {
-     name = "graphviz-${version}";
-     version = "0.5.2";
+   oslo-vmware = buildPythonPackage rec {
+     name = "oslo.vmware-${version}";
+     version = "1.22.0";
