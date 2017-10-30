@@ -1,15 +1,26 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix idrisPackages.with-packages
-Date: Mon, 30 Oct 2017 11:25:34 +0000
-Message-ID: <30805.merged.1509362734@nixpkgs.nixlore.dev>
-In-Reply-To: <30805@nixpkgs.nixlore.dev>
-References: <30805@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 28
+Date: Mon, 30 Oct 2017 11:25:47 +0000
+Message-ID: <30959.c340416596@nixpkgs.nixlore.dev>
+In-Reply-To: <30959@nixpkgs.nixlore.dev>
+References: <30959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30805
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30959#issuecomment-340416596
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8a7c455f6e5eef0fe6d9d65701816cbf3662f57.
+cc: @LnL7 @7c6f434c @fpletz @globin @NeQuissimus @wizeman @FRidh @vcunat @peterhoeg @ndowens @dezgeg @nh2.
+
+Note: The list of people CC'd on this issue participated in the last
+roundup. If you participate on this roundup, I'll cc you on the next
+one. If you don't participate in the next one, you won't be CC'd on
+the one after that. If you would like to be CC'd on the next roundup,
+add a comment to the most recent vulnerability roundup.
+
+Permanent CC's: @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg
+@NixOS/security-notifications
+
+If you would like to be CC'd on all roundups, PM me.
