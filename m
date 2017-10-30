@@ -1,30 +1,17 @@
-From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-generate-config: enforce umask 0022, fixes #30954
-Date: Mon, 30 Oct 2017 22:02:18 +0000
-Message-ID: <31007.patch.f2621d4ba86d@nixpkgs.nixlore.dev>
-In-Reply-To: <31007@nixpkgs.nixlore.dev>
-References: <31007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: 5.24.2 -> 5.24.3
+Date: Mon, 30 Oct 2017 22:08:32 +0000
+Message-ID: <30965.c340599703@nixpkgs.nixlore.dev>
+In-Reply-To: <30965@nixpkgs.nixlore.dev>
+References: <30965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31007/commits/f2621d4ba86d7f78911c7a2e28d8883b57d1c65a
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30965#issuecomment-340599703
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/tools/nixos-generate-config.pl | 1 +
- 1 file changed, 1 insertion(+)
+Well, I believe I've seen that segfault already, and it doesn't always happen even for me.
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index c0df2977856e..7c737e84de0a 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -8,6 +8,7 @@ use File::Basename;
- use File::Slurp;
- use File::stat;
- 
-+umask(0022);
- 
- sub uniq {
-     my %seen;
+Perl news: https://metacpan.org/pod/release/SHAY/perl-5.24.3/pod/perldelta.pod  EDIT: in particular, they claim there are no incompatible changes :-)
