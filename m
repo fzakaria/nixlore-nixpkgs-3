@@ -1,31 +1,22 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdm: don't start getty@tty1 if enabled
-Date: Mon, 30 Oct 2017 20:45:12 +0000
-Message-ID: <31003.patch.440178d729ef@nixpkgs.nixlore.dev>
-In-Reply-To: <31003@nixpkgs.nixlore.dev>
-References: <31003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openntpd: fix constraints feature on NixOS
+Date: Mon, 30 Oct 2017 20:49:47 +0000
+Message-ID: <30987.rc147830595@nixpkgs.nixlore.dev>
+In-Reply-To: <30987.rc147817313@nixpkgs.nixlore.dev>
+References: <30987@nixpkgs.nixlore.dev> <30987.rc147817313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31003/commits/440178d729efbc279a70c93495b6212db029f180
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30987#discussion_r147830595
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/display-managers/gdm.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/tools/networking/openntpd/default.nix b/pkgs/tools/networking/openntpd/default.nix
+> @@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+>      "--with-privsep-user=${privsepUser}"
+>      "--sysconfdir=/etc"
+>      "--localstatedir=/var"
+> +    "--with-cacert=/etc/ssl/certs/ca-certificates.crt"
 
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 45a67ac040b8..e83f26516f5f 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -125,6 +125,8 @@ in
-       "getty@tty1.service"
-     ];
- 
-+    systemd.services."getty@tty1".enable = false;
-+    systemd.services.display-manager.conflicts = [ "getty@tty1.service" ];
-     systemd.services.display-manager.serviceConfig = {
-       # Restart = "always"; - already defined in xserver.nix
-       KillMode = "mixed";
+I don't believe it would, because the `cacerts` package contains a fixed set of standard certificates, but other operating systems may have a different set of certificates, and the user may even have added (or removed) their own certificates to the ones that came with their operating system.
