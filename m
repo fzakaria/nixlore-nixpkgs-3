@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE - no audio devices listed
-Date: Sun, 29 Oct 2017 18:44:11 +0000
-Message-ID: <29056.c340284468@nixpkgs.nixlore.dev>
-In-Reply-To: <29056@nixpkgs.nixlore.dev>
-References: <29056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulseaudio: enable by default in NixOS if sound is enabled
+Date: Mon, 30 Oct 2017 15:20:52 +0000
+Message-ID: <29250.closed.1509376852@nixpkgs.nixlore.dev>
+In-Reply-To: <29250@nixpkgs.nixlore.dev>
+References: <29250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29056#issuecomment-340284468
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29250
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good luck :) as said, becuase of atomic updates, you could go back if it doesn't work :)
+Closed without merging.
