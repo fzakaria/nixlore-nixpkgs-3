@@ -1,33 +1,55 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pavucontrol-qt: use libsForQt5.callPackage
-Date: Mon, 30 Oct 2017 22:31:12 +0000
-Message-ID: <31009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pavucontrol-qt: use libsForQt5.callPackage
+Date: Mon, 30 Oct 2017 22:31:13 +0000
+Message-ID: <31009.patch.e18cdf0f46df@nixpkgs.nixlore.dev>
+In-Reply-To: <31009@nixpkgs.nixlore.dev>
+References: <31009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31009/commits/e18cdf0f46df107b943adc1e0a8ee644e1628e40
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I started using pavucontrol-qt on xmonad and noticed that it was pulling a previous version of Qt (5.9.1 instead of 5.9.2).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/lxqt/core/pavucontrol-qt/default.nix | 8 ++++----
+ pkgs/desktops/lxqt/default.nix                     | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31009
-base-commit: 37c7bb42668949ebd0cddf3d85458db8763900f5
+diff --git a/pkgs/desktops/lxqt/core/pavucontrol-qt/default.nix b/pkgs/desktops/lxqt/core/pavucontrol-qt/default.nix
+index 918894d2208f..862a4ff9cf99 100644
+--- a/pkgs/desktops/lxqt/core/pavucontrol-qt/default.nix
++++ b/pkgs/desktops/lxqt/core/pavucontrol-qt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, lxqt, libpulseaudio, pcre }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt, libpulseaudio, pcre, qtbase, qttools, qtx11extras }:
+ 
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+@@ -19,9 +19,9 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    qt5.qtbase
+-    qt5.qttools
+-    qt5.qtx11extras
++    qtbase
++    qttools
++    qtx11extras
+     libpulseaudio
+     pcre
+   ];
+diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
+index 79896c7b90cc..40c25b3302ca 100644
+--- a/pkgs/desktops/lxqt/default.nix
++++ b/pkgs/desktops/lxqt/default.nix
+@@ -27,7 +27,7 @@ let
+     lxqt-session = callPackage ./core/lxqt-session { };
+     lxqt-sudo = callPackage ./core/lxqt-sudo { };
+     lxqt-themes = callPackage ./core/lxqt-themes { };
+-    pavucontrol-qt = callPackage ./core/pavucontrol-qt { };
++    pavucontrol-qt = libsForQt5.callPackage ./core/pavucontrol-qt { };
+     qtermwidget = callPackage ./core/qtermwidget { };
+     # for now keep version 0.7.1 because virt-manager-qt currently does not compile with qtermwidget-0.8.0
+     qtermwidget_0_7_1 = callPackage ./core/qtermwidget/0.7.1.nix { };
