@@ -1,32 +1,40 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git: 2.14.3 -> 2.15.0
-Date: Mon, 30 Oct 2017 13:05:11 +0000
-Message-ID: <30967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: 2.14.3 -> 2.15.0
+Date: Mon, 30 Oct 2017 13:05:12 +0000
+Message-ID: <30967.patch.7fd58b57b145@nixpkgs.nixlore.dev>
+In-Reply-To: <30967@nixpkgs.nixlore.dev>
+References: <30967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30967/commits/7fd58b57b14529f4a0d156360c20895d61becfcc
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30967
-base-commit: 70f35a99a4f7d17f8b82105e648efb3de681ab8e
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index b3c642de9b25..6358a340bb6e 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -13,7 +13,7 @@
+ }:
+ 
+ let
+-  version = "2.14.3";
++  version = "2.15.0";
+   svn = subversionClient.override { perlBindings = true; };
+ in
+ 
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "078m0za5gyzcah5iaxdwx663yvdp8byvjc8rpzjzcrr4sl6rcc2k";
++    sha256 = "0siyxg1ppg6szjp8xp37zfq1fj97kbdxpigi3asmidqhkx41cw8h";
+   };
+ 
+   hardeningDisable = [ "format" ];
