@@ -1,17 +1,21 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandas: 0.20.3 -> 0.21.0
-Date: Mon, 30 Oct 2017 13:54:45 +0000
-Message-ID: <30956.c340450719@nixpkgs.nixlore.dev>
-In-Reply-To: <30956@nixpkgs.nixlore.dev>
-References: <30956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osrm-backend: 4.9.1 -> 5.12
+Date: Mon, 30 Oct 2017 13:56:15 +0000
+Message-ID: <30969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30956#issuecomment-340450719
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30969
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This number looks normal for pandas.
+###### Motivation for this change
+Outdated version
+@risicle can you check if everything's working? I need to setup mine. Also, can you add yourself as a meta.maintainers (if you are willed to maintain it? I had to search the history)?
 
-`x` in `xfailed` and `xpassed` signifies that the test was marked as "expected to fail".
+Thanks, Nicolò
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30969
+base-commit: edc2796b1515e823ee431d05137dc293435aaca8
