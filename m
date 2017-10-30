@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandas: 0.20.3 -> 0.21.0
-Date: Mon, 30 Oct 2017 14:48:32 +0000
-Message-ID: <30956.merged.1509374912@nixpkgs.nixlore.dev>
-In-Reply-To: <30956@nixpkgs.nixlore.dev>
-References: <30956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcre: 8.40 -> 8.41 (fixes multiple CVEs)
+Date: Mon, 30 Oct 2017 14:55:57 +0000
+Message-ID: <30963.c340469602@nixpkgs.nixlore.dev>
+In-Reply-To: <30963@nixpkgs.nixlore.dev>
+References: <30963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30956
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30963#issuecomment-340469602
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c6bcab73bd418b67e25a1e9b9834de280abe411.
+Yes, staging.  It rebuilds basically everything.  I'll review anything else marked with the mass-rebuild tag to see what to put into the same batch.
