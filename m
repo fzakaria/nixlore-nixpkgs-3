@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Celebrate !!
-Date: Mon, 30 Oct 2017 20:20:34 +0000
-Message-ID: <31001.c340571751@nixpkgs.nixlore.dev>
-In-Reply-To: <31001@nixpkgs.nixlore.dev>
-References: <31001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumake: fix occasional hangs in parallel builds
+Date: Mon, 30 Oct 2017 20:23:06 +0000
+Message-ID: <30979.c340572474@nixpkgs.nixlore.dev>
+In-Reply-To: <30979@nixpkgs.nixlore.dev>
+References: <30979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31001#issuecomment-340571751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30979#issuecomment-340572474
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2000 is no anniversary.  Let's wait until 2048!
+No, you can actually use an [external job-server](https://www.gnu.org/software/make/manual/html_node/POSIX-Jobserver.html) and I have considered doing that instead of `-l`.  Still, I suspect they internally use that to coordinate recursive make invocations.
