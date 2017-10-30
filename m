@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: 3.3.0 -> 3.3.1
-Date: Mon, 30 Oct 2017 08:04:15 +0000
-Message-ID: <30946.c340369922@nixpkgs.nixlore.dev>
-In-Reply-To: <30946@nixpkgs.nixlore.dev>
-References: <30946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Math classes 1.0.7
+Date: Mon, 30 Oct 2017 08:39:36 +0000
+Message-ID: <30934.c340376963@nixpkgs.nixlore.dev>
+In-Reply-To: <30934@nixpkgs.nixlore.dev>
+References: <30934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30946#issuecomment-340369922
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30934#issuecomment-340376963
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh good point, I added it back.
+Cc @jwiegley @siddharthist @vbgl @maximedenes.
