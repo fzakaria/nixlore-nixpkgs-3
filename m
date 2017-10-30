@@ -1,27 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overlay: doc update for self/super -> final/previous
-Date: Mon, 30 Oct 2017 11:28:03 +0000
-Message-ID: <30958.rc147676605@nixpkgs.nixlore.dev>
-In-Reply-To: <30958.patch.5d5927f59faa@nixpkgs.nixlore.dev>
-References: <30958@nixpkgs.nixlore.dev> <30958.patch.5d5927f59faa@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 28
+Date: Mon, 30 Oct 2017 11:28:16 +0000
+Message-ID: <30959.c340417094@nixpkgs.nixlore.dev>
+In-Reply-To: <30959@nixpkgs.nixlore.dev>
+References: <30959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30958#discussion_r147676605
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30959#issuecomment-340417094
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/overlays.xml b/doc/overlays.xml
-> @@ -88,35 +88,37 @@ as <filename>overlays.nix</filename> and imported as the value of <literal>nixpk
-> [...]
->  <varname>boost</varname> override.</para>
-> 
-> -<para>The second argument (<varname>super</varname>)
-> -corresponds to the result of the evaluation of the previous stages of
-> +<para>The second argument (<varname>previous</varname>)
-> +corresponds to the result of the evaluation of <literal>Nixpkgs</literal> with the
-> +overlays applied prior to the application of the current overlay.
->  Nixpkgs. It does not contain any of the packages added by the current
-
-nit: "… current overlay. Nixpkgs. It …"
+This list needs manual cleanup since vulnix does not honour CVE patches already present. Working on this.
