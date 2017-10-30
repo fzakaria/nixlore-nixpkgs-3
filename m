@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sxiv: installs .desktop file
-Date: Mon, 30 Oct 2017 07:18:53 +0000
-Message-ID: <30953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sxiv: installs .desktop file
+Date: Mon, 30 Oct 2017 07:18:54 +0000
+Message-ID: <30953.patch.cdbcb19e83fe@nixpkgs.nixlore.dev>
+In-Reply-To: <30953@nixpkgs.nixlore.dev>
+References: <30953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30953/commits/cdbcb19e83fee42d6cceba0fb477dd37e25f63ed
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 sxiv won't appear in meus as it has NoDisplay but it can be used to
 generate the mimetypes.
-
-###### Motivation for this change
-my pngs opened with wrong program
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/sxiv/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30953
-base-commit: ff40e1b2a41c55ddfcd9eab0ef64ff714523b428
+diff --git a/pkgs/applications/graphics/sxiv/default.nix b/pkgs/applications/graphics/sxiv/default.nix
+index 93bb5f151d94..68597a23ca65 100644
+--- a/pkgs/applications/graphics/sxiv/default.nix
++++ b/pkgs/applications/graphics/sxiv/default.nix
+@@ -23,6 +23,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libX11 imlib2 giflib libexif ];
+ 
++  postInstall = ''
++    mkdir -p $out/share/applications/
++    cp -v sxiv.desktop $out/share/applications/
++  '';
++
+   meta = {
+     description = "Simple X Image Viewer";
+     homepage = https://github.com/muennich/sxiv;
