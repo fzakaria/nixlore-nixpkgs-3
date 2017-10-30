@@ -1,33 +1,44 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgit2: fix hash
-Date: Mon, 30 Oct 2017 17:01:28 +0000
-Message-ID: <30982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgit2: fix hash
+Date: Mon, 30 Oct 2017 17:01:29 +0000
+Message-ID: <30982.patch.35420412ba36@nixpkgs.nixlore.dev>
+In-Reply-To: <30982@nixpkgs.nixlore.dev>
+References: <30982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30982/commits/35420412ba36475fb073529a60e069d5576a4763
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix libgit2 hash.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+... and switch to fetchFromGitHub to avoid future hash changes.
 ---
+ pkgs/development/libraries/git2/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30982
-base-commit: 1d56d0c8a79334cd7149fd580512046558eaac78
+diff --git a/pkgs/development/libraries/git2/default.nix b/pkgs/development/libraries/git2/default.nix
+index 0d53d00737ba..95687a1c43ea 100644
+--- a/pkgs/development/libraries/git2/default.nix
++++ b/pkgs/development/libraries/git2/default.nix
+@@ -1,13 +1,15 @@
+-{ stdenv, fetchurl, pkgconfig, cmake, zlib, python, libssh2, openssl, curl, http-parser, libiconv }:
++{ stdenv, fetchFromGitHub, pkgconfig, cmake, zlib, python, libssh2, openssl
++, curl, http-parser, libiconv }:
+ 
+ stdenv.mkDerivation (rec {
+   version = "0.25.1";
+   name = "libgit2-${version}";
+ 
+-  src = fetchurl {
+-    name = "${name}.tar.gz";
+-    url = "https://github.com/libgit2/libgit2/tarball/v${version}";
+-    sha256 = "100bah8picqjzyhpw4wd7z5vyidcb8aggin50bhbpn607h8n8bml";
++  src = fetchFromGitHub {
++    owner = "libgit2";
++    repo = "libgit2";
++    rev = "v${version}";
++    sha256 = "1jhikg0gqpdzfzhgv44ybdpm24lvgkc7ki4306lc5lvmj1s2nylj";
+   };
+ 
+   # TODO: `cargo` (rust's package manager) surfaced a serious bug in
