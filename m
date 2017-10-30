@@ -1,31 +1,33 @@
-From: "Markus Kohlhase" <mail@markus-kohlhase.de>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] luabitop: remove flosse from the list of maintainers
-Date: Mon, 30 Oct 2017 22:01:33 +0000
-Message-ID: <31006.patch.c84cb83e40b2@nixpkgs.nixlore.dev>
-In-Reply-To: <31006@nixpkgs.nixlore.dev>
-References: <31006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-generate-config: enforce umask 0022, fixes #30954
+Date: Mon, 30 Oct 2017 22:02:17 +0000
+Message-ID: <31007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31006/commits/c84cb83e40b2bac6314d46389fc0478e334c9c2c
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31007
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/lua-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 9b1ec10855df..b53526288f99 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -72,7 +72,7 @@ let
-       description = "C extension module for Lua which adds bitwise operations on numbers";
-       homepage = "http://bitop.luajit.org";
-       license = licenses.mit;
--      maintainers = with maintainers; [ flosse ];
-+      maintainers = with maintainers; [ ];
-     };
-   };
- 
+Enforce umask for purity, fixes #30954. Tested.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31007
+base-commit: cdf059f79702135ac5b10d3c8c54ca511b385260
