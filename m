@@ -1,41 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: okular: Unable to open (Drawing|Annotating)Tools XML when being run via nix-shell
-Date: Mon, 30 Oct 2017 16:33:28 +0000
-Message-ID: <30977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Two bower2nix bug fixes
+Date: Mon, 30 Oct 2017 16:39:35 +0000
+Message-ID: <30978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30977
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30978
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When starting Okular via `nix-shell` (without okular installed in the environment), it prints above two error messages, and annotation features don't work.
+* rvl/bower2nix#16 - fix running under pure nix shell
+* rvl/bower2nix#18 - fix derivation name of bower dependencies which don't have version
 
-strace tells me it is searching for `drawingtools.xml` and `tools.xml` in the following directories and order:
-```
-$USER/.local/share/okular/
-/run/opengl-driver/share/okular/
-/etc/per-user-pkgs/$USER/share/okular/
-$USER/.nix-profile/share/okular/
-/nix/var/nix/profiles/default/share/okular/
-/run/current-system/sw/share/okular/
-```
+###### Things done
 
-### Steps to reproduce
-```nix-shell -p okular --run okular```
-On a system without `okular` being currently installed.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-## Technical details
-
-* System: NixOS 18.03.git.5c35db3 (Impala)
-* Nix version: 1.11.15
-* Nixpkgs version: 5c35db3e9b1e365dc92414b1b926d8dfec684217
-* Sandboxing enabled: true
-
-/cc @ttuegel
+/cc @jluttine @shlevy @svanderburg
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/30977
+GitHub: https://github.com/NixOS/nixpkgs/pull/30978
+base-commit: 283c271bf9390cde33597ea5224416903449e20a
