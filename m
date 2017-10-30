@@ -1,34 +1,36 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "James Earl Douglas" <james@earldouglas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jenkins: 2.86 -> 2.87
-Date: Mon, 30 Oct 2017 15:00:47 +0000
-Message-ID: <30970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jenkins: 2.86 -> 2.87
+Date: Mon, 30 Oct 2017 15:00:48 +0000
+Message-ID: <30970.patch.da866a6f2969@nixpkgs.nixlore.dev>
+In-Reply-To: <30970@nixpkgs.nixlore.dev>
+References: <30970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30970/commits/da866a6f2969418cb542120372eda5103516b9b3
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Updates Jenkins to the [latest release](https://jenkins.io/changelog/#v2.87)
-* Gets rid of the nag message in Jenkins about downloading the latest *jenkins.war* file
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30970
-base-commit: 3c6bcab73bd418b67e25a1e9b9834de280abe411
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index de0321109d7d..e6f01ba5c93d 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jenkins-${version}";
+-  version = "2.86";
++  version = "2.87";
+ 
+   src = fetchurl {
+     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
+-    sha256 = "198fcj2wkz8qxawk3mq29kwl51pxlbd7ivndcpvdvg42g0caqyi0";
++    sha256 = "1nzs9nn1nr2jav59v1xj39rzmrh1zmwaqnpaiqsll8kixkr9rb8f";
+   };
+ 
+   buildCommand = ''
