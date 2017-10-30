@@ -1,30 +1,15 @@
-From: "Christopher Singley" <csingley@gmail.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexpy: add user id
-Date: Mon, 30 Oct 2017 12:57:15 +0000
-Message-ID: <30966.patch.1a38312dae31@nixpkgs.nixlore.dev>
-In-Reply-To: <30966@nixpkgs.nixlore.dev>
-References: <30966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-scrypt: init at 1.2
+Date: Mon, 30 Oct 2017 13:05:04 +0000
+Message-ID: <30930.c340437518@nixpkgs.nixlore.dev>
+In-Reply-To: <30930@nixpkgs.nixlore.dev>
+References: <30930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30966/commits/1a38312dae311561c95c898a0ed7826fc9d989db
-X-GitHub-Login: csingley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30930#issuecomment-340437518
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/ids.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 7d9d9984cf28..beb91a7c150d 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -212,6 +212,7 @@
-       lambdabot = 191;
-       asterisk = 192;
-       plex = 193;
-+      plexpy = 195;
-       grafana = 196;
-       skydns = 197;
-       # ripple-rest = 198; # unused, removed 2017-08-12
+Oh yeah thanks I missed that 🤦‍♀️
