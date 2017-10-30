@@ -1,15 +1,15 @@
-From: "ryukinix" <ryukinix@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-open in plasma5 fails when multiple desktop files for the same firefox exist and some are invalid
-Date: Mon, 30 Oct 2017 02:56:39 +0000
-Message-ID: <24316.c340331150@nixpkgs.nixlore.dev>
-In-Reply-To: <24316@nixpkgs.nixlore.dev>
-References: <24316@nixpkgs.nixlore.dev>
+Subject: Re: hplipWithPlugin: various commands broken by .py wrapping
+Date: Mon, 30 Oct 2017 17:29:39 +0000
+Message-ID: <24263.c340521568@nixpkgs.nixlore.dev>
+In-Reply-To: <24263@nixpkgs.nixlore.dev>
+References: <24263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24316#issuecomment-340331150
-X-GitHub-Login: ryukinix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24263#issuecomment-340521568
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@layus how you fixed the .desktop generation on firefox nightly? I'm able to reproduce this issue even in another system (Arch Linux). This is pretty annoying because If I change the `Exec` line of `.desktop` file when I open the firefox it will say that firefox is not the default browser and will generated again a new `userapp-Nightly-<random>.desktop` file... I was wondering if is possible to configure that.
+My general printing solution won't work for everybody, but I have been relying on Cloud Print for the past while.  Chrome can send jobs there directly, and for other apps I "print" to a PDF, then open the pdf in chrome and hit print.  I think there's a way to have CUPS send jobs straight to Cloud Print too, but I haven't taken the time to set that up yet.
