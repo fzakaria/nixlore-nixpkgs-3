@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pykde4: init at 4.14.3
-Date: Mon, 30 Oct 2017 20:08:54 +0000
-Message-ID: <30985.c340568589@nixpkgs.nixlore.dev>
-In-Reply-To: <30985@nixpkgs.nixlore.dev>
-References: <30985@nixpkgs.nixlore.dev>
+Subject: Re: jython-2.7.0 - CVE-2016-4000
+Date: Mon, 30 Oct 2017 20:09:05 +0000
+Message-ID: <30999.c340568631@nixpkgs.nixlore.dev>
+In-Reply-To: <30999@nixpkgs.nixlore.dev>
+References: <30999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30985#issuecomment-340568589
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30999#issuecomment-340568631
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Yes, I'm using them. Just tested, yes, they work under Plasma 5.
+related #30959 Should we add these to that issue and close this?
