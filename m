@@ -1,15 +1,33 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumake: fix occasional hangs in parallel builds
-Date: Mon, 30 Oct 2017 17:02:14 +0000
-Message-ID: <30979.c340512420@nixpkgs.nixlore.dev>
-In-Reply-To: <30979@nixpkgs.nixlore.dev>
-References: <30979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxqt-panel: fix patch hash
+Date: Mon, 30 Oct 2017 17:03:53 +0000
+Message-ID: <30983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30979#issuecomment-340512420
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30983
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, I have been suffering from (probably) that problem with kernel builds every now and then.
+###### Motivation for this change
+
+Fix hash of lxqt-panel patch and switch to `fetchpatch` to avoid GitHub hash changes.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/30983
+base-commit: 1d56d0c8a79334cd7149fd580512046558eaac78
