@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumake: fix occasional hangs in parallel builds
-Date: Mon, 30 Oct 2017 20:35:05 +0000
-Message-ID: <30979.c340575802@nixpkgs.nixlore.dev>
-In-Reply-To: <30979@nixpkgs.nixlore.dev>
-References: <30979@nixpkgs.nixlore.dev>
+Subject: Re: zabbix-2.0.11: multiple CVEs
+Date: Mon, 30 Oct 2017 20:38:58 +0000
+Message-ID: <30997.c340576882@nixpkgs.nixlore.dev>
+In-Reply-To: <30997@nixpkgs.nixlore.dev>
+References: <30997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30979#issuecomment-340575802
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30997#issuecomment-340576882
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, the second upstream bug mentions it happening during parallel recurse make.
+Lets move these to #30959 and close this out.
