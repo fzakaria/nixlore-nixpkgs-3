@@ -1,19 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add section on common darwin issues
-Date: Mon, 30 Oct 2017 12:09:06 +0000
-Message-ID: <30951.r72813027@nixpkgs.nixlore.dev>
-In-Reply-To: <30951@nixpkgs.nixlore.dev>
-References: <30951@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 28
+Date: Mon, 30 Oct 2017 12:09:42 +0000
+Message-ID: <30959.c340425681@nixpkgs.nixlore.dev>
+In-Reply-To: <30959@nixpkgs.nixlore.dev>
+References: <30959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30951#pullrequestreview-72813027
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30959#issuecomment-340425681
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'd have put this chapter after the `Package Notes` section under the name `Platform Notes`.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+The openldap [CVE-2017-14159](https://security-tracker.debian.org/tracker/CVE-2017-14159) is a minor issue with PID file creation. It is only really applicable if initscripts are used, so NixOS isn't even vulnerable since our openldap service neither uses nor creates a PID file. Ticked off.
