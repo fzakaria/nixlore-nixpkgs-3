@@ -1,34 +1,42 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Two bower2nix bug fixes
-Date: Mon, 30 Oct 2017 16:39:35 +0000
-Message-ID: <30978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchbower: clean common uri characters from version string
+Date: Mon, 30 Oct 2017 16:39:36 +0000
+Message-ID: <30978.patch.d0aa8b6ad0af@nixpkgs.nixlore.dev>
+In-Reply-To: <30978@nixpkgs.nixlore.dev>
+References: <30978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30978/commits/d0aa8b6ad0af8f449dd20d27126d1ce9c186ffbd
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Some bower.json files have URL dependencies missing a version.
 
-* rvl/bower2nix#16 - fix running under pure nix shell
-* rvl/bower2nix#18 - fix derivation name of bower dependencies which don't have version
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/cc @jluttine @shlevy @svanderburg
-
+Fixes rvl/bower2nix#18
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/30978
-base-commit: 283c271bf9390cde33597ea5224416903449e20a
+ pkgs/build-support/fetchbower/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/fetchbower/default.nix b/pkgs/build-support/fetchbower/default.nix
+index dd0bac49cb6d..3e1f0eff84af 100644
+--- a/pkgs/build-support/fetchbower/default.nix
++++ b/pkgs/build-support/fetchbower/default.nix
+@@ -4,13 +4,13 @@ let
+     let
+       components = lib.splitString "#" version;
+       hash = lib.last components;
+-      ver = if builtins.length components == 1 then version else hash;
++      ver = if builtins.length components == 1 then (cleanName version) else hash;
+     in ver;
+ 
+-  bowerName = name: lib.replaceStrings ["/"] ["-"] name;
++  cleanName = name: lib.replaceStrings ["/" ":"] ["-" "-"] name;
+ 
+   fetchbower = name: version: target: outputHash: stdenv.mkDerivation {
+-    name = "${bowerName name}-${bowerVersion version}";
++    name = "${cleanName name}-${bowerVersion version}";
+     SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+     buildCommand = ''
+       fetch-bower --quiet --out=$PWD/out "${name}" "${target}" "${version}"
