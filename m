@@ -1,19 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overlay: doc update for self/super -> final/previous
-Date: Mon, 30 Oct 2017 11:31:48 +0000
-Message-ID: <30958.r72803169@nixpkgs.nixlore.dev>
-In-Reply-To: <30958@nixpkgs.nixlore.dev>
-References: <30958@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 28
+Date: Mon, 30 Oct 2017 11:34:31 +0000
+Message-ID: <30959.c340418350@nixpkgs.nixlore.dev>
+In-Reply-To: <30959@nixpkgs.nixlore.dev>
+References: <30959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30958#pullrequestreview-72803169
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30959#issuecomment-340418350
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Last nits before merging.
-
-Reviewed-by: nbp <nbp@users.noreply.github.com>
+Sqlite needs merging https://github.com/NixOS/nixpkgs/pull/30927 AFAICT.
