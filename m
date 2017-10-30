@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox developer edition package runs as "firefox"
-Date: Mon, 30 Oct 2017 18:25:09 +0000
-Message-ID: <30905.c340539259@nixpkgs.nixlore.dev>
-In-Reply-To: <30905@nixpkgs.nixlore.dev>
-References: <30905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: remove doc note about restarting nginx
+Date: Mon, 30 Oct 2017 18:32:28 +0000
+Message-ID: <30989.c340541563@nixpkgs.nixlore.dev>
+In-Reply-To: <30989@nixpkgs.nixlore.dev>
+References: <30989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30905#issuecomment-340539259
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30989#issuecomment-340541563
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why should it be different in function of the distribution channel?
+@disassembler I don't think we have a strict commit message format, do we?
