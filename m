@@ -1,18 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "freeman42x" <freeman42x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jython-2.7.0 - CVE-2016-4000
-Date: Mon, 30 Oct 2017 19:34:57 +0000
-Message-ID: <30999@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_stack_on_ghc821.ghcWithPackages_is_broken_-_Setup.hs:7:31:_?= =?utf-8?q?error_Module_=E2=80=98Distribution.Package=E2=80=99_does_not_ex?= =?utf-8?q?port_=E2=80=98PackageName(PackageName)=E2=80=99?=
+Date: Mon, 30 Oct 2017 19:35:24 +0000
+Message-ID: <30998.c340559401@nixpkgs.nixlore.dev>
+In-Reply-To: <30998@nixpkgs.nixlore.dev>
+References: <30998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30999
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30998#issuecomment-340559401
+X-GitHub-Login: freeman42x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2016-4000](https://nvd.nist.gov/vuln/detail/CVE-2016-4000)
-
-  Jython before 2.7.1rc1 allows attackers to execute arbitrary code via a crafted serialized PyFunction object.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/30999
+Related: https://github.com/commercialhaskell/stack/issues/3422
