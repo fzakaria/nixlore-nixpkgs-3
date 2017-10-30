@@ -1,17 +1,15 @@
-From: "olejorgenb" <olejorgenb@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KolourPaint's can not browser the system files (Cannot talk to klauncher)
-Date: Sat, 28 Oct 2017 21:24:02 +0000
-Message-ID: <28113.c340220813@nixpkgs.nixlore.dev>
-In-Reply-To: <28113@nixpkgs.nixlore.dev>
-References: <28113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickder: 1.0-RC2 -> 1.2.2
+Date: Mon, 30 Oct 2017 23:02:48 +0000
+Message-ID: <28352.c340610686@nixpkgs.nixlore.dev>
+In-Reply-To: <28352@nixpkgs.nixlore.dev>
+References: <28352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28113#issuecomment-340220813
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28352#issuecomment-340610686
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TerkiKerel My best suggestion is to find out which kde service/program that supplies the org.kde.klauncher5 service (that is probably a dbus service). Maybe there is some env variable that determines where kde looks for .service files too. (EDIT: guess that would be klauncher :))
-
-I still have to problem here on NixOS running gnome. File dialogs in kde apps does not work. The kde app I use regularly is okular though, so it doesn't bother me enough to research. I'll make sure to post here if I find out somthing in the future though.
+Newer versions already available. Will try to refactor and create a new pull request.
