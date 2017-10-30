@@ -1,32 +1,30 @@
-From: "csingley" <csingley@users.noreply.github.com>
+From: "Christopher Singley" <csingley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add plexpy user id
-Date: Mon, 30 Oct 2017 12:57:14 +0000
-Message-ID: <30966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plexpy: add user id
+Date: Mon, 30 Oct 2017 12:57:15 +0000
+Message-ID: <30966.patch.1a38312dae31@nixpkgs.nixlore.dev>
+In-Reply-To: <30966@nixpkgs.nixlore.dev>
+References: <30966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30966/commits/1a38312dae311561c95c898a0ed7826fc9d989db
 X-GitHub-Login: csingley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When rebasing [https://github.com/NixOS/nixpkgs/pull/30847](plexpy), I left out the user id referred to by the default service configuration.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/ids.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/30966
-base-commit: c70dec9df2d855717cac24d12ed7b3a4331b8f93
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 7d9d9984cf28..beb91a7c150d 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -212,6 +212,7 @@
+       lambdabot = 191;
+       asterisk = 192;
+       plex = 193;
++      plexpy = 195;
+       grafana = 196;
+       skydns = 197;
+       # ripple-rest = 198; # unused, removed 2017-08-12
