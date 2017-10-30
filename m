@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Celebrate !!
-Date: Mon, 30 Oct 2017 20:12:27 +0000
-Message-ID: <31001.c340569565@nixpkgs.nixlore.dev>
-In-Reply-To: <31001@nixpkgs.nixlore.dev>
-References: <31001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumake: fix occasional hangs in parallel builds
+Date: Mon, 30 Oct 2017 20:17:01 +0000
+Message-ID: <30979.c340570778@nixpkgs.nixlore.dev>
+In-Reply-To: <30979@nixpkgs.nixlore.dev>
+References: <30979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31001#issuecomment-340569565
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30979#issuecomment-340570778
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🎉
+You explicitly use a jobserver?
