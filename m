@@ -1,15 +1,19 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zabbix-2.0.11: multiple CVEs
-Date: Mon, 30 Oct 2017 20:38:58 +0000
-Message-ID: <30997.c340576882@nixpkgs.nixlore.dev>
-In-Reply-To: <30997@nixpkgs.nixlore.dev>
-References: <30997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdm: don't start getty@tty1 if enabled
+Date: Mon, 30 Oct 2017 20:45:11 +0000
+Message-ID: <31003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30997#issuecomment-340576882
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31003
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lets move these to #30959 and close this out.
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/30893#issuecomment-340366921
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31003
+base-commit: 07e0c0e0a2f237639600f2a0d62f6eac748b1e6e
