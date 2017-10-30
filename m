@@ -1,15 +1,17 @@
-From: "freeman42x" <freeman42x@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_stack_on_ghc821.ghcWithPackages_is_broken_-_Setup.hs:7:31:_?= =?utf-8?q?error_Module_=E2=80=98Distribution.Package=E2=80=99_does_not_ex?= =?utf-8?q?port_=E2=80=98PackageName(PackageName)=E2=80=99?=
-Date: Mon, 30 Oct 2017 19:35:24 +0000
-Message-ID: <30998.c340559401@nixpkgs.nixlore.dev>
-In-Reply-To: <30998@nixpkgs.nixlore.dev>
-References: <30998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osrm-backend: 4.9.1 -> 5.12
+Date: Mon, 30 Oct 2017 19:36:25 +0000
+Message-ID: <30969.c340559701@nixpkgs.nixlore.dev>
+In-Reply-To: <30969@nixpkgs.nixlore.dev>
+References: <30969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30998#issuecomment-340559401
-X-GitHub-Login: freeman42x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30969#issuecomment-340559701
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/commercialhaskell/stack/issues/3422
+Excellent that someone's been paying some attention to this - afraid I've been awfully out of touch with osrm since I added this. I'd be willing to add myself as co-maintainer alongside you if you want.
+
+I'll give it a spin - I always wanted to be able to enable the tests for this package, but that looks like a task for another day.
