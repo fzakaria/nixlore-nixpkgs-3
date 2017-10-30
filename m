@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pandas 0.20.3 fails to build on unstable
-Date: Mon, 30 Oct 2017 14:48:58 +0000
-Message-ID: <30507.closed.1509374938@nixpkgs.nixlore.dev>
-In-Reply-To: <30507@nixpkgs.nixlore.dev>
-References: <30507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] Update to Mariadb 10.2
+Date: Mon, 30 Oct 2017 15:20:50 +0000
+Message-ID: <30546.closed.1509376850@nixpkgs.nixlore.dev>
+In-Reply-To: <30546@nixpkgs.nixlore.dev>
+References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30507
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
