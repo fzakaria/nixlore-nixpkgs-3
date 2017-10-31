@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: 3.5.0 -> 3.5.2
-Date: Tue, 31 Oct 2017 12:56:21 +0000
-Message-ID: <31035.merged.1509454581@nixpkgs.nixlore.dev>
-In-Reply-To: <31035@nixpkgs.nixlore.dev>
-References: <31035@nixpkgs.nixlore.dev>
+Subject: Re: Some packages still refer to the old npm2nix generated package set
+Date: Tue, 31 Oct 2017 13:30:12 +0000
+Message-ID: <31032.c340762320@nixpkgs.nixlore.dev>
+In-Reply-To: <31032@nixpkgs.nixlore.dev>
+References: <31032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31035
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31032#issuecomment-340762320
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec1f7a7e95cf8141e7adcdfbce45aef6ed6f4e27.
+@pikajude Git blame reveals that you added socket.io to the passthru of ghcjs. Could you clarify what its purpose is? By grepping over the Nixpkgs, I could not find any references to it.
