@@ -1,15 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "mkocha2" <mkocha2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickder: 1.0-RC2 -> 1.2.2
-Date: Mon, 30 Oct 2017 23:02:48 +0000
-Message-ID: <28352.closed.1509404568@nixpkgs.nixlore.dev>
-In-Reply-To: <28352@nixpkgs.nixlore.dev>
-References: <28352@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Regression_in_autofs:_cannot_open_mount_module_nfs_(/nix/st?= =?utf-8?q?ore/=E2=80=A6-autofs-5.1.3/lib/autofs/mount=5Fnfs.so:_undefined?= =?utf-8?q?_symbol:_xdr=5Fexports)?=
+Date: Tue, 31 Oct 2017 13:56:14 +0000
+Message-ID: <28282.c340769637@nixpkgs.nixlore.dev>
+In-Reply-To: <28282@nixpkgs.nixlore.dev>
+References: <28282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28352
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28282#issuecomment-340769637
+X-GitHub-Login: mkocha2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Same issue here: https://github.com/voidlinux/void-packages/issues/7615.
