@@ -1,39 +1,54 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [RFC/RDY] make l2tp work with Strongswan
-Date: Tue, 31 Oct 2017 02:36:06 +0000
-Message-ID: <31019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] l2tp: 1.2.4 -> 1.2.8
+Date: Tue, 31 Oct 2017 02:36:07 +0000
+Message-ID: <31019.patch.11a9e1c3c0b2@nixpkgs.nixlore.dev>
+In-Reply-To: <31019@nixpkgs.nixlore.dev>
+References: <31019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31019/commits/11a9e1c3c0b2595ea37b8812736427ffb32a0787
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I badly needed l2tp VPN to work for my job so I fought hard with 0 experience on the matter. After a 1-month struggle (https://github.com/NixOS/nixpkgs/issues/30147), here is the PR.
+the new version brings a new panel in IPsec settings which allows to
+reenable old algorithms for IPsec phases 1/2 (dropped in recent libreswan/strongswan etc).
 
-I hope this is how it should be done, I am not sure yet on which nixos files should go where (concerning /etc files).
-This is definitely the kind of setup that could use some tests but I've already spent way too much time on this so.
-
-Big thanks to the l2tp maintainer who has been immensely helpful.
-
-###### Things done
-- bump l2tp module
-- create missing pieces for strongswan to work with l2tp
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also updates the homepage with the new one.
 ---
+ pkgs/tools/networking/network-manager/l2tp.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31019
-base-commit: 237ae9a0d176b497d8fd5f7b524c8212d47522ca
+diff --git a/pkgs/tools/networking/network-manager/l2tp.nix b/pkgs/tools/networking/network-manager/l2tp.nix
+index b40afa605e3b..f8047abe1bd6 100644
+--- a/pkgs/tools/networking/network-manager/l2tp.nix
++++ b/pkgs/tools/networking/network-manager/l2tp.nix
+@@ -22,6 +22,9 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     sed -i -e 's%"\(/usr/sbin\|/usr/pkg/sbin\|/usr/local/sbin\)/[^"]*",%%g' ./src/nm-l2tp-service.c
+ 
++    substituteInPlace ./Makefile.am \
++      --replace '$(sysconfdir)/dbus-1/system.d' "$out/etc/dbus-1/system.d"
++
+     substituteInPlace ./src/nm-l2tp-service.c \
+       --replace /sbin/ipsec  ${strongswan}/bin/ipsec \
+       --replace /sbin/xl2tpd ${xl2tpd}/bin/xl2tpd
+@@ -38,11 +41,16 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   enableParallelBuilding = true;
++  configureFlags = [
++    "--with-gnome=${if withGnome then "yes" else "no"}"
++    "--localstatedir=/var"
++  ] ;
++
+ 
+   meta = with stdenv.lib; {
+     description = "L2TP plugin for NetworkManager";
+     inherit (networkmanager.meta) platforms;
+-    homepage = https://github.com/nm-l2tp/network-manager-l2tp;
++    homepage = http://github.com/nm-l2tp/network-manager-l2tp;
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ abbradar obadz ];
+   };
