@@ -1,29 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mht2htm: init at 1.8.1.35
-Date: Tue, 31 Oct 2017 09:12:47 +0000
-Message-ID: <31020.rc147929284@nixpkgs.nixlore.dev>
-In-Reply-To: <31020.patch.12da0b5f457f@nixpkgs.nixlore.dev>
-References: <31020@nixpkgs.nixlore.dev> <31020.patch.12da0b5f457f@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2017 09:14:11 +0000
+Message-ID: <31020.c340703180@nixpkgs.nixlore.dev>
+In-Reply-To: <31020@nixpkgs.nixlore.dev>
+References: <31020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31020#discussion_r147929284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31020#issuecomment-340703180
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mht2htm/default.nix b/pkgs/tools/misc/mht2htm/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    runHook preBuild
-> +    lazbuild --lazarusdir=${lazarus}/share/lazarus mht2htmcl.lpi
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 mht2htmcl $out/bin/mth2htmcl
-
-The binary is actually called `mht2htmcl`?
-
-Also, isn't there a README or COPYING to copy into `$out/share/doc/mht2htmcl` ?
+I dunno if it is worth it to create a `lazbuild` wrapper with `lazarusdir` pre-set. Creating a `buildPhase` feels like an overkill, to be honest.
