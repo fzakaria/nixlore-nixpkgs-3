@@ -1,33 +1,15 @@
-From: "Falco Peijnenburg" <falco@lumiguide.nl>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clementine: Added gst-libav plugin
-Date: Tue, 31 Oct 2017 11:18:58 +0000
-Message-ID: <31033.patch.16bfe5855284@nixpkgs.nixlore.dev>
-In-Reply-To: <31033@nixpkgs.nixlore.dev>
-References: <31033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mht2htm: init at 1.8.1.35
+Date: Tue, 31 Oct 2017 11:19:02 +0000
+Message-ID: <31020.c340732690@nixpkgs.nixlore.dev>
+In-Reply-To: <31020@nixpkgs.nixlore.dev>
+References: <31020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31033/commits/16bfe585528453c9b0e015d1f84d16a9bdb332f1
-X-GitHub-Login: FPtje
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31020#issuecomment-340732690
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes regression introduced in 0322f66307286f5377d4479938ed57fadaf8425a that made clementine unable
-to play m4a files.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 28367446d406..60b6ad2dac6b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1394,7 +1394,7 @@ with pkgs;
-   clementine = callPackage ../applications/audio/clementine {
-     boost = boost155;
-     gst_plugins =
--      with gst_all_1; [ gst-plugins-base gst-plugins-good gst-plugins-ugly ];
-+      with gst_all_1; [ gst-plugins-base gst-plugins-good gst-plugins-ugly gst-libav ];
-   };
- 
-   clementineFree = clementine.free;
+I guess it is a good idea to copy all the files that make any sense for the installed program (I generally assume copying the license is actually legally necessary), and then it seems fine — I agree about `lazbuild`.
