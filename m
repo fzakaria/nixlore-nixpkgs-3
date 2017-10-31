@@ -1,19 +1,16 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pavucontrol-qt: use libsForQt5.callPackage
-Date: Mon, 30 Oct 2017 23:51:38 +0000
-Message-ID: <31009.r73022033@nixpkgs.nixlore.dev>
-In-Reply-To: <31009@nixpkgs.nixlore.dev>
-References: <31009@nixpkgs.nixlore.dev>
+Subject: Explain how to fix problems in hackage-packages.nix
+Date: Tue, 31 Oct 2017 00:18:26 +0000
+Message-ID: <31014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31009#pullrequestreview-73022033
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31014
+X-GitHub-Login: LisannaAtHome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The comments in package-packages.nix only explain that it's an auto-generated file and only tell users to not edit the file, without giving any hints as to how to fix problems with it.  I suggest improving the comment documentation in this file especially for problems related to library name mappings from cabal to Nix, since there are likely a lot of holes.  See: https://github.com/NixOS/cabal2nix/pull/309
 
-AFAIK this is a correct change, but it would not have prevented you from having the issue you describe: `qt5.callPackage` will ensure that your package does not depend on Qt 5.6 and Qt 5.9 simultaneously, but it will not help you when you install something that depends on Qt 5.9.1 with `nix-env`, update the channel which is now on Qt 5.9.2, and perform `nix-env -i pavucontrol-qt`.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31014
