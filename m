@@ -1,32 +1,35 @@
-From: "Anthony Cowley" <acowley@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg-full: fix on darwin
-Date: Tue, 31 Oct 2017 00:35:51 +0000
-Message-ID: <31015.patch.df9754f5194b@nixpkgs.nixlore.dev>
-In-Reply-To: <31015@nixpkgs.nixlore.dev>
-References: <31015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakoune: upstream update and disabled debug flag
+Date: Tue, 31 Oct 2017 00:50:52 +0000
+Message-ID: <31016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31015/commits/df9754f5194b34fad0a549b17d07e4c03444e0cf
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31016
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg-full/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 11d365159f80..b50025aa108a 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -411,7 +411,8 @@ stdenv.mkDerivation rec {
-     ++ optionals isLinux [ alsaLib libraw1394 libv4l ]
-     ++ optionals nvenc [ nvidia-video-sdk ]
-     ++ optionals stdenv.isDarwin [ Cocoa CoreServices CoreAudio AVFoundation
--                                   MediaToolbox VideoDecodeAcceleration ];
-+                                   MediaToolbox VideoDecodeAcceleration
-+                                   libiconv ];
+Upstream update from 2017-04-12 to 2017-10-31.
+Compile without 'debug' option. 
  
-   # Build qt-faststart executable
-   buildPhase = optional qtFaststartProgram ''make tools/qt-faststart'';
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31016
+base-commit: 324cf242a22f96615e87e232521e9b78be3db2d3
