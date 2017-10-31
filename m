@@ -1,37 +1,29 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Add dependency: xorg.libX11
-Date: Tue, 31 Oct 2017 19:00:06 +0000
-Message-ID: <31052.patch.1f0de8696190@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Reset: Use node2nix generated foo
+Date: Tue, 31 Oct 2017 19:00:07 +0000
+Message-ID: <31052.patch.572655413331@nixpkgs.nixlore.dev>
 In-Reply-To: <31052@nixpkgs.nixlore.dev>
 References: <31052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31052/commits/1f0de8696190d4bc4c6a2acb85c8e4c1211eaa81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31052/commits/572655413331ac7e717576612f080368d23a075f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/patchwork/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../networking/patchwork/default.nix          |   38 +-
+ .../networking/patchwork/node-env.nix         |  349 +
+ .../networking/patchwork/node-packages.nix    | 9469 +++++++++++++++++
+ 3 files changed, 9829 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/applications/networking/patchwork/node-env.nix
+ create mode 100644 pkgs/applications/networking/patchwork/node-packages.nix
+
+[nixlore: this patch is 365312 bytes, so its hunks are left out. The file headers below are complete.]
 
 diff --git a/pkgs/applications/networking/patchwork/default.nix b/pkgs/applications/networking/patchwork/default.nix
-index 233b62ead47d..2f2d89f6fe76 100644
---- a/pkgs/applications/networking/patchwork/default.nix
-+++ b/pkgs/applications/networking/patchwork/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, pkgs, lib, fetchFromGitHub, nodePackages, callPackage }:
-+{ stdenv, pkgs, lib, fetchFromGitHub, nodePackages, callPackage, xorg }:
- 
- with stdenv.lib;
- 
-@@ -20,6 +20,8 @@ in nodePackages.buildNodePackage rec {
-     sha256 = "1g7v0qhvgzpb050hf45pibp68qd67hnnry5npw58f4dvaxdd8yhd";
-   };
- 
-+  buildInputs = [ xorg.libX11 ];
-+
-   meta = with lib; {
-     description = "A decentralized messaging and sharing app built on top of Secure Scuttlebutt (SSB)";
-     homepage = https://www.scuttlebutt.nz/;
+diff --git a/pkgs/applications/networking/patchwork/node-env.nix b/pkgs/applications/networking/patchwork/node-env.nix
+diff --git a/pkgs/applications/networking/patchwork/node-packages.nix b/pkgs/applications/networking/patchwork/node-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/572655413331ac7e717576612f080368d23a075f.patch
