@@ -1,8 +1,8 @@
 From: "ahstro" <ahstro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elm-oracle: init at 1.1.1
-Date: Tue, 31 Oct 2017 16:10:07 +0000
-Message-ID: <31036.closed.1509466207@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2017 16:10:09 +0000
+Message-ID: <31036.reopened.1509466209@nixpkgs.nixlore.dev>
 In-Reply-To: <31036@nixpkgs.nixlore.dev>
 References: <31036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
