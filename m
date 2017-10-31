@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchwork: init at 3.8.0 (WIP)
-Date: Tue, 31 Oct 2017 21:15:34 +0000
-Message-ID: <31052.c340909039@nixpkgs.nixlore.dev>
-In-Reply-To: <31052@nixpkgs.nixlore.dev>
-References: <31052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "ocamlPackages.csv: 1.5 -> 1.7"
+Date: Tue, 31 Oct 2017 21:47:35 +0000
+Message-ID: <31054.c340917620@nixpkgs.nixlore.dev>
+In-Reply-To: <31054@nixpkgs.nixlore.dev>
+References: <31054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31052#issuecomment-340909039
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31054#issuecomment-340917620
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bringing `libsodium.dev` into scope does not help.
+@GrahamcOfBorg ocamlPackages.csv
