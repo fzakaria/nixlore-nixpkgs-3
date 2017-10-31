@@ -1,31 +1,33 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xfce4-settings: enable parallel building
-Date: Tue, 31 Oct 2017 05:23:19 +0000
-Message-ID: <31023.patch.28ebb17f46c5@nixpkgs.nixlore.dev>
-In-Reply-To: <31023@nixpkgs.nixlore.dev>
-References: <31023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce4-panel: patch gettext in xfce4-popup-* scripts, fixes #30033
+Date: Tue, 31 Oct 2017 05:53:07 +0000
+Message-ID: <31024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31023/commits/28ebb17f46c5950ce8704c0b7094e44ea09c07e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31024
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/core/xfce4-settings.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/xfce/core/xfce4-settings.nix b/pkgs/desktops/xfce/core/xfce4-settings.nix
-index 79ab52ec4b5c..592b03e8954a 100644
---- a/pkgs/desktops/xfce/core/xfce4-settings.nix
-+++ b/pkgs/desktops/xfce/core/xfce4-settings.nix
-@@ -42,6 +42,8 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--enable-pluggable-dialogs" "--enable-sound-settings" ];
- 
-+  enableParallelBuilding = true;
-+
-   meta = with stdenv.lib; {
-     homepage = http://www.xfce.org/projects/xfce4-settings;
-     description = "Settings manager for Xfce";
+Fixes #30033.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31024
+base-commit: 324cf242a22f96615e87e232521e9b78be3db2d3
