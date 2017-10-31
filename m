@@ -1,36 +1,34 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apache-httpd: fix nix evaluation error
-Date: Tue, 31 Oct 2017 16:37:30 +0000
-Message-ID: <31044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apache-httpd: fix nix evaluation error
+Date: Tue, 31 Oct 2017 16:37:31 +0000
+Message-ID: <31044.patch.527781ebc413@nixpkgs.nixlore.dev>
+In-Reply-To: <31044@nixpkgs.nixlore.dev>
+References: <31044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31044/commits/527781ebc4137d9e6cda6dd21ab0dd776f8582d5
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This only sets the timezone when it's not null to prevent:
 
-    error: cannot coerce null to a string, at
-    nixpkgs/nixos/modules/services/web-servers/apache-httpd/default.nix:676:7
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+  error: cannot coerce null to a string, at
+  nixpkgs/nixos/modules/services/web-servers/apache-httpd/default.nix:676:7
 ---
+ nixos/modules/services/web-servers/apache-httpd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31044
-base-commit: 8e91f4ea91216d68186585d8ab863d4f6133688e
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index 1c3c7835d961..f9f2511f45dc 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -676,6 +676,7 @@ in
+       ''
+         ; Needed for PHP's mail() function.
+         sendmail_path = sendmail -t -i
++      '' + optionalString (!isNull config.time.timeZone) ''
+ 
+         ; Apparently PHP doesn't use $TZ.
+         date.timezone = "${config.time.timeZone}"
