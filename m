@@ -1,32 +1,40 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencv3: fix on darwin
-Date: Tue, 31 Oct 2017 20:19:58 +0000
-Message-ID: <31055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencv3: fix on darwin
+Date: Tue, 31 Oct 2017 20:19:59 +0000
+Message-ID: <31055.patch.817c4935384d@nixpkgs.nixlore.dev>
+In-Reply-To: <31055@nixpkgs.nixlore.dev>
+References: <31055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31055/commits/817c4935384da78943fe0cfa5d0fc7d5bae127a4
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Building OpenCV 3.3 (as opposed to the previous nixpkgs release of 3.2) required a few changes to build for me.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/opencv/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31055
-base-commit: 67982125718b34d73df80520ea18160f6021e0d9
+diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
+index e6cb75d3b3d9..f521146c3db5 100644
+--- a/pkgs/development/libraries/opencv/3.x.nix
++++ b/pkgs/development/libraries/opencv/3.x.nix
+@@ -24,7 +24,7 @@
+ , enableTesseract ? false, tesseract, leptonica
+ , enableDocs      ? false, doxygen, graphviz-nox
+ 
+-, AVFoundation, Cocoa, QTKit
++, AVFoundation, Cocoa, QTKit, VideoDecodeAcceleration, bzip2
+ }:
+ 
+ let
+@@ -180,7 +180,7 @@ stdenv.mkDerivation rec {
+     # cnn_3dobj and dnn_modern modules
+     # ++ lib.optionals buildContrib [ caffe glog boost google-gflags ]
+ 
+-    ++ lib.optionals stdenv.isDarwin [ AVFoundation Cocoa QTKit ]
++    ++ lib.optionals stdenv.isDarwin [ AVFoundation Cocoa QTKit VideoDecodeAcceleration bzip2 ]
+     ++ lib.optionals enableDocs [ doxygen graphviz-nox ];
+ 
+   propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy;
