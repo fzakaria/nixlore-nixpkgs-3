@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages still refer to the old npm2nix generated package set
-Date: Tue, 31 Oct 2017 12:11:47 +0000
-Message-ID: <31032.c340743750@nixpkgs.nixlore.dev>
-In-Reply-To: <31032@nixpkgs.nixlore.dev>
-References: <31032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overlay: doc update for self/super -> final/previous
+Date: Tue, 31 Oct 2017 12:11:54 +0000
+Message-ID: <30958.rc147973168@nixpkgs.nixlore.dev>
+In-Reply-To: <30958.rc147936573@nixpkgs.nixlore.dev>
+References: <30958@nixpkgs.nixlore.dev> <30958.rc147936573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31032#issuecomment-340743750
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30958#discussion_r147973168
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[this](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/default-v6.nix) expression, right?
+> diff --git a/doc/overlays.xml b/doc/overlays.xml
+> @@ -88,35 +88,37 @@ as <filename>overlays.nix</filename> and imported as the value of <literal>nixpk
+> [...]
+> -  boost = super.boost.override {
+> -    python = self.python3;
+> +  boost = previous.boost.override {
+> +    python = final.python3;
+>    };
+> -  rr = super.callPackage ./pkgs/rr {
+> -    stdenv = self.stdenv_32bit;
+> +  rr = final.callPackage ./pkgs/rr {
+
+@nbp Could you detail the future plans? What is automatic grafting?
