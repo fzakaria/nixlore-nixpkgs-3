@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overlay: doc update for self/super -> final/previous
-Date: Tue, 31 Oct 2017 09:49:09 +0000
-Message-ID: <30958.c340711682@nixpkgs.nixlore.dev>
-In-Reply-To: <30958@nixpkgs.nixlore.dev>
-References: <30958@nixpkgs.nixlore.dev>
+Subject: Re: Celebrate !!
+Date: Tue, 31 Oct 2017 09:50:10 +0000
+Message-ID: <31001.c340711936@nixpkgs.nixlore.dev>
+In-Reply-To: <31001@nixpkgs.nixlore.dev>
+References: <31001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30958#issuecomment-340711682
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31001#issuecomment-340711936
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp ok, reverted. Look good now?
+There is something to be said for closing bug reports after N releases unless somebody confirms that the bug still exists. IIRC Fedora does that.
