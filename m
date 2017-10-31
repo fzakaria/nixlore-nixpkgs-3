@@ -1,15 +1,15 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: 2.14.3 -> 2.15.0
-Date: Tue, 31 Oct 2017 10:57:12 +0000
-Message-ID: <31029.closed.1509447432@nixpkgs.nixlore.dev>
-In-Reply-To: <31029@nixpkgs.nixlore.dev>
-References: <31029@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2017 10:58:13 +0000
+Message-ID: <30967.merged.1509447493@nixpkgs.nixlore.dev>
+In-Reply-To: <30967@nixpkgs.nixlore.dev>
+References: <30967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30967
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c912a8fdf3c01859fb583a621a585d77e2e437c1.
