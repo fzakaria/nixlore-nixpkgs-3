@@ -1,39 +1,40 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] cli-visualizer: 1.5 -> 1.6
-Date: Tue, 31 Oct 2017 15:37:07 +0000
-Message-ID: <31041.patch.ef50ac6fd21a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] hstr: 1.22 -> 1.23
+Date: Tue, 31 Oct 2017 15:37:08 +0000
+Message-ID: <31041.patch.1d5e648eba0c@nixpkgs.nixlore.dev>
 In-Reply-To: <31041@nixpkgs.nixlore.dev>
 References: <31041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31041/commits/ef50ac6fd21adc6d0a52205a48751973dd8610b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31041/commits/1d5e648eba0c0386d20a213dcbf2a6cd85740c61
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cli-visualizer/default.nix | 4 ++--
+ pkgs/applications/misc/hstr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/cli-visualizer/default.nix b/pkgs/applications/misc/cli-visualizer/default.nix
-index fd88ea61ad86..8b24df1bee92 100644
---- a/pkgs/applications/misc/cli-visualizer/default.nix
-+++ b/pkgs/applications/misc/cli-visualizer/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, fftw, ncurses5, libpulseaudio, makeWrapper }:
+diff --git a/pkgs/applications/misc/hstr/default.nix b/pkgs/applications/misc/hstr/default.nix
+index ba04bd5c39de..3c4f409d18f1 100644
+--- a/pkgs/applications/misc/hstr/default.nix
++++ b/pkgs/applications/misc/hstr/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, readline, ncurses }:
  
+ let
+-  version = "1.22";
++  version = "1.23";
+ in
  stdenv.mkDerivation rec {
--  version = "1.5";
-+  version = "1.6";
-   name = "cli-visualizer-${version}";
  
-   src = fetchFromGitHub {
-     owner = "dpayne";
-     repo = "cli-visualizer";
-     rev = version;
--    sha256 = "18qv4ya64qmczq94dnynrnzn7pwhmzbn14r05qcvbbwv7r8gclzs";
-+    sha256 = "0mirp8bk398di5xyq95iprmdyvplfghxqmrfj7jdnpy554vx7ppc";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/dvorka/hstr/releases/download/${version}/hh-${version}-src.tgz";
+-    sha256 = "09rh510x8qc5jbpnfzazbv9wc3bqmf5asydcl2wijpqm5bi21iqp";
++    sha256 = "1hnira256p7sdilx34mnkji7gi2jcl98zz4izqxsqmnzj8ghhzkv";
    };
  
-   postPatch = ''
+   buildInputs = [ readline ncurses ];
