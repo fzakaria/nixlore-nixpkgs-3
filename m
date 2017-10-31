@@ -1,15 +1,27 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam module: enable pam_keyinit.so by default
-Date: Mon, 30 Oct 2017 22:56:48 +0000
-Message-ID: <30333.c340609559@nixpkgs.nixlore.dev>
-In-Reply-To: <30333@nixpkgs.nixlore.dev>
-References: <30333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbmuxd service: init
+Date: Tue, 31 Oct 2017 06:58:53 +0000
+Message-ID: <30518.rc147907388@nixpkgs.nixlore.dev>
+In-Reply-To: <30518.rc145294917@nixpkgs.nixlore.dev>
+References: <30518@nixpkgs.nixlore.dev> <30518.rc145294917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30333#issuecomment-340609559
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30518#discussion_r147907388
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're not in a great place as this is a regression in 17.09. When we get this approved I think we should keep it in master for at least 2 weeks before cherry-picking it in 17.09 to make sure there are no side-effect to the pam change. The saving grace is this probably affects very few people…
+> diff --git a/nixos/modules/services/hardware/usbmuxd.nix b/nixos/modules/services/hardware/usbmuxd.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +      needed for transferring data from and to iOS devices (see ifuse). Also
+> +      this may enable plug-n-play tethering for iPhones.
+> +    '';
+> +  };
+> +
+> +  config = mkIf config.services.usbmuxd.enable {
+> +    systemd.services.usbmuxd = {
+> +      description = "usbmuxd";
+
+I'd argue that it's in our interest to make NixOS as safe as possible (within reason obviously) even if that means patching upstream to act more sane. Especially since the patching is just 2 sed invocations.
