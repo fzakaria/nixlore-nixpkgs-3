@@ -1,15 +1,15 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introducing mkRustCrate
-Date: Sun, 29 Oct 2017 10:48:15 +0000
-Message-ID: <24991.c340252973@nixpkgs.nixlore.dev>
-In-Reply-To: <24991@nixpkgs.nixlore.dev>
-References: <24991@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual: docbook schema configuration uses missing path
+Date: Tue, 31 Oct 2017 10:49:45 +0000
+Message-ID: <24959.c340726265@nixpkgs.nixlore.dev>
+In-Reply-To: <24959@nixpkgs.nixlore.dev>
+References: <24959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991#issuecomment-340252973
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24959#issuecomment-340726265
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice one! Look forward to trying this out.
+Hi @jmitchell, Just checking, do you now have `/run/current-system/sw/share/xml/docbook-5.0` if `pkgs.docbook5` is in `environment.systemPackages`?
