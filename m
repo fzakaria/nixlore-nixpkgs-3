@@ -1,27 +1,19 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pulseaudio: enable by default in NixOS if sound is enabled
-Date: Tue, 31 Oct 2017 19:36:06 +0000
-Message-ID: <29250.c340882691@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2017 21:27:17 +0000
+Message-ID: <29250.c340912181@nixpkgs.nixlore.dev>
 In-Reply-To: <29250@nixpkgs.nixlore.dev>
 References: <29250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29250#issuecomment-340882691
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29250#issuecomment-340912181
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> “@aristidb: I accidentally deleted many branches due to a typo and GitHub closed their associated PRs automatically. @grahamc was able to restore many of them but GitHub doesn't seem to have reopened this (or other?) PR(s). Furthermore, I don't even know which PRs were auto-closed, so I can't even reopen them until someone comments on it. Sorry for the trouble!” — @wizeman 
+@michalrus PR backlog only grows with time. Less people with commit access → more load. Nobody would expect people under load to be more precise. 
 
-> https://github.com/NixOS/nixpkgs/commit/d81601065d57965767dd87590d93295e13e8fa49#commitcomment-25130391
-> https://github.com/NixOS/nixpkgs/commit/e01bb0c0d05e29b764fa090d85ec5babd03c84b8#commitcomment-24975428
-> — @peterhoeg 
+As for help of a machine — well, nobody so far has managed to convince people to move to a VCS that actually cares about integrity. At least all the branches anyone cares about long-term are force-push protected, or so I hope (but I only care about `master` and `staging`, so it is true for me).
 
-> “Erm, why do we want to limit push access to the repo exactly? Liberal granting of the commit bit is a great policy IME.” — @shlevy
-
-Because… people in general are not particularly good at being precise.
-
-What do you think of these “two” cases, @shlevy? Should similar ones be consistently happening, or would it be better to limit them with help of a machine?
-
-Also: https://botbot.me/freenode/nixos/search/?q=push+force :roll_eyes:
+I have no idea why people like to do PRs from branches inside `NixOS/Nixpkgs`, either. Member pushes can be allowed with one click for PR branches in forks anyway. One of the few things GitHub actually seems able to do w.r.t. permissions…
