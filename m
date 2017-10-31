@@ -1,18 +1,16 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix some but not all errors in owncloud
-Date: Tue, 31 Oct 2017 17:43:28 +0000
-Message-ID: <31048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owncloud: fix some but not all errors
+Date: Tue, 31 Oct 2017 17:43:29 +0000
+Message-ID: <31048.patch.cb4b9b1cc196@nixpkgs.nixlore.dev>
+In-Reply-To: <31048@nixpkgs.nixlore.dev>
+References: <31048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31048/commits/cb4b9b1cc196fec213c98541752f9df0cc6ee320
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-The `owncloud` webapp has some issues. I fixed the following:
 
 * Don't set timezone when it's null
 
@@ -22,46 +20,151 @@ The `owncloud` webapp has some issues. I fixed the following:
 * Fix documentation
 
 * Add a test suite
-
-The test-suite reports the following errors:
-```
-$ nix-build nixos/release.nix -A tests.owncloud
-...
-web# [   11.172532] postgresql-start[764]: ERROR:  column "appid" of relation "oc_appconfig_f75b475f3aa09" already exists
-web# [   11.173599] postgresql-start[764]: STATEMENT:  ALTER TABLE oc_appconfig_f75b475f3aa09 ADD "appid" VARCHAR(32) DEFAULT '' NOT NULL
-web# [   11.222334] sudo[976]:     root : TTY=unknown ; PWD=/ ; USER=postgres ; COMMAND=/nix/store/x8mdyv8yd78l62wd6y45lvdkfhc5amch-postgresql-9.6.5/bin/psql -h /tmp -U postgres -d owncloud -Atw -c INSERT INTO groups (gid) values('admin');
-web#        INSERT INTO users (uid,password)
-web#          values('owncloud','e5e9fa1ba31ecd1ae84f75caaa474f3a663f05f4');
-web#        INSERT INTO group_user (gid,uid)
-web#          values('admin','owncloud');
-web# [   11.227043] sudo[976]: pam_unix(sudo:session): session opened for user postgres by (uid=0)
-web# [   11.247347] postgresql-start[764]: ERROR:  relation "groups" does not exist at character 13
-web# [   11.248355] postgresql-start[764]: STATEMENT:  INSERT INTO groups (gid) values('admin');
-web# [   11.249197] postgresql-start[764]: 	       INSERT INTO users (uid,password)
-web# [   11.249967] postgresql-start[764]: 	         values('owncloud','e5e9fa1ba31ecd1ae84f75caaa474f3a663f05f4');
-web# [   11.250855] postgresql-start[764]: 	       INSERT INTO group_user (gid,uid)
-web# [   11.252286] postgresql-start[764]: 	         values('admin','owncloud');
-web# [   11.253953] httpd-pre-start[927]: ERROR:  relation "groups" does not exist
-web# [   11.255216] httpd-pre-start[927]: LINE 1: INSERT INTO groups (gid) values('admin');
-```
-I'm not using this module and I don't have munch interest in debugging this further.
-
-@matejc @aborsu could you help out?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../web-servers/apache-httpd/owncloud.nix     | 46 ++++++++++++++-----
+ nixos/release.nix                             |  1 +
+ nixos/tests/owncloud.nix                      | 39 ++++++++++++++++
+ 3 files changed, 74 insertions(+), 12 deletions(-)
+ create mode 100644 nixos/tests/owncloud.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31048
-base-commit: 4b49e21f8658e86a1cf4929de56541f3a4ab2e9d
+diff --git a/nixos/modules/services/web-servers/apache-httpd/owncloud.nix b/nixos/modules/services/web-servers/apache-httpd/owncloud.nix
+index 94e85f1f4289..d689e9dd8e4c 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/owncloud.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/owncloud.nix
+@@ -188,8 +188,7 @@ let
+       /* date format to be used while writing to the owncloud logfile */
+       'logdateformat' => 'F d, Y H:i:s',
+ 
+-      /* timezone used while writing to the owncloud logfile (default: UTC) */
+-      'logtimezone' => '${serverInfo.fullConfig.time.timeZone}',
++      ${tzSetting}
+ 
+       /* Append all database queries and parameters to the log file.
+        (watch out, this option can increase the size of your log file)*/
+@@ -339,6 +338,31 @@ let
+ 
+     '';
+ 
++  tzSetting = let tz = serverInfo.fullConfig.time.timeZone; in optionalString (!isNull tz) ''
++    /* timezone used while writing to the owncloud logfile (default: UTC) */
++    'logtimezone' => '${tz}',
++  '';
++
++  postgresql = serverInfo.fullConfig.services.postgresql.package;
++
++  setupDb = pkgs.writeScript "setup-owncloud-db" ''
++    #!${pkgs.stdenv.shell}
++    PATH="${postgresql}/bin"
++    createuser --no-superuser --no-createdb --no-createrole "${config.dbUser}" || true
++    createdb "${config.dbName}" -O "${config.dbUser}" || true
++    psql -U postgres -d postgres -c "alter user ${config.dbUser} with password '${config.dbPassword}';" || true
++
++    QUERY="CREATE TABLE appconfig
++             ( appid       VARCHAR( 255 ) NOT NULL
++             , configkey   VARCHAR( 255 ) NOT NULL
++             , configvalue VARCHAR( 255 ) NOT NULL
++             );
++           GRANT ALL ON appconfig TO ${config.dbUser};
++           ALTER TABLE appconfig OWNER TO ${config.dbUser};"
++
++    psql -h "/tmp" -U postgres -d ${config.dbName} -Atw -c "$QUERY" || true
++  '';
++
+ in
+ 
+ rec {
+@@ -373,7 +397,7 @@ rec {
+       defaultText = "pkgs.owncloud70";
+       example = literalExample "pkgs.owncloud70";
+       description = ''
+-          PostgreSQL package to use.
++          ownCloud package to use.
+       '';
+     };
+ 
+@@ -574,13 +598,7 @@ rec {
+       chmod -R o-rwx ${config.dataDir}
+       chown -R wwwrun:wwwrun ${config.dataDir}
+ 
+-      ${pkgs.postgresql}/bin/createuser -s -r postgres
+-      ${pkgs.postgresql}/bin/createuser --no-superuser --no-createdb --no-createrole "${config.dbUser}" || true
+-      ${pkgs.postgresql}/bin/createdb "${config.dbName}" -O "${config.dbUser}" || true
+-      ${pkgs.sudo}/bin/sudo -u postgres ${pkgs.postgresql}/bin/psql -U postgres -d postgres -c "alter user ${config.dbUser} with password '${config.dbPassword}';" || true
+-
+-      QUERY="CREATE TABLE appconfig (appid VARCHAR( 255 ) NOT NULL ,configkey VARCHAR( 255 ) NOT NULL ,configvalue VARCHAR( 255 ) NOT NULL); GRANT ALL ON appconfig TO ${config.dbUser}; ALTER TABLE appconfig OWNER TO ${config.dbUser};"
+-      ${pkgs.sudo}/bin/sudo -u postgres ${pkgs.postgresql}/bin/psql -h "/tmp" -U postgres -d ${config.dbName} -Atw -c "$QUERY" || true
++      ${pkgs.sudo}/bin/sudo -u postgres ${setupDb}
+     fi
+ 
+     if [ -e ${config.package}/config/ca-bundle.crt ]; then
+@@ -591,7 +609,11 @@ rec {
+ 
+     chown wwwrun:wwwrun ${config.dataDir}/owncloud.log || true
+ 
+-    QUERY="INSERT INTO groups (gid) values('admin'); INSERT INTO users (uid,password) values('${config.adminUser}','${builtins.hashString "sha1" config.adminPassword}'); INSERT INTO group_user (gid,uid) values('admin','${config.adminUser}');"
+-    ${pkgs.sudo}/bin/sudo -u postgres ${pkgs.postgresql}/bin/psql -h "/tmp" -U postgres -d ${config.dbName} -Atw -c "$QUERY" || true
++    QUERY="INSERT INTO groups (gid) values('admin');
++           INSERT INTO users (uid,password)
++             values('${config.adminUser}','${builtins.hashString "sha1" config.adminPassword}');
++           INSERT INTO group_user (gid,uid)
++             values('admin','${config.adminUser}');"
++    ${pkgs.sudo}/bin/sudo -u postgres ${postgresql}/bin/psql -h "/tmp" -U postgres -d ${config.dbName} -Atw -c "$QUERY" || true
+   '';
+ }
+diff --git a/nixos/release.nix b/nixos/release.nix
+index d5f59a524e04..053ce925c9a1 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -302,6 +302,7 @@ in rec {
+   tests.leaps = callTest tests/leaps.nix { };
+   tests.nsd = callTest tests/nsd.nix {};
+   tests.openssh = callTest tests/openssh.nix {};
++  tests.owncloud = callTest tests/owncloud.nix {};
+   tests.pam-oath-login = callTest tests/pam-oath-login.nix {};
+   #tests.panamax = hydraJob (import tests/panamax.nix { system = "x86_64-linux"; });
+   tests.peerflix = callTest tests/peerflix.nix {};
+diff --git a/nixos/tests/owncloud.nix b/nixos/tests/owncloud.nix
+new file mode 100644
+index 000000000000..0dcdea40b064
+--- /dev/null
++++ b/nixos/tests/owncloud.nix
+@@ -0,0 +1,39 @@
++import ./make-test.nix ({ pkgs, ... }:
++
++{
++  name = "owncloud";
++  nodes =
++    { web =
++        { config, pkgs, ... }:
++        {
++          services.postgresql.enable = true;
++          services.httpd = {
++            enable = true;
++            logPerVirtualHost = true;
++            adminAddr = "example@example.com";
++            virtualHosts = [
++              {
++                hostName = "owncloud";
++                extraSubservices =
++                  [
++                    {
++                      serviceType   = "owncloud";
++                      adminPassword = "secret";
++                      dbPassword    = "secret";
++                    }
++                  ];
++              }
++            ];
++          };
++        };
++    };
++
++  testScript = ''
++    startAll;
++
++    $web->waitForUnit("postgresql");
++    $web->waitForUnit("httpd");
++
++    $web->succeed("curl -L 127.0.0.1:80");
++  '';
++})
