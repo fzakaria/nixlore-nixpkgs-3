@@ -1,56 +1,34 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QEMU has no option to be compiled w/ GTK support
-Date: Tue, 31 Oct 2017 11:10:47 +0000
-Message-ID: <30889.c340730983@nixpkgs.nixlore.dev>
-In-Reply-To: <30889@nixpkgs.nixlore.dev>
-References: <30889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clementine: Added gst-libav plugin
+Date: Tue, 31 Oct 2017 11:18:57 +0000
+Message-ID: <31033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30889#issuecomment-340730983
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31033
+X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill, thanks!
+###### Motivation for this change
+Fixes regression introduced in 0322f66307286f5377d4479938ed57fadaf8425a that made clementine unable to play m4a files.
 
-But are you sure `qemu -display gtk …` worked without adding `--enable-gtk` to `configureFlags`?
+Pinging @jraygauthier for relevant previous commit.
 
-I tried to do this in a `vm-configuration.nix` like that:
+###### Things done
 
-```nix
-{
-  system.build.qemu = with pkgs;
-    lib.overrideDerivation qemu_test (oldAttrs: {
-      buildInputs = oldAttrs.buildInputs ++ [ gtk3 ];
-    });
-}
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-and it rebuilt correctly, but **no GTK support**.
+---
 
-If you do this instead:
-
-```nix
-{
-  system.build.qemu = with pkgs;
-    lib.overrideDerivation qemu_test (oldAttrs: {
-      buildInputs = oldAttrs.buildInputs ++ [ gtk3 ];
-      configureFlags = oldAttrs.configureFlags ++ [ "--enable-gtk" ];
-    });
-}
-```
-
-… then `./configure` fails:
-
-```
-configure flags: --prefix=/nix/store/p184f2765l7y69i0kyzm99jsahiwks0r-qemu-x86-only-for-vm-tests-2.8.1.1 --smbd=smbd --audio-drv-list=alsa,pa,sdl, --sysconfdir=/etc --localstatedir=/var --enable-numa --enable-seccomp --enable-spice --target-list=i386-softmmu,x86_64-softmmu --enable-linux-aio --enable-gtk 
-
-ERROR: User requested feature gtk
-       configure was not able to find it.
-       Install gtk2 or gtk3 devel
-
-builder for ‘/nix/store/shr0ijr4im87lpxhx96mpyfb97y02p3x-qemu-x86-only-for-vm-tests-2.8.1.1.drv’ failed with exit code 1
-```
-
-It will also fail when you use `gtk3.dev` or `gtk2` or `gtk2.dev` (`gettext` and `gnome3.vte` don’t help either).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31033
+base-commit: 2a04d427d93fd6f7a376735a2e9d6552e34f20ba
