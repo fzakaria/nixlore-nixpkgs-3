@@ -1,15 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: add nss to allow for building pdfsig
-Date: Mon, 30 Oct 2017 23:06:16 +0000
-Message-ID: <30037.c340611313@nixpkgs.nixlore.dev>
-In-Reply-To: <30037@nixpkgs.nixlore.dev>
-References: <30037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ghc prebuilt: Add 7.8.4, 7.10.3 and 8.2.1, and make consistent style
+Date: Tue, 31 Oct 2017 07:17:38 +0000
+Message-ID: <29688.c340679852@nixpkgs.nixlore.dev>
+In-Reply-To: <29688@nixpkgs.nixlore.dev>
+References: <29688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30037#issuecomment-340611313
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29688#issuecomment-340679852
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see what the CI failure has to do with my (very simple) commit. One additional optional dependency is added, which allows the pdfsig tool to be built.
+@Ericson2314 Why not take this PR a step further, and use the binary snapshots you've added to bootstrap the non-binary GHC derivations? (See #19926) You've already done the hard part!
