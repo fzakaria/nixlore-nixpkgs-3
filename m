@@ -1,39 +1,39 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] bean-add: 2017-09-13 -> 2017-10-31
-Date: Tue, 31 Oct 2017 15:37:06 +0000
-Message-ID: <31041.patch.b40215956f97@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] cli-visualizer: 1.5 -> 1.6
+Date: Tue, 31 Oct 2017 15:37:07 +0000
+Message-ID: <31041.patch.ef50ac6fd21a@nixpkgs.nixlore.dev>
 In-Reply-To: <31041@nixpkgs.nixlore.dev>
 References: <31041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31041/commits/b40215956f972f86beb074c5272c06bec755fcab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31041/commits/ef50ac6fd21adc6d0a52205a48751973dd8610b7
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/beancount/bean-add.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/cli-visualizer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/beancount/bean-add.nix b/pkgs/applications/office/beancount/bean-add.nix
-index 0a93efd3990d..9cee31b01eb7 100644
---- a/pkgs/applications/office/beancount/bean-add.nix
-+++ b/pkgs/applications/office/beancount/bean-add.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, python3Packages }:
+diff --git a/pkgs/applications/misc/cli-visualizer/default.nix b/pkgs/applications/misc/cli-visualizer/default.nix
+index fd88ea61ad86..8b24df1bee92 100644
+--- a/pkgs/applications/misc/cli-visualizer/default.nix
++++ b/pkgs/applications/misc/cli-visualizer/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, fftw, ncurses5, libpulseaudio, makeWrapper }:
  
  stdenv.mkDerivation rec {
--  name = "bean-add-2017-09-13";
-+  name = "bean-add-2017-10-31";
+-  version = "1.5";
++  version = "1.6";
+   name = "cli-visualizer-${version}";
  
    src = fetchFromGitHub {
-     owner = "simon-v";
-     repo = "bean-add";
--    rev = "035f07a9e48a9dd23b49a27ba9c070ee9ddc4cc7";
--    sha256 = "0lj8940bn2h8541am4x0sfqpfk5xfnyfdnf3jpajfgx6wyjm2frg";
-+    rev = "9ac64272a17e76f8292bd94deb5aee45c14130d2";
-+    sha256 = "1vcwbbi2jsf87yq8f2hyf7nz9br1973sb20qjnsx5fxlmcpn47jh";
+     owner = "dpayne";
+     repo = "cli-visualizer";
+     rev = version;
+-    sha256 = "18qv4ya64qmczq94dnynrnzn7pwhmzbn14r05qcvbbwv7r8gclzs";
++    sha256 = "0mirp8bk398di5xyq95iprmdyvplfghxqmrfj7jdnpy554vx7ppc";
    };
  
-   propagatedBuildInputs = with python3Packages; [ python ];
+   postPatch = ''
