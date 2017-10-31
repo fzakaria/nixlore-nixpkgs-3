@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update a few packages
-Date: Tue, 31 Oct 2017 17:21:01 +0000
-Message-ID: <31041.merged.1509470461@nixpkgs.nixlore.dev>
-In-Reply-To: <31041@nixpkgs.nixlore.dev>
-References: <31041@nixpkgs.nixlore.dev>
+Subject: Re: Some packages still refer to the old npm2nix generated package set
+Date: Tue, 31 Oct 2017 17:22:27 +0000
+Message-ID: <31032.c340837546@nixpkgs.nixlore.dev>
+In-Reply-To: <31032@nixpkgs.nixlore.dev>
+References: <31032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31041
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31032#issuecomment-340837546
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e02ddc926de90cdd07dc6d71580b0c9769d6fa7.
+You can remove `groovebasin`. It's still a good project but has been bit rotting a bit and probably needs to be repackaged.
