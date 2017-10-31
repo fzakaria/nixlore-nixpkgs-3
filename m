@@ -1,25 +1,27 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages still refer to the old npm2nix generated package set
-Date: Tue, 31 Oct 2017 19:28:22 +0000
-Message-ID: <31032.c340880595@nixpkgs.nixlore.dev>
-In-Reply-To: <31032@nixpkgs.nixlore.dev>
-References: <31032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Math classes 1.0.7
+Date: Tue, 31 Oct 2017 19:46:44 +0000
+Message-ID: <30934.rc148107771@nixpkgs.nixlore.dev>
+In-Reply-To: <30934.patch.29ffff27c6ce@nixpkgs.nixlore.dev>
+References: <30934@nixpkgs.nixlore.dev> <30934.patch.29ffff27c6ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31032#issuecomment-340880595
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30934#discussion_r148107771
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pikajude I made a commit in my own personal Nixpkgs fork: https://github.com/svanderburg/nixpkgs/commit/fc461301362828199d4d17c6e491d0735b14c7e9
+> diff --git a/pkgs/development/coq-modules/bignums/default.nix b/pkgs/development/coq-modules/bignums/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +
+> +  name = "coq${coq.coq-version}-bignums";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "coq";
+> +    repo = "bignums";
+> +    inherit rev sha256;
 
-I just realized that I (by accident) implemented this commit on top of a very old master revision, so I probably need to redo it.
-
-Anyway, replicating the changes is quite simple:
-
-* add socket.io to `pkgs/development/node-packages/node-packages-v6.json`
-* regenerate the Nix expressions: `node2nix -6 -i node-packages-v6.json -o node-packages-v6.nix -c composition-v6.nix`
-* update the `ghcjsNodePkgs` function parameter (as can be seen in my commit)
-
-Then I think it should work, but this requires some validation from you.
+Does this build? I don't see `rev` and `sha256` in the parent dictionary.
