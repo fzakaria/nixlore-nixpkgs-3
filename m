@@ -1,15 +1,35 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 5.4.0.1 -> 5.5.0.1
-Date: Tue, 31 Oct 2017 17:59:50 +0000
-Message-ID: <31028.c340849750@nixpkgs.nixlore.dev>
-In-Reply-To: <31028@nixpkgs.nixlore.dev>
-References: <31028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-httpd/wordpress: disable built-in WordPress autoupdater
+Date: Tue, 31 Oct 2017 18:03:24 +0000
+Message-ID: <31050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31028#issuecomment-340849750
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31050
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Released in 0dbd1b8b5df280c670f38baa29b68373544a9638 to address #31045 and #31047.
+###### Motivation for this change
+
+WordPress includes an autoupdater that may attempt to update core files, translations, and in some cases plugins / themes - https://codex.wordpress.org/Configuring_Automatic_Background_Updates - all of which live in read-only nix store.
+
+/cc @basvandijk
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31050
+base-commit: 6e02ddc926de90cdd07dc6d71580b0c9769d6fa7
