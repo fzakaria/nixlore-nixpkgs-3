@@ -1,36 +1,17 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "ahstro" <ahstro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wp-cli: 1.3.0 -> 1.4.0
-Date: Tue, 31 Oct 2017 16:04:33 +0000
-Message-ID: <31042.patch.bbb90b111301@nixpkgs.nixlore.dev>
-In-Reply-To: <31042@nixpkgs.nixlore.dev>
-References: <31042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm-oracle: init at 1.1.1
+Date: Tue, 31 Oct 2017 16:10:07 +0000
+Message-ID: <31036.c340813596@nixpkgs.nixlore.dev>
+In-Reply-To: <31036@nixpkgs.nixlore.dev>
+References: <31036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31042/commits/bbb90b111301f51ba497629582241af15d14bb59
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31036#issuecomment-340813596
+X-GitHub-Login: ahstro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wp-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@periklis Hmm, that's unfortunate, I don't really know how to go about doing that, at least not in a clean way. What was the wall you struck with your PR?
 
-diff --git a/pkgs/development/tools/wp-cli/default.nix b/pkgs/development/tools/wp-cli/default.nix
-index 779aed7fea34..e0aac84abb70 100644
---- a/pkgs/development/tools/wp-cli/default.nix
-+++ b/pkgs/development/tools/wp-cli/default.nix
-@@ -2,11 +2,11 @@
- 
- let
-   name = "wp-cli-${version}";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchurl {
-     url    = "https://github.com/wp-cli/wp-cli/releases/download/v${version}/${name}.phar";
--    sha256 = "0q5d32jq7a6rba77sr1yyj6ib6x838hw14mm186ah1xxgnn7rnry";
-+    sha256 = "0rav5a6znx81gwaxin1ib10sbfg16bgdnnyv1zn5sjify3f1wpqj";
-   };
- 
-   completion = fetchurl {
+Also, what is the purpose of the `elmPackages` namespace? From what I understand, `nodePackages` and `haskellPackages` are from `npm` and `hackage` respectively, where as `elmPackages` seem to specify the domain and not the source? I'm way to new to Nix/NixOS to know what the convention is.
