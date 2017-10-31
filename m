@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should "emacsWrapper" also wrap PATH and PYTHONPATH?
-Date: Tue, 31 Oct 2017 06:25:03 +0000
-Message-ID: <30705.c340672060@nixpkgs.nixlore.dev>
-In-Reply-To: <30705@nixpkgs.nixlore.dev>
-References: <30705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] theft: init at 0.4.3
+Date: Tue, 31 Oct 2017 07:15:18 +0000
+Message-ID: <30568.merged.1509434118@nixpkgs.nixlore.dev>
+In-Reply-To: <30568@nixpkgs.nixlore.dev>
+References: <30568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30705#issuecomment-340672060
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30568
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like `emacsWithPackages` to wrap $PATH, too.
+Merged into master as f8cbc642cde592ad6f2545ffb63dbcd61503ea3c.
