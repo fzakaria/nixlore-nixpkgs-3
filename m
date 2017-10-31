@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jython-2.7.0 - CVE-2016-4000
-Date: Tue, 31 Oct 2017 10:44:32 +0000
-Message-ID: <30999.closed.1509446672@nixpkgs.nixlore.dev>
-In-Reply-To: <30999@nixpkgs.nixlore.dev>
-References: <30999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luastdlib: 41.2.0 -> 41.2.1
+Date: Tue, 31 Oct 2017 10:45:31 +0000
+Message-ID: <31031.merged.1509446731@nixpkgs.nixlore.dev>
+In-Reply-To: <31031@nixpkgs.nixlore.dev>
+References: <31031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30999
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31031
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5f613663d9f8cef6928f09de5a14c0595f9eaced.
