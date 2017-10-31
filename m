@@ -1,32 +1,35 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autofs: do not strip needed symbols
-Date: Tue, 31 Oct 2017 14:44:29 +0000
-Message-ID: <31038.patch.2ad3933dcae9@nixpkgs.nixlore.dev>
-In-Reply-To: <31038@nixpkgs.nixlore.dev>
-References: <31038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphite: fix the graphiteApi service
+Date: Tue, 31 Oct 2017 14:54:24 +0000
+Message-ID: <31039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31038/commits/2ad3933dcae98149361264e7aa5df6d9166a8c97
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31039
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #28282 after #27415
----
- pkgs/os-specific/linux/autofs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/autofs/default.nix b/pkgs/os-specific/linux/autofs/default.nix
-index 698c478aca07..8c207e4a47d7 100644
---- a/pkgs/os-specific/linux/autofs/default.nix
-+++ b/pkgs/os-specific/linux/autofs/default.nix
-@@ -24,6 +24,8 @@ in stdenv.mkDerivation {
-     export E2FSCK=${e2fsprogs}/bin/fsck.ext2
-     export E3FSCK=${e2fsprogs}/bin/fsck.ext3
-     export E4FSCK=${e2fsprogs}/bin/fsck.ext4
-+
-+    unset STRIP # Makefile.rules defines a usable STRIP only without the env var.
-   '';
- 
-   installPhase = ''
+This fixes the `graphiteApi` service which previously crashed.
+
+###### Things done
+
+The following completes successfully: `nix build -f nixos/release.nix tests.graphite`
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31039
+base-commit: 369056394f81d8530a87d10b3c91a0b6fb9a8ae4
