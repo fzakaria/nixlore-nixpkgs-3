@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "eskimor" <eskimor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rabbit MQ management UI is not accessing when running with nixos 17.09 + docker 17.09
-Date: Tue, 31 Oct 2017 12:19:05 +0000
-Message-ID: <30289.c340745216@nixpkgs.nixlore.dev>
-In-Reply-To: <30289@nixpkgs.nixlore.dev>
-References: <30289@nixpkgs.nixlore.dev>
+Subject: Re: leksah doesnt build on master
+Date: Tue, 31 Oct 2017 12:58:33 +0000
+Message-ID: <30087.c340754218@nixpkgs.nixlore.dev>
+In-Reply-To: <30087@nixpkgs.nixlore.dev>
+References: <30087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30289#issuecomment-340745216
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30087#issuecomment-340754218
+X-GitHub-Login: eskimor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting... I do have that value set to 1
+awesome, finally it builds! Thank you!
