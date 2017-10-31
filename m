@@ -1,31 +1,64 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pip-tools: update tests for 1.9.0 -> 1.10.1
-Date: Tue, 31 Oct 2017 21:51:14 +0000
-Message-ID: <31061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pip-tools: update tests for 1.9.0 -> 1.10.1
+Date: Tue, 31 Oct 2017 21:51:15 +0000
+Message-ID: <31061.patch.b400e36548aa@nixpkgs.nixlore.dev>
+In-Reply-To: <31061@nixpkgs.nixlore.dev>
+References: <31061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31061/commits/b400e36548aab5a5adc1021f85cdde0054b06904
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix tests after 7ce848309e6d64820af1e96045c5386992e90a4a updated pip-tools from 1.9.0 to 1.10.1. The tests now require that `VIRTUAL_ENV` is set, but do not care about its value or if they run inside virtualenv. All four deselected tests pass without sandbox.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31061
-base-commit: e5a44f303496315807be89fe82050e6410c66731
+ .../python-modules/pip-tools/default.nix           | 14 ++++++++++----
+ pkgs/top-level/python-packages.nix                 |  1 +
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
+index 2c297d8d7193..d916f9b95b1d 100644
+--- a/pkgs/development/python-modules/pip-tools/default.nix
++++ b/pkgs/development/python-modules/pip-tools/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, buildPythonPackage, pip, pytest, click, six, first
+-, setuptools_scm, glibcLocales, mock }:
++, setuptools_scm, git, glibcLocales, mock }:
+ 
+ buildPythonPackage rec {
+   pname = "pip-tools";
+@@ -12,12 +12,18 @@ buildPythonPackage rec {
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
+-  checkInputs = [ pytest glibcLocales mock ];
++  checkInputs = [ pytest git glibcLocales mock ];
+   propagatedBuildInputs = [ pip click six first setuptools_scm ];
+ 
+   checkPhase = ''
+-    export HOME=$(mktemp -d)
+-    py.test -k "not test_realistic_complex_sub_dependencies" # requires network
++    export HOME=$(mktemp -d) VIRTUAL_ENV=1
++    tests_without_network_access="
++      not test_realistic_complex_sub_dependencies \
++      and not test_editable_package_vcs \
++      and not test_generate_hashes_all_platforms \
++      and not test_generate_hashes_without_interfering_with_each_other \
++    "
++    py.test -k "$tests_without_network_access"
+   '';
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b9c5fa93dfa5..0be1ff17ee01 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15114,6 +15114,7 @@ in {
+   };
+ 
+   pip-tools = callPackage ../development/python-modules/pip-tools {
++    git = pkgs.gitMinimal;
+     glibcLocales = pkgs.glibcLocales;
+   };
+ 
