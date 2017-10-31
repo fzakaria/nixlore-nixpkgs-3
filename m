@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: fix on darwin
-Date: Tue, 31 Oct 2017 23:18:12 +0000
-Message-ID: <31055.c340935125@nixpkgs.nixlore.dev>
-In-Reply-To: <31055@nixpkgs.nixlore.dev>
-References: <31055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wp-cli: 1.3.0 -> 1.4.0
+Date: Tue, 31 Oct 2017 23:45:00 +0000
+Message-ID: <31042.merged.1509493500@nixpkgs.nixlore.dev>
+In-Reply-To: <31042@nixpkgs.nixlore.dev>
+References: <31042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31055#issuecomment-340935125
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31042
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @basvandijk! I use several options in the configuration, so I’m used to having to build from source. When I saw that hydra was failing, I applied my local changes. But if none are needed, that’s even easier!
+Merged into master as eb88e597b1646c4239c725fa7cf70ff4e6da4ec5.
