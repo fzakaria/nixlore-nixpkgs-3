@@ -1,27 +1,21 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "bugaev" <bugaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kisslicer: init at 1.6.2
-Date: Wed, 01 Nov 2017 21:54:51 +0000
-Message-ID: <30595.rc148395560@nixpkgs.nixlore.dev>
-In-Reply-To: <30595.patch.1c92e3997276@nixpkgs.nixlore.dev>
-References: <30595@nixpkgs.nixlore.dev> <30595.patch.1c92e3997276@nixpkgs.nixlore.dev>
+Subject: Re: torcs,nvidia -- libGL error: unable to load driver: swrast_dri.so
+Date: Wed, 01 Nov 2017 21:55:31 +0000
+Message-ID: <30749.c341255060@nixpkgs.nixlore.dev>
+In-Reply-To: <30749@nixpkgs.nixlore.dev>
+References: <30749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30595#discussion_r148395560
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30749#issuecomment-341255060
+X-GitHub-Login: bugaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/kisslicer/default.nix b/pkgs/tools/misc/kisslicer/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    unzip -d kisslicer $src
-> +  '';
-> +
-> +  buildInputs = [
-> +    makeWrapper
-> +    unzip
-> +  ];
-> +  installPhase = ''
+I have exactly same run-time error message while running nixos.asymptote as I described in this [issue](https://github.com/NixOS/nixpkgs/issues/31097):
 
-The convention is to have empty lines between the attributes.
+    libGL error: unable to load driver: swrast_dri.so
+    libGL error: failed to load driver: swrast
+    freeglut (asy):  ERROR:  Internal error <FBConfig with necessary capabilities not found> in function fgOpenWindow
+
+I am using nvidia drivers.
