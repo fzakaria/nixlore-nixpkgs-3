@@ -1,40 +1,41 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] xandikos: 0.0.11 -> 0.1.0
-Date: Wed, 01 Nov 2017 16:22:38 +0000
-Message-ID: <31096.patch.ca8b2b191b71@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fixup! Add xandikos service
+Date: Wed, 01 Nov 2017 16:22:39 +0000
+Message-ID: <31096.patch.ae0a6270615d@nixpkgs.nixlore.dev>
 In-Reply-To: <31096@nixpkgs.nixlore.dev>
 References: <31096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31096/commits/ca8b2b191b711aca6d59deac88395f3a39eb1b3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31096/commits/ae0a6270615d4e7bfbae10f103b3b5087613a9f2
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/servers/xandikos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/misc/ids.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/xandikos/default.nix b/pkgs/servers/xandikos/default.nix
-index cac4120e6fb9..6df521e81604 100644
---- a/pkgs/servers/xandikos/default.nix
-+++ b/pkgs/servers/xandikos/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, python3Packages }:
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index de9a1429a45f..5e2eb3e022ca 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -308,7 +308,6 @@
+       kanboard = 281;
+       # pykms = 282; # DynamicUser = true
+       kodi = 283;
+-<<<<<<< HEAD
+       restya-board = 284;
+       mighttpd2 = 285;
+       hass = 286;
+@@ -642,9 +641,7 @@
+       cockroachdb = 313;
+       zoneminder = 314;
+       paperless = 315;
+-=======
+-      xandikos = 284;
+->>>>>>> Add xandikos service
++      xandikos = 316;
  
- python3Packages.buildPythonApplication rec {
--  version = "0.0.11";
-+  version = "0.1.0";
-   name = "xandikos-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "jelmer";
-     repo = "xandikos";
-     rev = "v${version}";
--    sha256 = "0qkgcsj702g6aniawv1lya3qddbq9x67c4577klfzw7jk9kybqyc";
-+    sha256 = "12r8fciid2qpqf054584ywwh49yddyhhpkpcm6jihzyr5y2r4kn1";
-   };
- 
-   doCheck = false;
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
