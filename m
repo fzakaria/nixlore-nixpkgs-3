@@ -1,27 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchwork: init at 3.8.0 (WIP)
-Date: Wed, 01 Nov 2017 10:59:35 +0000
-Message-ID: <31052.rc148232176@nixpkgs.nixlore.dev>
-In-Reply-To: <31052.rc148204796@nixpkgs.nixlore.dev>
-References: <31052@nixpkgs.nixlore.dev> <31052.rc148204796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-scrypt: init at 1.2
+Date: Wed, 01 Nov 2017 11:12:20 +0000
+Message-ID: <30930.c341078432@nixpkgs.nixlore.dev>
+In-Reply-To: <30930@nixpkgs.nixlore.dev>
+References: <30930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31052#discussion_r148232176
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30930#issuecomment-341078432
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/patchwork/default.nix b/pkgs/applications/networking/patchwork/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +let
-> +  nodePackages = import ./composition.nix {
-> +    inherit pkgs system nodejs;
-> +  };
-> +
-> +  xorg = pkgs.xorg;
-> +in
-> +nodePackages.package.override (oldAttrs: {
-
-I would love to get it to build first, then we can discuss where it should be placed. :sweat_smile:
+Nice work, and yeah I can't really help with darwin btw since I don't have access to such a machine.
