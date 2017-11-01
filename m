@@ -1,20 +1,20 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "castilma" <castilma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runescape-launcher: init at 2.2.4, fixes #30582
-Date: Wed, 01 Nov 2017 15:33:38 +0000
-Message-ID: <31075.c341142334@nixpkgs.nixlore.dev>
-In-Reply-To: <31075@nixpkgs.nixlore.dev>
-References: <31075@nixpkgs.nixlore.dev>
+Subject: Re: firefox is pretty old
+Date: Wed, 01 Nov 2017 15:39:26 +0000
+Message-ID: <31092.c341144162@nixpkgs.nixlore.dev>
+In-Reply-To: <31092@nixpkgs.nixlore.dev>
+References: <31092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31075#issuecomment-341142334
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31092#issuecomment-341144162
+X-GitHub-Login: castilma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've successfully built it on Arch Linux, but it fails to run, giving the error:
-```bash
-/nix/store/iwxs4nwk80arwkvqdjqcy74r34wcg3wl-chroot-user:45:in `block in make_fcall': Invalid argument (Errno::EINVAL)
-        from /nix/store/iwxs4nwk80arwkvqdjqcy74r34wcg3wl-chroot-user:115:in `<main>'
-```
-the build gave some collision issues, full log can be found [here](https://gist.github.com/fusion809/34c3a54c3491b5dde968088910c3f9b2).
+56.0.2 is the most recent stable release, but nightly is at 58.0a1.
+https://www.mozilla.org/en-US/firefox/58.0a1/releasenotes/
+
+the version I installed tells me it is nightly.
+is nightly 56.0.2 == stable 56.0.2?
+why does it tell me it is nightly, if it is actually stable?
