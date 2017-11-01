@@ -1,33 +1,24 @@
-From: "bugaev" <bugaev@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Asymptote runtime problem in "three" module
-Date: Wed, 01 Nov 2017 22:22:01 +0000
-Message-ID: <31097.c341260945@nixpkgs.nixlore.dev>
-In-Reply-To: <31097@nixpkgs.nixlore.dev>
-References: <31097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libmcs: 0.7.2 -> deprecated
+Date: Wed, 01 Nov 2017 22:24:13 +0000
+Message-ID: <31111.c341261412@nixpkgs.nixlore.dev>
+In-Reply-To: <31111@nixpkgs.nixlore.dev>
+References: <31111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31097#issuecomment-341260945
-X-GitHub-Login: bugaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31111#issuecomment-341261412
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c:
+@globin Done!
 
-> could post some basic summary about your video card
-
- Thanks, here is a possibly incomplete information about my video system:
-* [glxinfo.txt](https://github.com/NixOS/nixpkgs/files/1435848/glxinfo.txt)
-
-* /etc/nixos/hardware-configuration.nix:
-
-    boot.initrd.availableKernelModules = [ "xhci_pci" "ehci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
-    boot.kernelModules = [ "kvm-intel" ];
-
-* /etc/nixos/configuration.nix:
-
-    services.xserver.videoDrivers = [ "nvidia" ];
-
-I am not sure which other sources of information may be relevant.
-*  uname -a:
-`Linux irene 4.9.58 #1-NixOS SMP Sat Oct 21 15:21:39 UTC 2017 x86_64 GNU/Linux`
+And `nox-review` completed successfully on nixos-17.09-small:
+```shell
+Result in /run/user/1000/nox-review-15zos4uu
+total 0
+lrwxrwxrwx 1 renaud users 59  1 nov.  23:23 result -> /nix/store/cwjwc7s50kfahxv74vflagq7wjjj7f4a-audacious-3.8.2
+lrwxrwxrwx 1 renaud users 63  1 nov.  23:23 result-2 -> /nix/store/3fr2gvwil8fdw4g1rhkd744q8mv952f8-audacious-qt5-3.8.2
+lrwxrwxrwx 1 renaud users 54  1 nov.  23:23 result-3 -> /nix/store/djk8a9849nkrxms5c6xlrkia0372dmb3-gjay-0.3.2
+```
