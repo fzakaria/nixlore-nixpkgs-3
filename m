@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox is pretty old
-Date: Wed, 01 Nov 2017 15:46:31 +0000
-Message-ID: <31092.c341146343@nixpkgs.nixlore.dev>
-In-Reply-To: <31092@nixpkgs.nixlore.dev>
-References: <31092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runescape-launcher: init at 2.2.4, fixes #30582
+Date: Wed, 01 Nov 2017 15:53:32 +0000
+Message-ID: <31075.c341148536@nixpkgs.nixlore.dev>
+In-Reply-To: <31075@nixpkgs.nixlore.dev>
+References: <31075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31092#issuecomment-341146343
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31075#issuecomment-341148536
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are not allowed to use the official firefox branding, which is why it is called the default "nightly"
+@fusion809 What is your kernel version? Do you use a custom kernel config?
+
+You need Linux >= 3.8 with `CONFIG_USER_NS` on.
