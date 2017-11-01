@@ -1,20 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ckb: currently broken due to recent Qt5 changes
-Date: Tue, 31 Oct 2017 19:47:08 +0000
-Message-ID: <30519.c340885664@nixpkgs.nixlore.dev>
-In-Reply-To: <30519@nixpkgs.nixlore.dev>
-References: <30519@nixpkgs.nixlore.dev>
+Subject: Re: Mark packages as broken when their dependencies cannot be met (was font-lock-plus missing from emacsPackages)
+Date: Wed, 01 Nov 2017 01:05:50 +0000
+Message-ID: <30532.c340949812@nixpkgs.nixlore.dev>
+In-Reply-To: <30532@nixpkgs.nixlore.dev>
+References: <30532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30519#issuecomment-340885664
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30532#issuecomment-340949812
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce:
-
-* System: 18.03pre118631.66b63d2f5a (Impala)
-* Nix version: 1.11.15
-* Nixpkgs version: e2edccae47dc4972ec16bdeb6eb5374f7631fea8
-* Sandboxing enabled: yes
+@mdorman - isn't the list of packages automatically generated?
