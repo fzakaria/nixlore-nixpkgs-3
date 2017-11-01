@@ -1,33 +1,33 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloc: fix build
-Date: Wed, 01 Nov 2017 20:23:41 +0000
-Message-ID: <31106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloc: fix build
+Date: Wed, 01 Nov 2017 20:23:42 +0000
+Message-ID: <31106.patch.10ee9e249bfa@nixpkgs.nixlore.dev>
+In-Reply-To: <31106@nixpkgs.nixlore.dev>
+References: <31106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31106/commits/10ee9e249bfa1517f50ad94fff9eb2dcbeceb441
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[It doesn't build anymore](https://hydra.nixos.org/build/63178748). Looks to be result of c3255fe8ec326d2c8fe9462d49ed83aa64d3e68f. Note that I'm not sure if this is the proper way to deal with the issue as I don't understand the offending commit.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/cloc/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31106
-base-commit: 22beeeab7684994aab938a849455686ea2f2509c
+diff --git a/pkgs/tools/misc/cloc/default.nix b/pkgs/tools/misc/cloc/default.nix
+index e303b1dd7f2d..a1c04f06d144 100644
+--- a/pkgs/tools/misc/cloc/default.nix
++++ b/pkgs/tools/misc/cloc/default.nix
+@@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
+     sha256 = "1ihma4f6f92jp1mvzr4rjrgyh9m5wzrlxngaxfn7g0a8r2kyi65b";
+   };
+ 
+-  sourceRoot = "source/Unix";
++  setSourceRoot = ''
++    sourceRoot=$(echo */Unix)
++  '';
+ 
+   buildInputs = [ makeWrapper perl AlgorithmDiff RegexpCommon ];
+ 
