@@ -1,17 +1,16 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ROS packaging
-Date: Fri, 29 Sep 2017 13:46:36 +0000
-Message-ID: <11713.c333130641@nixpkgs.nixlore.dev>
-In-Reply-To: <11713@nixpkgs.nixlore.dev>
-References: <11713@nixpkgs.nixlore.dev>
+Subject: Re: Speed dreams seems broken.
+Date: Wed, 01 Nov 2017 09:40:48 +0000
+Message-ID: <12031.c341054208@nixpkgs.nixlore.dev>
+In-Reply-To: <12031@nixpkgs.nixlore.dev>
+References: <12031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11713#issuecomment-333130641
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12031#issuecomment-341054208
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on @acowley great job I make ROS Lunar `ros_comm` package set channel:
-https://hydra.aira.life/project/aira/channel/latest
-Also x86_64 binary cache available at https://hydra.aira.life
+@rvlander SD package has been updated to latest 2.2.1 by now.
+I guess this issue can be closed ?
