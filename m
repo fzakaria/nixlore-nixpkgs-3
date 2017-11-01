@@ -1,15 +1,15 @@
 From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Weechat plugin split
-Date: Wed, 01 Nov 2017 01:52:13 +0000
-Message-ID: <25274.c340955750@nixpkgs.nixlore.dev>
-In-Reply-To: <25274@nixpkgs.nixlore.dev>
-References: <25274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] barony: init at 2.0.5
+Date: Wed, 01 Nov 2017 01:55:20 +0000
+Message-ID: <25432.c340956174@nixpkgs.nixlore.dev>
+In-Reply-To: <25432@nixpkgs.nixlore.dev>
+References: <25432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25274#issuecomment-340955750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25432#issuecomment-340956174
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann merge conflicts can you rebase? Also @garbas @the-kenny and @lovek323 we're looking for feedback here. If we don't get a response, I say we go ahead and merge it.
+@lheckemann do you think we should keep this PR open?
