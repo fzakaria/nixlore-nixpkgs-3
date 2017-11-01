@@ -1,22 +1,31 @@
-From: "bugaev" <bugaev@users.noreply.github.com>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Asymptote runtime problem in "three" module
-Date: Wed, 01 Nov 2017 22:59:33 +0000
-Message-ID: <31097.c341268254@nixpkgs.nixlore.dev>
-In-Reply-To: <31097@nixpkgs.nixlore.dev>
-References: <31097@nixpkgs.nixlore.dev>
+Subject: beep: can not open device
+Date: Wed, 01 Nov 2017 23:08:23 +0000
+Message-ID: <31112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31097#issuecomment-341268254
-X-GitHub-Login: bugaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31112
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat 
-I gave a try to `echo $LD_LIBRARY_PATH`, got this:
+## Issue description
 
-    /run/opengl-driver/lib
+beep does not work.
 
-The contents of the above directory: [opengl-driver-lib.txt](https://github.com/NixOS/nixpkgs/files/1435961/opengl-driver-lib.txt)
+$ beep
+Could not open /dev/tty0 or /dev/vc/0 for writing
+open: No such file or directory
 
-By the way, I didn't find `swrast_dri.so` in it. May be this is a cause of the problem?
+### Steps to reproduce
+
+see above
+
+## Technical details
+
+* System: NixOS: 17.09.1927.6a0a00d91e
+* Nix version: nix-env (Nix) 1.11.15
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31112
