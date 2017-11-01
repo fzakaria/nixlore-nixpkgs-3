@@ -1,25 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] autotrace: mark as insecure
-Date: Wed, 01 Nov 2017 03:46:58 +0000
-Message-ID: <30988.c340970747@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2017 04:01:26 +0000
+Message-ID: <30988.c340972395@nixpkgs.nixlore.dev>
 In-Reply-To: <30988@nixpkgs.nixlore.dev>
 References: <30988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30988#issuecomment-340970747
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30988#issuecomment-340972395
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Errors out by default as expected:
-```
-error: Package ‘autotrace-0.31.1’ in /home/sam/nixpkgs/master/pkgs/applications/graphics/autotrace/default.nix:65 is marked as insecure, refusing to evaluate.
-
-
-Known issues:
-
- - CVE-2017-9200
-...
-```
-With insecure enabled for the package, builds fine. I'm merging. Thanks for the update!
+OK, thank you for the decision. The problem is that it opens the possibility for the build of this package to silently break in the future, while whether autotrace is considered vulnerable or not depends on its use.
