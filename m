@@ -1,31 +1,28 @@
-From: "Danylo Hlynskyi" <abcz2.uprola@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] containers: autoStart doc typo
-Date: Wed, 01 Nov 2017 08:25:40 +0000
-Message-ID: <31076.patch.398705ba863b@nixpkgs.nixlore.dev>
-In-Reply-To: <31076@nixpkgs.nixlore.dev>
-References: <31076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos docs: add release manager section
+Date: Wed, 01 Nov 2017 08:42:41 +0000
+Message-ID: <31064.rc148205817@nixpkgs.nixlore.dev>
+In-Reply-To: <31064.patch.bb1b96373b00@nixpkgs.nixlore.dev>
+References: <31064@nixpkgs.nixlore.dev> <31064.patch.bb1b96373b00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31076/commits/398705ba863b65b27e90436ead111536665caae3
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31064#discussion_r148205817
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/containers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/development/releases.xml b/nixos/doc/manual/development/releases.xml
+> @@ -203,6 +203,30 @@
+> [...]
+> +    introduced to their role, making it easier to pass on knowledge and
+> +    experience.
+> +  </para>
+> +  <para>
+> +    A release manager's role and responsibilities are:
+> +  </para>
+> +  <itemizedlist>
+> +    <listitem><para>manage the release process</para></listitem>
 
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 82dfc1c9f1ce..8618a9c93dd8 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -537,7 +537,7 @@ in
-               type = types.bool;
-               default = false;
-               description = ''
--                Wether the container is automatically started at boot-time.
-+                Whether the container is automatically started at boot-time.
-               '';
-             };
- 
+I'm not a native speaker, but `a [...] manager [...] manages` is an awkward expression, right?
+Instead I'd just suggest to "steal" the bullet points about responsibilities from @fpletz's slides (if he's fine with it :p): https://youtu.be/fdj9tzRaLn4?list=PLgknCdxP89ReQzhfKwMYjLdwWsc7us8ns&t=188 as they were a good summary :-)
