@@ -1,15 +1,24 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "bugaev" <bugaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jython: 2.7.0 -> 2.7.1
-Date: Wed, 01 Nov 2017 19:31:37 +0000
-Message-ID: <31090.c341214300@nixpkgs.nixlore.dev>
-In-Reply-To: <31090@nixpkgs.nixlore.dev>
-References: <31090@nixpkgs.nixlore.dev>
+Subject: Re: Asymptote runtime problem in "three" module
+Date: Wed, 01 Nov 2017 19:37:54 +0000
+Message-ID: <31097.c341215868@nixpkgs.nixlore.dev>
+In-Reply-To: <31097@nixpkgs.nixlore.dev>
+References: <31097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31090#issuecomment-341214300
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31097#issuecomment-341215868
+X-GitHub-Login: bugaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Released in a70010cab3663c70ff83432b4ab87478c0973d41
+@7c6f434c: Could you please suggest how to run nix-shell? As an inexperienced user, I may be missing some crucial context to your advise.
+
+I tried `nix-shell --pure` as is and got this:
+
+> error: getting status of ‘/home/bugaev/PROG/ASYMPTOTE/default.nix’: No such file or directory`
+
+Then I copied Asymptote's default.nix into the current dir: `cp /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/pkgs/tools/graphics/asymptote/default.nix . ` and tried `nix-shell --pure` again. 
+This time I got the following error message:
+
+> error: cannot auto-call a function that has an argument without a default value (‘stdenv’)
