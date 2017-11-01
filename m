@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wxwidgets: fix assertion using hide in destroy
-Date: Wed, 01 Nov 2017 01:44:37 +0000
-Message-ID: <30909.r73367442@nixpkgs.nixlore.dev>
-In-Reply-To: <30909@nixpkgs.nixlore.dev>
-References: <30909@nixpkgs.nixlore.dev>
+Subject: Re: okular: Unable to open (Drawing|Annotating)Tools XML when being run via nix-shell
+Date: Wed, 01 Nov 2017 01:48:39 +0000
+Message-ID: <30977.c340955321@nixpkgs.nixlore.dev>
+In-Reply-To: <30977@nixpkgs.nixlore.dev>
+References: <30977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30909#pullrequestreview-73367442
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30977#issuecomment-340955321
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+Qt applications are not expected to work from `nix-shell`, they should be installed into an environment.
