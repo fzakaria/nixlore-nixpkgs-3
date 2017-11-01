@@ -1,80 +1,42 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rambox, franz: install xdg_utils for url opening
-Date: Wed, 01 Nov 2017 15:05:39 +0000
-Message-ID: <31095.patch.caa8284e096b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rambox: 0.5.12 -> 0.5.13
+Date: Wed, 01 Nov 2017 15:05:40 +0000
+Message-ID: <31095.patch.85f5d5ce16f8@nixpkgs.nixlore.dev>
 In-Reply-To: <31095@nixpkgs.nixlore.dev>
 References: <31095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31095/commits/caa8284e096bcda78f64c230df6b8f6c05990935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31095/commits/85f5d5ce16f81635e05869eda702a9333a96f9fd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xorg installs this, but wayland doesn't
 ---
- .../networking/instant-messengers/franz/default.nix        | 7 +++++--
- .../networking/instant-messengers/rambox/default.nix       | 7 ++++---
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ .../networking/instant-messengers/rambox/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
-index a238009cd11b..c2e6528e637e 100644
---- a/pkgs/applications/networking/instant-messengers/franz/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/franz/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, makeDesktopItem
-+{ stdenv, fetchurl, makeDesktopItem, makeWrapper
- , xorg, gtk2, atk, glib, pango, gdk_pixbuf, cairo, freetype, fontconfig
--, gnome2, dbus, nss, nspr, alsaLib, cups, expat, udev, libnotify }:
-+, gnome2, dbus, nss, nspr, alsaLib, cups, expat, udev, libnotify, xdg_utils }:
- 
- let
-   bits = if stdenv.system == "x86_64-linux" then "x64"
-@@ -39,6 +39,8 @@ in stdenv.mkDerivation rec {
-   # don't remove runtime deps
-   dontPatchELF = true;
- 
-+  buildInputs = [ makeWrapper ];
-+
-   unpackPhase = ''
-     tar xzf $src
-   '';
-@@ -59,6 +61,7 @@ in stdenv.mkDerivation rec {
- 
-   postFixup = ''
-     paxmark m $out/opt/franz/Franz
-+    wrapProgram $out/opt/franz/Franz --prefix PATH : ${xdg_utils}/bin
-   '';
- 
-   meta = with stdenv.lib; {
 diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-index 38d489de02af..55e78c0ec63b 100644
+index 55e78c0ec63b..7c8367d7f7fb 100644
 --- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, dpkg
-+{ stdenv, fetchurl, dpkg, makeWrapper
- , xorg, gtk2, atk, glib, pango, gdk_pixbuf, cairo, freetype, fontconfig
--, gnome2, dbus, nss, nspr, alsaLib, cups, expat, udev, libnotify }:
-+, gnome2, dbus, nss, nspr, alsaLib, cups, expat, udev, libnotify, xdg_utils }:
- 
- let
+@@ -6,7 +6,7 @@ let
    bits = if stdenv.system == "x86_64-linux" then "x64"
-@@ -30,7 +30,7 @@ in stdenv.mkDerivation rec {
+          else "ia32";
+ 
+-  version = "0.5.12";
++  version = "0.5.13";
+ 
+   runtimeDeps = [
+     udev libnotify
+@@ -23,8 +23,8 @@ in stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "https://github.com/saenzramiro/rambox/releases/download/${version}/Rambox_${version}-${bits}.deb";
+     sha256 = if bits == "x64" then
+-      "1jlvpq7wryz4vf6xlsb9c38jrhjiv18rdf2ndlv76png60wl8418" else
+-      "063j3gcpp18wdvspy7d43cgv7i5v8c42hn2zpp083jixw9ddsqwa";
++      "0bn562fr1wsnn3xsd4q2rrxi6c56vckrkfmjl2dqb30hpmj2vn0d" else
++      "180ndvkil5mk5idwnn7spfygnhhll6pjc342pfzgmzk46a723qs4";
+   };
+ 
    # don't remove runtime deps
-   dontPatchELF = true;
- 
--  buildInputs = [ dpkg ];
-+  buildInputs = [ dpkg makeWrapper ];
- 
-   unpackPhase = "dpkg-deb -x $src .";
- 
-@@ -50,6 +50,7 @@ in stdenv.mkDerivation rec {
- 
-   postFixup = ''
-     paxmark m $out/opt/Rambox/rambox
-+    wrapProgram $out/opt/Rambox/rambox --prefix PATH : ${xdg_utils}/bin
-   '';
- 
-   meta = with stdenv.lib; {
