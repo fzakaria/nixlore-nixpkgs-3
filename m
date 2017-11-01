@@ -1,43 +1,70 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [WIP] xandikos: init at 0.0.6
-Date: Wed, 01 Nov 2017 16:22:35 +0000
-Message-ID: <31096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] xandikos: init at 0.0.11
+Date: Wed, 01 Nov 2017 16:22:36 +0000
+Message-ID: <31096.patch.3ea6aa59a6b7@nixpkgs.nixlore.dev>
+In-Reply-To: <31096@nixpkgs.nixlore.dev>
+References: <31096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31096/commits/3ea6aa59a6b7e0452a47bd997fe5a4250f8966a6
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-OwnCloud **SUCKS** so much for syncing calendar & contact data, fucks up my data every other day, does not allow creating collections from clients (using vdirsyncer) ... so I need an alternative.
-
-Radicale is **HELL** when trying to set it up,...it just won't work as I request.
-
-So this is another caldav/carddav server which claims to be compatible with my android sync client and vdirsyncer... hopefully it is.
-
 ---
+ pkgs/servers/xandikos/default.nix | 31 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/xandikos/default.nix
 
-Still waiting to get this issue: https://github.com/jelmer/xandikos/issues/70 resolved, though
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-WIP!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31096
-base-commit: 2eb3dd206d174941d5abfb92702eabe56755087d
+diff --git a/pkgs/servers/xandikos/default.nix b/pkgs/servers/xandikos/default.nix
+new file mode 100644
+index 000000000000..cac4120e6fb9
+--- /dev/null
++++ b/pkgs/servers/xandikos/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub, python3Packages }:
++
++python3Packages.buildPythonApplication rec {
++  version = "0.0.11";
++  name = "xandikos-${version}";
++
++  src = fetchFromGitHub {
++    owner = "jelmer";
++    repo = "xandikos";
++    rev = "v${version}";
++    sha256 = "0qkgcsj702g6aniawv1lya3qddbq9x67c4577klfzw7jk9kybqyc";
++  };
++
++  doCheck = false;
++
++  propagatedBuildInputs = with python3Packages; [
++    icalendar
++    dulwich
++    defusedxml
++    jinja2
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/jelmer/xandikos;
++    description = "Lightweight CalDAV/CardDAV server";
++    license = licenses.gpl3Plus;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ matthiasbeyer ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 93a14e062190..f7fc19eb072b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13734,6 +13734,8 @@ in
+ 
+   x265 = callPackage ../development/libraries/x265 { };
+ 
++  xandikos = callPackage ../servers/xandikos { };
++
+   inherit (callPackages ../development/libraries/xapian { })
+     xapian_1_2_22 xapian_1_4;
+   xapian = xapian_1_4;
