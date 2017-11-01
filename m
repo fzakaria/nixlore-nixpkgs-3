@@ -1,30 +1,27 @@
-From: "midchildan" <midchildan+git@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mikutter: prevent gems from locally-installed plugins from being included as a dependency
-Date: Wed, 01 Nov 2017 06:56:02 +0000
-Message-ID: <31074.patch.3dd5d52b72f2@nixpkgs.nixlore.dev>
-In-Reply-To: <31074@nixpkgs.nixlore.dev>
-References: <31074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos manual: Adds some examples of how to use fdisk.
+Date: Wed, 01 Nov 2017 07:02:04 +0000
+Message-ID: <31068.rc148193453@nixpkgs.nixlore.dev>
+In-Reply-To: <31068.rc148176413@nixpkgs.nixlore.dev>
+References: <31068@nixpkgs.nixlore.dev> <31068.rc148176413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31074/commits/3dd5d52b72f22edcd5555bed47862033c7187799
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31068#discussion_r148193453
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/mikutter/shell.nix             | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
+> @@ -6,9 +6,18 @@
+> [...]
+>  <orderedlist>
+> 
+> -  <listitem><para>Boot from the CD.</para></listitem>
+> +  <listitem><para>Boot from the CD.</para>
+> +    <variablelist>
+> +      <varlistentry><term>UEFI systems</term>
+> +      <listitem><para>You should boot the live CD in UEFI mode
+> +  (consult your specific hardware's documentation for instructions).
 
-diff --git a/pkgs/applications/networking/instant-messengers/mikutter/shell.nix b/pkgs/applications/networking/instant-messengers/mikutter/shell.nix
-index efa57175b237..bc83767af32a 100644
---- a/pkgs/applications/networking/instant-messengers/mikutter/shell.nix
-+++ b/pkgs/applications/networking/instant-messengers/mikutter/shell.nix
-@@ -8,6 +8,7 @@ pkgs.stdenv.mkDerivation {
-   ];
- 
-   shellHook = ''
-+    export MIKUTTER_CONFROOT="/homeless-shelter"
-     truncate --size 0 Gemfile.lock
-     bundle lock
-     bundle package --path=vendor/bundle --no-install
+iirc, refind is the only way to do it on mac?
