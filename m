@@ -1,19 +1,17 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_opendkim:_automated_key_generation_(no_manual_c?= =?utf-8?q?hanges_for_service_ini=E2=80=A6?=
-Date: Wed, 01 Nov 2017 07:05:58 +0000
-Message-ID: <29365.c341009572@nixpkgs.nixlore.dev>
-In-Reply-To: <29365@nixpkgs.nixlore.dev>
-References: <29365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulseaudio: enable by default in NixOS if sound is enabled
+Date: Wed, 01 Nov 2017 21:18:35 +0000
+Message-ID: <29250.c341245982@nixpkgs.nixlore.dev>
+In-Reply-To: <29250@nixpkgs.nixlore.dev>
+References: <29250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29365#issuecomment-341009572
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29250#issuecomment-341245982
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @qknight, good stuff, useful.
+@disassembler I don't think there is consensus either way (the opponents are louder, but the number of votes is in favor of it), which is why I'm not merging this. But I'm also not interested in patching over the lack of sane defaults with documentation.
 
-I was previously managing my opendkim key file with NixOps keys, so this change breaks that.
-
-I would suggest that the `keyFile` option is not an alias but instead triggers an assertion which explains that keys are now generated. Also it might be worth adding a short note to the release notes and backporting that also.
+I'll just close this particular pull request, but if somebody wants to take it up, feel free to.
