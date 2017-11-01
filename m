@@ -1,12 +1,12 @@
 From: "nixborg" <nixborg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Update to Mariadb 10.2
-Date: Wed, 01 Nov 2017 23:01:32 +0000
-Message-ID: <30546.c341268649@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2017 23:45:18 +0000
+Message-ID: <30546.c341276246@nixpkgs.nixlore.dev>
 In-Reply-To: <30546@nixpkgs.nixlore.dev>
 References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546#issuecomment-341268649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546#issuecomment-341276246
 X-GitHub-Login: nixborg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
