@@ -1,12 +1,12 @@
 From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stapler: init at 2016-04-24
-Date: Wed, 01 Nov 2017 22:49:36 +0000
-Message-ID: <30386.rc148405730@nixpkgs.nixlore.dev>
-In-Reply-To: <30386.patch.823beea7dc2b@nixpkgs.nixlore.dev>
-References: <30386@nixpkgs.nixlore.dev> <30386.patch.823beea7dc2b@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2017 22:54:06 +0000
+Message-ID: <30386.rc148406485@nixpkgs.nixlore.dev>
+In-Reply-To: <30386.rc148405730@nixpkgs.nixlore.dev>
+References: <30386@nixpkgs.nixlore.dev> <30386.rc148405730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30386#discussion_r148405730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30386#discussion_r148406485
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +  checkPhase = ''
 > +    staplelib/tests.py
 
-Python is not in PATH here so need to do `patchShebangs staplelib/tests.py` before running the test script.
+Actually also need to `patchShebangs stapler` since the test script runs the stapler command. I'd suggest to have something like
+```
+  patchPhase = ''
+    patchShebangs staplelib/tests.py
+    patchShebangs stapler
+  '';
+
+  checkPhase = "staplelib/tests.py";
+```
