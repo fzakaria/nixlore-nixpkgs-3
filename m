@@ -1,28 +1,36 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos docs: add release manager section
-Date: Wed, 01 Nov 2017 08:42:41 +0000
-Message-ID: <31064.rc148205817@nixpkgs.nixlore.dev>
-In-Reply-To: <31064.patch.bb1b96373b00@nixpkgs.nixlore.dev>
-References: <31064@nixpkgs.nixlore.dev> <31064.patch.bb1b96373b00@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackage.jug: 1.6.1 -> 1.6.3
+Date: Wed, 01 Nov 2017 09:37:05 +0000
+Message-ID: <31077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31064#discussion_r148205817
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31077
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/releases.xml b/nixos/doc/manual/development/releases.xml
-> @@ -203,6 +203,30 @@
-> [...]
-> +    introduced to their role, making it easier to pass on knowledge and
-> +    experience.
-> +  </para>
-> +  <para>
-> +    A release manager's role and responsibilities are:
-> +  </para>
-> +  <itemizedlist>
-> +    <listitem><para>manage the release process</para></listitem>
+Minor update to Jug (Python package)
 
-I'm not a native speaker, but `a [...] manager [...] manages` is an awkward expression, right?
-Instead I'd just suggest to "steal" the bullet points about responsibilities from @fpletz's slides (if he's fine with it :p): https://youtu.be/fdj9tzRaLn4?list=PLgknCdxP89ReQzhfKwMYjLdwWsc7us8ns&t=188 as they were a good summary :-)
+###### Motivation for this change
+
+Minor update to existing package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+no reverse dependencies
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Existing package.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31077
+base-commit: 06d7e54d62cfa303057ad65d86311cdce6f8c9bf
