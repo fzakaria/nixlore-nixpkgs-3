@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox is pretty old
-Date: Wed, 01 Nov 2017 14:46:45 +0000
-Message-ID: <31092.c341127511@nixpkgs.nixlore.dev>
-In-Reply-To: <31092@nixpkgs.nixlore.dev>
-References: <31092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtasn1: fix CVE number
+Date: Wed, 01 Nov 2017 14:48:47 +0000
+Message-ID: <31082.c341128117@nixpkgs.nixlore.dev>
+In-Reply-To: <31082@nixpkgs.nixlore.dev>
+References: <31082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31092#issuecomment-341127511
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31082#issuecomment-341128117
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/nixpkgs-mozilla/blob/master/firefox-overlay.nix
+@7c6f434c currently part-time, I'll make it a bit more full-time now.
