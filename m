@@ -1,31 +1,36 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] expat: 2.2.4 -> 2.2.5
-Date: Wed, 01 Nov 2017 21:02:22 +0000
-Message-ID: <31107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] expat: 2.2.4 -> 2.2.5
+Date: Wed, 01 Nov 2017 21:02:23 +0000
+Message-ID: <31107.patch.b2e6b560164a@nixpkgs.nixlore.dev>
+In-Reply-To: <31107@nixpkgs.nixlore.dev>
+References: <31107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31107/commits/b2e6b560164aeaa06dff26b43c79157b886bbe1b
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To bump expat to latest version. This PR targets staging since I believe it causes a mass rebuild on some platforms.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31107
-base-commit: c4be15a83b95b882357990488a7c8ccd47feb94b
+ pkgs/development/libraries/expat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
+index 6533997de2f8..569a82b750a5 100644
+--- a/pkgs/development/libraries/expat/default.nix
++++ b/pkgs/development/libraries/expat/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchpatch, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "expat-2.2.4";
++  name = "expat-2.2.5";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/expat/${name}.tar.bz2";
+-    sha256 = "17h1fb9zvqvf0sr78j211bngc6jpql5wzar8fg9b52jzjvdqbb83";
++    sha256 = "1xpd78sp7m34jqrw5x13bz7kgz0n6aj15wn4zj4gfx3ypbpk5p6r";
+   };
+ 
+   outputs = [ "out" "dev" ]; # TODO: fix referrers
