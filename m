@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libmcs: 0.7.2 -> deprecated
-Date: Wed, 01 Nov 2017 22:10:20 +0000
-Message-ID: <31111.c341258427@nixpkgs.nixlore.dev>
-In-Reply-To: <31111@nixpkgs.nixlore.dev>
-References: <31111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alembic: fix build
+Date: Wed, 01 Nov 2017 22:19:58 +0000
+Message-ID: <31109.merged.1509574798@nixpkgs.nixlore.dev>
+In-Reply-To: <31109@nixpkgs.nixlore.dev>
+References: <31109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31111#issuecomment-341258427
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31109
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please just remove the library :)
+Merged into master as 1c42c2f4181beb0f980e506ed20d23d81f92479d.
