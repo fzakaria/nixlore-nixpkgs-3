@@ -1,15 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "moretea" <moretea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
-Date: Wed, 01 Nov 2017 16:50:56 +0000
-Message-ID: <31094.c341166337@nixpkgs.nixlore.dev>
-In-Reply-To: <31094@nixpkgs.nixlore.dev>
-References: <31094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos docs: add release manager section
+Date: Wed, 01 Nov 2017 16:51:24 +0000
+Message-ID: <31064.c341166487@nixpkgs.nixlore.dev>
+In-Reply-To: <31064@nixpkgs.nixlore.dev>
+References: <31064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#issuecomment-341166337
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31064#issuecomment-341166487
+X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc Strange, it didn't for me. Perhaps I've rebased incorrectly, hold on...
+If the work to implement an accepted  RFC involves documentation, then that should be added to the relevant manual. The RFC's themselves are just to achieve consensus in the community on what to do exactly without starting the work itself.
+
+IMHO, if a new RFC obsoletes (part of) an existing RFC, the PR for the new one should add some note to the top of the existing one to make sure that readers are aware that some parts are outdated.
