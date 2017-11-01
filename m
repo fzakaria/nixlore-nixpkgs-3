@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-jenkins-0.4.11 can not be built with pbr 2.0
-Date: Tue, 31 Oct 2017 09:23:45 +0000
-Message-ID: <25888.c340705498@nixpkgs.nixlore.dev>
-In-Reply-To: <25888@nixpkgs.nixlore.dev>
-References: <25888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Streamline DPI settings
+Date: Wed, 01 Nov 2017 01:47:37 +0000
+Message-ID: <25892.c340955182@nixpkgs.nixlore.dev>
+In-Reply-To: <25892@nixpkgs.nixlore.dev>
+References: <25892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25888#issuecomment-340705498
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25892#issuecomment-340955182
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To update: I no longer require this myself so it's far lower in queue.
+I'm on board with moving the DPI settings out of Fontconfig. I don't know how to feel about removing the other rendering settings. I'm not sure everything that uses Fontconfig uses Xft. I don't know how this will act on Wayland, for example.
