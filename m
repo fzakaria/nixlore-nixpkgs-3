@@ -1,32 +1,50 @@
-From: "Mankarse" <Mankarse@users.noreply.github.com>
+From: "Evan Wallace" <mankarse.git@alethrea.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] utox: 0.13.1 -> 0.16.1
-Date: Wed, 01 Nov 2017 06:24:55 +0000
-Message-ID: <31072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] utox: 0.13.1 -> 0.16.1
+Date: Wed, 01 Nov 2017 06:24:56 +0000
+Message-ID: <31072.patch.36c92a0df79d@nixpkgs.nixlore.dev>
+In-Reply-To: <31072@nixpkgs.nixlore.dev>
+References: <31072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31072/commits/36c92a0df79d40cd6fb32da24b4fd072f15fceee
 X-GitHub-Login: Mankarse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated to latest upstream version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/utox/default.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31072
-base-commit: 26e4f6f4f8a0466432e4eaa750076c96e7a65ca5
+diff --git a/pkgs/applications/networking/instant-messengers/utox/default.nix b/pkgs/applications/networking/instant-messengers/utox/default.nix
+index d74d3fe38657..7506949f153a 100644
+--- a/pkgs/applications/networking/instant-messengers/utox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/utox/default.nix
+@@ -1,22 +1,22 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, libtoxcore, filter-audio, dbus, libvpx, libX11, openal, freetype, libv4l
+-, libXrender, fontconfig, libXext, libXft, utillinux, git, libsodium }:
++, libXrender, fontconfig, libXext, libXft, utillinux, git, libsodium, libopus, check }:
+ 
+ stdenv.mkDerivation rec {
+   name = "utox-${version}";
+-  # >= 0.14 should have unit tests and dbus support
+-  version = "0.13.1";
++
++  version = "0.16.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "uTox";
+     repo   = "uTox";
+     rev    = "v${version}";
+-    sha256 = "07aa92isknxf7531jr9kgk89wl5rvv34jrvir043fs9xvim5zq99";
++    sha256 = "0ak10925v67yaga2pw9yzp0xkb5j1181srfjdyqpd29v8mi9j828";
+   };
+ 
+   buildInputs = [
+     libtoxcore dbus libvpx libX11 openal freetype
+     libv4l libXrender fontconfig libXext libXft filter-audio
+-    libsodium
++    libsodium libopus check
+   ];
+ 
+   nativeBuildInputs = [
