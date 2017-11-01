@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS manual: docbook schema configuration uses missing path
-Date: Tue, 31 Oct 2017 10:49:45 +0000
-Message-ID: <24959.c340726265@nixpkgs.nixlore.dev>
-In-Reply-To: <24959@nixpkgs.nixlore.dev>
-References: <24959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghost: init at 0.11.9
+Date: Wed, 01 Nov 2017 01:37:32 +0000
+Message-ID: <24936.c340953888@nixpkgs.nixlore.dev>
+In-Reply-To: <24936@nixpkgs.nixlore.dev>
+References: <24936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24959#issuecomment-340726265
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24936#issuecomment-340953888
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @jmitchell, Just checking, do you now have `/run/current-system/sw/share/xml/docbook-5.0` if `pkgs.docbook5` is in `environment.systemPackages`?
+I agree with @nbp. Please provide this in an overlay. I'm closing this out because of the concerns raised earlier.
