@@ -1,12 +1,12 @@
 From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos manual: Adds some examples of how to use fdisk.
-Date: Wed, 01 Nov 2017 03:36:59 +0000
-Message-ID: <31068.rc148176567@nixpkgs.nixlore.dev>
-In-Reply-To: <31068.patch.0cf74190a958@nixpkgs.nixlore.dev>
-References: <31068@nixpkgs.nixlore.dev> <31068.patch.0cf74190a958@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2017 03:37:49 +0000
+Message-ID: <31068.rc148176621@nixpkgs.nixlore.dev>
+In-Reply-To: <31068.rc148176567@nixpkgs.nixlore.dev>
+References: <31068@nixpkgs.nixlore.dev> <31068.rc148176567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31068#discussion_r148176567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31068#discussion_r148176621
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +> w      # <lineannotation>(write the partition table to disk and exit)</lineannotation>
 >  # mkfs.ext4 -L nixos /dev/sda1
 
-I'd put this on 2, although there's no official standard of where your root partition goes.
+I'd put swap on sda3, near the end of the disk.
