@@ -1,288 +1,317 @@
-From: "Dave Laing" <dave.laing.80@gmail.com>
+From: "castilma" <castilma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos manual: Adds some examples of how to use fdisk.
-Date: Wed, 01 Nov 2017 01:10:23 +0000
-Message-ID: <31068.patch.0cf74190a958@nixpkgs.nixlore.dev>
-In-Reply-To: <31068@nixpkgs.nixlore.dev>
-References: <31068@nixpkgs.nixlore.dev>
+Subject: jitsi issues
+Date: Wed, 01 Nov 2017 01:11:46 +0000
+Message-ID: <31069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31068/commits/0cf74190a958359a2d3c6dd870d32f88b5205b41
-X-GitHub-Login: dalaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31069
+X-GitHub-Login: castilma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also unifies the BIOS and UEFI installation instructions.
+## Issue description
+1. jitsi spits alot of exceptions
+2. i can't connect to xmpp accounts.
+3. jitsi plays no sound
 
-It's a fairly basic usage, but it makes explicity the fact that
-you should at least have a main partition and a swap partition,
-and will save some users a bit of internet searching while they
-are getting set up.
+### Steps to reproduce
+install and start jitsi.
+1. many exceptions are raised, but the gui starts without anything looking weird
+```
+$ jitsi 
+java.lang.NoClassDefFoundError: org/xbill/DNS/Resolver
+	at java.lang.Class.getDeclaredConstructors0(Native Method)
+	at java.lang.Class.privateGetDeclaredConstructors(Class.java:2671)
+	at java.lang.Class.getConstructor0(Class.java:3075)
+	at java.lang.Class.newInstance(Class.java:412)
+	at org.apache.felix.framework.Felix.createBundleActivator(Felix.java:4474)
+	at org.apache.felix.framework.Felix.activateBundle(Felix.java:2221)
+	at org.apache.felix.framework.Felix.startBundle(Felix.java:2144)
+	at org.apache.felix.framework.Felix.setActiveStartLevel(Felix.java:1371)
+	at org.apache.felix.framework.FrameworkStartLevelImpl.run(FrameworkStartLevelImpl.java:308)
+	at java.lang.Thread.run(Thread.java:748)
+Caused by: java.lang.ClassNotFoundException: org.xbill.DNS.Resolver
+	at java.net.URLClassLoader.findClass(URLClassLoader.java:381)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:424)
+	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:338)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
+	at org.apache.felix.framework.ExtensionManager$ExtensionManagerWiring.getClassByDelegation(ExtensionManager.java:1010)
+	at org.apache.felix.framework.BundleWiringImpl.searchImports(BundleWiringImpl.java:1595)
+	at org.apache.felix.framework.BundleWiringImpl.findClassOrResourceByDelegation(BundleWiringImpl.java:1525)
+	at org.apache.felix.framework.BundleWiringImpl.access$400(BundleWiringImpl.java:79)
+	at org.apache.felix.framework.BundleWiringImpl$BundleClassLoader.loadClass(BundleWiringImpl.java:2018)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
+	... 10 more
+java.lang.NoClassDefFoundError: org/xbill/DNS/TextParseException
+	at net.java.sip.communicator.impl.netaddr.NetworkAddressManagerServiceImpl.initRandomPortSocket(NetworkAddressManagerServiceImpl.java:433)
+	at net.java.sip.communicator.impl.netaddr.NetworkAddressManagerServiceImpl.start(NetworkAddressManagerServiceImpl.java:107)
+	at net.java.sip.communicator.impl.netaddr.NetaddrActivator.start(NetaddrActivator.java:89)
+	at org.apache.felix.framework.util.SecureAction.startActivator(SecureAction.java:697)
+	at org.apache.felix.framework.Felix.activateBundle(Felix.java:2226)
+	at org.apache.felix.framework.Felix.startBundle(Felix.java:2144)
+	at org.apache.felix.framework.Felix.setActiveStartLevel(Felix.java:1371)
+	at org.apache.felix.framework.FrameworkStartLevelImpl.run(FrameworkStartLevelImpl.java:308)
+	at java.lang.Thread.run(Thread.java:748)
+Caused by: java.lang.ClassNotFoundException: org.xbill.DNS.TextParseException
+	at java.net.URLClassLoader.findClass(URLClassLoader.java:381)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:424)
+	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:338)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
+	at org.apache.felix.framework.ExtensionManager$ExtensionManagerWiring.getClassByDelegation(ExtensionManager.java:1010)
+	at org.apache.felix.framework.BundleWiringImpl.searchImports(BundleWiringImpl.java:1595)
+	at org.apache.felix.framework.BundleWiringImpl.findClassOrResourceByDelegation(BundleWiringImpl.java:1525)
+	at org.apache.felix.framework.BundleWiringImpl.access$400(BundleWiringImpl.java:79)
+	at org.apache.felix.framework.BundleWiringImpl$BundleClassLoader.loadClass(BundleWiringImpl.java:2018)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
+	... 9 more
+2017-11-01 00:41:10.034 SCHWERWIEGEND: [16] impl.sysactivity.SystemActivityNotificationsServiceImpl.getCurrentRunningManager().647 Error creating manager
+java.lang.UnsatisfiedLinkError: no unix-java in java.library.path
+	at java.lang.ClassLoader.loadLibrary(ClassLoader.java:1867)
+	at java.lang.Runtime.loadLibrary0(Runtime.java:870)
+	at java.lang.System.loadLibrary(System.java:1122)
+	at cx.ath.matthew.unix.UnixSocket.<clinit>(UnixSocket.java:40)
+	at org.freedesktop.dbus.Transport.connect(Unknown Source)
+	at org.freedesktop.dbus.Transport.<init>(Unknown Source)
+	at org.freedesktop.dbus.DBusConnection.<init>(Unknown Source)
+	at org.freedesktop.dbus.DBusConnection.getConnection(Unknown Source)
+	at net.java.sip.communicator.impl.sysactivity.NetworkManagerListenerImpl.<init>(NetworkManagerListenerImpl.java:56)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423)
+	at java.lang.Class.newInstance(Class.java:442)
+	at net.java.sip.communicator.impl.sysactivity.SystemActivityNotificationsServiceImpl.getCurrentRunningManager(SystemActivityNotificationsServiceImpl.java:643)
+	at net.java.sip.communicator.impl.sysactivity.SystemActivityNotificationsServiceImpl.start(SystemActivityNotificationsServiceImpl.java:154)
+	at net.java.sip.communicator.impl.sysactivity.SysActivityActivator.start(SysActivityActivator.java:70)
+	at org.apache.felix.framework.util.SecureAction.startActivator(SecureAction.java:697)
+	at org.apache.felix.framework.Felix.activateBundle(Felix.java:2226)
+	at org.apache.felix.framework.Felix.startBundle(Felix.java:2144)
+	at org.apache.felix.framework.Felix.setActiveStartLevel(Felix.java:1371)
+	at org.apache.felix.framework.FrameworkStartLevelImpl.run(FrameworkStartLevelImpl.java:308)
+	at java.lang.Thread.run(Thread.java:748)
+2017-11-01 00:41:10.409 SCHWERWIEGEND: [16] impl.hid.HIDServiceImpl.<init>().66 Error when creating Robot/NativeKeyboard instance
+java.lang.UnsatisfiedLinkError: no hid in java.library.path
+	at java.lang.ClassLoader.loadLibrary(ClassLoader.java:1867)
+	at java.lang.Runtime.loadLibrary0(Runtime.java:870)
+	at java.lang.System.loadLibrary(System.java:1122)
+	at net.java.sip.communicator.impl.hid.NativeKeyboard.<clinit>(NativeKeyboard.java:29)
+	at net.java.sip.communicator.impl.hid.HIDServiceImpl.<init>(HIDServiceImpl.java:61)
+	at net.java.sip.communicator.impl.hid.HIDActivator.start(HIDActivator.java:59)
+	at org.apache.felix.framework.util.SecureAction.startActivator(SecureAction.java:697)
+	at org.apache.felix.framework.Felix.activateBundle(Felix.java:2226)
+	at org.apache.felix.framework.Felix.startBundle(Felix.java:2144)
+	at org.apache.felix.framework.Felix.setActiveStartLevel(Felix.java:1371)
+	at org.apache.felix.framework.FrameworkStartLevelImpl.run(FrameworkStartLevelImpl.java:308)
+	at java.lang.Thread.run(Thread.java:748)
+2017-11-01 00:41:10.926 SCHWERWIEGEND: [16] org.jitsi.impl.neomedia.device.DeviceConfiguration.log() Failed to register custom Renderer org.jitsi.impl.neomedia.jmfext.media.renderer.audio.PulseAudioRenderer with JMF.
+java.lang.IllegalStateException: audioSystem
+	at org.jitsi.impl.neomedia.jmfext.media.renderer.audio.PulseAudioRenderer.<init>(PulseAudioRenderer.java:155)
+	at org.jitsi.impl.neomedia.jmfext.media.renderer.audio.PulseAudioRenderer.<init>(PulseAudioRenderer.java:135)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423)
+	at java.lang.Class.newInstance(Class.java:442)
+	at org.jitsi.impl.neomedia.device.DeviceConfiguration.registerCustomRenderers(DeviceConfiguration.java:1046)
+	at org.jitsi.impl.neomedia.device.DeviceConfiguration.<init>(DeviceConfiguration.java:365)
+	at org.jitsi.impl.neomedia.MediaServiceImpl.<init>(MediaServiceImpl.java:160)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423)
+	at java.lang.Class.newInstance(Class.java:442)
+	at org.jitsi.impl.libjitsi.LibJitsiImpl$ServiceLock.initializeService(LibJitsiImpl.java:196)
+	at org.jitsi.impl.libjitsi.LibJitsiImpl$ServiceLock.getService(LibJitsiImpl.java:131)
+	at org.jitsi.impl.libjitsi.LibJitsiImpl.getService(LibJitsiImpl.java:91)
+	at org.jitsi.impl.libjitsi.LibJitsiOSGiImpl.getService(LibJitsiOSGiImpl.java:95)
+	at org.jitsi.service.libjitsi.LibJitsi.invokeGetServiceOnImpl(LibJitsi.java:172)
+	at org.jitsi.service.libjitsi.LibJitsi.getMediaService(LibJitsi.java:124)
+	at net.java.sip.communicator.impl.neomedia.NeomediaActivator.start(NeomediaActivator.java:391)
+	at org.apache.felix.framework.util.SecureAction.startActivator(SecureAction.java:697)
+	at org.apache.felix.framework.Felix.activateBundle(Felix.java:2226)
+	at org.apache.felix.framework.Felix.startBundle(Felix.java:2144)
+	at org.apache.felix.framework.Felix.setActiveStartLevel(Felix.java:1371)
+	at org.apache.felix.framework.FrameworkStartLevelImpl.run(FrameworkStartLevelImpl.java:308)
+	at java.lang.Thread.run(Thread.java:748)
+2017-11-01 00:41:10.939 SCHWERWIEGEND: [16] org.jitsi.impl.neomedia.device.DeviceConfiguration.log() Failed to register custom Renderer org.jitsi.impl.neomedia.jmfext.media.renderer.video.JAWTRenderer with JMF.
+java.lang.UnsatisfiedLinkError: /tmp/jna-107918/jna7708187587644309137.tmp: libjawt.so: cannot open shared object file: No such file or directory
+	at java.lang.ClassLoader$NativeLibrary.load(Native Method)
+	at java.lang.ClassLoader.loadLibrary0(ClassLoader.java:1941)
+	at java.lang.ClassLoader.loadLibrary(ClassLoader.java:1824)
+	at java.lang.Runtime.load0(Runtime.java:809)
+	at java.lang.System.load(System.java:1086)
+	at org.jitsi.util.JNIUtils.loadLibrary(JNIUtils.java:104)
+	at org.jitsi.util.JNIUtils.loadLibrary(JNIUtils.java:40)
+	at org.jitsi.impl.neomedia.jmfext.media.renderer.video.JAWTRenderer.<clinit>(JAWTRenderer.java:99)
+	at java.lang.Class.forName0(Native Method)
+	at java.lang.Class.forName(Class.java:264)
+	at org.jitsi.impl.neomedia.device.DeviceConfiguration.registerCustomRenderers(DeviceConfiguration.java:1046)
+	at org.jitsi.impl.neomedia.device.DeviceConfiguration.<init>(DeviceConfiguration.java:365)
+	at org.jitsi.impl.neomedia.MediaServiceImpl.<init>(MediaServiceImpl.java:160)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423)
+	at java.lang.Class.newInstance(Class.java:442)
+	at org.jitsi.impl.libjitsi.LibJitsiImpl$ServiceLock.initializeService(LibJitsiImpl.java:196)
+	at org.jitsi.impl.libjitsi.LibJitsiImpl$ServiceLock.getService(LibJitsiImpl.java:131)
+	at org.jitsi.impl.libjitsi.LibJitsiImpl.getService(LibJitsiImpl.java:91)
+	at org.jitsi.impl.libjitsi.LibJitsiOSGiImpl.getService(LibJitsiOSGiImpl.java:95)
+	at org.jitsi.service.libjitsi.LibJitsi.invokeGetServiceOnImpl(LibJitsi.java:172)
+	at org.jitsi.service.libjitsi.LibJitsi.getMediaService(LibJitsi.java:124)
+	at net.java.sip.communicator.impl.neomedia.NeomediaActivator.start(NeomediaActivator.java:391)
+	at org.apache.felix.framework.util.SecureAction.startActivator(SecureAction.java:697)
+	at org.apache.felix.framework.Felix.activateBundle(Felix.java:2226)
+	at org.apache.felix.framework.Felix.startBundle(Felix.java:2144)
+	at org.apache.felix.framework.Felix.setActiveStartLevel(Felix.java:1371)
+	at org.apache.felix.framework.FrameworkStartLevelImpl.run(FrameworkStartLevelImpl.java:308)
+	at java.lang.Thread.run(Thread.java:748)
+java.lang.NullPointerException
+	at net.java.sip.communicator.plugin.reconnectplugin.ReconnectPluginActivator.start(ReconnectPluginActivator.java:228)
+	at org.apache.felix.framework.util.SecureAction.startActivator(SecureAction.java:697)
+	at org.apache.felix.framework.Felix.activateBundle(Felix.java:2226)
+	at org.apache.felix.framework.Felix.startBundle(Felix.java:2144)
+	at org.apache.felix.framework.Felix.setActiveStartLevel(Felix.java:1371)
+	at org.apache.felix.framework.FrameworkStartLevelImpl.run(FrameworkStartLevelImpl.java:308)
+	at java.lang.Thread.run(Thread.java:748)
+Error parsing gtk-icon-sizes string: ''
+Error parsing gtk-icon-sizes string: ''
+java.lang.UnsatisfiedLinkError: no globalshortcut in java.library.path
+	at java.lang.ClassLoader.loadLibrary(ClassLoader.java:1867)
+	at java.lang.Runtime.loadLibrary0(Runtime.java:870)
+	at java.lang.System.loadLibrary(System.java:1122)
+	at net.java.sip.communicator.impl.globalshortcut.NativeKeyboardHook.<clinit>(NativeKeyboardHook.java:265)
+	at net.java.sip.communicator.impl.globalshortcut.GlobalShortcutServiceImpl.<init>(GlobalShortcutServiceImpl.java:67)
+	at net.java.sip.communicator.impl.globalshortcut.GlobalShortcutActivator.start(GlobalShortcutActivator.java:112)
+	at org.apache.felix.framework.util.SecureAction.startActivator(SecureAction.java:697)
+	at org.apache.felix.framework.Felix.activateBundle(Felix.java:2226)
+	at org.apache.felix.framework.Felix.startBundle(Felix.java:2144)
+	at org.apache.felix.framework.Felix.setActiveStartLevel(Felix.java:1371)
+	at org.apache.felix.framework.FrameworkStartLevelImpl.run(FrameworkStartLevelImpl.java:308)
+	at java.lang.Thread.run(Thread.java:748)
+java.lang.UnsatisfiedLinkError: no jdic_misc in java.library.path
+	at java.lang.ClassLoader.loadLibrary(ClassLoader.java:1867)
+	at java.lang.Runtime.loadLibrary0(Runtime.java:870)
+	at java.lang.System.loadLibrary(System.java:1122)
+	at org.jdesktop.jdic.misc.impl.LinuxAlerter.<init>(LinuxAlerter.java:48)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423)
+	at java.lang.Class.newInstance(Class.java:442)
+	at org.jdesktop.jdic.misc.Alerter.loadLinux(Unknown Source)
+	at org.jdesktop.jdic.misc.Alerter.newInstance(Unknown Source)
+	at net.java.sip.communicator.plugin.chatalerter.ChatAlerterActivator.start(ChatAlerterActivator.java:99)
+	at org.apache.felix.framework.util.SecureAction.startActivator(SecureAction.java:697)
+	at org.apache.felix.framework.Felix.activateBundle(Felix.java:2226)
+	at org.apache.felix.framework.Felix.startBundle(Felix.java:2144)
+	at org.apache.felix.framework.Felix.setActiveStartLevel(Felix.java:1371)
+	at org.apache.felix.framework.FrameworkStartLevelImpl.run(FrameworkStartLevelImpl.java:308)
+	at java.lang.Thread.run(Thread.java:748)
+
+```
+2. try to log into a jabber account:
+```
+The Note Jitsi gives in a popup:
+Beim Anmelden ist ein Fehler aufgetreten: Benutzerame: [my-id]@[my-service], Servername: Jabber:[my-service]
+(translates to: an error occured while loging in: username: me@service, servername: jabber:service
+
+
+Exception in terminal:
+2017-11-01 00:46:53.385 SCHWERWIEGEND: [274] util.account.LoginManager.run().442 Failed to register protocol provider. 
+java.lang.NoClassDefFoundError: org/xbill/DNS/TextParseException
+	at net.java.sip.communicator.impl.protocol.jabber.ProtocolProviderServiceJabberImpl.connectUsingSRVRecords(ProtocolProviderServiceJabberImpl.java:835)
+	at net.java.sip.communicator.impl.protocol.jabber.ProtocolProviderServiceJabberImpl.initializeConnectAndLogin(ProtocolProviderServiceJabberImpl.java:681)
+	at net.java.sip.communicator.impl.protocol.jabber.ProtocolProviderServiceJabberImpl.register(ProtocolProviderServiceJabberImpl.java:478)
+	at net.java.sip.communicator.util.account.LoginManager$RegisterProvider.run(LoginManager.java:434)
+Caused by: java.lang.ClassNotFoundException: org.xbill.DNS.TextParseException
+	at java.net.URLClassLoader.findClass(URLClassLoader.java:381)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:424)
+	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:338)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
+	at org.apache.felix.framework.ExtensionManager$ExtensionManagerWiring.getClassByDelegation(ExtensionManager.java:1010)
+	at org.apache.felix.framework.BundleWiringImpl.searchImports(BundleWiringImpl.java:1595)
+	at org.apache.felix.framework.BundleWiringImpl.findClassOrResourceByDelegation(BundleWiringImpl.java:1525)
+	at org.apache.felix.framework.BundleWiringImpl.access$400(BundleWiringImpl.java:79)
+	at org.apache.felix.framework.BundleWiringImpl$BundleClassLoader.loadClass(BundleWiringImpl.java:2018)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
+	... 4 more
+
+```
+3. i dont get any sound from jitsi. the settings offer only 2 sound devices: None and audiosilence...
+```
+goto settings-> audio: audiosystem: can choose between audiosilence or None
+
+try to play a notification sound from the settings:
+audiosilence:
+2017-11-01 00:50:49.554 SCHWERWIEGEND: [370] util.UtilActivator.uncaughtException().122 An uncaught exception occurred in thread=Thread[pool-117-thread-2,5,main] and message was: null
+java.lang.NullPointerException
+	at org.jitsi.impl.neomedia.notify.AudioSystemClipImpl.exitRunOnceInPlayThread(AudioSystemClipImpl.java:124)
+	at org.jitsi.service.audionotifier.AbstractSCAudioClip.runInPlayThread(AbstractSCAudioClip.java:384)
+	at org.jitsi.service.audionotifier.AbstractSCAudioClip.access$100(AbstractSCAudioClip.java:29)
+	at org.jitsi.service.audionotifier.AbstractSCAudioClip$1.run(AbstractSCAudioClip.java:308)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:748)
+
+None:
+2017-11-01 00:50:25.944 SCHWERWIEGEND: [150] util.UtilActivator.uncaughtException().122 An uncaught exception occurred in thread=Thread[AWT-EventQueue-0,6,main] and message was: null
+java.lang.NullPointerException
+	at net.java.sip.communicator.plugin.notificationconfiguration.NotificationConfigurationPanel.actionPerformed(NotificationConfigurationPanel.java:377)
+	at javax.swing.AbstractButton.fireActionPerformed(AbstractButton.java:2022)
+	at javax.swing.AbstractButton$Handler.actionPerformed(AbstractButton.java:2348)
+	at javax.swing.DefaultButtonModel.fireActionPerformed(DefaultButtonModel.java:402)
+	at javax.swing.DefaultButtonModel.setPressed(DefaultButtonModel.java:259)
+	at javax.swing.plaf.basic.BasicButtonListener.mouseReleased(BasicButtonListener.java:252)
+	at java.awt.Component.processMouseEvent(Component.java:6533)
+	at javax.swing.JComponent.processMouseEvent(JComponent.java:3324)
+	at java.awt.Component.processEvent(Component.java:6298)
+	at java.awt.Container.processEvent(Container.java:2237)
+	at java.awt.Component.dispatchEventImpl(Component.java:4889)
+	at java.awt.Container.dispatchEventImpl(Container.java:2295)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.LightweightDispatcher.retargetMouseEvent(Container.java:4889)
+	at java.awt.LightweightDispatcher.processMouseEvent(Container.java:4526)
+	at java.awt.LightweightDispatcher.dispatchEvent(Container.java:4467)
+	at java.awt.Container.dispatchEventImpl(Container.java:2281)
+	at java.awt.Window.dispatchEventImpl(Window.java:2746)
+	at java.awt.Component.dispatchEvent(Component.java:4711)
+	at java.awt.EventQueue.dispatchEventImpl(EventQueue.java:758)
+	at java.awt.EventQueue.access$500(EventQueue.java:97)
+	at java.awt.EventQueue$3.run(EventQueue.java:709)
+	at java.awt.EventQueue$3.run(EventQueue.java:703)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:80)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:90)
+	at java.awt.EventQueue$4.run(EventQueue.java:731)
+	at java.awt.EventQueue$4.run(EventQueue.java:729)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:80)
+	at java.awt.EventQueue.dispatchEvent(EventQueue.java:728)
+	at java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:201)
+	at java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:116)
+	at java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:105)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:93)
+	at java.awt.EventDispatchThread.run(EventDispatchThread.java:82)
+2017-11-01 00:50:44.484 SCHWERWIEGEND: [369] util.UtilActivator.uncaughtException().122 An uncaught exception occurred in thread=Thread[pool-117-thread-1,5,main] and message was: null
+java.lang.NullPointerException
+	at org.jitsi.impl.neomedia.notify.AudioSystemClipImpl.exitRunOnceInPlayThread(AudioSystemClipImpl.java:124)
+	at org.jitsi.service.audionotifier.AbstractSCAudioClip.runInPlayThread(AbstractSCAudioClip.java:384)
+	at org.jitsi.service.audionotifier.AbstractSCAudioClip.access$100(AbstractSCAudioClip.java:29)
+	at org.jitsi.service.audionotifier.AbstractSCAudioClip$1.run(AbstractSCAudioClip.java:308)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:748)
+```
+## Technical details
+it doesnt matter if i use only alsa or enable pulseaudio, too.
+
+* System: 17.09.1919.6698e68aee (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: "17.09.1919.6698e68aee"
+* Sandboxing enabled: build-use-sandbox = false
+
 ---
- .../manual/installation/installing-uefi.xml   |  48 -------
- nixos/doc/manual/installation/installing.xml  | 122 ++++++++++++++++--
- nixos/doc/manual/release-notes/rl-1404.xml    |   2 +-
- 3 files changed, 115 insertions(+), 57 deletions(-)
- delete mode 100644 nixos/doc/manual/installation/installing-uefi.xml
-
-diff --git a/nixos/doc/manual/installation/installing-uefi.xml b/nixos/doc/manual/installation/installing-uefi.xml
-deleted file mode 100644
-index 0d3eaa8bb1fb..000000000000
---- a/nixos/doc/manual/installation/installing-uefi.xml
-+++ /dev/null
-@@ -1,48 +0,0 @@
--<section xmlns="http://docbook.org/ns/docbook"
--         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xmlns:xi="http://www.w3.org/2001/XInclude"
--         version="5.0"
--         xml:id="sec-uefi-installation">
--
--<title>UEFI Installation</title>
--
--<para>NixOS can also be installed on UEFI systems.  The procedure
--is by and large the same as a BIOS installation, with the following
--changes:
--
--<itemizedlist>
--  <listitem>
--    <para>You should boot the live CD in UEFI mode (consult your
--    specific hardware's documentation for instructions). You may find
--    the <link
--    xlink:href="http://www.rodsbooks.com/refind">rEFInd
--    boot manager</link> useful.</para>
--  </listitem>
--  <listitem>
--    <para>Instead of <command>fdisk</command>, you should use
--    <command>gdisk</command> to partition your disks. You will need to
--    have a separate partition for <filename>/boot</filename> with
--    partition code EF00, and it should be formatted as a
--    <literal>vfat</literal> filesystem.</para>
--  </listitem>
--  <listitem>
--    <para>Instead of <option>boot.loader.grub.device</option>,
--    you must set <option>boot.loader.systemd-boot.enable</option> to
--    <literal>true</literal>. <command>nixos-generate-config</command>
--    should do this automatically for new configurations when booted in
--    UEFI mode.</para>
--  </listitem>
--  <listitem>
--    <para>After having mounted your installation partition to
--    <code>/mnt</code>, you must mount the <code>boot</code> partition
--    to <code>/mnt/boot</code>.</para>
--  </listitem>
--  <listitem>
--    <para>You may want to look at the options starting with
--    <option>boot.loader.efi</option> and <option>boot.loader.systemd-boot</option>
--    as well.</para>
--  </listitem>
--</itemizedlist>
--</para>
--
--</section>
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index b0674307a563..ab9108c30a71 100644
---- a/nixos/doc/manual/installation/installing.xml
-+++ b/nixos/doc/manual/installation/installing.xml
-@@ -6,9 +6,18 @@
- 
- <title>Installing NixOS</title>
- 
-+<para>NixOS can be installed on BIOS or UEFI systems.  The procedure
-+for a UEFI installation is by and large the same as a BIOS installation. The differences are mentioned in the steps that follow.</para>
-+
- <orderedlist>
- 
--  <listitem><para>Boot from the CD.</para></listitem>
-+  <listitem><para>Boot from the CD.</para>
-+    <variablelist>
-+      <varlistentry><term>UEFI systems</term>
-+      <listitem><para>You should boot the live CD in UEFI mode
-+  (consult your specific hardware's documentation for instructions).
-+  You may find the <link xlink:href="http://www.rodsbooks.com/refind">rEFInd boot
-+  manager</link> useful.</para></listitem></varlistentry></variablelist></listitem>
- 
-   <listitem><para>The CD contains a basic NixOS installation.  (It
-   also contains Memtest86+, useful if you want to test new hardware).
-@@ -50,7 +59,31 @@
-   <itemizedlist>
- 
-     <listitem><para>For partitioning:
--    <command>fdisk</command>.</para></listitem>
-+    <command>fdisk</command>.
-+<screen>
-+# fdisk /dev/sda # <lineannotation>(or whatever device you want to install on)</lineannotation>
-+-- for UEFI systems only
-+> n      # <lineannotation>(create a new partition for /boot)</lineannotation>
-+> 3      # <lineannotation>(make it a partition number 3)</lineannotation>
-+>        # <lineannotation>(press enter to accept the default)</lineannotation>
-+> +512M  # <lineannotation>(the size of the UEFI boot partition)</lineannotation>
-+> t      # <lineannotation>(change the partition type ...)</lineannotation>
-+> 3      # <lineannotation>(... of the boot partition ...)</lineannotation>
-+> 1      # <lineannotation>(... to 'UEFI System')</lineannotation>
-+-- for BIOS or UEFI systems
-+> n      # <lineannotation>(create a new partition for /swap)</lineannotation>
-+> 2      # <lineannotation>(make it a partition number 2)</lineannotation>
-+>        # <lineannotation>(press enter to accept the default)</lineannotation>
-+> +8G    # <lineannotation>(the size of the swap partition, set to whatever you like)</lineannotation>
-+> n      # <lineannotation>(create a new partition for /)</lineannotation>
-+> 1      # <lineannotation>(make it a partition number 1)</lineannotation>
-+>        # <lineannotation>(press enter to accept the default)</lineannotation>
-+>        # <lineannotation>(press enter to accept the default and use the rest of the remaining space)</lineannotation>
-+> a      # <lineannotation>(make the partition bootable)</lineannotation>
-+> x      # <lineannotation>(enter expert mode)</lineannotation>
-+> f      # <lineannotation>(fix up the partition ordering)</lineannotation>
-+> r      # <lineannotation>(exit expert mode)</lineannotation>
-+> w      # <lineannotation>(write the partition table to disk and exit)</lineannotation></screen></para></listitem>
- 
-     <listitem><para>For initialising Ext4 partitions:
-     <command>mkfs.ext4</command>.  It is recommended that you assign a
-@@ -67,7 +100,25 @@
-     <listitem><para>For creating swap partitions:
-     <command>mkswap</command>.  Again it’s recommended to assign a
-     label to the swap partition: <option>-L
--    <replaceable>label</replaceable></option>.</para></listitem>
-+    <replaceable>label</replaceable></option>. For example:
-+
-+<screen>
-+# mkswap -L swap /dev/sda2</screen>
-+
-+    </para></listitem>
-+
-+    <listitem>
-+    <variablelist>
-+      <varlistentry><term>UEFI systems</term>
-+      <listitem><para>For creating boot partitions:
-+    <command>mkfs.fat</command>.  Again it’s recommended to assign a
-+    label to the boot partition: <option>-L
-+    <replaceable>label</replaceable></option>. For example:
-+
-+<screen>
-+# mkfs.fat -F 32 -L boot /dev/sda3</screen>
-+
-+    </para></listitem></varlistentry></variablelist></listitem>
- 
-     <listitem><para>For creating LVM volumes, the LVM commands, e.g.,
- 
-@@ -95,11 +146,27 @@
- 
-   </para></listitem>
- 
-+  <listitem>
-+    <variablelist>
-+      <varlistentry><term>UEFI systems</term>
-+      <listitem><para>Mount the boot file system on <filename>/mnt/boot</filename>, e.g.
-+
-+<screen>
-+# mount /dev/disk/by-label/boot /mnt/boot
-+</screen>
-+
-+  </para></listitem></varlistentry></variablelist></listitem>
-+
-   <listitem><para>If your machine has a limited amount of memory, you
-   may want to activate swap devices now (<command>swapon
-   <replaceable>device</replaceable></command>).  The installer (or
-   rather, the build actions that it may spawn) may need quite a bit of
--  RAM, depending on your configuration.</para></listitem>
-+  RAM, depending on your configuration.
-+
-+<screen>
-+# swapon /dev/sda2</screen>
-+
-+  </para></listitem>
- 
-   <listitem>
- 
-@@ -135,10 +202,25 @@
-     install Emacs by running <literal>nix-env -i
-     emacs</literal>.</para>
- 
--    <para>You <emphasis>must</emphasis> set the option
-+    <variablelist>
-+
-+      <varlistentry><term>BIOS systems</term>
-+      <listitem><para>You <emphasis>must</emphasis> set the option
-     <option>boot.loader.grub.device</option> to specify on which disk
-     the GRUB boot loader is to be installed.  Without it, NixOS cannot
--    boot.</para>
-+      boot.</para></listitem></varlistentry>
-+
-+      <varlistentry><term>UEFI systems</term>
-+      <listitem><para>You <emphasis>must</emphasis> set the option
-+      <option>boot.loader.systemd-boot.enable</option> to <literal>true</literal>.
-+      <command>nixos-generate-config</command> should do this automatically for new
-+      configurations when booted in
-+      UEFI mode.</para>
-+      <para>You may want to look at the options starting with
-+      <option>boot.loader.efi</option> and <option>boot.loader.systemd-boot</option>
-+      as well.</para></listitem></varlistentry>
-+
-+    </variablelist>
- 
-     <para>If there are other operating systems running on the machine before
-     installing NixOS, the
-@@ -247,10 +329,34 @@ drive (here <filename>/dev/sda</filename>).  <xref linkend="ex-config"
- <example xml:id='ex-install-sequence'><title>Commands for Installing NixOS on <filename>/dev/sda</filename></title>
- <screen>
- # fdisk /dev/sda # <lineannotation>(or whatever device you want to install on)</lineannotation>
-+-- for UEFI systems only
-+> n      # <lineannotation>(create a new partition for /boot)</lineannotation>
-+> 3      # <lineannotation>(make it a partition number 3)</lineannotation>
-+>        # <lineannotation>(press enter to accept the default)</lineannotation>
-+> +512M  # <lineannotation>(the size of the UEFI boot partition)</lineannotation>
-+> t      # <lineannotation>(change the partition type ...)</lineannotation>
-+> 3      # <lineannotation>(... of the boot partition ...)</lineannotation>
-+> 1      # <lineannotation>(... to 'UEFI System')</lineannotation>
-+-- for BIOS or UEFI systems
-+> n      # <lineannotation>(create a new partition for /swap)</lineannotation>
-+> 2      # <lineannotation>(make it a partition number 2)</lineannotation>
-+>        # <lineannotation>(press enter to accept the default)</lineannotation>
-+> +8G    # <lineannotation>(the size of the swap partition)</lineannotation>
-+> n      # <lineannotation>(create a new partition for /)</lineannotation>
-+> 1      # <lineannotation>(make it a partition number 1)</lineannotation>
-+>        # <lineannotation>(press enter to accept the default)</lineannotation>
-+>        # <lineannotation>(press enter to accept the default and use the rest of the remaining space)</lineannotation>
-+> a      # <lineannotation>(make the partition bootable)</lineannotation>
-+> x      # <lineannotation>(enter expert mode)</lineannotation>
-+> f      # <lineannotation>(fix up the partition ordering)</lineannotation>
-+> r      # <lineannotation>(exit expert mode)</lineannotation>
-+> w      # <lineannotation>(write the partition table to disk and exit)</lineannotation>
- # mkfs.ext4 -L nixos /dev/sda1
- # mkswap -L swap /dev/sda2
- # swapon /dev/sda2
-+# mkfs.fat -F 32 -L boot /dev/sda3        # <lineannotation>(for UEFI systems only)</lineannotation>
- # mount /dev/disk/by-label/nixos /mnt
-+# mount /dev/disk/by-label/boot /mnt/boot # <lineannotation>(for UEFI systems only)</lineannotation>
- # nixos-generate-config --root /mnt
- # nano /mnt/etc/nixos/configuration.nix
- # nixos-install
-@@ -267,7 +373,8 @@ drive (here <filename>/dev/sda</filename>).  <xref linkend="ex-config"
-       ./hardware-configuration.nix
-     ];
- 
--  boot.loader.grub.device = "/dev/sda";
-+  boot.loader.grub.device = "/dev/sda";   # <lineannotation>(for BIOS systems only)</lineannotation>
-+  boot.loader.systemd-boot.enable = true; # <lineannotation>(for UEFI systems only)</lineannotation>
- 
-   # Note: setting fileSystems is generally not
-   # necessary, since nixos-generate-config figures them out
-@@ -279,7 +386,6 @@ drive (here <filename>/dev/sda</filename>).  <xref linkend="ex-config"
- }</screen>
- </example>
- 
--<xi:include href="installing-uefi.xml" />
- <xi:include href="installing-usb.xml" />
- <xi:include href="installing-pxe.xml" />
- <xi:include href="installing-virtualbox-guest.xml" />
-diff --git a/nixos/doc/manual/release-notes/rl-1404.xml b/nixos/doc/manual/release-notes/rl-1404.xml
-index 36f67ed88b0b..137caf14cba2 100644
---- a/nixos/doc/manual/release-notes/rl-1404.xml
-+++ b/nixos/doc/manual/release-notes/rl-1404.xml
-@@ -13,7 +13,7 @@ the following highlights:
- <itemizedlist>
- 
-   <listitem><para>Installation on UEFI systems is now supported.  See
--  <xref linkend="sec-uefi-installation"/> for
-+  <xref linkend="sec-installation"/> for
-   details.</para></listitem>
- 
-   <listitem><para>Systemd has been updated to version 212, which has
+GitHub: https://github.com/NixOS/nixpkgs/issues/31069
