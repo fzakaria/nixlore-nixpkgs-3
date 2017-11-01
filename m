@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icicles: 2014-11-06 -> 2017-10-28
-Date: Wed, 01 Nov 2017 02:10:25 +0000
-Message-ID: <31063.merged.1509502225@nixpkgs.nixlore.dev>
-In-Reply-To: <31063@nixpkgs.nixlore.dev>
-References: <31063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iwona (font): init at 0_995
+Date: Wed, 01 Nov 2017 02:38:47 +0000
+Message-ID: <31067.c340961885@nixpkgs.nixlore.dev>
+In-Reply-To: <31067@nixpkgs.nixlore.dev>
+References: <31067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31063
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31067#issuecomment-340961885
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 522d0ca7aa325148c64c9bbbbcd03df97fe3b917.
+@siddharthist it means it affects rebuilds of no more than 10 packages.
