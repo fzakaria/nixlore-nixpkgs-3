@@ -1,15 +1,16 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hmatrix: broken libgfortran linkage
-Date: Wed, 01 Nov 2017 15:01:03 +0000
-Message-ID: <30867.c341132012@nixpkgs.nixlore.dev>
-In-Reply-To: <30867@nixpkgs.nixlore.dev>
-References: <30867@nixpkgs.nixlore.dev>
+Subject: Re: mesa-noglu-17.1.8-drivers: segfault in i915_dri.so
+Date: Wed, 01 Nov 2017 15:16:41 +0000
+Message-ID: <30758.c341136912@nixpkgs.nixlore.dev>
+In-Reply-To: <30758@nixpkgs.nixlore.dev>
+References: <30758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30867#issuecomment-341132012
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30758#issuecomment-341136912
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you provide more details about the expression you're evaluating to get this output?
+Thanks @vcunat, I'll try to build and run mesa 17.1.0 at home at first and check if this fixes something. Will take a few hours or days ;)
+Or is this segfault reproducible anywhere else?
