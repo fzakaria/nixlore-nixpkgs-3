@@ -1,19 +1,40 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos docs: add release manager section
-Date: Wed, 01 Nov 2017 13:33:41 +0000
-Message-ID: <31064.c341107060@nixpkgs.nixlore.dev>
-In-Reply-To: <31064@nixpkgs.nixlore.dev>
-References: <31064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: 5.4.0 -> 5.5.0
+Date: Wed, 01 Nov 2017 13:41:51 +0000
+Message-ID: <31088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31064#issuecomment-341107060
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31088
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see RFCs mainly as a communication tool that helps us reach consensus on bigger items. Once a RFC has been merged it means that we agree on the direction and the implementation should happen elsewhere. I don't think that the RFC should be mutated afterwards, except to correct metadata (to add the forward-reference to the implementation PR).
+Use this as an opportunity to remove empty patches array.
 
-What it means in practice is that usually the body of the proposal contains useful information that would get duplicated elsewhere and keep evolving in the repo where the actual work is happening. In that regard the RFC would only be useful as a reference shortly after the RFC has been accepted.
+###### Motivation for this change
 
-Back-references to the RFC aren't really necessary. I would probably only reference it in the implementation PR to help reviewers understand the context but that's it.
+Minor update.
+Includes fix particularly relevant for Nix users where large PATH entries overflowed the stack and badness resulted:
+https://git.musl-libc.org/cgit/musl/commit/?id=004dc9549b8003288e635ba5aa91e3353e1974c4
+The commit author is also super cool :innocent:.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Checked `nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31088
+base-commit: c8dd4e76269c374453141a6821f56f83da274e5c
