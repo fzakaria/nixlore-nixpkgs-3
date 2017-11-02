@@ -1,27 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Mankarse" <Mankarse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ACME: default to Let's Encrypt's staging CA.
-Date: Thu, 02 Nov 2017 09:41:57 +0000
-Message-ID: <31122.rc148481216@nixpkgs.nixlore.dev>
-In-Reply-To: <31122.patch.4c5b9f442ce9@nixpkgs.nixlore.dev>
-References: <31122@nixpkgs.nixlore.dev> <31122.patch.4c5b9f442ce9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utox: 0.13.1 -> 0.16.1
+Date: Thu, 02 Nov 2017 09:55:03 +0000
+Message-ID: <31072.rc148484258@nixpkgs.nixlore.dev>
+In-Reply-To: <31072.rc148439068@nixpkgs.nixlore.dev>
+References: <31072@nixpkgs.nixlore.dev> <31072.rc148439068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31122#discussion_r148481216
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31072#discussion_r148484258
+X-GitHub-Login: Mankarse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -139,6 +139,18 @@ in
+> diff --git a/pkgs/applications/networking/instant-messengers/utox/default.nix b/pkgs/applications/networking/instant-messengers/utox/default.nix
+> @@ -1,22 +1,22 @@
 > [...]
-> +        description = ''
-> +          If set to true, use Let's Encrypt's production environment
-> +          instead of the staging environment. The main benefit of the
-> +          staging environment is to get much higher rate limits.
-> +
-> +          See
-> +          <literal>https://letsencrypt.org/docs/staging-environment</literal>
-> +          for more detail.  ''; };
+> +    sha256 = "0ak10925v67yaga2pw9yzp0xkb5j1181srfjdyqpd29v8mi9j828";
+>    };
+>  
+>    buildInputs = [
+>      libtoxcore dbus libvpx libX11 openal freetype
+>      libv4l libXrender fontconfig libXext libXft filter-audio
+> -    libsodium
+> +    libsodium libopus check
 
-This is some weird closing of quotes and braces, please keep to the style used in the rest of this file :)
+Good point. I've moved "check" to `nativeBuildInputs`, and added an appropriate`checkTarget` configuration.
