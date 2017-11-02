@@ -1,19 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: build from source
-Date: Thu, 02 Nov 2017 18:37:38 +0000
-Message-ID: <31137.c341518982@nixpkgs.nixlore.dev>
-In-Reply-To: <31137@nixpkgs.nixlore.dev>
-References: <31137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 5.5.0.1 -> 8.10.76.2
+Date: Thu, 02 Nov 2017 18:42:02 +0000
+Message-ID: <31129.c341520187@nixpkgs.nixlore.dev>
+In-Reply-To: <31129@nixpkgs.nixlore.dev>
+References: <31129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31137#issuecomment-341518982
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31129#issuecomment-341520187
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegortimoshenko I have build you pull request both rebased against master and your pull request branch:
+@cruizh Thank you for the feedback, we will improve `CONTRIBUTING`.
 
-https://gist.github.com/Mic92/f47265189009d4cbd202c2dafec3ecaf
-
-The only difference I can spot is that I use `nixUnstable`, which is also used on hydra.
+`lowPrio` is just a prefix for `callPackage`, you can find examples in `all-packages.nix`. It is needed so that users of skypeforlinux 5 will not upgrade to 8 with a `nix-env -u` (if both derivations have the same `name` — otherwise 8 will not be a candidate for update from 5). I believe it is best not to upgrade to skypeforlinux 8 for the time being.
