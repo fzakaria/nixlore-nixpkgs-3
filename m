@@ -1,33 +1,32 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] armv7l-linux: add a beagleboard.org kernel + platform.
-Date: Thu, 02 Nov 2017 14:22:49 +0000
-Message-ID: <31110.rc148546662@nixpkgs.nixlore.dev>
-In-Reply-To: <31110.patch.e2349d2e997f@nixpkgs.nixlore.dev>
-References: <31110@nixpkgs.nixlore.dev> <31110.patch.e2349d2e997f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins: add vim-docbk and related snippets
+Date: Thu, 02 Nov 2017 14:25:27 +0000
+Message-ID: <31135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31110#discussion_r148546662
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31135
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-beagleboard.nix b/pkgs/os-specific/linux/kernel/linux-beagleboard.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    repo = "linux";
-> +    rev = "${version}";
-> +    sha256 = "1kzbbaqmzgvfls1v9jir2ck9vcdd774mq474vhr5x6dqjnnb5kg9";
-> +  };
-> +
-> +  kernelPatches = args.kernelPatches;
-> +
-> +  features.iwlwifi = true;
+###### Motivation for this change
+We're documenting how to do docbook in different editors and it was suggested I add this upstream to simplify the expression required to use vim with docbook files.
 
-I think this `features` section needs to be:
-````
-  features = {
-    efiBootStub = false;
-  } // (args.features or {});
-````
-if `CONFIG_EFI_STUB` is not enabled, or dropped if not (since the default is 'true'). This was changed in commit 8525b78d054ac7ef2c43057d54403846b2d07ccc
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31135
+base-commit: a4c431b5a7f986edc46039af3df5d01ac50db2c5
