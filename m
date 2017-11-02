@@ -1,15 +1,15 @@
-From: "nixborg" <nixborg@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] Update to Mariadb 10.2
-Date: Thu, 02 Nov 2017 08:35:36 +0000
-Message-ID: <30546.c341351656@nixpkgs.nixlore.dev>
-In-Reply-To: <30546@nixpkgs.nixlore.dev>
-References: <30546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] criu: 2.0 -> 2.12.1
+Date: Thu, 02 Nov 2017 11:47:10 +0000
+Message-ID: <30408.c341397238@nixpkgs.nixlore.dev>
+In-Reply-To: <30408@nixpkgs.nixlore.dev>
+References: <30408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546#issuecomment-341351656
-X-GitHub-Login: nixborg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30408#issuecomment-341397238
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jobset created at https://hydra.mayflower.de/jobset/nixos/pr-30546
+Thanks! Rebased to master in 22beeeab7684994aab938a849455686ea2f2509c.
