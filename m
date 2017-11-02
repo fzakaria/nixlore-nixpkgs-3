@@ -1,28 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlitebrowser: 3.10.0 -> 3.10.1 and make it work with Qt 5.9
-Date: Thu, 02 Nov 2017 09:40:53 +0000
-Message-ID: <31120.rc148480958@nixpkgs.nixlore.dev>
-In-Reply-To: <31120.patch.dd18e063ef68@nixpkgs.nixlore.dev>
-References: <31120@nixpkgs.nixlore.dev> <31120.patch.dd18e063ef68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ACME: default to Let's Encrypt's staging CA.
+Date: Thu, 02 Nov 2017 09:41:57 +0000
+Message-ID: <31122.rc148481216@nixpkgs.nixlore.dev>
+In-Reply-To: <31122.patch.4c5b9f442ce9@nixpkgs.nixlore.dev>
+References: <31122@nixpkgs.nixlore.dev> <31122.patch.4c5b9f442ce9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31120#discussion_r148480958
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31122#discussion_r148481216
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/sqlitebrowser/default.nix b/pkgs/development/tools/database/sqlitebrowser/default.nix
-> @@ -1,32 +1,45 @@
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -139,6 +139,18 @@ in
 > [...]
->    cmakeFlags = [ "-DUSE_QT5=TRUE" ];
->  
->    # A regression was introduced in CMakeLists.txt on v3.9.x
->    # See https://github.com/sqlitebrowser/sqlitebrowser/issues/832 and issues/755
->    postPatch = ''
-> -    substituteInPlace CMakeLists.txt --replace 'project("DB Browser for SQLite")' 'project(sqlitebrowser)'
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace 'project("DB Browser for SQLite")' 'project(sqlitebrowser)' \
+> +        description = ''
+> +          If set to true, use Let's Encrypt's production environment
+> +          instead of the staging environment. The main benefit of the
+> +          staging environment is to get much higher rate limits.
+> +
+> +          See
+> +          <literal>https://letsencrypt.org/docs/staging-environment</literal>
+> +          for more detail.  ''; };
 
-That substitution is not needed anymore: CMakeLists.txt was fixed upstream for 3.10.x
-You can also remove the 2 lines of comments above regarding this past issue.
+This is some weird closing of quotes and braces, please keep to the style used in the rest of this file :)
