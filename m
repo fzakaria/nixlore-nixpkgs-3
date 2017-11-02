@@ -1,40 +1,256 @@
-From: "jesuspc" <jesuspc@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Terraform_0_10 package can not be built
-Date: Thu, 02 Nov 2017 13:01:34 +0000
-Message-ID: <31127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot: 2.5.2 -> 2.7.2
+Date: Thu, 02 Nov 2017 13:04:24 +0000
+Message-ID: <31087.c341414411@nixpkgs.nixlore.dev>
+In-Reply-To: <31087@nixpkgs.nixlore.dev>
+References: <31087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31127
-X-GitHub-Login: jesuspc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31087#issuecomment-341414411
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+When I ran this the first two times it downloaded a bunch of stuff:
+```
+$ /nix/store/raa66kv8l2wcr96fm7cvbjap8309b6cy-boot-2.7.2/bin/boot
+Downloading https://github.com/boot-clj/boot/releases/download/2.7.2/boot.jar...
+Running for the first time, BOOT_VERSION not set: updating to latest.
+Retrieving clojure-1.8.0.pom from https://repo1.maven.org/maven2/ (8k)
+Retrieving maven-metadata.xml from https://repo.clojars.org/
+Retrieving boot-2.7.2.pom from https://repo.clojars.org/ (2k)
+Retrieving boot-2.7.2.jar from https://repo.clojars.org/ (3k)
+Retrieving clojure-1.8.0.jar from https://repo1.maven.org/maven2/ (3538k)
+#http://boot-clj.com
+#Thu Nov 02 08:57:54 EDT 2017
+BOOT_CLOJURE_NAME=org.clojure/clojure
+BOOT_VERSION=2.7.2
+BOOT_CLOJURE_VERSION=1.8.0
 
-The packages terraform_0_10 and terraform_0_10-full fail to build in nixos 17.09.
-
-### Steps to reproduce
-
-```bash
-nix-env -iA nixos.terraform_0_10
+sam at sarov in ~ 
+$ /nix/store/raa66kv8l2wcr96fm7cvbjap8309b6cy-boot-2.7.2/bin/boot
+Retrieving pod-2.7.2.pom from https://repo.clojars.org/ (3k)
+Retrieving dynapath-0.2.5.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving shimdandy-impl-1.2.0.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving shimdandy-parent-1.2.0.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving pod-2.7.2.jar from https://repo.clojars.org/ (1289k)
+Retrieving shimdandy-impl-1.2.0.jar from https://repo1.maven.org/maven2/ (9k)
+Retrieving dynapath-0.2.5.jar from https://repo1.maven.org/maven2/ (7k)
+Retrieving core-2.7.2.pom from https://repo.clojars.org/ (3k)
+Retrieving core-2.7.2.jar from https://repo.clojars.org/ (1301k)
+Retrieving worker-2.7.2.pom from https://repo.clojars.org/ (5k)
+Retrieving aether-2.7.2.pom from https://repo.clojars.org/ (3k)
+Retrieving clojure-1.6.0.pom from https://repo1.maven.org/maven2/ (8k)
+Retrieving pomegranate-0.3.1.pom from https://repo1.maven.org/maven2/ (4k)
+Retrieving pom.contrib-0.0.20.pom from https://repo1.maven.org/maven2/ (5k)
+Retrieving oss-parent-5.pom from https://repo1.maven.org/maven2/ (4k)
+Retrieving aether-api-1.13.1.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving aether-1.13.1.pom from https://repo1.maven.org/maven2/ (10k)
+Retrieving aether-util-1.13.1.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving aether-impl-1.13.1.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving aether-spi-1.13.1.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving aether-connector-file-1.13.1.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving aether-connector-wagon-1.13.1.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving plexus-classworlds-2.4.pom from https://repo1.maven.org/maven2/ (4k)
+Retrieving sisu-inject-plexus-2.2.3.pom from https://repo1.maven.org/maven2/ (5k)
+Retrieving guice-plexus-2.2.3.pom from https://repo1.maven.org/maven2/ (4k)
+Retrieving guice-bean-2.2.3.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving containers-2.2.3.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving sisu-inject-2.2.3.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving sisu-parent-2.2.3.pom from https://repo1.maven.org/maven2/ (9k)
+Retrieving forge-parent-9.pom from https://repo1.maven.org/maven2/ (13k)
+Retrieving sisu-inject-bean-2.2.3.pom from https://repo1.maven.org/maven2/ (6k)
+Retrieving sisu-guice-3.0.3.pom from https://repo1.maven.org/maven2/ (8k)
+Retrieving guice-parent-3.0.3.pom from https://repo1.maven.org/maven2/ (14k)
+Retrieving maven-aether-provider-3.0.4.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving maven-3.0.4.pom from https://repo1.maven.org/maven2/ (21k)
+Retrieving maven-model-3.0.4.pom from https://repo1.maven.org/maven2/ (4k)
+Retrieving plexus-utils-2.0.6.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving maven-model-builder-3.0.4.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving maven-repository-metadata-3.0.4.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving dynapath-0.2.3.pom from https://repo.clojars.org/ (3k)
+Retrieving wagon-provider-api-2.2.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving wagon-2.2.pom from https://repo1.maven.org/maven2/ (16k)
+Retrieving wagon-http-2.2.pom from https://repo1.maven.org/maven2/ (4k)
+Retrieving wagon-providers-2.2.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving wagon-http-shared4-2.2.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving jsoup-1.6.1.pom from https://repo1.maven.org/maven2/ (5k)
+Retrieving httpclient-4.1.2.pom from https://repo1.maven.org/maven2/ (6k)
+Retrieving httpcomponents-client-4.1.2.pom from https://repo1.maven.org/maven2/ (11k)
+Retrieving project-4.1.1.pom from https://repo1.maven.org/maven2/ (16k)
+Retrieving httpcore-4.1.2.pom from https://repo1.maven.org/maven2/ (7k)
+Retrieving httpcomponents-core-4.1.2.pom from https://repo1.maven.org/maven2/ (10k)
+Retrieving commons-codec-1.4.pom from https://repo1.maven.org/maven2/ (10k)
+Retrieving commons-parent-11.pom from https://repo1.maven.org/maven2/ (24k)
+Retrieving commons-io-2.0.1.pom from https://repo1.maven.org/maven2/ (9k)
+Retrieving commons-parent-15.pom from https://repo1.maven.org/maven2/ (31k)
+Retrieving clojure-1.3.0.pom from https://repo.clojars.org/ (5k)
+Retrieving wagon-http-2.9.pom from https://repo1.maven.org/maven2/ (6k)
+Retrieving wagon-providers-2.9.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving wagon-2.9.pom from https://repo1.maven.org/maven2/ (20k)
+Retrieving maven-parent-26.pom from https://repo1.maven.org/maven2/ (39k)
+Retrieving apache-16.pom from https://repo1.maven.org/maven2/ (15k)
+Retrieving wagon-http-shared-2.9.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving jsoup-1.7.2.pom from https://repo1.maven.org/maven2/ (5k)
+Retrieving commons-io-2.2.pom from https://repo1.maven.org/maven2/ (11k)
+Retrieving commons-parent-24.pom from https://repo1.maven.org/maven2/ (46k)
+Retrieving wagon-provider-api-2.9.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving httpclient-4.3.5.pom from https://repo1.maven.org/maven2/ (5k)
+Retrieving httpcomponents-client-4.3.5.pom from https://repo1.maven.org/maven2/ (15k)
+Retrieving project-7.pom from https://repo1.maven.org/maven2/ (27k)
+Retrieving httpcore-4.3.2.pom from https://repo1.maven.org/maven2/ (4k)
+Retrieving httpcomponents-core-4.3.2.pom from https://repo1.maven.org/maven2/ (12k)
+Retrieving commons-logging-1.1.3.pom from https://repo1.maven.org/maven2/ (18k)
+Retrieving commons-parent-28.pom from https://repo1.maven.org/maven2/ (49k)
+Retrieving commons-codec-1.6.pom from https://repo1.maven.org/maven2/ (11k)
+Retrieving commons-parent-22.pom from https://repo1.maven.org/maven2/ (41k)
+Retrieving parsley-0.9.3.pom from https://repo.clojars.org/ (3k)
+Retrieving regex-1.1.0.pom from https://repo.clojars.org/ (2k)
+Retrieving puget-1.0.1.pom from https://repo.clojars.org/ (3k)
+Retrieving fipp-0.6.6.pom from https://repo.clojars.org/ (2k)
+Retrieving clojure-1.7.0.pom from https://repo1.maven.org/maven2/ (8k)
+Retrieving core.rrb-vector-0.0.11.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving pom.contrib-0.1.2.pom from https://repo1.maven.org/maven2/ (7k)
+Retrieving clojure-1.5.1.pom from https://repo1.maven.org/maven2/ (6k)
+Retrieving arrangement-1.1.0.pom from https://repo.clojars.org/ (3k)
+Retrieving reply-0.3.7.pom from https://repo.clojars.org/ (5k)
+Retrieving clojure-1.4.0.pom from https://repo.clojars.org/ (5k)
+Retrieving jline-2.12.1.pom from https://repo1.maven.org/maven2/ (17k)
+Retrieving cd-client-0.3.6.pom from https://repo.clojars.org/ (3k)
+Retrieving clj-http-lite-0.2.0.pom from https://repo.clojars.org/ (3k)
+Retrieving slingshot-0.10.3.pom from https://repo.clojars.org/ (2k)
+Retrieving clojure-1.2.1.pom from https://repo.clojars.org/ (1k)
+Retrieving cheshire-4.0.3.pom from https://repo.clojars.org/ (3k)
+Retrieving jackson-core-2.0.6.pom from https://repo1.maven.org/maven2/ (9k)
+Retrieving jackson-dataformat-smile-2.0.6.pom from https://repo1.maven.org/maven2/ (7k)
+Retrieving clj-stacktrace-0.2.7.pom from https://repo.clojars.org/ (3k)
+Retrieving tools.nrepl-0.2.8.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving clojure-1.2.0.pom from https://repo.clojars.org/ (1k)
+Retrieving tools.cli-0.3.1.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving drawbridge-0.0.6.pom from https://repo.clojars.org/ (3k)
+Retrieving ring-core-1.0.2.pom from https://repo.clojars.org/ (2k)
+Retrieving commons-fileupload-1.2.1.pom from https://repo1.maven.org/maven2/ (8k)
+Retrieving cheshire-3.0.0.pom from https://repo.clojars.org/ (2k)
+Retrieving jackson-core-asl-1.9.5.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving jackson-smile-1.9.5.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving clj-http-0.3.6.pom from https://repo.clojars.org/ (3k)
+Retrieving httpmime-4.1.2.pom from https://repo1.maven.org/maven2/ (5k)
+Retrieving commons-codec-1.5.pom from https://repo1.maven.org/maven2/ (10k)
+Retrieving commons-parent-20.pom from https://repo1.maven.org/maven2/ (33k)
+Retrieving commons-io-2.1.pom from https://repo1.maven.org/maven2/ (10k)
+Retrieving slingshot-0.10.2.pom from https://repo.clojars.org/ (1k)
+Retrieving cheshire-3.1.0.pom from https://repo.clojars.org/ (2k)
+Retrieving jackson-core-2.0.0.pom from https://repo1.maven.org/maven2/ (6k)
+Retrieving jackson-dataformat-smile-2.0.0.pom from https://repo1.maven.org/maven2/ (6k)
+Retrieving versioneer-0.1.1.pom from https://repo.clojars.org/ (3k)
+Retrieving clojure-complete-0.2.3.pom from https://repo.clojars.org/ (2k)
+Retrieving sjacket-0.1.1.pom from https://repo.clojars.org/ (3k)
+Retrieving parsley-0.9.2.pom from https://repo.clojars.org/ (2k)
+Retrieving cheshire-5.3.1.pom from https://repo.clojars.org/ (4k)
+Retrieving jackson-core-2.3.1.pom from https://repo1.maven.org/maven2/ (6k)
+Retrieving oss-parent-12.pom from https://repo1.maven.org/maven2/ (23k)
+Retrieving jackson-dataformat-smile-2.3.1.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving tigris-0.1.1.pom from https://repo.clojars.org/ (3k)
+Retrieving clj-jgit-0.8.0.pom from https://repo.clojars.org/ (4k)
+Retrieving org.eclipse.jgit.java7-3.5.0.201409260305-r.pom from https://repo1.maven.org/maven2/ (6k)
+Retrieving org.eclipse.jgit-parent-3.5.0.201409260305-r.pom from https://repo1.maven.org/maven2/ (23k)
+Retrieving org.eclipse.jgit-3.5.0.201409260305-r.pom from https://repo1.maven.org/maven2/ (6k)
+Retrieving jsch-0.1.50.pom from https://repo1.maven.org/maven2/ (3k)
+Retrieving JavaEWAH-0.7.9.pom from https://repo1.maven.org/maven2/ (4k)
+Retrieving httpclient-4.1.3.pom from https://repo1.maven.org/maven2/ (6k)
+Retrieving httpcomponents-client-4.1.3.pom from https://repo1.maven.org/maven2/ (12k)
+Retrieving project-5.pom from https://repo1.maven.org/maven2/ (23k)
+Retrieving httpcore-4.1.4.pom from https://repo1.maven.org/maven2/ (7k)
+Retrieving httpcomponents-core-4.1.4.pom from https://repo1.maven.org/maven2/ (10k)
+Retrieving core.memoize-0.5.3.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving pom.contrib-0.0.26.pom from https://repo1.maven.org/maven2/ (5k)
+Retrieving core.cache-0.6.3.pom from https://repo1.maven.org/maven2/ (2k)
+Retrieving data.priority-map-0.0.2.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving pom.contrib-0.0.25.pom from https://repo1.maven.org/maven2/ (5k)
+Retrieving fs-1.3.2.pom from https://repo.clojars.org/ (2k)
+Retrieving commons-compress-1.3.pom from https://repo1.maven.org/maven2/ (11k)
+Retrieving clj-yaml-0.4.0.pom from https://repo.clojars.org/ (1k)
+Retrieving snakeyaml-1.5.pom from https://repo1.maven.org/maven2/ (8k)
+Retrieving jlayer-1.0.1.pom from https://repo1.maven.org/maven2/ (4k)
+Retrieving jna-4.1.0.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving desiderata-1.0.2.pom from https://repo.clojars.org/ (3k)
+Retrieving data.xml-0.0.8.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving data.zip-0.1.1.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving pom.contrib-0.0.23.pom from https://repo1.maven.org/maven2/ (5k)
+Retrieving clojure-1.3.0-beta1.pom from https://repo1.maven.org/maven2/ (5k)
+Retrieving tools.namespace-0.2.11.pom from https://repo1.maven.org/maven2/ (1k)
+Retrieving aether-2.7.2.jar from https://repo.clojars.org/ (235k)
+Retrieving worker-2.7.2.jar from https://repo.clojars.org/ (2426k)
+Retrieving regex-1.1.0.jar from https://repo.clojars.org/ (14k)
+Retrieving parsley-0.9.3.jar from https://repo.clojars.org/ (23k)
+Retrieving puget-1.0.1.jar from https://repo.clojars.org/ (16k)
+Retrieving fipp-0.6.6.jar from https://repo.clojars.org/ (14k)
+Retrieving arrangement-1.1.0.jar from https://repo.clojars.org/ (5k)
+Retrieving reply-0.3.7.jar from https://repo.clojars.org/ (39k)
+Retrieving clj-http-lite-0.2.0.jar from https://repo.clojars.org/ (9k)
+Retrieving cd-client-0.3.6.jar from https://repo.clojars.org/ (10k)
+Retrieving slingshot-0.10.3.jar from https://repo.clojars.org/ (8k)
+Retrieving clj-stacktrace-0.2.7.jar from https://repo.clojars.org/ (9k)
+Retrieving drawbridge-0.0.6.jar from https://repo.clojars.org/ (5k)
+Retrieving ring-core-1.0.2.jar from https://repo.clojars.org/ (18k)
+Retrieving clojure-complete-0.2.3.jar from https://repo.clojars.org/ (4k)
+Retrieving clj-http-0.3.6.jar from https://repo.clojars.org/ (25k)
+Retrieving versioneer-0.1.1.jar from https://repo.clojars.org/ (3k)
+Retrieving sjacket-0.1.1.jar from https://repo.clojars.org/ (9k)
+Retrieving cheshire-5.3.1.jar from https://repo.clojars.org/ (17k)
+Retrieving tigris-0.1.1.jar from https://repo.clojars.org/ (6k)
+Retrieving clj-jgit-0.8.0.jar from https://repo.clojars.org/ (15k)
+Retrieving fs-1.3.2.jar from https://repo.clojars.org/ (8k)
+Retrieving clj-yaml-0.4.0.jar from https://repo.clojars.org/ (3k)
+Retrieving desiderata-1.0.2.jar from https://repo.clojars.org/ (4k)
+Retrieving pomegranate-0.3.1.jar from https://repo1.maven.org/maven2/ (13k)
+Retrieving aether-api-1.13.1.jar from https://repo1.maven.org/maven2/ (88k)
+Retrieving aether-util-1.13.1.jar from https://repo1.maven.org/maven2/ (127k)
+Retrieving aether-impl-1.13.1.jar from https://repo1.maven.org/maven2/ (127k)
+Retrieving aether-connector-file-1.13.1.jar from https://repo1.maven.org/maven2/ (24k)
+Retrieving aether-spi-1.13.1.jar from https://repo1.maven.org/maven2/ (15k)
+Retrieving aether-connector-wagon-1.13.1.jar from https://repo1.maven.org/maven2/ (29k)
+Retrieving plexus-classworlds-2.4.jar from https://repo1.maven.org/maven2/ (46k)
+Retrieving sisu-inject-plexus-2.2.3.jar from https://repo1.maven.org/maven2/ (199k)
+Retrieving sisu-inject-bean-2.2.3.jar from https://repo1.maven.org/maven2/ (256k)
+Retrieving sisu-guice-3.0.3-no_aop.jar from https://repo1.maven.org/maven2/ (478k)
+Retrieving maven-aether-provider-3.0.4.jar from https://repo1.maven.org/maven2/ (55k)
+Retrieving maven-model-3.0.4.jar from https://repo1.maven.org/maven2/ (160k)
+Retrieving maven-model-builder-3.0.4.jar from https://repo1.maven.org/maven2/ (147k)
+Retrieving maven-repository-metadata-3.0.4.jar from https://repo1.maven.org/maven2/ (29k)
+Retrieving plexus-utils-2.0.6.jar from https://repo1.maven.org/maven2/ (218k)
+Retrieving wagon-provider-api-2.2.jar from https://repo1.maven.org/maven2/ (51k)
+Retrieving wagon-http-2.9.jar from https://repo1.maven.org/maven2/ (33k)
+Retrieving wagon-http-shared-2.9.jar from https://repo1.maven.org/maven2/ (12k)
+Retrieving jsoup-1.7.2.jar from https://repo1.maven.org/maven2/ (287k)
+Retrieving commons-io-2.2.jar from https://repo1.maven.org/maven2/ (170k)
+Retrieving httpclient-4.3.5.jar from https://repo1.maven.org/maven2/ (577k)
+Retrieving commons-codec-1.6.jar from https://repo1.maven.org/maven2/ (227k)
+Retrieving commons-logging-1.1.3.jar from https://repo1.maven.org/maven2/ (61k)
+Retrieving httpcore-4.3.2.jar from https://repo1.maven.org/maven2/ (276k)
+Retrieving core.rrb-vector-0.0.11.jar from https://repo1.maven.org/maven2/ (37k)
+Retrieving jline-2.12.1.jar from https://repo1.maven.org/maven2/ (209k)
+Retrieving tools.nrepl-0.2.8.jar from https://repo1.maven.org/maven2/ (39k)
+Retrieving tools.cli-0.3.1.jar from https://repo1.maven.org/maven2/ (12k)
+Retrieving commons-fileupload-1.2.1.jar from https://repo1.maven.org/maven2/ (56k)
+Retrieving httpmime-4.1.2.jar from https://repo1.maven.org/maven2/ (26k)
+Retrieving jackson-core-2.3.1.jar from https://repo1.maven.org/maven2/ (193k)
+Retrieving jackson-dataformat-smile-2.3.1.jar from https://repo1.maven.org/maven2/ (72k)
+Retrieving org.eclipse.jgit.java7-3.5.0.201409260305-r.jar from https://repo1.maven.org/maven2/ (20k)
+Retrieving org.eclipse.jgit-3.5.0.201409260305-r.jar from https://repo1.maven.org/maven2/ (1886k)
+Retrieving jsch-0.1.50.jar from https://repo1.maven.org/maven2/ (248k)
+Retrieving JavaEWAH-0.7.9.jar from https://repo1.maven.org/maven2/ (122k)
+Retrieving core.memoize-0.5.3.jar from https://repo1.maven.org/maven2/ (5k)
+Retrieving core.cache-0.6.3.jar from https://repo1.maven.org/maven2/ (11k)
+Retrieving data.priority-map-0.0.2.jar from https://repo1.maven.org/maven2/ (6k)
+Retrieving commons-compress-1.3.jar from https://repo1.maven.org/maven2/ (219k)
+Retrieving snakeyaml-1.5.jar from https://repo1.maven.org/maven2/ (217k)
+Retrieving jlayer-1.0.1.jar from https://repo1.maven.org/maven2/ (140k)
+Retrieving jna-4.1.0.jar from https://repo1.maven.org/maven2/ (893k)
+Retrieving data.xml-0.0.8.jar from https://repo1.maven.org/maven2/ (7k)
+Retrieving data.zip-0.1.1.jar from https://repo1.maven.org/maven2/ (4k)
+Retrieving tools.namespace-0.2.11.jar from https://repo1.maven.org/maven2/ (18k)
 ```
 
-It fails with
-
-```
-...
-go build github.com/hashicorp/terraform/tools/terraform-bundle/e2etest: no buildable Go source files in /tmp/nix-build-terraform-0.10.7.drv-0/go/src/github.com/hashicorp/terraform/tools/terraform-bundle/e2etest
-builder for ‘/nix/store/6z5n6cgc6gk8ar8rx3wx1xslywn5k761-terraform-0.10.7.drv’ failed with exit code 47
-error: build of ‘/nix/store/6z5n6cgc6gk8ar8rx3wx1xslywn5k761-terraform-0.10.7.drv’ failed
-```
-
-## Technical details
-
-* System: nixos 17.09
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: 17.09.1813.bf3dbc2b38
-* Sandboxing enabled: false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31127
+@andrestylianos  Is that to be expected, and if those are dependencies of boot, could they be pre-populated in the nix store?
