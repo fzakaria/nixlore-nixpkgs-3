@@ -1,15 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [wip] lxcfs,pam: disable cgmanager, enable pam_cgfs, lxcfs 2.0.7 -> 2.0.8
-Date: Thu, 02 Nov 2017 20:47:33 +0000
-Message-ID: <31157.c341553140@nixpkgs.nixlore.dev>
-In-Reply-To: <31157@nixpkgs.nixlore.dev>
-References: <31157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf: 20161124 -> 20170709
+Date: Thu, 02 Nov 2017 20:49:48 +0000
+Message-ID: <31143.merged.1509655788@nixpkgs.nixlore.dev>
+In-Reply-To: <31143@nixpkgs.nixlore.dev>
+References: <31143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31157#issuecomment-341553140
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31143
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked as work in progress, needs testing on stock NixOS, especially parameters passed to pam_cgfs needs verifying.
+Merged into master as eb4c9055bdd1c2f3f151d9d667172fbdec53e7bf.
