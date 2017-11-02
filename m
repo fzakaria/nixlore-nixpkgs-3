@@ -1,15 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rambox: 0.5.12 -> 0.5.13
-Date: Thu, 02 Nov 2017 04:45:35 +0000
-Message-ID: <31095.c341316522@nixpkgs.nixlore.dev>
-In-Reply-To: <31095@nixpkgs.nixlore.dev>
-References: <31095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] libgit2: 0.25.1 -> 0.26.0
+Date: Thu, 02 Nov 2017 05:04:22 +0000
+Message-ID: <31119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31095#issuecomment-341316522
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31119
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+###### Motivation for this change
+
+This causes fairly significant rebuilding.
+
+It also supersedes #30982 which I wasn't aware of before doing this.
+
+Cc @orivej @wizeman
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31119
+base-commit: 5f3b84e979a85765fd2f05b302d75b24b285f930
