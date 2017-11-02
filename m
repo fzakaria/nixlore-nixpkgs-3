@@ -1,32 +1,33 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] restore zabbix22
-Date: Thu, 02 Nov 2017 09:15:18 +0000
-Message-ID: <31123.patch.5d166acdc86a@nixpkgs.nixlore.dev>
-In-Reply-To: <31123@nixpkgs.nixlore.dev>
-References: <31123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: refactor generic build function
+Date: Thu, 02 Nov 2017 09:19:23 +0000
+Message-ID: <31124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31123/commits/5d166acdc86a13b12782a9f682ef2b52b505e075
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31124
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cb12e389255c..be25460c0dbd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12135,6 +12135,9 @@ with pkgs;
- 
-   zabbix = recurseIntoAttrs (callPackages ../servers/monitoring/zabbix {});
- 
-+  zabbix22 = callPackage ../servers/monitoring/zabbix/2.2.nix { };
-+
-+
-   ### OS-SPECIFIC
- 
-   afuse = callPackage ../os-specific/linux/afuse { };
+This removes some duplicated and dead code across the different versions of nodejs. I’ve tested the build and executed the binaries for all nodejs and nodejs-slim versions on darwin.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31124
+base-commit: fbb0b8eaafe8f5ec7903aa81186397deeedb1ac8
