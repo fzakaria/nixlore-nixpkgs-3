@@ -1,29 +1,37 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/40] lxqt-powermanagement: 0.11.1 -> 0.12.0
-Date: Thu, 02 Nov 2017 02:25:55 +0000
-Message-ID: <31115.patch.f50e270076fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/40] lxqt-qtplugin: 0.11.1 -> 0.12.0
+Date: Thu, 02 Nov 2017 02:25:56 +0000
+Message-ID: <31115.patch.2312b0ef475f@nixpkgs.nixlore.dev>
 In-Reply-To: <31115@nixpkgs.nixlore.dev>
 References: <31115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/f50e270076fd2cdd9f07d343408e499b223fe5c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/2312b0ef475fddb91e09defc8a51b2c871513ece
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lxqt/core/lxqt-powermanagement/default.nix        | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../lxqt/core/lxqt-qtplugin/default.nix        | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/core/lxqt-powermanagement/default.nix b/pkgs/desktops/lxqt/core/lxqt-powermanagement/default.nix
-index d3793a9d9286..e5012abed6a4 100644
---- a/pkgs/desktops/lxqt/core/lxqt-powermanagement/default.nix
-+++ b/pkgs/desktops/lxqt/core/lxqt-powermanagement/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix b/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix
+index d5b8987bbb82..c5fae1e9ecb3 100644
+--- a/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix
++++ b/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix
+@@ -1,19 +1,19 @@
+ {
+-  stdenv, fetchFromGitHub, standardPatch,
++  stdenv, fetchFromGitHub,
+   cmake, lxqt-build-tools,
+-  qtbase, qtx11extras, qttools, qtsvg, libdbusmenu, libqtxdg,
++  qtbase, qtx11extras, qttools, qtsvg, libdbusmenu, libqtxdg, libfm-qt
+ }:
+ 
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "lxqt-powermanagement";
+   pname = "lxqt-qtplugin";
 -  version = "0.11.1";
 +  version = "0.12.0";
  
@@ -32,20 +40,25 @@ index d3793a9d9286..e5012abed6a4 100644
      owner = "lxde";
      repo = pname;
      rev = version;
--    sha256 = "0rcjq20ap6kc3m1f2glb8c62qhsx8qh0rkzlj3rykdj6n4hc0x79";
-+    sha256 = "1fxklxmvjaykdpf0nj6cpgwx4yf52087g25k1zdak9n0l9n7hm8d";
+-    sha256 = "12hyw7rk3zx51n6g2bazlqv70xap0lygm9v21ibxgy1aw0j6iy02";
++    sha256 = "1i1rga0pg764ccwhq7acdsckxpl1apxwj4lv4gygxxmpkrg62zkv";
    };
  
    nativeBuildInputs = [
-@@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
+@@ -28,11 +28,13 @@ stdenv.mkDerivation rec {
+     qtsvg
+     libdbusmenu
+     libqtxdg
++    libfm-qt
+   ];
  
-   cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
- 
+-  cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
+-
+-  postPatch = standardPatch;
 +  postPatch = ''
-+    substituteInPlace autostart/CMakeLists.txt \
-+      --replace "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg"
++    substituteInPlace src/CMakeLists.txt \
++      --replace "DESTINATION \"\''${QT_PLUGINS_DIR}" "DESTINATION \"$qtPluginPrefix"
 +  '';
-+
+ 
    meta = with stdenv.lib; {
-     description = "Power management module for LXQt";
-     homepage = https://github.com/lxde/lxqt-powermanagement;
+     description = "LXQt Qt platform integration plugin";
