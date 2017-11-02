@@ -1,32 +1,29 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/40] lxqt-session: 0.11.1 -> 0.12.0
-Date: Thu, 02 Nov 2017 02:25:58 +0000
-Message-ID: <31115.patch.9b07f61e8d1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/40] lxqt-sudo: 0.11.1 -> 0.12.0
+Date: Thu, 02 Nov 2017 02:25:59 +0000
+Message-ID: <31115.patch.f451d92e6e15@nixpkgs.nixlore.dev>
 In-Reply-To: <31115@nixpkgs.nixlore.dev>
 References: <31115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/9b07f61e8d1b379f9a0f6f94b5d7732440abd7a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/f451d92e6e15f0cfe8929bdd0205da38b88c664b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/core/lxqt-session/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/desktops/lxqt/core/lxqt-sudo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/core/lxqt-session/default.nix b/pkgs/desktops/lxqt/core/lxqt-session/default.nix
-index ba0bb69ce926..d3733950ed00 100644
---- a/pkgs/desktops/lxqt/core/lxqt-session/default.nix
-+++ b/pkgs/desktops/lxqt/core/lxqt-session/default.nix
-@@ -1,15 +1,15 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt-build-tools, qtbase, qttools, qtsvg, qtx11extras, kwindowsystem, liblxqt, libqtxdg, lxqt-common, xorg, xdg-user-dirs }:
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt-build-tools, qtbase, qttools, qtsvg, qtx11extras, kwindowsystem, liblxqt, libqtxdg, xorg, xdg-user-dirs }:
- 
+diff --git a/pkgs/desktops/lxqt/core/lxqt-sudo/default.nix b/pkgs/desktops/lxqt/core/lxqt-sudo/default.nix
+index 1e235af3c900..8700a768abdf 100644
+--- a/pkgs/desktops/lxqt/core/lxqt-sudo/default.nix
++++ b/pkgs/desktops/lxqt/core/lxqt-sudo/default.nix
+@@ -3,13 +3,13 @@
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "lxqt-session";
+   pname = "lxqt-sudo";
 -  version = "0.11.1";
 +  version = "0.12.0";
  
@@ -35,30 +32,8 @@ index ba0bb69ce926..d3733950ed00 100644
      owner = "lxde";
      repo = pname;
      rev = version;
--    sha256 = "14ahgix5jsv7fkmvz1imw9a12ygxccqrdxp9yfbpin1az9q1n1qv";
-+    sha256 = "03gi9svxqsfjhk5ifbaalq9i44ggx8afwms1hb312czqn82wrszb";
+-    sha256 = "0imy4cs51im81rd0wa03wy418cdv9gqqgmwkc7v58cip7h665pyk";
++    sha256 = "0ql436yb51qwbnj5gbzvqi4rqx4zkmja5rdjs6yavb1x8ggn1jv6";
    };
  
    nativeBuildInputs = [
-@@ -26,7 +26,6 @@ stdenv.mkDerivation rec {
-     kwindowsystem
-     liblxqt
-     libqtxdg
--    lxqt-common
-     xorg.libpthreadstubs
-     xorg.libXdmcp
-     xdg-user-dirs
-@@ -34,6 +33,13 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
- 
-+  postPatch = ''
-+    for dir in autostart config; do
-+      substituteInPlace $dir/CMakeLists.txt \
-+        --replace "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg"
-+    done
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "An alternative session manager ported from the original razor-session";
-     homepage = https://github.com/lxde/lxqt-session;
