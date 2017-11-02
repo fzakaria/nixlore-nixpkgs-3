@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screen flicker on boot with Nvidia proprietary graphics
-Date: Thu, 02 Nov 2017 16:18:46 +0000
-Message-ID: <30788.c341475693@nixpkgs.nixlore.dev>
-In-Reply-To: <30788@nixpkgs.nixlore.dev>
-References: <30788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma: 5.11.1 -> 5.11.2
+Date: Thu, 02 Nov 2017 16:26:02 +0000
+Message-ID: <30794.c341478037@nixpkgs.nixlore.dev>
+In-Reply-To: <30794@nixpkgs.nixlore.dev>
+References: <30794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30788#issuecomment-341475693
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30794#issuecomment-341478037
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have a working version to roll back to? You may be able to git bisect the issue. Have you tried another kernel version?
+@peterhoeg pushed the same thing in https://github.com/NixOS/nixpkgs/commit/9ac793f860622b40ac8856a89abec202abad51e3 so I'm closing…
