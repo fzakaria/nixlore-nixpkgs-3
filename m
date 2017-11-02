@@ -1,81 +1,117 @@
 From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python.pkgs.ldap3: 1.0.4 -> 2.3
-Date: Thu, 02 Nov 2017 23:41:19 +0000
-Message-ID: <31165.patch.f255de884b14@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] mitmproxy: 2.0.2 -> 2017-10-31
+Date: Thu, 02 Nov 2017 23:41:20 +0000
+Message-ID: <31165.patch.0433604f5196@nixpkgs.nixlore.dev>
 In-Reply-To: <31165@nixpkgs.nixlore.dev>
 References: <31165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31165/commits/f255de884b147fb6efc2b1ae95493f99d5512d2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31165/commits/0433604f51966bc43ffdbb6d741665a5738c6b7d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ldap3/default.nix          | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +---------------
- 2 files changed, 25 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/ldap3/default.nix
+ pkgs/tools/networking/mitmproxy/default.nix | 74 ++++-----------------
+ 1 file changed, 12 insertions(+), 62 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ldap3/default.nix b/pkgs/development/python-modules/ldap3/default.nix
-new file mode 100644
-index 000000000000..895272f351de
---- /dev/null
-+++ b/pkgs/development/python-modules/ldap3/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchPypi, buildPythonPackage, gssapi, pyasn1 }:
-+
-+buildPythonPackage rec {
-+  version = "2.3";
-+  pname = "ldap3";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1b36lwil4iflk2ay8gi663abpnfm8id7qg4n3jkmmqbnc1sv6mn0";
-+  };
-+
-+  buildInputs = [ gssapi ];
-+
-+  propagatedBuildInputs = [ pyasn1 ];
-+
-+  doCheck = false; # requires network
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://pypi.python.org/pypi/ldap3;
-+    description = "A strictly RFC 4510 conforming LDAP V3 pure Python client library";
-+    license = licenses.lgpl3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9f62a1f34b9..f7db34b4f61e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16856,25 +16856,7 @@ in {
-     inherit (pkgs) openldap cyrus_sasl openssl;
-   };
+diff --git a/pkgs/tools/networking/mitmproxy/default.nix b/pkgs/tools/networking/mitmproxy/default.nix
+index 7348cd7f1165..f96987a1300b 100644
+--- a/pkgs/tools/networking/mitmproxy/default.nix
++++ b/pkgs/tools/networking/mitmproxy/default.nix
+@@ -1,82 +1,32 @@
+ { stdenv, fetchpatch, fetchFromGitHub, fetchurl, python3, glibcLocales }:
  
--  ldap3 = buildPythonPackage rec {
--    version = "1.0.4";
--    name = "ldap3-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/l/ldap3/${name}.tar.gz";
--      sha256 = "0j4qqj9vq022hy7wfqn8s0j4vm2g6paabbzas1vbyspawvcfai98";
--    };
--
--    buildInputs = with self; [ gssapi ];
--
--    propagatedBuildInputs = with self; [ pyasn1 ];
--
--    meta = {
--      homepage = https://pypi.python.org/pypi/ldap3;
--      description = "A strictly RFC 4510 conforming LDAP V3 pure Python client library";
--      license = licenses.lgpl3;
+-let
+-  p = python3.override {
+-    packageOverrides = self: super: {
+-      cryptography = super.cryptography.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.8.2";
+-        name = "${oldAttrs.pname}-${version}";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "8e88ebac371a388024dab3ccf393bf3c1790d21bc3c299d5a6f9f83fb823beda";
+-        };
+-      });
+-      cryptography_vectors = super.cryptography_vectors.overridePythonAttrs (oldAttrs: rec {
+-        version = self.cryptography.version;
+-        name = "${oldAttrs.pname}-${version}";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "00daa04c9870345f56605d91d7d4897bc1b16f6fff7c74cb602b08ef16c0fb43";
+-        };
+-      });
+-      pyopenssl = super.pyopenssl.overridePythonAttrs (oldAttrs: rec {
+-        version = "17.0.0";
+-        name = "${oldAttrs.pname}-${version}";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "1pdg1gpmkzj8yasg6cmkhcivxcdp4c12nif88y4qvsxq5ffzxas8";
+-        };
+-        patches = fetchpatch {
+-          url = "https://github.com/pyca/pyopenssl/commit/"
+-              + "a40898b5f1d472f9449a344f703fa7f90cddc21d.patch";
+-          sha256 = "0bdfrhfvdfxhfknn46s4db23i3hww6ami2r1l5rfrri0pn8b8mh7";
+-        };
+-      });
 -    };
 -  };
-+  ldap3 = callPackage ../development/python-modules/ldap3 {};
+-in p.pkgs.buildPythonPackage rec {
++python3.pkgs.buildPythonPackage rec {
+   baseName = "mitmproxy";
+-  name = "${baseName}-${version}";
+-  version = "2.0.2";
++  name = "${baseName}-unstable-2017-10-31";
  
-   ptest = buildPythonPackage rec {
-     name = pname + "-" + version;
+   src = fetchFromGitHub {
+     owner = baseName;
+     repo = baseName;
+-    rev = "v${version}";
+-    sha256 = "1x1a28al5clpfd69rjcpw26gjjnpsm1vfl4scrwpdd1jhkw044h9";
++    rev = "80a8eaa708ea31dd9c5e7e1ab6b02c69079039c0";
++    sha256 = "0rvwm11yryzlp3c1i42rk2iv1m38yn6r83k41jb51hwg6wzbwzvw";
+   };
+ 
+-  patches = [
+-    # fix tests
+-    (fetchpatch {
+-      url = "https://github.com/mitmproxy/mitmproxy/commit/b3525570929ba47c10d9d08696876c39487f7000.patch";
+-      sha256 = "111fld5gqdii7rs1jhqaqrxgbyhfn6qd0y7l15k4npamsnvdnv20";
+-    })
+-    # bump pyOpenSSL
+-    (fetchpatch {
+-      url = https://github.com/mitmproxy/mitmproxy/commit/6af72160bf98b58682b8f9fc5aabf51928d2b1d3.patch;
+-      sha256 = "1q4ml81pq9c8j9iscq8janbxf4s37w3bqskbs6r30yqzy63v54f2";
+-    })
+-    # https://github.com/mitmproxy/mitmproxy/commit/3d7cde058b7e6242d93b9bc9d3e17520ffb578a5
+-    ./tornado-4.6.patch
+-  ];
+-
+   checkPhase = ''
+     export HOME=$(mktemp -d)
+     # test_echo resolves hostnames
+-    LC_CTYPE=en_US.UTF-8 pytest -k 'not test_echo'
++    LC_CTYPE=en_US.UTF-8 pytest -k 'not test_echo and not test_find_unclaimed_URLs '
+   '';
+ 
+-  propagatedBuildInputs = with p.pkgs; [
+-    blinker click certifi construct cryptography
+-    cssutils editorconfig h2 html2text hyperframe
+-    jsbeautifier kaitaistruct passlib pyasn1 pyopenssl
++  propagatedBuildInputs = with python3.pkgs; [
++    blinker click certifi cryptography
++    h2 hyperframe
++    kaitaistruct passlib pyasn1 pyopenssl
+     pyparsing pyperclip requests ruamel_yaml tornado
+-    urwid watchdog brotlipy sortedcontainers
++    urwid brotlipy sortedcontainers ldap3
+   ];
+ 
+-  buildInputs = with p.pkgs; [
+-    beautifulsoup4 flask pytz pytest pytestrunner protobuf glibcLocales
++  buildInputs = with python3.pkgs; [
++    beautifulsoup4 flask pytest pytestrunner glibcLocales
+   ];
+ 
+   meta = with stdenv.lib; {
