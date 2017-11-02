@@ -1,27 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] utox: 0.13.1 -> 0.16.1
-Date: Thu, 02 Nov 2017 04:01:21 +0000
-Message-ID: <31072.rc148439068@nixpkgs.nixlore.dev>
-In-Reply-To: <31072.patch.5826097522a2@nixpkgs.nixlore.dev>
-References: <31072@nixpkgs.nixlore.dev> <31072.patch.5826097522a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-beta-bin: 57.0b11 -> 57.0b13
+Date: Thu, 02 Nov 2017 04:02:49 +0000
+Message-ID: <31118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31072#discussion_r148439068
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31118
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/utox/default.nix b/pkgs/applications/networking/instant-messengers/utox/default.nix
-> @@ -1,22 +1,22 @@
-> [...]
-> +    sha256 = "0ak10925v67yaga2pw9yzp0xkb5j1181srfjdyqpd29v8mi9j828";
->    };
->  
->    buildInputs = [
->      libtoxcore dbus libvpx libX11 openal freetype
->      libv4l libXrender fontconfig libXext libXft filter-audio
-> -    libsodium
-> +    libsodium libopus check
+###### Motivation for this change
 
-I am assuming that ```check``` is for the ```checkPhase```. Can we add it to ```checkInputs``` instead then? Alternatively, ```nativeBuildInputs```.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31118
+base-commit: 49f68937c82ffbcd5bf4dff2352ea9a5172abc44
