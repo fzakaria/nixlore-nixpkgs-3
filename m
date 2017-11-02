@@ -1,40 +1,34 @@
 From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] zabbix: maintainership, meta cleanup
-Date: Thu, 02 Nov 2017 09:15:15 +0000
-Message-ID: <31123.patch.41a93e5cf415@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] Revert "nixos/zabbix: Disable pcre.jit due to issue #31451"
+Date: Thu, 02 Nov 2017 09:15:16 +0000
+Message-ID: <31123.patch.35832899b51d@nixpkgs.nixlore.dev>
 In-Reply-To: <31123@nixpkgs.nixlore.dev>
 References: <31123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31123/commits/41a93e5cf415bc3619b15a74f36a56b979c77d2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31123/commits/35832899b51d6b0270a809f6bf0e67dad6d9d894
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 8505c1cb24a15cb3d95bde5caa72786522b441fd.
+pcre jit has been fixed
 ---
- pkgs/servers/monitoring/zabbix/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-servers/apache-httpd/zabbix.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/zabbix/default.nix b/pkgs/servers/monitoring/zabbix/default.nix
-index 234aee42c138..d2e6b5a7b91f 100644
---- a/pkgs/servers/monitoring/zabbix/default.nix
-+++ b/pkgs/servers/monitoring/zabbix/default.nix
-@@ -41,12 +41,12 @@ in
-         cp -prvd database/postgresql/schema.sql $out/share/zabbix/db/schema/postgresql.sql
-       '';
+diff --git a/nixos/modules/services/web-servers/apache-httpd/zabbix.nix b/nixos/modules/services/web-servers/apache-httpd/zabbix.nix
+index 5f4295478f71..b0c9ee262fa3 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/zabbix.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/zabbix.nix
+@@ -31,9 +31,6 @@ in
+       post_max_size = 32M
+       max_execution_time = 300
+       max_input_time = 300
+-
+-      ; https://github.com/NixOS/nixpkgs/issues/31451
+-      pcre.jit = false
+     '';
  
--    meta = {
--      description = "An enterprise-class open source distributed monitoring solution";
-+    meta = with stdenv.lib; {
-+      description = "An enterprise-class open source distributed monitoring solution (server)";
-       homepage = http://www.zabbix.com/;
--      license = "GPL";
--      maintainers = [ stdenv.lib.maintainers.eelco ];
--      platforms = stdenv.lib.platforms.linux;
-+      license = licenses.gpl2;
-+      maintainers = [ maintainers.srhb ];
-+      platforms = platforms.linux;
-     };
-   };
- 
+   extraConfig = ''
