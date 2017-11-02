@@ -1,79 +1,81 @@
 From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python.pkgs.pyasn1-modules: 0.0.8 -> 0.1.5
-Date: Thu, 02 Nov 2017 23:41:18 +0000
-Message-ID: <31165.patch.3cdbc9705dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python.pkgs.ldap3: 1.0.4 -> 2.3
+Date: Thu, 02 Nov 2017 23:41:19 +0000
+Message-ID: <31165.patch.f255de884b14@nixpkgs.nixlore.dev>
 In-Reply-To: <31165@nixpkgs.nixlore.dev>
 References: <31165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31165/commits/3cdbc9705dd186581a812e362879b798064dfb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31165/commits/f255de884b147fb6efc2b1ae95493f99d5512d2a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyasn1-modules/default.nix | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +----------------
- 2 files changed, 23 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyasn1-modules/default.nix
+ .../python-modules/ldap3/default.nix          | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +---------------
+ 2 files changed, 25 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ldap3/default.nix
 
-diff --git a/pkgs/development/python-modules/pyasn1-modules/default.nix b/pkgs/development/python-modules/pyasn1-modules/default.nix
+diff --git a/pkgs/development/python-modules/ldap3/default.nix b/pkgs/development/python-modules/ldap3/default.nix
 new file mode 100644
-index 000000000000..a7ee15d6a181
+index 000000000000..895272f351de
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyasn1-modules/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pyasn1, isPyPy }:
++++ b/pkgs/development/python-modules/ldap3/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchPypi, buildPythonPackage, gssapi, pyasn1 }:
 +
 +buildPythonPackage rec {
++  version = "2.3";
++  pname = "ldap3";
 +  name = "${pname}-${version}";
-+  pname = "pyasn1-modules";
-+  version = "0.1.5";
-+  disabled = isPyPy;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1239h6h67vg0wazg2qgv6m3hdim2gs66pl89lbnayk55bbnkwc0x";
++    sha256 = "1b36lwil4iflk2ay8gi663abpnfm8id7qg4n3jkmmqbnc1sv6mn0";
 +  };
++
++  buildInputs = [ gssapi ];
 +
 +  propagatedBuildInputs = [ pyasn1 ];
 +
++  doCheck = false; # requires network
++
 +  meta = with stdenv.lib; {
-+    description = "A collection of ASN.1-based protocols modules";
-+    homepage = https://pypi.python.org/pypi/pyasn1-modules;
-+    license = licenses.bsd3;
-+    platforms = platforms.unix;  # same as pyasn1
++    homepage = https://pypi.python.org/pypi/ldap3;
++    description = "A strictly RFC 4510 conforming LDAP V3 pure Python client library";
++    license = licenses.lgpl3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c549a3bad4a6..b9f62a1f34b9 100644
+index b9f62a1f34b9..f7db34b4f61e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15526,25 +15526,7 @@ in {
+@@ -16856,25 +16856,7 @@ in {
+     inherit (pkgs) openldap cyrus_sasl openssl;
+   };
  
-   pyasn1 = callPackage ../development/python-modules/pyasn1 { };
- 
--  pyasn1-modules = buildPythonPackage rec {
--    name = "pyasn1-modules-${version}";
--    version = "0.0.8";
--    disabled = isPyPy;
+-  ldap3 = buildPythonPackage rec {
+-    version = "1.0.4";
+-    name = "ldap3-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pyasn1-modules/${name}.tar.gz";
--      sha256 = "0drqgw81xd3fxdlg89kgd79zzrabvfncvkbybi2wr6w2y4s1jmhh";
+-      url = "mirror://pypi/l/ldap3/${name}.tar.gz";
+-      sha256 = "0j4qqj9vq022hy7wfqn8s0j4vm2g6paabbzas1vbyspawvcfai98";
 -    };
+-
+-    buildInputs = with self; [ gssapi ];
 -
 -    propagatedBuildInputs = with self; [ pyasn1 ];
 -
 -    meta = {
--      description = "A collection of ASN.1-based protocols modules";
--      homepage = https://pypi.python.org/pypi/pyasn1-modules;
--      license = licenses.bsd3;
--      platforms = platforms.unix;  # same as pyasn1
+-      homepage = https://pypi.python.org/pypi/ldap3;
+-      description = "A strictly RFC 4510 conforming LDAP V3 pure Python client library";
+-      license = licenses.lgpl3;
 -    };
 -  };
-+  pyasn1-modules = callPackage ../development/python-modules/pyasn1-modules { };
++  ldap3 = callPackage ../development/python-modules/ldap3 {};
  
-   pyaudio = buildPythonPackage rec {
-     name = "python-pyaudio-${version}";
+   ptest = buildPythonPackage rec {
+     name = pname + "-" + version;
