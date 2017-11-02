@@ -1,19 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix source root locations.
-Date: Thu, 02 Nov 2017 15:01:40 +0000
-Message-ID: <31132.r73819802@nixpkgs.nixlore.dev>
-In-Reply-To: <31132@nixpkgs.nixlore.dev>
-References: <31132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-plugins: add vim-docbk and related snippets
+Date: Thu, 02 Nov 2017 15:02:09 +0000
+Message-ID: <31135.merged.1509634929@nixpkgs.nixlore.dev>
+In-Reply-To: <31135@nixpkgs.nixlore.dev>
+References: <31135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31132#pullrequestreview-73819802
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31135
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Confirmed with `nox-review`. Thank you very much!
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+Merged into master as 740d300e5df050068f0227f1c833b2e1ee2295f1.
