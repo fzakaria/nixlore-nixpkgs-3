@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ACME: default to Let's Encrypt's staging CA.
-Date: Thu, 02 Nov 2017 08:54:24 +0000
-Message-ID: <31122.rc148470802@nixpkgs.nixlore.dev>
-In-Reply-To: <31122.patch.4c5b9f442ce9@nixpkgs.nixlore.dev>
-References: <31122@nixpkgs.nixlore.dev> <31122.patch.4c5b9f442ce9@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2017 08:55:31 +0000
+Message-ID: <31122.rc148471075@nixpkgs.nixlore.dev>
+In-Reply-To: <31122.rc148470802@nixpkgs.nixlore.dev>
+References: <31122@nixpkgs.nixlore.dev> <31122.rc148470802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31122#discussion_r148470802
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31122#discussion_r148471075
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +                          ++ (if cfg.production then []
 > +                              else ["--server" "https://acme-staging.api.letsencrypt.org/directory"]);
 
-~~That change would at least requiring a release note entry.~~ 
-
-UPDATE: now production defaults to `true` so old behavior is restored.
+How do I do this?
