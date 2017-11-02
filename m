@@ -1,71 +1,72 @@
 From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python.pkgs.kaitaistruct: 0.6 -> 0.7
-Date: Thu, 02 Nov 2017 23:41:16 +0000
-Message-ID: <31165.patch.206a3c765349@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python.pkgs.pyasn1: 0.1.9 -> 0.3.4
+Date: Thu, 02 Nov 2017 23:41:17 +0000
+Message-ID: <31165.patch.a478343856d0@nixpkgs.nixlore.dev>
 In-Reply-To: <31165@nixpkgs.nixlore.dev>
 References: <31165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31165/commits/206a3c7653491165f8947aab18361787a2521119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31165/commits/a478343856d0a3e47ecd198c3bde1735c934c658
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kaitaistruct/default.nix    | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             | 16 +---------------
- 2 files changed, 19 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/kaitaistruct/default.nix
+ .../python-modules/pyasn1/default.nix         | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +---------------
+ 2 files changed, 20 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyasn1/default.nix
 
-diff --git a/pkgs/development/python-modules/kaitaistruct/default.nix b/pkgs/development/python-modules/kaitaistruct/default.nix
+diff --git a/pkgs/development/python-modules/pyasn1/default.nix b/pkgs/development/python-modules/pyasn1/default.nix
 new file mode 100644
-index 000000000000..c99619566175
+index 000000000000..d0122a5b7e40
 --- /dev/null
-+++ b/pkgs/development/python-modules/kaitaistruct/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, kaitaistruct, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/pyasn1/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi, }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "kaitaistruct";
-+  version = "0.7";
++  pname = "pyasn1";
++  version = "0.3.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "19j3snmr0qbd48f7yd3cc21ffv13dahf8ys591dnalbhvnkar71i";
++    sha256 = "06hhy38jhwh95gpn8f03cr439273fsfsh4vhd5024r86nh5gyiir";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "Kaitai Struct: runtime library for Python";
-+    homepage = "https://github.com/kaitai-io/kaitai_struct_python_runtime";
-+    license = licenses.mit;
++    description = "ASN.1 tools for Python";
++    homepage = http://pyasn1.sourceforge.net/;
++    license = "mBSD";
++    platforms = platforms.unix;  # arbitrary choice
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1e6101f0bbb8..b2962dc84597 100644
+index b2962dc84597..c549a3bad4a6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13812,21 +13812,7 @@ in {
+@@ -15524,21 +15524,7 @@ in {
+   };
  
-   pecan = callPackage ../development/python-modules/pecan { };
  
--  kaitaistruct = buildPythonPackage rec {
--    name = "kaitaistruct-${version}";
--    version = "0.6";
+-  pyasn1 = buildPythonPackage rec {
+-    name = "pyasn1-0.1.9";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/k/kaitaistruct/${name}.tar.gz";
--      sha256 = "0rwcrlz7f2bwmypqa38pag492bp71wp1bhz51hsaynjjyr9knr12";
+-      url = "mirror://pypi/p/pyasn1/${name}.tar.gz";
+-      sha256 = "0zraxni14bqi20kr4bi6nwsh32aibz0fq0xaczfisw0zdpcsqg45";
 -    };
 -
--    meta = with stdenv.lib; {
--      description = "Kaitai Struct: runtime library for Python";
--      homepage = "https://github.com/kaitai-io/kaitai_struct_python_runtime";
--      license = licenses.mit;
+-    meta = {
+-      description = "ASN.1 tools for Python";
+-      homepage = http://pyasn1.sourceforge.net/;
+-      license = "mBSD";
+-      platforms = platforms.unix;  # arbitrary choice
 -    };
 -  };
-+  kaitaistruct = callPackage ../development/python-modules/kaitaistruct { };
++  pyasn1 = callPackage ../development/python-modules/pyasn1 { };
  
-   Kajiki = buildPythonPackage rec {
-     name = "Kajiki-${version}";
+   pyasn1-modules = buildPythonPackage rec {
+     name = "pyasn1-modules-${version}";
