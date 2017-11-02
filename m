@@ -1,19 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: build from source
-Date: Thu, 02 Nov 2017 19:23:12 +0000
-Message-ID: <31137.rc148635497@nixpkgs.nixlore.dev>
-In-Reply-To: <31137.rc148611589@nixpkgs.nixlore.dev>
-References: <31137@nixpkgs.nixlore.dev> <31137.rc148611589@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade OpenSSL for CVE-2017-3732, CVE-2017-3193
+Date: Thu, 02 Nov 2017 19:23:33 +0000
+Message-ID: <31144.c341531233@nixpkgs.nixlore.dev>
+In-Reply-To: <31144@nixpkgs.nixlore.dev>
+References: <31144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31137#discussion_r148635497
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31144#issuecomment-341531233
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rambox/env.js b/pkgs/applications/networking/instant-messengers/rambox/env.js
-> @@ -0,0 +1 @@
-> +var auth0Cfg={clientID:"y9am0DVawe2tvlA3ucD7OufpJHZZMjsO",domain:"rambox.auth0.com"};
-
-Nevermind, used my own account for now. Fixed!
+Backported
