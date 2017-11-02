@@ -1,16 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [RFC/RDY] kernelmptcp: 0.91.3 -> 0.92.1
-Date: Thu, 02 Nov 2017 08:11:28 +0000
-Message-ID: <29226.c341346619@nixpkgs.nixlore.dev>
-In-Reply-To: <29226@nixpkgs.nixlore.dev>
-References: <29226@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2017 08:16:08 +0000
+Message-ID: <29226.rc148464097@nixpkgs.nixlore.dev>
+In-Reply-To: <29226.patch.61ef15b6a0f3@nixpkgs.nixlore.dev>
+References: <29226@nixpkgs.nixlore.dev> <29226.patch.61ef15b6a0f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#issuecomment-341346619
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#discussion_r148464097
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's very possible that I write some sort of tests for this kernel for my personal usage. I wouldn't mind upstreaming it (or a subset) if there is any intereset for nixos. I could understand that testing a low interest package might be more a burden than anything for the nixos team anyway let me know. I confirm that rebooting with this kernel displayed yes on amiusingmptcp.de . 
-If you have any tip regarding kernel testing with nixos, let me know (I haven't checked the 'writing tests' documentation yet though, I guess it resorts to nixops).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12161,11 +12161,12 @@ with pkgs;
+> [...]
+>    };
+>  
+> +  # linux mptcp is based on the 4.4 kernel
+>    linux_mptcp = callPackage ../os-specific/linux/kernel/linux-mptcp.nix {
+>      kernelPatches =
+>        [ kernelPatches.bridge_stp_helper
+>          kernelPatches.p9_fixes
+> -        kernelPatches.DCCP_double_free_vulnerability_CVE-2017-6074
+
+Could you remove the DCCP kernel patch, it is not referenced anywhere else.
