@@ -1,31 +1,37 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminal-notifier: 1.5.0 -> 2.0.0
-Date: Thu, 02 Nov 2017 17:25:40 +0000
-Message-ID: <31141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminal-notifier: 1.5.0 -> 2.0.0
+Date: Thu, 02 Nov 2017 17:25:41 +0000
+Message-ID: <31141.patch.500300cf0ba6@nixpkgs.nixlore.dev>
+In-Reply-To: <31141@nixpkgs.nixlore.dev>
+References: <31141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31141/commits/500300cf0ba694b50949e9ad29b7b896893f2ee7
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/terminal-notifier/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31141
-base-commit: 69d0eac956f8c1aa7f31b7f84fc94d0c2ed56311
+diff --git a/pkgs/applications/misc/terminal-notifier/default.nix b/pkgs/applications/misc/terminal-notifier/default.nix
+index 47cea34d4a54..c838eca50659 100644
+--- a/pkgs/applications/misc/terminal-notifier/default.nix
++++ b/pkgs/applications/misc/terminal-notifier/default.nix
+@@ -3,11 +3,12 @@
+ stdenv.mkDerivation rec {
+   name = "terminal-notifier-${version}";
+ 
+-  version = "1.5.0";
++  version = "2.0.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/alloy/terminal-notifier/releases/download/${version}/terminal-notifier-${version}.zip";
+-    sha256 = "09x7vl0kddivqq3pyrk6sg1f0sv5l7nj0bmblq222zk3b09bgg8p";
++    sha256 = "0gi54v92hi1fkryxlz3k5s5d8h0s66cc57ds0vbm1m1qk3z4xhb0";
++    stripRoot = false;
+   };
+ 
+   dontBuild = true;
