@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.emacs.enable = true is underspecified
-Date: Tue, 31 Oct 2017 10:58:18 +0000
-Message-ID: <22734.c340728275@nixpkgs.nixlore.dev>
-In-Reply-To: <22734@nixpkgs.nixlore.dev>
-References: <22734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Finer-grained firewall: allow specific hosts, in particular to SSH
+Date: Thu, 02 Nov 2017 09:16:39 +0000
+Message-ID: <22586.closed.1509614199@nixpkgs.nixlore.dev>
+In-Reply-To: <22586@nixpkgs.nixlore.dev>
+References: <22586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22734#issuecomment-340728275
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @fubarbaz, thanks for your report. Could you either propose a better option description or close this issue?
+Closed without merging.
