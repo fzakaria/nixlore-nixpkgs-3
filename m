@@ -1,21 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] masterpdfeditor: init at 4.2.70
-Date: Wed, 01 Nov 2017 21:27:57 +0000
-Message-ID: <27790.c341248404@nixpkgs.nixlore.dev>
-In-Reply-To: <27790@nixpkgs.nixlore.dev>
-References: <27790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lib/types: add signed/unsigned integer types
+Date: Thu, 02 Nov 2017 01:11:25 +0000
+Message-ID: <27965.rc148423606@nixpkgs.nixlore.dev>
+In-Reply-To: <27965.patch.aa6bb1373eb0@nixpkgs.nixlore.dev>
+References: <27965@nixpkgs.nixlore.dev> <27965.patch.aa6bb1373eb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27790#issuecomment-341248404
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r148423606
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As described by @ttuegel in [#30977](https://github.com/NixOS/nixpkgs/issues/30977#issuecomment-340955321), Qt applications currently don't seem to work when being run from `nix-shell` without a QT user environment in place, so that could have been my issue.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -338,7 +338,7 @@ rec {
+>      # Type-check the remaining definitions, and merge them.
+>      mergedValue = foldl' (res: def:
+>        if type.check def.value then res
+> -      else throw "The option value `${showOption loc}' in `${def.file}' is not a ${type.description}.")
+> +      else throw "The option value `${showOption loc}' in `${def.file}' is not of type `${type.description}'.")
 
-After having some dependent qt applications in my user environment, I was able to execute masterpdfeditor by `$(nix-build -A masterpdfeditor)/bin/masterpdfeditor4`, and also when adding it to my home environment (without the other qt application being pulled in).
-
-I bumped to the latest version `4.3.61`, and added myself as maintainer. Also patched and added the `.desktop` file from there.
-
-@CMCDragonkai could you give my [masterpdfeditor branch](https://github.com/flokli/nixpkgs/tree/masterpdfeditor) a try and if good push into this PR?
+From what I understand we are moving away from asymmetrical quoting?
+This set of commit changes the quoting within comments as well, please revert to do only one type of quotation mark.
