@@ -1,19 +1,34 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pavucontrol-qt: use libsForQt5.callPackage
-Date: Thu, 02 Nov 2017 16:54:54 +0000
-Message-ID: <31009.r73862676@nixpkgs.nixlore.dev>
-In-Reply-To: <31009@nixpkgs.nixlore.dev>
-References: <31009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kisslicer: init at 1.6.2
+Date: Thu, 02 Nov 2017 16:58:19 +0000
+Message-ID: <30595.rc148595700@nixpkgs.nixlore.dev>
+In-Reply-To: <30595.rc148394847@nixpkgs.nixlore.dev>
+References: <30595@nixpkgs.nixlore.dev> <30595.rc148394847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31009#pullrequestreview-73862676
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30595#discussion_r148595700
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/kisslicer/default.nix b/pkgs/tools/misc/kisslicer/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    stdenv.cc.cc
+> +    libX11
+> +  ];
+> +
+> +in stdenv.mkDerivation rec {
+> +  inherit version name;
+> +
+> +  src = fetchurl {
 
-I've rebased this on top of 9258056a10c5f1942b6298d4f19a1229c6f4a5e4
+Generally speaking it is best not to override the phases field since it is controlling fairly low level stuff within stdenv and it is easy to miss something. The recommendation I've seen is to instead disable the phases that are not needed. In this case to have
+```
+  configurePhase = ":";
+  dontBuild = true;
+```
+instead of `phases = [ … ];`. Don't ask me why there is no `dontConfigure`.
 
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+In any case, I believe the phases you have set is OK so I'll merge as is. Can also sort it out later if any problem ever arises.
