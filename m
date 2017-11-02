@@ -1,27 +1,33 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: build from source
-Date: Thu, 02 Nov 2017 20:43:12 +0000
-Message-ID: <31137.rc148653966@nixpkgs.nixlore.dev>
-In-Reply-To: <31137.rc148601981@nixpkgs.nixlore.dev>
-References: <31137@nixpkgs.nixlore.dev> <31137.rc148601981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numix-gtk-theme: fix hash
+Date: Thu, 02 Nov 2017 20:46:09 +0000
+Message-ID: <31156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31137#discussion_r148653966
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31156
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-> @@ -1,64 +1,14 @@
-> [...]
-> -    wrapProgram $out/opt/Rambox/rambox --prefix PATH : ${xdg_utils}/bin
-> -  '';
-> -
-> -  meta = with stdenv.lib; {
-> -    description = "Free and Open Source messaging and emailing app that combines common web applications into one";
-> -    homepage = http://rambox.pro;
-> -    license = licenses.mit;
-> -    maintainers = [ maintainers.gnidorah ];
+###### Motivation for this change
 
-:japanese_goblin:
+Found this while doing a nox-review for another PR.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31156
+base-commit: e080b87b26812e43e39be51fcd1281c63c5491a6
