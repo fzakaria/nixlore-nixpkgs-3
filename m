@@ -1,35 +1,40 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-pecl: honour nativeBuildInputs
-Date: Thu, 02 Nov 2017 16:41:56 +0000
-Message-ID: <31139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-pecl: honour nativeBuildInputs
+Date: Thu, 02 Nov 2017 16:41:57 +0000
+Message-ID: <31139.patch.eb33f5bc0482@nixpkgs.nixlore.dev>
+In-Reply-To: <31139@nixpkgs.nixlore.dev>
+References: <31139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31139/commits/eb33f5bc04828103f0c0388ca61e31ff816921b2
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Otherwise certain extensions are unable to locate pkgconfig.
-
-###### Motivation for this change
-
-Following tree wide clean up of moving pkgconfig to nativeBuildInputs a number of PHP extensions are currently failing to build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/build-pecl.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31139
-base-commit: 473b1e32b6f5018f9ad99282cc9e131bb7c3504a
+diff --git a/pkgs/build-support/build-pecl.nix b/pkgs/build-support/build-pecl.nix
+index 30a42fcc0fed..ce948739c320 100644
+--- a/pkgs/build-support/build-pecl.nix
++++ b/pkgs/build-support/build-pecl.nix
+@@ -2,6 +2,7 @@
+ 
+ { name
+ , buildInputs ? []
++, nativeBuildInputs ? []
+ , makeFlags ? []
+ , src ? fetchurl {
+     url = "http://pecl.php.net/get/${name}.tgz";
+@@ -15,7 +16,7 @@ stdenv.mkDerivation (args // {
+ 
+   inherit src;
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook ] ++ nativeBuildInputs;
+   buildInputs = [ php ] ++ buildInputs;
+ 
+   makeFlags = [ "EXTENSION_DIR=$(out)/lib/php/extensions" ] ++ makeFlags;
