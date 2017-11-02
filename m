@@ -1,15 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mutt lacking useful default configuration for S/MIME and GnuPG
-Date: Thu, 02 Nov 2017 10:18:43 +0000
-Message-ID: <31102.c341376706@nixpkgs.nixlore.dev>
-In-Reply-To: <31102@nixpkgs.nixlore.dev>
-References: <31102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-bootstrap: cleanup darwin expression
+Date: Thu, 02 Nov 2017 10:21:14 +0000
+Message-ID: <31125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31102#issuecomment-341376706
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31125
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks pretty easy to do: appending a `source $out/share/doc/mutt/samples/gpg.rc` in the Muttrc file should do it. I don't have much time right now, maybe next week.
+###### Motivation for this change
+
+Some cleanup and fixes impurities in the rust bootstrap expressions for darwin.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31125
+base-commit: 538acd9060df09045558c67cf98792a3902c5f3c
