@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate cgmanager and switch to pam module for lxcfs
-Date: Thu, 02 Nov 2017 09:04:05 +0000
-Message-ID: <30023.c341358179@nixpkgs.nixlore.dev>
-In-Reply-To: <30023@nixpkgs.nixlore.dev>
-References: <30023@nixpkgs.nixlore.dev>
+Subject: Re: Dependencies of yi editor aren't configured properly
+Date: Thu, 02 Nov 2017 10:48:06 +0000
+Message-ID: <29907.c341383968@nixpkgs.nixlore.dev>
+In-Reply-To: <29907@nixpkgs.nixlore.dev>
+References: <29907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30023#issuecomment-341358179
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29907#issuecomment-341383968
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sorki can you open this as a pull request? I could add the missing pieces there.
+please see https://github.com/NixOS/nixpkgs/issues/28248 for workaround
