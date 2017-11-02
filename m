@@ -1,13 +1,13 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [RFC/RDY] kernelmptcp: 0.91.3 -> 0.92.1
-Date: Thu, 02 Nov 2017 11:33:18 +0000
-Message-ID: <29226.rc148505940@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2017 11:45:26 +0000
+Message-ID: <29226.rc148508307@nixpkgs.nixlore.dev>
 In-Reply-To: <29226.rc148464097@nixpkgs.nixlore.dev>
 References: <29226@nixpkgs.nixlore.dev> <29226.rc148464097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#discussion_r148505940
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#discussion_r148508307
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          kernelPatches.p9_fixes
 > -        kernelPatches.DCCP_double_free_vulnerability_CVE-2017-6074
 
-In the `pkgs/os-specific/linux/kernel/patches.nix` file?
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/patches.nix#L61-L68
+either I am tired or you are checking out the wrong branch ? I do see the DCCP lines in pkgs/os-specific/linux/kernel/patches.nix prefixed with a '-' in https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/29226.diff
