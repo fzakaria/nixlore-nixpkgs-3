@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postage: replaced by pgmanage-10.0.2
-Date: Thu, 02 Nov 2017 23:14:55 +0000
-Message-ID: <31149.c341585650@nixpkgs.nixlore.dev>
-In-Reply-To: <31149@nixpkgs.nixlore.dev>
-References: <31149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ipmicfg: init at 1.27.0
+Date: Thu, 02 Nov 2017 23:16:25 +0000
+Message-ID: <31159.c341585916@nixpkgs.nixlore.dev>
+In-Reply-To: <31159@nixpkgs.nixlore.dev>
+References: <31159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31149#issuecomment-341585650
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31159#issuecomment-341585916
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Cool, I didn't know about fetchzip or dontPatchShebangs - looks good to me now, thank you!
