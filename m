@@ -1,34 +1,32 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/40] lxqt-runner: 0.11.1 -> 0.12.0
-Date: Thu, 02 Nov 2017 02:25:57 +0000
-Message-ID: <31115.patch.1288876ab09a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/40] lxqt-session: 0.11.1 -> 0.12.0
+Date: Thu, 02 Nov 2017 02:25:58 +0000
+Message-ID: <31115.patch.9b07f61e8d1b@nixpkgs.nixlore.dev>
 In-Reply-To: <31115@nixpkgs.nixlore.dev>
 References: <31115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/1288876ab09a9b1ac90554cdc866ec64b69c5595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/9b07f61e8d1b379f9a0f6f94b5d7732440abd7a0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/core/lxqt-runner/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/desktops/lxqt/core/lxqt-session/default.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/core/lxqt-runner/default.nix b/pkgs/desktops/lxqt/core/lxqt-runner/default.nix
-index 8e2332dad5c7..0c1f08b34d77 100644
---- a/pkgs/desktops/lxqt/core/lxqt-runner/default.nix
-+++ b/pkgs/desktops/lxqt/core/lxqt-runner/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt-build-tools, qtbase, qttools, qtsvg, kwindowsystem, liblxqt, libqtxdg, lxqt-common, lxqt-globalkeys, qtx11extras,
--menu-cache, muparser }:
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt-build-tools, qtbase, qttools, qtsvg, kwindowsystem, liblxqt, libqtxdg, lxqt-globalkeys, qtx11extras,
-+menu-cache, muparser, pcre }:
+diff --git a/pkgs/desktops/lxqt/core/lxqt-session/default.nix b/pkgs/desktops/lxqt/core/lxqt-session/default.nix
+index ba0bb69ce926..d3733950ed00 100644
+--- a/pkgs/desktops/lxqt/core/lxqt-session/default.nix
++++ b/pkgs/desktops/lxqt/core/lxqt-session/default.nix
+@@ -1,15 +1,15 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt-build-tools, qtbase, qttools, qtsvg, qtx11extras, kwindowsystem, liblxqt, libqtxdg, lxqt-common, xorg, xdg-user-dirs }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt-build-tools, qtbase, qttools, qtsvg, qtx11extras, kwindowsystem, liblxqt, libqtxdg, xorg, xdg-user-dirs }:
  
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "lxqt-runner";
+   pname = "lxqt-session";
 -  version = "0.11.1";
 +  version = "0.12.0";
  
@@ -37,29 +35,30 @@ index 8e2332dad5c7..0c1f08b34d77 100644
      owner = "lxde";
      repo = pname;
      rev = version;
--    sha256 = "1nsxm0fplwrzz3vccd5fm82lpl4fqss6kv558zj44vzpsl13l954";
-+    sha256 = "1354vdaskhch1n8v3kdy15nszgqb1092csr84nbhymzgrhrq1093";
+-    sha256 = "14ahgix5jsv7fkmvz1imw9a12ygxccqrdxp9yfbpin1az9q1n1qv";
++    sha256 = "03gi9svxqsfjhk5ifbaalq9i44ggx8afwms1hb312czqn82wrszb";
    };
  
    nativeBuildInputs = [
-@@ -27,14 +27,19 @@ stdenv.mkDerivation rec {
+@@ -26,7 +26,6 @@ stdenv.mkDerivation rec {
      kwindowsystem
      liblxqt
      libqtxdg
 -    lxqt-common
-     lxqt-globalkeys
-     menu-cache
-     muparser
-+    pcre
-   ];
+     xorg.libpthreadstubs
+     xorg.libXdmcp
+     xdg-user-dirs
+@@ -34,6 +33,13 @@ stdenv.mkDerivation rec {
  
    cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
  
 +  postPatch = ''
-+    substituteInPlace autostart/CMakeLists.txt \
-+      --replace "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg"
++    for dir in autostart config; do
++      substituteInPlace $dir/CMakeLists.txt \
++        --replace "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg"
++    done
 +  '';
 +
    meta = with stdenv.lib; {
-     description = "Tool used to launch programs quickly by typing their names";
-     homepage = https://github.com/lxde/lxqt-runner;
+     description = "An alternative session manager ported from the original razor-session";
+     homepage = https://github.com/lxde/lxqt-session;
