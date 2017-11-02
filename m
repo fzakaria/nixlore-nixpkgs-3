@@ -1,17 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: optional NetworkManager dnsmasq integration
-Date: Wed, 01 Nov 2017 10:38:23 +0000
-Message-ID: <25337.c341070024@nixpkgs.nixlore.dev>
-In-Reply-To: <25337@nixpkgs.nixlore.dev>
-References: <25337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] barony: init at 2.0.5
+Date: Thu, 02 Nov 2017 18:21:33 +0000
+Message-ID: <25432.c341514354@nixpkgs.nixlore.dev>
+In-Reply-To: <25432@nixpkgs.nixlore.dev>
+References: <25432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25337#issuecomment-341070024
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25432#issuecomment-341514354
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So `useNetworkd` is fine with `services.dnsmasq` but not `networking.networkmanager.useDnsmasq`?
-
-However I've been noticing that my DNS server restarts every hour or so, and causes problems.
+Since upstream has now integrated my patch to allow setting a custom data dir, this can be made significantly smaller. However, not sure it should be integrated at all — it's got a fairly limited audience (just me, AFAIK) and I'm not sure additional stuff to maintain is what nixpkgs really needs…
