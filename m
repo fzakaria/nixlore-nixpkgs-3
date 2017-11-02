@@ -1,15 +1,16 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] linuxkit-builder
-Date: Wed, 01 Nov 2017 23:16:18 +0000
-Message-ID: <29628.c341271408@nixpkgs.nixlore.dev>
-In-Reply-To: <29628@nixpkgs.nixlore.dev>
-References: <29628@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate cgmanager and switch to pam module for lxcfs
+Date: Thu, 02 Nov 2017 03:00:20 +0000
+Message-ID: <30023.c341304141@nixpkgs.nixlore.dev>
+In-Reply-To: <30023@nixpkgs.nixlore.dev>
+References: <30023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29628#issuecomment-341271408
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30023#issuecomment-341304141
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched to single-user mode and now this doesn’t work. Probably trashed my `/nix` again... will reinstall, likely over the weekend, and report back. I’m very excited to get this working so I can further my Nix agenda at work :smiling_imp:
+Summary of changes I've done so far
+https://github.com/NixOS/nixpkgs/compare/master...sorki:lxcfs_pam_related
