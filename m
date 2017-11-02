@@ -1,30 +1,33 @@
 From: "pe@pijul.org" <pe@pijul.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/48] Adding myself in maintainers
-Date: Thu, 02 Nov 2017 20:08:03 +0000
-Message-ID: <31150.patch.a694f61883ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/48] Run `cargo build` again after adding dependencies
+Date: Thu, 02 Nov 2017 20:08:04 +0000
+Message-ID: <31150.patch.d0a68fff6523@nixpkgs.nixlore.dev>
 In-Reply-To: <31150@nixpkgs.nixlore.dev>
 References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150/commits/a694f61883ed8e85fa135d6e9250c3d480c4c8ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150/commits/d0a68fff6523dd0c35d36fe85bad9e9d13ffe071
 X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+ doc/languages-frameworks/rust.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 797adae97b15..7713fe4169fe 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -493,6 +493,7 @@
-   plcplc = "Philip Lykke Carlsen <plcplc@gmail.com>";
-   plumps = "Maksim Bronsky <maks.bronsky@web.de";
-   pmahoney = "Patrick Mahoney <pat@polycrystal.org>";
-+  pmeunier = "Pierre-Étienne Meunier <pierre-etienne.meunier@inria.fr>";
-   pmiddend = "Philipp Middendorf <pmidden@secure.mailbox.org>";
-   polyrod = "Maurizio Di Pietro <dc1mdp@gmail.com>";
-   pradeepchhetri = "Pradeep Chhetri <pradeep.chhetri89@gmail.com>";
+diff --git a/doc/languages-frameworks/rust.md b/doc/languages-frameworks/rust.md
+index 7571377e089e..3f9e79829b8d 100644
+--- a/doc/languages-frameworks/rust.md
++++ b/doc/languages-frameworks/rust.md
+@@ -99,7 +99,9 @@ rec {
+ In particular, note that the argument given as `--src` is copied
+ verbatim to the source.  If we look at a more complicated
+ dependencies, for instance by adding a single line `libc="*"` to our
+-`Cargo.toml`, we get the following `hello.nix`:
++`Cargo.toml`, we first need to run `cargo build` to update the
++`Cargo.lock`. Then, `carnix` needs to be run again, and produces the
++following nix file:
+ 
+ ```
+ with import <nixpkgs> {};
