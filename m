@@ -1,21 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa-noglu-17.1.8-drivers: segfault in i915_dri.so
-Date: Thu, 02 Nov 2017 18:37:21 +0000
-Message-ID: <30758.c341518901@nixpkgs.nixlore.dev>
-In-Reply-To: <30758@nixpkgs.nixlore.dev>
-References: <30758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: Added gst-libav plugin
+Date: Thu, 02 Nov 2017 19:04:00 +0000
+Message-ID: <31033.merged.1509649440@nixpkgs.nixlore.dev>
+In-Reply-To: <31033@nixpkgs.nixlore.dev>
+References: <31033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30758#issuecomment-341518901
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31033
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found a matching upstream bug: https://bugs.freedesktop.org/show_bug.cgi?id=101055
-They say:
-
-> Seems like you're using the i915g driver - updating the component accordingly.
-> As a temporary workaround, you can try the classic i915 driver?
-
-Just trying to override with `galliumDrivers = ["r300" "r600" "radeonsi" "nouveau"];` (without i915) now.
+Merged into master as 4d7c34fb337f1845d3c5a9804e70e17ed5a8f996.
