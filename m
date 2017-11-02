@@ -1,37 +1,34 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/40] lxqt-qtplugin: 0.11.1 -> 0.12.0
-Date: Thu, 02 Nov 2017 02:25:56 +0000
-Message-ID: <31115.patch.2312b0ef475f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/40] lxqt-runner: 0.11.1 -> 0.12.0
+Date: Thu, 02 Nov 2017 02:25:57 +0000
+Message-ID: <31115.patch.1288876ab09a@nixpkgs.nixlore.dev>
 In-Reply-To: <31115@nixpkgs.nixlore.dev>
 References: <31115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/2312b0ef475fddb91e09defc8a51b2c871513ece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/1288876ab09a9b1ac90554cdc866ec64b69c5595
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lxqt/core/lxqt-qtplugin/default.nix        | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/desktops/lxqt/core/lxqt-runner/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix b/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix
-index d5b8987bbb82..c5fae1e9ecb3 100644
---- a/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix
-+++ b/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix
-@@ -1,19 +1,19 @@
- {
--  stdenv, fetchFromGitHub, standardPatch,
-+  stdenv, fetchFromGitHub,
-   cmake, lxqt-build-tools,
--  qtbase, qtx11extras, qttools, qtsvg, libdbusmenu, libqtxdg,
-+  qtbase, qtx11extras, qttools, qtsvg, libdbusmenu, libqtxdg, libfm-qt
- }:
+diff --git a/pkgs/desktops/lxqt/core/lxqt-runner/default.nix b/pkgs/desktops/lxqt/core/lxqt-runner/default.nix
+index 8e2332dad5c7..0c1f08b34d77 100644
+--- a/pkgs/desktops/lxqt/core/lxqt-runner/default.nix
++++ b/pkgs/desktops/lxqt/core/lxqt-runner/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt-build-tools, qtbase, qttools, qtsvg, kwindowsystem, liblxqt, libqtxdg, lxqt-common, lxqt-globalkeys, qtx11extras,
+-menu-cache, muparser }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt-build-tools, qtbase, qttools, qtsvg, kwindowsystem, liblxqt, libqtxdg, lxqt-globalkeys, qtx11extras,
++menu-cache, muparser, pcre }:
  
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "lxqt-qtplugin";
+   pname = "lxqt-runner";
 -  version = "0.11.1";
 +  version = "0.12.0";
  
@@ -40,25 +37,29 @@ index d5b8987bbb82..c5fae1e9ecb3 100644
      owner = "lxde";
      repo = pname;
      rev = version;
--    sha256 = "12hyw7rk3zx51n6g2bazlqv70xap0lygm9v21ibxgy1aw0j6iy02";
-+    sha256 = "1i1rga0pg764ccwhq7acdsckxpl1apxwj4lv4gygxxmpkrg62zkv";
+-    sha256 = "1nsxm0fplwrzz3vccd5fm82lpl4fqss6kv558zj44vzpsl13l954";
++    sha256 = "1354vdaskhch1n8v3kdy15nszgqb1092csr84nbhymzgrhrq1093";
    };
  
    nativeBuildInputs = [
-@@ -28,11 +28,13 @@ stdenv.mkDerivation rec {
-     qtsvg
-     libdbusmenu
+@@ -27,14 +27,19 @@ stdenv.mkDerivation rec {
+     kwindowsystem
+     liblxqt
      libqtxdg
-+    libfm-qt
+-    lxqt-common
+     lxqt-globalkeys
+     menu-cache
+     muparser
++    pcre
    ];
  
--  cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
--
--  postPatch = standardPatch;
-+  postPatch = ''
-+    substituteInPlace src/CMakeLists.txt \
-+      --replace "DESTINATION \"\''${QT_PLUGINS_DIR}" "DESTINATION \"$qtPluginPrefix"
-+  '';
+   cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
  
++  postPatch = ''
++    substituteInPlace autostart/CMakeLists.txt \
++      --replace "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg"
++  '';
++
    meta = with stdenv.lib; {
-     description = "LXQt Qt platform integration plugin";
+     description = "Tool used to launch programs quickly by typing their names";
+     homepage = https://github.com/lxde/lxqt-runner;
