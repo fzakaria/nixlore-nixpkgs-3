@@ -1,33 +1,32 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [wip] lxcfs,pam: disable cgmanager, enable pam_cgfs, lxcfs 2.0.7 -> 2.0.8
-Date: Thu, 02 Nov 2017 20:46:38 +0000
-Message-ID: <31157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lxcfs: don't enable cgmanager
+Date: Thu, 02 Nov 2017 20:46:39 +0000
+Message-ID: <31157.patch.0810111cedde@nixpkgs.nixlore.dev>
+In-Reply-To: <31157@nixpkgs.nixlore.dev>
+References: <31157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31157/commits/0810111cedde02d499059d33b8f29498520ff118
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Deprecation of cgmanager, switch to pam_cgfs, see #30023
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Related to #30023
 ---
+ nixos/modules/virtualisation/lxcfs.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31157
-base-commit: e080b87b26812e43e39be51fcd1281c63c5491a6
+diff --git a/nixos/modules/virtualisation/lxcfs.nix b/nixos/modules/virtualisation/lxcfs.nix
+index 48462dc66da8..5f256e377815 100644
+--- a/nixos/modules/virtualisation/lxcfs.nix
++++ b/nixos/modules/virtualisation/lxcfs.nix
+@@ -28,8 +28,6 @@ in {
+ 
+   ###### implementation
+   config = mkIf cfg.enable {
+-    services.cgmanager.enable = true;
+-
+     systemd.services.lxcfs = {
+       description = "FUSE filesystem for LXC";
+       wantedBy = [ "multi-user.target" ];
