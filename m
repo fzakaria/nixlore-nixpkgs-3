@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/40] lxqt: 0.11.1 -> 0.12.0
-Date: Thu, 02 Nov 2017 02:25:40 +0000
-Message-ID: <31115@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/40] liblxqt: 0.11.1 -> 0.12.0
+Date: Thu, 02 Nov 2017 02:25:41 +0000
+Message-ID: <31115.patch.e71dc0c2fced@nixpkgs.nixlore.dev>
+In-Reply-To: <31115@nixpkgs.nixlore.dev>
+References: <31115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/e71dc0c2fcedbe47065bfd16d1b437336c30ef01
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update LXQt to version 0.12.0
-
-[Release LXQt 0.12.0](http://lxqt.org/release/2017/10/21/lxqt-0120/)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31115
-base-commit: 7dce131b8625e4cb51f1e4ebcb28f88e21458c14
+ pkgs/desktops/lxqt/base/liblxqt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/base/liblxqt/default.nix b/pkgs/desktops/lxqt/base/liblxqt/default.nix
+index 9363dba86699..bb5a9be6d848 100644
+--- a/pkgs/desktops/lxqt/base/liblxqt/default.nix
++++ b/pkgs/desktops/lxqt/base/liblxqt/default.nix
+@@ -4,13 +4,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "liblxqt";
+-  version = "0.11.1";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = pname;
+     rev = version;
+-    sha256 = "0dcsgj0qr4589wsibs6fdza4ncqavrhykd05d25rs78pa94lvvh5";
++    sha256 = "1852vfbkbpw49i8ad682jhqmnskmc9a90qwpalipgak7m64azg3j";
+   };
+ 
+   nativeBuildInputs = [
