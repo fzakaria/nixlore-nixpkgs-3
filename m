@@ -1,144 +1,108 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] libgit2: 0.25.1 -> 0.26.0
-Date: Thu, 02 Nov 2017 05:04:24 +0000
-Message-ID: <31119.patch.ce1b0c05a52f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pythonPackages.pygit2: 0.25.1 -> 0.26.0
+Date: Thu, 02 Nov 2017 05:04:25 +0000
+Message-ID: <31119.patch.43934459fa82@nixpkgs.nixlore.dev>
 In-Reply-To: <31119@nixpkgs.nixlore.dev>
 References: <31119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31119/commits/ce1b0c05a52f70fbf03c277018384c9bac3fdf56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31119/commits/43934459fa82b99abab5565fac537922aecf08ce
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/git2/0.25.nix    | 43 +++++++++++++++++++++
- pkgs/development/libraries/git2/default.nix | 25 ++++--------
- pkgs/top-level/all-packages.nix             | 10 +++--
- 3 files changed, 56 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/libraries/git2/0.25.nix
+ .../python-modules/pygit2/default.nix         | 31 ++++++++++++++
+ pkgs/top-level/python-packages.nix            | 40 +------------------
+ 2 files changed, 32 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pygit2/default.nix
 
-diff --git a/pkgs/development/libraries/git2/0.25.nix b/pkgs/development/libraries/git2/0.25.nix
+diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
 new file mode 100644
-index 000000000000..ecc6552d1b44
+index 000000000000..90bfe9783918
 --- /dev/null
-+++ b/pkgs/development/libraries/git2/0.25.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, python
-+, zlib, libssh2, openssl, http-parser, curl, libiconv
-+}:
++++ b/pkgs/development/python-modules/pygit2/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, lib, buildPythonPackage, fetchPypi, isPyPy, libgit2, six, cffi }:
 +
-+stdenv.mkDerivation (rec {
-+  version = "0.25.1";
-+  name = "libgit2-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "libgit2";
-+    repo = "libgit2";
-+    rev = "v${version}";
-+    sha256 = "1jhikg0gqpdzfzhgv44ybdpm24lvgkc7ki4306lc5lvmj1s2nylj";
-+  };
-+
-+  # TODO: `cargo` (rust's package manager) surfaced a serious bug in
-+  # libgit2 when the `Security.framework` transport is used on Darwin.
-+  # The upstream issue is tracked at
-+  # https://github.com/libgit2/libgit2/issues/3885 - feel free to
-+  # remove this patch as soon as it's resolved (i.E. when cargo is
-+  # working fine without this patch)
-+  patches = stdenv.lib.optionals stdenv.isDarwin [
-+    ./disable-security.framework.patch
-+  ];
-+
-+  cmakeFlags = "-DTHREADSAFE=ON";
-+
-+  nativeBuildInputs = [ cmake python pkgconfig ];
-+
-+  buildInputs = [ zlib libssh2 openssl http-parser curl ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    description = "The Git linkable library";
-+    homepage = https://libgit2.github.com/;
-+    license = stdenv.lib.licenses.gpl2;
-+    platforms = with stdenv.lib.platforms; all;
-+  };
-+} // stdenv.lib.optionalAttrs (!stdenv.isLinux) {
-+  NIX_LDFLAGS = "-liconv";
-+  propagatedBuildInputs = [ libiconv ];
-+})
-diff --git a/pkgs/development/libraries/git2/default.nix b/pkgs/development/libraries/git2/default.nix
-index ecc6552d1b44..42cf181f84f1 100644
---- a/pkgs/development/libraries/git2/default.nix
-+++ b/pkgs/development/libraries/git2/default.nix
-@@ -1,28 +1,17 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, python
--, zlib, libssh2, openssl, http-parser, curl, libiconv
--}:
-+{ stdenv, fetchFromGitHub, pkgconfig, cmake, zlib, python, libssh2, openssl, curl, http-parser, libiconv }:
- 
- stdenv.mkDerivation (rec {
--  version = "0.25.1";
-   name = "libgit2-${version}";
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "pygit2";
 +  version = "0.26.0";
-+  # keep the version in sync with pythonPackages.pygit2 and gnome3.libgit2-glib
- 
-   src = fetchFromGitHub {
-     owner = "libgit2";
-     repo = "libgit2";
-     rev = "v${version}";
--    sha256 = "1jhikg0gqpdzfzhgv44ybdpm24lvgkc7ki4306lc5lvmj1s2nylj";
-+    sha256 = "0zrrmfkfhd2xb4879z5khjb6xsdklrm01f1lscrs2ks68v25fk78";
-   };
- 
--  # TODO: `cargo` (rust's package manager) surfaced a serious bug in
--  # libgit2 when the `Security.framework` transport is used on Darwin.
--  # The upstream issue is tracked at
--  # https://github.com/libgit2/libgit2/issues/3885 - feel free to
--  # remove this patch as soon as it's resolved (i.E. when cargo is
--  # working fine without this patch)
--  patches = stdenv.lib.optionals stdenv.isDarwin [
--    ./disable-security.framework.patch
--  ];
--
-   cmakeFlags = "-DTHREADSAFE=ON";
- 
-   nativeBuildInputs = [ cmake python pkgconfig ];
-@@ -31,11 +20,11 @@ stdenv.mkDerivation (rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "The Git linkable library";
-     homepage = https://libgit2.github.com/;
--    license = stdenv.lib.licenses.gpl2;
--    platforms = with stdenv.lib.platforms; all;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1cbc488ra3kg7r3qky17ms0szi3cda2d96qfkv1l9djsy9hnvw57";
++  };
++
++  preConfigure = lib.optionalString stdenv.isDarwin ''
++    export DYLD_LIBRARY_PATH="${libgit2}/lib"
++  '';
++
++  propagatedBuildInputs = [ libgit2 six ] ++ lib.optional (!isPyPy) cffi;
++
++  preCheck = ''
++    # disable tests that require networking
++    rm test/test_repository.py
++    rm test/test_credentials.py
++    rm test/test_submodule.py
++  '';
++
++  meta = with lib; {
++    description = "A set of Python bindings to the libgit2 shared library";
++    homepage = https://pypi.python.org/pypi/pygit2;
 +    license = licenses.gpl2;
-+    platforms = with platforms; all;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e4600cf162a5..98470de6b52e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15674,45 +15674,7 @@ in {
+     };
    };
- } // stdenv.lib.optionalAttrs (!stdenv.isLinux) {
-   NIX_LDFLAGS = "-liconv";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e87a3f73472f..b02213de79d8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8293,11 +8293,13 @@ with pkgs;
  
-   icon-lang = callPackage ../development/interpreters/icon-lang { };
+-  pygit2 = buildPythonPackage rec {
+-    name = "pygit2-0.25.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pygit2/${name}.tar.gz";
+-      sha256 = "0sja3g9mqwp5bnhdc313b2gc4z3p70nn6zzf2h8j581g0lrn0sg8";
+-    };
+-
+-    # Fixes a bug which can cause test failed when cffi==1.10
+-    prePatch = let
+-      cffiVersionPatch = pkgs.fetchurl {
+-        url = "https://github.com/libgit2/pygit2/commit/b88dc868423af2f760f649960112efd0e37e5335.patch";
+-        sha256 = "14cfrz56y2dnwlxrrss9pjhxfnyyg5856gbabzjzyx674k0qcid4";
+-      };
+-    in ''
+-      # we need to delete part of the patch because the missing .travis.yml causes problem
+-      sed -e '1,36d' ${cffiVersionPatch} | patch -p1
+-    '';
+-
+-    preConfigure = ( if stdenv.isDarwin then ''
+-      export DYLD_LIBRARY_PATH="${pkgs.libgit2}/lib"
+-    '' else "" );
+-
+-    propagatedBuildInputs = with self; [ pkgs.libgit2 six ] ++ optionals (!isPyPy) [ cffi ];
+-
+-    preCheck = ''
+-      # disable tests that require networking
+-      rm test/test_repository.py
+-      rm test/test_credentials.py
+-      rm test/test_submodule.py
+-    '';
+-
+-    meta = {
+-      homepage = https://pypi.python.org/pypi/pygit2;
+-      description = "A set of Python bindings to the libgit2 shared library";
+-      license = licenses.gpl2;
+-      platforms = platforms.all;
+-    };
+-  };
++  pygit2 = callPackage ../development/python-modules/pygit2 { };
  
--  libgit2 = callPackage ../development/libraries/git2 (
--    stdenv.lib.optionalAttrs stdenv.isDarwin {
-+  inherit (rec {
-+    arg = stdenv.lib.optionalAttrs stdenv.isDarwin {
-       inherit (darwin) libiconv;
--    }
--  );
-+    };
-+    libgit2 = callPackage ../development/libraries/git2 arg;
-+    libgit2_0_25 = callPackage ../development/libraries/git2/0.25.nix arg;
-+  }) libgit2 libgit2_0_25;
- 
-   gle = callPackage ../development/libraries/gle { };
- 
+   Babel = buildPythonPackage (rec {
+     name = "Babel-2.3.4";
