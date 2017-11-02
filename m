@@ -1,76 +1,71 @@
 From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python.pkgs.h2: 2.5.1 -> 3.0.1
-Date: Thu, 02 Nov 2017 23:41:15 +0000
-Message-ID: <31165.patch.fd261eefbd99@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python.pkgs.kaitaistruct: 0.6 -> 0.7
+Date: Thu, 02 Nov 2017 23:41:16 +0000
+Message-ID: <31165.patch.206a3c765349@nixpkgs.nixlore.dev>
 In-Reply-To: <31165@nixpkgs.nixlore.dev>
 References: <31165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31165/commits/fd261eefbd99e7a4d3e5adc9cfa99a32d5b7ca7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31165/commits/206a3c7653491165f8947aab18361787a2521119
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/h2/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +---------------
- 2 files changed, 22 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/h2/default.nix
+ .../python-modules/kaitaistruct/default.nix    | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             | 16 +---------------
+ 2 files changed, 19 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/kaitaistruct/default.nix
 
-diff --git a/pkgs/development/python-modules/h2/default.nix b/pkgs/development/python-modules/h2/default.nix
+diff --git a/pkgs/development/python-modules/kaitaistruct/default.nix b/pkgs/development/python-modules/kaitaistruct/default.nix
 new file mode 100644
-index 000000000000..08cd1943eff6
+index 000000000000..c99619566175
 --- /dev/null
-+++ b/pkgs/development/python-modules/h2/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, enum34, hpack, hyperframe }:
++++ b/pkgs/development/python-modules/kaitaistruct/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, kaitaistruct, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "h2";
-+  version = "3.0.1";
++  pname = "kaitaistruct";
++  version = "0.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0r3f43r0v7sqgdjjg5ngw0dndk2v6cyd0jncpwya54m37y42z5mj";
++    sha256 = "19j3snmr0qbd48f7yd3cc21ffv13dahf8ys591dnalbhvnkar71i";
 +  };
 +
-+  propagatedBuildInputs = [ enum34 hpack hyperframe ];
-+
 +  meta = with stdenv.lib; {
-+    description = "HTTP/2 State-Machine based protocol implementation";
-+    homepage = "http://hyper.rtfd.org/";
++    description = "Kaitai Struct: runtime library for Python";
++    homepage = "https://github.com/kaitai-io/kaitai_struct_python_runtime";
 +    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fa5ee02f51cd..1e6101f0bbb8 100644
+index 1e6101f0bbb8..b2962dc84597 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11606,23 +11606,7 @@ in {
+@@ -13812,21 +13812,7 @@ in {
  
-   hyperframe = callPackage ../development/python-modules/hyperframe { };
+   pecan = callPackage ../development/python-modules/pecan { };
  
--  h2 = buildPythonPackage rec {
--    name = "h2-${version}";
--    version = "2.5.1";
+-  kaitaistruct = buildPythonPackage rec {
+-    name = "kaitaistruct-${version}";
+-    version = "0.6";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/h/h2/${name}.tar.gz";
--      sha256 = "0xhzm5vcfhdq3mihynwh4ljwi0r06lvzk3ypr0gmmbcp1x43ffb7";
+-      url = "mirror://pypi/k/kaitaistruct/${name}.tar.gz";
+-      sha256 = "0rwcrlz7f2bwmypqa38pag492bp71wp1bhz51hsaynjjyr9knr12";
 -    };
 -
--    propagatedBuildInputs = with self; [ enum34 hpack hyperframe ];
--
--    meta = {
--      description = "HTTP/2 State-Machine based protocol implementation";
--      homepage = "http://hyper.rtfd.org/";
+-    meta = with stdenv.lib; {
+-      description = "Kaitai Struct: runtime library for Python";
+-      homepage = "https://github.com/kaitai-io/kaitai_struct_python_runtime";
 -      license = licenses.mit;
 -    };
 -  };
-+  h2 = callPackage ../development/python-modules/h2 { };
++  kaitaistruct = callPackage ../development/python-modules/kaitaistruct { };
  
-   editorconfig = buildPythonPackage rec {
-     name = "EditorConfig-${version}";
+   Kajiki = buildPythonPackage rec {
+     name = "Kajiki-${version}";
