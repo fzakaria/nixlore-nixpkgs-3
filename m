@@ -2,14 +2,14 @@ From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pykde4: init at 4.14.3
 Date: Thu, 02 Nov 2017 06:05:24 +0000
-Message-ID: <30985.c341326263@nixpkgs.nixlore.dev>
+Message-ID: <30985.closed.1509602724@nixpkgs.nixlore.dev>
 In-Reply-To: <30985@nixpkgs.nixlore.dev>
 References: <30985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30985#issuecomment-341326263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30985
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to try fix DLFCN error for >= python3.6
+Closed without merging.
