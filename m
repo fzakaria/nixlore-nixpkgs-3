@@ -1,17 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pavucontrol-qt: use libsForQt5.callPackage
-Date: Thu, 02 Nov 2017 08:46:23 +0000
-Message-ID: <31009.c341354039@nixpkgs.nixlore.dev>
-In-Reply-To: <31009@nixpkgs.nixlore.dev>
-References: <31009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] security.sudo: introduce `package` option
+Date: Thu, 02 Nov 2017 09:09:09 +0000
+Message-ID: <30815.c341359336@nixpkgs.nixlore.dev>
+In-Reply-To: <30815@nixpkgs.nixlore.dev>
+References: <30815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31009#issuecomment-341354039
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30815#issuecomment-341359336
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg it seems that it uses the binary cache, so I suppose `libsFоrQt5.callPackage` is equivalent to plain `callPackage`.
-
-I suggest to keep it with `callPackage`, but expose the exact dependencies as arguments (original derivation requires qt5, not qtbase etc.)
+In the end you're right, packageOverrides should be used in that case. I've just seen this pattern several times now and thought this would be more convenient, but package overrides means less code to maintain :-)
