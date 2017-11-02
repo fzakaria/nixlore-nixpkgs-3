@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install python3.6-pelican-3.7.1 -- hash mismatch
-Date: Thu, 02 Nov 2017 14:36:46 +0000
-Message-ID: <31130.c341441452@nixpkgs.nixlore.dev>
-In-Reply-To: <31130@nixpkgs.nixlore.dev>
-References: <31130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-iris: 3.4.9 -> 3.6.1
+Date: Thu, 02 Nov 2017 14:46:45 +0000
+Message-ID: <31134.merged.1509634005@nixpkgs.nixlore.dev>
+In-Reply-To: <31134@nixpkgs.nixlore.dev>
+References: <31134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31130#issuecomment-341441452
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31134
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why this happens, but your nixpkgs are very old, please try to upgrade. It builds fine with the current nixpkgs.
+Merged into master as c5f4af0ba78c762b242fbc6ce02e8ab3fa923ca9.
