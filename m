@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mutt lacking useful default configuration for S/MIME and GnuPG
-Date: Thu, 02 Nov 2017 10:21:39 +0000
-Message-ID: <31102.c341377419@nixpkgs.nixlore.dev>
-In-Reply-To: <31102@nixpkgs.nixlore.dev>
-References: <31102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utox: 0.13.1 -> 0.16.1
+Date: Thu, 02 Nov 2017 10:25:23 +0000
+Message-ID: <31072.merged.1509618323@nixpkgs.nixlore.dev>
+In-Reply-To: <31072@nixpkgs.nixlore.dev>
+References: <31072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31102#issuecomment-341377419
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31072
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like adding options like `gpgSupport` but I don't think this needs to be configurable: it's already packaged in and enabling it should be harmless.
+Merged into master as c2bd98cc30ae435ce58847d77eb64ed88ab9aa69.
