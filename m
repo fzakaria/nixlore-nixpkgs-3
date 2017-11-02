@@ -1,27 +1,26 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "cruizh" <cruizh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn-auth-ldap: init at 2.0.3
-Date: Thu, 02 Nov 2017 18:25:48 +0000
-Message-ID: <31108.rc148621348@nixpkgs.nixlore.dev>
-In-Reply-To: <31108.rc148455989@nixpkgs.nixlore.dev>
-References: <31108@nixpkgs.nixlore.dev> <31108.rc148455989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 5.5.0.1 -> 8.10.76.2
+Date: Thu, 02 Nov 2017 18:29:16 +0000
+Message-ID: <31129.c341516622@nixpkgs.nixlore.dev>
+In-Reply-To: <31129@nixpkgs.nixlore.dev>
+References: <31129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31108#discussion_r148621348
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31129#issuecomment-341516622
+X-GitHub-Login: cruizh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openvpn/openvpn-auth-ldap.nix b/pkgs/tools/networking/openvpn/openvpn-auth-ldap.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "LDAP authentication plugin for OpenVPN";
-> +    homepage = https://github.com/threerings/openvpn-auth-ldap;
-> +    license = [
-> +      licenses.asl20
-> +      licenses.bsd3
-> +    ];
+>1. We do not merge to stable without first merging to master.
 
-Sure, I will add myself to the maintainers line.
+Sorry, this was my first time submitting changes and I found [the manual](https://nixos.org/nixpkgs/manual/#chap-submitting-changes) a bit confusing, suggesting I edit off the release branch (and then obviously rebasing to master is a mess). Furthermore, the [CONTRUBTING](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) document did not specify which branch to pull request. Still, point taken. This change (if wanted) should be merged to master instead.
+
+>2. We do not upgrade stable without good reason. Why do you want it upgraded? Skype 5 seems to work fine.
+>3. Currently skypeforlinux 8 will require a lot of effort to maintain because they delete old minor versions as soon as they release new ones, and they change 8 much more often than 5.
+
+Fair enough.
+
+>One thing we could definitely do is merge skypeforlinux 8 into master under a new attribute skypeforlinux8 if either its name is not skypeforlinux-${version}, or it is adjusted with lowPrio.
+
+This would be an interesting solution, but I feel I do not have the knowledge to properly discuss it.
