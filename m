@@ -1,19 +1,17 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Thu, 02 Nov 2017 21:15:45 +0000
-Message-ID: <31150.c341560507@nixpkgs.nixlore.dev>
-In-Reply-To: <31150@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev>
+Subject: Re: Radeon no longer works
+Date: Thu, 02 Nov 2017 21:19:15 +0000
+Message-ID: <31154.c341561386@nixpkgs.nixlore.dev>
+In-Reply-To: <31154@nixpkgs.nixlore.dev>
+References: <31154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-341560507
-X-GitHub-Login: nyarly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31154#issuecomment-341561386
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Take this for what it's worth, updating https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.md is probably the right place. (I wasn't aware that markdown was an option when I updated the ruby.xml sibling document...)
+This is probably related to @vcunat's mesa upgrade to 17.1.10 in a7dbf725257b82e65a5b54bbd902a184e80e2ade, and I guess it's the same bug as #30188, which was fixed by upgrading to 17.2.2 in #30196.
 
-You can both make it clearer where mkRustCrate lives viz-a-viz the existing alternatives, and explain how to use it.
-
-It couldn't hurt to include a use of mkRustCrate in the PR as an example.
+I think we need to backport the 17.2.2 upgrade as well then..
