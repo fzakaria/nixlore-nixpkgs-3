@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghost: init at 0.11.9
-Date: Wed, 01 Nov 2017 01:37:32 +0000
-Message-ID: <24936.closed.1509500252@nixpkgs.nixlore.dev>
-In-Reply-To: <24936@nixpkgs.nixlore.dev>
-References: <24936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Introducing mkRustCrate
+Date: Thu, 02 Nov 2017 10:06:05 +0000
+Message-ID: <24991.c341373759@nixpkgs.nixlore.dev>
+In-Reply-To: <24991@nixpkgs.nixlore.dev>
+References: <24991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24936
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991#issuecomment-341373759
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can I do anything more to get this PR to be merged?
