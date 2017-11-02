@@ -1,17 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libgit2: 0.25.1 -> 0.26.0
-Date: Thu, 02 Nov 2017 14:14:27 +0000
-Message-ID: <31119.r73800710@nixpkgs.nixlore.dev>
-In-Reply-To: <31119@nixpkgs.nixlore.dev>
-References: <31119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] armv7l-linux: add a beagleboard.org kernel + platform.
+Date: Thu, 02 Nov 2017 14:22:49 +0000
+Message-ID: <31110.rc148546662@nixpkgs.nixlore.dev>
+In-Reply-To: <31110.patch.e2349d2e997f@nixpkgs.nixlore.dev>
+References: <31110@nixpkgs.nixlore.dev> <31110.patch.e2349d2e997f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31119#pullrequestreview-73800710
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31110#discussion_r148546662
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/kernel/linux-beagleboard.nix b/pkgs/os-specific/linux/kernel/linux-beagleboard.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = "linux";
+> +    rev = "${version}";
+> +    sha256 = "1kzbbaqmzgvfls1v9jir2ck9vcdd774mq474vhr5x6dqjnnb5kg9";
+> +  };
+> +
+> +  kernelPatches = args.kernelPatches;
+> +
+> +  features.iwlwifi = true;
 
-v0.26.0 has a [breaking change](https://github.com/libgit2/libgit2/releases/tag/v0.26.0) that requires `gnome3.libgit2-glib` to be updated too, or it fails to build.
+I think this `features` section needs to be:
+````
+  features = {
+    efiBootStub = false;
+  } // (args.features or {});
+````
+if `CONFIG_EFI_STUB` is not enabled, or dropped if not (since the default is 'true'). This was changed in commit 8525b78d054ac7ef2c43057d54403846b2d07ccc
