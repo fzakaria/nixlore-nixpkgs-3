@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot: 2.5.2 -> 2.7.2
-Date: Thu, 02 Nov 2017 09:10:05 +0000
-Message-ID: <31087.merged.1509613805@nixpkgs.nixlore.dev>
-In-Reply-To: <31087@nixpkgs.nixlore.dev>
-References: <31087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utox: 0.13.1 -> 0.16.1
+Date: Thu, 02 Nov 2017 09:11:03 +0000
+Message-ID: <31072.rc148474186@nixpkgs.nixlore.dev>
+In-Reply-To: <31072.rc148439068@nixpkgs.nixlore.dev>
+References: <31072@nixpkgs.nixlore.dev> <31072.rc148439068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31072#discussion_r148474186
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbb0b8eaafe8f5ec7903aa81186397deeedb1ac8.
+> diff --git a/pkgs/applications/networking/instant-messengers/utox/default.nix b/pkgs/applications/networking/instant-messengers/utox/default.nix
+> @@ -1,22 +1,22 @@
+> [...]
+> +    sha256 = "0ak10925v67yaga2pw9yzp0xkb5j1181srfjdyqpd29v8mi9j828";
+>    };
+>  
+>    buildInputs = [
+>      libtoxcore dbus libvpx libX11 openal freetype
+>      libv4l libXrender fontconfig libXext libXft filter-audio
+> -    libsodium
+> +    libsodium libopus check
+
+I think `checkInputs` only exists in `buildPythonPackage`.
