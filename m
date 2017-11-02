@@ -1,47 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] kafka: Remove 0.8
-Date: Thu, 02 Nov 2017 19:14:14 +0000
-Message-ID: <31146.patch.30d4deccbdf4@nixpkgs.nixlore.dev>
-In-Reply-To: <31146@nixpkgs.nixlore.dev>
-References: <31146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Upgrade OpenSSL for CVE-2017-3732, CVE-2017-3193
+Date: Thu, 02 Nov 2017 19:14:31 +0000
+Message-ID: <31147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31146/commits/30d4deccbdf4b1d9083f9db6a7fa953dda3b678d
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31147
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/apache-kafka/default.nix | 5 -----
- pkgs/top-level/all-packages.nix       | 1 -
- 2 files changed, 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index 54784f6ff310..152e60455746 100644
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -3,11 +3,6 @@
- 
- let
-   versionMap = {
--    "0.8" = {
--      kafkaVersion = "0.8.2.2";
--      scalaVersion = "2.10";
--      sha256 = "1azccf1k0nr8y1sfpjgqf9swyp87ypvgva68ci4kczwcx1z9d89v";
--    };
-     "0.9" = {
-       kafkaVersion = "0.9.0.1";
-       scalaVersion = "2.11";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fd96ade2f30c..085792f5394a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6860,7 +6860,6 @@ with pkgs;
-   apacheAnt = callPackage ../development/tools/build-managers/apache-ant { };
- 
-   apacheKafka = apacheKafka_1_0;
--  apacheKafka_0_8 = callPackage ../servers/apache-kafka { majorVersion = "0.8"; };
-   apacheKafka_0_9 = callPackage ../servers/apache-kafka { majorVersion = "0.9"; };
-   apacheKafka_0_10 = callPackage ../servers/apache-kafka { majorVersion = "0.10"; };
-   apacheKafka_0_11 = callPackage ../servers/apache-kafka { majorVersion = "0.11"; };
+Closes https://github.com/NixOS/nixpkgs/issues/31144
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31147
+base-commit: 4d7c34fb337f1845d3c5a9804e70e17ed5a8f996
