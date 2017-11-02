@@ -1,17 +1,27 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE - no audio devices listed
-Date: Thu, 02 Nov 2017 09:25:41 +0000
-Message-ID: <29056.c341363433@nixpkgs.nixlore.dev>
-In-Reply-To: <29056@nixpkgs.nixlore.dev>
-References: <29056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC/RDY] kernelmptcp: 0.91.3 -> 0.92.1
+Date: Thu, 02 Nov 2017 11:14:43 +0000
+Message-ID: <29226.rc148502089@nixpkgs.nixlore.dev>
+In-Reply-To: <29226.rc148464097@nixpkgs.nixlore.dev>
+References: <29226@nixpkgs.nixlore.dev> <29226.rc148464097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29056#issuecomment-341363433
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#discussion_r148502089
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my current config - using Nixos Unstable channel right now becuase it was updated more recent than Nixos Unstable Small
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12161,11 +12161,12 @@ with pkgs;
+> [...]
+>    };
+>  
+> +  # linux mptcp is based on the 4.4 kernel
+>    linux_mptcp = callPackage ../os-specific/linux/kernel/linux-mptcp.nix {
+>      kernelPatches =
+>        [ kernelPatches.bridge_stp_helper
+>          kernelPatches.p9_fixes
+> -        kernelPatches.DCCP_double_free_vulnerability_CVE-2017-6074
 
-https://github.com/sjau/nixos/blob/master/configuration.nix
+it is already removed from pkgs/os-specific/linux/kernel/patches.nix I believe
