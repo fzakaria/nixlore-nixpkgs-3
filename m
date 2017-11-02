@@ -1,39 +1,21 @@
-From: "John Boehr" <jbboehr@gmail.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.apcu: 5.1.2 -> 5.1.8 and enable tests
-Date: Thu, 02 Nov 2017 20:22:46 +0000
-Message-ID: <31153.patch.3c74fcf6bf84@nixpkgs.nixlore.dev>
-In-Reply-To: <31153@nixpkgs.nixlore.dev>
-References: <31153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Thu, 02 Nov 2017 20:24:33 +0000
+Message-ID: <31150.c341547096@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31153/commits/3c74fcf6bf84b515f0b20f08d417caeae32bfb53
-X-GitHub-Login: jbboehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-341547096
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #30734 - 5.1.2 segfaults
----
- pkgs/top-level/php-packages.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+I'd love documentation (at least hints?) on two things:
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 960de37332f6..7e12d817e17b 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -18,9 +18,13 @@ let
-   };
- 
-   apcu51 = assert isPhp7; buildPecl {
--    name = "apcu-5.1.2";
-+    name = "apcu-5.1.8";
- 
--    sha256 = "0r5pfbjbmdj46h20jm3iqmy969qd27ajyf0phjhgykv6j0cqjlgd";
-+    sha256 = "01dfbf0245d8cc0f51ba16467a60b5fad08e30b28df7846e0dd213da1143ecce";
-+
-+    doCheck = true;
-+    checkTarget = "test";
-+    checkFlagsArray = ["REPORT_EXIT_STATUS=1" "NO_INTERACTION=1"];
-   };
- 
-   ast = assert isPhp7; buildPecl {
+- How I can add documentation for this into the manual, if appropriate.
+
+- This feature can allow us to maintain a "nix mirror" of crates.io. This would be useful because some crates depend on external libraries, and nix could provide an even better UX than cargo by including those automatically.
+
+- On the same line, how useful would it be to have a tool called for instance "carnix", that could be used to build and run packages just like cargo, but by calling nix-build?
