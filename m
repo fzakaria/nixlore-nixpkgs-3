@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "garry-cairns" <garry-cairns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC/RDY] kernelmptcp: 0.91.3 -> 0.92.1
-Date: Thu, 02 Nov 2017 12:21:57 +0000
-Message-ID: <29226.rc148515763@nixpkgs.nixlore.dev>
-In-Reply-To: <29226.rc148464097@nixpkgs.nixlore.dev>
-References: <29226@nixpkgs.nixlore.dev> <29226.rc148464097@nixpkgs.nixlore.dev>
+Subject: Re: KDE - no audio devices listed
+Date: Thu, 02 Nov 2017 13:07:28 +0000
+Message-ID: <29056.c341415164@nixpkgs.nixlore.dev>
+In-Reply-To: <29056@nixpkgs.nixlore.dev>
+References: <29056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29226#discussion_r148515763
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29056#issuecomment-341415164
+X-GitHub-Login: garry-cairns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12161,11 +12161,12 @@ with pkgs;
-> [...]
->    };
->  
-> +  # linux mptcp is based on the 4.4 kernel
->    linux_mptcp = callPackage ../os-specific/linux/kernel/linux-mptcp.nix {
->      kernelPatches =
->        [ kernelPatches.bridge_stp_helper
->          kernelPatches.p9_fixes
-> -        kernelPatches.DCCP_double_free_vulnerability_CVE-2017-6074
-
-no pb thanks for merging
+Hmm. Nothing jumping out at me there. I think this is a separate issue so I'll raise it as one.
