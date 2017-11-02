@@ -1,34 +1,38 @@
-From: "DiThi" <DiThi@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: htop graphs are garbled in Konsole
-Date: Thu, 02 Nov 2017 13:53:07 +0000
-Message-ID: <31131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix source root locations.
+Date: Thu, 02 Nov 2017 13:55:10 +0000
+Message-ID: <31132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31131
-X-GitHub-Login: DiThi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31132
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+These have changed following commit https://github.com/NixOS/nixpkgs/commit/c3255fe8ec326d2c8fe9462d49ed83aa64d3e68f.
 
-![image](https://user-images.githubusercontent.com/1127198/32329350-1daa40f8-bfdd-11e7-8d15-4443cbef3997.png)
+See also:
 
-### Steps to reproduce
+- https://github.com/NixOS/nixpkgs/pull/31004
+- https://github.com/NixOS/nixpkgs/pull/31106
 
-* Open Konsole (stand alone app or in a kpart such as yakuake)
-* Run htop
+###### Motivation for this change
 
-Result is bad with low CPU load, it's even worse with high load.
+###### Things done
 
-Using font Inconsolata (probably not related, after updating it had a variable width font)
-
-## Technical details
-
-* System: 18.03pre118631.66b63d2f5a (Impala)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: 18.03pre119086.737b466031
-* Sandboxing enabled: no
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31131
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31132
+base-commit: 7f921735e76076196a93fa55c234a6f1d01534a9
