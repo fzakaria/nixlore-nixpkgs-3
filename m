@@ -1,36 +1,29 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/40] lxqt-policykit: 0.11.1 -> 0.12.0
-Date: Thu, 02 Nov 2017 02:25:54 +0000
-Message-ID: <31115.patch.644938aee91e@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/40] lxqt-powermanagement: 0.11.1 -> 0.12.0
+Date: Thu, 02 Nov 2017 02:25:55 +0000
+Message-ID: <31115.patch.f50e270076fd@nixpkgs.nixlore.dev>
 In-Reply-To: <31115@nixpkgs.nixlore.dev>
 References: <31115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/644938aee91e0683bcc12eec4a98848b63cfd790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31115/commits/f50e270076fd2cdd9f07d343408e499b223fe5c4
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/core/lxqt-policykit/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../lxqt/core/lxqt-powermanagement/default.nix        | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/core/lxqt-policykit/default.nix b/pkgs/desktops/lxqt/core/lxqt-policykit/default.nix
-index bdcc0a4d606e..fca6a9ff1f61 100644
---- a/pkgs/desktops/lxqt/core/lxqt-policykit/default.nix
-+++ b/pkgs/desktops/lxqt/core/lxqt-policykit/default.nix
-@@ -1,19 +1,19 @@
- {
-   stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt-build-tools,
-   qtbase, qttools, qtx11extras, qtsvg, polkit-qt, kwindowsystem, liblxqt,
--  libqtxdg,
-+  libqtxdg, pcre
- }:
- 
+diff --git a/pkgs/desktops/lxqt/core/lxqt-powermanagement/default.nix b/pkgs/desktops/lxqt/core/lxqt-powermanagement/default.nix
+index d3793a9d9286..e5012abed6a4 100644
+--- a/pkgs/desktops/lxqt/core/lxqt-powermanagement/default.nix
++++ b/pkgs/desktops/lxqt/core/lxqt-powermanagement/default.nix
+@@ -3,13 +3,13 @@
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "lxqt-policykit";
+   pname = "lxqt-powermanagement";
 -  version = "0.11.1";
 +  version = "0.12.0";
  
@@ -39,17 +32,12 @@ index bdcc0a4d606e..fca6a9ff1f61 100644
      owner = "lxde";
      repo = pname;
      rev = version;
--    sha256 = "0sf8wj152z1xid1i2x5g1zpgh7lwq8f0rbrk3r9shyksxqcj2d8p";
-+    sha256 = "1hxz5bxxi118g255aqb3da767va0wd25y671lk2w9r1641j8zf2d";
+-    sha256 = "0rcjq20ap6kc3m1f2glb8c62qhsx8qh0rkzlj3rykdj6n4hc0x79";
++    sha256 = "1fxklxmvjaykdpf0nj6cpgwx4yf52087g25k1zdak9n0l9n7hm8d";
    };
  
    nativeBuildInputs = [
-@@ -31,10 +31,16 @@ stdenv.mkDerivation rec {
-     kwindowsystem
-     liblxqt
-     libqtxdg
-+    pcre
-   ];
+@@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
  
    cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
  
@@ -59,5 +47,5 @@ index bdcc0a4d606e..fca6a9ff1f61 100644
 +  '';
 +
    meta = with stdenv.lib; {
-     description = "The LXQt PolicyKit agent";
-     homepage = https://github.com/lxde/lxqt-policykit;
+     description = "Power management module for LXQt";
+     homepage = https://github.com/lxde/lxqt-powermanagement;
