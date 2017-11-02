@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Asymptote runtime problem in "three" module
-Date: Thu, 02 Nov 2017 09:30:00 +0000
-Message-ID: <31097.c341364483@nixpkgs.nixlore.dev>
-In-Reply-To: <31097@nixpkgs.nixlore.dev>
-References: <31097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utox: 0.13.1 -> 0.16.1
+Date: Thu, 02 Nov 2017 09:33:01 +0000
+Message-ID: <31072.rc148479169@nixpkgs.nixlore.dev>
+In-Reply-To: <31072.rc148439068@nixpkgs.nixlore.dev>
+References: <31072@nixpkgs.nixlore.dev> <31072.rc148439068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31097#issuecomment-341364483
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31072#discussion_r148479169
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, what happens if you run `nix-shell --pure -p asymptote --run "LD_PRELOAD=/run/opengl-drive/lib/libGL.so asy -vv test.asy"` ?
+> diff --git a/pkgs/applications/networking/instant-messengers/utox/default.nix b/pkgs/applications/networking/instant-messengers/utox/default.nix
+> @@ -1,22 +1,22 @@
+> [...]
+> +    sha256 = "0ak10925v67yaga2pw9yzp0xkb5j1181srfjdyqpd29v8mi9j828";
+>    };
+>  
+>    buildInputs = [
+>      libtoxcore dbus libvpx libX11 openal freetype
+>      libv4l libXrender fontconfig libXext libXft filter-audio
+> -    libsodium
+> +    libsodium libopus check
+
+I think you're right @Mic92  - always nice to learn something new.
+
+In that case it should be ```nativeBuildInputs```.
