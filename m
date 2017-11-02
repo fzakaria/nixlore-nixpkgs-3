@@ -1,13 +1,13 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services.xserver: assert that either desktop- or window manager is not "none"
-Date: Thu, 02 Nov 2017 19:24:40 +0000
-Message-ID: <30517.rc148635822@nixpkgs.nixlore.dev>
-In-Reply-To: <30517.patch.2752358e8a69@nixpkgs.nixlore.dev>
-References: <30517@nixpkgs.nixlore.dev> <30517.patch.2752358e8a69@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2017 20:50:44 +0000
+Message-ID: <30517.rc148655874@nixpkgs.nixlore.dev>
+In-Reply-To: <30517.rc148635822@nixpkgs.nixlore.dev>
+References: <30517@nixpkgs.nixlore.dev> <30517.rc148635822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30517#discussion_r148635822
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30517#discussion_r148655874
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +      { assertion = cfg.desktopManager.default == "none" && cfg.windowManager.default == "none" -> cfg.plainX;
 > +        message = "Either the desktop manager or the window manager shouldn't be `none`!";
 
-The best error message is the error message which let you fix the issue which is being reported.
-This message should include some hint to fix the configuration.
+agreed. Added another sentence which mentions the `plainX` option ...
