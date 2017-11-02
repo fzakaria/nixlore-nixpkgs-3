@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Asymptote runtime problem in "three" module
-Date: Thu, 02 Nov 2017 08:32:54 +0000
-Message-ID: <31097.c341351067@nixpkgs.nixlore.dev>
-In-Reply-To: <31097@nixpkgs.nixlore.dev>
-References: <31097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hardlink: 2012.9.3ec908d539 --> 1.3-4
+Date: Thu, 02 Nov 2017 08:34:30 +0000
+Message-ID: <31091.merged.1509611670@nixpkgs.nixlore.dev>
+In-Reply-To: <31091@nixpkgs.nixlore.dev>
+References: <31091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31097#issuecomment-341351067
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31091
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does `ls -l /run/opengl-driver/lib` really point to `*nvidia-libs*`?
+Merged into master as 455ab9ff51f05a13a748af6bacdca40f6b8d6abc.
