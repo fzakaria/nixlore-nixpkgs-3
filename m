@@ -1,22 +1,36 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] armv7l-linux: add a beagleboard.org kernel + platform.
-Date: Fri, 03 Nov 2017 13:22:36 +0000
-Message-ID: <31110.c341701581@nixpkgs.nixlore.dev>
-In-Reply-To: <31110@nixpkgs.nixlore.dev>
-References: <31110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xarchiver: 0.5.4.7 -> 0.5.4.12
+Date: Fri, 03 Nov 2017 13:31:46 +0000
+Message-ID: <31186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31110#issuecomment-341701581
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31186
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, you could just update the `beaglebone` in-place.
+###### Motivation for this change
 
-On my TODO list is to eventually figure out a way to move the platform-specific defconfig names to the kernel expressions themselves (i.e. `linux-rpi.nix', `linux-beagleboard.nix`) so that you don't need to do both:
-````
-    nixpkgs.config.platform = lib.systems.platforms.raspberrypi2;
-    boot.kernelPackages = pkgs.linuxPackages_rpi;
-````
-... because typically if you specify only one of those lines, the end result is something unexpected.
+Update xarchiver to the last version
+  - Fix github url
+  - Add libxslt dependency
+  - Gtk2 -> Gtk3
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31186
+base-commit: 9a1534496a0f2d8c6f10ebe7e4c75970d77ef28d
