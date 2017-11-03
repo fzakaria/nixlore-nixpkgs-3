@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "hdonnay" <hdonnay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan: allow configuring enabled plugins
-Date: Thu, 02 Nov 2017 13:44:03 +0000
-Message-ID: <29662.closed.1509630243@nixpkgs.nixlore.dev>
-In-Reply-To: <29662@nixpkgs.nixlore.dev>
-References: <29662@nixpkgs.nixlore.dev>
+Subject: Re: A GNOME Shell extension breaks GNOME Shell
+Date: Fri, 03 Nov 2017 02:37:53 +0000
+Message-ID: <30022.c341610684@nixpkgs.nixlore.dev>
+In-Reply-To: <30022@nixpkgs.nixlore.dev>
+References: <30022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29662
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30022#issuecomment-341610684
+X-GitHub-Login: hdonnay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`gsd-datetime` also segfaults on my system after upgrade to 17.09
