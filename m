@@ -1,33 +1,30 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snes9x-gtk: fix build
-Date: Fri, 03 Nov 2017 14:31:26 +0000
-Message-ID: <31191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snes9x-gtk: fix build
+Date: Fri, 03 Nov 2017 14:31:27 +0000
+Message-ID: <31191.patch.1f379ed3a7d5@nixpkgs.nixlore.dev>
+In-Reply-To: <31191@nixpkgs.nixlore.dev>
+References: <31191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31191/commits/1f379ed3a7d5dd79e8e9a8e7f762f59f1499cb63
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[It doesn't build anymore](https://hydra.nixos.org/build/63378362).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/snes9x-gtk/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31191
-base-commit: 74260a4922e678348eac91f4aa5767a3f5a039a4
+diff --git a/pkgs/misc/emulators/snes9x-gtk/default.nix b/pkgs/misc/emulators/snes9x-gtk/default.nix
+index f2d3abc0de3b..6be60526eb66 100644
+--- a/pkgs/misc/emulators/snes9x-gtk/default.nix
++++ b/pkgs/misc/emulators/snes9x-gtk/default.nix
+@@ -14,7 +14,6 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook intltool pkgconfig ];
+ 
+-  sourceRoot = "snes9x-${version}-src";
+   preAutoreconf = "cd gtk; intltoolize";  
+     
+   buildInputs = [ SDL zlib gtk2 libxml2 libXv ];
