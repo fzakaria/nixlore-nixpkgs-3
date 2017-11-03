@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] [wip] Various GNOME 3.26 libraries: update
-Date: Fri, 03 Nov 2017 22:51:21 +0000
-Message-ID: <30371.c341846323@nixpkgs.nixlore.dev>
-In-Reply-To: <30371@nixpkgs.nixlore.dev>
-References: <30371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] Update to Mariadb 10.2
+Date: Fri, 03 Nov 2017 22:54:32 +0000
+Message-ID: <30546.c341846848@nixpkgs.nixlore.dev>
+In-Reply-To: <30546@nixpkgs.nixlore.dev>
+References: <30546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371#issuecomment-341846323
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30546#issuecomment-341846848
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej Sorry, I misremembered.
-
-Anyway, thanks for letting me know, I dropped the git related commits.
+@nixborg build
