@@ -1,36 +1,46 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xarchiver: 0.5.4.7 -> 0.5.4.12
-Date: Fri, 03 Nov 2017 13:31:46 +0000
-Message-ID: <31186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xarchiver: 0.5.4.7 -> 0.5.4.12 - Fix github url - Add libxslt dependency - Gtk2 -> Gtk3
+Date: Fri, 03 Nov 2017 13:31:47 +0000
+Message-ID: <31186.patch.8ee4a3648ff1@nixpkgs.nixlore.dev>
+In-Reply-To: <31186@nixpkgs.nixlore.dev>
+References: <31186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31186/commits/8ee4a3648ff1464c8027bcb893bc867a507ab26b
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update xarchiver to the last version
-  - Fix github url
-  - Add libxslt dependency
-  - Gtk2 -> Gtk3
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/archivers/xarchiver/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31186
-base-commit: 9a1534496a0f2d8c6f10ebe7e4c75970d77ef28d
+diff --git a/pkgs/tools/archivers/xarchiver/default.nix b/pkgs/tools/archivers/xarchiver/default.nix
+index a257ece48773..1c8d8367793a 100644
+--- a/pkgs/tools/archivers/xarchiver/default.nix
++++ b/pkgs/tools/archivers/xarchiver/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, fetchFromGitHub, gtk2, pkgconfig, intltool }:
++{ stdenv, fetchFromGitHub, gtk3, pkgconfig, intltool, libxslt }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.5.4.7";
++  version = "0.5.4.12";
+   name = "xarchiver-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "ib";
+     repo = "xarchiver";
+-    rev = "${name}";
+-    sha256 = "0w9lx8d8r50j48qfhn2r0dlcnwy3pjyy6xjvgpr0qagy5l1q1qj4";
++    rev = "${version}";
++    sha256 = "13d8slcx3frz0dhl1w4llj7001n57cjjb8r7dlaw5qacaas3xfwi";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ gtk2 intltool ];
++  buildInputs = [ gtk3 intltool libxslt ];
+ 
+   meta = {
+     description = "GTK+ frontend to 7z,zip,rar,tar,bzip2, gzip,arj, lha, rpm and deb (open and extract only)";
