@@ -1,15 +1,17 @@
-From: "1pakch" <1pakch@users.noreply.github.com>
+From: "hdonnay" <hdonnay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google Compute Engine image fails to fetch SSH keys
-Date: Tue, 31 Oct 2017 14:30:33 +0000
-Message-ID: <24273.c340780082@nixpkgs.nixlore.dev>
-In-Reply-To: <24273@nixpkgs.nixlore.dev>
-References: <24273@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 3 does not start with SDDM
+Date: Fri, 03 Nov 2017 03:00:24 +0000
+Message-ID: <24298.c341612904@nixpkgs.nixlore.dev>
+In-Reply-To: <24298@nixpkgs.nixlore.dev>
+References: <24298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24273#issuecomment-340780082
-X-GitHub-Login: 1pakch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24298#issuecomment-341612904
+X-GitHub-Login: hdonnay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here. Google provides the [account daemon](https://github.com/GoogleCloudPlatform/compute-image-packages#accounts) in its [compute-image-packages](https://github.com/GoogleCloudPlatform/compute-image-packages) and it would be great to get it working under NixOS.
+`gsd-datetime` segfaults, which causes `gnome-session` to bail out, if you have automatic timezone management enabled. This can be undone via grubbing around with `dconf` on a tty: `dconf reset /org/gnome/desktop/datetime/automatic-timezone` (see #30022)
+
+Any attempts by gnome to deal with user accounts seem to be broken on my system, as gdm lists nothing and the user control widget segfaults.
