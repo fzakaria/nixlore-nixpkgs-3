@@ -1,15 +1,49 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "joncfoo" <joncfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl-unix-socket: fix build
-Date: Fri, 03 Nov 2017 15:25:48 +0000
-Message-ID: <31195.merged.1509722748@nixpkgs.nixlore.dev>
-In-Reply-To: <31195@nixpkgs.nixlore.dev>
-References: <31195@nixpkgs.nixlore.dev>
+Subject: nix-shell command example in python docs is wrong
+Date: Fri, 03 Nov 2017 15:30:21 +0000
+Message-ID: <31196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31195
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31196
+X-GitHub-Login: joncfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f85fc52b8c65cf47d9d7f62b7791a3235b38abf.
+## Issue description
+
+The following example in the python docs does not work since `-i` on the second line is supposed to be the interpreter and `-p` is for the packages:
+
+```
+#! /usr/bin/env nix-shell
+#! nix-shell -i 'python3.withPackages(ps: [ps.numpy])'
+
+import numpy
+
+print(numpy.__version__)
+```
+
+The fix is simply:
+
+```
+#! /usr/bin/env nix-shell
+#! nix-shell -i python3 -p 'python3.withPackages(ps: [ps.numpy])'
+
+import numpy
+
+print(numpy.__version__)
+```
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+* System: 18.03pre118631.66b63d2f5a
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: 18.03pre118631.66b63d2f5a
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31196
