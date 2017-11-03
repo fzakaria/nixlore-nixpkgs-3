@@ -1,23 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-instrumentation: take DISPLAY from system-config
-Date: Fri, 03 Nov 2017 19:01:46 +0000
-Message-ID: <31198.rc148869192@nixpkgs.nixlore.dev>
-In-Reply-To: <31198.patch.4531ec59551f@nixpkgs.nixlore.dev>
-References: <31198@nixpkgs.nixlore.dev> <31198.patch.4531ec59551f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] abiword: 3.0.1 -> 3.0.2
+Date: Fri, 03 Nov 2017 19:03:39 +0000
+Message-ID: <31194.c341797973@nixpkgs.nixlore.dev>
+In-Reply-To: <31194@nixpkgs.nixlore.dev>
+References: <31194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31198#discussion_r148869192
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31194#issuecomment-341797973
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
-> @@ -28,7 +28,7 @@ let kernel = config.boot.kernelPackages.kernel; in
->            ''
->              export USER=root
->              export HOME=/root
-> -            export DISPLAY=:0.0
-> +            export DISPLAY=:${toString config.services.xserver.display}
+There is a conflict between:
 
-This breaks the sddm test: `nixos/tests/sddm.nix`
+```
+    (fetchurl {
+      url = https://bugzilla.abisource.com/attachment.cgi?id=5860;
+      sha256 = "02p8kz02xm1197zcpzjs010mna9hxsbq5lwgxr8b7qhh9yxja7al";
+    })
+```
+
+and
+
+```
+    (fetchurl {
+      url = https://bugzilla.abisource.com/attachment.cgi?id=5837;
+      sha256 = "15j4ysms56bb7zs01bqdin9n9jiax0k5q17r9915hvvx2x559wh5";
+    })
+```
+
+It would be the best to use 5860 as is and place the modified smaller one to the repo.
