@@ -1,36 +1,63 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [WIP] Python language server provider
-Date: Fri, 03 Nov 2017 10:57:52 +0000
-Message-ID: <31180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] json-rpc:init at 1.10.8
+Date: Fri, 03 Nov 2017 10:57:53 +0000
+Message-ID: <31180.patch.d3c14603d091@nixpkgs.nixlore.dev>
+In-Reply-To: <31180@nixpkgs.nixlore.dev>
+References: <31180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31180/commits/d3c14603d091a9ccfa86443c6808cc5979f1701d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-LSP (Language Service Protocol) is the current big thing in IDEs  https://langserver.org/ .
-You can try on vim with for instance https://github.com/autozimu/LanguageClient-neovim .
-
-This should work (the pyls binary is made available) but needs some cleaning.
-I have a few other PRs I would like to clean first so feel free to takeover. I opened the PR to prevent duplicate work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/json-rpc/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/json-rpc/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31180
-base-commit: 50bbc56b0bd87715bc17230365fe5eb441bfac68
+diff --git a/pkgs/development/python-modules/json-rpc/default.nix b/pkgs/development/python-modules/json-rpc/default.nix
+new file mode 100644
+index 000000000000..84238fff3310
+--- /dev/null
++++ b/pkgs/development/python-modules/json-rpc/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, nose
++, mock
++}:
++buildPythonPackage rec {
++
++  pname = "json-rpc";
++  version = "1.10.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1dfk8v2bcl0fjjyzbbqr0bybkqzngqa1ra8f40dyrshjsfc4mw11";
++  };
++
++  checkInputs = [ nose mock ];
++
++  meta = with stdenv.lib; {
++    homepage = http://github.com/pavlov99/json-rpc;
++    description = "JSON-RPC2.0 and JSON-RPC1.0 transport specification implementation";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7868f7d7ff06..e5b08e9b6958 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3267,6 +3267,8 @@ in {
+     };
+   };
+ 
++  json-rpc = callPackage ../development/python-modules/json-rpc {};
++
+   jsonrpclib = buildPythonPackage rec {
+     name = "jsonrpclib-${version}";
+     version = "0.1.7";
