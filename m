@@ -1,44 +1,53 @@
-From: "ylwghst" <ylwghst@users.noreply.github.com>
+From: "Yellow Ghost" <ylwghst@onionmail.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] abiword: 3.0.1 -> 3.0.2
-Date: Fri, 03 Nov 2017 14:44:18 +0000
-Message-ID: <31194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] abiword: 3.0.1 -> 3.0.2
+Date: Fri, 03 Nov 2017 14:44:19 +0000
+Message-ID: <31194.patch.cc95949080a1@nixpkgs.nixlore.dev>
+In-Reply-To: <31194@nixpkgs.nixlore.dev>
+References: <31194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31194/commits/cc95949080a1a3ef8c1488db28bb1b28939f7c7e
 X-GitHub-Login: ylwghst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Two bugs both in 3.0.1 and 3.0.2 makes Abiword unusable.
-Raising to 3.0.2 and appending fix patch.
-
-**Bug 13791**
-Bug description: constant redraw flicker when document not empty
-Bug report: https://bugzilla.abisource.com/show_bug.cgi?id=13791
-Patch source: https://bugzilla.abisource.com/attachment.cgi?id=5860
-
-**Bug 13815**
-Bug description: Document view is black
-Bug report: https://bugzilla.abisource.com/show_bug.cgi?id=13815
-Patch source: https://bugzilla.abisource.com/attachment.cgi?id=5837
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [+] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [+] Tested execution of all binary files (usually in `./result/bin/`)
-- [+] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/abiword/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31194
-base-commit: 74260a4922e678348eac91f4aa5767a3f5a039a4
+diff --git a/pkgs/applications/office/abiword/default.nix b/pkgs/applications/office/abiword/default.nix
+index 18ece7a74019..ca7847430d6a 100644
+--- a/pkgs/applications/office/abiword/default.nix
++++ b/pkgs/applications/office/abiword/default.nix
+@@ -5,15 +5,19 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "abiword-${version}";
+-  version = "3.0.1";
++  version = "3.0.2";
+ 
+   src = fetchurl {
+-    url = "http://www.abisource.org/downloads/abiword/${version}/source/${name}.tar.gz";
+-    sha256 = "1ik591rx15nn3n1297cwykl8wvrlgj78i528id9wbidgy3xzd570";
++    url = "http://www.abisource.com/downloads/abiword/${version}/source/${name}.tar.gz";
++    sha256 = "08imry821g81apdwym3gcs4nss0l9j5blqk31j5rv602zmcd9gxg";
+   };
+ 
+   enableParallelBuilding = true;
+ 
++  patches = [
++  (fetchurl { url = https://gist.githubusercontent.com/ylwghst/f65fef2a751e81af57e2d64d40128247/raw/; sha256 = "1ni2sc7jhqafwkkjdwchdx56fv7rp91grxblravp2kymrf9j1add"; })
++  ];
++
+   buildInputs =
+     [ pkgconfig gtk3 libglade librsvg bzip2 libgnomecanvas fribidi libpng popt
+       libgsf enchant wv libjpeg perl boost libxslt goffice makeWrapper iconTheme
+@@ -29,6 +33,6 @@ stdenv.mkDerivation rec {
+     homepage = http://www.abisource.com/;
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ pSub ];
++    maintainers = with maintainers; [ pSub ylwghst ];
+   };
+ }
