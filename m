@@ -1,36 +1,32 @@
-From: "joncfoo" <joncfoo@users.noreply.github.com>
+From: "Jonathan Curran" <jonathan.curran@rstudio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix nix-shell command example in python docs
-Date: Fri, 03 Nov 2017 15:30:49 +0000
-Message-ID: <31197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix nix-shell command example in python docs
+Date: Fri, 03 Nov 2017 15:30:50 +0000
+Message-ID: <31197.patch.c67a6482a3b7@nixpkgs.nixlore.dev>
+In-Reply-To: <31197@nixpkgs.nixlore.dev>
+References: <31197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31197/commits/c67a6482a3b717e6091b9b8f1d93367d97693d65
 X-GitHub-Login: joncfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The nix-shell command here is incorrect AFAICT.  `-i` is supposed to specify the interpreter and `-p` specifies the packages.
-
-Fixes #31196
-
-###### Motivation for this change
-Incorrect example in documentation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/python.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31197
-base-commit: 9f85fc52b8c65cf47d9d7f62b7791a3235b38abf
+diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
+index 7bdbbbd903a0..0ff7c4ba77e9 100644
+--- a/doc/languages-frameworks/python.md
++++ b/doc/languages-frameworks/python.md
+@@ -165,7 +165,7 @@ run the script in the `python3` shell.
+ 
+ ```py
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i 'python3.withPackages(ps: [ps.numpy])'
++#! nix-shell -i python3 -p 'python3.withPackages(ps: [ps.numpy])'
+ 
+ import numpy
+ 
