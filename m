@@ -1,15 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mitmproxy: 2.0.2 -> 2017-10-31
-Date: Fri, 03 Nov 2017 15:46:31 +0000
-Message-ID: <31165.merged.1509723991@nixpkgs.nixlore.dev>
-In-Reply-To: <31165@nixpkgs.nixlore.dev>
-References: <31165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make sure which and curl are available in the PATH for sbt-extras
+Date: Fri, 03 Nov 2017 15:47:31 +0000
+Message-ID: <31056.r74124831@nixpkgs.nixlore.dev>
+In-Reply-To: <31056@nixpkgs.nixlore.dev>
+References: <31056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31165
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31056#pullrequestreview-74124831
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 21806cfb8388c0fedeb035fd280e6cb47adb9c8f.
+Approved.
+
+For system: x86_64-darwin
+
+```
+configuring
+no configure script, doing nothing
+installing
+post-installation fixup
+stripping (with flags -S) in /nix/store/aa8hfn11v6zbqbxih0497abpyz9pkl7s-sbt-extras-77686b3/bin
+patching script interpreter paths in /nix/store/aa8hfn11v6zbqbxih0497abpyz9pkl7s-sbt-extras-77686b3
+/nix/store/aa8hfn11v6zbqbxih0497abpyz9pkl7s-sbt-extras-77686b3/bin/.sbt-wrapped: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/axikcsz4wh2qpi5zmlfsmm4jx8wm8s1g-bash-4.4-p12/bin/bash"
+copying 1 paths...
+copying path '/nix/store/aa8hfn11v6zbqbxih0497abpyz9pkl7s-sbt-extras-77686b3'...
+/nix/store/aa8hfn11v6zbqbxih0497abpyz9pkl7s-sbt-extras-77686b3
+```
+
+Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
