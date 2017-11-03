@@ -1,27 +1,42 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] abiword: 3.0.1 -> 3.0.2
-Date: Fri, 03 Nov 2017 19:42:36 +0000
-Message-ID: <31194.rc148877184@nixpkgs.nixlore.dev>
-In-Reply-To: <31194.rc148868328@nixpkgs.nixlore.dev>
-References: <31194@nixpkgs.nixlore.dev> <31194.rc148868328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Fri, 03 Nov 2017 19:47:02 +0000
+Message-ID: <31150.rc148877963@nixpkgs.nixlore.dev>
+In-Reply-To: <31150.rc148830282@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev> <31150.rc148830282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31194#discussion_r148877184
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r148877963
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/abiword/default.nix b/pkgs/applications/office/abiword/default.nix
-> @@ -5,15 +5,19 @@
+> diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
+> @@ -0,0 +1,270 @@
 > [...]
-> +    url = "http://www.abisource.com/downloads/abiword/${version}/source/${name}.tar.gz";
-> +    sha256 = "08imry821g81apdwym3gcs4nss0l9j5blqk31j5rv602zmcd9gxg";
->    };
->  
->    enableParallelBuilding = true;
->  
-> +  patches = [
-> +    (fetchurl { url = https://gist.github.com/ylwghst/b28ef051980f41aca56df7a8affd9526/raw/; sha256 = "02p8kz02xm1197zcpzjs010mna9hxsbq5lwgxr8b7qhh9yxja7al"; })
+> +          rustcOpts = (if release then "-C opt-level=3" else "-C debuginfo=2");
+> +          rustcMeta = "-C metadata=" + metadata + " -C extra-filename=-" + metadata;
+> +      in ''
+> +
+> +      norm="$(printf '\033[0m')" #returns to "normal"
+> +      bold="$(printf '\033[0;1m')" #set bold
+> +      green="$(printf '\033[0;32m')" #set red
+> +      boldgreen="$(printf '\033[0;1;32m')" #set bold, and set red.
 
-You can add `name` attribute but it should not be necessary to add `format`.
+I'm trying to do this, but I keep getting the error
+
+```
+tput: No value for $TERM and no -T specified
+```
+
+When I set a TERM to my terminal, I get instead:
+
+```
+tput: terminal attributes: No such device or address
+```
+
+The command I'm trying to use is
+```
+         echo "`tput setaf 2``tput bold`Building $BUILD (${libName})`tput sgr0`"
+```
