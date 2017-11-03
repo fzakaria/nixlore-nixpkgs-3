@@ -1,35 +1,48 @@
-From: "mulderr" <mulderr@users.noreply.github.com>
+From: "Maciej Kazulak" <kazulakm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs manual: add rstudio shell.nix example
-Date: Fri, 03 Nov 2017 14:36:45 +0000
-Message-ID: <31192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs manual: add rstudio shell.nix example
+Date: Fri, 03 Nov 2017 14:36:46 +0000
+Message-ID: <31192.patch.42b70ae5edcc@nixpkgs.nixlore.dev>
+In-Reply-To: <31192@nixpkgs.nixlore.dev>
+References: <31192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31192/commits/42b70ae5edccac2c6ca2afb205ace21790850919
 X-GitHub-Login: mulderr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provide an example of a self-contained shell.nix to setup an environment with custom R packages and RStudio.
-
-###### Motivation for this change
-
-This could help people new to nix to quickly get started with a working RStudio setup without looking for the right configuration files to modify or people who like to keep all the configuration within each project like myself.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Provide an example of a self-contained shell.nix for rstudio with
+additional packages.
 ---
+ pkgs/development/r-modules/README.md | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31192
-base-commit: 86bc99cc8a1a15ebb776e3cd9361e8ec2a53f9c2
+diff --git a/pkgs/development/r-modules/README.md b/pkgs/development/r-modules/README.md
+index 477059cbb2c8..c8f02bd14780 100644
+--- a/pkgs/development/r-modules/README.md
++++ b/pkgs/development/r-modules/README.md
+@@ -79,6 +79,23 @@ environment, see `rstudioWrapper`, which functions similarly to
+ Then like above, `nix-env -f "<nixpkgs>" -iA rstudioEnv` will install
+ this into your user profile.
+ 
++Alternatively, you can create a self-contained `shell.nix` without the need to
++modify any configuration files:
++
++```nix
++{ pkgs ? import <nixpkgs> {}
++}:
++
++pkgs.rstudioWrapper.override {
++  packages = with pkgs.rPackages; [ dplyr ggplot2 reshape2 ];
++}
++
++```
++
++Executing `nix-shell` will then drop you into an environment equivalent to the
++one above. If you need additional packages just add them to the list and
++re-enter the shell.
++
+ ## Updating the package set
+ 
+ ```bash
