@@ -1,17 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: set zfsSupport false by default
-Date: Fri, 03 Nov 2017 08:28:51 +0000
-Message-ID: <30192.c341644432@nixpkgs.nixlore.dev>
-In-Reply-To: <30192@nixpkgs.nixlore.dev>
-References: <30192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Partition all-cabal-hashes into case-insensitive-safe components.
+Date: Fri, 03 Nov 2017 12:23:08 +0000
+Message-ID: <30290.c341689020@nixpkgs.nixlore.dev>
+In-Reply-To: <30290@nixpkgs.nixlore.dev>
+References: <30290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30192#issuecomment-341644432
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30290#issuecomment-341689020
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc ok, I will do so, then.
-
-Should we also have this package in the official binary cache, so that people who want to use Grub and ZFS do not have to build it during installation? If so, should I make another change?
+@shlevy Wouldn’t it have been easier to just extract individual files from the tar file as needed?
