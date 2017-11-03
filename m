@@ -1,31 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chroot-user: better error message, if unshare is not allowed
-Date: Fri, 03 Nov 2017 12:32:17 +0000
-Message-ID: <31182.patch.438fb59e6f98@nixpkgs.nixlore.dev>
-In-Reply-To: <31182@nixpkgs.nixlore.dev>
-References: <31182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 1.2.1 -> 1.3.2
+Date: Fri, 03 Nov 2017 12:51:01 +0000
+Message-ID: <31183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182/commits/438fb59e6f98366bde12b3ff94e8f8326201dc26
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31183
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/build-fhs-userenv/chrootenv.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Upstream version
 
-diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-index edead5d3ab69..8d6c98959cc9 100644
---- a/pkgs/build-support/build-fhs-userenv/chrootenv.c
-+++ b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-@@ -128,7 +128,7 @@ int main(int argc, char *argv[]) {
-     // If we are root, no need to create new user namespace.
-     if (uid == 0) {
-       if (unshare(CLONE_NEWNS) < 0)
--        errorf(EX_OSERR, "unshare");
-+        errorf(EX_OSERR, "unshare() failed: You may have an old kernel or have CLONE_NEWUSER disabled by your distribution security settings.");
-       // Mark all mounted filesystems as slave so changes
-       // don't propagate to the parent mount namespace.
-       if (mount(NULL, "/", NULL, MS_REC | MS_SLAVE, NULL) < 0)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31183
+base-commit: 9a1534496a0f2d8c6f10ebe7e4c75970d77ef28d
