@@ -1,30 +1,17 @@
-From: "Bojan Nikolic" <bojan@bnikolic.co.uk>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Remove trailing line
-Date: Fri, 03 Nov 2017 21:48:37 +0000
-Message-ID: <31209.patch.3a63fc1258bc@nixpkgs.nixlore.dev>
-In-Reply-To: <31209@nixpkgs.nixlore.dev>
-References: <31209@nixpkgs.nixlore.dev>
+Subject: Re: Request for documentation on requireFile
+Date: Fri, 03 Nov 2017 21:50:23 +0000
+Message-ID: <31178.c341835953@nixpkgs.nixlore.dev>
+In-Reply-To: <31178@nixpkgs.nixlore.dev>
+References: <31178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31209/commits/3a63fc1258bcd4576e20af36ad683f18224da0e5
-X-GitHub-Login: bnikolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31178#issuecomment-341835953
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/cc-wrapper/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> If in the future there can be some sort of automation of these sorts of things, that would be cool!
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 2445753ff045..a12c835dd9bf 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -297,7 +297,6 @@ stdenv.mkDerivation {
-         fi
- 
-         local ldflagsBefore=(-dynamic-linker "$dynamicLinker")
--
-     '') + ''
-       fi
- 
+What do you mean by that?  The main use case I know of is when doing the download automatically wouldn't be legally OK.
