@@ -1,32 +1,27 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keybase service: Turn off debug logging
-Date: Fri, 03 Nov 2017 18:50:43 +0000
-Message-ID: <31202.patch.600f393bc7e9@nixpkgs.nixlore.dev>
-In-Reply-To: <31202@nixpkgs.nixlore.dev>
-References: <31202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] abiword: 3.0.1 -> 3.0.2
+Date: Fri, 03 Nov 2017 18:57:48 +0000
+Message-ID: <31194.rc148868328@nixpkgs.nixlore.dev>
+In-Reply-To: <31194.patch.da793b2c86ec@nixpkgs.nixlore.dev>
+References: <31194@nixpkgs.nixlore.dev> <31194.patch.da793b2c86ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31202/commits/600f393bc7e9c55394dea6edba98397342aa5e2f
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31194#discussion_r148868328
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keybase is _extremely_ verbose with its debug output when run with -d.
----
- nixos/modules/services/networking/keybase.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/office/abiword/default.nix b/pkgs/applications/office/abiword/default.nix
+> @@ -5,15 +5,19 @@
+> [...]
+> +    url = "http://www.abisource.com/downloads/abiword/${version}/source/${name}.tar.gz";
+> +    sha256 = "08imry821g81apdwym3gcs4nss0l9j5blqk31j5rv602zmcd9gxg";
+>    };
+>  
+>    enableParallelBuilding = true;
+>  
+> +  patches = [
+> +    (fetchurl { url = https://gist.github.com/ylwghst/b28ef051980f41aca56df7a8affd9526/raw/; sha256 = "02p8kz02xm1197zcpzjs010mna9hxsbq5lwgxr8b7qhh9yxja7al"; })
 
-diff --git a/nixos/modules/services/networking/keybase.nix b/nixos/modules/services/networking/keybase.nix
-index 7c7982ee8eac..a149f16a84cb 100644
---- a/nixos/modules/services/networking/keybase.nix
-+++ b/nixos/modules/services/networking/keybase.nix
-@@ -28,7 +28,7 @@ in {
-       description = "Keybase service";
-       serviceConfig = {
-         ExecStart = ''
--          ${pkgs.keybase}/bin/keybase -d service --auto-forked
-+          ${pkgs.keybase}/bin/keybase service --auto-forked
-         '';
-         Restart = "on-failure";
-         PrivateTmp = true;
+I think we'd prefer this patch be in nixpkgs, than just in your gists.
