@@ -1,33 +1,22 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kafkacat: fix sandboxed build
-Date: Fri, 03 Nov 2017 13:10:48 +0000
-Message-ID: <31185.patch.d83cfdc77ff4@nixpkgs.nixlore.dev>
-In-Reply-To: <31185@nixpkgs.nixlore.dev>
-References: <31185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] armv7l-linux: add a beagleboard.org kernel + platform.
+Date: Fri, 03 Nov 2017 13:22:36 +0000
+Message-ID: <31110.c341701581@nixpkgs.nixlore.dev>
+In-Reply-To: <31110@nixpkgs.nixlore.dev>
+References: <31110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31185/commits/d83cfdc77ff4e5922632fa071cf3c22d1e0f3c71
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31110#issuecomment-341701581
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kafkacat/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Yeah, you could just update the `beaglebone` in-place.
 
-diff --git a/pkgs/development/tools/kafkacat/default.nix b/pkgs/development/tools/kafkacat/default.nix
-index 0d5c6e83c01e..3a1c4225bffb 100644
---- a/pkgs/development/tools/kafkacat/default.nix
-+++ b/pkgs/development/tools/kafkacat/default.nix
-@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ zlib rdkafka yajl ];
- 
-+  preConfigure = ''
-+    patchShebangs ./configure
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "A generic non-JVM producer and consumer for Apache Kafka";
-     homepage = https://github.com/edenhill/kafkacat;
+On my TODO list is to eventually figure out a way to move the platform-specific defconfig names to the kernel expressions themselves (i.e. `linux-rpi.nix', `linux-beagleboard.nix`) so that you don't need to do both:
+````
+    nixpkgs.config.platform = lib.systems.platforms.raspberrypi2;
+    boot.kernelPackages = pkgs.linuxPackages_rpi;
+````
+... because typically if you specify only one of those lines, the end result is something unexpected.
