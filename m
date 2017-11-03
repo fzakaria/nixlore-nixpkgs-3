@@ -1,45 +1,29 @@
-From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME characters not launcable via GNOME shell
-Date: Fri, 03 Nov 2017 00:52:55 +0000
-Message-ID: <31168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 4.6.0 -> 4.6.1
+Date: Fri, 03 Nov 2017 01:02:38 +0000
+Message-ID: <31169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31168
-X-GitHub-Login: samdroid-apps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31169
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Things done
 
-GNOME Characters does not launch when opened via GNOME Shell (i.e. the overview).  It does however launch via the command line (`gnome-characters`)
-
-
-### Steps to reproduce
-
-1. Open overview
-2. Click to launch gnome characters
-
-it will not launch (no window pops up).  From the journal:
-
-```
-Nov 02 22:25:54 vcs org.gnome.Chara[5482]: JS LOG: Missing GSettings schema org.gnome.Characters
-```
-
-However, if you launch it via the terminal it will work:
-
-1. Open terminal emulator
-2. Type `gnome-characters`, press enter
-
-Notice how it has launched successfully.
-
-
-## Technical details
-
-* System: NixOS 17.09.1880.ac2bb5684c (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: "17.09.1880.ac2bb5684c"
-* Sandboxing enabled: yes
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31168
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31169
+base-commit: 90c92918f15b9feb11a2661160e28c256795844b
