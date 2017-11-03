@@ -1,42 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "afrepues" <afrepues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: build from source
-Date: Fri, 03 Nov 2017 20:04:03 +0000
-Message-ID: <31137.c341811984@nixpkgs.nixlore.dev>
-In-Reply-To: <31137@nixpkgs.nixlore.dev>
-References: <31137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 10.0.2 -> 10.0.4
+Date: Fri, 03 Nov 2017 20:04:23 +0000
+Message-ID: <31206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31137#issuecomment-341811984
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31206
+X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Thanks a lot! My build dir is different from yours for some reason:
+###### Things done
 
-```
-diff -urNZ /nix/store/shm37242gb6m7nvnjg27a1x83ib6vrcz-node_modules/asap/package.json nix/store/mfb04xbqdmbh5cpmwqrhvq8jbmfb81lx-node_modules/asap/package.json
---- /nix/store/shm37242gb6m7nvnjg27a1x83ib6vrcz-node_modules/asap/package.json	1970-01-01 00:00:01.000000000 +0000
-+++ nix/store/mfb04xbqdmbh5cpmwqrhvq8jbmfb81lx-node_modules/asap/package.json	1970-01-01 00:00:01.000000000 +0000
-@@ -2,7 +2,7 @@
-   "_args": [
-     [
-       "asap@2.0.6",
--      "/tmp/nix-build-node_modules.drv-0"
-+      "/build"
-     ]
-   ],
-   "_from": "asap@2.0.6",
-@@ -26,7 +26,7 @@
-   ],
-   "_resolved": "https://registry.npmjs.org/asap/-/asap-2.0.6.tgz",
-   "_spec": "2.0.6",
--  "_where": "/tmp/nix-build-node_modules.drv-0",
-+  "_where": "/build",
-   "browser": {
-     "./asap": "./browser-asap.js",
-     "./asap.js": "./browser-asap.js",
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Of course this metadata should not affect the checksum. I've updated the fetcher to strip it using `jq`.
-Also see https://github.com/npm/npm/issues/10393.
+---
+
+Cc @fpletz @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31206
+base-commit: 8dc63385428904d5af220e6b8611ab388ffa5ac9
