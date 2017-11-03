@@ -1,15 +1,15 @@
-From: "whyrusleeping" <whyrusleeping@users.noreply.github.com>
+From: "ylwghst" <ylwghst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ipfs not starting
-Date: Fri, 03 Nov 2017 19:26:51 +0000
-Message-ID: <31084.c341803326@nixpkgs.nixlore.dev>
-In-Reply-To: <31084@nixpkgs.nixlore.dev>
-References: <31084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] abiword: 3.0.1 -> 3.0.2
+Date: Fri, 03 Nov 2017 19:29:05 +0000
+Message-ID: <31194.c341803854@nixpkgs.nixlore.dev>
+In-Reply-To: <31194@nixpkgs.nixlore.dev>
+References: <31194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31084#issuecomment-341803326
-X-GitHub-Login: whyrusleeping
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31194#issuecomment-341803854
+X-GitHub-Login: ylwghst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the error message in the issue says the manifest file is actually corrupted. Not sure how to recover from this, maybe some leveldb utility could help
+@jtojnar I've put only nr. **5860** into code which fixes both issues.
