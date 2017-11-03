@@ -1,60 +1,15 @@
-From: "John Boehr" <jbboehr@gmail.com>
+From: "jbboehr" <jbboehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] php: add config.php.mysqlnd option
-Date: Fri, 03 Nov 2017 02:18:29 +0000
-Message-ID: <31170.patch.41cd4f2459d6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_Merge_branch_'master'_of_https://github.com/NixOS/n?= =?utf-8?q?ixpkgs_into_php-my=E2=80=A6?=
+Date: Fri, 03 Nov 2017 02:18:30 +0000
+Message-ID: <31170.patch.24c640788363@nixpkgs.nixlore.dev>
 In-Reply-To: <31170@nixpkgs.nixlore.dev>
 References: <31170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31170/commits/41cd4f2459d63c5ad19a227c3dd5d7704df6161c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31170/commits/24c6407883631c30fff9e399274fcddac55d5491
 X-GitHub-Login: jbboehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index c967ed2b8623..0ef1c492d588 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -11,6 +11,8 @@ let
- 
-     let php7 = lib.versionAtLeast version "7.0";
-         mysqlHeaders = mysql.lib.dev or mysql;
-+        mysqlndSupport = config.php.mysqlnd or false;
-+        mysqlBuildInputs = if mysqlndSupport then [] else [ mysqlHeaders ];
- 
-     in composableDerivation.composableDerivation {} (fixed: {
- 
-@@ -110,13 +112,13 @@ let
-         };
- 
-         mysql = {
--          configureFlags = ["--with-mysql"];
--          buildInputs = [ mysqlHeaders ];
-+          configureFlags = ["--with-mysql${if mysqlndSupport then "=mysqlnd" else ""}"];
-+          buildInputs = mysqlBuildInputs;
-         };
- 
-         mysqli = {
--          configureFlags = ["--with-mysqli=${mysqlHeaders}/bin/mysql_config"];
--          buildInputs = [ mysqlHeaders ];
-+          configureFlags = ["--with-mysqli=${if mysqlndSupport then "mysqlnd" else "${mysqlHeaders}/bin/mysql_config"}"];
-+          buildInputs = mysqlBuildInputs;
-         };
- 
-         mysqli_embedded = {
-@@ -126,8 +128,8 @@ let
-         };
- 
-         pdo_mysql = {
--          configureFlags = ["--with-pdo-mysql=${mysqlHeaders}"];
--          buildInputs = [ mysqlHeaders ];
-+          configureFlags = ["--with-pdo-mysql=${if mysqlndSupport then "mysqlnd" else mysqlHeaders}"];
-+          buildInputs = mysqlBuildInputs;
-         };
- 
-         bcmath = {
+[nixlore: commit 24c6407883631c30fff9e399274fcddac55d5491 is a merge and has no patch of its own.]
