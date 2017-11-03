@@ -1,20 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: build from source
-Date: Fri, 03 Nov 2017 15:53:42 +0000
-Message-ID: <31137.c341744806@nixpkgs.nixlore.dev>
-In-Reply-To: <31137@nixpkgs.nixlore.dev>
-References: <31137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs manual: add rstudio shell.nix example
+Date: Fri, 03 Nov 2017 15:58:44 +0000
+Message-ID: <31192.rc148823874@nixpkgs.nixlore.dev>
+In-Reply-To: <31192.rc148802114@nixpkgs.nixlore.dev>
+References: <31192@nixpkgs.nixlore.dev> <31192.rc148802114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31137#issuecomment-341744806
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31192#discussion_r148823874
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegortimoshenko 
+> diff --git a/pkgs/development/r-modules/README.md b/pkgs/development/r-modules/README.md
+> @@ -79,6 +79,30 @@ environment, see `rstudioWrapper`, which functions similarly to
+> [...]
+> +let
+> +  roverlay = self: super: {
+> +    rstudioEnv = super.rstudioWrapper.override {
+> +      packages = with self.rPackages; [ tidyverse ];
+> +    };
+> +  };
+> +
+> +  pkgs = nixpkgsFunc { overlays = [ roverlay ]; };
 
-```console
-$ tar --xattrs -czpf ~/upload/node-modules.tar.gz /nix/store/mfb04xbqdmbh5cpmwqrhvq8jbmfb81lx-node_modules
-```
-https://dl.thalheim.io/wCrMmJa1V6fYMGbzdZ7IUw/node-modules.tar.gz
+Well, examples are great, so I'm all for it.
