@@ -1,31 +1,33 @@
-From: "John Boehr" <jbboehr@gmail.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Apply changes recommended by @Mic92
-Date: Fri, 03 Nov 2017 02:18:32 +0000
-Message-ID: <31170.patch.1cff74048883@nixpkgs.nixlore.dev>
-In-Reply-To: <31170@nixpkgs.nixlore.dev>
-References: <31170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetds: add openssl support
+Date: Fri, 03 Nov 2017 02:46:22 +0000
+Message-ID: <31171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31170/commits/1cff740488834d1c91328f00c727bfb15f6f3afa
-X-GitHub-Login: jbboehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31171
+X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 7be3cbd5effa..de8ab8b71813 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -12,7 +12,7 @@ let
-     let php7 = lib.versionAtLeast version "7.0";
-         mysqlHeaders = mysql.lib.dev or mysql;
-         mysqlndSupport = config.php.mysqlnd or false;
--        mysqlBuildInputs = if mysqlndSupport then [] else [ mysqlHeaders ];
-+        mysqlBuildInputs = lib.optional (!mysqlndSupport) mysqlHeaders;
- 
-     in composableDerivation.composableDerivation {} (fixed: {
- 
+This is necessary for freetds to be able to use encrypted database connections
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31171
+base-commit: 4891d72584e45017875b50ffea13d7d339006798
