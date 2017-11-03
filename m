@@ -1,28 +1,36 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Curious nix version-dependent evaluation problem
-Date: Fri, 03 Nov 2017 10:35:08 +0000
-Message-ID: <31179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [WIP] Python language server provider
+Date: Fri, 03 Nov 2017 10:57:52 +0000
+Message-ID: <31180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31179
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31180
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my other Arch machine (still) running Nix 1.11.7, running `nix-env -f . -qaP > /dev/null` gives:
-````
-error: syntax error, unexpected $undefined, expecting IND_STR or DOLLAR_CURLY or IND_STRING_CLOSE, at /home/tmtynkky/opt/nixpkgs/pkgs/os-specific/linux/bcc/default.nix:29:27
-````
-1.11.15 is fine with that file.
+###### Motivation for this change
+LSP (Language Service Protocol) is the current big thing in IDEs  https://langserver.org/ .
+You can try on vim with for instance https://github.com/autozimu/LanguageClient-neovim .
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.53-1-lts, Arch Linux, noversion`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.7`
- - channels(tmtynkky): `"nixpkgs-18.03pre119009.6d1317ab31"`
- - nixpkgs: `/home/tmtynkky/.nix-defexpr/channels/nixpkgs`
+This should work (the pyls binary is made available) but needs some cleaning.
+I have a few other PRs I would like to clean first so feel free to takeover. I opened the PR to prevent duplicate work.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31179
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31180
+base-commit: 50bbc56b0bd87715bc17230365fe5eb441bfac68
