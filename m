@@ -1,27 +1,18 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
-Date: Fri, 03 Nov 2017 16:49:35 +0000
-Message-ID: <31182.rc148836656@nixpkgs.nixlore.dev>
-In-Reply-To: <31182.rc148811801@nixpkgs.nixlore.dev>
-References: <31182@nixpkgs.nixlore.dev> <31182.rc148811801@nixpkgs.nixlore.dev>
+Subject: Enhancement: nix-prefetch-git with multiple refs
+Date: Fri, 03 Nov 2017 16:53:36 +0000
+Message-ID: <31200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#discussion_r148836656
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31200
+X-GitHub-Login: LisannaAtHome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-> @@ -0,0 +1,181 @@
-> [...]
-> +{
-> +  if (argc < 2) {
-> +    fprintf(stderr, "Usage: %s command [arguments...]\n"
-> +                    "Requires Linux kernel >= 3.19 with CONFIG_USER_NS.\n", argv[0]);
-> +    exit(EX_USAGE);
-> +  }
-> +
-> +  char *root = mkdtemp(strdup("/tmp/chrootenvXXXXXX"));
+Running nix-prefetch-git against a repo in a loop to get the hashes for multiple refs in that repo is very slow.  It's possible to hack together a solution manually using git checkout and nix-hash in a loop, but this will break if the hashing method for fetchgit changes in the future.  If nix-prefetch-git accepted multiple git refs as its input, this process could be significantly sped-up.
 
-`char *template = "string"` is a pointer to a constant which resides in the read only memory. `char template[] = "string"` is a mutable 7 bytes array (initialized with a string literal).
+I might write up this patch myself, just filing an issue to keep track of it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31200
