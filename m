@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot start Dropbox due to missing libXert
-Date: Thu, 02 Nov 2017 17:41:27 +0000
-Message-ID: <15356.closed.1509644487@nixpkgs.nixlore.dev>
-In-Reply-To: <15356@nixpkgs.nixlore.dev>
-References: <15356@nixpkgs.nixlore.dev>
+Subject: Re: Setting src = ../../.; sourceRoot = "subproject" results in file system permission errors
+Date: Fri, 03 Nov 2017 00:13:04 +0000
+Message-ID: <15495.c341594706@nixpkgs.nixlore.dev>
+In-Reply-To: <15495@nixpkgs.nixlore.dev>
+References: <15495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15356
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15495#issuecomment-341594706
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@moretea Why is this closed?  I think I'm hitting the same issue.
