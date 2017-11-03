@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Curious nix version-dependent evaluation problem
-Date: Fri, 03 Nov 2017 20:25:20 +0000
-Message-ID: <31179.closed.1509740720@nixpkgs.nixlore.dev>
-In-Reply-To: <31179@nixpkgs.nixlore.dev>
-References: <31179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: build from source
+Date: Fri, 03 Nov 2017 20:44:44 +0000
+Message-ID: <31137.c341822180@nixpkgs.nixlore.dev>
+In-Reply-To: <31137@nixpkgs.nixlore.dev>
+References: <31137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31179
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31137#issuecomment-341822180
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@yegortimoshenko this is due nixUnstable, I suppose. Hydra will have the same build path. But looks like it could be normalized. Why do they store this information at all?
