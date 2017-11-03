@@ -1,23 +1,15 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "whyrusleeping" <whyrusleeping@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Fri, 03 Nov 2017 19:24:23 +0000
-Message-ID: <31150.c341802723@nixpkgs.nixlore.dev>
-In-Reply-To: <31150@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev>
+Subject: Re: ipfs not starting
+Date: Fri, 03 Nov 2017 19:26:51 +0000
+Message-ID: <31084.c341803326@nixpkgs.nixlore.dev>
+In-Reply-To: <31084@nixpkgs.nixlore.dev>
+References: <31084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-341802723
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31084#issuecomment-341803326
+X-GitHub-Login: whyrusleeping
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @P-E-Meunier sorry, this was slacked too long on my todo list.
-
-I *totally* understand, no problem at all. This was quite far from stable also, but it's been a good while since I've had to touch anything in generate-nix-pkg.
-
-> Is generate-nix-pkg targeted towards rust stable?
-
-Yes it is. Since it's not needed to use rust-utils.nix, I can even package it cargo-less in nixpkgs.
-
-Any opinion on whether we should mirror all of crates.io here?
+Yeah, the error message in the issue says the manifest file is actually corrupted. Not sure how to recover from this, maybe some leveldb utility could help
