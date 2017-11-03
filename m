@@ -1,35 +1,35 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zstd: 1.3.0 -> 1.3.2
-Date: Fri, 03 Nov 2017 19:05:08 +0000
-Message-ID: <31203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: 1.3.0 -> 1.3.2
+Date: Fri, 03 Nov 2017 19:05:09 +0000
+Message-ID: <31203.patch.8e982d5f2e09@nixpkgs.nixlore.dev>
+In-Reply-To: <31203@nixpkgs.nixlore.dev>
+References: <31203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31203/commits/8e982d5f2e09105242f6ff95e5b15eae9025fed9
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update zstd to the last version
-
-https://github.com/facebook/zstd/releases/tag/v1.3.2
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/zstd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31203
-base-commit: a9a26d98d0172e53af71d9fc9b6ee59eb772cec0
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index 2be3bf167dad..aad9421305eb 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -3,10 +3,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zstd-${version}";
+-  version = "1.3.0";
++  version = "1.3.2";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "1rnxfhcmg8zsagyf70hiwm32mam60hq58pzgy7jn8c3iwv24mpz5";
++    sha256 = "1hwh6pw1z3y5kpwcwxrk8cwc83anigiqhy3z06ywy1jll8im57pz";
+     rev = "v${version}";
+     repo = "zstd";
+     owner = "facebook";
