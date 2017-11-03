@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bnikolic" <bnikolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licenses.ffsl: non-free
-Date: Fri, 03 Nov 2017 22:18:37 +0000
-Message-ID: <31210.c341841080@nixpkgs.nixlore.dev>
-In-Reply-To: <31210@nixpkgs.nixlore.dev>
-References: <31210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cc-wrapper: Fix bug if dynamicLinker not found
+Date: Fri, 03 Nov 2017 22:22:55 +0000
+Message-ID: <31209.c341841791@nixpkgs.nixlore.dev>
+In-Reply-To: <31209@nixpkgs.nixlore.dev>
+References: <31209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31210#issuecomment-341841080
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31209#issuecomment-341841791
+X-GitHub-Login: bnikolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would also affect `cc-by-nc-sa-30` and similar licenses. What is our definition of free?
+
+Because
+
+dynamicLinker=()
+
+in bash unbinds the variable.
+
+(Try it! E.g.
+
+  set -u
+  vv="dkj"
+  vv=()
+  echo $vv
+    
+fails with unbound variable)
