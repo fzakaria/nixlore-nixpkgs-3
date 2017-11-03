@@ -1,17 +1,42 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: build from source
-Date: Fri, 03 Nov 2017 01:38:36 +0000
-Message-ID: <31137.c341604884@nixpkgs.nixlore.dev>
-In-Reply-To: <31137@nixpkgs.nixlore.dev>
-References: <31137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runescape-launcher: init at 2.2.4, fixes #30582
+Date: Fri, 03 Nov 2017 01:45:55 +0000
+Message-ID: <31075.c341605681@nixpkgs.nixlore.dev>
+In-Reply-To: <31075@nixpkgs.nixlore.dev>
+References: <31075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31137#issuecomment-341604884
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31075#issuecomment-341605681
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you show `/nix/store/shm37242gb6m7nvnjg27a1x83ib6vrcz-node_modules`?
+Since I installed this package Guix is asking me to install Guile-git:
+```bash
+guix pull: error: Guile-Git is missing but it is now required by 'guix pull'.
+Install it by running:
 
-`fetchNodeModules` moves rather than copies to `$out`. Or [this line](https://github.com/NixOS/nixpkgs/pull/31137/commits/d48662b75bbfd2d8fcb2a037698ac8478019ea69#diff-e4f5f72b1be5f9524ba0c733eb0bfb12R19) could be replaced with `cp -r node_modules $out` so that build directory has the output.
+  guix package -i guile-git
+  export GUILE_LOAD_PATH=$HOME/.guix-profile/share/guile/site/2.2:$GUILE_LOAD_PATH
+  export GUILE_LOAD_COMPILED_PATH=$HOME/.guix-profile/lib/guile/2.2/site-ccache:$GUILE_LOAD_COMPILE
+D_PATH
+```
+The problem is when I do this I get this error whenever I run guix pull:
+```bash
+Updating from Git repository at 'https://git.savannah.gnu.org/git/guix.git'...
+Backtrace:
+           5 (primitive-load "/usr/bin/guix")
+In guix/ui.scm:
+  1384:12  4 (run-guix-command _ . _)
+In ice-9/boot-9.scm:
+    837:9  3 (catch _ _ #<procedure 7f8048f66ac0 at guix/ui.scm:460…> …)
+    837:9  2 (catch _ _ #<procedure 7f8048f66ad8 at guix/ui.scm:548…> …)
+In guix/scripts/pull.scm:
+    230:2  1 (report-git-error #<<git-error> code: -1 message: "curl…>)
+In unknown file:
+           0 (_ #<<git-error> code: -1 message: "curl error: Could n…>)
+
+ERROR: ERROR: Wrong type to apply: #<syntax-transformer git-error?>
+```
+I haven't done anything with Guix except install this package...
