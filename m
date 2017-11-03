@@ -1,17 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mitmproxy: 2.0.2 -> 2017-10-31
-Date: Fri, 03 Nov 2017 12:14:11 +0000
-Message-ID: <31165.r74061319@nixpkgs.nixlore.dev>
-In-Reply-To: <31165@nixpkgs.nixlore.dev>
-References: <31165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkPythonDerivation: let name default to ${pname}-${version}
+Date: Fri, 03 Nov 2017 12:24:55 +0000
+Message-ID: <31173.c341689402@nixpkgs.nixlore.dev>
+In-Reply-To: <31173@nixpkgs.nixlore.dev>
+References: <31173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31165#pullrequestreview-74061319
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31173#issuecomment-341689402
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
+By the way, do you want to replace the usage of `fetchurl` with `fetchPypi`? If so, why?
