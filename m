@@ -1,17 +1,17 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] armv7l-linux: add a beagleboard.org kernel + platform.
-Date: Fri, 03 Nov 2017 17:50:30 +0000
-Message-ID: <31110.c341778871@nixpkgs.nixlore.dev>
-In-Reply-To: <31110@nixpkgs.nixlore.dev>
-References: <31110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkPythonDerivation: let name default to ${pname}-${version}
+Date: Fri, 03 Nov 2017 17:50:47 +0000
+Message-ID: <31173.c341778965@nixpkgs.nixlore.dev>
+In-Reply-To: <31173@nixpkgs.nixlore.dev>
+References: <31173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31110#issuecomment-341778871
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31173#issuecomment-341778965
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the most intuitive thing would be to specify a default, overridable kernel in the platform config.
+> By the way, do you want to replace the usage of fetchurl with fetchPypi? If so, why?
 
-Anyway, I will make these changes and update the PR.
+To easily fetch another version. See e.g. https://github.com/NixOS/nixpkgs/commit/a3e524054fcb129a71c4bf35cffba67e983fe1af#diff-9a467ecbd5ed7def480033cf9289509aR9
