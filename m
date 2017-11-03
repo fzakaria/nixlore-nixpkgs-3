@@ -1,33 +1,33 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reaverwps-t6x: fix build
-Date: Fri, 03 Nov 2017 14:39:07 +0000
-Message-ID: <31193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reaverwps-t6x: fix build
+Date: Fri, 03 Nov 2017 14:39:08 +0000
+Message-ID: <31193.patch.16c69270ae96@nixpkgs.nixlore.dev>
+In-Reply-To: <31193@nixpkgs.nixlore.dev>
+References: <31193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31193/commits/16c69270ae96fadd6a1f39f3ef91fdc535ea03bd
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[It doesn't build anymore](https://hydra.nixos.org/build/63180053).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/reaver-wps-t6x/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31193
-base-commit: 74260a4922e678348eac91f4aa5767a3f5a039a4
+diff --git a/pkgs/tools/networking/reaver-wps-t6x/default.nix b/pkgs/tools/networking/reaver-wps-t6x/default.nix
+index 6e4a5561f07a..2f0e19b231c0 100644
+--- a/pkgs/tools/networking/reaver-wps-t6x/default.nix
++++ b/pkgs/tools/networking/reaver-wps-t6x/default.nix
+@@ -15,7 +15,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ libpcap sqlite pixiewps ];
+ 
+-  sourceRoot = "reaver-wps-fork-t6x-v${version}-src/src";
++  setSourceRoot = ''
++    sourceRoot=$(echo */src)
++  '';
+ 
+   configureFlags = "--sysconfdir=${confdir}";
+ 
