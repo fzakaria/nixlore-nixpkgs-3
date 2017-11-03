@@ -1,15 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libgit2: 0.25.1 -> 0.26.0
-Date: Fri, 03 Nov 2017 03:23:33 +0000
-Message-ID: <31119.c341615021@nixpkgs.nixlore.dev>
-In-Reply-To: <31119@nixpkgs.nixlore.dev>
-References: <31119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] selenium: 2.52.0 -> 3.6.0
+Date: Fri, 03 Nov 2017 03:32:53 +0000
+Message-ID: <31114.c341615865@nixpkgs.nixlore.dev>
+In-Reply-To: <31114@nixpkgs.nixlore.dev>
+References: <31114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31119#issuecomment-341615021
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31114#issuecomment-341615865
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. I don't see why we should do this manually (I asked him [here](https://github.com/NixOS/nixpkgs/pull/30858#issuecomment-341597503)), but this time I'll do it just to try.
+As requested, moved selenium into its own file.
+
+Also moved geckodriver into its own file and changeset and compiled it instead of taking binaries.
+
+Added missing meta and multiple littles fixes.
