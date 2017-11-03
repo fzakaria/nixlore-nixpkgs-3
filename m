@@ -1,32 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "BlessJah" <BlessJah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lame: prevent build failure from using outdated symbol list
-Date: Fri, 03 Nov 2017 23:57:32 +0000
-Message-ID: <31174.r74238218@nixpkgs.nixlore.dev>
-In-Reply-To: <31174@nixpkgs.nixlore.dev>
-References: <31174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Mtail
+Date: Fri, 03 Nov 2017 23:57:57 +0000
+Message-ID: <31215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31174#pullrequestreview-74238218
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31215
+X-GitHub-Login: BlessJah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-For system: x86_64-linux
+Add new package - mtail.
 
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/rh0d63r3nwg10xinfprbv9y8b1y2rz01-mpv-0.27.0
-shrinking /nix/store/rh0d63r3nwg10xinfprbv9y8b1y2rz01-mpv-0.27.0/bin/.mpv-wrapped
-shrinking /nix/store/rh0d63r3nwg10xinfprbv9y8b1y2rz01-mpv-0.27.0/lib/libmpv.so.1.25.0
-gzipping man pages under /nix/store/rh0d63r3nwg10xinfprbv9y8b1y2rz01-mpv-0.27.0/share/man/
-stripping (with flags -S) in /nix/store/rh0d63r3nwg10xinfprbv9y8b1y2rz01-mpv-0.27.0/lib  /nix/store/rh0d63r3nwg10xinfprbv9y8b1y2rz01-mpv-0.27.0/bin
-patching script interpreter paths in /nix/store/rh0d63r3nwg10xinfprbv9y8b1y2rz01-mpv-0.27.0
-checking for references to /tmp/nix-build-mpv-0.27.0.drv-0 in /nix/store/rh0d63r3nwg10xinfprbv9y8b1y2rz01-mpv-0.27.0...
-/nix/store/hcd67wjwrx5sd708mpxvjddp075pxzgv-lame-3.100
-/nix/store/7bbz4j43zbhwi1n83dc7r2jfvg6pc4kd-ffmpeg-3.4-bin
-/nix/store/rh0d63r3nwg10xinfprbv9y8b1y2rz01-mpv-0.27.0
-```
+mtail is a tool for extracting metrics from application logs to be exported into a timeseries database or timeseries calculator for alerting and dashboarding.
+https://github.com/google/mtail
 
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31215
+base-commit: 0ce1067b18af17a8a7a36b4570814adbbb8e516c
