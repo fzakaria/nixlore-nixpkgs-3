@@ -1,27 +1,27 @@
-From: "mulderr" <mulderr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs manual: add rstudio shell.nix example
-Date: Fri, 03 Nov 2017 15:01:59 +0000
-Message-ID: <31192.rc148806908@nixpkgs.nixlore.dev>
-In-Reply-To: <31192.rc148802114@nixpkgs.nixlore.dev>
-References: <31192@nixpkgs.nixlore.dev> <31192.rc148802114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
+Date: Fri, 03 Nov 2017 15:02:20 +0000
+Message-ID: <31182.rc148806995@nixpkgs.nixlore.dev>
+In-Reply-To: <31182.patch.438fb59e6f98@nixpkgs.nixlore.dev>
+References: <31182@nixpkgs.nixlore.dev> <31182.patch.438fb59e6f98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31192#discussion_r148806908
-X-GitHub-Login: mulderr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#discussion_r148806995
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/README.md b/pkgs/development/r-modules/README.md
-> @@ -79,6 +79,30 @@ environment, see `rstudioWrapper`, which functions similarly to
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -0,0 +1,181 @@
 > [...]
-> +let
-> +  roverlay = self: super: {
-> +    rstudioEnv = super.rstudioWrapper.override {
-> +      packages = with self.rPackages; [ tidyverse ];
-> +    };
-> +  };
+> +      errorf(EX_OSERR, "getuid");
 > +
-> +  pkgs = nixpkgsFunc { overlays = [ roverlay ]; };
+> +    if (gid == -1)
+> +      errorf(EX_OSERR, "getgid");
+> +
+> +    // If we are root, no need to create new user namespace.
+> +    if (uid == 0) {
+> +      unshare(CLONE_NEWNS);
 
-Looks like I need to properly read the manual before I submit changes ;) Sorry if it's not up to the standard. I will try to simplify it more. Do you think an example similar this should be in the manual at all?
+Needs to check result.
