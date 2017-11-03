@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: rename to nix-unstable
-Date: Fri, 03 Nov 2017 18:21:38 +0000
-Message-ID: <30880.c341787321@nixpkgs.nixlore.dev>
-In-Reply-To: <30880@nixpkgs.nixlore.dev>
-References: <30880@nixpkgs.nixlore.dev>
+Subject: Re: bcc nix expression file syntax error
+Date: Fri, 03 Nov 2017 18:35:16 +0000
+Message-ID: <30834.c341790912@nixpkgs.nixlore.dev>
+In-Reply-To: <30834@nixpkgs.nixlore.dev>
+References: <30834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30880#issuecomment-341787321
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30834#issuecomment-341790912
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging, since people experience #30834. We can always revert as soon as everyone is on 1.12+
+@dezgeg Has restored the compatibility with old nix in #31179
