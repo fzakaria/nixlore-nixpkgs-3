@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] lib/types: add signed/unsigned integer types
-Date: Fri, 03 Nov 2017 17:01:43 +0000
-Message-ID: <27965.rc148839665@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2017 17:05:24 +0000
+Message-ID: <27965.rc148840532@nixpkgs.nixlore.dev>
 In-Reply-To: <27965.rc148423606@nixpkgs.nixlore.dev>
 References: <27965@nixpkgs.nixlore.dev> <27965.rc148423606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r148839665
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r148840532
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      else throw "The option value `${showOption loc}' in `${def.file}' is not a ${type.description}.")
 > +      else throw "The option value `${showOption loc}' in `${def.file}' is not of type `${type.description}'.")
 
-Unicode quotes have practical implications that make them undesirable.
-
-See https://github.com/NixOS/rfcs/pull/4
+` is not unicode, though.
