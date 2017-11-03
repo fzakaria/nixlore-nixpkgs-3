@@ -1,27 +1,27 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
-Date: Fri, 03 Nov 2017 16:40:23 +0000
-Message-ID: <31182.rc148834418@nixpkgs.nixlore.dev>
-In-Reply-To: <31182.rc148811801@nixpkgs.nixlore.dev>
-References: <31182@nixpkgs.nixlore.dev> <31182.rc148811801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Fri, 03 Nov 2017 16:40:45 +0000
+Message-ID: <31150.rc148834513@nixpkgs.nixlore.dev>
+In-Reply-To: <31150.patch.cd0f35933151@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev> <31150.patch.cd0f35933151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#discussion_r148834418
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r148834513
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-> @@ -0,0 +1,181 @@
+> diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
+> @@ -0,0 +1,270 @@
 > [...]
-> +{
-> +  if (argc < 2) {
-> +    fprintf(stderr, "Usage: %s command [arguments...]\n"
-> +                    "Requires Linux kernel >= 3.19 with CONFIG_USER_NS.\n", argv[0]);
-> +    exit(EX_USAGE);
-> +  }
-> +
-> +  char *root = mkdtemp(strdup("/tmp/chrootenvXXXXXX"));
+> +        tr '\n' ' ' < target/link > target/link_
+> +      fi
+> +      EXTRA_BUILD=""
+> +      BUILD_OUT_DIR=""
+> +      export CARGO_PKG_NAME=${crateName}
+> +      export CARGO_PKG_VERSION=${crateVersion}
+> +      export CARGO_CFG_TARGET_ARCH=$(echo ${buildPlatform.system} | sed -e "s/\([^-]*\)-\([^-]*\)/\1/")
+> +      export CARGO_CFG_TARGET_OS=$(echo ${buildPlatform.system} | sed -e "s/\([^-]*\)-\([^-]*\)/\2/")
 
-Interesting, if I swap `template[]` with `*template` it results in segfault.
+buildPlatform.parsed.kernel.name
