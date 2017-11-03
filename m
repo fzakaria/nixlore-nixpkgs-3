@@ -1,23 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix nix-shell command example in python docs
-Date: Fri, 03 Nov 2017 17:47:38 +0000
-Message-ID: <31197.rc148851231@nixpkgs.nixlore.dev>
-In-Reply-To: <31197.rc148825933@nixpkgs.nixlore.dev>
-References: <31197@nixpkgs.nixlore.dev> <31197.rc148825933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] armv7l-linux: add a beagleboard.org kernel + platform.
+Date: Fri, 03 Nov 2017 17:50:30 +0000
+Message-ID: <31110.c341778871@nixpkgs.nixlore.dev>
+In-Reply-To: <31110@nixpkgs.nixlore.dev>
+References: <31110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31197#discussion_r148851231
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31110#issuecomment-341778871
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
-> @@ -165,7 +165,7 @@ run the script in the `python3` shell.
->  
->  ```py
->  #! /usr/bin/env nix-shell
-> -#! nix-shell -i 'python3.withPackages(ps: [ps.numpy])'
-> +#! nix-shell -i python3 -p 'python3.withPackages(ps: [ps.numpy])'
+Yeah, the most intuitive thing would be to specify a default, overridable kernel in the platform config.
 
-Oops, indeed. The quotes are incorrect. Need to be "
+Anyway, I will make these changes and update the PR.
