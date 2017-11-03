@@ -1,18 +1,29 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapraid: fix release checksum
-Date: Fri, 03 Nov 2017 16:54:12 +0000
-Message-ID: <31177.c341763319@nixpkgs.nixlore.dev>
-In-Reply-To: <31177@nixpkgs.nixlore.dev>
-References: <31177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
+Date: Fri, 03 Nov 2017 17:18:52 +0000
+Message-ID: <31182.rc148843839@nixpkgs.nixlore.dev>
+In-Reply-To: <31182.rc148810445@nixpkgs.nixlore.dev>
+References: <31182@nixpkgs.nixlore.dev> <31182.rc148810445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31177#issuecomment-341763319
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#discussion_r148843839
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej i will create an issue at the repo
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -0,0 +1,181 @@
+> [...]
+> +
+> +    argv++;
+> +
+> +    if (execvpe(argv[0], argv, env_build(env_whitelist, LEN(env_whitelist))) == -1)
+> +      errorf(EX_OSERR, "execvpe");
+> +  }
+> +
+> +  while (wait(NULL) > 0);
 
-EDIT: wupps, it seems they have disabled the issue tracker on github ... i will open a topic at the forum
-EDIT2: https://sourceforge.net/p/snapraid/discussion/1677233/thread/4f376a6d/
+Thanks, now doing that.
+
+I've added signal handling code but no `SIGSTOP` handling (so no `WUNTRACED` flag). I don't think that is the right thing to do here because it means that sending `SIGCONT` to child process without repeating it to parent would result in parent being suspended indefinitely.
