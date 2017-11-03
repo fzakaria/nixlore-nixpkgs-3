@@ -1,27 +1,33 @@
-From: "TerkiKerel" <TerkiKerel@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tor browser update fails
-Date: Fri, 03 Nov 2017 14:26:53 +0000
-Message-ID: <31190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snes9x-gtk: fix build
+Date: Fri, 03 Nov 2017 14:31:26 +0000
+Message-ID: <31191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31190
-X-GitHub-Login: TerkiKerel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31191
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+###### Motivation for this change
 
-Tor browser can not update. I get this error:
+[It doesn't build anymore](https://hydra.nixos.org/build/63378362).
 
-curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to dist.torproject.org:443 
-error: cannot download tor-browser-linux64-7.0.8_en-US.tar.xz from any mirror
-builder for ‘/nix/store/pglrsqd9qvvv6ngxa27n5q0294wq7mac-tor-browser-linux64-7.0.8_en-US.tar.xz.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/4bl780jff14nvm4walsiyrv8jr697asa-tor-browser-bundle-bin-7.0.8.drv’: 1 dependencies couldn't be built
+###### Things done
 
-I live in turkey. I think they blocked something again...
-
-Thank you
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31190
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31191
+base-commit: 74260a4922e678348eac91f4aa5767a3f5a039a4
