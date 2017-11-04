@@ -1,21 +1,36 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
-Date: Sat, 04 Nov 2017 09:00:57 +0000
-Message-ID: <31182.c341882191@nixpkgs.nixlore.dev>
-In-Reply-To: <31182@nixpkgs.nixlore.dev>
-References: <31182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] statsd: repackage with node2nix
+Date: Sat, 04 Nov 2017 09:26:51 +0000
+Message-ID: <31235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#issuecomment-341882191
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31235
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First of all, thank you for this rewrite! I have been delaying this for too much time ;)
+###### Motivation for this change
 
-We can indeed just bind-mount everything to `/`, good idea. Actually I planned to do something similar (link everything from `/host`) and also blacklist instead of whitelisting environment variables. This way we would be even closer to the surrounding environment (given that our aim is not isolation but providing FHS-compliant packages installed).
+In #31032 it's attempted to get entirely rid of npm2nix.
+One our packages which still used npm2nix is statsd.
 
-About `CHROOTENV_EXTRA_BINDS` -- if we move to this direction it could be OK to drop it but I'm not sure if there are not any clever usages of that in the wild (given that one can add arbitrary bind-mounts). Let's see what @bjornfor has to say on that.
+Due to the fact that it's part of the NPM registry, it could be added to the `nodePackages` set.
 
-On `/etc/ld-nix.so.cache` -- this won't actually help because one still needs `LD_LIBRARY_PATH` for things like `/run/opengl-driver`. I tried to add `NIX_LD_LIBRARY_PATH` some time ago but `ld.so`'s codebase is awful and I lost my motivation along the way. I have even mentioned problems with `LD_LIBRARY_PATH` during NixCon but not sure how to tackle that yet.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31235
+base-commit: bb87d2c81a6405032d23cc46c4e859d7818b46cd
