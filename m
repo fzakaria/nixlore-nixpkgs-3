@@ -1,35 +1,38 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs manual : clearer meta.platforms description
-Date: Sat, 04 Nov 2017 14:28:20 +0000
-Message-ID: <31246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs manual : clearer meta.platforms description
+Date: Sat, 04 Nov 2017 14:28:21 +0000
+Message-ID: <31246.patch.4e892b9c03ea@nixpkgs.nixlore.dev>
+In-Reply-To: <31246@nixpkgs.nixlore.dev>
+References: <31246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31246/commits/4e892b9c03ea69eee38cdd40126194ea92cc00be
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Follow-up to #31217
-Refer to `doubles.nix` for a list of common platforms types usually seen in package definitions
-
-@BlessJah @grahamc
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Refer to doubles.nix for a list of common platforms types used in packages
 ---
+ doc/meta.xml | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31246
-base-commit: 97f172a1d5e122ecd3ce2f8ce0af109f3e41d561
+diff --git a/doc/meta.xml b/doc/meta.xml
+index b1ffd0502b2b..0f9dccfb91b5 100644
+--- a/doc/meta.xml
++++ b/doc/meta.xml
+@@ -200,11 +200,9 @@ meta-attributes</title>
+ meta.platforms = stdenv.lib.platforms.linux;
+ </programlisting>
+ 
+-    Attribute Set <varname>stdenv.lib.platforms</varname> in
+-    <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/lib/platforms.nix">
+-    <filename>nixpkgs/lib/platforms.nix</filename></link> defines various common
+-    lists of platforms types.
+-    </para></listitem>
++    Attribute Set <varname>stdenv.lib.platforms</varname> defines
++    <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/lib/systems/doubles.nix">
++    various common lists</link> of platforms types.</para></listitem>
+   </varlistentry>
+ 
+   <varlistentry>
