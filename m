@@ -1,17 +1,22 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
-Date: Sat, 04 Nov 2017 08:41:42 +0000
-Message-ID: <31182.c341881197@nixpkgs.nixlore.dev>
-In-Reply-To: <31182@nixpkgs.nixlore.dev>
-References: <31182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runescape-launcher: init at 2.2.4, fixes #30582
+Date: Sat, 04 Nov 2017 08:45:51 +0000
+Message-ID: <31075.c341881392@nixpkgs.nixlore.dev>
+In-Reply-To: <31075@nixpkgs.nixlore.dev>
+References: <31075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#issuecomment-341881197
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31075#issuecomment-341881392
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And on dropping `CHROOTENV_EXTRA_BINDS`: I'm normally against breaking reverse compatibility, but considering this is a rewrite, the scope of packages that use `buildFHSUserEnv` is very small (currently 5 in tree), it is deprecated in favor of `/host` and  would take around 40 lines of code to implement...
+Well the font issue is fixed with this solution, but it segmentation faults with the error:
 
-I'm pretty sure we don't break anything by doing that. And @bjornfor who requested that feature initially seems to be OK with it, see https://github.com/NixOS/nixpkgs/pull/16030#issuecomment-224215035.
+```bash
+/home/fusion809/Jagex/launcher/rs2client: relocation error: /nix/store/yydnhs7migvlbl48wpsxan1yvq2icbr9-glibc-2.25-49/lib/libresolv.so.2: symbol __res_maybe_init, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference
+result/bin/runescape-launcher: line 14: 10691 Segmentation fault      (core dumped) /nix/store/b7scrq1jhja9s1gnclp0p9ycik5x01cg-runescape-launcher-2.2.4/share/games/runescape-launcher/runescape --configURI $configURI $@
+```
+
+and exits.
