@@ -1,19 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xserver: assert that either desktop- or window manager is not "none"
-Date: Sat, 04 Nov 2017 19:14:59 +0000
-Message-ID: <30517.c341922645@nixpkgs.nixlore.dev>
-In-Reply-To: <30517@nixpkgs.nixlore.dev>
-References: <30517@nixpkgs.nixlore.dev>
+Subject: Re: Wireguard - waiting for DNS before trying to start the interface
+Date: Sat, 04 Nov 2017 19:27:16 +0000
+Message-ID: <30459.c341923530@nixpkgs.nixlore.dev>
+In-Reply-To: <30459@nixpkgs.nixlore.dev>
+References: <30459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30517#issuecomment-341922645
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-341923530
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added an option `services.xserver.plainX` to explicitly allow this.
+How to get different log? That's from journalctl....
 
-> Can we give the modules something like default = mkDefault "xmonad"; ?
- 
-Sounds good, will think about this, however my I'm not sure how many time I'll have for this in the next days...
+And once Nixos is boot and I reissue again as root `systemctl restart wireguard-wg_home` it works then fine. Hence restart would help in that case.
