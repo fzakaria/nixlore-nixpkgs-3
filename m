@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joker: init at 0.8.6
-Date: Sat, 04 Nov 2017 07:09:57 +0000
-Message-ID: <30942.merged.1509779397@nixpkgs.nixlore.dev>
-In-Reply-To: <30942@nixpkgs.nixlore.dev>
-References: <30942@nixpkgs.nixlore.dev>
+Subject: Re: Include Tensorflow C++ Artifacts
+Date: Sat, 04 Nov 2017 08:21:17 +0000
+Message-ID: <31046.c341880225@nixpkgs.nixlore.dev>
+In-Reply-To: <31046@nixpkgs.nixlore.dev>
+References: <31046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30942
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31046#issuecomment-341880225
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ea077e63817c5c1baf8c5b925c8cf89b5ba4776.
+Ideally we would want to build C++ parts of Tensorflow separately, and then make its Python parts link to them. I imagine it would be one hell of a task however, given Bazel. Either way, most of the derivations code should be shared.
+
+I don't have time to do this soon but hope I can return to this later (or maybe someone else wants to try? :3)
