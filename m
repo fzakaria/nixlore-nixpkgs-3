@@ -1,32 +1,31 @@
-From: "shaunren" <shaunren@users.noreply.github.com>
+From: "Shaun Ren" <shaun.ren@linux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compton: change extraOptions type to types.lines
-Date: Sat, 04 Nov 2017 15:29:52 +0000
-Message-ID: <31252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compton: change extraOptions type to types.lines
+Date: Sat, 04 Nov 2017 15:29:53 +0000
+Message-ID: <31252.patch.eca212741eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <31252@nixpkgs.nixlore.dev>
+References: <31252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31252/commits/eca212741eb9dad7f2e5187c02077d40dd60bc05
 X-GitHub-Login: shaunren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Change extraOptions type from types.str to types.lines to allow automatic merging.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/compton.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31252
-base-commit: 4e3a5957bbaf358e18c54f07d694de71ef45cd1c
+diff --git a/nixos/modules/services/x11/compton.nix b/nixos/modules/services/x11/compton.nix
+index 8701354b5285..11cbcac6fa85 100644
+--- a/nixos/modules/services/x11/compton.nix
++++ b/nixos/modules/services/x11/compton.nix
+@@ -221,7 +221,7 @@ in {
+     };
+ 
+     extraOptions = mkOption {
+-      type = types.str;
++      type = types.lines;
+       default = "";
+       example = ''
+         unredir-if-possible = true;
