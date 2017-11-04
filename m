@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acl2: 6.5 -> 7.4; sbcl: remove 1.2.0 and 1.3.12
-Date: Sat, 04 Nov 2017 23:17:30 +0000
-Message-ID: <31264.merged.1509837450@nixpkgs.nixlore.dev>
-In-Reply-To: <31264@nixpkgs.nixlore.dev>
-References: <31264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] matrix-synapse: create and connect to local postgresql db
+Date: Sat, 04 Nov 2017 23:17:43 +0000
+Message-ID: <31223.rc148943987@nixpkgs.nixlore.dev>
+In-Reply-To: <31223.patch.e591f11c259a@nixpkgs.nixlore.dev>
+References: <31223@nixpkgs.nixlore.dev> <31223.patch.e591f11c259a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31264
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31223#discussion_r148943987
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af7be86125fe34cd93ad120d26c749889cd648b7.
+> diff --git a/nixos/tests/matrix-synapse.nix b/nixos/tests/matrix-synapse.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    maintainers = [ corngood ];
+> +  };
+> +
+> +  nodes = {
+> +    server_postgres = server;
+> +
+> +    server_sqlite = args: server args // {
+> +      system.stateVersion = "17.09";
+
+Wouldn't it be better for this to just explicitly turn on sqlite? Who knows what other side effects this specific stateVersion might come to have over time.
