@@ -1,35 +1,33 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
-Date: Sat, 04 Nov 2017 08:21:28 +0000
-Message-ID: <31182.c341880234@nixpkgs.nixlore.dev>
-In-Reply-To: <31182@nixpkgs.nixlore.dev>
-References: <31182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rofi-pass: 1.5.2 -> 1.5.3
+Date: Sat, 04 Nov 2017 08:33:08 +0000
+Message-ID: <31233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#issuecomment-341880234
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31233
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've fixed `/proc/self/{g,u}id_map` writes, Steam works. No leaks, correct exit code handling:
+###### Motivation for this change
 
-```
-$ valgrind ./chrootenv false
-==2317== Memcheck, a memory error detector
-==2317== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
-==2317== Using Valgrind-3.13.0 and LibVEX; rerun with -h for copyright info
-==2317== Command: ./chrootenv false
-==2317== 
-==2317== 
-==2317== HEAP SUMMARY:
-==2317==     in use at exit: 0 bytes in 0 blocks
-==2317==   total heap usage: 11 allocs, 11 frees, 332,256 bytes allocated
-==2317== 
-==2317== All heap blocks were freed -- no leaks are possible
-==2317== 
-==2317== For counts of detected and suppressed errors, rerun with: -v
-==2317== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-$ echo $?
-1
-```
+Update rofi-pass to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31233
+base-commit: 3ea077e63817c5c1baf8c5b925c8cf89b5ba4776
