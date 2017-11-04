@@ -1,37 +1,37 @@
-From: "adisbladis" <adis@blad.is>
+From: "jeremy-moschner" <jeremy-moschner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacity: 2.1.3 -> 2.2.0
-Date: Sat, 04 Nov 2017 04:55:17 +0000
-Message-ID: <31227.patch.50ad5f1c3641@nixpkgs.nixlore.dev>
-In-Reply-To: <31227@nixpkgs.nixlore.dev>
-References: <31227@nixpkgs.nixlore.dev>
+Subject: Re: Physical interface attached to openvswitch bridge is not brought up on boot (NixOS 17.09)
+Date: Sat, 04 Nov 2017 05:23:34 +0000
+Message-ID: <31070.c341873315@nixpkgs.nixlore.dev>
+In-Reply-To: <31070@nixpkgs.nixlore.dev>
+References: <31070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31227/commits/50ad5f1c36414c7468de9fbb4478ca24f1b81b87
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31070#issuecomment-341873315
+X-GitHub-Login: jeremy-moschner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/audacity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the suggestions @jokogr .  I was able to get this working and solve my other problem (maintaining openvswitch config).  Here is what I ended up using:
 
-diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-index 07385e2a8b85..26e58c023b82 100644
---- a/pkgs/applications/audio/audacity/default.nix
-+++ b/pkgs/applications/audio/audacity/default.nix
-@@ -7,12 +7,12 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "2.1.3";
-+  version = "2.2.0";
-   name = "audacity-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/audacity/audacity/archive/Audacity-${version}.tar.gz";
--    sha256 = "11mx7gb4dbqrgfp7hm0154x3m76ddnmhf2675q5zkxn7jc5qfc6b";
-+    sha256 = "09xpr4bjnainz1xmc35v3qg3dadjr9wv8bmn1p4y91aqyihnhjry";
-   };
-   patches = [
-     (fetchpatch {
+```
+  virtualisation.vswitch.enable = true;
+  virtualisation.vswitch.resetOnStart = true;
+  networking.vswitches =
+    { ovsbr0.interfaces = [ "enp0s20f1" ];
+      ovsbr1.interfaces = [ "enp0s20f3" ];
+    };
+  networking.interfaces.enp0s20f2.ipAddress = "192.168.1.15";
+  networking.interfaces.enp0s20f2.prefixLength = 24;
+  networking.vswitches.ovsbr0.extraOvsctlCmds = "
+                         set Bridge ovsbr0 rstp_enable=true
+                         set Bridge ovsbr0 other_config:rstp-priority=8192
+                       ";
+
+  networking.enableIPv6 = false;
+  networking.defaultGateway = "192.168.1.1";
+  networking.nameservers = [ "192.168.1.1" ];
+  networking.useDHCP = false;
+```
+
+Note that I'm using a separate physical interface for SSH on the host.  This isn't strictly required, but I had the interfaces to spare.
