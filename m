@@ -1,33 +1,38 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi-pass: 1.5.2 -> 1.5.3
-Date: Sat, 04 Nov 2017 08:33:08 +0000
-Message-ID: <31233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rofi-pass: 1.5.2 -> 1.5.3
+Date: Sat, 04 Nov 2017 08:33:09 +0000
+Message-ID: <31233.patch.97d251e6acd0@nixpkgs.nixlore.dev>
+In-Reply-To: <31233@nixpkgs.nixlore.dev>
+References: <31233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31233/commits/97d251e6acd09090342e1c19abb826b4d4b850c0
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update rofi-pass to the last version
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/pass/rofi-pass.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31233
-base-commit: 3ea077e63817c5c1baf8c5b925c8cf89b5ba4776
+diff --git a/pkgs/tools/security/pass/rofi-pass.nix b/pkgs/tools/security/pass/rofi-pass.nix
+index 919ad9791a2c..61f51973ed32 100644
+--- a/pkgs/tools/security/pass/rofi-pass.nix
++++ b/pkgs/tools/security/pass/rofi-pass.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rofi-pass-${version}";
+-  version = "1.5.2";
++  version = "1.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "carnager";
+     repo = "rofi-pass";
+     rev = version;
+-    sha256 = "1sc4b1g2z7402akk96rqbnwjd66n6qn046ihpwxdb03bv2qahiap";
++    sha256 = "1fn1j2rf3abc5qb44zfc8z8ffw6rva4xfp7597hwr1g3szacazpq";
+   };
+ 
+   buildInputs = [ makeWrapper ];
