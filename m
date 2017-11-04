@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PHP fails to build on Debian
-Date: Sat, 04 Nov 2017 01:51:05 +0000
-Message-ID: <20491.closed.1509760265@nixpkgs.nixlore.dev>
-In-Reply-To: <20491@nixpkgs.nixlore.dev>
-References: <20491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] service-wrapper: init at 16.04.0
+Date: Sat, 04 Nov 2017 22:17:00 +0000
+Message-ID: <20423.merged.1509833820@nixpkgs.nixlore.dev>
+In-Reply-To: <20423@nixpkgs.nixlore.dev>
+References: <20423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20491
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20423
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d715c087b141f8d0bb04a4b504489ea315af20a1.
