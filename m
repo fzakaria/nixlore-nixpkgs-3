@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdm: 1.8 -> 1.9.0.20170124
-Date: Sat, 04 Nov 2017 12:12:34 +0000
-Message-ID: <31238.c341892177@nixpkgs.nixlore.dev>
-In-Reply-To: <31238@nixpkgs.nixlore.dev>
-References: <31238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tortoisehg: 4.1.1 -> 4.3.1
+Date: Sat, 04 Nov 2017 12:25:42 +0000
+Message-ID: <31240.r74253851@nixpkgs.nixlore.dev>
+In-Reply-To: <31240@nixpkgs.nixlore.dev>
+References: <31240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31238#issuecomment-341892177
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31240#pullrequestreview-74253851
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed. I will correct that.
+Approved.
+
+Reviewed-by: danbst <danbst@users.noreply.github.com>
