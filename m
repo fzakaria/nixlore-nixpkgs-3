@@ -1,15 +1,15 @@
-From: "bugaev" <bugaev@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.hplipWithPlugin: url is no longer correct
-Date: Sat, 04 Nov 2017 23:37:15 +0000
-Message-ID: <31262.c341937851@nixpkgs.nixlore.dev>
-In-Reply-To: <31262@nixpkgs.nixlore.dev>
-References: <31262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acl2: 6.5 -> 7.4; sbcl: remove 1.2.0 and 1.3.12
+Date: Sat, 04 Nov 2017 23:38:28 +0000
+Message-ID: <31264.c341937937@nixpkgs.nixlore.dev>
+In-Reply-To: <31264@nixpkgs.nixlore.dev>
+References: <31264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31262#issuecomment-341937851
-X-GitHub-Login: bugaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31264#issuecomment-341937937
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm, I couldn't install system with hplip. Proceeded without until solved.
+Your description for the pull request is definitely among the best-written ones… Thanks.
