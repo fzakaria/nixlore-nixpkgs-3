@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "bugaev" <bugaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quodlibet: 2.6.3 -> 3.9.1
-Date: Sat, 04 Nov 2017 23:02:49 +0000
-Message-ID: <29404.c341936245@nixpkgs.nixlore.dev>
-In-Reply-To: <29404@nixpkgs.nixlore.dev>
-References: <29404@nixpkgs.nixlore.dev>
+Subject: Re: KDE5 system settings: failing to contact global shortcuts daemon
+Date: Sat, 04 Nov 2017 23:44:58 +0000
+Message-ID: <29259.c341938241@nixpkgs.nixlore.dev>
+In-Reply-To: <29259@nixpkgs.nixlore.dev>
+References: <29259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29404#issuecomment-341936245
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29259#issuecomment-341938241
+X-GitHub-Login: bugaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, looks good to me now but you must remove the unrelated "php: fix ldap paths when header exists on host system" commit before a merge can happen.
+I tried today the unstable and there are still no global shortcuts.
+
+On a brighter end, the message "Unable to create io-slave. Cannot talk to klauncher: The name org.kde.klauncher5 was not provided by any service files." is gone. Some good changes have certainly happened!
