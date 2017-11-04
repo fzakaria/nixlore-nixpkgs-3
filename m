@@ -1,15 +1,23 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gawk: 4.1.4 -> 4.2.0
-Date: Sat, 04 Nov 2017 16:29:36 +0000
-Message-ID: <30767.merged.1509812976@nixpkgs.nixlore.dev>
-In-Reply-To: <30767@nixpkgs.nixlore.dev>
-References: <30767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv3: fix on darwin
+Date: Sat, 04 Nov 2017 17:11:15 +0000
+Message-ID: <31055.c341913547@nixpkgs.nixlore.dev>
+In-Reply-To: <31055@nixpkgs.nixlore.dev>
+References: <31055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30767
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31055#issuecomment-341913547
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 25f080ca4af5b5bff1640cdd11202a3ae31b086c.
+@acowley I build `opencv3` using the following options on darwin:
+
+```
+nix-build -E '(import ./. {}).opencv3.override {enableIpp = true; enableContrib = true;}' --option build-use-sandbox true
+```
+
+Which options did you use? 
+
+Maybe your changes are still needed for the options you enabled.
