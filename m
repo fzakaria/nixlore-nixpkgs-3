@@ -1,23 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib/types: add signed/unsigned integer types
-Date: Fri, 03 Nov 2017 17:05:24 +0000
-Message-ID: <27965.rc148840532@nixpkgs.nixlore.dev>
-In-Reply-To: <27965.rc148423606@nixpkgs.nixlore.dev>
-References: <27965@nixpkgs.nixlore.dev> <27965.rc148423606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] masterpdfeditor: init at 4.2.70
+Date: Sat, 04 Nov 2017 10:15:45 +0000
+Message-ID: <27790.c341885932@nixpkgs.nixlore.dev>
+In-Reply-To: <27790@nixpkgs.nixlore.dev>
+References: <27790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27965#discussion_r148840532
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27790#issuecomment-341885932
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -338,7 +338,7 @@ rec {
->      # Type-check the remaining definitions, and merge them.
->      mergedValue = foldl' (res: def:
->        if type.check def.value then res
-> -      else throw "The option value `${showOption loc}' in `${def.file}' is not a ${type.description}.")
-> +      else throw "The option value `${showOption loc}' in `${def.file}' is not of type `${type.description}'.")
-
-` is not unicode, though.
+Hey is this going to be pulled in?
