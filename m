@@ -1,15 +1,17 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Include Tensorflow C++ Artifacts
-Date: Sat, 04 Nov 2017 10:15:03 +0000
-Message-ID: <31046.c341885897@nixpkgs.nixlore.dev>
-In-Reply-To: <31046@nixpkgs.nixlore.dev>
-References: <31046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: add flags for efficent math on CPU
+Date: Sat, 04 Nov 2017 10:18:05 +0000
+Message-ID: <30786.c341886066@nixpkgs.nixlore.dev>
+In-Reply-To: <30786@nixpkgs.nixlore.dev>
+References: <30786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31046#issuecomment-341885897
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30786#issuecomment-341886066
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a question, does this mean tensorflow will now be built optimised according to the machine architecture? I was hoping to make use of all the vectorised instructions that is supported by my GPU.
+@Mic92 No, it wouldn't -- TensorFlow doesn't support dynamic code paths depending on runtime architecture.
+
+Thanks!
