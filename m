@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 3 does not start with SDDM
-Date: Fri, 03 Nov 2017 08:59:21 +0000
-Message-ID: <24298.c341649573@nixpkgs.nixlore.dev>
-In-Reply-To: <24298@nixpkgs.nixlore.dev>
-References: <24298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riak: adding Darwin support
+Date: Sat, 04 Nov 2017 22:09:53 +0000
+Message-ID: <24163.c341933356@nixpkgs.nixlore.dev>
+In-Reply-To: <24163@nixpkgs.nixlore.dev>
+References: <24163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24298#issuecomment-341649573
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24163#issuecomment-341933356
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in case: there is an issue #19164 with logging in with GDM into a new account.
+@mdaiter what is the status of this?
