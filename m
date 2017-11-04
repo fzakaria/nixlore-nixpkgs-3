@@ -1,17 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Patching packages that ship a configure script requires significant overrides
-Date: Sat, 04 Nov 2017 10:05:56 +0000
-Message-ID: <31236.c341885448@nixpkgs.nixlore.dev>
-In-Reply-To: <31236@nixpkgs.nixlore.dev>
-References: <31236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parallel: 20170722 -> 20171022
+Date: Sat, 04 Nov 2017 10:34:01 +0000
+Message-ID: <31237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31236#issuecomment-341885448
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31237
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe our policy for making upstream packages should be that we always use the "full" build toolchain (e.g. running autoconf ourselves instead of relying on the upstream-pre-generated `./configure`)?
+###### Motivation for this change
 
-I believe this would also help when overriding the `src` from an upstream tarball to an upstream git repository and have things still work, as upstream git repositories often don't carry pre-generated `./configure` scripts.
+Update parallel to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31237
+base-commit: 304259bdb12606227130fc6455df697d96f9e776
