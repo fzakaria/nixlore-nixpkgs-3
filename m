@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-managers: make lightdm the default
-Date: Sat, 04 Nov 2017 08:50:54 +0000
-Message-ID: <30890.c341881625@nixpkgs.nixlore.dev>
-In-Reply-To: <30890@nixpkgs.nixlore.dev>
-References: <30890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: remove udev attributes
+Date: Sat, 04 Nov 2017 09:02:01 +0000
+Message-ID: <30872.merged.1509786121@nixpkgs.nixlore.dev>
+In-Reply-To: <30872@nixpkgs.nixlore.dev>
+References: <30872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30890#issuecomment-341881625
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30872
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we might want to remove the `slim` package as well as I think that keeping unmaintained stuff in our package set just unnecessary extra-work for us...
+Merged into master as decaeb3040398ebb2d1e548d4d88cce41bdd38fe.
