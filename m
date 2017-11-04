@@ -1,17 +1,17 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard - waiting for DNS before trying to start the interface
-Date: Sat, 04 Nov 2017 19:27:16 +0000
-Message-ID: <30459.c341923530@nixpkgs.nixlore.dev>
-In-Reply-To: <30459@nixpkgs.nixlore.dev>
-References: <30459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.xserver: assert that either desktop- or window manager is not "none"
+Date: Sat, 04 Nov 2017 21:39:05 +0000
+Message-ID: <30517.c341931574@nixpkgs.nixlore.dev>
+In-Reply-To: <30517@nixpkgs.nixlore.dev>
+References: <30517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-341923530
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30517#issuecomment-341931574
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How to get different log? That's from journalctl....
+How is that possible to have both default to none, when there is one window manager enabled? I thought this code used to pick the only active element as the default.
 
-And once Nixos is boot and I reissue again as root `systemctl restart wireguard-wg_home` it works then fine. Hence restart would help in that case.
+I guess we should back it out, and figure out the issue with the default computation.
