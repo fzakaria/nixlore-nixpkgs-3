@@ -1,15 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lame: prevent build failure from using outdated symbol list
-Date: Sat, 04 Nov 2017 14:28:03 +0000
-Message-ID: <31174.c341900948@nixpkgs.nixlore.dev>
-In-Reply-To: <31174@nixpkgs.nixlore.dev>
-References: <31174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs manual : clearer meta.platforms description
+Date: Sat, 04 Nov 2017 14:28:20 +0000
+Message-ID: <31246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31174#issuecomment-341900948
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31246
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eqyiel Pretty sure it worked a while back, packages with a bunch of feature flags often break on darwin. I usually change the defaults to `!stdenv.isDarwin` if the dependency doesn't fail in an obvious way.
+###### Motivation for this change
+Follow-up to #31217
+Refer to `doubles.nix` for a list of common platforms types usually seen in package definitions
+
+@BlessJah @grahamc
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31246
+base-commit: 97f172a1d5e122ecd3ce2f8ce0af109f3e41d561
