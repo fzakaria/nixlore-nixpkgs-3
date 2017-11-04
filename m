@@ -1,24 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lame: prevent build failure from using outdated symbol list
-Date: Sat, 04 Nov 2017 14:13:35 +0000
-Message-ID: <31174.r74256209@nixpkgs.nixlore.dev>
-In-Reply-To: <31174@nixpkgs.nixlore.dev>
-References: <31174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: fix cmake cleanup on darwin
+Date: Sat, 04 Nov 2017 14:14:31 +0000
+Message-ID: <31213.c341900087@nixpkgs.nixlore.dev>
+In-Reply-To: <31213@nixpkgs.nixlore.dev>
+References: <31213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31174#pullrequestreview-74256209
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31213#issuecomment-341900087
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-For system: x86_64-linux
-
-```
-/nix/store/hcd67wjwrx5sd708mpxvjddp075pxzgv-lame-3.100
-/nix/store/7bbz4j43zbhwi1n83dc7r2jfvg6pc4kd-ffmpeg-3.4-bin
-```
-
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+@GrahamcOfBorg pcl
