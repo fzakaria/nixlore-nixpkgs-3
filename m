@@ -1,16 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "bugaev" <bugaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runescape-launcher: init at 2.2.4, fixes #30582
-Date: Sat, 04 Nov 2017 23:32:01 +0000
-Message-ID: <31075.c341937554@nixpkgs.nixlore.dev>
-In-Reply-To: <31075@nixpkgs.nixlore.dev>
-References: <31075@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.hplipWithPlugin: url is no longer correct
+Date: Sat, 04 Nov 2017 23:37:15 +0000
+Message-ID: <31262.c341937851@nixpkgs.nixlore.dev>
+In-Reply-To: <31262@nixpkgs.nixlore.dev>
+References: <31262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31075#issuecomment-341937554
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31262#issuecomment-341937851
+X-GitHub-Login: bugaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happens because you (as an Arch Linux user) are using glibc 2.26 and Nix uses glibc 2.25.
-See: https://github.com/psycopg/psycopg2-wheels/issues/2
+I confirm, I couldn't install system with hplip. Proceeded without until solved.
