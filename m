@@ -1,19 +1,30 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xserver: assert that either desktop- or window manager is not "none"
-Date: Sat, 04 Nov 2017 15:31:53 +0000
-Message-ID: <30517.c341905987@nixpkgs.nixlore.dev>
-In-Reply-To: <30517@nixpkgs.nixlore.dev>
-References: <30517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/46] [wip] Various GNOME 3.26 libraries: update
+Date: Sat, 04 Nov 2017 15:33:28 +0000
+Message-ID: <30371.c341906109@nixpkgs.nixlore.dev>
+In-Reply-To: <30371@nixpkgs.nixlore.dev>
+References: <30371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30517#issuecomment-341905987
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371#issuecomment-341906109
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, I am quite unhappy with this (since my rebuild just broke)
-If I enable only a single windowmanager (i.e. xmonad), why would I need to explicitly define `default = "xmonad"`?
+Next up seems to be that `libinput` needs the equivalent of the old `udev-absolute-path.patch` implemented in meson:
+````
+Checking that all programs called by relative paths in udev rules exist in /nix/store/zcrp3321v2kfk8p4hlmlwr3h91baj9wy-systemd-234/lib/udev... FAIL
+libinput-model-quirks is called in udev rules but not installed by udev
+builder for ‘/nix/store/k3l4f1apjdpyn9ccira61nmminfrg4dm-udev-rules.drv’ failed with exit code 1
+````
 
-Some sort of default should be figured out automatically. 
-Can we give the modules something like `default = mkDefault "xmonad";` ?
+i.e. previously it did:
+````
+result/lib/udev/rules.d/90-libinput-model-quirks.rules:  IMPORT{program}="/nix/store/qlswcixrd45fqzilgjyb3vh4qxkmij26-libinput-1.7.3/lib/udev/libinput-model-quirks %S%p"
+````
+
+but now:
+````
+result/lib/udev/rules.d/90-libinput-model-quirks.rules:  IMPORT{program}="libinput-model-quirks %S%p"
+````
