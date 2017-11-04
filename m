@@ -1,32 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20170722 -> 20171022
-Date: Sat, 04 Nov 2017 16:57:48 +0000
-Message-ID: <31237.r74260203@nixpkgs.nixlore.dev>
-In-Reply-To: <31237@nixpkgs.nixlore.dev>
-References: <31237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphite: override django and django_tagging
+Date: Sat, 04 Nov 2017 17:04:37 +0000
+Message-ID: <31254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31237#pullrequestreview-74260203
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31254
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Success for system: x86_64-darwin
+Instead of depending on a specific version of `django` in the `django_tagging_0_4_3` and `graphite_web` derivations we override the python package set in the `graphite` NixOS module.
 
-```
-/nix/store/jz7xfbvszrgxvb5n02d4ccm8b82cfsi7-parallel-20171022/bin/.parallel-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/wq1zfjyvi4i4la1hxfg3g0m9nv6b4phh-perl-5.24.3/bin/perl"
-/nix/store/jz7xfbvszrgxvb5n02d4ccm8b82cfsi7-parallel-20171022/bin/env_parallel: interpreter directive changed from "/bin/bash" to "/nix/store/axikcsz4wh2qpi5zmlfsmm4jx8wm8s1g-bash-4.4-p12/bin/bash"
-/nix/store/jz7xfbvszrgxvb5n02d4ccm8b82cfsi7-parallel-20171022/bin/env_parallel.bash: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/axikcsz4wh2qpi5zmlfsmm4jx8wm8s1g-bash-4.4-p12/bin/bash"
-/nix/store/jz7xfbvszrgxvb5n02d4ccm8b82cfsi7-parallel-20171022/bin/env_parallel.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/axikcsz4wh2qpi5zmlfsmm4jx8wm8s1g-bash-4.4-p12/bin/sh"
-/nix/store/jz7xfbvszrgxvb5n02d4ccm8b82cfsi7-parallel-20171022/bin/niceload: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/wq1zfjyvi4i4la1hxfg3g0m9nv6b4phh-perl-5.24.3/bin/perl -w"
-/nix/store/jz7xfbvszrgxvb5n02d4ccm8b82cfsi7-parallel-20171022/bin/parcat: interpreter directive changed from "/usr/bin/perl" to "/nix/store/wq1zfjyvi4i4la1hxfg3g0m9nv6b4phh-perl-5.24.3/bin/perl"
-/nix/store/jz7xfbvszrgxvb5n02d4ccm8b82cfsi7-parallel-20171022/bin/sql: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/wq1zfjyvi4i4la1hxfg3g0m9nv6b4phh-perl-5.24.3/bin/perl -w"
-copying 1 paths...
-copying path '/nix/store/jz7xfbvszrgxvb5n02d4ccm8b82cfsi7-parallel-20171022'...
-/nix/store/jz7xfbvszrgxvb5n02d4ccm8b82cfsi7-parallel-20171022
-```
+We do raise an error when `graphite_web` and `django_tagging_0_4_3` are build with the incorrect versioned dependencies.
 
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+@FRidh is this what you had in mind in: https://github.com/NixOS/nixpkgs/pull/30277#discussion_r145393088
+
+This was joint work of @basvandijk and @layus at NixCon 2017.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31254
+base-commit: a9f13a4614da12a9582cc355dab966269a3e5847
