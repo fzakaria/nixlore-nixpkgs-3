@@ -1,36 +1,31 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] textadept: fix build
-Date: Sat, 04 Nov 2017 14:00:15 +0000
-Message-ID: <31244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] textadept: fix build
+Date: Sat, 04 Nov 2017 14:00:16 +0000
+Message-ID: <31244.patch.0936dd0d5784@nixpkgs.nixlore.dev>
+In-Reply-To: <31244@nixpkgs.nixlore.dev>
+References: <31244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31244/commits/0936dd0d5784e30b40f94001bdcd1a327bcd4506
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It won't build following https://github.com/NixOS/nixpkgs/commit/c3255fe8ec326d2c8fe9462d49ed83aa64d3e68f
-While this change works perhaps it might be better to explicitly feed a `name` to `fetchzip`.
-
-/cc @7c6f434c @mirrexagon
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/textadept/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31244
-base-commit: cc3c38d78807955959e9cc87c060a17355c0d6c9
+diff --git a/pkgs/applications/editors/textadept/default.nix b/pkgs/applications/editors/textadept/default.nix
+index db74a58da43e..4f1a29278be9 100644
+--- a/pkgs/applications/editors/textadept/default.nix
++++ b/pkgs/applications/editors/textadept/default.nix
+@@ -32,7 +32,7 @@ let
+       build_dir=$PWD
+       cd $TMPDIR
+ 
+-      local_path=$(basename ${store_path} .zip | sed -e 's/^[a-z0-9]*-//')
++      local_path=$(basename ${url} .zip)
+ 
+       cp -r ${store_path} $local_path
+       chmod u+rwX -R $local_path
