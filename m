@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for documentation on requireFile
-Date: Sat, 04 Nov 2017 08:46:34 +0000
-Message-ID: <31178.c341881426@nixpkgs.nixlore.dev>
-In-Reply-To: <31178@nixpkgs.nixlore.dev>
-References: <31178@nixpkgs.nixlore.dev>
+Subject: Re: Radeon no longer works
+Date: Sat, 04 Nov 2017 08:53:53 +0000
+Message-ID: <31154.c341881812@nixpkgs.nixlore.dev>
+In-Reply-To: <31154@nixpkgs.nixlore.dev>
+References: <31154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31178#issuecomment-341881426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31154#issuecomment-341881812
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably doable, though I'm afraid there will be lots of package-specific work, and some nix changes to provide "interactivity" if requested.  Certainly feel free to implement the stuff and we can plug it in somehow.
+@hlandau: yes, I would have pushed one of the two options immediately if Hydra wasn't busy recompiling _security_ updates (or if the whole revert didn't involve a nontrivial rebuild).
