@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] meson: append new items to rpath
-Date: Sat, 04 Nov 2017 05:26:19 +0000
-Message-ID: <31228.patch.3c7d61971a70@nixpkgs.nixlore.dev>
-In-Reply-To: <31228@nixpkgs.nixlore.dev>
-References: <31228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: 2.1.3 -> 2.2.0
+Date: Sat, 04 Nov 2017 05:53:02 +0000
+Message-ID: <31227.merged.1509774782@nixpkgs.nixlore.dev>
+In-Reply-To: <31227@nixpkgs.nixlore.dev>
+References: <31227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31228/commits/3c7d61971a7002bb5c9c724aec901b7154f79987
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31227
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3c7d61971a7002bb5c9c724aec901b7154f79987 is not available, so this message has no patch.]
+Merged into master as 436dec19581d693d0ea5208057ae8c4e580dc5c0.
