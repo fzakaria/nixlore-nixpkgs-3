@@ -1,31 +1,37 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: 2.1.3 -> 2.2.0
-Date: Sat, 04 Nov 2017 04:55:16 +0000
-Message-ID: <31227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: 2.1.3 -> 2.2.0
+Date: Sat, 04 Nov 2017 04:55:17 +0000
+Message-ID: <31227.patch.50ad5f1c3641@nixpkgs.nixlore.dev>
+In-Reply-To: <31227@nixpkgs.nixlore.dev>
+References: <31227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31227/commits/50ad5f1c36414c7468de9fbb4478ca24f1b81b87
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/audacity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31227
-base-commit: 75a7763e5611fb523aa6ae059a62fadc3379f902
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index 07385e2a8b85..26e58c023b82 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -7,12 +7,12 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.1.3";
++  version = "2.2.0";
+   name = "audacity-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/audacity/audacity/archive/Audacity-${version}.tar.gz";
+-    sha256 = "11mx7gb4dbqrgfp7hm0154x3m76ddnmhf2675q5zkxn7jc5qfc6b";
++    sha256 = "09xpr4bjnainz1xmc35v3qg3dadjr9wv8bmn1p4y91aqyihnhjry";
+   };
+   patches = [
+     (fetchpatch {
