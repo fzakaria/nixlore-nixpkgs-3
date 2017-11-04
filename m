@@ -1,38 +1,16 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "Keshav Kini" <keshav.kini@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] acl2: 6.5 -> 7.4; sbcl: remove 1.2.0 and 1.3.12
-Date: Sat, 04 Nov 2017 23:12:23 +0000
-Message-ID: <31264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] acl2: 6.5 -> 7.4, refactor
+Date: Sat, 04 Nov 2017 23:12:24 +0000
+Message-ID: <31264.patch.0094ca20cc22@nixpkgs.nixlore.dev>
+In-Reply-To: <31264@nixpkgs.nixlore.dev>
+References: <31264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31264/commits/0094ca20cc224085d9479c614bfed52172c93b4b
 X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Short summary: ACL2 is out of date so I figured I should update it. Also removed some obsolete SBCL versions. See below for the long version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-Note: execution of all binary files works equally well as the previous version did, though it could be improved -- the libraries are not installed, for example.
-
----
-
-### acl2: 6.5 -> 7.4, refactor
 
 The `make regression` line was failing because the expression was
 downloading a core-system-only, no-libraries source tarball.  I
@@ -55,13 +33,126 @@ nixpkgs, so I let it do so instead of using the ancient SBCL version
 I also added myself as a maintainer to this package, since I'm an
 active contributor to the ACL2 project and am interested in seeing it
 working on Nix.
-
-### sbcl: remove old versions 1.2.0, 1.3.12
-
-SBCL 1.2.0 was being retained for the acl2 package, which no longer
-needs it.  SBCL 1.3.12 was being retained for the maxima package,
-which appears to no longer need it.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31264
-base-commit: d715c087b141f8d0bb04a4b504489ea315af20a1
+ lib/maintainers.nix                           |  1 +
+ .../development/interpreters/acl2/default.nix | 63 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 52 insertions(+), 16 deletions(-)
+
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 451cb4867a5c..e2d3c73301b4 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -328,6 +328,7 @@
+   KibaFox = "Kiba Fox <kiba.fox@foxypossibilities.com>";
+   kierdavis = "Kier Davis <kierdavis@gmail.com>";
+   kiloreux = "Kiloreux Emperex <kiloreux@gmail.com>";
++  kini = "Keshav Kini <keshav.kini@gmail.com>";
+   kkallio = "Karn Kallio <tierpluspluslists@gmail.com>";
+   knedlsepp = "Josef Kemetmüller <josef.kemetmueller@gmail.com>";
+   konimex = "Muhammad Herdiansyah <herdiansyah@netc.eu>";
+diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
+index f1e2315d7941..16734c184eb8 100644
+--- a/pkgs/development/interpreters/acl2/default.nix
++++ b/pkgs/development/interpreters/acl2/default.nix
+@@ -1,16 +1,26 @@
+-{ stdenv, fetchurl, sbcl }:
++{ stdenv, fetchFromGitHub,
++  # perl, which, nettools,
++  sbcl }:
+ 
+-stdenv.mkDerivation rec {
++let hashes = {
++  "7.4" = "04jb789nks9llwysxz1zw9pq1dh0j39b5fcmivcc4bq9v9cga2l1";
++};
++in stdenv.mkDerivation rec {
+   name = "acl2-${version}";
+-  version = "v6-5";
++  version = "7.4";
+ 
+-  src = fetchurl {
+-    url = "http://www.cs.utexas.edu/users/moore/acl2/${version}/distrib/acl2.tar.gz";
+-    sha256 = "19kfclgpdyms016s06pjf3icj3mx9jlcj8vfgpbx2ac4ls0ir36g";
+-    name = "acl2-${version}.tar.gz";
++  src = fetchFromGitHub {
++    owner = "acl2-devel";
++    repo = "acl2-devel";
++    rev = "${version}";
++    sha256 = hashes."${version}";
+   };
+ 
+-  buildInputs = [ sbcl ];
++  buildInputs = [ sbcl
++    # which perl nettools
++  ];
++
++  enableParallelBuilding = true;
+ 
+   phases = "unpackPhase installPhase";
+ 
+@@ -18,18 +28,45 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     mkdir -p $out/share/${installSuffix}
++    mkdir -p $out/bin
+     cp -R . $out/share/${installSuffix}
+     cd $out/share/${installSuffix}
+-    make 'LISP=${sbcl}/bin/sbcl --dynamic-space-size 2000'
+-    make 'LISP=${sbcl}/bin/sbcl --dynamic-space-size 2000' regression
+-    make LISP=${sbcl}/bin/sbcl TAGS
+-    mkdir -p $out/bin
++
++    # make ACL2 image
++    make LISP=${sbcl}/bin/sbcl
++
++    # The community books don't build properly under Nix yet.
++    rm -rf books
++    #make ACL2=$out/share/saved_acl2 USE_QUICKLISP=1 regression-everything
++
+     cp saved_acl2 $out/bin/acl2
+   '';
+ 
+   meta = {
+     description = "An interpreter and a prover for a Lisp dialect";
+-    maintainers = with stdenv.lib.maintainers; [ raskin ];
++    longDescription = ''
++      ACL2 is a logic and programming language in which you can model
++      computer systems, together with a tool to help you prove
++      properties of those models. "ACL2" denotes "A Computational
++      Logic for Applicative Common Lisp".
++
++      ACL2 is part of the Boyer-Moore family of provers, for which its
++      authors have received the 2005 ACM Software System Award.
++
++      NOTE: In nixpkgs, the community books that usually ship with
++      ACL2 have been removed because it is not currently possible to
++      build them with Nix.
++    '';
++    homepage = http://www.cs.utexas.edu/users/moore/acl2/;
++    downloadPage = https://github.com/acl2-devel/acl2-devel/releases;
++    # There are a bunch of licenses in the community books, but since
++    # they currently get deleted during the build, we don't mention
++    # their licenses here.  ACL2 proper is released under a BSD
++    # 3-clause license.
++    #license = with stdenv.lib.licenses;
++    #[ free bsd3 mit gpl2 llgpl21 cc0 publicDomain ];
++    license = stdenv.lib.licenses.bsd3;
++    maintainers = with stdenv.lib.maintainers; [ kini raskin ];
+     platforms = stdenv.lib.platforms.linux;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92974dd3d5db..bb573341d732 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6362,9 +6362,7 @@ with pkgs;
+ 
+   ### DEVELOPMENT / INTERPRETERS
+ 
+-  acl2 = callPackage ../development/interpreters/acl2 {
+-    sbcl = sbcl_1_2_0;
+-  };
++  acl2 = callPackage ../development/interpreters/acl2 { };
+ 
+   angelscript = callPackage ../development/interpreters/angelscript {};
+ 
