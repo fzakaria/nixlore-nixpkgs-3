@@ -1,19 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "hlandau" <hlandau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [wip] meson: append new items to the original rpath
-Date: Sat, 04 Nov 2017 06:54:09 +0000
-Message-ID: <31228.c341876634@nixpkgs.nixlore.dev>
-In-Reply-To: <31228@nixpkgs.nixlore.dev>
-References: <31228@nixpkgs.nixlore.dev>
+Subject: Re: Radeon no longer works
+Date: Sat, 04 Nov 2017 06:58:53 +0000
+Message-ID: <31154.c341876821@nixpkgs.nixlore.dev>
+In-Reply-To: <31154@nixpkgs.nixlore.dev>
+References: <31154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31228#issuecomment-341876634
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31154#issuecomment-341876821
+X-GitHub-Login: hlandau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also see: https://github.com/mesonbuild/meson/issues/314.
-
-This will break it: https://github.com/mesonbuild/meson/blob/db34a3a7017d0096faa8d3f020efd078ad8a65e1/mesonbuild/scripts/depfixer.py#L303-L306
-
-Can't be easily patched in Meson because they just overwrite bytes in ELF headers without much handling logic. Perhaps better approach would be to replace `fix_rpathtype_entry` function with `patchelf`?
+Since this is an actual breaking change, fixing it is rather urgently desirable. Might be better just to rollback without waiting for feedback, and decide whether to upgrade later.
