@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [unstable] gnome3.glade does not build
-Date: Sun, 05 Nov 2017 16:13:19 +0000
-Message-ID: <31272.c341984584@nixpkgs.nixlore.dev>
-In-Reply-To: <31272@nixpkgs.nixlore.dev>
-References: <31272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
+Date: Sun, 05 Nov 2017 16:22:55 +0000
+Message-ID: <31263.c341985254@nixpkgs.nixlore.dev>
+In-Reply-To: <31263@nixpkgs.nixlore.dev>
+References: <31263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31272#issuecomment-341984584
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-341985254
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See, https://bugzilla.gnome.org/show_bug.cgi?id=782161. I thought I had fixed it somewhere but cannot find it ATM.
+cc @edolstra @Ericson2314
