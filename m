@@ -1,65 +1,79 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] services.xserver: fix `apply` of default DM/WM
-Date: Sun, 05 Nov 2017 07:27:01 +0000
-Message-ID: <31268.patch.410f0f0db213@nixpkgs.nixlore.dev>
-In-Reply-To: <31268@nixpkgs.nixlore.dev>
-References: <31268@nixpkgs.nixlore.dev>
+Subject: flexget - No matching distribution found for apscheduler
+Date: Sun, 05 Nov 2017 07:32:57 +0000
+Message-ID: <31269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31268/commits/410f0f0db213e3d99119208e3497002caf1f9ade
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31269
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed to pick the first enabled DM/WM
-if the default is `none`
----
- nixos/modules/services/x11/desktop-managers/default.nix | 2 +-
- nixos/modules/services/x11/window-managers/default.nix  | 4 +++-
- nixos/modules/services/x11/xserver.nix                  | 4 +++-
- 3 files changed, 7 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
-index b393167ae2c6..39b27d4ceb61 100644
---- a/nixos/modules/services/x11/desktop-managers/default.nix
-+++ b/nixos/modules/services/x11/desktop-managers/default.nix
-@@ -91,7 +91,7 @@ in
-         example = "plasma5";
-         description = "Default desktop manager loaded if none have been chosen.";
-         apply = defaultDM:
--          if defaultDM == "" && cfg.session.list != [] then
-+          if defaultDM == "none" && cfg.session.list != [] then
-             (head cfg.session.list).name
-           else if any (w: w.name == defaultDM) cfg.session.list then
-             defaultDM
-diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
-index d12003768a67..25ba95fccd75 100644
---- a/nixos/modules/services/x11/window-managers/default.nix
-+++ b/nixos/modules/services/x11/window-managers/default.nix
-@@ -61,7 +61,9 @@ in
-         example = "wmii";
-         description = "Default window manager loaded if none have been chosen.";
-         apply = defaultWM:
--          if any (w: w.name == defaultWM) cfg.session then
-+          if defaultWM == "none" && cfg.session != []  then
-+            (head cfg.session).name
-+          else if any (w: w.name == defaultWM) cfg.session then
-             defaultWM
-           else
-             throw "Default window manager (${defaultWM}) not found.";
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index 58dc75bcb4e6..7d544e153e9a 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -562,7 +562,9 @@ in
-                 + concatMapStringsSep ", " (x: x.output) primaryHeads;
-       })
-       { assertion = cfg.desktopManager.default == "none" && cfg.windowManager.default == "none" -> cfg.plainX;
--        message = "Either the desktop manager or the window manager shouldn't be `none`! To explicitly allow this, you can also set `services.xserver.plainX` to `true`.";
-+        message = "Either the desktop manager or the window manager shouldn't be `none`! "
-+                + "To explicitly allow this, you can also set `services.xserver.plainX` to `true`. "
-+                + "The `default` value looks for enabled WMs/DMs and select the first one.";
-       }
-     ];
- 
+Using Nixos Unstable Small, the flexget service fails to build
+
+### Steps to reproduce
+
+Enable flexget in your configuration
+```
+    # Enable flexget
+    services.flexget = {
+        enable = true;
+        config = ''
+            ${builtins.readFile /home/hyper/.flexget/config.yml}
+        '';
+        homeDir = "/home/hyper/.flexget";
+        systemScheduler = false;
+        user = "hyper";
+    };
+```
+Use Nixos Unstable Small channel:
+
+`nix-channel --add https://nixos.org/channels/nixos-unstable-small nixos`
+
+Try to upgrade
+
+`nixos-rebuild boot --upgrade`
+```
+Requirement already satisfied: werkzeug==0.12.2 in /nix/store/d17rn93gk50g7225kagwdm0gywsjh6lk-python2.7-Werkzeug-0.12.2/lib/python2.7/site-packages (from FlexGet==2.10.82)
+Collecting apscheduler==3.3.1 (from FlexGet==2.10.82)
+  Could not find a version that satisfies the requirement apscheduler==3.3.1 (from FlexGet==2.10.82) (from versions: )
+No matching distribution found for apscheduler==3.3.1 (from FlexGet==2.10.82)
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/less' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/less'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/link' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/link'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/linux32' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/linux32'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/linux64' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/linux64'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/ln' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/ln'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/loadfont' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/loadfont'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/loadkmap' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/loadkmap'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/logger' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/logger'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/login' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/login'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/logname' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/logname'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/logread' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/logread'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/losetup' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/losetup'
+'/nix/store/y54m17b9w1sqv0g24g4a896q218m2ba7-busybox-1.27.2/sbin/lpd' -> '/nix/store/68x5sfcxfs9y8piwd6w8sfa570r62wz4-extra-utils/bin/lpd'
+builder for ‘/nix/store/l7pf4mwnvzkbd0palj5p2k9y8qawwp7r-FlexGet-2.10.82.drv’ failed with exit code 1
+killing process 22448
+```
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+
+`18.03pre118381.4068703502 (Impala)`
+
+* Nix version: (run `nix-env --version`)
+
+`nix-env (Nix) 1.11.15`
+
+* Nixpkgs version: (run `nix-instantiate --eval "<nixpkgs>" -A lib.nixpkgsVersion`)
+
+`"18.03pre119461.316de025d1"`
+
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+`build-use-sandbox = false`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31269
