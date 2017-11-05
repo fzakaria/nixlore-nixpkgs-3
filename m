@@ -1,36 +1,85 @@
-From: "fahadsadah" <fahadsadah@users.noreply.github.com>
+From: "Fahad Sadah" <92872+fahadsadah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: fastimport 0.9.4 -> 0.9.6
-Date: Sun, 05 Nov 2017 22:13:35 +0000
-Message-ID: <31297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: fastimport 0.9.4 -> 0.9.6
+Date: Sun, 05 Nov 2017 22:13:36 +0000
+Message-ID: <31297.patch.c3786d07b16b@nixpkgs.nixlore.dev>
+In-Reply-To: <31297@nixpkgs.nixlore.dev>
+References: <31297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31297/commits/c3786d07b16bdc7c8268a979fdcdf0307974e9d2
 X-GitHub-Login: fahadsadah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update fastimport to v0.9.6. This version supports Python 3.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I haven't been able to check this with nox-review as it needs a large rebuild. I've tried, but keep finding packages that don't build with or without the change.
-
-I have read through [every line of code that's been edited](https://github.com/jelmer/python-fastimport/compare/fastimport-0.9.4...fastimport-0.9.6). One bug is fixed, a handful of lines are refactored without any change in meaning, and there are many changes for Python 3 compatibility - but no change in effect/in the API, and without breaking Python 2 compatibility. This upgrade seems fully backwards compatible.
-
 ---
+ .../python-modules/fastimport/default.nix     | 22 ++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 26 ++-----------------
+ 2 files changed, 24 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/fastimport/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31297
-base-commit: 30f6d630f1908d05da1d22aff80c489f3c09652d
+diff --git a/pkgs/development/python-modules/fastimport/default.nix b/pkgs/development/python-modules/fastimport/default.nix
+new file mode 100644
+index 000000000000..ee1048ec5fac
+--- /dev/null
++++ b/pkgs/development/python-modules/fastimport/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, buildPythonPackage, python, fetchurl }:
++
++buildPythonPackage rec {
++  name = "fastimport-${version}";
++  version = "0.9.6";
++
++  src = fetchurl {
++    url = "mirror://pypi/f/fastimport/${name}.tar.gz";
++    sha256 = "1aqjsin4rmqm7ln4j0p73fzxifws6c6ikgyhav7r137m2ixsxl43";
++  };
++
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://launchpad.net/python-fastimport;
++    description = "VCS fastimport/fastexport parser";
++    maintainers = with maintainers; [ koral ];
++    license = licenses.gpl2Plus;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7664f422c0b9..595e7dc27b42 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8645,30 +8645,8 @@ in {
+     };
+   };
+ 
+-  fastimport = buildPythonPackage rec {
+-    name = "fastimport-${version}";
+-    version = "0.9.4";
+-
+-    # Judging from SyntaxError
+-    disabled = isPy3k;
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/f/fastimport/${name}.tar.gz";
+-      sha256 = "0k8x7552ypx9rc14vbsvg2lc6z0r8pv9laah28pdwyynbq10825d";
+-    };
+-
+-    checkPhase = ''
+-      ${python.interpreter} -m unittest discover
+-    '';
+-
+-    meta = {
+-      homepage = https://launchpad.net/python-fastimport;
+-      description = "VCS fastimport/fastexport parser";
+-      maintainers = with maintainers; [ koral ];
+-      license = licenses.gpl2Plus;
+-    };
+-  };
+-
++  fastimport = callPackage ../development/python-modules/fastimport { };
++ 
+   feedgen = callPackage ../development/python-modules/feedgen { };
+ 
+   feedgenerator = callPackage ../development/python-modules/feedgenerator {
