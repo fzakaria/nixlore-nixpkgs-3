@@ -1,29 +1,43 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hplip: 3.17.9 -> 3.17.10
-Date: Sun, 05 Nov 2017 17:32:58 +0000
-Message-ID: <31287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hplip: 3.17.9 -> 3.17.10
+Date: Sun, 05 Nov 2017 17:32:59 +0000
+Message-ID: <31287.patch.721e07ea9957@nixpkgs.nixlore.dev>
+In-Reply-To: <31287@nixpkgs.nixlore.dev>
+References: <31287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31287/commits/721e07ea99573cb242a0df6c00f260471e12388b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Testing
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/drivers/hplip/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31287
-base-commit: 4f8b98035500c02338488ccd0c7627c17697e8cf
+diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+index a01fc74ce471..66ed1d44adc7 100644
+--- a/pkgs/misc/drivers/hplip/default.nix
++++ b/pkgs/misc/drivers/hplip/default.nix
+@@ -11,16 +11,16 @@
+ let
+ 
+   name = "hplip-${version}";
+-  version = "3.17.9";
++  version = "3.17.10";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/hplip/${name}.tar.gz";
+-    sha256 = "0y46jjq8jdfk9m4vjq55h8yggibvqbi9rl08vni7vbhxym1diamj";
++    sha256 = "0v27hg856b5z2rilczcbfgz8ksxn0n810g1glac3mxkj8qbl8wqg";
+   };
+ 
+   plugin = fetchurl {
+-    url = "http://hplipopensource.com/hplip-web/plugin/${name}-plugin.run";
+-    sha256 = "10z8vzwcwmwni7s4j9xp0fa7l4lwrhl4kp450dga3fj0cck1gxwq";
++    url = "http://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/${name}-plugin.run";
++    sha256 = "07am3dnl0ipgfswz5wndprryljh9rqbfhq7mm4d4yyj3bdnnzlig";
+   };
+ 
+   hplipState = substituteAll {
