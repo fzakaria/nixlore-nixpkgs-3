@@ -1,15 +1,15 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: Refactor treatment of configure flags
-Date: Sun, 05 Nov 2017 18:47:08 +0000
-Message-ID: <31292.c341995363@nixpkgs.nixlore.dev>
-In-Reply-To: <31292@nixpkgs.nixlore.dev>
-References: <31292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libgit2: 0.25.1 -> 0.26.0
+Date: Sun, 05 Nov 2017 18:48:14 +0000
+Message-ID: <31119.c341995431@nixpkgs.nixlore.dev>
+In-Reply-To: <31119@nixpkgs.nixlore.dev>
+References: <31119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31292#issuecomment-341995363
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31119#issuecomment-341995431
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still need to test this but putting it up to make sure that the direction is acceptable. I can do the same for gcc 7 in due course.
+Merged into `staging` because this is borderline massive, and I expect staging to reach master soon.
