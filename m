@@ -1,13 +1,13 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add mpdscribble service
-Date: Sun, 05 Nov 2017 10:51:28 +0000
-Message-ID: <23660.rc148954085@nixpkgs.nixlore.dev>
+Date: Sun, 05 Nov 2017 11:03:40 +0000
+Message-ID: <23660.rc148954301@nixpkgs.nixlore.dev>
 In-Reply-To: <23660.rc148940766@nixpkgs.nixlore.dev>
 References: <23660@nixpkgs.nixlore.dev> <23660.rc148940766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23660#discussion_r148954085
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23660#discussion_r148954301
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +# HTTP proxy URL.
 > +${if isNull cfg.proxy then "" else "proxy = ${cfg.proxy}"}
 
-What do you mean?
+I mean, you configure a proxy, but there is a system-wide proxy configuration variable.
 
-Also: This PR is stalled too long, but I can't get it finished... am starting `mpdscribble` after each boot by hand (which is ugly and sometimes I forget it)... so if someone wants to take this and finish it: feel free!
+I am not using `mpd` at all, I just hoped to merge a random sample of long-standing PRs.
