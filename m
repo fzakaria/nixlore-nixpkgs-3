@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
-Date: Sun, 05 Nov 2017 17:41:27 +0000
-Message-ID: <31263.c341990944@nixpkgs.nixlore.dev>
-In-Reply-To: <31263@nixpkgs.nixlore.dev>
-References: <31263@nixpkgs.nixlore.dev>
+Date: Sun, 05 Nov 2017 17:48:34 +0000
+Message-ID: <31263.rc148964873@nixpkgs.nixlore.dev>
+In-Reply-To: <31263.rc148956127@nixpkgs.nixlore.dev>
+References: <31263@nixpkgs.nixlore.dev> <31263.rc148956127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-341990944
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#discussion_r148964873
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect tomorrow I'll be combining staging with glibc updates (fixing vulnerabilities).  We might catch those together, if this PR seems OK-ish by the time I do it.
+> diff --git a/pkgs/development/libraries/glibc/NIX_LD_LIBRARY_PATH.patch b/pkgs/development/libraries/glibc/NIX_LD_LIBRARY_PATH.patch
+> @@ -0,0 +1,59 @@
+> [...]
+> ++
+> ++    if (!combined_library_path)
+> ++      _dl_fatal_printf ("can't allocate combined_library_path\n");
+> ++
+> ++    strcpy (combined_library_path, library_path);
+> ++
+> ++    if (strlen (library_path) > 0)
+> ++      strcat (combined_library_path, ":");
+
+`combined_library_path` should end with NUL.
