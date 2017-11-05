@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: build from source
-Date: Sun, 05 Nov 2017 06:20:50 +0000
-Message-ID: <31137.rc148948977@nixpkgs.nixlore.dev>
-In-Reply-To: <31137.rc148726302@nixpkgs.nixlore.dev>
-References: <31137@nixpkgs.nixlore.dev> <31137.rc148726302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Sun, 05 Nov 2017 06:56:45 +0000
+Message-ID: <31150.c341953180@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31137#discussion_r148948977
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-341953180
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rambox/bare.nix b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Messaging and emailing app that combines common web applications into one";
-> +    homepage = http://rambox.pro;
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ gnidorah ];
-> +    platforms = platforms.linux;
-
-I agree with you. Just some offtopic: some nixpkgs macOS users don't agree, see discussion https://github.com/NixOS/nixpkgs/pull/20670#issuecomment-264135635
+Why not nixify `generate-nix-pkg` and put it into nixpkgs vs having to install it via `cargo install generate-nix-pkg`. Might it not be a good idea to call it `cargo2nix` or something to that effect, as `generate-nix-pkg` is quite ambiguous within the context of nixpkgs.
