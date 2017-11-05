@@ -1,27 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libgit2: 0.25.1 -> 0.26.0
-Date: Sun, 05 Nov 2017 16:39:53 +0000
-Message-ID: <31119.rc148962529@nixpkgs.nixlore.dev>
-In-Reply-To: <31119.rc148955840@nixpkgs.nixlore.dev>
-References: <31119@nixpkgs.nixlore.dev> <31119.rc148955840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: Fail on unsupported architectures
+Date: Sun, 05 Nov 2017 16:47:41 +0000
+Message-ID: <31281.c341987073@nixpkgs.nixlore.dev>
+In-Reply-To: <31281@nixpkgs.nixlore.dev>
+References: <31281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31119#discussion_r148962529
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31281#issuecomment-341987073
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/git2/0.25.nix b/pkgs/development/libraries/git2/0.25.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "libgit2";
-> +    repo = "libgit2";
-> +    rev = "v${version}";
-> +    sha256 = "1jhikg0gqpdzfzhgv44ybdpm24lvgkc7ki4306lc5lvmj1s2nylj";
-> +  };
-> +
-> +  # TODO: `cargo` (rust's package manager) surfaced a serious bug in
-
-Indeed, thank you.
+cc @garbas
