@@ -1,15 +1,27 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runescape-launcher: init at 2.2.4, fixes #30582
-Date: Sun, 05 Nov 2017 12:35:38 +0000
-Message-ID: <31075.c341969882@nixpkgs.nixlore.dev>
-In-Reply-To: <31075@nixpkgs.nixlore.dev>
-References: <31075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
+Date: Sun, 05 Nov 2017 12:36:37 +0000
+Message-ID: <31263.rc148956168@nixpkgs.nixlore.dev>
+In-Reply-To: <31263.patch.f6c70d8eb24f@nixpkgs.nixlore.dev>
+References: <31263@nixpkgs.nixlore.dev> <31263.patch.f6c70d8eb24f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31075#issuecomment-341969882
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#discussion_r148956168
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, it tells me what I expected to see some libraries belonging to glibc. What do I do with that info? I've tried installing glibc with nix-env in the hope that these libraries will enter ~/.nix-profile/lib and will be used by runescape-launcher but alas I do not seem that lucky today. I can't exactly uninstall glibc on my Arch Linux system to force it to use Nix's glibc.
+> diff --git a/pkgs/development/libraries/glibc/NIX_LD_LIBRARY_PATH.patch b/pkgs/development/libraries/glibc/NIX_LD_LIBRARY_PATH.patch
+> @@ -0,0 +1,59 @@
+> [...]
+> +   DL_SYSDEP_OSCHECK (_dl_fatal_printf);
+> + #endif
+> +
+> ++  char *nix_library_path = getenv ("NIX_LD_LIBRARY_PATH");
+> ++  char *combined_library_path;
+> ++
+> ++  if (nix_library_path) {
+> ++    combined_library_path = malloc (strlen (library_path) + strlen (nix_library_path) + 2);
+
+Compute `library_path` length once.
