@@ -1,17 +1,19 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Include Tensorflow C++ Artifacts
-Date: Sun, 05 Nov 2017 07:04:11 +0000
-Message-ID: <31046.c341953456@nixpkgs.nixlore.dev>
-In-Reply-To: <31046@nixpkgs.nixlore.dev>
-References: <31046@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 28
+Date: Sun, 05 Nov 2017 10:33:57 +0000
+Message-ID: <30959.c341963152@nixpkgs.nixlore.dev>
+In-Reply-To: <30959@nixpkgs.nixlore.dev>
+References: <30959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31046#issuecomment-341953456
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30959#issuecomment-341963152
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That doesn't do automatic detection of features, I would need to set those options myself. Was there no way for the compilation to automatically detect the best feature set to use?
+We have a libc problem: https://nvd.nist.gov/vuln/detail/CVE-2017-15670
 
-Also that's great if I could get it even work. https://github.com/NixOS/nixpkgs/issues/31027
+Plan:
+- [x] pick just the patch for 17.09, and verify there aren't more missed security patches; EDIT: 6566d0a1a26
+- [x] on staging update to 2.26+stable directly, and get to nixos-unstable* soon
