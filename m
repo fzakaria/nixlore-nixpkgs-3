@@ -1,15 +1,31 @@
-From: "deech" <deech@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blank root password doesn't allow unlocking on Graphical Install
-Date: Sun, 05 Nov 2017 14:22:32 +0000
-Message-ID: <31266.c341976731@nixpkgs.nixlore.dev>
-In-Reply-To: <31266@nixpkgs.nixlore.dev>
-References: <31266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zimg: 2.4 -> 2.6.1
+Date: Sun, 05 Nov 2017 14:35:45 +0000
+Message-ID: <31276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31266#issuecomment-341976731
-X-GitHub-Login: deech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31276
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, I tried it again and it works. Maybe it's only an issue if you've tried some password and then just hit Enter? In any case I've unfortunately moved to another distro for now. Feel free to close if you want.
+###### Motivation for this change
+New version available.
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s)
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files (none, library)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31276
+base-commit: cdbe4671bef1c0ba6345c51270472998bd44e266
