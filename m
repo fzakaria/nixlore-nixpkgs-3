@@ -1,21 +1,17 @@
-From: "deech" <deech@users.noreply.github.com>
+From: "ScottFreeCode" <ScottFreeCode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Blank root password doesn't allow unlocking on Graphical Install
-Date: Sun, 05 Nov 2017 01:00:54 +0000
-Message-ID: <31266@nixpkgs.nixlore.dev>
+Subject: Re: Curious nix version-dependent evaluation problem
+Date: Sun, 05 Nov 2017 03:44:12 +0000
+Message-ID: <31179.c341946985@nixpkgs.nixlore.dev>
+In-Reply-To: <31179@nixpkgs.nixlore.dev>
+References: <31179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31266
-X-GitHub-Login: deech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31179#issuecomment-341946985
+X-GitHub-Login: ScottFreeCode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The KDE environment in the Graphical ISO by default locks the screen after some period of inactivity and the password prompt doesn't allow a blank password so there's no way of unlocking it.
+> I've checked that `bcc` in stable is not affected
 
-
-### Steps to reproduce
-Boot to the KDE environment using a Live Image and let it sit idle for a while and try unlocking.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31266
+For what it's worth, I believe Mac is (or was when I installed it) on an unstable channel by default.
