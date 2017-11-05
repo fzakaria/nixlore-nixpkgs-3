@@ -1,20 +1,24 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc executables are not the first output and are hard to find
-Date: Sun, 05 Nov 2017 23:17:47 +0000
-Message-ID: <30984.c342014257@nixpkgs.nixlore.dev>
-In-Reply-To: <30984@nixpkgs.nixlore.dev>
-References: <30984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [RFC] A large batch of cross-compilation fixes
+Date: Sun, 05 Nov 2017 23:19:01 +0000
+Message-ID: <30882.rc148974943@nixpkgs.nixlore.dev>
+In-Reply-To: <30882.rc148972614@nixpkgs.nixlore.dev>
+References: <30882@nixpkgs.nixlore.dev> <30882.rc148972614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30984#issuecomment-342014257
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#discussion_r148974943
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, glibc is the single exception to that policy, due to lots of existing code using something like:
-````
-patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux-x86-64.so.2 $out/bin/foo
-````
+> diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ libnetfilter_conntrack libnftnl libmnl ];
+>  
+>    preConfigure = ''
+> -    export NIX_LDFLAGS="$NIX_LDFLAGS -lmnl -lnftnl"
+> +    export NIX_LDFLAGS="$NIX_LDFLAGS -lmnl -lnftnl -ldl"
+>    '';
 
-So when the multiple outputs were added to glibc, the output with the libraries was made the first one to not silently break such packages. So yes, it's an unfortunate inconsistency but it's there for a trade-off.
+Thanks! Fixed in my local branch.
