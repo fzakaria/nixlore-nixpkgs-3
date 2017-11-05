@@ -1,15 +1,15 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard - waiting for DNS before trying to start the interface
-Date: Sun, 05 Nov 2017 19:10:17 +0000
-Message-ID: <30459.c341996989@nixpkgs.nixlore.dev>
-In-Reply-To: <30459@nixpkgs.nixlore.dev>
-References: <30459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/46] [wip] Various GNOME 3.26 libraries: update
+Date: Sun, 05 Nov 2017 19:21:39 +0000
+Message-ID: <30371.c341997755@nixpkgs.nixlore.dev>
+In-Reply-To: <30371@nixpkgs.nixlore.dev>
+References: <30371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30459#issuecomment-341996989
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371#issuecomment-341997755
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you post a more substantial log to see the various other things happening?
+If some of you have a gnome3 setup, it would be good to verify that this PR doesn't cause some large breakage (like the DE not starting).
