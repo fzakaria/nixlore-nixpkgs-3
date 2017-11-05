@@ -1,37 +1,27 @@
-From: "Stekke" <Stekke@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgs/games/openra requires python to run
-Date: Sun, 05 Nov 2017 16:38:27 +0000
-Message-ID: <31282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libgit2: 0.25.1 -> 0.26.0
+Date: Sun, 05 Nov 2017 16:39:53 +0000
+Message-ID: <31119.rc148962529@nixpkgs.nixlore.dev>
+In-Reply-To: <31119.rc148955840@nixpkgs.nixlore.dev>
+References: <31119@nixpkgs.nixlore.dev> <31119.rc148955840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31282
-X-GitHub-Login: Stekke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31119#discussion_r148962529
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/libraries/git2/0.25.nix b/pkgs/development/libraries/git2/0.25.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "libgit2";
+> +    repo = "libgit2";
+> +    rev = "v${version}";
+> +    sha256 = "1jhikg0gqpdzfzhgv44ybdpm24lvgkc7ki4306lc5lvmj1s2nylj";
+> +  };
+> +
+> +  # TODO: `cargo` (rust's package manager) surfaced a serious bug in
 
-The package nixpkgs/pkgs/games/openra/default.nix uses a shell script to launch a game with the mono runtime.
-This shell script (`.launch-game.sh-wrapped`) calls a python oneliner to find the path to the shell script (and presumably the openra binaries?).
-However python doesn't seem to be available (or is called in the wrong way?).
-As a result the game cannot start.
-
-### Steps to reproduce
-
-Start openra: `nix-env -i openra ; openra`
-From the drop down selection box, select the mod "Red Alert" and click on "ok".
-At this point the script fails to launch the actual game.
-
-**Running from a nix-shell like this does work:**
-`nix-shell -p python openra --command openra`
-
-## Technical details
-
-* System: NixOS 17.09.1989.a86c8599a4 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: "17.09.1989.a86c8599a4"
-* Sandboxing enabled: false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31282
+Indeed, thank you.
