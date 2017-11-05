@@ -1,48 +1,31 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mattermost: 4.2.0 -> 4.3.0
-Date: Sun, 05 Nov 2017 21:56:16 +0000
-Message-ID: <31296.patch.a140a490d938@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/mattermost: fix for webapp being renamed to client
+Date: Sun, 05 Nov 2017 21:56:17 +0000
+Message-ID: <31296.patch.e8c83704257f@nixpkgs.nixlore.dev>
 In-Reply-To: <31296@nixpkgs.nixlore.dev>
 References: <31296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31296/commits/a140a490d938646b35cea5a90c5182f1ea743e1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31296/commits/e8c83704257f52e53e982fa8f577ba3f93520270
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mattermost/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/web-apps/mattermost.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index b1d2ad4f2cff..2bfe929784b8 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -2,21 +2,21 @@
+diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+index 0b637e3991b4..be74a2b1955b 100644
+--- a/nixos/modules/services/web-apps/mattermost.nix
++++ b/nixos/modules/services/web-apps/mattermost.nix
+@@ -173,7 +173,7 @@ in
  
- buildGoPackage rec {
-   name = "mattermost-${version}";
--  version = "4.2.0";
-+  version = "4.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mattermost-server";
-     rev = "v${version}";
--    sha256 = "0ngkdckd5bwh7ycnzspy9n16cqpk6pp9ifq8n19nkjlzynhsw2zd";
-+    sha256 = "05119h3x81p8plfjq99khfywc3plv2zynvf83vkhj48zqk61wvbq";
-   };
- 
-   webApp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-team-${version}-linux-amd64.tar.gz";
--    sha256 = "0h52j1zmiij3g3rs10dr6xi2qdzqmb7xfj3rwbrlnvipjpnsa3v1";
-+    sha256 = "0d30zj036nz6vwpiv0mn656j5r4br6y4x8iqc5jn785fiwk2pdls";
-   };
- 
--  goPackagePath = "github.com/mattermost/platform";
-+  goPackagePath = "github.com/mattermost/mattermost-server";
- 
-   buildPhase = ''
-     runHook preBuild
+         preStart = ''
+           mkdir -p ${cfg.statePath}/{data,config,logs}
+-          ln -sf ${pkgs.mattermost}/{bin,fonts,i18n,templates,webapp} ${cfg.statePath}
++          ln -sf ${pkgs.mattermost}/{bin,fonts,i18n,templates,client} ${cfg.statePath}
+         '' + lib.optionalString (!cfg.mutableConfig) ''
+           ln -sf ${mattermostConfJSON} ${cfg.statePath}/config/config.json
+         '' + lib.optionalString cfg.mutableConfig ''
