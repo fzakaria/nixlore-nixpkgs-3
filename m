@@ -1,17 +1,29 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] services.xserver: fix defaults of X11
-Date: Sun, 05 Nov 2017 19:49:05 +0000
-Message-ID: <31268.c341999697@nixpkgs.nixlore.dev>
-In-Reply-To: <31268@nixpkgs.nixlore.dev>
-References: <31268@nixpkgs.nixlore.dev>
+Subject: GTK3 with Wayland backend ignores options in settings.ini
+Date: Sun, 05 Nov 2017 19:50:10 +0000
+Message-ID: <31293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31268#issuecomment-341999697
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31293
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 thanks, I'll try it with my next build.
+## Issue description
 
-Could you also mention `services.xserver.desktopManager.default` with example values in the assertion, so that people running into this know what to look  for?
+Seen in sway and weston. GTK3 programs ignore at least font size and theme options.
+
+Created bug https://bugzilla.gnome.org/show_bug.cgi?id=790201
+
+### Steps to reproduce
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+* Nix version: (run `nix-env --version`)
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31293
