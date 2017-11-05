@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add mpdscribble service
-Date: Sat, 04 Nov 2017 20:40:00 +0000
-Message-ID: <23660.rc148940766@nixpkgs.nixlore.dev>
-In-Reply-To: <23660.patch.bcb04625a0e8@nixpkgs.nixlore.dev>
-References: <23660@nixpkgs.nixlore.dev> <23660.patch.bcb04625a0e8@nixpkgs.nixlore.dev>
+Date: Sun, 05 Nov 2017 10:51:28 +0000
+Message-ID: <23660.rc148954085@nixpkgs.nixlore.dev>
+In-Reply-To: <23660.rc148940766@nixpkgs.nixlore.dev>
+References: <23660@nixpkgs.nixlore.dev> <23660.rc148940766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23660#discussion_r148940766
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23660#discussion_r148954085
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +# HTTP proxy URL.
 > +${if isNull cfg.proxy then "" else "proxy = ${cfg.proxy}"}
 
-Is it deliberate that you do not use `networking.proxy`?
+What do you mean?
+
+Also: This PR is stalled too long, but I can't get it finished... am starting `mpdscribble` after each boot by hand (which is ugly and sometimes I forget it)... so if someone wants to take this and finish it: feel free!
