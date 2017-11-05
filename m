@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
-Date: Sun, 05 Nov 2017 12:36:57 +0000
-Message-ID: <31263.r74280163@nixpkgs.nixlore.dev>
-In-Reply-To: <31263@nixpkgs.nixlore.dev>
-References: <31263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statsd: repackage with node2nix
+Date: Sun, 05 Nov 2017 12:46:04 +0000
+Message-ID: <31235.merged.1509885964@nixpkgs.nixlore.dev>
+In-Reply-To: <31235@nixpkgs.nixlore.dev>
+References: <31235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#pullrequestreview-74280163
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31235
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Heh, I thought of doing it in this way (concat strings) when I looked at this myself but decided that it would look too hacky. It seems not so when I look at it now ;)
+Merged into master as 51536b2df78fb03fb43d82e9ad549ffaffbf79c1.
