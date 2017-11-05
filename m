@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.91.2.147 -> 3.92.1.72
-Date: Sun, 05 Nov 2017 04:42:55 +0000
-Message-ID: <31265.merged.1509856975@nixpkgs.nixlore.dev>
-In-Reply-To: <31265@nixpkgs.nixlore.dev>
-References: <31265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
+Date: Sun, 05 Nov 2017 05:44:06 +0000
+Message-ID: <31263.c341950678@nixpkgs.nixlore.dev>
+In-Reply-To: <31263@nixpkgs.nixlore.dev>
+References: <31263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31265
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-341950678
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51186eb0157f873300df73e895a32edb11e03b4b.
+@yegortimoshenko Perhaps https://github.com/NixOS/nixpkgs/issues/29064 can be dealt in similar way?
