@@ -1,34 +1,90 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/gitlab.nix: Unbreak config, still times out
-Date: Mon, 06 Nov 2017 13:00:16 +0000
-Message-ID: <31317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/gitlab.nix: Unbreak config, still times out
+Date: Mon, 06 Nov 2017 13:00:17 +0000
+Message-ID: <31317.patch.a3f3c6d5a54d@nixpkgs.nixlore.dev>
+In-Reply-To: <31317@nixpkgs.nixlore.dev>
+References: <31317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31317/commits/a3f3c6d5a54da8b5aa0f13910115b137cedfbab9
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This partially fixes the Gitlab NixOS test. The module has had several required options added since the inception of this test, and they are now present. Gitlab also no longer serves on port 8080 on its own, but relies on a proxy-to-socket solution, which has also been added.
-
-The test still times out even with extreme time limits on the gitlab service. The culprit is difficult to identify, but it should be possible to work on just that with this fix. I am able to run this on a libvirtd-deploy via nixops succesfully, so I am fairly confident that only the slowness in bundler/sidekiq needs to be addressed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/gitlab.nix | 54 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 51 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31317
-base-commit: 2767a0e9e1eb61a235e40d89395d2bf26fcf5fb7
+diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
+index 357911046960..7268636b62ad 100644
+--- a/nixos/tests/gitlab.nix
++++ b/nixos/tests/gitlab.nix
+@@ -9,9 +9,57 @@ import ./make-test.nix ({ pkgs, ...} : {
+   nodes = {
+     gitlab = { config, pkgs, ... }: {
+       virtualisation.memorySize = 768;
+-      services.gitlab.enable = true;
+-      services.gitlab.databasePassword = "gitlab";
++
++      services.nginx = {
++        enable = true;
++        virtualHosts = {
++          "localhost" = {
++            locations."/".proxyPass = "http://unix:/run/gitlab/gitlab-workhorse.socket";
++          };
++        };
++      };
++
+       systemd.services.gitlab.serviceConfig.TimeoutStartSec = "10min";
++      services.gitlab = {
++        enable = true;
++        databasePassword = "dbPassword";
++        secrets = {
++          secret = "secret";
++          otp = "otpsecret";
++          db = "dbsecret";
++
++          # nix-shell -p openssl --run "openssl genrsa 2048"
++          jws = ''
++            -----BEGIN RSA PRIVATE KEY-----
++            MIIEpAIBAAKCAQEA13/qEio76OWUtWO0WIz9lWnsTWOU8Esv4sQHDq9PCEFsLt21
++            PAXrlWhLjjWcxGfsrDwnh7YErGHYL62BMSxMdFJolaknlQK/O/V8UETDe45VoHM+
++            Znk270RfUcfYFgiihnXUZXVmL0om9TsQSk646wCcjCY9LxtxUyKNhvT7KjgYw2aX
++            z34aw7M+Js3T2p1TjZPSC82GtmtKkJEKFMi5EjprLTDE7EdcUzr9Xuw+kQ+gRm9k
++            7FE+JQqSoprwE3Q0v2OAn3UhLMgg0gNFRnsc5l6IAshDzV+H22RPqKKlJjVjjfPY
++            0TQSvYLVApigHbDPH0BoCXfjFfQazbbP3OUHrwIDAQABAoIBAQCMU+tkcMQaYIV5
++            qLdjgkwO467QpivyXcOM8wF1eosIYTHFQvIlZ+WEoSmyLQ8shlADyBgls01Pw1c3
++            lNAv6RzQEmmwKzpvOh61OKH+0whIiOMRXHoh2IUBQZCgfHYlwvGyhUAN4WjtGmhM
++            AG4XNTQNM5S9Xpkw97nP3Qwz+YskbbkrfqtCEVy9ro+4nhbjqPsuO3adbnkva4zR
++            cyurRhrHgHU6LPjn5NHnHH4qw2faY2oAsL8pmpkTbO5IqWDvOcbjNfjVPgVoq26O
++            bbaa1qs4nmc80qQgMjRPJef535xyf3eLsSlDvpf6O8sPrJzVR1zaqEqixpQCZDac
++            +kRiSBrhAoGBAOwHiq0PuyJh6VzBu7ybqX6+gF/wA4Jkwzx6mbfaBgurvU1aospp
++            kisIonAkxSbxllZMnjbkShZEdATYKeT9o5NEhnU4YnHfc5bJZbiWOZAzYGLcY7g8
++            vDQ31pBItyY4pFgPbSpNlbUvUsoPVJ45RasRADDTNCzMzdjFQQXst2V9AoGBAOm7
++            sSpzYfFPLEAhieAkuhtbsX58Boo46djiKVfzGftfp6F9aHTOfzGORU5jrZ16mSbS
++            qkkC6BEFrATX2051dzzXC89fWoJYALrsffE5I3KlKXsCAWSnCP1MMxOfH+Ls61Mr
++            7pK/LKfvJt53mUH4jIdbmmFUDwbg18oBEH+x9PmbAoGAS/+JqXu9N67rIxDGUE6W
++            3tacI0f2+U9Uhe67/DTZaXyc8YFTlXU0uWKIWy+bw5RaYeM9tlL/f/f+m2i25KK+
++            vrZ7zNag7CWU5GJovGyykDnauTpZaYM03mN0VPT08/uc/zXIYqyknbhlIeaZynCK
++            fDB3LUF0NVCknz20WCIGU0kCgYEAkxY0ZXx61Dp4pFr2wwEZxQGs7uXpz64FKyEX
++            12r6nMATY4Lh6y/Px0W6w5vis8lk+5Ny6cNUevHQ0LNuJS+yu6ywl+1vrbrnqroM
++            f3LvpcPeGLSoX8jl1VDQi7aFgG6LoKly1xJLbdsH4NPutB9PgBbbTghx9GgmI88L
++            rPA2M6UCgYBOmkYJocNgxg6B1/n4Tb9fN1Q/XuJrFDE6NxVUoke+IIyMPRH7FC3m
++            VMYzu+b7zTVJjaBb1cmJemxl/xajziWDofJYPefhdbOVU7HXtmJFY0IG3pVxU1zW
++            3bmDj5QAtCUDpuuNa6GEIT0YR4+D/V7o3DmlZ0tVIwKJmVJoQ2f5dw==
++            -----END RSA PRIVATE KEY-----
++          '';
++        };
++      };
+     };
+   };
+ 
+@@ -19,6 +67,6 @@ import ./make-test.nix ({ pkgs, ...} : {
+     $gitlab->start();
+     $gitlab->waitForUnit("gitlab.service");
+     $gitlab->waitForUnit("gitlab-sidekiq.service");
+-    $gitlab->waitUntilSucceeds("curl http://localhost:8080/users/sign_in");
++    $gitlab->waitUntilSucceeds("curl http://localhost:80/users/sign_in");
+   '';
+ })
