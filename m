@@ -1,33 +1,32 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.fuse: fix infinite recursion in expression
-Date: Mon, 06 Nov 2017 23:38:39 +0000
-Message-ID: <31340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.fuse: fix infinite recursion in expression
+Date: Mon, 06 Nov 2017 23:38:40 +0000
+Message-ID: <31340.patch.97f816dc56f4@nixpkgs.nixlore.dev>
+In-Reply-To: <31340@nixpkgs.nixlore.dev>
+References: <31340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31340/commits/97f816dc56f4205b3689011b8837bab889ff0474
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 I believe this resolves #31338.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31340
-base-commit: 5d5eb6aba4189a0cb13dbf9b127fac91c6df2b9c
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d76c836734c6..8cba91324a08 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8991,7 +8991,7 @@ in {
+     };
+   };
+ 
+-  fuse = callPackage ../development/python-modules/python-fuse { };
++  fuse = callPackage ../development/python-modules/python-fuse { fuse = pkgs.fuse; };
+ 
+   fusepy = buildPythonPackage rec {
+     name = "fusepy-2.0.4";
