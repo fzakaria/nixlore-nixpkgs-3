@@ -1,17 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cc-wrapper: Fix bug if dynamicLinker not found
-Date: Mon, 06 Nov 2017 12:08:53 +0000
-Message-ID: <31209.r74397202@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2017 12:09:14 +0000
+Message-ID: <31209.merged.1509970154@nixpkgs.nixlore.dev>
 In-Reply-To: <31209@nixpkgs.nixlore.dev>
 References: <31209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31209#pullrequestreview-74397202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31209
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into staging as 3a63fc1258bcd4576e20af36ad683f18224da0e5.
