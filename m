@@ -1,31 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fish prints error on startup
-Date: Sun, 05 Nov 2017 23:39:32 +0000
-Message-ID: <30645.c342015652@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2017 00:07:00 +0000
+Message-ID: <30645.c342017390@nixpkgs.nixlore.dev>
 In-Reply-To: <30645@nixpkgs.nixlore.dev>
 References: <30645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30645#issuecomment-342015652
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30645#issuecomment-342017390
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@therealpxc Sure. Something like this should do:
+I was thinking that in the case of `$_`, we might as well not attempt to set, rather than doing so and suppressing the error.
 
-```fish
-set ignore PATH _
-
-if test "$key" = 'PATH'
-  set value (echo $value | tr ':' '\n')
-end
-
-if contains $key $ignore
-  set -g -x $key $value ^/dev/null
-else
-  set -g -x $key $value
-end
-```
-
-While we are at it, are there any other warnings?
+I'm not aware of any other bad startup messages. Are you, @wucke13?
