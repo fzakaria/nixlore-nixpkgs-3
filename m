@@ -1,21 +1,19 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: declarative users & databases
-Date: Mon, 06 Nov 2017 13:26:19 +0000
-Message-ID: <29387.c342147663@nixpkgs.nixlore.dev>
-In-Reply-To: <29387@nixpkgs.nixlore.dev>
-References: <29387@nixpkgs.nixlore.dev>
+Subject: Re: Truecrypt(?) fails to build on nixos-unstable
+Date: Mon, 06 Nov 2017 19:21:22 +0000
+Message-ID: <29232.c342256405@nixpkgs.nixlore.dev>
+In-Reply-To: <29232@nixpkgs.nixlore.dev>
+References: <29232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29387#issuecomment-342147663
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29232#issuecomment-342256405
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use MySQL, but I've stumbled on this:
+I tried to reproduce on nixos-17.09 but couldn't. And the derivation seems to build fine.
+Do you still hit this?
 
-```
-... IDENTIFIED WITH ${if mysql == pkgs.mariadb then "unix_socket" else "auth_socket"};"
-```
-
-I think it's a bit flaky check. What if I use `mariadb` from nixpkgs-unstable, but rest of the system is nixos-17.09? It will be detected as `mysql`. Perhaps better to check `(builtins.parseDrvName (mysql.name)).name == "mariadb"`
+But since the tool is not maintained anymore there _will_ be a day it won't build.
+But the good news is we have `veracrypt` available already: it's a fork refreshed and maintained and it's fully compatible with 'legacy' truecrypt volumes.
