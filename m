@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] [wip] Various GNOME 3.26 libraries: update
-Date: Mon, 06 Nov 2017 12:02:36 +0000
-Message-ID: <30371.merged.1509969756@nixpkgs.nixlore.dev>
-In-Reply-To: <30371@nixpkgs.nixlore.dev>
-References: <30371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
+Date: Mon, 06 Nov 2017 17:34:44 +0000
+Message-ID: <30399.c342224989@nixpkgs.nixlore.dev>
+In-Reply-To: <30399@nixpkgs.nixlore.dev>
+References: <30399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-342224989
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09bda3529d3c0be81ac9ce9d95c3e7e40c8e320d.
+@Gabriel439 would you also consider adding how to use it with bash scripts to set NIX_PATH if needed to pinned version? It's useful for interactive sessions.
+```
+$ cat scripts/set_nixpath.sh 
+update_NIX_PATH() {
+  local readlink=$(nix-instantiate --eval -E "/. + (import <nix/config.nix>).coreutils")/readlink
+  local scriptDir=$(dirname -- "$($readlink -f -- "${BASH_SOURCE[0]}")")
+  export NIX_PATH="nixpkgs=$(nix-build "${scriptDir}/../fetch-nixpkgs.nix" -o nixpkgs)"
+}
+update_NIX_PATH
+```
+Usage:
+````
+source scripts/set_nixpath.sh`
+````
