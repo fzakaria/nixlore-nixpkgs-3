@@ -1,15 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] `NIX_PATH`-free `nixpkgs`
-Date: Mon, 06 Nov 2017 17:50:57 +0000
-Message-ID: <30399.c342229733@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2017 18:00:33 +0000
+Message-ID: <30399.c342232684@nixpkgs.nixlore.dev>
 In-Reply-To: <30399@nixpkgs.nixlore.dev>
 References: <30399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-342229733
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30399#issuecomment-342232684
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar: I still don't see the benefit.  Using your solution you would still need the correct path to the `set_nixpath.sh` script itself, so why not instead provide the correct path to `./nixpkgs.nix`
+`BASH_SOURCE` is the path to the current bash script, and the `readlink -f` turns that into an absolute path
