@@ -1,31 +1,33 @@
-From: "Raphael Das Gupta" <git@raphael.dasgupta.ch>
+From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mysql: fix typo in description of mysql.bind option
-Date: Mon, 06 Nov 2017 21:37:06 +0000
-Message-ID: <31332.patch.4f1da8169d84@nixpkgs.nixlore.dev>
-In-Reply-To: <31332@nixpkgs.nixlore.dev>
-References: <31332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cc-wrapper: Fix bug if dynamicLinker not found
+Date: Mon, 06 Nov 2017 21:42:18 +0000
+Message-ID: <31209.c342296986@nixpkgs.nixlore.dev>
+In-Reply-To: <31209@nixpkgs.nixlore.dev>
+References: <31209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31332/commits/4f1da8169d845dfcaf5c15dd729caa90a81f9226
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31209#issuecomment-342296986
+X-GitHub-Login: DavidEGrayson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/mysql.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@bnikolic  I'm not sure if this is helpful for your sys-includes problem, but I use two patches for mingw-w64 GCC to make the search paths correct:
 
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 6027f109285a..a3e8d82a4148 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -63,7 +63,7 @@ in
-         type = types.nullOr types.str;
-         default = null;
-         example = literalExample "0.0.0.0";
--        description = "Address to bind to. The default it to bind to all addresses";
-+        description = "Address to bind to. The default is to bind to all addresses";
-       };
- 
-       port = mkOption {
+https://github.com/DavidEGrayson/nixcrpkgs/blob/6501664/mingw-w64/gcc/cppdefault.patch
+https://github.com/DavidEGrayson/nixcrpkgs/blob/6501664/mingw-w64/gcc/mingw-search-paths.patch
+
+The default search path for my toolchain is:
+
+```text
+ /nix/store/hvi2parp3nrcvic4ls6yppdq43nbjpgz-gcc-6.3.0-i686-w64-mingw32/lib/gcc/i686-w64-mingw32/6.3.0/include
+ /nix/store/hvi2parp3nrcvic4ls6yppdq43nbjpgz-gcc-6.3.0-i686-w64-mingw32/lib/gcc/i686-w64-mingw32/6.3.0/include-fixed
+ /nix/store/7n257w326q1i0xdshgm2l35ywmik50y9-mingw-w64-2017-08-03-i686-w64-mingw32/include
+ /nix/store/hvi2parp3nrcvic4ls6yppdq43nbjpgz-gcc-6.3.0-i686-w64-mingw32/lib/gcc/i686-w64-mingw32/6.3.0/../../../../i686-w64-mingw32/include
+```
+
+You might also want to look at the Arch Linux recipe for mingw-w64-gcc:
+
+https://www.archlinux.org/packages/community/x86_64/mingw-w64-gcc/
+
+The default header search path is defined in `gcc/cppdefault.c` and is controlled by several variables from target-specific headers.  (Sometimes the target-specific headers tell cppdefault.c exactly what to do, bypassing all the logic in it.  But I think that's not the case for MinGW.)
