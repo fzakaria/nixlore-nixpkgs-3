@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] [RFC] A large batch of cross-compilation fixes
-Date: Mon, 06 Nov 2017 12:38:42 +0000
-Message-ID: <30882.c342136539@nixpkgs.nixlore.dev>
-In-Reply-To: <30882@nixpkgs.nixlore.dev>
-References: <30882@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2017 13:18:14 +0000
+Message-ID: <30882.rc149075746@nixpkgs.nixlore.dev>
+In-Reply-To: <30882.patch.6aa61acd7c1c@nixpkgs.nixlore.dev>
+References: <30882@nixpkgs.nixlore.dev> <30882.patch.6aa61acd7c1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#issuecomment-342136539
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#discussion_r149075746
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any way to make `doCheck = stdenv.buildPlatform == stdenv.hostPlatform` automatic? I guess it would require to change the builder.sh. I think that it's too much to ask for normal packagers to remember cross-compilation, we are going to get regressions all the time otherwise.
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -140,62 +139,74 @@ stdenv.mkDerivation {
+> [...]
+> +        ''
+> +
+> +        + optionalString cc.langVhdl or false ''
+> +          ln -s $ccPath/''${prefix}ghdl $out/bin/''${prefix}ghdl
+> +        ''
+> +
+> +        + ''
+> +      done
+
+Is this not a good candidate for a dedicated PR on top of #29396 ?
