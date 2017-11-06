@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sage: 6.8 -> 8.0
-Date: Mon, 06 Nov 2017 01:25:29 +0000
-Message-ID: <31298.merged.1509931529@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2017 01:36:20 +0000
+Message-ID: <31298.c342024527@nixpkgs.nixlore.dev>
 In-Reply-To: <31298@nixpkgs.nixlore.dev>
 References: <31298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31298
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31298#issuecomment-342024527
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6475fa9b2584aa990c6e7e8444a4af73d6f2e74c.
+Maybe, I didn't look into the details.
+
+I think the best approach would be to start with getting it working with all the exact same dependencies, just build by nix. From there its trivial to switch out different dependencies and test what is working.
