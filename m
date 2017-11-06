@@ -1,31 +1,15 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.devpi_common: remove one test
-Date: Mon, 06 Nov 2017 09:40:49 +0000
-Message-ID: <31309.patch.7100c1a0e02c@nixpkgs.nixlore.dev>
-In-Reply-To: <31309@nixpkgs.nixlore.dev>
-References: <31309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackage: update snapshot of 'all-cabal-hashes' repo for callHackage
+Date: Mon, 06 Nov 2017 09:43:52 +0000
+Message-ID: <31305.merged.1509961432@nixpkgs.nixlore.dev>
+In-Reply-To: <31305@nixpkgs.nixlore.dev>
+References: <31305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31309/commits/7100c1a0e02cca0259c33ed0bd2d96263ae233f0
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31305
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/devpi-common/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
-index 082f2baeceb8..67f8debc43a0 100644
---- a/pkgs/development/python-modules/devpi-common/default.nix
-+++ b/pkgs/development/python-modules/devpi-common/default.nix
-@@ -14,6 +14,8 @@ with pythonPackages;buildPythonPackage rec {
-   checkInputs = [ pytest ];
- 
-   checkPhase = ''
-+    # Don't know why this test is failing!
-+    substituteInPlace testing/test_request.py --replace "test_env" "noop_test_env"
-     py.test
-   '';
- 
+Merged into release-17.09 as 81e3169c9dfc6ea837882aab31a89ad63bfbbe88.
