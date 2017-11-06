@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMDGPU driver doesn't work on Pitcairn GPU. [6.topic: nixos]
-Date: Mon, 06 Nov 2017 19:41:49 +0000
-Message-ID: <31301.c342262949@nixpkgs.nixlore.dev>
-In-Reply-To: <31301@nixpkgs.nixlore.dev>
-References: <31301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyp: move expression out python-packages.nix
+Date: Mon, 06 Nov 2017 19:43:23 +0000
+Message-ID: <31242.merged.1509997403@nixpkgs.nixlore.dev>
+In-Reply-To: <31242@nixpkgs.nixlore.dev>
+References: <31242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31301#issuecomment-342262949
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31242
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like amdgpu has some serious problems when run from an initrd: check this [report](https://bugzilla.redhat.com/show_bug.cgi?id=1499580).
-I have the black screen/hang myself (RX 480). I'm not sure about X.org.
+Merged into master as 4fc2fd6d26cadd9695bd2c5fec809ef31992dc0c.
