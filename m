@@ -1,15 +1,24 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyp: move expression out python-packages.nix
-Date: Mon, 06 Nov 2017 19:43:23 +0000
-Message-ID: <31242.merged.1509997403@nixpkgs.nixlore.dev>
-In-Reply-To: <31242@nixpkgs.nixlore.dev>
-References: <31242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs and glibc: explicit comments on glibc executables not being in the first output
+Date: Mon, 06 Nov 2017 19:45:33 +0000
+Message-ID: <31320.rc149182810@nixpkgs.nixlore.dev>
+In-Reply-To: <31320.patch.da3658f1bf26@nixpkgs.nixlore.dev>
+References: <31320@nixpkgs.nixlore.dev> <31320.patch.da3658f1bf26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31320#discussion_r149182810
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fc2fd6d26cadd9695bd2c5fec809ef31992dc0c.
+> diff --git a/doc/multiple-output.xml b/doc/multiple-output.xml
+> @@ -36,10 +36,16 @@
+>    <para>Here you find how to write a derivation that produces multiple outputs.</para>
+>    <para>In nixpkgs there is a framework supporting multiple-output derivations. It tries to cover most cases by default behavior.  You can find the source separated in &lt;<filename>nixpkgs/pkgs/build-support/setup-hooks/multiple-outputs.sh</filename>&gt;; it's relatively well-readable.  The whole machinery is triggered by defining the <varname>outputs</varname> attribute to contain the list of desired output names (strings).</para>
+>    <programlisting>outputs = [ "bin" "dev" "out" "doc" ];</programlisting>
+> -  <para>Often such a single line is enough.  For each output an equally named environment variable is passed to the builder and contains the path in nix store for that output.  By convention, the first output should contain the executable programs provided by the package as that output is used by Nix in string conversions, allowing references to binaries like <literal>${pkgs.perl}/bin/perl</literal> to always work. Typically you also want to have the main <varname>out</varname> output, as it catches any files that didn't get elsewhere.</para>
+> -
+> +  <para>Often such a single line is enough.  For each output an equally named environment variable is passed to the builder and contains the path in nix store for that output. Typically you also want to have the main <varname>out</varname> output, as it catches any files that didn't get elsewhere.</para>
+
+Do not use "you"
