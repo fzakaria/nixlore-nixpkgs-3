@@ -1,30 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
-Date: Mon, 06 Nov 2017 18:03:26 +0000
-Message-ID: <30284.rc149155976@nixpkgs.nixlore.dev>
-In-Reply-To: <30284.rc148988327@nixpkgs.nixlore.dev>
-References: <30284@nixpkgs.nixlore.dev> <30284.rc148988327@nixpkgs.nixlore.dev>
+Subject: Re: Rabbit MQ management UI is not accessing when running with nixos 17.09 + docker 17.09
+Date: Mon, 06 Nov 2017 19:03:56 +0000
+Message-ID: <30289.c342251316@nixpkgs.nixlore.dev>
+In-Reply-To: <30289@nixpkgs.nixlore.dev>
+References: <30289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#discussion_r149155976
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30289#issuecomment-342251316
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-> @@ -35,28 +35,60 @@ let
-> [...]
->      ############### ↑ Nix hook for sourcing /etc/fish/config.fish ↑ ###############
->    '';
->  
-> +
-> +  nixEnvironmentSetupScriptPrefix = "@NIX_STORE@/../var/nix/profiles/default/etc/profile.d";
-> +  selectPosixPreInitScript = if hostPlatform.isDarwin then ''
-> +    # anchor for indentation
-> +        # Use `set -U nix_on_darwin_no_daemon` to tell Fish to use the single-user mode script instead
-
-@therealpxc Sorry, I'm not really qualified to review your changes: I updated the fish package a few time but I only have a vague idea of how the environment initializing works.
-
-I'm a bit confused because I have never had the issue described in #18946.
-For what is worth I'm ok for improving the situation for non-NixOs users.
+@NeQuissimus the test is working in manual mode for me, when I pull official `rabbitmq:3.6.12-management` image. It works indeed. Though I could not run the full  automated test, it hangs after starting the `rabbit` service. I then changed `--detach=false` to `--detach` to make sure it proceeds. But that still hangs. Am I doing something wrong here? ([here](https://github.com/kuznero/nixpkgs/blob/7761489d2e561dca66039038a4a64419df611dcc/nixos/tests/docker-swarm.nix) is the test)
