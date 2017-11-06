@@ -1,15 +1,20 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-cabal-hashes: 2017-10-08T03:25:59Z -> 2017-11-04T17:56:01Z
-Date: Mon, 06 Nov 2017 08:15:08 +0000
-Message-ID: <31256.c342075264@nixpkgs.nixlore.dev>
-In-Reply-To: <31256@nixpkgs.nixlore.dev>
-References: <31256@nixpkgs.nixlore.dev>
+Subject: request for mypy update
+Date: Mon, 06 Nov 2017 08:28:46 +0000
+Message-ID: <31304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31256#issuecomment-342075264
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31304
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+## Issue description
+There seems to have been lots of improvements to latest mypy compared to the current nixpkgs version, for instance a cool new features aka TypedDict & forward declarations see
+http://mypy-lang.blogspot.jp/2017/10/mypy-0540-released.html
+
+There is a new dependency too.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31304
