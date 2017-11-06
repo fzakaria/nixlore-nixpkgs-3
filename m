@@ -1,34 +1,39 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openra: Add python to bin PATH, fixing launcher
-Date: Mon, 06 Nov 2017 17:20:26 +0000
-Message-ID: <31324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openra: Add python to bin PATH, fixing launcher
+Date: Mon, 06 Nov 2017 17:20:27 +0000
+Message-ID: <31324.patch.05b90907a7b1@nixpkgs.nixlore.dev>
+In-Reply-To: <31324@nixpkgs.nixlore.dev>
+References: <31324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31324/commits/05b90907a7b134ab8e4c51dce87fff2c4ac3a85a
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #31282
-
-###### Things done
-nix-env -iA nixpkgs.openra && openra
-Load screen actually opens.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/openra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31324
-base-commit: 294bb6daeae973ab087aa54b7811caa1d1ed68ac
+diff --git a/pkgs/games/openra/default.nix b/pkgs/games/openra/default.nix
+index fb01346d84e8..5665dfc9e945 100644
+--- a/pkgs/games/openra/default.nix
++++ b/pkgs/games/openra/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, mono, makeWrapper, lua
+ , SDL2, freetype, openal, systemd, pkgconfig,
+-  dotnetPackages, gnome3, curl, unzip, which
++  dotnetPackages, gnome3, curl, unzip, which, python
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = with stdenv.lib; let
+     runtime = makeLibraryPath [ SDL2 freetype openal systemd lua ];
+-    binaries= makeBinPath [ which mono gnome3.zenity ];
++    binaries= makeBinPath [ which mono gnome3.zenity python ];
+   in ''
+     wrapProgram $out/lib/openra/launch-game.sh \
+       --prefix PATH : "${binaries}" \
