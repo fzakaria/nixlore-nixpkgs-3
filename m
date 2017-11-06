@@ -1,19 +1,16 @@
-From: "jcpetruzza" <jcpetruzza@users.noreply.github.com>
+From: "jnugh" <jnugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird Behaviour after trying to switch TTYs
-Date: Sat, 04 Nov 2017 17:20:59 +0000
-Message-ID: <21497.c341914336@nixpkgs.nixlore.dev>
-In-Reply-To: <21497@nixpkgs.nixlore.dev>
-References: <21497@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch/test issue with GNOME
+Date: Mon, 06 Nov 2017 20:19:28 +0000
+Message-ID: <21439.c342273579@nixpkgs.nixlore.dev>
+In-Reply-To: <21439@nixpkgs.nixlore.dev>
+References: <21439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21497#issuecomment-341914336
-X-GitHub-Login: jcpetruzza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21439#issuecomment-342273579
+X-GitHub-Login: jnugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got the same issue after installing NixOS 17.09 on an old notebook. It appears to be a known bug of the driver for the Intel video chipset. The workaround is to add this to your `configuration.nix`:
-
-```nix
-{ boot.kernelParams = [ "video=SVIDEO-1:d" ]; }
-```
+This should be reopened, as it is occurring again since has been merged #31003.
+See https://github.com/NixOS/nixpkgs/pull/30893#issuecomment-340877788
