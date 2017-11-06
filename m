@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Include Tensorflow C++ Artifacts
-Date: Mon, 06 Nov 2017 04:03:34 +0000
-Message-ID: <31046.c342041159@nixpkgs.nixlore.dev>
-In-Reply-To: <31046@nixpkgs.nixlore.dev>
-References: <31046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add plexpy user id
+Date: Mon, 06 Nov 2017 06:16:00 +0000
+Message-ID: <30966.merged.1509948960@nixpkgs.nixlore.dev>
+In-Reply-To: <30966@nixpkgs.nixlore.dev>
+References: <30966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31046#issuecomment-342041159
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30966
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What does that 3.5 and 5.2 mean?
+Merged into master as 9431da53968de8e3a71b0e37dae8416b48ac368d.
