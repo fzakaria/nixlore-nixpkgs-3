@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
-Date: Mon, 06 Nov 2017 14:37:04 +0000
-Message-ID: <31263.c342167077@nixpkgs.nixlore.dev>
-In-Reply-To: <31263@nixpkgs.nixlore.dev>
-References: <31263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dfeet: 0.3.11 -> 0.3.12
+Date: Mon, 06 Nov 2017 14:44:44 +0000
+Message-ID: <31321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-342167077
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31321
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegortimoshenko: no, there's a much more complex situation.  Maybe the libcapsule approach at the end, if combined with libglvnd and maybe some extra hacks.
+###### Motivation for this change
+
+Update to latest upstream release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31321
+base-commit: 294bb6daeae973ab087aa54b7811caa1d1ed68ac
