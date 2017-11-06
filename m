@@ -1,17 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gitlab: 10.0.2 -> 10.1.1
-Date: Mon, 06 Nov 2017 09:29:13 +0000
-Message-ID: <31208.c342092321@nixpkgs.nixlore.dev>
-In-Reply-To: <31208@nixpkgs.nixlore.dev>
-References: <31208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
+Date: Mon, 06 Nov 2017 09:38:57 +0000
+Message-ID: <31263.rc149029997@nixpkgs.nixlore.dev>
+In-Reply-To: <31263.rc148956127@nixpkgs.nixlore.dev>
+References: <31263@nixpkgs.nixlore.dev> <31263.rc148956127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31208#issuecomment-342092321
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#discussion_r149029997
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have a local branch of the test (which also includes an nginx proxy in front of http://unix:/run/gitlab/gitlab-workhorse.socket which is necessary with the current module) but it times out even after 20 minutes in preStart) so I don't think it's very critical to fix it here. I can PR what I have soon,   if we want a timing-out-test rather than a broken one.
+> diff --git a/pkgs/development/libraries/glibc/NIX_LD_LIBRARY_PATH.patch b/pkgs/development/libraries/glibc/NIX_LD_LIBRARY_PATH.patch
+> @@ -0,0 +1,59 @@
+> [...]
+> ++
+> ++    if (!combined_library_path)
+> ++      _dl_fatal_printf ("can't allocate combined_library_path\n");
+> ++
+> ++    strcpy (combined_library_path, library_path);
+> ++
+> ++    if (strlen (library_path) > 0)
+> ++      strcat (combined_library_path, ":");
 
-I'm currently refactoring secret handling to allow a safe, filed-based solution,
+Of course but you could do `[len + 1] = '\0'`. My point is that we want to avoid as much overhead as possible because this code executes with /any/ new process in the entire OS. However I'm not adamant on those -- if others think it's negligible let's merge, I see no other problems with that.
