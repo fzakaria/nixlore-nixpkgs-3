@@ -1,17 +1,17 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sage: 6.8 -> 8.0
-Date: Mon, 06 Nov 2017 00:56:56 +0000
-Message-ID: <31298.c342020827@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2017 00:58:13 +0000
+Message-ID: <31298.c342020926@nixpkgs.nixlore.dev>
 In-Reply-To: <31298@nixpkgs.nixlore.dev>
 References: <31298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31298#issuecomment-342020827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31298#issuecomment-342020926
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I have no Idea, I thought it would be best to take an optimistic approach and restrict it when its not working. If I'd restrict the platform to linux now, probably nobody would test it for other platforms.
+>Yeah that's another reason why I stopped going down that path for now and decided on just shipping something working. I think automation would be needed though, otherwise we would need to basically duplicate all the packaging work sage is doing for every update and the package would just stay outdated.
 
-I think we try to follow a reasonable estimation of success chances. I don't think there is a policy that is actually followed. But this is a huge heavy build (hopefully someone will find a way to make it smaller), and it is known to be brittle, so I would recommend restricting testing it on Darwin to people who know how to override `meta.broken`
+Well, if we had tests, it would probably be enough to just make sure that version is roughly the same for most packages, then just build the correct version (changing only `src`) of the rest.
