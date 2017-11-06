@@ -1,15 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/cc-wrapper: Fix bug if dynamicLinker not found
-Date: Mon, 06 Nov 2017 19:52:56 +0000
-Message-ID: <31209.c342266185@nixpkgs.nixlore.dev>
-In-Reply-To: <31209@nixpkgs.nixlore.dev>
-References: <31209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postage: replaced by pgmanage-10.0.2
+Date: Mon, 06 Nov 2017 19:54:38 +0000
+Message-ID: <31241.rc149185325@nixpkgs.nixlore.dev>
+In-Reply-To: <31241.patch.8272f99f9e12@nixpkgs.nixlore.dev>
+References: <31241@nixpkgs.nixlore.dev> <31241.patch.8272f99f9e12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31209#issuecomment-342266185
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31241#discussion_r149185325
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @bnikolic! Btw I'm happy to pitch on various MinGW-related things, especially as they bitrotted further a bit under my watch. @domenkozar and @DavidEGrayson may also be interested.
+> diff --git a/nixos/modules/services/databases/pgmanage.nix b/nixos/modules/services/databases/pgmanage.nix
+> @@ -133,10 +132,10 @@ in {
+>  
+>      dataRoot = mkOption {
+>        type = types.str;
+> -      default = "/var/lib/postage";
+> +      default = "/var/lib/pgmanage";
+
+same here, this is probably more important to keep the old behaviour by default.
+(assuming it's compatible)
