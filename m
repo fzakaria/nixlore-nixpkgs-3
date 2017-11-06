@@ -1,57 +1,37 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Salt-master: external_auth with pam authentication fails
-Date: Mon, 06 Nov 2017 21:04:28 +0000
-Message-ID: <31330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dns-root-data: 2017-08-29 -> 2017-10-24
+Date: Mon, 06 Nov 2017 21:15:48 +0000
+Message-ID: <31331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31330
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31331
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When using `salt` on nixos, `pam` authentication does not work.
+###### Motivation for this change
 
-### Steps to reproduce
-Using this configuration in /var/lib/salt/master.d/cirb.conf:
-```
-external_auth:
-  pam:
-    vagrant:
-     - .*
+The hash is wrong due to upstream update.
 
-```
-I would get this error:
-```
-λ ~ → salt -a pam '*' -l trace test.ping                                                                        
-[DEBUG   ] Reading configuration from /etc/salt/master
-[DEBUG   ] Including configuration from '/var/lib/salt/master.d/cirb.conf'
-[DEBUG   ] Reading configuration from /var/lib/salt/master.d/cirb.conf
-[DEBUG   ] Using cached minion ID from /etc/salt/minion_id: nixos
-[DEBUG   ] Missing configuration file: /home/vagrant/.saltrc
-[TRACE   ] The required configuration section, 'fluent_handler', was not found the in the configuration. Not loading the fluent logging handlers module.
-[TRACE   ] None of the required configuration sections, 'logstash_udp_handler' and 'logstash_zmq_handler', were found in the configuration. Not loading the Logstash logging handlers module.
-[DEBUG   ] Configuration file path: /etc/salt/master
-[WARNING ] Failed to open log file, do you have permission to write to /var/log/salt/master?
-[WARNING ] Insecure logging configuration detected! Sensitive data may be logged.
-[DEBUG   ] Reading configuration from /etc/salt/master
-[DEBUG   ] Including configuration from '/var/lib/salt/master.d/cirb.conf'
-[DEBUG   ] Reading configuration from /var/lib/salt/master.d/cirb.conf
-[DEBUG   ] Using cached minion ID from /etc/salt/minion_id: nixos
-[DEBUG   ] Missing configuration file: /home/vagrant/.saltrc
-[DEBUG   ] MasterEvent PUB socket URI: /var/run/salt/master/master_event_pub.ipc
-[DEBUG   ] MasterEvent PULL socket URI: /var/run/salt/master/master_event_pull.ipc
-[DEBUG   ] Could not LazyLoad pam.auth: 'pam' __virtual__ returned False
-The specified external authentication system "pam" is not available
-```
+###### Things done
 
-## Technical details
-I am wondering if there is a need for patch for this code: https://github.com/saltstack/salt/blob/develop/salt/auth/pam.py#L150
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* Salt-version: salt 2017.7.1 (Nitrogen)
-* System:  17.09.1813.bf3dbc2b38 (Hummingbird)
-* Nix version: 1.11.15
+This causes a large rebuild; is it massive?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31330
+
+@Mic92: you mentioned in #28964 that there are ways to prevent the hash from becoming outdated; do you have some specific hints?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31331
+base-commit: e734ecb1e81224b0fe8b12cb16bed25b2d23f034
