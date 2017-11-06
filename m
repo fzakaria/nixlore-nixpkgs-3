@@ -1,17 +1,18 @@
-From: "James-E-A" <James-E-A@users.noreply.github.com>
+From: "cbarrett" <cbarrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 27.5.0 -> 27.6.0
-Date: Mon, 06 Nov 2017 15:00:00 +0000
-Message-ID: <31319.c342174281@nixpkgs.nixlore.dev>
-In-Reply-To: <31319@nixpkgs.nixlore.dev>
-References: <31319@nixpkgs.nixlore.dev>
+Subject: Cleanup: shell initialization
+Date: Mon, 06 Nov 2017 15:05:30 +0000
+Message-ID: <31322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31319#issuecomment-342174281
-X-GitHub-Login: James-E-A
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31322
+X-GitHub-Login: cbarrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might it be worth it to step up the build sandbox size on Travis CI?
+In #30284 I noted that we have three separate variables to track if either fish, bash or zsh init files had been sourced.
 
-I might theorize that [the 2GiB build zone](https://travis-ci.org/NixOS/nixpkgs/jobs/298015578#L489) is leading to the [`Fatal error…No space left on device`](https://travis-ci.org/NixOS/nixpkgs/jobs/298015578#L5721) causing these builds to fail. Pale Moon is a pretty huge browser.
+Braindump: It seems like it would be smart to not only have a single variable that tracks if nix-related initialization has been run, but also to do this initialization in a single file. We could write this config into a single file for POSIX-compataible shells, and use fenv or a fenv-like wrapper for non-POSIX shells. For any per-shell customization needed the file would check $SHELL and execute the appropriate initialization code. This file could even potentially be assembled dynamically on nixos/nix-darwin at least.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31322
