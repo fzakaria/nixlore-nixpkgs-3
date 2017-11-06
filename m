@@ -1,17 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add new top-level package set for headless packages
-Date: Sun, 05 Nov 2017 22:00:42 +0000
-Message-ID: <29283.c342009380@nixpkgs.nixlore.dev>
-In-Reply-To: <29283@nixpkgs.nixlore.dev>
-References: <29283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: declarative users & databases
+Date: Mon, 06 Nov 2017 13:26:19 +0000
+Message-ID: <29387.c342147663@nixpkgs.nixlore.dev>
+In-Reply-To: <29387@nixpkgs.nixlore.dev>
+References: <29387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29283#issuecomment-342009380
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29387#issuecomment-342147663
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you all think about https://github.com/NixOS/nixpkgs/pull/29283/files#r138730857 ? I'd use a very similar approach for providing example nixpkgs instantiations for cross compilation, which many of you had asked for. The key is to `//` it in, not use the fixed point, because we *don't* want other packages depending on these "demo imports".
+I don't use MySQL, but I've stumbled on this:
 
-(_edit_ relented in https://github.com/NixOS/nixpkgs/pull/42874)
+```
+... IDENTIFIED WITH ${if mysql == pkgs.mariadb then "unix_socket" else "auth_socket"};"
+```
+
+I think it's a bit flaky check. What if I use `mariadb` from nixpkgs-unstable, but rest of the system is nixos-17.09? It will be detected as `mysql`. Perhaps better to check `(builtins.parseDrvName (mysql.name)).name == "mariadb"`
