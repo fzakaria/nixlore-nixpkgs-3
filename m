@@ -1,15 +1,15 @@
-From: "jbboehr" <jbboehr@users.noreply.github.com>
+From: "tari" <tari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] php: add config.php.mysqlnd option
-Date: Mon, 06 Nov 2017 20:32:43 +0000
-Message-ID: <31170.c342277264@nixpkgs.nixlore.dev>
-In-Reply-To: <31170@nixpkgs.nixlore.dev>
-References: <31170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: fix build with updated dependencies
+Date: Mon, 06 Nov 2017 20:35:57 +0000
+Message-ID: <31307.c342278150@nixpkgs.nixlore.dev>
+In-Reply-To: <31307@nixpkgs.nixlore.dev>
+References: <31307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31170#issuecomment-342277264
-X-GitHub-Login: jbboehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31307#issuecomment-342278150
+X-GitHub-Login: tari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error was due to a misplaced `=`
+Yes. Tests still pass, and the binary still runs (though I haven't exhaustively tested the new binary).
