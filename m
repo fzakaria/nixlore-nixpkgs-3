@@ -1,17 +1,26 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postage: replaced by pgmanage-10.0.2
-Date: Mon, 06 Nov 2017 19:49:48 +0000
-Message-ID: <31241.r74539188@nixpkgs.nixlore.dev>
-In-Reply-To: <31241@nixpkgs.nixlore.dev>
-References: <31241@nixpkgs.nixlore.dev>
+Subject: Keep the old version of Skype
+Date: Mon, 06 Nov 2017 19:51:32 +0000
+Message-ID: <31329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31241#pullrequestreview-74539188
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31329
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+Skype 5 (aka skypeforlinux) works fine on my machine, but there are people I can't communicate with because their skype is obsolete.
+
+I think it would be optimal to be able to install both versions 4.3 and 5.
+
+### Steps to reproduce
+
+Install Skype 4.3 on an Ubuntu machine (why would anyone do that? Because that version recognises the microphone, while version 5 doesn't).
+
+Call it from Skype 5 on NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31329
