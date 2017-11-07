@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] ngspice: Update to version 27
-Date: Tue, 07 Nov 2017 20:09:19 +0000
-Message-ID: <31372.c342606543@nixpkgs.nixlore.dev>
-In-Reply-To: <31372@nixpkgs.nixlore.dev>
-References: <31372@nixpkgs.nixlore.dev>
+Subject: Re: libuv failing to build
+Date: Tue, 07 Nov 2017 20:25:17 +0000
+Message-ID: <31369.c342610985@nixpkgs.nixlore.dev>
+In-Reply-To: <31369@nixpkgs.nixlore.dev>
+References: <31369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31372#issuecomment-342606543
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31369#issuecomment-342610985
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The licensing situation is quite a mess but according to [COPYING](https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/COPYING) the `meta.license` list should include `bsd3` + `lgpl21` + `publicDomain` + `gpl2`
+Your output doesn't show the actual error.  That would be above, or you can retrieve it by `nix-store --read-log /home/ryadav/opt/nix/store/m0m8aa3dw0drzbb7m3qk39yabizsk3qm-libuv-1.15.0.drv`
+
+Using sandboxing might help to avoid (many) errors if you build yourself, but I understand it's harder to set up on non-NixOS...
