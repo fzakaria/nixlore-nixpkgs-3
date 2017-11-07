@@ -1,15 +1,33 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "kschweppe" <kschweppe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] selenium: 2.52.0 -> 3.6.0
-Date: Tue, 07 Nov 2017 18:17:11 +0000
-Message-ID: <31114.c342573430@nixpkgs.nixlore.dev>
-In-Reply-To: <31114@nixpkgs.nixlore.dev>
-References: <31114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpw: 2.1 -> 2.6
+Date: Tue, 07 Nov 2017 18:17:37 +0000
+Message-ID: <31370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31114#issuecomment-342573430
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31370
+X-GitHub-Login: kschweppe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a `nox-review` showed `inginious` as the only failing build, and it appears that's failing on master anyways. I'm good with this, merging!
+###### Motivation for this change
+
+Update to latest release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31370
+base-commit: 3641da1ef181bea715e071e666b858b776e586d7
