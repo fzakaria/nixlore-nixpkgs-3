@@ -1,17 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_cassandra_fails_with_=E2=80=9CInvalid_yaml.=E2=80=9D_in_sta?= =?utf-8?q?ndard_configuration?=
-Date: Tue, 07 Nov 2017 12:26:52 +0000
-Message-ID: <31349.c342467417@nixpkgs.nixlore.dev>
-In-Reply-To: <31349@nixpkgs.nixlore.dev>
-References: <31349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Unextracted all cabal hashes
+Date: Tue, 07 Nov 2017 12:27:47 +0000
+Message-ID: <31333.rc149352066@nixpkgs.nixlore.dev>
+In-Reply-To: <31333.rc149350843@nixpkgs.nixlore.dev>
+References: <31333@nixpkgs.nixlore.dev> <31333.rc149350843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31349#issuecomment-342467417
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31333#discussion_r149352066
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cassandra module and test need maintenance. They have been 'removed' more than a year ago for various reasons. See https://github.com/NixOS/nixpkgs/commit/52f21069d0495b4ea216909f9624d12cffe55fdf#diff-e94680bae33b250a648320fa541d7308
+> diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+> @@ -1,34 +1,6 @@
+> [...]
+> -            mkdir -p $out/bin
+> -            install -m755 partition-all-cabal-hashes $out/bin
+> -          '';
+> -      };
+> -in fetchFromGitHub (src-spec //
+> -  { postFetch = "${partition-all-cabal-hashes}/bin/partition-all-cabal-hashes $downloadedFile $out";
+> -  })
+> +fetchurl {
 
-Apparently the default package does not support some of the options in the untested module.
+Ah, I got it! This whole ordeal does make sense now :D
