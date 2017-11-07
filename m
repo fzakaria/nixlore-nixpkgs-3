@@ -1,15 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doas: init at 6.0
-Date: Tue, 07 Nov 2017 21:05:41 +0000
-Message-ID: <31374.c342621944@nixpkgs.nixlore.dev>
-In-Reply-To: <31374@nixpkgs.nixlore.dev>
-References: <31374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Store secrets in files rather than the store
+Date: Tue, 07 Nov 2017 21:07:49 +0000
+Message-ID: <31358.rc149503654@nixpkgs.nixlore.dev>
+In-Reply-To: <31358.rc149502965@nixpkgs.nixlore.dev>
+References: <31358@nixpkgs.nixlore.dev> <31358.rc149502965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31374#issuecomment-342621944
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r149503654
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, depending on your purpose, `setuidgid` from `daemontools` may be more appropriate.
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -598,21 +591,33 @@ in {
+> [...]
+> +        cp -f  ${pkgs.writeText "database.yml" databaseYml} ${cfg.statePath}/config/database.yml
+> +        cp -f  ${pkgs.writeText "secrets.yml" secretsYml} ${cfg.statePath}/config/secrets.yml
+>          ln -fs ${pkgs.writeText "unicorn.rb" unicornConfig} ${cfg.statePath}/config/unicorn.rb
+>  
+>          chown -R ${cfg.user}:${cfg.group} ${cfg.statePath}/
+>          chmod -R ug+rwX,o-rwx+X ${cfg.statePath}/
+>  
+> +        DBPASSWORD=$(cat ${cfg.databasePassword})
+
+Actually never mind, this seems to be fine.
