@@ -1,19 +1,15 @@
-From: "roastiek" <roastiek@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chrome-gnome-shell: refactor
-Date: Mon, 06 Nov 2017 17:23:01 +0000
-Message-ID: <28882.c342221488@nixpkgs.nixlore.dev>
-In-Reply-To: <28882@nixpkgs.nixlore.dev>
-References: <28882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc-2.26-75
+Date: Tue, 07 Nov 2017 05:55:17 +0000
+Message-ID: <28622.c342383358@nixpkgs.nixlore.dev>
+In-Reply-To: <28622@nixpkgs.nixlore.dev>
+References: <28622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28882#issuecomment-342221488
-X-GitHub-Login: roastiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28622#issuecomment-342383358
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you could get it working in chromium/chrome out of the box by adding this lines into module:
-```
-  environment.etc."chromium/native-messaging-hosts/org.gnome.chrome_gnome_shell.json".source = "${pkgs.chrome-gnome-shell}/etc/chromium/native-messaging-hosts/org.gnome.chrome_gnome_shell.json";
-  environment.etc."opt/chrome/native-messaging-hosts/org.gnome.chrome_gnome_shell.json".source = "${pkgs.chrome-gnome-shell}/etc/opt/chrome/native-messaging-hosts/org.gnome.chrome_gnome_shell.json";
-```
+Hmm, this will cause relatively lots of build-time breakages.  I will try to patch some, mainly older versions of gcc and llvm, and anything blocking "important" packages, but I can't manage everything.
