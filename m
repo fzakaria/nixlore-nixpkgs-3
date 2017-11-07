@@ -1,18 +1,15 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List-generations empty.
-Date: Tue, 07 Nov 2017 14:23:29 +0000
-Message-ID: <31351.c342497066@nixpkgs.nixlore.dev>
-In-Reply-To: <31351@nixpkgs.nixlore.dev>
-References: <31351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gitlab: 10.0.2 -> 10.1.1
+Date: Tue, 07 Nov 2017 14:26:28 +0000
+Message-ID: <31208.merged.1510064788@nixpkgs.nixlore.dev>
+In-Reply-To: <31208@nixpkgs.nixlore.dev>
+References: <31208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31351#issuecomment-342497066
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31208
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe. If `--profile` required, why in the manual nothing written about that?
-Or i can't find it is...
-Without `--profile` list/rollback/remove generations doesn't work...
-But in manual all commands are written without this argument...
+Merged into master as 4db6d3589175042c0a4c17691fa5cf855053d7fa.
