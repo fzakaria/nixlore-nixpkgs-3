@@ -1,21 +1,49 @@
-From: "maximedenes" <maximedenes@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "coqPackages.{ssreflect,mathcomp}: 1.6.1 -> 1.6.4"
-Date: Tue, 07 Nov 2017 17:41:20 +0000
-Message-ID: <31368.c342562763@nixpkgs.nixlore.dev>
-In-Reply-To: <31368@nixpkgs.nixlore.dev>
-References: <31368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Fix praw
+Date: Tue, 07 Nov 2017 17:42:14 +0000
+Message-ID: <31355.c342563024@nixpkgs.nixlore.dev>
+In-Reply-To: <31355@nixpkgs.nixlore.dev>
+References: <31355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31368#issuecomment-342562763
-X-GitHub-Login: maximedenes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31355#issuecomment-342563024
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl @Zimmi48 What do you think would be the right approach?
+> then `pname` can be inherited as well?
 
-I would suggest to remove the ad-hoc `coqPackages_8_4` (the next versions are more generic and better factorized). Coq 8.4 has been unsupported for nearly two years.
+Yes, but wouldn't it be better to go in a different direction? Definition:
+```nix
+foo = buildPythonPackage rec {
+  pname = "foo";
+  version = "1.2.3";
+  src.sha256 = "adfsdffd";
+}
+```
 
-In a second step, I can try to convert the OPAM packages found in the Coq Package Index to Nix in a more systematic way.
+Overriding:
+```nix
+foo.overridePythonAttrs {
+  version = "2.1.2";
+  src.sha256 = "jdfkdsfksdf";
+}
+```
 
-Of course, I'm fine with any other approach, but it would be good to make sure it is going to scale and lead to some stability.
+Implementation:
+```nix
+mkPythonDerivation = attrs@{
+  name ? "${attrs.pname}-${attrs.version}", # since #31173
+  ...
+}: let
+  src = if !builtins.isAttrs src || lib.isDerivation src then src else fetchPypi (src // {
+    pname = src.pname or attrs.pname;
+    version = src.version or attrs.version;
+  });
+in python.stdenv.mkDerivation {}
+```
+
+> @orivej was looking at automatically migrating expressions from python-packages.nix to python-modules. I suppose it could be part of that
+
+Yes. I didn't have time on the weekend as I hoped, will try this week.
