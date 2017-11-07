@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] ns-3: init at 28.0
-Date: Tue, 07 Nov 2017 13:08:00 +0000
-Message-ID: <31346.rc149361437@nixpkgs.nixlore.dev>
-In-Reply-To: <31346.rc149330659@nixpkgs.nixlore.dev>
-References: <31346@nixpkgs.nixlore.dev> <31346.rc149330659@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_cassandra_fails_with_=E2=80=9CInvalid_yaml.=E2=80=9D_in_sta?= =?utf-8?q?ndard_configuration?=
+Date: Tue, 07 Nov 2017 13:08:12 +0000
+Message-ID: <31349.c342476847@nixpkgs.nixlore.dev>
+In-Reply-To: <31349@nixpkgs.nixlore.dev>
+References: <31349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31346#discussion_r149361437
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31349#issuecomment-342476847
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/networking/ns3/default.nix b/pkgs/development/libraries/science/networking/ns3/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +
-> +  buildInputs = lib.optionals generateBindings [ pkgs.castxml pygccxml ]
-> +    ++ stdenv.lib.optional withDoc [ doxygen graphviz imagemagick python ]
-> +    ++ stdenv.lib.optional withManual [ python.pkgs.sphinx dia tetex ghostscript
-> +   texlive.combined.scheme-medium ];
-> +
-> +  propagatedBuildInputs = with python.pythonPackages; with pkgs; [ gcc6 python ]
-> +    ++ stdenv.lib.optional withGsl [ gsl-bin libgsl2 libgsl ]
-
-If it increases speed significantly, then I would enable it.
+Sounds alright to me. Let's also ask @nckx @cransom . Maybe later in the process we can ping contributors/possible users rycee pSub bjornfor bcarrell flazz obadz joachifm domenkozar
