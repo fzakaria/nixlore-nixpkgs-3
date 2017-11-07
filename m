@@ -1,17 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libuv failing to build
-Date: Tue, 07 Nov 2017 20:25:17 +0000
-Message-ID: <31369.c342610985@nixpkgs.nixlore.dev>
-In-Reply-To: <31369@nixpkgs.nixlore.dev>
-References: <31369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] ngspice: Update to version 27
+Date: Tue, 07 Nov 2017 20:29:34 +0000
+Message-ID: <31372.c342612186@nixpkgs.nixlore.dev>
+In-Reply-To: <31372@nixpkgs.nixlore.dev>
+References: <31372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31369#issuecomment-342610985
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31372#issuecomment-342612186
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your output doesn't show the actual error.  That would be above, or you can retrieve it by `nix-store --read-log /home/ryadav/opt/nix/store/m0m8aa3dw0drzbb7m3qk39yabizsk3qm-libuv-1.15.0.drv`
+It does build successfully with `nox-review pr` but it looks like some things are missing:
 
-Using sandboxing might help to avoid (many) errors if you build yourself, but I understand it's harder to set up on non-NixOS...
+```shell
+/nix/store/zay1xfzva3mhmwii8x8w6hkkq8356zzh-ngspice-27
+├── [4.0K]  bin
+│   └── [ 93K]  cmpp
+├── [4.0K]  include
+```
+
+Where current v26 contains:
+```shell
+/nix/store/59vc3jd4fii2c1s79q6y2rcc6qj72pnc-ngspice-26/
+├── [4.0K]  bin
+│   ├── [ 97K]  cmpp
+│   ├── [ 12K]  ngmakeidx
+│   ├── [ 47K]  ngmultidec
+│   ├── [722K]  ngnutmeg
+│   ├── [ 21K]  ngproc2mod
+│   ├── [ 86K]  ngsconvert
+│   └── [5.7M]  ngspice
+├── [4.0K]  lib
+│   └── [4.0K]  ngspice
+```
