@@ -1,15 +1,15 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "neocris" <neocris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introducing mkRustCrate
-Date: Thu, 02 Nov 2017 20:40:31 +0000
-Message-ID: <24991.c341551388@nixpkgs.nixlore.dev>
-In-Reply-To: <24991@nixpkgs.nixlore.dev>
-References: <24991@nixpkgs.nixlore.dev>
+Subject: Re: Update Documentation: "~/.config/nixpkgs/config.nix" doesn't work
+Date: Tue, 07 Nov 2017 15:53:42 +0000
+Message-ID: <24611.c342527101@nixpkgs.nixlore.dev>
+In-Reply-To: <24611@nixpkgs.nixlore.dev>
+References: <24611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991#issuecomment-341551388
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24611#issuecomment-342527101
+X-GitHub-Login: neocris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do want that code in nixpkgs, but this branch was several months old and I've been adding lots of custom stuff to my nixpkgs, so that I couldn't fix the conflict. However, the exact same code is in #31150, it has no conflicts with the current nixpkgs. Maybe this time it will make it ;-)
+i'm using nixos 17.09 virtualbox appliance on win10 and have no nixpkgs folder on ~/.config. where can i edit config.nix then?
