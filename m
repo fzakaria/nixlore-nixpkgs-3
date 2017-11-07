@@ -1,15 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [RFC] A large batch of cross-compilation fixes
-Date: Tue, 07 Nov 2017 07:43:39 +0000
-Message-ID: <30882.c342400884@nixpkgs.nixlore.dev>
-In-Reply-To: <30882@nixpkgs.nixlore.dev>
-References: <30882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.{ssreflect,mathcomp}: 1.6.1 -> 1.6.2
+Date: Tue, 07 Nov 2017 08:53:06 +0000
+Message-ID: <30690.c342415503@nixpkgs.nixlore.dev>
+In-Reply-To: <30690@nixpkgs.nixlore.dev>
+References: <30690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#issuecomment-342400884
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30690#issuecomment-342415503
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Thx for re-iterating the information on IRC. What do you think about the rest of the patterns, i identified above? I would be glad to know your opinion on that. Maybe these are too minor to bother.
+Math-Comp 1.6.4 has been released now.
