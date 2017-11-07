@@ -1,15 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: fix typo in description of mysql.bind option
-Date: Tue, 07 Nov 2017 09:49:07 +0000
-Message-ID: <31332.c342430126@nixpkgs.nixlore.dev>
-In-Reply-To: <31332@nixpkgs.nixlore.dev>
-References: <31332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osx_private_sdk: reduce output size and remove it from runtime closures
+Date: Tue, 07 Nov 2017 10:06:12 +0000
+Message-ID: <31086.merged.1510049172@nixpkgs.nixlore.dev>
+In-Reply-To: <31086@nixpkgs.nixlore.dev>
+References: <31086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31332#issuecomment-342430126
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31086
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure how this tiny non-code change was able to break the build. (Also, the error messages look rather unrelated ... something about [`bup`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/tools/backup/bup)?)
+Merged into staging as 2b995c544de793df1b86d7dfdf386637a3e3012f.
