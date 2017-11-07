@@ -1,34 +1,42 @@
-From: "roastiek" <roastiek@users.noreply.github.com>
+From: =?utf-8?q?Rostislav_Bene=C5=A1?= <r.dee.b.b@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.gnome-settings-daemon: use zone.tab from tzdata
-Date: Tue, 07 Nov 2017 14:14:15 +0000
-Message-ID: <31359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.gnome-settings-daemon: use zone.tab from tzdata
+Date: Tue, 07 Nov 2017 14:14:16 +0000
+Message-ID: <31359.patch.a98d2709787b@nixpkgs.nixlore.dev>
+In-Reply-To: <31359@nixpkgs.nixlore.dev>
+References: <31359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31359/commits/a98d2709787b86509b62581727fe2cf109abb10a
 X-GitHub-Login: roastiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`gsd-datetime` segfaults when automatic time zone is turned on in date & time settings. This is caused by reading zone db from `/usr/share/zoneinfo/zone.tab` and not checking return value.
-I have patched `gsd` to use `zone.tab` from `tzdata`.
-https://github.com/NixOS/nixpkgs/issues/30022#issuecomment-340261272
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../desktops/gnome-3/core/gnome-settings-daemon/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31359
-base-commit: 648205e32005a6069bb8d1b3a2e174d72353f0ce
+diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+index ff5670935bd9..6de97f3dea26 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, stdenv, pkgconfig, gnome3, intltool, glib, libnotify, lcms2, libXtst
+ , libxkbfile, libpulseaudio, libcanberra_gtk3, upower, colord, libgweather, polkit
+ , geoclue2, librsvg, xf86_input_wacom, udev, libgudev, libwacom, libxslt, libtool, networkmanager
+-, docbook_xsl, docbook_xsl_ns, wrapGAppsHook, ibus, xkeyboard_config }:
++, docbook_xsl, docbook_xsl_ns, wrapGAppsHook, ibus, xkeyboard_config, tzdata }:
+ 
+ stdenv.mkDerivation rec {
+   inherit (import ./src.nix fetchurl) name src;
+@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
+       polkit geocode_glib geoclue2 librsvg xf86_input_wacom udev libgudev libwacom libxslt
+       libtool docbook_xsl docbook_xsl_ns wrapGAppsHook gnome_themes_standard ];
+ 
++  postPatch = ''
++    substituteInPlace plugins/datetime/tz.h --replace /usr/share/zoneinfo/zone.tab ${tzdata}/share/zoneinfo/zone.tab
++  '';
++
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
+     maintainers = gnome3.maintainers;
