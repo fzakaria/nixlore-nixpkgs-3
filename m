@@ -1,351 +1,52 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] qt5: factor out common definitions and remove symlink farm
-Date: Tue, 07 Nov 2017 13:29:44 +0000
-Message-ID: <31357.patch.fe0ab944db21@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] kdenlive: missing dependencies
+Date: Tue, 07 Nov 2017 13:29:45 +0000
+Message-ID: <31357.patch.1f5b6a2f60fd@nixpkgs.nixlore.dev>
 In-Reply-To: <31357@nixpkgs.nixlore.dev>
 References: <31357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357/commits/fe0ab944db2176e6757ae89aeebea16ab8dc69d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357/commits/1f5b6a2f60fd86ee641fe5e1c0de473d503bb288
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module definitions are factored out and shared between qt56 and qt59. The
-symlink farm which was created during builds is no longer needed.
 ---
- .../libraries/qt-5/5.6/default.nix            |  128 +-
- .../libraries/qt-5/5.6/qtbase.patch           |  773 ++++++++++++
- .../libraries/qt-5/5.6/qtdeclarative.patch    |   20 +
- .../libraries/qt-5/5.6/qtscript.patch         |   13 +
- .../libraries/qt-5/5.6/qtserialport.patch     |   22 +
- .../libraries/qt-5/5.6/qttools.patch          |   64 +
- .../5.6/qtwebengine-paxmark-mksnapshot.patch  |   46 +
- .../libraries/qt-5/5.6/qtwebengine.patch      |  874 +++++++++++++
- .../chromium-clang-update-py.patch            |  874 -------------
- .../qtwebengine-paxmark-mksnapshot.patch      |   46 -
- .../libraries/qt-5/5.6/qtwebkit.patch         |   77 ++
- .../libraries/qt-5/5.9/default.nix            |  130 +-
- .../libraries/qt-5/5.9/qtbase.patch           | 1106 +++++++++++++++++
- .../qt-5/5.9/qtbase/cmake-paths.patch         |  359 ------
- .../qt-5/5.9/qtbase/compose-search-path.patch |   18 -
- .../libraries/qt-5/5.9/qtbase/darwin-cf.patch |   36 -
- .../libraries/qt-5/5.9/qtbase/darwin-series   |    3 -
- .../libraries/qt-5/5.9/qtbase/default.nix     |  366 ------
- .../libraries/qt-5/5.9/qtbase/dlopen-gl.patch |   19 -
- .../qt-5/5.9/qtbase/dlopen-gtkstyle.patch     |   50 -
- .../qt-5/5.9/qtbase/dlopen-libXcursor.patch   |   17 -
- .../qt-5/5.9/qtbase/dlopen-resolv.patch       |   26 -
- .../qt-5/5.9/qtbase/library-paths.patch       |   20 -
- .../libraries/qt-5/5.9/qtbase/libressl.patch  |   33 -
- .../qt-5/5.9/qtbase/mkspecs-common-mac.patch  |   11 -
- .../5.9/qtbase/mkspecs-features-mac.patch     |  292 -----
- .../libraries/qt-5/5.9/qtbase/qgtk-env.patch  |   36 -
- .../qtbase/qnativesocketengine-type-pun.patch |   14 -
- .../libraries/qt-5/5.9/qtbase/series          |    9 -
- .../libraries/qt-5/5.9/qtbase/tzdir.patch     |   39 -
- .../libraries/qt-5/5.9/qtcharts.nix           |   10 -
- .../libraries/qt-5/5.9/qtconnectivity.nix     |   10 -
- .../libraries/qt-5/5.9/qtdeclarative.patch    |   33 +
- .../qt-5/5.9/qtdeclarative/default.nix        |   20 -
- .../qt-5/5.9/qtdeclarative/import-paths.patch |   20 -
- .../libraries/qt-5/5.9/qtdeclarative/series   |    1 -
- pkgs/development/libraries/qt-5/5.9/qtdoc.nix |    7 -
- .../libraries/qt-5/5.9/qtgraphicaleffects.nix |    6 -
- .../libraries/qt-5/5.9/qtimageformats.nix     |    6 -
- .../libraries/qt-5/5.9/qtlocation.nix         |   13 -
- .../libraries/qt-5/5.9/qtmacextras.nix        |   10 -
- .../libraries/qt-5/5.9/qtmultimedia.nix       |   21 -
- .../libraries/qt-5/5.9/qtquickcontrols.nix    |    6 -
- .../libraries/qt-5/5.9/qtquickcontrols2.nix   |   10 -
- .../libraries/qt-5/5.9/qtscript.patch         |   13 +
- .../qt-5/5.9/qtscript/0001-glib-2.32.patch    |   25 -
- .../libraries/qt-5/5.9/qtscript/default.nix   |    7 -
- .../libraries/qt-5/5.9/qtsensors.nix          |   13 -
- .../libraries/qt-5/5.9/qtserialport.patch     |   22 +
- .../qt-5/5.9/qtserialport/default.nix         |   12 -
- .../qtserialport-dlopen-udev.patch            |   22 -
- .../libraries/qt-5/5.9/qtserialport/series    |    1 -
- pkgs/development/libraries/qt-5/5.9/qtsvg.nix |   10 -
- .../libraries/qt-5/5.9/qttools.patch          |   71 ++
- .../qt-5/5.9/qttools/cmake-paths.patch        |   88 --
- .../libraries/qt-5/5.9/qttools/default.nix    |   16 -
- .../libraries/qt-5/5.9/qttools/series         |    1 -
- .../libraries/qt-5/5.9/qttranslations.nix     |    6 -
- .../libraries/qt-5/5.9/qtwayland.nix          |   13 -
- .../libraries/qt-5/5.9/qtwebchannel.nix       |   11 -
- .../5.9/qtwebengine-paxmark-mksnapshot.patch  |   48 +
- .../qt-5/5.9/qtwebengine/default.nix          |  117 --
- .../qtwebengine-paxmark-mksnapshot.patch      |   48 -
- .../libraries/qt-5/5.9/qtwebkit.patch         |   77 ++
- .../libraries/qt-5/5.9/qtwebkit/default.nix   |   40 -
- .../5.9/qtwebkit/qtwebkit-dlopen-gtk.patch    |   64 -
- .../5.9/qtwebkit/qtwebkit-dlopen-udev.patch   |    0
- .../qtwebkit/qtwebkit-icucore-darwin.patch    |   13 -
- .../libraries/qt-5/5.9/qtwebkit/series        |    3 -
- .../libraries/qt-5/5.9/qtwebsockets.nix       |   10 -
- .../libraries/qt-5/5.9/qtx11extras.nix        |    6 -
- .../libraries/qt-5/5.9/qtxmlpatterns.nix      |    6 -
- .../qt-5/hooks/fix-qt-builtin-paths.sh        |   64 +
- .../qt-5/hooks/fix-qt-module-paths.sh         |   43 +
- .../qt-5/hooks/fix-qt-static-libs.sh          |   32 +
- .../libraries/qt-5/hooks/move-qt-dev-tools.sh |   34 +
- .../libraries/qt-5/hooks/qmake-hook.sh        |   18 +
- .../libraries/qt-5/hooks/qtbase-setup-hook.sh |   87 ++
- .../qt-5/hooks/qttools-setup-hook.sh          |    1 +
- .../libraries/qt-5/mkDerivation.nix           |   29 +
- .../libraries/qt-5/modules/qtbase.nix         |  395 ++++++
- .../libraries/qt-5/modules/qtcharts.nix       |    7 +
- .../libraries/qt-5/modules/qtconnectivity.nix |    8 +
- .../libraries/qt-5/modules/qtdeclarative.nix  |   25 +
- .../libraries/qt-5/modules/qtdoc.nix          |    7 +
- .../qt-5/modules/qtgraphicaleffects.nix       |    7 +
- .../libraries/qt-5/modules/qtimageformats.nix |    6 +
- .../libraries/qt-5/modules/qtlocation.nix     |    9 +
- .../libraries/qt-5/modules/qtmacextras.nix    |   10 +
- .../libraries/qt-5/modules/qtmultimedia.nix   |   17 +
- .../qt-5/modules/qtquickcontrols.nix          |    6 +
- .../qt-5/modules/qtquickcontrols2.nix         |    7 +
- .../libraries/qt-5/modules/qtscript.nix       |    6 +
- .../libraries/qt-5/modules/qtsensors.nix      |    7 +
- .../libraries/qt-5/modules/qtserialport.nix   |   11 +
- .../libraries/qt-5/modules/qtsvg.nix          |    7 +
- .../libraries/qt-5/modules/qttools.nix        |   34 +
- .../libraries/qt-5/modules/qttranslations.nix |    6 +
- .../libraries/qt-5/modules/qtwayland.nix      |    9 +
- .../libraries/qt-5/modules/qtwebchannel.nix   |    8 +
- .../libraries/qt-5/modules/qtwebengine.nix    |  121 ++
- .../libraries/qt-5/modules/qtwebkit.nix       |   45 +
- .../libraries/qt-5/modules/qtwebsockets.nix   |    7 +
- .../libraries/qt-5/modules/qtx11extras.nix    |    6 +
- .../libraries/qt-5/modules/qtxmlpatterns.nix  |    7 +
- pkgs/development/libraries/qt-5/qmake-hook.sh |   47 -
- pkgs/development/libraries/qt-5/qtModule.nix  |   59 +
- .../qt-5/qtbase-setup-hook-darwin.sh          |  192 ---
- .../libraries/qt-5/qtbase-setup-hook.sh       |  155 ---
- .../libraries/qt-5/qtsubmodule-setup-hook.sh  |    2 -
- 110 files changed, 4508 insertions(+), 3490 deletions(-)
- create mode 100644 pkgs/development/libraries/qt-5/5.6/qtbase.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.6/qtdeclarative.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.6/qtscript.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.6/qtserialport.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.6/qttools.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebengine-paxmark-mksnapshot.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebengine.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebengine/chromium-clang-update-py.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebengine/qtwebengine-paxmark-mksnapshot.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebkit.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/cmake-paths.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/compose-search-path.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/darwin-cf.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/darwin-series
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/default.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gl.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gtkstyle.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-libXcursor.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-resolv.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/library-paths.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/libressl.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-common-mac.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-features-mac.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/qgtk-env.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/qnativesocketengine-type-pun.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/series
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/tzdir.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtcharts.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtconnectivity.nix
- create mode 100644 pkgs/development/libraries/qt-5/5.9/qtdeclarative.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtdeclarative/default.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtdeclarative/import-paths.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtdeclarative/series
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtdoc.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtgraphicaleffects.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtimageformats.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtlocation.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtmacextras.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtmultimedia.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtquickcontrols.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtquickcontrols2.nix
- create mode 100644 pkgs/development/libraries/qt-5/5.9/qtscript.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtscript/0001-glib-2.32.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtscript/default.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtsensors.nix
- create mode 100644 pkgs/development/libraries/qt-5/5.9/qtserialport.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtserialport/default.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtserialport/qtserialport-dlopen-udev.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtserialport/series
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtsvg.nix
- create mode 100644 pkgs/development/libraries/qt-5/5.9/qttools.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qttools/cmake-paths.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qttools/default.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qttools/series
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qttranslations.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwayland.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebchannel.nix
- create mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebengine-paxmark-mksnapshot.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebengine/default.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebengine/qtwebengine-paxmark-mksnapshot.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit/default.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-gtk.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-udev.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-icucore-darwin.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit/series
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebsockets.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtx11extras.nix
- delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtxmlpatterns.nix
- create mode 100644 pkgs/development/libraries/qt-5/hooks/fix-qt-builtin-paths.sh
- create mode 100644 pkgs/development/libraries/qt-5/hooks/fix-qt-module-paths.sh
- create mode 100644 pkgs/development/libraries/qt-5/hooks/fix-qt-static-libs.sh
- create mode 100644 pkgs/development/libraries/qt-5/hooks/move-qt-dev-tools.sh
- create mode 100644 pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
- create mode 100644 pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
- create mode 100644 pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
- create mode 100644 pkgs/development/libraries/qt-5/mkDerivation.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtbase.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtcharts.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtconnectivity.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtdoc.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtimageformats.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtlocation.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtmacextras.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtscript.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtsensors.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtserialport.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtsvg.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qttools.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qttranslations.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtwayland.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtwebchannel.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtwebengine.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtwebkit.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtwebsockets.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtx11extras.nix
- create mode 100644 pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix
- delete mode 100644 pkgs/development/libraries/qt-5/qmake-hook.sh
- create mode 100644 pkgs/development/libraries/qt-5/qtModule.nix
- delete mode 100644 pkgs/development/libraries/qt-5/qtbase-setup-hook-darwin.sh
- delete mode 100644 pkgs/development/libraries/qt-5/qtbase-setup-hook.sh
- delete mode 100644 pkgs/development/libraries/qt-5/qtsubmodule-setup-hook.sh
+ pkgs/applications/kde/kdenlive.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-[nixlore: this patch is 375795 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/libraries/qt-5/5.6/default.nix b/pkgs/development/libraries/qt-5/5.6/default.nix
-diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase.patch b/pkgs/development/libraries/qt-5/5.6/qtbase.patch
-diff --git a/pkgs/development/libraries/qt-5/5.6/qtdeclarative.patch b/pkgs/development/libraries/qt-5/5.6/qtdeclarative.patch
-diff --git a/pkgs/development/libraries/qt-5/5.6/qtscript.patch b/pkgs/development/libraries/qt-5/5.6/qtscript.patch
-diff --git a/pkgs/development/libraries/qt-5/5.6/qtserialport.patch b/pkgs/development/libraries/qt-5/5.6/qtserialport.patch
-diff --git a/pkgs/development/libraries/qt-5/5.6/qttools.patch b/pkgs/development/libraries/qt-5/5.6/qttools.patch
-diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebengine-paxmark-mksnapshot.patch b/pkgs/development/libraries/qt-5/5.6/qtwebengine-paxmark-mksnapshot.patch
-diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebengine.patch b/pkgs/development/libraries/qt-5/5.6/qtwebengine.patch
-diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebengine/chromium-clang-update-py.patch b/pkgs/development/libraries/qt-5/5.6/qtwebengine/chromium-clang-update-py.patch
-diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebengine/qtwebengine-paxmark-mksnapshot.patch b/pkgs/development/libraries/qt-5/5.6/qtwebengine/qtwebengine-paxmark-mksnapshot.patch
-diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebkit.patch b/pkgs/development/libraries/qt-5/5.6/qtwebkit.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/default.nix b/pkgs/development/libraries/qt-5/5.9/default.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase.patch b/pkgs/development/libraries/qt-5/5.9/qtbase.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/cmake-paths.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/cmake-paths.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/compose-search-path.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/compose-search-path.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/darwin-cf.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/darwin-cf.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/darwin-series b/pkgs/development/libraries/qt-5/5.9/qtbase/darwin-series
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.9/qtbase/default.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gl.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gl.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gtkstyle.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gtkstyle.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-libXcursor.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-libXcursor.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-resolv.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-resolv.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/library-paths.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/library-paths.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/libressl.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/libressl.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-common-mac.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-common-mac.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-features-mac.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-features-mac.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/qgtk-env.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/qgtk-env.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/qnativesocketengine-type-pun.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/qnativesocketengine-type-pun.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/series b/pkgs/development/libraries/qt-5/5.9/qtbase/series
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/tzdir.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/tzdir.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtcharts.nix b/pkgs/development/libraries/qt-5/5.9/qtcharts.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtconnectivity.nix b/pkgs/development/libraries/qt-5/5.9/qtconnectivity.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtdeclarative.patch b/pkgs/development/libraries/qt-5/5.9/qtdeclarative.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtdeclarative/default.nix b/pkgs/development/libraries/qt-5/5.9/qtdeclarative/default.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtdeclarative/import-paths.patch b/pkgs/development/libraries/qt-5/5.9/qtdeclarative/import-paths.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtdeclarative/series b/pkgs/development/libraries/qt-5/5.9/qtdeclarative/series
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtdoc.nix b/pkgs/development/libraries/qt-5/5.9/qtdoc.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtgraphicaleffects.nix b/pkgs/development/libraries/qt-5/5.9/qtgraphicaleffects.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtimageformats.nix b/pkgs/development/libraries/qt-5/5.9/qtimageformats.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtlocation.nix b/pkgs/development/libraries/qt-5/5.9/qtlocation.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtmacextras.nix b/pkgs/development/libraries/qt-5/5.9/qtmacextras.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtmultimedia.nix b/pkgs/development/libraries/qt-5/5.9/qtmultimedia.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtquickcontrols.nix b/pkgs/development/libraries/qt-5/5.9/qtquickcontrols.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtquickcontrols2.nix b/pkgs/development/libraries/qt-5/5.9/qtquickcontrols2.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtscript.patch b/pkgs/development/libraries/qt-5/5.9/qtscript.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtscript/0001-glib-2.32.patch b/pkgs/development/libraries/qt-5/5.9/qtscript/0001-glib-2.32.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtscript/default.nix b/pkgs/development/libraries/qt-5/5.9/qtscript/default.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtsensors.nix b/pkgs/development/libraries/qt-5/5.9/qtsensors.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtserialport.patch b/pkgs/development/libraries/qt-5/5.9/qtserialport.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtserialport/default.nix b/pkgs/development/libraries/qt-5/5.9/qtserialport/default.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtserialport/qtserialport-dlopen-udev.patch b/pkgs/development/libraries/qt-5/5.9/qtserialport/qtserialport-dlopen-udev.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtserialport/series b/pkgs/development/libraries/qt-5/5.9/qtserialport/series
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtsvg.nix b/pkgs/development/libraries/qt-5/5.9/qtsvg.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qttools.patch b/pkgs/development/libraries/qt-5/5.9/qttools.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qttools/cmake-paths.patch b/pkgs/development/libraries/qt-5/5.9/qttools/cmake-paths.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qttools/default.nix b/pkgs/development/libraries/qt-5/5.9/qttools/default.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qttools/series b/pkgs/development/libraries/qt-5/5.9/qttools/series
-diff --git a/pkgs/development/libraries/qt-5/5.9/qttranslations.nix b/pkgs/development/libraries/qt-5/5.9/qttranslations.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwayland.nix b/pkgs/development/libraries/qt-5/5.9/qtwayland.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebchannel.nix b/pkgs/development/libraries/qt-5/5.9/qtwebchannel.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebengine-paxmark-mksnapshot.patch b/pkgs/development/libraries/qt-5/5.9/qtwebengine-paxmark-mksnapshot.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebengine/default.nix b/pkgs/development/libraries/qt-5/5.9/qtwebengine/default.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebengine/qtwebengine-paxmark-mksnapshot.patch b/pkgs/development/libraries/qt-5/5.9/qtwebengine/qtwebengine-paxmark-mksnapshot.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit.patch b/pkgs/development/libraries/qt-5/5.9/qtwebkit.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit/default.nix b/pkgs/development/libraries/qt-5/5.9/qtwebkit/default.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-gtk.patch b/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-gtk.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-udev.patch b/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-udev.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-icucore-darwin.patch b/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-icucore-darwin.patch
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit/series b/pkgs/development/libraries/qt-5/5.9/qtwebkit/series
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebsockets.nix b/pkgs/development/libraries/qt-5/5.9/qtwebsockets.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtx11extras.nix b/pkgs/development/libraries/qt-5/5.9/qtx11extras.nix
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtxmlpatterns.nix b/pkgs/development/libraries/qt-5/5.9/qtxmlpatterns.nix
-diff --git a/pkgs/development/libraries/qt-5/hooks/fix-qt-builtin-paths.sh b/pkgs/development/libraries/qt-5/hooks/fix-qt-builtin-paths.sh
-diff --git a/pkgs/development/libraries/qt-5/hooks/fix-qt-module-paths.sh b/pkgs/development/libraries/qt-5/hooks/fix-qt-module-paths.sh
-diff --git a/pkgs/development/libraries/qt-5/hooks/fix-qt-static-libs.sh b/pkgs/development/libraries/qt-5/hooks/fix-qt-static-libs.sh
-diff --git a/pkgs/development/libraries/qt-5/hooks/move-qt-dev-tools.sh b/pkgs/development/libraries/qt-5/hooks/move-qt-dev-tools.sh
-diff --git a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-diff --git a/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
-diff --git a/pkgs/development/libraries/qt-5/mkDerivation.nix b/pkgs/development/libraries/qt-5/mkDerivation.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtcharts.nix b/pkgs/development/libraries/qt-5/modules/qtcharts.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtconnectivity.nix b/pkgs/development/libraries/qt-5/modules/qtconnectivity.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtdoc.nix b/pkgs/development/libraries/qt-5/modules/qtdoc.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix b/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtimageformats.nix b/pkgs/development/libraries/qt-5/modules/qtimageformats.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtlocation.nix b/pkgs/development/libraries/qt-5/modules/qtlocation.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtmacextras.nix b/pkgs/development/libraries/qt-5/modules/qtmacextras.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix b/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix b/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtscript.nix b/pkgs/development/libraries/qt-5/modules/qtscript.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtsensors.nix b/pkgs/development/libraries/qt-5/modules/qtsensors.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtserialport.nix b/pkgs/development/libraries/qt-5/modules/qtserialport.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtsvg.nix b/pkgs/development/libraries/qt-5/modules/qtsvg.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qttranslations.nix b/pkgs/development/libraries/qt-5/modules/qttranslations.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwayland.nix b/pkgs/development/libraries/qt-5/modules/qtwayland.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebchannel.nix b/pkgs/development/libraries/qt-5/modules/qtwebchannel.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebsockets.nix b/pkgs/development/libraries/qt-5/modules/qtwebsockets.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtx11extras.nix b/pkgs/development/libraries/qt-5/modules/qtx11extras.nix
-diff --git a/pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix b/pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix
-diff --git a/pkgs/development/libraries/qt-5/qmake-hook.sh b/pkgs/development/libraries/qt-5/qmake-hook.sh
-diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
-diff --git a/pkgs/development/libraries/qt-5/qtbase-setup-hook-darwin.sh b/pkgs/development/libraries/qt-5/qtbase-setup-hook-darwin.sh
-diff --git a/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh
-diff --git a/pkgs/development/libraries/qt-5/qtsubmodule-setup-hook.sh b/pkgs/development/libraries/qt-5/qtsubmodule-setup-hook.sh
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/fe0ab944db2176e6757ae89aeebea16ab8dc69d0.patch
+diff --git a/pkgs/applications/kde/kdenlive.nix b/pkgs/applications/kde/kdenlive.nix
+index 854e346e2909..17d7da7b702c 100644
+--- a/pkgs/applications/kde/kdenlive.nix
++++ b/pkgs/applications/kde/kdenlive.nix
+@@ -2,7 +2,6 @@
+ , lib
+ , extra-cmake-modules
+ , kdoctools
+-, qtscript
+ , kactivities
+ , kconfig
+ , kcrash
+@@ -27,7 +26,10 @@
+ , kfilemetadata
+ , ffmpeg
+ , phonon-backend-gstreamer
++, qtdeclarative
+ , qtquickcontrols
++, qtscript
++, qtwebkit
+ }:
+ 
+ mkDerivation {
+@@ -56,8 +58,10 @@ mkDerivation {
+     ktextwidgets
+     mlt
+     phonon-backend-gstreamer
++    qtdeclarative
+     qtquickcontrols
+     qtscript
++    qtwebkit
+     shared_mime_info
+     libv4l
+     ffmpeg
