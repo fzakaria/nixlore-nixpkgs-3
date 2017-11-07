@@ -1,33 +1,15 @@
-From: "Raphael Das Gupta" <git@raphael.dasgupta.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nox: add license information: MIT
-Date: Tue, 07 Nov 2017 11:02:53 +0000
-Message-ID: <31352.patch.0c1b874e2b6d@nixpkgs.nixlore.dev>
-In-Reply-To: <31352@nixpkgs.nixlore.dev>
-References: <31352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [wip] lxcfs,pam: disable cgmanager, enable pam_cgfs, lxcfs 2.0.7 -> 2.0.8
+Date: Tue, 07 Nov 2017 11:05:32 +0000
+Message-ID: <31157.c342449447@nixpkgs.nixlore.dev>
+In-Reply-To: <31157@nixpkgs.nixlore.dev>
+References: <31157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31352/commits/0c1b874e2b6df3656abc90e50475b8e61c20dcb1
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31157#issuecomment-342449447
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nox was licensed under MIT License
-since at least 0.0.2. See
-https://github.com/madjar/nox/commit/b7e084a7c507aff4c56afb4d719eefb142393d1a
----
- pkgs/tools/package-management/nox/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/package-management/nox/default.nix b/pkgs/tools/package-management/nox/default.nix
-index 2930e6fdce23..58dee3002302 100644
---- a/pkgs/tools/package-management/nox/default.nix
-+++ b/pkgs/tools/package-management/nox/default.nix
-@@ -23,6 +23,7 @@ pythonPackages.buildPythonPackage rec {
-     homepage = https://github.com/madjar/nox;
-     description = "Tools to make nix nicer to use";
-     maintainers = [ lib.maintainers.madjar ];
-+    license = lib.licenses.mit;
-     platforms = lib.platforms.all;
-   };
- }
+I tested this with cgroupv1. I also want to test cgroupv2, when I reboot later.
