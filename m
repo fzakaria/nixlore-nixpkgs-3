@@ -1,15 +1,19 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dfeet: 0.3.11 -> 0.3.12
-Date: Tue, 07 Nov 2017 07:41:38 +0000
-Message-ID: <31321.c342400470@nixpkgs.nixlore.dev>
-In-Reply-To: <31321@nixpkgs.nixlore.dev>
-References: <31321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Unextracted all cabal hashes
+Date: Tue, 07 Nov 2017 08:01:09 +0000
+Message-ID: <31333.r74662247@nixpkgs.nixlore.dev>
+In-Reply-To: <31333@nixpkgs.nixlore.dev>
+References: <31333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31321#issuecomment-342400470
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31333#pullrequestreview-74662247
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merged! Thanks for the contribution!
+Approved.
+
+👍
+
+Reviewed-by: peti <peti@users.noreply.github.com>
