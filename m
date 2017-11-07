@@ -1,27 +1,15 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
-Date: Tue, 07 Nov 2017 17:58:36 +0000
-Message-ID: <30284.rc149453001@nixpkgs.nixlore.dev>
-In-Reply-To: <30284.rc149315264@nixpkgs.nixlore.dev>
-References: <30284@nixpkgs.nixlore.dev> <30284.rc149315264@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_fwupd:_0.9.6_=E2=86=92_1.0.1?=
+Date: Tue, 07 Nov 2017 19:23:31 +0000
+Message-ID: <30252.c342593064@nixpkgs.nixlore.dev>
+In-Reply-To: <30252@nixpkgs.nixlore.dev>
+References: <30252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#discussion_r149453001
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30252#issuecomment-342593064
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-> @@ -35,28 +35,56 @@ let
-> [...]
-> -    
-> +
->      #                                                                             #
->      ############### ↑ Nix hook for sourcing /etc/fish/config.fish ↑ ###############
->    '';
->  
-> +
-> +  nixEnvironmentSetupScriptPrefix = "@NIX_STORE@/../var/nix/profiles/default/etc/profile.d";
-
-Any ideas on when it wouldn't? (I would love a more robust way of doing this if anyone can think of one.)
+Thanks @jtojnar ! I've just tried your branch at 3fb5702, `fwupdmgr refresh` works well, but `fwupdmgr update` didn't seem to do anything (Dell XPS 9560 4K+touch).  Please tell me if I can help testing.
