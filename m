@@ -1,17 +1,15 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keep the old version of Skype
-Date: Tue, 07 Nov 2017 07:17:13 +0000
-Message-ID: <31329.c342396096@nixpkgs.nixlore.dev>
-In-Reply-To: <31329@nixpkgs.nixlore.dev>
-References: <31329@nixpkgs.nixlore.dev>
+Subject: Re: .xoj mime-type does not get installed, when installing xournal via nix-env.
+Date: Tue, 07 Nov 2017 07:18:51 +0000
+Message-ID: <31328.c342396399@nixpkgs.nixlore.dev>
+In-Reply-To: <31328@nixpkgs.nixlore.dev>
+References: <31328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31329#issuecomment-342396096
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31328#issuecomment-342396399
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, but it still half-works. Also, the newer skype has no way to set parameters, and doesn't recognise the microphone on some setups.
-
-Skype 4.3 can be downloaded from http://download.skype.com/linux/skype-ubuntu-precise_4.3.0.37-1_i386.deb
+@teto Do you refer to xournal specifically?
