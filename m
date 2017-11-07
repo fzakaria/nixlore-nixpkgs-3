@@ -1,33 +1,34 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux.kernel: enable build of stk1160 modules
-Date: Tue, 07 Nov 2017 15:24:20 +0000
-Message-ID: <31364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux.kernel: enable build of stk1160 modules
+Date: Tue, 07 Nov 2017 15:24:21 +0000
+Message-ID: <31364.patch.7d6e8391e6a7@nixpkgs.nixlore.dev>
+In-Reply-To: <31364@nixpkgs.nixlore.dev>
+References: <31364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31364/commits/7d6e8391e6a70692b797a483a930f1b650821142
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Right now, for each new kernel or stdenv update i will have to build my own kernel with the stk1160 modules enabled (see http://cgit.euer.krebsco.de/stockholm/tree/makefu/2configs/hw/stk1160.nix ). This PR introduces the stk1160 module into the kernel configuration
-
-###### Things done
-
-- [x] Tested using sandboxing
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31364
-base-commit: 2aeb612326b94d610808dc14b08d04f51c9c811a
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index a528df26964b..0f7ad055af86 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -573,6 +573,11 @@ with stdenv.lib;
+   ''}
+   MEDIA_USB_SUPPORT y
+   MEDIA_PCI_SUPPORT y
++  MEDIA_ANALOG_TV_SUPPORT y
++  VIDEO_STK1160_COMMON m
++  ${optionalString (versionOlder version "4.11") ''
++    VIDEO_STK1160_AC97 y
++  ''}
+ 
+   # Our initrd init uses shebang scripts, so can't be modular.
+   BINFMT_SCRIPT y
