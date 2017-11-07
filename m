@@ -1,15 +1,18 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "MrSorcus" <MrSorcus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gitlab: 10.0.2 -> 10.1.1
-Date: Tue, 07 Nov 2017 14:19:16 +0000
-Message-ID: <31208.c342495806@nixpkgs.nixlore.dev>
-In-Reply-To: <31208@nixpkgs.nixlore.dev>
-References: <31208@nixpkgs.nixlore.dev>
+Subject: Re: List-generations empty.
+Date: Tue, 07 Nov 2017 14:23:29 +0000
+Message-ID: <31351.c342497066@nixpkgs.nixlore.dev>
+In-Reply-To: <31351@nixpkgs.nixlore.dev>
+References: <31351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31208#issuecomment-342495806
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31351#issuecomment-342497066
+X-GitHub-Login: MrSorcus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus I am running Gitlab, though at 10.0.4 ATM.
+Maybe. If `--profile` required, why in the manual nothing written about that?
+Or i can't find it is...
+Without `--profile` list/rollback/remove generations doesn't work...
+But in manual all commands are written without this argument...
