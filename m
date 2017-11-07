@@ -1,30 +1,33 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] pyqt5: no need to set --qmake in configure
-Date: Tue, 07 Nov 2017 13:29:52 +0000
-Message-ID: <31357.patch.4ee379278fec@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] phantomjs2: remove obsolete RPATH hack
+Date: Tue, 07 Nov 2017 13:29:53 +0000
+Message-ID: <31357.patch.2522a72caf0a@nixpkgs.nixlore.dev>
 In-Reply-To: <31357@nixpkgs.nixlore.dev>
 References: <31357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357/commits/4ee379278feca9c628c1ead47bfa58f346fb4ae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357/commits/2522a72caf0add70cb841f5148afdfa095ac46b7
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyqt/5.x.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/tools/phantomjs2/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
-index 9b3700bcd2a5..9c1489aba02f 100644
---- a/pkgs/development/python-modules/pyqt/5.x.nix
-+++ b/pkgs/development/python-modules/pyqt/5.x.nix
-@@ -45,7 +45,6 @@ in buildPythonPackage {
-     ${python.executable} configure.py  -w \
-       --confirm-license \
-       --dbus=${dbus_libs.dev}/include/dbus-1.0 \
--      --qmake=$QMAKE \
-       --no-qml-plugin \
-       --bindir=$out/bin \
-       --destdir=$out/${python.sitePackages} \
+diff --git a/pkgs/development/tools/phantomjs2/default.nix b/pkgs/development/tools/phantomjs2/default.nix
+index ee5de04a782d..1a6a4ca890c0 100644
+--- a/pkgs/development/tools/phantomjs2/default.nix
++++ b/pkgs/development/tools/phantomjs2/default.nix
+@@ -104,10 +104,6 @@ in stdenv.mkDerivation rec {
+     --prefix PATH : ${stdenv.lib.makeBinPath [ qtbase ]}
+   '';
+ 
+-  preFixup = ''
+-    rm -r ../__nix_qt5__
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "Headless WebKit with JavaScript API";
+     longDescription = ''
