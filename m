@@ -1,27 +1,29 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rabbit MQ management UI is not accessing when running with nixos 17.09 + docker 17.09
-Date: Mon, 06 Nov 2017 22:41:48 +0000
-Message-ID: <30289.c342312641@nixpkgs.nixlore.dev>
-In-Reply-To: <30289@nixpkgs.nixlore.dev>
-References: <30289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
+Date: Tue, 07 Nov 2017 01:15:09 +0000
+Message-ID: <30284.rc149250571@nixpkgs.nixlore.dev>
+In-Reply-To: <30284.rc148988327@nixpkgs.nixlore.dev>
+References: <30284@nixpkgs.nixlore.dev> <30284.rc148988327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30289#issuecomment-342312641
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#discussion_r149250571
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran manual tests with building up nix configuration in VirtualBox starting from almost blank one and to the configuration I typically use for development purposes. And I managed to figure out finally that this issue appears only when `networking.networkmanager.enable = true;`, otherwise, it works as it should! Default value for it is `false` that is why many simply don't notice it.
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -35,28 +35,60 @@ let
+> [...]
+>      ############### ↑ Nix hook for sourcing /etc/fish/config.fish ↑ ###############
+>    '';
+>  
+> +
+> +  nixEnvironmentSetupScriptPrefix = "@NIX_STORE@/../var/nix/profiles/default/etc/profile.d";
+> +  selectPosixPreInitScript = if hostPlatform.isDarwin then ''
+> +    # anchor for indentation
+> +        # Use `set -U nix_on_darwin_no_daemon` to tell Fish to use the single-user mode script instead
 
-Here is a little description for the `networking.networkmanager.enable` option:
+@rnhmjoj The issue is something which can occur if sourcing the Nix setup script happens redundantly or too late in shell initialization. It can be tricky to get right, but this PR uses the same logic as NixOS, which works by setting up the Nix environment before Fish uses any config.
 
-> Whether to use NetworkManager to obtain an IP address and other configuration for all network interfaces that are not manually configured. If enabled, a group networkmanager will be created. Add all users that should have permission to change network settings to this group.
-
-So, solution `#1` is to simply disable network manager.
-
-And, solution `#2` could be to make sure that user that runs `rabbitmq:3.6.12-management` is part of `networkmanager` group. But that would be strictly speaking a bit strange since e.g. user that runs `rabbitmq:3.6.12-management` has `uid=999` and it would be strange to make it part of `networkmanager` group. More strange it would be to have other such services configure in the same way. 
-
-So, for now I am simply disabling `networkmanager`.
-
-@NeQuissimus, please let me know if you still want this issue to be opened. Otherwise, I think I will close it.
+@cbarrett there actually is some config that goes in /etc/nix/nix.conf that we might be able to use. I know `nix-build-users` is normally unset for single-user mode, for example.
