@@ -1,25 +1,25 @@
 From: =?utf-8?q?Maxime_D=C3=A9n=C3=A8s?= <mail@maximedenes.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] coqPackages.mathcomp: 1.6.1 -> 1.6.4
-Date: Tue, 07 Nov 2017 12:31:49 +0000
-Message-ID: <31354.patch.5a43ac2c601f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] coqPackages.ssreflect: 1.6.1 -> 1.6.4
+Date: Tue, 07 Nov 2017 12:31:50 +0000
+Message-ID: <31354.patch.90d33e4eaa52@nixpkgs.nixlore.dev>
 In-Reply-To: <31354@nixpkgs.nixlore.dev>
 References: <31354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31354/commits/5a43ac2c601f870cc3b5eeee027712ed74726bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31354/commits/90d33e4eaa5248e640fa9f8836a7876a34d14c59
 X-GitHub-Login: maximedenes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/mathcomp/default.nix | 6 +++---
+ pkgs/development/coq-modules/ssreflect/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
-index a80c934c6c19..046c3b2f795e 100644
---- a/pkgs/development/coq-modules/mathcomp/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp/default.nix
+diff --git a/pkgs/development/coq-modules/ssreflect/default.nix b/pkgs/development/coq-modules/ssreflect/default.nix
+index 352b98ab88b9..49f999fc20ba 100644
+--- a/pkgs/development/coq-modules/ssreflect/default.nix
++++ b/pkgs/development/coq-modules/ssreflect/default.nix
 @@ -2,9 +2,9 @@
  
  let param =
