@@ -1,19 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-settings-daemon: use zone.tab from tzdata
-Date: Tue, 07 Nov 2017 18:27:24 +0000
-Message-ID: <31359.r74857394@nixpkgs.nixlore.dev>
-In-Reply-To: <31359@nixpkgs.nixlore.dev>
-References: <31359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Semi-automated Emacs package updates
+Date: Tue, 07 Nov 2017 18:32:22 +0000
+Message-ID: <31334.c342577948@nixpkgs.nixlore.dev>
+In-Reply-To: <31334@nixpkgs.nixlore.dev>
+References: <31334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31359#pullrequestreview-74857394
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31334#issuecomment-342577948
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Still getting the following trying to eval:
 
-confirming the bug is fixed
+```
+nixpkgs $ nix-instantiate -A emacsPackagesNg.melpaPackages
+error: anonymous function at /Users/mbauer/Projects/nixpkgs/pkgs/applications/editors/emacs-modes/melpa-generated.nix:1594:34 called without required argument ‘font-lock-plus’, at /Users/mbauer/Projects/nixpkgs/lib/customisation.nix:74:12
+```
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Is it possible to fix easily?
