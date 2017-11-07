@@ -1,33 +1,42 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] qbittorrent: no longer need to set QT_QMAKE
-Date: Tue, 07 Nov 2017 13:29:47 +0000
-Message-ID: <31357.patch.0b4564fdb1ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] mlt: extra CFLAGS for QtSvg
+Date: Tue, 07 Nov 2017 13:29:48 +0000
+Message-ID: <31357.patch.afac78334337@nixpkgs.nixlore.dev>
 In-Reply-To: <31357@nixpkgs.nixlore.dev>
 References: <31357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357/commits/0b4564fdb1eef306e36af7bb1db10f761d6fdb50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357/commits/afac78334337fde00a26626a4907cd9b13a38b7a
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/qbittorrent/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/libraries/mlt/qt-5.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-index 9b6f2f1f1bb1..3bb65123c81e 100644
---- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
-+++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-@@ -22,10 +22,6 @@ stdenv.mkDerivation rec {
-   buildInputs = [ boost libtorrentRasterbar qtbase qttools ]
-     ++ optional guiSupport dbus_libs;
+diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
+index 1d56d58c68d3..60ed5ef8ac87 100644
+--- a/pkgs/development/libraries/mlt/qt-5.nix
++++ b/pkgs/development/libraries/mlt/qt-5.nix
+@@ -3,6 +3,8 @@
+ , fftw, vid-stab, opencv3, ladspa-sdk
+ }:
  
--  preConfigure = ''
--    export QT_QMAKE=$(dirname "$QMAKE")
--  '';
--
-   configureFlags = [
-     "--with-boost-libdir=${boost.out}/lib"
-     "--with-boost=${boost.dev}"
++let inherit (stdenv.lib) getDev; in
++
+ stdenv.mkDerivation rec {
+   name = "mlt-${version}";
+   version = "6.4.1";
+@@ -27,6 +29,10 @@ stdenv.mkDerivation rec {
+     "--enable-opengl"
+   ];
+ 
++  # mlt is unable to cope with our multi-prefix Qt build
++  # because it does not use CMake or qmake.
++  NIX_CFLAGS_COMPILE = [ "-I${getDev qtsvg}/include/QtSvg" ];
++
+   CXXFLAGS = "-std=c++11";
+ 
+   enableParallelBuilding = true;
