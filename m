@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] [wip] Various GNOME 3.26 libraries: update
-Date: Tue, 07 Nov 2017 14:48:00 +0000
-Message-ID: <30371.c342504717@nixpkgs.nixlore.dev>
-In-Reply-To: <30371@nixpkgs.nixlore.dev>
-References: <30371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mailnag: use setup.py
+Date: Tue, 07 Nov 2017 17:31:32 +0000
+Message-ID: <30501.merged.1510075892@nixpkgs.nixlore.dev>
+In-Reply-To: <30501@nixpkgs.nixlore.dev>
+References: <30501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371#issuecomment-342504717
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30501
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was actually broken previously since September (https://hydra.nixos.org/build/59954108) but fixes are still welcome :)
+Merged into master as 2e4282d96888b6b8d1b4a43fc94ce29a629c6f07.
