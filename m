@@ -1,58 +1,77 @@
 From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python.pkgs.betamax-serializers: init at 0.2.0
-Date: Tue, 07 Nov 2017 13:05:53 +0000
-Message-ID: <31355.patch.5413be5645d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python.pkgs.betamax-matchers: 0.3.0 -> 0.4.0
+Date: Tue, 07 Nov 2017 13:05:54 +0000
+Message-ID: <31355.patch.b71500ef5ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <31355@nixpkgs.nixlore.dev>
 References: <31355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31355/commits/5413be5645d688a2dd56c024a796e8f213bc657c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31355/commits/b71500ef5ae25a8ae7a445302dfeb1ca3b71b415
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../betamax-serializers/default.nix           | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/python-modules/betamax-serializers/default.nix
+ .../betamax-matchers/default.nix              | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +---------------
+ 2 files changed, 22 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/betamax-matchers/default.nix
 
-diff --git a/pkgs/development/python-modules/betamax-serializers/default.nix b/pkgs/development/python-modules/betamax-serializers/default.nix
+diff --git a/pkgs/development/python-modules/betamax-matchers/default.nix b/pkgs/development/python-modules/betamax-matchers/default.nix
 new file mode 100644
-index 000000000000..2ad23f1f9e65
+index 000000000000..762154ac45d2
 --- /dev/null
-+++ b/pkgs/development/python-modules/betamax-serializers/default.nix
-@@ -0,0 +1,20 @@
++++ b/pkgs/development/python-modules/betamax-matchers/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, betamax, pyyaml }:
++, betamax, requests_toolbelt }:
 +
 +buildPythonPackage rec {
-+  pname = "betamax-serializers";
-+  version = "0.2.0";
++  pname = "betamax-matchers";
++  version = "0.4.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1yqzwx204m4lxlpg04cwv6iwzmcpdzr19wvj97vvxchp0g4qg83d";
++    sha256 = "07qpwjyq2i2aqhz5iwghnj4pqr2ys5n45v1vmpcfx9r5mhwrsq43";
 +  };
 +
-+  buildInputs = [ betamax pyyaml ];
++  buildInputs = [ betamax requests_toolbelt ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://gitlab.com/betamax/serializers;
-+    description = "A set of third-party serializers for Betamax";
++    homepage = https://github.com/sigmavirus24/betamax_matchers;
++    description = "A group of experimental matchers for Betamax";
 +    license = licenses.asl20;
++    maintainers = with maintainers; [ pSub ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 727a2b25adba..475b3a2ea40a 100644
+index 475b3a2ea40a..9941a80dd6bb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1329,6 +1329,7 @@ in {
-       maintainers = with maintainers; [ pSub ];
+@@ -1311,24 +1311,8 @@ in {
      };
    };
-+  betamax-serializers = callPackage ../development/python-modules/betamax-serializers { };
+ 
+-  betamax-matchers = buildPythonPackage rec {
+-    name = "betamax-matchers-${version}";
+-    version = "0.3.0";
+-
+-    src = pkgs.fetchurl {
+-       url = "mirror://pypi/b/betamax-matchers/${name}.tar.gz";
+-      sha256 = "039kvqsdcvvlfxjc3n1x2xvjg6qkqbql0p7rc4z7bnxm9kcm88la";
+-    };
+-
+-    buildInputs = with self; [ betamax requests_toolbelt ];
++  betamax-matchers = callPackage ../development/python-modules/betamax-matchers { };
+ 
+-    meta = with stdenv.lib; {
+-      homepage = https://github.com/sigmavirus24/betamax_matchers;
+-      description = "A group of experimental matchers for Betamax";
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ pSub ];
+-    };
+-  };
+   betamax-serializers = callPackage ../development/python-modules/betamax-serializers { };
  
    bibtexparser = callPackage ../development/python-modules/bibtexparser { };
- 
