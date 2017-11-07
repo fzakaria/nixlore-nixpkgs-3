@@ -1,34 +1,33 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] lyx: remove obsolete pkg-config hack
-Date: Tue, 07 Nov 2017 13:29:46 +0000
-Message-ID: <31357.patch.d13bfc0c457c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] qbittorrent: no longer need to set QT_QMAKE
+Date: Tue, 07 Nov 2017 13:29:47 +0000
+Message-ID: <31357.patch.0b4564fdb1ee@nixpkgs.nixlore.dev>
 In-Reply-To: <31357@nixpkgs.nixlore.dev>
 References: <31357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357/commits/d13bfc0c457c89a3b552705eb751a12781b41a90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357/commits/0b4564fdb1eef306e36af7bb1db10f761d6fdb50
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/lyx/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/applications/networking/p2p/qbittorrent/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/lyx/default.nix b/pkgs/applications/misc/lyx/default.nix
-index 0c08929417e6..e3c4943cb2fe 100644
---- a/pkgs/applications/misc/lyx/default.nix
-+++ b/pkgs/applications/misc/lyx/default.nix
-@@ -18,11 +18,6 @@ stdenv.mkDerivation rec {
-     hunspell makeWrapper # enchant
-   ];
+diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+index 9b6f2f1f1bb1..3bb65123c81e 100644
+--- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
++++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+@@ -22,10 +22,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [ boost libtorrentRasterbar qtbase qttools ]
+     ++ optional guiSupport dbus_libs;
  
--  # bogus configure script tests
 -  preConfigure = ''
--    NIX_CFLAGS_COMPILE+=" $(pkg-config --cflags Qt5Core)"
+-    export QT_QMAKE=$(dirname "$QMAKE")
 -  '';
 -
    configureFlags = [
-     "--enable-qt5"
-     #"--without-included-boost"
+     "--with-boost-libdir=${boost.out}/lib"
+     "--with-boost=${boost.dev}"
