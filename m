@@ -1,540 +1,351 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] Revert "Merge pull request #30255 from bkchr/qt_5_9_2"
-Date: Tue, 07 Nov 2017 13:29:43 +0000
-Message-ID: <31357.patch.4866f16fbadd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] qt5: factor out common definitions and remove symlink farm
+Date: Tue, 07 Nov 2017 13:29:44 +0000
+Message-ID: <31357.patch.fe0ab944db21@nixpkgs.nixlore.dev>
 In-Reply-To: <31357@nixpkgs.nixlore.dev>
 References: <31357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357/commits/4866f16fbadd2fcc702102944b990ff578379b0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357/commits/fe0ab944db2176e6757ae89aeebea16ab8dc69d0
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 4cf0b6ba5d5ab5eb20a88449e0612f4dad8e4c29, reversing
-changes made to 756b9c7d6caae3b02151642b85d84e9b4e4e9b17.
-
-Qt 5.9.2 is reverted to Qt 5.9.1, as recommended by KDE upstream due to
-https://bugreports.qt.io/browse/QTBUG-64017
+The module definitions are factored out and shared between qt56 and qt59. The
+symlink farm which was created during builds is no longer needed.
 ---
- pkgs/development/libraries/qt-5/5.9/fetch.sh  |   2 +-
- .../libraries/qt-5/5.9/qtbase/default.nix     |   4 +-
- pkgs/development/libraries/qt-5/5.9/srcs.nix  | 320 +++++++++---------
- 3 files changed, 163 insertions(+), 163 deletions(-)
+ .../libraries/qt-5/5.6/default.nix            |  128 +-
+ .../libraries/qt-5/5.6/qtbase.patch           |  773 ++++++++++++
+ .../libraries/qt-5/5.6/qtdeclarative.patch    |   20 +
+ .../libraries/qt-5/5.6/qtscript.patch         |   13 +
+ .../libraries/qt-5/5.6/qtserialport.patch     |   22 +
+ .../libraries/qt-5/5.6/qttools.patch          |   64 +
+ .../5.6/qtwebengine-paxmark-mksnapshot.patch  |   46 +
+ .../libraries/qt-5/5.6/qtwebengine.patch      |  874 +++++++++++++
+ .../chromium-clang-update-py.patch            |  874 -------------
+ .../qtwebengine-paxmark-mksnapshot.patch      |   46 -
+ .../libraries/qt-5/5.6/qtwebkit.patch         |   77 ++
+ .../libraries/qt-5/5.9/default.nix            |  130 +-
+ .../libraries/qt-5/5.9/qtbase.patch           | 1106 +++++++++++++++++
+ .../qt-5/5.9/qtbase/cmake-paths.patch         |  359 ------
+ .../qt-5/5.9/qtbase/compose-search-path.patch |   18 -
+ .../libraries/qt-5/5.9/qtbase/darwin-cf.patch |   36 -
+ .../libraries/qt-5/5.9/qtbase/darwin-series   |    3 -
+ .../libraries/qt-5/5.9/qtbase/default.nix     |  366 ------
+ .../libraries/qt-5/5.9/qtbase/dlopen-gl.patch |   19 -
+ .../qt-5/5.9/qtbase/dlopen-gtkstyle.patch     |   50 -
+ .../qt-5/5.9/qtbase/dlopen-libXcursor.patch   |   17 -
+ .../qt-5/5.9/qtbase/dlopen-resolv.patch       |   26 -
+ .../qt-5/5.9/qtbase/library-paths.patch       |   20 -
+ .../libraries/qt-5/5.9/qtbase/libressl.patch  |   33 -
+ .../qt-5/5.9/qtbase/mkspecs-common-mac.patch  |   11 -
+ .../5.9/qtbase/mkspecs-features-mac.patch     |  292 -----
+ .../libraries/qt-5/5.9/qtbase/qgtk-env.patch  |   36 -
+ .../qtbase/qnativesocketengine-type-pun.patch |   14 -
+ .../libraries/qt-5/5.9/qtbase/series          |    9 -
+ .../libraries/qt-5/5.9/qtbase/tzdir.patch     |   39 -
+ .../libraries/qt-5/5.9/qtcharts.nix           |   10 -
+ .../libraries/qt-5/5.9/qtconnectivity.nix     |   10 -
+ .../libraries/qt-5/5.9/qtdeclarative.patch    |   33 +
+ .../qt-5/5.9/qtdeclarative/default.nix        |   20 -
+ .../qt-5/5.9/qtdeclarative/import-paths.patch |   20 -
+ .../libraries/qt-5/5.9/qtdeclarative/series   |    1 -
+ pkgs/development/libraries/qt-5/5.9/qtdoc.nix |    7 -
+ .../libraries/qt-5/5.9/qtgraphicaleffects.nix |    6 -
+ .../libraries/qt-5/5.9/qtimageformats.nix     |    6 -
+ .../libraries/qt-5/5.9/qtlocation.nix         |   13 -
+ .../libraries/qt-5/5.9/qtmacextras.nix        |   10 -
+ .../libraries/qt-5/5.9/qtmultimedia.nix       |   21 -
+ .../libraries/qt-5/5.9/qtquickcontrols.nix    |    6 -
+ .../libraries/qt-5/5.9/qtquickcontrols2.nix   |   10 -
+ .../libraries/qt-5/5.9/qtscript.patch         |   13 +
+ .../qt-5/5.9/qtscript/0001-glib-2.32.patch    |   25 -
+ .../libraries/qt-5/5.9/qtscript/default.nix   |    7 -
+ .../libraries/qt-5/5.9/qtsensors.nix          |   13 -
+ .../libraries/qt-5/5.9/qtserialport.patch     |   22 +
+ .../qt-5/5.9/qtserialport/default.nix         |   12 -
+ .../qtserialport-dlopen-udev.patch            |   22 -
+ .../libraries/qt-5/5.9/qtserialport/series    |    1 -
+ pkgs/development/libraries/qt-5/5.9/qtsvg.nix |   10 -
+ .../libraries/qt-5/5.9/qttools.patch          |   71 ++
+ .../qt-5/5.9/qttools/cmake-paths.patch        |   88 --
+ .../libraries/qt-5/5.9/qttools/default.nix    |   16 -
+ .../libraries/qt-5/5.9/qttools/series         |    1 -
+ .../libraries/qt-5/5.9/qttranslations.nix     |    6 -
+ .../libraries/qt-5/5.9/qtwayland.nix          |   13 -
+ .../libraries/qt-5/5.9/qtwebchannel.nix       |   11 -
+ .../5.9/qtwebengine-paxmark-mksnapshot.patch  |   48 +
+ .../qt-5/5.9/qtwebengine/default.nix          |  117 --
+ .../qtwebengine-paxmark-mksnapshot.patch      |   48 -
+ .../libraries/qt-5/5.9/qtwebkit.patch         |   77 ++
+ .../libraries/qt-5/5.9/qtwebkit/default.nix   |   40 -
+ .../5.9/qtwebkit/qtwebkit-dlopen-gtk.patch    |   64 -
+ .../5.9/qtwebkit/qtwebkit-dlopen-udev.patch   |    0
+ .../qtwebkit/qtwebkit-icucore-darwin.patch    |   13 -
+ .../libraries/qt-5/5.9/qtwebkit/series        |    3 -
+ .../libraries/qt-5/5.9/qtwebsockets.nix       |   10 -
+ .../libraries/qt-5/5.9/qtx11extras.nix        |    6 -
+ .../libraries/qt-5/5.9/qtxmlpatterns.nix      |    6 -
+ .../qt-5/hooks/fix-qt-builtin-paths.sh        |   64 +
+ .../qt-5/hooks/fix-qt-module-paths.sh         |   43 +
+ .../qt-5/hooks/fix-qt-static-libs.sh          |   32 +
+ .../libraries/qt-5/hooks/move-qt-dev-tools.sh |   34 +
+ .../libraries/qt-5/hooks/qmake-hook.sh        |   18 +
+ .../libraries/qt-5/hooks/qtbase-setup-hook.sh |   87 ++
+ .../qt-5/hooks/qttools-setup-hook.sh          |    1 +
+ .../libraries/qt-5/mkDerivation.nix           |   29 +
+ .../libraries/qt-5/modules/qtbase.nix         |  395 ++++++
+ .../libraries/qt-5/modules/qtcharts.nix       |    7 +
+ .../libraries/qt-5/modules/qtconnectivity.nix |    8 +
+ .../libraries/qt-5/modules/qtdeclarative.nix  |   25 +
+ .../libraries/qt-5/modules/qtdoc.nix          |    7 +
+ .../qt-5/modules/qtgraphicaleffects.nix       |    7 +
+ .../libraries/qt-5/modules/qtimageformats.nix |    6 +
+ .../libraries/qt-5/modules/qtlocation.nix     |    9 +
+ .../libraries/qt-5/modules/qtmacextras.nix    |   10 +
+ .../libraries/qt-5/modules/qtmultimedia.nix   |   17 +
+ .../qt-5/modules/qtquickcontrols.nix          |    6 +
+ .../qt-5/modules/qtquickcontrols2.nix         |    7 +
+ .../libraries/qt-5/modules/qtscript.nix       |    6 +
+ .../libraries/qt-5/modules/qtsensors.nix      |    7 +
+ .../libraries/qt-5/modules/qtserialport.nix   |   11 +
+ .../libraries/qt-5/modules/qtsvg.nix          |    7 +
+ .../libraries/qt-5/modules/qttools.nix        |   34 +
+ .../libraries/qt-5/modules/qttranslations.nix |    6 +
+ .../libraries/qt-5/modules/qtwayland.nix      |    9 +
+ .../libraries/qt-5/modules/qtwebchannel.nix   |    8 +
+ .../libraries/qt-5/modules/qtwebengine.nix    |  121 ++
+ .../libraries/qt-5/modules/qtwebkit.nix       |   45 +
+ .../libraries/qt-5/modules/qtwebsockets.nix   |    7 +
+ .../libraries/qt-5/modules/qtx11extras.nix    |    6 +
+ .../libraries/qt-5/modules/qtxmlpatterns.nix  |    7 +
+ pkgs/development/libraries/qt-5/qmake-hook.sh |   47 -
+ pkgs/development/libraries/qt-5/qtModule.nix  |   59 +
+ .../qt-5/qtbase-setup-hook-darwin.sh          |  192 ---
+ .../libraries/qt-5/qtbase-setup-hook.sh       |  155 ---
+ .../libraries/qt-5/qtsubmodule-setup-hook.sh  |    2 -
+ 110 files changed, 4508 insertions(+), 3490 deletions(-)
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qtbase.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qtdeclarative.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qtscript.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qtserialport.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qttools.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebengine-paxmark-mksnapshot.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebengine.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebengine/chromium-clang-update-py.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebengine/qtwebengine-paxmark-mksnapshot.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qtwebkit.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/cmake-paths.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/compose-search-path.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/darwin-cf.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/darwin-series
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/default.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gl.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gtkstyle.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-libXcursor.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-resolv.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/library-paths.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/libressl.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-common-mac.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-features-mac.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/qgtk-env.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/qnativesocketengine-type-pun.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/series
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtbase/tzdir.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtcharts.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtconnectivity.nix
+ create mode 100644 pkgs/development/libraries/qt-5/5.9/qtdeclarative.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtdeclarative/default.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtdeclarative/import-paths.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtdeclarative/series
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtdoc.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtgraphicaleffects.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtimageformats.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtlocation.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtmacextras.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtmultimedia.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtquickcontrols.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtquickcontrols2.nix
+ create mode 100644 pkgs/development/libraries/qt-5/5.9/qtscript.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtscript/0001-glib-2.32.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtscript/default.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtsensors.nix
+ create mode 100644 pkgs/development/libraries/qt-5/5.9/qtserialport.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtserialport/default.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtserialport/qtserialport-dlopen-udev.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtserialport/series
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtsvg.nix
+ create mode 100644 pkgs/development/libraries/qt-5/5.9/qttools.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qttools/cmake-paths.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qttools/default.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qttools/series
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qttranslations.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwayland.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebchannel.nix
+ create mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebengine-paxmark-mksnapshot.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebengine/default.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebengine/qtwebengine-paxmark-mksnapshot.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit/default.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-gtk.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-udev.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-icucore-darwin.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebkit/series
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebsockets.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtx11extras.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/5.9/qtxmlpatterns.nix
+ create mode 100644 pkgs/development/libraries/qt-5/hooks/fix-qt-builtin-paths.sh
+ create mode 100644 pkgs/development/libraries/qt-5/hooks/fix-qt-module-paths.sh
+ create mode 100644 pkgs/development/libraries/qt-5/hooks/fix-qt-static-libs.sh
+ create mode 100644 pkgs/development/libraries/qt-5/hooks/move-qt-dev-tools.sh
+ create mode 100644 pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
+ create mode 100644 pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+ create mode 100644 pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
+ create mode 100644 pkgs/development/libraries/qt-5/mkDerivation.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtbase.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtcharts.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtconnectivity.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtdoc.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtimageformats.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtlocation.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtmacextras.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtscript.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtsensors.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtserialport.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtsvg.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qttools.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qttranslations.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtwayland.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtwebchannel.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtwebsockets.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtx11extras.nix
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/qmake-hook.sh
+ create mode 100644 pkgs/development/libraries/qt-5/qtModule.nix
+ delete mode 100644 pkgs/development/libraries/qt-5/qtbase-setup-hook-darwin.sh
+ delete mode 100644 pkgs/development/libraries/qt-5/qtbase-setup-hook.sh
+ delete mode 100644 pkgs/development/libraries/qt-5/qtsubmodule-setup-hook.sh
 
-diff --git a/pkgs/development/libraries/qt-5/5.9/fetch.sh b/pkgs/development/libraries/qt-5/5.9/fetch.sh
-index d026d2a922a0..2ae85bba391d 100644
---- a/pkgs/development/libraries/qt-5/5.9/fetch.sh
-+++ b/pkgs/development/libraries/qt-5/5.9/fetch.sh
-@@ -1,2 +1,2 @@
--WGET_ARGS=( https://download.qt.io/archive/qt/5.9/5.9.2/submodules/ \
-+WGET_ARGS=( http://download.qt.io/official_releases/qt/5.9/5.9.1/submodules/ \
-             -A '*.tar.xz' )
+[nixlore: this patch is 375795 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/libraries/qt-5/5.6/default.nix b/pkgs/development/libraries/qt-5/5.6/default.nix
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase.patch b/pkgs/development/libraries/qt-5/5.6/qtbase.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtdeclarative.patch b/pkgs/development/libraries/qt-5/5.6/qtdeclarative.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtscript.patch b/pkgs/development/libraries/qt-5/5.6/qtscript.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtserialport.patch b/pkgs/development/libraries/qt-5/5.6/qtserialport.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qttools.patch b/pkgs/development/libraries/qt-5/5.6/qttools.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebengine-paxmark-mksnapshot.patch b/pkgs/development/libraries/qt-5/5.6/qtwebengine-paxmark-mksnapshot.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebengine.patch b/pkgs/development/libraries/qt-5/5.6/qtwebengine.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebengine/chromium-clang-update-py.patch b/pkgs/development/libraries/qt-5/5.6/qtwebengine/chromium-clang-update-py.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebengine/qtwebengine-paxmark-mksnapshot.patch b/pkgs/development/libraries/qt-5/5.6/qtwebengine/qtwebengine-paxmark-mksnapshot.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtwebkit.patch b/pkgs/development/libraries/qt-5/5.6/qtwebkit.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/default.nix b/pkgs/development/libraries/qt-5/5.9/default.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase.patch b/pkgs/development/libraries/qt-5/5.9/qtbase.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/cmake-paths.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/cmake-paths.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/compose-search-path.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/compose-search-path.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/darwin-cf.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/darwin-cf.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/darwin-series b/pkgs/development/libraries/qt-5/5.9/qtbase/darwin-series
 diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.9/qtbase/default.nix
-index d63936c561c1..eee55dbded38 100644
---- a/pkgs/development/libraries/qt-5/5.9/qtbase/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.9/qtbase/default.nix
-@@ -3,7 +3,7 @@
-   src, version, qtCompatVersion,
- 
-   coreutils, bison, flex, gdb, gperf, lndir, patchelf, perl, pkgconfig, python2,
--  ruby, which,
-+  ruby,
-   # darwin support
-   darwin, libiconv, libcxx,
- 
-@@ -73,7 +73,7 @@ stdenv.mkDerivation {
-     ++ lib.optional (postgresql != null) postgresql;
- 
-   nativeBuildInputs =
--    [ bison flex gperf lndir perl pkgconfig python2 which ]
-+    [ bison flex gperf lndir perl pkgconfig python2 ]
-     ++ lib.optional (!stdenv.isDarwin) patchelf;
- 
-   outputs = [ "bin" "dev" "out" ];
-diff --git a/pkgs/development/libraries/qt-5/5.9/srcs.nix b/pkgs/development/libraries/qt-5/5.9/srcs.nix
-index f30802472fb8..247800b75780 100644
---- a/pkgs/development/libraries/qt-5/5.9/srcs.nix
-+++ b/pkgs/development/libraries/qt-5/5.9/srcs.nix
-@@ -3,283 +3,275 @@
- 
- {
-   qt3d = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qt3d-opensource-src-5.9.2.tar.xz";
--      sha256 = "10q7npsl087sja0g2n3v0cg4n75y7sbrs3mfjcsg1wpkw8psjmf9";
--      name = "qt3d-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qt3d-opensource-src-5.9.1.tar.xz";
-+      sha256 = "15j9znfnxch1n6fwz9ngi30msdzh0wlpykl53cs8g2fp2awfa7sg";
-+      name = "qt3d-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtactiveqt = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtactiveqt-opensource-src-5.9.2.tar.xz";
--      sha256 = "1kz59ns6afnd8s73ys7hqffg9ki9g7px009b2ab72nq7f8cqsib0";
--      name = "qtactiveqt-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtactiveqt-opensource-src-5.9.1.tar.xz";
-+      sha256 = "07zq60xg7nnlny7qgj6dk1ibg3fzhbdh78gpd0s6x1n822iyislg";
-+      name = "qtactiveqt-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtandroidextras = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtandroidextras-opensource-src-5.9.2.tar.xz";
--      sha256 = "1hsx16v17iqjhs20xn7an2ad7g8djwrmxachscjhji1dvk4682nl";
--      name = "qtandroidextras-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtandroidextras-opensource-src-5.9.1.tar.xz";
-+      sha256 = "0nq879jsa2z1l5q3n0hhiv15mzfm5c6s7zfblcc10sgim90p5mjj";
-+      name = "qtandroidextras-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtbase = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtbase-opensource-src-5.9.2.tar.xz";
--      sha256 = "16v0dny4rcyd5p8qsnsfg89w98k8kqk3rp9x3g3k7xjmi53bpqkz";
--      name = "qtbase-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtbase-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1ikm896jzyfyjv2qv8n3fd81sxb4y24zkygx36865ygzyvlj36mw";
-+      name = "qtbase-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtcanvas3d = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtcanvas3d-opensource-src-5.9.2.tar.xz";
--      sha256 = "1siyzgm1mjx90rwyzzq9vw2s2xzyf6n7q0vn8gw7mdim5indda44";
--      name = "qtcanvas3d-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtcanvas3d-opensource-src-5.9.1.tar.xz";
-+      sha256 = "10fy8wqfw2yhha6lyky5g1a72137aj8pji7mk0wjnggh629z12sb";
-+      name = "qtcanvas3d-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtcharts = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtcharts-opensource-src-5.9.2.tar.xz";
--      sha256 = "193a3imkgryw42s0gbwaj9gpqd673h3jrg86jvmy33l2fc5gfyjf";
--      name = "qtcharts-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtcharts-opensource-src-5.9.1.tar.xz";
-+      sha256 = "180df5v7i1ki8hc3lgi6jcfdyz7f19pb73dvfkw402wa2gfcna3k";
-+      name = "qtcharts-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtconnectivity = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtconnectivity-opensource-src-5.9.2.tar.xz";
--      sha256 = "1k7kjmlny0ykm40qx796wbsg3310v6b8hqizkbr597cmxjbrax9c";
--      name = "qtconnectivity-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtconnectivity-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1mbzmqix0388iq20a1ljd1pgdq259rm1xzp9kx8gigqpamqqnqs0";
-+      name = "qtconnectivity-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtdatavis3d = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtdatavis3d-opensource-src-5.9.2.tar.xz";
--      sha256 = "1cmjjbbmdqdix1f8b7qyc2vwhj9pvchc8r4lp65qw11dhycmdbh6";
--      name = "qtdatavis3d-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtdatavis3d-opensource-src-5.9.1.tar.xz";
-+      sha256 = "14d1q07winh6n1bkc616dapwfnsfkcjyg5zngdqjdj9mza8ang13";
-+      name = "qtdatavis3d-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtdeclarative = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtdeclarative-opensource-src-5.9.2.tar.xz";
--      sha256 = "020bha6q8byxc8cj5zw7gms5rgsjg71hv31hv1rr2fy7x56zsh0d";
--      name = "qtdeclarative-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtdeclarative-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1zwlxrgraxhlsdkwsai3pjbz7f3a6rsnsg2mjrpay6cz3af6rznj";
-+      name = "qtdeclarative-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtdoc = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtdoc-opensource-src-5.9.2.tar.xz";
--      sha256 = "0dfva8h8f9wpszih285qcxlfcijy52qcbfy1zy20gxh72nfi86c9";
--      name = "qtdoc-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtdoc-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1d2kk9wzm2261ap87nyf743a4662gll03gz5yh5qi7k620lk372x";
-+      name = "qtdoc-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtgamepad = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtgamepad-opensource-src-5.9.2.tar.xz";
--      sha256 = "0lm5v43psf7r8zc79dcjdmmdnz4jm30ylgkvsyv8k88mj06yklbn";
--      name = "qtgamepad-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtgamepad-opensource-src-5.9.1.tar.xz";
-+      sha256 = "055w4649zi93q1sl32ngqwgnl2vxw1idnm040s9gjgjb67gi81zi";
-+      name = "qtgamepad-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtgraphicaleffects = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtgraphicaleffects-opensource-src-5.9.2.tar.xz";
--      sha256 = "0xpvigfiqfqvf05ywj8x69y57rp8dwq2hs1kpxlxs15pniz4wn8l";
--      name = "qtgraphicaleffects-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtgraphicaleffects-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1zsr3a5dsmpvrb5h4m4h42wqmkvkks3d8mmyrx4k0mfr6s7c71jz";
-+      name = "qtgraphicaleffects-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtimageformats = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtimageformats-opensource-src-5.9.2.tar.xz";
--      sha256 = "1wwxxcl24mk1p4w6knyfai09axmwqsm6cgsbkjsmdz3zmjh6qqis";
--      name = "qtimageformats-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtimageformats-opensource-src-5.9.1.tar.xz";
-+      sha256 = "0iwa3dys5rv706cpxwhmgircv783pmlyl1yrsc5i0rha643y7zkr";
-+      name = "qtimageformats-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtlocation = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtlocation-opensource-src-5.9.2.tar.xz";
--      sha256 = "033b6l6jbvmc0k5qvbgh5vkzvfga7npqcphrywrrqkmx9vj446n8";
--      name = "qtlocation-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtlocation-opensource-src-5.9.1.tar.xz";
-+      sha256 = "058mgvlaml9rkfhkpr1n3avhi12zlva131sqhbwj4lwwyqfkri2b";
-+      name = "qtlocation-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtmacextras = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtmacextras-opensource-src-5.9.2.tar.xz";
--      sha256 = "0f14xkardmidvwljccrv6adcs4nyn8rzry9k74mwqn0ikvycs3my";
--      name = "qtmacextras-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtmacextras-opensource-src-5.9.1.tar.xz";
-+      sha256 = "0096g9l2hwsiwlzfjkw7rhkdnyvb5gzjzyjjg9kqfnsagbwscv11";
-+      name = "qtmacextras-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtmultimedia = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtmultimedia-opensource-src-5.9.2.tar.xz";
--      sha256 = "0815hi3cxy5zy6yc5fkdpx2xd6rk7968j1ziwl2g4wa80802g9n9";
--      name = "qtmultimedia-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtmultimedia-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1r76zvbv6wwb7lgw9jwlx382iyw34i1amxaypb5bg3j1niqvx3z4";
-+      name = "qtmultimedia-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtnetworkauth = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtnetworkauth-opensource-src-5.9.2.tar.xz";
--      sha256 = "16i33m8x5yii22ciq97bpfmnw0lwhvgv84i2az30a1ikm9dg00x0";
--      name = "qtnetworkauth-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtnetworkauth-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1fgax3p7lqcz29z2n1qxnfpkj3wxq1x9bfx61q6nss1fs74pxzra";
-+      name = "qtnetworkauth-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtpurchasing = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtpurchasing-opensource-src-5.9.2.tar.xz";
--      sha256 = "04f28y7qcr4kd0pw26mm515qj7haxr0i8lijn1q47wkikxyhawca";
--      name = "qtpurchasing-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtpurchasing-opensource-src-5.9.1.tar.xz";
-+      sha256 = "0b1hlaq6rb7d6b6h8kqd26klcpzf9vcdjrv610kdj0drb00jg3ss";
-+      name = "qtpurchasing-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtquickcontrols = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtquickcontrols-opensource-src-5.9.2.tar.xz";
--      sha256 = "07xxhkfsljwdwlp9jfp88pwkrig02y2pnwhdsaz8mkcackwfq2az";
--      name = "qtquickcontrols-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtquickcontrols-opensource-src-5.9.1.tar.xz";
-+      sha256 = "0bpc465q822phw3dcbddn70wj1fjlc2hxskkp1z9gl7r23hx03jj";
-+      name = "qtquickcontrols-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtquickcontrols2 = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtquickcontrols2-opensource-src-5.9.2.tar.xz";
--      sha256 = "1ln83afxyp5dmvdnq6n7as82xrd5k3xvfx7b1jxnljivslyxsm9b";
--      name = "qtquickcontrols2-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtquickcontrols2-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1zq86kqz85wm3n84jcxkxw5x1mrhkqzldkigf8xm3l8j24rf0fr0";
-+      name = "qtquickcontrols2-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtremoteobjects = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtremoteobjects-opensource-src-5.9.2.tar.xz";
--      sha256 = "1ylphdwis34y4pm9xiwh2xqfd0hh2gp8kkawlps2q5mh2bm11376";
--      name = "qtremoteobjects-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtremoteobjects-opensource-src-5.9.1.tar.xz";
-+      sha256 = "10kwq0fgmi6zsqhb6s1nkcydpyl8d8flzdpgmyj50c4h2xhg2km0";
-+      name = "qtremoteobjects-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtscript = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtscript-opensource-src-5.9.2.tar.xz";
--      sha256 = "1wa0rnbphkhgydnwkf5bjwn0llskl6hgs0964nh0jik8qaspv027";
--      name = "qtscript-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtscript-opensource-src-5.9.1.tar.xz";
-+      sha256 = "13qq2mjfhqdcvkmzrgxg1gr5kww1ygbwb7r71xxl6rjzbn30hshp";
-+      name = "qtscript-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtscxml = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtscxml-opensource-src-5.9.2.tar.xz";
--      sha256 = "0pdimqwdrj8hckm81lwy1z58ji4bdv0bzgv336m0a8v3pj914awx";
--      name = "qtscxml-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtscxml-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1m3b6wg5hqasdfc5igpj9bq3czql5kkvvn3rx1ig508kdlh5i5s0";
-+      name = "qtscxml-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtsensors = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtsensors-opensource-src-5.9.2.tar.xz";
--      sha256 = "1lxmhi19dbb8vjhpjph0l0ss6zh72hb4908lp4s1pgf8r641ai3r";
--      name = "qtsensors-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtsensors-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1772x7r6y9xv2sv0w2dfz2yhagsq5bpa9kdpzg0qikccmabr7was";
-+      name = "qtsensors-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtserialbus = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtserialbus-opensource-src-5.9.2.tar.xz";
--      sha256 = "025yv7zajz5scrmkjkmgkyvxpgkliqvrzc88is0gr481zpd4phmv";
--      name = "qtserialbus-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtserialbus-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1hzk377c3zl4dm5hxwvpxg2w096m160448y9df6v6l8xpzpzxafa";
-+      name = "qtserialbus-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtserialport = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtserialport-opensource-src-5.9.2.tar.xz";
--      sha256 = "0hndc9z7qzxazzjvc6k5yd58afw13444plk70b05nqdi5p19rvah";
--      name = "qtserialport-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtserialport-opensource-src-5.9.1.tar.xz";
-+      sha256 = "0sbsc7n701kxl16r247a907zg2afmbx1xlml5jkc6a9956zqbzp1";
-+      name = "qtserialport-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtspeech = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtspeech-opensource-src-5.9.2.tar.xz";
--      sha256 = "0cq33dffi7q7dnvzhdivky5prakb8xnwap0b76fwgirhbbn88ypg";
--      name = "qtspeech-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtspeech-opensource-src-5.9.1.tar.xz";
-+      sha256 = "00daxkf8iwf6n9rhkkv3isv5qa8wijwzb0zy1f6zlm3vcc8fz75c";
-+      name = "qtspeech-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtsvg = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtsvg-opensource-src-5.9.2.tar.xz";
--      sha256 = "020icrl9vi8jh8ygsssqrx2bl8bx28m15dwmf9a969qdnvxyp5ms";
--      name = "qtsvg-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtsvg-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1rg2q4snh2g4n93zmk995swwkl0ab1jr9ka9xpj56ddifkw99wlr";
-+      name = "qtsvg-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qttools = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qttools-opensource-src-5.9.2.tar.xz";
--      sha256 = "06nqsa5mj0mc9w9xbm7mgdkb66x4wlvkhnas32f97sb8ic8rdf9b";
--      name = "qttools-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qttools-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1s50kh3sg5wc5gqhwwznnibh7jcnfginnmkv66w62mm74k7mdsy4";
-+      name = "qttools-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qttranslations = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qttranslations-opensource-src-5.9.2.tar.xz";
--      sha256 = "0byi4s07lfnzzlr2c4sc5qg3hrysswmakwmf80q2mx50kpgnvwax";
--      name = "qttranslations-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qttranslations-opensource-src-5.9.1.tar.xz";
-+      sha256 = "0sdjiqli15fmkbqvhhgjfavff906sg56jx5xf8bg6xzd2j5544ja";
-+      name = "qttranslations-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtvirtualkeyboard = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtvirtualkeyboard-opensource-src-5.9.2.tar.xz";
--      sha256 = "1z66chp5746cb0rwy2isnpbvwjj44qvp2hg56n3g47dj901wldp8";
--      name = "qtvirtualkeyboard-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtvirtualkeyboard-opensource-src-5.9.1.tar.xz";
-+      sha256 = "0k79sqa8bg6gkbsk16320gnila1iiwpnl3vx03rysm5bqdnnlx3b";
-+      name = "qtvirtualkeyboard-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtwayland = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtwayland-opensource-src-5.9.2.tar.xz";
--      sha256 = "1ipn4xh0dj1kjg5i4vfl4gpx3hg2377w5gls47xpv1ikz41lshzn";
--      name = "qtwayland-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtwayland-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1yizvbmh26mx1ffq0qaci02g2wihy68ld0y7r3z8nx3v5acb236g";
-+      name = "qtwayland-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtwebchannel = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtwebchannel-opensource-src-5.9.2.tar.xz";
--      sha256 = "09iss70c1iqgf8qpik35qlgrdw5y9935v0fm2ppgkmxdxkpls6ww";
--      name = "qtwebchannel-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtwebchannel-opensource-src-5.9.1.tar.xz";
-+      sha256 = "003h09mla82f2znb8jjigx13ivc68ikgv7w04594yy7qdmd5yhl0";
-+      name = "qtwebchannel-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtwebengine = {
--    version = "5.9.2";
--    src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtwebengine-opensource-src-5.9.2.tar.xz";
--      sha256 = "0251qk04yif4lsn8qvkc2kmzzmaw1v3pfh5ypr06d04zb3j6kc6a";
--      name = "qtwebengine-opensource-src-5.9.2.tar.xz";
--    };
--  };
--  qtwebsockets = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtwebsockets-opensource-src-5.9.2.tar.xz";
--      sha256 = "0x0nx1ampqsgj9qlc3l32z3ham1a5vq7m2lnxk5pr92yj6yw3pdg";
--      name = "qtwebsockets-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtwebengine-opensource-src-5.9.1.tar.xz";
-+      sha256 = "00b4d18m54pbxa1hm6ijh2mrd4wmrs7lkplys8b4liw8j7mpx8zn";
-+      name = "qtwebengine-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtwebkit = {
-@@ -298,36 +290,44 @@
-       name = "qtwebkit-examples-opensource-src-5.9.1.tar.xz";
-     };
-   };
-+  qtwebsockets = {
-+    version = "5.9.1";
-+    src = fetchurl {
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtwebsockets-opensource-src-5.9.1.tar.xz";
-+      sha256 = "0r1lya2jj3wfci82zfn0vk6vr8sk9k7xiphnkb0panhb8di769q1";
-+      name = "qtwebsockets-opensource-src-5.9.1.tar.xz";
-+    };
-+  };
-   qtwebview = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtwebview-opensource-src-5.9.2.tar.xz";
--      sha256 = "1cdqw6pjfqagnwxrha0s18zadjnm65dsildxj07h2qiwqxwyrjpw";
--      name = "qtwebview-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtwebview-opensource-src-5.9.1.tar.xz";
-+      sha256 = "0qmxrh4y3i9n8x6yhrlnahcn75cc2xwlc8mi4g8n2d83c3x7pxyn";
-+      name = "qtwebview-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtwinextras = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtwinextras-opensource-src-5.9.2.tar.xz";
--      sha256 = "07qq9rxl6hhl300w7qxsjjbdd5fwpszfk3rbinxklg20f6c6ixml";
--      name = "qtwinextras-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtwinextras-opensource-src-5.9.1.tar.xz";
-+      sha256 = "1x7f944f3g2ml3mm594qv6jlvl5dzzsxq86yinp7av0lhnyrxk0s";
-+      name = "qtwinextras-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtx11extras = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtx11extras-opensource-src-5.9.2.tar.xz";
--      sha256 = "1ias745j5lfnrfkgyk0pr8n8zlkqs08gq7yyzaj1c645sh54b1fv";
--      name = "qtx11extras-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtx11extras-opensource-src-5.9.1.tar.xz";
-+      sha256 = "00fn3bps48gjyw0pdqvvl9scknxdpmacby6hvdrdccc3jll0wgd6";
-+      name = "qtx11extras-opensource-src-5.9.1.tar.xz";
-     };
-   };
-   qtxmlpatterns = {
--    version = "5.9.2";
-+    version = "5.9.1";
-     src = fetchurl {
--      url = "${mirror}/archive/qt/5.9/5.9.2/submodules/qtxmlpatterns-opensource-src-5.9.2.tar.xz";
--      sha256 = "0knk4bplqhvsxar1wv16bzfw57q0aja12gdaxz7m8mvx121sm9ha";
--      name = "qtxmlpatterns-opensource-src-5.9.2.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.9/5.9.1/submodules/qtxmlpatterns-opensource-src-5.9.1.tar.xz";
-+      sha256 = "094wwap2fsl23cys6rxh2ciw0gxbbiqbshnn4qs1n6xdjrj6i15m";
-+      name = "qtxmlpatterns-opensource-src-5.9.1.tar.xz";
-     };
-   };
- }
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gl.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gl.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gtkstyle.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-gtkstyle.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-libXcursor.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-libXcursor.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-resolv.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/dlopen-resolv.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/library-paths.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/library-paths.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/libressl.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/libressl.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-common-mac.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-common-mac.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-features-mac.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/mkspecs-features-mac.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/qgtk-env.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/qgtk-env.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/qnativesocketengine-type-pun.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/qnativesocketengine-type-pun.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/series b/pkgs/development/libraries/qt-5/5.9/qtbase/series
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase/tzdir.patch b/pkgs/development/libraries/qt-5/5.9/qtbase/tzdir.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtcharts.nix b/pkgs/development/libraries/qt-5/5.9/qtcharts.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtconnectivity.nix b/pkgs/development/libraries/qt-5/5.9/qtconnectivity.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtdeclarative.patch b/pkgs/development/libraries/qt-5/5.9/qtdeclarative.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtdeclarative/default.nix b/pkgs/development/libraries/qt-5/5.9/qtdeclarative/default.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtdeclarative/import-paths.patch b/pkgs/development/libraries/qt-5/5.9/qtdeclarative/import-paths.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtdeclarative/series b/pkgs/development/libraries/qt-5/5.9/qtdeclarative/series
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtdoc.nix b/pkgs/development/libraries/qt-5/5.9/qtdoc.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtgraphicaleffects.nix b/pkgs/development/libraries/qt-5/5.9/qtgraphicaleffects.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtimageformats.nix b/pkgs/development/libraries/qt-5/5.9/qtimageformats.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtlocation.nix b/pkgs/development/libraries/qt-5/5.9/qtlocation.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtmacextras.nix b/pkgs/development/libraries/qt-5/5.9/qtmacextras.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtmultimedia.nix b/pkgs/development/libraries/qt-5/5.9/qtmultimedia.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtquickcontrols.nix b/pkgs/development/libraries/qt-5/5.9/qtquickcontrols.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtquickcontrols2.nix b/pkgs/development/libraries/qt-5/5.9/qtquickcontrols2.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtscript.patch b/pkgs/development/libraries/qt-5/5.9/qtscript.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtscript/0001-glib-2.32.patch b/pkgs/development/libraries/qt-5/5.9/qtscript/0001-glib-2.32.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtscript/default.nix b/pkgs/development/libraries/qt-5/5.9/qtscript/default.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtsensors.nix b/pkgs/development/libraries/qt-5/5.9/qtsensors.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtserialport.patch b/pkgs/development/libraries/qt-5/5.9/qtserialport.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtserialport/default.nix b/pkgs/development/libraries/qt-5/5.9/qtserialport/default.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtserialport/qtserialport-dlopen-udev.patch b/pkgs/development/libraries/qt-5/5.9/qtserialport/qtserialport-dlopen-udev.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtserialport/series b/pkgs/development/libraries/qt-5/5.9/qtserialport/series
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtsvg.nix b/pkgs/development/libraries/qt-5/5.9/qtsvg.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qttools.patch b/pkgs/development/libraries/qt-5/5.9/qttools.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qttools/cmake-paths.patch b/pkgs/development/libraries/qt-5/5.9/qttools/cmake-paths.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qttools/default.nix b/pkgs/development/libraries/qt-5/5.9/qttools/default.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qttools/series b/pkgs/development/libraries/qt-5/5.9/qttools/series
+diff --git a/pkgs/development/libraries/qt-5/5.9/qttranslations.nix b/pkgs/development/libraries/qt-5/5.9/qttranslations.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwayland.nix b/pkgs/development/libraries/qt-5/5.9/qtwayland.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebchannel.nix b/pkgs/development/libraries/qt-5/5.9/qtwebchannel.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebengine-paxmark-mksnapshot.patch b/pkgs/development/libraries/qt-5/5.9/qtwebengine-paxmark-mksnapshot.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebengine/default.nix b/pkgs/development/libraries/qt-5/5.9/qtwebengine/default.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebengine/qtwebengine-paxmark-mksnapshot.patch b/pkgs/development/libraries/qt-5/5.9/qtwebengine/qtwebengine-paxmark-mksnapshot.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit.patch b/pkgs/development/libraries/qt-5/5.9/qtwebkit.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit/default.nix b/pkgs/development/libraries/qt-5/5.9/qtwebkit/default.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-gtk.patch b/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-gtk.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-udev.patch b/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-dlopen-udev.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-icucore-darwin.patch b/pkgs/development/libraries/qt-5/5.9/qtwebkit/qtwebkit-icucore-darwin.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit/series b/pkgs/development/libraries/qt-5/5.9/qtwebkit/series
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebsockets.nix b/pkgs/development/libraries/qt-5/5.9/qtwebsockets.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtx11extras.nix b/pkgs/development/libraries/qt-5/5.9/qtx11extras.nix
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtxmlpatterns.nix b/pkgs/development/libraries/qt-5/5.9/qtxmlpatterns.nix
+diff --git a/pkgs/development/libraries/qt-5/hooks/fix-qt-builtin-paths.sh b/pkgs/development/libraries/qt-5/hooks/fix-qt-builtin-paths.sh
+diff --git a/pkgs/development/libraries/qt-5/hooks/fix-qt-module-paths.sh b/pkgs/development/libraries/qt-5/hooks/fix-qt-module-paths.sh
+diff --git a/pkgs/development/libraries/qt-5/hooks/fix-qt-static-libs.sh b/pkgs/development/libraries/qt-5/hooks/fix-qt-static-libs.sh
+diff --git a/pkgs/development/libraries/qt-5/hooks/move-qt-dev-tools.sh b/pkgs/development/libraries/qt-5/hooks/move-qt-dev-tools.sh
+diff --git a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
+diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+diff --git a/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
+diff --git a/pkgs/development/libraries/qt-5/mkDerivation.nix b/pkgs/development/libraries/qt-5/mkDerivation.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtcharts.nix b/pkgs/development/libraries/qt-5/modules/qtcharts.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtconnectivity.nix b/pkgs/development/libraries/qt-5/modules/qtconnectivity.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtdoc.nix b/pkgs/development/libraries/qt-5/modules/qtdoc.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix b/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtimageformats.nix b/pkgs/development/libraries/qt-5/modules/qtimageformats.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtlocation.nix b/pkgs/development/libraries/qt-5/modules/qtlocation.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtmacextras.nix b/pkgs/development/libraries/qt-5/modules/qtmacextras.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix b/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix b/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtscript.nix b/pkgs/development/libraries/qt-5/modules/qtscript.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtsensors.nix b/pkgs/development/libraries/qt-5/modules/qtsensors.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtserialport.nix b/pkgs/development/libraries/qt-5/modules/qtserialport.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtsvg.nix b/pkgs/development/libraries/qt-5/modules/qtsvg.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qttranslations.nix b/pkgs/development/libraries/qt-5/modules/qttranslations.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwayland.nix b/pkgs/development/libraries/qt-5/modules/qtwayland.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebchannel.nix b/pkgs/development/libraries/qt-5/modules/qtwebchannel.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebsockets.nix b/pkgs/development/libraries/qt-5/modules/qtwebsockets.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtx11extras.nix b/pkgs/development/libraries/qt-5/modules/qtx11extras.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix b/pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix
+diff --git a/pkgs/development/libraries/qt-5/qmake-hook.sh b/pkgs/development/libraries/qt-5/qmake-hook.sh
+diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
+diff --git a/pkgs/development/libraries/qt-5/qtbase-setup-hook-darwin.sh b/pkgs/development/libraries/qt-5/qtbase-setup-hook-darwin.sh
+diff --git a/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh
+diff --git a/pkgs/development/libraries/qt-5/qtsubmodule-setup-hook.sh b/pkgs/development/libraries/qt-5/qtsubmodule-setup-hook.sh
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/fe0ab944db2176e6757ae89aeebea16ab8dc69d0.patch
