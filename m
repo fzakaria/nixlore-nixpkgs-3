@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmms: 1.1.90 -> 1.2.0-rc4, Qt5, optional lame, libsoundio, portaudio
-Date: Tue, 07 Nov 2017 19:03:49 +0000
-Message-ID: <31361.merged.1510081429@nixpkgs.nixlore.dev>
-In-Reply-To: <31361@nixpkgs.nixlore.dev>
-References: <31361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postage: replaced by pgmanage-10.0.2
+Date: Tue, 07 Nov 2017 19:04:57 +0000
+Message-ID: <31241.rc149471520@nixpkgs.nixlore.dev>
+In-Reply-To: <31241.rc149183960@nixpkgs.nixlore.dev>
+References: <31241@nixpkgs.nixlore.dev> <31241.rc149183960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31241#discussion_r149471520
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15e42939cc96c4c2616c9c0222d49a134197dd5b.
+> diff --git a/nixos/modules/services/databases/pgmanage.nix b/nixos/modules/services/databases/pgmanage.nix
+> @@ -177,28 +176,41 @@ in {
+> [...]
+> +  options.services.pgmanage = flip mapAttrs pgmanageOptions (name: option:
+> +    option // { default = config.services.postage.${name}; }
+> +  );
+> +
+>    config = mkIf cfg.enable {
+> -    systemd.services.postage = {
+> -      description = "postage - PostgreSQL Administration for the web";
+> +    systemd.services.pgmanage = {
+
+that one should be ok.
