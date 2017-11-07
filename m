@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgitPrivate: put our custom ssh on PATH
-Date: Tue, 07 Nov 2017 13:40:13 +0000
-Message-ID: <31356.c342484993@nixpkgs.nixlore.dev>
-In-Reply-To: <31356@nixpkgs.nixlore.dev>
-References: <31356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: 3.17.9 -> 3.17.10
+Date: Tue, 07 Nov 2017 13:41:02 +0000
+Message-ID: <31287.merged.1510062062@nixpkgs.nixlore.dev>
+In-Reply-To: <31287@nixpkgs.nixlore.dev>
+References: <31287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31356#issuecomment-342484993
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31287
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that I haven't been able to use `fetchgitPrivate` without sandbox. I thought that on NixOS we don't use restricted eval and that therefore it should be able to reach a ssh config at say `/etc/nixos/ssh/config`.
+Merged into master as 648205e32005a6069bb8d1b3a2e174d72353f0ce.
