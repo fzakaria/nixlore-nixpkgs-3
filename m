@@ -1,15 +1,15 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BOINC: WUProp tasks fail
-Date: Sat, 28 Oct 2017 21:42:16 +0000
-Message-ID: <26389.c340221717@nixpkgs.nixlore.dev>
-In-Reply-To: <26389@nixpkgs.nixlore.dev>
-References: <26389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore (darwin): 2.0.3 -> 2.1
+Date: Tue, 07 Nov 2017 06:12:47 +0000
+Message-ID: <26297.c342386006@nixpkgs.nixlore.dev>
+In-Reply-To: <26297@nixpkgs.nixlore.dev>
+References: <26297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26389#issuecomment-340221717
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26297#issuecomment-342386006
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be fixed by #30908.
+bump
