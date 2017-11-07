@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mongodb: 3.2.9 -> 3.4.1
-Date: Thu, 02 Nov 2017 18:13:35 +0000
-Message-ID: <22050.c341512034@nixpkgs.nixlore.dev>
-In-Reply-To: <22050@nixpkgs.nixlore.dev>
-References: <22050@nixpkgs.nixlore.dev>
+Subject: Re: lmms-1.1.90 crashes after reinstall
+Date: Tue, 07 Nov 2017 21:34:27 +0000
+Message-ID: <21668.c342629804@nixpkgs.nixlore.dev>
+In-Reply-To: <21668@nixpkgs.nixlore.dev>
+References: <21668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22050#issuecomment-341512034
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21668#issuecomment-342629804
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-master: 0b75c1df07 + 17.09: d9b0bcc1b
+Please build a new version and check if the issue still persists:
+
+```
+$ nix-build https://github.com/NixOS/nixpkgs/archive/15e42939cc96c4c2616c9c0222d49a134197dd5b.tar.gz -A lmms
+$ result/bin/lmms
+```
