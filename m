@@ -1,15 +1,35 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .xoj mime-type does not get installed, when installing xournal via nix-env.
-Date: Tue, 07 Nov 2017 01:55:00 +0000
-Message-ID: <31328.c342350193@nixpkgs.nixlore.dev>
-In-Reply-To: <31328@nixpkgs.nixlore.dev>
-References: <31328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: add manpage
+Date: Tue, 07 Nov 2017 01:56:29 +0000
+Message-ID: <31344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31328#issuecomment-342350193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31344
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is the same problem for manpage. nix-env doesn't do all the magic.
+###### Motivation for this change
+Wanted cmake manpage:
+https://github.com/NixOS/nixpkgs/issues/30561
+
+I enabled it by default.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31344
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
