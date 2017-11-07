@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extension-ms-vscode-cpptools: Init at 0.12.3
-Date: Tue, 07 Nov 2017 17:37:19 +0000
-Message-ID: <28782.c342561568@nixpkgs.nixlore.dev>
-In-Reply-To: <28782@nixpkgs.nixlore.dev>
-References: <28782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc-2.26-75
+Date: Tue, 07 Nov 2017 17:58:48 +0000
+Message-ID: <28622.c342568046@nixpkgs.nixlore.dev>
+In-Reply-To: <28622@nixpkgs.nixlore.dev>
+References: <28622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28782#issuecomment-342561568
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28622#issuecomment-342568046
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, for the delay.
+Technical answer: still no, https://bitbucket.org/purelang/pure-lang/issues/36/port-pure-to-the-mcjit-in-order-to-support
