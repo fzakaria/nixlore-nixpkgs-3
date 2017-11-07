@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "roastiek" <roastiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos-rebuild switch/test issue with GNOME
-Date: Mon, 06 Nov 2017 20:24:13 +0000
-Message-ID: <21439.c342274906@nixpkgs.nixlore.dev>
+Date: Tue, 07 Nov 2017 07:39:37 +0000
+Message-ID: <21439.c342400101@nixpkgs.nixlore.dev>
 In-Reply-To: <21439@nixpkgs.nixlore.dev>
 References: <21439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21439#issuecomment-342274906
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21439#issuecomment-342400101
+X-GitHub-Login: roastiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-linking: https://github.com/deedrah/nixpkgs/commit/d761e66a41e09bb0a1ebe31612f3678f9ba801a1#commitcomment-25382880
-
-Seems like that's the approach we should use.
+Ha, the main difference is whether GDM runs on wayland or xserver. Only wayland supports sharing `tty1` between getty and GDM. I have disabled wayland in GDM and got the same bad behavior on both NVIDIA and Intel drivers. (NVIDIA does not support wayland)
