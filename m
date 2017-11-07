@@ -1,15 +1,33 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compton: change extraOptions type to types.lines
-Date: Tue, 07 Nov 2017 22:10:41 +0000
-Message-ID: <31252.merged.1510092641@nixpkgs.nixlore.dev>
-In-Reply-To: <31252@nixpkgs.nixlore.dev>
-References: <31252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libtom{crypt,math}: update to 1.18.0 and 1.0.1 resp.
+Date: Tue, 07 Nov 2017 22:24:33 +0000
+Message-ID: <31376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31376
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 792dc7a859b46641f7bf9cee0f7dd5525e88e720.
+###### Motivation for this change
+Version bump
+And homepage refresh (see #30636)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31376
+base-commit: 5e94dc882bafd67f084622f658808b73a0df62a7
