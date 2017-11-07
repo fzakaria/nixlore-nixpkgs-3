@@ -1,34 +1,37 @@
-From: "Tehnix" <Tehnix@users.noreply.github.com>
+From: =?utf-8?q?Christian_Kj=C3=A6r?= <ckl@codetalk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] PHP: Specify CXXFLAGS for macOS, fixes #31059
-Date: Tue, 07 Nov 2017 05:58:17 +0000
-Message-ID: <31348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: specify CXXFLAGS for macOS
+Date: Tue, 07 Nov 2017 05:58:18 +0000
+Message-ID: <31348.patch.233a0b3f3679@nixpkgs.nixlore.dev>
+In-Reply-To: <31348@nixpkgs.nixlore.dev>
+References: <31348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31348/commits/233a0b3f36790e1219938a539b769f9bce42b770
 X-GitHub-Login: Tehnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-macOS currently fails to build PHP because of wrong C compiler, as per #31059. Adding a `CXXFLAGS = "-std=c++11"` fixes this.
-
-I'm currently waiting on nix to clone down locally so I can test using sandbox etc.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #31059
 ---
+ pkgs/development/interpreters/php/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31348
-base-commit: 6fb8bac12f6a65ceaaf68a914b1b12b0b7d1c8f2
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index c967ed2b8623..b28d5acf9786 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -20,10 +20,12 @@ let
+ 
+       enableParallelBuilding = true;
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++      nativeBuildInputs = [ pkgconfig ];
+       buildInputs = [ flex bison ]
+         ++ lib.optional stdenv.isLinux systemd;
+ 
++      CXXFLAGS = lib.optional stdenv.cc.isClang "-std=c++11";
++
+       flags = {
+ 
+         # much left to do here...
