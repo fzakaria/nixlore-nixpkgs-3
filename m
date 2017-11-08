@@ -1,19 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: Introduce stdenv.cc.bintools
-Date: Wed, 08 Nov 2017 16:55:22 +0000
-Message-ID: <30549.r75170356@nixpkgs.nixlore.dev>
-In-Reply-To: <30549@nixpkgs.nixlore.dev>
-References: <30549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: inline set-environment for bash and zsh
+Date: Wed, 08 Nov 2017 17:25:12 +0000
+Message-ID: <30418.c342891384@nixpkgs.nixlore.dev>
+In-Reply-To: <30418@nixpkgs.nixlore.dev>
+References: <30418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30549#pullrequestreview-75170356
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30418#issuecomment-342891384
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: copumpkin <copumpkin@users.noreply.github.com>
+@orivej I'd guess one file less to read.
