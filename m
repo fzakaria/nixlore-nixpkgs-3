@@ -1,21 +1,16 @@
-From: "taketwo" <taketwo@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpdas: init at 0.4.4
-Date: Wed, 08 Nov 2017 16:45:36 +0000
-Message-ID: <31398.c342878147@nixpkgs.nixlore.dev>
-In-Reply-To: <31398@nixpkgs.nixlore.dev>
-References: <31398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaver-wps-t6x: 1.5.2 -> 1.6.3
+Date: Wed, 08 Nov 2017 16:48:46 +0000
+Message-ID: <31397.c342879257@nixpkgs.nixlore.dev>
+In-Reply-To: <31397@nixpkgs.nixlore.dev>
+References: <31397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31398#issuecomment-342878147
-X-GitHub-Login: taketwo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31397#issuecomment-342879257
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that one of the Travis builds failed with:
-
-```
-error: attribute ‘taketwo’ missing, at /home/travis/build/NixOS/nixpkgs/pkgs/tools/audio/mpdas/default.nix:24:21
-```
-
-This is from the maintainer property in meta. Seems like I should add myself to [maintainers.nix](https://github.com/NixOS/nixpkgs/blob/master/lib/maintainers.nix), right? Should I make an extra commit or amend this one?
+@orivej @pbogdan ok sorry for the noise. Now it should be ok.
+The sqlite dependency has been removed here https://github.com/t6x/reaver-wps-fork-t6x/commit/46ccf2e268f74ca12c250157ae6017732e818f41
