@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc-2.26-75
-Date: Wed, 08 Nov 2017 07:53:21 +0000
-Message-ID: <28622.c342738013@nixpkgs.nixlore.dev>
-In-Reply-To: <28622@nixpkgs.nixlore.dev>
-References: <28622@nixpkgs.nixlore.dev>
+Subject: Re: Build chromium with clang
+Date: Wed, 08 Nov 2017 23:06:19 +0000
+Message-ID: <28822.c342991670@nixpkgs.nixlore.dev>
+In-Reply-To: <28822@nixpkgs.nixlore.dev>
+References: <28822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28622#issuecomment-342738013
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28822#issuecomment-342991670
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will probably fix llvm-3.5 within a week, but certainly feel free to beat me.
+I think system clang could be used with this method: https://chromium.googlesource.com/chromium/src/+/lkcr/docs/clang.md#using-a-custom-clang-binary
