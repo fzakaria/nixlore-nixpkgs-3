@@ -1,21 +1,33 @@
-From: "stanislav-brabec" <stanislav-brabec@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: All bzip2 src URLs are 404
-Date: Wed, 08 Nov 2017 17:56:29 +0000
-Message-ID: <31396.c342900842@nixpkgs.nixlore.dev>
-In-Reply-To: <31396@nixpkgs.nixlore.dev>
-References: <31396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glibc 2.26 fixes
+Date: Wed, 08 Nov 2017 17:57:47 +0000
+Message-ID: <31402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31396#issuecomment-342900842
-X-GitHub-Login: stanislav-brabec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31402
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I released the original bzip2 patches, I did not expect that upstream will ignore it and development will stop.
+###### Motivation for this change
 
-Now it seems that it will forever remain only a downstream modification.
+At the moment these packages fail to build with glibc 2.26.
 
-If it makes change for you, I can return old packages back to the top directory, and create new "for_upstream" tarball. It would be named 1.0.6.0.2.
+###### Things done
 
-But some re-organization is required, as original for_downstream patches were not versioned.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31402
+base-commit: 999bcd098da0fc6b16ae769dde95573e6b110844
