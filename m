@@ -1,26 +1,17 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: add support for default routing
-Date: Wed, 08 Nov 2017 06:49:03 +0000
-Message-ID: <31250.rc149586717@nixpkgs.nixlore.dev>
-In-Reply-To: <31250.rc149574850@nixpkgs.nixlore.dev>
-References: <31250@nixpkgs.nixlore.dev> <31250.rc149574850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: 20.0 -> 20.1
+Date: Wed, 08 Nov 2017 07:06:28 +0000
+Message-ID: <31380.c342729252@nixpkgs.nixlore.dev>
+In-Reply-To: <31380@nixpkgs.nixlore.dev>
+References: <31380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31250#discussion_r149586717
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31380#issuecomment-342729252
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/wireguard/wg-default.sh b/pkgs/os-specific/linux/wireguard/wg-default.sh
-> @@ -0,0 +1,48 @@
-> +#! /usr/bin/env bash
+`beamPackages` unfortunately rotted over time, since `hex2nix` mechanism is so hard to operate currently. 
 
-```
-zx2c4@thinkpad ~/Projects/linux $ grep -ri 'all rights reserved' | wc -l
-8372
-```
-
-Have your lawyers talk to the Linux Foundation's lawyers about that then. I'm more likely to go with whatever decision lawyers make than with what a random guy on a github issue claims.
-
-Until that happens, you can respect my copyright line, or not use my code. I won't waste my time arguing fake legal nonsense on a github issue.
+Plan to fix this is in #11748 and this issue has been reported in #26279. The only thing I can do quickly is drop most of `beamPackages`, since AFAIK they are not currently used by anyone.
