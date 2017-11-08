@@ -1,17 +1,26 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [wip] meson: append new items to the original rpath
-Date: Wed, 08 Nov 2017 23:47:30 +0000
-Message-ID: <31228.c343000029@nixpkgs.nixlore.dev>
-In-Reply-To: <31228@nixpkgs.nixlore.dev>
-References: <31228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pygmentex: update src
+Date: Wed, 08 Nov 2017 23:51:17 +0000
+Message-ID: <31405.c343000697@nixpkgs.nixlore.dev>
+In-Reply-To: <31405@nixpkgs.nixlore.dev>
+References: <31405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31228#issuecomment-343000029
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31405#issuecomment-343000697
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've spent an hour trying to find a workaround, to no avail. `patchelfUnstable` in Nixpkgs doesn't include NixOS/patchelf#117, but even after building patchelf from master and applying NixOS/patchelf#127 on top of it, expanding rpath size beyond original capacity and then stripping the binary leads to a segfault.
+@Mic92 It stopped building on unstable NixOS with the error message:
 
-Cross-reference: https://github.com/NixOS/patchelf/issues/10#issuecomment-342998148
+```
+unpacking source archive /tmp/nix-build-source.drv-2/pygmentex.zip
+suspicious ownership or permission on ‘/nix/store/f7y42xwy0h04xvi2rncnycpd3m7kiv0j-source’; rejecting this build output
+```
+
+I was told on IRC that  there has recently been some security changes within nix, to present exploits based on impure file permissions, and the reported error could be related to it.
+
+I fixed it by tagging pygmentex in its repository and downloading directly from it, instead of CTAN.
+
+If this change on nix is backported to 17.09, this fix should also be.
