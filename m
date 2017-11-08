@@ -1,17 +1,32 @@
-From: "kyren" <kyren@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netatalk: 3.1.7 -> 3.1.11
-Date: Wed, 08 Nov 2017 20:21:21 +0000
-Message-ID: <31377.c342947091@nixpkgs.nixlore.dev>
-In-Reply-To: <31377@nixpkgs.nixlore.dev>
-References: <31377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: 0.2.0 -> 0.2.1
+Date: Wed, 08 Nov 2017 20:23:37 +0000
+Message-ID: <31409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31377#issuecomment-342947091
-X-GitHub-Login: kyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31409
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so I've added `perl` and `python2` to `nativeBuildInputs`, and that actually fixes all of the included utility scripts except for `afpstats.py`, which does not work because it requires the python library for dbus.  There was also a travis build failure before my latest commit that I'm not entirely sure about yet.
+###### Motivation for this change
+Upstream update
 
-In case it wasn't obvious though this is my first nixpkgs PR, and I feel like I'm a bit out of my depth.  I'm not sure exactly how to fix `afpstats.py`, I know that I need to add a runtime dependency on python2Packages.dbus... somehow, but I wasn't able to figure it out.  I'm also not sure whether I added the correct version of python to `nativeBuildInputs`, I mean the scripts work, but should it have been python27 instead of python2?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31409
+base-commit: 33b0b5ed1dab27514e2b211508b710a8df16d764
