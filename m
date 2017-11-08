@@ -1,15 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma: 5.11.2 -> 5.11.3
-Date: Wed, 08 Nov 2017 22:06:52 +0000
-Message-ID: <31382.merged.1510178812@nixpkgs.nixlore.dev>
-In-Reply-To: <31382@nixpkgs.nixlore.dev>
-References: <31382@nixpkgs.nixlore.dev>
+Subject: glibc-2.26 breaks c2hs Haskell code generator
+Date: Wed, 08 Nov 2017 22:14:10 +0000
+Message-ID: <31411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31382
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31411
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8abd97c3b19f172c21c9d4bb0a3357c89f3b587.
+This issue breaks all Haskell packages that use `c2hs`, like `alsa-mixer`: https://hydra.nixos.org/build/63775150
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31411
