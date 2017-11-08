@@ -1,128 +1,47 @@
-From: "Marti Serra" <marti.serra.coscollano@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.alot: move to python-modules
-Date: Wed, 08 Nov 2017 16:29:56 +0000
-Message-ID: <31399.patch.8b50b55220d4@nixpkgs.nixlore.dev>
-In-Reply-To: <31399@nixpkgs.nixlore.dev>
-References: <31399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk3: 3.22.24 -> 3.22.26
+Date: Wed, 08 Nov 2017 16:30:43 +0000
+Message-ID: <31400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31399/commits/8b50b55220d41a1eb2ce333532e8303b270b8597
-X-GitHub-Login: xvapx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31400
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/alot/default.nix           | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 45 +-----------------
- 2 files changed, 47 insertions(+), 44 deletions(-)
- create mode 100644 pkgs/development/python-modules/alot/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/alot/default.nix b/pkgs/development/python-modules/alot/default.nix
-new file mode 100644
-index 000000000000..3c7bbc3e299f
---- /dev/null
-+++ b/pkgs/development/python-modules/alot/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, isPy3k, buildPythonPackage, fetchFromGitHub, notmuch, urwid, urwidtrees, twisted, python_magic, configobj, pygpgme, mock, file, gpgme }:
-+
-+buildPythonPackage rec {
-+  rev = "0.5.1";
-+  name = "alot-${rev}";
-+
-+  disabled = isPy3k;
-+
-+  src = fetchFromGitHub {
-+    owner = "pazz";
-+    repo = "alot";
-+    inherit rev;
-+    sha256 = "0ipkhc5wllfq78lg47aiq4qih0yjq8ad9xkrbgc88xk8pk9166i8";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace alot/defaults/alot.rc.spec \
-+      --replace "themes_dir = string(default=None)" \
-+                "themes_dir = string(default='$out/share/themes')"
-+  '';
-+
-+  propagatedBuildInputs =
-+    [ notmuch
-+      urwid
-+      urwidtrees
-+      twisted
-+      python_magic
-+      configobj
-+      pygpgme
-+      mock
-+    ];
-+
-+  postInstall = ''
-+    mkdir -p $out/share
-+    cp -r extra/themes $out/share
-+    wrapProgram $out/bin/alot \
-+      --prefix LD_LIBRARY_PATH : '${stdenv.lib.makeLibraryPath [ notmuch file gpgme ]}'
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/pazz/alot;
-+    description = "Terminal MUA using notmuch mail";
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ garbas profpatsch ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7664f422c0b9..f25d7e4e54ca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -381,50 +381,7 @@ in {
-   };
- 
- 
--  alot = buildPythonPackage rec {
--    rev = "0.5.1";
--    name = "alot-${rev}";
--
--    disabled = isPy3k;
--
--    src = pkgs.fetchFromGitHub {
--      owner = "pazz";
--      repo = "alot";
--      inherit rev;
--      sha256 = "0ipkhc5wllfq78lg47aiq4qih0yjq8ad9xkrbgc88xk8pk9166i8";
--    };
--
--    postPatch = ''
--      substituteInPlace alot/defaults/alot.rc.spec \
--        --replace "themes_dir = string(default=None)" \
--                  "themes_dir = string(default='$out/share/themes')"
--    '';
--
--    propagatedBuildInputs =
--      [ self.notmuch
--        self.urwid
--        self.urwidtrees
--        self.twisted
--        self.python_magic
--        self.configobj
--        self.pygpgme
--        self.mock
--      ];
--
--    postInstall = ''
--      mkdir -p $out/share
--      cp -r extra/themes $out/share
--      wrapProgram $out/bin/alot \
--        --prefix LD_LIBRARY_PATH : '${pkgs.lib.makeLibraryPath [ pkgs.notmuch pkgs.file pkgs.gpgme ]}'
--    '';
--
--    meta = {
--      homepage = https://github.com/pazz/alot;
--      description = "Terminal MUA using notmuch mail";
--      platforms = platforms.linux;
--      maintainers = with maintainers; [ garbas profpatsch ];
--    };
--  };
-+  alot = callPackage ../development/python-modules/alot {};
- 
-   anyjson = buildPythonPackage rec {
-     name = "anyjson-0.3.3";
+Changelog
+* The HighContrast theme has received numerous improvements
+
+* Middle-click on scrollbars jumps to the position again
+
+* Wayland:
+ - Terminal sizing problems are fixed
+ - **The Wayland backend now implemented the KDE server-side decorations protocol**. At least with Sway compositor it eleminates the need of 3rd party solutions like:
+https://aur.archlinux.org/packages/?O=0&SeB=nd&K=gtk+csd&outdated=&SB=n&SO=a&PP=50&do_Search=Go
+Details of change: https://bugzilla.gnome.org/show_bug.cgi?id=781909
+
+* X11:
+ - Problems with menus on several X servers are fixed
+
+Lot of bug fixes
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31400
+base-commit: 95997376c0e5a055da147231a1c24afb54eeec48
