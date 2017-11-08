@@ -1,20 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam can't find 32-bit libraries
-Date: Wed, 08 Nov 2017 19:17:49 +0000
-Message-ID: <31384.c342928850@nixpkgs.nixlore.dev>
-In-Reply-To: <31384@nixpkgs.nixlore.dev>
-References: <31384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pygmentex: update src
+Date: Wed, 08 Nov 2017 19:25:38 +0000
+Message-ID: <31405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31384#issuecomment-342928850
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31405
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce this issue with Steam beta.
+###### Things done
 
-* System: 18.03pre119245.5cfd049a03 (Impala)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: 18.03pre119245.5cfd049a03
-* Sandboxing enabled: no
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31405
+base-commit: 01018567653aaa58bedf6f7ca6a02c6d50910075
