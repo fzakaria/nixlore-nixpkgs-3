@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux.kernel: enable build of stk1160 modules
-Date: Wed, 08 Nov 2017 10:41:55 +0000
-Message-ID: <31364.merged.1510137715@nixpkgs.nixlore.dev>
-In-Reply-To: <31364@nixpkgs.nixlore.dev>
-References: <31364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: get rid of invalid `buildPhases` argument
+Date: Wed, 08 Nov 2017 10:45:52 +0000
+Message-ID: <31390.c342780196@nixpkgs.nixlore.dev>
+In-Reply-To: <31390@nixpkgs.nixlore.dev>
+References: <31390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31364
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31390#issuecomment-342780196
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 292f60504ca8758188cf646686231e44b7d76b96.
+I'd prefer removing them, as apparently running the other phases causes no harm and all of these are missing the `fixupPhase` which should always be included IMHO
