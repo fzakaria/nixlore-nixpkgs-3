@@ -1,32 +1,31 @@
-From: "xvapx" <xvapx@users.noreply.github.com>
+From: "Marti Serra" <marti.serra.coscollano@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPakages.meliae fix version
-Date: Wed, 08 Nov 2017 09:24:29 +0000
-Message-ID: <31389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPakages.meliae fix version
+Date: Wed, 08 Nov 2017 09:24:30 +0000
+Message-ID: <31389.patch.f4562ba8c350@nixpkgs.nixlore.dev>
+In-Reply-To: <31389@nixpkgs.nixlore.dev>
+References: <31389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31389/commits/f4562ba8c350bf72a4fe692c5d07e5943cbc6f68
 X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The tarball in Pypi for this package has been renamed from `meliae-0.4.0.final.0.tar.gz` to `meliae-0.4.0.tar.gz`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/meliae/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31389
-base-commit: 18aada9c4ce7a7d0eabffdbfea458d1c80b577a7
+diff --git a/pkgs/development/python-modules/meliae/default.nix b/pkgs/development/python-modules/meliae/default.nix
+index 9fa46ce6863d..3f77a15e0431 100644
+--- a/pkgs/development/python-modules/meliae/default.nix
++++ b/pkgs/development/python-modules/meliae/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "meliae";
+-  version = "0.4.0.final.0";
++  version = "0.4.0";
+   name = "${pname}-${version}";
+ 
+   src = fetchPypi {
