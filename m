@@ -1,15 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: platformio fails to upload
-Date: Wed, 08 Nov 2017 09:38:52 +0000
-Message-ID: <31136.c342762772@nixpkgs.nixlore.dev>
-In-Reply-To: <31136@nixpkgs.nixlore.dev>
-References: <31136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] COPYING: there are no more bootstrap binaries in Nixpkgs tree
+Date: Wed, 08 Nov 2017 09:39:34 +0000
+Message-ID: <31386.r75036939@nixpkgs.nixlore.dev>
+In-Reply-To: <31386@nixpkgs.nixlore.dev>
+References: <31386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31136#issuecomment-342762772
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31386#pullrequestreview-75036939
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wucke13 Better to leave open if that's still an issue.
+Approved.
+
+Reviewed-by: orivej <orivej@users.noreply.github.com>
