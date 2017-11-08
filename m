@@ -1,19 +1,33 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Wed, 08 Nov 2017 18:15:09 +0000
-Message-ID: <31150.c342906440@nixpkgs.nixlore.dev>
-In-Reply-To: <31150@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev>
+Subject: libcxx 4.0.1 failed to build
+Date: Wed, 08 Nov 2017 18:19:23 +0000
+Message-ID: <31403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-342906440
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31403
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyarly: building rust projects today occupies lots of disk space, since build products are stored per-project (in the `target` directory). With this solution, we would be able to:
+## Issue description
 
-1. add relevant buildInputs for each crate, to make crates ridiculously easy to deploy. This has to be done manually, so we certainly want to do this only once, since this is not particularly fun to do.
+`libcxx` (the default version, 4.0.1) failed to build, because `xlocale.h` has been removed in `glibc 2.26`.
 
-2. save a lot of disk space by sharing build products across projects. This does matter when (like me) you work on more than twenty crates on the same machine.
+Maybe we should include [this patch](https://github.com/llvm-mirror/libcxx/commit/6e02e89f65ca1ca1d6ce30fbc557563164dd327e) from upstream ? Not sure if this is the correct way to fix the issue.
+
+cc @dtzWill , thank you!
+
+### Steps to reproduce
+
+`nix-build -A libcxx`
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+* Nix version: (run `nix-env --version`)
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31403
