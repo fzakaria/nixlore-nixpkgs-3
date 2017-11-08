@@ -1,29 +1,33 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 20.0 -> 20.1
-Date: Wed, 08 Nov 2017 07:51:36 +0000
-Message-ID: <31380.c342737675@nixpkgs.nixlore.dev>
-In-Reply-To: <31380@nixpkgs.nixlore.dev>
-References: <31380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuplot: 5.2.0 -> 5.2.1
+Date: Wed, 08 Nov 2017 07:52:59 +0000
+Message-ID: <31385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31380#issuecomment-342737675
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31385
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good!
+###### Motivation for this change
 
-On 8 Nov 2017 08:29, "Orivej Desh" <notifications@github.com> wrote:
+Minor update, anecdotally tested by regenerating my figures worked and actually were bit-identical.
 
-> Thank you, I'm deleting transitively unbuildable packages in #31383
-> <https://github.com/NixOS/nixpkgs/pull/31383>.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/31380#issuecomment-342733505>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AACBoeErja3oIko0WqG1liXLy0WW74zEks5s0VhRgaJpZM4QVy4Y>
-> .
->
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31385
+base-commit: 6c7c3beea3ae91aed7a417a6af3ddc953d0f4df3
