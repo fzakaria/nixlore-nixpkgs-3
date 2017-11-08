@@ -2,14 +2,14 @@ From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update vdirsyncer (+ one dep), khard
 Date: Wed, 08 Nov 2017 18:46:52 +0000
-Message-ID: <29107.c342919566@nixpkgs.nixlore.dev>
+Message-ID: <29107.closed.1510166812@nixpkgs.nixlore.dev>
 In-Reply-To: <29107@nixpkgs.nixlore.dev>
 References: <29107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29107#issuecomment-342919566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29107
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Outdated.
+Closed without merging.
