@@ -1,27 +1,34 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed: replace npm2nix with node2nix
-Date: Wed, 08 Nov 2017 10:25:46 +0000
-Message-ID: <31381.c342775004@nixpkgs.nixlore.dev>
-In-Reply-To: <31381@nixpkgs.nixlore.dev>
-References: <31381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] time: 1.7 -> 1.8
+Date: Wed, 08 Nov 2017 10:34:58 +0000
+Message-ID: <31392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31381#issuecomment-342775004
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31392
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very cool @Ma27 that you fixed this!
+See http://lists.gnu.org/archive/html/info-gnu/2017-11/msg00002.html
+for release information
 
-Could you make a few subtle changes? I can't find the node2nix command line instruction that you used to generate the package set. Could you also include a shell script that describes how to regenerate the expressions? This would be useful to allow others to repeat the packaging process.
+###### Motivation for this change
 
-Another thing I noticed is that you include yet another copy of `node-env.nix` in the package directory. This is strictly not needed since such a copy already exists in the Nixpkgs repository. It would be more space efficient if we reuse it.
+###### Things done
 
-You can reuse the existing `node-env.nix` file from the NPM package set, by adding the following parameters to node2nix:
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```bash
-node2nix -e ../../../development/node-packages/node-env.nix --no-copy-node-env
-```
+---
 
-The first parameter specifies the relative path to the existing `node-env.nix` from the NPM package set, the second parameter specifies that we should not copy this file from the `node2nix` toolset.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31392
+base-commit: 39015dbe4b34da4aa91143a9c36d34adb61cad15
