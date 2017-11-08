@@ -1,19 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed: replace npm2nix with node2nix
-Date: Wed, 08 Nov 2017 15:27:39 +0000
-Message-ID: <31381.c342852254@nixpkgs.nixlore.dev>
-In-Reply-To: <31381@nixpkgs.nixlore.dev>
-References: <31381@nixpkgs.nixlore.dev>
+Subject: All bzip2 src URLs are 404
+Date: Wed, 08 Nov 2017 15:31:36 +0000
+Message-ID: <31396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31381#issuecomment-342852254
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31396
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@svanderburg just out of interest: what do you think of the fetcher @yegortimoshenko built?
+## Issue description
+All the urls for bzip2 package 404.
 
-The latest NPM versions are deterministic, they secure their sources with SHA hashes and (IIRC) the NPM registry is immutable (no re-push/delete for published tags) since the left-pad incident, so it should be possible  to use NPM without fearing side-effects as soon as NodeJS 4 and 6 are EOLed, right?
 
-However I'm a bit hesitant to use this approach for `zed` as I think it's better to bring this to a consistent state (by dropping npm2nix) for now and discuss such things in a seperate issue (as @yegortimoshenko built this, you might want to open one?)
+### Steps to reproduce
+wget any of them; for example, this is the new URL for one of them
+http://ftp.suse.com/pub/people/sbrabec/bzip2/old/tarballs/bzip2-1.0.6.0.1.tar.gz
+
+Note the `old` path. Alternatively garbage collect fully (if it will let you; grab a fresh box) and try to build anything.
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+Affects both master and 17.09, any nix system.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31396
