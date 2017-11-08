@@ -1,19 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma: 5.11.2 -> 5.11.3
-Date: Wed, 08 Nov 2017 13:50:08 +0000
-Message-ID: <31382.r75101738@nixpkgs.nixlore.dev>
-In-Reply-To: <31382@nixpkgs.nixlore.dev>
-References: <31382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: get rid of invalid `buildPhases` argument
+Date: Wed, 08 Nov 2017 13:53:22 +0000
+Message-ID: <31390.c342823599@nixpkgs.nixlore.dev>
+In-Reply-To: <31390@nixpkgs.nixlore.dev>
+References: <31390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31382#pullrequestreview-75101738
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31390#issuecomment-342823599
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works for me :) Thanks for the fast update!
-
-Reviewed-by: bkchr <bkchr@users.noreply.github.com>
+It isn't as easy as just removing all phases arguments, some definitely will need `dontBuild`, some might be adding phases and I think some need changes to the unpacking.
