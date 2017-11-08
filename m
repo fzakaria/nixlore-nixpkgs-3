@@ -1,18 +1,19 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam games like Stardew Valley fail to start when time.timeZone is not set
-Date: Wed, 08 Nov 2017 14:21:06 +0000
-Message-ID: <31393@nixpkgs.nixlore.dev>
+Subject: Re: Steam can't find 32-bit libraries
+Date: Wed, 08 Nov 2017 14:27:44 +0000
+Message-ID: <31384.c342833251@nixpkgs.nixlore.dev>
+In-Reply-To: <31384@nixpkgs.nixlore.dev>
+References: <31384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31384#issuecomment-342833251
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/229bac0d09077a0f2eb54e5257737fd237917411 is only a partial fix of the problem. When`time.timeZone` is not set and all symlinks are dereferenced, `/etc/localtime` still doesn't exist. It should check the file exists at host, and if it doesn't, we should link to `/etc/zoneinfo/GMT` instead.
+/cc @abbradar 
 
-This applies at least to Stardew Valley, Press X to Not Die. Probably a few other Unity games. This happens due to Mono bug: https://bugzilla.xamarin.com/show_bug.cgi?id=30360
+Sorry for summoning you way too often, but it seems that my interest often lies in parts of the tree that you effectively maintain :-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31393
+There is still some time before Steam runtime updates propagate into release and Steam package breaks completely, so this is mostly a heads-up. I might look into it, but I don't have any idea how to fix it, yet. And I'm not sure if there's a fix that doesn't break Steam for stable version users.
