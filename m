@@ -1,25 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway: 0.14.0 -> 0.15.0
-Date: Wed, 08 Nov 2017 06:03:53 +0000
-Message-ID: <31375.rc149581856@nixpkgs.nixlore.dev>
-In-Reply-To: <31375.patch.fe4907c9d0e8@nixpkgs.nixlore.dev>
-References: <31375@nixpkgs.nixlore.dev> <31375.patch.fe4907c9d0e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: 20.0 -> 20.1
+Date: Wed, 08 Nov 2017 06:09:02 +0000
+Message-ID: <31380.c342720453@nixpkgs.nixlore.dev>
+In-Reply-To: <31380@nixpkgs.nixlore.dev>
+References: <31380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31375#discussion_r149581856
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31380#issuecomment-342720453
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -8,13 +8,13 @@
->  
->  stdenv.mkDerivation rec {
->    name = "sway-${version}";
-> -  version = "0.14.0";
-> +  version = "0.15.0";
+If you mean that the documentation does not mention that erlang is available with ODBC or without X and how to install them, then please update it. Otherwise it seems up to date. (It has been updated in #26668.)
 
-@dywedir You should also update wlc to 0.0.11 in this PR.
-> We always depend on the latest version of wlc (master). We ship sway and wlc releases together.
-via https://github.com/swaywm/sway/pull/1456#issuecomment-342142666
+`beam.interpreters` and `beam.packages.erlang` (aka `beamPackages`) are two different sets of packages. It seems that `nix-env -f "<nixpkgs>" -qaP -A beamPackages` must have been failing with `error: hex-packages.nix:1550:9 called without required argument ‘redix_0_3_6’` since #16122. This is quite unfortunate. @gleber, could you help fix this?
