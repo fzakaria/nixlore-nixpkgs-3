@@ -1,37 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Wed, 08 Nov 2017 17:16:30 +0000
-Message-ID: <31150.c342888573@nixpkgs.nixlore.dev>
-In-Reply-To: <31150@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpdas: init at 0.4.4
+Date: Wed, 08 Nov 2017 17:38:21 +0000
+Message-ID: <31398.c342895351@nixpkgs.nixlore.dev>
+In-Reply-To: <31398@nixpkgs.nixlore.dev>
+References: <31398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-342888573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31398#issuecomment-342895351
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently buidling `carnix` fails for me:
+The program currently looks in $out/etc for configuration. `/etc` might be a better default.
 
 ```console
-$ nix-shell -p carnix
-trying https://crates.io/api/v1/crates/serde_derive/1.0.19/download
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100  9825  100  9825    0     0   9825      0  0:00:01  0:00:01 --:--:-- 20092
-unpacking source archive /build/download
-do not know how to unpack source archive /build/download
-builder for '/nix/store/7rj67il1lkcvp06jyh8ccg17vff9pdpx-carnix-0.4.0.tar.gz.drv' failed with exit code 1
-cannot build derivation '/nix/store/gvc2wv9l64rwkwklx0wqgnipc1ncxlpi-rust_carnix-0.4.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/gvc2wv9l64rwkwklx0wqgnipc1ncxlpi-rust_carnix-0.4.0.drv' failed
+$ mpdas
+(17:37:41) [INFO] Cannot parse config file (/nix/store/xcfmrnnqfi50hiaymxixcfvivdfqnlkw-mpdas-0.4.4/etc/mpdasrc).
+(17:37:41) [ERROR] AudioScrobbler username or password not set
+$ strings $(which mpdas) | grep etc
+/nix/store/xcfmrnnqfi50hiaymxixcfvivdfqnlkw-mpdas-0.4.4/etc
 ```
