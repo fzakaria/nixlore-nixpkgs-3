@@ -1,114 +1,91 @@
 From: "Jean-Baptiste Giraudeau" <jb@giraudeau.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Fix atlassian services (optional attr. and systemd)
-Date: Wed, 08 Nov 2017 20:14:39 +0000
-Message-ID: <31408.patch.2047a6272d57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Atlassian apps: remove misleading JRE switch logic
+Date: Wed, 08 Nov 2017 20:14:40 +0000
+Message-ID: <31408.patch.20b44567c68d@nixpkgs.nixlore.dev>
 In-Reply-To: <31408@nixpkgs.nixlore.dev>
 References: <31408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31408/commits/2047a6272d57efad8b219fa1fd77438b17dc2cb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31408/commits/20b44567c68d5780d14f430a854e420ba574fc62
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - Properly handle optional configuration.
- - Use ExecStart/ExecStop instead of script/stopScript.
+ Only the Oracle JRE is supported by Atlassian appsAtlassian apps
+ (see https://jira.atlassian.com/browse/JRASERVER-46152)
+ Plus Atlassian apps are non free so the switch logic always chose
+ Oracle JRE anyway.
+ Option is kept in case someone want to patch apps to support openjdk.
 ---
- nixos/modules/services/web-apps/atlassian/confluence.nix | 5 ++---
- nixos/modules/services/web-apps/atlassian/crowd.nix      | 8 ++++----
- nixos/modules/services/web-apps/atlassian/jira.nix       | 9 ++++-----
- 3 files changed, 10 insertions(+), 12 deletions(-)
+ .../modules/services/web-apps/atlassian/confluence.nix | 10 +++-------
+ nixos/modules/services/web-apps/atlassian/crowd.nix    | 10 +++-------
+ nixos/modules/services/web-apps/atlassian/jira.nix     | 10 +++-------
+ 3 files changed, 9 insertions(+), 21 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/atlassian/confluence.nix b/nixos/modules/services/web-apps/atlassian/confluence.nix
-index 2344b9922d0b..51f6847a19c9 100644
+index 51f6847a19c9..d59dd011c56a 100644
 --- a/nixos/modules/services/web-apps/atlassian/confluence.nix
 +++ b/nixos/modules/services/web-apps/atlassian/confluence.nix
-@@ -178,14 +178,13 @@ in
-           ${pkg}/conf/server.xml.dist > ${cfg.home}/server.xml
-       '';
+@@ -127,14 +127,10 @@ in
  
--      script = "${pkg}/bin/start-confluence.sh -fg";
--      stopScript  = "${pkg}/bin/stop-confluence.sh";
--
-       serviceConfig = {
-         User = cfg.user;
-         Group = cfg.group;
-         PrivateTmp = true;
-         PermissionsStartOnly = true;
-+        ExecStart = "${pkg}/bin/start-confluence.sh -fg";
-+        ExecStop = "${pkg}/bin/stop-confluence.sh";
+ 
+ 
+-      jrePackage = let
+-        jreSwitch = unfree: free: if config.nixpkgs.config.allowUnfree or false then unfree else free;
+-      in mkOption {
++      jrePackage = mkOption {
+         type = types.package;
+-        default = jreSwitch pkgs.oraclejre8 pkgs.openjdk8.jre;
+-        defaultText = jreSwitch "pkgs.oraclejre8" "pkgs.openjdk8.jre";
+-        example = literalExample "pkgs.openjdk8.jre";
+-        description = "Java Runtime to use for Confluence. Note that Atlassian recommends the Oracle JRE.";
++        default = pkgs.oraclejre8;
++        description = "Note that Atlassian only support the Oracle JRE (JRASERVER-46152).";
        };
      };
    };
 diff --git a/nixos/modules/services/web-apps/atlassian/crowd.nix b/nixos/modules/services/web-apps/atlassian/crowd.nix
-index 2a5f08046382..a44aaf0238b9 100644
+index a44aaf0238b9..97bec1b4b82a 100644
 --- a/nixos/modules/services/web-apps/atlassian/crowd.nix
 +++ b/nixos/modules/services/web-apps/atlassian/crowd.nix
-@@ -9,9 +9,10 @@ let
-   pkg = pkgs.atlassian-crowd.override {
-     home = cfg.home;
-     port = cfg.listenPort;
--    proxyUrl = "${cfg.proxy.scheme}://${cfg.proxy.name}:${toString cfg.proxy.port}";
-     openidPassword = cfg.openidPassword;
--  };
-+  } // (optionalAttrs cfg.proxy.enable {
-+    proxyUrl = "${cfg.proxy.scheme}://${cfg.proxy.name}:${toString cfg.proxy.port}";
-+  });
+@@ -93,14 +93,10 @@ in
+         };
+       };
  
- in
- 
-@@ -142,13 +143,12 @@ in
-           ${pkg}/apache-tomcat/conf/server.xml.dist > ${cfg.home}/server.xml
-       '';
- 
--      script = "${pkg}/start_crowd.sh -fg";
--
-       serviceConfig = {
-         User = cfg.user;
-         Group = cfg.group;
-         PrivateTmp = true;
-         PermissionsStartOnly = true;
-+        ExecStart = "${pkg}/start_crowd.sh -fg";
+-      jrePackage = let
+-        jreSwitch = unfree: free: if config.nixpkgs.config.allowUnfree or false then unfree else free;
+-      in mkOption {
++      jrePackage = mkOption {
+         type = types.package;
+-        default = jreSwitch pkgs.oraclejre8 pkgs.openjdk8.jre;
+-        defaultText = jreSwitch "pkgs.oraclejre8" "pkgs.openjdk8.jre";
+-        example = literalExample "pkgs.openjdk8.jre";
+-        description = "Java Runtime to use for Crowd. Note that Atlassian recommends the Oracle JRE.";
++        default = pkgs.oraclejre8;
++        description = "Note that Atlassian only support the Oracle JRE (JRASERVER-46152).";
        };
      };
    };
 diff --git a/nixos/modules/services/web-apps/atlassian/jira.nix b/nixos/modules/services/web-apps/atlassian/jira.nix
-index 19b6a8d30851..b730a8ebee49 100644
+index b730a8ebee49..9408831731fe 100644
 --- a/nixos/modules/services/web-apps/atlassian/jira.nix
 +++ b/nixos/modules/services/web-apps/atlassian/jira.nix
-@@ -6,7 +6,7 @@ let
+@@ -131,14 +131,10 @@ in
+         };
+       };
  
-   cfg = config.services.jira;
- 
--  pkg = pkgs.atlassian-jira.override {
-+  pkg = pkgs.atlassian-jira.override (optionalAttrs cfg.sso.enable {
-     enableSSO = cfg.sso.enable;
-     crowdProperties = ''
-       application.name                        ${cfg.sso.applicationName}
-@@ -21,7 +21,7 @@ let
-       session.validationinterval              ${toString cfg.sso.validationInterval}
-       session.lastvalidation                  session.lastvalidation
-     '';
--  };
-+  });
- 
- in
- 
-@@ -183,14 +183,13 @@ in
-           ${pkg}/conf/server.xml.dist > ${cfg.home}/server.xml
-       '';
- 
--      script = "${pkg}/bin/start-jira.sh -fg";
--      stopScript  = "${pkg}/bin/stop-jira.sh";
--
-       serviceConfig = {
-         User = cfg.user;
-         Group = cfg.group;
-         PrivateTmp = true;
-         PermissionsStartOnly = true;
-+        ExecStart = "${pkg}/bin/start-jira.sh -fg";
-+        ExecStop = "${pkg}/bin/stop-jira.sh";
+-      jrePackage = let
+-        jreSwitch = unfree: free: if config.nixpkgs.config.allowUnfree or false then unfree else free;
+-      in mkOption {
++      jrePackage = mkOption {
+         type = types.package;
+-        default = jreSwitch pkgs.oraclejre8 pkgs.openjdk8.jre;
+-        defaultText = jreSwitch "pkgs.oraclejre8" "pkgs.openjdk8.jre";
+-        example = literalExample "pkgs.openjdk8.jre";
+-        description = "Java Runtime to use for JIRA. Note that Atlassian recommends the Oracle JRE.";
++        default = pkgs.oraclejre8;
++        description = "Note that Atlassian only support the Oracle JRE (JRASERVER-46152).";
        };
      };
    };
