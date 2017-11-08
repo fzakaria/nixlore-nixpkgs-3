@@ -1,15 +1,19 @@
-From: "djgoku" <djgoku@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.5.1 -> 1.5.2
-Date: Wed, 08 Nov 2017 03:35:32 +0000
-Message-ID: <31379.c342700810@nixpkgs.nixlore.dev>
-In-Reply-To: <31379@nixpkgs.nixlore.dev>
-References: <31379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netatalk: 3.1.7 -> 3.1.11
+Date: Wed, 08 Nov 2017 03:40:59 +0000
+Message-ID: <31377.c342701605@nixpkgs.nixlore.dev>
+In-Reply-To: <31377@nixpkgs.nixlore.dev>
+References: <31377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31379#issuecomment-342700810
-X-GitHub-Login: djgoku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31377#issuecomment-342701605
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it looks like this has already been merged in master, but this does add a comment on how to generate the sha256 for contributors in the future.
+> I've tested all the executable files in result/bin, and there are script files there that depend on python and perl using /usr/bin/env. I'm not sure if that's a problem or not, but it is the same situation as before this patch.
+
+This is fine for optional and almost useless programs, otherwise just add `python` or `perl` to the `nativeBuildInputs` and the default fixup phase will substitute them into scripts. If you don't need to run those scripts, we could merge this as is.
+
+You can also add yourself to `maintainers` to review changes to this package in the future (when we resume notifying maintainers).
