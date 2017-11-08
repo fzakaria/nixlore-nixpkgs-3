@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore (darwin): 2.0.3 -> 2.1
-Date: Tue, 07 Nov 2017 06:12:47 +0000
-Message-ID: <26297.c342386006@nixpkgs.nixlore.dev>
-In-Reply-To: <26297@nixpkgs.nixlore.dev>
-References: <26297@nixpkgs.nixlore.dev>
+Subject: Re: Cannot search beamPackages
+Date: Wed, 08 Nov 2017 09:59:38 +0000
+Message-ID: <26279.closed.1510135178@nixpkgs.nixlore.dev>
+In-Reply-To: <26279@nixpkgs.nixlore.dev>
+References: <26279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26297#issuecomment-342386006
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26279
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+Closed.
