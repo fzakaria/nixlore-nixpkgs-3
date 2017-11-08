@@ -1,25 +1,21 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "stanislav-brabec" <stanislav-brabec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaver-wps-t6x: 1.5.2 -> 1.6.3
-Date: Wed, 08 Nov 2017 17:55:33 +0000
-Message-ID: <31397.c342900523@nixpkgs.nixlore.dev>
-In-Reply-To: <31397@nixpkgs.nixlore.dev>
-References: <31397@nixpkgs.nixlore.dev>
+Subject: Re: All bzip2 src URLs are 404
+Date: Wed, 08 Nov 2017 17:56:29 +0000
+Message-ID: <31396.c342900842@nixpkgs.nixlore.dev>
+In-Reply-To: <31396@nixpkgs.nixlore.dev>
+References: <31396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31397#issuecomment-342900523
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31396#issuecomment-342900842
+X-GitHub-Login: stanislav-brabec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs
-```shell
-Result in /tmp/nox-review-_j6wgu5f
-total 4
-lrwxrwxrwx 1 demo users 64  8 nov.  18:48 result -> /nix/store/wcbrwimq0xkn79gpx77wmc65mg96b3mq-reaver-wps-t6x-1.6.3
+When I released the original bzip2 patches, I did not expect that upstream will ignore it and development will stop.
 
-$ /nix/store/wcbrwimq0xkn79gpx77wmc65mg96b3mq-reaver-wps-t6x-1.6.3/bin/reaver --help
-Reaver v1.6.3 WiFi Protected Setup Attack Tool
-Copyright (c) 2011, Tactical Network Solutions, Craig Heffner <cheffner@tacnetsol.com>
+Now it seems that it will forever remain only a downstream modification.
 
-```
+If it makes change for you, I can return old packages back to the top directory, and create new "for_upstream" tarball. It would be named 1.0.6.0.2.
+
+But some re-organization is required, as original for_downstream patches were not versioned.
