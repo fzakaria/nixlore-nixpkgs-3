@@ -1,32 +1,47 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: 0.2.0 -> 0.2.1
-Date: Wed, 08 Nov 2017 20:23:37 +0000
-Message-ID: <31409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: 0.2.0 -> 0.2.1
+Date: Wed, 08 Nov 2017 20:23:38 +0000
+Message-ID: <31409.patch.b736877a662c@nixpkgs.nixlore.dev>
+In-Reply-To: <31409@nixpkgs.nixlore.dev>
+References: <31409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31409/commits/b736877a662cd274c225731ba8fda426c3bbffaf
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/neovim/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31409
-base-commit: 33b0b5ed1dab27514e2b211508b710a8df16d764
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index dafd4e6f1204..ad14ec07cbd8 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -81,13 +81,13 @@ let
+ 
+   neovim = stdenv.mkDerivation rec {
+     name = "neovim-${version}";
+-    version = "0.2.0";
++    version = "0.2.1";
+ 
+     src = fetchFromGitHub {
+       owner = "neovim";
+       repo = "neovim";
+       rev = "v${version}";
+-      sha256 = "0fhjkgjwqqmzbfn9wk10l2vq9v74zkriz5j12b1rx0gdwzlfybn8";
++      sha256 = "19ppj0i59kk70j09gap6azm0jm4y95fr5fx7n9gx377y3xjs8h03";
+     };
+ 
+     enableParallelBuilding = true;
+@@ -163,7 +163,7 @@ let
+       # those contributions were copied from Vim (identified in the commit logs
+       # by the vim-patch token). See LICENSE for details."
+       license = with licenses; [ asl20 vim ];
+-      maintainers = with maintainers; [ manveru garbas ];
++      maintainers = with maintainers; [ manveru garbas rvolosatovs ];
+       platforms   = platforms.unix;
+     };
+   };
