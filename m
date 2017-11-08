@@ -1,17 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "djgoku" <djgoku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Semi-automated Emacs package updates
-Date: Wed, 08 Nov 2017 02:59:23 +0000
-Message-ID: <31334.c342695374@nixpkgs.nixlore.dev>
-In-Reply-To: <31334@nixpkgs.nixlore.dev>
-References: <31334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir: 1.5.1 -> 1.5.2
+Date: Wed, 08 Nov 2017 03:24:40 +0000
+Message-ID: <31379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31334#issuecomment-342695374
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31379
+X-GitHub-Login: djgoku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis Thank you for the reminder, I've merged it.
+###### Motivation for this change
 
-How do we test such updates to many emacs packages? Can we require everything provided by `emacsWithPackages`?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31379
+base-commit: 6b1161ebc01c094b578c1612da4a9721c700ec80
