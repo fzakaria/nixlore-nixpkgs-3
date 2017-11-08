@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Unextracted all cabal hashes
-Date: Wed, 08 Nov 2017 20:31:21 +0000
-Message-ID: <31333.c342949748@nixpkgs.nixlore.dev>
-In-Reply-To: <31333@nixpkgs.nixlore.dev>
-References: <31333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: get rid of invalid `buildPhases` argument
+Date: Wed, 08 Nov 2017 20:34:59 +0000
+Message-ID: <31390.c342950657@nixpkgs.nixlore.dev>
+In-Reply-To: <31390@nixpkgs.nixlore.dev>
+References: <31390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31333#issuecomment-342949748
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31390#issuecomment-342950657
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we remove that extra hook from fetchurl / fetchgit too?
+currently running `nox-review` on my machine.
+If everything works well I'll reword the commit history and then it should be ready to get merged...
