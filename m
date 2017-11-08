@@ -1,18 +1,37 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CODEOWNERS: exclude lib/maintainers.nix from the match?
-Date: Wed, 08 Nov 2017 17:15:12 +0000
-Message-ID: <31401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Wed, 08 Nov 2017 17:16:30 +0000
+Message-ID: <31150.c342888573@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31401
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-342888573
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra and @nbp are listed as code owners for `/lib`. That means they are requested for review whenever a new maintainer is added to the list. Last matching pattern is used, so if `/lib/maintainers.nix` is added on its own line without any users, this would be fixed.
+Currently buidling `carnix` fails for me:
 
-Feel free to close if this is intended.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31401
+```console
+$ nix-shell -p carnix
+trying https://crates.io/api/v1/crates/serde_derive/1.0.19/download
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  9825  100  9825    0     0   9825      0  0:00:01  0:00:01 --:--:-- 20092
+unpacking source archive /build/download
+do not know how to unpack source archive /build/download
+builder for '/nix/store/7rj67il1lkcvp06jyh8ccg17vff9pdpx-carnix-0.4.0.tar.gz.drv' failed with exit code 1
+cannot build derivation '/nix/store/gvc2wv9l64rwkwklx0wqgnipc1ncxlpi-rust_carnix-0.4.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/gvc2wv9l64rwkwklx0wqgnipc1ncxlpi-rust_carnix-0.4.0.drv' failed
+```
