@@ -1,43 +1,47 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] rzip: fix CVE-2017-8364
-Date: Thu, 09 Nov 2017 11:57:55 +0000
-Message-ID: <31437.patch.4b759a0011dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] redis: fix CVE-2017-15047
+Date: Thu, 09 Nov 2017 11:57:56 +0000
+Message-ID: <31437.patch.f8b53a70f1bc@nixpkgs.nixlore.dev>
 In-Reply-To: <31437@nixpkgs.nixlore.dev>
 References: <31437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31437/commits/4b759a0011dd91d921ccf5c379b7291535cfc280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31437/commits/f8b53a70f1bcc628f255830fccffe77ee469b68e
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix is based on work at [1] which upstream seems to have implemented as seen at [2].
+
+[1] https://github.com/antirez/redis/pull/4365
+[2] https://github.com/antirez/redis/commit/ffcf7d5ab1e98d84c28af9bea7be76c6737820ad
 ---
- pkgs/tools/compression/rzip/default.nix | 10 +++++++++-
+ pkgs/servers/nosql/redis/default.nix | 10 +++++++++-
  1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/compression/rzip/default.nix b/pkgs/tools/compression/rzip/default.nix
-index 2737966b83e5..ad1b80410419 100644
---- a/pkgs/tools/compression/rzip/default.nix
-+++ b/pkgs/tools/compression/rzip/default.nix
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 60f132799fcc..9ef0987d9b96 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
 @@ -1,4 +1,4 @@
--{stdenv, fetchurl, bzip2}:
-+{stdenv, fetchurl, fetchpatch, bzip2}:
+-{ stdenv, fetchurl, lua }:
++{ stdenv, fetchurl, fetchpatch, lua }:
  
- stdenv.mkDerivation {
-   name = "rzip-2.1";
-@@ -8,6 +8,14 @@ stdenv.mkDerivation {
+ stdenv.mkDerivation rec {
+   version = "4.0.2";
+@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
+     sha256 = "04s8cgvwjj1979s3hg8zkwc9pyn3jkjpz5zidp87kfcipifr385i";
    };
-   buildInputs = [ bzip2 ];
  
 +  patches = [
 +    (fetchpatch {
-+      name = "CVE-2017-8364-fill-buffer.patch";
-+      url = https://sources.debian.net/data/main/r/rzip/2.1-4.1/debian/patches/80-CVE-2017-8364-fill-buffer.patch;
-+      sha256 = "0jcjlx9ksdvxvjyxmyzscx9ar9992iy5icw0sc3n0p09qi4d6x1r";
++      name = "CVE-2017-15047.patch";
++      url = https://github.com/antirez/redis/commit/ffcf7d5ab1e98d84c28af9bea7be76c6737820ad.patch;
++      sha256 = "0cgx3lm0n7jxhsly8v9hdvy6vlamj3ck2jsid4fwyapz6907h64l";
 +    })
 +  ];
 +
-   meta = {
-     homepage = http://rzip.samba.org/;
-     description = "Compression program";
+   buildInputs = [ lua ];
+   makeFlags = "PREFIX=$(out)";
+ 
