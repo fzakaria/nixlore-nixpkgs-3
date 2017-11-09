@@ -1,150 +1,92 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] bintools-wrapper, cc-wrapper: Use propagatedBuildInputs to simplify setup hook
-Date: Thu, 09 Nov 2017 01:20:32 +0000
-Message-ID: <31414.patch.229eed32411b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] stdenv setup: Guard against dependency cycles
+Date: Thu, 09 Nov 2017 01:20:33 +0000
+Message-ID: <31414.patch.318997605cc5@nixpkgs.nixlore.dev>
 In-Reply-To: <31414@nixpkgs.nixlore.dev>
 References: <31414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31414/commits/229eed32411b2d680757df437073a818a080c0ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31414/commits/318997605cc53c63e810138964226fde17c1d5c9
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will affect the path, and anything else should be harmless. I do
-wonder why this is needed at all with the wrapper scripts doing their
-own PATHs however.
----
- .../build-support/bintools-wrapper/default.nix |  6 +++---
- .../bintools-wrapper/setup-hook.sh             | 15 ---------------
- pkgs/build-support/cc-wrapper/default.nix      |  8 +++-----
- pkgs/build-support/cc-wrapper/setup-hook.sh    | 18 ------------------
- 4 files changed, 6 insertions(+), 41 deletions(-)
+As of the last stdenv setup.hs commit, the package accumulation arrays
+now only contain *fully* processed packages, but if a package is a
+dependency of itself, it is only *partially* progressed when the
+function encounters it again. Normally, dependencies are entire
+derivations, ensuring the dependency graph is in fact acyclic, but it's
+perfectly possible to stuff two dependencies in the same derivation
+output such that each depends on each other.
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 0dcae204824d..cb3ffce7472b 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation {
+Maybe that's an absurd thing no one would do, but I wanted to be
+conservative introducing this change so I added a separate stack for
+partially visited packages, ensuring that we'd error out on encountering
+such a thing. If we actually find this is done intentionally, it would
+be easy to change behavior such that the package silently isn't
+traversed again.
+---
+ pkgs/stdenv/generic/setup.sh | 28 ++++++++++++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index bd43563fe576..66e206a8dc3c 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -315,7 +315,10 @@ runHook preHook
+ runHook addInputsHook
  
-   preferLocalBuild = true;
  
--  inherit bintools_bin libc_bin libc_dev libc_lib coreutils_bin;
-+  inherit libc_dev libc_lib coreutils_bin;
-   shell = getBin shell + shell.shellPath or "";
-   gnugrep_bin = if nativeTools then "" else gnugrep;
+-# Recursively find all build inputs.
++# Recursively find all build inputs, accumulating them with a
++# topological sort (i.e. total order respecting dependency partial
++# order).
++declare -a inProgressStack
+ findInputs() {
+     local pkg="$1"; shift
+     local var="$1"; shift
+@@ -325,13 +328,25 @@ findInputs() {
+     # nix-shell doesn't use impure bash. This should replace the O(n)
+     # case with an O(1) hash map lookup, assuming bash is implemented
+     # well :D.
+-    local varSlice="$var[*]"
++
+     # ${..-} to hack around old bash empty array problem
++
++    local varSlice="$var[*]"
+     case "${!varSlice-}" in
+         *" $pkg "*) return 0 ;;
+     esac
+     unset -v varSlice
  
-@@ -128,7 +128,7 @@ stdenv.mkDerivation {
++    case "${inProgressStack[@]-}" in
++        *" $pkg "*)
++            echo "(impure) cyclic dependency encountered: $pkg" >&2
++            exit 1
++            ;;
++    esac
++
++    # We are currently accumulating this package's deps, so push it to
++    # the stack.
++    inProgressStack+=("$pkg")
  
-       ldPath="${nativePrefix}/bin"
-     '' else ''
--      echo $bintools_bin > $out/nix-support/orig-bintools
-+      echo ${bintools_bin} > $out/nix-support/orig-bintools
+     if ! [ -e "$pkg" ]; then
+         echo "build input $pkg does not exist" >&2
+@@ -349,7 +364,16 @@ findInputs() {
+         done
+     done
  
-       ldPath="${bintools_bin}/bin"
-     ''
-@@ -164,7 +164,7 @@ stdenv.mkDerivation {
-       set +u
-     '';
++    # Mark it completely done
+     eval "$var"'+=("$pkg")'
++
++    # TODO(@Ericson2314): Use `${inProgressStack[-1]}` once Darwin nix-shell
++    # doesn't use impure bash.
++
++    # We are done processing this package's deps, so we can assert that it is
++    # top of the stack and pop it.
++    [[ "${inProgressStack[${#inProgressStack[@]} - 1]}" = "$pkg" ]]
++    unset "inProgressStack[${#inProgressStack[@]} - 1]"
+ }
  
--  propagatedBuildInputs = extraPackages;
-+  propagatedBuildInputs = [ bintools_bin libc_bin coreutils_bin ] ++ extraPackages;
- 
-   setupHook = ./setup-hook.sh;
- 
-diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-index 3818d70c8cfe..f27fe5fa2801 100644
---- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-@@ -32,21 +32,6 @@ fi
- 
- envHooks+=(bintoolsWrapper_addLDVars)
- 
--# shellcheck disable=SC2157
--if [ -n "@bintools_bin@" ]; then
--    appendToSearchPath _PATH @bintools_bin@/bin
--fi
--
--# shellcheck disable=SC2157
--if [ -n "@libc_bin@" ]; then
--    appendToSearchPath _PATH @libc_bin@/bin
--fi
--
--# shellcheck disable=SC2157
--if [ -n "@coreutils_bin@" ]; then
--    appendToSearchPath _PATH @coreutils_bin@/bin
--fi
--
- # Export tool environment variables so various build systems use the right ones.
- 
- export NIX_${role_pre}BINTOOLS=@out@
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 218e9f6b957f..ae445733585a 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -37,7 +37,6 @@ let
-   ccVersion = (builtins.parseDrvName cc.name).version;
-   ccName = (builtins.parseDrvName cc.name).name;
- 
--  libc_bin = if libc == null then null else getBin libc;
-   libc_dev = if libc == null then null else getDev libc;
-   libc_lib = if libc == null then null else getLib libc;
-   cc_solib = getLib cc;
-@@ -64,7 +63,6 @@ let
- in
- 
- # Ensure bintools matches
--assert libc_bin == bintools.libc_bin;
- assert libc_dev == bintools.libc_dev;
- assert libc_lib == bintools.libc_lib;
- assert nativeTools == bintools.nativeTools;
-@@ -78,8 +76,8 @@ stdenv.mkDerivation {
- 
-   preferLocalBuild = true;
- 
--  inherit cc libc_bin libc_dev libc_lib bintools coreutils_bin;
--  shell = getBin shell + stdenv.lib.optionalString (stdenv ? shellPath) stdenv.shellPath;
-+  inherit cc libc_dev libc_lib bintools coreutils_bin;
-+  shell = getBin shell + shell.shellPath or "";
-   gnugrep_bin = if nativeTools then "" else gnugrep;
- 
-   inherit targetPrefix infixSalt;
-@@ -201,7 +199,7 @@ stdenv.mkDerivation {
-       ln -s $ccPath/${targetPrefix}ghdl $out/bin/${targetPrefix}ghdl
-     '';
- 
--  propagatedBuildInputs = [ bintools ] ++ extraPackages;
-+  propagatedBuildInputs = [ cc coreutils_bin bintools ] ++ extraPackages;
- 
-   setupHook = ./setup-hook.sh;
- 
-diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
-index 3ec00d959f57..9bb0a77fb679 100644
---- a/pkgs/build-support/cc-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
-@@ -102,24 +102,6 @@ fi
- # dependencies.
- envHooks+=(ccWrapper_addCVars)
- 
--# Note 1: these come *after* $out in the PATH (see setup.sh).
--# Note 2: phase separation makes this look useless to shellcheck.
--
--# shellcheck disable=SC2157
--if [ -n "@cc@" ]; then
--    appendToSearchPath _PATH @cc@/bin
--fi
--
--# shellcheck disable=SC2157
--if [ -n "@libc_bin@" ]; then
--    appendToSearchPath _PATH @libc_bin@/bin
--fi
--
--# shellcheck disable=SC2157
--if [ -n "@coreutils_bin@" ]; then
--    appendToSearchPath _PATH @coreutils_bin@/bin
--fi
--
- # Export tool environment variables so various build systems use the right ones.
- 
- export NIX_${role_pre}CC=@out@
+ # Add package to the future PATH and run setup hooks
