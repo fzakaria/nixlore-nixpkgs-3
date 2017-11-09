@@ -1,56 +1,38 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Eli Flanagan" <eflanagan@innovu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] dnsmasq nixos: make sure it always runs
-Date: Thu, 09 Nov 2017 09:30:10 +0000
-Message-ID: <31427.patch.863beebaa979@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] apache-httpd: 2.4.28 -> 2.4.29
+Date: Thu, 09 Nov 2017 09:30:11 +0000
+Message-ID: <31427.patch.eff04a3180dd@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/863beebaa97943599b78ba9096c5fd1ad2a42cf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/eff04a3180dd17d4a37c1d29b848d9fd0049b3cd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default we only restart if the dnsmasq daemon fails but we introduce an
-option to always keep it running.
-
-(cherry picked from commit 0034f9e52c581e2f3dc924c3ff73630fae555024)
+(cherry picked from commit 5a07d169bfdcb6477a2bbe86cd84c8fc1a6f3d98)
 ---
- nixos/modules/services/networking/dnsmasq.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
-index fcf5aa5f175b..91a3e54474ac 100644
---- a/nixos/modules/services/networking/dnsmasq.nix
-+++ b/nixos/modules/services/networking/dnsmasq.nix
-@@ -55,6 +55,14 @@ in
-         '';
-       };
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index 93fe205a8f9d..25097a31416d 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
+ assert http2Support -> nghttp2 != null;
  
-+      alwaysKeepRunning = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          If enabled, systemd will always respawn dnsmasq even if shut down manually. The default, disabled, will only restart it on error.
-+        '';
-+      };
-+
-       extraConfig = mkOption {
-         type = types.lines;
-         default = "";
-@@ -101,10 +109,12 @@ in
-           BusName = "uk.org.thekelleys.dnsmasq";
-           ExecStart = "${dnsmasq}/bin/dnsmasq -k --enable-dbus --user=dnsmasq -C ${dnsmasqConf}";
-           ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-+          PrivateTmp = true;
-+          ProtectSystem = true;
-+          ProtectHome = true;
-+          Restart = if cfg.alwaysKeepRunning then "always" else "on-failure";
-         };
-         restartTriggers = [ config.environment.etc.hosts.source ];
-     };
--
+ stdenv.mkDerivation rec {
+-  version = "2.4.28";
++  version = "2.4.29";
+   name = "apache-httpd-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    sha256 = "c1197a3a62a4ab5c584ab89b249af38cf28b4adee9c0106b62999fd29f920666";
++    sha256 = "777753a5a25568a2a27428b2214980564bc1c38c1abf9ccc7630b639991f7f00";
    };
--
- }
+ 
+   # FIXME: -dev depends on -doc
