@@ -1,15 +1,33 @@
-From: "nixborg" <nixborg@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Stdenv setup: Process dependencies before dependents
-Date: Thu, 09 Nov 2017 08:44:15 +0000
-Message-ID: <31414.c343085691@nixpkgs.nixlore.dev>
-In-Reply-To: <31414@nixpkgs.nixlore.dev>
-References: <31414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vte-ng: 0.46.1.a -> 0.50.2.a
+Date: Thu, 09 Nov 2017 08:48:11 +0000
+Message-ID: <31424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31414#issuecomment-343085691
-X-GitHub-Login: nixborg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31424
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jobset created at https://hydra.mayflower.de/jobset/nixos/pr-31414
+###### Motivation for this change
+
+Update vte-ng to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31424
+base-commit: 1b1cc34020a09c740bf8263daa9cc07d8ae52424
