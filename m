@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kyren" <kyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk[release-17.09]: 2.16.6 -> 2.18.2
-Date: Thu, 09 Nov 2017 18:11:17 +0000
-Message-ID: <31407.c343241780@nixpkgs.nixlore.dev>
-In-Reply-To: <31407@nixpkgs.nixlore.dev>
-References: <31407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netatalk: 3.1.7 -> 3.1.11
+Date: Thu, 09 Nov 2017 18:11:19 +0000
+Message-ID: <31377.c343241792@nixpkgs.nixlore.dev>
+In-Reply-To: <31377@nixpkgs.nixlore.dev>
+References: <31377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31407#issuecomment-343241780
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31377#issuecomment-343241792
+X-GitHub-Login: kyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In particular, note that on 17.09 we already have webkitgtk 2.18.1.
+Thank you a lot for all the help and explanation, it all seems pretty reasonable and clear.
+
+I feel like instead of helping all I did was trigger the people who actually know what they're doing to come fix things for me, but I appreciate it all the same.
+
+I'm pretty sure I'm actually going to stick with nixos for real this time, so hopefully I'll get better at this as time goes on :)
