@@ -1,66 +1,36 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] botanUnstable: remove, unused
-Date: Thu, 09 Nov 2017 09:29:55 +0000
-Message-ID: <31427.patch.0c9068bbfec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] botan2: 2.0.1 -> 2.3.0 for CVE-2017-14737
+Date: Thu, 09 Nov 2017 09:29:56 +0000
+Message-ID: <31427.patch.8c4f37046307@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/0c9068bbfec7370b4267c79efdd7af75e000e75b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/8c4f370463072da63d5f9d8e150a7a85c05edda6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f5038535280c06d14ba4efa05b8bef94b3d385c)
+(cherry picked from commit acc8d160f0c8a4f7a7c6d8f3b6f5856ee735acbb)
 ---
- pkgs/development/libraries/botan/unstable.nix      |  9 ---------
- pkgs/development/libraries/botan/unstable.upstream | 10 ----------
- pkgs/top-level/all-packages.nix                    |  1 -
- 3 files changed, 20 deletions(-)
- delete mode 100644 pkgs/development/libraries/botan/unstable.nix
- delete mode 100644 pkgs/development/libraries/botan/unstable.upstream
+ pkgs/development/libraries/botan/2.0.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/botan/unstable.nix b/pkgs/development/libraries/botan/unstable.nix
-deleted file mode 100644
-index 6ae151dcc64c..000000000000
---- a/pkgs/development/libraries/botan/unstable.nix
-+++ /dev/null
-@@ -1,9 +0,0 @@
--{ callPackage, ... } @ args:
--
--callPackage ./generic.nix (args // {
--  baseVersion = "1.11";
--  revision = "34";
--  sha256 = "05hzffp0dxac7414a84z0fgv980cnfx55ch2y4vpg5nvin7m9bar";
--  openssl = null;
--  postPatch = "sed '1i#include <cmath>' -i src/tests/test_bigint.cpp";
--})
-diff --git a/pkgs/development/libraries/botan/unstable.upstream b/pkgs/development/libraries/botan/unstable.upstream
-deleted file mode 100644
-index c03bc7a6c3bd..000000000000
---- a/pkgs/development/libraries/botan/unstable.upstream
-+++ /dev/null
-@@ -1,10 +0,0 @@
--url http://botan.randombit.net/download.html
--version_link 'Botan-[0-9]+[.][0-9]+([.][0-9]+)?[.](tgz|tbz|tbz2|tar[.]bz2)$'
--ensure_version
--attribute_name botanUnstable
--do_overwrite(){
--  ensure_hash
--  set_var_value sha256 $CURRENT_HASH
--  set_var_value baseVersion ${CURRENT_VERSION%.*}
--  set_var_value revision ${CURRENT_VERSION##*.}
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e46c09cae701..3f9447df25f2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7751,7 +7751,6 @@ with pkgs;
+diff --git a/pkgs/development/libraries/botan/2.0.nix b/pkgs/development/libraries/botan/2.0.nix
+index 8d87f119157b..dec08d17177d 100644
+--- a/pkgs/development/libraries/botan/2.0.nix
++++ b/pkgs/development/libraries/botan/2.0.nix
+@@ -1,9 +1,9 @@
+ { callPackage, ... } @ args:
  
-   botan = callPackage ../development/libraries/botan { };
-   botan2 = callPackage ../development/libraries/botan/2.0.nix { };
--  botanUnstable = callPackage ../development/libraries/botan/unstable.nix { };
- 
-   box2d = callPackage ../development/libraries/box2d { };
- 
+ callPackage ./generic.nix (args // {
+-  baseVersion = "2.0";
+-  revision = "1";
+-  sha256 = "02sf6qghgs1lmprx715dnyll1rmqcjb9q6s50n20li8idlqysf51";
++  baseVersion = "2.3";
++  revision = "0";
++  sha256 = "0z6lwv28hxnfkhd4s03cb4cdm1621bsswc2h88z4qslqwpz71y9r";
+   postPatch = ''
+     sed -e 's@lang_flags "@&--std=c++11 @' -i src/build-data/cc/{gcc,clang}.txt
+   '';
