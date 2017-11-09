@@ -1,44 +1,49 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] prometheus-node-exporter: use mf fork with zfs fix
-Date: Thu, 09 Nov 2017 09:30:36 +0000
-Message-ID: <31427.patch.50d5656035cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python.pkgs: remove duplicate file mnemonic
+Date: Thu, 09 Nov 2017 09:30:37 +0000
+Message-ID: <31427.patch.7104c7eb04fb@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/50d5656035cbf8c0fe983357b8db813b1a175ca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/7104c7eb04fbbde358dbb5cb5d3124f2a7b9277d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/prometheus/node_exporter/pull/714.
----
- pkgs/servers/monitoring/prometheus/node-exporter.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+We already have pkgs/development/python-modules/mnemonic/default.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/node-exporter.nix b/pkgs/servers/monitoring/prometheus/node-exporter.nix
-index 046283d903fd..8bcc1ad3e652 100644
---- a/pkgs/servers/monitoring/prometheus/node-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/node-exporter.nix
-@@ -2,16 +2,16 @@
- 
- buildGoPackage rec {
-   name = "node_exporter-${version}";
--  version = "0.15.0";
--  rev = "v${version}";
-+  version = "0.15.0+zfs-fix";
-+  rev = "fix/zfs-uint64-stats";
- 
-   goPackagePath = "github.com/prometheus/node_exporter";
- 
-   src = fetchFromGitHub {
-     inherit rev;
--    owner = "prometheus";
-+    owner = "mayflower";
-     repo = "node_exporter";
--    sha256 = "0v1m6m9fmlw66s9v50y2rfr5kbpb9mxbwpcab4cmgcjs1y7wcn49";
-+    sha256 = "00gwr3zlbzj2gbpz59b1748p7xkzpv0rrc5afv2gqncc9pl2xgbl";
-   };
- 
-   preFixup = stdenv.lib.optionalString stdenv.isDarwin ''
+(cherry picked from commit 6667d021d5cc7e30e99acc2e1af6e63b82d7306f)
+---
+ pkgs/development/python-modules/mnemonic.nix | 21 --------------------
+ 1 file changed, 21 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/mnemonic.nix
+
+diff --git a/pkgs/development/python-modules/mnemonic.nix b/pkgs/development/python-modules/mnemonic.nix
+deleted file mode 100644
+index 9f71fdb8e741..000000000000
+--- a/pkgs/development/python-modules/mnemonic.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ lib, fetchurl, buildPythonPackage, pbkdf2 }:
+-
+-buildPythonPackage rec {
+-  pname = "mnemonic";
+-  version = "0.17";
+-  name = "${pname}-${version}";
+-
+-  src = fetchurl {
+-    url = "mirror://pypi/m/${pname}/${name}.tar.gz";
+-    sha256 = "1hq6xb47jagfqf65iwcrh0065mj3521d2mxmahg7vfraihqyqdjn";
+-  };
+-
+-  propagatedBuildInputs = [ pbkdf2 ];
+-
+-  meta = {
+-    description = "Implementation of Bitcoin BIP-0039";
+-    homepage = https://github.com/trezor/python-mnemonic;
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ np ];
+-  };
+-}
