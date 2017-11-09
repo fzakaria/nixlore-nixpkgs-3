@@ -1,31 +1,65 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rambox: add menu item
-Date: Thu, 09 Nov 2017 11:11:58 +0000
-Message-ID: <31434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rambox: add menu item
+Date: Thu, 09 Nov 2017 11:11:59 +0000
+Message-ID: <31434.patch.e9c42f246f84@nixpkgs.nixlore.dev>
+In-Reply-To: <31434@nixpkgs.nixlore.dev>
+References: <31434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31434/commits/e9c42f246f8475a029ec5146100b5e592744bb10
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/rambox/default.nix | 12 +++++++++++-
+ .../instant-messengers/rambox/sencha/bare.nix        |  2 ++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31434
-base-commit: fb7c7304b8b28dab89bb686996549cbd92b99d92
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+index 2e574fae8fa5..1523d16be56e 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, newScope, makeWrapper, electron, xdg_utils }:
++{ stdenv, newScope, makeWrapper, electron, xdg_utils, makeDesktopItem }:
+ 
+ let
+   callPackage = newScope self;
+@@ -7,6 +7,14 @@ let
+     rambox-bare = callPackage ./bare.nix {};
+     sencha = callPackage ./sencha {};
+   };
++  desktopItem = makeDesktopItem rec {
++    name = "Rambox";
++    exec = "rambox";
++    icon = "${self.rambox-bare}/resources/Icon.png";
++    desktopName = name;
++    genericName = "Rambox messenger";
++    categories = "Network;";
++  };
+ in
+ 
+ with self;
+@@ -22,5 +30,7 @@ stdenv.mkDerivation {
+     makeWrapper ${electron}/bin/electron $out/bin/rambox \
+       --add-flags "${rambox-bare} --without-update" \
+       --prefix PATH : ${xdg_utils}/bin
++    mkdir -p $out/share/applications
++    ln -s ${desktopItem}/share/applications/* $out/share/applications
+   '';
+ }
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/sencha/bare.nix b/pkgs/applications/networking/instant-messengers/rambox/sencha/bare.nix
+index 9b4a718ed23d..5f68e6d86295 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/sencha/bare.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/sencha/bare.nix
+@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     ./SenchaCmd*.sh -q -dir $out -varfile response.varfile
++    # disallow sencha writing into /nix/store/repo
++    echo "repo.local.dir=$TMP/repo" >> $out/sencha.cfg
+     rm $out/shell-wrapper.sh $out/Uninstaller
+   '';
+ 
