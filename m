@@ -1,37 +1,44 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] youtube-dl: 2017.10.01 -> 2017.10.20
-Date: Thu, 09 Nov 2017 09:29:41 +0000
-Message-ID: <31427.patch.bf3dbc2b385a@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] foomatic-filters: fix CVE-2015-8327 & CVE-2015-8560
+Date: Thu, 09 Nov 2017 09:29:42 +0000
+Message-ID: <31427.patch.e3a0684c813e@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/bf3dbc2b385a9fa85e63d536da312d410956de1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/e3a0684c813e454e10e5e5be6e911e8510ceb533
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1f2d1ac92b4be88fceb64b4a0eee4847ce987826)
+(cherry picked from commit 4b756e48738dc0775dacb6b97280a17799d66147)
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/drivers/foomatic-filters/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index dc5f6fb03c0c..ccedec968e4b 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -15,11 +15,11 @@ with stdenv.lib;
- buildPythonApplication rec {
+diff --git a/pkgs/misc/drivers/foomatic-filters/default.nix b/pkgs/misc/drivers/foomatic-filters/default.nix
+index bdba1eb7b817..95c32ebea843 100644
+--- a/pkgs/misc/drivers/foomatic-filters/default.nix
++++ b/pkgs/misc/drivers/foomatic-filters/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, perl, cups, dbus, enscript }:
++{ stdenv, fetchpatch, fetchurl, pkgconfig, perl, cups, dbus, enscript }:
  
-   name = "youtube-dl-${version}";
--  version = "2017.10.01";
-+  version = "2017.10.20";
+ stdenv.mkDerivation rec {
+   name = "foomatic-filters-4.0.17";
+@@ -10,6 +10,14 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
--    sha256 = "047zinsczn6c96fzkarlb29y7sjwyh84nxlpfpa6mi4rn090wkqb";
-+    sha256 = "0npr8b1xg1dylz717kfllw433h1y16251npzch48lchq69bhm4iy";
-   };
+   buildInputs = [ pkgconfig perl cups dbus enscript ];
  
-   nativeBuildInputs = [ makeWrapper ];
++  patches = [
++    # for CVE-2015-8327 & CVE-2015-8560
++    (fetchpatch {
++      url = "https://anonscm.debian.org/cgit/collab-maint/foomatic-filters.git/plain/debian/patches/0500-r7406_also_consider_the_back_tick_as_an_illegal_shell_escape_character.patch";
++      sha256 = "055nwi3sjf578nk40bqsch3wx8m2h65hdih0wmxflb6l0hwkq4p4";
++    })
++  ];
++
+   preConfigure =
+     ''
+       substituteInPlace foomaticrip.c --replace /bin/bash /bin/sh
