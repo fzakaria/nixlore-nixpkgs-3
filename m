@@ -1,48 +1,44 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] prometheus-node-exporter service: add disabledCollectors option
-Date: Thu, 09 Nov 2017 09:30:35 +0000
-Message-ID: <31427.patch.6fd5e1faca82@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] prometheus-node-exporter: use mf fork with zfs fix
+Date: Thu, 09 Nov 2017 09:30:36 +0000
+Message-ID: <31427.patch.50d5656035cb@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/6fd5e1faca8243c0f8ca1223f053ae0fa68d0dc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/50d5656035cbf8c0fe983357b8db813b1a175ca3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://github.com/prometheus/node_exporter/pull/714.
 ---
- .../services/monitoring/prometheus/node-exporter.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/servers/monitoring/prometheus/node-exporter.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/node-exporter.nix b/nixos/modules/services/monitoring/prometheus/node-exporter.nix
-index d464ec8a7f54..908483037d12 100644
---- a/nixos/modules/services/monitoring/prometheus/node-exporter.nix
-+++ b/nixos/modules/services/monitoring/prometheus/node-exporter.nix
-@@ -37,6 +37,15 @@ in {
-         '';
-       };
+diff --git a/pkgs/servers/monitoring/prometheus/node-exporter.nix b/pkgs/servers/monitoring/prometheus/node-exporter.nix
+index 046283d903fd..8bcc1ad3e652 100644
+--- a/pkgs/servers/monitoring/prometheus/node-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/node-exporter.nix
+@@ -2,16 +2,16 @@
  
-+      disabledCollectors = mkOption {
-+        type = types.listOf types.str;
-+        default = [];
-+        example = ''[ "timex" ]'';
-+        description = ''
-+          Collectors to disable which are enabled by default.
-+        '';
-+      };
-+
-       extraFlags = mkOption {
-         type = types.listOf types.str;
-         default = [];
-@@ -64,7 +73,8 @@ in {
-       wantedBy = [ "multi-user.target" ];
-       script = ''
-         exec ${pkgs.prometheus-node-exporter}/bin/node_exporter \
--          ${concatMapStrings (x: "--collector." + x + " ") cfg.enabledCollectors} \
-+          ${concatMapStringsSep " " (x: "--collector." + x) cfg.enabledCollectors} \
-+          ${concatMapStringsSep " " (x: "--no-collector." + x) cfg.disabledCollectors} \
-           --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-           ${concatStringsSep " \\\n  " cfg.extraFlags}
-       '';
+ buildGoPackage rec {
+   name = "node_exporter-${version}";
+-  version = "0.15.0";
+-  rev = "v${version}";
++  version = "0.15.0+zfs-fix";
++  rev = "fix/zfs-uint64-stats";
+ 
+   goPackagePath = "github.com/prometheus/node_exporter";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+-    owner = "prometheus";
++    owner = "mayflower";
+     repo = "node_exporter";
+-    sha256 = "0v1m6m9fmlw66s9v50y2rfr5kbpb9mxbwpcab4cmgcjs1y7wcn49";
++    sha256 = "00gwr3zlbzj2gbpz59b1748p7xkzpv0rrc5afv2gqncc9pl2xgbl";
+   };
+ 
+   preFixup = stdenv.lib.optionalString stdenv.isDarwin ''
