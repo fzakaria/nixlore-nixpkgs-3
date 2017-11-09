@@ -1,93 +1,39 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] lame: 3.99.5 -> 3.100 for multiple CVEs
-Date: Thu, 09 Nov 2017 09:29:47 +0000
-Message-ID: <31427.patch.f2ab2d607bee@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] cdrdao: does not build with lame 3.100
+Date: Thu, 09 Nov 2017 09:29:48 +0000
+Message-ID: <31427.patch.3381c614f127@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/f2ab2d607bee1597b1d94b07208db35f1ad90436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/3381c614f1271a32a189445dbac5a6c207587466
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2017-9410, CVE-2017-9411, CVE-2017-9412.
-
-(cherry picked from commit f269f319856f41ae562bf91a44e612d22f1e5f88)
+(cherry picked from commit 658335d6a88b623ab926dea99425e2716afa7f4e)
 ---
- pkgs/development/libraries/lame/default.nix   |  8 ++---
- pkgs/development/libraries/lame/gcc-4.9.patch | 33 -------------------
- 2 files changed, 3 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/development/libraries/lame/gcc-4.9.patch
+ pkgs/tools/cd-dvd/cdrdao/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/lame/default.nix b/pkgs/development/libraries/lame/default.nix
-index b324494faff7..8ad7cb95a5d7 100644
---- a/pkgs/development/libraries/lame/default.nix
-+++ b/pkgs/development/libraries/lame/default.nix
-@@ -23,15 +23,13 @@ in
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "lame-${version}";
--  version = "3.99.5";
-+  version = "3.100";
+diff --git a/pkgs/tools/cd-dvd/cdrdao/default.nix b/pkgs/tools/cd-dvd/cdrdao/default.nix
+index 95dd58a59b48..25d94593f5ef 100644
+--- a/pkgs/tools/cd-dvd/cdrdao/default.nix
++++ b/pkgs/tools/cd-dvd/cdrdao/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, lame, libvorbis, libmad, pkgconfig, libao}:
++{stdenv, fetchurl, libvorbis, libmad, pkgconfig, libao}:
  
-   src = fetchurl {
-     url = "mirror://sourceforge/lame/${name}.tar.gz";
--    sha256 = "1zr3kadv35ii6liia0bpfgxpag27xcivp571ybckpbz4b10nnd14";
-+    sha256 = "07nsn5sy3a8xbmw1bidxnsj5fj6kg9ai04icmqw40ybkp353dznx";
-   };
+ stdenv.mkDerivation {
+   name = "cdrdao-1.2.3";
+@@ -10,7 +10,8 @@ stdenv.mkDerivation {
  
--  patches = [ ./gcc-4.9.patch ];
--
-   outputs = [ "out" "lib" "doc" ]; # a small single header
-   outputMan = "out";
+   makeFlags = "RM=rm LN=ln MV=mv";
  
-@@ -61,7 +59,7 @@ stdenv.mkDerivation rec {
-     description = "A high quality MPEG Audio Layer III (MP3) encoder";
-     homepage    = http://lame.sourceforge.net;
-     license     = licenses.lgpl2;
--    maintainers = with maintainers; [ codyopel ];
-+    maintainers = with maintainers; [ codyopel fpletz ];
-     platforms   = platforms.all;
-   };
- }
-diff --git a/pkgs/development/libraries/lame/gcc-4.9.patch b/pkgs/development/libraries/lame/gcc-4.9.patch
-deleted file mode 100644
-index 59f8e00e4a8e..000000000000
---- a/pkgs/development/libraries/lame/gcc-4.9.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--fix sse optimizations build on 32-bit with gcc 4.9
--http://git.videolan.org/gitweb.cgi/vlc.git/?a=commit;h=351af417bae0d09bd5a3753d1237f03adf591933
--
--xmm_quantize_sub.c: In function 'init_xrpow_core_sse':
--xmm_quantize_sub.c:65:18: warning: SSE vector return without SSE enabled changes the ABI [-W
--psabi]
--     const __m128 vec_fabs_mask = _mm_loadu_ps(&fabs_mask._float[0]);
--                  ^
--In file included from xmm_quantize_sub.c:37:0:
--/usr/lib/gcc/i686-w64-mingw32/4.9.0/include/xmmintrin.h:933:1: error: inlining failed in call to always_inline '_mm_loadu_ps': target specific option mismatch
-- _mm_loadu_ps (float const *__P)
-- ^
--xmm_quantize_sub.c:65:18: error: called from here
--     const __m128 vec_fabs_mask = _mm_loadu_ps(&fabs_mask._float[0]);
--                  ^
----- lame/libmp3lame/vector/xmm_quantize_sub.c.orig	2014-06-08 12:16:19.455468042 -0700
--+++ lame/libmp3lame/vector/xmm_quantize_sub.c	2014-06-08 12:16:09.592356980 -0700
--@@ -35,6 +35,7 @@
-- #ifdef HAVE_XMMINTRIN_H
-- 
-- #include <xmmintrin.h>
--+#pragma GCC target("sse")
-- 
-- typedef union {
--     int32_t _i_32[4]; /* unions are initialized by its first member */
--@@ -124,6 +125,7 @@
-- }
-- 
-- 
--+#pragma GCC target("sse2")
-- void
-- fht_SSE2(FLOAT * fz, int n)
-- {
+-  buildInputs = [ lame libvorbis libmad pkgconfig libao ];
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ libvorbis libmad libao ];
+ 
+   hardeningDisable = [ "format" ];
+ 
