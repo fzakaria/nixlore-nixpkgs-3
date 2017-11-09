@@ -1,55 +1,46 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] radare2: 2.0.0 -> 2.0.1 (+ fix for CVE-2017-15385)
-Date: Thu, 09 Nov 2017 11:57:57 +0000
-Message-ID: <31437.patch.8312eaf11c68@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] qpdf: 6.0.0 -> 7.0.0 (fixes several CVEs)
+Date: Thu, 09 Nov 2017 11:57:58 +0000
+Message-ID: <31437.patch.b6fd7bfd040a@nixpkgs.nixlore.dev>
 In-Reply-To: <31437@nixpkgs.nixlore.dev>
 References: <31437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31437/commits/8312eaf11c688715f6ff2dd380c4393d19e69ccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31437/commits/b6fd7bfd040aeea0990a175c161a72d89b97281f
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes CVE-2017-11624,CVE-2017-11625,CVE-2017-11626,CVE-2017-11627,CVE-2017-12595,CVE-2017-9208,CVE-2017-9209,CVE-2017-9210
 ---
- .../development/tools/analysis/radare2/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/qpdf/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
-index 1754727bb364..9468842f0c4d 100644
---- a/pkgs/development/tools/analysis/radare2/default.nix
-+++ b/pkgs/development/tools/analysis/radare2/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchFromGitHub, fetchurl, pkgconfig, libusb, readline, libewf, perl, zlib, openssl,
-+{stdenv, fetchFromGitHub, fetchurl, fetchpatch, pkgconfig, libusb, readline, libewf, perl, zlib, openssl,
- gtk2 ? null, vte ? null, gtkdialog ? null,
- python ? null,
- ruby ? null,
-@@ -13,16 +13,24 @@ let
-   inherit (stdenv.lib) optional;
+diff --git a/pkgs/development/libraries/qpdf/default.nix b/pkgs/development/libraries/qpdf/default.nix
+index 4cd5fb0f6414..e53ad00cf7d5 100644
+--- a/pkgs/development/libraries/qpdf/default.nix
++++ b/pkgs/development/libraries/qpdf/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, fetchurl, pcre, zlib, perl }:
++{ stdenv, fetchurl, libjpeg, pcre, zlib, perl }:
+ 
+-let version = "6.0.0";
++let version = "7.0.0";
  in
  stdenv.mkDerivation rec {
--  version = "2.0.0";
-+  version = "2.0.1";
-   name = "radare2-${version}";
+   name = "qpdf-${version}";
  
-   src = fetchFromGitHub {
-     owner = "radare";
-     repo = "radare2";
-     rev = version;
--    sha256 = "1ahai9x6jc15wjzdbdkri3rc88ark2i5s8nv2pxcp0wwldvawlzi";
-+    sha256 = "031ndvinsypagpkdszxjq0hj91ijq9zx4dzk53sz7il7s3zn65c7";
+   src = fetchurl {
+     url = "mirror://sourceforge/qpdf/qpdf/${version}/${name}.tar.gz";
+-    sha256 = "0csj2p2gkxrc0rk8ykymlsdgfas96vzf1dip3y1x7z1q9plwgzd9";
++    sha256 = "0py6p27fx4qrwq9mvcybna42b0bdi359x38lzmggxl5a9khqvl7y";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2017-15385.patch";
-+      url = https://github.com/radare/radare2/commit/21a6f570ba33fa9f52f1bba87f07acc4e8c178f4.patch;
-+      sha256 = "19qg5j9yr5r62nrq2b6mscxsz0wyyfah2z5jz8dvj9kqxq186d43";
-+    })
-+  ];
-+
-   postPatch = let
-     cs_ver = "3.0.4"; # version from $sourceRoot/shlr/Makefile
-     capstone = fetchurl {
+   nativeBuildInputs = [ perl ];
+ 
+-  buildInputs = [ pcre zlib ];
++  buildInputs = [ pcre zlib libjpeg ];
+ 
+   postPatch = ''
+     patchShebangs qpdf/fix-qdf
