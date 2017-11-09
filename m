@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: append install_rpath via patchelf
-Date: Thu, 09 Nov 2017 11:51:36 +0000
-Message-ID: <31436.rc149940889@nixpkgs.nixlore.dev>
-In-Reply-To: <31436.patch.aebc2b8911ba@nixpkgs.nixlore.dev>
-References: <31436@nixpkgs.nixlore.dev> <31436.patch.aebc2b8911ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Atlassian modules fixes
+Date: Thu, 09 Nov 2017 11:52:07 +0000
+Message-ID: <31408.r75412873@nixpkgs.nixlore.dev>
+In-Reply-To: <31408@nixpkgs.nixlore.dev>
+References: <31408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31436#discussion_r149940889
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31408#pullrequestreview-75412873
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-> @@ -20,3 +20,13 @@ if [ -z "$dontUseMesonConfigure" -a -z "$configurePhase" ]; then
-> [...]
->      configurePhase=mesonConfigurePhase
->  fi
-> +
-> +mesonPreFixupPhase() {
-> +    for f in $(find . -name .nix-dont-strip); do
-> +	echo "Found $f, setting dontStrip"
-> +	export dontStrip=1
-> +	rm $f
+Approved.
 
-indentation mismatch (tabs vs spaces)
+Reviewed-by: orivej <orivej@users.noreply.github.com>
