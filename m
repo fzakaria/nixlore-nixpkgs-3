@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] Python language server provider
-Date: Thu, 09 Nov 2017 07:20:05 +0000
-Message-ID: <31180.c343068275@nixpkgs.nixlore.dev>
-In-Reply-To: <31180@nixpkgs.nixlore.dev>
-References: <31180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Store secrets in files rather than the store
+Date: Thu, 09 Nov 2017 07:25:14 +0000
+Message-ID: <31358.rc149882387@nixpkgs.nixlore.dev>
+In-Reply-To: <31358.rc149505917@nixpkgs.nixlore.dev>
+References: <31358@nixpkgs.nixlore.dev> <31358.rc149505917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31180#issuecomment-343068275
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r149882387
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I had pushed the clean version to the wrong branch. Fixed now.
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -598,21 +591,33 @@ in {
+> [...]
+>          ln -fs ${pkgs.writeText "config.yml" gitlabShellYml} "$GITLAB_SHELL_CONFIG_PATH"
+>          ln -fs ${cfg.packages.gitlab-shell}/hooks "$GITLAB_SHELL_HOOKS_PATH"
+>          ${cfg.packages.gitlab-shell}/bin/install
+>  
+>          if [ "${cfg.databaseHost}" = "127.0.0.1" ]; then
+>            if ! test -e "${cfg.statePath}/db-created"; then
+> -            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.databasePassword}'"
+> +            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '$DBPASSWORD'"
+
+It's not that weird. The single quotes' quotyness is quoted by the outer double quotes, so they are just literal single quote characters. :)
