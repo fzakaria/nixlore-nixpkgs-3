@@ -1,37 +1,37 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] mysql55: 5.5.57 -> 5.5.58
-Date: Thu, 09 Nov 2017 09:31:07 +0000
-Message-ID: <31427.patch.31fe38ce100d@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] mysql57: 5.7.19 -> 5.7.20
+Date: Thu, 09 Nov 2017 09:31:08 +0000
+Message-ID: <31427.patch.1a56798bf854@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/31fe38ce100d4289c12114e28f2bb928fa7c0516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/1a56798bf854a1f7b200add8fde5efb4f70b848c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61efe055e8f68615da96a449d27df1d3aa07fd72)
+(cherry picked from commit bbe660417b442ddfc6d2db76e8f60d478e806971)
 ---
- pkgs/servers/sql/mysql/5.5.x.nix | 4 ++--
+ pkgs/servers/sql/mysql/5.7.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/mysql/5.5.x.nix b/pkgs/servers/sql/mysql/5.5.x.nix
-index 6a85d956a0c2..28e7824cd423 100644
---- a/pkgs/servers/sql/mysql/5.5.x.nix
-+++ b/pkgs/servers/sql/mysql/5.5.x.nix
+diff --git a/pkgs/servers/sql/mysql/5.7.x.nix b/pkgs/servers/sql/mysql/5.7.x.nix
+index 5598a7926338..687993e0dc57 100644
+--- a/pkgs/servers/sql/mysql/5.7.x.nix
++++ b/pkgs/servers/sql/mysql/5.7.x.nix
 @@ -5,11 +5,11 @@
  
  stdenv.mkDerivation rec {
    name = "mysql-${version}";
--  version = "5.5.57";
-+  version = "5.5.58";
+-  version = "5.7.19";
++  version = "5.7.20";
  
    src = fetchurl {
-     url = "mirror://mysql/MySQL-5.5/${name}.tar.gz";
--    sha256 = "113kynpfj45fffr62xack2657pds8mkhsgg77zj94ksj3qrbvhn1";
-+    sha256 = "1f890376ld1qapl038sjh2ialdizys3sj96vfn4mqmb1ybx14scv";
+     url = "mirror://mysql/MySQL-5.7/${name}.tar.gz";
+-    sha256 = "1c8y54yk756179nx4dgg79dijmjdq5n8l057cnqsg70pjdpyfl9y";
++    sha256 = "11v4g3igigv3zvknv67qml8in6fjrbs2vnr3q6bg6f62nydm95sk";
    };
  
-   patches = if stdenv.isCygwin then [
+   preConfigure = stdenv.lib.optional stdenv.isDarwin ''
