@@ -1,37 +1,50 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] libextractor: 1.4 -> 1.6 (+ fixes multiple CVEs)
-Date: Thu, 09 Nov 2017 11:58:00 +0000
-Message-ID: <31437.patch.e0727bd73301@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] libexif: fix CVE-2017-7544
+Date: Thu, 09 Nov 2017 11:58:01 +0000
+Message-ID: <31437.patch.0b4e8b9e5c1b@nixpkgs.nixlore.dev>
 In-Reply-To: <31437@nixpkgs.nixlore.dev>
 References: <31437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31437/commits/e0727bd73301fa8cb3baf136a0ec12b9a62a506d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31437/commits/0b4e8b9e5c1bc35c3a87f58e48a64138cacb694a
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2017-15266,CVE-2017-15267,CVE-2017-15600,CVE-2017-15601,CVE-2017-15602,CVE-2017-15922
 ---
- pkgs/development/libraries/libextractor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libexif/default.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libextractor/default.nix b/pkgs/development/libraries/libextractor/default.nix
-index a6fb4ec515a8..81caa3e91acc 100644
---- a/pkgs/development/libraries/libextractor/default.nix
-+++ b/pkgs/development/libraries/libextractor/default.nix
-@@ -7,11 +7,11 @@ assert gtkSupport -> glib != null && gtk3 != null;
- assert videoSupport -> ffmpeg != null && libmpeg2 != null;
+diff --git a/pkgs/development/libraries/libexif/default.nix b/pkgs/development/libraries/libexif/default.nix
+index ebcba0fa1553..00b73d0b2a05 100644
+--- a/pkgs/development/libraries/libexif/default.nix
++++ b/pkgs/development/libraries/libexif/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, gettext }:
++{ stdenv, fetchurl, fetchpatch, gettext }:
  
  stdenv.mkDerivation rec {
--  name = "libextractor-1.4";
-+  name = "libextractor-1.6";
- 
-   src = fetchurl {
-     url = "mirror://gnu/libextractor/${name}.tar.gz";
--    sha256 = "0v7ns5jhsyp1wzvbaydfgxnva5zd63gkzm9djhckmam9liq824l4";
-+    sha256 = "17gnpgspdhfgcr27j8sn9105vb4lw22yqdrhic62l79q5v5avm16";
+   name = "libexif-0.6.21";
+@@ -8,6 +8,21 @@ stdenv.mkDerivation rec {
+     sha256 = "06nlsibr3ylfwp28w8f5466l6drgrnydgxrm4jmxzrmk5svaxk8n";
    };
  
-   preConfigure =
++  prePatch = let
++   patchName = "CVE-2017-7544.patch";
++   rawPatch = (fetchpatch {
++     name = "CVE-2017-7544.patch";
++     stripLen = 0;
++     url = https://sourceforge.net/p/libexif/bugs/_discuss/thread/fc394c4b/489a/attachment/xx.pat;
++     sha256 = "1qgk8hgnxr8d63jsc4vljxz9yg33mbml280dq4a6050rmk9wq4la";
++   });
++   in
++  ''
++    cp ${rawPatch} ${patchName}
++    sed -i 's|libexif/|${name}/libexif/|' ${patchName};
++    patches="${patchName}"
++  '';
++
+   buildInputs = [ gettext ];
+ 
+   meta = {
