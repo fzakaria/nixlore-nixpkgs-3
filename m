@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gitlab: Store secrets in files rather than the store
-Date: Thu, 09 Nov 2017 07:27:16 +0000
-Message-ID: <31358.rc149882651@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2017 07:29:16 +0000
+Message-ID: <31358.rc149882907@nixpkgs.nixlore.dev>
 In-Reply-To: <31358.rc149505917@nixpkgs.nixlore.dev>
 References: <31358@nixpkgs.nixlore.dev> <31358.rc149505917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r149882651
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r149882907
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.databasePassword}'"
 > +            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '$DBPASSWORD'"
 
-:-)
+[Section 3.1.2.3 of the bash manual](https://www.gnu.org/software/bash/manual/bash.html#Double-Quotes) on how double quotes work elaborates on this. :)
