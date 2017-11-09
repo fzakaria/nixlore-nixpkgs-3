@@ -1,59 +1,27 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.titlecase: init at 0.12.0
-Date: Thu, 09 Nov 2017 02:17:38 +0000
-Message-ID: <31415.patch.4603679bd23c@nixpkgs.nixlore.dev>
-In-Reply-To: <31415@nixpkgs.nixlore.dev>
-References: <31415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC] ns-3: init at 28.0
+Date: Thu, 09 Nov 2017 02:42:51 +0000
+Message-ID: <31346.rc149854989@nixpkgs.nixlore.dev>
+In-Reply-To: <31346.rc149330659@nixpkgs.nixlore.dev>
+References: <31346@nixpkgs.nixlore.dev> <31346.rc149330659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31415/commits/4603679bd23c3126b3cead097765557b0276a744
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31346#discussion_r149854989
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/titlecase/default.nix      | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/titlecase/default.nix
+> diff --git a/pkgs/development/libraries/science/networking/ns3/default.nix b/pkgs/development/libraries/science/networking/ns3/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +
+> +  buildInputs = lib.optionals generateBindings [ pkgs.castxml pygccxml ]
+> +    ++ stdenv.lib.optional withDoc [ doxygen graphviz imagemagick python ]
+> +    ++ stdenv.lib.optional withManual [ python.pkgs.sphinx dia tetex ghostscript
+> +   texlive.combined.scheme-medium ];
+> +
+> +  propagatedBuildInputs = with python.pythonPackages; with pkgs; [ gcc6 python ]
+> +    ++ stdenv.lib.optional withGsl [ gsl-bin libgsl2 libgsl ]
 
-diff --git a/pkgs/development/python-modules/titlecase/default.nix b/pkgs/development/python-modules/titlecase/default.nix
-new file mode 100644
-index 000000000000..d6929caf2bd3
---- /dev/null
-+++ b/pkgs/development/python-modules/titlecase/default.nix
-@@ -0,0 +1,21 @@
-+{buildPythonPackage, lib, nose, fetchPypi}:
-+
-+buildPythonPackage rec {
-+  pname = "titlecase";
-+  name = "${pname}-${version}";
-+  version = "0.12.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0486i99wf8ssa7sgn81fn6fv6i4rhhq6n751bc740b3hzfbpmpl4";
-+  };
-+
-+  checkInputs = [ nose ];
-+
-+  meta = {
-+    homepage = https://github.com/ppannuto/python-titlecase;
-+    description = "Python Port of John Gruber's titlecase.pl";
-+    license = lib.licenses.mit;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cf670a40c6cc..99ce12aa5798 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -23280,6 +23280,7 @@ EOF
-     };
-   };
- 
-+  titlecase = callPackage ../development/python-modules/titlecase { };
- 
-   tracing = buildPythonPackage rec {
-     name = "tracing-${version}";
+I asked on the channel and in fact it seems to just increase the wifi precision according to https://www.nsnam.org/wiki/Installation#Installation and not necessarily increase speed. I fixed the package names (locally), just gsl was enough
