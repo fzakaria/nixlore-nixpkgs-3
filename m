@@ -1,27 +1,32 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ChengCat" <ChengCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Store secrets in files rather than the store
-Date: Thu, 09 Nov 2017 07:29:16 +0000
-Message-ID: <31358.rc149882907@nixpkgs.nixlore.dev>
-In-Reply-To: <31358.rc149505917@nixpkgs.nixlore.dev>
-References: <31358@nixpkgs.nixlore.dev> <31358.rc149505917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vista-fonts-chs: init at 1
+Date: Thu, 09 Nov 2017 07:30:19 +0000
+Message-ID: <31420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r149882907
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31420
+X-GitHub-Login: ChengCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -598,21 +591,33 @@ in {
-> [...]
->          ln -fs ${pkgs.writeText "config.yml" gitlabShellYml} "$GITLAB_SHELL_CONFIG_PATH"
->          ln -fs ${cfg.packages.gitlab-shell}/hooks "$GITLAB_SHELL_HOOKS_PATH"
->          ${cfg.packages.gitlab-shell}/bin/install
->  
->          if [ "${cfg.databaseHost}" = "127.0.0.1" ]; then
->            if ! test -e "${cfg.statePath}/db-created"; then
-> -            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.databasePassword}'"
-> +            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '$DBPASSWORD'"
+###### Motivation for this change
+Add fonts for Simplified Chinese.
 
-[Section 3.1.2.3 of the bash manual](https://www.gnu.org/software/bash/manual/bash.html#Double-Quotes) on how double quotes work elaborates on this. :)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31420
+base-commit: eb85eb5c738701f7c2b0ce32250d09bf0ff00325
