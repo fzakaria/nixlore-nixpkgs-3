@@ -1,38 +1,37 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] partclone: 0.2.89 -> 0.3.11 (fixes CVE-2017-6596)
-Date: Thu, 09 Nov 2017 11:57:59 +0000
-Message-ID: <31437.patch.8c8f8472439a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] libextractor: 1.4 -> 1.6 (+ fixes multiple CVEs)
+Date: Thu, 09 Nov 2017 11:58:00 +0000
+Message-ID: <31437.patch.e0727bd73301@nixpkgs.nixlore.dev>
 In-Reply-To: <31437@nixpkgs.nixlore.dev>
 References: <31437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31437/commits/8c8f8472439aa054c6c5646c1750bf01e1078d5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31437/commits/e0727bd73301fa8cb3baf136a0ec12b9a62a506d
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes CVE-2017-15266,CVE-2017-15267,CVE-2017-15600,CVE-2017-15601,CVE-2017-15602,CVE-2017-15922
 ---
- pkgs/tools/backup/partclone/default.nix | 4 ++--
+ pkgs/development/libraries/libextractor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/backup/partclone/default.nix b/pkgs/tools/backup/partclone/default.nix
-index 54756a29cd6d..90fa8eaa0e06 100644
---- a/pkgs/tools/backup/partclone/default.nix
-+++ b/pkgs/tools/backup/partclone/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/libraries/libextractor/default.nix b/pkgs/development/libraries/libextractor/default.nix
+index a6fb4ec515a8..81caa3e91acc 100644
+--- a/pkgs/development/libraries/libextractor/default.nix
++++ b/pkgs/development/libraries/libextractor/default.nix
+@@ -7,11 +7,11 @@ assert gtkSupport -> glib != null && gtk3 != null;
+ assert videoSupport -> ffmpeg != null && libmpeg2 != null;
  
  stdenv.mkDerivation rec {
-   name = "partclone-${version}";
--  version = "0.2.89";
-+  version = "0.3.11";
+-  name = "libextractor-1.4";
++  name = "libextractor-1.6";
  
-   src = fetchFromGitHub {
-     owner = "Thomas-Tsai";
-     repo = "partclone";
-     rev = version;
--    sha256 = "0gw47pchqshhm00yf34qgxh6bh2jfryv0sm7ghwn77bv5gzwr481";
-+    sha256 = "1gw47pchqshhm00yf34qgxh6bh2jfryv0sm7ghwn77bv5gzwr481";
+   src = fetchurl {
+     url = "mirror://gnu/libextractor/${name}.tar.gz";
+-    sha256 = "0v7ns5jhsyp1wzvbaydfgxnva5zd63gkzm9djhckmam9liq824l4";
++    sha256 = "17gnpgspdhfgcr27j8sn9105vb4lw22yqdrhic62l79q5v5avm16";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   preConfigure =
