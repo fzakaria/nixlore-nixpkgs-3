@@ -1,36 +1,34 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] botan2: 2.0.1 -> 2.3.0 for CVE-2017-14737
-Date: Thu, 09 Nov 2017 09:29:56 +0000
-Message-ID: <31427.patch.8c4f37046307@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] botan: 1.10.15 -> 1.10.17 for CVE-2017-14737
+Date: Thu, 09 Nov 2017 09:29:57 +0000
+Message-ID: <31427.patch.af83138b60c3@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/8c4f370463072da63d5f9d8e150a7a85c05edda6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/af83138b60c3f51ef63bc8b9af5ff69862aaaaa4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit acc8d160f0c8a4f7a7c6d8f3b6f5856ee735acbb)
+(cherry picked from commit d72ae07c24bbeaccb0b959f539dafdd39bfad60b)
 ---
- pkgs/development/libraries/botan/2.0.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/botan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/botan/2.0.nix b/pkgs/development/libraries/botan/2.0.nix
-index 8d87f119157b..dec08d17177d 100644
---- a/pkgs/development/libraries/botan/2.0.nix
-+++ b/pkgs/development/libraries/botan/2.0.nix
-@@ -1,9 +1,9 @@
- { callPackage, ... } @ args:
+diff --git a/pkgs/development/libraries/botan/default.nix b/pkgs/development/libraries/botan/default.nix
+index f2971cc47bef..04652aa013aa 100644
+--- a/pkgs/development/libraries/botan/default.nix
++++ b/pkgs/development/libraries/botan/default.nix
+@@ -2,8 +2,8 @@
  
  callPackage ./generic.nix (args // {
--  baseVersion = "2.0";
--  revision = "1";
--  sha256 = "02sf6qghgs1lmprx715dnyll1rmqcjb9q6s50n20li8idlqysf51";
-+  baseVersion = "2.3";
-+  revision = "0";
-+  sha256 = "0z6lwv28hxnfkhd4s03cb4cdm1621bsswc2h88z4qslqwpz71y9r";
+   baseVersion = "1.10";
+-  revision = "15";
+-  sha256 = "1zkhmggzxjla2iwaiyrx5161yxckrzszmy9yghjlpnhg8zyqzk60";
++  revision = "17";
++  sha256 = "04rnha712dd3sdb2q7k2yw45sf405jyigk7yrjfr6bwd9fvgyiv8";
+   extraConfigureFlags = "--with-gnump";
    postPatch = ''
      sed -e 's@lang_flags "@&--std=c++11 @' -i src/build-data/cc/{gcc,clang}.txt
-   '';
