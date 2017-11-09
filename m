@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build chromium with clang
-Date: Wed, 08 Nov 2017 23:06:19 +0000
-Message-ID: <28822.c342991670@nixpkgs.nixlore.dev>
-In-Reply-To: <28822@nixpkgs.nixlore.dev>
-References: <28822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extension-ms-vscode-cpptools: Init at 0.12.3
+Date: Thu, 09 Nov 2017 02:01:08 +0000
+Message-ID: <28782.c343023544@nixpkgs.nixlore.dev>
+In-Reply-To: <28782@nixpkgs.nixlore.dev>
+References: <28782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28822#issuecomment-342991670
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28782#issuecomment-343023544
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think system clang could be used with this method: https://chromium.googlesource.com/chromium/src/+/lkcr/docs/clang.md#using-a-custom-clang-binary
+No trouble. Thanks for the merge.
