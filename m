@@ -1,12 +1,12 @@
 From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ebook2cw: init at 0.8.2
-Date: Thu, 09 Nov 2017 14:14:02 +0000
-Message-ID: <31416.rc149971688@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2017 14:15:05 +0000
+Message-ID: <31416.rc149971943@nixpkgs.nixlore.dev>
 In-Reply-To: <31416.rc149961139@nixpkgs.nixlore.dev>
 References: <31416@nixpkgs.nixlore.dev> <31416.rc149961139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31416#discussion_r149971688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31416#discussion_r149971943
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +-	char configfile[1025];
 > ++	char configfile[2048];
 
-Upstream says it's fixed in trunk, but that a new version won't be cut for several weeks.
-
-Would it be better to switch from the release version (0.8.2) to a SVN revision number and drop the patch, or leave as-is and wait for a new release?
+Never mind -- we can't switch to an SVN revision number until #31441 is fixed.
