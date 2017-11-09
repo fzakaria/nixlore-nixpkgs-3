@@ -1,17 +1,27 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] armv7l-linux: add a beagleboard.org kernel + platform.
-Date: Thu, 09 Nov 2017 07:25:34 +0000
-Message-ID: <31110.c343069237@nixpkgs.nixlore.dev>
-In-Reply-To: <31110@nixpkgs.nixlore.dev>
-References: <31110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Store secrets in files rather than the store
+Date: Thu, 09 Nov 2017 07:27:16 +0000
+Message-ID: <31358.rc149882651@nixpkgs.nixlore.dev>
+In-Reply-To: <31358.rc149505917@nixpkgs.nixlore.dev>
+References: <31358@nixpkgs.nixlore.dev> <31358.rc149505917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31110#issuecomment-343069237
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r149882651
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I made the suggested fixes, including updating the existing `beaglebone` platform so that it depends on the `linux_beagleboard` kernel by way of the `bb.org_defconfig`.
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -598,21 +591,33 @@ in {
+> [...]
+>          ln -fs ${pkgs.writeText "config.yml" gitlabShellYml} "$GITLAB_SHELL_CONFIG_PATH"
+>          ln -fs ${cfg.packages.gitlab-shell}/hooks "$GITLAB_SHELL_HOOKS_PATH"
+>          ${cfg.packages.gitlab-shell}/bin/install
+>  
+>          if [ "${cfg.databaseHost}" = "127.0.0.1" ]; then
+>            if ! test -e "${cfg.statePath}/db-created"; then
+> -            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.databasePassword}'"
+> +            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '$DBPASSWORD'"
 
-I normally don't need to amend a PR, so I just pushed the changes on top of the original ones, which makes this kind of messy; but I think you all can fix that on your end when you merge it, right? Or do I need to rebase?
+:-)
