@@ -1,31 +1,31 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] webkitgtk: fix evaluation
-Date: Thu, 09 Nov 2017 09:30:02 +0000
-Message-ID: <31427.patch.4ed502884753@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] webkitgtk: fix path
+Date: Thu, 09 Nov 2017 09:30:03 +0000
+Message-ID: <31427.patch.9c9a92a5ba95@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/4ed502884753a2a319bbc5d795c77378b552e3c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/9c9a92a5ba95aa68e4908e76aa5930f5bb18c426
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0bb7a1b82ac8d5597619eabcb43ec4f12eb457f4)
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ca33639e579..95cc7b6cde54 100644
+index f4f7b81153d0..4f8ccf169a62 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17105,7 +17105,6 @@ with pkgs;
-     gconf = gnome2.GConf;
-     inherit (gnome2) libglade scrollkeeper;
-     gtkhtml = gnome2.gtkhtml4;
--    webkitgtk = webkitgtk217x;
-     python = python27;
+@@ -10928,7 +10928,7 @@ with pkgs;
+     inherit (darwin) libobjc;
    };
  
+-  webkitgtk218x = callPackage ../development/libraries/webkitgtk/2.16.nix {
++  webkitgtk218x = callPackage ../development/libraries/webkitgtk/2.18.nix {
+     harfbuzz = harfbuzz-icu;
+     inherit (gst_all_1) gst-plugins-base gst-plugins-bad;
+   };
