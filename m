@@ -1,41 +1,44 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] prometheus: 1.7.2 -> 1.8.1
-Date: Thu, 09 Nov 2017 09:29:53 +0000
-Message-ID: <31427.patch.009a385599c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] SDL_image: add patch to fix CVE-2017-2887
+Date: Thu, 09 Nov 2017 09:29:54 +0000
+Message-ID: <31427.patch.86caefb0bbcd@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/009a385599c2c53e3d9965bb40d89e2b782ba71b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/86caefb0bbcd23265462c4109f3d3cb8e01c1bb1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 422fd6a2aa5f346e43090cacb846214cb005d2e5)
+(cherry picked from commit a203fd2a57e828bcf567928ff41361fc52bc8e9b)
 ---
- pkgs/servers/monitoring/prometheus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/SDL_image/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index 08ee6b4e88a3..46c02c6bb95d 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/libraries/SDL_image/default.nix b/pkgs/development/libraries/SDL_image/default.nix
+index 62af47807cc2..55a4058fe56d 100644
+--- a/pkgs/development/libraries/SDL_image/default.nix
++++ b/pkgs/development/libraries/SDL_image/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, SDL, libpng, libjpeg, libtiff, libungif, libXpm }:
++{ stdenv, fetchurl, fetchpatch, SDL, libpng, libjpeg, libtiff, libungif, libXpm }:
  
- buildGoPackage rec {
-   name = "prometheus-${version}";
--  version = "1.7.2";
-+  version = "1.8.1";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/prometheus/prometheus";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "prometheus";
-     repo = "prometheus";
--    sha256 = "0a2qlcx4p6mwgff9hc2h3sm1glh6syb38jfxabsx2clmj0gq2dq1";
-+    sha256 = "07xvpjhhxc0r73qfmkvf94zhv19zv76privw6blg35k5nxcnj7j4";
+ stdenv.mkDerivation rec {
+   name = "SDL_image-${version}";
+@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
+     sha256 = "16an9slbb8ci7d89wakkmyfvp7c0cval8xw4hkg0842nhhlp540b";
    };
  
-   docheck = true;
++  patches = [
++    (fetchpatch {
++      name = "CVE-2017-2887";
++      url = "https://hg.libsdl.org/SDL_image/raw-diff/318484db0705/IMG_xcf.c";
++      sha256 = "140dyszz9hkpgwjdiwp1b7jdd8f8l5d862xdaf3ml4cimga1h5kv";
++    })
++  ];
++
+   buildInputs = [ SDL libpng libjpeg libtiff libungif libXpm ];
+ 
+   meta = with stdenv.lib; {
