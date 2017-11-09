@@ -1,12 +1,12 @@
 From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ebook2cw: init at 0.8.2
-Date: Thu, 09 Nov 2017 14:01:26 +0000
-Message-ID: <31416.rc149968399@nixpkgs.nixlore.dev>
-In-Reply-To: <31416.rc149957644@nixpkgs.nixlore.dev>
-References: <31416@nixpkgs.nixlore.dev> <31416.rc149957644@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2017 14:04:17 +0000
+Message-ID: <31416.rc149969110@nixpkgs.nixlore.dev>
+In-Reply-To: <31416.rc149857708@nixpkgs.nixlore.dev>
+References: <31416@nixpkgs.nixlore.dev> <31416.rc149857708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31416#discussion_r149968399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31416#discussion_r149969110
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,35 @@
 > [...]
 > +
-> +  src = fetchurl {
-> +    url = "http://fkurz.net/ham/ebook2cw/${name}.tar.gz";
-> +    sha256 = "0n2p1i8cnnl2y3cdw8knx1vvs39sid45fr59p6f4vrprmb37l9yq";
-> +  };
+> +  makeFlags = [ "DESTDIR=$(out)" ];
 > +
-> +# TODO: Use SVN once fetchsvn stops stripping the trailing slash,
-> +# otherwise we get a build failure due to a redirect cycle.
+> +  meta = with stdenv.lib; {
+> +    description = "Convert ebooks to Morse MP3s/OGGs";
+> +    homepage = http://fkurz.net/ham/ebook2cw.html;
+> +    license = licenses.gpl2;
+> +    platforms = platforms.linux;
 
-I will add one.
+👍
