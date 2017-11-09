@@ -1,45 +1,37 @@
-From: "Matthieu Coudron" <coudron@iij.ad.jp>
+From: "James Earl Douglas" <james@earldouglas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] msmtp: compiles with keyring support by default (#30584)
-Date: Thu, 09 Nov 2017 09:30:12 +0000
-Message-ID: <31427.patch.bf0b2afef405@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] jenkins: 2.85 -> 2.86
+Date: Thu, 09 Nov 2017 09:30:13 +0000
+Message-ID: <31427.patch.ddd5cb882f75@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/bf0b2afef405c301c5f9fe2381cfc36abee51ac7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/ddd5cb882f7550bf79e6a889de844d761d36a3bd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* msmtp: compiles with keyring support by default
-
-As it is recommended by msmtp http://msmtp.sourceforge.net/doc/msmtp.html#Authentication
-
-(cherry picked from commit cd4df565ef77e40eddc98e2d6343ca83b109b358)
+(cherry picked from commit 2c39cb9f40c397576ee61c1f8f922eff80707ce0)
 ---
- pkgs/applications/networking/msmtp/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-index 85e5abdc9b6e..1a409fc885a2 100644
---- a/pkgs/applications/networking/msmtp/default.nix
-+++ b/pkgs/applications/networking/msmtp/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, lib, fetchurl, autoreconfHook, pkgconfig
- , openssl, netcat-gnu, gnutls, gsasl, libidn, Security
-+, withKeyring ? true, libsecret ? null
- , systemd ? null }:
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index 1c5950a04c27..de0321109d7d 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -2,11 +2,11 @@
  
- let
-@@ -20,7 +21,9 @@ in stdenv.mkDerivation rec {
-   ];
+ stdenv.mkDerivation rec {
+   name = "jenkins-${version}";
+-  version = "2.85";
++  version = "2.86";
  
-   buildInputs = [ openssl gnutls gsasl libidn ]
--    ++ stdenv.lib.optional stdenv.isDarwin Security;
-+    ++ stdenv.lib.optional stdenv.isDarwin Security
-+    ++ stdenv.lib.optional withKeyring libsecret;
-+
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   src = fetchurl {
+     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
+-    sha256 = "0z8rv6fxsvnw71f8s711n9s60r8jd43bigy9rqz5805k3xa68whr";
++    sha256 = "198fcj2wkz8qxawk3mq29kwl51pxlbd7ivndcpvdvg42g0caqyi0";
+   };
  
-   configureFlags =
+   buildCommand = ''
