@@ -1,46 +1,38 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] qpdf: 6.0.0 -> 7.0.0 (fixes several CVEs)
-Date: Thu, 09 Nov 2017 11:57:58 +0000
-Message-ID: <31437.patch.b6fd7bfd040a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] partclone: 0.2.89 -> 0.3.11 (fixes CVE-2017-6596)
+Date: Thu, 09 Nov 2017 11:57:59 +0000
+Message-ID: <31437.patch.8c8f8472439a@nixpkgs.nixlore.dev>
 In-Reply-To: <31437@nixpkgs.nixlore.dev>
 References: <31437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31437/commits/b6fd7bfd040aeea0990a175c161a72d89b97281f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31437/commits/8c8f8472439aa054c6c5646c1750bf01e1078d5a
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2017-11624,CVE-2017-11625,CVE-2017-11626,CVE-2017-11627,CVE-2017-12595,CVE-2017-9208,CVE-2017-9209,CVE-2017-9210
 ---
- pkgs/development/libraries/qpdf/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/backup/partclone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qpdf/default.nix b/pkgs/development/libraries/qpdf/default.nix
-index 4cd5fb0f6414..e53ad00cf7d5 100644
---- a/pkgs/development/libraries/qpdf/default.nix
-+++ b/pkgs/development/libraries/qpdf/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv, fetchurl, pcre, zlib, perl }:
-+{ stdenv, fetchurl, libjpeg, pcre, zlib, perl }:
+diff --git a/pkgs/tools/backup/partclone/default.nix b/pkgs/tools/backup/partclone/default.nix
+index 54756a29cd6d..90fa8eaa0e06 100644
+--- a/pkgs/tools/backup/partclone/default.nix
++++ b/pkgs/tools/backup/partclone/default.nix
+@@ -4,13 +4,13 @@
  
--let version = "6.0.0";
-+let version = "7.0.0";
- in
  stdenv.mkDerivation rec {
-   name = "qpdf-${version}";
+   name = "partclone-${version}";
+-  version = "0.2.89";
++  version = "0.3.11";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/qpdf/qpdf/${version}/${name}.tar.gz";
--    sha256 = "0csj2p2gkxrc0rk8ykymlsdgfas96vzf1dip3y1x7z1q9plwgzd9";
-+    sha256 = "0py6p27fx4qrwq9mvcybna42b0bdi359x38lzmggxl5a9khqvl7y";
+   src = fetchFromGitHub {
+     owner = "Thomas-Tsai";
+     repo = "partclone";
+     rev = version;
+-    sha256 = "0gw47pchqshhm00yf34qgxh6bh2jfryv0sm7ghwn77bv5gzwr481";
++    sha256 = "1gw47pchqshhm00yf34qgxh6bh2jfryv0sm7ghwn77bv5gzwr481";
    };
  
-   nativeBuildInputs = [ perl ];
- 
--  buildInputs = [ pcre zlib ];
-+  buildInputs = [ pcre zlib libjpeg ];
- 
-   postPatch = ''
-     patchShebangs qpdf/fix-qdf
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
