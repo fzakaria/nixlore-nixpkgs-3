@@ -1,27 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: append install_rpath via patchelf
-Date: Thu, 09 Nov 2017 11:59:59 +0000
-Message-ID: <31436.rc149942752@nixpkgs.nixlore.dev>
-In-Reply-To: <31436.rc149940889@nixpkgs.nixlore.dev>
-References: <31436@nixpkgs.nixlore.dev> <31436.rc149940889@nixpkgs.nixlore.dev>
+Subject: Re: currently c2hs can't cope with glibc-2.26
+Date: Thu, 09 Nov 2017 12:12:37 +0000
+Message-ID: <31433.c343136697@nixpkgs.nixlore.dev>
+In-Reply-To: <31433@nixpkgs.nixlore.dev>
+References: <31433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31436#discussion_r149942752
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31433#issuecomment-343136697
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-> @@ -20,3 +20,13 @@ if [ -z "$dontUseMesonConfigure" -a -z "$configurePhase" ]; then
-> [...]
->      configurePhase=mesonConfigurePhase
->  fi
-> +
-> +mesonPreFixupPhase() {
-> +    for f in $(find . -name .nix-dont-strip); do
-> +	echo "Found $f, setting dontStrip"
-> +	export dontStrip=1
-> +	rm $f
-
-Can't get Emacs to indent shell scripts properly...
+dupe of https://github.com/NixOS/nixpkgs/issues/31411
