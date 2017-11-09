@@ -1,37 +1,31 @@
 From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] powerdns: 4.0.3 -> 4.0.4
-Date: Thu, 09 Nov 2017 09:30:30 +0000
-Message-ID: <31427.patch.44c90f1ec253@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] powerdns: remove nhooyr as maintainer
+Date: Thu, 09 Nov 2017 09:30:31 +0000
+Message-ID: <31427.patch.e7caea717f5a@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/44c90f1ec253567a89bbbf68eb5c0c29529d73c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/e7caea717f5a2a977b100eda97f76297f495d18c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8bd1580d1a53217770e98232ba5b75aa04c1efc2)
+(cherry picked from commit c9da6d37e933b5440f007ea82f735c450c7aee73)
 ---
- pkgs/servers/dns/powerdns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/dns/powerdns/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
-index bcbb6bb120ef..0810629bfea1 100644
+index 0810629bfea1..98fb067dc28b 100644
 --- a/pkgs/servers/dns/powerdns/default.nix
 +++ b/pkgs/servers/dns/powerdns/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "powerdns-${version}";
--  version = "4.0.3";
-+  version = "4.0.4";
- 
-   src = fetchurl {
-     url = "http://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
--    sha256 = "10p2m2zbydbd5xjdgf8z4zgvl8diyb4k3bq1hzsl32r71daj3yk0";
-+    sha256 = "0qypns1iqlrc5d3iwabrsi1vpb0yffy36chsb1zpqiv9vs4snx6r";
+@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     # cannot find postgresql libs on macos x
+     license = licenses.gpl2;
+-    maintainers = [ maintainers.mic92 maintainers.nhooyr ];
++    maintainers = [ maintainers.mic92 ];
    };
- 
-   buildInputs = [ boost libmysql postgresql lua openldap sqlite protobuf geoip libyamlcpp pkgconfig libsodium curl ];
+ }
