@@ -1,57 +1,40 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] pass: add passmenu-plus
-Date: Thu, 09 Nov 2017 09:30:39 +0000
-Message-ID: <31427.patch.88c0127ee579@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] cockroachdb: enable build on darwin
+Date: Thu, 09 Nov 2017 09:30:40 +0000
+Message-ID: <31427.patch.48cde0180d67@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/88c0127ee5796dde10b363937cd386dd4125e2a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/48cde0180d6799653d6589c3fb372ea5741c1044
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit cf84d2ff788ed0eba50d95a33b586e84b4a2b2e8)
 ---
- pkgs/tools/security/pass/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/cockroachdb/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index 24922db2e775..6c7c544f675a 100644
---- a/pkgs/tools/security/pass/default.nix
-+++ b/pkgs/tools/security/pass/default.nix
-@@ -21,6 +21,12 @@ let
-     { name = "import"; rev = "491935bd275f29ceac2b876b3a288011d1ce31e7"; sha256 = "02mbh05ab8h7kc30hz718d1d1vkjz43b96c7p0xnd92610d2q66q"; }
-     { name = "update"; rev = "cf576c9036fd18efb9ed29e0e9f811207b556fde"; sha256 = "1hhbrg6a2walrvla6q4cd3pgrqbcrf9brzjkb748735shxfn52hd"; }
-   ];
-+  passmenu-plus = fetchFromGitHub {
-+    owner = "ciil";
-+    repo = "passmenu-plus";
-+    rev = "40e5b0b02e57292c6cf1921da226430ec95b9ef4";
-+    sha256 = "0cv4xz5c7672yaxl6yk89dnqim1lr5xzfai8fmr0ghsa24ijcrwy";
-+  };
+diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
+index a6442b976473..50cccd837aed 100644
+--- a/pkgs/servers/sql/cockroachdb/default.nix
++++ b/pkgs/servers/sql/cockroachdb/default.nix
+@@ -34,11 +34,15 @@ buildGoPackage rec {
+       mv cockroach.bash $out/share/bash-completion/completions
+     '';
  
- in stdenv.mkDerivation rec {
-   version = "1.7.1";
-@@ -52,7 +58,7 @@ in stdenv.mkDerivation rec {
-     mkdir -p "$out/share/emacs/site-lisp"
-     cp "contrib/emacs/password-store.el" "$out/share/emacs/site-lisp/"
-   '' + optionalString x11Support ''
--    cp "contrib/dmenu/passmenu" "$out/bin/"
-+    cp "contrib/dmenu/passmenu" "${passmenu-plus}/passmenu-plus" "$out/bin/"
-   '';
- 
-   wrapperPath = with stdenv.lib; makeBinPath ([
-@@ -78,8 +84,10 @@ in stdenv.mkDerivation rec {
-   '' + stdenv.lib.optionalString x11Support ''
-     # We just wrap passmenu with the same PATH as pass. It doesn't
-     # need all the tools in there but it doesn't hurt either.
--    wrapProgram $out/bin/passmenu \
--      --prefix PATH : "$out/bin:${wrapperPath}"
-+    for f in $out/bin/passmenu*; do
-+      wrapProgram $f \
-+        --prefix PATH : "$out/bin:${wrapperPath}"
-+    done
-   '';
- 
++  preFixup = stdenv.lib.optionalString stdenv.isDarwin ''
++    install_name_tool -delete_rpath $out/lib $bin/bin/cockroach
++  '';
++
    meta = with stdenv.lib; {
+     homepage = https://www.cockroachlabs.com;
+     description = "A scalable, survivable, strongly-consistent SQL database";
+     license = licenses.asl20;
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
+     maintainers = [ maintainers.rushmorem ];
+   };
+ }
