@@ -1,15 +1,35 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi: 5.6.19 -> 5.6.20
-Date: Thu, 09 Nov 2017 18:57:57 +0000
-Message-ID: <31387.merged.1510253877@nixpkgs.nixlore.dev>
-In-Reply-To: <31387@nixpkgs.nixlore.dev>
-References: <31387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hhvm: fix build with glibc 2.26
+Date: Thu, 09 Nov 2017 19:16:00 +0000
+Message-ID: <31449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31387
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31449
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aec3326ca4aa7e5186da9fddcab7fdf8356865ab.
+###### Motivation for this change
+
+Won't build with glibc 2.26.
+
+/cc maintainer @thoughtpolice
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31449
+base-commit: aec3326ca4aa7e5186da9fddcab7fdf8356865ab
