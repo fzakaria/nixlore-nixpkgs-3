@@ -1,33 +1,37 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] haskell-ltk: fix build by providing haskell-gi-overloading-0.0
-Date: Thu, 09 Nov 2017 09:31:06 +0000
-Message-ID: <31427.patch.8838d8b7e246@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] mysql55: 5.5.57 -> 5.5.58
+Date: Thu, 09 Nov 2017 09:31:07 +0000
+Message-ID: <31427.patch.31fe38ce100d@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/8838d8b7e246e46728cb694edde157aed79208b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/31fe38ce100d4289c12114e28f2bb928fa7c0516
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/pull/30462.
-
-(cherry picked from commit d2f9dc4a3b79c575618b09f239c0ec3e26a371d7)
+(cherry picked from commit 61efe055e8f68615da96a449d27df1d3aa07fd72)
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/sql/mysql/5.5.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 202cd9043936..8c3c9691ba36 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -916,4 +916,7 @@ self: super: {
-   # https://github.com/jwiegley/hnix/issues/65
-   hnix = super.hnix.override { data-fix = self.data-fix_0_0_7; };
+diff --git a/pkgs/servers/sql/mysql/5.5.x.nix b/pkgs/servers/sql/mysql/5.5.x.nix
+index 6a85d956a0c2..28e7824cd423 100644
+--- a/pkgs/servers/sql/mysql/5.5.x.nix
++++ b/pkgs/servers/sql/mysql/5.5.x.nix
+@@ -5,11 +5,11 @@
  
-+  # Build with gi overloading feature disabled.
-+  ltk = super.ltk.overrideScope (self: super: { haskell-gi-overloading = self.haskell-gi-overloading_0_0; });
-+
- }
+ stdenv.mkDerivation rec {
+   name = "mysql-${version}";
+-  version = "5.5.57";
++  version = "5.5.58";
+ 
+   src = fetchurl {
+     url = "mirror://mysql/MySQL-5.5/${name}.tar.gz";
+-    sha256 = "113kynpfj45fffr62xack2657pds8mkhsgg77zj94ksj3qrbvhn1";
++    sha256 = "1f890376ld1qapl038sjh2ialdizys3sj96vfn4mqmb1ybx14scv";
+   };
+ 
+   patches = if stdenv.isCygwin then [
