@@ -1,37 +1,44 @@
-From: "James Earl Douglas" <james@earldouglas.com>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] jenkins: 2.85 -> 2.86
-Date: Thu, 09 Nov 2017 09:30:13 +0000
-Message-ID: <31427.patch.ddd5cb882f75@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] libx86: Supports only x86
+Date: Thu, 09 Nov 2017 09:30:14 +0000
+Message-ID: <31427.patch.fc2123374d38@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/ddd5cb882f7550bf79e6a889de844d761d36a3bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/fc2123374d3800f7d8054aa36b6aa2b3ebdad0d6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c39cb9f40c397576ee61c1f8f922eff80707ce0)
+In theory it builds for 32-bit ARM but the result probably doesn't
+work in a meaningful manner...
+
+(cherry picked from commit acf1ae02dcaee644704a12866c434eee2a6a5a65)
 ---
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ pkgs/development/libraries/libx86/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 1c5950a04c27..de0321109d7d 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/libx86/default.nix b/pkgs/development/libraries/libx86/default.nix
+index 162d284f4029..d73d67a39cf2 100644
+--- a/pkgs/development/libraries/libx86/default.nix
++++ b/pkgs/development/libraries/libx86/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   #  http://www.mail-archive.com/suspend-devel@lists.sourceforge.net/msg02355.html
+   makeFlags = [
+     "DESTDIR=$(out)"
+-  ] ++ stdenv.lib.optional (stdenv.isx86_64 || stdenv.isArm) "BACKEND=x86emu";
++  ] ++ stdenv.lib.optional (!stdenv.isi686) "BACKEND=x86emu";
  
- stdenv.mkDerivation rec {
-   name = "jenkins-${version}";
--  version = "2.85";
-+  version = "2.86";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
--    sha256 = "0z8rv6fxsvnw71f8s711n9s60r8jd43bigy9rqz5805k3xa68whr";
-+    sha256 = "198fcj2wkz8qxawk3mq29kwl51pxlbd7ivndcpvdvg42g0caqyi0";
+   preBuild = ''
+     sed -i lrmi.c -e 's@defined(__i386__)@(defined(__i386__) || defined(__x86_64__))@'
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Real-mode x86 code emulator";
+     maintainers = with maintainers; [ raskin ];
+-    platforms = with platforms; linux ++ freebsd ++ netbsd;
++    platforms = [ "x86_64-linux" "i686-linux" ];
+     license = licenses.mit;
    };
- 
-   buildCommand = ''
+ }
