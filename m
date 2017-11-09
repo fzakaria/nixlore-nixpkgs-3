@@ -1,34 +1,37 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] imagemagick7: 7.0.7-4 -> 7.0.7-8
-Date: Thu, 09 Nov 2017 09:29:40 +0000
-Message-ID: <31427.patch.36a4dc392a40@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] youtube-dl: 2017.10.01 -> 2017.10.20
+Date: Thu, 09 Nov 2017 09:29:41 +0000
+Message-ID: <31427.patch.bf3dbc2b385a@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/36a4dc392a40e06973a64b7666b179f4a021682a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/bf3dbc2b385a9fa85e63d536da312d410956de1a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb493911516b812d5e03567836fb049c2ee02608)
+(cherry picked from commit 1f2d1ac92b4be88fceb64b4a0eee4847ce987826)
 ---
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index a70a67d548f5..f2046f0d912a 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -14,8 +14,8 @@ let
-     else throw "ImageMagick is not supported on this platform.";
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index dc5f6fb03c0c..ccedec968e4b 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -15,11 +15,11 @@ with stdenv.lib;
+ buildPythonApplication rec {
  
-   cfg = {
--    version = "7.0.7-4";
--    sha256 = "074w4jm5s98b8dxwjl8lljvdhmm3mbg1ikgjy1mw3c1sb08z3nc8";
-+    version = "7.0.7-8";
-+    sha256 = "0h2jbaxrxrmdcr5crf1d93sc60v4zfqrrl3w79md6h11wf57ksbp";
-     patches = [];
+   name = "youtube-dl-${version}";
+-  version = "2017.10.01";
++  version = "2017.10.20";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
+-    sha256 = "047zinsczn6c96fzkarlb29y7sjwyh84nxlpfpa6mi4rn090wkqb";
++    sha256 = "0npr8b1xg1dylz717kfllw433h1y16251npzch48lchq69bhm4iy";
    };
- in
+ 
+   nativeBuildInputs = [ makeWrapper ];
