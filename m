@@ -1,37 +1,42 @@
-From: "Evan Wallace" <mankarse.git@alethrea.net>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openal-soft: 1.17.2 -> 1.18.2
-Date: Thu, 09 Nov 2017 08:53:56 +0000
-Message-ID: <31425.patch.93e082299cb4@nixpkgs.nixlore.dev>
-In-Reply-To: <31425@nixpkgs.nixlore.dev>
-References: <31425@nixpkgs.nixlore.dev>
+Subject: opensubdiv doesn't compile
+Date: Thu, 09 Nov 2017 09:08:49 +0000
+Message-ID: <31426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31425/commits/93e082299cb424c80eaecf25f1210464256426b7
-X-GitHub-Login: Mankarse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31426
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openal-soft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
-index 87e5e44b7dae..8d1a2876a375 100644
---- a/pkgs/development/libraries/openal-soft/default.nix
-+++ b/pkgs/development/libraries/openal-soft/default.nix
-@@ -10,12 +10,12 @@ assert alsaSupport -> alsaLib != null;
- assert pulseSupport -> libpulseaudio != null;
- 
- stdenv.mkDerivation rec {
--  version = "1.17.2";
-+  version = "1.18.2";
-   name = "openal-soft-${version}";
- 
-   src = fetchurl {
-     url = "http://kcat.strangesoft.net/openal-releases/${name}.tar.bz2";
--    sha256 = "051k5fy8pk4fd9ha3qaqcv08xwbks09xl5qs4ijqq2qz5xaghhd3";
-+    sha256 = "10kydm8701a2kppiss9sdidn1820cmzhqgx1b2bsa5dsgzic32lz";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+opensubdiv-3.3.0 fails to compile. Relevant output:
+
+```
+[ 87%] Built target osd_gpu_obj
+[ 89%] Building NVCC (Device) object opensubdiv/CMakeFiles/osd_dynamic_gpu.dir/osd/./osd_dynamic_gpu_generated_cudaKernel.cu.o
+/nix/store/xd2mlzvlgmskbyyb33lz2vdq15k74xpr-glibc-2.26-75-dev/include/bits/floatn.h(61): error: invalid argument to attribute "__mode__"
+
+/nix/store/xd2mlzvlgmskbyyb33lz2vdq15k74xpr-glibc-2.26-75-dev/include/bits/floatn.h(73): error: identifier "__float128" is undefined
+
+2 errors detected in the compilation of "/tmp/nix-build-opensubdiv-3.3.0.drv-0/tmpxft_00007876_00000000-6_cudaKernel.cpp1.ii".
+CMake Error at osd_dynamic_gpu_generated_cudaKernel.cu.o.cmake:264 (message):
+  Error generating file
+  /tmp/nix-build-opensubdiv-3.3.0.drv-0/source/build/opensubdiv/CMakeFiles/osd_dynamic_gpu.dir/osd/./osd_dynamic_gpu_generated_cudaKernel.cu.o
+```
+
+### Steps to reproduce
+
+build opensubdiv-3.3.0 from source.
+
+## Technical details
+
+* System: 18.03pre119292.cfafd6f5a8 (Impala)
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: "18.03pre119910.27831cbd86"
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31426
