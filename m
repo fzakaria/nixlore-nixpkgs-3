@@ -1,36 +1,23 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "jbboehr" <jbboehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: 2017.10.20 -> 2017.11.06
-Date: Thu, 09 Nov 2017 08:11:30 +0000
-Message-ID: <31423.patch.e6e38c288b41@nixpkgs.nixlore.dev>
-In-Reply-To: <31423@nixpkgs.nixlore.dev>
-References: <31423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] php: add config.php.mysqlnd option
+Date: Thu, 09 Nov 2017 08:23:37 +0000
+Message-ID: <31170.c343080831@nixpkgs.nixlore.dev>
+In-Reply-To: <31170@nixpkgs.nixlore.dev>
+References: <31170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31423/commits/e6e38c288b4187932c3353640bf93a199e718eac
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31170#issuecomment-343080831
+X-GitHub-Login: jbboehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> A downside of your approach is that config.php.mysqld is set aside from other configuration options and is not as easily discoverable
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index ccedec968e4b..13d5dec91cee 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -15,11 +15,11 @@ with stdenv.lib;
- buildPythonApplication rec {
- 
-   name = "youtube-dl-${version}";
--  version = "2017.10.20";
-+  version = "2017.11.06";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
--    sha256 = "0npr8b1xg1dylz717kfllw433h1y16251npzch48lchq69bhm4iy";
-+    sha256 = "1djq3sf16il6y7n175gv7xwdz2s9lvsvzs38k95cj579l4k0433d";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+To be completely honest, I have no idea how the `cfg` section or `composableDerivation` work. I would've added it to the `cfg` section but the enable switches need to be passed the value `mysqlnd`, and there was a precedent for passing it in in the location I chose in this PR.
+
+> I have not seen composableDerivation machinery before, and I was not able to achieve what you are trying to do here with it.
+
+Can you clarify what you mean by 'I was not able to achieve what you are trying to do here with it'?
+
+Thanks for taking the time to review this PR, @orivej @Mic92
