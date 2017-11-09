@@ -1,39 +1,55 @@
-From: "Ruben Maher" <r@rkm.id.au>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.58.0 -> 0.59.0
-Date: Thu, 09 Nov 2017 00:19:41 +0000
-Message-ID: <31413.patch.1425d4436cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <31413@nixpkgs.nixlore.dev>
-References: <31413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Stdenv setup: Process dependencies before dependents
+Date: Thu, 09 Nov 2017 01:20:29 +0000
+Message-ID: <31414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31413/commits/1425d4436cc74055f726345f6a82016fa89922ac
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31414
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 803bd70dbd86..2f794c583e53 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -3,14 +3,14 @@
- with lib;
- 
- stdenv.mkDerivation rec {
--  version = "0.58.0";
-+  version = "0.59.0";
-   name = "flow-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "0s27zj3lx1mqpmfwqpvdcqpz9gzp40mbiy5hp5796pg7627spld5";
-+    sha256 = "1i47k9dg3pawwkdccb57n6882q92jsmclk5ip2y6dv5hhv4s5z49";
-   };
- 
-   installPhase = ''
+This is intended to be reviewed commit-by-commit.
+
+This does 2 things
+
+1. Change the dependency order. Before, we did the current node before children, now we do the children before current node. Were dependencies forming a tree, this would simply be the inverse traversal, but since they in fact form a DAG, it's a bit more subtle. The opposite of the new invariant "dependencies before dependents" wasn't true: dependents weren't always processed first because it was possible that a dependency was already visited via another dependent.
+
+   This is an observable change because the processing we are doing does not commute: arbitrary bash setup hooks certainly don't, and `PATH` concatenation doesn't either. I do think having this invariant is valuable, though, and rely on it to simplify cc-wrapper's setup hook.
+
+2. Cyclic dependencies are now an error.  Yes, they are only possible in absurd cases, but possible nonetheless:
+   ```
+   └── /nix/store/asdfasdfasdf-foobar/
+       ├── foo
+       │   └── nix-support
+       │       └── propagated-build-inputs = /nix/store/asdfasdfasdf-foobar/bar
+       └── bar
+           └── nix-support
+               └── propagated-build-inputs = /nix/store/asdfasdfasdf-foobar/foo
+   ```
+   (`foo` and `bar` are cyclic). The old algo would silently work with this; the new one would naively diverge, so I made it error out instead as such a thing should never be intended. But if we agree this shouldn't happen in practice so infinite recursion is a good enough error, I can simplify things
+
+###### Things done
+
+~~Hoping to merge this **Monday 2017-11-13** at the latest :). Thanks!~~
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built stdenv on platform(s)
+   - [ ] NixOS -- latest in progress, see nixborg build
+   - [ ] macOS -- latest in progress
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---------
+
+CC @bgamari
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31414
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
