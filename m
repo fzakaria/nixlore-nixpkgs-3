@@ -1,13 +1,13 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/network-interfaces: assertion for too long interface names
-Date: Thu, 09 Nov 2017 12:15:15 +0000
-Message-ID: <30127.rc149945449@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2017 12:31:34 +0000
+Message-ID: <30127.rc149948499@nixpkgs.nixlore.dev>
 In-Reply-To: <30127.rc149908314@nixpkgs.nixlore.dev>
 References: <30127@nixpkgs.nixlore.dev> <30127.rc149908314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30127#discussion_r149945449
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30127#discussion_r149948499
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        message = ''
 > +          The name of networking.interfaces."${i.name}" is too long, it needs to be less than 16 characters.
 
-@4z3 The idea was to avoid misinterpretations when the interface name contains a dot.
-
-e.g. the tinc nixos module names interfaces like `tinc.${networkname}`, which would result in the error message `The name of networking.interfaces.tinc.examplenet is too long, it needs to be less than 16 characters`. This would obscure that the limit is not broken by `${networkname}`, but by `tinc.${networkname}` (and also look like `tinc` is a submodule of `networking.interfaces`).
-
-But yes, this is now inconsistent with the surrounding code, forgot about this. What do you think?
+Valid point. Maybe the surroundings should be updated then, for consistency and also because they can produce misinterpretable error messages.
