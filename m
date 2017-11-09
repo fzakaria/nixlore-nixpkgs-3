@@ -1,17 +1,20 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "gkleen" <gkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ebook2cw: init at 0.8.2
-Date: Thu, 09 Nov 2017 14:16:56 +0000
-Message-ID: <31416.r75450405@nixpkgs.nixlore.dev>
-In-Reply-To: <31416@nixpkgs.nixlore.dev>
-References: <31416@nixpkgs.nixlore.dev>
+Subject: Postfix is currently broken
+Date: Thu, 09 Nov 2017 14:20:53 +0000
+Message-ID: <31442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31416#pullrequestreview-75450405
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31442
+X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Reviewed-by: lukateras <lukateras@users.noreply.github.com>
+Postfix 2.3.2 currently fails to build complaining about a missing library seemingly related to NIS (i'm taking this from the yp-prefix).
+
+[Relevant Hydra build](https://hydra.nixos.org/build/63707252)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31442
