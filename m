@@ -1,82 +1,49 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] cockroachdb: install bash completion into .bin
-Date: Thu, 09 Nov 2017 09:30:41 +0000
-Message-ID: <31427.patch.8f5c0954f569@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] knot-dns: fix kdig +tls sending bad SNI
+Date: Thu, 09 Nov 2017 09:30:42 +0000
+Message-ID: <31427.patch.816741fccb1d@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/8f5c0954f5697fa5cfc0d558bdb9279a0705c676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/816741fccb1db8c6243cd29c3c46c0a98220f4b1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4432eb0de56b02133633cae01e7ebeb23a75e449)
+(cherry picked from commit 8688a5198f474717ad8abc382827a945df76a28a)
+It's a tiny bugfix in the utility.
 ---
- pkgs/servers/sql/cockroachdb/default.nix | 43 ++++++++++++------------
- 1 file changed, 21 insertions(+), 22 deletions(-)
+ pkgs/servers/dns/knot-dns/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
-index 50cccd837aed..19f1cdf35fb3 100644
---- a/pkgs/servers/sql/cockroachdb/default.nix
-+++ b/pkgs/servers/sql/cockroachdb/default.nix
-@@ -2,37 +2,36 @@
- 
- buildGoPackage rec {
-   name = "cockroach-${version}";
--  version = "v1.0.5";
-+  version = "1.0.5";
- 
-   goPackagePath = "github.com/cockroachdb/cockroach";
- 
-   src = fetchurl {
--    url = "https://binaries.cockroachdb.com/cockroach-${version}.src.tgz";
-+    url = "https://binaries.cockroachdb.com/cockroach-v${version}.src.tgz";
-     sha256 = "0jjl6zb8pyxws3i020h98vdr217railca8h6n3xijkvcqy9dj8wa";
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index ae437d4c3adb..39efd2ce73de 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -15,11 +15,19 @@ stdenv.mkDerivation rec {
+     sha256 = "68e04961d0bf6ba193cb7ec658b295c4ff6e60b3754d64bcd77ebdcee0f283fd";
    };
  
-   buildInputs = [ cmake xz which ];
+-  patches = [(fetchpatch { # remove for >= 2.6.1
+-    name = "kdig-tls.patch";
+-    url = "https://gitlab.labs.nic.cz/knot/knot-dns/commit/b72d5cd032795.diff";
+-    sha256 = "0ig31rp82j49jh8n3s0dcf5abhh35mcp2k2wii7bh0c60ngb29k6";
+-  })];
++  patches = [
++    # remove both for >= 2.6.1
++    (fetchpatch {
++      name = "kdig-tls.patch";
++      url = "https://gitlab.labs.nic.cz/knot/knot-dns/commit/b72d5cd032795.diff";
++      sha256 = "0ig31rp82j49jh8n3s0dcf5abhh35mcp2k2wii7bh0c60ngb29k6";
++    })
++    (fetchpatch {
++      name = "kdig-tls-sni.patch";
++      url = "https://gitlab.labs.nic.cz/knot/knot-dns/commit/2e94ccee671ec70e.diff";
++      sha256 = "0psl6650v7g240i8w196v7zxy6j11d0aa6hm11b7vnaimjshgibv";
++    })
++  ];
  
--  buildPhase =
--    ''
--      cd $NIX_BUILD_TOP/go/src/${goPackagePath}
--      patchShebangs ./
--      make buildoss
--      cd src/${goPackagePath}
--      for asset in man autocomplete; do
--        ./cockroach gen $asset
--      done
--    '';
--
--  installPhase =
--    ''
--      mkdir -p $bin/{bin,share}
--      mv cockroach $bin/bin/
--      mv man $bin/share/
--
--      mkdir -p $out/share/bash-completion/completions
--      mv cockroach.bash $out/share/bash-completion/completions
--    '';
-+  buildPhase = ''
-+    runHook preBuild
-+    cd $NIX_BUILD_TOP/go/src/${goPackagePath}
-+    patchShebangs .
-+    make buildoss
-+    cd src/${goPackagePath}
-+    for asset in man autocomplete; do
-+      ./cockroach gen $asset
-+    done
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D cockroach $bin/bin/cockroach
-+    install -D cockroach.bash $bin/share/bash-completion/completions/cockroach.bash
-+    cp -r man $bin/share/man
-+    runHook postInstall
-+  '';
+   outputs = [ "bin" "out" "dev" ];
  
-   preFixup = stdenv.lib.optionalString stdenv.isDarwin ''
-     install_name_tool -delete_rpath $out/lib $bin/bin/cockroach
