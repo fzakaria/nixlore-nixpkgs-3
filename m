@@ -1,50 +1,46 @@
-From: "adisbladis" <adis@blad.is>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] go: 1.9.1 -> 1.9.2
-Date: Thu, 09 Nov 2017 09:30:44 +0000
-Message-ID: <31427.patch.cd9ce6dd6042@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] grafana: 4.5.2 -> 4.6.0
+Date: Thu, 09 Nov 2017 09:30:45 +0000
+Message-ID: <31427.patch.288b76053191@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/cd9ce6dd604299198a2c88b9bf838d46b0765a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/288b7605319174573161e5d32bb9e3d3a08e9bb3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df04f0cb63f8df815ec95d284317373a14876b61)
 ---
- pkgs/development/compilers/go/1.9.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/servers/monitoring/grafana/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.9.nix b/pkgs/development/compilers/go/1.9.nix
-index f913508ea7e6..b9b8c88a3c93 100644
---- a/pkgs/development/compilers/go/1.9.nix
-+++ b/pkgs/development/compilers/go/1.9.nix
-@@ -25,13 +25,13 @@ in
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 398e75f4fac5..f6a4860380b7 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
  
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.9.1";
-+  version = "1.9.2";
+ buildGoPackage rec {
+-  version = "4.5.2";
++  version = "4.6.0";
+   name = "grafana-v${version}";
+   goPackagePath = "github.com/grafana/grafana";
  
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "go";
-     rev = "go${version}";
--    sha256 = "1p226lgsmiwgcvmiakac9i08304cq5ick23vmsk1vjcsh6dvz9i3";
-+    sha256 = "07p4ld07r2nml2bsbfb8h51hqilbqyhhdlia99y1gk7ibvhybv8i";
+@@ -9,12 +9,12 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "1sgrnk90hn99c1xq49al5n76j2qqfi7sjc6r2fr00gd7mxzbh1mg";
++    sha256 = "0z3981xnx97d1gn6w31kc066kyqksacdjmxbbrsczwn7mprkv6ij";
    };
  
-   # perl is used for testing go vet
-@@ -123,10 +123,6 @@ stdenv.mkDerivation rec {
-         url = "https://github.com/golang/go/commit/29415eb2b92e78481897c4161ba99f5b09fa6102.patch";
-         sha256 = "01jkm4b2dazzjnfla7rdd0w2clzplga3zza6ybpmkjkk3i4bp73d";
-       })
--      (fetchpatch {
--        url = "https://github.com/golang/go/commit/27e80f7c4d8001598367e15a1617fa524bd0fb11.patch";
--        sha256 = "1250nrc79jwcagkjqffn5srn78isykvjhvmqhwipwyqb99q85wcz";
--      })
-     ];
+   srcStatic = fetchurl {
+     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-x64.tar.gz";
+-    sha256 = "19l1abq8qklhsqq1z4mi08c9z139b8gfyay7pwp4xmjxfzpsff64";
++    sha256 = "14sk3rb29aa8qfskb1x9lmisn038a7v0rz5jr6x0m21rzc11ripa";
+   };
  
-   postPatch = optionalString stdenv.isDarwin ''
+   preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
