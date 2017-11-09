@@ -1,38 +1,34 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] ammonite: 1.0.2 -> 1.0.3
-Date: Thu, 09 Nov 2017 09:29:38 +0000
-Message-ID: <31427.patch.7360d54b2685@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] imagemagick: 6.9.9-15 -> 6.9.9-20
+Date: Thu, 09 Nov 2017 09:29:39 +0000
+Message-ID: <31427.patch.babaa6a70b33@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/7360d54b2685adf2aebc44f53733c79227cc0494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/babaa6a70b33f46b6e32301478bef4aea3b3eb0e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2e5979a1e2124157677e67e6a3eec11fccf30c5)
+(cherry picked from commit 6af0de6478a7028b6fd73fbd44cacf0c13c7be99)
 ---
- pkgs/development/tools/ammonite/default.nix | 4 ++--
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
-index 46a213f219df..f0a9837ce481 100644
---- a/pkgs/development/tools/ammonite/default.nix
-+++ b/pkgs/development/tools/ammonite/default.nix
-@@ -5,12 +5,12 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "ammonite-${version}";
--  version = "1.0.2";
-+  version = "1.0.3";
-   scalaVersion = "2.12";
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index d01bfa1d9507..35e4fb989b3f 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -14,8 +14,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
  
-   src = fetchurl {
-     url = "https://github.com/lihaoyi/Ammonite/releases/download/${version}/${scalaVersion}-${version}";
--    sha256 = "11xn84q947qrf0p2p37pyx9nphl6542jbdan3mjcmdi4p29qgds8";
-+    sha256 = "0pa60fy5skx781hwspaskisv8zx0sfddkvprgmwkhfdpz892srwm";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
+   cfg = {
+-    version = "6.9.9-15";
+-    sha256 = "0bxgdc1qiyvag6a2iiqcbwp4ak0m1mzi9qhs51fbrvv6syy12m6c";
++    version = "6.9.9-20";
++    sha256 = "1pz8clmhnq26vdsp1j21czq3nfbvrmfdz30k7na7w4vh7wqxsrx1";
+     patches = [];
+   }
+     # Freeze version on mingw so we don't need to port the patch too often.
