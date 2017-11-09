@@ -1,27 +1,27 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ebook2cw: init at 0.8.2
-Date: Thu, 09 Nov 2017 14:29:36 +0000
-Message-ID: <31416.rc149976011@nixpkgs.nixlore.dev>
-In-Reply-To: <31416.rc149957644@nixpkgs.nixlore.dev>
-References: <31416@nixpkgs.nixlore.dev> <31416.rc149957644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmsx: init at git-2017-11-02
+Date: Thu, 09 Nov 2017 14:29:58 +0000
+Message-ID: <31184.rc149976122@nixpkgs.nixlore.dev>
+In-Reply-To: <31184.patch.9e7b91685230@nixpkgs.nixlore.dev>
+References: <31184@nixpkgs.nixlore.dev> <31184.patch.9e7b91685230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31416#discussion_r149976011
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31184#discussion_r149976122
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ebook2cw/default.nix b/pkgs/applications/misc/ebook2cw/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/misc/emulators/openmsx/default.nix b/pkgs/misc/emulators/openmsx/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
+> +, SDL, SDL_image, SDL_ttf
+> +, freetype, tcl, zlib
+> +}:
 > +
-> +  src = fetchurl {
-> +    url = "http://fkurz.net/ham/ebook2cw/${name}.tar.gz";
-> +    sha256 = "0n2p1i8cnnl2y3cdw8knx1vvs39sid45fr59p6f4vrprmb37l9yq";
-> +  };
+> +stdenv.mkDerivation rec {
 > +
-> +# TODO: Use SVN once fetchsvn stops stripping the trailing slash,
-> +# otherwise we get a build failure due to a redirect cycle.
+> +  name = "openmsx-${version}";
+> +  version = "git-2017-11-02";
 
-Looks like it works if we change `http://` to `svn://`.  Updated to use `fetchsvn`.
+Why not 0.14.0? (https://github.com/openMSX/openMSX/releases/tag/RELEASE_0_14_0)
