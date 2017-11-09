@@ -1,46 +1,96 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] grafana: 4.5.2 -> 4.6.0
-Date: Thu, 09 Nov 2017 09:30:45 +0000
-Message-ID: <31427.patch.288b76053191@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] redshift: allow using geoclue2 loation provider
+Date: Thu, 09 Nov 2017 09:30:46 +0000
+Message-ID: <31427.patch.c4db221cd80d@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/288b7605319174573161e5d32bb9e3d3a08e9bb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/c4db221cd80daa480d3edeb5c57b264fd4465b5f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 2ac89a612c90378bb0acb4d9d939bf3f8822da42)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/x11/redshift.nix | 44 +++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 398e75f4fac5..f6a4860380b7 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
+diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+index 992709ed0000..30d853841ea4 100644
+--- a/nixos/modules/services/x11/redshift.nix
++++ b/nixos/modules/services/x11/redshift.nix
+@@ -19,18 +19,31 @@ in {
+     };
  
- buildGoPackage rec {
--  version = "4.5.2";
-+  version = "4.6.0";
-   name = "grafana-v${version}";
-   goPackagePath = "github.com/grafana/grafana";
+     latitude = mkOption {
+-      type = types.str;
++      type = types.nullOr types.str;
++      default = null;
+       description = ''
+         Your current latitude, between
+-        <literal>-90.0</literal> and <literal>90.0</literal>.
++        <literal>-90.0</literal> and <literal>90.0</literal>. Must be provided
++        along with longitude.
+       '';
+     };
  
-@@ -9,12 +9,12 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "1sgrnk90hn99c1xq49al5n76j2qqfi7sjc6r2fr00gd7mxzbh1mg";
-+    sha256 = "0z3981xnx97d1gn6w31kc066kyqksacdjmxbbrsczwn7mprkv6ij";
+     longitude = mkOption {
+-      type = types.str;
++      type = types.nullOr types.str;
++      default = null;
+       description = ''
+         Your current longitude, between
+-        between <literal>-180.0</literal> and <literal>180.0</literal>.
++        between <literal>-180.0</literal> and <literal>180.0</literal>. Must be
++        provided along with latitude.
++      '';
++    };
++
++    provider = mkOption {
++      type = types.enum [ "manual" "geoclue2" ];
++      default = "manual";
++      description = ''
++        The location provider to use for determining your location. If set to
++        <literal>manual</literal> you must also provide latitude/longitude.
+       '';
+     };
+ 
+@@ -93,14 +106,33 @@ in {
    };
  
-   srcStatic = fetchurl {
-     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-x64.tar.gz";
--    sha256 = "19l1abq8qklhsqq1z4mi08c9z139b8gfyay7pwp4xmjxfzpsff64";
-+    sha256 = "14sk3rb29aa8qfskb1x9lmisn038a7v0rz5jr6x0m21rzc11ripa";
-   };
- 
-   preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
+   config = mkIf cfg.enable {
+-    systemd.user.services.redshift = {
++    assertions = [ 
++      {
++        assertion = 
++          if cfg.provider == "manual"
++          then (cfg.latitude != null && cfg.longitude != null) 
++          else (cfg.latitude == null && cfg.longitude == null);
++        message = "Latitude and longitude must be provided together, and with provider set to null.";
++      }
++    ];
++
++    services.geoclue2.enable = mkIf (cfg.provider == "geoclue2") true;
++
++    systemd.user.services.redshift = 
++    let
++      providerString = 
++        if cfg.provider == "manual"
++        then "${cfg.latitude}:${cfg.longitude}"
++        else cfg.provider;
++    in
++    {
+       description = "Redshift colour temperature adjuster";
+       wantedBy = [ "graphical-session.target" ];
+       partOf = [ "graphical-session.target" ];
+       serviceConfig = {
+         ExecStart = ''
+           ${cfg.package}/bin/redshift \
+-            -l ${cfg.latitude}:${cfg.longitude} \
++            -l ${providerString} \
+             -t ${toString cfg.temperature.day}:${toString cfg.temperature.night} \
+             -b ${toString cfg.brightness.day}:${toString cfg.brightness.night} \
+             ${lib.strings.concatStringsSep " " cfg.extraOptions}
