@@ -1,36 +1,27 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feh: 2.22 -> 2.22.2
-Date: Thu, 09 Nov 2017 10:53:56 +0000
-Message-ID: <31431.patch.9b35a335f23a@nixpkgs.nixlore.dev>
-In-Reply-To: <31431@nixpkgs.nixlore.dev>
-References: <31431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postage: replaced by pgmanage-10.0.2
+Date: Thu, 09 Nov 2017 10:55:50 +0000
+Message-ID: <31241.rc149928664@nixpkgs.nixlore.dev>
+In-Reply-To: <31241.rc149183960@nixpkgs.nixlore.dev>
+References: <31241@nixpkgs.nixlore.dev> <31241.rc149183960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31431/commits/9b35a335f23adbaad3ca2c0eee78aa27b869c2fe
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31241#discussion_r149928664
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/feh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/databases/pgmanage.nix b/nixos/modules/services/databases/pgmanage.nix
+> @@ -177,28 +176,41 @@ in {
+> [...]
+> +  options.services.pgmanage = flip mapAttrs pgmanageOptions (name: option:
+> +    option // { default = config.services.postage.${name}; }
+> +  );
+> +
+>    config = mkIf cfg.enable {
+> -    systemd.services.postage = {
+> -      description = "postage - PostgreSQL Administration for the web";
+> +    systemd.services.pgmanage = {
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index 88dc24a97fad..b447fa7810f4 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -6,11 +6,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "feh-${version}";
--  version = "2.22";
-+  version = "2.22.2";
- 
-   src = fetchurl {
-     url = "https://feh.finalrewind.org/${name}.tar.bz2";
--    sha256 = "0yqcczb9c126zgfvjq2fpzqz0rg16yad8mfr3gryxwlbymy2cmxj";
-+    sha256 = "1kcflv4jb4250g94nqn28i98xqvvci8w7vqpfr62gxlp16z1za05";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
+However that should not affect the functionality of the service itself. So a release note should enough for administrators to change there infrastructure.
