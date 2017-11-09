@@ -1,40 +1,31 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Moritz Kiefer" <moritz.kiefer@purelyfunctional.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] screen: 4.6.1 -> 4.6.2
-Date: Thu, 09 Nov 2017 09:29:34 +0000
-Message-ID: <31427.patch.6b8036dd2f83@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] ghcjsHEAD: bump ghcjs shims
+Date: Thu, 09 Nov 2017 09:29:35 +0000
+Message-ID: <31427.patch.9b3ae2ecb47f@nixpkgs.nixlore.dev>
 In-Reply-To: <31427@nixpkgs.nixlore.dev>
 References: <31427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/6b8036dd2f837ba31148ddcd9d06280991a4e54a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31427/commits/9b3ae2ecb47f845a89d98d451c48759bcdacddb6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://lists.gnu.org/archive/html/info-gnu/2017-10/msg00006.html
-for release information
-
-(cherry picked from commit 131b7c28906426f0a31427ec4f07602bdcb072cc)
 ---
- pkgs/tools/misc/screen/default.nix | 4 ++--
+ pkgs/development/compilers/ghcjs/head_shims.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
-index 6ef042abb159..156db640acdf 100644
---- a/pkgs/tools/misc/screen/default.nix
-+++ b/pkgs/tools/misc/screen/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "screen-${version}";
--  version = "4.6.1";
-+  version = "4.6.2";
- 
-   src = fetchurl {
-     url = "mirror://gnu/screen/${name}.tar.gz";
--    sha256 = "0r3wpfxnr5kw73b8ndja26jk03nfbks06iyfmgb5aqb2rdkazadb";
-+    sha256 = "0fps0fsipfbh7c2cnp7rjw9n79j0ysq21mk8hzifa33a1r924s8v";
-   };
- 
-   configureFlags= [
+diff --git a/pkgs/development/compilers/ghcjs/head_shims.nix b/pkgs/development/compilers/ghcjs/head_shims.nix
+index 68b03d057397..a9a7f8d45e27 100644
+--- a/pkgs/development/compilers/ghcjs/head_shims.nix
++++ b/pkgs/development/compilers/ghcjs/head_shims.nix
+@@ -2,6 +2,6 @@
+ fetchFromGitHub {
+   owner = "ghcjs";
+   repo = "shims";
+-  rev = "f67394c559ac921a768b12f141499119563b8bf3";
+-  sha256 = "1lz86qmkxkfch1yk9a62admw7jsd34sqcrskgpq28hbhjpgzf1lv";
++  rev = "85395dce971e23a39e5f93af4ed139ca36d4e448";
++  sha256 = "1kqgik75jx681s1kjx1s7dryigr3m940c3zb9vy0r3psxrw6sf2g";
+ }
