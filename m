@@ -1,32 +1,76 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libertinus: init at 6.4
-Date: Fri, 10 Nov 2017 01:15:04 +0000
-Message-ID: <31461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libertinus: init at 6.4
+Date: Fri, 10 Nov 2017 01:15:05 +0000
+Message-ID: <31461.patch.5003f48eafeb@nixpkgs.nixlore.dev>
+In-Reply-To: <31461@nixpkgs.nixlore.dev>
+References: <31461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31461/commits/5003f48eafeb2f6e3e75d9620efae69281179e03
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another nice OTF math font!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/libertinus/default.nix | 37 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/data/fonts/libertinus/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31461
-base-commit: 3cd6c76ae60429babc8e81576195a99b99940060
+diff --git a/pkgs/data/fonts/libertinus/default.nix b/pkgs/data/fonts/libertinus/default.nix
+new file mode 100644
+index 000000000000..b4ce653da637
+--- /dev/null
++++ b/pkgs/data/fonts/libertinus/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  name = "libertinus-${version}";
++  version = "6.4";
++
++  src = fetchFromGitHub {
++    rev    = "v${version}";
++    owner  = "khaledhosny";
++    repo   = "libertinus";
++    sha256 = "0acnq4vpplp2s7kdnhncz61diji3wmhca04g27yqpk03ahb40x9g";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/fonts/opentype/
++    mkdir -p $out/share/doc/${name}/
++    cp *.otf $out/share/fonts/opentype/
++    cp *.txt $out/share/doc/${name}/
++  '';
++
++  outputHashAlgo = "sha256";
++  outputHashMode = "recursive";
++  outputHash = "0yn526kwb4xjyf6gvf0wflqi45z5dlzicycz2q003a6if5fgqcz3";
++
++  meta = with stdenv.lib; {
++    description = "A fork of the Linux Libertine and Linux Biolinum fonts";
++    longDescription = ''
++      Libertinus fonts is a fork of the Linux Libertine and Linux Biolinum fonts
++      that started as an OpenType math companion of the Libertine font family,
++      but grown as a full fork to address some of the bugs in the fonts.
++    '';
++    homepage = https://github.com/khaledhosny/libertinus;
++    license = licenses.ofl;
++    maintainers = with maintainers; [ siddharthist ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 160936af5ae9..7cb6a6df1e91 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13388,6 +13388,8 @@ with pkgs;
+ 
+   libertine = callPackage ../data/fonts/libertine { };
+ 
++  libertinus = callPackage ../data/fonts/libertinus { };
++
+   libre-baskerville = callPackage ../data/fonts/libre-baskerville { };
+ 
+   libre-bodoni = callPackage ../data/fonts/libre-bodoni { };
