@@ -1,21 +1,21 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang 3.5 cannot find C++ header files
-Date: Tue, 24 Oct 2017 14:35:19 +0000
-Message-ID: <6834.c339011744@nixpkgs.nixlore.dev>
-In-Reply-To: <6834@nixpkgs.nixlore.dev>
-References: <6834@nixpkgs.nixlore.dev>
+Subject: Re: document design behind `/run/opengl-driver`
+Date: Fri, 10 Nov 2017 20:35:07 +0000
+Message-ID: <6802.c343579067@nixpkgs.nixlore.dev>
+In-Reply-To: <6802@nixpkgs.nixlore.dev>
+References: <6802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6834#issuecomment-339011744
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6802#issuecomment-343579067
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding a note for people like me who arrived here from a search engine:
+> What problems?
 
-You probably also want 
+The problem is that the (choice of) hardware that you run the operating system on is inherently impure, as in, if you change your video card, we can't emulate the old one to support packages that have been built with `libGL.so` that ships with the driver, meaning that packages that were compiled before that would break.
 
-`    hardeningDisable = [ "all" ];`
+The idea of an operating system is to abstract away hardware differences, and if NixOS were to use OpenGL purely, it wouldn't do a good job at being an operating system.
 
-in the shell.nix, because of #18995
+If there had been such problem with any other device, say, network card, then swapping card with the new one would break all packages that have been built with the old card in mind. Fortunately, we don't have to do that, Linux streamlines most of driver madness.
