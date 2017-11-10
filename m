@@ -1,15 +1,17 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 62.0.3202.75 -> 62.0.3202.89
-Date: Fri, 10 Nov 2017 18:19:03 +0000
-Message-ID: <31417.c343547781@nixpkgs.nixlore.dev>
-In-Reply-To: <31417@nixpkgs.nixlore.dev>
-References: <31417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-cash: 2.9.3 -> 2.9.4
+Date: Fri, 10 Nov 2017 18:20:01 +0000
+Message-ID: <31474.r75840823@nixpkgs.nixlore.dev>
+In-Reply-To: <31474@nixpkgs.nixlore.dev>
+References: <31474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31417#issuecomment-343547781
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31474#pullrequestreview-75840823
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej Oh, I must've missed that. @orivej  @bendlas thanks!
+Approved.
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
