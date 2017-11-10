@@ -1,94 +1,110 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] fixed callPacakge ?
-Date: Fri, 10 Nov 2017 02:23:16 +0000
-Message-ID: <31463.patch.70f08d0bdc72@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] Kinda works but ignores the custom platform because it is to be used for crossplatform comiplation only
+Date: Fri, 10 Nov 2017 02:23:17 +0000
+Message-ID: <31463.patch.dda2528f76d9@nixpkgs.nixlore.dev>
 In-Reply-To: <31463@nixpkgs.nixlore.dev>
 References: <31463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31463/commits/70f08d0bdc72ae61be75237ce45381ce13993de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31463/commits/dda2528f76d9d9df0d1d9a3e8a5ca34e2d47023d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/builder.sh        | 8 ++++++++
- pkgs/os-specific/linux/kernel/config.nix        | 6 ++++--
- pkgs/os-specific/linux/kernel/generic.nix       | 4 ++--
- pkgs/os-specific/linux/kernel/manual-config.nix | 2 +-
- 4 files changed, 15 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/os-specific/linux/kernel/builder.sh
+ pkgs/os-specific/linux/kernel/config.nix        |  6 ++++--
+ pkgs/os-specific/linux/kernel/generic.nix       |  5 +++--
+ pkgs/os-specific/linux/kernel/manual-config.nix | 10 +++++-----
+ 3 files changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/builder.sh b/pkgs/os-specific/linux/kernel/builder.sh
-new file mode 100644
-index 000000000000..44baff1f7dfd
---- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/builder.sh
-@@ -0,0 +1,8 @@
-+# TODO testing if that's better
-+source $stdenv/setup
-+
-+# that s how cmake replaces
-+# if [ -z "$dontUseCmakeConfigure" -a -z "$configurePhase" ]; then
-+#     setOutputFlags=
-+#     configurePhase=cmakeConfigurePhase
-+# fi
 diff --git a/pkgs/os-specific/linux/kernel/config.nix b/pkgs/os-specific/linux/kernel/config.nix
-index 43358bb84573..cf579f7802f2 100644
+index cf579f7802f2..e5dc9460aa3f 100644
 --- a/pkgs/os-specific/linux/kernel/config.nix
 +++ b/pkgs/os-specific/linux/kernel/config.nix
-@@ -128,12 +128,14 @@ stdenv.mkDerivation rec {
+@@ -132,7 +132,7 @@ stdenv.mkDerivation rec {
+       echo $PWD
+       cd $buildRoot
  
-     # need to be in srcRoot before launching this !
-     buildConfigCommands = ''
--      cd $buildRoot
-       set -x
-+      echo $PWD
-+      cd $buildRoot
- 
-       # Get a basic config file for later refinement with $generateConfig.
+-      # Get a basic config file for later refinement with $generateConfig.
++      # Get a basic config file for later refinement with $ generateConfig.
        # make O=$buildRoot $kernelBaseConfig ARCH=$arch
--      make -C ../$sourceRoot O=$buildRoot $kernelBaseConfig ARCH=$arch
-+      # /$sourceRoot
-+      make -C .. O=$buildRoot $kernelBaseConfig ARCH=$arch
+       # /$sourceRoot
+       make -C .. O=$buildRoot $kernelBaseConfig ARCH=$arch
+@@ -142,7 +142,9 @@ stdenv.mkDerivation rec {
+       echo "${kernelConfig}" > $buildRoot/kernel-config
+       echo "Printing kernel config"
+       # TODO SRC ?
+-      DEBUG=1 ARCH=$arch KERNEL_CONFIG=$buildRoot/kernel-config AUTO_MODULES=$autoModules \
++      DEBUG=1 ARCH=$arch KERNEL_CONFIG=$buildRoot/kernel-config \
++        AUTO_MODULES=${builtins.toString autoModules} \
++           ignoreConfigErrors=${builtins.toString ignoreConfigErrors} \
+            PREFER_BUILTIN=$preferBuiltin SRC=. BUILD_FOLDER=$buildRoot perl -w ${generateConfig}
+     '';
  
-       # Create the config file.
-       echo "generating kernel configuration..."
 diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 40db581676f9..cf9d6571564d 100644
+index cf9d6571564d..05672caf96d1 100644
 --- a/pkgs/os-specific/linux/kernel/generic.nix
 +++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -30,7 +30,7 @@
+@@ -30,7 +30,8 @@
  , ignoreConfigErrors ? stdenv.platform.name != "pc"
  , extraMeta ? {}
  , hostPlatform
--, callPackage
-+# , callPackage
+-# , callPackage
++, callPackage
++# , pkgs
  , ...
  } @ args:
  
-@@ -56,7 +56,7 @@ let
+@@ -56,7 +57,7 @@ let
    config = configWithPlatform stdenv.platform;
    configCross = configWithPlatform hostPlatform.platform;
  
--    configDrv = callPackage ./config.nix {
-+    configDrv = stdenv.lib.callPackage ./config.nix {
+-    configDrv = stdenv.lib.callPackage ./config.nix {
++    configDrv = callPackage ./config.nix {
      inherit ignoreConfigErrors;
  
      inherit version src kernelPatches stdenv config;
 diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 63e40db3d1de..3433dc6c0a1d 100644
+index 3433dc6c0a1d..269e9117f654 100644
 --- a/pkgs/os-specific/linux/kernel/manual-config.nix
 +++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -153,9 +153,9 @@ let
-           # we should be in $sourceRoot
-           # assume we are in the $sourceRoot folder
-           # echo "buildRoot is not set"
--          echo "buildRoot is not set"
-           mkdir build
-           export buildRoot="$PWD/build"
-+          echo "buildRoot was not set, now is $buildRoot"
-         # fi
-         runHook preConfigure
-         ''
+@@ -1,9 +1,9 @@
+ # defines buildLinux, aka returns a function
+-{ runCommand, nettools, bc, perl, gmp, libmpc, mpfr, kmod, openssl
++{ runCommand, stdenv, nettools, bc, perl, gmp, libmpc, mpfr, kmod, openssl
+ , libelf ? null
+ , utillinux ? null
+ , writeTextFile, ubootTools
+-callPackage
++# , callPackage
+ , hostPlatform
+ }:
+ 
+@@ -18,7 +18,7 @@ let
+   #   done < "${configfile}"
+   #   echo "}" >> $out
+   # '').outPath;
+-  confHelpers = callPackage ./config.nix {};
++  confHelpers = stdenv.lib.callPackage ./config.nix {};
+ in {
+   # Allow overriding stdenv on each buildLinux call
+   stdenv,
+@@ -215,7 +215,7 @@ let
+         unlink $out/lib/modules/${modDirVersion}/source
+ 
+         mkdir -p $dev/lib/modules/${modDirVersion}/build
+-        cp -dpR ../$sourceRoot $dev/lib/modules/${modDirVersion}/source
++        cp -dpR .. $dev/lib/modules/${modDirVersion}/source
+         cd $dev/lib/modules/${modDirVersion}/source
+ 
+         cp $buildRoot/{.config,Module.symvers} $dev/lib/modules/${modDirVersion}/build
+@@ -321,7 +321,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.platform (kernelPatches ++ nativeKe
+     "ARCH=${stdenv.platform.kernelArch}"
+   ]
+   # {cfg.buildCores}
+-  ++ stdenv.lib.optional enableParallelBuilding "-j4"
++  # ++ stdenv.lib.optional enableParallelBuilding "-j4"
+     # cfg.buildCores # TODO set
+     ;
+ 
