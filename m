@@ -1,17 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "black-puppydog" <black-puppydog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam can't find 32-bit libraries
-Date: Fri, 10 Nov 2017 21:32:59 +0000
-Message-ID: <31384.c343593052@nixpkgs.nixlore.dev>
-In-Reply-To: <31384@nixpkgs.nixlore.dev>
-References: <31384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typo
+Date: Fri, 10 Nov 2017 21:49:02 +0000
+Message-ID: <31503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31384#issuecomment-343593052
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31503
+X-GitHub-Login: black-puppydog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll help to fill this list out later, thanks!
+single character change. take it or leave it ;)
 
-Also, what graphics drivers do you use?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31503
+base-commit: 24e87b49b69eeceb35698c31fc78aa6c37c3a53f
