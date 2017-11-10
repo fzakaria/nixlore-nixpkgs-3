@@ -1,124 +1,140 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.botocore: 1.7.20 -> 1.7.43
-Date: Fri, 10 Nov 2017 17:20:36 +0000
-Message-ID: <31488.patch.0286cc72203d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.s3transfer: 0.1.10 -> 0.1.11
+Date: Fri, 10 Nov 2017 17:20:37 +0000
+Message-ID: <31488.patch.ac3a328e0740@nixpkgs.nixlore.dev>
 In-Reply-To: <31488@nixpkgs.nixlore.dev>
 References: <31488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31488/commits/0286cc72203d3872902bae5a8b48dbc5c95ef93c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31488/commits/ac3a328e0740cbfef7c4b3ebdf472784fdedb3b0
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/botocore/default.nix       | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 36 ++-------------
- 2 files changed, 47 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/development/python-modules/botocore/default.nix
+ .../python-modules/s3transfer/default.nix     | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 37 +------------
+ 2 files changed, 55 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/development/python-modules/s3transfer/default.nix
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
 new file mode 100644
-index 000000000000..a7fe8620a8a8
+index 000000000000..8e5b30c26b41
 --- /dev/null
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -0,0 +1,44 @@
-+{ buildPythonPackage
++++ b/pkgs/development/python-modules/s3transfer/default.nix
+@@ -0,0 +1,53 @@
++{ stdenv
 +, fetchPypi
-+, dateutil
-+, jmespath
++, pythonOlder
++, buildPythonPackage
 +, docutils
-+, ordereddict
-+, simplejson
 +, mock
 +, nose
++, coverage
++, wheel
++, unittest2
++, botocore
++, futures
 +}:
 +
 +buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "botocore";
-+  version = "1.7.43";
++  pname = "s3transfer";
++  version = "0.1.11";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0wyyj7sk7dh9v7i1g5jc5maqdadvbs4khi7srz0095cywkjqpysc";
++    sha256 = "0yfrfnf404cxzn3iswibqjxklsl0b1lwgqiml6pwiqj79a7zbwbn";
 +  };
 +
-+  propagatedBuildInputs = [
-+    dateutil
-+    jmespath
++  foo = 1;
++
++  propagatedBuildInputs =
++    [ botocore
++    ] ++ stdenv.lib.optional (pythonOlder "3") futures;
++
++  buildInputs = [
 +    docutils
-+    ordereddict
-+    simplejson
++    mock
++    nose
++    coverage
++    wheel
++    unittest2
 +  ];
 +
-+  checkInputs = [ mock nose ];
-+
 +  checkPhase = ''
-+    nosetests -v
++    pushd s3transfer/tests
++    nosetests -v unit/ functional/
++    popd
 +  '';
 +
-+  # Network access
++  # version on pypi has no tests/ dir
 +  doCheck = false;
 +
 +  meta = {
-+    homepage = https://github.com/boto/botocore;
-+    license = "bsd";
-+    description = "A low-level interface to a growing number of Amazon Web Services";
++    homepage = https://github.com/boto/s3transfer;
++    license = stdenv.lib.licenses.asl20;
++    description = "A library for managing Amazon S3 transfers";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 922b4b738cbf..668e63fd59d5 100644
+index 668e63fd59d5..561ceeff4b04 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2066,39 +2066,7 @@ in {
-     };
+@@ -8352,15 +8352,13 @@ in {
    };
  
--  botocore = buildPythonPackage rec {
--    name = "${pname}-${version}";
--    pname = "botocore";
--    version = "1.7.20";
--
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "16sy35bp9i2g9785l8jzcd4ddc2nydqs3wnkqwi36xx6l3bdbn13";
--    };
--
--    propagatedBuildInputs = with self; [
--      dateutil
--      jmespath
--      docutils
--      ordereddict
--      simplejson
--    ];
--
--    checkInputs = with self; [ mock nose ];
--
--    checkPhase = ''
--      nosetests -v
--    '';
--
--    # Network access
--    doCheck = false;
--
--    meta = {
--      homepage = https://github.com/boto/botocore;
--      license = "bsd";
--      description = "A low-level interface to a growing number of Amazon Web Services";
--    };
--  };
-+  botocore = callPackage ../development/python-modules/botocore { };
+   fastimport = callPackage ../development/python-modules/fastimport { };
+- 
++
+   feedgen = callPackage ../development/python-modules/feedgen { };
  
-   bottle = buildPythonPackage rec {
-     version = "0.12.11";
-@@ -8391,6 +8359,8 @@ in {
+   feedgenerator = callPackage ../development/python-modules/feedgenerator {
      inherit (pkgs) glibcLocales;
    };
  
-+  s3transfer = callPackage ../development/python-modules/s3transfer { };
-+
+-  s3transfer = callPackage ../development/python-modules/s3transfer { };
+-
    feedparser = buildPythonPackage (rec {
      name = "feedparser-5.2.1";
+ 
+@@ -17813,38 +17811,7 @@ in {
+     };
+   };
+ 
+-  s3transfer = buildPythonPackage rec {
+-    version = "0.1.10";
+-    name = "s3transfer-${version}";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/s/s3transfer/${name}.tar.gz";
+-      sha256 = "1h8g9bknvxflxkpbnxyfxmk8pvgykbbk9ljdvhqh6z4vjc2926ms";
+-    };
+-
+-    foo = 1;
+-
+-    propagatedBuildInputs =
+-      [ self.botocore
+-      ] ++ stdenv.lib.optional (pythonOlder "3") self.futures;
+-
+-    buildInputs = with self; [ docutils mock nose coverage wheel unittest2 ];
+-
+-    checkPhase = ''
+-      pushd s3transfer/tests
+-      nosetests -v unit/ functional/
+-      popd
+-    '';
+-
+-    # version on pypi has no tests/ dir
+-    doCheck = false;
+-
+-    meta = {
+-      homepage = https://github.com/boto/s3transfer;
+-      license = stdenv.lib.licenses.asl20;
+-      description = "A library for managing Amazon S3 transfers";
+-    };
+-  };
++  s3transfer = callPackage ../development/python-modules/s3transfer { };
+ 
+   seqdiag = callPackage ../development/python-modules/seqdiag { };
  
