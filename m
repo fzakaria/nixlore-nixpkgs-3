@@ -1,15 +1,23 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-chrootenv: add iana-etc, fixes #25443
-Date: Fri, 10 Nov 2017 18:05:55 +0000
-Message-ID: <31480.merged.1510337155@nixpkgs.nixlore.dev>
-In-Reply-To: <31480@nixpkgs.nixlore.dev>
-References: <31480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreclr: fix build with glibc 2.26
+Date: Fri, 10 Nov 2017 18:06:25 +0000
+Message-ID: <31484.rc150301575@nixpkgs.nixlore.dev>
+In-Reply-To: <31484.rc150300868@nixpkgs.nixlore.dev>
+References: <31484@nixpkgs.nixlore.dev> <31484.rc150300868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31480
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31484#discussion_r150301575
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6b931a4f9746854c493bc0d3de7a4c942100381.
+> diff --git a/pkgs/development/compilers/coreclr/default.nix b/pkgs/development/compilers/coreclr/default.nix
+> @@ -27,6 +28,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "16z58ix8kmk8csfy5qsqz8z30czhrap2vb8s8vdflmbcfnq31jcw";
+>    };
+>  
+> +  patches = [
+> +    (fetchurl {
+
+Thanks, I assumed the formatting would be stable; will amend shortly.
