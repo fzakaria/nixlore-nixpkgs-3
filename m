@@ -1,27 +1,32 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] awscli: 1.11.162 -> 1.11.185
-Date: Fri, 10 Nov 2017 17:56:44 +0000
-Message-ID: <31488.rc150299623@nixpkgs.nixlore.dev>
-In-Reply-To: <31488.patch.d191bede7b37@nixpkgs.nixlore.dev>
-References: <31488@nixpkgs.nixlore.dev> <31488.patch.d191bede7b37@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tini: 0.13.1 -> 0.16.1
+Date: Fri, 10 Nov 2017 17:57:09 +0000
+Message-ID: <31491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31488#discussion_r150299623
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31491
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8384,13 +8267,15 @@ in {
-> [...]
-> +
->    feedgen = callPackage ../development/python-modules/feedgen { };
->  
->    feedgenerator = callPackage ../development/python-modules/feedgenerator {
->      inherit (pkgs) glibcLocales;
->    };
->  
-> +  s3transfer = callPackage ../development/python-modules/s3transfer { };
+###### Motivation for this change
+There have been a few bugfixes since 0.13.1
 
-Maybe you didn't mean to move `s3transfer` here from its old place far below?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31491
+base-commit: 43e4dd4d4dfc6203e1ade069d480497f2ca67f98
