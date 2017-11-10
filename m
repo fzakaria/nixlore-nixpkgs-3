@@ -1,55 +1,27 @@
-From: "ivan-m" <ivan-m@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.streaming-cassava needs cassava == 0.5.*
-Date: Fri, 10 Nov 2017 05:12:24 +0000
-Message-ID: <31467@nixpkgs.nixlore.dev>
+Subject: Re: singularity: update to 2.4
+Date: Fri, 10 Nov 2017 05:17:39 +0000
+Message-ID: <31343.c343377297@nixpkgs.nixlore.dev>
+In-Reply-To: <31343@nixpkgs.nixlore.dev>
+References: <31343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31467
-X-GitHub-Login: ivan-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31343#issuecomment-343377297
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I've_ made progress on top of the work of @jbedo at https://github.com/NixOS/nixpkgs/commit/a746ee81360b441a8e818cefffbd50ef39f900df. I've identified a few more dependencies, and we need to patch even more scripts...
 
-The `haskellPackages.cassava` package currently points to 0.4.5.1 (with `cassava_0_5_1_0` providing version 0.5.1.0); however, various packages actually require 0.5.* and are being specified with the default.
+It seems though, that wrapping the scripts interferes with the way some of the cli scripts run 'libexec/singularity/cli/action_argparser.sh'. E.g. running singularity build fails with
 
-### Steps to reproduce
-
-```
-$ nix-shell -p 'haskellPackages.ghcWithPackages (pkgs: [pkgs.streaming-cassava])'
-these derivations will be built:
-  /nix/store/zigbmx10izzm7g6zmldqy7s8p09q25px-streaming-cassava-0.1.0.0.drv
-  /nix/store/dgfiqi3xvpxsy8ag1lf5iynj68aq7xcr-ghc-8.0.2-with-packages.drv
-building path(s) ‘/nix/store/j1gy9nhi1v9gqz8qla2sgam71mplv6hr-streaming-cassava-0.1.0.0’, ‘/nix/store/ynilm07mnq98339iq59fihvb2rfg4cxb-streaming-cassava-0.1.0.0-doc’
-setupCompilerEnvironmentPhase
-Build with /nix/store/y03aazay5lp9w5xk690fqfv2nbnxlwh9-ghc-8.0.2.
-unpacking sources
-unpacking source archive /nix/store/80ab8ixcskl0vmark2xz0jdaj94j08yc-streaming-cassava-0.1.0.0.tar.gz
-source root is streaming-cassava-0.1.0.0
-setting SOURCE_DATE_EPOCH to timestamp 1498806233 of file streaming-cassava-0.1.0.0/test/roundtrip.hs
-patching sources
-compileBuildDriverPhase
-setupCompileFlags: -package-db=/private/tmp/nix-build-streaming-cassava-0.1.0.0.drv-0/package.conf.d -j1 -threaded
-[1 of 1] Compiling Main             ( Setup.hs, /private/tmp/nix-build-streaming-cassava-0.1.0.0.drv-0/Main.o )
-Linking Setup ...
-configuring
-configureFlags: --verbose --prefix=/nix/store/j1gy9nhi1v9gqz8qla2sgam71mplv6hr-streaming-cassava-0.1.0.0 --libdir=$prefix/lib/$compiler --libsubdir=$pkgid --docdir=/nix/store/ynilm07mnq98339iq59fihvb2rfg4cxb-streaming-cassava-0.1.0.0-doc/share/doc --with-gcc=clang --package-db=/private/tmp/nix-build-streaming-cassava-0.1.0.0.drv-0/package.conf.d --ghc-option=-optl=-Wl,-headerpad_max_install_names --ghc-option=-j1 --disable-split-objs --disable-library-profiling --disable-profiling --enable-shared --disable-coverage --enable-library-vanilla --enable-executable-dynamic --enable-tests --extra-include-dirs=/nix/store/32zqswd389b4yarcmwzfhzv10wg26whl-libc++-4.0.1/include --extra-lib-dirs=/nix/store/32zqswd389b4yarcmwzfhzv10wg26whl-libc++-4.0.1/lib
-Configuring streaming-cassava-0.1.0.0...
-Setup: Encountered missing dependencies:
-cassava ==0.5.*
-builder for ‘/nix/store/zigbmx10izzm7g6zmldqy7s8p09q25px-streaming-cassava-0.1.0.0.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/dgfiqi3xvpxsy8ag1lf5iynj68aq7xcr-ghc-8.0.2-with-packages.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/dgfiqi3xvpxsy8ag1lf5iynj68aq7xcr-ghc-8.0.2-with-packages.drv’ failed
-/Users/ivan/.nix-profile/bin/nix-shell: failed to build all dependencies
+``` 
+/nix/store/ik1dsl6a6116rb4g8myhyb4y2zlq3lc6-singularity-2.4/libexec/singularity/cli/.action_argparser.sh-wrapped: line 20: message: command not found
 ```
 
-## Technical details
+_message_ is defined in _libexec/singularity/functions_, which is sourced by the _*.exec_ scripts. When the _action_argparser.sh_ wrapper is sourced later in the script this isn't propagated though. I'm not sure what goes wrong there, but I guess 'sourcing' with '_. $FOO_' doesn't propagate stuff to scripts called by _$FOO_.
 
-* System: macOS
-* Nix version: 1.11.15
-* Nixpkgs version: 18.03pre119383.eafd703a63
-* Sandboxing enabled: N/A
+One option would be not to wrap _action_argparser.sh_ and patching stuff manually, but maybe you have a better idea.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31467
+Another issue is, that some functionality relies on suid binaries. We could use the NixOS suid wrapper scripts, but the path to the suid binaries is hardcoded. On the other hand most stuff should work without it, and is more relevant for a productive deployment in a cluster (I think).
