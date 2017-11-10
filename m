@@ -1,35 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Fri, 10 Nov 2017 11:03:43 +0000
-Message-ID: <31150.rc150208240@nixpkgs.nixlore.dev>
-In-Reply-To: <31150.rc150204226@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev> <31150.rc150204226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dotty: init at 0.4.0-RC1
+Date: Fri, 10 Nov 2017 11:10:51 +0000
+Message-ID: <31478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r150208240
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31478
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
-> @@ -0,0 +1,332 @@
-> [...]
-> +      if [ "$(ls -A target/bin)" ]; then # */
-> +        mkdir -p $out/bin
-> +        cp -P target/bin/* $out/bin # */
-> +      fi
-> +    '';
-> +in
-> +
-> +crate: rust: stdenv.mkDerivation rec {
+###### Motivation for this change
 
-It is the documented way to override dependencies in derivations. If you want your own version of this function, you would do:
+Dotty is a platform to try out new language concepts and compiler technologies for Scala. The focus is mainly on simplification. The theory behind these constructs is researched in DOT, a calculus for dependent object types.
 
-```nix
-my-rust-crates = callPackage ../my-rust-crates {
-  mkRustCrate = mkRustCrate.override ({rust = rustNightly;})
-};
-```
+http://dotty.epfl.ch/
 
-It would not limit what rust developer would like to use as a rust version, but still sets a default for nixpkgs and non-developer, who just want to build a rust application.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31478
+base-commit: 1a102a36baae580a90b1064b31df8e2af2fa8099
