@@ -1,26 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Fri, 10 Nov 2017 13:10:33 +0000
-Message-ID: <31150.rc150230663@nixpkgs.nixlore.dev>
-In-Reply-To: <31150.rc150202765@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev> <31150.rc150202765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/generators: add mkValueString to mkKeyValueDefault generator
+Date: Fri, 10 Nov 2017 13:25:44 +0000
+Message-ID: <31481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r150230663
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31481
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/fetchcrate.nix b/pkgs/build-support/rust/fetchcrate.nix
-> @@ -0,0 +1,35 @@
-> +{ lib, fetchurl, unzip }:
-> +
-> +{ crateName
-> +, version
-> +, sha256
-> +, ... } @ args:
-> +
-> +lib.overrideDerivation (fetchurl ({
+This means the generation of values can now be influenced, even down from e.g.
+an INI generator.
+Breaks the interface of `mkKeyValueDefault` to match its interface to other
+generator functions. It might me sensible to rename `mkKeyValue` and
+`mkKeyValueSet` to conform to the `toX`-style of generator functions.
 
-`overrideDerivation` overrides the call to `derivation` whereas `overrideAttrs` overrides the call to `stdenv.mkDerivation`. Its typically relevant if something significant happens between `stdenv.mkDerivation` and `derivation`, which is often the case.
+- [x] tested by running `lib/tests/misc.nix`
+- [x] used new argument in project
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31481
+base-commit: 20b6b3cf0ecab2c580d46c44cdd827bdce4a5f77
