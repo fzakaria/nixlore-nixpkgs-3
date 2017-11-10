@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] awscli: 1.11.162 -> 1.11.185
-Date: Fri, 10 Nov 2017 20:14:32 +0000
-Message-ID: <31488.r75869738@nixpkgs.nixlore.dev>
-In-Reply-To: <31488@nixpkgs.nixlore.dev>
-References: <31488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nbconvert: fix failing tests on darwin
+Date: Fri, 10 Nov 2017 20:16:46 +0000
+Message-ID: <31487.c343575093@nixpkgs.nixlore.dev>
+In-Reply-To: <31487@nixpkgs.nixlore.dev>
+References: <31487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31488#pullrequestreview-75869738
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31487#issuecomment-343575093
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+@GrahamcOfBorg pythonPackages.nbconvert
