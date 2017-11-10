@@ -1,33 +1,48 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] wip
-Date: Fri, 10 Nov 2017 02:23:20 +0000
-Message-ID: <31463.patch.ad522f169f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] reverted some platform changes
+Date: Fri, 10 Nov 2017 02:23:21 +0000
+Message-ID: <31463.patch.8a2a39f0ca2a@nixpkgs.nixlore.dev>
 In-Reply-To: <31463@nixpkgs.nixlore.dev>
 References: <31463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31463/commits/ad522f169f4c392b8f2d356b96012b5b155afff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31463/commits/8a2a39f0ca2a29459926cd24766b352d113d566d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/generic.nix       | 5 ++---
+ pkgs/os-specific/linux/kernel/manual-config.nix | 2 +-
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index f0e7db77ae05..05672caf96d1 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -54,9 +54,8 @@ let
+     features = kernelFeatures; # Ensure we know of all extra patches, etc.
+   };
+ 
+-  # CARE I modified the line below
+-  config = configWithPlatform hostPlatform;
+-  configCross = configWithPlatform hostPlatform;
++  config = configWithPlatform stdenv.platform;
++  configCross = configWithPlatform hostPlatform.platform;
+ 
+     configDrv = callPackage ./config.nix {
+     inherit ignoreConfigErrors;
 diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 5c5592e0e46c..ee037cfeeb04 100644
+index ee037cfeeb04..3cbc554b5229 100644
 --- a/pkgs/os-specific/linux/kernel/manual-config.nix
 +++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -5,7 +5,9 @@
- , writeTextFile, ubootTools
- # , callPackage
+@@ -60,7 +60,7 @@ let
+   inherit (stdenv.lib)
+     hasAttr getAttr optional optionalString optionalAttrs maintainers platforms;
  
--# in fact this should be a set like https://github.com/NixOS/nixpkgs/issues/24388
-+# in fact this refers to a system (see lib/systems/examples.nix) and not a "platform"
-+# since this sometimes call
-+# should be a set like https://github.com/NixOS/nixpkgs/issues/24388
- , hostPlatform
- }:
+-  platform = hostPlatform;
++  platform = stdenv.platform;
  
+   installkernel = writeTextFile { name = "installkernel"; executable=true; text = ''
+     #!${stdenv.shell} -e
