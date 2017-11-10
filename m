@@ -1,19 +1,38 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] breeze-plymouth: add optional nixos branding, enable for plasma5
-Date: Fri, 10 Nov 2017 01:09:22 +0000
-Message-ID: <31378.c343343797@nixpkgs.nixlore.dev>
-In-Reply-To: <31378@nixpkgs.nixlore.dev>
-References: <31378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: 0.2.0 -> 0.2.1
+Date: Fri, 10 Nov 2017 01:14:19 +0000
+Message-ID: <31460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31378#issuecomment-343343797
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31460
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Looking at the implementation of the breeze theme, I can see why you didn't make the branded variant independent from the breeze theme even though on the surface there is only the spinner in common. In the end though it may be better to extract it into a separate repository (if the breeze theme is independent from `breeze-text.so`) to make it the default NixOS theme (not restricting it to KDE users).
+* neovimLibvterm: 5a748f97 -> 4ca7ebf7
+* neovim ruby: 0.5.0 -> 0.5.1
+* pythonPackages.neovim: 0.1.13 -> 0.2.0
+* libmpack: 1.0.3-rev80bd55ea6 -> 1.0.5
+* luaPackages.mpack: switched to new source location, 1.0.7_ef025224a7
+* only one set of lua packages, switched to luajit
 
-However, the current label under the logo is not useful or pretty. For me it reads `NixOS 18.03.git.db3d846` which makes it wider than the logo, but this git part of the version is just noise. I'd suggest either using `NixOS` for all versions, or `NixOS` for unstable and `NixOS 17.09` for the current release. (When the version is empty the theme adds a space after the name, which moves it off center with the logo. I guess this may be counteracted by prepending a space to the name.)
+###### Motivation for this change
 
-There is also a tiny issue that both commits add some spaces at the ends of the lines. It is better to configure your editor to automatically trim whitespace.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31460
+base-commit: 84fb41dd2698321b3ab3b04b5620cad2796f7eef
