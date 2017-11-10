@@ -1,35 +1,44 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreclr: fix build with glibc 2.26
-Date: Fri, 10 Nov 2017 15:55:26 +0000
-Message-ID: <31484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreclr: fix build with glibc 2.26
+Date: Fri, 10 Nov 2017 15:55:27 +0000
+Message-ID: <31484.patch.468a6b62b204@nixpkgs.nixlore.dev>
+In-Reply-To: <31484@nixpkgs.nixlore.dev>
+References: <31484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31484/commits/468a6b62b20476210a23332e1c4e428e42eaacf6
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Won't build with glibc 2.26.
-
-/cc maintainer @kuznero
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/coreclr/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31484
-base-commit: b6b931a4f9746854c493bc0d3de7a4c942100381
+diff --git a/pkgs/development/compilers/coreclr/default.nix b/pkgs/development/compilers/coreclr/default.nix
+index 592eaf38d87a..17d91f36875c 100644
+--- a/pkgs/development/compilers/coreclr/default.nix
++++ b/pkgs/development/compilers/coreclr/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , which
+ , cmake
+ , clang
+@@ -27,6 +28,14 @@ stdenv.mkDerivation rec {
+     sha256 = "16z58ix8kmk8csfy5qsqz8z30czhrap2vb8s8vdflmbcfnq31jcw";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # glibc 2.26
++      url = https://github.com/dotnet/coreclr/commit/a8f83b615708c529b112898e7d2fbc3f618b26ee.patch;
++      sha256 = "047ph5gip4z2h7liwdxsmpnlaq0sd3hliaw4nyqjp647m80g3ffq";
++    })
++  ];
++
+   buildInputs = [
+     which
+     cmake
