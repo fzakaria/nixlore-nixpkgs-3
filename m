@@ -1,17 +1,27 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam can't find 32-bit libraries
-Date: Fri, 10 Nov 2017 20:01:50 +0000
-Message-ID: <31384.c343571846@nixpkgs.nixlore.dev>
-In-Reply-To: <31384@nixpkgs.nixlore.dev>
-References: <31384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
+Date: Fri, 10 Nov 2017 20:03:36 +0000
+Message-ID: <31182.rc150326063@nixpkgs.nixlore.dev>
+In-Reply-To: <31182.rc150210895@nixpkgs.nixlore.dev>
+References: <31182@nixpkgs.nixlore.dev> <31182.rc150210895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31384#issuecomment-343571846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#discussion_r150326063
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems that Steam Beta uses new Steam Runtime version which we don't have. Maybe they'll push it to general channel when it gets out of beta -- not sure how else could we fetch it.
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -0,0 +1,182 @@
+> [...]
+> +      // don't propagate to the parent mount namespace.
+> +      if (mount(NULL, "/", NULL, MS_REC | MS_SLAVE, NULL) < 0)
+> +        errorf(EX_OSERR, "mount");
+> +    } else {
+> +      // Create new mount and user namespaces. CLONE_NEWUSER
+> +      // requires a program to be non-threaded.
+> +      if (unshare(CLONE_NEWNS | CLONE_NEWUSER) < 0)
+> +        errorf(EX_OSERR, "unshare");
 
-In general I think that maybe we can drop our own Steam Runtime for Steam -- it would help with this case but may break games and needs extensive testing. Steam runs for me without our Runtime (Beta too).
+This would also fail on old Linux kernels. We may want to have a nice generic error message, in lines of "You may have an old kernel or have CLONE_NEWUSER disabled by your distribution security settings."
