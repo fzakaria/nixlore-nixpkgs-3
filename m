@@ -1,41 +1,27 @@
-From: "adisbladis" <adis@blad.is>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yakuake: 3.0.3 -> 3.0.4
-Date: Fri, 10 Nov 2017 17:33:40 +0000
-Message-ID: <31490.patch.e54b1ca8317d@nixpkgs.nixlore.dev>
-In-Reply-To: <31490@nixpkgs.nixlore.dev>
-References: <31490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
+Date: Fri, 10 Nov 2017 17:43:39 +0000
+Message-ID: <31182.rc150297112@nixpkgs.nixlore.dev>
+In-Reply-To: <31182.rc150210895@nixpkgs.nixlore.dev>
+References: <31182@nixpkgs.nixlore.dev> <31182.rc150210895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31490/commits/e54b1ca8317dd48c0e2bd02288ac76b4a0310ca8
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#discussion_r150297112
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/yakuake/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
+> @@ -0,0 +1,182 @@
+> [...]
+> +      // don't propagate to the parent mount namespace.
+> +      if (mount(NULL, "/", NULL, MS_REC | MS_SLAVE, NULL) < 0)
+> +        errorf(EX_OSERR, "mount");
+> +    } else {
+> +      // Create new mount and user namespaces. CLONE_NEWUSER
+> +      // requires a program to be non-threaded.
+> +      if (unshare(CLONE_NEWNS | CLONE_NEWUSER) < 0)
+> +        errorf(EX_OSERR, "unshare");
 
-diff --git a/pkgs/applications/misc/yakuake/default.nix b/pkgs/applications/misc/yakuake/default.nix
-index 8db48a7b3e61..0eb33c845c39 100644
---- a/pkgs/applications/misc/yakuake/default.nix
-+++ b/pkgs/applications/misc/yakuake/default.nix
-@@ -18,15 +18,14 @@
- , qtx11extras
- }:
- 
--let
-+mkDerivation rec {
-   pname = "yakuake";
--  version = "3.0.3";
--in mkDerivation rec {
-+  version = "3.0.4";
-   name = "${pname}-${version}";
- 
-     src = fetchurl {
-       url = "http://download.kde.org/stable/${pname}/${version}/src/${name}.tar.xz";
--      sha256 = "ef51aa3325916d352fde17870cf706397e41105103e4c9289cc4032a1b8609a7";
-+      sha256 = "1q31p1cqhz8b2bikqjrr7fww86kaq723ib4ys2zwablfa1ybbqhh";
-     };
- 
-     buildInputs = [
+It seems to be actually debian/ubuntu specific and not on redhat/fedora: https://anonscm.debian.org/git/kernel/linux.git/tree/debian/patches/debian/add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch
