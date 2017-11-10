@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-cash: 2.9.3 -> 2.9.4
-Date: Fri, 10 Nov 2017 19:39:30 +0000
-Message-ID: <31474.closed.1510342770@nixpkgs.nixlore.dev>
-In-Reply-To: <31474@nixpkgs.nixlore.dev>
-References: <31474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: quote variables
+Date: Fri, 10 Nov 2017 19:40:03 +0000
+Message-ID: <31497.c343566869@nixpkgs.nixlore.dev>
+In-Reply-To: <31497@nixpkgs.nixlore.dev>
+References: <31497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31474
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31497#issuecomment-343566869
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could you post an example of the resulting wrapper before and after this change?
