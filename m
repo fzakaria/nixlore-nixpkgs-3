@@ -1,148 +1,98 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] wip'
-Date: Fri, 10 Nov 2017 02:23:14 +0000
-Message-ID: <31463.patch.338fc229903b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] use absolute paths in builder fixed perl script. this works in nix-shell but now fails with nix-build, aka nixops fails .
+Date: Fri, 10 Nov 2017 02:23:15 +0000
+Message-ID: <31463.patch.56886ab2991a@nixpkgs.nixlore.dev>
 In-Reply-To: <31463@nixpkgs.nixlore.dev>
 References: <31463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31463/commits/338fc229903b567b92b86ba79af1ac1fb27c4fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31463/commits/56886ab2991a5d44138e055aa63aa24a1f66cd4d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/config.nix      | 25 +++++++++++++------
- pkgs/os-specific/linux/kernel/generic.nix     |  4 ++-
- .../linux/kernel/manual-config.nix            |  4 +--
- 3 files changed, 23 insertions(+), 10 deletions(-)
+ pkgs/os-specific/linux/kernel/config.nix         | 10 ++++++----
+ pkgs/os-specific/linux/kernel/generate-config.pl | 10 ++++++----
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/config.nix b/pkgs/os-specific/linux/kernel/config.nix
-index 63a827fcd67d..13c2f8087196 100644
+index 13c2f8087196..43358bb84573 100644
 --- a/pkgs/os-specific/linux/kernel/config.nix
 +++ b/pkgs/os-specific/linux/kernel/config.nix
-@@ -1,16 +1,20 @@
- {
-   stdenv
- , lib
-+# , config
- # , buildRoot
- # , srcRoot
- , ignoreConfigErrors, version
- # , kernelConfig
-+, config, configCross ?null
-+, kernelPatches
- , runCommand
-+, kernel
- , perl, hostPlatform
- , ...
- }:
- 
--with import lib.nix;
-+# with import lib.nix;
- /*
- 
- # TODO we should be able to generate standalone config and config on the go
-@@ -62,16 +66,19 @@ let
-         map ({extraConfig ? "", ...}: extraConfig) kernelPatches;
-     in lib.concatStringsSep "\n" ([baseConfig] ++ configFromPatches);
- in
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-     inherit ignoreConfigErrors;
-     name = "linux-config-${version}";
- 
-+
-+    # Runs generate-config
-+    # my $pid = open2(\*IN, \*OUT, "make -C $ENV{SRC} O=$wd config SHELL=bash ARCH=$ENV{ARCH}");
-     generateConfig = ./generate-config.pl;
- 
-     # string that will be echoed to kernel-config file
-     # writeFile
-     # echo "$kernelConfig" > kernel-config
--    kernelConfig = kernelConfigFun config kernel-patches;
-+    kernelConfig = kernelConfigFun config kernelPatches;
- 
-     nativeBuildInputs = [ perl ];
- 
-@@ -111,24 +118,28 @@ stdenv.mkDerivation {
+@@ -114,6 +114,7 @@ stdenv.mkDerivation rec {
+     patchKconfig = ''
+         # Patch kconfig to print "###" after every question so that
+         # generate-config.pl from the generic builder can answer them.
++        echo "Patching Kconfig"
+         sed -e '/fflush(stdout);/i\printf("###");' -i scripts/kconfig/conf.c
    '';
  
-     prePatch = kernel.prePatch + patchKconfig;
-+    # inherit (kernel) src patches preUnpack;
-     inherit (kernel) src patches preUnpack;
- 
-     # TODO replace with config.nix buildPhase
-+    # add a cd ?
-     buildPhase =  buildConfigCommands;
-+
-+    # need to be in srcRoot before launching this !
-     buildConfigCommands = ''
--      # cd $buildRoot
-+      cd $buildRoot
-       set -x
+@@ -132,14 +133,15 @@ stdenv.mkDerivation rec {
  
        # Get a basic config file for later refinement with $generateConfig.
--      make O=$buildRoot $kernelBaseConfig ARCH=$arch
--      # make -C ../$sourceRoot O=$PWD $kernelBaseConfig ARCH=$arch
-+      # make O=$buildRoot $kernelBaseConfig ARCH=$arch
-+      make -C ../$sourceRoot O=$PWD $kernelBaseConfig ARCH=$arch
+       # make O=$buildRoot $kernelBaseConfig ARCH=$arch
+-      make -C ../$sourceRoot O=$PWD $kernelBaseConfig ARCH=$arch
++      make -C ../$sourceRoot O=$buildRoot $kernelBaseConfig ARCH=$arch
  
        # Create the config file.
        echo "generating kernel configuration..."
-       echo "$kernelConfig" > kernel-config
+-      echo "$kernelConfig" > kernel-config
++      echo "${kernelConfig}" > $buildRoot/kernel-config
++      echo "Printing kernel config"
        # TODO SRC ?
-       DEBUG=1 ARCH=$arch KERNEL_CONFIG=kernel-config AUTO_MODULES=$autoModules \
--           PREFER_BUILTIN=$preferBuiltin SRC=. perl -w $generateConfig
-+           PREFER_BUILTIN=$preferBuiltin SRC=. perl -w ${generateConfig}
+-      DEBUG=1 ARCH=$arch KERNEL_CONFIG=kernel-config AUTO_MODULES=$autoModules \
+-           PREFER_BUILTIN=$preferBuiltin SRC=. perl -w ${generateConfig}
++      DEBUG=1 ARCH=$arch KERNEL_CONFIG=$buildRoot/kernel-config AUTO_MODULES=$autoModules \
++           PREFER_BUILTIN=$preferBuiltin SRC=. BUILD_FOLDER=$buildRoot perl -w ${generateConfig}
      '';
  
      installPhase = "mv $buildRoot/.config $out";
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 5a3b78226751..40db581676f9 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -59,8 +59,9 @@ let
-     configDrv = callPackage ./config.nix {
-     inherit ignoreConfigErrors;
+diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
+index da62520cbcd8..ba272eefeac1 100644
+--- a/pkgs/os-specific/linux/kernel/generate-config.pl
++++ b/pkgs/os-specific/linux/kernel/generate-config.pl
+@@ -13,20 +13,22 @@ use strict;
+ use IPC::Open2;
+ use Cwd;
  
--    inherit version src kernelPatches stdenv;
-+    inherit version src kernelPatches stdenv config;
-     # modDirVersion
-+    inherit kernel;
-     };
+-my $wd = getcwd;
++# my $wd = getcwd;
  
-   # TODO moved it
-@@ -86,6 +87,7 @@ let
-     # TODO fix later
-     # crossConfigfile = configfile.crossDrv or configfile;
+ # exported via nix
+ my $debug = $ENV{'DEBUG'};
+ my $autoModules = $ENV{'AUTO_MODULES'};
+ my $preferBuiltin = $ENV{'PREFER_BUILTIN'};
+ my $ignoreConfigErrors = $ENV{'ignoreConfigErrors'};
++my $buildFolder=$ENV{'BUILD_FOLDER'};
++my $finalConfig="$buildFolder/.config";
  
-+    # erase parent config ???!
-     config = { CONFIG_MODULES = "y"; CONFIG_FW_LOADER = "m"; };
+ $SIG{PIPE} = 'IGNORE';
  
-     crossConfig = { CONFIG_MODULES = "y"; CONFIG_FW_LOADER = "m"; };
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 176de797ddf7..63e40db3d1de 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -137,9 +137,10 @@ let
-     configurePhase = let
+ # Read the answers.
+ my %answers;
+ my %requiredAnswers;
+-open ANSWERS, "<$ENV{KERNEL_CONFIG}" or die;
++open ANSWERS, "<$ENV{KERNEL_CONFIG}" or die "Could not open answer file";
+ while (<ANSWERS>) {
+     chomp;
+     s/#.*//;
+@@ -42,7 +44,7 @@ close ANSWERS;
+ sub runConfig {
  
-         # if configfile is valid file
--        linkConfig = if (configfile) then ''
-+        linkConfig = if (configfile != null) then ''
-           ln -sv ${configfile} $buildRoot/.config
-         '' else
-+        # TODO la le kernel config n est pas genere
-         configDrv.buildConfigCommands
-         # ''
-         #   # TODO generate CONFIG !!!
-@@ -163,7 +164,6 @@ let
-         +
-         ''
+     # Run `make config'.
+-    my $pid = open2(\*IN, \*OUT, "make -C $ENV{SRC} O=$wd config SHELL=bash ARCH=$ENV{ARCH}");
++    my $pid = open2(\*IN, \*OUT, "make -C $ENV{SRC} O=$buildFolder config SHELL=bash ARCH=$ENV{ARCH}");
  
--        # ln -sv ${configfile} $buildRoot/.config
- 
-         # reads the existing .config file and prompts the user for options in
-         # the current kernel source that are not found in the file.
+     # Parse the output, look for questions and then send an
+     # appropriate answer.
+@@ -124,7 +126,7 @@ runConfig;
+ # there.  `make config' often overrides answers if later questions
+ # cause options to be selected.
+ my %config;
+-open CONFIG, "<.config" or die;
++open CONFIG, "<$finalConfig" or die "Could not read .config";
+ while (<CONFIG>) {
+     chomp;
+     if (/^CONFIG_([A-Za-z0-9_]+)="(.*)"$/) {
