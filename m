@@ -1,31 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ravloony" <ravloony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Fri, 10 Nov 2017 10:15:30 +0000
-Message-ID: <31150.rc150198089@nixpkgs.nixlore.dev>
-In-Reply-To: <31150.patch.cd0f35933151@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev> <31150.patch.cd0f35933151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [WIP] staytus, staytus-module: init at 2017-11-08
+Date: Fri, 10 Nov 2017 10:17:05 +0000
+Message-ID: <31475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r150198089
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31475
+X-GitHub-Login: ravloony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
-> @@ -0,0 +1,336 @@
-> [...]
-> +         EXTRA_LINK=$(sed -n "s/^cargo:rustc-link-lib=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ')
-> +         EXTRA_LINK_SEARCH=$(sed -n "s/^cargo:rustc-link-search=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ')
-> +         CRATENAME=$(echo ${crateName} | sed -e "s/\(.*\)-sys$/\1/" | tr '[:lower:]' '[:upper:]')
-> +         grep "^cargo:" target/build/${crateName}.opt \
-> +            | grep -v "^cargo:rustc-" \
-> +            | grep -v "^cargo:warning=" \
-> +            | grep -v "^cargo:rerun-if-changed=" \
-> +            | grep -v "^cargo:rerun-if-env-changed" \
+###### Motivation for this change
 
-Can be expressed by one regex:
+Add Staytus (staytus.co) package and service.
 
-```console
-$ echo 'cargo:rustc-' | grep -P "^cargo:(?!(rustc-|warning=|rerun-if-changed=|rerun-if-env-changed))"
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+At the moment, this builds and sets up the database, but does not start the service. I have not yet managed to figure out all the environment stuff needed to get procodile, puma, bundler, rake and rails to work together happily. Any help would be much appreciated!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31475
+base-commit: f5aed4dd5e3d9ad322c6e23dbc6c2a4bcc713f0a
