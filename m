@@ -1,15 +1,25 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 3.10.0 -> 3.12.0
-Date: Fri, 10 Nov 2017 19:48:32 +0000
-Message-ID: <31495.merged.1510343312@nixpkgs.nixlore.dev>
-In-Reply-To: <31495@nixpkgs.nixlore.dev>
-References: <31495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: quote variables
+Date: Fri, 10 Nov 2017 19:50:29 +0000
+Message-ID: <31497.c343569345@nixpkgs.nixlore.dev>
+In-Reply-To: <31497@nixpkgs.nixlore.dev>
+References: <31497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31495
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31497#issuecomment-343569345
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71916eebcc1182d2d1d1777bf3a636e60f031178.
+Before:
+
+```
+export NIX_CFLAGS_COMPILE=-isystem /nix/store/3cv0q9g9zyg5alzzz6072rhdmvzhk5yy-cuda-floatn.h/include${NIX_CFLAGS_COMPILE:+ }$NIX_CFLAGS_COMPILE
+```
+
+After:
+
+```
+export NIX_CFLAGS_COMPILE="-isystem /nix/store/3cv0q9g9zyg5alzzz6072rhdmvzhk5yy-cuda-floatn.h/include${NIX_CFLAGS_COMPILE:+ }$NIX_CFLAGS_COMPILE"
+```
