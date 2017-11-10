@@ -1,37 +1,32 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
-Date: Fri, 10 Nov 2017 20:23:23 +0000
-Message-ID: <31094.c343576465@nixpkgs.nixlore.dev>
-In-Reply-To: <31094@nixpkgs.nixlore.dev>
-References: <31094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nbconvert: fix failing tests on darwin
+Date: Fri, 10 Nov 2017 20:24:16 +0000
+Message-ID: <31487.r75871866@nixpkgs.nixlore.dev>
+In-Reply-To: <31487@nixpkgs.nixlore.dev>
+References: <31487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#issuecomment-343576465
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31487#pullrequestreview-75871866
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting this error:
+Approved.
+
+Success for system: x86_64-darwin
 
 ```
-error: anonymous function at /home/cstrahan/src/nixpkgs/pkgs/tools/inputmethods/ibus/default.nix:1:1 called without required argument 'gconf', at /home/cstrahan/src/nixpkgs/lib/customisation.nix:74:12
+
+nbconvert/filters/tests/test_datatypefilter.py::TestDataTypeFilter::test_null
+  /private/tmp/nix-build-python2.7-nbconvert-5.3.1.drv-0/nbconvert-5.3.1/nbconvert/filters/datatypefilter.py:41: UserWarning: Your element with mimetype(s) [] is not able to be represented.
+    mimetypes=output.keys())
+
+-- Docs: http://doc.pytest.org/en/latest/warnings.html
+============= 206 passed, 29 skipped, 3 warnings in 112.50 seconds =============
+copying 1 paths...
+copying path '/nix/store/x9rsqs9xc9p8j12d6bfca8z0wls63yij-python2.7-nbconvert-5.3.1'...
+/nix/store/x9rsqs9xc9p8j12d6bfca8z0wls63yij-python2.7-nbconvert-5.3.1
 ```
 
-This should fix that:
-
-```patch
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7383df20c0e..4ddc23072a8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1474,7 +1474,7 @@ with pkgs;
-   skktools = callPackage ../tools/inputmethods/skk/skktools { };
- 
-   ibus = callPackage ../tools/inputmethods/ibus {
--    inherit (gnome3) dconf glib;
-+    inherit (gnome3) gconf dconf glib;
-   };
- 
-   ibus-qt = callPackage ../tools/inputmethods/ibus/ibus-qt.nix { };
-```
+Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
