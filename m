@@ -1,81 +1,43 @@
-From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] electrum: 2.9.3 -> 3.0.2
-Date: Fri, 10 Nov 2017 06:58:02 +0000
-Message-ID: <31470.patch.1b85d87bba60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electrum: 2.9.3 -> 3.0.2
+Date: Fri, 10 Nov 2017 07:01:16 +0000
+Message-ID: <31470.c343390914@nixpkgs.nixlore.dev>
 In-Reply-To: <31470@nixpkgs.nixlore.dev>
 References: <31470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31470/commits/1b85d87bba60db32c6f27dd0570c57436926730e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31470#issuecomment-343390914
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electrum/default.nix | 22 +++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+I couldn't test it built against master, as I get an error message when I run the binary on a 17.09 system:
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index abe8d0dde84b..a150046bd25c 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -1,24 +1,24 @@
--{ stdenv, fetchurl, python2Packages }:
-+{ stdenv, fetchurl, python3, python3Packages }:
- 
--python2Packages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   name = "electrum-${version}";
--  version = "2.9.3";
-+  version = "3.0.2";
- 
-   src = fetchurl {
-     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
--    sha256 = "0d0fzb653g7b8ka3x90nl21md4g3n1fv11czdxpdq3s9yr6js6f2";
-+    sha256 = "0lsg513lxs8qqpr7c0ibb7pma69hxiy3zqybganh6vs9byy7bzsd";
-   };
- 
--  propagatedBuildInputs = with python2Packages; [
-+  propagatedBuildInputs = with python3Packages; [
-     dns
-     ecdsa
--    jsonrpclib
-+    jsonrpclib-pelix
-     matplotlib
-     pbkdf2
-     protobuf
-     pyaes
-     pycrypto
--    pyqt4
-+    pyqt5
-     pysocks
-     qrcode
-     requests
-@@ -35,7 +35,7 @@ python2Packages.buildPythonApplication rec {
- 
-   preBuild = ''
-     sed -i 's,usr_share = .*,usr_share = "'$out'/share",g' setup.py
--    pyrcc4 icons.qrc -o gui/qt/icons_rc.py
-+    pyrcc5 icons.qrc -o gui/qt/icons_rc.py
-     # Recording the creation timestamps introduces indeterminism to the build
-     sed -i '/Created: .*/d' gui/qt/icons_rc.py
-   '';
-@@ -43,13 +43,15 @@ python2Packages.buildPythonApplication rec {
-   postInstall = ''
-     # Despite setting usr_share above, these files are installed under
-     # $out/nix ...
--    mv $out/lib/python2.7/site-packages/nix/store"/"*/share $out
--    rm -rf $out/lib/python2.7/site-packages/nix
-+    mv $out/${python3.sitePackages}/nix/store"/"*/share $out
-+    rm -rf $out/${python3.sitePackages}/nix
- 
-     substituteInPlace $out/share/applications/electrum.desktop \
-       --replace "Exec=electrum %u" "Exec=$out/bin/electrum %u"
-   '';
- 
-+  doCheck = false;
-+
-   doInstallCheck = true;
-   installCheckPhase = ''
-     $out/bin/electrum help >/dev/null
+```
+> QT_DEBUG_PLUGINS=1 ./result/bin/electrum
+
+(... skipped ...)
+
+Got keys from plugin meta data ("xcb")
+QFactoryLoader::QFactoryLoader() checking directory path "/nix/var/nix/profiles/default/lib/qt-5.9/plugins/platforms" ...
+QFactoryLoader::QFactoryLoader() checking directory path "/run/current-system/sw/lib/qt-5.9/plugins/platforms" ...
+QFactoryLoader::QFactoryLoader() looking at "/run/current-system/sw/lib/qt-5.9/plugins/platforms/libqminimal.so"
+Got keys from plugin meta data ("minimal")
+QFactoryLoader::QFactoryLoader() looking at "/run/current-system/sw/lib/qt-5.9/plugins/platforms/libqoffscreen.so"
+Got keys from plugin meta data ("offscreen")
+QFactoryLoader::QFactoryLoader() looking at "/run/current-system/sw/lib/qt-5.9/plugins/platforms/libqvnc.so"
+Got keys from plugin meta data ("vnc")
+QFactoryLoader::QFactoryLoader() looking at "/run/current-system/sw/lib/qt-5.9/plugins/platforms/libqxcb.so"
+Got keys from plugin meta data ("xcb")
+QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/166s7l3yjqfc8dj5hfqjb09dbfvp1850-python3-3.6.3/bin/platforms" ...
+Cannot load library /nix/store/i1mgik5x2f8akjwhjcd0r62259s89592-qtbase-5.9.1-bin/lib/qt-5.9/plugins/platforms/libqxcb.so: (/nix/store/h1a1ncbkkhapzm0509plqjlfrgxw22f3-glibc-2.25-49/lib/libresolv.so.2: symbol __res_maybe_init, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference)
+QLibraryPrivate::loadPlugin failed on "/nix/store/i1mgik5x2f8akjwhjcd0r62259s89592-qtbase-5.9.1-bin/lib/qt-5.9/plugins/platforms/libqxcb.so" : "Cannot load library /nix/store/i1mgik5x2f8akjwhjcd0r62259s89592-qtbase-5.9.1-bin/lib/qt-5.9/plugins/platforms/libqxcb.so: (/nix/store/h1a1ncbkkhapzm0509plqjlfrgxw22f3-glibc-2.25-49/lib/libresolv.so.2: symbol __res_maybe_init, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference)"
+This application failed to start because it could not find or load the Qt platform plugin "xcb"
+in "".
+
+Available platform plugins are: minimal, offscreen, vnc, xcb.
+
+Reinstalling the application may fix this problem.
+[1]    22886 abort      QT_DEBUG_PLUGINS=1 ./result/bin/electrum
+```
