@@ -1,19 +1,27 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] breeze-plymouth: add optional nixos branding, enable for plasma5
-Date: Fri, 10 Nov 2017 11:57:59 +0000
-Message-ID: <31378.c343455196@nixpkgs.nixlore.dev>
-In-Reply-To: <31378@nixpkgs.nixlore.dev>
-References: <31378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postage: replaced by pgmanage-10.0.2
+Date: Fri, 10 Nov 2017 12:17:06 +0000
+Message-ID: <31241.rc150221317@nixpkgs.nixlore.dev>
+In-Reply-To: <31241.rc149183960@nixpkgs.nixlore.dev>
+References: <31241@nixpkgs.nixlore.dev> <31241.rc149183960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31378#issuecomment-343455196
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31241#discussion_r150221317
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem with making it a separate derivation is that if you want to use the nixos branded one with a version, you need to be in a nixos context (like a module) where you have access to the version. So it seems like it *has* to be defined by an override in a module.
+> diff --git a/nixos/modules/services/databases/pgmanage.nix b/nixos/modules/services/databases/pgmanage.nix
+> @@ -177,28 +176,41 @@ in {
+> [...]
+> +  options.services.pgmanage = flip mapAttrs pgmanageOptions (name: option:
+> +    option // { default = config.services.postage.${name}; }
+> +  );
+> +
+>    config = mkIf cfg.enable {
+> -    systemd.services.postage = {
+> -      description = "postage - PostgreSQL Administration for the web";
+> +    systemd.services.pgmanage = {
 
-I did think about making it the default plymouth theme (IMO it's a lot nicer than the current default one), do you think I should just go ahead and do that?
-
-I think I thought that the `git` suffix on the version was just if you'd built it from a git commit yourself, but I see that it's actually always there. In that case I agree, probably best to use the value of `nixosRelease` instead. I think it's not obvious when the user is on unstable - I could try and match on the string value of `defaultChannel`, but I'd rather not.
+ah, I did not notice that this was a backport. I agree we have to be more conservative then for 17.09.
