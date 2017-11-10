@@ -1,31 +1,19 @@
-From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.nbconvert: fix failing tests on darwin
-Date: Fri, 10 Nov 2017 16:53:37 +0000
-Message-ID: <31487.patch.5e5ba33b5e86@nixpkgs.nixlore.dev>
-In-Reply-To: <31487@nixpkgs.nixlore.dev>
-References: <31487@nixpkgs.nixlore.dev>
+Subject: Re: Update Zotero 5 standalone client
+Date: Fri, 10 Nov 2017 16:58:59 +0000
+Message-ID: <31479.c343528301@nixpkgs.nixlore.dev>
+In-Reply-To: <31479@nixpkgs.nixlore.dev>
+References: <31479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31487/commits/5e5ba33b5e866c4a6079c5ca6c46fdaed68b179b
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31479#issuecomment-343528301
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nbconvert/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I'm tagging you since no mantainer is explicitly set, and I saw you did some PR on this.
 
-diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
-index d04e5c5eccbd..c0b8b90bd089 100644
---- a/pkgs/development/python-modules/nbconvert/default.nix
-+++ b/pkgs/development/python-modules/nbconvert/default.nix
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
- 
-   checkPhase = ''
-     mkdir tmp
--    LC_ALL=en_US.utf8 HOME=`realpath tmp` py.test -v
-+    LC_ALL=en_US.UTF-8 HOME=`realpath tmp` py.test -v
-   '';
- 
-   meta = {
+I used to be the maintainer for this package, but I haven't used Zotero in several years. 
+
+As far as updating, it would be advisable to repackage the standalone client using `buildFHSUserEnv`.
