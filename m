@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extension-ms-vscode-cpptools: Init at 0.12.3
-Date: Thu, 09 Nov 2017 02:01:08 +0000
-Message-ID: <28782.c343023544@nixpkgs.nixlore.dev>
-In-Reply-To: <28782@nixpkgs.nixlore.dev>
-References: <28782@nixpkgs.nixlore.dev>
+Subject: Re: Building images doesn't work with Nix 1.12 on NixOS
+Date: Fri, 10 Nov 2017 03:38:56 +0000
+Message-ID: <28768.c343366141@nixpkgs.nixlore.dev>
+In-Reply-To: <28768@nixpkgs.nixlore.dev>
+References: <28768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28782#issuecomment-343023544
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28768#issuecomment-343366141
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No trouble. Thanks for the merge.
+Almost there, but somehow the timestamps are all coming out as 2 instead of 1 if I do the obvious thing with `faketime`: https://github.com/lkl/linux/issues/393
