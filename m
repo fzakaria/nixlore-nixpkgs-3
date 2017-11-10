@@ -1,30 +1,17 @@
-From: "David Izquierdo" <david@izquierdofernandez.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-chrootenv: add iana-etc, fixes #25443
-Date: Fri, 10 Nov 2017 12:43:46 +0000
-Message-ID: <31480.patch.6c862b8553b7@nixpkgs.nixlore.dev>
-In-Reply-To: <31480@nixpkgs.nixlore.dev>
-References: <31480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] breeze-plymouth: add optional nixos branding, enable for plasma5
+Date: Fri, 10 Nov 2017 12:54:48 +0000
+Message-ID: <31378.c343466089@nixpkgs.nixlore.dev>
+In-Reply-To: <31378@nixpkgs.nixlore.dev>
+References: <31378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31480/commits/6c862b8553b7759841d6fcfabd6cf3af8df43f75
-X-GitHub-Login: DIzFer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31378#issuecomment-343466089
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/chrootenv.nix | 1 +
- 1 file changed, 1 insertion(+)
+Updated to use `nixosRelease` and strip whitespace.
 
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index 856e4f6c6c15..d9263d2c2f5e 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -32,6 +32,7 @@ let
-       xdg_utils
-       # Zoneinfo
-       etc-zoneinfo
-+      iana-etc
-     ] ++ lib.optional withJava jdk
-       ++ lib.optional withPrimus primus
-       ++ extraPkgs pkgs;
+I think I'll open a separate PR to suggest making this the default, and possibly also enabling it on the live CD to make a good first impression.
