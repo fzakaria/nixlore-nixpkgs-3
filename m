@@ -1,35 +1,81 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "Karol Chmist" <karol@chmist.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dotty: init at 0.4.0-RC1
-Date: Fri, 10 Nov 2017 11:10:51 +0000
-Message-ID: <31478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add Scala dotty, at version 0.4.0-RC1
+Date: Fri, 10 Nov 2017 11:10:52 +0000
+Message-ID: <31478.patch.da94de1a20df@nixpkgs.nixlore.dev>
+In-Reply-To: <31478@nixpkgs.nixlore.dev>
+References: <31478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31478/commits/da94de1a20df7d02c505871c87ca9af53571dd94
 X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Dotty is a platform to try out new language concepts and compiler technologies for Scala. The focus is mainly on simplification. The theory behind these constructs is researched in DOT, a calculus for dependent object types.
-
-http://dotty.epfl.ch/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/scala/dotty.nix | 43 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  1 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/compilers/scala/dotty.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31478
-base-commit: 1a102a36baae580a90b1064b31df8e2af2fa8099
+diff --git a/pkgs/development/compilers/scala/dotty.nix b/pkgs/development/compilers/scala/dotty.nix
+new file mode 100644
+index 000000000000..cc02c7534f4d
+--- /dev/null
++++ b/pkgs/development/compilers/scala/dotty.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchurl, makeWrapper, jre }:
++
++stdenv.mkDerivation rec {
++  version = "0.4.0-RC1";
++  name = "dotty-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/lampepfl/dotty/releases/download/${version}/${name}.tar.gz";
++    sha256 = "1d1ab08b85bd6898ce6273fa50818de0d314fc6e5377fb6ee05494827043321b";
++  };
++
++  propagatedBuildInputs = [ jre ] ;
++  buildInputs = [ makeWrapper ] ;
++
++  installPhase = ''
++    mkdir -p $out
++    mv * $out
++
++    for p in $out/bin/* ; do
++      file=$(basename $p)
++
++      # no need to wrap common
++      if [[ "$file" = "common" ]] ; then
++        continue
++      fi
++
++      wrapProgram $p --set JAVA_HOME ${jre}
++    done    
++  '';
++
++  meta = {
++    description = "Research platform for new language concepts and compiler technologies for Scala.";
++    longDescription = ''
++       Dotty is a platform to try out new language concepts and compiler technologies for Scala.
++       The focus is mainly on simplification. We remove extraneous syntax (e.g. no XML literals),
++       and try to boil down Scala’s types into a smaller set of more fundamental constructs.
++       The theory behind these constructs is researched in DOT, a calculus for dependent object types.
++    '';
++    homepage = http://dotty.epfl.ch/;
++    license = stdenv.lib.licenses.bsd3;
++    platforms = stdenv.lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5f3d82df99b2..7af3e99bd2e0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6264,6 +6264,7 @@ with pkgs;
+   scala_2_10 = callPackage ../development/compilers/scala/2.10.nix { };
+   scala_2_11 = callPackage ../development/compilers/scala/2.11.nix { };
+   scala_2_12 = callPackage ../development/compilers/scala { jre = jre8; };
++  scala_dotty = callPackage ../development/compilers/scala/dotty.nix { jre = jre8;};
+   scala = scala_2_12;
+ 
+   scalafmt = callPackage ../development/tools/scalafmt { };
