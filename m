@@ -1,19 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Typora: 0.9.29 -> 0.9.31
-Date: Sun, 05 Nov 2017 09:04:03 +0000
-Message-ID: <28107.c341958710@nixpkgs.nixlore.dev>
-In-Reply-To: <28107@nixpkgs.nixlore.dev>
-References: <28107@nixpkgs.nixlore.dev>
+Subject: Re: emacs: pdf-tools binary server no longer installed
+Date: Fri, 10 Nov 2017 13:22:04 +0000
+Message-ID: <28468.c343471809@nixpkgs.nixlore.dev>
+In-Reply-To: <28468@nixpkgs.nixlore.dev>
+References: <28468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28107#issuecomment-341958710
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28468#issuecomment-343471809
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`meta.license` should be unfree.
-
-As per [#394](https://github.com/typora/typora-issues/issues/394) and [#890](https://github.com/typora/typora-issues/issues/890)
-
-EDIT: oops commenting on wrong PR sorry
+@mdorman now I'm using emacsPackagesNg but with the same effect. How are you installing it?
