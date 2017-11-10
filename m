@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nbconvert: fix failing tests on darwin
-Date: Fri, 10 Nov 2017 20:24:36 +0000
-Message-ID: <31487.merged.1510345476@nixpkgs.nixlore.dev>
-In-Reply-To: <31487@nixpkgs.nixlore.dev>
-References: <31487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
+Date: Fri, 10 Nov 2017 20:25:23 +0000
+Message-ID: <31094.c343576858@nixpkgs.nixlore.dev>
+In-Reply-To: <31094@nixpkgs.nixlore.dev>
+References: <31094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31487
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#issuecomment-343576858
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e92951773200dbcfd45c04011524c417c55cdf2.
+Definitely, this isn't completely up to date. Also, set `enablePythonLibrary` to `false` for now, it tries to install Python libraries into read-only Python 3 directory.
