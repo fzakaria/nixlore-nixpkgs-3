@@ -1,24 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-with-plugins: fix ibus-setup
-Date: Fri, 10 Nov 2017 20:00:40 +0000
-Message-ID: <31458.c343571616@nixpkgs.nixlore.dev>
-In-Reply-To: <31458@nixpkgs.nixlore.dev>
-References: <31458@nixpkgs.nixlore.dev>
+Subject: Re: Steam can't find 32-bit libraries
+Date: Fri, 10 Nov 2017 20:01:50 +0000
+Message-ID: <31384.c343571846@nixpkgs.nixlore.dev>
+In-Reply-To: <31384@nixpkgs.nixlore.dev>
+References: <31384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31458#issuecomment-343571616
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31384#issuecomment-343571846
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegortimoshenko 
+Seems that Steam Beta uses new Steam Runtime version which we don't have. Maybe they'll push it to general channel when it gets out of beta -- not sure how else could we fetch it.
 
-> The problem is not that Python 3 is pulled into system closure, it's already likely there. The problem is that python3.buildEnv specifically causes dev paths to be pulled in.
-
-Ah, from @edolstra's original commit message (in af44f99dca62abc5d569cb824a64f766e308d419), it looks like you're correct:
-
-> ibus: Move ibus-setup to .dev
-> This removes python3.buildEnv from the runtime closure.
-
-Gimme a sec to see what you're closure looks like...
+In general I think that maybe we can drop our own Steam Runtime for Steam -- it would help with this case but may break games and needs extensive testing. Steam runs for me without our Runtime (Beta too).
