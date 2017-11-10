@@ -1,19 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam can't find 32-bit libraries
-Date: Fri, 10 Nov 2017 20:08:08 +0000
-Message-ID: <31384.c343573278@nixpkgs.nixlore.dev>
-In-Reply-To: <31384@nixpkgs.nixlore.dev>
-References: <31384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add NIX_LD_LIBRARY_PATH
+Date: Fri, 10 Nov 2017 20:09:47 +0000
+Message-ID: <31263.c343573615@nixpkgs.nixlore.dev>
+In-Reply-To: <31263@nixpkgs.nixlore.dev>
+References: <31263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31384#issuecomment-343573278
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-343573615
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It *should* be in http://repo.steamstatic.com/steamrt/dists/scout_beta/ but I don't see it updated. Or perhaps, the date they set at this server is just wrong...
-
-> In general I think that maybe we can drop our own Steam Runtime for Steam -- it would help with this case but may break games and needs extensive testing. 
-
-What is the alternative to building the runtime by ourselves?
+@edolstra The problem is that we don't have _any_ directory that is not searched for libraries by default (for the sake of purity), so `/usr/lib` won't help too. The other possible way of solving this would be to enable `ld-nix.so.cache` and rebuild it on each entry into FHS chrootenv but it would be too slow...
