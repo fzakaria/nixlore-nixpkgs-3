@@ -1,19 +1,33 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "ravloony" <ravloony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: singularity: update to 2.4
-Date: Fri, 10 Nov 2017 11:43:24 +0000
-Message-ID: <31343.c343452454@nixpkgs.nixlore.dev>
-In-Reply-To: <31343@nixpkgs.nixlore.dev>
-References: <31343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] staytus, staytus-module: init at 2017-11-08
+Date: Fri, 10 Nov 2017 11:51:35 +0000
+Message-ID: <31475.c343454006@nixpkgs.nixlore.dev>
+In-Reply-To: <31475@nixpkgs.nixlore.dev>
+References: <31475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31343#issuecomment-343452454
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31475#issuecomment-343454006
+X-GitHub-Login: ravloony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also done a bit more on this, take a look at my branch (https://github.com/jbedo/nixpkgs/tree/singularity-2.4). I have an extra patch now to remove some of the environment code, which is necessary when running singularity within a vm (e.g., like how I implemented singularity-tools). Building images with singularity-tools, which in tern uses "singularity image.create" and "singularity image.import" all work fine, as does "singularity shell" and "singularity run".
+Currently, the systemd unit file that is generated looks ok. But when it runs, it says:
 
-I hadn't tested "singularity build" in my branch, which is why I haven't discovered the extra dependencies you have. I don't wrap action_argparser.sh, it doesn't override PATH nor execute anything outside of singularity. I did have to explicitly patch a few hard coded paths, but not a whole lot yet.
+> staytus-procodile-start[10962]: No processes to start.
 
-As for suid binaries, I've been meaning to write a singularity option for configuration.nix that takes care of the appropriate suid permissions, that can wait until after we figure out this upgrade.
+procodile is supposed to start two jobs: web, and worker
+
+Running the worker: /nix/store/vs983zxrjb8xwfdx4z2s6lrq6n18ll9c-staytus-rake/bin/staytus-jobs
+works,
+
+but running the web job: /nix/store/vs983zxrjb8xwfdx4z2s6lrq6n18ll9c-staytus-rake/bin/staytus-puma
+Puma starting in single mode...
+
+> * Version 3.9.1 (ruby 2.3.5-p376), codename: Private Caller
+> * Min threads: 5, max threads: 5
+> * Environment: production
+> ERROR: No application configured, nothing to run
+
+
+Still trying to figure this out, but not getting very far.
