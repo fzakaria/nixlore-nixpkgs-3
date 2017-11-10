@@ -1,12 +1,12 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] bfd, opcodes: Init separate derivations for binutils libraries
-Date: Fri, 10 Nov 2017 22:16:31 +0000
-Message-ID: <30484.rc150350044@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2017 22:19:23 +0000
+Message-ID: <30484.rc150350516@nixpkgs.nixlore.dev>
 In-Reply-To: <30484@nixpkgs.nixlore.dev>
 References: <30484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30484#discussion_r150350044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30484#discussion_r150350516
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/binutils-opcodes/default.nix b/pkgs/development/libraries/binutils-opcodes/default.nix
 > @@ -0,0 +1,43 @@
 > [...]
+> +    "--enable-install-libbfd"
+> +    "--enable-shared"
+> +  ];
 > +
-> +  # We just want to build binutils-opcodes
-> +  postPatch = ''
-> +    cd opcodes
-> +    find . ../include/opcode -type f -exec sed {} -i -e 's/"bfd.h"/<bfd.h>/' \;
-> +  '';
+> +  enableParallelBuilding = true;
 > +
-> +  nativeBuildInputs = [ autoreconfHook264 bison buildPackages.stdenv.cc ];
+> +  meta = with stdenv.lib; {
+> +    description = "A library from binutils for manipulating machine code.";
 
-Is `buildPackages.stdenv.cc` necessary here? Isn't this the default?
+Style: no period at the end.
