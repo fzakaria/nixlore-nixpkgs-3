@@ -1,22 +1,33 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Fri, 10 Nov 2017 10:56:35 +0000
-Message-ID: <31150.rc150206725@nixpkgs.nixlore.dev>
-In-Reply-To: <31150.rc150206510@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev> <31150.rc150206510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fix babeld config
+Date: Fri, 10 Nov 2017 10:56:59 +0000
+Message-ID: <31477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r150206725
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31477
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6215,6 +6217,10 @@ with pkgs;
->    rust = callPackage ../development/compilers/rust { };
->    inherit (rust) cargo rustc;
->  
-> +  mkRustCrate = callPackage ../build-support/rust/rust-utils.nix { };
+###### Motivation for this change
 
-I like `buildRustCrate` better, but don't have a strong opinion.
+The `babeld` module configuration wasn't working as documented in the examples.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31477
+base-commit: 76dac3c788c5fddd11767706467f57bee3bcdf17
