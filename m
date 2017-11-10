@@ -1,19 +1,34 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.2.0 -> 0.2.1
-Date: Fri, 10 Nov 2017 16:05:33 +0000
-Message-ID: <31460.c343513546@nixpkgs.nixlore.dev>
-In-Reply-To: <31460@nixpkgs.nixlore.dev>
-References: <31460@nixpkgs.nixlore.dev>
+Subject: atd not starting
+Date: Fri, 10 Nov 2017 16:08:00 +0000
+Message-ID: <31485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31460#issuecomment-343513546
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31485
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe lua(jit) should be in propagatedBuildInput (release notes say lua should always be available).
+## Issue description
 
-`propagatedBuildInputs` is only responsible for propogating a dependency in another build (e.g. if package A propogates B, then inclusion of A as a build input in package C implies that B will also automagically be one of C's build inputs). As the PR stands, `nvim` references the luajit store path directly within e.g. `rpath`s and any other paths referencing luajit resources.
+```
+Nov 10 17:06:51 terry atd[31578]: Cannot change to /var/spool/atjobs: Permission denied
+```
 
-This works as expected: `:lua print(1+1)`
+### Steps to reproduce
+
+```
+services.atd.enable = true;
+```
+
+and `sudo nixos-rebuild test`.
+
+## Technical details
+
+* Nix version: nix-env (Nix) 1.11.15
+* Nixpkgs version: "18.03pre119245.5cfd049a03"
+* Sandboxing enabled: build-use-sandbox = true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31485
