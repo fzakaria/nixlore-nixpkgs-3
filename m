@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lr: 0.4 -> 1.1
-Date: Fri, 10 Nov 2017 23:12:25 +0000
-Message-ID: <31505.c343611368@nixpkgs.nixlore.dev>
-In-Reply-To: <31505@nixpkgs.nixlore.dev>
-References: <31505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-secret: init at 0.2.2
+Date: Fri, 10 Nov 2017 23:12:42 +0000
+Message-ID: <31486.merged.1510355562@nixpkgs.nixlore.dev>
+In-Reply-To: <31486@nixpkgs.nixlore.dev>
+References: <31486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31505#issuecomment-343611368
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31486
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin for review
+Merged into master as b627615602cfd321895b052562991f3559443b8a.
