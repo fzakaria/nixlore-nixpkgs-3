@@ -1,17 +1,22 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] breeze-plymouth: add optional nixos branding, enable for plasma5
-Date: Fri, 10 Nov 2017 12:54:48 +0000
-Message-ID: <31378.c343466089@nixpkgs.nixlore.dev>
-In-Reply-To: <31378@nixpkgs.nixlore.dev>
-References: <31378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Fri, 10 Nov 2017 12:55:07 +0000
+Message-ID: <31150.rc150227716@nixpkgs.nixlore.dev>
+In-Reply-To: <31150.rc150206510@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev> <31150.rc150206510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31378#issuecomment-343466089
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r150227716
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to use `nixosRelease` and strip whitespace.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6215,6 +6217,10 @@ with pkgs;
+>    rust = callPackage ../development/compilers/rust { };
+>    inherit (rust) cargo rustc;
+>  
+> +  mkRustCrate = callPackage ../build-support/rust/rust-utils.nix { };
 
-I think I'll open a separate PR to suggest making this the default, and possibly also enabling it on the live CD to make a good first impression.
+yes indeed it does, I use your solution on my projects too. Though it's customized. I'll probably be removing that code in favour of this code. I renamed it to `build-rust-package` or to that effect and added an attribute `type = "crate"`. I have a few other build types already. (see https://github.com/fractalide/fractalide/blob/master/modules/rs/crates/default.nix#L62-L72 for more details)
