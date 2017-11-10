@@ -1,27 +1,33 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
-Date: Fri, 10 Nov 2017 12:30:01 +0000
-Message-ID: <31182.rc150223516@nixpkgs.nixlore.dev>
-In-Reply-To: <31182.rc150210895@nixpkgs.nixlore.dev>
-References: <31182@nixpkgs.nixlore.dev> <31182.rc150210895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam-chrootenv: add iana-etc, fixes #25443
+Date: Fri, 10 Nov 2017 12:43:45 +0000
+Message-ID: <31480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#discussion_r150223516
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31480
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv.c
-> @@ -0,0 +1,182 @@
-> [...]
-> +      // don't propagate to the parent mount namespace.
-> +      if (mount(NULL, "/", NULL, MS_REC | MS_SLAVE, NULL) < 0)
-> +        errorf(EX_OSERR, "mount");
-> +    } else {
-> +      // Create new mount and user namespaces. CLONE_NEWUSER
-> +      // requires a program to be non-threaded.
-> +      if (unshare(CLONE_NEWNS | CLONE_NEWUSER) < 0)
-> +        errorf(EX_OSERR, "unshare");
+###### Motivation for this change
+Both Borderlands 2 and Borderlands: The Pre-Sequel silently crash when downloading hotfixes, as documented in #25443. This appears to be the same bug as https://github.com/flathub/com.valvesoftware.Steam/issues/5, which is fixed by having a populated /etc/services.
 
-Thank you, good catch. Also Arch Linux has it disabled by default in kernel (requires `linux-userns` kernel from AUR), but Debian variants should be OK. Do you think it's appropriate to check for distro-specific files (like `/etc/redhat-release`) and print distro-specific instructions?
+###### Things done
+Adding iana-etc to the chrootenv's environment makes this crash go away. I may again be messing up where the package should be added...
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31480
+base-commit: b72e2ecfe4c2860abd01d248f95876616c312595
