@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Qt 5.6 fixes
-Date: Fri, 10 Nov 2017 19:35:25 +0000
-Message-ID: <31462.c343565862@nixpkgs.nixlore.dev>
-In-Reply-To: <31462@nixpkgs.nixlore.dev>
-References: <31462@nixpkgs.nixlore.dev>
+Subject: Re: Tensorflow build fails on master
+Date: Fri, 10 Nov 2017 19:35:45 +0000
+Message-ID: <31492.c343565947@nixpkgs.nixlore.dev>
+In-Reply-To: <31492@nixpkgs.nixlore.dev>
+References: <31492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31462#issuecomment-343565862
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31492#issuecomment-343565947
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for such a great improvement of the build of Qt and Qt projects!
-
-May we merge this into staging now, or do you have some other plans for this PR?
+if 1.4 builds I think we don't need any further investigation here, do we?
