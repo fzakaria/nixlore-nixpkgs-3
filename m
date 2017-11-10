@@ -1,140 +1,124 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.s3transfer: 0.1.10 -> 0.1.11
-Date: Fri, 10 Nov 2017 17:20:37 +0000
-Message-ID: <31488.patch.ac3a328e0740@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] aws_shell: Move out of python-packages.nix
+Date: Fri, 10 Nov 2017 17:20:38 +0000
+Message-ID: <31488.patch.689f38592394@nixpkgs.nixlore.dev>
 In-Reply-To: <31488@nixpkgs.nixlore.dev>
 References: <31488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31488/commits/ac3a328e0740cbfef7c4b3ebdf472784fdedb3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31488/commits/689f385923940f5d047fe20b5e76bd3a3e128cc8
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/s3transfer/default.nix     | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 37 +------------
- 2 files changed, 55 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/development/python-modules/s3transfer/default.nix
+ pkgs/tools/admin/aws_shell/default.nix | 42 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +-
+ pkgs/top-level/python-packages.nix     | 31 -------------------
+ 3 files changed, 43 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/tools/admin/aws_shell/default.nix
 
-diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
+diff --git a/pkgs/tools/admin/aws_shell/default.nix b/pkgs/tools/admin/aws_shell/default.nix
 new file mode 100644
-index 000000000000..8e5b30c26b41
+index 000000000000..6eee98269481
 --- /dev/null
-+++ b/pkgs/development/python-modules/s3transfer/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/tools/admin/aws_shell/default.nix
+@@ -0,0 +1,42 @@
 +{ stdenv
-+, fetchPypi
-+, pythonOlder
 +, buildPythonPackage
-+, docutils
-+, mock
-+, nose
-+, coverage
-+, wheel
-+, unittest2
-+, botocore
-+, futures
++, fetchPypi
++, awscli
++, prompt_toolkit
++, boto3
++, configobj
++, pygments
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "s3transfer";
-+  version = "0.1.11";
++  pname = "aws-shell";
++  version = "0.1.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0yfrfnf404cxzn3iswibqjxklsl0b1lwgqiml6pwiqj79a7zbwbn";
++    sha256 = "1pw9lrdjl24n6lrs6lnqpyiyic8bdxgvhyqvb2rx6kkbjrfhhgv5";
 +  };
 +
-+  foo = 1;
-+
-+  propagatedBuildInputs =
-+    [ botocore
-+    ] ++ stdenv.lib.optional (pythonOlder "3") futures;
-+
-+  buildInputs = [
-+    docutils
-+    mock
-+    nose
-+    coverage
-+    wheel
-+    unittest2
++  # Why does it propagate packages that are used for testing?
++  propagatedBuildInputs = [
++    awscli
++    prompt_toolkit
++    boto3
++    configobj
++    pygments
 +  ];
 +
-+  checkPhase = ''
-+    pushd s3transfer/tests
-+    nosetests -v unit/ functional/
-+    popd
++  #Checks are failing due to missing TTY, which won't exist.
++  doCheck = false;
++  preCheck = ''
++    mkdir -p check-phase
++    export HOME=$(pwd)/check-phase
 +  '';
 +
-+  # version on pypi has no tests/ dir
-+  doCheck = false;
-+
-+  meta = {
-+    homepage = https://github.com/boto/s3transfer;
-+    license = stdenv.lib.licenses.asl20;
-+    description = "A library for managing Amazon S3 transfers";
++  meta = with stdenv.lib; {
++    homepage = https://github.com/awslabs/aws-shell;
++    description = "An integrated shell for working with the AWS CLI";
++    license = licenses.asl20;
++    maintainers = [ ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b71653f2552..21eff14d3de4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -517,7 +517,7 @@ with pkgs;
+ 
+   awslogs = callPackage ../tools/admin/awslogs { };
+ 
+-  aws_shell = python2Packages.aws_shell; # Should be moved out of python-packages.nix
++  aws_shell = pythonPackages.callPackage ../tools/admin/aws_shell { };
+ 
+   azure-cli = nodePackages.azure-cli;
+ 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 668e63fd59d5..561ceeff4b04 100644
+index 561ceeff4b04..22b93af8cfff 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8352,15 +8352,13 @@ in {
-   };
- 
-   fastimport = callPackage ../development/python-modules/fastimport { };
-- 
-+
-   feedgen = callPackage ../development/python-modules/feedgen { };
- 
-   feedgenerator = callPackage ../development/python-modules/feedgenerator {
-     inherit (pkgs) glibcLocales;
-   };
- 
--  s3transfer = callPackage ../development/python-modules/s3transfer { };
--
-   feedparser = buildPythonPackage (rec {
-     name = "feedparser-5.2.1";
- 
-@@ -17813,38 +17811,7 @@ in {
+@@ -789,37 +789,6 @@ in {
      };
    };
  
--  s3transfer = buildPythonPackage rec {
--    version = "0.1.10";
--    name = "s3transfer-${version}";
--
+-  aws_shell = buildPythonPackage rec {
+-    name = "aws-shell-${version}";
+-    version = "0.1.1";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/s3transfer/${name}.tar.gz";
--      sha256 = "1h8g9bknvxflxkpbnxyfxmk8pvgykbbk9ljdvhqh6z4vjc2926ms";
--    };
+-        sha256 = "1pw9lrdjl24n6lrs6lnqpyiyic8bdxgvhyqvb2rx6kkbjrfhhgv5";
+-        url = "mirror://pypi/a/aws-shell/aws-shell-${version}.tar.gz";
+-      };
 -
--    foo = 1;
+-    # Why does it propagate packages that are used for testing?
+-    propagatedBuildInputs = with self; [
+-      awscli prompt_toolkit boto3 configobj pygments
+-    ];
 -
--    propagatedBuildInputs =
--      [ self.botocore
--      ] ++ stdenv.lib.optional (pythonOlder "3") self.futures;
--
--    buildInputs = with self; [ docutils mock nose coverage wheel unittest2 ];
--
--    checkPhase = ''
--      pushd s3transfer/tests
--      nosetests -v unit/ functional/
--      popd
+-    #Checks are failing due to missing TTY, which won't exist.
+-    doCheck = false;
+-    preCheck = ''
+-      mkdir -p check-phase
+-      export HOME=$(pwd)/check-phase
 -    '';
 -
--    # version on pypi has no tests/ dir
--    doCheck = false;
+-    disabled = isPy35;
+-
 -
 -    meta = {
--      homepage = https://github.com/boto/s3transfer;
--      license = stdenv.lib.licenses.asl20;
--      description = "A library for managing Amazon S3 transfers";
+-      homepage = https://github.com/awslabs/aws-shell;
+-      description = "An integrated shell for working with the AWS CLI";
+-      license = licenses.asl20;
+-      maintainers = [ ];
 -    };
 -  };
-+  s3transfer = callPackage ../development/python-modules/s3transfer { };
- 
-   seqdiag = callPackage ../development/python-modules/seqdiag { };
- 
+-
+   azure = buildPythonPackage rec {
+     version = "0.11.0";
+     name = "azure-${version}";
