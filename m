@@ -1,15 +1,17 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mendeley: 1.17.10 -> 1.17.11
-Date: Fri, 10 Nov 2017 06:18:10 +0000
-Message-ID: <31443.merged.1510294690@nixpkgs.nixlore.dev>
-In-Reply-To: <31443@nixpkgs.nixlore.dev>
-References: <31443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Qt 5.6 fixes
+Date: Fri, 10 Nov 2017 06:19:17 +0000
+Message-ID: <31462.r75671109@nixpkgs.nixlore.dev>
+In-Reply-To: <31462@nixpkgs.nixlore.dev>
+References: <31462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31462#pullrequestreview-75671109
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a97b9de7bc7a337aa81ad49203eafc092bd1873.
+Approved.
+
+Reviewed-by: orivej <orivej@users.noreply.github.com>
