@@ -1,27 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vmchale" <vmchale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmsx: init at git-2017-11-02
-Date: Sat, 11 Nov 2017 22:54:30 +0000
-Message-ID: <31184.rc150395508@nixpkgs.nixlore.dev>
-In-Reply-To: <31184.rc149976675@nixpkgs.nixlore.dev>
-References: <31184@nixpkgs.nixlore.dev> <31184.rc149976675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] init specdris at 2017-11-11
+Date: Sat, 11 Nov 2017 23:23:11 +0000
+Message-ID: <31544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31184#discussion_r150395508
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31544
+X-GitHub-Login: vmchale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/openmsx/default.nix b/pkgs/misc/emulators/openmsx/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A MSX emulator";
-> +    longDescription = ''
-> +      OpenMSX is an emulator for the MSX home computer system. Its goal is
-> +      to emulate all aspects of the MSX with 100% accuracy.
-> +    '';
-> +    homepage = http://openmsx.org;
+###### Motivation for this change
 
-Done!
+Add specdris to the list of idris modules.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31544
+base-commit: f575062f9764b02fb04609e0afb0403e48435d7e
