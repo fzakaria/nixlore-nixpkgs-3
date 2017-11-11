@@ -1,15 +1,33 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mod_php pcre groups are broken with pcre.jit = true
-Date: Sat, 11 Nov 2017 16:01:28 +0000
-Message-ID: <31451.c343674821@nixpkgs.nixlore.dev>
-In-Reply-To: <31451@nixpkgs.nixlore.dev>
-References: <31451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: Fix php pcre symbol collissions
+Date: Sat, 11 Nov 2017 16:04:46 +0000
+Message-ID: <31525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31451#issuecomment-343674821
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31525
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm, I rebuilt PHP with (mostly the same) upstream patch from https://github.com/php/php-src/commit/5ef10d08ec2d0823fb21ad189dacfb43d900a0b5 and that clears the issue for me as well, but am also not sure what would be the preferred solution :/.
+###### Motivation for this change
+Fixes #31451 #31499
+
+###### Things done
+Tested using https://gist.github.com/srhb/2d9f5354cdf16c96ec3356f4c5383303
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31525
+base-commit: 2f34d20ab1d21ec01293b3f7fcfc74abd865c9ee
