@@ -1,15 +1,21 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: language-c: add hack to deal with _Float128 in glibc
-Date: Sat, 11 Nov 2017 16:53:08 +0000
-Message-ID: <31498.c343678055@nixpkgs.nixlore.dev>
-In-Reply-To: <31498@nixpkgs.nixlore.dev>
-References: <31498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "qt5: Add qtnetworkauth submodule"
+Date: Sat, 11 Nov 2017 16:54:33 +0000
+Message-ID: <31528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31498#issuecomment-343678055
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31528
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti that should fix the broken packages, but the incompatibility is between the current versions of `language-c` and `glibc` in nixpkgs.  That was my reasoning for making it global, but your fix looks good.
+Reverts NixOS/nixpkgs#28480. These changes break Nixpkgs evaluation:
+
+~~~
+error: anonymous function at /home/simons/.nix-defexpr/pkgs/development/libraries/qt-5/5.9/qtnetworkauth.nix:1:1 called without required argument 'qtSubmodule', at /home/simons/.nix-defexpr/lib/customisation.nix:74:12
+~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31528
+base-commit: c6d9b5d96aa14855e200f5030c22a17a74559c02
