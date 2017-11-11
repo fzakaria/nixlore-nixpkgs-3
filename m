@@ -1,15 +1,17 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: pdf-tools binary server no longer installed
-Date: Fri, 10 Nov 2017 13:22:04 +0000
-Message-ID: <28468.c343471809@nixpkgs.nixlore.dev>
-In-Reply-To: <28468@nixpkgs.nixlore.dev>
-References: <28468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: Add qtnetworkauth submodule
+Date: Sat, 11 Nov 2017 02:51:05 +0000
+Message-ID: <28480.r75921128@nixpkgs.nixlore.dev>
+In-Reply-To: <28480@nixpkgs.nixlore.dev>
+References: <28480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28468#issuecomment-343471809
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28480#pullrequestreview-75921128
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdorman now I'm using emacsPackagesNg but with the same effect. How are you installing it?
+Approved.
+
+Reviewed-by: orivej <orivej@users.noreply.github.com>
