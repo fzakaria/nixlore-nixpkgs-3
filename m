@@ -1,31 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmsx: init at git-2017-11-02
-Date: Sat, 11 Nov 2017 22:42:36 +0000
-Message-ID: <31184.rc150395284@nixpkgs.nixlore.dev>
-In-Reply-To: <31184.rc149976122@nixpkgs.nixlore.dev>
-References: <31184@nixpkgs.nixlore.dev> <31184.rc149976122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] noto fonts and tools: update to newer tagged releases
+Date: Sat, 11 Nov 2017 22:50:42 +0000
+Message-ID: <31543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31184#discussion_r150395284
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31543
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/openmsx/default.nix b/pkgs/misc/emulators/openmsx/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +, SDL, SDL_image, SDL_ttf
-> +, freetype, tcl, zlib
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +
-> +  name = "openmsx-${version}";
-> +  version = "git-2017-11-02";
+###### Motivation for this change
+Noto emoji had a major update in 2017.
 
-I have talked with the openMSX developers in their IRC channel, and after presenting a bit of NixOS to them, they added a simple patch to make it build under Nix.
+###### Things done
 
-Do you think using the patch file is better than the hardcoded git?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-https://github.com/openMSX/openMSX/commit/eeb74206ae347a3b17e9b99f91f2b4682c5db22c
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31543
+base-commit: b3de3893d0ccaa8ed6fbb597d7e5d018783c3e70
