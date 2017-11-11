@@ -1,20 +1,33 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Qt 5: revert 5.9.2; remove build temporary directory
-Date: Sat, 11 Nov 2017 17:31:24 +0000
-Message-ID: <31357.c343680555@nixpkgs.nixlore.dev>
-In-Reply-To: <31357@nixpkgs.nixlore.dev>
-References: <31357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enlightenment: 0.21.10 -> 0.22.0
+Date: Sat, 11 Nov 2017 17:48:10 +0000
+Message-ID: <31532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31357#issuecomment-343680555
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31532
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: this *does* break qt5 on darwin.
-Changes so far to get it to build:
+###### Motivation for this change
 
-- [erroneous -inotify configure flag](https://github.com/NixOS/nixpkgs/pull/31357/files#diff-cf9da652b842471fbbddf1128acc6085R311)
-- [erroneous -gtk configure flag](https://github.com/NixOS/nixpkgs/pull/31357/files#diff-cf9da652b842471fbbddf1128acc6085R310)
-- [this patch](https://github.com/NixOS/nixpkgs/pull/31357/files#diff-13de2373b99946518ed7041bfd846e40L32)
+- Update to version [0.22.0](https://www.enlightenment.org/news/e22_release)
+- Switch build tools from autotools to meson
+- Change handling of setuid programs
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31532
+base-commit: e0b3c0b6feff16340b9e09e2bacc8a75f4a46a3c
