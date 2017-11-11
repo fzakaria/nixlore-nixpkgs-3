@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electrum: 2.9.3 -> 3.0.2
-Date: Sat, 11 Nov 2017 15:49:27 +0000
-Message-ID: <31470.r75934830@nixpkgs.nixlore.dev>
-In-Reply-To: <31470@nixpkgs.nixlore.dev>
-References: <31470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-bash-completions: init at 0.1
+Date: Sat, 11 Nov 2017 15:52:02 +0000
+Message-ID: <31518.c343674191@nixpkgs.nixlore.dev>
+In-Reply-To: <31518@nixpkgs.nixlore.dev>
+References: <31518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31470#pullrequestreview-75934830
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31518#issuecomment-343674191
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ah, yeah, I see I had a stray debugging line left. Will make a new pr where it's fixed.
