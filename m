@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Improvements for Prosody
-Date: Thu, 09 Nov 2017 05:08:17 +0000
-Message-ID: <27716.closed.1510204097@nixpkgs.nixlore.dev>
-In-Reply-To: <27716@nixpkgs.nixlore.dev>
-References: <27716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add desktop entry files for FreeCAD and ddccontrol
+Date: Sat, 11 Nov 2017 02:53:01 +0000
+Message-ID: <27734.r75921179@nixpkgs.nixlore.dev>
+In-Reply-To: <27734@nixpkgs.nixlore.dev>
+References: <27734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27716
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27734#pullrequestreview-75921179
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: orivej <orivej@users.noreply.github.com>
