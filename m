@@ -1,35 +1,61 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] make-disk-image: add compressed option to compress qcow2 images
-Date: Sat, 11 Nov 2017 19:57:46 +0000
-Message-ID: <31535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] make-disk-image: clean up
+Date: Sat, 11 Nov 2017 19:57:47 +0000
+Message-ID: <31535.patch.a2d3ee77b8dc@nixpkgs.nixlore.dev>
+In-Reply-To: <31535@nixpkgs.nixlore.dev>
+References: <31535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31535/commits/a2d3ee77b8dc2ed3dd9562ac8f11c56c65588786
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compressed images take less space (about 3 times less), are faster to upload and to download to provision new instances. I'm interested in using this with qemu and OpenStack. I'm not going to test if compressed images are supported by Amazon or other cloud providers.
-
-The commits are easier to review separately.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - nixos/tests/ec2.nix
-  - nixos/tests/ec2.nix with `compressed` defaulted to `true`
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31535
-base-commit: 9ea242c617bf6fca9b425b5199a26294a406cbc0
+ nixos/lib/make-disk-image.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index 9d1327d9c15a..e4480b26c647 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -40,11 +40,11 @@
+ with lib;
+ 
+ let
+-  extensions = {
++  filename = "nixos." + {
+     qcow2 = "qcow2";
+     vpc   = "vhd";
+     raw   = "img";
+-  };
++  }.${format};
+ 
+   nixpkgs = cleanSource pkgs.path;
+ 
+@@ -125,7 +125,7 @@ let
+     fakeroot nixos-prepare-root $root ${channelSources} ${config.system.build.toplevel} closure
+ 
+     echo "copying staging root to image..."
+-    cptofs ${pkgs.lib.optionalString partitioned "-P 1"} -t ${fsType} -i $diskImage $root/* /
++    cptofs ${optionalString partitioned "-P 1"} -t ${fsType} -i $diskImage $root/* /
+   '';
+ in pkgs.vmTools.runInLinuxVM (
+   pkgs.runCommand name
+@@ -134,12 +134,11 @@ in pkgs.vmTools.runInLinuxVM (
+       exportReferencesGraph = [ "closure" metaClosure ];
+       postVM = ''
+         ${if format == "raw" then ''
+-          mv $diskImage $out/nixos.img
+-          diskImage=$out/nixos.img
++          mv $diskImage $out/${filename}
+         '' else ''
+-          ${pkgs.qemu}/bin/qemu-img convert -f raw -O ${format} $diskImage $out/nixos.${extensions.${format}}
+-          diskImage=$out/nixos.${extensions.${format}}
++          ${pkgs.qemu}/bin/qemu-img convert -f raw -O ${format} $diskImage $out/${filename}
+         ''}
++        diskImage=$out/${filename}
+         ${postVM}
+       '';
+       memSize = 1024;
