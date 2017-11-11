@@ -1,34 +1,50 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] php: Fix php pcre by using external lib
-Date: Sat, 11 Nov 2017 16:05:03 +0000
-Message-ID: <31526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] php: Fix php pcre by using external lib
+Date: Sat, 11 Nov 2017 16:05:04 +0000
+Message-ID: <31526.patch.c7891595c92f@nixpkgs.nixlore.dev>
+In-Reply-To: <31526@nixpkgs.nixlore.dev>
+References: <31526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31526/commits/c7891595c92f9f687f29d7187b5c87b4042df226
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #31451
-Fixes #31499
-
-###### Things done
-Tested using https://gist.github.com/srhb/2d9f5354cdf16c96ec3356f4c5383303
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/php/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31526
-base-commit: 2f34d20ab1d21ec01293b3f7fcfc74abd865c9ee
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index b28d5acf9786..3f97116dea2e 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, composableDerivation, autoconf, automake, flex, bison
+ , mysql, libxml2, readline, zlib, curl, postgresql, gettext
+-, openssl, pkgconfig, sqlite, config, libjpeg, libpng, freetype
++, openssl, pcre, pkgconfig, sqlite, config, libjpeg, libpng, freetype
+ , libxslt, libmcrypt, bzip2, icu, openldap, cyrus_sasl, libmhash, freetds
+ , uwimap, pam, gmp, apacheHttpd, libiconv, systemd }:
+ 
+@@ -91,6 +91,11 @@ let
+           configureFlags = [ "--enable-pcntl" ];
+         };
+ 
++        pcre = {
++          configureFlags = ["--with-pcre-regex=${pcre.dev} PCRE_LIBDIR=${pcre}"];
++          buildInputs = [ pcre ];
++        };
++
+         readline = {
+           configureFlags = ["--with-readline=${readline.dev}"];
+           buildInputs = [ readline ];
+@@ -240,6 +245,7 @@ let
+         curlWrappersSupport = (!php7) && (config.php.curlWrappers or true);
+         gettextSupport = config.php.gettext or true;
+         pcntlSupport = config.php.pcntl or true;
++        pcreSupport = config.php.pcreExternal or true;
+         postgresqlSupport = config.php.postgresql or true;
+         pdo_pgsqlSupport = config.php.pdo_pgsql or true;
+         readlineSupport = config.php.readline or true;
