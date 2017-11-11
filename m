@@ -1,40 +1,34 @@
-From: "gbuisson" <gbuisson@users.noreply.github.com>
+From: "Guillaume Buisson" <guillaume.buisson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackett: use mono50
-Date: Sat, 11 Nov 2017 14:47:56 +0000
-Message-ID: <31524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: use mono50
+Date: Sat, 11 Nov 2017 14:47:57 +0000
+Message-ID: <31524.patch.bc8b645d8555@nixpkgs.nixlore.dev>
+In-Reply-To: <31524@nixpkgs.nixlore.dev>
+References: <31524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31524/commits/bc8b645d855554a7c1f99398d621cc5e5fec102b
 X-GitHub-Login: gbuisson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trying on a Rpi2 Jackett is crashing with an obscure memory violation exception when trying to add an indexer config.
-on their repo README, it is stated that it requires mono 4.6+.
-
-https://github.com/Jackett/Jackett#prerequisites
-
-the current mono dependency targets 4.0+ which is insufficient
-I tried using mono44 and mono46 but those failed to compile on my system.
-I got a successful test using mono50.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+jackett is crashing using mono 4.x+, switch to mono50
 ---
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31524
-base-commit: d6d96c3274a1b0dac6fa56f382719168f9a188af
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 160936af5ae9..d5e20a31d152 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2777,7 +2777,9 @@ with pkgs;
+ 
+   jaaa = callPackage ../applications/audio/jaaa { };
+ 
+-  jackett = callPackage ../servers/jackett { };
++  jackett = callPackage ../servers/jackett {
++    mono = mono50;
++  };
+ 
+   jade = callPackage ../tools/text/sgml/jade { };
+ 
