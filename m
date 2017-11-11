@@ -1,27 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment: 0.21.10 -> 0.22.0
-Date: Sat, 11 Nov 2017 20:11:25 +0000
-Message-ID: <31532.rc150392382@nixpkgs.nixlore.dev>
-In-Reply-To: <31532.rc150390674@nixpkgs.nixlore.dev>
-References: <31532@nixpkgs.nixlore.dev> <31532.rc150390674@nixpkgs.nixlore.dev>
+Subject: Rust stdlib ctags
+Date: Sat, 11 Nov 2017 20:30:48 +0000
+Message-ID: <31536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31532#discussion_r150392382
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31536
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/enlightenment/enlightenment.nix b/pkgs/desktops/enlightenment/enlightenment.nix
-> @@ -1,48 +1,53 @@
-> [...]
-> -  preConfigure = ''
-> -    export USER_SESSION_DIR=$prefix/lib/systemd/user
-> +  # Instead of setting owner to root and permissions to setuid/setgid
-> +  # (which is not allowed for files in /nix/store) of some
-> +  # enlightenment programs, the file $out/e-wrappers.nix is created,
-> +  # containing the needed configuration for that purpose. It can be
-> +  # used in the enlightenment module.
-> +  patches = [ ./enlightenment.suid-exes.patch ];
+## Issue description
 
-In fact I have forgot to add the patch.
+When writing Rust code, it would be really handy to have ctags for the stdlib. However, rusty-tags, which generates these tags, expects to write its tagfile into the same directory as the source. Since rust-src gets installed in /nix/store this causes an error.
+
+What would be nice would be a pre-built tags file for the rustSource, and a command to emit the path to said file e.g. `rust-tags-path vi`
+
+### Steps to reproduce
+
+nix-env -iA nixpkgs.rustPlatform.rustSource
+export RUST_SRC_PATH=(...)
+rusty-ctags vi
+```
+Fetching source and metadata ...
+Creating tags for the standard library ...
+Read-only file system (os error 30)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31536
