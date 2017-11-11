@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.2.0 -> 0.2.1
-Date: Sat, 11 Nov 2017 12:39:27 +0000
-Message-ID: <31460.c343661978@nixpkgs.nixlore.dev>
-In-Reply-To: <31460@nixpkgs.nixlore.dev>
-References: <31460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: 2.18.2 -> 2.18.3 (fixes multiple CVE's)
+Date: Sat, 11 Nov 2017 12:49:12 +0000
+Message-ID: <31502.c343662471@nixpkgs.nixlore.dev>
+In-Reply-To: <31502@nixpkgs.nixlore.dev>
+References: <31502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31460#issuecomment-343661978
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31502#issuecomment-343662471
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-true. It works superbly here !
+@nixborg build
