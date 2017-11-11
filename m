@@ -1,22 +1,27 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Sat, 11 Nov 2017 07:43:18 +0000
-Message-ID: <31150.rc150377553@nixpkgs.nixlore.dev>
-In-Reply-To: <31150.rc150206510@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev> <31150.rc150206510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
+Date: Sat, 11 Nov 2017 07:46:21 +0000
+Message-ID: <31094.rc150377596@nixpkgs.nixlore.dev>
+In-Reply-To: <31094.patch.61bb8115c5b3@nixpkgs.nixlore.dev>
+References: <31094@nixpkgs.nixlore.dev> <31094.patch.61bb8115c5b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r150377553
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#discussion_r150377596
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6215,6 +6217,10 @@ with pkgs;
->    rust = callPackage ../development/compilers/rust { };
->    inherit (rust) cargo rustc;
->  
-> +  mkRustCrate = callPackage ../build-support/rust/rust-utils.nix { };
+> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+> @@ -1,129 +1,142 @@
+> [...]
+> +    gdk_pixbuf
+> +    gobjectIntrospection
+> +    gtk2
+> +    gtk3
+> +    isocodes
+> +    json_glib
+> +    libnotify
+> +    python3Runtime
 
-Ok, changed the name to `buildRustCrate`. Nix's documentation is "light" enough that being at least consistent with other languages already provide some documentation. I'll add more documentation for this tool now, though.
+Both here and in `nativeBuildInputs` is a Python env. What is the reason for that, and how is that working? Say patchShebangs patches Python shebangs, to which env will it rewrite them?
