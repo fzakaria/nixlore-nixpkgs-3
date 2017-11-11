@@ -1,17 +1,33 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: singularity: update to 2.4
-Date: Sat, 11 Nov 2017 06:05:15 +0000
-Message-ID: <31343.c343643564@nixpkgs.nixlore.dev>
-In-Reply-To: <31343@nixpkgs.nixlore.dev>
-References: <31343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] groonga: 7.0.3 -> 7.0.8
+Date: Sat, 11 Nov 2017 06:35:18 +0000
+Message-ID: <31517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31343#issuecomment-343643564
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31517
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks a lot better. :) I only had a quick look, but it seems that build still needs a few more dependencies. What I have identified so far are squashfsTools, gzip, gnused, curl. Also it needs mount, but I'm not sure where to get it from. What I have added is in https://github.com/Moredread/nixpkgs/tree/singularity-2.4-wip @ https://github.com/NixOS/nixpkgs/commit/edba8027a9b72bb45a60cd3b23a3d81b8c47c7e1 based on your latest commit. I guess we have to go through the scripts with a fine comb for additional deps.
+###### Motivation for this change
 
-The scripts in bootstrap-scripts need to be wrapped as well. I used https://github.com/GodloveD/busybox for my quick test. I cloned it and ran `sudo singularity build test.simg Singularity`  in that directory.
+Update to last version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31517
+base-commit: 4d4e70d071282da2c6c7f8e59e9d029666481db1
