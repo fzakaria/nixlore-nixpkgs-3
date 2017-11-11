@@ -1,15 +1,20 @@
-From: "cumber" <cumber@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lightdm does not "remember" user session
-Date: Wed, 08 Nov 2017 23:45:19 +0000
-Message-ID: <10349.c342999616@nixpkgs.nixlore.dev>
-In-Reply-To: <10349@nixpkgs.nixlore.dev>
-References: <10349@nixpkgs.nixlore.dev>
+Subject: Re: incorrect hostname --fqdn
+Date: Sat, 11 Nov 2017 18:36:53 +0000
+Message-ID: <10183.c343685140@nixpkgs.nixlore.dev>
+In-Reply-To: <10183@nixpkgs.nixlore.dev>
+References: <10183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10349#issuecomment-342999616
-X-GitHub-Login: cumber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10183#issuecomment-343685140
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm adding `environment.shells = [ "/home/cumber/.nix-profile/bin/zsh" ];` to my nixos configuration fixes the problem.
+```
+[chronos@yegatool:~]$ hostname --fqdn
+yegatool
+```
+
+@Mic92 This seems to be resolved, and seems to be a duplicate of #1248. Since you've closed the latter, could you also close this one?
