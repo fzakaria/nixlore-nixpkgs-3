@@ -1,17 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postage: replaced by pgmanage-10.0.2
-Date: Sat, 11 Nov 2017 08:37:29 +0000
-Message-ID: <31241.c343649739@nixpkgs.nixlore.dev>
-In-Reply-To: <31241@nixpkgs.nixlore.dev>
-References: <31241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.yowsup: disable python2 build
+Date: Sat, 11 Nov 2017 08:38:13 +0000
+Message-ID: <31519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31241#issuecomment-343649739
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31519
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's important that we switch to pgmanage in order to receive security updates.
+###### Motivation for this change
 
-It's better to be ready, but I find it unlikely that any security problems appear during the half-year.  I tried [a CVE search](https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=postage) and found nothing relevant to postage at all...
+I'm not exactly sure why, but it seems as the python2 build
+of yowsup is breaking.
+see https://github.com/tgalal/yowsup/issues/2325
+
+It seems to be recommended to use python3 for building and disable
+the usage of python2 which fixed the build.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31519
+base-commit: ff4080e11f17b76d56be54188ec6c3e5f9f515c0
