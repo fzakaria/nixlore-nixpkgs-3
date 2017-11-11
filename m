@@ -1,10 +1,12 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "danbst" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tortoisehg: fix license dialog
-Date: Sat, 11 Nov 2017 17:16:41 +0000
-Message-ID: <31531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tortoisehg: fix license dialog
+Date: Sat, 11 Nov 2017 17:16:42 +0000
+Message-ID: <31531.patch.450123ca30a0@nixpkgs.nixlore.dev>
+In-Reply-To: <31531@nixpkgs.nixlore.dev>
+References: <31531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31531/commits/450123ca30a0b675fae90d57bc2bce55935ef49e
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +16,22 @@ Upstream issue:
 https://bitbucket.org/tortoisehg/thg/issues/4934/copyingtxt-not-installed-by-setuppy-on
 
 While upstream is preparing a proper fix, we can install the missing file manually.
-The license dialog can be accessed with `Help -> About TortoiseHg -> License`
+
 Originally discovered while testing https://github.com/NixOS/nixpkgs/pull/31240
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31531
-base-commit: f1caf10ec96708e198a0e9242104d2381ea4f0ca
+ pkgs/applications/version-management/tortoisehg/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/version-management/tortoisehg/default.nix b/pkgs/applications/version-management/tortoisehg/default.nix
+index 6466e5ab0ae5..44d1ad0cd357 100644
+--- a/pkgs/applications/version-management/tortoisehg/default.nix
++++ b/pkgs/applications/version-management/tortoisehg/default.nix
+@@ -18,6 +18,8 @@ python2Packages.buildPythonApplication rec {
+     buildPhase = "";
+     installPhase = ''
+       ${python2Packages.python.executable} setup.py install --prefix=$out
++      mkdir -p $out/share/doc/tortoisehg
++      cp COPYING.txt $out/share/doc/tortoisehg/Copying.txt.gz
+       ln -s $out/bin/thg $out/bin/tortoisehg     #convenient alias
+     '';
+ 
