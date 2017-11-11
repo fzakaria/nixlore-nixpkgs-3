@@ -1,61 +1,48 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] make-disk-image: clean up
-Date: Sat, 11 Nov 2017 19:57:47 +0000
-Message-ID: <31535.patch.a2d3ee77b8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] make-disk-image: add compressed option to compress qcow2 images
+Date: Sat, 11 Nov 2017 19:57:48 +0000
+Message-ID: <31535.patch.608de48fe423@nixpkgs.nixlore.dev>
 In-Reply-To: <31535@nixpkgs.nixlore.dev>
 References: <31535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31535/commits/a2d3ee77b8dc2ed3dd9562ac8f11c56c65588786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31535/commits/608de48fe42364ea4062513d1d651430b18d8787
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/make-disk-image.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ nixos/lib/make-disk-image.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-index 9d1327d9c15a..e4480b26c647 100644
+index e4480b26c647..c2a5415d1b2a 100644
 --- a/nixos/lib/make-disk-image.nix
 +++ b/nixos/lib/make-disk-image.nix
-@@ -40,11 +40,11 @@
+@@ -35,11 +35,16 @@
+ 
+ , # Disk image format, one of qcow2, vpc, raw.
+   format ? "raw"
++
++, # Whether to compress the image, applicable only when the format is qcow2.
++  compressed ? false
+ }:
+ 
  with lib;
  
  let
--  extensions = {
-+  filename = "nixos." + {
++  compress = optionalString compressed (assert format == "qcow2"; "-c");
++
+   filename = "nixos." + {
      qcow2 = "qcow2";
      vpc   = "vhd";
-     raw   = "img";
--  };
-+  }.${format};
- 
-   nixpkgs = cleanSource pkgs.path;
- 
-@@ -125,7 +125,7 @@ let
-     fakeroot nixos-prepare-root $root ${channelSources} ${config.system.build.toplevel} closure
- 
-     echo "copying staging root to image..."
--    cptofs ${pkgs.lib.optionalString partitioned "-P 1"} -t ${fsType} -i $diskImage $root/* /
-+    cptofs ${optionalString partitioned "-P 1"} -t ${fsType} -i $diskImage $root/* /
-   '';
- in pkgs.vmTools.runInLinuxVM (
-   pkgs.runCommand name
-@@ -134,12 +134,11 @@ in pkgs.vmTools.runInLinuxVM (
-       exportReferencesGraph = [ "closure" metaClosure ];
-       postVM = ''
+@@ -136,7 +141,7 @@ in pkgs.vmTools.runInLinuxVM (
          ${if format == "raw" then ''
--          mv $diskImage $out/nixos.img
--          diskImage=$out/nixos.img
-+          mv $diskImage $out/${filename}
+           mv $diskImage $out/${filename}
          '' else ''
--          ${pkgs.qemu}/bin/qemu-img convert -f raw -O ${format} $diskImage $out/nixos.${extensions.${format}}
--          diskImage=$out/nixos.${extensions.${format}}
-+          ${pkgs.qemu}/bin/qemu-img convert -f raw -O ${format} $diskImage $out/${filename}
+-          ${pkgs.qemu}/bin/qemu-img convert -f raw -O ${format} $diskImage $out/${filename}
++          ${pkgs.qemu}/bin/qemu-img convert -f raw -O ${format} ${compress} $diskImage $out/${filename}
          ''}
-+        diskImage=$out/${filename}
+         diskImage=$out/${filename}
          ${postVM}
-       '';
-       memSize = 1024;
