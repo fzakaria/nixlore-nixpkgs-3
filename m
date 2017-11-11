@@ -1,15 +1,18 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Theano cleanup
-Date: Sun, 05 Nov 2017 20:14:33 +0000
-Message-ID: <26580.c342001656@nixpkgs.nixlore.dev>
-In-Reply-To: <26580@nixpkgs.nixlore.dev>
-References: <26580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdupes: init at 1.8
+Date: Sat, 11 Nov 2017 14:41:24 +0000
+Message-ID: <26920.c343669785@nixpkgs.nixlore.dev>
+In-Reply-To: <26920@nixpkgs.nixlore.dev>
+References: <26920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26580#issuecomment-342001656
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26920#issuecomment-343669785
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh thanks for the tip about `nix-store -qR` BTW.  I hadn't realized you could run that on a derivation.  Nice!
+@romildo can you make this PR only about `jdupes: init at 1.8` ?
+
+`fdupes` should not be deprecated yet. Its [former home](https://code.google.com/archive/p/fdupes/) on Google Code has moved to a [GH repo](https://github.com/adrianlopezroche/fdupes) and there has been new dev since.
+People might be using it in shell scripts and such and the two tools are not interchangeable (different options). So let's keep both in nixpkgs. :)
