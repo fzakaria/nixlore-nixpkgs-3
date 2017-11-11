@@ -1,28 +1,27 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-bash-completions: init at 0.1
-Date: Sat, 11 Nov 2017 15:14:42 +0000
-Message-ID: <31518.r75933971@nixpkgs.nixlore.dev>
-In-Reply-To: <31518@nixpkgs.nixlore.dev>
-References: <31518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anura: init at 20171110
+Date: Sat, 11 Nov 2017 15:23:32 +0000
+Message-ID: <31511.rc150385826@nixpkgs.nixlore.dev>
+In-Reply-To: <31511.patch.1d668594c37e@nixpkgs.nixlore.dev>
+References: <31511@nixpkgs.nixlore.dev> <31511.patch.1d668594c37e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31518#pullrequestreview-75933971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31511#discussion_r150385826
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/anura/default.nix b/pkgs/games/anura/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  version = "20171110";
+> +
+> +  nativeBuildInputs = [  pkgconfig icu.dev which ];
+> +  buildInputs = [ boost SDL2.dev SDL2_image SDL2_mixer SDL2_ttf glew cairo ];
+> +
+> +  installPhase = ''
+> +      mkdir -p $out/bin
+> +      install -p anura $out/bin/anura
 
-Builds, works.
-
-However, at least when sourced directly, when TAB is pressed, it prints an error to the console:
-
-```
-[chronos@yegatool:~/Desktop/result/share/bash-completion/completions]$ nix-store --quebash: /home/chronos/log/nix: No such file or directory
-ry
-```
-
-This is not a problem with the derivation, which is why I approve it, but something to be fixed in the completion script itself.
-
-Reviewed-by: lukateras <lukateras@users.noreply.github.com>
+Nitpick: `install -Dt $out/bin anura` instead of both lines.
