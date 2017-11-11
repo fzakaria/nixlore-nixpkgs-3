@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 17.09 -> 17.11
-Date: Sat, 11 Nov 2017 17:08:10 +0000
-Message-ID: <31530.r75936733@nixpkgs.nixlore.dev>
-In-Reply-To: <31530@nixpkgs.nixlore.dev>
-References: <31530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtom{crypt,math}: update to 1.18.0 and 1.0.1 resp.
+Date: Sat, 11 Nov 2017 17:10:57 +0000
+Message-ID: <31376.c343679188@nixpkgs.nixlore.dev>
+In-Reply-To: <31376@nixpkgs.nixlore.dev>
+References: <31376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31530#pullrequestreview-75936733
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31376#issuecomment-343679188
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
-
-```
-Merge failed
-```
+Rebased on master after  #31528 and all Travis jobs are ok now
