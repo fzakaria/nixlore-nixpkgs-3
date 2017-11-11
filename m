@@ -1,37 +1,28 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-bash-completions: init at 0.1
-Date: Sat, 11 Nov 2017 15:11:52 +0000
-Message-ID: <31518.rc150385600@nixpkgs.nixlore.dev>
-In-Reply-To: <31518.patch.33ab98d684ae@nixpkgs.nixlore.dev>
-References: <31518@nixpkgs.nixlore.dev> <31518.patch.33ab98d684ae@nixpkgs.nixlore.dev>
+Date: Sat, 11 Nov 2017 15:14:42 +0000
+Message-ID: <31518.r75933971@nixpkgs.nixlore.dev>
+In-Reply-To: <31518@nixpkgs.nixlore.dev>
+References: <31518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31518#discussion_r150385600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31518#pullrequestreview-75933971
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nix-bash-completions/default.nix b/pkgs/shells/nix-bash-completions/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/bash-completion/completions
-> +    cp _* $out/share/bash-completion/completions
-> +  '';
-> +
-> +  meta = {
+Approved.
 
-Just a note: if attrset had `with stdenv.lib`, you could have omitted it from attributes:
+Builds, works.
+
+However, at least when sourced directly, when TAB is pressed, it prints an error to the console:
 
 ```
-meta = with stdenv.lib; {
-  license = licenses.bsd3;
-  platforms = platforms.all;
-  maintainers = with maintainers; [ hedning ];
-}
+[chronos@yegatool:~/Desktop/result/share/bash-completion/completions]$ nix-store --quebash: /home/chronos/log/nix: No such file or directory
+ry
 ```
 
-If you already know that, nevermind.
+This is not a problem with the derivation, which is why I approve it, but something to be fixed in the completion script itself.
+
+Reviewed-by: lukateras <lukateras@users.noreply.github.com>
