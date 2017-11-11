@@ -1,32 +1,74 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bash relocation GLIBC error
-Date: Sat, 11 Nov 2017 21:51:42 +0000
-Message-ID: <31541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Sat, 11 Nov 2017 22:15:48 +0000
+Message-ID: <31150.rc150394863@nixpkgs.nixlore.dev>
+In-Reply-To: <31150.patch.f84ad3417f76@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev> <31150.patch.f84ad3417f76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31541
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r150394863
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/doc/languages-frameworks/rust.md b/doc/languages-frameworks/rust.md
+> @@ -57,6 +57,83 @@ checksum can be then take from the failed build.
+> [...]
+> +  hello_0_1_0 = hello_0_1_0_ {};
+> +}
+> +```
+> +
+> +In particular, note that the argument given as `--src` is copied
+> +verbatim to the source.  If we look at a more complicated
+> +dependencies, for instance by adding a single line `libc="*"` to our
+> +`Cargo.toml`, we get the following `hello.nix`:
 
-`zsh` seems to throw this error but otherwise seems to function as normal. `steam` hits the same error and is broken though.
-
-### Steps to reproduce
-
+When I add a single dependency like you describe:
+```toml
+# Cargo.toml
+[package]
+name = "hello"
+version = "0.1.0"
+authors = ["Joerg Thalheim <joerg@thalheim.io>"]
+[dependencies]
+libc = "*"
 ```
-$ zsh
-/nix/store/h404wfcz8rzzlq8vr4z7plcijwzfci72-bash-4.4-p12/bin/bash: relocation error: /nix/store/mjx71lmnlf4psm9942djjcd8b56hyk8b-glibc-2.26-75/lib/libpthread.so.0: symbol __mmap, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference
+```toml
+# Cargo.lock
+[root]
+name = "hello"
+version = "0.1.0"
+dependencies = [
+ "libc 0.2.33 (registry+https://github.com/rust-lang/crates.io-index)",
+]
+[[package]]
+name = "libc"
+version = "0.2.33"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+[metadata]
+"checksum libc 0.2.33 (registry+https://github.com/rust-lang/crates.io-index)" = "5ba3df4dcb460b9dfbd070d41c94c19209620c191b0340b929ce748a2bcd42d2"
 ```
-
-## Technical details
-
-* System: 18.03.git.7ebacd1 (Impala)
-* Nix version: nix-env (Nix) 1.11.15
-* Nixpkgs version: 18.03pre120031.7ebacd1a43
-* Sandboxing enabled: yes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31541
+`carnix` returns the following:
+```console
+$ carnix -o hello.nix --src ./. Cargo.lock
+Prefetching libc-0.2.33
+nix-prefetch-url returned:
+unpacking...
+path is '/nix/store/pmmp53ac3zcfwjv4vr9ap49di86j3q73-libc-0.2.33'
+```
+without writing anything to `hello.nix`. It works though if there are no dependencies in `Cargo.toml`:
+```with import <nixpkgs> {};
+let release = true;
+    verbose = true;
+    hello_0_1_0_ = { dependencies?[], buildDependencies?[], features?[] }: buildRustCrate {
+      crateName = "hello";
+      version = "0.1.0";
+      src = ./.;
+      inherit dependencies buildDependencies features release verbose;
+    };
+in
+rec {
+  hello_0_1_0 = hello_0_1_0_ {};
+}
+```
