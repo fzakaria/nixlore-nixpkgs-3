@@ -1,48 +1,17 @@
-From: "Evan Wallace" <mankarse.git@alethrea.net>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: 2017.07.24.00 -> 2017.11.06.00
-Date: Sat, 11 Nov 2017 11:45:38 +0000
-Message-ID: <31522.patch.f11e3b5c93b0@nixpkgs.nixlore.dev>
-In-Reply-To: <31522@nixpkgs.nixlore.dev>
-References: <31522@nixpkgs.nixlore.dev>
+Subject: Re: python3.6-reportlab-3.2.0 fails to compile due to missing art_lgpl_2 lib
+Date: Sat, 11 Nov 2017 11:52:40 +0000
+Message-ID: <31513.c343659481@nixpkgs.nixlore.dev>
+In-Reply-To: <31513@nixpkgs.nixlore.dev>
+References: <31513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31522/commits/f11e3b5c93b0551450c55689ef0efb6db13c7b1e
-X-GitHub-Login: Mankarse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31513#issuecomment-343659481
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/folly/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
-index 286e4ac56b58..4abe7cf8507b 100644
---- a/pkgs/development/libraries/folly/default.nix
-+++ b/pkgs/development/libraries/folly/default.nix
-@@ -3,23 +3,15 @@
- 
- stdenv.mkDerivation rec {
-   name = "folly-${version}";
--  version = "2017.07.24.00";
-+  version = "2017.11.06.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "folly";
-     rev = "v${version}";
--    sha256 = "1cmqrm9yjxrw4xr1kcgzl0s7vcvp125wcgb0cz7whssgj11mf169";
-+    sha256 = "11sn4gwqw94ygc2s4bzqy5k67v3rr20gy375brdcrl5rv0r2hhc0";
-   };
- 
--  patches = [
--    # Fix compilation
--    (fetchpatch {
--      url = "https://github.com/facebook/folly/commit/9fc87c83d93f092859823ec32289ed1b6abeb683.patch";
--      sha256 = "0ix0grqlzm16hwa4rjbajjck8kr9lksh6c3gn7p3ihbbchsmlhvl";
--    })
--  ];
--
-   nativeBuildInputs = [ autoreconfHook python pkgconfig ];
-   buildInputs = [ libiberty boost libevent double_conversion glog google-gflags openssl ];
- 
+Commit head is 1b8c7786ee75b834a76b443381aa7033372dffae.
+As mentioned above, this is on CentOS. Sandbox is disabled because I don't have root access.
+Also notice that it's running from a non-standard `/share/nix` location, hence need to build from source.
