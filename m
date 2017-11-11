@@ -1,68 +1,42 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] make-disk-image: clean up
-Date: Sat, 11 Nov 2017 20:36:34 +0000
-Message-ID: <31537.patch.f218ef647ce0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lkl: 2017-10-18 -> 2017-11-10
+Date: Sat, 11 Nov 2017 20:36:35 +0000
+Message-ID: <31537.patch.b8cc69b31e90@nixpkgs.nixlore.dev>
 In-Reply-To: <31537@nixpkgs.nixlore.dev>
 References: <31537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31537/commits/f218ef647ce090e240ba771700fcf3c1a6a01800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31537/commits/b8cc69b31e9070e4bf33c18e5514eca6ab77de07
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/make-disk-image.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/virtualization/lkl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-index 865be297c066..f1cbd0b9c08d 100644
---- a/nixos/lib/make-disk-image.nix
-+++ b/nixos/lib/make-disk-image.nix
-@@ -33,7 +33,8 @@
+diff --git a/pkgs/applications/virtualization/lkl/default.nix b/pkgs/applications/virtualization/lkl/default.nix
+index c62fa63ea594..9ca73747c459 100644
+--- a/pkgs/applications/virtualization/lkl/default.nix
++++ b/pkgs/applications/virtualization/lkl/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchFromGitHub, bc, python, fuse, libarchive }:
  
- , name ? "nixos-disk-image"
+ stdenv.mkDerivation rec {
+-  name = "lkl-2017-10-18";
+-  rev  = "bfb315c4612c38427e3239d0a427a125d9ba0ede";
++  name = "lkl-2017-11-10";
++  rev  = "52a6a643c7d1dd3031c0cbec75e1ac7a999f3d57";
  
--, format ? "raw"
-+, # Disk image format, one of qcow2, vpc, raw.
-+  format ? "raw"
- }:
+   outputs = [ "dev" "lib" "out" ];
  
- with lib;
-@@ -45,7 +46,7 @@ let
-     raw   = "img";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+     inherit rev;
+     owner  = "lkl";
+     repo   = "linux";
+-    sha256 = "172ccn2gsybnji7giiqq63bvp9nsw8kri88pjlvinwpwsv7x81aa";
++    sha256 = "1i5ywrfxqpykjjalwh9g4rwd4s186cqk3j806d327a67xb2ivxnp";
    };
  
--  nixpkgs = lib.cleanSource pkgs.path;
-+  nixpkgs = cleanSource pkgs.path;
- 
-   channelSources = pkgs.runCommand "nixos-${config.system.nixosVersion}" {} ''
-     mkdir -p $out
-@@ -73,7 +74,7 @@ let
-   targets = map (x: x.target) contents;
- 
-   prepareImage = ''
--    export PATH=${pkgs.lib.makeSearchPathOutput "bin" "bin" prepareImageInputs}
-+    export PATH=${makeSearchPathOutput "bin" "bin" prepareImageInputs}
- 
-     mkdir $out
-     diskImage=nixos.raw
-@@ -87,7 +88,7 @@ let
-     ''}
- 
-     faketime -f "1970-01-01 00:00:01" mkfs.${fsType} -F -L nixos -E offset=$offset $diskImage
--  
-+
-     root="$PWD/root"
-     mkdir -p $root
- 
-@@ -132,7 +133,7 @@ let
-     # shut it up someday but trying to do a stderr filter through grep is running into some nasty
-     # bug in some eval nonsense we have in runInLinuxVM and I'm sick of trying to fix it.
-     faketime -f "1970-01-01 00:00:00" \
--      cptofs ${pkgs.lib.optionalString partitioned "-P 1"} -t ${fsType} -i $diskImage $root/* /
-+      cptofs ${optionalString partitioned "-P 1"} -t ${fsType} -i $diskImage $root/* /
-   '';
- in pkgs.vmTools.runInLinuxVM (
-   pkgs.runCommand name
+   # Fix a /usr/bin/env reference in here that breaks sandboxed builds
