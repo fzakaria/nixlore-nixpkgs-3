@@ -1,17 +1,19 @@
-From: "TerkiKerel" <TerkiKerel@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KolourPaint's can not browser the system files (Cannot talk to klauncher)
-Date: Sat, 11 Nov 2017 10:47:59 +0000
-Message-ID: <28113.c343656184@nixpkgs.nixlore.dev>
-In-Reply-To: <28113@nixpkgs.nixlore.dev>
-References: <28113@nixpkgs.nixlore.dev>
+Subject: Re: Add EmojiTwo (fork of now-proprietary EmojiOne)
+Date: Sat, 11 Nov 2017 12:52:32 +0000
+Message-ID: <28369.c343662689@nixpkgs.nixlore.dev>
+In-Reply-To: <28369@nixpkgs.nixlore.dev>
+References: <28369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28113#issuecomment-343656184
-X-GitHub-Login: TerkiKerel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28369#issuecomment-343662689
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@olejorgenb thank you for your interest. If you need something for testing I can do it. 
+Twemoji are arguably more beauitiful and definitely more complete: https://github.com/twitter/twemoji
+`emojione-color-font` (the package that we use) author encourages to move to `twemoji-color-font`:
 
-If you wish I can try to install other packages by nix-env. For example; I tried already  "kde4.kde_baseapps" package but it does not fixed the problem.
+https://github.com/eosrei/emojione-color-font
+https://github.com/eosrei/twemoji-color-font
