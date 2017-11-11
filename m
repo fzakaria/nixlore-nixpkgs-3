@@ -1,34 +1,68 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lkl: 2017-10-18 -> 2017-11-10, make-disk-image: do not fake time for cptofs
-Date: Sat, 11 Nov 2017 20:36:33 +0000
-Message-ID: <31537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] make-disk-image: clean up
+Date: Sat, 11 Nov 2017 20:36:34 +0000
+Message-ID: <31537.patch.f218ef647ce0@nixpkgs.nixlore.dev>
+In-Reply-To: <31537@nixpkgs.nixlore.dev>
+References: <31537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31537/commits/f218ef647ce090e240ba771700fcf3c1a6a01800
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New LKL has fixed https://github.com/lkl/linux/issues/393, so we can partially revert f5b3f2c5a7f2b51e80ac32fb47fd1d7d3e475ad1. I've confirmed that `/nix/store` paths in the resulting image are dated `1970-01-01 00:00:01`.
-
-@copumpkin Should we remove `faketime` for `mkfs`? What purpose does it serve?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - nixos/tests/ec2.nix
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31537
-base-commit: f6655ba12859733de00f5261f6c6034b2a6f7f04
+ nixos/lib/make-disk-image.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index 865be297c066..f1cbd0b9c08d 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -33,7 +33,8 @@
+ 
+ , name ? "nixos-disk-image"
+ 
+-, format ? "raw"
++, # Disk image format, one of qcow2, vpc, raw.
++  format ? "raw"
+ }:
+ 
+ with lib;
+@@ -45,7 +46,7 @@ let
+     raw   = "img";
+   };
+ 
+-  nixpkgs = lib.cleanSource pkgs.path;
++  nixpkgs = cleanSource pkgs.path;
+ 
+   channelSources = pkgs.runCommand "nixos-${config.system.nixosVersion}" {} ''
+     mkdir -p $out
+@@ -73,7 +74,7 @@ let
+   targets = map (x: x.target) contents;
+ 
+   prepareImage = ''
+-    export PATH=${pkgs.lib.makeSearchPathOutput "bin" "bin" prepareImageInputs}
++    export PATH=${makeSearchPathOutput "bin" "bin" prepareImageInputs}
+ 
+     mkdir $out
+     diskImage=nixos.raw
+@@ -87,7 +88,7 @@ let
+     ''}
+ 
+     faketime -f "1970-01-01 00:00:01" mkfs.${fsType} -F -L nixos -E offset=$offset $diskImage
+-  
++
+     root="$PWD/root"
+     mkdir -p $root
+ 
+@@ -132,7 +133,7 @@ let
+     # shut it up someday but trying to do a stderr filter through grep is running into some nasty
+     # bug in some eval nonsense we have in runInLinuxVM and I'm sick of trying to fix it.
+     faketime -f "1970-01-01 00:00:00" \
+-      cptofs ${pkgs.lib.optionalString partitioned "-P 1"} -t ${fsType} -i $diskImage $root/* /
++      cptofs ${optionalString partitioned "-P 1"} -t ${fsType} -i $diskImage $root/* /
+   '';
+ in pkgs.vmTools.runInLinuxVM (
+   pkgs.runCommand name
