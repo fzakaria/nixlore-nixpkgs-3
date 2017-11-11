@@ -1,27 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
-Date: Sat, 11 Nov 2017 08:34:12 +0000
-Message-ID: <31094.rc150378660@nixpkgs.nixlore.dev>
-In-Reply-To: <31094.rc150377551@nixpkgs.nixlore.dev>
-References: <31094@nixpkgs.nixlore.dev> <31094.rc150377551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postage: replaced by pgmanage-10.0.2
+Date: Sat, 11 Nov 2017 08:37:29 +0000
+Message-ID: <31241.c343649739@nixpkgs.nixlore.dev>
+In-Reply-To: <31241@nixpkgs.nixlore.dev>
+References: <31241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#discussion_r150378660
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31241#issuecomment-343649739
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
-> @@ -1,129 +1,142 @@
-> [...]
-> -    sed -e "/export IBUS_DATAROOTDIR/ s/^.*$//" \
-> -        -e "/export IBUS_LIBEXECDIR/ s/^.*$//" \
-> -        -e "/export IBUS_LOCALEDIR/ s/^.*$//" \
-> -        -e "/export IBUS_PREFIX/ s/^.*$//" \
-> -        -i "setup/ibus-setup.in"
-> +  patchPhase = ''
-> +    # https://github.com/NixOS/nixpkgs/issues/30265#issuecomment-335768590
-> +    substituteInPlace setup/ibus-setup.in --subst-var-by PYTHON ${python3Runtime}/bin/python
+> It's important that we switch to pgmanage in order to receive security updates.
 
-Thanks!
+It's better to be ready, but I find it unlikely that any security problems appear during the half-year.  I tried [a CVE search](https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=postage) and found nothing relevant to postage at all...
