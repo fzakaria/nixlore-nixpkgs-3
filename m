@@ -1,33 +1,36 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groonga: 7.0.3 -> 7.0.8
-Date: Sat, 11 Nov 2017 06:35:18 +0000
-Message-ID: <31517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groonga: 7.0.3 -> 7.0.8
+Date: Sat, 11 Nov 2017 06:35:19 +0000
+Message-ID: <31517.patch.6c52e19ed35b@nixpkgs.nixlore.dev>
+In-Reply-To: <31517@nixpkgs.nixlore.dev>
+References: <31517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31517/commits/6c52e19ed35b8c2b42b8756bd6d9b2b94bd34702
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to last version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/search/groonga/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31517
-base-commit: 4d4e70d071282da2c6c7f8e59e9d029666481db1
+diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
+index 500913b5eecd..950056ccb1d2 100644
+--- a/pkgs/servers/search/groonga/default.nix
++++ b/pkgs/servers/search/groonga/default.nix
+@@ -7,11 +7,11 @@
+ stdenv.mkDerivation rec {
+ 
+   name    = "groonga-${version}";
+-  version = "7.0.3";
++  version = "7.0.8";
+ 
+   src = fetchurl {
+     url    = "http://packages.groonga.org/source/groonga/${name}.tar.gz";
+-    sha256 = "17pp4sbfa6wpiiiqvdbnvd1qxrchmj7zh27zdrmmnbvwpyc5g2n6";
++    sha256 = "1j5biji86dicm8whbqjgjmyycxsfl5qfyxqfc4bxaspd6w18vj87";
+   };
+ 
+   buildInputs = with stdenv.lib;
