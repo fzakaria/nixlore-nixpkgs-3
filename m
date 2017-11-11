@@ -1,39 +1,52 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lftp: 4.8.2 -> 4.8.3
-Date: Sat, 11 Nov 2017 22:42:20 +0000
-Message-ID: <31542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lftp: 4.8.2 -> 4.8.3
+Date: Sat, 11 Nov 2017 22:42:21 +0000
+Message-ID: <31542.patch.d2724f163550@nixpkgs.nixlore.dev>
+In-Reply-To: <31542@nixpkgs.nixlore.dev>
+References: <31542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31542/commits/d2724f163550ae86c51d9d0edf76061be4148a39
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump
->  2017-10-09: lftp-4.8.3 released. Coredumps on exit were fixed.
-
-@bjornfor @sigma for review
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-```bash
-$ ./result/bin/lftp --version
-LFTP | Version 4.8.3 | Copyright (c) 1996-2017 Alexander V. Lukyanov
-```
+ pkgs/tools/networking/lftp/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31542
-base-commit: f575062f9764b02fb04609e0afb0403e48435d7e
+diff --git a/pkgs/tools/networking/lftp/default.nix b/pkgs/tools/networking/lftp/default.nix
+index aa5a7b514cb8..3e4f1eaeeefe 100644
+--- a/pkgs/tools/networking/lftp/default.nix
++++ b/pkgs/tools/networking/lftp/default.nix
+@@ -2,15 +2,15 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lftp-${version}";
+-  version = "4.8.2";
++  version = "4.8.3";
+ 
+   src = fetchurl {
+     urls = [
+-      "https://lftp.tech/ftp/${name}.tar.bz2"
+-      "ftp://ftp.st.ryukoku.ac.jp/pub/network/ftp/lftp/${name}.tar.bz2"
+-      "http://lftp.yar.ru/ftp/old/${name}.tar.bz2"
++      "https://lftp.tech/ftp/${name}.tar.xz"
++      "https://ftp.st.ryukoku.ac.jp/pub/network/ftp/lftp/${name}.tar.xz"
++      "http://lftp.yar.ru/ftp/${name}.tar.xz"
+       ];
+-    sha256 = "0a4sp9khqgny1md0b2c9vvg4c7sz0g31w3sfdslxw7dsvijin3mn";
++    sha256 = "12y77jlfs4x4zvcah92mw2h2sb4j0bvbaxkh3wwsm8gs392ywyny";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "A file transfer program supporting a number of network protocols";
+-    homepage = http://lftp.tech/;
++    homepage = https://lftp.tech/;
+     license = licenses.gpl3;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.bjornfor ];
