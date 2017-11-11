@@ -1,52 +1,31 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lftp: 4.8.2 -> 4.8.3
-Date: Sat, 11 Nov 2017 22:42:21 +0000
-Message-ID: <31542.patch.d2724f163550@nixpkgs.nixlore.dev>
-In-Reply-To: <31542@nixpkgs.nixlore.dev>
-References: <31542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmsx: init at git-2017-11-02
+Date: Sat, 11 Nov 2017 22:42:36 +0000
+Message-ID: <31184.rc150395284@nixpkgs.nixlore.dev>
+In-Reply-To: <31184.rc149976122@nixpkgs.nixlore.dev>
+References: <31184@nixpkgs.nixlore.dev> <31184.rc149976122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31542/commits/d2724f163550ae86c51d9d0edf76061be4148a39
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31184#discussion_r150395284
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/lftp/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/misc/emulators/openmsx/default.nix b/pkgs/misc/emulators/openmsx/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +, SDL, SDL_image, SDL_ttf
+> +, freetype, tcl, zlib
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +
+> +  name = "openmsx-${version}";
+> +  version = "git-2017-11-02";
 
-diff --git a/pkgs/tools/networking/lftp/default.nix b/pkgs/tools/networking/lftp/default.nix
-index aa5a7b514cb8..3e4f1eaeeefe 100644
---- a/pkgs/tools/networking/lftp/default.nix
-+++ b/pkgs/tools/networking/lftp/default.nix
-@@ -2,15 +2,15 @@
- 
- stdenv.mkDerivation rec {
-   name = "lftp-${version}";
--  version = "4.8.2";
-+  version = "4.8.3";
- 
-   src = fetchurl {
-     urls = [
--      "https://lftp.tech/ftp/${name}.tar.bz2"
--      "ftp://ftp.st.ryukoku.ac.jp/pub/network/ftp/lftp/${name}.tar.bz2"
--      "http://lftp.yar.ru/ftp/old/${name}.tar.bz2"
-+      "https://lftp.tech/ftp/${name}.tar.xz"
-+      "https://ftp.st.ryukoku.ac.jp/pub/network/ftp/lftp/${name}.tar.xz"
-+      "http://lftp.yar.ru/ftp/${name}.tar.xz"
-       ];
--    sha256 = "0a4sp9khqgny1md0b2c9vvg4c7sz0g31w3sfdslxw7dsvijin3mn";
-+    sha256 = "12y77jlfs4x4zvcah92mw2h2sb4j0bvbaxkh3wwsm8gs392ywyny";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "A file transfer program supporting a number of network protocols";
--    homepage = http://lftp.tech/;
-+    homepage = https://lftp.tech/;
-     license = licenses.gpl3;
-     platforms = platforms.unix;
-     maintainers = [ maintainers.bjornfor ];
+I have talked with the openMSX developers in their IRC channel, and after presenting a bit of NixOS to them, they added a simple patch to make it build under Nix.
+
+Do you think using the patch file is better than the hardcoded git?
+
+https://github.com/openMSX/openMSX/commit/eeb74206ae347a3b17e9b99f91f2b4682c5db22c
