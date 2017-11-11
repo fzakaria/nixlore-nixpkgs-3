@@ -1,22 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: append install_rpath via patchelf
-Date: Sat, 11 Nov 2017 08:08:07 +0000
-Message-ID: <31436.rc150378070@nixpkgs.nixlore.dev>
-In-Reply-To: <31436.patch.aebc2b8911ba@nixpkgs.nixlore.dev>
-References: <31436@nixpkgs.nixlore.dev> <31436.patch.aebc2b8911ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-bash-completions: init at 0.1
+Date: Sat, 11 Nov 2017 08:08:12 +0000
+Message-ID: <31518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31436#discussion_r150378070
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31518
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-> @@ -9,6 +9,8 @@ python3Packages.buildPythonApplication rec {
->      sha256 = "0qn5hyzvam3rimn7g3671s1igj7fbkwdnf5nc8jr4d5swy25mq61";
->    };
->  
-> +  patchPhase = "cat ${./depfixer_patchelf.py} >> mesonbuild/scripts/depfixer.py";
+Bash completion for almost all nix* commands, including nix-1.12.
 
-This should probably be in `postPatch` in case we need to add patches in the future.
+###### Motivation for this change
+
+Full bash completion support, including attribute path completion. Almost full feature parity with nix-zsh-completion :smile: 
+
+ref nix issues: https://github.com/NixOS/nix/issues/1658 https://github.com/NixOS/nix/issues/37
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31518
+base-commit: 1806559d0502ad5aeb936b2438bccf504bcee8aa
