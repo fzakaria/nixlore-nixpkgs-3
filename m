@@ -1,37 +1,57 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] dolphinEmuMaster: Enable Darwin building
-Date: Sun, 12 Nov 2017 00:29:57 +0000
-Message-ID: <31546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] wxGTK31: init at 3.1
+Date: Sun, 12 Nov 2017 00:29:58 +0000
+Message-ID: <31546.patch.4854717aaa10@nixpkgs.nixlore.dev>
+In-Reply-To: <31546@nixpkgs.nixlore.dev>
+References: <31546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31546/commits/4854717aaa10aedd5b429ab46f3185e82c615d95
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR enables Darwin building for Dolphin.
-
-###### Things done
-It also adds the required WXGTK31 package and cleans up how we patch mbedtls on darwin.
-
-Dolphin generates an application bundle instead of a binary in bin on Darwin, but I can add a symlink to the binary if needed.
-
-Potential improvement: go through the list of External deps and use nix-provided ones to reduce the binary size.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+wxgtk31: overrideattrs
 ---
+ .../libraries/wxwidgets/3.1/default.nix          | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix                  |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/libraries/wxwidgets/3.1/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31546
-base-commit: fa822161b984289a60f7b949fd797f943ca44cce
+diff --git a/pkgs/development/libraries/wxwidgets/3.1/default.nix b/pkgs/development/libraries/wxwidgets/3.1/default.nix
+new file mode 100644
+index 000000000000..4b410a307bb4
+--- /dev/null
++++ b/pkgs/development/libraries/wxwidgets/3.1/default.nix
+@@ -0,0 +1,16 @@
++{ stdenv, fetchFromGitHub
++, wxGTK30
++}:
++
++with stdenv.lib;
++
++wxGTK30.overrideAttrs (oldAttrs : rec {
++    name = "wxwidgets-${version}";
++    version = "3.1.0";
++    src = fetchFromGitHub {
++        owner = "wxWidgets";
++        repo = "wxWidgets";
++        rev = "v${version}";
++        sha256 = "14kl1rsngm70v3mbyv1mal15iz2b18k97avjx8jn7s81znha1c7f";
++    };
++})
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d41536b48a16..ae33a3d8765d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11152,6 +11152,8 @@ with pkgs;
+     withMesa = lib.elem system lib.platforms.mesaPlatforms;
+   };
+ 
++  wxGTK31 = callPackage ../development/libraries/wxwidgets/3.1 {};
++
+   wxmac = callPackage ../development/libraries/wxwidgets/3.0/mac.nix {
+     inherit (darwin.apple_sdk.frameworks) AGL Cocoa Kernel;
+     inherit (darwin.stubs) setfile rez derez;
