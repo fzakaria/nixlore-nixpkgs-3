@@ -1,32 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Zer0-" <Zer0-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment: 0.21.10 -> 0.22.0
-Date: Sun, 12 Nov 2017 02:56:08 +0000
-Message-ID: <31532.r75947852@nixpkgs.nixlore.dev>
-In-Reply-To: <31532@nixpkgs.nixlore.dev>
-References: <31532@nixpkgs.nixlore.dev>
+Subject: Re: Wireless device stopped working in NixOS (but works in Ubuntu)
+Date: Sun, 12 Nov 2017 03:55:00 +0000
+Message-ID: <31548.c343711666@nixpkgs.nixlore.dev>
+In-Reply-To: <31548@nixpkgs.nixlore.dev>
+References: <31548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31532#pullrequestreview-75947852
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31548#issuecomment-343711666
+X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Success for system: x86_64-linux
+Commit 8ba0b7b is not on the branch release-17.09 so I could not revert it. I did however cherry pick it to that branch and now I have a wifi interface. My dmesg now:
 
 ```
-stripping (with flags -S) in /nix/store/26103099wy4xhc69yy9bg56i82qaddhx-enlightenment-0.22.0/lib  /nix/store/26103099wy4xhc69yy9bg56i82qaddhx-enlightenment-0.22.0/bin 
-patching script interpreter paths in /nix/store/26103099wy4xhc69yy9bg56i82qaddhx-enlightenment-0.22.0
-/nix/store/26103099wy4xhc69yy9bg56i82qaddhx-enlightenment-0.22.0/bin/enlightenment_remote: interpreter directive changed from "/bin/sh" to "/nix/store/4ada72n7785wwazv42fhsnxjvilaa3aj-bash-4.4-p12/bin/sh"
-checking for references to /tmp/nix-build-enlightenment-0.22.0.drv-0 in /nix/store/26103099wy4xhc69yy9bg56i82qaddhx-enlightenment-0.22.0...
-/nix/store/k71xrbdx754c6885x7wyjj67wvwhh1ck-econnman-1.1
-/nix/store/xblgndx58yhg2yq15qwylpfa1fis2zg5-efl-1.20.5
-/nix/store/26103099wy4xhc69yy9bg56i82qaddhx-enlightenment-0.22.0
-/nix/store/nxaggb7jpsglqih16ymwhpbpm3fqblys-ephoto-1.5
-/nix/store/r79iwk5cy4lyh5pcy2wc6r98ri2wf488-rage-0.2.1
-/nix/store/sm8c42f3ydjjn8bah8x5k4f52v5y6lnl-terminology-1.1.1
+[   37.102096] ath10k_pci 0000:02:00.0: pci irq msi oper_irq_mode 2 irq_mode 0 reset_mode 0
+[   37.381527] ath10k_pci 0000:02:00.0: Direct firmware load for ath10k/pre-cal-pci-0000:02:00.0.bin failed with error -2
+[   37.381546] ath10k_pci 0000:02:00.0: Direct firmware load for ath10k/cal-pci-0000:02:00.0.bin failed with error -2
+[   37.449812] ath10k_pci 0000:02:00.0: qca988x hw2.0 target 0x4100016c chip_id 0x043222ff sub 0000:0000
+[   37.449814] ath10k_pci 0000:02:00.0: kconfig debug 0 debugfs 0 tracing 0 dfs 0 testmode 0
+[   37.449957] ath10k_pci 0000:02:00.0: firmware ver 10.2.4.70.54 api 5 features no-p2p,raw-mode,mfp crc32 9d340dd9
+[   37.490065] ath10k_pci 0000:02:00.0: Direct firmware load for ath10k/QCA988X/hw2.0/board-2.bin failed with error -2
+[   37.502760] ath10k_pci 0000:02:00.0: board_file api 1 bmi_id N/A crc32 bebc7c08
+[   38.637293] ath10k_pci 0000:02:00.0: htt-ver 2.1 wmi-op 5 htt-op 2 cal otp max-sta 128 raw 0 hwcrypto 1
+[   38.755061] ath10k_pci 0000:02:00.0 wlp2s0: renamed from wlan0
 ```
 
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+So that commit is actually a fix. Should I open a PR to cherry pick it to 17.09?
