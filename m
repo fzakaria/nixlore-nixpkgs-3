@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lftp: 4.8.2 -> 4.8.3
-Date: Sun, 12 Nov 2017 08:53:45 +0000
-Message-ID: <31542.c343722570@nixpkgs.nixlore.dev>
-In-Reply-To: <31542@nixpkgs.nixlore.dev>
-References: <31542@nixpkgs.nixlore.dev>
+Subject: Re: substitute() can overwrite existing files in store if Nix is ran without sandboxing
+Date: Sun, 12 Nov 2017 08:54:12 +0000
+Message-ID: <31547.c343722589@nixpkgs.nixlore.dev>
+In-Reply-To: <31547@nixpkgs.nixlore.dev>
+References: <31547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31542#issuecomment-343722570
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31547#issuecomment-343722589
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: disregarding previous comment (bot)
+Well, I don't know... that's what sandboxing is for, isn't it?
