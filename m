@@ -1,15 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Package hexd and pixd
-Date: Sun, 12 Nov 2017 20:09:41 +0000
-Message-ID: <31567.c343763569@nixpkgs.nixlore.dev>
-In-Reply-To: <31567@nixpkgs.nixlore.dev>
-References: <31567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qt59: darwin compatibility
+Date: Sun, 12 Nov 2017 20:43:51 +0000
+Message-ID: <31570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31567#issuecomment-343763569
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31570
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hehe, yes, I guess there is no standard for the lib/maintainers.nix file. (Looking at "git log -- lib/maintainers.nix" shows all kinds of formats.) I guess I'd use "maintainers: add X" or "Add X as maintainer". Your choice :-)
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31570
+base-commit: 897398e07ec219783cedd33522d3ab1f592cc169
