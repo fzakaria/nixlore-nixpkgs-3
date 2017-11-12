@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Intel iwlwifi stopped working with kernel 4.13
-Date: Sun, 12 Nov 2017 02:44:46 +0000
-Message-ID: <29806.c343709522@nixpkgs.nixlore.dev>
-In-Reply-To: <29806@nixpkgs.nixlore.dev>
-References: <29806@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell breaks if bash is in scope
+Date: Sun, 12 Nov 2017 05:22:11 +0000
+Message-ID: <29960.c343714430@nixpkgs.nixlore.dev>
+In-Reply-To: <29960@nixpkgs.nixlore.dev>
+References: <29960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29806#issuecomment-343709522
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29960#issuecomment-343714430
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may have caused #31548 (QCA9882 firmware crashes).
+Yeah, looks like https://github.com/NixOS/nix/commit/c94f3d5575d7af5403274d1e9e2f3c9d72989751 fixed it
