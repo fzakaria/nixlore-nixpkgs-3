@@ -1,84 +1,49 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] opencryptoki: 3.2 -> 3.8.1
-Date: Sun, 12 Nov 2017 21:53:47 +0000
-Message-ID: <31573.patch.f1ec44ec943d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pkcs11-helper: 1.21 -> 1.22
+Date: Sun, 12 Nov 2017 21:53:48 +0000
+Message-ID: <31573.patch.39c219ca81cc@nixpkgs.nixlore.dev>
 In-Reply-To: <31573@nixpkgs.nixlore.dev>
 References: <31573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31573/commits/f1ec44ec943ddf49c8510d06f714cdffe8d1deaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31573/commits/39c219ca81ccf18add00d369a692d9aa421b130c
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+plus homepage refresh
 ---
- pkgs/tools/security/opencryptoki/default.nix | 43 +++++++++++---------
- 1 file changed, 23 insertions(+), 20 deletions(-)
+ pkgs/development/libraries/pkcs11helper/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/opencryptoki/default.nix b/pkgs/tools/security/opencryptoki/default.nix
-index 9ea9c2f4892b..f2929f3e22b4 100644
---- a/pkgs/tools/security/opencryptoki/default.nix
-+++ b/pkgs/tools/security/opencryptoki/default.nix
-@@ -1,38 +1,41 @@
--{ stdenv, fetchurl, openssl, trousers, automake, autoconf, libtool, bison, flex }:
-+{ stdenv, fetchFromGitHub, openssl, trousers, autoreconfHook, libtool, bison, flex }:
+diff --git a/pkgs/development/libraries/pkcs11helper/default.nix b/pkgs/development/libraries/pkcs11helper/default.nix
+index 9d7d7552cfc7..1a1bb1800cf2 100644
+--- a/pkgs/development/libraries/pkcs11helper/default.nix
++++ b/pkgs/development/libraries/pkcs11helper/default.nix
+@@ -2,20 +2,22 @@
  
  stdenv.mkDerivation rec {
--  version = "3.2";
-   name = "opencryptoki-${version}";
-+  version = "3.8.1";
+   name = "pkcs11-helper-${version}";
+-  version = "1.21";
++  version = "1.22";
  
--  src = fetchurl {
--    url = "mirror://sourceforge/opencryptoki/opencryptoki/v${version}/opencryptoki-v${version}.tgz";
--    sha256 = "06r6zp299vxdspl6k65myzgjv0bihg7kc500v7s4jd3mcrkngd6h";
-+  src = fetchFromGitHub {
-+    owner = "opencryptoki";
-+    repo = "opencryptoki";
-+    rev = "v${version}";
-+    sha256 = "1m618pjfzw18irmh6i4pfq1gvcxgyfh9ikjn33nrdj55v2l27g31";
+   src = fetchFromGitHub {
+     owner = "OpenSC";
+     repo = "pkcs11-helper";
+     rev = "${name}";
+-    sha256 = "17a2cssycl7fh44xikmhszigx57vvn0h2sjsnmsy3772kfj796b1";
++    sha256 = "01v3zv6sr5phqhr2f21fl2rmcnmkp9518dkq82g1v2y9ysjksg7q";
    };
  
--  buildInputs = [ automake autoconf libtool openssl trousers bison flex ];
-+  nativeBuildInputs = [ autoreconfHook libtool bison flex ];
-+  buildInputs = [ openssl trousers ];
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   buildInputs = [ openssl ];
  
--  preConfigure = ''
--    substituteInPlace configure.in --replace "chown" "true"
--    substituteInPlace configure.in --replace "chgrp" "true"
--    sh bootstrap.sh --prefix=$out
-+  postPatch = ''
-+    substituteInPlace configure.ac \
-+      --replace "usermod" "true" \
-+      --replace "groupadd" "true" \
-+      --replace "chmod" "true" \
-+      --replace "chgrp" "true"
-+    substituteInPlace usr/lib/Makefile.am --replace "DESTDIR" "out"
-   '';
- 
--  configureFlags = [ "--disable-ccatok" "--disable-icatok" ];
-+  configureFlags = [
-+    "--prefix=$(out)"
-+    "--disable-ccatok"
-+    "--disable-icatok"
-+  ];
- 
--  makeFlags = "DESTDIR=$(out)";
--
--  # work around the build script of opencryptoki
--  postInstall = ''
--    cp -r $out/$out/* $out
--    rm -r $out/nix
--    '';
 +  enableParallelBuilding = true;
- 
++
    meta = with stdenv.lib; {
-     description = "PKCS#11 implementation for Linux";
--    homepage    = http://opencryptoki.sourceforge.net/;
-+    homepage    = https://github.com/opencryptoki/opencryptoki;
-     license     = licenses.cpl10;
-     maintainers = [ maintainers.tstrobel ];
-     platforms   = platforms.unix;
-   };
- }
--
+-    homepage = https://www.opensc-project.org/opensc/wiki/pkcs11-helper;
++    homepage = https://github.com/OpenSC/pkcs11-helper;
+     license = with licenses; [ bsd3 gpl2 ];
+     description = "Library that simplifies the interaction with PKCS#11 providers";
+     platforms = platforms.unix;
