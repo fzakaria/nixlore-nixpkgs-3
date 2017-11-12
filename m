@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/eval-config: document NIXOS_EXTRA_MODULE_PATH
-Date: Sun, 12 Nov 2017 21:32:22 +0000
-Message-ID: <31418.r75972025@nixpkgs.nixlore.dev>
-In-Reply-To: <31418@nixpkgs.nixlore.dev>
-References: <31418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: Refactor treatment of configure flags
+Date: Sun, 12 Nov 2017 22:15:57 +0000
+Message-ID: <31292.c343772617@nixpkgs.nixlore.dev>
+In-Reply-To: <31292@nixpkgs.nixlore.dev>
+References: <31292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31418#pullrequestreview-75972025
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31292#issuecomment-343772617
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for the PR. I think the text needs to be more neutral.
+@bgamari Travis fails for us, especially with mass rebuilds, so I wouldn't worry. The nixborg builds failures look spurious, so if you want to convert the other GCCs I think this is ready to go!
