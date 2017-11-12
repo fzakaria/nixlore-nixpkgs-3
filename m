@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment: 0.21.10 -> 0.22.0
-Date: Sun, 12 Nov 2017 11:37:57 +0000
-Message-ID: <31532.c343730887@nixpkgs.nixlore.dev>
-In-Reply-To: <31532@nixpkgs.nixlore.dev>
-References: <31532@nixpkgs.nixlore.dev>
+Subject: Re: atd not starting
+Date: Sun, 12 Nov 2017 11:47:31 +0000
+Message-ID: <31485.c343731426@nixpkgs.nixlore.dev>
+In-Reply-To: <31485@nixpkgs.nixlore.dev>
+References: <31485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31532#issuecomment-343730887
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31485#issuecomment-343731426
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@disassembler Squash of the commits into a single commit done.
+Ideally, yes, but in a way that doesn't introduce race. Consider if multiple services have their own copy of "chmod xyz /var/spool" and one of them starts diverging from the other. Now we have a race. So I think if we agree that each service should chmod, it should be done via an utility function provided by NixOS.
