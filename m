@@ -1,15 +1,18 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] braincurses: init at 1.1.0
-Date: Sun, 12 Nov 2017 14:31:21 +0000
-Message-ID: <31562.merged.1510497081@nixpkgs.nixlore.dev>
-In-Reply-To: <31562@nixpkgs.nixlore.dev>
-References: <31562@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild build-vm: log journal to terminal
+Date: Sun, 12 Nov 2017 16:22:19 +0000
+Message-ID: <31563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31562
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31563
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e698100b7f5b60490ef869a8fe80b69891c9f37.
+## Feature request
+
+When running VM built via `nixos-rebuild build-vm`, I get a hanging boot. So, would be great to know what is going on under a hood, just like NixOS test-driver works
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31563
