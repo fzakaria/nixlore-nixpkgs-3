@@ -1,15 +1,16 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing a device specified in a fileSystem entry will crash the system
-Date: Sat, 04 Nov 2017 23:19:20 +0000
-Message-ID: <20353.c341936983@nixpkgs.nixlore.dev>
-In-Reply-To: <20353@nixpkgs.nixlore.dev>
-References: <20353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minted: 2.2.1 -> 2.4.1 (WIP)
+Date: Sun, 12 Nov 2017 17:07:01 +0000
+Message-ID: <20149.c343751554@nixpkgs.nixlore.dev>
+In-Reply-To: <20149@nixpkgs.nixlore.dev>
+References: <20149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20353#issuecomment-341936983
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20149#issuecomment-343751554
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Encountered this issue recently after deleting a zfs dataset I didn't need anymore ­— was very confused as to why `nixos-rebuild switch` dropped me to emergency mode, and previous generations wouldn't boot either! Refusing to boot a generation with missing filesystems is reasonable, but we really shouldn't break everything when switching into such a config…
+@markus1189 Closing for now because this has stalled and v2.4.1 might be obsoleted by now.
+Feel free to reopen or come back with a new PR. :)
