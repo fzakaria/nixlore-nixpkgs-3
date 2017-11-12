@@ -1,83 +1,80 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.ConfigArgParse: 0.9.3 -> 0.12.0, refactor, move to python-modules
-Date: Sun, 12 Nov 2017 22:12:54 +0000
-Message-ID: <31574.patch.c122dadb51f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gixy: init at 0.1.8
+Date: Sun, 12 Nov 2017 22:12:55 +0000
+Message-ID: <31574.patch.489fd5a7ce5d@nixpkgs.nixlore.dev>
 In-Reply-To: <31574@nixpkgs.nixlore.dev>
 References: <31574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31574/commits/c122dadb51f74c2246b4139bff3dc27e749ca2cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31574/commits/489fd5a7ce5d4b6376a0ad7de2daa13d5813f9a8
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fetch with `fetchPypi`
-- add license, description and myself as maintainer
 ---
- .../python-modules/configargparse/default.nix | 21 +++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +------------------
- 2 files changed, 22 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/configargparse/default.nix
+ pkgs/tools/admin/gixy/default.nix | 41 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/admin/gixy/default.nix
 
-diff --git a/pkgs/development/python-modules/configargparse/default.nix b/pkgs/development/python-modules/configargparse/default.nix
+diff --git a/pkgs/tools/admin/gixy/default.nix b/pkgs/tools/admin/gixy/default.nix
 new file mode 100644
-index 000000000000..9d84400667a9
+index 000000000000..77451a6bc9e3
 --- /dev/null
-+++ b/pkgs/development/python-modules/configargparse/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/tools/admin/gixy/default.nix
+@@ -0,0 +1,41 @@
++{ lib, fetchFromGitHub, python }:
 +
-+buildPythonPackage rec {
-+  pname = "ConfigArgParse";
-+  version = "0.12.0";
++python.pkgs.buildPythonApplication rec {
++  name = "gixy-${version}";
++  version = "0.1.8";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0fgkiqh6r3rbkdq3k8c48m85g52k96686rw3a6jg4lcncrkpvk98";
++  # package is only compatible with python 2.7 and 3.5+
++  disabled = with python.pkgs; !(pythonAtLeast "3.5" || isPy27);
++
++  src = fetchFromGitHub {
++    owner = "yandex";
++    repo = "gixy";
++    rev = "v${version}";
++    sha256 = "0dg8j8pqlzdvmyfkphrizfqzggr64npb9mnm1dcwm6c3z6k2b0ii";
 +  };
 +
-+  # no tests in tarball
-+  doCheck = false;
++  postPatch = ''
++    sed -ie '/argparse/d' setup.py
++  '';
++
++  propagatedBuildInputs = with python.pkgs; [
++    cached-property
++    ConfigArgParse
++    pyparsing
++    jinja2
++    nose
++    six
++  ];
 +
 +  meta = with lib; {
-+    description = "A drop-in replacement for argparse";
-+    homepage = https://github.com/zorro3/ConfigArgParse;
-+    license = licenses.mit;
-+    maintainer = [ maintainers.willibutz ];
++    description = "Nginx configuration static analyzer";
++    longDescription = ''
++      Gixy is a tool to analyze Nginx configuration.
++      The main goal of Gixy is to prevent security misconfiguration and automate flaw detection.
++    '';
++    homepage = https://github.com/yandex/gixy;
++    license = licenses.mpl20;
++    maintainers = [ maintainers.willibutz ];
++    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6606dee344db..11a44e5f0bc0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8641,28 +8641,7 @@ in {
-     buildInputs = with self; [ nose ];
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 314d7c287ef9..82f3ff13d17b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1096,6 +1096,8 @@ with pkgs;
  
--  ConfigArgParse = buildPythonPackage rec {
--    name = "ConfigArgParse-${version}";
--    version = "0.9.3";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/C/ConfigArgParse/ConfigArgParse-${version}.tar.gz";
--      sha256 = "0a984pvv7370yz7zbkl6s6i7yyl9myahx0m9jkjvg3hz5q8mf70l";
--    };
--
--    # no tests in tarball
--    doCheck = false;
--    propagatedBuildInputs = with self; [
--
--    ];
--    buildInputs = with self; [
--
--    ];
--
--    meta = with stdenv.lib; {
--      homepage = "https://github.com/zorro3/ConfigArgParse";
--    };
--  };
-+  ConfigArgParse = callPackage ../development/python-modules/configargparse { };
+   gist = callPackage ../tools/text/gist { };
  
-   jsonschema = callPackage ../development/python-modules/jsonschema { };
++  gixy = callPackage ../tools/admin/gixy { };
++
+   glide = callPackage ../development/tools/glide { };
  
+   glock = callPackage ../development/tools/glock { };
