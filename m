@@ -1,19 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anura: init at 20171110
-Date: Sun, 12 Nov 2017 14:23:02 +0000
-Message-ID: <31511.c343740669@nixpkgs.nixlore.dev>
-In-Reply-To: <31511@nixpkgs.nixlore.dev>
-References: <31511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-l2tp: 1.2.4 -> 1.2.8
+Date: Sun, 12 Nov 2017 14:25:45 +0000
+Message-ID: <31506.c343740832@nixpkgs.nixlore.dev>
+In-Reply-To: <31506@nixpkgs.nixlore.dev>
+References: <31506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31511#issuecomment-343740669
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31506#issuecomment-343740832
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the games you could first create a symlink tree to the engine parts.
-
-is using stow fine for that ? or do you have sthg else in mind ?
-
-@yegortimoshenko sorry my first post was not clear enough. This is only the engine but I do wish to add argentum age to the PR. Frogatto would be a nice addition but I didn't know the data was non free. Maybe it's still available though.
+Ok perfect. :)
+I will enhance this slightly by shamelessly peeking at your PR so that you won't need to modify it later (hopefully)
