@@ -1,19 +1,15 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Sun, 12 Nov 2017 17:54:16 +0000
-Message-ID: <31150.c343754570@nixpkgs.nixlore.dev>
-In-Reply-To: <31150@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lkl: 2017-10-18 -> 2017-11-10, make-disk-image: do not fake time for cptofs
+Date: Sun, 12 Nov 2017 18:09:34 +0000
+Message-ID: <31537.merged.1510510174@nixpkgs.nixlore.dev>
+In-Reply-To: <31537@nixpkgs.nixlore.dev>
+References: <31537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-343754570
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31537
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to use carnix to generate Nix expressions, you can do that, but you don't have to, you can just update your Nix expressions manually.
-
-If you just want to build things, you don't need any of that.
-
-Another option would be to mirror all of crates.io in Nix somewhere (an overlay?). Anyone willing to do it is welcome to contribute!
+Merged into master as f7bb8d2dfa6a1960f9a4b90e55ac7fce84fcc059.
