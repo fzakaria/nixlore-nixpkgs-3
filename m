@@ -1,17 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to install OpenJFX (JavaFX for OpenJDK) and use it for development
-Date: Sun, 12 Nov 2017 16:09:11 +0000
-Message-ID: <16727.c343747659@nixpkgs.nixlore.dev>
-In-Reply-To: <16727@nixpkgs.nixlore.dev>
-References: <16727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Novena platform support
+Date: Sun, 12 Nov 2017 16:25:57 +0000
+Message-ID: <16857.c343748777@nixpkgs.nixlore.dev>
+In-Reply-To: <16857@nixpkgs.nixlore.dev>
+References: <16857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16727#issuecomment-343747659
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16857#issuecomment-343748777
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eqyiel, I'm trying to use OpenJFX for Java development. When I run `javac Main.java`, OpenJFX is not found.
-
-Do I understand correctly that the second snippet you linked to, can be used to make OpenJFX available for other Nix packages? But how do I tell OpenJDK (aka `javac`) in command-line where OpenJFX can be found?
+@Jookia I will close this one for the moment (it's conflicting with recent merges anyway).
+But feel free to open a new PR when you have a chance to finalize Novena support. :)
