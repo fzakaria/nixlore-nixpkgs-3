@@ -1,32 +1,39 @@
-From: "Mankarse" <Mankarse@users.noreply.github.com>
+From: "Evan Wallace" <mankarse.git@alethrea.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glog: 0.3.4 -> 0.3.5
-Date: Sun, 12 Nov 2017 13:40:18 +0000
-Message-ID: <31559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glog: 0.3.4 -> 0.3.5
+Date: Sun, 12 Nov 2017 13:40:19 +0000
+Message-ID: <31559.patch.0f315bb01d89@nixpkgs.nixlore.dev>
+In-Reply-To: <31559@nixpkgs.nixlore.dev>
+References: <31559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31559/commits/0f315bb01d89df11a1b9cb84c07b9ec7f65d51a1
 X-GitHub-Login: Mankarse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated to latest upstream version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/glog/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31559
-base-commit: dd1a9fa915b923931d07665e3198aae3178b40e6
+diff --git a/pkgs/development/libraries/glog/default.nix b/pkgs/development/libraries/glog/default.nix
+index 10ef1bbd920f..93e94fc8c42b 100644
+--- a/pkgs/development/libraries/glog/default.nix
++++ b/pkgs/development/libraries/glog/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "glog-${version}";
+-  version = "0.3.4";
++  version = "0.3.5";
+ 
+   src = fetchFromGitHub {
+-    owner = "Google";
++    owner = "google";
+     repo = "glog";
+     rev = "v${version}";
+-    sha256 = "0ym5g15m7c8kjfr2c3zq6bz08ghin2d1r1nb6v2vnkfh1vn945x1";
++    sha256 = "12v7j6xy0ghya6a0f6ciy4fnbdc486vml2g07j9zm8y5xc6vx3pq";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
