@@ -1,46 +1,19 @@
-From: "Luke Adams" <luke.adams@belljar.io>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] dolphinEmuMaster: 20170902 -> 20171218
-Date: Sun, 12 Nov 2017 00:30:05 +0000
-Message-ID: <31546.patch.f6d415acbc30@nixpkgs.nixlore.dev>
-In-Reply-To: <31546@nixpkgs.nixlore.dev>
-References: <31546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-disk-image: add compressed option to compress qcow2 images
+Date: Sun, 12 Nov 2017 01:20:30 +0000
+Message-ID: <31535.c343706632@nixpkgs.nixlore.dev>
+In-Reply-To: <31535@nixpkgs.nixlore.dev>
+References: <31535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31546/commits/f6d415acbc30a84d235633239641be2f9bbc0d1f
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31535#issuecomment-343706632
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/dolphin-emu/master.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> I thought that `/nix/store` on disk images is compressed in SquashFS. How come disk image compression gets size down by two thirds? Impressive, anyway.
 
-diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
-index f6030700d2d5..c18a63f720dd 100644
---- a/pkgs/misc/emulators/dolphin-emu/master.nix
-+++ b/pkgs/misc/emulators/dolphin-emu/master.nix
-@@ -20,12 +20,12 @@ assert dolphin-wxgui || dolphin-qtgui;
- assert !(dolphin-wxgui && dolphin-qtgui);
- 
- stdenv.mkDerivation rec {
--  name = "dolphin-emu-20170902";
-+  name = "dolphin-emu-20171218";
-   src = fetchFromGitHub {
-     owner = "dolphin-emu";
-     repo = "dolphin";
--    rev = "b073db51e5f3df8c9890e09a3f4f8a2276c31e3f";
--    sha256 = "0pr5inkd7swc6s7im7axhvmkdbqidhrha2wpflnr25aiwq0dzm10";
-+    rev = "438e8b64a4b080370c7a65ed23af52838a4e7aaa";
-+    sha256 = "0rrd0g1vg9jk1p4wdr6w2z34cabb7pgmpwfcl2a372ark3vi4ysc";
-   };
- 
-   cmakeFlags = [
-@@ -64,6 +64,7 @@ stdenv.mkDerivation rec {
-     description = "Gamecube/Wii/Triforce emulator for x86_64 and ARM";
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = with stdenv.lib.maintainers; [ MP2E ];
-+    branch = "master";
-     # x86_32 is an unsupported platform.
-     # Enable generic build if you really want a JIT-less binary.
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
+You probably think about installation media images (.iso). Virtual machine images (.qcow2, .ami) are meant to be mutable, this is why they contain uncompressed /nix/store.
+
+(In fact virtualization software often keeps the original image unmodified by storing writes performed by the guest operating system in a separate file, while all that a guest sees is a single writable disk. In this case it is perfect to keep the read only disk in the form that is compressed and supports fast random read access, and qcow2 compression provides exactly this.)
