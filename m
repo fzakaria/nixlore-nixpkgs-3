@@ -1,15 +1,15 @@
-From: "FireyFly" <FireyFly@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Package hexd and pixd
-Date: Sun, 12 Nov 2017 19:55:44 +0000
-Message-ID: <31567.c343762602@nixpkgs.nixlore.dev>
-In-Reply-To: <31567@nixpkgs.nixlore.dev>
-References: <31567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: add a test for config.users.mutableUsers.
+Date: Sun, 12 Nov 2017 20:00:52 +0000
+Message-ID: <31569.c343762955@nixpkgs.nixlore.dev>
+In-Reply-To: <31569@nixpkgs.nixlore.dev>
+References: <31569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31567#issuecomment-343762602
-X-GitHub-Login: FireyFly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31569#issuecomment-343762955
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, will do. How should I format the commit message of the commit that only adds me to maintainers.nix? (Amusingly, I had three commits at first, but then rebased after reading the contributions guidelines, and their notes about commit message formats)
+Hey @gleber you might check out my work here: https://github.com/NixOS/nixpkgs/pull/31034
