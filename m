@@ -1,15 +1,17 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager-l2tp: 1.2.4 -> 1.2.8
-Date: Sun, 12 Nov 2017 13:49:38 +0000
-Message-ID: <31506.c343738615@nixpkgs.nixlore.dev>
-In-Reply-To: <31506@nixpkgs.nixlore.dev>
-References: <31506@nixpkgs.nixlore.dev>
+Subject: Re: atd not starting
+Date: Sun, 12 Nov 2017 13:50:38 +0000
+Message-ID: <31485.c343738665@nixpkgs.nixlore.dev>
+In-Reply-To: <31485@nixpkgs.nixlore.dev>
+References: <31485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31506#issuecomment-343738615
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31485#issuecomment-343738665
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use l2tp but I think setting up a server is just a matter of `services.xl2tpd.enable = true` + editing `/etc/xl2tpd/ppp/chap-secrets`.
+The service module _does_ create /var/spool/{atjobs,atspool} and chmod it. Just tested on a nixos demo VM with no /var/spool in the first place.
+
+So yes I'd suspect a conflict with another service module. Do you have services.locate enabled?
