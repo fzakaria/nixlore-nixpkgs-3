@@ -1,31 +1,32 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "Mankarse" <Mankarse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bumblebee does not switch opencl drivers
-Date: Sun, 12 Nov 2017 12:40:25 +0000
-Message-ID: <31558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glog: 0.3.4 -> 0.3.5
+Date: Sun, 12 Nov 2017 13:40:18 +0000
+Message-ID: <31559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31558
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31559
+X-GitHub-Login: Mankarse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-If I use bumblebee with nvidia driver, I cannot use opencl using optirun. The opencl interface is not found. 
+###### Motivation for this change
+Updated to latest upstream version
 
+###### Things done
 
-### Steps to reproduce
-- enable bumblebee
-- run 
-`optirun hashcat -I`
-- no opencl interface is found
-
-
-## Technical details
-System: 18.03pre120031.7ebacd1a43 (Impala)
-Nix version: nix-env (Nix) 1.11.15
-Nixpkgs version: "18.03pre120031.7ebacd1a43"
-Sandboxing enabled: build-use-sandbox = false
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31558
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31559
+base-commit: dd1a9fa915b923931d07665e3198aae3178b40e6
