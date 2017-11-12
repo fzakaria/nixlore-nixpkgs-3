@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: atd not starting
-Date: Sun, 12 Nov 2017 10:31:47 +0000
-Message-ID: <31485.c343727360@nixpkgs.nixlore.dev>
-In-Reply-To: <31485@nixpkgs.nixlore.dev>
-References: <31485@nixpkgs.nixlore.dev>
+Subject: Re: How to build package with dependency, which is not in nixpkgs.
+Date: Sun, 12 Nov 2017 10:36:04 +0000
+Message-ID: <31456.c343727593@nixpkgs.nixlore.dev>
+In-Reply-To: <31456@nixpkgs.nixlore.dev>
+References: <31456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31485#issuecomment-343727360
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31456#issuecomment-343727593
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it exists:
-
-```
-drwx------  3 root root 4096  1. Feb 2017  spool
-```
+Also, feel free to add Binn to Nixpkgs if you want :-)
