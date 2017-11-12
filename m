@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: exclude lib/maintainers.nix
-Date: Sun, 12 Nov 2017 14:49:51 +0000
-Message-ID: <31534.c343742524@nixpkgs.nixlore.dev>
-In-Reply-To: <31534@nixpkgs.nixlore.dev>
-References: <31534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anura: init at 20171110
+Date: Sun, 12 Nov 2017 14:52:41 +0000
+Message-ID: <31511.c343742699@nixpkgs.nixlore.dev>
+In-Reply-To: <31511@nixpkgs.nixlore.dev>
+References: <31511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31534#issuecomment-343742524
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31511#issuecomment-343742699
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we could also exclude lib/licenses.nix the same way? Changes on this file are less frequent but additions or modifications on licenses are usually peer-reviewed during the PR process.
+well I fully agree with you, it seems like a stupid limitation to have the game in a submodule. While creating such a wrapper should be easy/ok (especially with stow), I will try to ping upstream if they can't solve it there.
