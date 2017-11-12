@@ -1,32 +1,42 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydra: 2017-09-14 -> 2017-10-26
-Date: Sun, 12 Nov 2017 16:55:33 +0000
-Message-ID: <31565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydra: 2017-09-14 -> 2017-10-26
+Date: Sun, 12 Nov 2017 16:55:34 +0000
+Message-ID: <31565.patch.286faa28341e@nixpkgs.nixlore.dev>
+In-Reply-To: <31565@nixpkgs.nixlore.dev>
+References: <31565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31565/commits/286faa28341e53a8152e5170f8c57b26ea66378b
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes the build with the current nixUnstable: https://github.com/NixOS/hydra/commit/2cdc84f34f4de647dd89c5ef503782a3a48ff623
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - nixos/tests/hydra.nix
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes the build with the current nixUnstable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31565
-base-commit: f1fc74359f815010b4b3055b3a6062af9398e406
+ pkgs/development/tools/misc/hydra/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
+index 2ac7ef4593c1..e8ebc617d198 100644
+--- a/pkgs/development/tools/misc/hydra/default.nix
++++ b/pkgs/development/tools/misc/hydra/default.nix
+@@ -62,15 +62,15 @@ let
+   };
+ in releaseTools.nixBuild rec {
+   name = "hydra-${version}";
+-  version = "2017-09-14";
++  version = "2017-10-26";
+ 
+   inherit stdenv;
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "hydra";
+-    rev = "b828224fee451ad26e87cfe4eeb9c0704ee1062b";
+-    sha256 = "05xv10ldsa1rahxbbgh5kwvl1dv4yvc8idczpifgb55fgqj8zazm";
++    rev = "2cdc84f34f4de647dd89c5ef503782a3a48ff623";
++    sha256 = "1gcp22ldyc914aik4yhlzy60ym7z8513pvp0ag5637j44nz0rf7h";
+   };
+ 
+   buildInputs =
