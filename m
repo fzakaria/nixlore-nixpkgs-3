@@ -1,15 +1,37 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibus: 1.5.16 -> 1.5.17, fix
-Date: Sun, 12 Nov 2017 09:15:29 +0000
-Message-ID: <31094.c343723540@nixpkgs.nixlore.dev>
-In-Reply-To: <31094@nixpkgs.nixlore.dev>
-References: <31094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.buildEnv: pick outputs correctly, refactor
+Date: Sun, 12 Nov 2017 09:22:54 +0000
+Message-ID: <31555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31094#issuecomment-343723540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31555
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Definitely, separating it out.
+###### Motivation for this change
+
+See discussion in #31094.
+
+This copies some of the output picking logic from buildEnv. Includes a local version of closePropagation that sets `outputUnspecified` to all derivations it produces.
+
+/cc @FRidh
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31555
+base-commit: 27d2eef21a7b3c85c7da4843f46a26dc59d572b3
