@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fdupes: 20150902 -> 1.6.1
-Date: Sun, 12 Nov 2017 23:15:28 +0000
-Message-ID: <31576.rc150428039@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2017 23:32:56 +0000
+Message-ID: <31576.rc150428723@nixpkgs.nixlore.dev>
 In-Reply-To: <31576.rc150427743@nixpkgs.nixlore.dev>
 References: <31576@nixpkgs.nixlore.dev> <31576.rc150427743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31576#discussion_r150428039
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31576#discussion_r150428723
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -      * turn all the files in a set into hardlinks.
 > +      <literal>fdupes</literal> searches the given path for duplicate files.
 
-Do you expect that some software will translate `<literal>` into something else, or that people will literally read `<literal>fdupes</literal>`?
+Not sure I understand your question...
+It's in the long desc and I expected it to be formatted like a command on https://nixos.org/nixos/packages.html
+I'm pretty sure I've seen it done in another package longDesc but I may be wrong.
