@@ -1,23 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Sun, 12 Nov 2017 09:22:57 +0000
-Message-ID: <31150.rc150404451@nixpkgs.nixlore.dev>
-In-Reply-To: <31150.patch.f84ad3417f76@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev> <31150.patch.f84ad3417f76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] php: Fix php pcre by using external lib
+Date: Sun, 12 Nov 2017 09:24:03 +0000
+Message-ID: <31526.c343723933@nixpkgs.nixlore.dev>
+In-Reply-To: <31526@nixpkgs.nixlore.dev>
+References: <31526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r150404451
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31526#issuecomment-343723933
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.md b/doc/languages-frameworks/rust.md
-> @@ -99,7 +99,9 @@ rec {
->  In particular, note that the argument given as `--src` is copied
->  verbatim to the source.  If we look at a more complicated
->  dependencies, for instance by adding a single line `libc="*"` to our
-> -`Cargo.toml`, we get the following `hello.nix`:
-> +`Cargo.toml`, we first need to run `cargo build` to update the
-
-Would it be better to use `cargo update` instead?
+This should block the big channels and not the small ones.  Given that we do have `php` in the small ones as well, I suggest to make them depend on this check as well (better confirmed by someone else as well).
