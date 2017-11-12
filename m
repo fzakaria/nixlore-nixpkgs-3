@@ -1,23 +1,42 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mutableUsers break if you have password file on a non-root partition
-Date: Sun, 12 Nov 2017 16:12:32 +0000
-Message-ID: <4990.c343747854@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2017 16:23:37 +0000
+Message-ID: <4990.c343748619@nixpkgs.nixlore.dev>
 In-Reply-To: <4990@nixpkgs.nixlore.dev>
 References: <4990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4990#issuecomment-343747854
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4990#issuecomment-343748619
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried to implement tests for `users.mutableUsers` where one test would verify that `nixos-rebuild switch` removes undeclared users from `/etc/passwd`. Unfortunately the only test which currently supports `nixos-rebuild` is `installer.nix` test, which takes a lot of time (even individual partition-setup-specific test inside). Reusing parts of the installer test would be easiest, but the test would take a lot of time.
+```
+$ rg switch-to nixos/tests 
+nixos/tests/nat.nix
+104:        $router->succeed("${routerDummyNoNatClosure}/bin/switch-to-configuration test 2>&1");
+109:        $router->succeed("${routerClosure}/bin/switch-to-configuration test 2>&1");
 
-I've tried taking a standard test and making `nixos-rebuild switch` work there, but:
-* `configuration.nix` is not present and I had to improvise one (not sure if it was correct or not)
-* I couldn't figure out how to set up channels (e.g. I tried using the minimal installer channel) so that `nixos-rebuild` can build necessary packages
+nixos/tests/taskserver.nix
+105:    switchToNewServer = "${newServerSystem}/bin/switch-to-configuration test";
 
-Any pointers on the best way to proceed? Which approach is best? If it is the extended standard test, what would be the setup you suggest?
+nixos/tests/nginx.nix
+60:    $webserver->succeed("${webserver_new}/bin/switch-to-configuration test");
+66:    $webserver->fail("${webserver_invalid}/bin/switch-to-configuration test");
 
-Thanks
+nixos/tests/radicale.nix
+65:      in "${newSystem}/bin/switch-to-configuration test";
+
+nixos/tests/containers-restart_networking.nix
+81:      $client->succeed("${eth1_bridged}/bin/switch-to-configuration test >&2");
+92:    #  $client->succeed("${eth1_rstp}/bin/switch-to-configuration test >&2");
+104:      $client->succeed("${originalSystem}/bin/switch-to-configuration test >&2");
+
+nixos/tests/containers-reloadable.nix
+56:    $client->succeed("${c1System}/bin/switch-to-configuration test >&2");
+60:    $client->succeed("${c2System}/bin/switch-to-configuration test >&2");
+
+nixos/tests/firewall.nix
+62:    $walled->succeed("${newSystem}/bin/switch-to-configuration test 2>&1" .
+```
