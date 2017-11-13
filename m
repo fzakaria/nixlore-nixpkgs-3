@@ -1,36 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "MrSorcus" <MrSorcus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Libtiger fix on Darwin
-Date: Mon, 13 Nov 2017 19:17:50 +0000
-Message-ID: <31591.r76217296@nixpkgs.nixlore.dev>
-In-Reply-To: <31591@nixpkgs.nixlore.dev>
-References: <31591@nixpkgs.nixlore.dev>
+Subject: Re: Permission denied.
+Date: Mon, 13 Nov 2017 19:18:59 +0000
+Message-ID: <31597.c344027311@nixpkgs.nixlore.dev>
+In-Reply-To: <31597@nixpkgs.nixlore.dev>
+References: <31597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31591#pullrequestreview-76217296
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31597#issuecomment-344027311
+X-GitHub-Login: MrSorcus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Success for system: x86_64-linux
-
-```
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100  179k  100  179k    0     0   179k      0  0:00:01 --:--:--  0:00:01 2891k
-
-fetching path ‘/nix/store/jnfv982j0pfanbyi0791bvc3qna26w5l-libtiger-0.3.4’...
-
-*** Downloading ‘https://cache.nixos.org/nar/0v937463lmrbx27yj14rh81j98r48xwp7lz0dwzf0wjkvppb6glh.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/jnfv982j0pfanbyi0791bvc3qna26w5l-libtiger-0.3.4’...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 24132  100 24132    0     0  24132      0  0:00:01 --:--:--  0:00:01  175k
-
-/nix/store/jnfv982j0pfanbyi0791bvc3qna26w5l-libtiger-0.3.4
-```
-
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+But with `nix-shell my_crystal.nix` package is compiled...
+https://gist.github.com/MrSorcus/776d8c66397463aa7888b1a0fa6748ca
+And i don't understand why...
