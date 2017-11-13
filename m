@@ -1,45 +1,33 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] remove unused pythonPackages.requests_1
-Date: Mon, 13 Nov 2017 04:21:47 +0000
-Message-ID: <31586.patch.c5ce2b53ac45@nixpkgs.nixlore.dev>
-In-Reply-To: <31586@nixpkgs.nixlore.dev>
-References: <31586@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] haskell-ltk: fix build by providing haskell-gi-overloading-0.0
+Date: Mon, 13 Nov 2017 04:21:48 +0000
+Message-ID: <31585.patch.8838d8b7e246@nixpkgs.nixlore.dev>
+In-Reply-To: <31585@nixpkgs.nixlore.dev>
+References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/c5ce2b53ac450b0fc9ed5e6918fd724283736f09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/8838d8b7e246e46728cb694edde157aed79208b1
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 16 ----------------
- 1 file changed, 16 deletions(-)
+Closes https://github.com/NixOS/nixpkgs/pull/30462.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71de095e432b..5e51f8edfda0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18547,22 +18547,6 @@ in {
-     };
-   };
+(cherry picked from commit d2f9dc4a3b79c575618b09f239c0ec3e26a371d7)
+---
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 202cd9043936..8c3c9691ba36 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -916,4 +916,7 @@ self: super: {
+   # https://github.com/jwiegley/hnix/issues/65
+   hnix = super.hnix.override { data-fix = self.data-fix_0_0_7; };
  
--  # Remove before release of 17.09
--  requests_1 = buildPythonPackage rec {
--    name = "requests-1.2.3";
--    disabled = !pythonOlder "3.4";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/r/requests/${name}.tar.gz";
--      sha256 = "156bf3ec27ba9ec7e0cf8fbe02808718099d218de403eb64a714d73ba1a29ab1";
--    };
--
--    meta = {
--      description = "An Apache2 licensed HTTP library, written in Python, for human beings";
--      homepage = http://docs.python-requests.org/en/latest/;
--    };
--  };
--
-   requests2 = throw "requests2 has been deprecated. Use requests instead.";
- 
-   # use requests, not requests_2
++  # Build with gi overloading feature disabled.
++  ltk = super.ltk.overrideScope (self: super: { haskell-gi-overloading = self.haskell-gi-overloading_0_0; });
++
+ }
