@@ -1,15 +1,33 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "bflyblue" <bflyblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] braincurses: init at 1.1.0
-Date: Mon, 13 Nov 2017 21:47:44 +0000
-Message-ID: <31562.c344069668@nixpkgs.nixlore.dev>
-In-Reply-To: <31562@nixpkgs.nixlore.dev>
-References: <31562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.9.5 -> 1.9.7
+Date: Mon, 13 Nov 2017 21:51:36 +0000
+Message-ID: <31632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31562#issuecomment-344069668
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31632
+X-GitHub-Login: bflyblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Try to build it with `nix-build -E "with import <nixpkgs> {}; callPackage ./. { stdenv = clangStdenv; }"`. If it does, there's a good chance it will build on Darwin.
+###### Motivation for this change
+
+New version of plex released.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31632
+base-commit: 350a5e31fc39c2f44b43a1a6898edab01d7d88e7
