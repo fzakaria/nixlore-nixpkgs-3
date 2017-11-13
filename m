@@ -1,34 +1,34 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] imagemagick: 6.9.9-15 -> 6.9.9-20
-Date: Mon, 13 Nov 2017 04:22:11 +0000
-Message-ID: <31586.patch.babaa6a70b33@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] imagemagick7: 7.0.7-4 -> 7.0.7-8
+Date: Mon, 13 Nov 2017 04:22:12 +0000
+Message-ID: <31586.patch.36a4dc392a40@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/babaa6a70b33f46b6e32301478bef4aea3b3eb0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/36a4dc392a40e06973a64b7666b179f4a021682a
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6af0de6478a7028b6fd73fbd44cacf0c13c7be99)
+(cherry picked from commit bb493911516b812d5e03567836fb049c2ee02608)
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index d01bfa1d9507..35e4fb989b3f 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index a70a67d548f5..f2046f0d912a 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
 @@ -14,8 +14,8 @@ let
      else throw "ImageMagick is not supported on this platform.";
  
    cfg = {
--    version = "6.9.9-15";
--    sha256 = "0bxgdc1qiyvag6a2iiqcbwp4ak0m1mzi9qhs51fbrvv6syy12m6c";
-+    version = "6.9.9-20";
-+    sha256 = "1pz8clmhnq26vdsp1j21czq3nfbvrmfdz30k7na7w4vh7wqxsrx1";
+-    version = "7.0.7-4";
+-    sha256 = "074w4jm5s98b8dxwjl8lljvdhmm3mbg1ikgjy1mw3c1sb08z3nc8";
++    version = "7.0.7-8";
++    sha256 = "0h2jbaxrxrmdcr5crf1d93sc60v4zfqrrl3w79md6h11wf57ksbp";
      patches = [];
-   }
-     # Freeze version on mingw so we don't need to port the patch too often.
+   };
+ in
