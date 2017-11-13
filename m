@@ -1,37 +1,33 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl8723bs: Only include in enableAllFirmware if valid
-Date: Mon, 13 Nov 2017 19:08:43 +0000
-Message-ID: <31619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl8723bs: Only include in enableAllFirmware if valid
+Date: Mon, 13 Nov 2017 19:08:44 +0000
+Message-ID: <31619.patch.9f71de75aff5@nixpkgs.nixlore.dev>
+In-Reply-To: <31619@nixpkgs.nixlore.dev>
+References: <31619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31619/commits/9f71de75aff50ca8bb4392ab7ea979f41da5f031
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Only include  `rtl8723bs` in `enableAllFirmware` if valid
-- Fix installer test
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/hardware/all-firmware.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-/cc @aszlig
-
-_Marked as WIP until the installer test has run successfully for me_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31619
-base-commit: 844a494d809a9414a7850072c7d0f8f8f45710b2
+diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+index afaa65f6ce35..b61acf1815d9 100644
+--- a/nixos/modules/hardware/all-firmware.nix
++++ b/nixos/modules/hardware/all-firmware.nix
+@@ -37,8 +37,9 @@ in {
+       hardware.firmware = with pkgs; [
+         firmwareLinuxNonfree
+         intel2200BGFirmware
+-        rtl8723bs-firmware
+         rtl8192su-firmware
++      ] ++ optionals (versionOlder config.boot.kernelPackages.kernel.version "4.13") [
++        rtl8723bs-firmware
+       ];
+     })
+     (mkIf cfg.enableAllFirmware {
