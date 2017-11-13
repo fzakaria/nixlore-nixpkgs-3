@@ -1,38 +1,37 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] kanboard: 1.0.46 -> 1.0.48
+Subject: [PATCH 007/100] linux: 4.9.57 -> 4.9.58
 Date: Mon, 13 Nov 2017 04:21:52 +0000
-Message-ID: <31585.patch.f4d589f6ab34@nixpkgs.nixlore.dev>
-In-Reply-To: <31585@nixpkgs.nixlore.dev>
-References: <31585@nixpkgs.nixlore.dev>
+Message-ID: <31586.patch.e934c695c861@nixpkgs.nixlore.dev>
+In-Reply-To: <31586@nixpkgs.nixlore.dev>
+References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/f4d589f6ab348de42fbe42699727a096baf11523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/e934c695c861cd86e40545020fafc86e18bd18c5
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3fa77a19efd1a0b2cfaaf064a428c421cf98d2d1)
+(cherry picked from commit c529454c60c3d053b950e941f515eb0f74cc7a48)
 ---
- pkgs/applications/misc/kanboard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/kanboard/default.nix b/pkgs/applications/misc/kanboard/default.nix
-index b37d12c362f5..7995c8875b82 100644
---- a/pkgs/applications/misc/kanboard/default.nix
-+++ b/pkgs/applications/misc/kanboard/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index 8a1ad7ca9ddc..e1f3fe63ea07 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,11 +1,11 @@
+ { stdenv, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
  
- stdenv.mkDerivation rec {
-   name = "kanboard-${version}";
--  version = "1.0.46";
-+  version = "1.0.48";
+ import ./generic.nix (args // rec {
+-  version = "4.9.57";
++  version = "4.9.58";
+   extraMeta.branch = "4.9";
  
-   src = fetchzip {
--    url = "https://kanboard.net/${name}.zip";
--    sha256 = "00fzzijibj7x8pz8xwc601fcrzvdwz5fv45f2zzmbygl86khp82a";
-+    url = "https://github.com/kanboard/kanboard/releases/download/v${version}/${name}.zip";
-+    sha256 = "0ipyijlfcnfqlz9n20wcnaf9pw404a675x404pm9h2n4ld8x6m5v";
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "19lndirbyryx0qdwqqhn1g4rng7d79rk4sra5lpa2d3axia0a8q9";
++    sha256 = "19r1ybrfqjh2cmpvljd94cwag34kly7pzih2j5m4nr49hsi153vl";
    };
- 
-   dontBuild = true;
+ } // (args.argsOverride or {}))
