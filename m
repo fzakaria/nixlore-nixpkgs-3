@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.postgres: fix quoting in the description of `superUser`
-Date: Mon, 13 Nov 2017 22:01:54 +0000
-Message-ID: <31630.c344073629@nixpkgs.nixlore.dev>
-In-Reply-To: <31630@nixpkgs.nixlore.dev>
-References: <31630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfbview: remove mujs and no-longer-necessary patch
+Date: Mon, 13 Nov 2017 22:02:51 +0000
+Message-ID: <31629.c344073897@nixpkgs.nixlore.dev>
+In-Reply-To: <31629@nixpkgs.nixlore.dev>
+References: <31629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31630#issuecomment-344073629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31629#issuecomment-344073897
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporteed in 165dc670b1f16e7d32e2c770d19aa0ec3ade16cc
+Would you like to be able to call borg, @lheckemann?
