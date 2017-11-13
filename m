@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mixing incompatible Qt library (version 0x50902) with this library (version 0x50901)
-Date: Sun, 12 Nov 2017 04:03:24 +0000
-Message-ID: <30551.c343711906@nixpkgs.nixlore.dev>
-In-Reply-To: <30551@nixpkgs.nixlore.dev>
-References: <30551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bfd, opcodes: Init separate derivations for binutils libraries
+Date: Mon, 13 Nov 2017 06:03:33 +0000
+Message-ID: <30484.c343822427@nixpkgs.nixlore.dev>
+In-Reply-To: <30484@nixpkgs.nixlore.dev>
+References: <30484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30551#issuecomment-343711906
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30484#issuecomment-343822427
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej Thanks, it fixed it for the meantime!
+@orivej I think I fixed everything you pointed out. Thanks!
