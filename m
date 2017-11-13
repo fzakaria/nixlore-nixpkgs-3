@@ -1,37 +1,35 @@
-From: "Mathias Schreck" <schreck.mathias@googlemail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] nodejs: 8.8.0 -> 8.8.1
+Subject: [PATCH 009/100] linux-copperhead: 4.13.8.a -> 4.13.9.a
 Date: Mon, 13 Nov 2017 04:21:54 +0000
-Message-ID: <31585.patch.a42270d25cae@nixpkgs.nixlore.dev>
-In-Reply-To: <31585@nixpkgs.nixlore.dev>
-References: <31585@nixpkgs.nixlore.dev>
+Message-ID: <31586.patch.873f27d9af84@nixpkgs.nixlore.dev>
+In-Reply-To: <31586@nixpkgs.nixlore.dev>
+References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/a42270d25cae3158440feb16934b484e5e97056e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/873f27d9af84558341f7c8f1d92535b77671c5a9
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e730815e38eee3da61bd81e99837c165f9cc529c)
+(cherry picked from commit e9aa686d3b5932ef957f66c0a74e87d7ae51e50a)
 ---
- pkgs/development/web/nodejs/v8.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
-index 427de79b33e4..49cc205c0246 100644
---- a/pkgs/development/web/nodejs/v8.nix
-+++ b/pkgs/development/web/nodejs/v8.nix
-@@ -10,11 +10,11 @@ let
-   baseName = if enableNpm then "nodejs" else "nodejs-slim";
- in
-   stdenv.mkDerivation (nodejs // rec {
--    version = "8.8.0";
-+    version = "8.8.1";
-     name = "${baseName}-${version}";
-     src = fetchurl {
-       url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
--      sha256 = "1ksfj6h6vwaws52055mg80pm2bslw23kpx3a7ahraa6ngk934kw5";
-+      sha256 = "0ymmhw41n5a81qkxvq7lrssis4y53jh5gxs2k6s2v6brnxxc9qjw";
-     };
+diff --git a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
+index 0c9c05312ba6..a93e4a96119c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
++++ b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
+@@ -3,9 +3,9 @@
+ with stdenv.lib;
  
-     patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
+ let
+-  version = "4.13.8";
++  version = "4.13.9";
+   revision = "a";
+-  sha256 = "1yjam6ni32f9p7c1x2q12vi9fc9v10g1w35pr4p7qgs12zx8dy27";
++  sha256 = "0v2ki1vgmg8yifnflbhryrv7pxvyf0157ysngc1n1hcqyypq4sji";
+ 
+   # modVersion needs to be x.y.z, will automatically add .0 if needed
+   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
