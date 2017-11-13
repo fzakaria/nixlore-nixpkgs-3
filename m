@@ -1,18 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] common-updater: use nix-prefetch-url to get new hash
-Date: Mon, 13 Nov 2017 23:45:04 +0000
-Message-ID: <31627.c344097221@nixpkgs.nixlore.dev>
-In-Reply-To: <31627@nixpkgs.nixlore.dev>
-References: <31627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] braincurses: init at 1.1.0
+Date: Mon, 13 Nov 2017 23:45:21 +0000
+Message-ID: <31562.c344097287@nixpkgs.nixlore.dev>
+In-Reply-To: <31562@nixpkgs.nixlore.dev>
+References: <31562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31627#issuecomment-344097221
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31562#issuecomment-344097287
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try this:
-````
-./pkgs/common-updater/scripts/update-source-version dtc 1.4.5
-````
+@yegortimoshenko It does. Do you think I should set `platforms` to `unix`? Also, do you know of any easy way to test on macOS without Apple hardware?
