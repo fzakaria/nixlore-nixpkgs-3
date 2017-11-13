@@ -1,34 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] vim-plugins.vim-powerline: init at 2012-11-13
-Date: Mon, 13 Nov 2017 13:19:04 +0000
-Message-ID: <31608.rc150535363@nixpkgs.nixlore.dev>
-In-Reply-To: <31608@nixpkgs.nixlore.dev>
-References: <31608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anki: Enable tests
+Date: Mon, 13 Nov 2017 13:20:23 +0000
+Message-ID: <31582.c343916614@nixpkgs.nixlore.dev>
+In-Reply-To: <31582@nixpkgs.nixlore.dev>
+References: <31582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31608#discussion_r150535363
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31582#issuecomment-343916614
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-> @@ -429,6 +429,20 @@ rec {
-> [...]
-> +      url = "https://github.com/Lokaltog/vim-powerline";
-> +      rev = "09c0cea859a2e0989eea740655b35976d951a84e";
-> +      sha256 = "1anndrspxciy53xpzc1sn6ydszij3riw5ijamadvw34rl30vffk6";
-> +    };
-> +    dependencies = [];
-> +    preFixup = ''
-> +      sed "s/\(let\ g:Powerline_cache_dir\ =\).*/\1\ \/var\/cache\//" \
-> +        -i "$out"/share/vim-plugins/vim-powerline/plugin/Powerline.vim
-
-`/var/cache` should not be writeable by users. Something in `$HOME` is preferred here.
-
-Also the following should look more readable:
-
-```
-sed 's!\(let g:Powerline_cache_dir =\).*!\1/var/cache/!' \
-        -i "$out"/share/vim-plugins/vim-powerline/plugin/Powerline.vim
-```
+Thank you! BTW the difference between `buildPythonPackage` and `buildPythonApplication` is that the latter does not prepend python version to the name of the package. I've fixed it in a2bebdd6cedb58819cc1738282b9f02964d34a9a.
