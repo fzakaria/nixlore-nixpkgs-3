@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_mptcp: makes linux_mptcp.override works
-Date: Mon, 13 Nov 2017 09:49:45 +0000
-Message-ID: <31596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_mptcp: makes linux_mptcp.override works
+Date: Mon, 13 Nov 2017 09:49:46 +0000
+Message-ID: <31596.patch.affda5236cd0@nixpkgs.nixlore.dev>
+In-Reply-To: <31596@nixpkgs.nixlore.dev>
+References: <31596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31596/commits/affda5236cd06bb9f561c782ee3e746e786f36f1
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,33 @@ I needed to override some parameters because of an error I had:
 "Error: modDirVersion specified in the Nix expression is wrong, it should be: 4.9.60+"
 
 but the following override would not be taken into account
-```
   pkg.override ({
     modDirVersion="4.9.60+";
     src=pkgs.lib.cleanSource /home/teto/mptcp;
   })
-```
+
 because the override would be overriden by the nixpkgs parameters
-because of concatenation order (https://nixos.org/nix/manual/#sec-language-operators); it was `args // hardcoded` and I reversed it to `hardcoded // args`
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+because of concatenation order:
+https://nixos.org/nix/manual/#sec-language-operators
 ---
+ pkgs/os-specific/linux/kernel/linux-mptcp.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31596
-base-commit: cc17b42dc72721a824f1fd94d352a41487771cee
+diff --git a/pkgs/os-specific/linux/kernel/linux-mptcp.nix b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
+index c7e9859ded79..92b202100a63 100644
+--- a/pkgs/os-specific/linux/kernel/linux-mptcp.nix
++++ b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
+@@ -1,6 +1,6 @@
+ { stdenv, hostPlatform, fetchFromGitHub, perl, buildLinux, ... } @ args:
+ 
+-import ./generic.nix (args // rec {
++import ./generic.nix (rec {
+   mptcpVersion = "0.93";
+   modDirVersion = "4.9.60";
+   version = "${modDirVersion}-mptcp_v${mptcpVersion}";
+@@ -43,4 +43,4 @@ import ./generic.nix (args // rec {
+     TCP_CONG_BALIA m
+ 
+   '' + (args.extraConfig or "");
+-} // (args.argsOverride or {}))
++} // args // (args.argsOverride or {}))
