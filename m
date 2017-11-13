@@ -1,15 +1,24 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: regenerate package set with node2nix -6
-Date: Sat, 11 Nov 2017 00:25:00 +0000
-Message-ID: <23412.closed.1510359900@nixpkgs.nixlore.dev>
-In-Reply-To: <23412@nixpkgs.nixlore.dev>
-References: <23412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] init: pebble-sdk at 4.5
+Date: Mon, 13 Nov 2017 18:45:24 +0000
+Message-ID: <23445.rc150628896@nixpkgs.nixlore.dev>
+In-Reply-To: <23445.patch.11d01aae6628@nixpkgs.nixlore.dev>
+References: <23445@nixpkgs.nixlore.dev> <23445.patch.11d01aae6628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23412
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23445#discussion_r150628896
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/mobile/pebblesdk/pebble-libs.nix b/pkgs/development/mobile/pebblesdk/pebble-libs.nix
+> @@ -0,0 +1,57 @@
+> +{ pkgs, python27Packages }:
+> +
+> +rec {
+> +  libpebble2 = python27Packages.buildPythonPackage {
+> +    name = "libpebble2-0.0.26";
+> +    src = pkgs.fetchurl {
+
+You could use `fetchPypi` here
