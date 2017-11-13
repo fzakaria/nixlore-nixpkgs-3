@@ -1,106 +1,93 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] db{48,53,60,62}: add patch to fix CVE-2017-10140
-Date: Mon, 13 Nov 2017 04:22:18 +0000
-Message-ID: <31586.patch.a4bb25a480fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] lame: 3.99.5 -> 3.100 for multiple CVEs
+Date: Mon, 13 Nov 2017 04:22:19 +0000
+Message-ID: <31586.patch.f2ab2d607bee@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/a4bb25a480fcc0c187a767eebb89a49b6002f306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/f2ab2d607bee1597b1d94b07208db35f1ad90436
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5072f4792e890c809a43763c8e0b283a22ee0c14)
----
- .../db/CVE-2017-10140-4.8-cwd-db_config.patch         | 11 +++++++++++
- .../libraries/db/CVE-2017-10140-cwd-db_config.patch   | 11 +++++++++++
- pkgs/development/libraries/db/db-4.8.nix              |  2 +-
- pkgs/development/libraries/db/db-5.3.nix              |  2 +-
- pkgs/development/libraries/db/db-6.0.nix              |  2 +-
- pkgs/development/libraries/db/db-6.2.nix              |  2 +-
- 6 files changed, 26 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/libraries/db/CVE-2017-10140-4.8-cwd-db_config.patch
- create mode 100644 pkgs/development/libraries/db/CVE-2017-10140-cwd-db_config.patch
+Fixes CVE-2017-9410, CVE-2017-9411, CVE-2017-9412.
 
-diff --git a/pkgs/development/libraries/db/CVE-2017-10140-4.8-cwd-db_config.patch b/pkgs/development/libraries/db/CVE-2017-10140-4.8-cwd-db_config.patch
-new file mode 100644
-index 000000000000..ed916fcf4d1f
---- /dev/null
-+++ b/pkgs/development/libraries/db/CVE-2017-10140-4.8-cwd-db_config.patch
-@@ -0,0 +1,11 @@
-+--- a/env/env_open.c.old	2017-06-26 10:32:11.011419981 +0200
-++++ b/env/env_open.c	2017-06-26 10:32:46.893721233 +0200
-+@@ -473,7 +473,7 @@
-+ 	env->db_mode = mode == 0 ? DB_MODE_660 : mode;
-+ 
-+ 	/* Read the DB_CONFIG file. */
-+-	if ((ret = __env_read_db_config(env)) != 0)
-++	if (env->db_home != NULL && (ret = __env_read_db_config(env)) != 0)
-+ 		return (ret);
-+ 
-+ 	/*
-diff --git a/pkgs/development/libraries/db/CVE-2017-10140-cwd-db_config.patch b/pkgs/development/libraries/db/CVE-2017-10140-cwd-db_config.patch
-new file mode 100644
-index 000000000000..652e962bbe18
---- /dev/null
-+++ b/pkgs/development/libraries/db/CVE-2017-10140-cwd-db_config.patch
-@@ -0,0 +1,11 @@
-+--- db-5.3.28/src/env/env_open.c.old	2017-06-26 10:32:11.011419981 +0200
-++++ db-5.3.28/src/env/env_open.c	2017-06-26 10:32:46.893721233 +0200
-+@@ -473,7 +473,7 @@
-+ 	env->db_mode = mode == 0 ? DB_MODE_660 : mode;
-+ 
-+ 	/* Read the DB_CONFIG file. */
-+-	if ((ret = __env_read_db_config(env)) != 0)
-++	if (env->db_home != NULL && (ret = __env_read_db_config(env)) != 0)
-+ 		return (ret);
-+ 
-+ 	/*
-diff --git a/pkgs/development/libraries/db/db-4.8.nix b/pkgs/development/libraries/db/db-4.8.nix
-index bce91e5a9401..76e30e921ba1 100644
---- a/pkgs/development/libraries/db/db-4.8.nix
-+++ b/pkgs/development/libraries/db/db-4.8.nix
-@@ -3,7 +3,7 @@
- import ./generic.nix (args // rec {
-   version = "4.8.30";
-   sha256 = "0ampbl2f0hb1nix195kz1syrqqxpmvnvnfvphambj7xjrl3iljg0";
--  extraPatches = [ ./clang-4.8.patch ];
-+  extraPatches = [ ./clang-4.8.patch ./CVE-2017-10140-4.8-cwd-db_config.patch ];
+(cherry picked from commit f269f319856f41ae562bf91a44e612d22f1e5f88)
+---
+ pkgs/development/libraries/lame/default.nix   |  8 ++---
+ pkgs/development/libraries/lame/gcc-4.9.patch | 33 -------------------
+ 2 files changed, 3 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/development/libraries/lame/gcc-4.9.patch
+
+diff --git a/pkgs/development/libraries/lame/default.nix b/pkgs/development/libraries/lame/default.nix
+index b324494faff7..8ad7cb95a5d7 100644
+--- a/pkgs/development/libraries/lame/default.nix
++++ b/pkgs/development/libraries/lame/default.nix
+@@ -23,15 +23,13 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "lame-${version}";
+-  version = "3.99.5";
++  version = "3.100";
  
-   drvArgs.hardeningDisable = [ "format" ];
-   drvArgs.doCheck = false;
-diff --git a/pkgs/development/libraries/db/db-5.3.nix b/pkgs/development/libraries/db/db-5.3.nix
-index 066eca4e63d8..7894e4c73262 100644
---- a/pkgs/development/libraries/db/db-5.3.nix
-+++ b/pkgs/development/libraries/db/db-5.3.nix
-@@ -3,5 +3,5 @@
- import ./generic.nix (args // rec {
-   version = "5.3.28";
-   sha256 = "0a1n5hbl7027fbz5lm0vp0zzfp1hmxnz14wx3zl9563h83br5ag0";
--  extraPatches = [ ./clang-5.3.patch ];
-+  extraPatches = [ ./clang-5.3.patch ./CVE-2017-10140-cwd-db_config.patch ];
- })
-diff --git a/pkgs/development/libraries/db/db-6.0.nix b/pkgs/development/libraries/db/db-6.0.nix
-index b7c5667b883e..bafca3bd52d2 100644
---- a/pkgs/development/libraries/db/db-6.0.nix
-+++ b/pkgs/development/libraries/db/db-6.0.nix
-@@ -4,5 +4,5 @@ import ./generic.nix (args // rec {
-   version = "6.0.20";
-   sha256 = "00r2aaglq625y8r9xd5vw2y070plp88f1mb2gbq3kqsl7128lsl0";
-   license = stdenv.lib.licenses.agpl3;
--  extraPatches = [ ./clang-6.0.patch ];
-+  extraPatches = [ ./clang-6.0.patch ./CVE-2017-10140-cwd-db_config.patch ];
- })
-diff --git a/pkgs/development/libraries/db/db-6.2.nix b/pkgs/development/libraries/db/db-6.2.nix
-index f897e3744af1..96f7668aa903 100644
---- a/pkgs/development/libraries/db/db-6.2.nix
-+++ b/pkgs/development/libraries/db/db-6.2.nix
-@@ -4,5 +4,5 @@ import ./generic.nix (args // rec {
-   version = "6.2.23";
-   sha256 = "1isxx4jfmnh913jzhp8hhfngbk6dsg46f4kjpvvc56maj64jqqa7";
-   license = stdenv.lib.licenses.agpl3;
--  extraPatches = [ ./clang-6.0.patch ];
-+  extraPatches = [ ./clang-6.0.patch ./CVE-2017-10140-cwd-db_config.patch ];
- })
+   src = fetchurl {
+     url = "mirror://sourceforge/lame/${name}.tar.gz";
+-    sha256 = "1zr3kadv35ii6liia0bpfgxpag27xcivp571ybckpbz4b10nnd14";
++    sha256 = "07nsn5sy3a8xbmw1bidxnsj5fj6kg9ai04icmqw40ybkp353dznx";
+   };
+ 
+-  patches = [ ./gcc-4.9.patch ];
+-
+   outputs = [ "out" "lib" "doc" ]; # a small single header
+   outputMan = "out";
+ 
+@@ -61,7 +59,7 @@ stdenv.mkDerivation rec {
+     description = "A high quality MPEG Audio Layer III (MP3) encoder";
+     homepage    = http://lame.sourceforge.net;
+     license     = licenses.lgpl2;
+-    maintainers = with maintainers; [ codyopel ];
++    maintainers = with maintainers; [ codyopel fpletz ];
+     platforms   = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/lame/gcc-4.9.patch b/pkgs/development/libraries/lame/gcc-4.9.patch
+deleted file mode 100644
+index 59f8e00e4a8e..000000000000
+--- a/pkgs/development/libraries/lame/gcc-4.9.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+-fix sse optimizations build on 32-bit with gcc 4.9
+-http://git.videolan.org/gitweb.cgi/vlc.git/?a=commit;h=351af417bae0d09bd5a3753d1237f03adf591933
+-
+-xmm_quantize_sub.c: In function 'init_xrpow_core_sse':
+-xmm_quantize_sub.c:65:18: warning: SSE vector return without SSE enabled changes the ABI [-W
+-psabi]
+-     const __m128 vec_fabs_mask = _mm_loadu_ps(&fabs_mask._float[0]);
+-                  ^
+-In file included from xmm_quantize_sub.c:37:0:
+-/usr/lib/gcc/i686-w64-mingw32/4.9.0/include/xmmintrin.h:933:1: error: inlining failed in call to always_inline '_mm_loadu_ps': target specific option mismatch
+- _mm_loadu_ps (float const *__P)
+- ^
+-xmm_quantize_sub.c:65:18: error: called from here
+-     const __m128 vec_fabs_mask = _mm_loadu_ps(&fabs_mask._float[0]);
+-                  ^
+---- lame/libmp3lame/vector/xmm_quantize_sub.c.orig	2014-06-08 12:16:19.455468042 -0700
+-+++ lame/libmp3lame/vector/xmm_quantize_sub.c	2014-06-08 12:16:09.592356980 -0700
+-@@ -35,6 +35,7 @@
+- #ifdef HAVE_XMMINTRIN_H
+- 
+- #include <xmmintrin.h>
+-+#pragma GCC target("sse")
+- 
+- typedef union {
+-     int32_t _i_32[4]; /* unions are initialized by its first member */
+-@@ -124,6 +125,7 @@
+- }
+- 
+- 
+-+#pragma GCC target("sse2")
+- void
+- fht_SSE2(FLOAT * fz, int n)
+- {
