@@ -1,32 +1,17 @@
-From: "Bruno Bieth" <biethb@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Typo in manual#stdenv - propagatedNativeBuildInputs
-Date: Mon, 13 Nov 2017 17:06:29 +0000
-Message-ID: <31614.patch.0e05dfcfa22a@nixpkgs.nixlore.dev>
-In-Reply-To: <31614@nixpkgs.nixlore.dev>
-References: <31614@nixpkgs.nixlore.dev>
+Subject: Re: neomutt: auxillary programs not found
+Date: Mon, 13 Nov 2017 17:07:07 +0000
+Message-ID: <31609.c343987324@nixpkgs.nixlore.dev>
+In-Reply-To: <31609@nixpkgs.nixlore.dev>
+References: <31609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31614/commits/0e05dfcfa22a51998de74e8cd6b20799ff39dfab
-X-GitHub-Login: backuitist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31609#issuecomment-343987324
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv.xml | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I read a bit, it looks like all `pgp_*_commands` can be skipped with a  `set crypt_use_gpgme = yes`.
 
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index ee110b771049..46b562a794f0 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -231,7 +231,8 @@ genericBuild
-     <listitem><para>
-       Like <varname>nativeBuildInputs</varname>, but these dependencies are <emphasis>propagated</emphasis>:
-       that is, the dependencies listed here are added to the <varname>nativeBuildInputs</varname> of any package that uses <emphasis>this</emphasis> package as a dependency.
--      So if package Y has <literal>propagatedBuildInputs = [X]</literal>, and package Z has <literal>buildInputs = [Y]</literal>, then package X will appear in Z’s build environment automatically.
-+      So if package Y has <literal>propagatedNativeBuildInputs = [X]</literal>, and package Z has <literal>nativeBuildInputs = [Y]</literal>,
-+      then package X will appear in Z’s build environment automatically.
-     </para></listitem>
-   </varlistentry>
- 
+As there might still be configurations out there without `crypt_use_gpgme`, I prepared a PR at #31613 wrapping the `neomutt` binary to add the auxillary tools' path. No need for them to be in global `$PATH`, as they are not really used by something other than neomutt ;-)
