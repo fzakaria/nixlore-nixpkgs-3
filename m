@@ -1,29 +1,20 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libbsd: add myself as maintainer
-Date: Mon, 13 Nov 2017 06:41:46 +0000
-Message-ID: <31589.patch.6b0e1910af61@nixpkgs.nixlore.dev>
-In-Reply-To: <31589@nixpkgs.nixlore.dev>
-References: <31589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] quartz-wm: fix building
+Date: Mon, 13 Nov 2017 06:44:21 +0000
+Message-ID: <31590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31589/commits/6b0e1910af61f2501517602e1f13c4ae1c643d4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31590
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbsd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-index c73096d1eeb5..b0c0e48618fd 100644
---- a/pkgs/development/libraries/libbsd/default.nix
-+++ b/pkgs/development/libraries/libbsd/default.nix
-@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
-     homepage = https://libbsd.freedesktop.org/;
-     license = licenses.bsd3;
-     platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainer; [ matthewbauer ];
-   };
- }
+
+The quartz-wm was relying on impurities to build correctly. These changes seem to have fixed it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31590
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
