@@ -1,33 +1,42 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Daniel Kuehn" <daniel@kuehn.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] prometheus-node-exporter service: delete dead code
-Date: Mon, 13 Nov 2017 04:23:17 +0000
-Message-ID: <31586.patch.9be9f8919a38@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] sssd: Add optional bindings for building sssd library that sudo can use to fetch sudoers rules from SSSD
+Date: Mon, 13 Nov 2017 04:23:18 +0000
+Message-ID: <31586.patch.59efad73805b@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/9be9f8919a3845c75048d0c1492148dbc3b27e35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/59efad73805b5ca1a94f890f47b56436e9434b42
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a26b6c42908d2328aedf61ade188d1d363b95a24)
+(cherry picked from commit eafcfaf62c103604cf6bde9d38b54b9426d0244e)
 ---
- nixos/modules/services/monitoring/prometheus/node-exporter.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/os-specific/linux/sssd/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/node-exporter.nix b/nixos/modules/services/monitoring/prometheus/node-exporter.nix
-index 5a7e35d22b3a..d783d0aff4dd 100644
---- a/nixos/modules/services/monitoring/prometheus/node-exporter.nix
-+++ b/nixos/modules/services/monitoring/prometheus/node-exporter.nix
-@@ -4,9 +4,6 @@ with lib;
+diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+index ea49f9e40292..834476da0ca1 100644
+--- a/pkgs/os-specific/linux/sssd/default.nix
++++ b/pkgs/os-specific/linux/sssd/default.nix
+@@ -3,7 +3,8 @@
+   python, python3, pam, popt, talloc, tdb, tevent, pkgconfig, ldb, openldap,
+   pcre, kerberos, cifs_utils, glib, keyutils, dbus, fakeroot, libxslt, libxml2,
+   docbook_xml_xslt, ldap, systemd, nspr, check, cmocka, uid_wrapper,
+-  nss_wrapper, docbook_xml_dtd_44, ncurses, Po4a, http-parser, jansson }:
++  nss_wrapper, docbook_xml_dtd_44, ncurses, Po4a, http-parser, jansson
++  , withSudo ? false }:
  
  let
-   cfg = config.services.prometheus.nodeExporter;
--  cmdlineArgs = cfg.extraFlags ++ [
--    "-web.listen-address=${cfg.listenAddress}"
--  ];
- in {
-   options = {
-     services.prometheus.nodeExporter = {
+   docbookFiles = "${pkgs.docbook_xml_xslt}/share/xml/docbook-xsl/catalog.xml:${pkgs.docbook_xml_dtd_44}/xml/dtd/docbook/catalog.xml";
+@@ -41,6 +42,8 @@ stdenv.mkDerivation rec {
+       --with-ldb-lib-dir=$out/modules/ldb
+       --with-nscd=${glibc.bin}/sbin/nscd
+     )
++  '' + stdenv.lib.optionalString withSudo ''
++    configureFlagsArray+=("--with-sudo")
+   '';
+ 
+   enableParallelBuilding = true;
