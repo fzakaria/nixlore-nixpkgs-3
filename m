@@ -1,31 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcm2ps: 8.13.15 -> 8.13.16
-Date: Mon, 13 Nov 2017 00:39:58 +0000
-Message-ID: <31578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcm2ps: 8.13.15 -> 8.13.16
+Date: Mon, 13 Nov 2017 00:39:59 +0000
+Message-ID: <31578.patch.13bb1554ff90@nixpkgs.nixlore.dev>
+In-Reply-To: <31578@nixpkgs.nixlore.dev>
+References: <31578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31578/commits/13bb1554ff906221c969f89cacbee60ab6ab7816
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/audio/abcm2ps/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31578
-base-commit: 6f13844bfd61d6b777b3de79b680a18fd1db2dda
+diff --git a/pkgs/tools/audio/abcm2ps/default.nix b/pkgs/tools/audio/abcm2ps/default.nix
+index 6fad1f755aa9..aa3ab987bed3 100644
+--- a/pkgs/tools/audio/abcm2ps/default.nix
++++ b/pkgs/tools/audio/abcm2ps/default.nix
+@@ -2,16 +2,16 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "abcm2ps-${version}";
+-  version = "8.13.15";
++  version = "8.13.16";
+ 
+   src = fetchFromGitHub {
+     owner = "leesavide";
+     repo = "abcm2ps";
+     rev = "v${version}";
+-    sha256 = "04j1s4ycd8siidj7xn7s0vwm5sj0qrhqr5qzpila2g8kjc4ldxml";
++    sha256 = "1xb37jh811b7h72wpaykck6nskwq4mvy833q6wkhcyr041p1gcp7";
+   };
+ 
+-  patchPhase = ''
++  prePatch = ''
+     chmod +x configure
+   '';
+ 
