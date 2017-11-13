@@ -1,27 +1,15 @@
-From: "tailhook" <tailhook@users.noreply.github.com>
+From: "roastiek" <roastiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: init at 0.9.0.2017-11-09
-Date: Mon, 13 Nov 2017 22:54:40 +0000
-Message-ID: <31626.rc150690926@nixpkgs.nixlore.dev>
-In-Reply-To: <31626.rc150682488@nixpkgs.nixlore.dev>
-References: <31626@nixpkgs.nixlore.dev> <31626.rc150682488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: support for native messaging hosts in wrapper
+Date: Mon, 13 Nov 2017 22:56:18 +0000
+Message-ID: <31572.c344087444@nixpkgs.nixlore.dev>
+In-Reply-To: <31572@nixpkgs.nixlore.dev>
+References: <31572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31626#discussion_r150690926
-X-GitHub-Login: tailhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31572#issuecomment-344087444
+X-GitHub-Login: roastiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  cargoSha256 = "1197hp6d4z14j0r22bvw9ly294li0ivg6yfql4lgi27hbvzag71h";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Very resource-friendly and feature-rich replacement for i3status, written in Rust";
-> +    homepage = https://github.com/greshake/i3status-rust;
-> +    license = licenses.gpl3;
-> +    maintainers = [ maintainers.tailhook ];
-
-This was probably copied from another package :)
+Hmm, maybe I have found another way. Most of the code of native messaging is written in JavaScript and theoretically it should be possible to change it in the wrapper. I known where and what to change but I have problems with repacking `omni.ja`.
