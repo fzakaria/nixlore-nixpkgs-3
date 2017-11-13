@@ -1,41 +1,37 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-zsh-completions: 0.3.2 -> 0.3.3
-Date: Mon, 13 Nov 2017 10:35:46 +0000
-Message-ID: <31600.patch.b4d2c46e56c5@nixpkgs.nixlore.dev>
-In-Reply-To: <31600@nixpkgs.nixlore.dev>
-References: <31600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix hplip on release-17.09 by upgrading
+Date: Mon, 13 Nov 2017 10:44:54 +0000
+Message-ID: <31601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31600/commits/b4d2c46e56c5307470bbbf63abab2112d872a915
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31601
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some minor fixes.
----
- pkgs/shells/nix-zsh-completions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/shells/nix-zsh-completions/default.nix b/pkgs/shells/nix-zsh-completions/default.nix
-index cd190e8cabe4..53888c30b941 100644
---- a/pkgs/shells/nix-zsh-completions/default.nix
-+++ b/pkgs/shells/nix-zsh-completions/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub }:
- 
- let
--  version = "0.3.2";
-+  version = "0.3.3";
- in
- 
- stdenv.mkDerivation rec {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "spwhitt";
-     repo = "nix-zsh-completions";
-     rev = "${version}";
--    sha256 = "0i306k50g07n9smy68npma1k90sv173zy12jdi8wm7h1sj53m5rv";
-+    sha256 = "0gvqm6grz3s0llz20sa18n5d2anmsrk892lcv7blv8rai151whpw";
-   };
- 
-   installPhase = ''
+Fixes https://github.com/NixOS/nixpkgs/issues/31489 by cherry-picking ec62d5462dce070f9a1587255e6d418e77a8612e and 721e07ea99573cb242a0df6c00f260471e12388b on `release-17.09`.
+
+@ttuegel ping.
+
+###### Things done
+
+I tested this by successfully printing a test page.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31601
+base-commit: c19136c4c9fa1d448038023fdfedd22108a33981
