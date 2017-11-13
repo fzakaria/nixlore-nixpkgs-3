@@ -1,96 +1,38 @@
-From: "Michael Peyton Jones" <me@michaelpj.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] redshift: allow using geoclue2 loation provider
-Date: Mon, 13 Nov 2017 04:23:10 +0000
-Message-ID: <31586.patch.c4db221cd80d@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] unifi: 5.6.18 -> 5.6.19
+Date: Mon, 13 Nov 2017 04:23:11 +0000
+Message-ID: <31586.patch.fd82ca244a4e@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/c4db221cd80daa480d3edeb5c57b264fd4465b5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/fd82ca244a4ec39ff70a41aa0a5e8ed447251ba1
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2ac89a612c90378bb0acb4d9d939bf3f8822da42)
-Signed-off-by: Domen Kožar <domen@dev.si>
+(cherry picked from commit 5114ca05cf90aa05a5a8c5dd26550607c345a079)
 ---
- nixos/modules/services/x11/redshift.nix | 44 +++++++++++++++++++++----
- 1 file changed, 38 insertions(+), 6 deletions(-)
+ pkgs/servers/unifi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
-index 992709ed0000..30d853841ea4 100644
---- a/nixos/modules/services/x11/redshift.nix
-+++ b/nixos/modules/services/x11/redshift.nix
-@@ -19,18 +19,31 @@ in {
-     };
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index d0cd8f8085a4..9afa7de912da 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -6,11 +6,11 @@
  
-     latitude = mkOption {
--      type = types.str;
-+      type = types.nullOr types.str;
-+      default = null;
-       description = ''
-         Your current latitude, between
--        <literal>-90.0</literal> and <literal>90.0</literal>.
-+        <literal>-90.0</literal> and <literal>90.0</literal>. Must be provided
-+        along with longitude.
-       '';
-     };
+ stdenv.mkDerivation rec {
+   name = "unifi-controller-${version}";
+-  version = "5.6.18";
++  version = "5.6.19";
  
-     longitude = mkOption {
--      type = types.str;
-+      type = types.nullOr types.str;
-+      default = null;
-       description = ''
-         Your current longitude, between
--        between <literal>-180.0</literal> and <literal>180.0</literal>.
-+        between <literal>-180.0</literal> and <literal>180.0</literal>. Must be
-+        provided along with latitude.
-+      '';
-+    };
-+
-+    provider = mkOption {
-+      type = types.enum [ "manual" "geoclue2" ];
-+      default = "manual";
-+      description = ''
-+        The location provider to use for determining your location. If set to
-+        <literal>manual</literal> you must also provide latitude/longitude.
-       '';
-     };
- 
-@@ -93,14 +106,33 @@ in {
+   src = fetchurl {
+-    url = "https://www.ubnt.com/downloads/unifi/${version}-8261dc5066/unifi_sysvinit_all.deb";
+-    sha256 = "1xcnfmxwzij9qs9l71d3zkmq6q3ci80a8xbmfckb0gz08cvrw5k1";
++    url = "https://dl.ubnt.com/unifi/5.6.19/unifi_sysvinit_all.deb";
++    sha256 = "05xfm9k5r88j5hg4i80qxixs98rbmrsd1p1cdlczb18105lh5kxx";
    };
  
-   config = mkIf cfg.enable {
--    systemd.user.services.redshift = {
-+    assertions = [ 
-+      {
-+        assertion = 
-+          if cfg.provider == "manual"
-+          then (cfg.latitude != null && cfg.longitude != null) 
-+          else (cfg.latitude == null && cfg.longitude == null);
-+        message = "Latitude and longitude must be provided together, and with provider set to null.";
-+      }
-+    ];
-+
-+    services.geoclue2.enable = mkIf (cfg.provider == "geoclue2") true;
-+
-+    systemd.user.services.redshift = 
-+    let
-+      providerString = 
-+        if cfg.provider == "manual"
-+        then "${cfg.latitude}:${cfg.longitude}"
-+        else cfg.provider;
-+    in
-+    {
-       description = "Redshift colour temperature adjuster";
-       wantedBy = [ "graphical-session.target" ];
-       partOf = [ "graphical-session.target" ];
-       serviceConfig = {
-         ExecStart = ''
-           ${cfg.package}/bin/redshift \
--            -l ${cfg.latitude}:${cfg.longitude} \
-+            -l ${providerString} \
-             -t ${toString cfg.temperature.day}:${toString cfg.temperature.night} \
-             -b ${toString cfg.brightness.day}:${toString cfg.brightness.night} \
-             ${lib.strings.concatStringsSep " " cfg.extraOptions}
+   buildInputs = [ dpkg ];
