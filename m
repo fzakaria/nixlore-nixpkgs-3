@@ -1,16 +1,15 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to start Network Time Synchronization.
-Date: Sun, 12 Nov 2017 23:22:08 +0000
-Message-ID: <31540.c343777324@nixpkgs.nixlore.dev>
-In-Reply-To: <31540@nixpkgs.nixlore.dev>
-References: <31540@nixpkgs.nixlore.dev>
+Subject: Re: LXD should have more tools in its path
+Date: Mon, 13 Nov 2017 00:10:24 +0000
+Message-ID: <31117.c343780353@nixpkgs.nixlore.dev>
+In-Reply-To: <31117@nixpkgs.nixlore.dev>
+References: <31117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31540#issuecomment-343777324
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31117#issuecomment-343780353
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gist.github.com/MrSorcus/a1da072de03c67b7a54d00b070544d19#file-journalctl-log-L479-L501 - journalctl logs.
-https://gist.github.com/MrSorcus/600d07a666cbb2ec5b2d72c516ebcf3f - systemd-timesyncd.service
+FWIW, the version of Ceph in nixpkgs is 1) ancient, and 2) marked as broken (due to a DOS vulnerability), so I wouldn't worry about it too much right now. I've been working on packaging a recent (12.2.x) release, but they changed to building using cmake and some outputs are silently not being built by my current expression...
