@@ -1,36 +1,37 @@
-From: "adisbladis" <adis@blad.is>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] nodejs: 6.11.4 -> 6.11.5
-Date: Mon, 13 Nov 2017 04:23:22 +0000
-Message-ID: <31586.patch.1f421f637b17@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nodejs: 8.6.0 -> 8.7.0
+Date: Mon, 13 Nov 2017 04:23:23 +0000
+Message-ID: <31586.patch.8713f20a2db2@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/1f421f637b17ba5de08c631deb59e6c9bbde2568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/8713f20a2db219ba95616df808014dd1c375aee7
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit de8b1b4b7b197d1fccd0e8d36ed0c6349b307174)
+(cherry picked from commit cd9d780f894a0758ce0118945ee981d585116a3c)
 ---
- pkgs/development/web/nodejs/v6.nix | 4 ++--
+ pkgs/development/web/nodejs/v8.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v6.nix b/pkgs/development/web/nodejs/v6.nix
-index 58cfc9af9fc1..e516d9b99b63 100644
---- a/pkgs/development/web/nodejs/v6.nix
-+++ b/pkgs/development/web/nodejs/v6.nix
-@@ -10,10 +10,10 @@ let
+diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
+index 013cab8f57bc..560df06b8c53 100644
+--- a/pkgs/development/web/nodejs/v8.nix
++++ b/pkgs/development/web/nodejs/v8.nix
+@@ -10,11 +10,11 @@ let
    baseName = if enableNpm then "nodejs" else "nodejs-slim";
  in
    stdenv.mkDerivation (nodejs // rec {
--    version = "6.11.4";
-+    version = "6.11.5";
+-    version = "8.6.0";
++    version = "8.7.0";
      name = "${baseName}-${version}";
      src = fetchurl {
        url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
--      sha256 = "0l6lmid8wfvvbq391x0k19crs63zf6kkcln79fn3d088wcsh8bsc";
-+      sha256 = "1bwakrvy0if5spbymwpb05qwrb47xwzlnc42rapgp6b744ay8v8w";
+-      sha256 = "14vy9xnyfz44j460hkrx423g7acpzzyqlxiv6sgmna9qj8872w5i";
++      sha256 = "16mml3cwjnq7yf9yd67d2dybav3nvbnk89fkixs1wz7fd26d05ss";
      };
-   })
+ 
+     patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
