@@ -1,8 +1,8 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: mutable user eval test
-Date: Mon, 13 Nov 2017 12:20:31 +0000
-Message-ID: <31034.closed.1510575631@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2017 12:20:33 +0000
+Message-ID: <31034.reopened.1510575633@nixpkgs.nixlore.dev>
 In-Reply-To: <31034@nixpkgs.nixlore.dev>
 References: <31034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
