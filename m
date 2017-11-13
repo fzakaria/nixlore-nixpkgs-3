@@ -1,35 +1,37 @@
-From: "Erlend Pedersen" <erlendpe@online.no>
+From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] plymouth service: fix symlink to defaults
-Date: Mon, 13 Nov 2017 04:21:16 +0000
-Message-ID: <31585.patch.06055a15b4f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] powerdns: 4.0.3 -> 4.0.4
+Date: Mon, 13 Nov 2017 04:21:17 +0000
+Message-ID: <31585.patch.44c90f1ec253@nixpkgs.nixlore.dev>
 In-Reply-To: <31585@nixpkgs.nixlore.dev>
 References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/06055a15b4f851e4ec3bd2513afa29c031e86672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/44c90f1ec253567a89bbbf68eb5c0c29529d73c4
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Symlink for plymouthd.defaults was pointing to nonexisting target
-because of a spelling error.
-
-(cherry picked from commit 3f013b806b4e9db1c6d8190d1bf6189d80ba736d)
+(cherry picked from commit 8bd1580d1a53217770e98232ba5b75aa04c1efc2)
 ---
- nixos/modules/system/boot/plymouth.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/dns/powerdns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index d45b1686c1ea..0938d22a45b8 100644
---- a/nixos/modules/system/boot/plymouth.nix
-+++ b/nixos/modules/system/boot/plymouth.nix
-@@ -72,7 +72,7 @@ in
-     environment.systemPackages = [ plymouth ];
+diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
+index bcbb6bb120ef..0810629bfea1 100644
+--- a/pkgs/servers/dns/powerdns/default.nix
++++ b/pkgs/servers/dns/powerdns/default.nix
+@@ -5,11 +5,11 @@
  
-     environment.etc."plymouth/plymouthd.conf".source = configFile;
--    environment.etc."plymouth/plymouthd.defaults".source = "${plymouth}/share/plymouth/plymouth.defaults";
-+    environment.etc."plymouth/plymouthd.defaults".source = "${plymouth}/share/plymouth/plymouthd.defaults";
-     environment.etc."plymouth/logo.png".source = cfg.logo;
-     environment.etc."plymouth/themes".source = "${themesEnv}/share/plymouth/themes";
-     # XXX: Needed because we supply a different set of plugins in initrd.
+ stdenv.mkDerivation rec {
+   name = "powerdns-${version}";
+-  version = "4.0.3";
++  version = "4.0.4";
+ 
+   src = fetchurl {
+     url = "http://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
+-    sha256 = "10p2m2zbydbd5xjdgf8z4zgvl8diyb4k3bq1hzsl32r71daj3yk0";
++    sha256 = "0qypns1iqlrc5d3iwabrsi1vpb0yffy36chsb1zpqiv9vs4snx6r";
+   };
+ 
+   buildInputs = [ boost libmysql postgresql lua openldap sqlite protobuf geoip libyamlcpp pkgconfig libsodium curl ];
