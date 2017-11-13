@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Fix php pcre symbol collissions
-Date: Mon, 13 Nov 2017 20:16:39 +0000
-Message-ID: <31525.closed.1510604199@nixpkgs.nixlore.dev>
-In-Reply-To: <31525@nixpkgs.nixlore.dev>
-References: <31525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] php: Fix php pcre by using external lib
+Date: Mon, 13 Nov 2017 20:37:30 +0000
+Message-ID: <31526.c344049947@nixpkgs.nixlore.dev>
+In-Reply-To: <31526@nixpkgs.nixlore.dev>
+References: <31526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31525
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31526#issuecomment-344049947
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Released in b76e7f83de5061d3959887113afb4ed691238635
