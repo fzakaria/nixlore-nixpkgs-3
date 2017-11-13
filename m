@@ -1,102 +1,37 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Crystal nix derivation broken?
-Date: Mon, 13 Nov 2017 20:33:25 +0000
-Message-ID: <31622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: 0.5.0.1 -> 0.5.1
+Date: Mon, 13 Nov 2017 20:38:32 +0000
+Message-ID: <31623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31622
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31623
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-https://github.com/crystal-lang/crystal/issues/5279
+I have also updated the dependencies for bitcoin:
 
-### Steps to reproduce
-With my nix derivation.
-```Nix
-with import <nixpkgs> {};
+* qt4 is updated to qt5
+* miniupnpc 1 is updated to miniupnpc 2
+* zeromq dependency has been added to enable ZeroMQ support.
 
-stdenv.mkDerivation {
-  name = "crystal";
+###### Motivation for this change
 
-  src = fetchFromGitHub {
-    owner   = "crystal-lang";
-    repo    = "crystal";
-    rev     = "c9fac5645af477f1be5aedf885e3cd8202cb4803";
-    sha256  = "0syb63m8jk32493whv2d712dl7j5mhxmd86ga0z5d6pk5zmdxdpc";
-  };
+###### Things done
 
-  buildInputs = [
-    llvm_5
-    pcre
-    boehmgc
-    libevent
-    openssl
-  ];
-
-  meta = with stdenv.lib; {
-    description = "The Crystal Programming Language";
-    platforms = platforms.linux;
-  };
-}
-```
-```
-nix-shell
-make
-.build/crystal path_to_example_code
-./example_binary
-```
-With installed crystal package from nixpkgs.
-default.nix
-```Nix
-with import <nixpkgs> {};
-
-stdenv.mkDerivation {
-  name = "test";
-  src = ./test.cr;
-
-  buildInputs = [
-    crystal
-    openssl
-    zlib
-  ];
-
-  buildCommand = ''
-    crystal build --no-color $src -o $out
-  '';
-}
-```
-test.cr
-```Crystal
-require "http"
-
-HTTP::Server.new("::", 3030,
-	HTTP::WebSocketHandler.new do |test|
-		ws = HTTP::WebSocket.new("::", "/")
-		spawn do
-			ws.run
-		end
-	end
-).listen
-```
-Run
-```
-nix-build
-```
-Can't compile code. Logs - https://gist.github.com/MrSorcus/8235111bf53e283388c3d6013804f08e
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-`18.03pre120031.7ebacd1a43 (Impala)`
-* Nix version: (run `nix-env --version`)
-`nix-env (Nix) 1.11.15`
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-`"18.03pre120031.7ebacd1a43"`
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-`build-use-sandbox = false`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31622
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31623
+base-commit: ee067a67bd27e4749f8b35814da42ceb923f8eec
