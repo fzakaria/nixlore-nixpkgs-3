@@ -1,15 +1,15 @@
-From: "nixborg" <nixborg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bfd, opcodes: Init separate derivations for binutils libraries
-Date: Mon, 13 Nov 2017 14:04:50 +0000
-Message-ID: <30484.c343928212@nixpkgs.nixlore.dev>
-In-Reply-To: <30484@nixpkgs.nixlore.dev>
-References: <30484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pysc2: init at 1.2
+Date: Mon, 13 Nov 2017 15:59:48 +0000
+Message-ID: <30552.c343964779@nixpkgs.nixlore.dev>
+In-Reply-To: <30552@nixpkgs.nixlore.dev>
+References: <30552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30484#issuecomment-343928212
-X-GitHub-Login: nixborg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30552#issuecomment-343964779
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jobset created at https://hydra.mayflower.de/jobset/nixos/pr-30484
+@FRidh Is there anything else I should do to improve this PR further?
