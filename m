@@ -1,31 +1,54 @@
-From: "jascase901" <jascase901@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Godot gcc5 build
-Date: Mon, 13 Nov 2017 04:21:45 +0000
-Message-ID: <31586@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] sbt: 1.0.2 -> 1.0.3
+Date: Mon, 13 Nov 2017 04:21:46 +0000
+Message-ID: <31585.patch.05be9f3edd4a@nixpkgs.nixlore.dev>
+In-Reply-To: <31585@nixpkgs.nixlore.dev>
+References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/05be9f3edd4a8d999055e874cccaff0b64dd4c74
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit eae5dfe134355ee14fff71cb4eff1c8b9d80815f)
 ---
+ pkgs/development/tools/build-managers/sbt/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31586
-base-commit: 2d2f5e1c4d53f6a434e0b7b8fce112b1d5e14992
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index e5f68365e427..134aa859091c 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, fetchurl, jre }:
++{ stdenv, fetchurl, jre, bc }:
+ 
+ stdenv.mkDerivation rec {
+   name = "sbt-${version}";
+-  version = "1.0.2";
++  version = "1.0.3";
+ 
+   src = fetchurl {
+     urls = [
+@@ -10,13 +10,18 @@ stdenv.mkDerivation rec {
+       "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
+       "https://cocl.us/sbt-${version}.tgz"
+     ];
+-    sha256 = "1w1f6nsdq3inxhqhy69mgljfjr51n1v1s8i51gcg11rd2bc67w63";
++    sha256 = "041cv25gxqsi3rlglw5d8aqgdzb6y5ak3f52dwqvzrrj854vyx13";
+   };
+ 
+   patchPhase = ''
+     echo -java-home ${jre.home} >>conf/sbtopts
++
++    substituteInPlace bin/sbt-launch-lib.bash \
++      --replace "| bc)" "| ${bc}/bin/bc)"
+   '';
+ 
++  buildInputs = [ bc ];
++
+   installPhase = ''
+     mkdir -p $out/share/sbt $out/bin
+     cp -ra . $out/share/sbt
