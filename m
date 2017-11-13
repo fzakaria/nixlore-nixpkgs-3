@@ -1,65 +1,46 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] Merge #30901: ecdsautils: init 0.4.0
+Subject: [PATCH 013/100] x42-plugins: Hack to attempt fixing the perpetual build problem
 Date: Mon, 13 Nov 2017 04:21:58 +0000
-Message-ID: <31585.patch.f8668b08cf39@nixpkgs.nixlore.dev>
-In-Reply-To: <31585@nixpkgs.nixlore.dev>
-References: <31585@nixpkgs.nixlore.dev>
+Message-ID: <31586.patch.7a6c7ab98045@nixpkgs.nixlore.dev>
+In-Reply-To: <31586@nixpkgs.nixlore.dev>
+References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/f8668b08cf39afa2a38af7f2e7e8af8cf6a65c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/7a6c7ab98045d1ae61af5511e83aaf80360c7b3c
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 15350df8d925a335e9004b6ce7219a6215df41d0)
-It's a simple package addition.
----
- pkgs/tools/security/ecdsautils/default.nix | 24 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/security/ecdsautils/default.nix
+Since basically forever, it randomly fails with
+   do not know how to unpack source archive /nix/store/d821jkm8bgkdcv924nk7qr1q06l9is35-x42-plugins-20170428.tar.xz
+on Hydra.
 
-diff --git a/pkgs/tools/security/ecdsautils/default.nix b/pkgs/tools/security/ecdsautils/default.nix
-new file mode 100644
-index 000000000000..2766c2c07a4f
---- /dev/null
-+++ b/pkgs/tools/security/ecdsautils/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, pkgs }:
-+
-+stdenv.mkDerivation rec {
-+  version = "0.4.0";
-+  name = "ecdsautils-${version}";
-+
-+  src = pkgs.fetchFromGitHub {
-+    owner = "tcatm";
-+    repo = "ecdsautils";
-+    rev = "07538893fb6c2a9539678c45f9dbbf1e4f222b46";
-+    sha256 = "18sr8x3qiw8s9l5pfi7r9i3ayplz4jqdml75ga9y933vj7vs0k4d";
-+  };
-+
-+  nativeBuildInputs = with pkgs; [ cmake pkgconfig doxygen ];
-+  buildInputs = with pkgs; [ libuecc  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Tiny collection of programs used for ECDSA (keygen, sign, verify)";
-+    homepage = https://github.com/tcatm/ecdsautils/;
-+    license = with licenses; [ mit bsd2 ];
-+    maintainers = with maintainers; [ andir ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 673790068793..dd80486f8b82 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -570,6 +570,8 @@ with pkgs;
+https://hydra.nixos.org/build/62793688
+(cherry picked from commit 4068703502cb2948d09bc419d19e25b1e18502e2)
+---
+ pkgs/applications/audio/x42-plugins/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/x42-plugins/default.nix b/pkgs/applications/audio/x42-plugins/default.nix
+index 75368c6633be..0c151697e897 100644
+--- a/pkgs/applications/audio/x42-plugins/default.nix
++++ b/pkgs/applications/audio/x42-plugins/default.nix
+@@ -11,7 +11,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0yi82rak2277x4nzzr5zwbsnha5pi61w975c8src2iwar2b6m0xg";
+   };
  
-   dkimpy = pythonPackages.dkimpy;
- 
-+  ecdsautils = callPackage ../tools/security/ecdsautils { };
+-  buildInputs = [ mesa_glu ftgl freefont_ttf libjack2 libltc libsndfile libsamplerate lv2 gtk2 cairo pango fftwFloat pkgconfig  zita-convolver];
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ mesa_glu ftgl freefont_ttf libjack2 libltc libsndfile libsamplerate lv2 gtk2 cairo pango fftwFloat zita-convolver ];
 +
-   elvish = callPackage ../shells/elvish { };
++  # Don't remove this. The default fails with 'do not know how to unpack source archive'
++  # every now and then on Hydra. No idea why.
++  unpackPhase = ''
++    tar xf $src
++    sourceRoot=$(echo x42-plugins-*)
++    chmod -R u+w $sourceRoot
++  '';
  
-   encryptr = callPackage ../tools/security/encryptr {
+   makeFlags = [ "PREFIX=$(out)" "FONTFILE=${freefont_ttf}/share/fonts/truetype/FreeSansBold.ttf" ];
+ 
