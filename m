@@ -1,48 +1,30 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_mptcp: makes linux_mptcp.override works
-Date: Mon, 13 Nov 2017 09:49:46 +0000
-Message-ID: <31596.patch.affda5236cd0@nixpkgs.nixlore.dev>
-In-Reply-To: <31596@nixpkgs.nixlore.dev>
-References: <31596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencryptoki, pkcs11-helper, simple-tpm-pk11
+Date: Mon, 13 Nov 2017 09:53:16 +0000
+Message-ID: <31573.rc150489209@nixpkgs.nixlore.dev>
+In-Reply-To: <31573.rc150471788@nixpkgs.nixlore.dev>
+References: <31573@nixpkgs.nixlore.dev> <31573.rc150471788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31596/commits/affda5236cd06bb9f561c782ee3e746e786f36f1
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31573#discussion_r150489209
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I needed to override some parameters because of an error I had:
-"Error: modDirVersion specified in the Nix expression is wrong, it should be: 4.9.60+"
+> diff --git a/pkgs/tools/security/opencryptoki/default.nix b/pkgs/tools/security/opencryptoki/default.nix
+> @@ -1,38 +1,41 @@
+> [...]
+> -    sh bootstrap.sh --prefix=$out
+> +  postPatch = ''
+> +    substituteInPlace configure.ac \
+> +      --replace "usermod" "true" \
+> +      --replace "groupadd" "true" \
+> +      --replace "chmod" "true" \
+> +      --replace "chgrp" "true"
+> +    substituteInPlace usr/lib/Makefile.am --replace "DESTDIR" "out"
 
-but the following override would not be taken into account
-  pkg.override ({
-    modDirVersion="4.9.60+";
-    src=pkgs.lib.cleanSource /home/teto/mptcp;
-  })
+It's what the previous definition was doing but it is actually needed only for installing "/etc/ld.so.conf.d/opencryptoki-xxx.conf" under $out.
+Using `DESTDIR=$(out)` messes up the the arborescence of everything else (it installs under /nix/store/hash-opencryptoki/nix/store/hash-opencryptoki ...) and you end up with having to do that ugly `cp -r $out/$out/* $out` in postInstall.
 
-because the override would be overriden by the nixpkgs parameters
-because of concatenation order:
-https://nixos.org/nix/manual/#sec-language-operators
----
- pkgs/os-specific/linux/kernel/linux-mptcp.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-mptcp.nix b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
-index c7e9859ded79..92b202100a63 100644
---- a/pkgs/os-specific/linux/kernel/linux-mptcp.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
-@@ -1,6 +1,6 @@
- { stdenv, hostPlatform, fetchFromGitHub, perl, buildLinux, ... } @ args:
- 
--import ./generic.nix (args // rec {
-+import ./generic.nix (rec {
-   mptcpVersion = "0.93";
-   modDirVersion = "4.9.60";
-   version = "${modDirVersion}-mptcp_v${mptcpVersion}";
-@@ -43,4 +43,4 @@ import ./generic.nix (args // rec {
-     TCP_CONG_BALIA m
- 
-   '' + (args.extraConfig or "");
--} // (args.argsOverride or {}))
-+} // args // (args.argsOverride or {}))
+~~Plus I'm pretty sure the path in .la files were wrong. I'd have to double-check on that.~~ no they are good
