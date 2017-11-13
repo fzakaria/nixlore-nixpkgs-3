@@ -1,33 +1,32 @@
-From: "backuitist" <backuitist@users.noreply.github.com>
+From: "Bruno Bieth" <biethb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] I3status rust
-Date: Mon, 13 Nov 2017 20:39:45 +0000
-Message-ID: <31624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Typo in manual#stdenv - propagatedNativeBuildInputs
+Date: Mon, 13 Nov 2017 20:39:46 +0000
+Message-ID: <31624.patch.0e05dfcfa22a@nixpkgs.nixlore.dev>
+In-Reply-To: <31624@nixpkgs.nixlore.dev>
+References: <31624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31624/commits/0e05dfcfa22a51998de74e8cd6b20799ff39dfab
 X-GitHub-Login: backuitist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new bar for i3.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/stdenv.xml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31624
-base-commit: ee067a67bd27e4749f8b35814da42ceb923f8eec
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index ee110b771049..46b562a794f0 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -231,7 +231,8 @@ genericBuild
+     <listitem><para>
+       Like <varname>nativeBuildInputs</varname>, but these dependencies are <emphasis>propagated</emphasis>:
+       that is, the dependencies listed here are added to the <varname>nativeBuildInputs</varname> of any package that uses <emphasis>this</emphasis> package as a dependency.
+-      So if package Y has <literal>propagatedBuildInputs = [X]</literal>, and package Z has <literal>buildInputs = [Y]</literal>, then package X will appear in Z’s build environment automatically.
++      So if package Y has <literal>propagatedNativeBuildInputs = [X]</literal>, and package Z has <literal>nativeBuildInputs = [Y]</literal>,
++      then package X will appear in Z’s build environment automatically.
+     </para></listitem>
+   </varlistentry>
+ 
