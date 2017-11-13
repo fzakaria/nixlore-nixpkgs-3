@@ -1,50 +1,96 @@
-From: "adisbladis" <adis@blad.is>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] go: 1.9.1 -> 1.9.2
-Date: Mon, 13 Nov 2017 04:21:27 +0000
-Message-ID: <31585.patch.cd9ce6dd6042@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] redshift: allow using geoclue2 loation provider
+Date: Mon, 13 Nov 2017 04:21:28 +0000
+Message-ID: <31585.patch.c4db221cd80d@nixpkgs.nixlore.dev>
 In-Reply-To: <31585@nixpkgs.nixlore.dev>
 References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/cd9ce6dd604299198a2c88b9bf838d46b0765a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/c4db221cd80daa480d3edeb5c57b264fd4465b5f
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df04f0cb63f8df815ec95d284317373a14876b61)
+(cherry picked from commit 2ac89a612c90378bb0acb4d9d939bf3f8822da42)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/development/compilers/go/1.9.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ nixos/modules/services/x11/redshift.nix | 44 +++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.9.nix b/pkgs/development/compilers/go/1.9.nix
-index f913508ea7e6..b9b8c88a3c93 100644
---- a/pkgs/development/compilers/go/1.9.nix
-+++ b/pkgs/development/compilers/go/1.9.nix
-@@ -25,13 +25,13 @@ in
+diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+index 992709ed0000..30d853841ea4 100644
+--- a/nixos/modules/services/x11/redshift.nix
++++ b/nixos/modules/services/x11/redshift.nix
+@@ -19,18 +19,31 @@ in {
+     };
  
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.9.1";
-+  version = "1.9.2";
+     latitude = mkOption {
+-      type = types.str;
++      type = types.nullOr types.str;
++      default = null;
+       description = ''
+         Your current latitude, between
+-        <literal>-90.0</literal> and <literal>90.0</literal>.
++        <literal>-90.0</literal> and <literal>90.0</literal>. Must be provided
++        along with longitude.
+       '';
+     };
  
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "go";
-     rev = "go${version}";
--    sha256 = "1p226lgsmiwgcvmiakac9i08304cq5ick23vmsk1vjcsh6dvz9i3";
-+    sha256 = "07p4ld07r2nml2bsbfb8h51hqilbqyhhdlia99y1gk7ibvhybv8i";
+     longitude = mkOption {
+-      type = types.str;
++      type = types.nullOr types.str;
++      default = null;
+       description = ''
+         Your current longitude, between
+-        between <literal>-180.0</literal> and <literal>180.0</literal>.
++        between <literal>-180.0</literal> and <literal>180.0</literal>. Must be
++        provided along with latitude.
++      '';
++    };
++
++    provider = mkOption {
++      type = types.enum [ "manual" "geoclue2" ];
++      default = "manual";
++      description = ''
++        The location provider to use for determining your location. If set to
++        <literal>manual</literal> you must also provide latitude/longitude.
+       '';
+     };
+ 
+@@ -93,14 +106,33 @@ in {
    };
  
-   # perl is used for testing go vet
-@@ -123,10 +123,6 @@ stdenv.mkDerivation rec {
-         url = "https://github.com/golang/go/commit/29415eb2b92e78481897c4161ba99f5b09fa6102.patch";
-         sha256 = "01jkm4b2dazzjnfla7rdd0w2clzplga3zza6ybpmkjkk3i4bp73d";
-       })
--      (fetchpatch {
--        url = "https://github.com/golang/go/commit/27e80f7c4d8001598367e15a1617fa524bd0fb11.patch";
--        sha256 = "1250nrc79jwcagkjqffn5srn78isykvjhvmqhwipwyqb99q85wcz";
--      })
-     ];
- 
-   postPatch = optionalString stdenv.isDarwin ''
+   config = mkIf cfg.enable {
+-    systemd.user.services.redshift = {
++    assertions = [ 
++      {
++        assertion = 
++          if cfg.provider == "manual"
++          then (cfg.latitude != null && cfg.longitude != null) 
++          else (cfg.latitude == null && cfg.longitude == null);
++        message = "Latitude and longitude must be provided together, and with provider set to null.";
++      }
++    ];
++
++    services.geoclue2.enable = mkIf (cfg.provider == "geoclue2") true;
++
++    systemd.user.services.redshift = 
++    let
++      providerString = 
++        if cfg.provider == "manual"
++        then "${cfg.latitude}:${cfg.longitude}"
++        else cfg.provider;
++    in
++    {
+       description = "Redshift colour temperature adjuster";
+       wantedBy = [ "graphical-session.target" ];
+       partOf = [ "graphical-session.target" ];
+       serviceConfig = {
+         ExecStart = ''
+           ${cfg.package}/bin/redshift \
+-            -l ${cfg.latitude}:${cfg.longitude} \
++            -l ${providerString} \
+             -t ${toString cfg.temperature.day}:${toString cfg.temperature.night} \
+             -b ${toString cfg.brightness.day}:${toString cfg.brightness.night} \
+             ${lib.strings.concatStringsSep " " cfg.extraOptions}
