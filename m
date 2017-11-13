@@ -1,38 +1,45 @@
-From: "Eli Flanagan" <eflanagan@innovu.com>
+From: "Matthieu Coudron" <coudron@iij.ad.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] apache-httpd: 2.4.28 -> 2.4.29
-Date: Mon, 13 Nov 2017 04:20:58 +0000
-Message-ID: <31585.patch.eff04a3180dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] msmtp: compiles with keyring support by default (#30584)
+Date: Mon, 13 Nov 2017 04:20:59 +0000
+Message-ID: <31585.patch.bf0b2afef405@nixpkgs.nixlore.dev>
 In-Reply-To: <31585@nixpkgs.nixlore.dev>
 References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/eff04a3180dd17d4a37c1d29b848d9fd0049b3cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/bf0b2afef405c301c5f9fe2381cfc36abee51ac7
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5a07d169bfdcb6477a2bbe86cd84c8fc1a6f3d98)
----
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* msmtp: compiles with keyring support by default
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 93fe205a8f9d..25097a31416d 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
- assert http2Support -> nghttp2 != null;
+As it is recommended by msmtp http://msmtp.sourceforge.net/doc/msmtp.html#Authentication
+
+(cherry picked from commit cd4df565ef77e40eddc98e2d6343ca83b109b358)
+---
+ pkgs/applications/networking/msmtp/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
+index 85e5abdc9b6e..1a409fc885a2 100644
+--- a/pkgs/applications/networking/msmtp/default.nix
++++ b/pkgs/applications/networking/msmtp/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, lib, fetchurl, autoreconfHook, pkgconfig
+ , openssl, netcat-gnu, gnutls, gsasl, libidn, Security
++, withKeyring ? true, libsecret ? null
+ , systemd ? null }:
  
- stdenv.mkDerivation rec {
--  version = "2.4.28";
-+  version = "2.4.29";
-   name = "apache-httpd-${version}";
+ let
+@@ -20,7 +21,9 @@ in stdenv.mkDerivation rec {
+   ];
  
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "c1197a3a62a4ab5c584ab89b249af38cf28b4adee9c0106b62999fd29f920666";
-+    sha256 = "777753a5a25568a2a27428b2214980564bc1c38c1abf9ccc7630b639991f7f00";
-   };
+   buildInputs = [ openssl gnutls gsasl libidn ]
+-    ++ stdenv.lib.optional stdenv.isDarwin Security;
++    ++ stdenv.lib.optional stdenv.isDarwin Security
++    ++ stdenv.lib.optional withKeyring libsecret;
++
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
  
-   # FIXME: -dev depends on -doc
+   configureFlags =
