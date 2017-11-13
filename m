@@ -1,12 +1,12 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Libtiger fix on Darwin
-Date: Mon, 13 Nov 2017 19:23:48 +0000
-Message-ID: <31591.r76219232@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2017 19:24:11 +0000
+Message-ID: <31591.r76219358@nixpkgs.nixlore.dev>
 In-Reply-To: <31591@nixpkgs.nixlore.dev>
 References: <31591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31591#pullrequestreview-76219232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31591#pullrequestreview-76219358
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Success for system: x86_64-linux
+Success for system: x86_64-darwin
 
 ```
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100  179k  100  179k    0     0   179k      0  0:00:01 --:--:--  0:00:01 2422k
-
-fetching path ‘/nix/store/jnfv982j0pfanbyi0791bvc3qna26w5l-libtiger-0.3.4’...
-
-*** Downloading ‘https://cache.nixos.org/nar/0v937463lmrbx27yj14rh81j98r48xwp7lz0dwzf0wjkvppb6glh.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/jnfv982j0pfanbyi0791bvc3qna26w5l-libtiger-0.3.4’...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100 24132  100 24132    0     0  24132      0  0:00:01 --:--:--  0:00:01  245k
-
-/nix/store/jnfv982j0pfanbyi0791bvc3qna26w5l-libtiger-0.3.4
+copying path '/nix/store/9g3dsjdlmwxazrlpicyf3s0i8skm587q-fontconfig-2.12.1-dev' to 'ssh://mac1'...
+copying path '/nix/store/0xjf3vs278bb4axvg9rrq0dy2qvc6cfl-pango-1.40.12-bin' to 'ssh://mac1'...
+copying path '/nix/store/075n7ywcnbglcmpdjly3ljaycnyyv41s-libXext-1.3.3-dev' to 'ssh://mac1'...
+copying path '/nix/store/k0hnj4jqa90hrnva2impkp2sa1m0d8v9-libXrender-0.9.10-dev' to 'ssh://mac1'...
+copying path '/nix/store/0wdpysmfs8zya7hi8cin8d3c6g1y3wh1-libXft-2.3.2-dev' to 'ssh://mac1'...
+copying path '/nix/store/cajmnf59j87wx3rgl6mfy8idlrxvjjvh-cairo-1.14.10-dev' to 'ssh://mac1'...
+copying path '/nix/store/g0zlihwiw84xq9j1k409mc37vl6lpycn-pango-1.40.12-dev' to 'ssh://mac1'...
+copying 1 paths...
+copying path '/nix/store/0dzdwz0kjp5jr6bdzz53qfzd5h2wi506-libtiger-0.3.4' from 'ssh://mac1'...
+/nix/store/0dzdwz0kjp5jr6bdzz53qfzd5h2wi506-libtiger-0.3.4
 ```
 
 Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
