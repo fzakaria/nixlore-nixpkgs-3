@@ -1,37 +1,31 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "jascase901" <jascase901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] linux: 4.13.9 -> 4.13.10
+Subject: [PATCH 000/100] Godot gcc5 build
 Date: Mon, 13 Nov 2017 04:21:45 +0000
-Message-ID: <31585.patch.d9c386910192@nixpkgs.nixlore.dev>
-In-Reply-To: <31585@nixpkgs.nixlore.dev>
-References: <31585@nixpkgs.nixlore.dev>
+Message-ID: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/d9c386910192749443d844d9c8875241192cfc91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c373d818d69e72ae7686a15deaafd7ef9b3bd98)
----
- pkgs/os-specific/linux/kernel/linux-4.13.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.13.nix b/pkgs/os-specific/linux/kernel/linux-4.13.nix
-index 77d137f94535..8d4df067c83e 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.13.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.13.nix
-@@ -1,11 +1,11 @@
- { stdenv, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
- 
- import ./generic.nix (args // rec {
--  version = "4.13.9";
-+  version = "4.13.10";
-   extraMeta.branch = "4.13";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "13ra6psp6w3rf5vzmvhg88v2nh8zq20xl0r92728b8x9vgj1bp51";
-+    sha256 = "0c33v0y4hyklhz7i00sjrj2cpn6zlwc7qjj7w2zzxmnr9yn90c6x";
-   };
- } // (args.argsOverride or {}))
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31586
+base-commit: 2d2f5e1c4d53f6a434e0b7b8fce112b1d5e14992
