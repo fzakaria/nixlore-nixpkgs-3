@@ -1,44 +1,41 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] libx86: Supports only x86
-Date: Mon, 13 Nov 2017 04:22:43 +0000
-Message-ID: <31586.patch.fc2123374d38@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] read-edid: Only depend on libx86 on x86
+Date: Mon, 13 Nov 2017 04:22:44 +0000
+Message-ID: <31586.patch.1fa906b417de@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/fc2123374d3800f7d8054aa36b6aa2b3ebdad0d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/1fa906b417dec266514b4539858de3512a98e754
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In theory it builds for 32-bit ARM but the result probably doesn't
-work in a meaningful manner...
-
-(cherry picked from commit acf1ae02dcaee644704a12866c434eee2a6a5a65)
+(cherry picked from commit 681c8006f5ea89f949880b6bc05d29a5422c6320)
 ---
- pkgs/development/libraries/libx86/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/read-edid/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libx86/default.nix b/pkgs/development/libraries/libx86/default.nix
-index 162d284f4029..d73d67a39cf2 100644
---- a/pkgs/development/libraries/libx86/default.nix
-+++ b/pkgs/development/libraries/libx86/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   #  http://www.mail-archive.com/suspend-devel@lists.sourceforge.net/msg02355.html
-   makeFlags = [
-     "DESTDIR=$(out)"
--  ] ++ stdenv.lib.optional (stdenv.isx86_64 || stdenv.isArm) "BACKEND=x86emu";
-+  ] ++ stdenv.lib.optional (!stdenv.isi686) "BACKEND=x86emu";
+diff --git a/pkgs/os-specific/linux/read-edid/default.nix b/pkgs/os-specific/linux/read-edid/default.nix
+index fdf2c4c9f12b..3e57bbc11bdc 100644
+--- a/pkgs/os-specific/linux/read-edid/default.nix
++++ b/pkgs/os-specific/linux/read-edid/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, libx86 }:
++{ stdenv, lib, fetchurl, cmake, libx86 }:
  
-   preBuild = ''
-     sed -i lrmi.c -e 's@defined(__i386__)@(defined(__i386__) || defined(__x86_64__))@'
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Real-mode x86 code emulator";
-     maintainers = with maintainers; [ raskin ];
--    platforms = with platforms; linux ++ freebsd ++ netbsd;
-+    platforms = [ "x86_64-linux" "i686-linux" ];
-     license = licenses.mit;
+ stdenv.mkDerivation rec {
+   name = "read-edid-${version}";
+@@ -9,7 +9,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0vqqmwsgh2gchw7qmpqk6idgzcm5rqf2fab84y7gk42v1x2diin7";
    };
- }
+ 
+-  buildInputs = [ cmake libx86 ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs = lib.optional (stdenv.isi686 || stdenv.isx86_64) libx86;
++
++  cmakeFlags = [ "-DCLASSICBUILD=${if stdenv.isi686 || stdenv.isx86_64 then "ON" else "OFF"}" ];
+ 
+   patchPhase = ''
+     substituteInPlace CMakeLists.txt --replace 'COPYING' 'LICENSE'
