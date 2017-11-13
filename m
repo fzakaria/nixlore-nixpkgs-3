@@ -1,53 +1,36 @@
-From: "Pavel Goran" <me@pvgoran.name>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] filesystems: use non-interactive formatOptions by default
-Date: Mon, 13 Nov 2017 04:23:01 +0000
-Message-ID: <31586.patch.933e4efcaeb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] prometheus-node-exporter service: run as nobody again
+Date: Mon, 13 Nov 2017 04:23:02 +0000
+Message-ID: <31586.patch.0dd05780c3d6@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/933e4efcaeb7d2d75e23aeb677457039f8ee238c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/0dd05780c3d6eed5546ad83bad0129d2c271aad6
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When autoFormat is enabled, in order to successfully create a filesystem,
-certain filesystems require specific options to be passed to mkfs to prevent
-it from asking questions. This commit sets default formatOptions to "-q"
-for "jfs" and "reiserfs" filesystems for this purpose.
+Using DynamicUser breaks the systemd and logind collectors.
 
-Resolves #29140.
+cc #30535
 
-(cherry picked from commit e3f97e514d2c293145c99a2438bf31754dcccc06)
+(cherry picked from commit 63bbada520fff237adf97dd5c846371df4e06c64)
 ---
- nixos/modules/tasks/filesystems.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ nixos/modules/services/monitoring/prometheus/node-exporter.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 6ceb36714b28..b3690fad1a6a 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -115,11 +115,18 @@ let
- 
-     };
- 
--    config = {
-+    config = let
-+      defaultFormatOptions =
-+        # -F needed to allow bare block device without partitions
-+        if (builtins.substring 0 3 config.fsType) == "ext" then "-F"
-+        # -q needed for non-interactive operations
-+        else if config.fsType == "jfs" then "-q"
-+        # (same here)
-+        else if config.fsType == "reiserfs" then "-q"
-+        else null;
-+    in {
-       options = mkIf config.autoResize [ "x-nixos.autoresize" ];
--
--      # -F needed to allow bare block device without partitions
--      formatOptions = mkIf ((builtins.substring 0 3 config.fsType) == "ext") (mkDefault "-F");
-+      formatOptions = mkIf (defaultFormatOptions != null) (mkDefault defaultFormatOptions);
-     };
- 
-   };
+diff --git a/nixos/modules/services/monitoring/prometheus/node-exporter.nix b/nixos/modules/services/monitoring/prometheus/node-exporter.nix
+index b5b852438d77..5a7e35d22b3a 100644
+--- a/nixos/modules/services/monitoring/prometheus/node-exporter.nix
++++ b/nixos/modules/services/monitoring/prometheus/node-exporter.nix
+@@ -71,7 +71,7 @@ in {
+       '';
+       serviceConfig = {
+         User = "nobody";
+-        Restart  = "always";
++        Restart = "always";
+         PrivateTmp = true;
+         WorkingDirectory = /tmp;
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
