@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glog: 0.3.4 -> 0.3.5
-Date: Mon, 13 Nov 2017 17:57:00 +0000
-Message-ID: <31559.merged.1510595820@nixpkgs.nixlore.dev>
-In-Reply-To: <31559@nixpkgs.nixlore.dev>
-References: <31559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spl: Broken with 4.14 kernels
+Date: Mon, 13 Nov 2017 18:01:49 +0000
+Message-ID: <31615.c344004483@nixpkgs.nixlore.dev>
+In-Reply-To: <31615@nixpkgs.nixlore.dev>
+References: <31615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31559
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31615#issuecomment-344004483
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3bacc34b0a8df4e85889806cada3102fd9121d6.
+Probably fixed by: https://github.com/zfsonlinux/spl/pull/666
