@@ -1,15 +1,17 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarr: 2.0.0.4949 -> 2.0.0.5054
-Date: Mon, 13 Nov 2017 02:50:19 +0000
-Message-ID: <31571.c343795805@nixpkgs.nixlore.dev>
-In-Reply-To: <31571@nixpkgs.nixlore.dev>
-References: <31571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: Switch dependency to beautifulsoup-3
+Date: Mon, 13 Nov 2017 03:04:17 +0000
+Message-ID: <31581.c343797626@nixpkgs.nixlore.dev>
+In-Reply-To: <31581@nixpkgs.nixlore.dev>
+References: <31581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31571#issuecomment-343795805
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31581#issuecomment-343797626
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg sonarr
+@disassembler I introduced a regression in `anki` by bumping up the package version to `beatifulsoup4` and this was only caught at runtime, not by the build.
+
+This PR is reinstating the old dependency (but locally in `anki` instead of `python-packages.nix`).
