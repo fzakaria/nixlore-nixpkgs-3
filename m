@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix hplip on release-17.09 by upgrading
-Date: Mon, 13 Nov 2017 14:38:35 +0000
-Message-ID: <31601.merged.1510583915@nixpkgs.nixlore.dev>
-In-Reply-To: <31601@nixpkgs.nixlore.dev>
-References: <31601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] travis: disable for pull requests
+Date: Mon, 13 Nov 2017 14:39:38 +0000
+Message-ID: <31605.merged.1510583978@nixpkgs.nixlore.dev>
+In-Reply-To: <31605@nixpkgs.nixlore.dev>
+References: <31605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31601
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31605
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as 8ac6c477b9b9b226f82b1ef9a6af2b519b1bd79e.
+Merged into master as a8a2c22a23ee044624f61e2d2761e0a5d29206c5.
