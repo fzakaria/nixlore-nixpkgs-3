@@ -1,46 +1,46 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] kea: build with botan2
-Date: Mon, 13 Nov 2017 04:22:30 +0000
-Message-ID: <31586.patch.f87b72272571@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] wireshark: 2.4.1 -> 2.4.2 for multiple CVEs
+Date: Mon, 13 Nov 2017 04:22:31 +0000
+Message-ID: <31586.patch.c95bb3a3a898@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/f87b722725719f8a6eb7bd5491ff67ab0e9b4e51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/c95bb3a3a898abd79900c6118ffaab04d73780f8
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a502a95616b6704cc73d05a63f0f2f8596de7991)
----
- pkgs/tools/networking/kea/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Fixes CVE-2017-15192, CVE-2017-15193, CVE-2017-15191, CVE-2017-15190,
+CVE-2017-15189.
 
-diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
-index e1829bcaf7d8..68fb72ff7d9e 100644
---- a/pkgs/tools/networking/kea/default.nix
-+++ b/pkgs/tools/networking/kea/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, autoreconfHook, pkgconfig, openssl, botan, log4cplus
-+{ stdenv, fetchurl, autoreconfHook, pkgconfig, openssl, botan2, log4cplus
- , boost, python3, postgresql, mysql, gmp, bzip2 }:
+See https://www.wireshark.org/docs/relnotes/wireshark-2.4.2.html.
+
+(cherry picked from commit 322fa6b06cfbe66ef1bc12b1bfd5fd37d63cbf87)
+---
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index 20a0f947f105..6cdf90e5c9de 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -12,7 +12,7 @@ assert withQt  -> !withGtk && qt5  != null;
+ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-@@ -20,7 +20,6 @@ stdenv.mkDerivation rec {
+ let
+-  version = "2.4.1";
++  version = "2.4.2";
+   variant = if withGtk then "gtk" else if withQt then "qt" else "cli";
  
-   configureFlags = [
-     "--localstatedir=/var"
--    "--with-botan-config=${botan}/bin/botan-config-1.10"
-     "--with-dhcp-pgsql=${postgresql}/bin/pg_config"
-     "--with-dhcp-mysql=${mysql.client.dev}/bin/mysql_config"
-   ];
-@@ -28,7 +27,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-   buildInputs = [
-     openssl log4cplus boost python3 mysql.client
--    botan gmp bzip2
-+    botan2 gmp bzip2
-   ];
+ in stdenv.mkDerivation {
+@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
  
-   enableParallelBuilding = true;
+   src = fetchurl {
+     url = "http://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
+-    sha256 = "1k8zj44pkb2ny2x46f100y7cxddm1kh0zh7f6qggm78gn7wvrp82";
++    sha256 = "0zglapd3sz08p2z9x8a5va3jnz17b3n5a1bskf7f2dgx6m3v5b6i";
+   };
+ 
+   cmakeFlags = optional withGtk "-DBUILD_wireshark_gtk=TRUE";
