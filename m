@@ -1,57 +1,106 @@
-From: "Emanuele Peruffo" <info@emanueleperuffo.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] libreoffice: add Italian language
-Date: Mon, 13 Nov 2017 04:20:35 +0000
-Message-ID: <31585.patch.d940a0320264@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] db{48,53,60,62}: add patch to fix CVE-2017-10140
+Date: Mon, 13 Nov 2017 04:20:36 +0000
+Message-ID: <31585.patch.a4bb25a480fc@nixpkgs.nixlore.dev>
 In-Reply-To: <31585@nixpkgs.nixlore.dev>
 References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/d940a0320264d3a83034d3f307a788fc4c40c6bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/a4bb25a480fcc0c187a767eebb89a49b6002f306
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the Italian language to the list of supported languages for Nix.
-
-(cherry picked from commit 3ee70f64f0df0fdb281b7277fb6b9420e756647e)
+(cherry picked from commit 5072f4792e890c809a43763c8e0b283a22ee0c14)
 ---
- pkgs/applications/office/libreoffice/default.nix | 2 +-
- pkgs/applications/office/libreoffice/still.nix   | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../db/CVE-2017-10140-4.8-cwd-db_config.patch         | 11 +++++++++++
+ .../libraries/db/CVE-2017-10140-cwd-db_config.patch   | 11 +++++++++++
+ pkgs/development/libraries/db/db-4.8.nix              |  2 +-
+ pkgs/development/libraries/db/db-5.3.nix              |  2 +-
+ pkgs/development/libraries/db/db-6.0.nix              |  2 +-
+ pkgs/development/libraries/db/db-6.2.nix              |  2 +-
+ 6 files changed, 26 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/libraries/db/CVE-2017-10140-4.8-cwd-db_config.patch
+ create mode 100644 pkgs/development/libraries/db/CVE-2017-10140-cwd-db_config.patch
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 89cd2548806e..dc15285198e0 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -13,7 +13,7 @@
- , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
- , gdb, commonsLogging, librdf_rasqal, makeWrapper, gsettings_desktop_schemas
- , defaultIconTheme, glib, ncurses
--, langs ? [ "en-US" "en-GB" "ca" "ru" "eo" "fr" "nl" "de" "sl" "pl" "hu" ]
-+, langs ? [ "en-US" "en-GB" "ca" "ru" "eo" "fr" "nl" "de" "sl" "pl" "hu" "it" ]
- , withHelp ? true
- , kdeIntegration ? false
- }:
-diff --git a/pkgs/applications/office/libreoffice/still.nix b/pkgs/applications/office/libreoffice/still.nix
-index 7f564379c660..28271403abbd 100644
---- a/pkgs/applications/office/libreoffice/still.nix
-+++ b/pkgs/applications/office/libreoffice/still.nix
-@@ -13,7 +13,7 @@
- , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
- , gdb, commonsLogging, librdf_rasqal, makeWrapper, gsettings_desktop_schemas
- , defaultIconTheme, glib, ncurses
--, langs ? [ "en-US" "en-GB" "ca" "ru" "eo" "fr" "nl" "de" "sl" "pl" "hu" ]
-+, langs ? [ "en-US" "en-GB" "ca" "ru" "eo" "fr" "nl" "de" "sl" "pl" "hu" "it" ]
- , withHelp ? true
- , kdeIntegration ? false
- }:
-@@ -63,7 +63,7 @@ in stdenv.mkDerivation rec {
-   # It also seems not to mention libdl explicitly in some places.
-   NIX_LDFLAGS = "-lcups -ldl";
+diff --git a/pkgs/development/libraries/db/CVE-2017-10140-4.8-cwd-db_config.patch b/pkgs/development/libraries/db/CVE-2017-10140-4.8-cwd-db_config.patch
+new file mode 100644
+index 000000000000..ed916fcf4d1f
+--- /dev/null
++++ b/pkgs/development/libraries/db/CVE-2017-10140-4.8-cwd-db_config.patch
+@@ -0,0 +1,11 @@
++--- a/env/env_open.c.old	2017-06-26 10:32:11.011419981 +0200
+++++ b/env/env_open.c	2017-06-26 10:32:46.893721233 +0200
++@@ -473,7 +473,7 @@
++ 	env->db_mode = mode == 0 ? DB_MODE_660 : mode;
++ 
++ 	/* Read the DB_CONFIG file. */
++-	if ((ret = __env_read_db_config(env)) != 0)
+++	if (env->db_home != NULL && (ret = __env_read_db_config(env)) != 0)
++ 		return (ret);
++ 
++ 	/*
+diff --git a/pkgs/development/libraries/db/CVE-2017-10140-cwd-db_config.patch b/pkgs/development/libraries/db/CVE-2017-10140-cwd-db_config.patch
+new file mode 100644
+index 000000000000..652e962bbe18
+--- /dev/null
++++ b/pkgs/development/libraries/db/CVE-2017-10140-cwd-db_config.patch
+@@ -0,0 +1,11 @@
++--- db-5.3.28/src/env/env_open.c.old	2017-06-26 10:32:11.011419981 +0200
+++++ db-5.3.28/src/env/env_open.c	2017-06-26 10:32:46.893721233 +0200
++@@ -473,7 +473,7 @@
++ 	env->db_mode = mode == 0 ? DB_MODE_660 : mode;
++ 
++ 	/* Read the DB_CONFIG file. */
++-	if ((ret = __env_read_db_config(env)) != 0)
+++	if (env->db_home != NULL && (ret = __env_read_db_config(env)) != 0)
++ 		return (ret);
++ 
++ 	/*
+diff --git a/pkgs/development/libraries/db/db-4.8.nix b/pkgs/development/libraries/db/db-4.8.nix
+index bce91e5a9401..76e30e921ba1 100644
+--- a/pkgs/development/libraries/db/db-4.8.nix
++++ b/pkgs/development/libraries/db/db-4.8.nix
+@@ -3,7 +3,7 @@
+ import ./generic.nix (args // rec {
+   version = "4.8.30";
+   sha256 = "0ampbl2f0hb1nix195kz1syrqqxpmvnvnfvphambj7xjrl3iljg0";
+-  extraPatches = [ ./clang-4.8.patch ];
++  extraPatches = [ ./clang-4.8.patch ./CVE-2017-10140-4.8-cwd-db_config.patch ];
  
--  # For some reason librdf_redland sometimes refers to rasqal.h instead 
-+  # For some reason librdf_redland sometimes refers to rasqal.h instead
-   # of rasqal/rasqal.h
-   NIX_CFLAGS_COMPILE="-I${librdf_rasqal}/include/rasqal";
- 
+   drvArgs.hardeningDisable = [ "format" ];
+   drvArgs.doCheck = false;
+diff --git a/pkgs/development/libraries/db/db-5.3.nix b/pkgs/development/libraries/db/db-5.3.nix
+index 066eca4e63d8..7894e4c73262 100644
+--- a/pkgs/development/libraries/db/db-5.3.nix
++++ b/pkgs/development/libraries/db/db-5.3.nix
+@@ -3,5 +3,5 @@
+ import ./generic.nix (args // rec {
+   version = "5.3.28";
+   sha256 = "0a1n5hbl7027fbz5lm0vp0zzfp1hmxnz14wx3zl9563h83br5ag0";
+-  extraPatches = [ ./clang-5.3.patch ];
++  extraPatches = [ ./clang-5.3.patch ./CVE-2017-10140-cwd-db_config.patch ];
+ })
+diff --git a/pkgs/development/libraries/db/db-6.0.nix b/pkgs/development/libraries/db/db-6.0.nix
+index b7c5667b883e..bafca3bd52d2 100644
+--- a/pkgs/development/libraries/db/db-6.0.nix
++++ b/pkgs/development/libraries/db/db-6.0.nix
+@@ -4,5 +4,5 @@ import ./generic.nix (args // rec {
+   version = "6.0.20";
+   sha256 = "00r2aaglq625y8r9xd5vw2y070plp88f1mb2gbq3kqsl7128lsl0";
+   license = stdenv.lib.licenses.agpl3;
+-  extraPatches = [ ./clang-6.0.patch ];
++  extraPatches = [ ./clang-6.0.patch ./CVE-2017-10140-cwd-db_config.patch ];
+ })
+diff --git a/pkgs/development/libraries/db/db-6.2.nix b/pkgs/development/libraries/db/db-6.2.nix
+index f897e3744af1..96f7668aa903 100644
+--- a/pkgs/development/libraries/db/db-6.2.nix
++++ b/pkgs/development/libraries/db/db-6.2.nix
+@@ -4,5 +4,5 @@ import ./generic.nix (args // rec {
+   version = "6.2.23";
+   sha256 = "1isxx4jfmnh913jzhp8hhfngbk6dsg46f4kjpvvc56maj64jqqa7";
+   license = stdenv.lib.licenses.agpl3;
+-  extraPatches = [ ./clang-6.0.patch ];
++  extraPatches = [ ./clang-6.0.patch ./CVE-2017-10140-cwd-db_config.patch ];
+ })
