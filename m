@@ -1,34 +1,34 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] remove missing attribute 'lens-family-th_0_4_1_0'
-Date: Mon, 13 Nov 2017 10:58:38 +0000
-Message-ID: <31603.patch.03cce166e9c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] remove missing attribute 'cabal-helper_0_6_3_1'
+Date: Mon, 13 Nov 2017 10:58:39 +0000
+Message-ID: <31603.patch.587219b9b7b8@nixpkgs.nixlore.dev>
 In-Reply-To: <31603@nixpkgs.nixlore.dev>
 References: <31603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31603/commits/03cce166e9c0b7f45dafad27c02ea79498d240f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31603/commits/587219b9b7b841169a317074d658b59d8f5b61d7
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-$ nix-env -f '<nixpkgs>' -qaPA pkgs.haskell.packages.ghc7103 -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz
-error: attribute ‘lens-family-th_0_4_1_0’ missing, at /nix/store/l7kr5m1h1rp16fh7d1m47caj2yj6xz4m-master.tar.gz/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix:161:20
+$ nix-shell -p haskell.packages.ghc7103.ghc-mod -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz
+error: attribute ‘cabal-helper_0_6_3_1’ missing, at /nix/store/l7kr5m1h1rp16fh7d1m47caj2yj6xz4m-master.tar.gz/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix:211:53
 ---
  pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 3 ---
  1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-index d71d829bcb59..c2899d32026d 100644
+index c2899d32026d..1a9158fa6651 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-@@ -157,9 +157,6 @@ self: super: {
-   haddock-api = self.haddock-api_2_16_1;
-   haddock-library = self.haddock-library_1_2_1;
+@@ -204,9 +204,6 @@ self: super: {
+   # also tests require bytestring>=0.10.8.1
+   cereal = dontCheck (addBuildDepend super.cereal self.fail);
  
--  # lens-family-th >= 0.5.0.0 is GHC 8.0 only
--  lens-family-th = self.lens-family-th_0_4_1_0;
+-  # Moved out from common as no longer the case for GHC8
+-  ghc-mod = super.ghc-mod.override { cabal-helper = self.cabal-helper_0_6_3_1; };
 -
-   # The tests in vty-ui do not build, but vty-ui itself builds.
-   vty-ui = enableCabalFlag super.vty-ui "no-tests";
- 
+   # The test suite requires Cabal 1.24.x or later to compile.
+   comonad = dontCheck super.comonad;
+   semigroupoids = dontCheck super.semigroupoids;
