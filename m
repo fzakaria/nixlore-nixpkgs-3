@@ -1,35 +1,37 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] gitlab-module: fix hooks links for older repositories
-Date: Mon, 13 Nov 2017 04:21:48 +0000
-Message-ID: <31586.patch.aac85e1b7789@nixpkgs.nixlore.dev>
-In-Reply-To: <31586@nixpkgs.nixlore.dev>
-References: <31586@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] mysql55: 5.5.57 -> 5.5.58
+Date: Mon, 13 Nov 2017 04:21:49 +0000
+Message-ID: <31585.patch.31fe38ce100d@nixpkgs.nixlore.dev>
+In-Reply-To: <31585@nixpkgs.nixlore.dev>
+References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/aac85e1b77893c49c685339bb125291151e228d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/31fe38ce100d4289c12114e28f2bb928fa7c0516
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 414720709bd11d6919007fdb99e3036645f7eff2)
+(cherry picked from commit 61efe055e8f68615da96a449d27df1d3aa07fd72)
 ---
- nixos/modules/services/misc/gitlab.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/sql/mysql/5.5.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 14c184c3d685..1399a36ffeed 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -632,6 +632,11 @@ in {
-           touch "${cfg.statePath}/db-seeded"
-         fi
+diff --git a/pkgs/servers/sql/mysql/5.5.x.nix b/pkgs/servers/sql/mysql/5.5.x.nix
+index 6a85d956a0c2..28e7824cd423 100644
+--- a/pkgs/servers/sql/mysql/5.5.x.nix
++++ b/pkgs/servers/sql/mysql/5.5.x.nix
+@@ -5,11 +5,11 @@
  
-+        # The gitlab:shell:create_hooks task seems broken for fixing links
-+        # so we instead delete all the hooks and create them anew
-+        rm ${cfg.statePath}/repositories/**/*.git/hooks
-+        ${gitlab-rake}/bin/gitlab-rake gitlab:shell:create_hooks RAILS_ENV=production
-+
-         # Change permissions in the last step because some of the
-         # intermediary scripts like to create directories as root.
-         chown -R ${cfg.user}:${cfg.group} ${cfg.statePath}
+ stdenv.mkDerivation rec {
+   name = "mysql-${version}";
+-  version = "5.5.57";
++  version = "5.5.58";
+ 
+   src = fetchurl {
+     url = "mirror://mysql/MySQL-5.5/${name}.tar.gz";
+-    sha256 = "113kynpfj45fffr62xack2657pds8mkhsgg77zj94ksj3qrbvhn1";
++    sha256 = "1f890376ld1qapl038sjh2ialdizys3sj96vfn4mqmb1ybx14scv";
+   };
+ 
+   patches = if stdenv.isCygwin then [
