@@ -1,49 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] knot-dns: fix kdig +tls sending bad SNI
-Date: Mon, 13 Nov 2017 04:21:25 +0000
-Message-ID: <31585.patch.816741fccb1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] go: 1.8.4 -> 1.8.5
+Date: Mon, 13 Nov 2017 04:21:26 +0000
+Message-ID: <31585.patch.217832131fbf@nixpkgs.nixlore.dev>
 In-Reply-To: <31585@nixpkgs.nixlore.dev>
 References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/816741fccb1db8c6243cd29c3c46c0a98220f4b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/217832131fbf21e50e75eb6ffc10faa8ec9383c8
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8688a5198f474717ad8abc382827a945df76a28a)
-It's a tiny bugfix in the utility.
+(cherry picked from commit 1d1e0920d95af2127d92bfdc9650c673622a8eb0)
 ---
- pkgs/servers/dns/knot-dns/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/development/compilers/go/1.8.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index ae437d4c3adb..39efd2ce73de 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -15,11 +15,19 @@ stdenv.mkDerivation rec {
-     sha256 = "68e04961d0bf6ba193cb7ec658b295c4ff6e60b3754d64bcd77ebdcee0f283fd";
+diff --git a/pkgs/development/compilers/go/1.8.nix b/pkgs/development/compilers/go/1.8.nix
+index 838032c96984..538c20bac72a 100644
+--- a/pkgs/development/compilers/go/1.8.nix
++++ b/pkgs/development/compilers/go/1.8.nix
+@@ -25,13 +25,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "go-${version}";
+-  version = "1.8.4";
++  version = "1.8.5";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "go";
+     rev = "go${version}";
+-    sha256 = "0p0m63y39pja3fkj43sdq0qv8kqljkz7d58bf9jbw0rjw2c9ml4a";
++    sha256 = "1ab021l3v29ciaxp738cjpbkh1chlsl6928672q3i82anmdzn5m5";
    };
  
--  patches = [(fetchpatch { # remove for >= 2.6.1
--    name = "kdig-tls.patch";
--    url = "https://gitlab.labs.nic.cz/knot/knot-dns/commit/b72d5cd032795.diff";
--    sha256 = "0ig31rp82j49jh8n3s0dcf5abhh35mcp2k2wii7bh0c60ngb29k6";
--  })];
-+  patches = [
-+    # remove both for >= 2.6.1
-+    (fetchpatch {
-+      name = "kdig-tls.patch";
-+      url = "https://gitlab.labs.nic.cz/knot/knot-dns/commit/b72d5cd032795.diff";
-+      sha256 = "0ig31rp82j49jh8n3s0dcf5abhh35mcp2k2wii7bh0c60ngb29k6";
-+    })
-+    (fetchpatch {
-+      name = "kdig-tls-sni.patch";
-+      url = "https://gitlab.labs.nic.cz/knot/knot-dns/commit/2e94ccee671ec70e.diff";
-+      sha256 = "0psl6650v7g240i8w196v7zxy6j11d0aa6hm11b7vnaimjshgibv";
-+    })
-+  ];
- 
-   outputs = [ "bin" "out" "dev" ];
- 
+   # perl is used for testing go vet
