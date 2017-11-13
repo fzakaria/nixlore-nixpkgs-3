@@ -1,48 +1,32 @@
-From: "joncojonathan" <joncojonathan@gmail.com>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] deja-dup: 36.1 -> 36.3
-Date: Mon, 13 Nov 2017 04:22:49 +0000
-Message-ID: <31586.patch.3c44362ed301@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] geoclue2: fix typo
+Date: Mon, 13 Nov 2017 04:22:50 +0000
+Message-ID: <31586.patch.7ebcb648e871@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/3c44362ed301856ac0b177c98a562cb57dec963f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/7ebcb648e871f51963343e64e0bce5d90e7e5fec
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation for change: Latest version which includes some bug fixes.
-
-(cherry picked from commit c2709fe832bbaa714c6d97d7475a32ca34b1cc99)
+(cherry picked from commit d96b0ac7f78a5c2b676cc2b5f36a417021ad9188)
 ---
- pkgs/applications/backup/deja-dup/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/desktops/geoclue2.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
-index 4d3a9a385d64..c330aeb0092c 100644
---- a/pkgs/applications/backup/deja-dup/default.nix
-+++ b/pkgs/applications/backup/deja-dup/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+index 0e041fdbfbcf..c5a000d5c6a7 100644
+--- a/nixos/modules/services/desktops/geoclue2.nix
++++ b/nixos/modules/services/desktops/geoclue2.nix
+@@ -17,7 +17,7 @@ with lib;
+         default = false;
+         description = ''
+           Whether to enable GeoClue 2 daemon, a DBus service
+-          that provides location informationfor accessing.
++          that provides location information for accessing.
+         '';
+       };
  
- stdenv.mkDerivation rec {
-   name = "deja-dup-${version}";
--  version = "36.1";
-+  version = "36.3";
- 
-   src = fetchurl {
-     url = "https://launchpad.net/deja-dup/36/${version}/+download/deja-dup-${version}.tar.xz";
--    sha256 = "1s48k2sxrpwkzp37s4x7934lyg5194c47nv9ks15rksd5s0alnld";
-+    sha256 = "08pwybzp7ynfcf0vqxfc3p8ir4gnzcv4v4cq5bwidbff9crklhrc";
-   };
- 
-   patches = [
-@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = https://launchpad.net/deja-dup;
-     license = with licenses; gpl3;
--    maintainers = with maintainers; [ jtojnar ];
-+    maintainers = with maintainers; [ jtojnar joncojonathan ];
-     platforms = with platforms; linux;
-   };
- }
