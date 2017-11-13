@@ -1,37 +1,56 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] marp: 0.0.10 -> 0.0.11
-Date: Mon, 13 Nov 2017 04:22:38 +0000
-Message-ID: <31586.patch.f901cdc7d7db@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] dnsmasq nixos: make sure it always runs
+Date: Mon, 13 Nov 2017 04:22:39 +0000
+Message-ID: <31586.patch.863beebaa979@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/f901cdc7d7dbdcd39ff61f51712f7a2c32ecab81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/863beebaa97943599b78ba9096c5fd1ad2a42cf5
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a15cb742b9675c0d8e7932ff4cabfbaf467b7383)
----
- pkgs/applications/office/marp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+By default we only restart if the dnsmasq daemon fails but we introduce an
+option to always keep it running.
 
-diff --git a/pkgs/applications/office/marp/default.nix b/pkgs/applications/office/marp/default.nix
-index 0e53d58a083b..c5dc9198740f 100644
---- a/pkgs/applications/office/marp/default.nix
-+++ b/pkgs/applications/office/marp/default.nix
-@@ -2,11 +2,11 @@
+(cherry picked from commit 0034f9e52c581e2f3dc924c3ff73630fae555024)
+---
+ nixos/modules/services/networking/dnsmasq.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
+index fcf5aa5f175b..91a3e54474ac 100644
+--- a/nixos/modules/services/networking/dnsmasq.nix
++++ b/nixos/modules/services/networking/dnsmasq.nix
+@@ -55,6 +55,14 @@ in
+         '';
+       };
  
- stdenv.mkDerivation rec {
-   name = "marp-${version}";
--  version = "0.0.10";
-+  version = "0.0.11";
- 
-   src = fetchurl {
-     url = "https://github.com/yhatt/marp/releases/download/v${version}/${version}-Marp-linux-x64.tar.gz";
--    sha256 = "0x4qldbyvq88cs12znxv33bb0nxr3wxcwhyr97pkjrjc2cn7nphx";
-+    sha256 = "06kka6kxrj35w23n34in6ks3vax9arl756jg720jhfy14vavyk0f";
++      alwaysKeepRunning = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          If enabled, systemd will always respawn dnsmasq even if shut down manually. The default, disabled, will only restart it on error.
++        '';
++      };
++
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
+@@ -101,10 +109,12 @@ in
+           BusName = "uk.org.thekelleys.dnsmasq";
+           ExecStart = "${dnsmasq}/bin/dnsmasq -k --enable-dbus --user=dnsmasq -C ${dnsmasqConf}";
+           ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++          PrivateTmp = true;
++          ProtectSystem = true;
++          ProtectHome = true;
++          Restart = if cfg.alwaysKeepRunning then "always" else "on-failure";
+         };
+         restartTriggers = [ config.environment.etc.hosts.source ];
+     };
+-
    };
-   sourceRoot = ".";
- 
+-
+ }
