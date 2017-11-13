@@ -1,34 +1,38 @@
-From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] falkon: Disable parallel building
-Date: Mon, 13 Nov 2017 04:21:51 +0000
-Message-ID: <31586.patch.526d41e872d7@nixpkgs.nixlore.dev>
-In-Reply-To: <31586@nixpkgs.nixlore.dev>
-References: <31586@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] kanboard: 1.0.46 -> 1.0.48
+Date: Mon, 13 Nov 2017 04:21:52 +0000
+Message-ID: <31585.patch.f4d589f6ab34@nixpkgs.nixlore.dev>
+In-Reply-To: <31585@nixpkgs.nixlore.dev>
+References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/526d41e872d79e629a9289b57ee085718bb58ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/f4d589f6ab348de42fbe42699727a096baf11523
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/62778325
-(cherry picked from commit 28494e96f0193f888d294b185f2432a59e07fb91)
+(cherry picked from commit 3fa77a19efd1a0b2cfaaf064a428c421cf98d2d1)
 ---
- pkgs/applications/networking/browsers/falkon/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/kanboard/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/falkon/default.nix b/pkgs/applications/networking/browsers/falkon/default.nix
-index 715fefe17d83..b2067effb96c 100644
---- a/pkgs/applications/networking/browsers/falkon/default.nix
-+++ b/pkgs/applications/networking/browsers/falkon/default.nix
-@@ -31,7 +31,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/kanboard/default.nix b/pkgs/applications/misc/kanboard/default.nix
+index b37d12c362f5..7995c8875b82 100644
+--- a/pkgs/applications/misc/kanboard/default.nix
++++ b/pkgs/applications/misc/kanboard/default.nix
+@@ -2,11 +2,11 @@
  
-   nativeBuildInputs = [ cmake extra-cmake-modules pkgconfig qmake qttools ];
+ stdenv.mkDerivation rec {
+   name = "kanboard-${version}";
+-  version = "1.0.46";
++  version = "1.0.48";
  
--  enableParallelBuilding = true;
-+  # on 2.1.2: RCC: Error in 'autoscroll.qrc': Cannot find file 'locale/ar_SA.qm'
-+  enableParallelBuilding = false;
+   src = fetchzip {
+-    url = "https://kanboard.net/${name}.zip";
+-    sha256 = "00fzzijibj7x8pz8xwc601fcrzvdwz5fv45f2zzmbygl86khp82a";
++    url = "https://github.com/kanboard/kanboard/releases/download/v${version}/${name}.zip";
++    sha256 = "0ipyijlfcnfqlz9n20wcnaf9pw404a675x404pm9h2n4ld8x6m5v";
+   };
  
-   meta = with stdenv.lib; {
-     description = "QtWebEngine based cross-platform web browser";
+   dontBuild = true;
