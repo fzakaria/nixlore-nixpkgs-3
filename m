@@ -1,35 +1,37 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] emacs: fix cn-outline error
-Date: Mon, 13 Nov 2017 00:46:16 +0000
-Message-ID: <31579.patch.90ae8bc1a8e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] font-lock-plus: fix eval
+Date: Mon, 13 Nov 2017 00:46:17 +0000
+Message-ID: <31579.patch.4ad86c5f9676@nixpkgs.nixlore.dev>
 In-Reply-To: <31579@nixpkgs.nixlore.dev>
 References: <31579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31579/commits/90ae8bc1a8e5164c1e878cbab83e59a798fdd579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31579/commits/4ad86c5f9676caf20ff0d65880cd6f637fe59fa1
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cn-outline is no longer in melpa so markBroken is not needed anymore
-
-Fixes #31510
 ---
- pkgs/applications/editors/emacs-modes/melpa-packages.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ .../editors/emacs-modes/font-lock-plus/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index 60cbf486777b..a13093d964e8 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -50,9 +50,6 @@ self:
-       # upstream issue: missing package version
-       cmake-mode = markBroken (dontConfigure super.cmake-mode);
+diff --git a/pkgs/applications/editors/emacs-modes/font-lock-plus/default.nix b/pkgs/applications/editors/emacs-modes/font-lock-plus/default.nix
+index ce4010c98811..7b7004b72f30 100644
+--- a/pkgs/applications/editors/emacs-modes/font-lock-plus/default.nix
++++ b/pkgs/applications/editors/emacs-modes/font-lock-plus/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, melpaBuild }:
++{ fetchurl, lib, stdenv, melpaBuild }:
  
--      # upstream issue: missing file header
--      cn-outline = markBroken super.cn-outline;
--
-       # upstream issue: missing file header
-       connection = markBroken super.connection;
+ melpaBuild {
+   pname = "font-lock-plus";
+@@ -16,7 +16,7 @@ melpaBuild {
+     name = "font-lock-plus";
+   };
  
+-  meta = with stdenv.lib; {
++  meta = {
+     homepage = "https://melpa.org/#/font-lock+";
+     license = lib.licenses.gpl2Plus;
+   };
