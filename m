@@ -1,15 +1,38 @@
-From: "jascase901" <jascase901@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_024/100]_Merge_pull_request_#30726_from_LumiGuide/releas?= =?utf-8?q?e-17.09-ghcjsHEAD-shim=E2=80=A6?=
-Date: Mon, 13 Nov 2017 04:22:09 +0000
-Message-ID: <31586.patch.a811d24a56c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] ammonite: 1.0.2 -> 1.0.3
+Date: Mon, 13 Nov 2017 04:22:10 +0000
+Message-ID: <31586.patch.7360d54b2685@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/a811d24a56c9351eb9f9b1e07d6fa18452b70337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/7360d54b2685adf2aebc44f53733c79227cc0494
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a811d24a56c9351eb9f9b1e07d6fa18452b70337 is a merge and has no patch of its own.]
+(cherry picked from commit e2e5979a1e2124157677e67e6a3eec11fccf30c5)
+---
+ pkgs/development/tools/ammonite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
+index 46a213f219df..f0a9837ce481 100644
+--- a/pkgs/development/tools/ammonite/default.nix
++++ b/pkgs/development/tools/ammonite/default.nix
+@@ -5,12 +5,12 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "ammonite-${version}";
+-  version = "1.0.2";
++  version = "1.0.3";
+   scalaVersion = "2.12";
+ 
+   src = fetchurl {
+     url = "https://github.com/lihaoyi/Ammonite/releases/download/${version}/${scalaVersion}-${version}";
+-    sha256 = "11xn84q947qrf0p2p37pyx9nphl6542jbdan3mjcmdi4p29qgds8";
++    sha256 = "0pa60fy5skx781hwspaskisv8zx0sfddkvprgmwkhfdpz892srwm";
+   };
+ 
+   propagatedBuildInputs = [ jre ] ;
