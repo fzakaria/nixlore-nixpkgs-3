@@ -1,36 +1,40 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] gpodder: build XDG files
-Date: Mon, 13 Nov 2017 04:21:22 +0000
-Message-ID: <31585.patch.91375ce951db@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] cockroachdb: enable build on darwin
+Date: Mon, 13 Nov 2017 04:21:23 +0000
+Message-ID: <31585.patch.48cde0180d67@nixpkgs.nixlore.dev>
 In-Reply-To: <31585@nixpkgs.nixlore.dev>
 References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/91375ce951db616711a7f23e9d1724dedf793cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/48cde0180d6799653d6589c3fb372ea5741c1044
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit cf84d2ff788ed0eba50d95a33b586e84b4a2b2e8)
 ---
- pkgs/applications/audio/gpodder/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/servers/sql/cockroachdb/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/gpodder/default.nix b/pkgs/applications/audio/gpodder/default.nix
-index f49962450a09..3d074bf1e19e 100644
---- a/pkgs/applications/audio/gpodder/default.nix
-+++ b/pkgs/applications/audio/gpodder/default.nix
-@@ -51,6 +51,13 @@ python2Packages.buildPythonApplication rec {
-     feedparser dbus-python mygpoclient pygtk eyeD3 podcastparser html5lib
-   ] ++ stdenv.lib.optional ipodSupport libgpod;
+diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
+index a6442b976473..50cccd837aed 100644
+--- a/pkgs/servers/sql/cockroachdb/default.nix
++++ b/pkgs/servers/sql/cockroachdb/default.nix
+@@ -34,11 +34,15 @@ buildGoPackage rec {
+       mv cockroach.bash $out/share/bash-completion/completions
+     '';
  
-+  preBuild = ''
-+    make PREFIX="$out" \
-+      share/applications/gpodder-url-handler.desktop \
-+      share/applications/gpodder.desktop \
-+      share/dbus-1/services/org.gpodder.service
++  preFixup = stdenv.lib.optionalString stdenv.isDarwin ''
++    install_name_tool -delete_rpath $out/lib $bin/bin/cockroach
 +  '';
 +
-   checkPhase = ''
-     LC_ALL=C python -m gpodder.unittests
-   '';
+   meta = with stdenv.lib; {
+     homepage = https://www.cockroachlabs.com;
+     description = "A scalable, survivable, strongly-consistent SQL database";
+     license = licenses.asl20;
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
+     maintainers = [ maintainers.rushmorem ];
+   };
+ }
