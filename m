@@ -1,15 +1,15 @@
-From: "volhovm" <volhovm@users.noreply.github.com>
+From: "casey" <casey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hmatrix: broken libgfortran linkage
-Date: Mon, 13 Nov 2017 14:46:14 +0000
-Message-ID: <30867.c343940648@nixpkgs.nixlore.dev>
-In-Reply-To: <30867@nixpkgs.nixlore.dev>
-References: <30867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: remove $out/bin/__pycache__ in fixup phase
+Date: Mon, 13 Nov 2017 22:27:36 +0000
+Message-ID: <30915.c344080337@nixpkgs.nixlore.dev>
+In-Reply-To: <30915@nixpkgs.nixlore.dev>
+References: <30915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30867#issuecomment-343940648
-X-GitHub-Login: volhovm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30915#issuecomment-344080337
+X-GitHub-Login: casey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I experience the same problem using `stack/nix` setup. My project is minimal, it depends on `base` and `hmatrix` only and doesn't contain any (almost) logic at all. Though `stack build` works, but `stack ghci` fails with the same as PR author had shared. Adding `gfortran` to `packages` section of `stack.yaml` doesn't help.
+Unfortunately I'm going traveling for a few months, and my nix box is now languishing in a self-storage unit, so I won't be able to work on this until I get back. I'm going to close it. Hopefully I get a chance to re-open it, or some kind soul will be able to pick it up before I get the chance.
