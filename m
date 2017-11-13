@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pam_ssh_agent_auth allowing users to define own ssh pubkey
-Date: Mon, 13 Nov 2017 16:17:01 +0000
-Message-ID: <31611.c343970678@nixpkgs.nixlore.dev>
-In-Reply-To: <31611@nixpkgs.nixlore.dev>
-References: <31611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin: fixup bootstrap tools
+Date: Mon, 13 Nov 2017 16:33:26 +0000
+Message-ID: <31577.c343976441@nixpkgs.nixlore.dev>
+In-Reply-To: <31577@nixpkgs.nixlore.dev>
+References: <31577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31611#issuecomment-343970678
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31577#issuecomment-343976441
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will give you whatever permissions your user can receive via `sudo`.
+huh that's weird
