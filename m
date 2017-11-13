@@ -1,35 +1,34 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] i2p: 0.9.30 -> 0.9.31
+Subject: [PATCH 010/100] souffle: Disable parallel building
 Date: Mon, 13 Nov 2017 04:21:55 +0000
-Message-ID: <31585.patch.4cb0f3ad5eea@nixpkgs.nixlore.dev>
-In-Reply-To: <31585@nixpkgs.nixlore.dev>
-References: <31585@nixpkgs.nixlore.dev>
+Message-ID: <31586.patch.7c4c71a8be57@nixpkgs.nixlore.dev>
+In-Reply-To: <31586@nixpkgs.nixlore.dev>
+References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/4cb0f3ad5eea9e5df92f8f67d4fc28617a40d9da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/7c4c71a8be57964bdd5a17b17139482f5451043e
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://hydra.nixos.org/build/62750790
+(cherry picked from commit 917bd0bfbc52f548e306fd4adf8e8459cd5203ea)
 ---
- pkgs/tools/networking/i2p/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/souffle/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/i2p/default.nix b/pkgs/tools/networking/i2p/default.nix
-index e13ada5994cd..cf26ec61139b 100644
---- a/pkgs/tools/networking/i2p/default.nix
-+++ b/pkgs/tools/networking/i2p/default.nix
-@@ -27,10 +27,10 @@ let wrapper = stdenv.mkDerivation rec {
- in
+diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
+index 217b2aecd334..c56ea8cc6495 100644
+--- a/pkgs/development/compilers/souffle/default.nix
++++ b/pkgs/development/compilers/souffle/default.nix
+@@ -29,7 +29,8 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  name = "i2p-0.9.30";
-+  name = "i2p-0.9.31";
-   src = fetchurl {
-     url = "https://github.com/i2p/i2p.i2p/archive/${name}.tar.gz";
--    sha256 = "03hrirmah3ba9ygql487jy233nsxkfjyz82mmyppazi0mcgiass1";
-+    sha256 = "1v2my5jqcj8zidxij34h0lpa533rr6ianzz8yld01sxi6gg41w28";
-   };
-   buildInputs = [ jdk ant gettext which ];
-   patches = [ ./i2p.patch ];
+   preConfigure = "./bootstrap";
+ 
+-  enableParallelBuilding = true;
++  # in 1.0.0: parser.hh:40:0: error: unterminated #ifndef
++  enableParallelBuilding = false;
+ 
+   # See https://github.com/souffle-lang/souffle/issues/176
+   hardeningDisable = [ "fortify" ];
