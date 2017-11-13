@@ -1,17 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glog: 0.3.4 -> 0.3.5
-Date: Mon, 13 Nov 2017 08:04:37 +0000
-Message-ID: <31559.r76018650@nixpkgs.nixlore.dev>
-In-Reply-To: <31559@nixpkgs.nixlore.dev>
-References: <31559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttwatch: 2017-09-26 -> 2017-10-31
+Date: Mon, 13 Nov 2017 08:17:06 +0000
+Message-ID: <31580.merged.1510561026@nixpkgs.nixlore.dev>
+In-Reply-To: <31580@nixpkgs.nixlore.dev>
+References: <31580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31559#pullrequestreview-76018650
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31580
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Merged into master as 0099f69fc96c7817d44b9c433fe5c774ee20c5cb.
