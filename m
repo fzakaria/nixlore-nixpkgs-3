@@ -1,41 +1,46 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] git: 2.14.2 -> 2.14.3
-Date: Mon, 13 Nov 2017 04:22:03 +0000
-Message-ID: <31586.patch.36a5e18facc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] gogland: fix debugger
+Date: Mon, 13 Nov 2017 04:22:04 +0000
+Message-ID: <31586.patch.6d0fbcfc993d@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/36a5e18facc8f802f6edade9da0b6650a331533d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/6d0fbcfc993d4b440a05468f60680195f9552278
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 124e462455bd2d980fde2461b41fabdb9387b3d1)
+(cherry picked from commit 7b3a61af73fad347d52af7f950cddf6ca36fdcdb)
 ---
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/jetbrains/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 51f523305d18..b3c642de9b25 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -13,7 +13,7 @@
- }:
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index b18b27d9c2cc..41ad3164d6a6 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -78,7 +78,7 @@ let
+     });
  
- let
--  version = "2.14.2";
-+  version = "2.14.3";
-   svn = subversionClient.override { perlBindings = true; };
- in
+   buildGogland = { name, version, src, license, description, wmClass, update-channel }:
+-    (mkJetBrainsProduct {
++    lib.overrideDerivation (mkJetBrainsProduct {
+       inherit name version src wmClass jdk;
+       product = "Gogland";
+       meta = with stdenv.lib; {
+@@ -93,6 +93,13 @@ let
+         maintainers = [ maintainers.miltador ];
+         platforms = platforms.linux;
+       };
++    }) (attrs: {
++      postFixup = (attrs.postFixup or "") + ''
++        interp="$(cat $NIX_CC/nix-support/dynamic-linker)"
++        patchelf --set-interpreter $interp $out/gogland*/plugins/intellij-go-plugin/lib/dlv/linux/dlv
++
++        chmod +x $out/gogland*/plugins/intellij-go-plugin/lib/dlv/linux/dlv
++      '';
+     });
  
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "18f70gfzwqd210806hmf94blcd7yv5h9ka6xqkpd2jhijqwp5sah";
-+    sha256 = "078m0za5gyzcah5iaxdwx663yvdp8byvjc8rpzjzcrr4sl6rcc2k";
-   };
- 
-   hardeningDisable = [ "format" ];
+   buildIdea = { name, version, src, license, description, wmClass, update-channel }:
