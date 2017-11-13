@@ -1,10 +1,12 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "Russell O'Connor" <roconnor@theorem.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcoin: 0.5.0.1 -> 0.5.1
-Date: Mon, 13 Nov 2017 20:38:32 +0000
-Message-ID: <31623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcoin: 0.5.0.1 -> 0.5.1
+Date: Mon, 13 Nov 2017 20:38:33 +0000
+Message-ID: <31623.patch.a47a93fa74d9@nixpkgs.nixlore.dev>
+In-Reply-To: <31623@nixpkgs.nixlore.dev>
+References: <31623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31623/commits/a47a93fa74d9c1cb7937db982c1269d7139b76df
 X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,67 @@ I have also updated the dependencies for bitcoin:
 * qt4 is updated to qt5
 * miniupnpc 1 is updated to miniupnpc 2
 * zeromq dependency has been added to enable ZeroMQ support.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/bitcoin.nix | 20 ++++++++++++--------
+ pkgs/applications/altcoins/default.nix |  6 +++---
+ 2 files changed, 15 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31623
-base-commit: ee067a67bd27e4749f8b35814da42ceb923f8eec
+diff --git a/pkgs/applications/altcoins/bitcoin.nix b/pkgs/applications/altcoins/bitcoin.nix
+index 23c9ffe3a09c..63c45b3ba07f 100644
+--- a/pkgs/applications/altcoins/bitcoin.nix
++++ b/pkgs/applications/altcoins/bitcoin.nix
+@@ -1,25 +1,29 @@
+-{ stdenv, fetchurl, pkgconfig, autoreconfHook, openssl, db48, boost
+-, zlib, miniupnpc, qt4, utillinux, protobuf, qrencode, libevent
++{ stdenv, fetchurl, pkgconfig, autoreconfHook, openssl, db48, boost, zeromq
++, zlib, miniupnpc, qtbase ? null, qttools ? null, utillinux, protobuf, qrencode, libevent
+ , withGui }:
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec{
+   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-" + version;
+-  version = "0.15.0.1";
++  version = "0.15.1";
+ 
+   src = fetchurl {
+-    url = "https://bitcoin.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz";
+-    sha256 = "16si3skhm6jhw1pkniv2b9y1kkdhjmhj392palphir0qc1srwzmm";
++    urls = [ "https://bitcoincore.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
++             "https://bitcoin.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
++           ];
++    sha256 = "1d22fgwdcn343kd95lh389hj417zwbmnhi29cij8n7wc0nz2vpil";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+-  buildInputs = [ openssl db48 boost zlib
++  buildInputs = [ openssl db48 boost zlib zeromq
+                   miniupnpc protobuf libevent]
+                   ++ optionals stdenv.isLinux [ utillinux ]
+-                  ++ optionals withGui [ qt4 qrencode ];
++                  ++ optionals withGui [ qtbase qttools qrencode ];
+ 
+   configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
+-                     ++ optionals withGui [ "--with-gui=qt4" ];
++                     ++ optionals withGui [ "--with-gui=qt5"
++                                            "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
++                                          ];
+ 
+   meta = {
+     description = "Peer-to-peer electronic cash system";
+diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+index 1a21efc32322..bccb6a34e8e3 100644
+--- a/pkgs/applications/altcoins/default.nix
++++ b/pkgs/applications/altcoins/default.nix
+@@ -1,9 +1,9 @@
+-{ callPackage, boost155, boost162, openssl_1_1_0, haskellPackages, darwin, libsForQt5 }:
++{ callPackage, boost155, boost162, openssl_1_1_0, haskellPackages, darwin, libsForQt5, miniupnpc_2 }:
+ 
+ rec {
+ 
+-  bitcoin  = callPackage ./bitcoin.nix { withGui = true; };
+-  bitcoind = callPackage ./bitcoin.nix { withGui = false; };
++  bitcoin  = libsForQt5.callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = true; };
++  bitcoind = callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = false; };
+ 
+   bitcoin-abc  = libsForQt5.callPackage ./bitcoin-abc.nix { withGui = true; };
+   bitcoind-abc = callPackage ./bitcoin-abc.nix { withGui = false; };
