@@ -1,32 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfbview: remove mujs and no-longer-necessary patch
-Date: Mon, 13 Nov 2017 22:07:39 +0000
-Message-ID: <31629.r76266945@nixpkgs.nixlore.dev>
-In-Reply-To: <31629@nixpkgs.nixlore.dev>
-References: <31629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.9.5 -> 1.9.7
+Date: Mon, 13 Nov 2017 22:08:15 +0000
+Message-ID: <31632.r76267098@nixpkgs.nixlore.dev>
+In-Reply-To: <31632@nixpkgs.nixlore.dev>
+References: <31632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31629#pullrequestreview-76266945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31632#pullrequestreview-76267098
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Success for system: x86_64-linux
+Failure for system: x86_64-linux
 
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9xwf10di373bzzjvb6xbn96qwjlyd6g9-jfbview-0.5.4
-shrinking /nix/store/9xwf10di373bzzjvb6xbn96qwjlyd6g9-jfbview-0.5.4/bin/jpdfgrep
-shrinking /nix/store/9xwf10di373bzzjvb6xbn96qwjlyd6g9-jfbview-0.5.4/bin/jfbview
-shrinking /nix/store/9xwf10di373bzzjvb6xbn96qwjlyd6g9-jfbview-0.5.4/bin/jpdfcat
-stripping (with flags -S) in /nix/store/9xwf10di373bzzjvb6xbn96qwjlyd6g9-jfbview-0.5.4/bin 
-patching script interpreter paths in /nix/store/9xwf10di373bzzjvb6xbn96qwjlyd6g9-jfbview-0.5.4
-checking for references to /tmp/nix-build-jfbview-0.5.4.drv-0 in /nix/store/9xwf10di373bzzjvb6xbn96qwjlyd6g9-jfbview-0.5.4...
-/nix/store/9xwf10di373bzzjvb6xbn96qwjlyd6g9-jfbview-0.5.4
-```
+error: Package ‘plex-1.9.7.4441’ in /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/31632/pkgs/servers/plex/default.nix:78 has an unfree license (‘unfree’), refusing to evaluate.
 
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
