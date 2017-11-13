@@ -1,31 +1,44 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] webkitgtk: fix evaluation
-Date: Mon, 13 Nov 2017 04:20:51 +0000
-Message-ID: <31585.patch.4ed502884753@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] Merge #30729: freeimage: apply security patches
+Date: Mon, 13 Nov 2017 04:20:52 +0000
+Message-ID: <31585.patch.ceedd42193ae@nixpkgs.nixlore.dev>
 In-Reply-To: <31585@nixpkgs.nixlore.dev>
 References: <31585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/4ed502884753a2a319bbc5d795c77378b552e3c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/ceedd42193aea1399da21829a47a8bff915557d6
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0bb7a1b82ac8d5597619eabcb43ec4f12eb457f4)
+(cherry picked from commit dc240d20696aeb26198aa744bc99cde5bc5cf69b)
+They're relatively simple patches, used by Debian.
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/libraries/freeimage/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ca33639e579..95cc7b6cde54 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17105,7 +17105,6 @@ with pkgs;
-     gconf = gnome2.GConf;
-     inherit (gnome2) libglade scrollkeeper;
-     gtkhtml = gnome2.gtkhtml4;
--    webkitgtk = webkitgtk217x;
-     python = python27;
+diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
+index 6ee7670fc296..157f9f3936ec 100644
+--- a/pkgs/development/libraries/freeimage/default.nix
++++ b/pkgs/development/libraries/freeimage/default.nix
+@@ -8,6 +8,19 @@ stdenv.mkDerivation {
+     sha256 = "12bz57asdcfsz3zr9i9nska0fb6h3z2aizy412qjqkixkginbz7v";
    };
  
++  patches = let
++    patchURL = https://anonscm.debian.org/cgit/debian-science/packages/freeimage.git/plain/debian/patches;
++  in [
++    (fetchurl {
++      url = patchURL + "/Fix-CVE-2015-0852.patch";
++      sha256 = "1vxdck4i5qi5j6i3cjja0gfy79mmbf0lq2qdrnqdsl4kclbvw2c8";
++    })
++    (fetchurl {
++      url = patchURL + "/Fix-CVE-2016-5684.patch";
++      sha256 = "14ffgqbnwg28r6sjvm3z89zbnnm9ghbc81hdhrzxlyk3vwvd6cw3";
++    })
++  ];
++
+   buildInputs = [ unzip ] ++ stdenv.lib.optional stdenv.isDarwin darwin.cctools;
+ 
+   prePatch = if stdenv.isDarwin
