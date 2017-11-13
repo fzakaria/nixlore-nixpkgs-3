@@ -1,17 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] travis: disable for pull requests
-Date: Mon, 13 Nov 2017 14:08:50 +0000
-Message-ID: <31605.c343929273@nixpkgs.nixlore.dev>
-In-Reply-To: <31605@nixpkgs.nixlore.dev>
-References: <31605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: support for native messaging hosts in wrapper
+Date: Mon, 13 Nov 2017 14:17:17 +0000
+Message-ID: <31572.c343931678@nixpkgs.nixlore.dev>
+In-Reply-To: <31572@nixpkgs.nixlore.dev>
+References: <31572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31605#issuecomment-343929273
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31572#issuecomment-343931678
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with this too.
-Travis jobs provided _some_ level of information _sometimes_ in the past but was not to be trusted entirely and now we get those informations from the different Borg checks.
-And we can still run a `nox-review` on our own for the big PRs.
+Here is a WIP FF57 branch (without this PR): https://github.com/taku0/nixpkgs/tree/firefox-bin-57.0
