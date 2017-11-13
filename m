@@ -1,13 +1,13 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fdupes: 20150902 -> 1.6.1
-Date: Sun, 12 Nov 2017 23:58:16 +0000
-Message-ID: <31576.rc150429659@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2017 00:06:03 +0000
+Message-ID: <31576.rc150429915@nixpkgs.nixlore.dev>
 In-Reply-To: <31576.rc150427743@nixpkgs.nixlore.dev>
 References: <31576@nixpkgs.nixlore.dev> <31576.rc150427743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31576#discussion_r150429659
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31576#discussion_r150429915
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      * turn all the files in a set into hardlinks.
 > +      <literal>fdupes</literal> searches the given path for duplicate files.
 
-My mistake then. Will remove.
+No problem. When I first saw it in axoloti I though it was just a mistake, but when I saw you use it I suspected that you knew why it's useful.
