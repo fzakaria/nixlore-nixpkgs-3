@@ -1,15 +1,16 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix hydra on release-17.09 by upgrading: 2017-09-14 -> 2017-10-26
-Date: Mon, 13 Nov 2017 21:35:35 +0000
-Message-ID: <31620.c344066262@nixpkgs.nixlore.dev>
-In-Reply-To: <31620@nixpkgs.nixlore.dev>
-References: <31620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] braincurses: init at 1.1.0
+Date: Mon, 13 Nov 2017 21:36:20 +0000
+Message-ID: <31562.c344066457@nixpkgs.nixlore.dev>
+In-Reply-To: <31562@nixpkgs.nixlore.dev>
+References: <31562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31620#issuecomment-344066262
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31562#issuecomment-344066457
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej TIL about `cherry-pick -x`. Thanks.
+@GrahamcOfBorg build braincurses
+(I just wanna know if it builds on Darwin too)
