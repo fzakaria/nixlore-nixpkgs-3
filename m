@@ -1,36 +1,27 @@
-From: "infernalknight" <infernal.knight666@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] viber: 6.5.5.1481 -> 7.0.0.1035
-Date: Mon, 13 Nov 2017 22:13:31 +0000
-Message-ID: <31633.patch.0dfe582c5e22@nixpkgs.nixlore.dev>
-In-Reply-To: <31633@nixpkgs.nixlore.dev>
-References: <31633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: init at 0.9.0.2017-11-09
+Date: Mon, 13 Nov 2017 22:16:52 +0000
+Message-ID: <31626.rc150682488@nixpkgs.nixlore.dev>
+In-Reply-To: <31626.patch.898090f25b34@nixpkgs.nixlore.dev>
+References: <31626@nixpkgs.nixlore.dev> <31626.patch.898090f25b34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31633/commits/0dfe582c5e22e1235d963d0c5708d8e824a64c97
-X-GitHub-Login: InfernalKnight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31626#discussion_r150682488
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/viber/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  cargoSha256 = "1197hp6d4z14j0r22bvw9ly294li0ivg6yfql4lgi27hbvzag71h";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Very resource-friendly and feature-rich replacement for i3status, written in Rust";
+> +    homepage = https://github.com/greshake/i3status-rust;
+> +    license = licenses.gpl3;
+> +    maintainers = [ maintainers.tailhook ];
 
-diff --git a/pkgs/applications/networking/instant-messengers/viber/default.nix b/pkgs/applications/networking/instant-messengers/viber/default.nix
-index 71d1bccc2b1d..d7e960d2329e 100644
---- a/pkgs/applications/networking/instant-messengers/viber/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/viber/default.nix
-@@ -7,11 +7,11 @@ assert stdenv.system == "x86_64-linux";
- 
- stdenv.mkDerivation rec {
-   name = "viber-${version}";
--  version = "6.5.5.1481";
-+  version = "7.0.0.1035";
- 
-   src = fetchurl {
-     url = "http://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
--    sha256 = "0gvpaprfki04x66ga2ljksspdxd4cz455h92a7i2dnd69w1kik5s";
-+    sha256 = "06mp2wvqx4y6rd5gs2mh442qcykjrrvwnkhlpx0lara331i2p0lj";
-   };
- 
-   buildInputs = [ dpkg makeWrapper ];
+Are you volunteering @tailhook as the maintainer? Generally we'd ask you add yourself to the maintainer list (in lib/maintainers.nix) and put your own name here :)
