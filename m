@@ -1,31 +1,32 @@
-From: "Moritz Kiefer" <moritz.kiefer@purelyfunctional.org>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] ghcjsHEAD: bump ghcjs shims
-Date: Mon, 13 Nov 2017 04:22:07 +0000
-Message-ID: <31586.patch.9b3ae2ecb47f@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] haskell: ghcjs packages: fix build of fail
+Date: Mon, 13 Nov 2017 04:22:08 +0000
+Message-ID: <31586.patch.770e70817e6a@nixpkgs.nixlore.dev>
 In-Reply-To: <31586@nixpkgs.nixlore.dev>
 References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/9b3ae2ecb47f845a89d98d451c48759bcdacddb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/770e70817e6a6fa27fb1dc51b8510437ab7e11fe
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghcjs/head_shims.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghcjs.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/compilers/ghcjs/head_shims.nix b/pkgs/development/compilers/ghcjs/head_shims.nix
-index 68b03d057397..a9a7f8d45e27 100644
---- a/pkgs/development/compilers/ghcjs/head_shims.nix
-+++ b/pkgs/development/compilers/ghcjs/head_shims.nix
-@@ -2,6 +2,6 @@
- fetchFromGitHub {
-   owner = "ghcjs";
-   repo = "shims";
--  rev = "f67394c559ac921a768b12f141499119563b8bf3";
--  sha256 = "1lz86qmkxkfch1yk9a62admw7jsd34sqcrskgpq28hbhjpgzf1lv";
-+  rev = "85395dce971e23a39e5f93af4ed139ca36d4e448";
-+  sha256 = "1kqgik75jx681s1kjx1s7dryigr3m940c3zb9vy0r3psxrw6sf2g";
- }
+diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+index 0f17f5ce707b..bd35c1cb3ae2 100644
+--- a/pkgs/development/haskell-modules/configuration-ghcjs.nix
++++ b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+@@ -68,6 +68,9 @@ self: super:
+ 
+ ## OTHER PACKAGES
+ 
++  # haddock throws the error: No input file(s).
++  fail = dontHaddock super.fail;
++
+   cereal = addBuildDepend super.cereal [ self.fail ];
+ 
+   entropy = overrideCabal super.entropy (old: {
