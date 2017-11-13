@@ -1,15 +1,15 @@
 From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: Switch dependency to beautifulsoup-3
-Date: Mon, 13 Nov 2017 02:46:53 +0000
-Message-ID: <31581.c343795371@nixpkgs.nixlore.dev>
-In-Reply-To: <31581@nixpkgs.nixlore.dev>
-References: <31581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttwatch: 2017-09-26 -> 2017-10-31
+Date: Mon, 13 Nov 2017 02:48:17 +0000
+Message-ID: <31580.c343795550@nixpkgs.nixlore.dev>
+In-Reply-To: <31580@nixpkgs.nixlore.dev>
+References: <31580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31581#issuecomment-343795371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31580#issuecomment-343795550
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requesting review from @FRidh we typically don't keep multiple versions of python packages around, but if it's required for this one, he'd know if this is the right way to do it.
+@GrahamcOfBorg build ttwatch
