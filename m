@@ -1,44 +1,32 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra: 2017-09-14 -> 2017-10-26
-Date: Mon, 13 Nov 2017 19:31:39 +0000
-Message-ID: <31620.patch.d82afbe90e1b@nixpkgs.nixlore.dev>
-In-Reply-To: <31620@nixpkgs.nixlore.dev>
-References: <31620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Libbsd update Darwin patch
+Date: Mon, 13 Nov 2017 19:31:41 +0000
+Message-ID: <31589.r76221668@nixpkgs.nixlore.dev>
+In-Reply-To: <31589@nixpkgs.nixlore.dev>
+References: <31589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31620/commits/d82afbe90e1b2fe5dc581aada991ef75222fe108
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31589#pullrequestreview-76221668
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build with the current nixUnstable.
+Approved.
 
-(cherry picked from commit 286faa28341e53a8152e5170f8c57b26ea66378b)
----
- pkgs/development/tools/misc/hydra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success for system: x86_64-darwin
 
-diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
-index 2ac7ef4593c1..e8ebc617d198 100644
---- a/pkgs/development/tools/misc/hydra/default.nix
-+++ b/pkgs/development/tools/misc/hydra/default.nix
-@@ -62,15 +62,15 @@ let
-   };
- in releaseTools.nixBuild rec {
-   name = "hydra-${version}";
--  version = "2017-09-14";
-+  version = "2017-10-26";
- 
-   inherit stdenv;
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "hydra";
--    rev = "b828224fee451ad26e87cfe4eeb9c0704ee1062b";
--    sha256 = "05xv10ldsa1rahxbbgh5kwvl1dv4yvc8idczpifgb55fgqj8zazm";
-+    rev = "2cdc84f34f4de647dd89c5ef503782a3a48ff623";
-+    sha256 = "1gcp22ldyc914aik4yhlzy60ym7z8513pvp0ag5637j44nz0rf7h";
-   };
- 
-   buildInputs =
+```
+copying 6 paths...
+copying path '/nix/store/1kagw3abycffjwvfvsmnjj6a0lbx53jj-automake-1.15.1' to 'ssh://mac1'...
+copying path '/nix/store/4a5285fpyxzkydyfw9fq3nkammv8k6f8-libtool-2.4.6' to 'ssh://mac1'...
+copying path '/nix/store/h29kwr7n174kzhxjyx67c8pn7xznk607-libbsd-0.8.6.tar.xz' to 'ssh://mac1'...
+copying path '/nix/store/73yig4bb3yfvyfcl132ra5yha6h77qkk-autoconf-2.69' to 'ssh://mac1'...
+copying path '/nix/store/x12pj9za73n0dpnbs0dy9rf5106bvdqf-darwin.patch' to 'ssh://mac1'...
+copying path '/nix/store/596k55p8g41kmhd4x93vp9zdi98223yl-hook' to 'ssh://mac1'...
+copying 1 paths...
+copying path '/nix/store/iaz8qn1jxj6li04vzwi8p7z0k7xb8fny-libbsd-0.8.6' from 'ssh://mac1'...
+/nix/store/iaz8qn1jxj6li04vzwi8p7z0k7xb8fny-libbsd-0.8.6
+```
+
+Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
