@@ -1,17 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spl: Broken with 4.14 kernels
-Date: Mon, 13 Nov 2017 18:10:55 +0000
-Message-ID: <31615.c344007092@nixpkgs.nixlore.dev>
-In-Reply-To: <31615@nixpkgs.nixlore.dev>
-References: <31615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt59: darwin compatibility
+Date: Mon, 13 Nov 2017 18:22:20 +0000
+Message-ID: <31570.rc150622730@nixpkgs.nixlore.dev>
+In-Reply-To: <31570.patch.f260946fb189@nixpkgs.nixlore.dev>
+References: <31570@nixpkgs.nixlore.dev> <31570.patch.f260946fb189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31615#issuecomment-344007092
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31570#discussion_r150622730
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 It builds fine but errors out with an "unresolved symbol" error message when you are actually trying to use it.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+> @@ -135,10 +135,15 @@ stdenv.mkDerivation {
+> [...]
+> +      substituteInPlace ./mkspecs/common/mac.conf \
+> +        --replace "/System/Library/Frameworks/OpenGL.framework/" "${darwin.apple_sdk.frameworks.OpenGL}/Library/Frameworks/OpenGL.framework/"
+> +      substituteInPlace ./mkspecs/common/mac.conf \
+> +        --replace "/System/Library/Frameworks/AGL.framework/" "${darwin.apple_sdk.frameworks.AGL}/Library/Frameworks/AGL.framework/"
+> +
+> +      # Recent Qt releases use SDK (and Objective-C) features beyond
+> +      # the 10.10 available in nixpkgs
+> +      sed 's/NSEnumerator<NSWindow\*>/NSEnumerator/' -i ./src/plugins/platforms/cocoa/qcocoawindow.mm
 
-I intend to track the issue and remove the broken attribute as soon as a fix has landed upstream.
+I prefer using substituteInPlace for literals so you don't have to worry about escaping stuff.
