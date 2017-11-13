@@ -1,36 +1,34 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] configuration-ghc-7.10.x.nix: Remove missing attributes.
-Date: Mon, 13 Nov 2017 10:58:37 +0000
-Message-ID: <31603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remove missing attribute 'lens-family-th_0_4_1_0'
+Date: Mon, 13 Nov 2017 10:58:38 +0000
+Message-ID: <31603.patch.03cce166e9c0@nixpkgs.nixlore.dev>
+In-Reply-To: <31603@nixpkgs.nixlore.dev>
+References: <31603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31603/commits/03cce166e9c0b7f45dafad27c02ea79498d240f1
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Remove missing attributes since their existence cause errors and can not serve any purpose.
-
-Please see the problematic command example in each individual commit message.
-
-###### Things done
-* Remove missing attributes from nix expression file.
-* Problematic commands was running without any error.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+$ nix-env -f '<nixpkgs>' -qaPA pkgs.haskell.packages.ghc7103 -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz
+error: attribute ‘lens-family-th_0_4_1_0’ missing, at /nix/store/l7kr5m1h1rp16fh7d1m47caj2yj6xz4m-master.tar.gz/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix:161:20
 ---
+ pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31603
-base-commit: 2ebcf7dba49cd0804f7614083e5b679fa412219f
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+index d71d829bcb59..c2899d32026d 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+@@ -157,9 +157,6 @@ self: super: {
+   haddock-api = self.haddock-api_2_16_1;
+   haddock-library = self.haddock-library_1_2_1;
+ 
+-  # lens-family-th >= 0.5.0.0 is GHC 8.0 only
+-  lens-family-th = self.lens-family-th_0_4_1_0;
+-
+   # The tests in vty-ui do not build, but vty-ui itself builds.
+   vty-ui = enableCabalFlag super.vty-ui "no-tests";
+ 
