@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Test: Revert "libbsd, libtiger: fix meta evaluation"
-Date: Mon, 13 Nov 2017 21:58:15 +0000
-Message-ID: <31631.closed.1510610295@nixpkgs.nixlore.dev>
-In-Reply-To: <31631@nixpkgs.nixlore.dev>
-References: <31631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.9.5 -> 1.9.7
+Date: Mon, 13 Nov 2017 22:00:44 +0000
+Message-ID: <31632.c344073304@nixpkgs.nixlore.dev>
+In-Reply-To: <31632@nixpkgs.nixlore.dev>
+References: <31632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31632#issuecomment-344073304
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build plex
