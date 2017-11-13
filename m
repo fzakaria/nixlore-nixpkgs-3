@@ -1,60 +1,58 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pam_ssh_agent_auth allowing users to define own ssh pubkey
-Date: Mon, 13 Nov 2017 16:00:41 +0000
-Message-ID: <31611@nixpkgs.nixlore.dev>
+Subject: ZeroTierOne does not build on Raspberry Pi 2
+Date: Mon, 13 Nov 2017 16:09:07 +0000
+Message-ID: <31612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31611
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31612
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security impact: passwordless programmatic elevation of privileges via `sudo` to sudo-defined level.
-
 ## Issue description
 
-In [the manpage](http://pamsshagentauth.sourceforge.net/) it says that if `~` or `%h` are used, they enable `allow_user_owned_authorized_keys_file`.
+ZeroTierOne does not build on Raspberry Pi 2.
 
-We are using `~`, so that means that if you are using `security.pam.enableSSHAgentAuth = true;`, any program running as a user can use sudo by changing the `~/.authorized_keys` file.
-
-I propose we replace `%` by `/users/%U` or somehow disable `allow_user_owned_authorized_keys_file`.
 
 ### Steps to reproduce
 
-```
-151 $ ssh-agent bash
-140 $ sudo -v
-[sudo] password for wmertens:
-^C
+`nix-env -i zerotierone`
 
-141 $ ssh-keygen -f test
-Generating public/private rsa key pair.
-Enter passphrase (empty for no passphrase):
-Enter same passphrase again:
-Your identification has been saved in test.
-Your public key has been saved in test.pub.
+### Result:
 
-142 $ cat test.pub >> .ssh/authorized_keys
-143 $ ssh-add test
-Identity added: test (test)
+    installing ‘zerotierone’
+    these derivations will be built:
+      /nix/store/1adhiqlzd5gv2xcal9s1r65lvgbf38w5-zerotierone.drv
+    building path(s) ‘/nix/store/4ivpqanzcb1y9rizvkkc5f81q240g3wa-zerotierone-man’, ‘/nix/store/c515ms2da3k1d7p6rcb60c83sar9f5b9-zerotierone’
+    unpacking sources
+    unpacking source archive /nix/store/x104mg4z60x256l5qdv6c5ya82iqj50q-1.2.4.tar.gz
+    source root is ZeroTierOne-1.2.4
+    setting SOURCE_DATE_EPOCH to timestamp 1493059283 of file ZeroTierOne-1.2.4/zerotier-one.spec
+    patching sources
+    configuring
+    patching script interpreter paths in ./doc/build.sh
+    ./doc/build.sh: interpreter directive changed from "/bin/bash" to "/nix/store/4jhga1mzfvpvdfr65d8ya5sm7iy65jcq-bash-4.4-p12/bin/bash"
+    no configure script, doing nothing
+    building
+    build flags: SHELL=/nix/store/4jhga1mzfvpvdfr65d8ya5sm7iy65jcq-bash-4.4-p12/bin/bash
+    make-linux.mk:162: *** FATAL: architecture could not be determined from gcc -dumpmachine: C_MACH.  Stop.
+    builder for ‘/nix/store/1adhiqlzd5gv2xcal9s1r65lvgbf38w5-zerotierone.drv’ failed with exit code 2
+    error: build of ‘/nix/store/1adhiqlzd5gv2xcal9s1r65lvgbf38w5-zerotierone.drv’ failed
 
-144 $ sudo -v
-145 $ sudo -l
-Matching Defaults entries for wmertens on cap-new:
-    env_keep+=TERMINFO_DIRS, env_keep+=TERMINFO, env_keep+=SSH_AUTH_SOCK
 
-User wmertens may run the following commands on cap-new:
-    (ALL : ALL) SETENV: ALL
-```
+### Probably related
+
+https://github.com/zerotier/ZeroTierOne/issues/601
+
+
 
 ## Technical details
 
-* System: 17.03.1840.88604ee33a (Gorilla)
-
-Relevant setting is at https://github.com/NixOS/nixpkgs/blob/ea35bc94bf0efd28e39cf4e8212f7df5b6e78aba/nixos/modules/security/pam.nix#L260
-
-/cc @edolstra
+* System: NixOS `18.03pre120031.7ebacd1a43 (Impala)`
+* Nix version: `nix-env (Nix) 1.11.15`
+* Nixpkgs version: `"18.03pre120031.7ebacd1a43"`
+* Sandboxing enabled: `build-use-sandbox = false`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31611
+GitHub: https://github.com/NixOS/nixpkgs/issues/31612
