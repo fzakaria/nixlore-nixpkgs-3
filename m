@@ -1,30 +1,37 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] lib/maintainers: add `andir` to fixup parent commit
+Subject: [PATCH 014/100] dropbox: 36.4.22 -> 37.4.29
 Date: Mon, 13 Nov 2017 04:21:59 +0000
-Message-ID: <31585.patch.a602a2091465@nixpkgs.nixlore.dev>
-In-Reply-To: <31585@nixpkgs.nixlore.dev>
-References: <31585@nixpkgs.nixlore.dev>
+Message-ID: <31586.patch.f553043aa053@nixpkgs.nixlore.dev>
+In-Reply-To: <31586@nixpkgs.nixlore.dev>
+References: <31586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31585/commits/a602a2091465f9cbff40a314c998fba13500bc6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31586/commits/f553043aa053b7b7e5a01c20e463d3ed1fc487fd
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit fd3bb2589555c2c6f63251b977fdc655bd7d9c9b)
 ---
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/networking/dropbox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index ddddbf353f33..3732622e5b12 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -41,6 +41,7 @@
-   amorsillo = "Andrew Morsillo <andrew.morsillo@gmail.com>";
-   AndersonTorres = "Anderson Torres <torres.anderson.85@gmail.com>";
-   anderspapitto = "Anders Papitto <anderspapitto@gmail.com>";
-+  andir = "Andreas Rammhold <andreas@rammhold.de>";
-   andres = "Andres Loeh <ksnixos@andres-loeh.de>";
-   andrewrk = "Andrew Kelley <superjoe30@gmail.com>";
-   andsild = "Anders Sildnes <andsild@gmail.com>";
+diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
+index 0972cc759aba..89a473f0cd0a 100644
+--- a/pkgs/applications/networking/dropbox/default.nix
++++ b/pkgs/applications/networking/dropbox/default.nix
+@@ -24,10 +24,10 @@
+ let
+   # NOTE: When updating, please also update in current stable,
+   # as older versions stop working
+-  version = "36.4.22";
++  version = "37.4.29";
+   sha256 = {
+-    "x86_64-linux" = "0hhnigwxqmr00zmlysc1y1k4bzrdrcabcnw44bniarwa2l4fw0v0";
+-    "i686-linux"   = "15l7m33b0qlz8m6h7kh1fkxs37dq8jqy04b3qf693ns7wb5l0sqm";
++    "x86_64-linux" = "0ymy8gb57bjq2mq35n52q2viww6am7wy0vskyvypliicggga8iaj";
++    "i686-linux"   = "0a7zir6x7z3ad71fj1iljc2l6x09f4wi40jfaiinf8ykx85cldw6";
+   }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
+ 
+   arch = {
