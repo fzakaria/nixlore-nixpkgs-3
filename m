@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make-disk-image: add compressed option to compress qcow2 images
-Date: Mon, 13 Nov 2017 14:57:52 +0000
-Message-ID: <31535.c343944286@nixpkgs.nixlore.dev>
-In-Reply-To: <31535@nixpkgs.nixlore.dev>
-References: <31535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ihaskell/wrapper.nix: unify ihaskellEnv and ihaskell
+Date: Mon, 13 Nov 2017 15:50:06 +0000
+Message-ID: <31395.c343961516@nixpkgs.nixlore.dev>
+In-Reply-To: <31395@nixpkgs.nixlore.dev>
+References: <31395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31535#issuecomment-343944286
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31395#issuecomment-343961516
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for not testing the final version thoroughly enough. Fixed in 470a7752d8d1b6b2b05f25777d84ba65ed589c95.
+Are any changes required?
