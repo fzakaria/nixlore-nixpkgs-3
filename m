@@ -1,32 +1,61 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prometheus-surfboard-exporter: init at 2.0.0
-Date: Tue, 14 Nov 2017 04:17:21 +0000
-Message-ID: <31645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-surfboard-exporter: init at 2.0.0
+Date: Tue, 14 Nov 2017 04:17:22 +0000
+Message-ID: <31645.patch.0ea108c3f85d@nixpkgs.nixlore.dev>
+In-Reply-To: <31645@nixpkgs.nixlore.dev>
+References: <31645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31645/commits/0ea108c3f85d7282ea639965e0c93ed568287b41
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Haven't tested the nixos module yet (will try to tomorrow), but I tested running the exporter standalone and a curl of the metric page got me all my surfboard cable modem stats.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../prometheus/surfboard-exporter.nix         | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/surfboard-exporter.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31645
-base-commit: 5a990f56295d3720d65de941d74c256facfacd31
+diff --git a/pkgs/servers/monitoring/prometheus/surfboard-exporter.nix b/pkgs/servers/monitoring/prometheus/surfboard-exporter.nix
+new file mode 100644
+index 000000000000..13e17d0b0192
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/surfboard-exporter.nix
+@@ -0,0 +1,23 @@
++{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage rec {
++  name = "surfboard_exporter-${version}";
++  version = "2.0.0";
++
++  goPackagePath = "github.com/ipstatic/surfboard_exporter";
++
++  src = fetchFromGitHub {
++    rev = version;
++    owner = "ipstatic";
++    repo = "surfboard_exporter";
++    sha256 = "11qms26648nwlwslnaflinxcr5rnp55s908rm1qpnbz0jnxf5ipw";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Arris Surfboard signal metrics exporter";
++    homepage = https://github.com/ipstatic/surfboard_exporter;
++    license = licenses.mit;
++    maintainers = with maintainers; [ disassembler ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index df7e97e4f226..7cc7f023a8ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12753,6 +12753,7 @@ with pkgs;
+   prometheus-rabbitmq-exporter = callPackage ../servers/monitoring/prometheus/rabbitmq-exporter.nix { };
+   prometheus-snmp-exporter = callPackage ../servers/monitoring/prometheus/snmp-exporter.nix { };
+   prometheus-statsd-exporter = callPackage ../servers/monitoring/prometheus/statsd-bridge.nix { };
++  prometheus-surfboard-exporter = callPackage ../servers/monitoring/prometheus/surfboard-exporter.nix { };
+   prometheus-unifi-exporter = callPackage ../servers/monitoring/prometheus/unifi-exporter { };
+   prometheus-varnish-exporter = callPackage ../servers/monitoring/prometheus/varnish-exporter.nix { };
+ 
