@@ -1,33 +1,65 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefox-bin 56.0.2 -> 57.0
-Date: Tue, 14 Nov 2017 14:36:41 +0000
-Message-ID: <31662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "ocamlPackages.csv: 1.5 -> 1.7"
+Date: Tue, 14 Nov 2017 14:36:42 +0000
+Message-ID: <31662.patch.125f2ba779d2@nixpkgs.nixlore.dev>
+In-Reply-To: <31662@nixpkgs.nixlore.dev>
+References: <31662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31662/commits/125f2ba779d20796992b240ecdb06eae592cff8c
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Security updates, pull firefox-bin update from master to release-17.09.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 574f3c3bfef49c682490e065b8f93e93ed49038b.
 ---
+ .../development/ocaml-modules/csv/default.nix | 28 ++++---------------
+ 1 file changed, 6 insertions(+), 22 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31662
-base-commit: 0a422d392611865e558baf9a41e8f5fa203ec05f
+diff --git a/pkgs/development/ocaml-modules/csv/default.nix b/pkgs/development/ocaml-modules/csv/default.nix
+index 751d40ff706d..4bb8f8ace9c0 100644
+--- a/pkgs/development/ocaml-modules/csv/default.nix
++++ b/pkgs/development/ocaml-modules/csv/default.nix
+@@ -1,35 +1,19 @@
+-{ stdenv, fetchzip, ocaml, findlib, ocamlbuild, ocaml_lwt }:
+-
+-let param =
+-  if stdenv.lib.versionAtLeast ocaml.version "4.2"
+-  then {
+-    version = "1.7";
+-    url = https://math.umons.ac.be/anum/software/csv/csv-1.7.tar.gz;
+-    sha256 = "1mmcjiiz0jppgipavpph5kn04xcpalw4scbjrw2z3drghvr3qqwf";
+-    lwtSupport = true;
+-  } else {
+-    version = "1.5";
+-    url = https://github.com/Chris00/ocaml-csv/releases/download/1.5/csv-1.5.tar.gz;
+-    sha256 = "1ca7jgg58j24pccs5fshis726s06fdcjshnwza5kwxpjgdbvc63g";
+-    lwtSupport = false;
+-  };
+-in
++{ stdenv, fetchzip, ocaml, findlib, ocamlbuild }:
+ 
+ stdenv.mkDerivation {
+ 
+-  name = "ocaml${ocaml.version}-csv-${param.version}";
++  name = "ocaml-csv-1.5";
+ 
+   src = fetchzip {
+-    inherit (param) url sha256;
++    url = https://github.com/Chris00/ocaml-csv/releases/download/1.5/csv-1.5.tar.gz;
++    sha256 = "1ca7jgg58j24pccs5fshis726s06fdcjshnwza5kwxpjgdbvc63g";
+   };
+ 
+-  buildInputs = [ ocaml findlib ocamlbuild ]
+-  ++ stdenv.lib.optional param.lwtSupport ocaml_lwt;
++  buildInputs = [ ocaml findlib ocamlbuild ];
+ 
+   createFindlibDestdir = true;
+ 
+-  configurePhase = "ocaml setup.ml -configure --prefix $out --enable-tests"
+-  + stdenv.lib.optionalString param.lwtSupport " --enable-lwt";
++  configurePhase = "ocaml setup.ml -configure --prefix $out --enable-tests";
+ 
+   buildPhase = "ocaml setup.ml -build";
+ 
