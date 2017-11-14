@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] added macOS compatibility to portmidi-3.17
-Date: Tue, 14 Nov 2017 21:55:15 +0000
-Message-ID: <24855.c344412095@nixpkgs.nixlore.dev>
-In-Reply-To: <24855@nixpkgs.nixlore.dev>
-References: <24855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdadl-sdk: 6.0 -> 10.2 (work in progress)
+Date: Tue, 14 Nov 2017 22:30:31 +0000
+Message-ID: <25037.c344421271@nixpkgs.nixlore.dev>
+In-Reply-To: <25037@nixpkgs.nixlore.dev>
+References: <25037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24855#issuecomment-344412095
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25037#issuecomment-344421271
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-maintainers does someone feel like resuming/completing this or should we close for now?
+Sorry, I don't even remember what this is :frowning:
