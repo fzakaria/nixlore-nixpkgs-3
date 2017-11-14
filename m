@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitcoin: 0.15.0.1 -> 0.15.1
-Date: Tue, 14 Nov 2017 11:48:30 +0000
-Message-ID: <31625.r76414398@nixpkgs.nixlore.dev>
+Date: Tue, 14 Nov 2017 11:55:06 +0000
+Message-ID: <31625.c344236445@nixpkgs.nixlore.dev>
 In-Reply-To: <31625@nixpkgs.nixlore.dev>
 References: <31625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31625#pullrequestreview-76414398
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31625#issuecomment-344236445
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
-
-```
-checking for main in -lminiupnpc... (cached) yes
-checking miniupnpc/upnperrors.h usability... yes
-checking miniupnpc/upnperrors.h presence... yes
-checking for miniupnpc/upnperrors.h... yes
-checking for main in -lminiupnpc... (cached) yes
-checking for Qt5Core Qt5Gui Qt5Network Qt5Widgets... no
-configure: error: Qt dependencies not found
-builder for '/nix/store/xlnjagpb3f9xrslyb30kainyrkzgrhrh-bitcoin-0.15.1.drv' failed with exit code 1
-error: build of '/nix/store/xlnjagpb3f9xrslyb30kainyrkzgrhrh-bitcoin-0.15.1.drv' failed on ‘mac1’
-error: build of ‘/nix/store/xlnjagpb3f9xrslyb30kainyrkzgrhrh-bitcoin-0.15.1.drv’ failed
-```
+The Darwin build error can be ignore because it has been broken for a while: https://hydra.nixos.org/job/nixpkgs/trunk/altcoins.bitcoin.x86_64-darwin/all
