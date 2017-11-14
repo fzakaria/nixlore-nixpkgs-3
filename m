@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add basic ZFS tests
-Date: Tue, 14 Nov 2017 17:52:48 +0000
-Message-ID: <31618.r76534016@nixpkgs.nixlore.dev>
-In-Reply-To: <31618@nixpkgs.nixlore.dev>
-References: <31618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: 56.0.2 -> 57.0
+Date: Tue, 14 Nov 2017 17:54:52 +0000
+Message-ID: <31663.c344342406@nixpkgs.nixlore.dev>
+In-Reply-To: <31663@nixpkgs.nixlore.dev>
+References: <31663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31618#pullrequestreview-76534016
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31663#issuecomment-344342406
+X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+Works for me on 17.09, thanks @tokudan !
