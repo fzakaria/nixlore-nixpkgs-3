@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 0.15.0.1 -> 0.15.1
-Date: Tue, 14 Nov 2017 11:55:06 +0000
-Message-ID: <31625.c344236445@nixpkgs.nixlore.dev>
-In-Reply-To: <31625@nixpkgs.nixlore.dev>
-References: <31625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Repackage everything with node2nix
+Date: Tue, 14 Nov 2017 12:02:13 +0000
+Message-ID: <31655.c344238125@nixpkgs.nixlore.dev>
+In-Reply-To: <31655@nixpkgs.nixlore.dev>
+References: <31655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31625#issuecomment-344236445
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31655#issuecomment-344238125
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Darwin build error can be ignore because it has been broken for a while: https://hydra.nixos.org/job/nixpkgs/trunk/altcoins.bitcoin.x86_64-darwin/all
+Ok so how does this reduce the LOC by 60,000?
