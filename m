@@ -1,91 +1,33 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docs: clarify package and module option naming
-Date: Tue, 14 Nov 2017 18:23:35 +0000
-Message-ID: <31668.patch.91154416b650@nixpkgs.nixlore.dev>
-In-Reply-To: <31668@nixpkgs.nixlore.dev>
-References: <31668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jgmenu: init at 0.7.4
+Date: Tue, 14 Nov 2017 18:30:48 +0000
+Message-ID: <31669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31668/commits/91154416b650e7a09c44b0c0d97399bc5c849117
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31669
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This attempts to briefly clarify the current naming conventions of
-attribute names in `all-packages.nix` and module option names.
----
- doc/coding-conventions.xml                    | 25 ++++++++++---------
- .../development/option-declarations.xml       |  9 +++++++
- 2 files changed, 22 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/doc/coding-conventions.xml b/doc/coding-conventions.xml
-index 0776e70f14e1..ec81c968e4a4 100644
---- a/doc/coding-conventions.xml
-+++ b/doc/coding-conventions.xml
-@@ -18,9 +18,9 @@
-   tab settings so it’s asking for trouble.</para></listitem>
- 
-   <listitem><para>Use <literal>lowerCamelCase</literal> for variable
--  names, not <literal>UpperCamelCase</literal>.  TODO: naming of
--  attributes in
--  <filename>all-packages.nix</filename>?</para></listitem>
-+  names, not <literal>UpperCamelCase</literal>.  Note, this rule does
-+  not apply to package attribute names, which instead follow the rules
-+  in <xref linkend="sec-package-naming"/>.</para></listitem>
- 
-   <listitem><para>Function calls with attribute set arguments are
-   written as
-@@ -220,9 +220,10 @@ args.stdenv.mkDerivation (args // {
- 
-   <listitem><para>The variable name used for the instantiated package
-   in <filename>all-packages.nix</filename>, and when passing it as a
--  dependency to other functions.  This is what Nix expression authors
--  see.  It can also be used when installing using <command>nix-env
--  -iA</command>.</para></listitem>
-+  dependency to other functions.  Typically this is called the
-+  <emphasis>package attribute name</emphasis>.  This is what Nix
-+  expression authors see.  It can also be used when installing using
-+  <command>nix-env -iA</command>.</para></listitem>
- 
-   <listitem><para>The filename for (the directory containing) the Nix
-   expression.</para></listitem>
-@@ -259,12 +260,12 @@ bound to the variable name <varname>e2fsprogs</varname> in
-   Also append <literal>"unstable"</literal> to the name - e.g.,
-   <literal>"pkgname-unstable-2014-09-23"</literal>.</para></listitem>
- 
--  <listitem><para>Dashes in the package name should be preserved
--  in new variable names, rather than converted to underscores
--  (which was convention up to around 2013 and most names
--   still have underscores instead of dashes) — e.g.,
--  <varname>http-parser</varname> instead of
--  <varname>http_parser</varname>.</para></listitem>
-+  <listitem><para>Dashes in the package name should be preserved in
-+  new variable names, rather than converted to underscores or camel
-+  cased — e.g., <varname>http-parser</varname> instead of
-+  <varname>http_parser</varname> or <varname>httpParser</varname>.  The
-+  hyphenated style is preferred in all three package
-+  names.</para></listitem>
- 
-   <listitem><para>If there are multiple versions of a package, this
-   should be reflected in the variable names in
-diff --git a/nixos/doc/manual/development/option-declarations.xml b/nixos/doc/manual/development/option-declarations.xml
-index be793152f9ef..ed718c89eb77 100644
---- a/nixos/doc/manual/development/option-declarations.xml
-+++ b/nixos/doc/manual/development/option-declarations.xml
-@@ -22,6 +22,15 @@ options = {
- };
- </programlisting>
- 
-+The attribute names within the <replaceable>name</replaceable>
-+attribute path must be camel cased in general but should, as an
-+exception, match the
-+<link
-+xlink:href="https://nixos.org/nixpkgs/manual/#sec-package-naming">
-+package attribute name</link> when referencing a Nixpkgs package. For
-+example, the option <varname>services.nix-serve.bindAddress</varname>
-+references the <varname>nix-serve</varname> Nixpkgs package.
-+
- </para>
- 
- <para>The function <varname>mkOption</varname> accepts the following arguments.
+[`jgmenu`](https://github.com/johanmalm/jgmenu) is a stand-alone, simple and contemporary-looking menu application for Linux and BSD.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31669
+base-commit: 26798bd6e07cb56b31faa6d7ab8ce814e6d040cf
