@@ -1,39 +1,37 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pam_ssh_agent_auth allowing users to define own ssh pubkey
-Date: Tue, 14 Nov 2017 18:41:56 +0000
-Message-ID: <31611.c344356386@nixpkgs.nixlore.dev>
-In-Reply-To: <31611@nixpkgs.nixlore.dev>
-References: <31611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emby: 3.2.33.0 -> 3.2.36.0
+Date: Tue, 14 Nov 2017 18:50:12 +0000
+Message-ID: <31671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31611#issuecomment-344356386
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31671
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it looks like we can keep most backwards-compatibility by changing ~
-to /home/%U, but that won't catch non-default homedirs.
+Commit also applies and is working fine on top of current release-17.09 branch and can be cherry-picked for backport.
 
-However, personally I would love to only allow ssh keys from /etc. That's
-what I was assuming when I enabled it…
+###### Motivation for this change
+Bugfixes:
+https://github.com/MediaBrowser/Emby/releases/tag/3.2.34.0
+https://github.com/MediaBrowser/Emby/releases/tag/3.2.35.0
+https://github.com/MediaBrowser/Emby/releases/tag/3.2.36.0
 
-On Tue, Nov 14, 2017 at 11:28 AM Franz Pletz <notifications@github.com>
-wrote:
+###### Things done
 
-> The authorized_keys paths should probably be configurable anyway but the
-> default is pretty bad. I think we should just remove the ~ paths. This
-> breaks backward-compatibility but I'm not sure how to disable
-> allow_user_owned_authorized_keys_file after reading the man page.
->
-> This is also probably worth a CVE. Opinions? /cc @grahamc
-> <https://github.com/grahamc>
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/31611#issuecomment-344214222>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AADWlvA8VOt87TWF5BsLsysqxZZXa4GRks5s2WthgaJpZM4Qb_hN>
-> .
->
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31671
+base-commit: 26798bd6e07cb56b31faa6d7ab8ce814e6d040cf
