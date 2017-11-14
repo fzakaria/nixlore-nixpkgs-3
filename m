@@ -1,61 +1,94 @@
 From: "Samuel Leathers" <sam@appliedtrust.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-surfboard-exporter: init at 2.0.0
-Date: Tue, 14 Nov 2017 04:17:22 +0000
-Message-ID: <31645.patch.0ea108c3f85d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/prometheus-surfboard-exporter: add new module
+Date: Tue, 14 Nov 2017 04:17:23 +0000
+Message-ID: <31645.patch.56023ac81ed2@nixpkgs.nixlore.dev>
 In-Reply-To: <31645@nixpkgs.nixlore.dev>
 References: <31645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31645/commits/0ea108c3f85d7282ea639965e0c93ed568287b41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31645/commits/56023ac81ed2ef43ed93f96d39f9bfebe181ad8a
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../prometheus/surfboard-exporter.nix         | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/servers/monitoring/prometheus/surfboard-exporter.nix
+ .../monitoring/prometheus/exporters.nix       | 25 ++++++++-------
+ .../prometheus/exporters/surfboard.nix        | 32 +++++++++++++++++++
+ 2 files changed, 45 insertions(+), 12 deletions(-)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/surfboard.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/surfboard-exporter.nix b/pkgs/servers/monitoring/prometheus/surfboard-exporter.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 180b273d177e..780448d8bad8 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -18,18 +18,19 @@ let
+   #  systemd service must be provided by specifying either
+   #  `serviceOpts.script` or `serviceOpts.serviceConfig.ExecStart`
+   exporterOpts = {
+-    blackbox = import ./exporters/blackbox.nix { inherit config lib pkgs; };
+-    collectd = import ./exporters/collectd.nix { inherit config lib pkgs; };
+-    dovecot  = import ./exporters/dovecot.nix  { inherit config lib pkgs; };
+-    fritzbox = import ./exporters/fritzbox.nix { inherit config lib pkgs; };
+-    json     = import ./exporters/json.nix     { inherit config lib pkgs; };
+-    minio    = import ./exporters/minio.nix    { inherit config lib pkgs; };
+-    nginx    = import ./exporters/nginx.nix    { inherit config lib pkgs; };
+-    node     = import ./exporters/node.nix     { inherit config lib pkgs; };
+-    postfix  = import ./exporters/postfix.nix  { inherit config lib pkgs; };
+-    snmp     = import ./exporters/snmp.nix     { inherit config lib pkgs; };
+-    unifi    = import ./exporters/unifi.nix    { inherit config lib pkgs; };
+-    varnish  = import ./exporters/varnish.nix  { inherit config lib pkgs; };
++    blackbox  = import ./exporters/blackbox.nix  { inherit config lib pkgs; };
++    collectd  = import ./exporters/collectd.nix  { inherit config lib pkgs; };
++    dovecot   = import ./exporters/dovecot.nix   { inherit config lib pkgs; };
++    fritzbox  = import ./exporters/fritzbox.nix  { inherit config lib pkgs; };
++    json      = import ./exporters/json.nix      { inherit config lib pkgs; };
++    minio     = import ./exporters/minio.nix     { inherit config lib pkgs; };
++    nginx     = import ./exporters/nginx.nix     { inherit config lib pkgs; };
++    node      = import ./exporters/node.nix      { inherit config lib pkgs; };
++    postfix   = import ./exporters/postfix.nix   { inherit config lib pkgs; };
++    snmp      = import ./exporters/snmp.nix      { inherit config lib pkgs; };
++    surfboard = import ./exporters/surfboard.nix { inherit config lib pkgs; };
++    unifi     = import ./exporters/unifi.nix     { inherit config lib pkgs; };
++    varnish   = import ./exporters/varnish.nix   { inherit config lib pkgs; };
+   };
+ 
+   mkExporterOpts = ({ name, port }: {
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/surfboard.nix b/nixos/modules/services/monitoring/prometheus/exporters/surfboard.nix
 new file mode 100644
-index 000000000000..13e17d0b0192
+index 000000000000..715dba06a3dc
 --- /dev/null
-+++ b/pkgs/servers/monitoring/prometheus/surfboard-exporter.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
++++ b/nixos/modules/services/monitoring/prometheus/exporters/surfboard.nix
+@@ -0,0 +1,32 @@
++{ config, lib, pkgs }:
 +
-+buildGoPackage rec {
-+  name = "surfboard_exporter-${version}";
-+  version = "2.0.0";
++with lib;
 +
-+  goPackagePath = "github.com/ipstatic/surfboard_exporter";
-+
-+  src = fetchFromGitHub {
-+    rev = version;
-+    owner = "ipstatic";
-+    repo = "surfboard_exporter";
-+    sha256 = "11qms26648nwlwslnaflinxcr5rnp55s908rm1qpnbz0jnxf5ipw";
++let
++  cfg = config.services.prometheus.exporters.surfboard;
++in
++{
++  port = 9239;
++  extraOpts = {
++    modemAddress = mkOption {
++      type = types.str;
++      default = "192.168.100.1";
++      description = ''
++        The hostname or IP of the cable modem.
++      '';
++    };
 +  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Arris Surfboard signal metrics exporter";
-+    homepage = https://github.com/ipstatic/surfboard_exporter;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ disassembler ];
-+    platforms = platforms.unix;
++  serviceOpts = {
++    description = "Prometheus exporter for surfboard cable modem";
++    unitConfig.Documentation = "https://github.com/ipstatic/surfboard_exporter";
++    serviceConfig = {
++      DynamicUser = true;
++      ExecStart = ''
++        ${pkgs.prometheus-surfboard-exporter}/bin/surfboard_exporter \
++          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
++          --modem-address ${cfg.modemAddress} \
++          ${concatStringsSep " \\\n  " cfg.extraFlags}
++      '';
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df7e97e4f226..7cc7f023a8ef 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12753,6 +12753,7 @@ with pkgs;
-   prometheus-rabbitmq-exporter = callPackage ../servers/monitoring/prometheus/rabbitmq-exporter.nix { };
-   prometheus-snmp-exporter = callPackage ../servers/monitoring/prometheus/snmp-exporter.nix { };
-   prometheus-statsd-exporter = callPackage ../servers/monitoring/prometheus/statsd-bridge.nix { };
-+  prometheus-surfboard-exporter = callPackage ../servers/monitoring/prometheus/surfboard-exporter.nix { };
-   prometheus-unifi-exporter = callPackage ../servers/monitoring/prometheus/unifi-exporter { };
-   prometheus-varnish-exporter = callPackage ../servers/monitoring/prometheus/varnish-exporter.nix { };
- 
