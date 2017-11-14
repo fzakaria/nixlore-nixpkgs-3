@@ -1,32 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bchunk: 1.2.0 -> 1.2.2
-Date: Mon, 13 Nov 2017 23:59:02 +0000
-Message-ID: <31634.r76291703@nixpkgs.nixlore.dev>
-In-Reply-To: <31634@nixpkgs.nixlore.dev>
-References: <31634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.9.5 -> 1.9.7
+Date: Tue, 14 Nov 2017 00:01:55 +0000
+Message-ID: <31632.c344100350@nixpkgs.nixlore.dev>
+In-Reply-To: <31632@nixpkgs.nixlore.dev>
+References: <31632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31634#pullrequestreview-76291703
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31632#issuecomment-344100350
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Success for system: x86_64-linux
-
-```
-gcc  -o bchunk bchunk.o
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/xgnpmsapz8jkhmwj1cfwbaw09j36ha3v-bchunk-1.2.2
-shrinking /nix/store/xgnpmsapz8jkhmwj1cfwbaw09j36ha3v-bchunk-1.2.2/bin/bchunk
-gzipping man pages under /nix/store/xgnpmsapz8jkhmwj1cfwbaw09j36ha3v-bchunk-1.2.2/share/man/
-stripping (with flags -S) in /nix/store/xgnpmsapz8jkhmwj1cfwbaw09j36ha3v-bchunk-1.2.2/bin 
-patching script interpreter paths in /nix/store/xgnpmsapz8jkhmwj1cfwbaw09j36ha3v-bchunk-1.2.2
-checking for references to /tmp/nix-build-bchunk-1.2.2.drv-0 in /nix/store/xgnpmsapz8jkhmwj1cfwbaw09j36ha3v-bchunk-1.2.2...
-/nix/store/xgnpmsapz8jkhmwj1cfwbaw09j36ha3v-bchunk-1.2.2
-```
-
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+Updating to 1.9.6 is fine, you can toggle it on the download page to get the public version.
