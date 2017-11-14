@@ -1,15 +1,33 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: 56.0.2 -> 57.0 [Security fixes]
-Date: Tue, 14 Nov 2017 14:34:51 +0000
-Message-ID: <31661.c344277352@nixpkgs.nixlore.dev>
-In-Reply-To: <31661@nixpkgs.nixlore.dev>
-References: <31661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox-bin 56.0.2 -> 57.0
+Date: Tue, 14 Nov 2017 14:36:41 +0000
+Message-ID: <31662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31661#issuecomment-344277352
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31662
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz Yes, Firefox always depends on the latest NSPR and NSS. The configure script checks the version.
+###### Motivation for this change
+
+Security updates, pull firefox-bin update from master to release-17.09.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31662
+base-commit: 0a422d392611865e558baf9a41e8f5fa203ec05f
