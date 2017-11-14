@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: quote variables
-Date: Tue, 14 Nov 2017 00:10:20 +0000
-Message-ID: <31497.merged.1510618220@nixpkgs.nixlore.dev>
-In-Reply-To: <31497@nixpkgs.nixlore.dev>
-References: <31497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Semi-automated Emacs package updates
+Date: Tue, 14 Nov 2017 01:09:47 +0000
+Message-ID: <31334.c344112311@nixpkgs.nixlore.dev>
+In-Reply-To: <31334@nixpkgs.nixlore.dev>
+References: <31334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31497
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31334#issuecomment-344112311
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cd0e2f5d367cc7b0dce89dc2f6410bc08cc13aa0.
+@orivej If someone wanted to put together a hydra job that would trigger when I pushed to a branch, I'd be happy to do that.  It should be fairly light-weight to evaluate all the expressions.
