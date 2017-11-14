@@ -1,32 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Dosbox on darwin
-Date: Tue, 14 Nov 2017 11:46:26 +0000
-Message-ID: <31639.r76413912@nixpkgs.nixlore.dev>
-In-Reply-To: <31639@nixpkgs.nixlore.dev>
-References: <31639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] influxdb: 1.0.2 -> 1.4.1
+Date: Tue, 14 Nov 2017 11:46:38 +0000
+Message-ID: <31658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31639#pullrequestreview-76413912
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31658
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+###### Motivation for this change
+Updating influxdb to latest version
 
-```
-these paths will be fetched (0.70 MiB download, 2.51 MiB unpacked):
-  /nix/store/jlz7xcsm0vb989by746ipf43ghn8x596-dosbox-0.74
-fetching path ‘/nix/store/jlz7xcsm0vb989by746ipf43ghn8x596-dosbox-0.74’...
+###### Things done
 
-*** Downloading ‘https://cache.nixos.org/nar/1dpn3ylgz8wbc66l123i64ffdm8ykz0bbwlywfsa9cvi19x765sb.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/jlz7xcsm0vb989by746ipf43ghn8x596-dosbox-0.74’...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
- 68  721k   68  492k    0     0   492k      0  0:00:01  0:00:01 --:--:--  350k
-100  721k  100  721k    0     0   721k      0  0:00:01  0:00:01 --:--:--  458k
+---
 
-/nix/store/jlz7xcsm0vb989by746ipf43ghn8x596-dosbox-0.74
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31658
+base-commit: 172d346ff1b8875db9c182863303fa07a28173e3
