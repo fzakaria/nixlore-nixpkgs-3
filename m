@@ -1,33 +1,39 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pkgs/dirb/copy wordlists
-Date: Tue, 14 Nov 2017 10:06:57 +0000
-Message-ID: <31652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dirb: copy wordlists
+Date: Tue, 14 Nov 2017 10:06:58 +0000
+Message-ID: <31652.patch.e1eb11b22b24@nixpkgs.nixlore.dev>
+In-Reply-To: <31652@nixpkgs.nixlore.dev>
+References: <31652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31652/commits/e1eb11b22b24e6867c971b0136033374a7858b2a
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The dirb package does not provide the wordlist files which are normally available in /usr/share/dirb/wordlists . In addition the software uses hardcoded `/usr/share/dirb/wordlists/common.txt`. This PR fixes both issues by installing the wordlists into the package share directory and patching the hardcoded path in `src/dirb.c`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+also overwrite the hardcoded path to common.txt wordlist
 ---
+ pkgs/tools/networking/dirb/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31652
-base-commit: eac38d0b1e68b4ae4f0b78fe778b61d0f314ae7a
+diff --git a/pkgs/tools/networking/dirb/default.nix b/pkgs/tools/networking/dirb/default.nix
+index daad7993cfe3..29539f013ead 100644
+--- a/pkgs/tools/networking/dirb/default.nix
++++ b/pkgs/tools/networking/dirb/default.nix
+@@ -17,6 +17,15 @@ in stdenv.mkDerivation rec {
+     export sourceRoot="dirb222"
+   '';
+ 
++  prePatch = ''
++    sed -i "s#/usr#$out#" src/dirb.c
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/dirb/
++    cp -r wordlists/ $out/share/dirb/
++  '';
++
+   buildInputs = [ automake autoconf curl ];
+   preConfigure = "chmod +x configure";
+ 
