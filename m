@@ -1,62 +1,33 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "bflyblue" <bflyblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dirb: nitpicks
-Date: Tue, 14 Nov 2017 10:06:59 +0000
-Message-ID: <31652.patch.d0ad86531811@nixpkgs.nixlore.dev>
-In-Reply-To: <31652@nixpkgs.nixlore.dev>
-References: <31652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.9.5 -> 1.9.6
+Date: Tue, 14 Nov 2017 10:08:54 +0000
+Message-ID: <31653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31652/commits/d0ad865318110dc7e5641dcda9c881dde4c8264f
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31653
+X-GitHub-Login: bflyblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dirb/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/dirb/default.nix b/pkgs/tools/networking/dirb/default.nix
-index 29539f013ead..d4837d28c825 100644
---- a/pkgs/tools/networking/dirb/default.nix
-+++ b/pkgs/tools/networking/dirb/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, automake, autoconf, curl, autoreconfHook }:
-+{ fetchurl, stdenv, autoreconfHook, curl }:
- 
- let
-   major = "2";
-@@ -6,18 +6,22 @@ let
- in stdenv.mkDerivation rec {
-   name = "dirb-${version}";
-   version = "${major}.${minor}";
-+
-   src = fetchurl {
-     url = "mirror://sourceforge/dirb/${version}/dirb${major}${minor}.tar.gz";
-     sha256 = "0b7wc2gvgnyp54rxf1n9arn6ymrvdb633v6b3ah138hw4gg8lx7k";
-   };
- 
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ curl ];
-+
-   unpackPhase = ''
-     tar -xf $src
-     find . -exec chmod +x "{}" ";"
-     export sourceRoot="dirb222"
-   '';
- 
--  prePatch = ''
-+  postPatch = ''
-     sed -i "s#/usr#$out#" src/dirb.c
-   '';
- 
-@@ -26,9 +30,6 @@ in stdenv.mkDerivation rec {
-     cp -r wordlists/ $out/share/dirb/
-   '';
- 
--  buildInputs = [ automake autoconf curl ];
--  preConfigure = "chmod +x configure";
--
-   meta = {
-     description = "A web content scanner";
-     homepage = http://dirb.sourceforge.net/;
+New version of plex released.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31653
+base-commit: eac38d0b1e68b4ae4f0b78fe778b61d0f314ae7a
