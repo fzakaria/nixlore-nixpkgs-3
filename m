@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] common-updater: use nix-prefetch-url to get new hash
-Date: Tue, 14 Nov 2017 00:06:39 +0000
-Message-ID: <31627.c344101198@nixpkgs.nixlore.dev>
-In-Reply-To: <31627@nixpkgs.nixlore.dev>
-References: <31627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncmpc: fix on darwin
+Date: Tue, 14 Nov 2017 00:10:22 +0000
+Message-ID: <31638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31627#issuecomment-344101198
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31638
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the old version prints `sha256 = "'10y5pbkcj5gkijcgnlvrh6q2prpnvsgihb9asz3zfp66mcjwzsy3'";` which is also incorrect. so this is no regression.
+###### Motivation for this change
+
+Just adds lintl to ldflags.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31638
+base-commit: 4e2110b1bb14e993b3100893438a5bcb90a4f7bf
