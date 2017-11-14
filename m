@@ -1,15 +1,18 @@
-From: "kalhauge" <kalhauge@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem Installing GHC on Raspberry Pi 3
-Date: Tue, 14 Nov 2017 22:20:13 +0000
-Message-ID: <31666.c344418561@nixpkgs.nixlore.dev>
-In-Reply-To: <31666@nixpkgs.nixlore.dev>
-References: <31666@nixpkgs.nixlore.dev>
+Subject: In a nix-shell, ghc should ignore user-installed packages that conflict with nix-installed packages
+Date: Tue, 14 Nov 2017 22:42:00 +0000
+Message-ID: <31674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31666#issuecomment-344418561
-X-GitHub-Login: kalhauge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31674
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick response, I will take a crack at it. I just wanted to make sure that it was not a solved problem.
+We've hit a case where a user with packages in their user package db (managed by brew-installed ghc) caused a "shadowed dependencies" error in the nix-shell, even with --pure. This went away when ~/.ghc was moved to ~/.ghc-backup.
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31674
