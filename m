@@ -1,15 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: support for native messaging hosts in wrapper
-Date: Tue, 14 Nov 2017 17:02:17 +0000
-Message-ID: <31572.c344326468@nixpkgs.nixlore.dev>
-In-Reply-To: <31572@nixpkgs.nixlore.dev>
-References: <31572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamlink: 0.8.1 -> 0.9.0
+Date: Tue, 14 Nov 2017 17:19:38 +0000
+Message-ID: <31665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31572#issuecomment-344326468
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31665
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Double merge and a hope for the best.
+###### Motivation for this change
+
+New version released
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31665
+base-commit: ea1724ba371ad7921323c5f07021f6ef4748258a
