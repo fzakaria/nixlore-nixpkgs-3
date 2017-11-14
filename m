@@ -1,17 +1,39 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: don't eval description
-Date: Tue, 14 Nov 2017 11:29:03 +0000
-Message-ID: <31656.r76409810@nixpkgs.nixlore.dev>
-In-Reply-To: <31656@nixpkgs.nixlore.dev>
-References: <31656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxmaxima: 15.04.0 -> 17.10.1
+Date: Tue, 14 Nov 2017 11:29:42 +0000
+Message-ID: <31657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31656#pullrequestreview-76409810
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31657
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+also fix crash at start-up due missing icons
+
+fixes #18479
+
+As the current version is also broken on 17.09, I would backport it.
+
+cc @8573
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31657
+base-commit: c404aa43a902a7a97cab5e0268cf5f7b91baae44
