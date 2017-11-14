@@ -1,34 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Changing mouse settings in GNOME does not work
-Date: Tue, 14 Nov 2017 18:34:52 +0000
-Message-ID: <31670@nixpkgs.nixlore.dev>
+Subject: Re: pam_ssh_agent_auth allowing users to define own ssh pubkey
+Date: Tue, 14 Nov 2017 18:41:56 +0000
+Message-ID: <31611.c344356386@nixpkgs.nixlore.dev>
+In-Reply-To: <31611@nixpkgs.nixlore.dev>
+References: <31611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31670
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31611#issuecomment-344356386
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When I try to change the primary button, mouse speed or toggle natural scrolling nothing happens. The same settings for touchpad work. It is not caused by the GNOME 3.26 update since it can be reproduced with 3.24 on unstable. Possible culprit: libinput update.
+Well, it looks like we can keep most backwards-compatibility by changing ~
+to /home/%U, but that won't catch non-default homedirs.
 
-### Steps to reproduce
-1. In GNOME, run `gnome-control-center mouse`.
-2. Toggle mouse primary button.
-3. Try clicking something (e.g. window decoration) with the primary and the secondary button
-4. Observe that the secondary button still acts like a primary one and vice versa.
+However, personally I would love to only allow ssh keys from /etc. That's
+what I was assuming when I enabled it…
 
+On Tue, Nov 14, 2017 at 11:28 AM Franz Pletz <notifications@github.com>
+wrote:
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.12, NixOS, 18.03.git.9ea242c (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-18.03pre120249.9ea242c617"`
- - channels(jtojnar): `""`
- - nixpkgs: `/home/jtojnar/Projects/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31670
+> The authorized_keys paths should probably be configurable anyway but the
+> default is pretty bad. I think we should just remove the ~ paths. This
+> breaks backward-compatibility but I'm not sure how to disable
+> allow_user_owned_authorized_keys_file after reading the man page.
+>
+> This is also probably worth a CVE. Opinions? /cc @grahamc
+> <https://github.com/grahamc>
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/31611#issuecomment-344214222>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/AADWlvA8VOt87TWF5BsLsysqxZZXa4GRks5s2WthgaJpZM4Qb_hN>
+> .
+>
