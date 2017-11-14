@@ -1,15 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix babeld config
-Date: Tue, 14 Nov 2017 11:13:00 +0000
-Message-ID: <31477.merged.1510657980@nixpkgs.nixlore.dev>
-In-Reply-To: <31477@nixpkgs.nixlore.dev>
-References: <31477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [wip] kernel: attempt to rerun unpackPhase if sthg fishy (e.g. buildRoot unset)
+Date: Tue, 14 Nov 2017 11:18:46 +0000
+Message-ID: <31463.rc150804926@nixpkgs.nixlore.dev>
+In-Reply-To: <31463.patch.8a2a39f0ca2a@nixpkgs.nixlore.dev>
+References: <31463@nixpkgs.nixlore.dev> <31463.patch.8a2a39f0ca2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31477
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31463#discussion_r150804926
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06d0ba1ee9e45f6b1e2b7546ff96c59a55fffe24.
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -103,7 +103,16 @@ let
+>  
+>        configurePhase = ''
+>          runHook preConfigure
+> +        if [ -z "$buildRoot" ]; then
+
+This should go into the shellHook attribute. The shellHook is executed at the begining of every nix-shell invocation.
