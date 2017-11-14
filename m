@@ -1,15 +1,17 @@
-From: "1pakch" <1pakch@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LXD should have more tools in its path
-Date: Tue, 14 Nov 2017 22:36:55 +0000
-Message-ID: <31117.c344422995@nixpkgs.nixlore.dev>
-In-Reply-To: <31117@nixpkgs.nixlore.dev>
-References: <31117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Tue, 14 Nov 2017 23:47:37 +0000
+Message-ID: <31150.c344438669@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31117#issuecomment-344422995
-X-GitHub-Login: 1pakch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-344438669
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like supported backends option more than unconditional enabling. This option is not necessarily LXD specific. For instance, current docker module also does not include thin provisioning tools automatically AFAIK.
+Yes I'm going to chime in with @mbrock, this work is outstanding in my opinion. Thank you very much for sharing this.
+
+Though @P-E-Meunier could you share some documentation on how to send patches to https://nest.pijul.com/pmeunier/nix-rust. I'm more used to the pull request model and it seems Pijul uses another approach, so it's the typical case of what has become intuitive to you, I'm not familiar with.
