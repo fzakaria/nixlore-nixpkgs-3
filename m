@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RX14" <RX14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Repackage everything with node2nix
-Date: Tue, 14 Nov 2017 13:55:17 +0000
-Message-ID: <31655.c344265988@nixpkgs.nixlore.dev>
-In-Reply-To: <31655@nixpkgs.nixlore.dev>
-References: <31655@nixpkgs.nixlore.dev>
+Subject: Re: Crystal nix derivation broken?
+Date: Tue, 14 Nov 2017 14:12:30 +0000
+Message-ID: <31622.c344270801@nixpkgs.nixlore.dev>
+In-Reply-To: <31622@nixpkgs.nixlore.dev>
+References: <31622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31655#issuecomment-344265988
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31622#issuecomment-344270801
+X-GitHub-Login: RX14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc since I dropped the last remaining references of npm2nix this ancient package set could finally be removed.
-I'm currently running `nox-review` against this PR locally to ensure that nothing breaks because of this.
+I think just `ECR.embed("/path/to/empty/file")` would be a minimal reproduction for the crystal part of the code. It involves compiling and running a crystal program to process the ecr template while compiling the main example above.
