@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Repackage everything with node2nix
-Date: Tue, 14 Nov 2017 12:02:13 +0000
-Message-ID: <31655.c344238125@nixpkgs.nixlore.dev>
-In-Reply-To: <31655@nixpkgs.nixlore.dev>
-References: <31655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atom: 1.21.2->1.22.0; 1.22.0-beta1->1.23.0-beta0
+Date: Tue, 14 Nov 2017 12:03:23 +0000
+Message-ID: <31649.c344238399@nixpkgs.nixlore.dev>
+In-Reply-To: <31649@nixpkgs.nixlore.dev>
+References: <31649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31655#issuecomment-344238125
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31649#issuecomment-344238399
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so how does this reduce the LOC by 60,000?
+I shall if you teach me how to. My knowledge of git is fairly rudimentary.
