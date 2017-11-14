@@ -1,17 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add basic ZFS tests
-Date: Tue, 14 Nov 2017 04:02:51 +0000
-Message-ID: <31618.r76325608@nixpkgs.nixlore.dev>
-In-Reply-To: <31618@nixpkgs.nixlore.dev>
-References: <31618@nixpkgs.nixlore.dev>
+Subject: Re: Linux 4.14 breakage tracking issue
+Date: Tue, 14 Nov 2017 04:03:47 +0000
+Message-ID: <31640.c344140064@nixpkgs.nixlore.dev>
+In-Reply-To: <31640@nixpkgs.nixlore.dev>
+References: <31640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31618#pullrequestreview-76325608
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31640#issuecomment-344140064
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Perhaps factor out the common stuff for both? The duplication sounds like it'll be quite annoying to maintain if we make the tests more sophisticated. It seems like they could live in the same file. See how something like the installer test works, for example
+@MP2E This may or may not be quite correct, see what ZFS developers did: https://github.com/zfsonlinux/spl/pull/666/files#diff-fc21f15a0f248a8ac8af4d3a06d86a89
