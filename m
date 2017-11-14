@@ -1,15 +1,15 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Emacs fixes
-Date: Tue, 14 Nov 2017 01:44:02 +0000
-Message-ID: <31579.merged.1510623842@nixpkgs.nixlore.dev>
-In-Reply-To: <31579@nixpkgs.nixlore.dev>
-References: <31579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melpaPackages.cn-outline: remove
+Date: Tue, 14 Nov 2017 01:45:03 +0000
+Message-ID: <31642.c344118652@nixpkgs.nixlore.dev>
+In-Reply-To: <31642@nixpkgs.nixlore.dev>
+References: <31642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31642#issuecomment-344118652
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba45205b84f5cbb3d68b4d462439f1206573840d.
+Thank you. I have just merged this fix in a more comprehensive #31579.
