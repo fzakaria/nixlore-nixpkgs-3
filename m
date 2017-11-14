@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-option: don't eval description
-Date: Tue, 14 Nov 2017 11:22:32 +0000
-Message-ID: <31656.c344228654@nixpkgs.nixlore.dev>
+Date: Tue, 14 Nov 2017 11:28:40 +0000
+Message-ID: <31656.c344230141@nixpkgs.nixlore.dev>
 In-Reply-To: <31656@nixpkgs.nixlore.dev>
 References: <31656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31656#issuecomment-344228654
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31656#issuecomment-344230141
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this using the following command:
-
-```
-$ sh ./nixos/modules/installer/tools/nixos-option.sh services.postgresql.superUser
-```
+What the… does anybody know why the description was eval'ed in nixos-option?
