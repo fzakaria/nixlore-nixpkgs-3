@@ -1,15 +1,15 @@
-From: "matklad" <matklad@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] jetbrains IDEs minor version updates
-Date: Tue, 14 Nov 2017 19:40:16 +0000
-Message-ID: <31672.c344373709@nixpkgs.nixlore.dev>
-In-Reply-To: <31672@nixpkgs.nixlore.dev>
-References: <31672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Typo in manual#stdenv - propagatedNativeBuildInputs
+Date: Tue, 14 Nov 2017 19:41:29 +0000
+Message-ID: <31614.merged.1510688489@nixpkgs.nixlore.dev>
+In-Reply-To: <31614@nixpkgs.nixlore.dev>
+References: <31614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31672#issuecomment-344373709
-X-GitHub-Login: matklad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31614
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified that idea-community works on NixOs
+Merged into master as 0e05dfcfa22a51998de74e8cd6b20799ff39dfab.
