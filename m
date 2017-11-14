@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-surfboard-exporter: init at 2.0.0
-Date: Tue, 14 Nov 2017 15:49:39 +0000
-Message-ID: <31645.rc150873452@nixpkgs.nixlore.dev>
-In-Reply-To: <31645@nixpkgs.nixlore.dev>
-References: <31645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 0.15.0.1 -> 0.15.1
+Date: Tue, 14 Nov 2017 15:57:53 +0000
+Message-ID: <31625.c344304552@nixpkgs.nixlore.dev>
+In-Reply-To: <31625@nixpkgs.nixlore.dev>
+References: <31625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31645#discussion_r150873452
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31625#issuecomment-344304552
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/surfboard-exporter.nix b/nixos/modules/services/monitoring/prometheus/surfboard-exporter.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +      description = "Prometheus exporter for surfboard cable modem";
-> +      unitConfig.Documentation = "https://github.com/ipstatic/surfboard_exporter";
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        User = "nobody";
-> +        Restart = "always";
-> +        PrivateTmp = true;
-> +        WorkingDirectory = /tmp;
+FWIW, `hexdump` is provided by `untillinux` on `stdenv.isLinux`.  I don't have a MacOSX system to test on, but I'm guessing it hasn't been building for a while.
 
-Does this application creates temporary files securely? There might be other applications racing for `/tmp`. Also a dedicated user different from `nobody` would be useful. Unfortunately we do not have the latest systemd release yet. Otherwise runtime directories could be created automatically for `DynamicUser=true`.
+Edit: yes it has been broken for a long time: https://hydra.nixos.org/job/nixpkgs/trunk/altcoins.bitcoind.x86_64-darwin/all
