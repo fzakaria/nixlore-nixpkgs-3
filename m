@@ -1,43 +1,34 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rngd: Fails to start with "can't open any entropy source"
-Date: Tue, 14 Nov 2017 06:09:07 +0000
-Message-ID: <31648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] atom: 1.21.2->1.22.0; 1.22.0-beta1->1.23.0-beta0
+Date: Tue, 14 Nov 2017 06:10:16 +0000
+Message-ID: <31649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31648
-X-GitHub-Login: fuzzy-id
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31649
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Atom is outdated, so should be updated.
 
-`rngd` does not start on my system since the latest update.
-```
-● rngd.service - Hardware RNG Entropy Gatherer Daemon
-   Loaded: loaded (/nix/store/wad7xz5kk8kc1c0sgc8852pr8821ah68-unit-rngd.service/rngd.service; linked; vendor preset: enabled)
-   Active: failed (Result: exit-code) since Tue 2017-11-14 06:51:52 CET; 14min ago
-  Process: 740 ExecStart=/nix/store/74xsgizq0d7x6c0cl0p7y34ngwihxiji-rng-tools-5/sbin/rngd -f -v (code=exited, status=1/FAILURE)
- Main PID: 740 (code=exited, status=1/FAILURE)
+###### Things done
+Bumped Atom to 1.22.0 (stable) and 1.23.0-beta0 (beta branch). 
 
-Nov 14 06:51:51 bahru systemd[1]: Started Hardware RNG Entropy Gatherer Daemon.
-Nov 14 06:51:51 bahru rngd[740]: Unable to open file: /dev/tpm0
-Nov 14 06:51:51 bahru rngd[740]: can't open any entropy source
-Nov 14 06:51:51 bahru rngd[740]: Maybe RNG device modules are not loaded
-Nov 14 06:51:52 bahru systemd[1]: rngd.service: Main process exited, code=exited, status=1/FAILURE
-Nov 14 06:51:52 bahru systemd[1]: rngd.service: Unit entered failed state.
-Nov 14 06:51:52 bahru systemd[1]: rngd.service: Failed with result 'exit-code'.
-```
-### Steps to reproduce
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Nothing special, just reboot.
-
-## Technical details
-
-* System: `17.09.2055.c19136c4c9`
-* Nix version: `1.11.15`
-* Nixpkgs version: `17.09.2055.c19136c4c9`
-* Sandboxing enabled: yes
+Thanks for your time,
+Brenton
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31648
+GitHub: https://github.com/NixOS/nixpkgs/pull/31649
+base-commit: 172d346ff1b8875db9c182863303fa07a28173e3
