@@ -1,34 +1,36 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "Brenton Horne" <brentonhorne77@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] atom: 1.21.2->1.22.0; 1.22.0-beta1->1.23.0-beta0
-Date: Tue, 14 Nov 2017 06:10:16 +0000
-Message-ID: <31649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] atom-beta: 1.22.0-beta1->1.23.0-beta0
+Date: Tue, 14 Nov 2017 06:10:17 +0000
+Message-ID: <31649.patch.d7cb8a0ab52a@nixpkgs.nixlore.dev>
+In-Reply-To: <31649@nixpkgs.nixlore.dev>
+References: <31649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31649/commits/d7cb8a0ab52a69e9da79089e3e3d143f286b6245
 X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Atom is outdated, so should be updated.
-
-###### Things done
-Bumped Atom to 1.22.0 (stable) and 1.23.0-beta0 (beta branch). 
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Thanks for your time,
-Brenton
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31649
-base-commit: 172d346ff1b8875db9c182863303fa07a28173e3
+ pkgs/applications/editors/atom/beta.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/atom/beta.nix b/pkgs/applications/editors/atom/beta.nix
+index 391d098625c5..bc39d3466765 100644
+--- a/pkgs/applications/editors/atom/beta.nix
++++ b/pkgs/applications/editors/atom/beta.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "atom-beta-${version}";
+-  version = "1.22.0-beta1";
++  version = "1.23.0-beta0";
+ 
+   src = fetchurl {
+     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
+-    sha256 = "0qggj0j0cnkzqwgvzw2fb1z10rvvx9jh0ymhdy1aca18hms44p3d";
++    sha256 = "1vfc8jin07kivdmyw88vbzinbjsb6py9n2ggpvy4cccagnvxwj2y";
+     name = "${name}.deb";
+   };
+ 
