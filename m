@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Typo in manual#stdenv - propagatedNativeBuildInputs
-Date: Tue, 14 Nov 2017 19:41:29 +0000
-Message-ID: <31614.merged.1510688489@nixpkgs.nixlore.dev>
-In-Reply-To: <31614@nixpkgs.nixlore.dev>
-References: <31614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: 56.0.2 -> 57.0
+Date: Tue, 14 Nov 2017 19:42:21 +0000
+Message-ID: <31663.c344374336@nixpkgs.nixlore.dev>
+In-Reply-To: <31663@nixpkgs.nixlore.dev>
+References: <31663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31614
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31663#issuecomment-344374336
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e05dfcfa22a51998de74e8cd6b20799ff39dfab.
+@GrahamcOfBorg build firefox-bin
