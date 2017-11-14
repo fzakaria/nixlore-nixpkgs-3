@@ -1,32 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 0.15.0.1 -> 0.15.1
-Date: Tue, 14 Nov 2017 14:14:11 +0000
-Message-ID: <31625.r76452466@nixpkgs.nixlore.dev>
-In-Reply-To: <31625@nixpkgs.nixlore.dev>
-References: <31625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hg-git: 0.8.5 -> 0.8.10
+Date: Tue, 14 Nov 2017 14:15:17 +0000
+Message-ID: <31647.r76452800@nixpkgs.nixlore.dev>
+In-Reply-To: <31647@nixpkgs.nixlore.dev>
+References: <31647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31625#pullrequestreview-76452466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31647#pullrequestreview-76452800
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Success for system: x86_64-linux
-
-```
-shrinking /nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1/bin/bench_bitcoin
-shrinking /nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1/bin/test_bitcoin
-shrinking /nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1/bin/bitcoin-cli
-shrinking /nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1/bin/bitcoind
-shrinking /nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1/lib/libbitcoinconsensus.so.0.0.0
-gzipping man pages under /nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1/share/man/
-stripping (with flags -S) in /nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1/lib  /nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1/bin 
-patching script interpreter paths in /nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1
-checking for references to /tmp/nix-build-bitcoind-0.15.1.drv-0 in /nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1...
-/nix/store/6fydfrff867iabrg8ix1asjr00kvmpjd-bitcoind-0.15.1
+Failure for system: x86_64-linux
 ```
 
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
+error: Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
+builder for ‘/nix/store/ppfbd54n68ql88dllxvkphafwkz96a5b-python3.6-hg-git-0.8.10.drv’ failed with exit code 1
+error: build of ‘/nix/store/ppfbd54n68ql88dllxvkphafwkz96a5b-python3.6-hg-git-0.8.10.drv’ failed
+```
