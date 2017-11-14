@@ -1,10 +1,12 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melpaPackages.cn-outline: remove
-Date: Tue, 14 Nov 2017 01:30:27 +0000
-Message-ID: <31642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melpaPackages.cn-outline: remove
+Date: Tue, 14 Nov 2017 01:30:28 +0000
+Message-ID: <31642.patch.5f24cf1aa105@nixpkgs.nixlore.dev>
+In-Reply-To: <31642@nixpkgs.nixlore.dev>
+References: <31642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31642/commits/5f24cf1aa1050ddf80da91880d0f9fd458f8ca0e
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 This expression hadn't existed in a while, so stop overriding it.
 Fixes #31510.
-
-###### Motivation for this change
-
-Fix an obvious bug.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs-modes/melpa-packages.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31642
-base-commit: d5bdfcbfe6346761a332918a267e82799ec954d2
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+index 60cbf486777b..a13093d964e8 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+@@ -50,9 +50,6 @@ self:
+       # upstream issue: missing package version
+       cmake-mode = markBroken (dontConfigure super.cmake-mode);
+ 
+-      # upstream issue: missing file header
+-      cn-outline = markBroken super.cn-outline;
+-
+       # upstream issue: missing file header
+       connection = markBroken super.connection;
+ 
