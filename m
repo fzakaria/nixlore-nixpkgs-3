@@ -1,32 +1,17 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hg-git: disable with python3
-Date: Tue, 14 Nov 2017 04:49:43 +0000
-Message-ID: <31647.patch.ca844436268e@nixpkgs.nixlore.dev>
-In-Reply-To: <31647@nixpkgs.nixlore.dev>
-References: <31647@nixpkgs.nixlore.dev>
+Subject: Re: [tracking] aarch64 build on Packet Type 2A
+Date: Tue, 14 Nov 2017 06:08:02 +0000
+Message-ID: <31606.c344156105@nixpkgs.nixlore.dev>
+In-Reply-To: <31606@nixpkgs.nixlore.dev>
+References: <31606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31647/commits/ca844436268eed6fbfd4c15558c9848581fcadec
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31606#issuecomment-344156105
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not importable from Python 3 and it is a plugin for mercurial, which is a
-Python 2 application.
----
- pkgs/top-level/python-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+Note that I expect EFI GRUB installation to be easier as non-root than legacy GRUB installation, given how much 'simpler' it is. There you just write the files to a filesystem and you are done. In legacy mode, you write some stuff to the MBR, some raw sectors to the unpartitioned space between the MBR and the first filesystem, then some files to the filesystem again... with all those three parts somehow co-operating, which sounds like it would require determining whether the `/boot` filesystem is on the same device that you run `grub-install` on...
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 88a55e6b8dd7..6606dee344db 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8032,6 +8032,7 @@ in {
-   hg-git = buildPythonPackage rec {
-     name = "hg-git-${version}";
-     version = "0.8.10";
-+    disabled = isPy3k;
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/h/hg-git/${name}.tar.gz";
+With that said, wow https://dev.openwrt.org/browser/trunk/target/linux/x86/image/Makefile?rev=49407#L69 indeed does look promising.
