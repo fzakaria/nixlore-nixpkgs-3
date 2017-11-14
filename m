@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Release quality 17.09
-Date: Tue, 14 Nov 2017 10:56:37 +0000
-Message-ID: <31045.closed.1510656997@nixpkgs.nixlore.dev>
-In-Reply-To: <31045@nixpkgs.nixlore.dev>
-References: <31045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usync: init at 0.0.3
+Date: Tue, 14 Nov 2017 11:17:54 +0000
+Message-ID: <30814.merged.1510658274@nixpkgs.nixlore.dev>
+In-Reply-To: <30814@nixpkgs.nixlore.dev>
+References: <30814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30814
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5499e42ed3c5c05fa1067f3a3541850b7e8c1963.
