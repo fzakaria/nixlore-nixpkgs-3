@@ -1,24 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: don't eval description
-Date: Tue, 14 Nov 2017 11:44:00 +0000
-Message-ID: <31656.c344233813@nixpkgs.nixlore.dev>
-In-Reply-To: <31656@nixpkgs.nixlore.dev>
-References: <31656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Dosbox on darwin
+Date: Tue, 14 Nov 2017 11:46:26 +0000
+Message-ID: <31639.r76413912@nixpkgs.nixlore.dev>
+In-Reply-To: <31639@nixpkgs.nixlore.dev>
+References: <31639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31656#issuecomment-344233813
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31639#pullrequestreview-76413912
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is basically what I thought last night, however I was unsure if there are any historical reasons for this, so I delivered it in a separate PR to discuss about this:)
+Success for system: x86_64-darwin
 
-> On 14. Nov 2017, at 12:29 PM, Franz Pletz <notifications@github.com> wrote:
->
-> @fpletz approved this pull request.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub, or mute the thread.
->
+```
+these paths will be fetched (0.70 MiB download, 2.51 MiB unpacked):
+  /nix/store/jlz7xcsm0vb989by746ipf43ghn8x596-dosbox-0.74
+fetching path ‘/nix/store/jlz7xcsm0vb989by746ipf43ghn8x596-dosbox-0.74’...
+
+*** Downloading ‘https://cache.nixos.org/nar/1dpn3ylgz8wbc66l123i64ffdm8ykz0bbwlywfsa9cvi19x765sb.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/jlz7xcsm0vb989by746ipf43ghn8x596-dosbox-0.74’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+ 68  721k   68  492k    0     0   492k      0  0:00:01  0:00:01 --:--:--  350k
+100  721k  100  721k    0     0   721k      0  0:00:01  0:00:01 --:--:--  458k
+
+/nix/store/jlz7xcsm0vb989by746ipf43ghn8x596-dosbox-0.74
+```
