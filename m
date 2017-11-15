@@ -1,63 +1,32 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "Bruno Bieth" <biethb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] Revert switching hello to fetchipfs, re: #18296
-Date: Wed, 15 Nov 2017 20:47:47 +0000
-Message-ID: <31713.patch.bd8cd3eaed7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] Typo in manual#stdenv - propagatedNativeBuildInputs
+Date: Wed, 15 Nov 2017 20:47:48 +0000
+Message-ID: <31713.patch.0e05dfcfa22a@nixpkgs.nixlore.dev>
 In-Reply-To: <31713@nixpkgs.nixlore.dev>
 References: <31713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/bd8cd3eaed7f2d8da1af1eed62f2ea2966ed3e29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/0e05dfcfa22a51998de74e8cd6b20799ff39dfab
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hello/default.nix   | 14 ++++----------
- pkgs/stdenv/linux/make-bootstrap-tools.nix |  2 +-
- 2 files changed, 5 insertions(+), 11 deletions(-)
+ doc/stdenv.xml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/hello/default.nix b/pkgs/applications/misc/hello/default.nix
-index c542fbde56eb..8a31c591b29b 100644
---- a/pkgs/applications/misc/hello/default.nix
-+++ b/pkgs/applications/misc/hello/default.nix
-@@ -1,12 +1,11 @@
--{ stdenv, fetchipfs, fetchurl }:
-+{ stdenv, fetchurl }:
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index ee110b771049..46b562a794f0 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -231,7 +231,8 @@ genericBuild
+     <listitem><para>
+       Like <varname>nativeBuildInputs</varname>, but these dependencies are <emphasis>propagated</emphasis>:
+       that is, the dependencies listed here are added to the <varname>nativeBuildInputs</varname> of any package that uses <emphasis>this</emphasis> package as a dependency.
+-      So if package Y has <literal>propagatedBuildInputs = [X]</literal>, and package Z has <literal>buildInputs = [Y]</literal>, then package X will appear in Z’s build environment automatically.
++      So if package Y has <literal>propagatedNativeBuildInputs = [X]</literal>, and package Z has <literal>nativeBuildInputs = [Y]</literal>,
++      then package X will appear in Z’s build environment automatically.
+     </para></listitem>
+   </varlistentry>
  
- stdenv.mkDerivation rec {
-   name = "hello-2.10";
- 
--  src = fetchipfs {
--    url    = "https://ftp.gnu.org/gnu/hello/hello-2.10.tar.gz";
--    ipfs   = "QmWyj65ak3wd8kG2EvPCXKd6Tij15m4SwJz6g2yG2rQ7w8";
--    sha256 = "1im1gglfm4k10bh4mdaqzmx3lm3kivnsmxrvl6vyvmfqqzljq75l";
-+  src = fetchurl {
-+    url = "mirror://gnu/hello/${name}.tar.gz";
-+    sha256 = "0ssi1wpaf7plaswqqjwigppsg5fyh99vdlb9kzl7c9lng89ndq1i";
-   };
- 
-   doCheck = true;
-@@ -22,9 +21,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ stdenv.lib.maintainers.eelco ];
-     platforms = stdenv.lib.platforms.all;
-   };
--
--  passthru.srcTarball = fetchurl {
--    inherit (src) url;
--    sha256 = "0ssi1wpaf7plaswqqjwigppsg5fyh99vdlb9kzl7c9lng89ndq1i";
--  };
- }
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index 008daf8d5224..c8cddf248ab9 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -216,7 +216,7 @@ rec {
-       $CXX -v -o $out/bin/bar bar.cc
-       $out/bin/bar
- 
--      tar xvf ${hello.srcTarball}
-+      tar xvf ${hello.src}
-       cd hello-*
-       ./configure --prefix=$out
-       make
