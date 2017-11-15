@@ -1,92 +1,41 @@
 From: "Thomas Friese" <tasmo@tasmo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/74] newsboat: init at r2.10.1
-Date: Wed, 15 Nov 2017 22:48:11 +0000
-Message-ID: <31719.patch.d03e57d382e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/74] adds docbook as dependency
+Date: Wed, 15 Nov 2017 22:48:12 +0000
+Message-ID: <31719.patch.4cdcc99af014@nixpkgs.nixlore.dev>
 In-Reply-To: <31719@nixpkgs.nixlore.dev>
 References: <31719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/d03e57d382e2aea9841b56ceaa3b469c689187b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/4cdcc99af014034c9f1725048b374893b22934ca
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because [Newsbeuter is not actively maintained](https://github.com/akrennmair/newsbeuter/#abandoned-an-actively-maintained-fork-is-available-in-newsboat-repo) anymore
 ---
- lib/maintainers.nix                           |  1 +
- .../feedreaders/newsboat/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/networking/feedreaders/newsboat/default.nix
+ .../networking/feedreaders/newsboat/default.nix             | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index f050904896fc..1d643753fe6c 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -627,6 +627,7 @@
-   taktoa = "Remy Goldschmidt <taktoa@gmail.com>";
-   taku0 = "Takuo Yonezawa <mxxouy6x3m_github@tatapa.org>";
-   tari = "Peter Marheine <peter@taricorp.net>";
-+  tasmo = "Thomas Friese <tasmo@tasmo.de>";
-   tavyc = "Octavian Cerna <octavian.cerna@gmail.com>";
-   TealG = "Teal Gaure <~@Teal.Gr>";
-   teh = "Tom Hunger <tehunger@gmail.com>";
 diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-new file mode 100644
-index 000000000000..5773dd91d477
---- /dev/null
+index 5773dd91d477..531aefd03771 100644
+--- a/pkgs/applications/networking/feedreaders/newsboat/default.nix
 +++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchurl, sqlite, curl, pkgconfig, libxml2, stfl, json-c-0-11, ncurses
-+, gettext, asciidoc, libiconv, makeWrapper, perl, fetchpatch }:
-+
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  pname = "newsboat";
-+  version = "r2.10.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/newsboat/${pname}/archive/${version}.tar.gz";
-+    sha256 = "82d5e3e2a6dab845aac0bf72580f46c2756375d49214905a627284e5bc32e327";
-+  };
-+
-+  buildInputs
-+    = [ pkgconfig sqlite curl libxml2 stfl json-c-0-11 ncurses gettext asciidoc perl libiconv ]
-+      ++ stdenv.lib.optional stdenv.isDarwin makeWrapper;
-+
-+  preBuild = ''
-+    sed -i -e 107,112d config.sh
-+    sed -i "1 s%^.*$%#!${perl}/bin/perl%" txt2h.pl
-+    export LDFLAGS=-lncursesw
-+  '';
-+
-+  installFlags = [ "DESTDIR=$(out)" "prefix=" ];
-+
-+  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+    for prog in $out/bin/*; do
-+      wrapProgram "$prog" --prefix DYLD_LIBRARY_PATH : "${stfl}/lib"
-+    done
-+  '';
-+
-+  meta = {
-+    homepage    = https://newsboat.org/;
-+    description = "A fork of Newsbeuter, an RSS/Atom feed reader for the text console. The only difference is that Newsboat is actively maintained while Newsbeuter isn't";
-+    maintainers = with stdenv.lib.maintainers; [ tasmo ];
-+    license     = stdenv.lib.licenses.mit;
-+    platforms   = stdenv.lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4e9c3e9bec9a..932204612899 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3559,6 +3559,8 @@ with pkgs;
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, sqlite, curl, pkgconfig, libxml2, stfl, json-c-0-11, ncurses
+-, gettext, asciidoc, libiconv, makeWrapper, perl, fetchpatch }:
++, gettext, asciidoc, docbook_xml_xslt, libiconv, makeWrapper, perl, fetchpatch }:
  
-   newsbeuter = callPackage ../applications/networking/feedreaders/newsbeuter { };
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+@@ -11,8 +11,10 @@ stdenv.mkDerivation rec {
+     sha256 = "82d5e3e2a6dab845aac0bf72580f46c2756375d49214905a627284e5bc32e327";
+   };
  
-+  newsboat = callPackage ../applications/networking/feedreaders/newsboat { };
++  outputs = [ "out" "doc" ];
 +
-   nextcloud = callPackage ../servers/nextcloud { };
+   buildInputs
+-    = [ pkgconfig sqlite curl libxml2 stfl json-c-0-11 ncurses gettext asciidoc perl libiconv ]
++    = [ pkgconfig sqlite curl libxml2 stfl json-c-0-11 ncurses gettext asciidoc docbook_xml_xslt libiconv ]
+       ++ stdenv.lib.optional stdenv.isDarwin makeWrapper;
  
-   nextcloud-client = libsForQt5.callPackage ../applications/networking/nextcloud-client { };
+   preBuild = ''
