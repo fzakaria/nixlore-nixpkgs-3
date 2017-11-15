@@ -1,59 +1,49 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] alacritty: 2017-10-31 -> 2017-11-12
-Date: Wed, 15 Nov 2017 20:47:44 +0000
-Message-ID: <31713.patch.e4db516d7d98@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] clickhouse: 1.1.54236 -> 1.1.54310
+Date: Wed, 15 Nov 2017 20:47:45 +0000
+Message-ID: <31713.patch.f1f1e782cf52@nixpkgs.nixlore.dev>
 In-Reply-To: <31713@nixpkgs.nixlore.dev>
 References: <31713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/e4db516d7d985f8418d443cd62960d14cd212588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/f1f1e782cf52b3fe40cd22096d0b6d98e6409be0
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/alacritty/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/servers/clickhouse/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
-index 153e29a56144..bb934ff4812c 100644
---- a/pkgs/applications/misc/alacritty/default.nix
-+++ b/pkgs/applications/misc/alacritty/default.nix
-@@ -26,28 +26,28 @@ let
-     libXxf86vm
-     libXi
-   ];
--in
--
--buildRustPackage rec {
-+in buildRustPackage rec {
-   name = "alacritty-unstable-${version}";
--  version = "2017-10-31";
-+  version = "2017-11-12";
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+index 58141a4cf0ee..cebff700e50a 100644
+--- a/pkgs/servers/clickhouse/default.nix
++++ b/pkgs/servers/clickhouse/default.nix
+@@ -1,22 +1,22 @@
+-{ stdenv, fetchFromGitHub, cmake, libtool, boost, double_conversion, gperftools, icu, libmysql, lz4, openssl, poco, re2, readline, sparsehash, unixODBC, zookeeper_mt, zstd }:
++{ stdenv, fetchFromGitHub, cmake, libtool, boost, double_conversion, gperftools, icu, libmysql, lz4, openssl, poco, re2, rdkafka, readline, sparsehash, unixODBC, zookeeper_mt, zstd }:
  
-   # At the moment we cannot handle git dependencies in buildRustPackage.
-   # This fork only replaces rust-fontconfig/libfontconfig with a git submodules.
-   src = fetchgit {
-     url = https://github.com/Mic92/alacritty.git;
-     rev = "rev-${version}";
--    sha256 = "1yybx23smwdkzb6byvxd6zxi7asmrzvp9h1ihmy6xlzwjfbsalj0";
-+    sha256 = "0096fzrfzj0a2n2n531r4b6c8rlfj5qc90d6i4iin5axalk3i1h4";
-     fetchSubmodules = true;
+ stdenv.mkDerivation rec {
+   name = "clickhouse-${version}";
+ 
+-  version = "1.1.54236";
++  version = "1.1.54310";
+ 
+   src = fetchFromGitHub {
+     owner = "yandex";
+     repo = "ClickHouse";
+     rev = "v${version}-stable";
+-    sha256 = "1mfjr1yzvf810vbb35c2rknvqnc4mkncl56ja48myn7hc9p457d7";
++    sha256 = "167pihqak8ip7bmlyrbzl9x3mpn381j8v7pl7nhrl9bfnzgrq69v";
    };
  
--  cargoSha256 = "14bmm1f7hqh8i4mpb6ljh7szrm4g6mplzpq9zbgjrgxnc01w3s0i";
-+  cargoSha256 = "10blch8pzk1zk3w27sbcszhcnq908xh1q55vqgy8iv5x47rpl02q";
+   patches = [ ./termcap.patch ];
  
--  buildInputs = [
-+  nativeBuildInputs = [
-     cmake
-     makeWrapper
-     pkgconfig
--  ] ++ rpathLibs;
-+  ];
-+
-+  buildInputs = rpathLibs;
+   nativeBuildInputs = [ cmake libtool ];
  
-   postPatch = ''
-     substituteInPlace copypasta/src/x11.rs \
+-  buildInputs = [ boost double_conversion gperftools icu libmysql lz4 openssl poco re2 readline sparsehash unixODBC zookeeper_mt zstd ];
++  buildInputs = [ boost double_conversion gperftools icu libmysql lz4 openssl poco re2 rdkafka readline sparsehash unixODBC zookeeper_mt zstd ];
+ 
+   cmakeFlags = [ "-DENABLE_TESTS=OFF" "-DUNBUNDLED=ON" "-DUSE_STATIC_LIBRARIES=OFF" ];
+ 
