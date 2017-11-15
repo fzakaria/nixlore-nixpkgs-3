@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_4_14: fix iwlwifi fw reset
-Date: Wed, 15 Nov 2017 03:51:34 +0000
-Message-ID: <31678.c344478110@nixpkgs.nixlore.dev>
-In-Reply-To: <31678@nixpkgs.nixlore.dev>
-References: <31678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.89 -> 2.90
+Date: Wed, 15 Nov 2017 04:29:45 +0000
+Message-ID: <31687.merged.1510720185@nixpkgs.nixlore.dev>
+In-Reply-To: <31687@nixpkgs.nixlore.dev>
+References: <31687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31678#issuecomment-344478110
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31687
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you should define the patch in `pkgs/os-specific/linux/kernel/patches.nix` and refer to it from `all-packages.nix` by name.
+Merged into master as 1f189ccc6097ec7a51eb134e6237c1e767d50172.
