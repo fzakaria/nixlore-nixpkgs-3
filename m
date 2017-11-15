@@ -1,31 +1,17 @@
-From: "David Lebel" <lebel@lebel.org>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-udev-rules: use proper path for udev/rules.d
-Date: Wed, 15 Nov 2017 15:57:20 +0000
-Message-ID: <31705.patch.8eb1bef02454@nixpkgs.nixlore.dev>
-In-Reply-To: <31705@nixpkgs.nixlore.dev>
-References: <31705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wesnoth MacOS
+Date: Wed, 15 Nov 2017 16:01:03 +0000
+Message-ID: <31701.c344638751@nixpkgs.nixlore.dev>
+In-Reply-To: <31701@nixpkgs.nixlore.dev>
+References: <31701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31705/commits/8eb1bef02454b96d0602637dbde3a353bc1246dc
-X-GitHub-Login: lebel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31701#issuecomment-344638751
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/android-udev-rules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Yeah, I'll see if I can find anything on it. I remember something similar happening where an app would basically just assume that you are in a .app bundle if you were running macOS and want to get images and resources from there. Weird that there's no errors though.
 
-diff --git a/pkgs/os-specific/linux/android-udev-rules/default.nix b/pkgs/os-specific/linux/android-udev-rules/default.nix
-index ff32ca01a97f..9676ca69f649 100644
---- a/pkgs/os-specific/linux/android-udev-rules/default.nix
-+++ b/pkgs/os-specific/linux/android-udev-rules/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   installPhase = ''
--    install -D 51-android.rules $out/lib/udev/rules.d/51-android.rules
-+    install -D 51-android.rules $out/etc/udev/rules.d/51-android.rules
-   '';
- 
-   meta = with stdenv.lib; {
+Also: SDL tests need to be disabled to work on Hydra (something about being headless). It's just passing ```--disable-sdltest``` and ```--disable-smpegtest``` to configureFlags for them to work. Is there a way to do that for everything SDL-based derivation? (so far I've been adding them manually). Most likely Wesnoth will need it to to work correctly.
