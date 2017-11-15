@@ -1,37 +1,36 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "Tad Fisher" <tadfisher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] genext2fs: fix handling of symlinks of length exactly 60
-Date: Wed, 15 Nov 2017 20:46:39 +0000
-Message-ID: <31713.patch.5f6b88c27f08@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] sonarr: 2.0.0.4949 -> 2.0.0.5054
+Date: Wed, 15 Nov 2017 20:46:40 +0000
+Message-ID: <31713.patch.14013c721e7d@nixpkgs.nixlore.dev>
 In-Reply-To: <31713@nixpkgs.nixlore.dev>
 References: <31713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/5f6b88c27f083c4966e970b62af5adf9009bc3de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/14013c721e7d60f49bc7d90214e579529c076bc4
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amusingly enough, /nix/store/...-kmod-24/bin/kmod is exactly 60
-characters.
 ---
- pkgs/tools/filesystems/genext2fs/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/servers/sonarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/genext2fs/default.nix b/pkgs/tools/filesystems/genext2fs/default.nix
-index acb992b24ad2..0ef85abd2b77 100644
---- a/pkgs/tools/filesystems/genext2fs/default.nix
-+++ b/pkgs/tools/filesystems/genext2fs/default.nix
-@@ -8,6 +8,12 @@ stdenv.mkDerivation {
-     sha256 = "1z7czvsf3ircvz2cw1cf53yifsq29ljxmj15hbgc79l6gbxbnka0";
+diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
+index 8fe4b8df1ab3..f41676a79bc4 100644
+--- a/pkgs/servers/sonarr/default.nix
++++ b/pkgs/servers/sonarr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sonarr-${version}";
+-  version = "2.0.0.4949";
++  version = "2.0.0.5054";
+ 
+   src = fetchurl {
+     url = "http://download.sonarr.tv/v2/master/mono/NzbDrone.master.${version}.mono.tar.gz";
+-    sha256 = "7e4e3a3668ee7485d0ee4009bcd1f2a7c3e8c25da7d9170272ef275a19c76ac4";
++    sha256 = "15qr8hwv89zv71h4q94nrxl8625viip7m185wqcyzma8wrx5i1zi";
    };
  
-+  # https://sourceforge.net/p/genext2fs/bugs/2/
-+  # Will be fixed in the next release, whenever this happens
-+  postPatch = ''
-+    sed -e 's@4 [*] (EXT2_TIND_BLOCK+1)@-1+&@' -i genext2fs.c
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = http://genext2fs.sourceforge.net/;
-     description = "A tool to generate ext2 filesystem images without requiring root privileges";
+   buildInputs = [
