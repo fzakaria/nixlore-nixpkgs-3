@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdupes: init at 1.8
-Date: Tue, 14 Nov 2017 20:04:50 +0000
-Message-ID: <26920.merged.1510689890@nixpkgs.nixlore.dev>
-In-Reply-To: <26920@nixpkgs.nixlore.dev>
-References: <26920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Package sublime-dev build.
+Date: Wed, 15 Nov 2017 22:53:05 +0000
+Message-ID: <26718.c344756480@nixpkgs.nixlore.dev>
+In-Reply-To: <26718@nixpkgs.nixlore.dev>
+References: <26718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26920
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26718#issuecomment-344756480
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2236363f9efd69b99d820daa8e84c0fde59d7249.
+It looks like it should be possible to share most of the file with stable version. Could it be factored out to `common.nix`?
