@@ -1,30 +1,47 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@tumblr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mysql: add extraArguments option for mysqld
-Date: Wed, 15 Nov 2017 00:09:48 +0000
-Message-ID: <31675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mysql: add extraArguments option for mysqld
+Date: Wed, 15 Nov 2017 00:09:49 +0000
+Message-ID: <31675.patch.96a85a82653e@nixpkgs.nixlore.dev>
+In-Reply-To: <31675@nixpkgs.nixlore.dev>
+References: <31675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31675/commits/96a85a82653e7e47e6702b550aed0d83e0a1265a
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/databases/mysql.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31675
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index c6c463bce7d5..138620634168 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -110,6 +110,15 @@ in
+         '';
+       };
+ 
++      extraArguments = mkOption {
++        type = types.listOf types.string;
++        default = [];
++        example = [ "--skip-log-bin" ];
++        description = ''
++          Provide extra arguments to the MySQL daemon startup.
++        '';
++      };
++
+       initialDatabases = mkOption {
+         default = [];
+         description = ''
+@@ -267,7 +276,7 @@ in
+             chown -R ${cfg.user} /run/mysqld
+           '';
+ 
+-        serviceConfig.ExecStart = "${mysql}/bin/mysqld --defaults-extra-file=${myCnf} ${mysqldOptions}";
++        serviceConfig.ExecStart = "${mysql}/bin/mysqld --defaults-extra-file=${myCnf} ${mysqldOptions} ${concatStringsSep " " cfg.extraArguments}";
+ 
+         postStart =
+           ''
