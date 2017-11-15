@@ -1,27 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Store secrets in files rather than the store
-Date: Wed, 15 Nov 2017 17:49:40 +0000
-Message-ID: <31358.rc151202307@nixpkgs.nixlore.dev>
-In-Reply-To: <31358.rc151191198@nixpkgs.nixlore.dev>
-References: <31358@nixpkgs.nixlore.dev> <31358.rc151191198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: 2.2.1 -> 2.2.2
+Date: Wed, 15 Nov 2017 17:53:45 +0000
+Message-ID: <31360.merged.1510768425@nixpkgs.nixlore.dev>
+In-Reply-To: <31360@nixpkgs.nixlore.dev>
+References: <31360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r151202307
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31360
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -598,21 +573,38 @@ in {
-> [...]
->          ln -fs ${pkgs.writeText "unicorn.rb" unicornConfig} ${cfg.statePath}/config/unicorn.rb
-> 
->          chown -R ${cfg.user}:${cfg.group} ${cfg.statePath}/
->          chmod -R ug+rwX,o-rwx+X ${cfg.statePath}/
-> 
-> +        cat > ${cfg.statePath}/config/secrets.yml << EOF
-> +        production:
-> +          secret_key_base: $(cat "${cfg.secrets.secret}")
-
-Good point! That's actually a fair argument against using path at all...
+Merged into master as c189dfb4e8e5b977d47f5b6b1074ac83195a28dd.
