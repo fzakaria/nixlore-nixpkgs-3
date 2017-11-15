@@ -1,32 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 0.8.1 -> 0.9.0
-Date: Wed, 15 Nov 2017 13:23:13 +0000
-Message-ID: <31665.r76779025@nixpkgs.nixlore.dev>
-In-Reply-To: <31665@nixpkgs.nixlore.dev>
-References: <31665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 27.0.0.183 -> 27.0.0.187
+Date: Wed, 15 Nov 2017 13:27:40 +0000
+Message-ID: <31660.merged.1510752460@nixpkgs.nixlore.dev>
+In-Reply-To: <31660@nixpkgs.nixlore.dev>
+References: <31660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31665#pullrequestreview-76779025
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31660
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Success for system: x86_64-linux
-
-```
-test_can_handle_url (tests.test_plugin_vidio.TestPluginVidio) ... ok
-test_iter (tests.test_stream_wrappers.TestPluginStream) ... ok
-test_can_handle_url (tests.test_plugin_cyro.TestPluginCyro) ... ok
-test_can_handle_url (tests.test_plugin_radionet.TestPluginRadioNet) ... ok
-
-----------------------------------------------------------------------
-Ran 215 tests in 22.161s
-
-OK (skipped=20)
-/nix/store/kyj7d2h0njb2j8la8xjpz3xkzpjdfzr8-streamlink-0.9.0
-```
-
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+Merged into master as 8f75c783cd8740b6172bca58524c398aa49f7b10.
