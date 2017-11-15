@@ -1,72 +1,44 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/74] screenfetch: fix darwin execution
-Date: Wed, 15 Nov 2017 22:47:16 +0000
-Message-ID: <31719.patch.11379283f1a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/74] nixos/bash: mark `inputrc` etc file as default
+Date: Wed, 15 Nov 2017 22:47:17 +0000
+Message-ID: <31719.patch.101d56cb0cae@nixpkgs.nixlore.dev>
 In-Reply-To: <31719@nixpkgs.nixlore.dev>
 References: <31719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/11379283f1a39529a3d89f45a2cede0e0bc693d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/101d56cb0cae4feda712a72e32d1a287511ba99a
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #31790
----
- pkgs/tools/misc/screenfetch/default.nix | 28 +++++++++++++++++--------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+The bash module currently sets the `/etc/inputrc` unconditionally,
+which prevents easy user override. This commit lowers the priority of
+the setting to "option default" level, which allows a user to override
+the value using either
 
-diff --git a/pkgs/tools/misc/screenfetch/default.nix b/pkgs/tools/misc/screenfetch/default.nix
-index 352fee14fa61..9ef0c9ebdf7d 100644
---- a/pkgs/tools/misc/screenfetch/default.nix
-+++ b/pkgs/tools/misc/screenfetch/default.nix
-@@ -1,5 +1,6 @@
--{ stdenv, fetchFromGitHub, makeWrapper, coreutils, gawk, procps, gnused
-+{ stdenv, lib, fetchFromGitHub, makeWrapper, coreutils, gawk, procps, gnused
- , bc, findutils, xdpyinfo, xprop, gnugrep, ncurses
-+, darwin
- }:
+    environment.etc."inputrc".text = …
+
+or
+
+    environment.etc."inputrc".source = …
+---
+ nixos/modules/programs/bash/bash.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+index e23849d350b4..ef1acdfe66e6 100644
+--- a/nixos/modules/programs/bash/bash.nix
++++ b/nixos/modules/programs/bash/bash.nix
+@@ -197,8 +197,9 @@ in
+         fi
+       '';
  
- stdenv.mkDerivation {
-@@ -21,13 +22,22 @@ stdenv.mkDerivation {
-     # Fix all of the depedencies of screenfetch
-     patchShebangs $out/bin/screenfetch
-     wrapProgram "$out/bin/screenfetch" \
--      --set PATH ${stdenv.lib.makeBinPath [
--        coreutils gawk procps gnused findutils xdpyinfo
--        xprop gnugrep ncurses bc
--      ]}
-+      --set PATH ${lib.makeBinPath ([
-+        coreutils gawk gnused findutils
-+        gnugrep ncurses bc
-+      ] ++ lib.optionals stdenv.isLinux [
-+        procps
-+        xdpyinfo
-+        xprop
-+      ] ++ lib.optionals stdenv.isDarwin (with darwin; [
-+        adv_cmds
-+        DarwinTools
-+        system_cmds
-+        "/usr" # some commands like defaults is not available to us
-+      ]))}
-   '';
+-    # Configuration for readline in bash.
+-    environment.etc."inputrc".source = ./inputrc;
++    # Configuration for readline in bash. We use "option default"
++    # priority to allow user override using both .text and .source.
++    environment.etc."inputrc".source = mkOptionDefault ./inputrc;
  
--  meta = {
-+  meta = with lib; {
-     description = "Fetches system/theme information in terminal for Linux desktop screenshots";
-     longDescription = ''
-     screenFetch is a "Bash Screenshot Information Tool". This handy Bash
-@@ -39,9 +49,9 @@ stdenv.mkDerivation {
-     screenshot upon displaying info, and even customizing the screenshot
-     command! This script is very easy to add to and can easily be extended.
-     '';
--    license = stdenv.lib.licenses.gpl3;
-+    license = licenses.gpl3;
-     homepage = http://git.silverirc.com/cgit.cgi/screenfetch-dev.git/;
--    maintainers = with stdenv.lib.maintainers; [relrod];
--    platforms = stdenv.lib.platforms.all;
-+    maintainers = with maintainers; [relrod];
-+    platforms = platforms.all;
-   };
- }
+     users.defaultUserShell = mkDefault pkgs.bashInteractive;
+ 
