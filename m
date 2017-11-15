@@ -1,15 +1,25 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mpi4py: 2.0.0 -> 3.0.0
-Date: Wed, 15 Nov 2017 20:11:48 +0000
-Message-ID: <31695.c344713970@nixpkgs.nixlore.dev>
-In-Reply-To: <31695@nixpkgs.nixlore.dev>
-References: <31695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gixy: init at 0.1.8
+Date: Wed, 15 Nov 2017 20:12:57 +0000
+Message-ID: <31574.rc151239315@nixpkgs.nixlore.dev>
+In-Reply-To: <31574.patch.c122dadb51f7@nixpkgs.nixlore.dev>
+References: <31574@nixpkgs.nixlore.dev> <31574.patch.c122dadb51f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31695#issuecomment-344713970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31574#discussion_r151239315
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supporting more on 17.09 than now is fine as long as it doesn't break anything. It just requires someone making the changes and testing it.
+> diff --git a/pkgs/development/python-modules/configargparse/default.nix b/pkgs/development/python-modules/configargparse/default.nix
+> @@ -0,0 +1,18 @@
+> +{ stdenv, lib, buildPythonPackage, fetchurl, pythonPackages }:
+> +
+> +buildPythonPackage rec {
+> +  name = "ConfigArgParse-${version}";
+> +  version = "0.12.0";
+> +
+> +  src = fetchurl {
+
+fetchPypi
