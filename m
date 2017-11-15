@@ -1,56 +1,72 @@
-From: "jeaye" <contact@jeaye.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/74] nixos/ssh: Update 18.03 release notes
-Date: Wed, 15 Nov 2017 22:47:15 +0000
-Message-ID: <31719.patch.03f7adfdd13b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/74] screenfetch: fix darwin execution
+Date: Wed, 15 Nov 2017 22:47:16 +0000
+Message-ID: <31719.patch.11379283f1a3@nixpkgs.nixlore.dev>
 In-Reply-To: <31719@nixpkgs.nixlore.dev>
 References: <31719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/03f7adfdd13ba04619ab6e6bdb7448894494c58e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/11379283f1a39529a3d89f45a2cede0e0bc693d7
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since ssh-dss is no longer supported by default, users relying on those
-keys for their login may be locked out. They should ideally use stronger
-keys, but adding the support for ssh-dss back in can also be done
-through extraConfig.
+Fixes #31790
 ---
- nixos/doc/manual/release-notes/rl-1803.xml | 23 ++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ pkgs/tools/misc/screenfetch/default.nix | 28 +++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
-index c1fe692ceecb..b0e29182127e 100644
---- a/nixos/doc/manual/release-notes/rl-1803.xml
-+++ b/nixos/doc/manual/release-notes/rl-1803.xml
-@@ -72,6 +72,29 @@ following incompatible changes:</para>
-       <option>services.pgmanage</option>.
-     </para>
-   </listitem>
-+  <listitem>
-+    <para>
-+      <emphasis role="strong">
-+        The OpenSSH service no longer enables support for DSA keys by default,
-+        which could cause a system lock out. Update your keys or, unfavorably,
-+        re-enable DSA support manually.
-+      </emphasis>
-+    </para>
-+
-+    <para>
-+      DSA support was
-+      <link xlink:href="https://www.openssh.com/legacy.html">deprecated in OpenSSH 7.0</link>,
-+      due to it being too weak. To re-enable support, add
-+      <literal>PubkeyAcceptedKeyTypes +ssh-dss</literal> to the end of your
-+      <option>services.openssh.extraConfig</option>.
-+    </para>
-+
-+    <para>
-+      After updating the keys to be stronger, anyone still on a pre-17.03
-+      version is safe to jump to 17.03, as vetted
-+      <link xlink:href="https://search.nix.gsc.io/?q=stateVersion">here</link>.
-+    </para>
-+  </listitem>
- </itemizedlist>
+diff --git a/pkgs/tools/misc/screenfetch/default.nix b/pkgs/tools/misc/screenfetch/default.nix
+index 352fee14fa61..9ef0c9ebdf7d 100644
+--- a/pkgs/tools/misc/screenfetch/default.nix
++++ b/pkgs/tools/misc/screenfetch/default.nix
+@@ -1,5 +1,6 @@
+-{ stdenv, fetchFromGitHub, makeWrapper, coreutils, gawk, procps, gnused
++{ stdenv, lib, fetchFromGitHub, makeWrapper, coreutils, gawk, procps, gnused
+ , bc, findutils, xdpyinfo, xprop, gnugrep, ncurses
++, darwin
+ }:
  
- </section>
+ stdenv.mkDerivation {
+@@ -21,13 +22,22 @@ stdenv.mkDerivation {
+     # Fix all of the depedencies of screenfetch
+     patchShebangs $out/bin/screenfetch
+     wrapProgram "$out/bin/screenfetch" \
+-      --set PATH ${stdenv.lib.makeBinPath [
+-        coreutils gawk procps gnused findutils xdpyinfo
+-        xprop gnugrep ncurses bc
+-      ]}
++      --set PATH ${lib.makeBinPath ([
++        coreutils gawk gnused findutils
++        gnugrep ncurses bc
++      ] ++ lib.optionals stdenv.isLinux [
++        procps
++        xdpyinfo
++        xprop
++      ] ++ lib.optionals stdenv.isDarwin (with darwin; [
++        adv_cmds
++        DarwinTools
++        system_cmds
++        "/usr" # some commands like defaults is not available to us
++      ]))}
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Fetches system/theme information in terminal for Linux desktop screenshots";
+     longDescription = ''
+     screenFetch is a "Bash Screenshot Information Tool". This handy Bash
+@@ -39,9 +49,9 @@ stdenv.mkDerivation {
+     screenshot upon displaying info, and even customizing the screenshot
+     command! This script is very easy to add to and can easily be extended.
+     '';
+-    license = stdenv.lib.licenses.gpl3;
++    license = licenses.gpl3;
+     homepage = http://git.silverirc.com/cgit.cgi/screenfetch-dev.git/;
+-    maintainers = with stdenv.lib.maintainers; [relrod];
+-    platforms = stdenv.lib.platforms.all;
++    maintainers = with maintainers; [relrod];
++    platforms = platforms.all;
+   };
+ }
