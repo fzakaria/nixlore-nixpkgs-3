@@ -1,33 +1,44 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@tumblr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sharutils: simplify substituteInPlace syntax to be Nix 1.11.8 compatible
-Date: Wed, 15 Nov 2017 00:10:44 +0000
-Message-ID: <31676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sharutils: simplify substituteInPlace syntax to be Nix 1.11.8 compatible
+Date: Wed, 15 Nov 2017 00:10:45 +0000
+Message-ID: <31676.patch.753f7be38d1b@nixpkgs.nixlore.dev>
+In-Reply-To: <31676@nixpkgs.nixlore.dev>
+References: <31676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31676/commits/753f7be38d1bc683a9330b6214f5731eebc656f0
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This expression isn't parsable by Nix 1.11.8 (16.09) and I think this change makes it nicer to read too?
-
-cc @copumpkin
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31676
-base-commit: 20a5e9db841a5b04f7c3d39f775552b1a1025b46
+ pkgs/tools/archivers/sharutils/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/archivers/sharutils/default.nix b/pkgs/tools/archivers/sharutils/default.nix
+index 11072fc28dea..9f161ac7525a 100644
+--- a/pkgs/tools/archivers/sharutils/default.nix
++++ b/pkgs/tools/archivers/sharutils/default.nix
+@@ -18,10 +18,17 @@ stdenv.mkDerivation rec {
+   # that cause shar to just segfault. It isn't a problem on Linux because their sandbox
+   # remaps /etc/passwd to a trivial file, but we can't do that on Darwin so I do this
+   # instead. In this case, I pass in the very imaginative "submitter" as the submitter name
+-  patchPhase = ''
+-    substituteInPlace tests/shar-1 --replace '$''\{SHAR}' '$''\{SHAR} -s submitter'
+-    substituteInPlace tests/shar-2 --replace '$''\{SHAR}' '$''\{SHAR} -s submitter'
+-  '';
++
++  patchPhase = let
++      # This evaluates to a string containing:
++      #
++      #     substituteInPlace tests/shar-2 --replace '${SHAR}' '${SHAR} -s submitter'
++      #     substituteInPlace tests/shar-2 --replace '${SHAR}' '${SHAR} -s submitter'
++      shar_sub = "\${SHAR}";
++    in ''
++      substituteInPlace tests/shar-1 --replace '${shar_sub}' '${shar_sub} -s submitter'
++      substituteInPlace tests/shar-2 --replace '${shar_sub}' '${shar_sub} -s submitter'
++    '';
+ 
+   doCheck = true;
+ 
