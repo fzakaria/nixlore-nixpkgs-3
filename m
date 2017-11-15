@@ -1,44 +1,43 @@
 From: "Ilya Kolpakov" <ilya.kolpakov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] google-cloud-sdk: no dependence on gce by default (fixes #31369)
-Date: Wed, 15 Nov 2017 17:49:30 +0000
-Message-ID: <31709.patch.886770c6f0ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] google-cloud-sdk-gce: a version for GCE hosts (depends on google-compute-engine)
+Date: Wed, 15 Nov 2017 17:49:31 +0000
+Message-ID: <31709.patch.f4c1bcd89572@nixpkgs.nixlore.dev>
 In-Reply-To: <31709@nixpkgs.nixlore.dev>
 References: <31709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31709/commits/886770c6f0ea3ed43ac934e459efe3ba5f9879e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31709/commits/f4c1bcd89572570becb21fdc1d2ef57f36012618
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/google-cloud-sdk/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix    | 1 +
+ pkgs/top-level/python-packages.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index ee62b1b84f19..6dec65892b0f 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -1,8 +1,18 @@
--{ stdenv, lib, fetchurl, python, cffi, cryptography, pyopenssl, crcmod, google-compute-engine, makeWrapper }:
-+# Make sure that the "with-gce" flag is set when building `google-cloud-sdk`
-+# for GCE hosts. This flag prevents "google-compute-engine" from being a
-+# default dependency which is undesirable because this package is
-+#
-+#   1) available only on GNU/Linux (requires `systemd` in particular)
-+#   2) intended only for GCE guests (and is useless elsewhere)
-+#   3) used by `google-cloud-sdk` only on GCE guests
-+#
-+
-+{ stdenv, lib, fetchurl, makeWrapper, python, cffi, cryptography, pyopenssl,
-+  crcmod, google-compute-engine, with-gce ? false }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d2aeb4a8e66c..fb6a72ed0cc5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2364,6 +2364,7 @@ with pkgs;
+   google-authenticator = callPackage ../os-specific/linux/google-authenticator { };
  
--# other systems not supported yet
- let
--  pythonInputs = [ cffi cryptography pyopenssl crcmod google-compute-engine ];
-+  pythonInputs = [ cffi cryptography pyopenssl crcmod ]
-+                 ++ lib.optional (with-gce) google-compute-engine;
-   pythonPath = lib.makeSearchPath python.sitePackages pythonInputs;
+   google-cloud-sdk = python2.pkgs.google-cloud-sdk;
++  google-cloud-sdk-gce = python2.pkgs.google-cloud-sdk-gce;
  
-   baseUrl = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads";
+   google-fonts = callPackage ../data/fonts/google-fonts { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f88c7e17ee2..cea5068a7e89 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5445,6 +5445,7 @@ in {
+   };
+ 
+   google-cloud-sdk = callPackage ../tools/admin/google-cloud-sdk { };
++  google-cloud-sdk-gce = callPackage ../tools/admin/google-cloud-sdk { with-gce=true; };
+ 
+   google-compute-engine = callPackage ../tools/virtualization/google-compute-engine { };
+ 
