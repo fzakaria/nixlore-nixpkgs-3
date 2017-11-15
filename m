@@ -1,168 +1,34 @@
-From: "Raymond Gauthier" <jraygauthier@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/74] libwebcam: Init at 0.2.5
-Date: Wed, 15 Nov 2017 22:47:22 +0000
-Message-ID: <31719.patch.fb3ad1455a2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/74] linux-copperhead: 4.13.13.a -> 4.13.14.a
+Date: Wed, 15 Nov 2017 22:47:23 +0000
+Message-ID: <31719.patch.58cc833df414@nixpkgs.nixlore.dev>
 In-Reply-To: <31719@nixpkgs.nixlore.dev>
 References: <31719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/fb3ad1455a2fc0671f83000fdcf9b1ad918ec77a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/58cc833df4142d712d7aafec95580b24a4006370
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libwebcam/default.nix  | 55 ++++++++++++++++
- ...k_support_and_take_data_dir_from_env.patch | 65 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 122 insertions(+)
- create mode 100644 pkgs/os-specific/linux/libwebcam/default.nix
- create mode 100644 pkgs/os-specific/linux/libwebcam/uvcdynctrl_symlink_support_and_take_data_dir_from_env.patch
+ pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libwebcam/default.nix b/pkgs/os-specific/linux/libwebcam/default.nix
-new file mode 100644
-index 000000000000..aadecfdc8b5e
---- /dev/null
-+++ b/pkgs/os-specific/linux/libwebcam/default.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, cmake
-+, pkgconfig
-+, libxml2
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libwebcam";
-+  version = "0.2.5";
-+  name = "${pname}-${version}";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/project/${pname}/source/${pname}-src-${version}.tar.gz";
-+    sha256 = "0hcxv8di83fk41zjh0v592qm7c0v37a3m3n3lxavd643gff1k99w";
-+  };
-+
-+  patches = [
-+    ./uvcdynctrl_symlink_support_and_take_data_dir_from_env.patch
-+  ];
-+
-+  buildInputs = [
-+    cmake
-+    pkgconfig
-+    libxml2
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace ./uvcdynctrl/CMakeLists.txt \
-+      --replace "/lib/udev" "$out/lib/udev"
-+
-+    substituteInPlace ./uvcdynctrl/udev/scripts/uvcdynctrl \
-+      --replace 'debug=0' 'debug=''${NIX_UVCDYNCTRL_UDEV_DEBUG:-0}' \
-+      --replace 'uvcdynctrlpath=uvcdynctrl' "uvcdynctrlpath=$out/bin/uvcdynctrl"
-+
-+    substituteInPlace ./uvcdynctrl/udev/rules/80-uvcdynctrl.rules \
-+      --replace "/lib/udev" "$out/lib/udev"
-+  '';
-+
-+
-+  preConfigure = ''
-+    cmakeFlagsArray=(
-+      $cmakeFlagsArray
-+      "-DCMAKE_INSTALL_PREFIX=$out"
-+    )
-+  '';
-+
-+  meta = with lib; {
-+    description = "The webcam-tools package";
-+    platforms = platforms.linux;
-+    licenses = with licenses; [ lgpl3 ];
-+    maintainers = with maintainers; [ jraygauthier ];
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/os-specific/linux/libwebcam/uvcdynctrl_symlink_support_and_take_data_dir_from_env.patch b/pkgs/os-specific/linux/libwebcam/uvcdynctrl_symlink_support_and_take_data_dir_from_env.patch
-new file mode 100644
-index 000000000000..07e5f0bf852b
---- /dev/null
-+++ b/pkgs/os-specific/linux/libwebcam/uvcdynctrl_symlink_support_and_take_data_dir_from_env.patch
-@@ -0,0 +1,65 @@
-+diff --git a/uvcdynctrl/main.c b/uvcdynctrl/main.c
-+index b7befd1..f3a768c 100644
-+--- a/uvcdynctrl/main.c
-++++ b/uvcdynctrl/main.c
-+@@ -674,27 +674,31 @@ get_filename (const char *dir_path, const char *vid)
-+ 	printf ( "checking dir: %s \n", dir_path);
-+ 	while ((dp = readdir(dir)) != NULL) 
-+ 	{
-+-		if((dp->d_type == DT_DIR) && (fnmatch("[[:xdigit:]][[:xdigit:]][[:xdigit:]][[:xdigit:]]", dp->d_name, 0) == 0))
-++		if((dp->d_type == DT_DIR || dp->d_type == DT_LNK ) && (fnmatch("[[:xdigit:]][[:xdigit:]][[:xdigit:]][[:xdigit:]]", dp->d_name, 0) == 0))
-+ 		{
-+ 			if( strcasecmp(vid, dp->d_name) != 0)
-+ 			{
-+ 				/*doesn't match - clean up and move to the next entry*/
-+ 				continue;
-+ 			}
-+-			
-++
-+ 			char *tmp = path_cat (dir_path, dp->d_name);
-+-			printf("found dir: %s \n", dp->d_name);
-++
-+ 			DIR * subdir = opendir(tmp);
-+-			while ((sdp = readdir(subdir)) != NULL) 
-++			if ( subdir != NULL )
-+ 			{
-+-				if( fnmatch("*.xml", sdp->d_name, 0) == 0 )
-++				printf("found dir: %s \n", dp->d_name);
-++				while ((sdp = readdir(subdir)) != NULL) 
-+ 				{
-+-					file_list[nf-1] = path_cat (tmp, sdp->d_name);
-+-					printf("found: %s \n", file_list[nf-1]);
-+-					nf++;
-+-					file_list = realloc(file_list,nf*sizeof(file_list));
-+-					file_list[nf-1] = NULL;   
-+-				} 
-++					if( fnmatch("*.xml", sdp->d_name, 0) == 0 )
-++					{
-++						file_list[nf-1] = path_cat (tmp, sdp->d_name);
-++						printf("found: %s \n", file_list[nf-1]);
-++						nf++;
-++						file_list = realloc(file_list,nf*sizeof(file_list));
-++						file_list[nf-1] = NULL;   
-++					} 
-++				}
-+ 			}
-+ 			closedir(subdir);
-+ 			free (tmp);
-+@@ -869,9 +873,15 @@ main (int argc, char **argv)
-+ 			pid_set = 1; /*flag pid.xml check*/
-+ 			//printf("vid:%s pid:%s\n", vid, pid);
-+ 		}
-+-		
-++
-++		const char* dataDir = getenv( "NIX_UVCDYNCTRL_DATA_DIR" );
-++		// When unavailable, fallback on data dir specified at build time.
-++		if ( !dataDir ) {
-++			dataDir = DATA_DIR;
-++		}
-++
-+ 		/* get xml file list from DATA_DIR/vid/ */ 
-+-		char **xml_files = get_filename (DATA_DIR, vid);
-++		char **xml_files = get_filename (dataDir, vid);
-+  
-+ 		/*check for pid.xml*/
-+ 		char fname[9];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 063a54575810..8bad50a4799a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9721,6 +9721,8 @@ with pkgs;
+diff --git a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
+index 99bfa0b57c06..979e6c273fc8 100644
+--- a/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
++++ b/pkgs/os-specific/linux/kernel/linux-hardened-copperhead.nix
+@@ -3,9 +3,9 @@
+ with stdenv.lib;
  
-   libvorbis = callPackage ../development/libraries/libvorbis { };
+ let
+-  version = "4.13.13";
++  version = "4.13.14";
+   revision = "a";
+-  sha256 = "1bph0cvmms16mi5iczr6q1wrz7fp5gl2kz5lk8b3cx04wpj65jfl";
++  sha256 = "16bb1jvip50v62slp6cy96zncjhjzp3hvh29jc8ilcpxgyipmhlc";
  
-+  libwebcam = callPackage ../os-specific/linux/libwebcam { };
-+
-   libwebp = callPackage ../development/libraries/libwebp { };
- 
-   libwmf = callPackage ../development/libraries/libwmf { };
+   # modVersion needs to be x.y.z, will automatically add .0 if needed
+   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
