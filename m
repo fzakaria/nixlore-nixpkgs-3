@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME keyboard shortcuts settings incomplete
-Date: Mon, 23 Oct 2017 05:38:12 +0000
-Message-ID: <19590.c338552589@nixpkgs.nixlore.dev>
-In-Reply-To: <19590@nixpkgs.nixlore.dev>
-References: <19590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Use wrapGAppsHook always when on GTK
+Date: Wed, 15 Nov 2017 14:37:54 +0000
+Message-ID: <19731.c344611537@nixpkgs.nixlore.dev>
+In-Reply-To: <19731@nixpkgs.nixlore.dev>
+References: <19731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19590#issuecomment-338552589
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19731#issuecomment-344611537
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another possible source of ```Super+L``` not working (if you're using GDM): https://github.com/NixOS/nixpkgs/issues/21439#issuecomment-338505364
+This seems to be done in master now, albeit in a slightly different way.
