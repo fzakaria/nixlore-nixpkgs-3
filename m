@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 0.8.1 -> 0.9.0
-Date: Wed, 15 Nov 2017 14:23:38 +0000
-Message-ID: <31665.c344607092@nixpkgs.nixlore.dev>
-In-Reply-To: <31665@nixpkgs.nixlore.dev>
-References: <31665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] common-updater: use nix-prefetch-url to get new hash
+Date: Wed, 15 Nov 2017 14:23:40 +0000
+Message-ID: <31627.c344607102@nixpkgs.nixlore.dev>
+In-Reply-To: <31627@nixpkgs.nixlore.dev>
+References: <31627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31665#issuecomment-344607092
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31627#issuecomment-344607102
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks good, merging! Thanks for the update!
+I will rather rewrite this in some more robust than shell.
