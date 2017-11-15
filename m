@@ -1,15 +1,33 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-surfboard-exporter: init at 2.0.0
-Date: Wed, 15 Nov 2017 04:37:12 +0000
-Message-ID: <31645.c344483583@nixpkgs.nixlore.dev>
-In-Reply-To: <31645@nixpkgs.nixlore.dev>
-References: <31645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtetrinet: init at 0.7.11
+Date: Wed, 15 Nov 2017 04:42:09 +0000
+Message-ID: <31688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31645#issuecomment-344483583
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31688
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the code, doesn't look like it writes any files. Everything is stdout or the http socket opened. I've removed the work dir and private tmp attributes. I also fixed the commit message on service commit to prefix with nixos/
+###### Motivation for this change
+
+This was a great old game
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31688
+base-commit: 1f189ccc6097ec7a51eb134e6237c1e767d50172
