@@ -1,17 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radeon-profile: 20161221 -> 20170714
-Date: Wed, 15 Nov 2017 18:07:02 +0000
-Message-ID: <31274.r76877349@nixpkgs.nixlore.dev>
-In-Reply-To: <31274@nixpkgs.nixlore.dev>
-References: <31274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nodejs: Minor updates
+Date: Wed, 15 Nov 2017 18:07:10 +0000
+Message-ID: <31494.c344678474@nixpkgs.nixlore.dev>
+In-Reply-To: <31494@nixpkgs.nixlore.dev>
+References: <31494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31274#pullrequestreview-76877349
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31494#issuecomment-344678474
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
+Because of the mass-rebuild caused by the `libuv` upgrade I have decided to split this into separate PRs:
+https://github.com/NixOS/nixpkgs/pull/31710
+https://github.com/NixOS/nixpkgs/pull/31711
