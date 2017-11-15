@@ -1,99 +1,171 @@
-From: "Karol Chmist" <karol@chmist.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] [CodeReview] Added suggestions by yegortimoshenko
-Date: Wed, 15 Nov 2017 20:47:32 +0000
-Message-ID: <31713.patch.e8c8163f336e@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] anki: Enable tests (#31582)
+Date: Wed, 15 Nov 2017 20:47:33 +0000
+Message-ID: <31713.patch.d3cb4de970cb@nixpkgs.nixlore.dev>
 In-Reply-To: <31713@nixpkgs.nixlore.dev>
 References: <31713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/e8c8163f336edd0f19c4d9e64d7e415591ec34d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/d3cb4de970cb3e426c79524251df465844de0458
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                        |  1 +
- pkgs/development/compilers/scala/dotty.nix | 25 ++++++++++++----------
- pkgs/top-level/all-packages.nix            |  3 ++-
- 3 files changed, 17 insertions(+), 12 deletions(-)
+* anki: Enable tests
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 3f95e7638ac3..97bbbdceabac 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -325,6 +325,7 @@
-   kaiha = "Kai Harries <kai.harries@gmail.com>";
-   kamilchm = "Kamil Chmielewski <kamil.chm@gmail.com>";
-   kampfschlaefer = "Arnold Krille <arnold@arnoldarts.de>";
-+  karolchmist = "karolchmist <info+nix@chmist.com>";
-   kentjames = "James Kent <jameschristopherkent@gmail.com";
-   kevincox = "Kevin Cox <kevincox@kevincox.ca>";
-   khumba = "Bryan Gardiner <bog@khumba.net>";
-diff --git a/pkgs/development/compilers/scala/dotty.nix b/pkgs/development/compilers/scala/dotty.nix
-index cc02c7534f4d..cb0c43550022 100644
---- a/pkgs/development/compilers/scala/dotty.nix
-+++ b/pkgs/development/compilers/scala/dotty.nix
-@@ -16,19 +16,21 @@ stdenv.mkDerivation rec {
-     mkdir -p $out
-     mv * $out
+Convert package to use buildPythonApplication instead of mkDerivation
+
+* anki: ignore tests via pytest arguments
+---
+ pkgs/games/anki/beautifulsoup.nix |  4 +-
+ pkgs/games/anki/default.nix       | 64 ++++++++++++++++++++++---------
+ pkgs/top-level/all-packages.nix   |  2 +-
+ 3 files changed, 48 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/games/anki/beautifulsoup.nix b/pkgs/games/anki/beautifulsoup.nix
+index 571df924e1f8..35118e5aabd2 100644
+--- a/pkgs/games/anki/beautifulsoup.nix
++++ b/pkgs/games/anki/beautifulsoup.nix
+@@ -1,6 +1,6 @@
+-{ pythonPackages, isPy3k, pkgs }:
++{ buildPythonPackage, isPy3k, pkgs }:
  
--    for p in $out/bin/* ; do
--      file=$(basename $p)
-+    mkdir -p $out/shared
-+    mv $out/bin/common $out/shared
-+  '';
+-pythonPackages.buildPythonPackage rec {
++buildPythonPackage rec {
+   name = "beautifulsoup-3.2.1";
+   disabled = isPy3k;
  
--      # no need to wrap common
--      if [[ "$file" = "common" ]] ; then
--        continue
--      fi
-+  fixupPhase = ''
-+    for file in $out/bin/* ; do
-+      substituteInPlace $file \
-+        --replace '$PROG_HOME/bin/common' $out/shared/common
+diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+index 22d5adc24475..b898fa1bbc57 100644
+--- a/pkgs/games/anki/default.nix
++++ b/pkgs/games/anki/default.nix
+@@ -1,24 +1,36 @@
+-{ stdenv, lib, fetchurl, substituteAll, lame, mplayer
++{ stdenv
++, buildPythonPackage
++, callPackage
++, lib
++, python
++, fetchurl
++, substituteAll
++, lame
++, mplayer
+ , libpulseaudio
++, pyqt4
++, sqlalchemy
++, pyaudio
++, httplib2
++, matplotlib
++, pytest
++, glibcLocales
++, nose
+ # This little flag adds a huge number of dependencies, but we assume that
+ # everyone wants Anki to draw plots with statistics by default.
+ , plotsSupport ? true
+-, python2Packages
+ }:
  
--      wrapProgram $p --set JAVA_HOME ${jre}
--    done    
-+      wrapProgram $file \
-+        --set JAVA_HOME ${jre}
-+    done
-   '';
+ let
+-    version = "2.0.47";
+-    inherit (python2Packages) python wrapPython sqlalchemy pyaudio beautifulsoup4 httplib2 matplotlib pyqt4;
+-    qt4 = pyqt4.qt;
+-
+     # Development version of anki has bumped to beautifulsoup4
+-    beautifulsoup = python2Packages.callPackage ./beautifulsoup.nix {
+-      pythonPackages = python2Packages;
+-    };
++    beautifulsoup = callPackage ./beautifulsoup.nix { };
  
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Research platform for new language concepts and compiler technologies for Scala.";
-     longDescription = ''
-        Dotty is a platform to try out new language concepts and compiler technologies for Scala.
-@@ -37,7 +39,8 @@ stdenv.mkDerivation rec {
-        The theory behind these constructs is researched in DOT, a calculus for dependent object types.
+-in
+-stdenv.mkDerivation rec {
++    qt4 = pyqt4.qt;
++
++in buildPythonPackage rec {
++    version = "2.0.47";
+     name = "anki-${version}";
++
+     src = fetchurl {
+       urls = [
+         "https://apps.ankiweb.net/downloads/current/${name}-source.tgz"
+@@ -28,12 +40,12 @@ stdenv.mkDerivation rec {
+       sha256 = "067bsidqzy1zc301i2pk4biwp2kwvgk4kydp5z5s551acinkbdgv";
+     };
+ 
+-    pythonPath = [ pyqt4 sqlalchemy pyaudio beautifulsoup httplib2 ]
+-              ++ lib.optional plotsSupport matplotlib;
++    propagatedBuildInputs = [ pyqt4 sqlalchemy pyaudio beautifulsoup httplib2 ]
++                            ++ lib.optional plotsSupport matplotlib;
+ 
+-    buildInputs = [ python wrapPython lame mplayer libpulseaudio ];
++    checkInputs = [ pytest glibcLocales nose ];
+ 
+-    phases = [ "unpackPhase" "patchPhase" "installPhase" ];
++    buildInputs = [ lame mplayer libpulseaudio  ];
+ 
+     patches = [
+       # Disable updated version check.
+@@ -46,6 +58,11 @@ stdenv.mkDerivation rec {
+       })
+     ];
+ 
++    buildPhase = ''
++      # Dummy build phase
++      # Anki does not use setup.py
++    '';
++
+     postPatch = ''
+       substituteInPlace oldanki/lang.py --subst-var-by anki $out
+       substituteInPlace anki/lang.py --subst-var-by anki $out
+@@ -58,6 +75,15 @@ stdenv.mkDerivation rec {
+       rm "locale/"*.qm
      '';
-     homepage = http://dotty.epfl.ch/;
--    license = stdenv.lib.licenses.bsd3;
--    platforms = stdenv.lib.platforms.all;
-+    license = licenses.bsd3;
-+    platforms = platforms.all;
-+    maintainers = [maintainers.karolchmist];
-   };
+ 
++    # UTF-8 locale needed for testing
++    LC_ALL = "en_US.UTF-8";
++
++    checkPhase = ''
++      # - Anki writes some files to $HOME during tests
++      # - Skip tests using network
++      env HOME=$TMP pytest --ignore tests/test_sync.py
++    '';
++
+     installPhase = ''
+       pp=$out/lib/${python.libPrefix}/site-packages
+ 
+@@ -87,10 +113,10 @@ stdenv.mkDerivation rec {
+       wrapPythonPrograms
+     '';
+ 
+-    meta = {
++    meta = with stdenv.lib; {
+       homepage = http://ankisrs.net/;
+       description = "Spaced repetition flashcard program";
+-      license = stdenv.lib.licenses.gpl3;
++      license = licenses.gpl3;
+ 
+       longDescription = ''
+         Anki is a program which makes remembering things easy. Because it is a lot
+@@ -105,7 +131,7 @@ stdenv.mkDerivation rec {
+         or even practicing guitar chords!
+       '';
+ 
+-      maintainers = with stdenv.lib.maintainers; [ the-kenny ];
+-      platforms = stdenv.lib.platforms.mesaPlatforms;
++      maintainers = with maintainers; [ the-kenny ];
++      platforms = platforms.mesaPlatforms;
+     };
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7af3e99bd2e0..1f70d5695848 100644
+index 5f3d82df99b2..7180c39a64cc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5479,6 +5479,8 @@ with pkgs;
+@@ -17638,7 +17638,7 @@ with pkgs;
  
-   devpi-client = callPackage ../development/tools/devpi-client {};
+   angband = callPackage ../games/angband { };
  
-+  dotty = callPackage ../development/compilers/scala/dotty.nix { jre = jre8;};
-+
-   drumstick = callPackage ../development/libraries/drumstick { };
+-  anki = callPackage ../games/anki { };
++  anki = python2Packages.callPackage ../games/anki { };
  
-   ecl = callPackage ../development/compilers/ecl { };
-@@ -6264,7 +6266,6 @@ with pkgs;
-   scala_2_10 = callPackage ../development/compilers/scala/2.10.nix { };
-   scala_2_11 = callPackage ../development/compilers/scala/2.11.nix { };
-   scala_2_12 = callPackage ../development/compilers/scala { jre = jre8; };
--  scala_dotty = callPackage ../development/compilers/scala/dotty.nix { jre = jre8;};
-   scala = scala_2_12;
+   armagetronad = callPackage ../games/armagetronad { };
  
-   scalafmt = callPackage ../development/tools/scalafmt { };
