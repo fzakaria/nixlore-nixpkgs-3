@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "1pakch" <1pakch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 17.03 channel asks user to install unavailable and outdated version of oraclejdk8
-Date: Sun, 12 Nov 2017 19:12:56 +0000
-Message-ID: <28632.closed.1510513976@nixpkgs.nixlore.dev>
-In-Reply-To: <28632@nixpkgs.nixlore.dev>
-References: <28632@nixpkgs.nixlore.dev>
+Subject: Re: No documentation in manuals on using overlays for nixos
+Date: Wed, 15 Nov 2017 10:00:53 +0000
+Message-ID: <28558.c344543841@nixpkgs.nixlore.dev>
+In-Reply-To: <28558@nixpkgs.nixlore.dev>
+References: <28558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28632
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28558#issuecomment-344543841
+X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Anyone worked on that? I recently switched to overlays from overrides and intend to write it up.
