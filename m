@@ -1,81 +1,67 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/74] hivemind: remove
-Date: Wed, 15 Nov 2017 22:47:45 +0000
-Message-ID: <31719.patch.ce98c217d7bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/74] flite: 1.9.0 -> 2.0.0, fix build with Nix 1.12
+Date: Wed, 15 Nov 2017 22:47:46 +0000
+Message-ID: <31719.patch.3f7751ecd4ad@nixpkgs.nixlore.dev>
 In-Reply-To: <31719@nixpkgs.nixlore.dev>
 References: <31719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/ce98c217d7bfdb176c31d46d993c48ec3ebcc435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/3f7751ecd4ad031872b0b636415c61d462383c1a
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Project seems dead and stopped building in august.
-cc @canndrew
----
- pkgs/applications/altcoins/default.nix  |  3 --
- pkgs/applications/altcoins/hivemind.nix | 39 -------------------------
- 2 files changed, 42 deletions(-)
- delete mode 100644 pkgs/applications/altcoins/hivemind.nix
+It is failing with:
 
-diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
-index bccb6a34e8e3..aeab29534691 100644
---- a/pkgs/applications/altcoins/default.nix
-+++ b/pkgs/applications/altcoins/default.nix
-@@ -32,9 +32,6 @@ rec {
+     RPATH of binary /nix/store/...-flite-.../bin/flite contains a forbidden reference to /build
+
+because of the rpath entry `../build/x86_64-linux-gnu/lib`.
+---
+ pkgs/development/libraries/flite/default.nix     | 16 ++++++++--------
+ pkgs/development/libraries/flite/fix-rpath.patch |  5 +++++
+ 2 files changed, 13 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/libraries/flite/fix-rpath.patch
+
+diff --git a/pkgs/development/libraries/flite/default.nix b/pkgs/development/libraries/flite/default.nix
+index 483f02f823fd..31dad5e255af 100644
+--- a/pkgs/development/libraries/flite/default.nix
++++ b/pkgs/development/libraries/flite/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, fetchurl, pkgconfig }:
++{ stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "flite-1.9.0";
++  name = "flite-2.0.0";
+ 
+   src = fetchurl {
+-    url = "http://www.festvox.org/bard/${name}-current.tar.bz2";
+-    sha256 = "197cc2a1f045b1666a29a9b5f035b3d676db6db94a4439d99a03b65e551ae2e0";
++    url = "http://www.festvox.org/flite/packed/flite-2.0/${name}-release.tar.bz2";
++    sha256 = "04g4r83jh4cl0irc8bg7njngcah7749956v9s6sh552kzmh3i337";
    };
-   go-ethereum-classic = callPackage ./go-ethereum-classic { };
  
--  hivemind = callPackage ./hivemind.nix { withGui = true; };
--  hivemindd = callPackage ./hivemind.nix { withGui = false; };
--
-   litecoin  = callPackage ./litecoin.nix { withGui = true; };
-   litecoind = callPackage ./litecoin.nix { withGui = false; };
+-  nativeBuildInputs = [ pkgconfig ];
++  patches = [ ./fix-rpath.patch ];
  
-diff --git a/pkgs/applications/altcoins/hivemind.nix b/pkgs/applications/altcoins/hivemind.nix
-deleted file mode 100644
-index 208a2d3915f0..000000000000
---- a/pkgs/applications/altcoins/hivemind.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, openssl, db48, boost
--, zlib, miniupnpc, qt4, utillinux, protobuf, qrencode, libevent
--, withGui }:
--
--with stdenv.lib;
--stdenv.mkDerivation rec {
--  name = "hivemind" + (toString (optional (!withGui) "d")) + "-" + version;
--  version = "unstable";
--
--  src = fetchFromGitHub {
--    owner = "bitcoin-hivemind";
--    repo = "hivemind";
--    rev = "147973cfe76867410578d91d6f0a8df105cab4e0";
--    sha256 = "1ndqqma1b0sh2gn7cl8d9fg44q0g2g42jr2y0nifkjgfjn3c7l5h";
--  };
--
--  nativeBuildInputs = [ pkgconfig autoreconfHook ];
--  buildInputs = [ openssl db48 boost zlib
--                  miniupnpc protobuf libevent]
--                  ++ optionals stdenv.isLinux [ utillinux ]
--                  ++ optionals withGui [ qt4 qrencode ];
--
--  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" 
--                     "--with-incompatible-bdb"
--                   ] ++ optionals withGui [ "--with-gui=qt4" ];
--
--  meta = {
--    description = "Peer-to-Peer oracle protocol";
--    longDescription= ''
--      Hivemind is a Peer-to-Peer Oracle Protocol which absorbs accurate data
--      into a blockchain so that Bitcoin-users can speculate in Prediction
--      Markets.
--    '';
--    homepage = https://bitcoinhivemind.com;
--    maintainers = with maintainers; [ canndrew ];
--    license = licenses.mit;
--    platforms = platforms.unix;
--  };
--}
+-  configureFlags = ''
+-    --enable-shared
+-  '';
++  configureFlags = [ "--enable-shared" ];
++
++  enableParallelBuilding = true;
+ 
+   meta = {
+     description = "A small, fast run-time speech synthesis engine";
+diff --git a/pkgs/development/libraries/flite/fix-rpath.patch b/pkgs/development/libraries/flite/fix-rpath.patch
+new file mode 100644
+index 000000000000..be774147c3f0
+--- /dev/null
++++ b/pkgs/development/libraries/flite/fix-rpath.patch
+@@ -0,0 +1,5 @@
++--- a/main/Makefile
+++++ b/main/Makefile
++@@ -81 +80,1 @@ ifdef SHFLAGS
++-flite_LIBS_flags += -Wl,-rpath $(LIBDIR) 
+++flite_LIBS_flags += -Wl,-rpath,$(INSTALLLIBDIR) 
