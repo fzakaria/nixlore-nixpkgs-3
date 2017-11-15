@@ -1,16 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 62.0.3202.89 -> 62.0.3202.94
-Date: Wed, 15 Nov 2017 00:18:06 +0000
-Message-ID: <31673.c344444453@nixpkgs.nixlore.dev>
-In-Reply-To: <31673@nixpkgs.nixlore.dev>
-References: <31673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sharutils: simplify substituteInPlace syntax to be Nix 1.11.8 compatible
+Date: Wed, 15 Nov 2017 00:38:17 +0000
+Message-ID: <31676.c344447886@nixpkgs.nixlore.dev>
+In-Reply-To: <31676@nixpkgs.nixlore.dev>
+References: <31676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31673#issuecomment-344444453
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31676#issuecomment-344447886
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-beat me to it ;-)
-Thank you very much!
+Looks good, thanks!
