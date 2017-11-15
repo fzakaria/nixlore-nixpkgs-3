@@ -1,47 +1,34 @@
-From: "aszlig" <aszlig@nix.build>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/74] tomahawk: Mark as unmaintained by upstream
-Date: Wed, 15 Nov 2017 22:47:51 +0000
-Message-ID: <31719.patch.73746502d808@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/74] SDL2: disable parallel make
+Date: Wed, 15 Nov 2017 22:47:52 +0000
+Message-ID: <31719.patch.3772338be5b9@nixpkgs.nixlore.dev>
 In-Reply-To: <31719@nixpkgs.nixlore.dev>
 References: <31719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/73746502d80878780a771a3d8d56fed071016ca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/3772338be5b9ffbbc6b1b93bbd6ea052533a6180
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream commit tomahawk-player/tomahawk@c8389592488c07079f40e7edb91
-changed the project's README to state that the project has been
-abandoned, quote:
-
-   This project is essentially abandoned
-
-   There is noone working on it. There isn't much sense in adding any
-   new issues in the issue tracker unless you want to fix them yourself.
-
-So I'm adding a note in the description and essentially remove my
-maintainership as well.
-
-Signed-off-by: aszlig <aszlig@nix.build>
+Example failure: https://hydra.nixos.org/build/64494600
+It could be fixed more properly, but for me it builds under 80 secs anyway.
 ---
- pkgs/applications/audio/tomahawk/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/libraries/SDL2/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/tomahawk/default.nix b/pkgs/applications/audio/tomahawk/default.nix
-index 364949b22416..2203586c26e9 100644
---- a/pkgs/applications/audio/tomahawk/default.nix
-+++ b/pkgs/applications/audio/tomahawk/default.nix
-@@ -47,10 +47,9 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
+index d2ffa45626be..04634aa8f271 100644
+--- a/pkgs/development/libraries/SDL2/default.nix
++++ b/pkgs/development/libraries/SDL2/default.nix
+@@ -54,7 +54,8 @@ stdenv.mkDerivation rec {
+   # https://bugzilla.libsdl.org/show_bug.cgi?id=1431
+   dontDisableStatic = true;
  
-   meta = with stdenv.lib; {
--    description = "A multi-source music player";
-+    description = "A multi-source music player (unmaintained)";
-     homepage = http://tomahawk-player.org/;
-     license = licenses.gpl3Plus;
-     platforms = platforms.all;
--    maintainers = [ maintainers.aszlig ];
-   };
- }
+-  enableParallelBuilding = true;
++  # Flaky: fatal error: pointer-constraints-....h: No such file or directory
++  #enableParallelBuilding = true;
+ 
+   # XXX: By default, SDL wants to dlopen() PulseAudio, in which case
+   # we must arrange to add it to its RPATH; however, `patchelf' seems
