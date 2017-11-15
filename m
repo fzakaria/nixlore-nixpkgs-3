@@ -1,15 +1,15 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux_4_14: fix iwlwifi fw reset
-Date: Wed, 15 Nov 2017 11:32:48 +0000
-Message-ID: <31678.c344566158@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2017 11:32:54 +0000
+Message-ID: <31678.merged.1510745574@nixpkgs.nixlore.dev>
 In-Reply-To: <31678@nixpkgs.nixlore.dev>
 References: <31678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31678#issuecomment-344566158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31678
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as a7f4d977a7b7554b13c1eb837806274e70a0ca65.
