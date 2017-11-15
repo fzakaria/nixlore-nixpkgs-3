@@ -1,32 +1,54 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/74] sshd: Remove ripemd160 MACs
-Date: Wed, 15 Nov 2017 22:48:07 +0000
-Message-ID: <31719.patch.48252b15b9a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/74] microcodeIntel: 20170707 -> 20171117
+Date: Wed, 15 Nov 2017 22:48:08 +0000
+Message-ID: <31719.patch.89fab177491a@nixpkgs.nixlore.dev>
 In-Reply-To: <31719@nixpkgs.nixlore.dev>
 References: <31719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/48252b15b9a2431f8770af4a335579e3aea1d4e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/89fab177491af0e94f3edd793621740218161b1f
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are invalid for our OpenSSH
----
- nixos/modules/services/networking/ssh/sshd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+From the changelog:
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 6c4dcfeda064..f0fddcca766f 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -365,7 +365,7 @@ in
+```
+Intel Processor Microcode Package for Linux
+20171117 Release
+
+-- New Platforms --
+CFL U0 (06-9e-0a:22) 70
+CFL B0 (06-9e-0b:2) 72
+SKX H0 (06-55-04:b7) 2000035
+GLK B0 (06-7a-01:1) 1e
+APL Bx (06-5c-09:3) 2c
+-- Updates --
+KBL Y0 (06-8e-0a:c0) 66->70
+-- Removed files --
+SKX H0 (06-55-04:97) 2000022
+```
+---
+ pkgs/os-specific/linux/microcode/intel.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
+index 19425f810d0a..97843b2253fc 100644
+--- a/pkgs/os-specific/linux/microcode/intel.nix
++++ b/pkgs/os-specific/linux/microcode/intel.nix
+@@ -2,11 +2,11 @@
  
-         KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
-         Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
--        MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
-+        MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
+ stdenv.mkDerivation rec {
+   name = "microcode-intel-${version}";
+-  version = "20170707";
++  version = "20171117";
  
-         # LogLevel VERBOSE logs user's key fingerprint on login.
-         # Needed to have a clear audit track of which key was used to log in.
+   src = fetchurl {
+-    url = "https://downloadmirror.intel.com/26925/eng/microcode-${version}.tgz";
+-    sha256 = "14zf7fbhg0msa3bm0kl139pclmkfm83s6l86x48sr9sjpxllgm2g";
++    url = "https://downloadmirror.intel.com/27337/eng/microcode-${version}.tgz";
++    sha256 = "1p14ypbg28bdkbza6dx6dpjrdr5p13vmgrh2cw0y1v2qzalivgck";
+   };
+ 
+   buildInputs = [ libarchive ];
