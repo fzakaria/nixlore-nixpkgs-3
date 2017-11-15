@@ -1,80 +1,39 @@
-From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.mpi4py: 2.0.0 -> 3.0.0
-Date: Wed, 15 Nov 2017 13:09:08 +0000
-Message-ID: <31695.patch.fb8ff9eaf8de@nixpkgs.nixlore.dev>
-In-Reply-To: <31695@nixpkgs.nixlore.dev>
-References: <31695@nixpkgs.nixlore.dev>
+Subject: glibc 2.26 breakage tracking issue
+Date: Wed, 15 Nov 2017 13:09:35 +0000
+Message-ID: <31696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31695/commits/fb8ff9eaf8de4b428d206ef402a295c4bd5feca1
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31696
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests run with sandboxing enabled again and we can remove some of the fixes as
-they aren't necessary anymore.
+Here is the list of packages that broke due to the glibc upgrade in #28622 and have not been fixed yet, with `|` separating dependent packages. (The maintainers are mentioned here to be notified, not to assign the work.)
 
-PyPy and Python 3 are also supported.
+- [x] afl (@thoughtpolice) (15ba4a5cfd13966a54e0b66dafd2f39f3e95ba34)
+- [x] bochs (@AndersonTorres) (4cc5d222ce596fd79d9541c1eb7e7c2b0164bec3)
+- [x] ~breakpad~ (#31746; see #31748)
+- [x] chez (@thoughtpolice) (72de80f)
+- [x] clisp-tip (@7c6f434c, @tohl) (c127e94)
+- [x] criu (@thoughtpolice) (f8077b7ef114955ade79bd71ec1c0b2dfc8d98df)
+- [x] dgsh (@vrthra) (ff7be8f807dc41c340ff9a21b49421da6ab87e71)
+- [x] gcc-snapshot (e188747d89e89442876d2c178a34d4db1ec807b0: mark as broken)
+- [x] gvpe (@7c6f434c) (f55308e)
+- [x] inadyn (@viric) (34f4b97a50d316e859059b4e7aa83e48d5cc0b10)
+- [x] kcov (@FlorentBecker) (30fa830633fb29c2cfb704bfe3fdbf76c168aa35)
+- [x] kmscon (5018c27a3d3dd049b6b0adbb416e29bbdb835905)
+- [x] libaal | reiser4progs (@fuuzetsu) (3835526a9479e6aa19e36bf045fc19ca2ad89002)
+- [x] ~libnscd~ (ea011d65a8bfc41d1edaa3200b0abe41f588f11c, c0794dc140c3b43a1b57d7f54adda24a0513bb39: delete)
+- [x] libreswan | hash-slinger (@afranchuk) (a7daf37c3ec1e255a94b0479f027783c87954d35)
+- [x] mkcl (@tohl) (35e52ff)
+- [x] obliv-c (@7c6f434c) (7f8bc042cc66682af06f6828bb4762af1e7b75e4; see https://github.com/samee/obliv-c/issues/48)
+- [x] pgpool | pgpool93 pgpool94 (@wkennington) (68a703b4059a59e8411db7e01b1a308fce5ac561)
+- [x] ptlib | opal sipcmd (@7c6f434c) (f96b3bf8717f11191cecdafd3fe8ff96ca02df52)
+- [x] rdf4store (@7c6f434c) (6ab109a6732cf8a8e7335d50f3ee4db95d1568b7)
+- [x] vpcs (@primeos) (41e0d4b68d15e771002afb09690bd0305c04bfea)
+- [x] #31700 nss lookups on many non-NixOS distros broken after glibc upgrade
+
 ---
- .../python-modules/mpi4py/default.nix         | 30 ++-----------------
- 1 file changed, 3 insertions(+), 27 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
-index 7e54240941d6..fcbca62ff9df 100644
---- a/pkgs/development/python-modules/mpi4py/default.nix
-+++ b/pkgs/development/python-modules/mpi4py/default.nix
-@@ -1,35 +1,19 @@
--{ stdenv, fetchPypi, python, buildPythonPackage, mpi, openssh, isPy3k, isPyPy }:
-+{ stdenv, fetchPypi, python, buildPythonPackage, mpi }:
- 
- buildPythonPackage rec {
-   pname = "mpi4py";
--  version = "2.0.0";
-+  version = "3.0.0";
-   name = "${pname}-${version}";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "10fb01595rg17ycz08a23v24akm25d13srsy2rnixam7a5ca0hv5";
-+    sha256 = "1mzgd26dfv4vwbci8gq77ss9f0x26i9aqzq9b9vs9ndxhlnv0mxl";
-   };
- 
-   passthru = {
-     inherit mpi;
-   };
- 
--  # Rename libm.so -> libm.so.6 in test
--  # See: https://bitbucket.org/mpi4py/mpi4py/issues/28/test_dltestdl-test-failure
--  patches = [
--    ./tests.patch
--  ];
--
--  # The tests in the `test_spawn` module fail in the chroot build environment.
--  # However, they do pass in a pure, or non-pure nix-shell. Hence, we
--  # deactivate these particular tests.
--  # Unfortunately, the command-line arguments to `./setup.py test` are not
--  # correctly passed to the test-runner. Hence, these arguments are patched
--  # directly into `setup.py`.
--  prePatch = ''
--    sed 's/err = main(cmd.args or \[\])/err = main(cmd.args or ["-v", "-e", "test_spawn"])/' -i setup.py
--  '';
--
-   configurePhase = "";
- 
-   installPhase = ''
-@@ -49,14 +33,6 @@ buildPythonPackage rec {
-   setupPyBuildFlags = ["--mpicc=${mpi}/bin/mpicc"];
- 
-   buildInputs = [ mpi ];
--  # Requires openssh for tests. Tests of dependent packages will also fail,
--  # if openssh is not present. E.g. h5py with mpi support.
--  propagatedBuildInputs = [ openssh ];
--
--  disabled = isPy3k || isPyPy;
--
--  # Timing out communicating between processes when sandboxing enabled.
--  doCheck = false;
- 
-   meta = {
-     description =
+GitHub: https://github.com/NixOS/nixpkgs/issues/31696
