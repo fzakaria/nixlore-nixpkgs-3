@@ -1,34 +1,22 @@
-From: "lebel" <lebel@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Path in android-udev-rules
-Date: Wed, 15 Nov 2017 15:39:36 +0000
-Message-ID: <31704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nghttpx: add module for the nghttpx proxy server
+Date: Wed, 15 Nov 2017 15:42:58 +0000
+Message-ID: <31680.rc151163642@nixpkgs.nixlore.dev>
+In-Reply-To: <31680.rc151115472@nixpkgs.nixlore.dev>
+References: <31680@nixpkgs.nixlore.dev> <31680.rc151115472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31704
-X-GitHub-Login: lebel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31680#discussion_r151163642
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -300,6 +300,7 @@
+>        kanboard = 281;
+>        pykms = 282;
+>        kodi = 283;
+> +      nghttpx = 284;
 
-Should the path of $out/**lib**/udev/rules.d/51-android.rules be $out/**etc**/udev/rules.d/51-android.rules ?
-Currently, the file doesn't appear in my /etc/udev/rules.d and is nowhere to be found on the system to be used by udev, it seems.
-
-### Steps to reproduce
-
-Install the package in /etc/nixos/configuration.nix
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.61, NixOS, 17.09.2055.c19136c4c9 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2055.c19136c4c9"`
- - channels(lebeld): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31704
+@Mic92 actually, two persistent files that it would access are the TLS certificate and key. So I think we might want to keep the static uid/gid numbers...
