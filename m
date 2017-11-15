@@ -1,21 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mbrock" <mbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Semi-automated Emacs package updates
-Date: Wed, 15 Nov 2017 02:43:30 +0000
-Message-ID: <31334.c344468791@nixpkgs.nixlore.dev>
-In-Reply-To: <31334@nixpkgs.nixlore.dev>
-References: <31334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Wed, 15 Nov 2017 08:33:26 +0000
+Message-ID: <31150.c344521506@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31334#issuecomment-344468791
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-344521506
+X-GitHub-Login: mbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that's an issue that maybe should be looked at in NixOS/nix.
+I had problems on Darwin, which turned out to be rather easily fixed: I just searched for `.so` in `rust-utils.nix` and replaced all instances with a conditional variable that turns into `.dylib` on Darwin.
 
-You can do something like this:
-```
-nix-build -E 'with import <nixpkgs> {config.allowBroken = true;}; lib.filterAttrs (key: value: (lib.isDerivation value) && !((builtins.hasAttr "broken" value.meta) && value.meta.broken)) emacsPackagesNg'
-```
-But it's going to be a huge number of packages.
+It's not clear how I would make a pull request into your pull request, but my patch is at https://github.com/dapphub/nixpkgs/tree/carnix so I guess you can cherry pick it and update your pull request.
