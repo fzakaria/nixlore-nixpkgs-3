@@ -1,47 +1,33 @@
-From: "Graham Christensen" <graham@tumblr.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mysql: add extraArguments option for mysqld
-Date: Wed, 15 Nov 2017 00:09:49 +0000
-Message-ID: <31675.patch.96a85a82653e@nixpkgs.nixlore.dev>
-In-Reply-To: <31675@nixpkgs.nixlore.dev>
-References: <31675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sharutils: simplify substituteInPlace syntax to be Nix 1.11.8 compatible
+Date: Wed, 15 Nov 2017 00:10:44 +0000
+Message-ID: <31676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31675/commits/96a85a82653e7e47e6702b550aed0d83e0a1265a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31676
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/mysql.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index c6c463bce7d5..138620634168 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -110,6 +110,15 @@ in
-         '';
-       };
- 
-+      extraArguments = mkOption {
-+        type = types.listOf types.string;
-+        default = [];
-+        example = [ "--skip-log-bin" ];
-+        description = ''
-+          Provide extra arguments to the MySQL daemon startup.
-+        '';
-+      };
-+
-       initialDatabases = mkOption {
-         default = [];
-         description = ''
-@@ -267,7 +276,7 @@ in
-             chown -R ${cfg.user} /run/mysqld
-           '';
- 
--        serviceConfig.ExecStart = "${mysql}/bin/mysqld --defaults-extra-file=${myCnf} ${mysqldOptions}";
-+        serviceConfig.ExecStart = "${mysql}/bin/mysqld --defaults-extra-file=${myCnf} ${mysqldOptions} ${concatStringsSep " " cfg.extraArguments}";
- 
-         postStart =
-           ''
+This expression isn't parsable by Nix 1.11.8 (16.09) and I think this change makes it nicer to read too?
+
+cc @copumpkin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31676
+base-commit: 20a5e9db841a5b04f7c3d39f775552b1a1025b46
