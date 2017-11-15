@@ -1,23 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request for new package: haskell-ide-engine
-Date: Wed, 15 Nov 2017 13:33:38 +0000
-Message-ID: <31697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Documenting the fact that overrideAttr doesn't work on recursive sets
+Date: Wed, 15 Nov 2017 13:35:44 +0000
+Message-ID: <31698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31697
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31698
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This was not documented and caused me to waste hours on it.
 
-I would like to have [`haskell-ide-engine` (HIE)](https://github.com/haskell/haskell-ide-engine) added to `nixpkgs`, but I fear I am not knowledgeable enough to add it myself.
-
-The Haskell IDE Engine is described in its home page by the following:
-> This project aims to be the universal interface to a growing number of Haskell tools, providing a full-featured and easy to query backend for editors and IDEs that require Haskell-specific functionality.
-
-It is a requirement for Haskell development in [Visual Studio Code](https://code.visualstudio.com/) using the extension [Haskell Language Server](https://marketplace.visualstudio.com/items?itemName=alanz.vscode-hie-server), whose repository is [Haskell Language Server Client](https://github.com/alanz/vscode-hie-server).
+Also, giving an alternative solution, like this PR does, doesn't hurt.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31697
+GitHub: https://github.com/NixOS/nixpkgs/pull/31698
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
