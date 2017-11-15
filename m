@@ -1,17 +1,22 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nss lookups on many non-NixOS distros broken after glibc upgrade (whoami: "cannot find name for user ID", openssh (ssh): "no user exists for uid", emacs: "user has no home directory")
-Date: Wed, 15 Nov 2017 15:44:05 +0000
-Message-ID: <31700.c344632941@nixpkgs.nixlore.dev>
-In-Reply-To: <31700@nixpkgs.nixlore.dev>
-References: <31700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nghttpx: add module for the nghttpx proxy server
+Date: Wed, 15 Nov 2017 15:50:37 +0000
+Message-ID: <31680.rc151166130@nixpkgs.nixlore.dev>
+In-Reply-To: <31680.rc151115472@nixpkgs.nixlore.dev>
+References: <31680@nixpkgs.nixlore.dev> <31680.rc151115472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31700#issuecomment-344632941
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31680#discussion_r151166130
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -300,6 +300,7 @@
+>        kanboard = 281;
+>        pykms = 282;
+>        kodi = 283;
+> +      nghttpx = 284;
 
-Though, now you somehow need to run autoconf on that during bootstrapping...
+For a small number of files it is better to chown at startup. Later we might use `DynamicUser` for this service.
