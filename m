@@ -1,15 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "maiksensi" <maiksensi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hwinfo: 21.38 -> 21.50
-Date: Wed, 15 Nov 2017 22:10:51 +0000
-Message-ID: <31716.c344745654@nixpkgs.nixlore.dev>
-In-Reply-To: <31716@nixpkgs.nixlore.dev>
-References: <31716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pytest: 3.2.3 -> 3.2.5
+Date: Wed, 15 Nov 2017 22:12:06 +0000
+Message-ID: <31718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31716#issuecomment-344745654
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31718
+X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Did you not merge this because you've added a comment `#enableParallelBuilding = true;`? Does this mean that `hwinfo` fails to build in parallel?
+###### Motivation for this change
+
+Update of pytest: https://github.com/pytest-dev/pytest/releases/tag/3.2.5
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31718
+base-commit: 7c2834d4286fd6fd4c064b8dbfa5f64d2a6a3ca0
