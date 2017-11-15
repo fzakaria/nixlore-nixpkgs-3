@@ -1,28 +1,39 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudnn*_cudatoolkit*: use public NVIDIA mirror
-Date: Wed, 15 Nov 2017 17:02:10 +0000
-Message-ID: <31551.rc151189218@nixpkgs.nixlore.dev>
-In-Reply-To: <31551.rc150409367@nixpkgs.nixlore.dev>
-References: <31551@nixpkgs.nixlore.dev> <31551.rc150409367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Store secrets in files rather than the store
+Date: Wed, 15 Nov 2017 17:08:34 +0000
+Message-ID: <31358.rc151191198@nixpkgs.nixlore.dev>
+In-Reply-To: <31358.patch.f2fb706d19a7@nixpkgs.nixlore.dev>
+References: <31358@nixpkgs.nixlore.dev> <31358.patch.f2fb706d19a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31551#discussion_r151189218
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r151191198
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/default.nix b/pkgs/development/libraries/science/math/cudnn/default.nix
-> @@ -9,9 +9,10 @@ in
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -598,21 +573,38 @@ in {
 > [...]
->    cudnn_cudatoolkit7 = generic rec {
-> -    version = "4.0";
-> +    # Old URL is v4 instead of v4.0 for some reason...
-> +    version = "4";
->      cudatoolkit = cudatoolkit7;
-> -    srcName = "cudnn-${cudatoolkit.majorVersion}-linux-x64-v${version}-prod.tgz";
-> +    srcName = "cudnn-${cudatoolkit.majorVersion}-linux-x64-v4.0-prod.tgz";
->      sha256 = "0zgr6qdbc29qw6sikhrh6diwwz7150rqc8a49f2qf37j2rvyyr2f";
+>          ln -fs ${pkgs.writeText "unicorn.rb" unicornConfig} ${cfg.statePath}/config/unicorn.rb
+> 
+>          chown -R ${cfg.user}:${cfg.group} ${cfg.statePath}/
+>          chmod -R ug+rwX,o-rwx+X ${cfg.statePath}/
+> 
+> +        cat > ${cfg.statePath}/config/secrets.yml << EOF
+> +        production:
+> +          secret_key_base: $(cat "${cfg.secrets.secret}")
 
-Correct hash is `01a4v5j4v9n2xjqcc4m28c3m67qrvsx87npvy7zhx7w8smiif2fd`
-I'll update this PR friday
+Does this really prevent store path being created? I think you should do:
+
+```
+nix-repl> "${toString ./timeout.txt}"
+"/home/ielectric/timeout.txt"
+
+```
+instead of
+
+```
+nix-repl> "${./timeout.txt}"
+"/nix/store/qvggx3asvcz26r9wpclpy67f0k5zryg6-timeout.txt"
+```
