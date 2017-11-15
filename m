@@ -1,92 +1,309 @@
-From: "Thomas Friese" <tasmo@tasmo.de>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/74] newsboat: init at r2.10.1
-Date: Wed, 15 Nov 2017 22:47:08 +0000
-Message-ID: <31719.patch.5aa726812812@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/74] wrapFirefox: make overridable
+Date: Wed, 15 Nov 2017 22:47:09 +0000
+Message-ID: <31719.patch.c05520f2989c@nixpkgs.nixlore.dev>
 In-Reply-To: <31719@nixpkgs.nixlore.dev>
 References: <31719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/5aa72681281259e08ce429d8e9ae100c97bc933d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/c05520f2989c5f81954c6ee2bf109de697db8029
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because [Newsbeuter is not actively maintained](https://github.com/akrennmair/newsbeuter/#abandoned-an-actively-maintained-fork-is-available-in-newsboat-repo) anymore
 ---
- lib/maintainers.nix                           |  1 +
- .../feedreaders/newsboat/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/networking/feedreaders/newsboat/default.nix
+ .../networking/browsers/firefox/wrapper.nix   | 280 +++++++++---------
+ 1 file changed, 143 insertions(+), 137 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 01e56168140a..da064cfe5c63 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -622,6 +622,7 @@
-   taktoa = "Remy Goldschmidt <taktoa@gmail.com>";
-   taku0 = "Takuo Yonezawa <mxxouy6x3m_github@tatapa.org>";
-   tari = "Peter Marheine <peter@taricorp.net>";
-+  tasmo = "Thomas Friese <tasmo@tasmo.de>";
-   tavyc = "Octavian Cerna <octavian.cerna@gmail.com>";
-   TealG = "Teal Gaure <~@Teal.Gr>";
-   teh = "Tom Hunger <tehunger@gmail.com>";
-diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-new file mode 100644
-index 000000000000..5773dd91d477
---- /dev/null
-+++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchurl, sqlite, curl, pkgconfig, libxml2, stfl, json-c-0-11, ncurses
-+, gettext, asciidoc, libiconv, makeWrapper, perl, fetchpatch }:
-+
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  pname = "newsboat";
-+  version = "r2.10.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/newsboat/${pname}/archive/${version}.tar.gz";
-+    sha256 = "82d5e3e2a6dab845aac0bf72580f46c2756375d49214905a627284e5bc32e327";
-+  };
-+
-+  buildInputs
-+    = [ pkgconfig sqlite curl libxml2 stfl json-c-0-11 ncurses gettext asciidoc perl libiconv ]
-+      ++ stdenv.lib.optional stdenv.isDarwin makeWrapper;
-+
-+  preBuild = ''
-+    sed -i -e 107,112d config.sh
-+    sed -i "1 s%^.*$%#!${perl}/bin/perl%" txt2h.pl
-+    export LDFLAGS=-lncursesw
-+  '';
-+
-+  installFlags = [ "DESTDIR=$(out)" "prefix=" ];
-+
-+  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+    for prog in $out/bin/*; do
-+      wrapProgram "$prog" --prefix DYLD_LIBRARY_PATH : "${stfl}/lib"
-+    done
-+  '';
-+
-+  meta = {
-+    homepage    = https://newsboat.org/;
-+    description = "A fork of Newsbeuter, an RSS/Atom feed reader for the text console. The only difference is that Newsboat is actively maintained while Newsbeuter isn't";
-+    maintainers = with stdenv.lib.maintainers; [ tasmo ];
-+    license     = stdenv.lib.licenses.mit;
-+    platforms   = stdenv.lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b7e451e12e4..e56ae0e395b2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3541,6 +3541,8 @@ with pkgs;
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 7daa96ed8733..e0e0d700e741 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -13,143 +13,149 @@
+ }:
  
-   newsbeuter = callPackage ../applications/networking/feedreaders/newsbeuter { };
- 
-+  newsboat = callPackage ../applications/networking/feedreaders/newsboat { };
+ ## configurability of the wrapper itself
 +
-   nextcloud = callPackage ../servers/nextcloud { };
+ browser:
+-{ browserName ? browser.browserName or (builtins.parseDrvName browser.name).name
+-, name ? (browserName + "-" + (builtins.parseDrvName browser.name).version)
+-, desktopName ? # browserName with first letter capitalized
+-  (lib.toUpper (lib.substring 0 1 browserName) + lib.substring 1 (-1) browserName)
+-, nameSuffix ? ""
+-, icon ? browserName
+-}:
  
-   nextcloud-client = libsForQt56.callPackage ../applications/networking/nextcloud-client { };
+ let
+-  cfg = stdenv.lib.attrByPath [ browserName ] {} config;
+-  enableAdobeFlash = cfg.enableAdobeFlash or false;
+-  ffmpegSupport = browser.ffmpegSupport or false;
+-  gssSupport = browser.gssSupport or false;
+-  jre = cfg.jre or false;
+-  icedtea = cfg.icedtea or false;
+-
+-  plugins =
+-     assert !(jre && icedtea);
+-     ([ ]
+-      ++ lib.optional enableAdobeFlash flashplayer
+-      ++ lib.optional (cfg.enableDjvu or false) (djview4)
+-      ++ lib.optional (cfg.enableMPlayer or false) (MPlayerPlugin browser)
+-      ++ lib.optional (supportsJDK && jre && jrePlugin ? mozillaPlugin) jrePlugin
+-      ++ lib.optional icedtea icedtea_web
+-      ++ lib.optional (cfg.enableGoogleTalkPlugin or false) google_talk_plugin
+-      ++ lib.optional (cfg.enableFriBIDPlugin or false) fribid
+-      ++ lib.optional (cfg.enableGnomeExtensions or false) gnome3.gnome_shell
+-      ++ lib.optional (cfg.enableTrezor or false) trezor-bridge
+-      ++ lib.optional (cfg.enableBluejeans or false) bluejeans
+-      ++ lib.optional (cfg.enableAdobeReader or false) adobe-reader
+-      ++ lib.optional (cfg.enableEsteid or false) esteidfirefoxplugin
+-      ++ lib.optional (cfg.enableVLC or false) vlc_npapi
+-     );
+-  nativeMessagingHosts =
+-     ([ ]
+-     );
+-  libs = (if ffmpegSupport then [ ffmpeg ] else with gst_all; [ gstreamer gst-plugins-base ])
+-         ++ lib.optional gssSupport kerberos
+-         ++ lib.optionals (cfg.enableQuakeLive or false)
+-         (with xorg; [ stdenv.cc libX11 libXxf86dga libXxf86vm libXext libXt alsaLib zlib libudev ])
+-         ++ lib.optional (enableAdobeFlash && (cfg.enableAdobeFlashDRM or false)) hal-flash
+-         ++ lib.optional (config.pulseaudio or false) libpulseaudio;
+-  gst-plugins = with gst_all; [ gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-ffmpeg ];
+-  gtk_modules = [ libcanberra_gtk2 ];
+-
+-in stdenv.mkDerivation {
+-  inherit name;
+-
+-  desktopItem = makeDesktopItem {
+-    name = browserName;
+-    exec = "${browserName}${nameSuffix} %U";
+-    inherit icon;
+-    comment = "";
+-    desktopName = "${desktopName}${nameSuffix}";
+-    genericName = "Web Browser";
+-    categories = "Application;Network;WebBrowser;";
+-    mimeType = stdenv.lib.concatStringsSep ";" [
+-      "text/html"
+-      "text/xml"
+-      "application/xhtml+xml"
+-      "application/vnd.mozilla.xul+xml"
+-      "x-scheme-handler/http"
+-      "x-scheme-handler/https"
+-      "x-scheme-handler/ftp"
+-    ];
+-  };
+-
+-  buildInputs = [makeWrapper]
+-    ++ lib.optional (!ffmpegSupport) gst-plugins
+-    ++ lib.optional (browser ? gtk3) browser.gtk3;
+-
+-  buildCommand = ''
+-    if [ ! -x "${browser}/bin/${browserName}" ]
+-    then
+-        echo "cannot find executable file \`${browser}/bin/${browserName}'"
+-        exit 1
+-    fi
+-
+-    makeWrapper "$(readlink -v --canonicalize-existing "${browser}/bin/${browserName}")" \
+-        "$out/bin/${browserName}${nameSuffix}" \
+-        --suffix-each MOZ_PLUGIN_PATH ':' "$plugins" \
+-        --suffix LD_LIBRARY_PATH ':' "$libs" \
+-        --suffix-each GTK_PATH ':' "$gtk_modules" \
+-        --suffix-each LD_PRELOAD ':' "$(cat $(filterExisting $(addSuffix /extra-ld-preload $plugins)))" \
+-        --prefix-contents PATH ':' "$(filterExisting $(addSuffix /extra-bin-path $plugins))" \
+-        --suffix PATH ':' "$out/bin" \
+-        --set MOZ_APP_LAUNCHER "${browserName}${nameSuffix}" \
+-        --set MOZ_SYSTEM_DIR "$out/lib/mozilla" \
+-        ${lib.optionalString (!ffmpegSupport)
+-            ''--prefix GST_PLUGIN_SYSTEM_PATH : "$GST_PLUGIN_SYSTEM_PATH"''
+-        + lib.optionalString (browser ? gtk3)
+-            ''--prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
+-              --suffix XDG_DATA_DIRS : '${gnome3.defaultIconTheme}/share'
+-            ''
+-         }
+-
+-    if [ -e "${browser}/share/icons" ]; then
+-        mkdir -p "$out/share"
+-        ln -s "${browser}/share/icons" "$out/share/icons"
+-    else
+-        mkdir -p "$out/share/icons/hicolor/128x128/apps"
+-        ln -s "${browser}/lib/${browserName}-"*"/browser/icons/mozicon128.png" \
+-            "$out/share/icons/hicolor/128x128/apps/${browserName}.png"
+-    fi
+-
+-    install -D -t $out/share/applications $desktopItem/share/applications/*
+-
+-    mkdir -p $out/lib/mozilla
+-    for ext in ${toString nativeMessagingHosts}; do
+-        ${lndir}/bin/lndir -silent $ext/lib/mozilla $out/lib/mozilla
+-    done
+-
+-    # For manpages, in case the program supplies them
+-    mkdir -p $out/nix-support
+-    echo ${browser} > $out/nix-support/propagated-user-env-packages
+-  '';
+-
+-  preferLocalBuild = true;
+-
+-  # Let each plugin tell us (through its `mozillaPlugin') attribute
+-  # where to find the plugin in its tree.
+-  plugins = map (x: x + x.mozillaPlugin) plugins;
+-  libs = lib.makeLibraryPath libs + ":" + lib.makeSearchPathOutput "lib" "lib64" libs;
+-  gtk_modules = map (x: x + x.gtkModule) gtk_modules;
+-
+-  passthru = { unwrapped = browser; };
+-
+-  disallowedRequisites = [ stdenv.cc ];
+-
+-  meta = browser.meta // {
+-    description =
+-      browser.meta.description
+-      + " (with plugins: "
+-      + lib.concatStrings (lib.intersperse ", " (map (x: x.name) plugins))
+-      + ")";
+-    hydraPlatforms = [];
+-    priority = (browser.meta.priority or 0) - 1; # prefer wrapper over the package
+-  };
+-}
++  wrapper =
++    { browserName ? browser.browserName or (builtins.parseDrvName browser.name).name
++    , name ? (browserName + "-" + (builtins.parseDrvName browser.name).version)
++    , desktopName ? # browserName with first letter capitalized
++      (lib.toUpper (lib.substring 0 1 browserName) + lib.substring 1 (-1) browserName)
++    , nameSuffix ? ""
++    , icon ? browserName
++    }:
++
++    let
++      cfg = stdenv.lib.attrByPath [ browserName ] {} config;
++      enableAdobeFlash = cfg.enableAdobeFlash or false;
++      ffmpegSupport = browser.ffmpegSupport or false;
++      gssSupport = browser.gssSupport or false;
++      jre = cfg.jre or false;
++      icedtea = cfg.icedtea or false;
++
++      plugins =
++        assert !(jre && icedtea);
++        ([ ]
++          ++ lib.optional enableAdobeFlash flashplayer
++          ++ lib.optional (cfg.enableDjvu or false) (djview4)
++          ++ lib.optional (cfg.enableMPlayer or false) (MPlayerPlugin browser)
++          ++ lib.optional (supportsJDK && jre && jrePlugin ? mozillaPlugin) jrePlugin
++          ++ lib.optional icedtea icedtea_web
++          ++ lib.optional (cfg.enableGoogleTalkPlugin or false) google_talk_plugin
++          ++ lib.optional (cfg.enableFriBIDPlugin or false) fribid
++          ++ lib.optional (cfg.enableGnomeExtensions or false) gnome3.gnome_shell
++          ++ lib.optional (cfg.enableTrezor or false) trezor-bridge
++          ++ lib.optional (cfg.enableBluejeans or false) bluejeans
++          ++ lib.optional (cfg.enableAdobeReader or false) adobe-reader
++          ++ lib.optional (cfg.enableEsteid or false) esteidfirefoxplugin
++          ++ lib.optional (cfg.enableVLC or false) vlc_npapi
++        );
++      nativeMessagingHosts =
++        ([ ]
++        );
++      libs = (if ffmpegSupport then [ ffmpeg ] else with gst_all; [ gstreamer gst-plugins-base ])
++            ++ lib.optional gssSupport kerberos
++            ++ lib.optionals (cfg.enableQuakeLive or false)
++            (with xorg; [ stdenv.cc libX11 libXxf86dga libXxf86vm libXext libXt alsaLib zlib libudev ])
++            ++ lib.optional (enableAdobeFlash && (cfg.enableAdobeFlashDRM or false)) hal-flash
++            ++ lib.optional (config.pulseaudio or false) libpulseaudio;
++      gst-plugins = with gst_all; [ gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-ffmpeg ];
++      gtk_modules = [ libcanberra_gtk2 ];
++
++    in stdenv.mkDerivation {
++      inherit name;
++
++      desktopItem = makeDesktopItem {
++        name = browserName;
++        exec = "${browserName}${nameSuffix} %U";
++        inherit icon;
++        comment = "";
++        desktopName = "${desktopName}${nameSuffix}";
++        genericName = "Web Browser";
++        categories = "Application;Network;WebBrowser;";
++        mimeType = stdenv.lib.concatStringsSep ";" [
++          "text/html"
++          "text/xml"
++          "application/xhtml+xml"
++          "application/vnd.mozilla.xul+xml"
++          "x-scheme-handler/http"
++          "x-scheme-handler/https"
++          "x-scheme-handler/ftp"
++        ];
++      };
++
++      buildInputs = [makeWrapper]
++        ++ lib.optional (!ffmpegSupport) gst-plugins
++        ++ lib.optional (browser ? gtk3) browser.gtk3;
++
++      buildCommand = ''
++        if [ ! -x "${browser}/bin/${browserName}" ]
++        then
++            echo "cannot find executable file \`${browser}/bin/${browserName}'"
++            exit 1
++        fi
++
++        makeWrapper "$(readlink -v --canonicalize-existing "${browser}/bin/${browserName}")" \
++            "$out/bin/${browserName}${nameSuffix}" \
++            --suffix-each MOZ_PLUGIN_PATH ':' "$plugins" \
++            --suffix LD_LIBRARY_PATH ':' "$libs" \
++            --suffix-each GTK_PATH ':' "$gtk_modules" \
++            --suffix-each LD_PRELOAD ':' "$(cat $(filterExisting $(addSuffix /extra-ld-preload $plugins)))" \
++            --prefix-contents PATH ':' "$(filterExisting $(addSuffix /extra-bin-path $plugins))" \
++            --suffix PATH ':' "$out/bin" \
++            --set MOZ_APP_LAUNCHER "${browserName}${nameSuffix}" \
++            --set MOZ_SYSTEM_DIR "$out/lib/mozilla" \
++            ${lib.optionalString (!ffmpegSupport)
++                ''--prefix GST_PLUGIN_SYSTEM_PATH : "$GST_PLUGIN_SYSTEM_PATH"''
++            + lib.optionalString (browser ? gtk3)
++                ''--prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
++                  --suffix XDG_DATA_DIRS : '${gnome3.defaultIconTheme}/share'
++                ''
++            }
++
++        if [ -e "${browser}/share/icons" ]; then
++            mkdir -p "$out/share"
++            ln -s "${browser}/share/icons" "$out/share/icons"
++        else
++            mkdir -p "$out/share/icons/hicolor/128x128/apps"
++            ln -s "${browser}/lib/${browserName}-"*"/browser/icons/mozicon128.png" \
++                "$out/share/icons/hicolor/128x128/apps/${browserName}.png"
++        fi
++
++        install -D -t $out/share/applications $desktopItem/share/applications/*
++
++        mkdir -p $out/lib/mozilla
++        for ext in ${toString nativeMessagingHosts}; do
++            ${lndir}/bin/lndir -silent $ext/lib/mozilla $out/lib/mozilla
++        done
++
++        # For manpages, in case the program supplies them
++        mkdir -p $out/nix-support
++        echo ${browser} > $out/nix-support/propagated-user-env-packages
++      '';
++
++      preferLocalBuild = true;
++
++      # Let each plugin tell us (through its `mozillaPlugin') attribute
++      # where to find the plugin in its tree.
++      plugins = map (x: x + x.mozillaPlugin) plugins;
++      libs = lib.makeLibraryPath libs + ":" + lib.makeSearchPathOutput "lib" "lib64" libs;
++      gtk_modules = map (x: x + x.gtkModule) gtk_modules;
++
++      passthru = { unwrapped = browser; };
++
++      disallowedRequisites = [ stdenv.cc ];
++
++      meta = browser.meta // {
++        description =
++          browser.meta.description
++          + " (with plugins: "
++          + lib.concatStrings (lib.intersperse ", " (map (x: x.name) plugins))
++          + ")";
++        hydraPlatforms = [];
++        priority = (browser.meta.priority or 0) - 1; # prefer wrapper over the package
++      };
++    };
++in
++  lib.makeOverridable wrapper
