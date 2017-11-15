@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: 56.0.2 -> 57.0 [Security fixes]
-Date: Wed, 15 Nov 2017 08:57:13 +0000
-Message-ID: <31661.c344527219@nixpkgs.nixlore.dev>
-In-Reply-To: <31661@nixpkgs.nixlore.dev>
-References: <31661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] why3: 0.87.3 -> 0.88.1
+Date: Wed, 15 Nov 2017 09:15:13 +0000
+Message-ID: <31690.merged.1510737313@nixpkgs.nixlore.dev>
+In-Reply-To: <31690@nixpkgs.nixlore.dev>
+References: <31690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31661#issuecomment-344527219
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31690
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes the options used to build the ESR as well, though I don't really think it should…
+Merged into master as c0f08557b96b06790022795690d15c1ffd210e71.
