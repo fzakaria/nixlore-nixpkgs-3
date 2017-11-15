@@ -1,37 +1,31 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] neomutt: makeWrapper belongs in nativeBuildInputs
-Date: Wed, 15 Nov 2017 20:47:51 +0000
-Message-ID: <31713.patch.b23f94ef5276@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] spl: Broken with 4.14 kernels
+Date: Wed, 15 Nov 2017 20:47:52 +0000
+Message-ID: <31713.patch.8e2bd255e1aa@nixpkgs.nixlore.dev>
 In-Reply-To: <31713@nixpkgs.nixlore.dev>
 References: <31713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/b23f94ef5276372849f93f70d22683e5a656c421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/8e2bd255e1aa9e64751f2cec0f6e089a5e150fd0
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/mailreaders/neomutt/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/spl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-index adca72566bd6..2126d00d6128 100644
---- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-@@ -27,10 +27,12 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
+index 277fde5cc713..c29328687ac7 100644
+--- a/pkgs/os-specific/linux/spl/default.nix
++++ b/pkgs/os-specific/linux/spl/default.nix
+@@ -52,6 +52,8 @@ let
+           kernel.
+         '';
  
-   buildInputs = [
-     cyrus_sasl gss gpgme kerberos libidn ncurses
--    notmuch openssl perl lmdb makeWrapper
-+    notmuch openssl perl lmdb
-   ];
- 
--  nativeBuildInputs = [ autoreconfHook docbook_xsl docbook_xml_dtd_42 libxslt.bin which ];
-+  nativeBuildInputs = [
-+    autoreconfHook docbook_xsl docbook_xml_dtd_42 libxslt.bin which makeWrapper
-+  ];
- 
-   enableParallelBuilding = true;
- 
++        broken = stdenv.lib.versionAtLeast kernel.version "4.14";
++
+         homepage = http://zfsonlinux.org/;
+         platforms = platforms.linux;
+         license = licenses.gpl2Plus;
