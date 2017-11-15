@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "1pakch" <1pakch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox fails to build on release-17.09
-Date: Wed, 15 Nov 2017 19:32:12 +0000
-Message-ID: <31706.c344702866@nixpkgs.nixlore.dev>
-In-Reply-To: <31706@nixpkgs.nixlore.dev>
-References: <31706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-cloud-sdk: disable gce as a dependency by default (fixes #31369)
+Date: Wed, 15 Nov 2017 19:49:35 +0000
+Message-ID: <31709.rc151233426@nixpkgs.nixlore.dev>
+In-Reply-To: <31709.rc151225405@nixpkgs.nixlore.dev>
+References: <31709@nixpkgs.nixlore.dev> <31709.rc151225405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31706#issuecomment-344702866
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31709#discussion_r151233426
+X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-are we allowing to change major versions of firefox in stable branches? upgrading rust is not completely without it's own side-effects.
+> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+> @@ -1,23 +1,33 @@
+> [...]
+> +  python, cffi, cryptography, pyopenssl, crcmod, google-compute-engine,
+> +  forGceInstance ? false }:
+>  
+> -# other systems not supported yet
+>  let
+> -  pythonInputs = [ cffi cryptography pyopenssl crcmod google-compute-engine ];
+> +  gcePackages = if forGceInstance then [ google-compute-engine ] else [];
+> +  pythonInputs = [ cffi cryptography pyopenssl crcmod ] ++ gcePackages;
+
+Well, in this case installing `google-cloud-sdk` from `nixpkgs` would install `systemd` libs as it is dependency to `google-compute-engine`. IMO, it is hardly a sane choice, especially for non-NixOS users.
