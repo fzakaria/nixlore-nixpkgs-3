@@ -1,56 +1,44 @@
 From: "jeaye" <contact@jeaye.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/74] nixos/ssh: Remove support for old host keys
-Date: Wed, 15 Nov 2017 22:47:12 +0000
-Message-ID: <31719.patch.ec80c928255b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/74] nixos/ssh: Harden config defaults
+Date: Wed, 15 Nov 2017 22:47:13 +0000
+Message-ID: <31719.patch.2a8bd9e2a11a@nixpkgs.nixlore.dev>
 In-Reply-To: <31719@nixpkgs.nixlore.dev>
 References: <31719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/ec80c928255b3886aa2268398ccbbe4279004cff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/2a8bd9e2a11a8e69448682d8f8289ea021246354
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ssh/sshd.nix | 13 -------------
- 1 file changed, 13 deletions(-)
+ nixos/modules/services/networking/ssh/sshd.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 8828429a8178..a249f0142176 100644
+index a249f0142176..6c4dcfeda064 100644
 --- a/nixos/modules/services/networking/ssh/sshd.nix
 +++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -54,8 +54,6 @@ let
-     ));
-   in listToAttrs (map mkAuthKeyFile usersWithKeys);
- 
--  supportOldHostKeys = !versionAtLeast config.system.stateVersion "15.07";
--
- in
- 
- {
-@@ -191,9 +189,6 @@ in
-         default =
-           [ { type = "rsa"; bits = 4096; path = "/etc/ssh/ssh_host_rsa_key"; }
-             { type = "ed25519"; path = "/etc/ssh/ssh_host_ed25519_key"; }
--          ] ++ optionals supportOldHostKeys
--          [ { type = "dsa"; path = "/etc/ssh/ssh_host_dsa_key"; }
--            { type = "ecdsa"; bits = 521; path = "/etc/ssh/ssh_host_ecdsa_key"; }
-           ];
-         description = ''
-           NixOS can automatically generate SSH host keys.  This option
-@@ -363,14 +358,6 @@ in
+@@ -358,6 +358,21 @@ in
            HostKey ${k.path}
          '')}
  
--        # Allow DSA client keys for now. (These were deprecated
--        # in OpenSSH 7.0.)
--        PubkeyAcceptedKeyTypes +ssh-dss
--
--        # Re-enable DSA host keys for now.
--        ${optionalString supportOldHostKeys ''
--          HostKeyAlgorithms +ssh-dss
--        ''}
++        ### Recommended settings from both:
++        # https://stribika.github.io/2015/01/04/secure-secure-shell.html
++        # and
++        # https://wiki.mozilla.org/Security/Guidelines/OpenSSH#Modern_.28OpenSSH_6.7.2B.29
++
++        KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
++        Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
++        MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
++
++        # LogLevel VERBOSE logs user's key fingerprint on login.
++        # Needed to have a clear audit track of which key was used to log in.
++        LogLevel VERBOSE
++
++        # Use kernel sandbox mechanisms where possible in unprivileged processes.
++        UsePrivilegeSeparation sandbox
        '';
  
      assertions = [{ assertion = if cfg.forwardX11 then cfgc.setXAuthLocation else true;
