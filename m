@@ -1,41 +1,31 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] bashdb: 4.4-0.92 -> 4.4-0.94
-Date: Wed, 15 Nov 2017 20:47:57 +0000
-Message-ID: <31713.patch.53a940431b2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] chaps: update source hash to fix build
+Date: Wed, 15 Nov 2017 20:47:58 +0000
+Message-ID: <31713.patch.a48f9ba57490@nixpkgs.nixlore.dev>
 In-Reply-To: <31713@nixpkgs.nixlore.dev>
 References: <31713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/53a940431b2e771ee08b70535472a711a545857d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/a48f9ba574900611608ec65678076759c0fd0f1b
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes broken source hash.
 ---
- pkgs/development/tools/misc/bashdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/chaps/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/bashdb/default.nix b/pkgs/development/tools/misc/bashdb/default.nix
-index 4c0ca97ad505..67a2b20466ec 100644
---- a/pkgs/development/tools/misc/bashdb/default.nix
-+++ b/pkgs/development/tools/misc/bashdb/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "bashdb-4.4-0.92";
-+  name = "bashdb-4.4-0.94";
- 
-   src = fetchurl {
-     url =  "mirror://sourceforge/bashdb/${name}.tar.bz2";
--    sha256 = "6a8c2655e04339b954731a0cb0d9910e2878e45b2fc08fe469b93e4f2dbaaf92";
-+    sha256 = "01n0dml866sacls7q8h1c6mm4nc47lq3vrar9idmkajky71aycar";
+diff --git a/pkgs/tools/security/chaps/default.nix b/pkgs/tools/security/chaps/default.nix
+index 6e9ad260aa98..3c6f52a4c7f6 100644
+--- a/pkgs/tools/security/chaps/default.nix
++++ b/pkgs/tools/security/chaps/default.nix
+@@ -16,7 +16,7 @@ let
+   src_platform2 = fetchgit {
+     url = "https://chromium.googlesource.com/chromiumos/platform2";
+     rev = "e999e989eaa71c3db7314fc7b4e20829b2b5473b";
+-    sha256 = "bb43ef7918ec6219711cbba3ce91236413738f1341261a1845256b3d6cc9f843";
++    sha256 = "15n1bsv6r7cny7arx0hdb223xzzbk7vkxg2r7xajhl4nsj39adjh";
    };
  
--  meta = { 
-+  meta = {
-     description = "Bash script debugger";
-     homepage = http://bashdb.sourceforge.net/;
-     license = stdenv.lib.licenses.gpl2;
+ in
