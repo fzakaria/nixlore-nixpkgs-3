@@ -1,32 +1,31 @@
-From: "adisbladis" <adis@blad.is>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodejs: 9.0.0 -> 9.2.0
+Subject: [PATCH 0/1] nodejs: 8.9.0 -> 8.9.1
 Date: Wed, 15 Nov 2017 18:06:46 +0000
-Message-ID: <31710.patch.bf134bac8d21@nixpkgs.nixlore.dev>
-In-Reply-To: <31710@nixpkgs.nixlore.dev>
-References: <31710@nixpkgs.nixlore.dev>
+Message-ID: <31711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31710/commits/bf134bac8d2154097e17a71bd80df20fc3d786ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31711
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/web/nodejs/v9.nix b/pkgs/development/web/nodejs/v9.nix
-index aa51421253fb..8a1cd2d148d1 100644
---- a/pkgs/development/web/nodejs/v9.nix
-+++ b/pkgs/development/web/nodejs/v9.nix
-@@ -5,7 +5,7 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "9.0.0";
--    sha256 = "19az7mxcb3d1aj0f7gvhriyyghn1rwn0425924pa84d6j1mbsljv";
-+    version = "9.2.0";
-+    sha256 = "1hmvwfbavk2axqz9kin8b5zsld25gznhvlz55h3yl6nwx9iz5jk4";
-     patches = lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
-   }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31711
+base-commit: c127e94bf7cee748fb4895869dd0084ff9f73fb2
