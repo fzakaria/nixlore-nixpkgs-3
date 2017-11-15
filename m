@@ -1,29 +1,15 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "maiksensi" <maiksensi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] libbsd: add myself as maintainer
-Date: Wed, 15 Nov 2017 20:47:04 +0000
-Message-ID: <31713.patch.6b0e1910af61@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] Merge pull request #31556 from gebner/racket_docs
+Date: Wed, 15 Nov 2017 20:47:05 +0000
+Message-ID: <31713.patch.82687ffeed93@nixpkgs.nixlore.dev>
 In-Reply-To: <31713@nixpkgs.nixlore.dev>
 References: <31713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/6b0e1910af61f2501517602e1f13c4ae1c643d4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/82687ffeed93b707c5b7c96c92a585cebb84f85f
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbsd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-index c73096d1eeb5..b0c0e48618fd 100644
---- a/pkgs/development/libraries/libbsd/default.nix
-+++ b/pkgs/development/libraries/libbsd/default.nix
-@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
-     homepage = https://libbsd.freedesktop.org/;
-     license = licenses.bsd3;
-     platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainer; [ matthewbauer ];
-   };
- }
+[nixlore: commit 82687ffeed93b707c5b7c96c92a585cebb84f85f is a merge and has no patch of its own.]
