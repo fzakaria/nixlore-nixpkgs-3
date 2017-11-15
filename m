@@ -1,37 +1,36 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "James Earl Douglas" <james@earldouglas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/74] mopidy-iris: 3.6.1 -> 3.8.2
-Date: Wed, 15 Nov 2017 22:47:19 +0000
-Message-ID: <31719.patch.ae4ea45abf97@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/74] jenkins: 2.90 -> 2.91
+Date: Wed, 15 Nov 2017 22:47:20 +0000
+Message-ID: <31719.patch.201b4c26baed@nixpkgs.nixlore.dev>
 In-Reply-To: <31719@nixpkgs.nixlore.dev>
 References: <31719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/ae4ea45abf97465cc37265e0580f973557989402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719/commits/201b4c26baed008db8071f8136122efe7e3a361f
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mopidy-iris/default.nix | 4 ++--
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/mopidy-iris/default.nix b/pkgs/applications/audio/mopidy-iris/default.nix
-index caeba5eb1acb..c486ff3de605 100644
---- a/pkgs/applications/audio/mopidy-iris/default.nix
-+++ b/pkgs/applications/audio/mopidy-iris/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index 377f35150f46..2857250cde85 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -2,11 +2,11 @@
  
- pythonPackages.buildPythonApplication rec {
-   name = "mopidy-iris-${version}";
--  version = "3.6.1";
-+  version = "3.8.2";
+ stdenv.mkDerivation rec {
+   name = "jenkins-${version}";
+-  version = "2.90";
++  version = "2.91";
  
-   src = pythonPackages.fetchPypi {
-     inherit version;
-     pname = "Mopidy-Iris";
--    sha256 = "1mfi3qx7pvfq4rz0py39lnbzv7sq703b6k6mypzhj1gdzbisfn46";
-+    sha256 = "051bzs8p2zz960mi9cmv51q1fmmm15nnb9apph9icicr0p8g7lif";
+   src = fetchurl {
+     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
+-    sha256 = "15h1abcvr8b5n8l4kqivxncvc9dwz66pmdy9ycs3qaz4nrypws8z";
++    sha256 = "04ck1sq73v94xz1293qgypzahjdn5xlhl7ya7x0rzyf3x4zz6q5y";
    };
  
-   propagatedBuildInputs = [
+   buildCommand = ''
