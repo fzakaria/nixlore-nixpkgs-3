@@ -1,43 +1,32 @@
-From: "Ilya Kolpakov" <ilya.kolpakov@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] google-cloud-sdk-gce: a version for GCE hosts (depends on google-compute-engine)
-Date: Wed, 15 Nov 2017 17:49:31 +0000
-Message-ID: <31709.patch.f4c1bcd89572@nixpkgs.nixlore.dev>
-In-Reply-To: <31709@nixpkgs.nixlore.dev>
-References: <31709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodejs: 9.0.0 -> 9.2.0 & libuv: 1.15.0 -> 1.16.1
+Date: Wed, 15 Nov 2017 18:06:44 +0000
+Message-ID: <31710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31709/commits/f4c1bcd89572570becb21fdc1d2ef57f36012618
-X-GitHub-Login: 1pakch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31710
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix    | 1 +
- pkgs/top-level/python-packages.nix | 1 +
- 2 files changed, 2 insertions(+)
+###### Motivation for this change
+Tested against current master (https://github.com/NixOS/nixpkgs/commit/c189dfb4e8e5b977d47f5b6b1074ac83195a28dd) but rebased against staging because of the mass-rebuild `libuv` causes;
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d2aeb4a8e66c..fb6a72ed0cc5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2364,6 +2364,7 @@ with pkgs;
-   google-authenticator = callPackage ../os-specific/linux/google-authenticator { };
- 
-   google-cloud-sdk = python2.pkgs.google-cloud-sdk;
-+  google-cloud-sdk-gce = python2.pkgs.google-cloud-sdk-gce;
- 
-   google-fonts = callPackage ../data/fonts/google-fonts { };
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f88c7e17ee2..cea5068a7e89 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5445,6 +5445,7 @@ in {
-   };
- 
-   google-cloud-sdk = callPackage ../tools/admin/google-cloud-sdk { };
-+  google-cloud-sdk-gce = callPackage ../tools/admin/google-cloud-sdk { with-gce=true; };
- 
-   google-compute-engine = callPackage ../tools/virtualization/google-compute-engine { };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31710
+base-commit: 7c2834d4286fd6fd4c064b8dbfa5f64d2a6a3ca0
