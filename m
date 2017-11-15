@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: In a nix-shell, ghc should ignore user-installed packages that conflict with nix-installed packages
-Date: Wed, 15 Nov 2017 15:17:58 +0000
-Message-ID: <31674.c344624332@nixpkgs.nixlore.dev>
-In-Reply-To: <31674@nixpkgs.nixlore.dev>
-References: <31674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gixy: init at 0.1.8
+Date: Wed, 15 Nov 2017 15:25:33 +0000
+Message-ID: <31574.c344626848@nixpkgs.nixlore.dev>
+In-Reply-To: <31574@nixpkgs.nixlore.dev>
+References: <31574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31674#issuecomment-344624332
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31574#issuecomment-344626848
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't that more of an issue with nix-shell --pure though, that it's not sandboxed?
+@disassembler I also rebased it to the current master
