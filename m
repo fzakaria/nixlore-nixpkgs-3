@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
-Date: Wed, 15 Nov 2017 03:14:17 +0000
-Message-ID: <29392.c344473213@nixpkgs.nixlore.dev>
-In-Reply-To: <29392@nixpkgs.nixlore.dev>
-References: <29392@nixpkgs.nixlore.dev>
+Subject: Re: automounter fails to mount NFS
+Date: Wed, 15 Nov 2017 05:22:21 +0000
+Message-ID: <29507.c344489153@nixpkgs.nixlore.dev>
+In-Reply-To: <29507@nixpkgs.nixlore.dev>
+References: <29507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-344473213
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29507#issuecomment-344489153
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last regression should be fixed. Now we only need someone knowledgable to review #28826 (non-controversial, C code patch), #31453 and #31683 (possible drawbacks or better solution).
+I definitely remember having nfs-utils installed then. But now on 17.09 everything works fine, so I'll close this issue. Sorry for bothering you and not closing it earlier.
