@@ -1,15 +1,17 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] huginn: init at 2016-09-14
-Date: Wed, 01 Nov 2017 00:15:02 +0000
-Message-ID: <18590.closed.1509495302@nixpkgs.nixlore.dev>
-In-Reply-To: <18590@nixpkgs.nixlore.dev>
-References: <18590@nixpkgs.nixlore.dev>
+Subject: Re: GitLab (and few others) use nix store to keep passwords
+Date: Wed, 15 Nov 2017 18:14:11 +0000
+Message-ID: <18881.c344680386@nixpkgs.nixlore.dev>
+In-Reply-To: <18881@nixpkgs.nixlore.dev>
+References: <18881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18590
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18881#issuecomment-344680386
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For gitlab the PR that fixes this is in https://github.com/NixOS/nixpkgs/pull/31358/files and general issue for going on is in #24288
+
+Closing.
