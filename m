@@ -1,46 +1,27 @@
 From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stdenv enhancement: option to package source into ./src
-Date: Wed, 15 Nov 2017 07:03:24 +0000
-Message-ID: <31689@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: mysql ensureUsers should allow hostname
+Date: Wed, 15 Nov 2017 07:08:07 +0000
+Message-ID: <31592.c344504939@nixpkgs.nixlore.dev>
+In-Reply-To: <31592@nixpkgs.nixlore.dev>
+References: <31592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31592#issuecomment-344504939
 X-GitHub-Login: LisannaAtHome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice if stdenv had an option to copy "src" into $out/src, analogous to the FHS /usr/src, and then also build from that directory so that the ELF debugging information will point to that location.  This would allow the creation of portable debuggable derivations that will show the source code in gdb without any extra work on the part of the user.
-
-This can be achieved manually, although it is a little cumbersome to write, since there isn't a way to manually invoke stdenv's default source root finding algorithm.
+Not sure what you mean, sorry if I wasn't clear before. The implementation of ensureUsers looks like this:
 <pre>
-setSourceRoot =
+${concatMapStrings (user:
   ''
-    mkdir -p $out
-    for i in *;
-    do
-        if [ -d "$i" ]; then
-            case $dirsBefore in
-                *\ $i\ *)
-
-                ;;
-                *)
-                    if [ -n "$sourceRoot" ]; then
-                        echo "unpacker produced multiple directories";
-                        exit 1;
-                    fi;
-                    sourceRoot="$i"
-                ;;
-            esac;
-        fi;
-    done;
-    cp -rpT $sourceRoot $out/src
-    sourceRoot=$out/src
-  '';
-postInstall =
-  ''make clean'';
-dontStrip = debug;
+    ( echo "CREATE USER IF NOT EXISTS '${user.name}'@'localhost' IDENTIFIED WITH ${if mysql == pkgs.mariadb then "unix_socket" else "auth_socket"};"
+      ${concatStringsSep "\n" (mapAttrsToList (database: permission: ''
+      echo "GRANT ${permission} ON ${database} TO '${user.name}'@'localhost';"
+      '') user.ensurePermissions)}
+    ) | ${mysql}/bin/mysql -u root -N
+  '') cfg.ensureUsers}
 </pre>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31689
+I'm suggesting that an ability to specify something other than "localhost" during the CREATE USER step would be useful, since frequently a database will need to be accessed from users outside the local system.
