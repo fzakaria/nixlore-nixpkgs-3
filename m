@@ -1,35 +1,48 @@
-From: "aszlig" <aszlig@nix.build>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] lib/maintainers: Update my email address
-Date: Wed, 15 Nov 2017 20:47:17 +0000
-Message-ID: <31713.patch.cc17b42dc727@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] linux_mptcp: makes linux_mptcp.override works
+Date: Wed, 15 Nov 2017 20:47:18 +0000
+Message-ID: <31713.patch.38737386d5f6@nixpkgs.nixlore.dev>
 In-Reply-To: <31713@nixpkgs.nixlore.dev>
 References: <31713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/cc17b42dc72721a824f1fd94d352a41487771cee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/38737386d5f6ac8bb5fa999712905058292ea5f7
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm no longer employed there and I'll phase out the address in the near
-future.
+I needed to override some parameters because of an error I had:
+"Error: modDirVersion specified in the Nix expression is wrong, it should be: 4.9.60+"
 
-Signed-off-by: aszlig <aszlig@nix.build>
+but the following override would not be taken into account
+  pkg.override ({
+    modDirVersion="4.9.60+";
+    src=pkgs.lib.cleanSource /home/teto/mptcp;
+  })
+
+because the override would be overriden by the nixpkgs parameters
+because of concatenation order:
+https://nixos.org/nix/manual/#sec-language-operators
 ---
- lib/maintainers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-mptcp.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index cb063e2880c0..3f95e7638ac3 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -62,7 +62,7 @@
-   asppsa = "Alastair Pharo <asppsa@gmail.com>";
-   astsmtl = "Alexander Tsamutali <astsmtl@yandex.ru>";
-   asymmetric = "Lorenzo Manacorda <lorenzo@mailbox.org>";
--  aszlig = "aszlig <aszlig@redmoonstudios.org>";
-+  aszlig = "aszlig <aszlig@nix.build>";
-   auntie = "Jonathan Glines <auntieNeo@gmail.com>";
-   avnik = "Alexander V. Nikolaev <avn@avnik.info>";
-   aycanirican = "Aycan iRiCAN <iricanaycan@gmail.com>";
+diff --git a/pkgs/os-specific/linux/kernel/linux-mptcp.nix b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
+index c7e9859ded79..92b202100a63 100644
+--- a/pkgs/os-specific/linux/kernel/linux-mptcp.nix
++++ b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
+@@ -1,6 +1,6 @@
+ { stdenv, hostPlatform, fetchFromGitHub, perl, buildLinux, ... } @ args:
+ 
+-import ./generic.nix (args // rec {
++import ./generic.nix (rec {
+   mptcpVersion = "0.93";
+   modDirVersion = "4.9.60";
+   version = "${modDirVersion}-mptcp_v${mptcpVersion}";
+@@ -43,4 +43,4 @@ import ./generic.nix (args // rec {
+     TCP_CONG_BALIA m
+ 
+   '' + (args.extraConfig or "");
+-} // (args.argsOverride or {}))
++} // args // (args.argsOverride or {}))
