@@ -1,27 +1,27 @@
-From: "ravloony" <ravloony@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] staytus, staytus-module: init at 2017-11-08
-Date: Wed, 15 Nov 2017 09:45:27 +0000
-Message-ID: <31475.rc151076907@nixpkgs.nixlore.dev>
-In-Reply-To: <31475.rc150884185@nixpkgs.nixlore.dev>
-References: <31475@nixpkgs.nixlore.dev> <31475.rc150884185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electrum: 2.9.3 -> 3.0.2
+Date: Wed, 15 Nov 2017 10:33:53 +0000
+Message-ID: <31470.rc151088689@nixpkgs.nixlore.dev>
+In-Reply-To: <31470.rc150386443@nixpkgs.nixlore.dev>
+References: <31470@nixpkgs.nixlore.dev> <31470.rc150386443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31475#discussion_r151076907
-X-GitHub-Login: ravloony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31470#discussion_r151088689
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/staytus.nix b/nixos/modules/services/monitoring/staytus.nix
-> @@ -0,0 +1,370 @@
+> diff --git a/pkgs/development/python-modules/jsonrpclib-pelix/default.nix b/pkgs/development/python-modules/jsonrpclib-pelix/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +        description = "SMTP port";
-> +      };
+> +    sha256 = "1qs95vxplxwspbrqy8bvc195s58iy43qkf75yrjfql2sim8b25sl";
+> +  };
 > +
-> +      smtpPassword = mkOption {
-> +        type = types.str;
-> +        default = "";
-> +        description = "SMTP user password";
-> +      };
+> +  meta = with lib; {
+> +    description = "JSON RPC client library - Pelix compatible fork";
+> +    homepage = https://pypi.python.org/pypi/jsonrpclib-pelix/;
+> +    license = lib.licenses.asl20;
+> +    maintainers = [ lib.maintainers.joachifm ];
 
-How does one handle the password file with NixOps?
+They haven't replied yet. What's the procedure for finding a maintainer for necessary new dependencies?
