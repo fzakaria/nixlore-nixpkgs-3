@@ -1,64 +1,92 @@
 From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.qtpy: init at 1.3.1
-Date: Wed, 15 Nov 2017 15:29:13 +0000
-Message-ID: <31703.patch.d1d4f9175470@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] spyder: 2.3.8 -> 3.2.4
+Date: Wed, 15 Nov 2017 15:29:14 +0000
+Message-ID: <31703.patch.67092ffd43e4@nixpkgs.nixlore.dev>
 In-Reply-To: <31703@nixpkgs.nixlore.dev>
 References: <31703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31703/commits/d1d4f917547002ac364b54abee8cda997e37e3a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31703/commits/67092ffd43e472ea3919ac8cfb01c362f409c6ef
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qtpy/default.nix           | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/qtpy/default.nix
+ pkgs/applications/science/spyder/default.nix | 34 +++++++++++---------
+ pkgs/top-level/python-packages.nix           |  4 +--
+ 2 files changed, 19 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtpy/default.nix b/pkgs/development/python-modules/qtpy/default.nix
-new file mode 100644
-index 000000000000..035ea32b3989
---- /dev/null
-+++ b/pkgs/development/python-modules/qtpy/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pyside, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "QtPy";
-+  version = "1.3.1";
-+
+diff --git a/pkgs/applications/science/spyder/default.nix b/pkgs/applications/science/spyder/default.nix
+index 6dbc75e9c062..0952b61551e3 100644
+--- a/pkgs/applications/science/spyder/default.nix
++++ b/pkgs/applications/science/spyder/default.nix
+@@ -1,25 +1,27 @@
+-{ stdenv, fetchurl, unzip, buildPythonApplication, makeDesktopItem
++{ stdenv, fetchPypi, unzip, buildPythonApplication, makeDesktopItem
+ # mandatory
+-, pyside
+-# recommended
+-, pyflakes ? null, rope ? null, sphinx ? null, numpy ? null, scipy ? null, matplotlib ? null
++, qtpy, numpydoc, qtconsole, qtawesome, jedi, pycodestyle, psutil
++, pyflakes, rope, sphinx, nbconvert, mccabe
+ # optional
+-, ipython ? null, pylint ? null, pep8 ? null
++, numpy ? null, scipy ? null, matplotlib ? null
++# optional
++, pylint ? null
+ }:
+ 
+ buildPythonApplication rec {
+-  name = "spyder-${version}";
+-  version = "2.3.8";
++  pname = "spyder";
++  version = "3.2.4";
+   namePrefix = "";
+ 
+-  src = fetchurl {
+-    url = "mirror://pypi/s/spyder/${name}.zip";
+-    sha256 = "99fdae2cea325c0f2842c77bd67dd22db19fef3d9c0dde1545b1a2650eae517e";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "04skhjb2dbbhvpq0x71nnz2h68805fkxfpkdjhwvd7lzsljjbbq8";
-+  };
-+
-+  # no concrete propagatedBuildInputs as multiple backends are supposed
-+  checkInputs = [ pyside pytest ];
-+
-+  doCheck = false; # require X
-+  checkPhase = ''
-+    py.test qtpy/tests
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Abstraction layer for PyQt5/PyQt4/PySide2/PySide";
-+    homepage = https://github.com/spyder-ide/qtpy;
-+    license = licenses.mit;
-+  };
-+}
++    sha256 = "028hg71gfq2yrplwhhl7hl4rbwji1l0zxzghblwmb0i443ki10v3";
+   };
+ 
+-  # NOTE: sphinx makes the build fail with: ValueError: ZIP does not support timestamps before 1980
+-  propagatedBuildInputs =
+-    [ pyside pyflakes rope  numpy scipy matplotlib ipython pylint pep8 ];
++  propagatedBuildInputs = [
++    jedi pycodestyle psutil qtpy pyflakes rope numpy scipy matplotlib pylint
++    numpydoc qtconsole qtawesome nbconvert mccabe
++  ];
+ 
+   # There is no test for spyder
+   doCheck = false;
+@@ -36,9 +38,9 @@ buildPythonApplication rec {
+ 
+   # Create desktop item
+   postInstall = ''
+-    mkdir -p $out/share/{applications,icons}
+-    cp  $desktopItem/share/applications/* $out/share/applications/
+-    cp  spyderlib/images/spyder.svg $out/share/icons/
++    mkdir -p $out/share/icons
++    cp spyder/images/spyder.svg $out/share/icons
++    cp -r $desktopItem/share/applications/ $out/share
+   '';
+ 
+   meta = with stdenv.lib; {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5557d0f35319..afd11848f9b8 100644
+index afd11848f9b8..30433a509f4b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17126,6 +17126,8 @@ in {
+@@ -19028,9 +19028,7 @@ in {
+     };
+   });
  
-   qtconsole = callPackage ../development/python-modules/qtconsole { };
+-  spyder = callPackage ../applications/science/spyder {
+-    rope = if isPy3k then null else self.rope;
+-  };
++  spyder = callPackage ../applications/science/spyder { };
  
-+  qtpy = callPackage ../development/python-modules/qtpy { };
-+
-   quantities = buildPythonPackage rec {
-     name = "quantities-0.10.1";
+   sqlalchemy = callPackage ../development/python-modules/sqlalchemy { };
  
