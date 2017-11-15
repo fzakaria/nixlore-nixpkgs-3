@@ -1,25 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotty: init at 0.4.0-RC1
-Date: Wed, 15 Nov 2017 15:30:33 +0000
-Message-ID: <31478.rc151159678@nixpkgs.nixlore.dev>
-In-Reply-To: <31478.rc151158507@nixpkgs.nixlore.dev>
-References: <31478@nixpkgs.nixlore.dev> <31478.rc151158507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: 3.22.24 -> 3.22.26
+Date: Wed, 15 Nov 2017 15:31:32 +0000
+Message-ID: <31400.c344628837@nixpkgs.nixlore.dev>
+In-Reply-To: <31400@nixpkgs.nixlore.dev>
+References: <31400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31478#discussion_r151159678
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31400#issuecomment-344628837
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/scala/dotty.nix b/pkgs/development/compilers/scala/dotty.nix
-> @@ -0,0 +1,46 @@
-> +{ stdenv, fetchurl, makeWrapper, jre }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "0.4.0-RC1";
-> +  name = "dotty-${version}";
-> +
-> +  src = fetchurl {
-
-@disassembler This is a prebuilt release, to make this derivation build completely from source would require a lot of non-trivial work.
+This looks good, but I think it should be merged into staging.
