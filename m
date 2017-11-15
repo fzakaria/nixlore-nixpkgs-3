@@ -1,52 +1,49 @@
-From: "Jason Hilton" <jasface901@gmail.com>
+From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] godot: 2.1.3 -> 2.1.4
-Date: Wed, 15 Nov 2017 20:47:12 +0000
-Message-ID: <31713.patch.61b20e24156e@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] CONTRIBUTING.md: be more precise what is meant by formatting commits
+Date: Wed, 15 Nov 2017 20:47:13 +0000
+Message-ID: <31713.patch.0533e56671ed@nixpkgs.nixlore.dev>
 In-Reply-To: <31713@nixpkgs.nixlore.dev>
 References: <31713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/61b20e24156e5653df2b5e8d316331cf89cd4ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31713/commits/0533e56671ededf04d9d061d2fb9db149faa6998
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I tested this locally I had already merged in
-pull #31587.
-
-fixes #31588 #31587
 ---
- pkgs/development/tools/godot/default.nix | 8 ++++----
+ .github/CONTRIBUTING.md | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
-index 3100b2c84df7..fde942470a4d 100644
---- a/pkgs/development/tools/godot/default.nix
-+++ b/pkgs/development/tools/godot/default.nix
-@@ -1,21 +1,21 @@
--{ stdenv, fetchFromGitHub, gcc, scons, pkgconfig, libX11, libXcursor
-+{ stdenv, fetchFromGitHub, gcc5, scons, pkgconfig, libX11, libXcursor
- , libXinerama, libXrandr, libXrender, freetype, openssl, alsaLib
- , libpulseaudio, mesa_glu, zlib }:
+diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
+index 41e85bd5ac46..981036bf4a02 100644
+--- a/.github/CONTRIBUTING.md
++++ b/.github/CONTRIBUTING.md
+@@ -12,11 +12,11 @@ under the terms of [COPYING](../COPYING), which is an MIT-like license.
  
- stdenv.mkDerivation rec {
-   name    = "godot-${version}";
--  version = "2.1.3-stable";
-+  version = "2.1.4-stable";
+ ## Submitting changes
  
-   src = fetchFromGitHub {
-     owner  = "godotengine";
-     repo   = "godot";
-     rev    = version;
--    sha256 = "04qbab0icpv3ascr4dqgj18sqvw04a1jypcngb0ji8npa8q9wxb2";
-+    sha256 = "0d2zczn5k7296sky5gllq55cxd586nx134y2iwjpkqqjr62g0h48";
-   };
+-* Format the commits in the following way:
++* Format the commit messages in the following way:
  
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
--    gcc scons libX11 libXcursor libXinerama libXrandr libXrender
-+    gcc5 scons libX11 libXcursor libXinerama libXrandr libXrender
-     freetype openssl alsaLib libpulseaudio mesa_glu zlib
-   ];
+   ```
+   (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
+-  
++
+   (Motivation for change. Additional information.)
+   ```
  
+@@ -25,10 +25,10 @@ under the terms of [COPYING](../COPYING), which is an MIT-like license.
+   * nginx: init at 2.0.1
+   * firefox: 54.0.1 -> 55.0
+   * nixos/hydra: add bazBaz option
+-  
++
+     Dual baz behavior is needed to do foo.
+   * nixos/nginx: refactor config generation
+-    
++
+     The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
+ 
+ * `meta.description` should:
