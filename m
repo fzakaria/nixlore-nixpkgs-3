@@ -1,32 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] borgbackup: Make build on darwin possible
-Date: Wed, 15 Nov 2017 17:12:33 +0000
-Message-ID: <31707.r76860646@nixpkgs.nixlore.dev>
-In-Reply-To: <31707@nixpkgs.nixlore.dev>
-References: <31707@nixpkgs.nixlore.dev>
+Subject: Collision between gotools and coreutils
+Date: Wed, 15 Nov 2017 17:14:41 +0000
+Message-ID: <31708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31707#pullrequestreview-76860646
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31708
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+`link` binary is on collision when we espect having `gotools` and `coreutil` in same env.  
 
-Success for system: x86_64-darwin
+Here is the error :
 
 ```
-
-Build finished. The manual pages are in _build/man.
-make: Leaving directory '/private/tmp/nix-build-borgbackup-1.1.1.drv-0/borgbackup-1.1.1/docs'
-post-installation fixup
-gzipping man pages under /nix/store/g3d3hi8a4iijmm1pj4c0245msfrw7d0j-borgbackup-1.1.1/share/man/
-stripping (with flags -S) in /nix/store/g3d3hi8a4iijmm1pj4c0245msfrw7d0j-borgbackup-1.1.1/lib  /nix/store/g3d3hi8a4iijmm1pj4c0245msfrw7d0j-borgbackup-1.1.1/bin
-patching script interpreter paths in /nix/store/g3d3hi8a4iijmm1pj4c0245msfrw7d0j-borgbackup-1.1.1
-wrapping `/nix/store/g3d3hi8a4iijmm1pj4c0245msfrw7d0j-borgbackup-1.1.1/bin/borg'...
-wrapping `/nix/store/g3d3hi8a4iijmm1pj4c0245msfrw7d0j-borgbackup-1.1.1/bin/borgfs'...
-/nix/store/g3d3hi8a4iijmm1pj4c0245msfrw7d0j-borgbackup-1.1.1
+collision between `/nix/store/vp8y0rh8rq7vikbbrpf28jfym79xq9z8-coreutils-8.28/bin/link' and `/nix/store/j533xdkapn8bmp2j3sd94sqpkrhwz0gg-gotools-20160519-9ae4729-bin/bin/link'
+created 12464 symlinks in user environment
 ```
 
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+### Steps to reproduce
+
+Just configure `gotools` and `coreutils` in the same env.
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.13.10, NixOS, 17.09.1922.21bb269a32 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(michael): `"nixos-17.09-17.09.2055.c19136c4c9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31708
