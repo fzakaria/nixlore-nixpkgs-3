@@ -1,15 +1,15 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak: adding Darwin support
-Date: Sat, 04 Nov 2017 23:52:05 +0000
-Message-ID: <24163.c341938595@nixpkgs.nixlore.dev>
-In-Reply-To: <24163@nixpkgs.nixlore.dev>
-References: <24163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quassel-webserver: 2.1.1 -> 2.2.8
+Date: Wed, 15 Nov 2017 11:59:39 +0000
+Message-ID: <24271.c344571957@nixpkgs.nixlore.dev>
+In-Reply-To: <24271@nixpkgs.nixlore.dev>
+References: <24271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24163#issuecomment-341938595
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24271#issuecomment-344571957
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really ready, did not work on it. :(
+Closing this : `quassel-wbeserver` has been updated to 2.2.8 in #31655
