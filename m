@@ -1,46 +1,44 @@
 From: "Ilya Kolpakov" <ilya.kolpakov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] google-cloud-sdk: don't repeat base download url
-Date: Wed, 15 Nov 2017 17:49:29 +0000
-Message-ID: <31709.patch.fc8fbab87fea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] google-cloud-sdk: no dependence on gce by default (fixes #31369)
+Date: Wed, 15 Nov 2017 17:49:30 +0000
+Message-ID: <31709.patch.886770c6f0ea@nixpkgs.nixlore.dev>
 In-Reply-To: <31709@nixpkgs.nixlore.dev>
 References: <31709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31709/commits/fc8fbab87fead3d42ba5849ab50decf2f35aafcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31709/commits/886770c6f0ea3ed43ac934e459efe3ba5f9879e2
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/google-cloud-sdk/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/google-cloud-sdk/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index 3622b981cc4f..ee62b1b84f19 100644
+index ee62b1b84f19..6dec65892b0f 100644
 --- a/pkgs/tools/admin/google-cloud-sdk/default.nix
 +++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -5,19 +5,20 @@ let
-   pythonInputs = [ cffi cryptography pyopenssl crcmod google-compute-engine ];
+@@ -1,8 +1,18 @@
+-{ stdenv, lib, fetchurl, python, cffi, cryptography, pyopenssl, crcmod, google-compute-engine, makeWrapper }:
++# Make sure that the "with-gce" flag is set when building `google-cloud-sdk`
++# for GCE hosts. This flag prevents "google-compute-engine" from being a
++# default dependency which is undesirable because this package is
++#
++#   1) available only on GNU/Linux (requires `systemd` in particular)
++#   2) intended only for GCE guests (and is useless elsewhere)
++#   3) used by `google-cloud-sdk` only on GCE guests
++#
++
++{ stdenv, lib, fetchurl, makeWrapper, python, cffi, cryptography, pyopenssl,
++  crcmod, google-compute-engine, with-gce ? false }:
+ 
+-# other systems not supported yet
+ let
+-  pythonInputs = [ cffi cryptography pyopenssl crcmod google-compute-engine ];
++  pythonInputs = [ cffi cryptography pyopenssl crcmod ]
++                 ++ lib.optional (with-gce) google-compute-engine;
    pythonPath = lib.makeSearchPath python.sitePackages pythonInputs;
  
-+  baseUrl = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads";
-   sources = name: system: {
-     i686-linux = {
--      url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/${name}-linux-x86.tar.gz";
-+      url = "${baseUrl}/${name}-linux-x86.tar.gz";
-       sha256 = "0aq938s1w9mzj60avmcc68kgll54pl7635vl2mi89f6r56n0xslp";
-     };
- 
-     x86_64-darwin = {
--      url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/${name}-darwin-x86_64.tar.gz";
-+      url = "${baseUrl}/${name}-darwin-x86_64.tar.gz";
-       sha256 = "13k2i1svry9q800s1jgf8jss0rzfxwk6qci3hsy1wrb9b2mwlz5g";
-     };
- 
-     x86_64-linux = {
--      url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/${name}-linux-x86_64.tar.gz";
-+      url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
-       sha256 = "1kvaz8p1iflsi85wwi7lb6km6frj70xsricyz1ah0sw3q71zyqmc";
-     };
-   }.${system};
+   baseUrl = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads";
