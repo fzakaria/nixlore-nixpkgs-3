@@ -1,33 +1,40 @@
-From: "maiksensi" <maiksensi@users.noreply.github.com>
+From: "Maik Figura" <maiksensi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pytest: 3.2.3 -> 3.2.5
-Date: Wed, 15 Nov 2017 22:12:06 +0000
-Message-ID: <31718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pytest: 3.2.3 -> 3.2.5
+Date: Wed, 15 Nov 2017 22:12:07 +0000
+Message-ID: <31718.patch.171d0e3ac706@nixpkgs.nixlore.dev>
+In-Reply-To: <31718@nixpkgs.nixlore.dev>
+References: <31718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31718/commits/171d0e3ac70604a2396a08798281e7ae754c28c1
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update of pytest: https://github.com/pytest-dev/pytest/releases/tag/3.2.5
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pytest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31718
-base-commit: 7c2834d4286fd6fd4c064b8dbfa5f64d2a6a3ca0
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 42a591e58b64..bb2e19c5233d 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -2,7 +2,7 @@
+ , setuptools_scm
+ }:
+ buildPythonPackage rec {
+-  version = "3.2.3";
++  version = "3.2.5";
+   pname = "pytest";
+   name = "${pname}-${version}";
+ 
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "27fa6617efc2869d3e969a3e75ec060375bfb28831ade8b5cdd68da3a741dc3c";
++    sha256 = "6d5bd4f7113b444c55a3bbb5c738a3dd80d43563d063fc42dcb0aaefbdd78b81";
+   };
+ 
+   buildInputs = [ hypothesis setuptools_scm ];
