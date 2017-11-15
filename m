@@ -1,25 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for new package: haskell-ide-engine
-Date: Wed, 15 Nov 2017 22:17:16 +0000
-Message-ID: <31697.c344747270@nixpkgs.nixlore.dev>
-In-Reply-To: <31697@nixpkgs.nixlore.dev>
-References: <31697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql module: fix flaky check
+Date: Wed, 15 Nov 2017 22:17:34 +0000
+Message-ID: <31641.r76946174@nixpkgs.nixlore.dev>
+In-Reply-To: <31641@nixpkgs.nixlore.dev>
+References: <31641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31697#issuecomment-344747270
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31641#pullrequestreview-76946174
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@robinvd seems to have packaged `haskell-ide-engine` independently in https://github.com/robinvd/robinpkgs/tree/master/haskell-ide-engine. The last commit is only 24 days old and I have checked that it builds successfully against the NixOS unstable channel. That repo contains expressions referencing `<nixpkgs>`. It is not a `nixpkgs` fork or overlay.
+Approved.
 
-Packaging it is not trivial because a number of packages / package versions is not on hackage, so we may need to consider all options to make installation easier:
- - Turn @robinvd's work into a proper overlay. I can help with that.
- - Remove vendored source code from that repo
- - Upstream everything his work into the `haskell-ide-engine` megarepo (if maintainers agree)
- - Integrate it into nixpkgs (which is what this issue is about)
- - Something else
+Works for me like it should, nice way to fix the issue. And on top, makes the MySQL / MariaDB distinction clearer in code and docs. 👍
 
-It would be very nice to have `hie` in `nixpkgs` itself, so it can be discovered and used easily, so that should be the goal here.
-@robinvd, how was your experience packaging `hie`? Do you think it would be a burden on nixpkgs?
+Reviewed-by: florianjacob <florianjacob@users.noreply.github.com>
