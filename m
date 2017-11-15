@@ -1,63 +1,66 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libx86emu: 1.5 -> 1.12
-Date: Wed, 15 Nov 2017 21:17:29 +0000
-Message-ID: <31716.patch.fab8a6d7d528@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hwinfo: 21.38 -> 21.50
+Date: Wed, 15 Nov 2017 21:17:30 +0000
+Message-ID: <31716.patch.3a571d8093dc@nixpkgs.nixlore.dev>
 In-Reply-To: <31716@nixpkgs.nixlore.dev>
 References: <31716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31716/commits/fab8a6d7d528b4652f2ef247601ab3ac6683e155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31716/commits/3a571d8093dcd897f83347d79db282df28a0aac3
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libx86emu/default.nix           | 24 ++++++++++---------
+ pkgs/tools/system/hwinfo/default.nix | 24 +++++++++++++-----------
  1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/libx86emu/default.nix b/pkgs/development/libraries/libx86emu/default.nix
-index ee32d9418dd9..b745098bd64b 100644
---- a/pkgs/development/libraries/libx86emu/default.nix
-+++ b/pkgs/development/libraries/libx86emu/default.nix
-@@ -1,27 +1,29 @@
--{ stdenv, fetchurl, perl }:
-+{ stdenv, fetchFromGitHub, perl }:
+diff --git a/pkgs/tools/system/hwinfo/default.nix b/pkgs/tools/system/hwinfo/default.nix
+index 09dfb6e47a57..bee0b19cde48 100644
+--- a/pkgs/tools/system/hwinfo/default.nix
++++ b/pkgs/tools/system/hwinfo/default.nix
+@@ -2,30 +2,32 @@
  
  stdenv.mkDerivation rec {
-   name = "libx86emu-${version}";
--  version = "1.5";
-+  version = "1.12";
+   name = "hwinfo-${version}";
+-  version = "21.38";
++  version = "21.50";
  
--  src = fetchurl {
--    url = "https://github.com/wfeldt/libx86emu/archive/${version}.tar.gz";
--    sha256 = "1im6w6m0bl6ajynx4hc028lad8v10whv4y7w9zxndzh3j4mi3aa8";
-+  src = fetchFromGitHub {
-+    owner = "wfeldt";
-+    repo = "libx86emu";
-+    rev = version;
-+    sha256 = "0dlzvwdkk0vc6qf0a0zzbxki3pig1mda8p3fa54rxqaxkwp4mqr6";
+   src = fetchFromGitHub {
+     owner = "opensuse";
+     repo = "hwinfo";
+     rev = "${version}";
+-    sha256 = "17a1nx906gdl9br1wf6xmhjy195szaxxmyb119vayw4q112rjdql";
++    sha256 = "1kkq979qqdalxdm6f0gyl3l9nk5rm6i6rbms43rmy52jfda5f5bv";
    };
  
--  buildInputs = [ perl ];
-+  nativeBuildInputs = [ perl ];
- 
-+  postUnpack = "rm $sourceRoot/git2log";
    patchPhase = ''
-     # VERSION is usually generated using Git
-     echo "${version}" > VERSION
+-    # VERSION and changelog is usually generated using Git
+-    echo "${version}" > VERSION
++    # VERSION and changelog are usually generated using Git
++    # unless HWINFO_VERSION is defined (see Makefile)
++    export HWINFO_VERSION="${version}"
+     sed -i 's|^\(TARGETS\s*=.*\)\<changelog\>\(.*\)$|\1\2|g' Makefile
+ 
+-    sed -i 's|lex isdn_cdb.lex|${flex}/bin/flex isdn_cdb.lex|g' src/isdn/cdb/Makefile
+-    sed -i 's|/sbin|/bin|g' Makefile
 -    sed -i 's|/usr/|/|g' Makefile
-+    substituteInPlace Makefile --replace "/usr" "/"
++    substituteInPlace Makefile --replace "/sbin" "/bin" --replace "/usr/" "/"
++    substituteInPlace src/isdn/cdb/Makefile --replace "lex isdn_cdb.lex" "flex isdn_cdb.lex"
++    substituteInPlace hwinfo.pc.in --replace "prefix=/usr" "prefix=$out"
    '';
  
--  makeFlags = [ "shared" ];
-+  buildFlags = [ "shared" ];
-+  enableParallelBuilding = true;
- 
 -  installPhase = ''
--    make install DESTDIR=$out/ LIBDIR=lib
+-    make install DESTDIR=$out
 -  '';
-+  installFlags = [ "DESTDIR=$(out)" "LIBDIR=/lib" ];
++  nativeBuildInputs = [ flex ];
++  buildInputs = [ libx86emu perl ];
++
++  makeFlags = [ "LIBDIR=/lib" ];
+ 
+-  buildInputs = [ libx86emu flex perl ];
++  installFlags = [ "DESTDIR=$(out)" ];
  
    meta = with stdenv.lib; {
-     description = "x86 emulation library";
+     description = "Hardware detection tool from openSUSE";
