@@ -1,15 +1,31 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: ruby and python isolation
-Date: Thu, 16 Nov 2017 02:41:13 +0000
-Message-ID: <31726.c344797870@nixpkgs.nixlore.dev>
-In-Reply-To: <31726@nixpkgs.nixlore.dev>
-References: <31726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Firefox beta & devedition -bin 58.0b4
+Date: Thu, 16 Nov 2017 02:41:28 +0000
+Message-ID: <31727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31726#issuecomment-344797870
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31727
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@manveru I picked manually the changes from your #31604 PR. Can you check if everything works for you and if `:CheckHealth` is also green for you.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31727
+base-commit: 68a703b4059a59e8411db7e01b1a308fce5ac561
