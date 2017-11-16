@@ -1,17 +1,15 @@
-From: "1pakch" <1pakch@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/virtualisation/gcp:_Use_lib/make-disk-ima?= =?utf-8?q?ge_for_building_Google=E2=80=A6?=
-Date: Thu, 16 Nov 2017 15:26:46 +0000
-Message-ID: <23233.c344957063@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2017 15:40:18 +0000
+Message-ID: <23233.closed.1510846818@nixpkgs.nixlore.dev>
 In-Reply-To: <23233@nixpkgs.nixlore.dev>
 References: <23233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23233#issuecomment-344957063
-X-GitHub-Login: 1pakch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23233
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone close this as the similar refactoring was merged in https://github.com/NixOS/nixpkgs/commit/9fae0f3f38e0428bc16d83fd12beff10edd8a317?
-
-EDIT: call @copumpkin who is the author of the above commit
+Closed without merging.
