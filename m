@@ -1,35 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mekeor Melire" <mekeor.melire@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mu: correctly install mu4e by moving it to emacs' load-path.
-Date: Thu, 16 Nov 2017 00:47:16 +0000
-Message-ID: <31722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mu: correctly install mu4e by moving it to emacs' load-path.
+Date: Thu, 16 Nov 2017 00:47:17 +0000
+Message-ID: <31722.patch.20206bb1e260@nixpkgs.nixlore.dev>
+In-Reply-To: <31722@nixpkgs.nixlore.dev>
+References: <31722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31722/commits/20206bb1e260464a783abc90e6a8a1ea625f3d02
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-After installing mu, mu4e was not available to Emacs. People were already [asking on Reddit](https://www.reddit.com/r/NixOS/comments/6duud4/adding_mu4e_to_emacs_loadpath/) how to solve this.
-
-The issue was caused because the `mu4e-*.el` files were installed into `$out/share/emacs/site-lisp/mu4e` instead of `$out/share/emacs/site-lisp`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/mu/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31722
-base-commit: d7aefea2ef4248a8138de15baad228ebce21e737
+diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
+index d0fd7af12902..5515d10463aa 100644
+--- a/pkgs/tools/networking/mu/default.nix
++++ b/pkgs/tools/networking/mu/default.nix
+@@ -38,8 +38,14 @@ stdenv.mkDerivation rec {
+       --replace "/toys/msg2pdf/msg2pdf" "/bin/msg2pdf"
+   '';
+ 
+-  # Install mug and msg2pdf
+-  postInstall = stdenv.lib.optionalString withMug ''
++  postInstall = ''
++    # By default, mu4e is installed to share/emacs/site-lisp/mu4e. But even if
++    # we use the --with-lispdir configure flag, "mu4e" will be appended to
++    # that path. That's why it's best to move the emacs-lisp files here.
++    mv $out/share/emacs/site-lisp/mu4e/* $out/share/emacs/site-lisp/
++    rmdir $out/share/emacs/site-lisp/mu4e
++  '' + stdenv.lib.optionalString withMug ''
++    # Install mug and msg2pdf
+     for f in msg2pdf mug ; do
+       install -m755 toys/$f/$f $out/bin/$f
+     done
