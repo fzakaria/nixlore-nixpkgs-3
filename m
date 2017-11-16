@@ -1,16 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "1pakch" <1pakch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] init: pebble-sdk at 4.5
-Date: Mon, 13 Nov 2017 19:38:20 +0000
-Message-ID: <23445.c344033284@nixpkgs.nixlore.dev>
-In-Reply-To: <23445@nixpkgs.nixlore.dev>
-References: <23445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/virtualisation/gcp:_Use_lib/make-disk-ima?= =?utf-8?q?ge_for_building_Google=E2=80=A6?=
+Date: Thu, 16 Nov 2017 15:15:44 +0000
+Message-ID: <23233.rc151441768@nixpkgs.nixlore.dev>
+In-Reply-To: <23233.patch.4aa4ad7d1ddd@nixpkgs.nixlore.dev>
+References: <23233@nixpkgs.nixlore.dev> <23233.patch.4aa4ad7d1ddd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23445#issuecomment-344033284
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23233#discussion_r151441768
+X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Travis failures were probably unrelated to your commits so don't worry about it.
-BTW we just got rid of it. :) (replaced by a new bot/borg)
+> diff --git a/nixos/modules/virtualisation/google-options.nix b/nixos/modules/virtualisation/google-options.nix
+> @@ -0,0 +1,16 @@
+> [...]
+> +
+> +{
+> +  options = {
+> +    gcp.computeImage.size = mkOption {
+> +      type = types.int;
+> +      default = 100*1024;
+> +      description = ''
+> +        The size of the disk image built by
+
+Please specify the size unit.
