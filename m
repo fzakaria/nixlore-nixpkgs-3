@@ -1,35 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing __sincos header on macOS
-Date: Thu, 16 Nov 2017 01:31:33 +0000
-Message-ID: <31725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtetrinet: init at 0.7.11
+Date: Thu, 16 Nov 2017 02:31:05 +0000
+Message-ID: <31688.c344796197@nixpkgs.nixlore.dev>
+In-Reply-To: <31688@nixpkgs.nixlore.dev>
+References: <31688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31725
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31688#issuecomment-344796197
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting this error while building Firefox:
-```
-/private/tmp/nix-build-firefox-unwrapped-56.0.2.drv-0/firefox-56.0.2/js/src/jsmath.cpp:921:5: error: use of undeclared identifier '__sincos'
-    __sincos(x, sin, cos);
-    ^
-```
-From what I can tell, __sincos should be available in math.h but jsmath.cpp can't find it. For instance this fails:
-```
-nix-shell '<nixpkgs>' -p stdenv --run '(echo "#include <math.h>"; echo "int main() { __sincos(0, sin, cos); return 0; }") | clang -x c -'
-```
-Full log is available at:
+> I expect the authors of pull requests to explain why git revision is not the tag with the version, especially when it differs from the tag with the version; but in this case it seems somewhat acceptable.
 
-https://gist.github.com/matthewbauer/d2068d9f6a41f43276f271e2dbbe80bc
-
-Branch is at:
-
-https://github.com/matthewbauer/nixpkgs/tree/firefox-on-macos
-
-Some people who might know about Darwin stdenv:
-/cc @copumpkin @LnL7
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31725
+For posterity: The reason is because gtetrinet hasn't been actively maintained since about a decade ago, and some fixes we need (like https://github.com/GNOME/gtetrinet/commit/717dc612a884011ec1c0e838db1c9c51b9e533c6) happened in the last few years but never made it into a new release version.
