@@ -1,31 +1,47 @@
-From: "Periklis Tsirakidis" <periklis.tsirakidis@holidaycheck.com>
+From: "r-raymond" <r-raymond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fixup! docker-cli: enable darwin support
-Date: Thu, 16 Nov 2017 11:53:26 +0000
-Message-ID: <31737.patch.1434c5ed9c5f@nixpkgs.nixlore.dev>
-In-Reply-To: <31737@nixpkgs.nixlore.dev>
-References: <31737@nixpkgs.nixlore.dev>
+Subject: logcheck service can't be built
+Date: Thu, 16 Nov 2017 12:01:27 +0000
+Message-ID: <31738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31737/commits/1434c5ed9c5f9f9f1253f258f759d6dc2ebc0eea
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31738
+X-GitHub-Login: r-raymond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+enabling logcheck and rebuilding fails with
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index ae3106669b52..2aa418f0d844 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -195,7 +195,7 @@ rec {
-       description = "An open source project to pack, ship and run any application as a lightweight container";
-       license = licenses.asl20;
-       maintainers = with maintainers; [ nequissimus offline tailhook vdemeester periklis ];
--      platforms = with platforms; [ linux darwin ];
-+      platforms = with platforms; linux ++ darwin;
-     };
-   });
- 
+```
+rm: cannot remove '/nix/store/hpb436ns0596slhmak5kr6qqscx1jpa3-logcheck-default-rules/logcheck.logfiles.d': Is a directory
+builder for ‘/nix/store/q9j4wg379rm120b1iy2j7sq5sgv87zjc-logcheck-default-rules.drv’ failed with exit code 1
+cannot build derivation ‘/nix/store/0lb0k7nz6v6sj2vp8b0qq530lpiapbmg-logcheck-rules-dir.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/javg11sqs1ray7q4vd5hb84p1d1hfxzg-system-crontab.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/5xylxy6s949x9sj0g02a9d8lk5ysf5z0-crontabs.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/33gg6cr43wjv2qi8199nm03009917fkv-etc.drv’: 1 dependencies couldn't be built
+cannot build derivation ‘/nix/store/54jsznh81gfwmwzdqa3vljkn19qlc2kf-nixos-system-desktop-17.09.2029.ab36c74390.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/54jsznh81gfwmwzdqa3vljkn19qlc2kf-nixos-system-desktop-17.09.2029.ab36c74390.drv’ failed
+```
+
+
+### Steps to reproduce
+add 
+```
+services.logcheck.enable = true;
+```
+to `configuration.nix` then `nixos-rebuilt switch`
+
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.61, NixOS, 17.09.2029.ab36c74390 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-17.09.2029.ab36c74390, unstable-17.09pre110213.01c3847b9c"`
+ - channels(user): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31738
