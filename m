@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime3: Use consistent program name
-Date: Thu, 16 Nov 2017 11:01:11 +0000
-Message-ID: <31720.c344889555@nixpkgs.nixlore.dev>
-In-Reply-To: <31720@nixpkgs.nixlore.dev>
-References: <31720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: install shell completions
+Date: Thu, 16 Nov 2017 11:10:16 +0000
+Message-ID: <31735.c344891690@nixpkgs.nixlore.dev>
+In-Reply-To: <31735@nixpkgs.nixlore.dev>
+References: <31735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31720#issuecomment-344889555
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31735#issuecomment-344891690
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+@GrahamcOfBorg build fd
