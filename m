@@ -1,32 +1,49 @@
-From: "r-raymond" <r-raymond@users.noreply.github.com>
+From: "Robin Raymond" <robin@robinraymond.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rspamd 1.4.3 -> 1.6.5
-Date: Thu, 16 Nov 2017 08:35:22 +0000
-Message-ID: <31734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Rspamd 1.4.3 -> 1.6.5
+Date: Thu, 16 Nov 2017 08:35:23 +0000
+Message-ID: <31734.patch.3b7eda969206@nixpkgs.nixlore.dev>
+In-Reply-To: <31734@nixpkgs.nixlore.dev>
+References: <31734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31734/commits/3b7eda9692067c4f72ee573e2503701646323a68
 X-GitHub-Login: r-raymond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updating Rspamd to version 1.6.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/rspamd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31734
-base-commit: ef0486b1f91fc9df5a0d92a32765f3aa18be6345
+diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
+index 13834f952827..2b81edf48ba3 100644
+--- a/pkgs/servers/mail/rspamd/default.nix
++++ b/pkgs/servers/mail/rspamd/default.nix
+@@ -1,22 +1,22 @@
+ { stdenv, fetchFromGitHub, cmake, perl
+-, file, glib, gmime, libevent, luajit, openssl, pcre, pkgconfig, sqlite, ragel }:
++, file, glib, gmime, libevent, luajit, openssl, pcre, pkgconfig, sqlite, ragel, icu, libfann }:
+ 
+ let libmagic = file;  # libmagic provided by file package ATM
+ in
+ 
+ stdenv.mkDerivation rec {
+   name = "rspamd-${version}";
+-  version = "1.4.3";
++  version = "1.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "vstakhov";
+     repo = "rspamd";
+     rev = version;
+-    sha256 = "1wrqi8vsd61rc48x2gyhc0xrir9pr372lpkyhwgx1rpxzdxsdwh9";
++    sha256 = "1idy81absr5w677d4jlzic33hsrn0zjzbfhhdn6viym9vr8dvjx9";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig perl ];
+-  buildInputs = [ glib gmime libevent libmagic luajit openssl pcre sqlite ragel ];
++  buildInputs = [ glib gmime libevent libmagic luajit openssl pcre sqlite ragel icu libfann];
+ 
+   postPatch = ''
+     substituteInPlace conf/common.conf --replace "\$CONFDIR/rspamd.conf.local" "/etc/rspamd/rspamd.conf.local"
