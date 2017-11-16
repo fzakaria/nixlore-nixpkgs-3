@@ -1,17 +1,26 @@
 From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtetrinet: init at 0.7.11
-Date: Thu, 16 Nov 2017 03:19:52 +0000
-Message-ID: <31688.c344803490@nixpkgs.nixlore.dev>
-In-Reply-To: <31688@nixpkgs.nixlore.dev>
-References: <31688@nixpkgs.nixlore.dev>
+Subject: Documentation: How long is "one line"?
+Date: Thu, 16 Nov 2017 04:02:15 +0000
+Message-ID: <31728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31688#issuecomment-344803490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31728
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yes, sorry I misread.
+Apologies for opening up an annoying bikeshed issue here, but I hope this will be a quick question: What do we consider the ideal maximum line length to be for Nix code in this repo? I ask because there are a couple places in the manual that seem to imply that somebody has a line length in mind:
 
-Regarding the warning output, would you mind explaining why it matters (and should we mention that in the manual, perhaps in the [*Contributing*](https://nixos.org/nixpkgs/manual/#contributing) guide?), and how did you know to set the `GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL` variable to fix it?
+1. The doc for the `description` field to `mkDerivation`:
+
+   > A short (one-line) description of the package.
+
+2. There's a place in the style guide that says:
+
+   > if they don't fit on one line
+
+As a contributor, I don't care what it is, I just want to make people happy, so can we write that number down somewhere? I'll be glad to PR the docs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31728
