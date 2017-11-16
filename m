@@ -1,17 +1,20 @@
-From: "kalhauge" <kalhauge@users.noreply.github.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem Installing GHC on Raspberry Pi 3
-Date: Thu, 16 Nov 2017 03:08:10 +0000
-Message-ID: <31666.c344801888@nixpkgs.nixlore.dev>
-In-Reply-To: <31666@nixpkgs.nixlore.dev>
-References: <31666@nixpkgs.nixlore.dev>
+Subject: Re: nss lookups on many non-NixOS distros broken after glibc upgrade (whoami: "cannot find name for user ID", openssh (ssh): "no user exists for uid", emacs: "user has no home directory")
+Date: Thu, 16 Nov 2017 03:13:26 +0000
+Message-ID: <31700.c344802599@nixpkgs.nixlore.dev>
+In-Reply-To: <31700@nixpkgs.nixlore.dev>
+References: <31700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31666#issuecomment-344801888
-X-GitHub-Login: kalhauge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31700#issuecomment-344802599
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like there is already a PR on this https://github.com/NixOS/nixpkgs/pull/29688, and it also includes bootstrapping for aarch64. 
+One manifestation of this issue is emacs failing to load the user's configuration with the error message:
+```
+Error (initialization): User USERNAME has no home directory
+```
 
-@dhess, I tried your Gist, and it seems to work. You have to put the 8.0.2.nix and 8.0.1-binary.nix in another folder, as putting them directly in the overlays folder makes nix load them. This results in weird errors. I am currently confirming that all works by compiling everything, but it takes some time.
+(posting this here in case people try to search for this error message)
