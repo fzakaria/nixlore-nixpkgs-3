@@ -1,32 +1,147 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix ACME TOS hash mismatch
-Date: Thu, 16 Nov 2017 17:34:21 +0000
-Message-ID: <31745.r77200840@nixpkgs.nixlore.dev>
-In-Reply-To: <31745@nixpkgs.nixlore.dev>
-References: <31745@nixpkgs.nixlore.dev>
+Subject: Fix fallout from GCC 7
+Date: Thu, 16 Nov 2017 17:36:06 +0000
+Message-ID: <31747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31745#pullrequestreview-77200840
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31747
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Before merging the `gcc-7` branch to master (#27794), let's fix as much as possible beforehand. Here are the current direct failures (i.e. not including failing reverse dependencies) when comparing a gcc-7 evaluation (https://hydra.nixos.org/eval/1430074) to a trunk one (https://hydra.nixos.org/eval/142964):
 
-Success for system: x86_64-linux
+- [ ] [aacgain.x86_64-linux](https://hydra.nixos.org/build/68390283)
+- [ ] [ace.x86_64-linux](https://hydra.nixos.org/build/68403097)
+- [ ] [altermime.x86_64-linux](https://hydra.nixos.org/build/68399648)
+- [ ] [ao.x86_64-linux](https://hydra.nixos.org/build/68424337)
+- [ ] [apvlv.x86_64-linux](https://hydra.nixos.org/build/68418585)
+- [ ] [arangodb.x86_64-linux](https://hydra.nixos.org/build/68422203)
+- [ ] [archiveopteryx.x86_64-linux](https://hydra.nixos.org/build/68413338)
+- [ ] [avrbinutils.x86_64-linux](https://hydra.nixos.org/build/68423322)
+- [ ] [avxsynth.x86_64-linux](https://hydra.nixos.org/build/68416156)
+- [ ] [aws-sdk-cpp.x86_64-linux](https://hydra.nixos.org/build/68394995)
+- [ ] [bazel_0_4.x86_64-linux](https://hydra.nixos.org/build/68419514)
+- [ ] [belle-sip.x86_64-linux](https://hydra.nixos.org/build/68424348)
+- [ ] [bip.x86_64-linux](https://hydra.nixos.org/build/68417881)
+- [ ] [blackmagic.x86_64-linux](https://hydra.nixos.org/build/68408938)
+- [ ] [bossa.x86_64-linux](https://hydra.nixos.org/build/68394455)
+- [ ] [bwm_ng.x86_64-linux](https://hydra.nixos.org/build/68420943)
+- [ ] [cbfstool.x86_64-linux](https://hydra.nixos.org/build/68391763)
+- [ ] [ccache.x86_64-linux](https://hydra.nixos.org/build/68397626)
+- [ ] [ckan.x86_64-linux](https://hydra.nixos.org/build/68416190)
+- [ ] [codeblocksFull.x86_64-linux](https://hydra.nixos.org/build/68423856)
+- [ ] [codeblocks.x86_64-linux](https://hydra.nixos.org/build/68412458)
+- [ ] [commandergenius.x86_64-linux](https://hydra.nixos.org/build/68393409)
+- [ ] [cpp_ethereum.x86_64-linux](https://hydra.nixos.org/build/68405763)
+- [ ] [darling-dmg.x86_64-linux](https://hydra.nixos.org/build/68401437)
+- [ ] [dbus_cplusplus.x86_64-linux](https://hydra.nixos.org/build/68391606)
+- [ ] [desmume.x86_64-linux](https://hydra.nixos.org/build/68386825)
+- [ ] [dislocker.x86_64-linux](https://hydra.nixos.org/build/68422032)
+- [ ] [efivar.x86_64-linux](https://hydra.nixos.org/build/68424658)
+- [ ] [fcgiwrap.x86_64-linux](https://hydra.nixos.org/build/68405623)
+- [ ] [flatbuffers.x86_64-linux](https://hydra.nixos.org/build/68409265)
+- [ ] [glm.x86_64-linux](https://hydra.nixos.org/build/68410655)
+- [ ] [glslviewer.x86_64-linux](https://hydra.nixos.org/build/68392931)
+- [ ] [gnokii.x86_64-linux](https://hydra.nixos.org/build/68411987)
+- [ ] [go_1_7.x86_64-linux](https://hydra.nixos.org/build/68421493)
+- [ ] [gosmore.x86_64-linux](https://hydra.nixos.org/build/68418837)
+- [ ] [haskellPackages.clock-extras.x86_64-linux](https://hydra.nixos.org/build/68411995)
+- [ ] [haskellPackages.cpython.x86_64-linux](https://hydra.nixos.org/build/68399931)
+- [ ] [haskellPackages.fsnotify-conduit.x86_64-linux](https://hydra.nixos.org/build/68414143)
+- [ ] [haskellPackages.hw-rankselect-base.x86_64-linux](https://hydra.nixos.org/build/68396166)
+- [ ] [haskellPackages.inline-r.x86_64-linux](https://hydra.nixos.org/build/68391321)
+- [ ] [haskellPackages.kazura-queue.x86_64-linux](https://hydra.nixos.org/build/68405170)
+- [ ] [haskellPackages.powerqueue-distributed.x86_64-linux](https://hydra.nixos.org/build/68402663)
+- [ ] [hexcurse.x86_64-linux](https://hydra.nixos.org/build/68394123)
+- [ ] [ht.x86_64-linux](https://hydra.nixos.org/build/68422306)
+- [ ] [ispc.x86_64-linux](https://hydra.nixos.org/build/68398318)
+- [ ] [itk.x86_64-linux](https://hydra.nixos.org/build/68408954)
+- [ ] [jdk7.x86_64-linux](https://hydra.nixos.org/build/68393977)
+- [ ] [jre7.x86_64-linux](https://hydra.nixos.org/build/68397946)
+- [ ] [k3d.x86_64-linux](https://hydra.nixos.org/build/68418063)
+- [ ] [kmsxx.x86_64-linux](https://hydra.nixos.org/build/68418659)
+- [ ] [kore.x86_64-linux](https://hydra.nixos.org/build/68408112)
+- [ ] [libcdio082.x86_64-linux](https://hydra.nixos.org/build/68420938)
+- [ ] [libdynd.x86_64-linux](https://hydra.nixos.org/build/68415737)
+- [ ] [libffado.x86_64-linux](https://hydra.nixos.org/build/68387563)
+- [ ] [libgcrypt_1_5.x86_64-linux](https://hydra.nixos.org/build/68416864)
+- [ ] [libgroove.x86_64-linux](https://hydra.nixos.org/build/68424973)
+- [ ] [libjack2.x86_64-linux](https://hydra.nixos.org/build/68412001)
+- [ ] [libmemcached.x86_64-linux](https://hydra.nixos.org/build/68395049)
+- [ ] [libmwaw.x86_64-linux](https://hydra.nixos.org/build/68409947)
+- [ ] [libreswan.x86_64-linux](https://hydra.nixos.org/build/68422236)
+- [ ] [libs3.x86_64-linux](https://hydra.nixos.org/build/68415049)
+- [ ] [libsemanage.x86_64-linux](https://hydra.nixos.org/build/68410673)
+- [ ] [libunique.x86_64-linux](https://hydra.nixos.org/build/68413158)
+- [ ] [libwhereami.x86_64-linux](https://hydra.nixos.org/build/68419966)
+- [ ] [libwps.x86_64-linux](https://hydra.nixos.org/build/68419112)
+- [ ] [lightstep-tracer-cpp.x86_64-linux](https://hydra.nixos.org/build/68414721)
+- [ ] [linuxPackages_4_14.evdi.x86_64-linux](https://hydra.nixos.org/build/68406507)
+- [ ] [linuxPackages_4_4.usbip.x86_64-linux](https://hydra.nixos.org/build/68389583)
+- [ ] [linuxPackages_4_9.evdi.x86_64-linux](https://hydra.nixos.org/build/68390400)
+- [ ] [linuxPackages_4_9.usbip.x86_64-linux](https://hydra.nixos.org/build/68391222)
+- [ ] [linuxPackages.evdi.x86_64-linux](https://hydra.nixos.org/build/68386909)
+- [ ] [linuxPackages_hardened.evdi.x86_64-linux](https://hydra.nixos.org/build/68420801)
+- [ ] [linuxPackages_latest.evdi.x86_64-linux](https://hydra.nixos.org/build/68414739)
+- [ ] [linuxPackages_latest_xen_dom0.evdi.x86_64-linux](https://hydra.nixos.org/build/68424475)
+- [ ] [linuxPackages_samus_4_12.evdi.x86_64-linux](https://hydra.nixos.org/build/68406509)
+- [ ] [linuxPackages_samus_latest.evdi.x86_64-linux](https://hydra.nixos.org/build/68402638)
+- [ ] [linuxPackages_testing_bcachefs.evdi.x86_64-linux](https://hydra.nixos.org/build/68421334)
+- [ ] [linuxPackages_testing_bcachefs.usbip.x86_64-linux](https://hydra.nixos.org/build/68398103)
+- [ ] [linuxPackages.usbip.x86_64-linux](https://hydra.nixos.org/build/68423877)
+- [ ] [lldb_4.x86_64-linux](https://hydra.nixos.org/build/68405439)
+- [ ] [lldb.x86_64-linux](https://hydra.nixos.org/build/68401163)
+- [ ] [llvmPackages.lldb.x86_64-linux](https://hydra.nixos.org/build/68390133)
+- [ ] [mediastreamer.x86_64-linux](https://hydra.nixos.org/build/68411620)
+- [ ] [meshlab.x86_64-linux](https://hydra.nixos.org/build/68418941)
+- [ ] [mi2ly.x86_64-linux](https://hydra.nixos.org/build/68417665)
+- [ ] [mp4v2.x86_64-linux](https://hydra.nixos.org/build/68395018)
+- [ ] [mps.x86_64-linux](https://hydra.nixos.org/build/68419593)
+- [ ] [mstflint.x86_64-linux](https://hydra.nixos.org/build/68396511)
+- [ ] [multimc.x86_64-linux](https://hydra.nixos.org/build/68408788)
+- [ ] [mysql55.x86_64-linux](https://hydra.nixos.org/build/68392635)
+- [ ] [mysql57.x86_64-linux](https://hydra.nixos.org/build/68390858)
+- [ ] [netsurf.libcss.x86_64-linux](https://hydra.nixos.org/build/68404444)
+- [ ] [ntopng.x86_64-linux](https://hydra.nixos.org/build/68391236)
+- [ ] [oathToolkit.x86_64-linux](https://hydra.nixos.org/build/68414812)
+- [ ] [opal.x86_64-linux](https://hydra.nixos.org/build/68389209)
+- [ ] [openimageio.x86_64-linux](https://hydra.nixos.org/build/68406841)
+- [ ] [openjdk7.x86_64-linux](https://hydra.nixos.org/build/68415932)
+- [ ] [openmvg.x86_64-linux](https://hydra.nixos.org/build/68387364)
+- [ ] [openmvs.x86_64-linux](https://hydra.nixos.org/build/68402781)
+- [ ] [openocd.x86_64-linux](https://hydra.nixos.org/build/68415087)
+- [ ] [openpts.x86_64-linux](https://hydra.nixos.org/build/68388399)
+- [ ] [partio.x86_64-linux](https://hydra.nixos.org/build/68422597)
+- [ ] [percona-server56.x86_64-linux](https://hydra.nixos.org/build/68391359)
+- [ ] [percona-server.x86_64-linux](https://hydra.nixos.org/build/68403796)
+- [ ] [python27Packages.kmsxx.x86_64-linux](https://hydra.nixos.org/build/68391915)
+- [ ] [python27Packages.pypeg2.x86_64-linux](https://hydra.nixos.org/build/68407185)
+- [ ] [python27Packages.pytorch.x86_64-linux](https://hydra.nixos.org/build/68405169)
+- [ ] [python27Packages.scrapy.x86_64-linux](https://hydra.nixos.org/build/68393992)
+- [ ] [python36Packages.joblib.x86_64-linux](https://hydra.nixos.org/build/68387168)
+- [ ] [python36Packages.kmsxx.x86_64-linux](https://hydra.nixos.org/build/68394020)
+- [ ] [python36Packages.pytorch.x86_64-linux](https://hydra.nixos.org/build/68394590)
+- [ ] [qpid-cpp.x86_64-linux](https://hydra.nixos.org/build/68395161)
+- [ ] [qsyncthingtray.x86_64-linux](https://hydra.nixos.org/build/68405006)
+- [ ] [rapidjson.x86_64-linux](https://hydra.nixos.org/build/68406250)
+- [ ] [ripmime.x86_64-linux](https://hydra.nixos.org/build/68405283)
+- [ ] [rogue.x86_64-linux](https://hydra.nixos.org/build/68416407)
+- [ ] [rush.x86_64-linux](https://hydra.nixos.org/build/68407859)
+- [ ] [securefs.x86_64-linux](https://hydra.nixos.org/build/68423368)
+- [ ] [snabb.x86_64-linux](https://hydra.nixos.org/build/68423052)
+- [ ] [squishyball.x86_64-linux](https://hydra.nixos.org/build/68414957)
+- [ ] [torque.x86_64-linux](https://hydra.nixos.org/build/68396836)
+- [ ] [ufraw.x86_64-linux](https://hydra.nixos.org/build/68420322)
+- [ ] [usbredir.x86_64-linux](https://hydra.nixos.org/build/68412007)
+- [ ] [v8_static.x86_64-linux](https://hydra.nixos.org/build/68420248)
+- [ ] [v8.x86_64-linux](https://hydra.nixos.org/build/68415583)
+- [ ] [vxl.x86_64-linux](https://hydra.nixos.org/build/68410234)
+- [ ] [wxhexeditor.x86_64-linux](https://hydra.nixos.org/build/68391005)
+- [ ] [wyrd.x86_64-linux](https://hydra.nixos.org/build/68392908)
+- [ ] [xgboost.x86_64-linux](https://hydra.nixos.org/build/68417313)
+- [ ] [yap.x86_64-linux](https://hydra.nixos.org/build/68402877)
 
-```
-patching script interpreter paths in /nix/store/rh66b2p3w3cb70jisqknr3hnfa4280jl-simp_le-client-0.6.1
-checking for references to /tmp/nix-build-simp_le-client-0.6.1.drv-0 in /nix/store/rh66b2p3w3cb70jisqknr3hnfa4280jl-simp_le-client-0.6.1...
-wrapping `/nix/store/rh66b2p3w3cb70jisqknr3hnfa4280jl-simp_le-client-0.6.1/bin/simp_le'...
-running install tests
-...............................
-----------------------------------------------------------------------
-Ran 31 tests in 0.479s
-
-OK
-/nix/store/rh66b2p3w3cb70jisqknr3hnfa4280jl-simp_le-client-0.6.1
-```
-
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31747
