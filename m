@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: 56.0.2 -> 57.0 [Security fixes]
-Date: Thu, 16 Nov 2017 14:39:27 +0000
-Message-ID: <31661.c344941933@nixpkgs.nixlore.dev>
-In-Reply-To: <31661@nixpkgs.nixlore.dev>
-References: <31661@nixpkgs.nixlore.dev>
+Subject: Re: firefox fails to build on release-17.09
+Date: Thu, 16 Nov 2017 14:39:50 +0000
+Message-ID: <31706.c344942049@nixpkgs.nixlore.dev>
+In-Reply-To: <31706@nixpkgs.nixlore.dev>
+References: <31706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31661#issuecomment-344941933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31706#issuecomment-344942049
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar It won't compile, though: #31706
+The nss & nspr updates were not backported either which are presumably also needed.
