@@ -1,15 +1,32 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "WhatNodyn" <WhatNodyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox fails to build on release-17.09
-Date: Thu, 16 Nov 2017 14:57:58 +0000
-Message-ID: <31706.c344947772@nixpkgs.nixlore.dev>
-In-Reply-To: <31706@nixpkgs.nixlore.dev>
-References: <31706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: 0.15.34 -> 0.15.37
+Date: Thu, 16 Nov 2017 14:58:39 +0000
+Message-ID: <31740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31706#issuecomment-344947772
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31740
+X-GitHub-Login: WhatNodyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhh. Sorry about this. Should we have a separate rust then?
+###### Motivation for this change
+0.15.37 is stated to be stable on the official website.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31740
+base-commit: 2d95a6ab220835c1d901bbc3b8f30bc2b628ac7f
