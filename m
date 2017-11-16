@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish-foreign-env: suppress additional harmless warnings
-Date: Thu, 16 Nov 2017 21:27:08 +0000
-Message-ID: <31646.merged.1510867628@nixpkgs.nixlore.dev>
-In-Reply-To: <31646@nixpkgs.nixlore.dev>
-References: <31646@nixpkgs.nixlore.dev>
+Subject: Re: Can't login with dropbox-cli
+Date: Thu, 16 Nov 2017 21:35:28 +0000
+Message-ID: <31667.c345070126@nixpkgs.nixlore.dev>
+In-Reply-To: <31667@nixpkgs.nixlore.dev>
+References: <31667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31646
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31667#issuecomment-345070126
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8aa1483b139936fa334a262d7c09a4f6f121c91.
+Oh, I'm sorry. Both programs, `dropbox` and `dropbox-cli` lauch the tray icon, but they both don't let me login.
