@@ -1,30 +1,32 @@
-From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: test PR (see #31534)
-Date: Thu, 16 Nov 2017 20:20:05 +0000
-Message-ID: <31755.patch.6df9d1eb4ad0@nixpkgs.nixlore.dev>
-In-Reply-To: <31755@nixpkgs.nixlore.dev>
-References: <31755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heaptrack: 2017-02-14 -> 2017-10-30
+Date: Thu, 16 Nov 2017 20:20:48 +0000
+Message-ID: <31756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31755/commits/6df9d1eb4ad0ba86ed0d9a1b99ab536d9ad83bb5
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31756
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Required by nox-review of https://github.com/NixOS/nixpkgs/pull/31654
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 9dc257277060..75926a21387c 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -7,6 +7,7 @@
-   to ping a package @<handle>), and <Real Name> is your real name, not
-   a pseudonym. Please keep the list alphabetically sorted. */
- {
-+  test = "Test";
-   a1russell = "Adam Russell <adamlr6+pub@gmail.com>";
-   aaronschif = "Aaron Schif <aaronschif@gmail.com>";
-   abaldeau = "Andreas Baldeau <andreas@baldeau.net>";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31756
+base-commit: 737e415820d4d1db5987049652c20cf5a5906ddc
