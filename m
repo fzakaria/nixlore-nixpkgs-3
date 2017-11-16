@@ -1,15 +1,19 @@
-From: "nixborg" <nixborg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cctools, darwin-bintuils: Don't always bring in headers
-Date: Thu, 16 Nov 2017 20:19:21 +0000
-Message-ID: <31754.c345050183@nixpkgs.nixlore.dev>
-In-Reply-To: <31754@nixpkgs.nixlore.dev>
-References: <31754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: test PR
+Date: Thu, 16 Nov 2017 20:20:04 +0000
+Message-ID: <31755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31754#issuecomment-345050183
-X-GitHub-Login: nixborg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31755
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jobset created at https://hydra.mayflower.de/jobset/nixos/pr-31754
+See: #31534
+
+/cc @orivej
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31755
+base-commit: 737e415820d4d1db5987049652c20cf5a5906ddc
