@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix fallout from GCC 7
-Date: Thu, 16 Nov 2017 23:39:20 +0000
-Message-ID: <31747.c345098529@nixpkgs.nixlore.dev>
-In-Reply-To: <31747@nixpkgs.nixlore.dev>
-References: <31747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamer: fix darwin build
+Date: Thu, 16 Nov 2017 23:39:22 +0000
+Message-ID: <31760.c345098537@nixpkgs.nixlore.dev>
+In-Reply-To: <31760@nixpkgs.nixlore.dev>
+References: <31760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31747#issuecomment-345098529
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31760#issuecomment-345098537
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the new cross stuff means we can get rid of avrbintools.
-
-/cc @Ericson2314
+@GrahamcOfBorg build gstreamer
