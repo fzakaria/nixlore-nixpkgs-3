@@ -1,32 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fd: install shell completions
-Date: Thu, 16 Nov 2017 11:19:59 +0000
-Message-ID: <31735.r77083375@nixpkgs.nixlore.dev>
-In-Reply-To: <31735@nixpkgs.nixlore.dev>
-References: <31735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add isInStore and isPath, slighly change isStorePath
+Date: Thu, 16 Nov 2017 11:35:22 +0000
+Message-ID: <31715.rc151389441@nixpkgs.nixlore.dev>
+In-Reply-To: <31715.patch.05f5ab7ca1a0@nixpkgs.nixlore.dev>
+References: <31715@nixpkgs.nixlore.dev> <31715.patch.05f5ab7ca1a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31735#pullrequestreview-77083375
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31715#discussion_r151389441
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -219,8 +219,7 @@ rec {
+>  
+>      path = mkOptionType {
+>        name = "path";
+> -      # Hacky: there is no ‘isPath’ primop.
+> -      check = x: builtins.substring 0 1 (toString x) == "/";
+> +      check = x: isString x || isPath x;
 
-Success for system: x86_64-linux
-
-```
-cp: -r not specified; omitting directory 'target/release/.fingerprint'
-post-installation fixup
-moving /nix/store/cns6yvxblvd05hb9316hvjq6zk6cmdy6-fd-5.0.0/man to /nix/store/cns6yvxblvd05hb9316hvjq6zk6cmdy6-fd-5.0.0/share/man
-shrinking RPATHs of ELF executables and libraries in /nix/store/cns6yvxblvd05hb9316hvjq6zk6cmdy6-fd-5.0.0
-shrinking /nix/store/cns6yvxblvd05hb9316hvjq6zk6cmdy6-fd-5.0.0/bin/fd
-gzipping man pages under /nix/store/cns6yvxblvd05hb9316hvjq6zk6cmdy6-fd-5.0.0/share/man/
-stripping (with flags -S) in /nix/store/cns6yvxblvd05hb9316hvjq6zk6cmdy6-fd-5.0.0/bin 
-patching script interpreter paths in /nix/store/cns6yvxblvd05hb9316hvjq6zk6cmdy6-fd-5.0.0
-checking for references to /tmp/nix-build-fd-5.0.0.drv-0 in /nix/store/cns6yvxblvd05hb9316hvjq6zk6cmdy6-fd-5.0.0...
-/nix/store/cns6yvxblvd05hb9316hvjq6zk6cmdy6-fd-5.0.0
-```
-
-Reviewed-by: GrahamcOfBorg <GrahamcOfBorg@users.noreply.github.com>
+I'm wondering whether this was intended to be `isString x && isPath x`. As-is, wouldn't some nonsense value like "$%^&*" be accepted, as long as it is a string?
