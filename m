@@ -1,39 +1,45 @@
 From: "Mekeor Melire" <mekeor.melire@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mu: correctly install mu4e by moving it to emacs' load-path.
-Date: Thu, 16 Nov 2017 00:47:17 +0000
-Message-ID: <31722.patch.20206bb1e260@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] xapian: 1.4.4 -> 1.4.5
+Date: Thu, 16 Nov 2017 00:47:18 +0000
+Message-ID: <31722.patch.fd147109b0bd@nixpkgs.nixlore.dev>
 In-Reply-To: <31722@nixpkgs.nixlore.dev>
 References: <31722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31722/commits/20206bb1e260464a783abc90e6a8a1ea625f3d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31722/commits/fd147109b0bdd55d64ee449ce70bfe2cb2870167
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/mu/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/xapian/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix               | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
-index d0fd7af12902..5515d10463aa 100644
---- a/pkgs/tools/networking/mu/default.nix
-+++ b/pkgs/tools/networking/mu/default.nix
-@@ -38,8 +38,14 @@ stdenv.mkDerivation rec {
-       --replace "/toys/msg2pdf/msg2pdf" "/bin/msg2pdf"
-   '';
+diff --git a/pkgs/development/libraries/xapian/default.nix b/pkgs/development/libraries/xapian/default.nix
+index 23fee81e0a52..3a995dde041c 100644
+--- a/pkgs/development/libraries/xapian/default.nix
++++ b/pkgs/development/libraries/xapian/default.nix
+@@ -36,5 +36,5 @@ let
+ in {
+   # xapian-ruby needs 1.2.22 as of 2017-05-06
+   xapian_1_2_22 = generic "1.2.22" "0zsji22n0s7cdnbgj0kpil05a6bgm5cfv0mvx12d8ydg7z58g6r6";
+-  xapian_1_4_4 = generic "1.4.4" "1n9j2w2as0flih3hgim7gprfxsx6gimijs91rxsjsi8shjlqbad6";
++  xapian_1_4_5  = generic "1.4.5" "0axhqrj202hbll9mcx1qdm8gsqj19216w3z02gyjbycxvr9gkdc5";
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ff7b3d17013..d25294032871 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11058,8 +11058,8 @@ with pkgs;
+   x265 = callPackage ../development/libraries/x265 { };
  
--  # Install mug and msg2pdf
--  postInstall = stdenv.lib.optionalString withMug ''
-+  postInstall = ''
-+    # By default, mu4e is installed to share/emacs/site-lisp/mu4e. But even if
-+    # we use the --with-lispdir configure flag, "mu4e" will be appended to
-+    # that path. That's why it's best to move the emacs-lisp files here.
-+    mv $out/share/emacs/site-lisp/mu4e/* $out/share/emacs/site-lisp/
-+    rmdir $out/share/emacs/site-lisp/mu4e
-+  '' + stdenv.lib.optionalString withMug ''
-+    # Install mug and msg2pdf
-     for f in msg2pdf mug ; do
-       install -m755 toys/$f/$f $out/bin/$f
-     done
+   inherit (callPackages ../development/libraries/xapian { })
+-    xapian_1_2_22 xapian_1_4_4;
+-  xapian = xapian_1_4_4;
++    xapian_1_2_22 xapian_1_4_5;
++  xapian = xapian_1_4_5;
+ 
+   xapian-omega = callPackage ../development/libraries/xapian/tools/omega {
+     libmagic = file;
