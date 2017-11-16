@@ -1,34 +1,32 @@
-From: "dywedir" <dywedir@protonmail.ch>
+From: "ChengCat" <ChengCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fd: install shell completions
-Date: Thu, 16 Nov 2017 10:14:08 +0000
-Message-ID: <31735.patch.23705ce31970@nixpkgs.nixlore.dev>
-In-Reply-To: <31735@nixpkgs.nixlore.dev>
-References: <31735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunar: add wrapGAppsHook
+Date: Thu, 16 Nov 2017 10:15:04 +0000
+Message-ID: <31736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31735/commits/23705ce319705a17ca38e56b33da9c833d8c4f35
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31736
+X-GitHub-Login: ChengCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
+Make thunar support SVG icons.
 
-diff --git a/pkgs/tools/misc/fd/default.nix b/pkgs/tools/misc/fd/default.nix
-index 09debd461dc4..5ac5233c9165 100644
---- a/pkgs/tools/misc/fd/default.nix
-+++ b/pkgs/tools/misc/fd/default.nix
-@@ -16,6 +16,11 @@ rustPlatform.buildRustPackage rec {
-   preFixup = ''
-     mkdir -p "$out/man/man1"
-     cp "$src/doc/fd.1" "$out/man/man1"
-+
-+    mkdir -p "$out/share/"{bash-completion/completions,fish/completions,zsh/site-functions}
-+    cp target/release/build/fd-find-*/out/fd.bash-completion "$out/share/bash-completion/completions/"
-+    cp target/release/build/fd-find-*/out/fd.fish "$out/share/fish/completions/"
-+    cp target/release/build/fd-find-*/out/_fd "$out/share/zsh/site-functions/"
-   '';
- 
-   meta = with stdenv.lib; {
+I am using thunar with wayland and sway, if it matters.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31736
+base-commit: ef0486b1f91fc9df5a0d92a32765f3aa18be6345
