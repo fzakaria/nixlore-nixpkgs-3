@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dell XPS 13 9333 touchpad doesn't work on kernel 3.18
-Date: Wed, 15 Nov 2017 20:28:34 +0000
-Message-ID: <9133.closed.1510777714@nixpkgs.nixlore.dev>
-In-Reply-To: <9133@nixpkgs.nixlore.dev>
-References: <9133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixuser: declarative user environments
+Date: Thu, 16 Nov 2017 12:42:29 +0000
+Message-ID: <9250.c344911650@nixpkgs.nixlore.dev>
+In-Reply-To: <9250@nixpkgs.nixlore.dev>
+References: <9250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9133
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-344911650
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hydra for tests: https://hydra.nixos.org/eval/1410967?compare=1405848
