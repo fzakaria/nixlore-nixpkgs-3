@@ -1,24 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add isInStore and isPath, slighly change isStorePath
-Date: Thu, 16 Nov 2017 14:39:01 +0000
-Message-ID: <31715.rc151430248@nixpkgs.nixlore.dev>
-In-Reply-To: <31715.rc151389441@nixpkgs.nixlore.dev>
-References: <31715@nixpkgs.nixlore.dev> <31715.rc151389441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] firefox: 56.0.2 -> 57.0 [Security fixes]
+Date: Thu, 16 Nov 2017 14:39:27 +0000
+Message-ID: <31661.c344941933@nixpkgs.nixlore.dev>
+In-Reply-To: <31661@nixpkgs.nixlore.dev>
+References: <31661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31715#discussion_r151430248
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31661#issuecomment-344941933
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -219,8 +219,7 @@ rec {
->  
->      path = mkOptionType {
->        name = "path";
-> -      # Hacky: there is no ‘isPath’ primop.
-> -      check = x: builtins.substring 0 1 (toString x) == "/";
-> +      check = x: isString x || isPath x;
-
-Yes, this needs to allow (string or path type) paths.
+@domenkozar It won't compile, though: #31706
