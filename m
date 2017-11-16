@@ -1,27 +1,29 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "1pakch" <1pakch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add isInStore and isPath, slighly change isStorePath
-Date: Thu, 16 Nov 2017 13:57:48 +0000
-Message-ID: <31715.rc151419112@nixpkgs.nixlore.dev>
-In-Reply-To: <31715.patch.05f5ab7ca1a0@nixpkgs.nixlore.dev>
-References: <31715@nixpkgs.nixlore.dev> <31715.patch.05f5ab7ca1a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-cloud-sdk: disable gce as a dependency by default (fixes #31369)
+Date: Thu, 16 Nov 2017 13:58:20 +0000
+Message-ID: <31709.rc151419249@nixpkgs.nixlore.dev>
+In-Reply-To: <31709.rc151225405@nixpkgs.nixlore.dev>
+References: <31709@nixpkgs.nixlore.dev> <31709.rc151225405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31715#discussion_r151419112
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31709#discussion_r151419249
+X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -438,13 +438,53 @@ rec {
+> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+> @@ -1,23 +1,33 @@
 > [...]
-> +       isInStore "/nix/store/d945ibfx9x185xf04b890y4f9g3cbb63-python-2.7.11/bin/python"
-> +       => true
-> +       isInStore "/nix/store/d945ibfx9x185xf04b890y4f9g3cbb63-python-2.7.11/"
-> +       => true
-> +       isInStore "/home/me/whatever.nix"
-> +       => false
-> +       isInStore ./types.nix
-> +       => true
+> +  python, cffi, cryptography, pyopenssl, crcmod, google-compute-engine,
+> +  forGceInstance ? false }:
+>  
+> -# other systems not supported yet
+>  let
+> -  pythonInputs = [ cffi cryptography pyopenssl crcmod google-compute-engine ];
+> +  gcePackages = if forGceInstance then [ google-compute-engine ] else [];
+> +  pythonInputs = [ cffi cryptography pyopenssl crcmod ] ++ gcePackages;
 
-This does not make sense, given that `toString ./types.nix` returns `/local/directory/types.nix`.
+@abbradar If one puts overriden `google-cloud-sdk` in `systemPackages` it won't change the fact that all packages using `google-cloud-sdk` (e.g. TensorFlow) will use the default version (without gce).
+
+An overlay for GCE would override the default version of `google-cloud-sdk` and this is exactly why I added it. The packages built against `pkgs` with this overlay (e.g. on a default NixOS GCE image) would then use gce-enabled `google-cloud-sdk`. The problem is that all packages that use `google-cloud-sdk` need to be built with two different versions of it if one want the binary cache to be available both on usual and GCE installations.
