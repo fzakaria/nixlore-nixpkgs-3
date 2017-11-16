@@ -1,39 +1,42 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cctools, darwin-bintuils: Don't always bring in headers
-Date: Thu, 16 Nov 2017 20:13:14 +0000
-Message-ID: <31754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin-bintuils: Don't try to bring in missing bits of GNU Binutils
+Date: Thu, 16 Nov 2017 20:13:15 +0000
+Message-ID: <31754.patch.32a6838bc6cf@nixpkgs.nixlore.dev>
+In-Reply-To: <31754@nixpkgs.nixlore.dev>
+References: <31754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31754/commits/32a6838bc6cfd07b1a0e18368468ba825b4b18c2
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Basically the goal is separation of concerns / mirroring GNU Binutils.
-
- -  Give cctools a dev output for the headers
-
- - Darwin binutils don't try to include headers from GNU binutils as it doesn't produce any (that's now the libbfd derivation's responsibility). Also don't include any from cctools; just use the default "out" output not "dev.
-
-The headers are included with Libsystem, which is where I'd guess anything that uses them would be finding them anyways.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+libbfd and libopcdes are separate derivations which now provide all
+headers and libraries. Binutils should just provide executables.
 ---
+ pkgs/os-specific/darwin/binutils/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31754
-base-commit: a955f0b88d76e0eb3f8858a1af213e01d1912dc4
+diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
+index 5fc0db44f860..e38272593d00 100644
+--- a/pkgs/os-specific/darwin/binutils/default.nix
++++ b/pkgs/os-specific/darwin/binutils/default.nix
+@@ -37,17 +37,12 @@ stdenv.mkDerivation {
+       ln -sf "${cctools}/bin/$i" "$out/bin/$i"
+     done
+ 
+-    for i in ${stdenv.lib.getDev binutils-raw}/include/*.h; do
+-      ln -s "$i" "$out/include/$(basename $i)"
+-    done
+-
+     for i in ${cctools}/include/*; do
+       ln -s "$i" "$out/include/$(basename $i)"
+     done
+ 
+     # FIXME: this will give us incorrect man pages for bits of cctools
+     ln -s ${binutils-raw.out}/share $out/share
+-    ln -s ${binutils-raw.out}/lib $out/lib
+ 
+     ln -s ${cctools}/libexec $out/libexec
+   '';
