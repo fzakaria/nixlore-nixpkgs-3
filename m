@@ -1,36 +1,57 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zfsUnstable fixes for kernel 4.14
-Date: Thu, 16 Nov 2017 04:35:50 +0000
-Message-ID: <31729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] splUnstable: 2017-10-31 -> 2017-11-16
+Date: Thu, 16 Nov 2017 04:35:51 +0000
+Message-ID: <31729.patch.be52cff377a1@nixpkgs.nixlore.dev>
+In-Reply-To: <31729@nixpkgs.nixlore.dev>
+References: <31729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31729/commits/be52cff377a1993a131a02244d3d6da12dbce038
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-zfsUnstable broke on kernel 4.14
-
-Verified working with tests from https://github.com/NixOS/nixpkgs/pull/31618 and manually on my laptop.
-
-Stable is still broken.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes breakage with 4.14 kernels
 ---
+ pkgs/os-specific/linux/spl/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31729
-base-commit: 97cc4691e335b23840eee93d824f85d5b98af227
+diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
+index 1c0705f0e2fc..b2d090fa7ea2 100644
+--- a/pkgs/os-specific/linux/spl/default.nix
++++ b/pkgs/os-specific/linux/spl/default.nix
+@@ -13,6 +13,7 @@ let
+   common = { version
+     , sha256
+     , rev ? "spl-${version}"
++    , broken ? false
+     } @ args : stdenv.mkDerivation rec {
+       name = "spl-${configFile}-${version}${optionalString buildKernel "-${kernel.version}"}";
+ 
+@@ -52,7 +53,7 @@ let
+           kernel.
+         '';
+ 
+-        broken = kernel != null && stdenv.lib.versionAtLeast kernel.version "4.14";
++        inherit broken;
+ 
+         homepage = http://zfsonlinux.org/;
+         platforms = platforms.linux;
+@@ -67,11 +68,13 @@ in
+     splStable = common {
+       version = "0.7.3";
+       sha256 = "0j8mb9ky3pjz9hnz5w6fajpzajl15jq3p0xvxb6lhpqj3rjzsqxb";
++
++      broken = kernel != null && stdenv.lib.versionAtLeast kernel.version "4.14";
+     };
+ 
+     splUnstable = common {
+-      version = "2017-10-31";
+-      rev = "35a44fcb8d6e346f51be82dfe57562c2ea0c6a9c";
+-      sha256 = "193clx7b4p4qhgivmhc88dva0186rnhyv58fx0fwnb5zbx70dam1";
++      version = "2017-11-16";
++      rev = "ed19bccfb651843fa208232b3a2d3d22a4152bc8";
++      sha256 = "08ihjbf5fhcnhq9zavcwswg9djlbalbx1bil4rcv6i3d617wammb";
+     };
+ }
