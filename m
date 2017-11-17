@@ -1,37 +1,47 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] makeWrapper: add --set-default
-Date: Fri, 17 Nov 2017 10:20:00 +0000
-Message-ID: <31767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] makeWrapper: add --set-default and --set-eval
+Date: Fri, 17 Nov 2017 10:20:01 +0000
+Message-ID: <31767.patch.4199892768b4@nixpkgs.nixlore.dev>
+In-Reply-To: <31767@nixpkgs.nixlore.dev>
+References: <31767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31767/commits/4199892768b412a22de303cb392b698887deecb4
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+After #31497 starter quoting all values, there arouse the need to left some
+values evaluated.
 
-https://github.com/NixOS/nixpkgs/pull/31497#issuecomment-345195640
+`--set-default var value` expands to `export var=${var-value}`, where value is
+not evaluated and literally assigned to var unless it is already set.
 
-After #31497 starter quoting all values, there arouse the need to left some values evaluated.
-
-`--set-default var value` expands to `export var=${var-value}`, where value is not evaluated and literally assigned to var unless it is already set.
-
-~~`--set-eval var value` expands to `export var=$(eval echo value)`, where value is evaluated by `eval`.~~ `--run 'export var=expr'` should be used instead.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`--set-eval var value` expands to `export var=$(eval echo value)`, where value
+is evaluated by `eval`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31767
-base-commit: 035b5892457d7d198090dc6a68cac2b99d2fec52
+ pkgs/build-support/setup-hooks/make-wrapper.sh | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+index 01410828d39d..ab24fb38b29e 100644
+--- a/pkgs/build-support/setup-hooks/make-wrapper.sh
++++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
+@@ -48,6 +48,16 @@ makeWrapper() {
+             value="${params[$((n + 2))]}"
+             n=$((n + 2))
+             echo "export $varName=${value@Q}" >> "$wrapper"
++        elif [[ "$p" == "--set-default" ]]; then
++            varName="${params[$((n + 1))]}"
++            value="${params[$((n + 2))]}"
++            n=$((n + 2))
++            echo "export $varName=\${$varName-${value@Q}}" >> "$wrapper"
++        elif [[ "$p" == "--set-eval" ]]; then
++            varName="${params[$((n + 1))]}"
++            value="${params[$((n + 2))]}"
++            n=$((n + 2))
++            echo "export $varName=\$(eval echo ${value@Q})" >> "$wrapper"
+         elif [[ "$p" == "--unset" ]]; then
+             varName="${params[$((n + 1))]}"
+             n=$((n + 1))
