@@ -1,15 +1,15 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] breeze-plymouth: add optional nixos branding, enable for plasma5
-Date: Thu, 16 Nov 2017 22:39:45 +0000
-Message-ID: <31378.c345086062@nixpkgs.nixlore.dev>
-In-Reply-To: <31378@nixpkgs.nixlore.dev>
-References: <31378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: use mono50
+Date: Fri, 17 Nov 2017 00:05:41 +0000
+Message-ID: <31524.c345103579@nixpkgs.nixlore.dev>
+In-Reply-To: <31524@nixpkgs.nixlore.dev>
+References: <31524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31378#issuecomment-345086062
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31524#issuecomment-345103579
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentle ping @orivej . Are you happy with this now?
+Thank you! Version overrides should be specified in `all-packages.nix`, see my edit.
