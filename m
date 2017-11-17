@@ -1,15 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/74] newsboat: init at 2.10.1
-Date: Fri, 17 Nov 2017 09:55:09 +0000
-Message-ID: <31719.c345197431@nixpkgs.nixlore.dev>
-In-Reply-To: <31719@nixpkgs.nixlore.dev>
-References: <31719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Automatic DNSSEC signatures & key schedule for nsd
+Date: Fri, 17 Nov 2017 09:57:22 +0000
+Message-ID: <31724.c345198011@nixpkgs.nixlore.dev>
+In-Reply-To: <31724@nixpkgs.nixlore.dev>
+References: <31724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31719#issuecomment-345197431
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31724#issuecomment-345198011
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the program works for me but the manpage doesn t seem to be installed.
+Looking only at the BIND changes (for now).
+
+> checking python2 version >= 2.7 or python3 version >= 3.2... found
+
+Python 3 instead of 2, please!
+
+Another possibility would be to always build with the tools but separate them into another output.  (Python* by itself would make a large fraction of runtime closure and I can understand not everyone needs the tools.)  I certainly don't have a strong opinion on this choice; I might lean slightly to have seccomp by default, too.  /cc maintainers: @viric, @peti.
