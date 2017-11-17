@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.20.0 -> 1.21.0
-Date: Fri, 17 Nov 2017 21:31:50 +0000
-Message-ID: <31175.merged.1510954310@nixpkgs.nixlore.dev>
-In-Reply-To: <31175@nixpkgs.nixlore.dev>
-References: <31175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Fri, 17 Nov 2017 23:00:51 +0000
+Message-ID: <31150.c345388831@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31175
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-345388831
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 399a22e9846779402cda3557ffccb0456e3a3ffb.
+@Mic92's `crateOverrides` idea sounds really good to me. I'd like to see that adopted so that foreign deps and other assorted package tweaks can be managed in a maintainable fashion, paving the way for this to be used as the universal solution to packaging rust code in nixpkgs.
