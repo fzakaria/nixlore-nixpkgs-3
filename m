@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox fails to build on release-17.09
-Date: Fri, 17 Nov 2017 07:56:48 +0000
-Message-ID: <31706.closed.1510905408@nixpkgs.nixlore.dev>
-In-Reply-To: <31706@nixpkgs.nixlore.dev>
-References: <31706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustracer: 2.0.9 -> 2.0.12
+Date: Fri, 17 Nov 2017 08:00:37 +0000
+Message-ID: <31717.merged.1510905637@nixpkgs.nixlore.dev>
+In-Reply-To: <31717@nixpkgs.nixlore.dev>
+References: <31717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31706
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31717
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 0bab82b00114fd09f219b488344d5a20f75a3ef8.
