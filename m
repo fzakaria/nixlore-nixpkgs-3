@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Automatic DNSSEC signatures & key schedule for nsd
-Date: Fri, 17 Nov 2017 13:10:28 +0000
-Message-ID: <31724.c345239803@nixpkgs.nixlore.dev>
-In-Reply-To: <31724@nixpkgs.nixlore.dev>
-References: <31724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msmtp: install docs and examples
+Date: Fri, 17 Nov 2017 13:10:37 +0000
+Message-ID: <31769.rc151680427@nixpkgs.nixlore.dev>
+In-Reply-To: <31769.rc151680180@nixpkgs.nixlore.dev>
+References: <31769@nixpkgs.nixlore.dev> <31769.rc151680180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31724#issuecomment-345239803
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31769#discussion_r151680427
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK.  (Such information is one of the main reasons to ping "maintainers".)  Debian does have it, so it's probably doable somehow, but better let it be at least until someone actually wants it.
+> diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
+> @@ -30,6 +31,10 @@ in stdenv.mkDerivation rec {
+>      stdenv.lib.optional stdenv.isDarwin [ "--with-macosx-keyring" ];
+>  
+>    postInstall = ''
+> +    install -d $out/share/doc/${pname}
+> +    install -Dm644 doc/*.example $out/share/doc/${pname}
+> +    cp -r scripts/{find_alias,msmtpqueue,msmtpq,set_sendmail} $out/share/doc/${pname}
+
+Just `$out/scripts`? Fine for me too…
