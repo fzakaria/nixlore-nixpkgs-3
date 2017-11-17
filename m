@@ -1,46 +1,28 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dropbox: install firefox-bin in FHS env
-Date: Fri, 17 Nov 2017 18:05:17 +0000
-Message-ID: <31772.patch.7dee7d6ddbac@nixpkgs.nixlore.dev>
-In-Reply-To: <31772@nixpkgs.nixlore.dev>
-References: <31772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ycmd update
+Date: Fri, 17 Nov 2017 18:07:29 +0000
+Message-ID: <31771.r77515687@nixpkgs.nixlore.dev>
+In-Reply-To: <31771@nixpkgs.nixlore.dev>
+References: <31771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31772/commits/7dee7d6ddbaca686fb80a63b3dd15eacce7b7b5d
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31771#pullrequestreview-77515687
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To sign in to dropbox, a browser must be available in the FHS env. We cannot
-ensure that the user's browser of choice is available, so we provide Firefox as
-a default.
+Success for system: x86_64-darwin
 
-Resolves: #31667
----
- pkgs/applications/networking/dropbox/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index d33ba5266f77..e9d6c5f306f0 100644
---- a/pkgs/applications/networking/dropbox/default.nix
-+++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -35,7 +35,8 @@ buildFHSUserEnv {
-   targetPkgs = pkgs: with pkgs; with xlibs; [
-     libICE libSM libX11 libXcomposite libXdamage libXext libXfixes libXrender
-     libXxf86vm libxcb xkeyboardconfig
--    curl dbus fontconfig freetype gcc glib gnutar libxml2 libxslt procps zlib
-+    curl dbus firefox-bin fontconfig freetype gcc glib gnutar libxml2 libxslt
-+    procps zlib
-   ];
- 
-   extraInstallCommands = ''
-@@ -44,6 +45,8 @@ buildFHSUserEnv {
-   '';
- 
-   runScript = writeScript "install-and-start-dropbox" ''
-+    export BROWSER=firefox
-+
-     set -e
- 
-     do_install=
+```
+patching sources
+configuring
+building
+installing
+post-installation fixup
+patching script interpreter paths in /nix/store/y1fz04qd83cpqrvlac7kqnjl0r0bjvx2-vimplugin-youcompleteme-2017-10-27
+/nix/store/y1fz04qd83cpqrvlac7kqnjl0r0bjvx2-vimplugin-youcompleteme-2017-10-27/share/vim-plugins/youcompleteme/install.sh: interpreter directive changed from "/bin/sh" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/sh"
+/nix/store/y1fz04qd83cpqrvlac7kqnjl0r0bjvx2-vimplugin-youcompleteme-2017-10-27/share/vim-plugins/youcompleteme/print_todos.sh: interpreter directive changed from "/bin/bash" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/bash"
+/nix/store/lshqvixyvs48cc12n51ifv2zzd66dxph-ycmd-2017-11-05
+/nix/store/y1fz04qd83cpqrvlac7kqnjl0r0bjvx2-vimplugin-youcompleteme-2017-10-27
+```
