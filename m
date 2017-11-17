@@ -1,15 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.16.1
-Date: Fri, 17 Nov 2017 10:39:14 +0000
-Message-ID: <30881.c345208183@nixpkgs.nixlore.dev>
-In-Reply-To: <30881@nixpkgs.nixlore.dev>
-References: <30881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.bitmap: init at 1.0.8
+Date: Fri, 17 Nov 2017 17:49:48 +0000
+Message-ID: <30837.c345314673@nixpkgs.nixlore.dev>
+In-Reply-To: <30837@nixpkgs.nixlore.dev>
+References: <30837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30881#issuecomment-345208183
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30837#issuecomment-345314673
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin Updated PR to `bundler-1.16.0`. I was able to at least build `gitlab`. Can you give more information on what might possibly break, so I can have a closer look?
+Found the issue:
+```
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/etc/X11/en_US.UTF-8/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/etc/X11/en/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/etc/X11/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/etc/X11/en_US.UTF-8/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/etc/X11/en/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/etc/X11/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/share/X11/en_US.UTF-8/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/share/X11/en/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/share/X11/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/share/X11/en_US.UTF-8/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/share/X11/en/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/share/X11/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/lib/X11/en_US.UTF-8/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/lib/X11/en/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/lib/X11/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/lib/X11/en_US.UTF-8/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/lib/X11/en/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+access("/nix/store/4jx7q3dgpwy2j6k6rpiiblsyvcb7nb2x-libXt-1.1.5/lib/X11/app-defaults/Bitmap", R_OK) = -1 ENOENT (No such file or directory)
+```
+
+Bitmap is taking the `appdefaultdir` variable from libXt. Also it seems to ignore `--with-appdefaultdir=`
