@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Improvements for Prosody
-Date: Fri, 17 Nov 2017 03:31:11 +0000
-Message-ID: <31006.r77332220@nixpkgs.nixlore.dev>
-In-Reply-To: <31006@nixpkgs.nixlore.dev>
-References: <31006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 1.14.6 -> 1.16.1
+Date: Fri, 17 Nov 2017 10:39:14 +0000
+Message-ID: <30881.c345208183@nixpkgs.nixlore.dev>
+In-Reply-To: <30881@nixpkgs.nixlore.dev>
+References: <30881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31006#pullrequestreview-77332220
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30881#issuecomment-345208183
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+@globin Updated PR to `bundler-1.16.0`. I was able to at least build `gitlab`. Can you give more information on what might possibly break, so I can have a closer look?
