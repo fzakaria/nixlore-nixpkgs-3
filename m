@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: exfat-nofuse: does not build on aarch64
-Date: Fri, 17 Nov 2017 15:09:05 +0000
-Message-ID: <31595.c345269233@nixpkgs.nixlore.dev>
-In-Reply-To: <31595@nixpkgs.nixlore.dev>
-References: <31595@nixpkgs.nixlore.dev>
+Subject: Re: Fix fallout from GCC 7
+Date: Fri, 17 Nov 2017 15:26:36 +0000
+Message-ID: <31747.c345274209@nixpkgs.nixlore.dev>
+In-Reply-To: <31747@nixpkgs.nixlore.dev>
+References: <31747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31595#issuecomment-345269233
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31747#issuecomment-345274209
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed by https://github.com/NixOS/nixpkgs/commit/eb857611378576f96022867a9fd15a7a841e518c.
+Well to be fair, the cross stuff for is currently not working until more is merged, but I suppose there's little point fixing that and additionally the one-off AVR stuff once GCC 7 is the default.
