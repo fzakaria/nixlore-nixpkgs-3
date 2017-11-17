@@ -1,34 +1,17 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "ThomasWaldmann" <ThomasWaldmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] msmtp: nitpick
-Date: Fri, 17 Nov 2017 13:08:03 +0000
-Message-ID: <31769.patch.086a54e4b036@nixpkgs.nixlore.dev>
-In-Reply-To: <31769@nixpkgs.nixlore.dev>
-References: <31769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgbackup: Make build on darwin possible
+Date: Fri, 17 Nov 2017 13:09:19 +0000
+Message-ID: <31707.c345239586@nixpkgs.nixlore.dev>
+In-Reply-To: <31707@nixpkgs.nixlore.dev>
+References: <31707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31769/commits/086a54e4b0366ce3275ca33f7659c749482b0819
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31707#issuecomment-345239586
+X-GitHub-Login: ThomasWaldmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/msmtp/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+https://github.com/borgbackup/borg/blob/1.1-maint/Vagrantfile#L58
 
-diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-index bf07d911c30d..a2c947730e09 100644
---- a/pkgs/applications/networking/msmtp/default.nix
-+++ b/pkgs/applications/networking/msmtp/default.nix
-@@ -31,10 +31,9 @@ in stdenv.mkDerivation rec {
-     stdenv.lib.optional stdenv.isDarwin [ "--with-macosx-keyring" ];
- 
-   postInstall = ''
--    install -d $out/share/doc/${pname}
--    install -Dm644 doc/*.example $out/share/doc/${pname}
-     install -d $out/share/doc/${pname}/scripts
-     cp -r scripts/{find_alias,msmtpqueue,msmtpq,set_sendmail} $out/share/doc/${pname}/scripts
-+    install -Dm644 doc/*.example $out/share/doc/${pname}
- 
-     substitute scripts/msmtpq/msmtpq $out/bin/msmtpq \
-       --replace @msmtp@      $out/bin/msmtp \
+^ does that help for the fuse stuff?
