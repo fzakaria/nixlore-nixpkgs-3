@@ -1,46 +1,28 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bowtie2 segfaults while building indices
-Date: Fri, 17 Nov 2017 20:02:27 +0000
-Message-ID: <31773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cctools, darwin-bintuils: Don't always bring in headers
+Date: Fri, 17 Nov 2017 20:05:36 +0000
+Message-ID: <31754.r77547339@nixpkgs.nixlore.dev>
+In-Reply-To: <31754@nixpkgs.nixlore.dev>
+References: <31754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31773
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31754#pullrequestreview-77547339
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-bowtie2 installed/compiled with nix segfaults while indexing a FASTA file.
-I also tested the [official release](https://github.com/BenLangmead/bowtie2/releases/download/v2.3.3.1/bowtie2-2.3.3.1-linux-x86_64.zip) and it behaved normally.
-
-Fails with:
+Success for system: x86_64-linux
 
 ```
-...
-Joining reference sequences
-  Time to join reference sequences: 00:00:00
-bmax according to bmaxDivN setting: 89
-Using parameters --bmax 67 --dcv 1024
-  Doing ahead-of-time memory usage test
-  Passed!  Constructing with these parameters: --bmax 67 --dcv 1024
-Constructing suffix-array element generator
-zsh: segmentation fault (core dumped)  bowtie2-build -f file.fna .
+/nix/store/gj9jqm1znmn8m4s7702j9cscahasgjmw-git-2.15.0/share/git/contrib/convert-grafts-to-replace-refs.sh: interpreter directive changed from "/bin/sh" to "/nix/store/4a2z857wf3n3za5jgid7bl456y1nxprg-bash-4.4-p12/bin/sh"
+/nix/store/gj9jqm1znmn8m4s7702j9cscahasgjmw-git-2.15.0/share/git/contrib/git-resurrect.sh: interpreter directive changed from "/bin/sh" to "/nix/store/4a2z857wf3n3za5jgid7bl456y1nxprg-bash-4.4-p12/bin/sh"
+/nix/store/gj9jqm1znmn8m4s7702j9cscahasgjmw-git-2.15.0/share/git/contrib/git-shell-commands/list: interpreter directive changed from "/bin/sh" to "/nix/store/4a2z857wf3n3za5jgid7bl456y1nxprg-bash-4.4-p12/bin/sh"
+/nix/store/gj9jqm1znmn8m4s7702j9cscahasgjmw-git-2.15.0/share/git/contrib/git-shell-commands/help: interpreter directive changed from "/bin/sh" to "/nix/store/4a2z857wf3n3za5jgid7bl456y1nxprg-bash-4.4-p12/bin/sh"
+/nix/store/gj9jqm1znmn8m4s7702j9cscahasgjmw-git-2.15.0/share/git/contrib/credential/netrc/test.pl: interpreter directive changed from "/usr/bin/perl" to "/nix/store/b64097cqjfvj5caj7jmhd5c4yhbjdvl0-perl-5.24.3/bin/perl"
+/nix/store/gj9jqm1znmn8m4s7702j9cscahasgjmw-git-2.15.0/share/git/contrib/credential/netrc/git-credential-netrc: interpreter directive changed from "/usr/bin/perl" to "/nix/store/b64097cqjfvj5caj7jmhd5c4yhbjdvl0-perl-5.24.3/bin/perl"
+/nix/store/gj9jqm1znmn8m4s7702j9cscahasgjmw-git-2.15.0/libexec/git-core/git-subtree: interpreter directive changed from "/bin/sh" to "/nix/store/4a2z857wf3n3za5jgid7bl456y1nxprg-bash-4.4-p12/bin/sh"
+/nix/store/gj9jqm1znmn8m4s7702j9cscahasgjmw-git-2.15.0/libexec/git-core/git-gui--askpass: interpreter directive changed from "/bin/sh" to "/nix/store/4a2z857wf3n3za5jgid7bl456y1nxprg-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-git-2.15.0.drv-0 in /nix/store/gj9jqm1znmn8m4s7702j9cscahasgjmw-git-2.15.0...
+/nix/store/gj9jqm1znmn8m4s7702j9cscahasgjmw-git-2.15.0
 ```
-
-### Steps to reproduce
-
-* Install bowtie2
-* Download https://www.ncbi.nlm.nih.gov/nucest/D37522.1?report=fasta and save as `file.fna`
-* Run `bowtie2-build -f file.fna .`
-
-## Technical details
-
-Ran on a CentOS 6.5 machine with nix setup in a non-standard location (not `/nix`)
-bowtie2 compiled against 1b8c7786ee75b834a76b443381aa7033372dffae and [bowtie2/default.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/science/biology/bowtie2/default.nix) obtained from latest `nixpkgs` commit.
-
-nix-info is not yet available at the time of this commit. Currently updating the channel and rebuilding base packages. I'll provide additional information if necessary.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31773
