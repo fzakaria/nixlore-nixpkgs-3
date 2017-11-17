@@ -1,27 +1,25 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czmq: Fix build with gcc-7
-Date: Fri, 17 Nov 2017 07:16:16 +0000
-Message-ID: <31765.rc151616352@nixpkgs.nixlore.dev>
-In-Reply-To: <31765.patch.f9cb7a03222b@nixpkgs.nixlore.dev>
-References: <31765@nixpkgs.nixlore.dev> <31765.patch.f9cb7a03222b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: improve rustPlatform example
+Date: Fri, 17 Nov 2017 07:32:41 +0000
+Message-ID: <31766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31765#discussion_r151616352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31766
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/czmq/4.x.nix b/pkgs/development/libraries/czmq/4.x.nix
-> @@ -9,6 +9,13 @@ stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = https://patch-diff.githubusercontent.com/raw/zeromq/czmq/pull/1618.patch;
-> +      sha256 = "1dssy7k0fni6djail8rz0lk8p777158jvrqhgn500i636gkxaxhp";
-> +    })
-> +  ];
+###### Motivation for this change
 
-Doesn't it apply to czmq 3?
+Currently quite a few of rust packages contain:
+```
+with rustPlatform;
+ 
+buildRustPackage rec {
+```
+where the only used `rustPlatform` attr is `buildRustPackage`. This is nonsensical and confusing, and it seems to stem from the example in the manual.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31766
+base-commit: 3ac474aee6ac977f67fa4ffd35da8af56df5fba8
