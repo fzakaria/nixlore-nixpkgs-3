@@ -1,15 +1,15 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemsettings5, application launcher, krunner (on input) etc. Cannot mix incompatible Qt library (version 0x50902) with this library (version 0x50901)
-Date: Fri, 17 Nov 2017 01:20:43 +0000
-Message-ID: <31691.closed.1510881643@nixpkgs.nixlore.dev>
-In-Reply-To: <31691@nixpkgs.nixlore.dev>
-References: <31691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdman: d860212 -> 2017.04.02
+Date: Fri, 17 Nov 2017 01:34:45 +0000
+Message-ID: <31761.merged.1510882485@nixpkgs.nixlore.dev>
+In-Reply-To: <31761@nixpkgs.nixlore.dev>
+References: <31761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31761
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 76ed35a42d7afbb356b9a9c2ef8debd562f07daf.
