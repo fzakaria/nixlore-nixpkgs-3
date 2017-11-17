@@ -1,31 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Fri, 17 Nov 2017 09:37:47 +0000
-Message-ID: <31150.rc151639424@nixpkgs.nixlore.dev>
-In-Reply-To: <31150.patch.cd0f35933151@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev> <31150.patch.cd0f35933151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: quote variables
+Date: Fri, 17 Nov 2017 09:47:55 +0000
+Message-ID: <31497.c345195640@nixpkgs.nixlore.dev>
+In-Reply-To: <31497@nixpkgs.nixlore.dev>
+References: <31497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r151639424
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31497#issuecomment-345195640
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
-> @@ -0,0 +1,338 @@
-> [...]
-> +        norm="$(printf '\033[0m')" #returns to "normal"
-> +        bold="$(printf '\033[0;1m')" #set bold
-> +        green="$(printf '\033[0;32m')" #set green
-> +        boldgreen="$(printf '\033[0;1;32m')" #set bold, and set green.
-> +      fi
-> +      mkdir -p target/deps
-> +      mkdir -p target/build
-> +      mkdir -p target/buildDeps
-
-nitpick:
-
-```bash
-mkdir -p target/{deps,build,buildDeps}
-```
+Somehow I missed some failures… This is causing a bit of trouble in `staging` in cases such as [`--set CC "$""{CC:-$CC""}"`](https://github.com/NixOS/nixpkgs/blob/fa2bf1bf200218de2a894088c5a143c961663650/pkgs/development/compilers/dmd/default.nix#L155) and [`--set RETROFE_PATH "\${RETROFE_PATH:-\$PWD}"`](https://github.com/NixOS/nixpkgs/blob/fa2bf1bf200218de2a894088c5a143c961663650/pkgs/misc/emulators/retrofe/default.nix#L68). I'm going to introduce `--set-default` for the first kind of usage (set to a constant unless already set) and `--set-eval` for the latter (set to an arbitrary expression).
+/cc @vcunat
