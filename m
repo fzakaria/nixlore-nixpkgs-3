@@ -1,23 +1,19 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update HDF5 and add option to compile Fortran2003 interface
-Date: Fri, 17 Nov 2017 22:57:06 +0000
-Message-ID: <31781.rc151808399@nixpkgs.nixlore.dev>
-In-Reply-To: <31781.rc151807982@nixpkgs.nixlore.dev>
-References: <31781@nixpkgs.nixlore.dev> <31781.rc151807982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs manual: how to make a patch file with git
+Date: Fri, 17 Nov 2017 22:59:44 +0000
+Message-ID: <31778.r77584863@nixpkgs.nixlore.dev>
+In-Reply-To: <31778@nixpkgs.nixlore.dev>
+References: <31778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31781#discussion_r151808399
-X-GitHub-Login: robertodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31778#pullrequestreview-77584863
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-> @@ -14,17 +15,20 @@
->  # (--enable-unsupported could be used to force the build)
->  assert !cpp || mpi == null;
->  
-> +# Need a Fortran compiler for Fortran2003 bindings
-> +assert fortran2003 -> gfortran == null;
+Approved.
 
-Whoops! Yes, it should.
+Yes, `13.4. Fetching Sources` and `13.5. Patches` hardly are `Coding conventions`.  I think this is ready to be merged.
+
+Reviewed-by: orivej <orivej@users.noreply.github.com>
