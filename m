@@ -1,28 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docker & docker-machine-xhyve: enable darwin support
-Date: Fri, 17 Nov 2017 18:03:33 +0000
-Message-ID: <31737.r77514716@nixpkgs.nixlore.dev>
-In-Reply-To: <31737@nixpkgs.nixlore.dev>
-References: <31737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Dropbox: overwrite old versions, pass arguments, fix sign-in
+Date: Fri, 17 Nov 2017 18:05:14 +0000
+Message-ID: <31772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31737#pullrequestreview-77514716
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31772
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+### Motivation
 
-```
+1. If Dropbox is installed, but the version present is older than the one we would install, overwrite the existing installation.
+2. Pass command line arguments to Dropbox in the call to `exec`.
+3. Fix sign-in by making a browser available in the FHS env.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+### Testing
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-(use ‘--show-trace’ to show detailed location information)
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31772
+base-commit: 45b6c9c8f112121029dc4173c590eed39a1827cc
