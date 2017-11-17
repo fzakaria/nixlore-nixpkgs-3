@@ -1,36 +1,48 @@
 From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hdf5_1_8: 1.8.18 -> 1.8.19
-Date: Fri, 17 Nov 2017 22:34:47 +0000
-Message-ID: <31781.patch.443faefdfb25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] hdf5_1_8: add fortran2003 option
+Date: Fri, 17 Nov 2017 22:34:48 +0000
+Message-ID: <31781.patch.98a748485ea6@nixpkgs.nixlore.dev>
 In-Reply-To: <31781@nixpkgs.nixlore.dev>
 References: <31781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31781/commits/443faefdfb251d4b02fd5b1265e66a015e082aa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31781/commits/98a748485ea6ae12027a3725b46fda5439b6e33b
 X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/hdf5/1_8.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/hdf5/1_8.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/tools/misc/hdf5/1_8.nix b/pkgs/tools/misc/hdf5/1_8.nix
-index 20f207f59cf2..ea8a77c381b2 100644
+index ea8a77c381b2..14c8ca234331 100644
 --- a/pkgs/tools/misc/hdf5/1_8.nix
 +++ b/pkgs/tools/misc/hdf5/1_8.nix
-@@ -20,11 +20,11 @@ assert !cpp || mpi == null;
- let inherit (stdenv.lib) optional optionals; in
+@@ -4,6 +4,7 @@
+ , removeReferencesTo
+ , cpp ? false
+ , gfortran ? null
++, fortran2003 ? false
+ , zlib ? null
+ , szip ? null
+ , mpi ? null
+@@ -14,6 +15,9 @@
+ # (--enable-unsupported could be used to force the build)
+ assert !cpp || mpi == null;
  
- stdenv.mkDerivation rec {
--  version = "1.8.18";
-+  version = "1.8.19";
-   name = "hdf5-${version}";
-   src = fetchurl {
-     url = "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8/${name}/src/${name}.tar.bz2";
--    sha256 = "13542vrnl1p35n8vbq0wzk40vddmm33q5nh04j98c7r1yjnxxih1";
-+    sha256 = "0f3jfbqpaaq21ighi40qzs52nb52kc2d2yjk541rjmsx20b3ih2r" ;
-  };
++# Need a Fortran compiler for Fortran2003 bindings
++assert fortran2003 -> gfortran != null;
++
+ # No point splitting version 1.8.18 into multiple outputs.
+ # The library /lib/libhdf5.so has a reference to gcc-wrapper
  
-   passthru = {
+@@ -45,6 +49,7 @@ stdenv.mkDerivation rec {
+   configureFlags = []
+     ++ optional cpp "--enable-cxx"
+     ++ optional (gfortran != null) "--enable-fortran"
++    ++ optional fortran2003 "--enable-fortran2003"
+     ++ optional (szip != null) "--with-szlib=${szip}"
+     ++ optionals (mpi != null) ["--enable-parallel" "CC=${mpi}/bin/mpicc"]
+     ++ optional enableShared "--enable-shared";
