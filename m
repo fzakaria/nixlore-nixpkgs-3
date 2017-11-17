@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix fallout from GCC 7
-Date: Fri, 17 Nov 2017 15:26:36 +0000
-Message-ID: <31747.c345274209@nixpkgs.nixlore.dev>
-In-Reply-To: <31747@nixpkgs.nixlore.dev>
-References: <31747@nixpkgs.nixlore.dev>
+Subject: Re: Can't login with dropbox-cli
+Date: Fri, 17 Nov 2017 15:39:13 +0000
+Message-ID: <31667.c345277644@nixpkgs.nixlore.dev>
+In-Reply-To: <31667@nixpkgs.nixlore.dev>
+References: <31667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31747#issuecomment-345274209
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31667#issuecomment-345277644
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well to be fair, the cross stuff for is currently not working until more is merged, but I suppose there's little point fixing that and additionally the one-off AVR stuff once GCC 7 is the default.
+Silly question, but I assume you have tried left- and right-clicking the icon?
+
+Have you deleted `~/.dropbox-dist`? This is where Dropbox installs itself; clearing that directory can fix some problems related to stale installations.
