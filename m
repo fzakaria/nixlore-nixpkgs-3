@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "gkleen" <gkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] msmtp: install docs and examples
-Date: Fri, 17 Nov 2017 13:35:15 +0000
-Message-ID: <31769.r77434416@nixpkgs.nixlore.dev>
-In-Reply-To: <31769@nixpkgs.nixlore.dev>
-References: <31769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Automatic DNSSEC signatures & key schedule for nsd
+Date: Fri, 17 Nov 2017 13:48:11 +0000
+Message-ID: <31724.c345248159@nixpkgs.nixlore.dev>
+In-Reply-To: <31724@nixpkgs.nixlore.dev>
+References: <31724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31769#pullrequestreview-77434416
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31724#issuecomment-345248159
+X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+Separating out just the python-based tools would be kind of a pain.
 
-```
-patching script interpreter paths in /nix/store/ppzp8qy2vgpdy3yk5fmvbdjqdkj3458b-msmtp-1.6.6
-/nix/store/ppzp8qy2vgpdy3yk5fmvbdjqdkj3458b-msmtp-1.6.6/bin/msmtpq: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/bash"
-/nix/store/ppzp8qy2vgpdy3yk5fmvbdjqdkj3458b-msmtp-1.6.6/bin/msmtp-queue: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/bash"
-/nix/store/ppzp8qy2vgpdy3yk5fmvbdjqdkj3458b-msmtp-1.6.6/share/doc/msmtp/msmtpq/msmtpq: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/bash"
-/nix/store/ppzp8qy2vgpdy3yk5fmvbdjqdkj3458b-msmtp-1.6.6/share/doc/msmtp/msmtpq/msmtp-queue: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/bash"
-/nix/store/ppzp8qy2vgpdy3yk5fmvbdjqdkj3458b-msmtp-1.6.6/share/doc/msmtp/set_sendmail/set_sendmail.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/bash"
-/nix/store/ppzp8qy2vgpdy3yk5fmvbdjqdkj3458b-msmtp-1.6.6/share/doc/msmtp/msmtpqueue/msmtp-listqueue.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/bash"
-/nix/store/ppzp8qy2vgpdy3yk5fmvbdjqdkj3458b-msmtp-1.6.6/share/doc/msmtp/msmtpqueue/msmtp-enqueue.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/bash"
-/nix/store/ppzp8qy2vgpdy3yk5fmvbdjqdkj3458b-msmtp-1.6.6/share/doc/msmtp/msmtpqueue/msmtp-runqueue.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/bash"
-/nix/store/ppzp8qy2vgpdy3yk5fmvbdjqdkj3458b-msmtp-1.6.6
-```
+I also can't see a usecase where one would need just the python-based tools (keymgr, e.g. mostly just calls the other, more primitive tools), which, i think, is the main feature splitting them out would provide?
