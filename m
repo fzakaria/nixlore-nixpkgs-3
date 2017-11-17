@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update HDF5 and add option to compile Fortran2003 interface
-Date: Fri, 17 Nov 2017 22:53:58 +0000
-Message-ID: <31781.rc151807982@nixpkgs.nixlore.dev>
-In-Reply-To: <31781.patch.eb43cc569aaa@nixpkgs.nixlore.dev>
-References: <31781@nixpkgs.nixlore.dev> <31781.patch.eb43cc569aaa@nixpkgs.nixlore.dev>
+Date: Fri, 17 Nov 2017 22:57:06 +0000
+Message-ID: <31781.rc151808399@nixpkgs.nixlore.dev>
+In-Reply-To: <31781.rc151807982@nixpkgs.nixlore.dev>
+References: <31781@nixpkgs.nixlore.dev> <31781.rc151807982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31781#discussion_r151807982
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31781#discussion_r151808399
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +# Need a Fortran compiler for Fortran2003 bindings
 > +assert fortran2003 -> gfortran == null;
 
-Shouldn't this be `!= null`?
+Whoops! Yes, it should.
