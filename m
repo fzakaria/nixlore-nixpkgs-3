@@ -1,15 +1,39 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to start Network Time Synchronization.
-Date: Fri, 17 Nov 2017 05:08:35 +0000
-Message-ID: <31540.c345146878@nixpkgs.nixlore.dev>
-In-Reply-To: <31540@nixpkgs.nixlore.dev>
-References: <31540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runescape-launcher: init at 2.2.4, fixes #30582
+Date: Fri, 17 Nov 2017 05:54:15 +0000
+Message-ID: <31075.rc151608074@nixpkgs.nixlore.dev>
+In-Reply-To: <31075.rc151531611@nixpkgs.nixlore.dev>
+References: <31075@nixpkgs.nixlore.dev> <31075.rc151531611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31540#issuecomment-345146878
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31075#discussion_r151608074
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, systemd fails to setup a Linux user namespace for its service, and it does not tell you why. May you request better diagnostics from systemd developers? Also consider these possible causes: https://github.com/mholt/caddy/issues/1104#issuecomment-259100484; I'll look into this issue if you tell that disabling those features for systemd-timesyncd does not help.
+> diff --git a/pkgs/games/runescape-launcher/wrapper.nix b/pkgs/games/runescape-launcher/wrapper.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, buildFHSUserEnv, runescape-launcher-runtime }:
+> +
+> +buildFHSUserEnv rec {
+> +  name = "runescape-launcher-wrapper-${runescape-launcher-runtime.version}";
+> +
+> +  runScript = "${runescape-launcher-runtime}/bin/runescape-launcher";
+> +
+
+What add it to the file or run it at the command-line? I ran this package in NixOS (17.09) itself and it ran fine. Although afterwards running:
+
+```bash
+sudo nix-channel --update && sudo nix-env --upgrade
+```
+
+gave the error:
+
+```bash
+downloading Nix expressions from ‘https://d3g5gsiof5omrk.cloudfront.net/nixos/17.09/nixos-17.09.2075.ac35504065/nixexprs.tar.xz’...
+downloading ‘https://d3g5gsiof5omrk.cloudfront.net/nixos/17.09/nixos-17.09.2075.ac35504065/nixexprs.tar.xz’... [7599/9693 KiB, 1879.1 KiB/s]
+unpacking channels...
+error: syntax error, unexpected $end, at /nix/store/hjag2invv11g2fhqv1hyzlvx2j0f17z5-env-manifest.nix:1:1
+cannot unpack the channels at /run/current-system/sw/bin/nix-channel line 172.
+```
