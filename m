@@ -1,44 +1,56 @@
 From: "jeaye" <contact@jeaye.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/ssh: Harden config defaults
-Date: Fri, 17 Nov 2017 04:38:06 +0000
-Message-ID: <31763.patch.2a8bd9e2a11a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/ssh: Update 18.03 release notes
+Date: Fri, 17 Nov 2017 04:38:07 +0000
+Message-ID: <31763.patch.03f7adfdd13b@nixpkgs.nixlore.dev>
 In-Reply-To: <31763@nixpkgs.nixlore.dev>
 References: <31763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31763/commits/2a8bd9e2a11a8e69448682d8f8289ea021246354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31763/commits/03f7adfdd13ba04619ab6e6bdb7448894494c58e
 X-GitHub-Login: jeaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since ssh-dss is no longer supported by default, users relying on those
+keys for their login may be locked out. They should ideally use stronger
+keys, but adding the support for ssh-dss back in can also be done
+through extraConfig.
 ---
- nixos/modules/services/networking/ssh/sshd.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ nixos/doc/manual/release-notes/rl-1803.xml | 23 ++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index a249f0142176..6c4dcfeda064 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -358,6 +358,21 @@ in
-           HostKey ${k.path}
-         '')}
+diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
+index c1fe692ceecb..b0e29182127e 100644
+--- a/nixos/doc/manual/release-notes/rl-1803.xml
++++ b/nixos/doc/manual/release-notes/rl-1803.xml
+@@ -72,6 +72,29 @@ following incompatible changes:</para>
+       <option>services.pgmanage</option>.
+     </para>
+   </listitem>
++  <listitem>
++    <para>
++      <emphasis role="strong">
++        The OpenSSH service no longer enables support for DSA keys by default,
++        which could cause a system lock out. Update your keys or, unfavorably,
++        re-enable DSA support manually.
++      </emphasis>
++    </para>
++
++    <para>
++      DSA support was
++      <link xlink:href="https://www.openssh.com/legacy.html">deprecated in OpenSSH 7.0</link>,
++      due to it being too weak. To re-enable support, add
++      <literal>PubkeyAcceptedKeyTypes +ssh-dss</literal> to the end of your
++      <option>services.openssh.extraConfig</option>.
++    </para>
++
++    <para>
++      After updating the keys to be stronger, anyone still on a pre-17.03
++      version is safe to jump to 17.03, as vetted
++      <link xlink:href="https://search.nix.gsc.io/?q=stateVersion">here</link>.
++    </para>
++  </listitem>
+ </itemizedlist>
  
-+        ### Recommended settings from both:
-+        # https://stribika.github.io/2015/01/04/secure-secure-shell.html
-+        # and
-+        # https://wiki.mozilla.org/Security/Guidelines/OpenSSH#Modern_.28OpenSSH_6.7.2B.29
-+
-+        KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
-+        Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
-+        MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
-+
-+        # LogLevel VERBOSE logs user's key fingerprint on login.
-+        # Needed to have a clear audit track of which key was used to log in.
-+        LogLevel VERBOSE
-+
-+        # Use kernel sandbox mechanisms where possible in unprivileged processes.
-+        UsePrivilegeSeparation sandbox
-       '';
- 
-     assertions = [{ assertion = if cfg.forwardX11 then cfgc.setXAuthLocation else true;
+ </section>
