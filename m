@@ -1,34 +1,34 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melpaStablePackages.caml: don't run configure
-Date: Sat, 18 Nov 2017 18:39:56 +0000
-Message-ID: <31798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melpaStablePackages.caml: don't run configure
+Date: Sat, 18 Nov 2017 18:39:57 +0000
+Message-ID: <31798.patch.a558da3f7ecc@nixpkgs.nixlore.dev>
+In-Reply-To: <31798@nixpkgs.nixlore.dev>
+References: <31798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31798/commits/a558da3f7eccde7162dbfd6561e43c30c6d802f1
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The caml-mode package is extracted by Melpa from the full Ocaml repository. That repository contains a file called "configure" with non-standard arguments, which is not needed to build/extract the Emacs mode. Nevertheless we automatically run configure as part of configurePhase, and it breaks due to the non-standard arguments, which breaks the build as a whole.
-
-I don't think is the correct way to disable configurePhase, but this at least works on my system.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../editors/emacs-modes/melpa-stable-packages.nix            | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31798
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+index 03121edada0a..97148e928e6b 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+@@ -45,6 +45,11 @@ self:
+       # upstream issue: missing file header
+       bufshow = markBroken super.bufshow;
+ 
++      # upstream issue: comes with a broken configure file
++      caml = super.caml.overrideAttrs (oldAttrs: rec {
++        configureScript = "true";
++      });
++
+       # part of a larger package
+       # upstream issue: missing package version
+       cmake-mode = markBroken (dontConfigure super.cmake-mode);
