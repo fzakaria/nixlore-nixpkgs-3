@@ -1,24 +1,38 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: screenfetch does not work on Darwin
-Date: Sat, 18 Nov 2017 08:47:18 +0000
-Message-ID: <31790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neomutt: use mime.types from mime_types
+Date: Sat, 18 Nov 2017 09:20:58 +0000
+Message-ID: <31791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31790
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31791
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-screenfetch is a bash script designed to run as-is on most FHS compliant linux distro and on MacOS.
+###### Motivation for this change
 
- The derivation does not evaluate on Mac because of `procps` dependency, but even when that dependency is removed the script is still wrapped and cannot access system binaries to gather MacOS info.
+The mime.types file shipped with neomutt is pretty basic so we use the one from
+apache instead as it vastly improves the handling of attachments.
 
-Tested both on Sierra and High Sierra
-### Steps to reproduce
+The format is the same, so we simply copy it in place.
 
-nix-env -iA nixpkgs.screenfetch
+Cc:  @cstrahan @erikryb @jfrankenau @vrthra
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31790
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31791
+base-commit: fd565ced04c14eee3446dcbcf93682d9bf8785ca
