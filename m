@@ -1,8 +1,8 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add system_cmds apple project
-Date: Sat, 18 Nov 2017 13:34:26 +0000
-Message-ID: <30326.closed.1511012066@nixpkgs.nixlore.dev>
+Date: Sat, 18 Nov 2017 13:35:21 +0000
+Message-ID: <30326.merged.1511012121@nixpkgs.nixlore.dev>
 In-Reply-To: <30326@nixpkgs.nixlore.dev>
 References: <30326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 48595335f41f3a2778a79f77578832ab829ccaee.
