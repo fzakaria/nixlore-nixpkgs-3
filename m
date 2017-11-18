@@ -1,20 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: honor $PATH for sendmail used in git-send-email command
-Date: Sat, 18 Nov 2017 10:04:31 +0000
-Message-ID: <31788.c345431989@nixpkgs.nixlore.dev>
-In-Reply-To: <31788@nixpkgs.nixlore.dev>
-References: <31788@nixpkgs.nixlore.dev>
+Subject: Re: anki fails to start with No module named BeautifulSoup
+Date: Sat, 18 Nov 2017 10:06:00 +0000
+Message-ID: <31786.c345432058@nixpkgs.nixlore.dev>
+In-Reply-To: <31786@nixpkgs.nixlore.dev>
+References: <31786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31788#issuecomment-345431989
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31786#issuecomment-345432058
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not that big, actually, so pushing immediately.
-```
-Estimating rebuild amount by counting changed Hydra jobs.
-    336 x86_64-darwin
-    578 x86_64-linux
-```
+This is fixed in commit https://github.com/NixOS/nixpkgs/commit/c28911e0f99100b588b5392c9a9d86435957c2c6
+
+I can see your channel is at https://github.com/NixOS/nixpkgs-channels/commit/9ea242c617 which does not contain this fix.
+
+All you need is a `nix-channel --update`.
