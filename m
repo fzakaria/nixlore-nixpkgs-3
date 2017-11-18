@@ -1,49 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Mankarse" <Mankarse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: anki fails to start with No module named BeautifulSoup
-Date: Sat, 18 Nov 2017 08:08:49 +0000
-Message-ID: <31786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: 17.4 -> 17.6
+Date: Sat, 18 Nov 2017 08:12:33 +0000
+Message-ID: <31787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31786
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31787
+X-GitHub-Login: Mankarse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update to latest upstream version
 
-Wanted to try anki so I installed it but on launch anki triggers
-```
+###### Things done
 
-Traceback (most recent call last):
-  File "/nix/store/lw7z3zdwcz57x3p7485vv3kvvn608mrc-anki-2.0.47/bin/.anki-wrapped", line 3, in <module>
-    import aqt
-  File "/nix/store/lw7z3zdwcz57x3p7485vv3kvvn608mrc-anki-2.0.47/lib/python2.7/site-packages/aqt/__init__.py", line 79, in <module>
-    dialogs = DialogManager()
-  File "/nix/store/lw7z3zdwcz57x3p7485vv3kvvn608mrc-anki-2.0.47/lib/python2.7/site-packages/aqt/__init__.py", line 46, in __init__
-    from aqt import addcards, browser, editcurrent
-  File "/nix/store/lw7z3zdwcz57x3p7485vv3kvvn608mrc-anki-2.0.47/lib/python2.7/site-packages/aqt/addcards.py", line 13, in <module>
-    import aqt.editor, aqt.modelchooser, aqt.deckchooser
-  File "/nix/store/lw7z3zdwcz57x3p7485vv3kvvn608mrc-anki-2.0.47/lib/python2.7/site-packages/aqt/editor.py", line 21, in <module>
-    from BeautifulSoup import BeautifulSoup
-ImportError: No module named BeautifulSoup
-
-```
-beautfiulsoup is packaged but I suspect it' due to python oddities
-@the-kenny
-
-### Steps to reproduce
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.13.12, NixOS, 18.03.git.203c952 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.1502.19879836d1"`
- - channels(teto): `"nixos-18.03pre120249.9ea242c617"`
- - nixpkgs: `/home/teto/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31786
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31787
+base-commit: 9ce33dd8fb41ee9fcf0778a094772ebfbb532499
