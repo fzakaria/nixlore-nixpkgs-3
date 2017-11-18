@@ -1,15 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spark: 2.1.0 -> 2.2.0
-Date: Fri, 17 Nov 2017 20:24:07 +0000
-Message-ID: <30534.merged.1510950247@nixpkgs.nixlore.dev>
-In-Reply-To: <30534@nixpkgs.nixlore.dev>
-References: <30534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add system_cmds apple project
+Date: Sat, 18 Nov 2017 09:47:03 +0000
+Message-ID: <30326.r77612341@nixpkgs.nixlore.dev>
+In-Reply-To: <30326@nixpkgs.nixlore.dev>
+References: <30326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30534
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30326#pullrequestreview-77612341
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23a5f54ee50ae2d67649f33efdcaf1665aef83bb.
+Approved.
+
+Hey should be good to merge for now. I think xcbuild is pretty much inactive so this will do to get sysctl working.
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
