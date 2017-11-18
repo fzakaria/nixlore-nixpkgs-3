@@ -1,33 +1,32 @@
-From: "Pierre Chevalier" <pierrechevalier83@gmail.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zsh: specify the type of enableAutosuggestions option
-Date: Sat, 18 Nov 2017 13:34:58 +0000
-Message-ID: <31795.patch.c62f9fcc023c@nixpkgs.nixlore.dev>
-In-Reply-To: <31795@nixpkgs.nixlore.dev>
-References: <31795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ninja: 1.7.2 -> 1.8.2
+Date: Sat, 18 Nov 2017 16:56:35 +0000
+Message-ID: <31796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31795/commits/c62f9fcc023cc097c8066295efb639695d8452b9
-X-GitHub-Login: pierrechevalier83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31796
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simply a small inconsistency I picked up when reading that file.
----
- nixos/modules/programs/zsh/zsh.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Updates Ninja to its latest version, [released Sep 13](https://github.com/ninja-build/ninja/releases/tag/v1.8.2)
 
-diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-index 615e54c326b7..6fb1346bbb33 100644
---- a/nixos/modules/programs/zsh/zsh.nix
-+++ b/nixos/modules/programs/zsh/zsh.nix
-@@ -89,8 +89,8 @@ in
-         description = ''
-           Enable zsh-autosuggestions
-         '';
-+        type = types.bool;
-       };
--
-     };
- 
-   };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31796
+base-commit: d62531d0d926812efa32578c23cbfe2b9e5bcb2c
