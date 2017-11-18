@@ -1,24 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Harden ssh config defaults and remove old host key support
-Date: Sat, 18 Nov 2017 20:04:43 +0000
-Message-ID: <31763.rc151845823@nixpkgs.nixlore.dev>
-In-Reply-To: <31763.rc151792727@nixpkgs.nixlore.dev>
-References: <31763@nixpkgs.nixlore.dev> <31763.rc151792727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update HDF5 and add option to compile Fortran2003 interface
+Date: Sat, 18 Nov 2017 20:24:17 +0000
+Message-ID: <31781.c345468789@nixpkgs.nixlore.dev>
+In-Reply-To: <31781@nixpkgs.nixlore.dev>
+References: <31781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31763#discussion_r151845823
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31781#issuecomment-345468789
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -363,14 +358,21 @@ in
->            HostKey ${k.path}
->          '')}
->  
-> -        # Allow DSA client keys for now. (These were deprecated
-> -        # in OpenSSH 7.0.)
-> -        PubkeyAcceptedKeyTypes +ssh-dss
+@robertodr just copy the old version of the `pkgs/tools/misc/hdf5/default.nix` file as `pkgs/tools/misc/hdf5/1_8.nix` and add something like:
 
-can be found here: `nixos/doc/manual/release-notes/rl-1803.xml`
+```
+  hdf5_1_8 = callPackage ../tools/misc/hdf5/1.8.nix {
+    gfortran = null;
+    szip = null;
+    mpi = null;
+  };
+```
+
+in `pkgs/top-level/all-packages.nix` file next the the `hdf5` definition.
+
+This is how I would do it. Users should then use the override mechanism to use the 1.8 branch on their systems.
