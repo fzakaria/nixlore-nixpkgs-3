@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add system_cmds apple project
-Date: Sat, 18 Nov 2017 13:35:21 +0000
-Message-ID: <30326.merged.1511012121@nixpkgs.nixlore.dev>
-In-Reply-To: <30326@nixpkgs.nixlore.dev>
-References: <30326@nixpkgs.nixlore.dev>
+Subject: Re: DHCP fails on latest 17.09-small
+Date: Sat, 18 Nov 2017 18:02:51 +0000
+Message-ID: <30395.c345459451@nixpkgs.nixlore.dev>
+In-Reply-To: <30395@nixpkgs.nixlore.dev>
+References: <30395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30326
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30395#issuecomment-345459451
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48595335f41f3a2778a79f77578832ab829ccaee.
+Yes, it  works on my server for a while now
