@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch produces warnings about systemd-udev-settle service
-Date: Wed, 15 Nov 2017 17:09:26 +0000
-Message-ID: <21954.c344660936@nixpkgs.nixlore.dev>
-In-Reply-To: <21954@nixpkgs.nixlore.dev>
-References: <21954@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Graphical installer for NixOS
+Date: Sat, 18 Nov 2017 15:04:24 +0000
+Message-ID: <21662.c345447886@nixpkgs.nixlore.dev>
+In-Reply-To: <21662@nixpkgs.nixlore.dev>
+References: <21662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21954#issuecomment-344660936
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21662#issuecomment-345447886
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My workaround is to use:
-
-```
-systemd.service.systemd-udev-settle.serviceConfig.ExecStart = "${pkgs.coreutils}/bin/true";
-```
+I'd love to see this go somewhere - installing NixOS is currently a bit unfriendly.
