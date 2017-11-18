@@ -1,39 +1,32 @@
-From: "Nick Novitski" <code@nicknovitski.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdcv: enable Darwin build
-Date: Sat, 18 Nov 2017 21:51:33 +0000
-Message-ID: <31803.patch.e6180997acd3@nixpkgs.nixlore.dev>
-In-Reply-To: <31803@nixpkgs.nixlore.dev>
-References: <31803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-beagleboard: 4.9.59-r73 -> 4.9.61-r76
+Date: Sat, 18 Nov 2017 22:36:12 +0000
+Message-ID: <31804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31803/commits/e6180997acd32c84864297ce18d2c17492b58266
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31804
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sdcv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/applications/misc/sdcv/default.nix b/pkgs/applications/misc/sdcv/default.nix
-index bf2de3a5f1b9..0a8d20a3958d 100644
---- a/pkgs/applications/misc/sdcv/default.nix
-+++ b/pkgs/applications/misc/sdcv/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ glib gettext readline ];
- 
-   preInstall = ''
--    touch locale
-+    mkdir locale
-   '';
- 
-   NIX_CFLAGS_COMPILE = "-D__GNU_LIBRARY__"
-@@ -27,6 +27,6 @@ stdenv.mkDerivation rec {
-     description = "Console version of StarDict";
-     maintainers = with maintainers; [ lovek323 ];
-     license = licenses.gpl2;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31804
+base-commit: ac470a67f853eba337a16b838bcba90d0bcdb2b1
