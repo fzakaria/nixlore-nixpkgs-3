@@ -1,19 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja: 1.7.2 -> 1.8.2
-Date: Sat, 18 Nov 2017 18:59:24 +0000
-Message-ID: <31796.r77622826@nixpkgs.nixlore.dev>
-In-Reply-To: <31796@nixpkgs.nixlore.dev>
-References: <31796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update HDF5 and add option to compile Fortran2003 interface
+Date: Sat, 18 Nov 2017 19:02:26 +0000
+Message-ID: <31781.c345463395@nixpkgs.nixlore.dev>
+In-Reply-To: <31781@nixpkgs.nixlore.dev>
+References: <31781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31796#pullrequestreview-77622826
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31781#issuecomment-345463395
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've updated the build phase and added installation of bash and zsh completions.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+@lsix that's a good point, but I am not sure how to accomplish it...
