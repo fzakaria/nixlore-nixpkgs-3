@@ -1,35 +1,36 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glusterfs: 3.12.2 -> 3.12.3
-Date: Sat, 18 Nov 2017 00:08:13 +0000
-Message-ID: <31782.patch.78d3718e4438@nixpkgs.nixlore.dev>
-In-Reply-To: <31782@nixpkgs.nixlore.dev>
-References: <31782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Glusterfs 3.12.3 backport for 17.09
+Date: Sat, 18 Nov 2017 00:09:22 +0000
+Message-ID: <31783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31782/commits/78d3718e4438205cada011c77a4be21e635026b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31783
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/glusterfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
-index 991ece407035..87356fd34838 100644
---- a/pkgs/tools/filesystems/glusterfs/default.nix
-+++ b/pkgs/tools/filesystems/glusterfs/default.nix
-@@ -15,10 +15,10 @@ let
-     #       The command
-     #         find /nix/store/...-glusterfs-.../ -name '*.py' -executable
-     #       can help with finding new Python scripts.
--    version = "3.12.2";
-+    version = "3.12.3";
-     name="${baseName}-${version}";
-     url="https://github.com/gluster/glusterfs/archive/v${version}.tar.gz";
--    sha256 = "1jghc76d1p4fby4pm8q0cgmkkf75cjafaa5sk9xlpjhzr2ad8l4n";
-+    sha256 = "16ra4qr4ds011mmxaqdhdj7slcx8yv0xh6ww7bwsz7f1gn9sr10h";
-   };
-   buildInputs = [
-     fuse bison flex_2_5_35 openssl ncurses readline
+17.09 backport of #31782
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [X] Tested on my production cluster
+
+---
+
+FYI @bachp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31783
+base-commit: a2845aa0327713f5ca1a0631241559fe7950b203
