@@ -1,15 +1,29 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "ravloony" <ravloony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electrum: 2.9.3 -> 3.0.2
-Date: Sat, 18 Nov 2017 17:53:23 +0000
-Message-ID: <31470.c345458839@nixpkgs.nixlore.dev>
-In-Reply-To: <31470@nixpkgs.nixlore.dev>
-References: <31470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] staytus, staytus-module: init at 2017-11-08
+Date: Sat, 18 Nov 2017 17:59:29 +0000
+Message-ID: <31475.rc151843044@nixpkgs.nixlore.dev>
+In-Reply-To: <31475.rc150882311@nixpkgs.nixlore.dev>
+References: <31475@nixpkgs.nixlore.dev> <31475.rc150882311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31470#issuecomment-345458839
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31475#discussion_r151843044
+X-GitHub-Login: ravloony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have added myself as maintainer, and updated the package to 3.0.2, which was released in the meantime.
+> diff --git a/nixos/modules/services/monitoring/staytus.nix b/nixos/modules/services/monitoring/staytus.nix
+> @@ -0,0 +1,370 @@
+> [...]
+> +      name = "staytus-${id}-${name}";
+> +      buildInputs = [ pkgs.unzip ];
+> +      buildCommand = ''
+> +        mkdir -p $out
+> +        cd $out
+> +        unpackFile ${source}
+> +      '';
+> +  });
+
+@Mic92 actually in this api, would it be possible to use local files as well as remote ones? Is there a local version of `fetchzip`, or is it compatible with relative paths?
+
+Reason is, I am using this in nixops, and have my company theme in the same dir as the server nixops config, so I just use ./theme.zip.
