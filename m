@@ -1,31 +1,15 @@
-From: "ravloony" <ravloony@users.noreply.github.com>
+From: "mkocha2" <mkocha2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] staytus, staytus-module: init at 2017-11-08
-Date: Sat, 18 Nov 2017 20:54:28 +0000
-Message-ID: <31475.rc151846981@nixpkgs.nixlore.dev>
-In-Reply-To: <31475.rc150884185@nixpkgs.nixlore.dev>
-References: <31475@nixpkgs.nixlore.dev> <31475.rc150884185@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] i686 support
+Date: Sat, 18 Nov 2017 21:03:43 +0000
+Message-ID: <31089.c345471036@nixpkgs.nixlore.dev>
+In-Reply-To: <31089@nixpkgs.nixlore.dev>
+References: <31089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31475#discussion_r151846981
-X-GitHub-Login: ravloony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31089#issuecomment-345471036
+X-GitHub-Login: mkocha2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/staytus.nix b/nixos/modules/services/monitoring/staytus.nix
-> @@ -0,0 +1,370 @@
-> [...]
-> +        description = "SMTP port";
-> +      };
-> +
-> +      smtpPassword = mkOption {
-> +        type = types.str;
-> +        default = "";
-> +        description = "SMTP user password";
-> +      };
-
-I think it might be possible to use unix socket authentication to reset the password to something random every time the service is started.
-
-So the staytus user would connect to mysql via unix socket (along the lines of this: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/databases/mysql.nix#L368), then add an identification using a password that is auto generated, which is then set in an env var, and picked up by rails.
-
-On the face of it, it seems possible, so I'll have a closer look next week.
+I am no longer interested in i686 support for execution, but there is another reason for why i686 support is good, which is as a portability test. Good code runs on every arch.
