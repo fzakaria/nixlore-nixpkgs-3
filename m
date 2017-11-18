@@ -1,42 +1,29 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Init Centos 7.3 vmTools diskImage
-Date: Sat, 18 Nov 2017 21:34:11 +0000
-Message-ID: <31801.patch.368432e17f75@nixpkgs.nixlore.dev>
-In-Reply-To: <31801@nixpkgs.nixlore.dev>
-References: <31801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newsboat: init at 2.10.1
+Date: Sat, 18 Nov 2017 21:36:18 +0000
+Message-ID: <31802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31801/commits/368432e17f75604fd94c7ba350c8830703ce38cc
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31802
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds the CentOS 7.3 base image from the CentOS vault, for use with
-building RPMs or evaluating Nix expressions.
----
- pkgs/build-support/vm/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+This is a fork of newsbeuter, which is now unmaintained.
 
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index d886e9a56fa4..d6fb9ba44f47 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -1310,6 +1310,17 @@ rec {
-       packages = commonCentOSPackages ++ [ "procps-ng" ];
-     };
- 
-+    centos73x86_64 = {
-+      name = "centos-7.3-x86_64";
-+      fullName = "CentOS 7.3 (x86_64)";
-+      packagesList = fetchurl {
-+        url = http://vault.centos.org/7.3.1611/os/x86_64/repodata/dd86df27191d231cc6b7c5828fadb63b08db4725aef8e2613351667e649c9ca3-primary.xml.gz;
-+        sha256 = "18wwkij7wrji6dhy5y5f4m3xn21vnsnqz0n5nz31q8qx34kxz1nx";
-+      };
-+      urlPrefix = http://vault.centos.org/7.3.1611/os/x86_64;
-+      archs = ["noarch" "x86_64"];
-+      packages = commonCentOSPackages ++ [ "procps-ng" ];
-+    };
-   };
- 
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- ~[ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
+- ~[ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31802
+base-commit: 944f35741cc6c38d1f9c1fcd71bbeec745d43f0c
