@@ -1,15 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lprndn" <lprndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: 17.4 -> 17.6 and move to cmake
-Date: Sat, 18 Nov 2017 10:28:32 +0000
-Message-ID: <29830.c345433154@nixpkgs.nixlore.dev>
-In-Reply-To: <29830@nixpkgs.nixlore.dev>
-References: <29830@nixpkgs.nixlore.dev>
+Subject: Re: Orange Pi One - ARM install.
+Date: Sat, 18 Nov 2017 10:31:37 +0000
+Message-ID: <29569.c345433283@nixpkgs.nixlore.dev>
+In-Reply-To: <29569@nixpkgs.nixlore.dev>
+References: <29569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29830#issuecomment-345433154
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29569#issuecomment-345433283
+X-GitHub-Login: lprndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has a number of security patches (specifically with regards to ffmpeg) - we should probably backport this to 17.09. I'll do later during the weekend.
+Hello,
+
+Tried again this week, everything is working nicely thanks to samueldr's derivation.
+In case it can help anyone, I had to install Nix on Armbian and build my own sd image with custom kernel. It doesn't take that much time if you use dezgeg's binary cache. I also had to limit binary-caches-parallel-connections to avoid crashes.
+
+So thank you everybody ;),
+
+Bye,
