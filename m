@@ -1,27 +1,34 @@
 From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update HDF5 and add option to compile Fortran2003 interface
-Date: Sat, 18 Nov 2017 20:24:17 +0000
-Message-ID: <31781.c345468789@nixpkgs.nixlore.dev>
-In-Reply-To: <31781@nixpkgs.nixlore.dev>
-References: <31781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 2.8.7 -> 2.9.0
+Date: Sat, 18 Nov 2017 20:26:24 +0000
+Message-ID: <31799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31781#issuecomment-345468789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31799
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@robertodr just copy the old version of the `pkgs/tools/misc/hdf5/default.nix` file as `pkgs/tools/misc/hdf5/1_8.nix` and add something like:
+See https://lists.gnu.org/archive/html/info-gnu/2017-11/msg00006.html
+for release information
 
-```
-  hdf5_1_8 = callPackage ../tools/misc/hdf5/1.8.nix {
-    gfortran = null;
-    szip = null;
-    mpi = null;
-  };
-```
+###### Motivation for this change
 
-in `pkgs/top-level/all-packages.nix` file next the the `hdf5` definition.
+###### Things done
 
-This is how I would do it. Users should then use the override mechanism to use the 1.8 branch on their systems.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31799
+base-commit: 26aaf6bde2a0e68ec676e5df0791246ec1e066b9
