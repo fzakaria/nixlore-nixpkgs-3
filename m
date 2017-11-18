@@ -1,27 +1,42 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] numix-icon-theme: 2017-17-09 -> 2017-11-18
-Date: Sat, 18 Nov 2017 12:20:13 +0000
-Message-ID: <31794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] numix-icon-theme: 2017-17-09 -> 2017-11-18
+Date: Sat, 18 Nov 2017 12:20:14 +0000
+Message-ID: <31794.patch.419a626bffc5@nixpkgs.nixlore.dev>
+In-Reply-To: <31794@nixpkgs.nixlore.dev>
+References: <31794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31794/commits/419a626bffc5819449f97ff56477e1bd46f4f91c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/31794
-base-commit: 931aa5f9e2fc73a95f6145bf5237e68dfc56d36b
+ pkgs/data/icons/numix-icon-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/icons/numix-icon-theme/default.nix b/pkgs/data/icons/numix-icon-theme/default.nix
+index c767675e90ec..a7c6c4908972 100644
+--- a/pkgs/data/icons/numix-icon-theme/default.nix
++++ b/pkgs/data/icons/numix-icon-theme/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2017-09-17";
++  version = "2017-11-18";
+ 
+   package-name = "numix-icon-theme";
+ 
+@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "numixproject";
+     repo = package-name;
+-    rev = "d0e7da93520e521bf7df7cffa3620c10a8400a7f";
+-    sha256 = "1my43kv9yz9vdn51zhd13c8zavba17cqrmxkmhpx0c8xldjqfp3i";
++    rev = "ea7f2069ca1f6190494e96aa2febcadf6248c5b4";
++    sha256 = "1nk0mc2qycwmjqdlrsfgar5m83pyj3hf6f66pywf9706nn2yz8fv";
+   };
+ 
+   dontBuild = true;
