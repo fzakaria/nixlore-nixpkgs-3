@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gdm: start gdm on tty7 rather than default tty1
-Date: Sun, 19 Nov 2017 15:35:28 +0000
-Message-ID: <31820.c345525495@nixpkgs.nixlore.dev>
-In-Reply-To: <31820@nixpkgs.nixlore.dev>
-References: <31820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: Add vmnet as buildInput on darwin
+Date: Sun, 19 Nov 2017 15:36:56 +0000
+Message-ID: <31830.c345525606@nixpkgs.nixlore.dev>
+In-Reply-To: <31830@nixpkgs.nixlore.dev>
+References: <31830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31820#issuecomment-345525495
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31830#issuecomment-345525606
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @jtojnar.
+Saw that the fix just landed in master a4d7b6ad91c1d7fe942905a30d0c08a0b4d97065, guess I'll just close this one 😄
