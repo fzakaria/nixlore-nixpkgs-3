@@ -1,28 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geany: 1.31 -> 1.32
-Date: Sun, 19 Nov 2017 13:45:20 +0000
-Message-ID: <31824.r77643345@nixpkgs.nixlore.dev>
-In-Reply-To: <31824@nixpkgs.nixlore.dev>
-References: <31824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/system: make switch-to-configuration script pure
+Date: Sun, 19 Nov 2017 14:18:25 +0000
+Message-ID: <31805.rc151866181@nixpkgs.nixlore.dev>
+In-Reply-To: <31805.rc151849852@nixpkgs.nixlore.dev>
+References: <31805@nixpkgs.nixlore.dev> <31805.rc151849852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31824#pullrequestreview-77643345
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31805#discussion_r151866181
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -65,7 +69,7 @@
+>  sub getActiveUnits {
+>      # FIXME: use D-Bus or whatever to query this, since parsing the
+>      # output of list-units is likely to break.
+> -    my $lines = `LANG= systemctl list-units --full --no-legend`;
+> +    my $lines = `LANG= @systemd@/bin/systemctl list-units --full --no-legend`;
 
-```
-shrinking /nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32/lib/geany/filebrowser.so
-shrinking /nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32/lib/geany/saveactions.so
-shrinking /nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32/lib/geany/classbuilder.so
-shrinking /nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32/lib/geany/export.so
-shrinking /nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32/lib/libgeany.so.0.0.0
-gzipping man pages under /nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32/share/man/
-stripping (with flags -S) in /nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32/lib  /nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32/bin 
-patching script interpreter paths in /nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32
-checking for references to /tmp/nix-build-geany-1.32.drv-0 in /nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32...
-/nix/store/5y15ip1vbvcj8rfcz1q1q49sfypv7b1n-geany-1.32
-```
+In such a case, probably the best solution is to use result of `sudo readlink /proc/1/exe` to get absolute path to previous systemctl and use it before the `daemon-reexec` command, and after the call use `@systemd@/bin/systemctl` path. I'll make it so.
