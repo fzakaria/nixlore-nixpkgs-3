@@ -1,20 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.24.1 -> 0.25.1
-Date: Sun, 19 Nov 2017 03:27:06 +0000
-Message-ID: <31811.r77632182@nixpkgs.nixlore.dev>
-In-Reply-To: <31811@nixpkgs.nixlore.dev>
-References: <31811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/matrix-synapse: make home directory configurable
+Date: Sun, 19 Nov 2017 03:27:44 +0000
+Message-ID: <31812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31811#pullrequestreview-77632182
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31812
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+###### Motivation for this change
 
-```
-error: assertion failed at /Users/graham/nix-tests-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/31811/pkgs/os-specific/linux/systemd/default.nix:9:1
-(use ‘--show-trace’ to show detailed location information)
-```
+Just want to save my home server's data in a non-standard spot.
+
+The default is the same as it was before so existing users won't be affected.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31812
+base-commit: 2191b4dd3949cf0528ce2f4dfd689797aa7aa104
