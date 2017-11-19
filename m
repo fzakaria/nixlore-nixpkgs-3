@@ -1,27 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pykde4: init at 4.14.3
-Date: Sun, 19 Nov 2017 18:26:56 +0000
-Message-ID: <30985.rc151873089@nixpkgs.nixlore.dev>
-In-Reply-To: <30985.patch.53a130dd0673@nixpkgs.nixlore.dev>
-References: <30985@nixpkgs.nixlore.dev> <30985.patch.53a130dd0673@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 28
+Date: Sun, 19 Nov 2017 18:37:41 +0000
+Message-ID: <30959.c345539064@nixpkgs.nixlore.dev>
+In-Reply-To: <30959@nixpkgs.nixlore.dev>
+References: <30959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30985#discussion_r151873089
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30959#issuecomment-345539064
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pykde4/default.nix b/pkgs/development/python-modules/pykde4/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  propagatedBuildInputs = [ pyqt4 ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    platforms = platforms.linux;
-> +    description = "Python bindings for KDE";
-> +    license = "GPL";
-
-Could we use a license or licenses from `lib.licenses`? `"GPL"` is ambiguous.
+Fixed all remaining fixable CVEs and added comments to the remaining issues. Most can't be fixed because there is no upstream fix yet. I think we can close this issue now and do another roundup soon.
