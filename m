@@ -1,15 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "lrittel" <lrittel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdcv: enable Darwin build
-Date: Sun, 19 Nov 2017 10:26:41 +0000
-Message-ID: <31803.c345506420@nixpkgs.nixlore.dev>
-In-Reply-To: <31803@nixpkgs.nixlore.dev>
-References: <31803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyqt5: Add optional support for qtconnectivity
+Date: Sun, 19 Nov 2017 10:29:54 +0000
+Message-ID: <31819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31803#issuecomment-345506420
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31819
+X-GitHub-Login: lrittel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thought maybe staging was merged.
+###### Motivation for this change
+
+PyQt5 is missing the generated wrappers for the QtConnectivity module, which I needed for a private project.
+The dependency is optional because most of the software using pyqt5 doesn't need the missing modules.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31819
+base-commit: daf8311ce1741dfc8b97d6d85b1d83e026549d6b
