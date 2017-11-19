@@ -1,15 +1,23 @@
-From: "mkocha2" <mkocha2@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] i686 support
-Date: Sat, 18 Nov 2017 21:03:43 +0000
-Message-ID: <31089.c345471036@nixpkgs.nixlore.dev>
-In-Reply-To: <31089@nixpkgs.nixlore.dev>
-References: <31089@nixpkgs.nixlore.dev>
+Subject: Re: pptp missing /bin/ip
+Date: Sun, 19 Nov 2017 01:50:28 +0000
+Message-ID: <31468.c345485408@nixpkgs.nixlore.dev>
+In-Reply-To: <31468@nixpkgs.nixlore.dev>
+References: <31468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31089#issuecomment-345471036
-X-GitHub-Login: mkocha2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31468#issuecomment-345485408
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am no longer interested in i686 support for execution, but there is another reason for why i686 support is good, which is as a portability test. Good code runs on every arch.
+Hi.
+
+Thanks for the report.
+
+It looks like this was fixed by https://github.com/NixOS/nixpkgs/commit/30c739f7a1ba0b176cf6805f97248c804012a046 
+
+Can you update nixpkgs to the latest and try again?
+
+Ryan
