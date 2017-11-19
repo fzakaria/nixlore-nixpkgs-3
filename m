@@ -1,25 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/system: make switch-to-configuration script pure
-Date: Sun, 19 Nov 2017 08:55:16 +0000
-Message-ID: <31805.rc151858566@nixpkgs.nixlore.dev>
-In-Reply-To: <31805.rc151849852@nixpkgs.nixlore.dev>
-References: <31805@nixpkgs.nixlore.dev> <31805.rc151849852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: init at 2.10.1
+Date: Sun, 19 Nov 2017 08:58:44 +0000
+Message-ID: <31802.rc151858629@nixpkgs.nixlore.dev>
+In-Reply-To: <31802.patch.ff3dcbbd78e4@nixpkgs.nixlore.dev>
+References: <31802@nixpkgs.nixlore.dev> <31802.patch.ff3dcbbd78e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31805#discussion_r151858566
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31802#discussion_r151858629
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-> @@ -65,7 +69,7 @@
->  sub getActiveUnits {
->      # FIXME: use D-Bus or whatever to query this, since parsing the
->      # output of list-units is likely to break.
-> -    my $lines = `LANG= systemctl list-units --full --no-legend`;
-> +    my $lines = `LANG= @systemd@/bin/systemctl list-units --full --no-legend`;
+> diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    # use gettext instead of libintlOrEmpty so we have access to the msgfmt
+> +    # command
+> +    = [ asciidoc sqlite curl pkgconfig libxml2
+> +      stfl json-c-0-11 ncurses gettext perl libiconv ]
+> +      ++ stdenv.lib.optional stdenv.isDarwin makeWrapper;
+> +
+> +  preBuild = ''
+> +    substituteInPlace config.sh \
 
-AFAICT all of them (except one `systemd-escape` call, which presumably doesn't need to contact the daemon anyway) are run for the purposes of talking to the upgraded systemd, so those ones should be correct.
-
-Although, at that point the activation script has been run and changed `/run/current-system` to point to the new system (incl. the new systemd), so theoretically it would still work. But sounds somewhat magical to me.
+I guess that for patching files in a package the `patchPhase` should preferably be used
