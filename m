@@ -1,15 +1,20 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdcv: enable Darwin build
-Date: Sun, 19 Nov 2017 10:22:30 +0000
-Message-ID: <31803.c345506164@nixpkgs.nixlore.dev>
+Date: Sun, 19 Nov 2017 10:22:43 +0000
+Message-ID: <31803.r77638986@nixpkgs.nixlore.dev>
 In-Reply-To: <31803@nixpkgs.nixlore.dev>
 References: <31803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31803#issuecomment-345506164
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31803#pullrequestreview-77638986
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build sdcv
+Failure for system: x86_64-darwin
+
+```
+error: undefined variable ‘sandbox’ at /Users/graham/nix-tests-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/31803/pkgs/development/interpreters/perl/default.nix:47:22
+(use ‘--show-trace’ to show detailed location information)
+```
