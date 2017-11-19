@@ -1,23 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pptp missing /bin/ip
-Date: Sun, 19 Nov 2017 01:50:28 +0000
-Message-ID: <31468.c345485408@nixpkgs.nixlore.dev>
-In-Reply-To: <31468@nixpkgs.nixlore.dev>
-References: <31468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Sun, 19 Nov 2017 11:12:04 +0000
+Message-ID: <31150.c345508661@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31468#issuecomment-345485408
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-345508661
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi.
-
-Thanks for the report.
-
-It looks like this was fixed by https://github.com/NixOS/nixpkgs/commit/30c739f7a1ba0b176cf6805f97248c804012a046 
-
-Can you update nixpkgs to the latest and try again?
-
-Ryan
+@sjmackenzie there is some documentation for [pijul](https://pijul.org/manual), however the version of in pijul seems to be not able to pull from nest. I had build from master, which can pull from `nest`, but I was unable to push, so I added my patch to a discussion thread instead: https://nest.pijul.com/pmeunier/nix-rust/discussions/7
