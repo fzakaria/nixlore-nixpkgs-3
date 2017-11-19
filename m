@@ -1,21 +1,42 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Glusterfs 3.12.3
-Date: Sun, 19 Nov 2017 16:18:25 +0000
-Message-ID: <31782.c345528774@nixpkgs.nixlore.dev>
-In-Reply-To: <31782@nixpkgs.nixlore.dev>
-References: <31782@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] kerberos_server: allow choosing MIT or Heimdal
+Date: Sun, 19 Nov 2017 16:26:36 +0000
+Message-ID: <31832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31782#issuecomment-345528774
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31832
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is it really necessary to include a commit which does a version bump to 3.12.2 if the version will be changed to 3.12.3 in the same branch?
+###### Motivation for this change
 
-@Ma27 No, I am simply upstreaming the commits from my nixpkgs in the order that I've tested them in my production cluster.
 
-I first bumped to `3.12.2`, updated and started testing my production cluster, but before I could upstream it, `3.12.3` got released and so I updated and tested it in another commit.
+Allow using MIT Kerberos as a kerberos server, and add some initial configuration. Related to #29623. 
 
-I could squash the two, but then they would no longer reflect the order in which I tested the upgrades, and it would create extra work for me (e.g. when it's merged to 17.09, I can no longer fast-forward my fork, because the 1-commit-way and the 2-commit-way will conflict) with no perceivable benefits.
+This is my first PR, let me know if anything is not suitable.
+
+As far as I can tell the upstream kerberos_server service was broken, as it expected binaries to be in `sbin` while they were in `bin` (see ab6c57e). There were previously no tests, this adds some basic smoke tests.
+
+I'm happy to add more configurable options, I've so far just configured what I'm familiar with. In theory it should be possible to serve multiple realms from one server, but I don't need this and haven't been able to get it to work easily so it's not part of this PR.
+
+Adding the usual set of plain-text configuration is difficult, as MIT and Heimdal take slightly different formats of options.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31832
+base-commit: 10ba78757f4f3630eb37ebae83d4b73353f2fbcd
