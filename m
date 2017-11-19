@@ -1,33 +1,39 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corebird: 1.7.1 -> 1.7.2
-Date: Sun, 19 Nov 2017 06:43:04 +0000
-Message-ID: <31817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corebird: 1.7.1 -> 1.7.2
+Date: Sun, 19 Nov 2017 06:43:05 +0000
+Message-ID: <31817.patch.7b86918a4d07@nixpkgs.nixlore.dev>
+In-Reply-To: <31817@nixpkgs.nixlore.dev>
+References: <31817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31817/commits/7b86918a4d07edd13c8539c63ca849ebb41500af
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Corebird has issued a bugfix release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/corebird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31817
-base-commit: 265f4c58a140315cf2a092901dce9e12c32e5129
+diff --git a/pkgs/applications/networking/corebird/default.nix b/pkgs/applications/networking/corebird/default.nix
+index 54fc72fbfae4..94ae656159d8 100644
+--- a/pkgs/applications/networking/corebird/default.nix
++++ b/pkgs/applications/networking/corebird/default.nix
+@@ -3,14 +3,14 @@
+ , glib_networking }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.7.1";
++  version = "1.7.2";
+   name = "corebird-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "baedert";
+     repo = "corebird";
+     rev = version;
+-    sha256 = "1g6wkzrl6j0mmgafpv0jpqa906s1x7p5hmiqdgs9qwm7q2wlwrqd";
++    sha256 = "0mydxxga4h1663xchb3543rk3k8frlmlyy5wz20zh38fpdlkhyf1";
+   };
+ 
+   preConfigure = ''
