@@ -1,34 +1,39 @@
-From: "lrittel" <lrittel@users.noreply.github.com>
+From: "rittelle" <33598633+rittelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyqt5: Add optional support for qtconnectivity
-Date: Sun, 19 Nov 2017 10:29:54 +0000
-Message-ID: <31819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyqt5: Add optional support for qtconnectivity
+Date: Sun, 19 Nov 2017 10:29:55 +0000
+Message-ID: <31819.patch.7fa3f8804f81@nixpkgs.nixlore.dev>
+In-Reply-To: <31819@nixpkgs.nixlore.dev>
+References: <31819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31819/commits/7fa3f8804f81c5cbf1e7f3158630a5c0bc85001d
 X-GitHub-Login: lrittel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PyQt5 is missing the generated wrappers for the QtConnectivity module, which I needed for a private project.
-The dependency is optional because most of the software using pyqt5 doesn't need the missing modules.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pyqt/5.x.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31819
-base-commit: daf8311ce1741dfc8b97d6d85b1d83e026549d6b
+diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+index 2db0c4412544..e0c3163429c3 100644
+--- a/pkgs/development/python-modules/pyqt/5.x.nix
++++ b/pkgs/development/python-modules/pyqt/5.x.nix
+@@ -1,6 +1,7 @@
+ { lib, fetchurl, pythonPackages, pkgconfig, makeWrapper, qmake
+ , lndir, qtbase, qtsvg, qtwebkit, qtwebengine, dbus_libs
+ , withWebSockets ? false, qtwebsockets
++, withConnectivity ? false, qtconnectivity
+ }:
+ 
+ let
+@@ -27,7 +28,7 @@ in buildPythonPackage {
+ 
+   buildInputs = [
+     lndir qtbase qtsvg qtwebkit qtwebengine dbus_libs
+-  ] ++ lib.optional withWebSockets qtwebsockets;
++  ] ++ lib.optional withWebSockets qtwebsockets ++ lib.optional withConnectivity qtconnectivity;
+ 
+   propagatedBuildInputs = [ sip ];
+ 
