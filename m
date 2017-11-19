@@ -1,30 +1,31 @@
-From: "Gregor Kleen" <pngwjpgh@users.noreply.github.com>
+From: "Kai Wohlfahrt" <kai.scorpio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Fix incorrect merge
-Date: Sun, 19 Nov 2017 16:26:43 +0000
-Message-ID: <31833.patch.79eebad05559@nixpkgs.nixlore.dev>
-In-Reply-To: <31833@nixpkgs.nixlore.dev>
-References: <31833@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] kerberos: explicitly install krb5Full.dev for tests
+Date: Sun, 19 Nov 2017 16:26:44 +0000
+Message-ID: <31832.patch.d752677b1b2b@nixpkgs.nixlore.dev>
+In-Reply-To: <31832@nixpkgs.nixlore.dev>
+References: <31832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31833/commits/79eebad05559adb9a4e7c3de73e3bcdad508729a
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31832/commits/d752677b1b2b8af93b1a6dc0532826aa29e1827f
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This contains all of the user binaries as of 13e6a5c.
 ---
- nixos/modules/security/acme.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/tests/kerberos/mit.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index eb705007d028..e430c2ddb903 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -212,7 +212,6 @@ in
-                 domain = if data.domain != null then data.domain else cert;
-                 cpath = lpath + optionalString (data.activationDelay != null) ".staging";
-                 lpath = "${cfg.directory}/${cert}";
--                cpath = "${cfg.directory}/${cert}";
-                 rights = if data.allowKeysForGroup then "750" else "700";
-                 cmdline = [ "-v" "-d" data.domain "--default_root" data.webroot "--valid_min" cfg.validMin ]
-                           ++ optionals (data.email != null) [ "--email" data.email ]
+diff --git a/nixos/tests/kerberos/mit.nix b/nixos/tests/kerberos/mit.nix
+index 6da3a384aa99..df13992a8360 100644
+--- a/nixos/tests/kerberos/mit.nix
++++ b/nixos/tests/kerberos/mit.nix
+@@ -21,6 +21,7 @@ import ../make-test.nix ({pkgs, ...}: {
+       };
+     };
+     users.extraUsers.alice = { isNormalUser = true; };
++    environment.systemPackages = [ pkgs.krb5Full.dev ];
+   };
+ 
+   testScript = ''
