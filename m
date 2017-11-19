@@ -1,20 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdcv: enable Darwin build
-Date: Sun, 19 Nov 2017 09:56:04 +0000
-Message-ID: <31803.r77638434@nixpkgs.nixlore.dev>
+Date: Sun, 19 Nov 2017 09:57:14 +0000
+Message-ID: <31803.r77638461@nixpkgs.nixlore.dev>
 In-Reply-To: <31803@nixpkgs.nixlore.dev>
 References: <31803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31803#pullrequestreview-77638434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31803#pullrequestreview-77638461
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
-error: undefined variable ‘sandbox’ at /Users/graham/nix-tests-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/31803/pkgs/development/interpreters/perl/default.nix:47:22
-(use ‘--show-trace’ to show detailed location information)
+-- Installing: /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2/share/locale
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2
+shrinking /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2/bin/sdcv
+gzipping man pages under /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2/share/man/
+stripping (with flags -S) in /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2/bin 
+patching script interpreter paths in /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2
+checking for references to /tmp/nix-build-sdcv-0.5.2.drv-0 in /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2...
+/nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2
 ```
