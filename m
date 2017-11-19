@@ -1,68 +1,59 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nix-bash-completions: init at 0.1
-Date: Sun, 19 Nov 2017 18:54:53 +0000
-Message-ID: <31836.patch.73fd717efcbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nix-bash-completions: 0.1 -> 0.2
+Date: Sun, 19 Nov 2017 18:54:54 +0000
+Message-ID: <31836.patch.f17e79104d8d@nixpkgs.nixlore.dev>
 In-Reply-To: <31836@nixpkgs.nixlore.dev>
 References: <31836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31836/commits/73fd717efcbed5dc5c53c721ccac722e6955d3bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31836/commits/f17e79104d8d38d53424117166948e8927c67afe
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bash completion for almost all nix* commands, including nix-1.12.
+Fix stray print debugging line which stopped the script from working.
 
-(cherry picked from commit 33ab98d684ae52393117f2746194e5e8481a9abd)
+(cherry picked from commit f8ca4db1b80437183db2bae121ae98020f48c6b0)
 ---
- pkgs/shells/nix-bash-completions/default.nix | 26 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/shells/nix-bash-completions/default.nix
+ pkgs/shells/nix-bash-completions/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/shells/nix-bash-completions/default.nix b/pkgs/shells/nix-bash-completions/default.nix
-new file mode 100644
-index 000000000000..e85a37fb0536
---- /dev/null
+index e85a37fb0536..cfe31e4c177c 100644
+--- a/pkgs/shells/nix-bash-completions/default.nix
 +++ b/pkgs/shells/nix-bash-completions/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  version = "0.1";
-+  name = "nix-bash-completions-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "hedning";
-+    repo = "nix-bash-completions";
-+    rev = "v${version}";
-+    sha256 = "1gb6fmnask1xmjv5j5x0jb505lyp0p4lx2kbibfnb2gi57wapxaz";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/share/bash-completion/completions
-+    cp _* $out/share/bash-completion/completions
-+  '';
-+
-+  meta = {
-+    homepage = http://github.com/hedning/nix-bash-completions;
-+    description = "Bash completions for Nix, NixOS, and NixOps";
-+    license = stdenv.lib.licenses.bsd3;
-+    platforms = stdenv.lib.platforms.all;
-+    maintainers = with stdenv.lib.maintainers; [ hedning ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f6c49a93a51..87c724e787b3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5231,6 +5231,8 @@ with pkgs;
+@@ -1,26 +1,26 @@
+ { stdenv, fetchFromGitHub }:
  
-   bash-completion = callPackage ../shells/bash-completion { };
+ stdenv.mkDerivation rec {
+-  version = "0.1";
++  version = "0.2";
+   name = "nix-bash-completions-${version}";
  
-+  nix-bash-completions = callPackage ../shells/nix-bash-completions { };
-+
-   dash = callPackage ../shells/dash { };
+   src = fetchFromGitHub {
+     owner = "hedning";
+     repo = "nix-bash-completions";
+     rev = "v${version}";
+-    sha256 = "1gb6fmnask1xmjv5j5x0jb505lyp0p4lx2kbibfnb2gi57wapxaz";
++    sha256 = "0clr3c0zf73pnabab4n5b5x8cd2yilksvvlp4i0rj0cfbr1pzxgr";
+   };
  
-   es = callPackage ../shells/es { };
+   installPhase = ''
+     mkdir -p $out/share/bash-completion/completions
+-    cp _* $out/share/bash-completion/completions
++    cp _nix $out/share/bash-completion/completions
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://github.com/hedning/nix-bash-completions;
+     description = "Bash completions for Nix, NixOS, and NixOps";
+-    license = stdenv.lib.licenses.bsd3;
+-    platforms = stdenv.lib.platforms.all;
+-    maintainers = with stdenv.lib.maintainers; [ hedning ];
++    license = licenses.bsd3;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ hedning ];
+   };
+ }
