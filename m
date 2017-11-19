@@ -1,25 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/system: make switch-to-configuration script pure
-Date: Sat, 18 Nov 2017 23:58:04 +0000
-Message-ID: <31805.rc151850977@nixpkgs.nixlore.dev>
-In-Reply-To: <31805.rc151849852@nixpkgs.nixlore.dev>
-References: <31805@nixpkgs.nixlore.dev> <31805.rc151849852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.cohttp: 0.99 => 1.0.0
+Date: Sun, 19 Nov 2017 00:12:57 +0000
+Message-ID: <31807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31805#discussion_r151850977
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31807
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-> @@ -65,7 +69,7 @@
->  sub getActiveUnits {
->      # FIXME: use D-Bus or whatever to query this, since parsing the
->      # output of list-units is likely to break.
-> -    my $lines = `LANG= systemctl list-units --full --no-legend`;
-> +    my $lines = `LANG= @systemd@/bin/systemctl list-units --full --no-legend`;
+###### Motivation for this change
 
-> Perhaps use /run/current-system/sw/bin/systemctl here.
+Version bump to official 1.0.0 release. 
 
-If doing that, please add a comment above that command line saying why.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31807
+base-commit: ac470a67f853eba337a16b838bcba90d0bcdb2b1
