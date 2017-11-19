@@ -1,22 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/system: make switch-to-configuration script pure
-Date: Sun, 19 Nov 2017 18:36:26 +0000
-Message-ID: <31805.rc151873374@nixpkgs.nixlore.dev>
-In-Reply-To: <31805.patch.2f6148c7433c@nixpkgs.nixlore.dev>
-References: <31805@nixpkgs.nixlore.dev> <31805.patch.2f6148c7433c@nixpkgs.nixlore.dev>
+Subject: Re: syncthing for multiple users
+Date: Sun, 19 Nov 2017 18:36:51 +0000
+Message-ID: <31826.c345539002@nixpkgs.nixlore.dev>
+In-Reply-To: <31826@nixpkgs.nixlore.dev>
+References: <31826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31805#discussion_r151873374
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31826#issuecomment-345539002
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-> @@ -0,0 +1,25 @@
-> +# Mutable users tests.
-> +
-> +import ./make-test.nix ({ pkgs, ...} : {
-> +  name = "mutable-users";
-
-Probably not the name you intended?
+`services.syncthing` configures a system-wide service, with a dedicated user and all the related options iff `config.services.systemService` is true. You can still run any number of syncthing services on any users by setting `services.syncthing = true` and then running `systemctl --user start synthing`.
