@@ -1,31 +1,22 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] otfcc: add ttuegel to maintainers
-Date: Sun, 19 Nov 2017 18:33:43 +0000
-Message-ID: <31835.patch.ffea7d8e9d9a@nixpkgs.nixlore.dev>
-In-Reply-To: <31835@nixpkgs.nixlore.dev>
-References: <31835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/system: make switch-to-configuration script pure
+Date: Sun, 19 Nov 2017 18:36:26 +0000
+Message-ID: <31805.rc151873374@nixpkgs.nixlore.dev>
+In-Reply-To: <31805.patch.2f6148c7433c@nixpkgs.nixlore.dev>
+References: <31805@nixpkgs.nixlore.dev> <31805.patch.2f6148c7433c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31835/commits/ffea7d8e9d9ab37c30b43de42077196e62c084bd
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31805#discussion_r151873374
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/otfcc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+> @@ -0,0 +1,25 @@
+> +# Mutable users tests.
+> +
+> +import ./make-test.nix ({ pkgs, ...} : {
+> +  name = "mutable-users";
 
-diff --git a/pkgs/tools/misc/otfcc/default.nix b/pkgs/tools/misc/otfcc/default.nix
-index d8345cddb368..1384e09410df 100644
---- a/pkgs/tools/misc/otfcc/default.nix
-+++ b/pkgs/tools/misc/otfcc/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     homepage = https://github.com/caryll/otfcc;
-     license = licenses.asl20;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ jfrankenau ];
-+    maintainers = with maintainers; [ jfrankenau ttuegel ];
-   };
- 
- }
+Probably not the name you intended?
