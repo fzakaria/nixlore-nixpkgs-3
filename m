@@ -1,30 +1,28 @@
-From: "Ruben Maher" <ruben@maher.fyi>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/matrix-synapse: remove unused log_file config
-Date: Sun, 19 Nov 2017 03:27:46 +0000
-Message-ID: <31812.patch.50777e5702dd@nixpkgs.nixlore.dev>
-In-Reply-To: <31812@nixpkgs.nixlore.dev>
-References: <31812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.24.1 -> 0.25.1
+Date: Sun, 19 Nov 2017 03:28:39 +0000
+Message-ID: <31811.r77632205@nixpkgs.nixlore.dev>
+In-Reply-To: <31811@nixpkgs.nixlore.dev>
+References: <31811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31812/commits/50777e5702dd8c8b962f973b02a62695d2fa20f4
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31811#pullrequestreview-77632205
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/matrix-synapse.nix | 1 -
- 1 file changed, 1 deletion(-)
+Success for system: x86_64-linux
 
-diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-index 9b25d2d15bcc..11463cf4500a 100644
---- a/nixos/modules/services/misc/matrix-synapse.nix
-+++ b/nixos/modules/services/misc/matrix-synapse.nix
-@@ -44,7 +44,6 @@ database: {
- }
- event_cache_size: "${cfg.event_cache_size}"
- verbose: ${cfg.verbose}
--log_file: "${cfg.dataDir}/homeserver.log"
- log_config: "${logConfigFile}"
- rc_messages_per_second: ${cfg.rc_messages_per_second}
- rc_message_burst_count: ${cfg.rc_message_burst_count}
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1
+stripping (with flags -S) in /nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1/lib  /nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1/bin 
+patching script interpreter paths in /nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1
+checking for references to /tmp/nix-build-matrix-synapse-0.25.1.drv-0 in /nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1...
+wrapping `/nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1/bin/hash_password'...
+wrapping `/nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1/bin/homeserver'...
+wrapping `/nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1/bin/register_new_matrix_user'...
+wrapping `/nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1/bin/synctl'...
+wrapping `/nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1/bin/synapse_port_db'...
+/nix/store/dwgxw9g8fq9q9nsbid1k7n8g5jzs4b07-matrix-synapse-0.25.1
+```
