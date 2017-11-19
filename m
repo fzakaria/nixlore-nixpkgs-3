@@ -1,21 +1,27 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python2nix: old/wrong/missing dependency?
-Date: Sun, 19 Nov 2017 17:43:37 +0000
-Message-ID: <30887.c345535233@nixpkgs.nixlore.dev>
-In-Reply-To: <30887@nixpkgs.nixlore.dev>
-References: <30887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pykde4: init at 4.14.3
+Date: Sun, 19 Nov 2017 18:26:56 +0000
+Message-ID: <30985.rc151873089@nixpkgs.nixlore.dev>
+In-Reply-To: <30985.patch.53a130dd0673@nixpkgs.nixlore.dev>
+References: <30985@nixpkgs.nixlore.dev> <30985.patch.53a130dd0673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30887#issuecomment-345535233
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30985#discussion_r151873089
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the source repo:
+> diff --git a/pkgs/development/python-modules/pykde4/default.nix b/pkgs/development/python-modules/pykde4/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  propagatedBuildInputs = [ pyqt4 ];
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with stdenv.lib; {
+> +    platforms = platforms.linux;
+> +    description = "Python bindings for KDE";
+> +    license = "GPL";
 
-> Tested only with pip==1.5.6.
-
-This version dependency on a 3.5 year old `pip` is the cause of the issue, and the [breaking change](https://github.com/pypa/pip/commit/767d11e49cb916e2d4637421d524efcb8d02ae8d) happened just a few months after that release.
-
-This bug and its fix should be tracked in the upstream package. The package will likely remain broken until an upstream fix is made. In the mean time, the nixpkgs manual lists a few [alternate options](https://nixos.org/nixpkgs/manual/#tools).
+Could we use a license or licenses from `lib.licenses`? `"GPL"` is ambiguous.
