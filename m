@@ -1,15 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixcloud.email:_a_simple_yet_powerful_abstracti?= =?utf-8?q?on_for_a_basic_mailser=E2=80=A6?=
-Date: Sun, 19 Nov 2017 11:27:20 +0000
-Message-ID: <29366.c345509519@nixpkgs.nixlore.dev>
-In-Reply-To: <29366@nixpkgs.nixlore.dev>
-References: <29366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: declarative users & databases
+Date: Sun, 19 Nov 2017 15:26:02 +0000
+Message-ID: <29387.c345524812@nixpkgs.nixlore.dev>
+In-Reply-To: <29387@nixpkgs.nixlore.dev>
+References: <29387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29366#issuecomment-345509519
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29387#issuecomment-345524812
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-raymond `nixcloud.email` is now finally released, have a look at https://github.com/nixcloud/nixcloud-webservices and https://lastlog.de/blog/posts/nixcloud-webservices.html
+@ravloony thank you! Yes, looks like a good fit. And more usage examples in NixOS services apart from [mysql-backup](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/backup/mysql-backup.nix#L87) will probably help more people discovering and adopting this. 😄
