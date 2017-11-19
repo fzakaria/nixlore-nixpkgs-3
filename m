@@ -1,17 +1,23 @@
-From: "octalsrc" <octalsrc@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Laptop won't suspend, just locks up
-Date: Sun, 19 Nov 2017 21:32:38 +0000
-Message-ID: <31831.c345551434@nixpkgs.nixlore.dev>
-In-Reply-To: <31831@nixpkgs.nixlore.dev>
-References: <31831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firewall: fix rpfilter blocking dhcp offers when no ip was bound yet
+Date: Sun, 19 Nov 2017 21:36:57 +0000
+Message-ID: <31839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31831#issuecomment-345551434
-X-GitHub-Login: octalsrc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31839
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this same problem with a Dell laptop I've been using for a year, but for me it is rare (about 19/20 times closing the lid successfully suspends) so I haven't gotten around to hunting for solutions.
+When first bringing up an interface, the DHCP server's offer gets dropped by our firewall because of rpfilter.
 
-I've only ever run NixOS on it, so I can't be sure it's an OS problem rather than a hardware problem.
+Basically no packets will ever match for reverse-path as we don't have an IP address yet, hence nothing would route back through the interface. 
+
+`dhcpcd` then after 10 seconds switches to auto-configuration (APIPA) giving the interface a `169.254.*.*` address. It then retries a dhcp request. Only now the OFFER does pass the rpfilter.
+
+This change fixes the initial drops and allows us to gain a proper ip address almost instantly
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31839
+base-commit: 944f35741cc6c38d1f9c1fcd71bbeec745d43f0c
