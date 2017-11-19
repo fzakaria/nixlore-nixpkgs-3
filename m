@@ -1,32 +1,68 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Backport nix-bash-completions
-Date: Sun, 19 Nov 2017 18:54:52 +0000
-Message-ID: <31836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nix-bash-completions: init at 0.1
+Date: Sun, 19 Nov 2017 18:54:53 +0000
+Message-ID: <31836.patch.73fd717efcbe@nixpkgs.nixlore.dev>
+In-Reply-To: <31836@nixpkgs.nixlore.dev>
+References: <31836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31836/commits/73fd717efcbed5dc5c53c721ccac722e6955d3bb
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-nix-bash-completions is awesome and we need it in NixOS 17.09!
+Bash completion for almost all nix* commands, including nix-1.12.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 33ab98d684ae52393117f2746194e5e8481a9abd)
 ---
+ pkgs/shells/nix-bash-completions/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/shells/nix-bash-completions/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31836
-base-commit: 3c516209012a345ce06adbab20233d573562b168
+diff --git a/pkgs/shells/nix-bash-completions/default.nix b/pkgs/shells/nix-bash-completions/default.nix
+new file mode 100644
+index 000000000000..e85a37fb0536
+--- /dev/null
++++ b/pkgs/shells/nix-bash-completions/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  version = "0.1";
++  name = "nix-bash-completions-${version}";
++
++  src = fetchFromGitHub {
++    owner = "hedning";
++    repo = "nix-bash-completions";
++    rev = "v${version}";
++    sha256 = "1gb6fmnask1xmjv5j5x0jb505lyp0p4lx2kbibfnb2gi57wapxaz";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/bash-completion/completions
++    cp _* $out/share/bash-completion/completions
++  '';
++
++  meta = {
++    homepage = http://github.com/hedning/nix-bash-completions;
++    description = "Bash completions for Nix, NixOS, and NixOps";
++    license = stdenv.lib.licenses.bsd3;
++    platforms = stdenv.lib.platforms.all;
++    maintainers = with stdenv.lib.maintainers; [ hedning ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9f6c49a93a51..87c724e787b3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5231,6 +5231,8 @@ with pkgs;
+ 
+   bash-completion = callPackage ../shells/bash-completion { };
+ 
++  nix-bash-completions = callPackage ../shells/nix-bash-completions { };
++
+   dash = callPackage ../shells/dash { };
+ 
+   es = callPackage ../shells/es { };
