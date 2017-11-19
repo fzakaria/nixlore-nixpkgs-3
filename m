@@ -1,15 +1,18 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/system: make switch-to-configuration script pure
-Date: Sun, 19 Nov 2017 14:31:27 +0000
-Message-ID: <31805.c345521016@nixpkgs.nixlore.dev>
-In-Reply-To: <31805@nixpkgs.nixlore.dev>
-References: <31805@nixpkgs.nixlore.dev>
+Subject: syncthing for multiple users
+Date: Sun, 19 Nov 2017 14:36:40 +0000
+Message-ID: <31826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31805#issuecomment-345521016
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31826
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please take another look.
+`config.services.syncthing` allows configuring only one syncthing service. However, multiple users should be configured as separate processes according to syncthing documentation: https://docs.syncthing.net/users/faq.html#how-do-i-configure-multiple-users-on-a-single-machine
+
+It would be nice if `config.services.syncthing` would be converted to a list of syncthing definitions, or whatever is the best way to support multiple syncthing instances.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31826
