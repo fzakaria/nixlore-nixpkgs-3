@@ -1,63 +1,25 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.pybfd: support split libbfd and libopcodes
-Date: Sun, 19 Nov 2017 08:49:54 +0000
-Message-ID: <31818.patch.130bf93bb42d@nixpkgs.nixlore.dev>
-In-Reply-To: <31818@nixpkgs.nixlore.dev>
-References: <31818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/system: make switch-to-configuration script pure
+Date: Sun, 19 Nov 2017 08:55:16 +0000
+Message-ID: <31805.rc151858566@nixpkgs.nixlore.dev>
+In-Reply-To: <31805.rc151849852@nixpkgs.nixlore.dev>
+References: <31805@nixpkgs.nixlore.dev> <31805.rc151849852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31818/commits/130bf93bb42d97198703049ef66e2c78f6d48aea
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31805#discussion_r151858566
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #30484 (f8741c38cd546e3ff18ce9d708de14ff2aae68ab) has split libbfd and
-libopcodes from binutils and gdb.  The original pybfd setup.py is completely
-unsuitable to handle that.  This commit replaces the original source with a fork
-with a patched setup.py.
----
- .../python-modules/pybfd/default.nix          | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -65,7 +69,7 @@
+>  sub getActiveUnits {
+>      # FIXME: use D-Bus or whatever to query this, since parsing the
+>      # output of list-units is likely to break.
+> -    my $lines = `LANG= systemctl list-units --full --no-legend`;
+> +    my $lines = `LANG= @systemd@/bin/systemctl list-units --full --no-legend`;
 
-diff --git a/pkgs/development/python-modules/pybfd/default.nix b/pkgs/development/python-modules/pybfd/default.nix
-index 12f704d80374..ee1a79955740 100644
---- a/pkgs/development/python-modules/pybfd/default.nix
-+++ b/pkgs/development/python-modules/pybfd/default.nix
-@@ -1,25 +1,27 @@
--{ lib, buildPythonPackage, isPyPy, isPy3k, fetchurl, gdb, libbfd }:
-+{ lib, fetchFromGitHub, buildPythonPackage, isPyPy, isPy3k, libbfd, libopcodes }:
- 
- buildPythonPackage rec {
-   name = "pybfd-0.1.1";
- 
-   disabled = isPyPy || isPy3k;
- 
--  src = fetchurl {
--    url = "mirror://pypi/p/pybfd/${name}.tar.gz";
--    sha256 = "d99b32ad077e704ddddc0b488c83cae851c14919e5cbc51715d00464a1932df4";
-+  src = fetchFromGitHub {
-+    owner = "orivej";
-+    repo = "pybfd";
-+    rev = "a2c3a7b94a3c9f7a353b863f69a79174c6a41ebe";
-+    sha256 = "0wrz234dz25hs0ajzcz5w8lzc1yzf64wqa8fj01hhr4yy23vjkcr";
-   };
- 
--  preConfigure = ''
--    substituteInPlace setup.py \
--      --replace '"/usr/include"' '"${gdb}/include"' \
--      --replace '"/usr/lib"' '"${libbfd}/lib"'
--  '';
-+  LIBBFD_INCLUDE_DIR = "${libbfd.dev}/include";
-+  LIBBFD_LIBRARY = "${libbfd}/lib/libbfd.so";
-+  LIBOPCODES_INCLUDE_DIR = "${libopcodes.dev}/include";
-+  LIBOPCODES_LIBRARY = "${libopcodes}/lib/libopcodes.so";
- 
-   meta = {
-     homepage = https://github.com/Groundworkstech/pybfd;
-     description = "A Python interface to the GNU Binary File Descriptor (BFD) library";
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ orivej ];
-   };
- }
+AFAICT all of them (except one `systemd-escape` call, which presumably doesn't need to contact the daemon anyway) are run for the purposes of talking to the upgraded systemd, so those ones should be correct.
+
+Although, at that point the activation script has been run and changed `/run/current-system` to point to the new system (incl. the new systemd), so theoretically it would still work. But sounds somewhat magical to me.
