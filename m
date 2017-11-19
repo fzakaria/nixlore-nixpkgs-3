@@ -1,33 +1,37 @@
-From: "Pierre Chevalier" <pierrechevalier83@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gdm: remove old workaround for conflicts with getty
-Date: Sun, 19 Nov 2017 11:00:29 +0000
-Message-ID: <31820.patch.69aefc8545d8@nixpkgs.nixlore.dev>
-In-Reply-To: <31820@nixpkgs.nixlore.dev>
-References: <31820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stellarium: 0.15.0 -> 0.16.1
+Date: Sun, 19 Nov 2017 11:06:26 +0000
+Message-ID: <31821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31820/commits/69aefc8545d8776edb1efd05ab983941a01ba9eb
-X-GitHub-Login: pierrechevalier83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31821
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- There used to be a conflict between gdm and getty both trying to
-  access tty1
-- This conflict was fixed by running gdm on tty7 instead
----
- nixos/modules/services/x11/display-managers/gdm.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 45a67ac040b8..07642a8b13db 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -122,7 +122,6 @@ in
-       "rc-local.service"
-       "systemd-machined.service"
-       "systemd-user-sessions.service"
--      "getty@tty1.service"
-     ];
- 
-     systemd.services.display-manager.serviceConfig = {
+The 0.16-releases contain several useful new features:
+https://launchpad.net/stellarium/0.16/0.16.1
+
+I also added myself as maintainer to have more people available if the
+package breaks a release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31821
+base-commit: daf8311ce1741dfc8b97d6d85b1d83e026549d6b
