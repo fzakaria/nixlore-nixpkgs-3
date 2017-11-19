@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdcv: enable Darwin build
-Date: Sun, 19 Nov 2017 09:57:14 +0000
-Message-ID: <31803.r77638461@nixpkgs.nixlore.dev>
-In-Reply-To: <31803@nixpkgs.nixlore.dev>
-References: <31803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Glusterfs 3.12.3
+Date: Sun, 19 Nov 2017 10:02:54 +0000
+Message-ID: <31782.c345505120@nixpkgs.nixlore.dev>
+In-Reply-To: <31782@nixpkgs.nixlore.dev>
+References: <31782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31803#pullrequestreview-77638461
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31782#issuecomment-345505120
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
-
-```
--- Installing: /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2/share/locale
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2
-shrinking /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2/bin/sdcv
-gzipping man pages under /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2/share/man/
-stripping (with flags -S) in /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2/bin 
-patching script interpreter paths in /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2
-checking for references to /tmp/nix-build-sdcv-0.5.2.drv-0 in /nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2...
-/nix/store/870nd312a03li137230cmmrc5az2sc2s-sdcv-0.5.2
-```
+is it really necessary to include a commit which does a version bump to `3.12.2` if the version will be changed to `3.12.3` in the same branch?
