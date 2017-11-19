@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: pptp in NetworkManager requires kernel module nf_conntrack_pptp, which is not present by default
-Date: Sun, 19 Nov 2017 00:12:45 +0000
-Message-ID: <30756.c345481372@nixpkgs.nixlore.dev>
-In-Reply-To: <30756@nixpkgs.nixlore.dev>
-References: <30756@nixpkgs.nixlore.dev>
+Subject: Re: Release quality 17.09
+Date: Sun, 19 Nov 2017 12:43:21 +0000
+Message-ID: <31045.c345513710@nixpkgs.nixlore.dev>
+In-Reply-To: <31045@nixpkgs.nixlore.dev>
+References: <31045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30756#issuecomment-345481372
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31045#issuecomment-345513710
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FlorentBecker Can you check if applying [this patch](https://github.com/flokli/nixpkgs/commit/network-manager-pptp) works for you?
+As noted, this isn't an appropriate way to engage with the NixOS community. I invite you to not participate in communities you think are full of liars and incompetent people. Maybe a different distribution has more competent members that will leave you satisfied.
