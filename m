@@ -1,40 +1,35 @@
-From: "Kai Harries" <kai.harries@gmail.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notmuch: 0.25 -> 0.25.2
-Date: Sun, 19 Nov 2017 15:25:06 +0000
-Message-ID: <31829.patch.5654297a7b04@nixpkgs.nixlore.dev>
-In-Reply-To: <31829@nixpkgs.nixlore.dev>
-References: <31829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minikube: Add vmnet as buildInput on darwin
+Date: Sun, 19 Nov 2017 15:32:28 +0000
+Message-ID: <31830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31829/commits/5654297a7b04e2a6b5689021b23bac7ad17baae7
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31830
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/notmuch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This should fix https://github.com/NixOS/nixpkgs/issues/30133.
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index 93d180a327b7..6d268f69a7ce 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -12,7 +12,7 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "0.25";
-+  version = "0.25.2";
-   name = "notmuch-${version}";
- 
-   passthru = {
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://notmuchmail.org/releases/${name}.tar.gz";
--    sha256 = "02z6d87ip1hkipz8d7w0sfklg8dd5fd5vlgp768640ixg0gqvlk5";
-+    sha256 = "0ai6vbs9wzwfz7jcphgqsqpcbq137l34xhmcli4h5c8n82fvmdp4";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Motivation for this change
+
+Just upgraded minikube on my darwin box and ran into #30133. When comparing to the xhyve derivation I found that the build input vmnet was not declared and gave it a shot. This did the trick for me and allowed me be build the current minikube on my darwin box.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS (`nix-build -A minikube --argstr system x86_64-linux`, did only fetch binaries)
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files `result-bin/bin/minikube`
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31830
+base-commit: cfd3e8f48f2e846cc07470b82fbba004fa16be82
