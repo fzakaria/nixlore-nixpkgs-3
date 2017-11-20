@@ -1,60 +1,81 @@
 From: "Yuri Aisaka" <yuri.aisaka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] use buildPythonApplication instead of buildPythonPackage
-Date: Mon, 20 Nov 2017 22:58:29 +0000
-Message-ID: <31879.patch.be0962d92f30@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] move from development/python-modules to development/tools/analysis
+Date: Mon, 20 Nov 2017 22:58:30 +0000
+Message-ID: <31879.patch.26715fe75a46@nixpkgs.nixlore.dev>
 In-Reply-To: <31879@nixpkgs.nixlore.dev>
 References: <31879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31879/commits/be0962d92f30ad10c5fa5a15ed47cb17e2a1b18d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31879/commits/26715fe75a46527fecb8e0073c465609c50404aa
 X-GitHub-Login: yuriaisaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/autoflake/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix                       | 2 ++
- pkgs/top-level/python-packages.nix                    | 2 --
- 3 files changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/autoflake/default.nix      | 24 -------------------
+ .../tools/analysis/autoflake/default.nix      | 24 +++++++++++++++++++
+ 2 files changed, 24 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/autoflake/default.nix
+ create mode 100644 pkgs/development/tools/analysis/autoflake/default.nix
 
 diff --git a/pkgs/development/python-modules/autoflake/default.nix b/pkgs/development/python-modules/autoflake/default.nix
-index 706479df142c..9522b1cf6b74 100644
+deleted file mode 100644
+index 9522b1cf6b74..000000000000
 --- a/pkgs/development/python-modules/autoflake/default.nix
-+++ b/pkgs/development/python-modules/autoflake/default.nix
-@@ -1,6 +1,7 @@
--{ stdenv, buildPythonPackage, fetchPypi, pyflakes }:
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ stdenv, python3Packages }:
+-
+-with python3Packages;
+-buildPythonApplication rec {
+-  pname = "autoflake";
+-  version = "1.0";
+-  name = "${pname}-${version}";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "12k4v8w7awqp83j727y0iwcbjqj3ccvbai7c9m0wgbmq5xkvav8a";
+-  };
+-
+-  propagatedBuildInputs = [ pyflakes ];
+-
+-  doCheck = true;
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://github.com/myint/autoflake;
+-    description = "A simple program which removes unused imports and unused variables as reported by pyflakes";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ yuriaisaka ];
+-  };
+-}
+diff --git a/pkgs/development/tools/analysis/autoflake/default.nix b/pkgs/development/tools/analysis/autoflake/default.nix
+new file mode 100644
+index 000000000000..9522b1cf6b74
+--- /dev/null
++++ b/pkgs/development/tools/analysis/autoflake/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv, python3Packages }:
- 
--buildPythonPackage rec {
++
 +with python3Packages;
 +buildPythonApplication rec {
-   pname = "autoflake";
-   version = "1.0";
-   name = "${pname}-${version}";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 793f3889c7ff..807a66ba9ae2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -511,6 +511,8 @@ with pkgs;
-     python3Packages = python34Packages;
-   };
- 
-+  autoflake = callPackage ../development/python-modules/autoflake { };
++  pname = "autoflake";
++  version = "1.0";
++  name = "${pname}-${version}";
 +
-   avfs = callPackage ../tools/filesystems/avfs { };
- 
-   awscli = pythonPackages.callPackage ../tools/admin/awscli { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d381b7d0ab87..f5f878e6973f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -661,8 +661,6 @@ in {
-     };
-   };
- 
--  autoflake = callPackage ../development/python-modules/autoflake { };
--
-   autopep8 = callPackage ../development/python-modules/autopep8 { };
- 
-   av = buildPythonPackage rec {
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "12k4v8w7awqp83j727y0iwcbjqj3ccvbai7c9m0wgbmq5xkvav8a";
++  };
++
++  propagatedBuildInputs = [ pyflakes ];
++
++  doCheck = true;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/myint/autoflake;
++    description = "A simple program which removes unused imports and unused variables as reported by pyflakes";
++    license = licenses.mit;
++    maintainers = with maintainers; [ yuriaisaka ];
++  };
++}
