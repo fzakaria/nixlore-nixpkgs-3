@@ -1,67 +1,44 @@
-From: =?utf-8?q?Katona_L=C3=A1szl=C3=B3?= <muoniurn@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] jmol: init at 14.25.2
-Date: Mon, 20 Nov 2017 22:34:11 +0000
-Message-ID: <31876.patch.fe9892dc562b@nixpkgs.nixlore.dev>
-In-Reply-To: <31876@nixpkgs.nixlore.dev>
-References: <31876@nixpkgs.nixlore.dev>
+Subject: Re: How to enable enableOfficialBranding on Firefox?
+Date: Mon, 20 Nov 2017 22:40:18 +0000
+Message-ID: <31843.c345855810@nixpkgs.nixlore.dev>
+In-Reply-To: <31843@nixpkgs.nixlore.dev>
+References: <31843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31876/commits/fe9892dc562beef4e848cc7290f8aa5bc4df52c7
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-345855810
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/chemistry/jmol/default.nix        | 42 +++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/applications/science/chemistry/jmol/default.nix
+>> have a disavowed derivation that just patches it to swap in the illegal logo
+>I am not sure using copyrighted/trademarked material that way is permissible any more than using it directly.
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-new file mode 100644
-index 000000000000..15f7ef303a98
---- /dev/null
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, fetchurl, makeDesktopItem, jre }:
-+
-+with stdenv.lib;
-+
-+let
-+  ver_maj = "14.25";
-+  ver_min = "2";
-+
-+  desktopItem = makeDesktopItem {
-+    name = "jmol";
-+    exec = "jmol";
-+    desktopName = "JMol";
-+    genericName = "Molecular Modeler";
-+    mimeType = "chemical/x-pdb;chemical/x-mdl-molfile;chemical/x-mol2;chemical/seq-aa-fasta;chemical/seq-na-fasta;chemical/x-xyz;chemical/x-mdl-sdf;";
-+    categories = "Graphics;Education;Science;Chemistry;";
-+  };
-+in
-+stdenv.mkDerivation {
-+  name = "jmol-${ver_maj}";
-+  src = fetchurl {
-+    url = "https://sourceforge.net/projects/jmol/files/Jmol/Version%2014.25/Jmol%2014.25.2/Jmol-14.25.2-binary.tar.gz/download";
-+    sha256 = "36ba458ecb5b6068ea25c9482d673c78723ceb413a38571f2da3ac6af3cd1e3b";
-+    name = "jmol.tar.gz";
-+  };
-+
-+  patchPhase = ''
-+    sed -i -e "4s:.*:command=${jre}/bin/java:" -e "10s:.*:jarpath=$out/share/Jmol.jar:" -e "11,21d" jmol
-+  '';
-+
-+  installPhase = ''
-+    mkdir $out $out/bin $out/share
-+    cp jmol $out/bin
-+    cp -r *.jar ${desktopItem}/share/applications $out/share
-+  '';
-+
-+  meta = {
-+    description = "A free, open source molecule viewer";
-+    homepage = http://jmol.sourceforge.net;
-+    license = licenses.lgpl2;
-+    maintainers = with maintainers; [ mounium ];
-+  };
-+}
+It all depends on the specific license. 
+
+Copyright-wise you can get the logos from Mozilla website under a CC
+license, which allows private modifications. Trademark-wise, Mozilla has
+requirements about the public display and distribution of material with
+these logos. Well, I guess misleading users into accidentally locally
+recombining the official logos with something is at least impolite to
+your users, and probably would lead to well-founded protests from
+Mozilla. 
+
+As Mozilla claims to allow arbitrary private modification and only
+control public distribution of the branded builds, it is likely that 
+a script that has to be obtained from its own repo and that asks to
+specify the source of logos explicitly will not be violating anything,
+as Mozilla did not want to write a forbid-everything license.
+
+But, anyway: if you want official branding, why not use firefox-bin 
+which is produced by patching the library paths into the official
+Mozilla binary releases?
+
+>We can either follow Debianʼs precedent and use the official branding, or, if we want to be 100% sure, contact Mozilla. 
+
+Debian discussed their build system and patching/backporting practices
+with Mozilla. In details. The first time they actually didn't reach 
+complete agreement and called their build Iceweasel (Debian backports
+patches, so their browser doesn't correspond to any version released by
+Mozilla).
