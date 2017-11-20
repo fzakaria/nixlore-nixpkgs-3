@@ -1,33 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Iosevka: build from source, custom font sets
-Date: Mon, 20 Nov 2017 17:15:09 +0000
-Message-ID: <31835.c345763974@nixpkgs.nixlore.dev>
-In-Reply-To: <31835@nixpkgs.nixlore.dev>
-References: <31835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Weston: 1.12.0 -> 3.0.0; wayland: 1.12.0 -> 1.14.0
+Date: Mon, 20 Nov 2017 17:22:55 +0000
+Message-ID: <31868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31835#issuecomment-345763974
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31868
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will post a detail link for all but the overarching one. If one fails
-though, it doesn’t attempt the remainder (as it is now. I could change
-this) and the ones run with a prior version of the checker.
-On Mon 20. Nov 2017 at 12:08, Thomas Tuegel <notifications@github.com>
-wrote:
+###### Motivation for this change
 
-> @grahamc <https://github.com/grahamc> Thanks! Any idea why the "Details"
-> link only appears sometimes?
->
-> —
-> You are receiving this because you were mentioned.
->
->
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/31835#issuecomment-345759653>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAErrAbnO2F7S18gzZ8RbuWoTZ_n2TdQks5s4bIegaJpZM4Qje6H>
-> .
->
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31868
+base-commit: ab0d141f44715d83a1527829473fe9e5c3b6e5db
