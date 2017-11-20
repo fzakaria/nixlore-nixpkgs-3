@@ -1,23 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to enable enableOfficialBranding on Firefox?
-Date: Mon, 20 Nov 2017 21:58:51 +0000
-Message-ID: <31843.c345845587@nixpkgs.nixlore.dev>
-In-Reply-To: <31843@nixpkgs.nixlore.dev>
-References: <31843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add texmacsDarwin
+Date: Mon, 20 Nov 2017 22:34:07 +0000
+Message-ID: <31875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-345845587
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31875
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the idea is that getting that icon is either costly (so you know you did it the unofficial way), or goes via Mozilla-approved channel
+###### Motivation for this change
 
-I would not say the option is there for you. It is there for packagersʼ convenience, so that they do not have to patch the branding out. Only Mozilla or people following the terms are supposed to use it. 
+`texmacs` currently won't build on darwin. Because it requires a lot of different dependencies and steps, I thought it would be better to split it up this way into two packages. I tried to modify the original `texmacs` package only by pulling out common things, so hopefully it isn't affected at all.
 
-> have a disavowed derivation that just patches it to swap in the illegal logo
+I also want to note here that I used version 1.99.4 and not the latest 1.99.5 because 1.99.5 contains a bug that causes lots of segfaults on darwin.
 
-I am not sure using copyrighted/trademarked material that way is permissible any more than using it directly.
+###### Things done
 
-We can either follow Debianʼs precedent and use the official branding, or, if we want to be 100% sure, contact Mozilla.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31875
+base-commit: 678211bb37821597a8c4426664cbe3bc821ac70e
