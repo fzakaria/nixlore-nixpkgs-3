@@ -1,35 +1,44 @@
-From: "Pierre Chevalier" <pierrechevalier83@gmail.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gdm: remove old workaround for conflicts with getty
-Date: Mon, 20 Nov 2017 21:50:56 +0000
-Message-ID: <31873.patch.52e17a43195c@nixpkgs.nixlore.dev>
-In-Reply-To: <31873@nixpkgs.nixlore.dev>
-References: <31873@nixpkgs.nixlore.dev>
+Subject: Rustc will not be able to discover gfortran libraries
+Date: Mon, 20 Nov 2017 21:55:16 +0000
+Message-ID: <31874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31873/commits/52e17a43195cae85617d66794d46b94f788a3c32
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31874
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- There used to be a conflict between gdm and getty both trying to
-  access tty1
-- This conflict was fixed by running gdm on tty7 instead
+## Issue description
 
-(cherry picked from commit c46d4dab967572be809f302aef36ed07d4976492)
+Compiling a Rust project which depends on `gfortran` libraries will never succeed.
+
+### Steps to reproduce
+
+```
+$ nix-shell -p liblapack gfortran rustc cargo
+$ which cc
+/nix/store/bgh38jiagzdyqyf72vr6f150q7lzj3yg-gfortran-wrapper-6.4.0/bin/cc
+$ cargo run --release
+...
+error: linking with `/nix/store/yjh21h38fmw3i4h2b5r557p4ggbvrd0v-gcc-wrapper-6.4.0/bin/cc` failed: exit code: 1
+...
+  = note: /nix/store/yha4q7zgm6y0ci0b57a8hbmzwyvv1w44-binutils-2.28.1/bin/ld: cannot find -lgfortran
+          collect2: error: ld returned 1 exit status
+```
+
+Note how cargo/rustc still use the gcc-wrapper cc, rather than gfortran cc, which is the secret sauce for making the gfortran libraries linkable-to.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.12.14, NixOS, 18.03pre120270.2d2f5e1c4d (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-18.03pre120787.36575de5fc"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
 ---
- nixos/modules/services/x11/display-managers/gdm.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 45a67ac040b8..07642a8b13db 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -122,7 +122,6 @@ in
-       "rc-local.service"
-       "systemd-machined.service"
-       "systemd-user-sessions.service"
--      "getty@tty1.service"
-     ];
- 
-     systemd.services.display-manager.serviceConfig = {
+GitHub: https://github.com/NixOS/nixpkgs/issues/31874
