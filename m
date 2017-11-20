@@ -1,12 +1,12 @@
 From: "Matan Shenhav" <matan@fluxcraft.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nodePackages.configurable-http-proxy: init at 3.1.1
-Date: Mon, 20 Nov 2017 19:27:31 +0000
-Message-ID: <31871.patch.5bdc4711074a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nodePackages.less: init at 2.7.3
+Date: Mon, 20 Nov 2017 19:27:32 +0000
+Message-ID: <31871.patch.845071c578fa@nixpkgs.nixlore.dev>
 In-Reply-To: <31871@nixpkgs.nixlore.dev>
 References: <31871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31871/commits/5bdc4711074a28c80b2cdddcac31d25645e473c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31871/commits/845071c578faa35b1be75b6d64c6ec141b5b26ff
 X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,191 +14,286 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../node-packages/node-packages-v6.json       |   1 +
- .../node-packages/node-packages-v6.nix        | 141 +++++++++++++-----
- 2 files changed, 106 insertions(+), 36 deletions(-)
+ .../node-packages/node-packages-v6.nix        | 222 ++++++++++++------
+ 2 files changed, 151 insertions(+), 72 deletions(-)
 
 diff --git a/pkgs/development/node-packages/node-packages-v6.json b/pkgs/development/node-packages/node-packages-v6.json
-index 431d8b8c9f3a..334487205e62 100644
+index 334487205e62..36a0e459062e 100644
 --- a/pkgs/development/node-packages/node-packages-v6.json
 +++ b/pkgs/development/node-packages/node-packages-v6.json
-@@ -9,6 +9,7 @@
- , "clean-css"
- , "coffee-script"
- , "coinmon"
-+, "configurable-http-proxy"
- , "cordova"
- , "csslint"
- , "dat"
+@@ -50,6 +50,7 @@
+ , "karma"
+ , { "kibana-authentication-proxy": "git://github.com/fangli/kibana-authentication-proxy.git" }
+ , "lerna"
++, "less"
+ , "lcov-result-merger"
+ , "livedown"
+ , "live-server"
 diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
-index ea96d7f911b1..3fddf051b221 100644
+index 3fddf051b221..3540308fe6e8 100644
 --- a/pkgs/development/node-packages/node-packages-v6.nix
 +++ b/pkgs/development/node-packages/node-packages-v6.nix
-@@ -6493,6 +6493,78 @@ let
-         sha1 = "e667783d92e89dbd342818b5230b9d62a672ad18";
+@@ -18423,6 +18423,78 @@ let
+         sha1 = "f012ccb8415b7096fc2daa1054c3d72389594c73";
        };
      };
-+    "http-proxy-1.16.2" = {
-+      name = "http-proxy";
-+      packageName = "http-proxy";
-+      version = "1.16.2";
++    "image-size-0.5.5" = {
++      name = "image-size";
++      packageName = "image-size";
++      version = "0.5.5";
 +      src = fetchurl {
-+        url = "https://registry.npmjs.org/http-proxy/-/http-proxy-1.16.2.tgz";
-+        sha1 = "06dff292952bf64dbe8471fa9df73066d4f37742";
++        url = "https://registry.npmjs.org/image-size/-/image-size-0.5.5.tgz";
++        sha1 = "09dfd4ab9d20e29eb1c3e80b8990378df9e3cb9c";
 +      };
 +    };
-+    "lynx-0.2.0" = {
-+      name = "lynx";
-+      packageName = "lynx";
++    "request-2.81.0" = {
++      name = "request";
++      packageName = "request";
++      version = "2.81.0";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/request/-/request-2.81.0.tgz";
++        sha1 = "c6928946a0e06c5f8d6f8a9333469ffda46298a0";
++      };
++    };
++    "har-validator-4.2.1" = {
++      name = "har-validator";
++      packageName = "har-validator";
++      version = "4.2.1";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/har-validator/-/har-validator-4.2.1.tgz";
++        sha1 = "33481d0f1bbff600dd203d75812a6a5fba002e2a";
++      };
++    };
++    "performance-now-0.2.0" = {
++      name = "performance-now";
++      packageName = "performance-now";
 +      version = "0.2.0";
 +      src = fetchurl {
-+        url = "https://registry.npmjs.org/lynx/-/lynx-0.2.0.tgz";
-+        sha1 = "79e6674530da4183e87953bd686171e070da50b9";
++        url = "https://registry.npmjs.org/performance-now/-/performance-now-0.2.0.tgz";
++        sha1 = "33ef30c5c77d4ea21c5a53869d91b56d8f2555e5";
 +      };
 +    };
-+    "strftime-0.10.0" = {
-+      name = "strftime";
-+      packageName = "strftime";
-+      version = "0.10.0";
++    "qs-6.4.0" = {
++      name = "qs";
++      packageName = "qs";
++      version = "6.4.0";
 +      src = fetchurl {
-+        url = "https://registry.npmjs.org/strftime/-/strftime-0.10.0.tgz";
-+        sha1 = "b3f0fa419295202a5a289f6d6be9f4909a617193";
++        url = "https://registry.npmjs.org/qs/-/qs-6.4.0.tgz";
++        sha1 = "13e26d28ad6b0ffaa91312cd3bf708ed351e7233";
 +      };
 +    };
-+    "winston-2.4.0" = {
-+      name = "winston";
-+      packageName = "winston";
-+      version = "2.4.0";
++    "ajv-4.11.8" = {
++      name = "ajv";
++      packageName = "ajv";
++      version = "4.11.8";
 +      src = fetchurl {
-+        url = "https://registry.npmjs.org/winston/-/winston-2.4.0.tgz";
-+        sha1 = "808050b93d52661ed9fb6c26b3f0c826708b0aee";
++        url = "https://registry.npmjs.org/ajv/-/ajv-4.11.8.tgz";
++        sha1 = "82ffb02b29e662ae53bdc20af15947706739c536";
 +      };
 +    };
-+    "eventemitter3-1.2.0" = {
-+      name = "eventemitter3";
-+      packageName = "eventemitter3";
-+      version = "1.2.0";
++    "har-schema-1.0.5" = {
++      name = "har-schema";
++      packageName = "har-schema";
++      version = "1.0.5";
 +      src = fetchurl {
-+        url = "https://registry.npmjs.org/eventemitter3/-/eventemitter3-1.2.0.tgz";
-+        sha1 = "1c86991d816ad1e504750e73874224ecf3bec508";
++        url = "https://registry.npmjs.org/har-schema/-/har-schema-1.0.5.tgz";
++        sha1 = "d263135f43307c02c602afc8fe95970c0151369e";
 +      };
 +    };
-+    "requires-port-1.0.0" = {
-+      name = "requires-port";
-+      packageName = "requires-port";
-+      version = "1.0.0";
++    "json-stable-stringify-1.0.1" = {
++      name = "json-stable-stringify";
++      packageName = "json-stable-stringify";
++      version = "1.0.1";
 +      src = fetchurl {
-+        url = "https://registry.npmjs.org/requires-port/-/requires-port-1.0.0.tgz";
-+        sha1 = "925d2601d39ac485e091cf0da5c6e694dc3dcaff";
++        url = "https://registry.npmjs.org/json-stable-stringify/-/json-stable-stringify-1.0.1.tgz";
++        sha1 = "9a759d39c5f2ff503fd5300646ed445f88c4f9af";
 +      };
 +    };
-+    "mersenne-0.0.4" = {
-+      name = "mersenne";
-+      packageName = "mersenne";
-+      version = "0.0.4";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/mersenne/-/mersenne-0.0.4.tgz";
-+        sha1 = "401fdec7ec21cdb9e03cd3d3021398da21b27085";
-+      };
-+    };
-+    "statsd-parser-0.0.4" = {
-+      name = "statsd-parser";
-+      packageName = "statsd-parser";
-+      version = "0.0.4";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/statsd-parser/-/statsd-parser-0.0.4.tgz";
-+        sha1 = "cbd243953cc42effd548b5d22388ed689ec639bd";
-+      };
-+    };
-     "configstore-2.1.0" = {
-       name = "configstore";
-       packageName = "configstore";
-@@ -14931,33 +15003,6 @@ let
-         sha1 = "74b6d33c9ae1e001510f179a91168588f1aedaa9";
+     "vinyl-1.2.0" = {
+       name = "vinyl";
+       packageName = "vinyl";
+@@ -18531,15 +18603,6 @@ let
+         sha1 = "5aa003cfbe94c5ff866c4e7d668bb1c4dbadb369";
        };
      };
--    "http-proxy-1.16.2" = {
--      name = "http-proxy";
--      packageName = "http-proxy";
--      version = "1.16.2";
+-    "json-stable-stringify-1.0.1" = {
+-      name = "json-stable-stringify";
+-      packageName = "json-stable-stringify";
+-      version = "1.0.1";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/http-proxy/-/http-proxy-1.16.2.tgz";
--        sha1 = "06dff292952bf64dbe8471fa9df73066d4f37742";
+-        url = "https://registry.npmjs.org/json-stable-stringify/-/json-stable-stringify-1.0.1.tgz";
+-        sha1 = "9a759d39c5f2ff503fd5300646ed445f88c4f9af";
 -      };
 -    };
--    "eventemitter3-1.2.0" = {
--      name = "eventemitter3";
--      packageName = "eventemitter3";
--      version = "1.2.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/eventemitter3/-/eventemitter3-1.2.0.tgz";
--        sha1 = "1c86991d816ad1e504750e73874224ecf3bec508";
--      };
--    };
--    "requires-port-1.0.0" = {
--      name = "requires-port";
--      packageName = "requires-port";
--      version = "1.0.0";
--      src = fetchurl {
--        url = "https://registry.npmjs.org/requires-port/-/requires-port-1.0.0.tgz";
--        sha1 = "925d2601d39ac485e091cf0da5c6e694dc3dcaff";
--      };
--    };
-     "lodash.assign-3.2.0" = {
-       name = "lodash.assign";
-       packageName = "lodash.assign";
-@@ -25127,15 +25172,6 @@ let
-         sha1 = "3361a3971567504c351063abeaae0faa23dbf3f8";
+     "markdown-it-8.4.0" = {
+       name = "markdown-it";
+       packageName = "markdown-it";
+@@ -19206,15 +19269,6 @@ let
+         sha512 = "2cwrivwc0ha272cly9r61bbb14kkl1s1hsmn53yr88b6pfjqj512nac6c5rphc6ak88v8gpl1f879qdd3v7386103zzr7miibpmbhis";
        };
      };
--    "winston-2.4.0" = {
--      name = "winston";
--      packageName = "winston";
--      version = "2.4.0";
+-    "request-2.81.0" = {
+-      name = "request";
+-      packageName = "request";
+-      version = "2.81.0";
 -      src = fetchurl {
--        url = "https://registry.npmjs.org/winston/-/winston-2.4.0.tgz";
--        sha1 = "808050b93d52661ed9fb6c26b3f0c826708b0aee";
+-        url = "https://registry.npmjs.org/request/-/request-2.81.0.tgz";
+-        sha1 = "c6928946a0e06c5f8d6f8a9333469ffda46298a0";
 -      };
 -    };
-     "color-string-1.5.2" = {
-       name = "color-string";
-       packageName = "color-string";
-@@ -28411,6 +28447,39 @@ in
+     "detect-libc-1.0.3" = {
+       name = "detect-libc";
+       packageName = "detect-libc";
+@@ -19233,51 +19287,6 @@ let
+         sha512 = "0mgk8jd55vr7i3i29r1skhxwwbqkqfz6mbr32r5nn8h6v5xns8d2rc7835y7wj0zmppckxai7nm8r4s65kkg6yhirnwx33yixn75x1w";
+       };
+     };
+-    "har-validator-4.2.1" = {
+-      name = "har-validator";
+-      packageName = "har-validator";
+-      version = "4.2.1";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/har-validator/-/har-validator-4.2.1.tgz";
+-        sha1 = "33481d0f1bbff600dd203d75812a6a5fba002e2a";
+-      };
+-    };
+-    "performance-now-0.2.0" = {
+-      name = "performance-now";
+-      packageName = "performance-now";
+-      version = "0.2.0";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/performance-now/-/performance-now-0.2.0.tgz";
+-        sha1 = "33ef30c5c77d4ea21c5a53869d91b56d8f2555e5";
+-      };
+-    };
+-    "qs-6.4.0" = {
+-      name = "qs";
+-      packageName = "qs";
+-      version = "6.4.0";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/qs/-/qs-6.4.0.tgz";
+-        sha1 = "13e26d28ad6b0ffaa91312cd3bf708ed351e7233";
+-      };
+-    };
+-    "ajv-4.11.8" = {
+-      name = "ajv";
+-      packageName = "ajv";
+-      version = "4.11.8";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/ajv/-/ajv-4.11.8.tgz";
+-        sha1 = "82ffb02b29e662ae53bdc20af15947706739c536";
+-      };
+-    };
+-    "har-schema-1.0.5" = {
+-      name = "har-schema";
+-      packageName = "har-schema";
+-      version = "1.0.5";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/har-schema/-/har-schema-1.0.5.tgz";
+-        sha1 = "d263135f43307c02c602afc8fe95970c0151369e";
+-      };
+-    };
+     "fstream-ignore-1.0.5" = {
+       name = "fstream-ignore";
+       packageName = "fstream-ignore";
+@@ -22630,15 +22639,6 @@ let
+         sha1 = "e4d347fe8984a62f467d4060df527f1851f6997b";
+       };
+     };
+-    "image-size-0.5.5" = {
+-      name = "image-size";
+-      packageName = "image-size";
+-      version = "0.5.5";
+-      src = fetchurl {
+-        url = "https://registry.npmjs.org/image-size/-/image-size-0.5.5.tgz";
+-        sha1 = "09dfd4ab9d20e29eb1c3e80b8990378df9e3cb9c";
+-      };
+-    };
+     "eventemitter2-3.0.2" = {
+       name = "eventemitter2";
+       packageName = "eventemitter2";
+@@ -32825,6 +32825,84 @@ in
      };
      production = true;
    };
-+  configurable-http-proxy = nodeEnv.buildNodePackage {
-+    name = "configurable-http-proxy";
-+    packageName = "configurable-http-proxy";
-+    version = "3.1.1";
++  less = nodeEnv.buildNodePackage {
++    name = "less";
++    packageName = "less";
++    version = "2.7.3";
 +    src = fetchurl {
-+      url = "https://registry.npmjs.org/configurable-http-proxy/-/configurable-http-proxy-3.1.1.tgz";
-+      sha512 = "13wdwd1dgc2laqsv0mjz91pz1mmfy0c0ihbgvmd4lqi6v5gas17cp85885nkdz2y5w87yizqlb2w4l04bbxwvcw6spaq2aw5q3z3rvv";
++      url = "https://registry.npmjs.org/less/-/less-2.7.3.tgz";
++      sha512 = "04jbm6adzhknlcwjjdd94n8dhqwgsg0fyampis9854jf23z9g9lxs8593908ymwldl88bjipf9b9rw6xfibb29vv7s0c44wllj4ixr8";
 +    };
 +    dependencies = [
-+      sources."commander-2.13.0"
-+      sources."http-proxy-1.16.2"
-+      sources."lynx-0.2.0"
-+      sources."strftime-0.10.0"
-+      sources."winston-2.4.0"
-+      sources."eventemitter3-1.2.0"
-+      sources."requires-port-1.0.0"
-+      sources."mersenne-0.0.4"
-+      sources."statsd-parser-0.0.4"
-+      sources."async-1.0.0"
-+      sources."colors-1.0.3"
-+      sources."cycle-1.0.3"
-+      sources."eyes-0.1.8"
++      sources."errno-0.1.6"
++      sources."graceful-fs-4.1.11"
++      sources."image-size-0.5.5"
++      sources."mime-1.6.0"
++      sources."mkdirp-0.5.1"
++      sources."promise-7.3.1"
++      sources."source-map-0.5.7"
++      sources."request-2.81.0"
++      sources."prr-1.0.1"
++      sources."minimist-0.0.8"
++      sources."asap-2.0.6"
++      sources."aws-sign2-0.6.0"
++      sources."aws4-1.6.0"
++      sources."caseless-0.12.0"
++      sources."combined-stream-1.0.5"
++      sources."extend-3.0.1"
++      sources."forever-agent-0.6.1"
++      sources."form-data-2.1.4"
++      sources."har-validator-4.2.1"
++      sources."hawk-3.1.3"
++      sources."http-signature-1.1.1"
++      sources."is-typedarray-1.0.0"
 +      sources."isstream-0.1.2"
-+      sources."stack-trace-0.0.10"
++      sources."json-stringify-safe-5.0.1"
++      sources."mime-types-2.1.17"
++      sources."oauth-sign-0.8.2"
++      sources."performance-now-0.2.0"
++      sources."qs-6.4.0"
++      sources."safe-buffer-5.1.1"
++      sources."stringstream-0.0.5"
++      sources."tough-cookie-2.3.3"
++      sources."tunnel-agent-0.6.0"
++      sources."uuid-3.2.1"
++      sources."delayed-stream-1.0.0"
++      sources."asynckit-0.4.0"
++      sources."ajv-4.11.8"
++      sources."har-schema-1.0.5"
++      sources."co-4.6.0"
++      sources."json-stable-stringify-1.0.1"
++      sources."jsonify-0.0.0"
++      sources."hoek-2.16.3"
++      sources."boom-2.10.1"
++      sources."cryptiles-2.0.5"
++      sources."sntp-1.0.9"
++      sources."assert-plus-1.0.0"
++      sources."jsprim-1.4.1"
++      sources."sshpk-1.13.1"
++      sources."extsprintf-1.3.0"
++      sources."json-schema-0.2.3"
++      sources."verror-1.10.0"
++      sources."core-util-is-1.0.2"
++      sources."asn1-0.2.3"
++      sources."dashdash-1.14.1"
++      sources."getpass-0.1.7"
++      sources."jsbn-0.1.1"
++      sources."tweetnacl-0.14.5"
++      sources."ecc-jsbn-0.1.1"
++      sources."bcrypt-pbkdf-1.0.1"
++      sources."mime-db-1.30.0"
++      sources."punycode-1.4.1"
 +    ];
 +    buildInputs = globalBuildInputs;
 +    meta = {
-+      description = "A configurable-on-the-fly HTTP Proxy";
-+      homepage = "https://github.com/jupyterhub/configurable-http-proxy#readme";
-+      license = "BSD-3-Clause";
++      description = "Leaner CSS";
++      homepage = http://lesscss.org/;
++      license = "Apache-2.0";
 +    };
 +    production = true;
 +  };
-   cordova = nodeEnv.buildNodePackage {
-     name = "cordova";
-     packageName = "cordova";
+   lcov-result-merger = nodeEnv.buildNodePackage {
+     name = "lcov-result-merger";
+     packageName = "lcov-result-merger";
