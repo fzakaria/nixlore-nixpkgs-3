@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docker & docker-machine-xhyve: enable darwin support
-Date: Mon, 20 Nov 2017 15:30:37 +0000
-Message-ID: <31737.c345730475@nixpkgs.nixlore.dev>
-In-Reply-To: <31737@nixpkgs.nixlore.dev>
-References: <31737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-iris: 3.6.1 -> 3.8.2
+Date: Mon, 20 Nov 2017 16:16:31 +0000
+Message-ID: <31864.merged.1511194591@nixpkgs.nixlore.dev>
+In-Reply-To: <31864@nixpkgs.nixlore.dev>
+References: <31864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31737#issuecomment-345730475
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31864
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@periklis I am still getting the same error
+Merged into master as ae4ea45abf97465cc37265e0580f973557989402.
