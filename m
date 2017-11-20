@@ -1,24 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dns-root-data: use a stable URL that I maintain anyway
-Date: Mon, 20 Nov 2017 13:47:32 +0000
-Message-ID: <31862.rc151993799@nixpkgs.nixlore.dev>
-In-Reply-To: <31862.rc151991989@nixpkgs.nixlore.dev>
-References: <31862@nixpkgs.nixlore.dev> <31862.rc151991989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-iris: 3.6.1 -> 3.8.2
+Date: Mon, 20 Nov 2017 14:00:42 +0000
+Message-ID: <31864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31862#discussion_r151993799
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31864
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/dns-root-data/default.nix b/pkgs/data/misc/dns-root-data/default.nix
-> @@ -3,7 +3,13 @@
->  let
->  
->    rootHints = fetchurl {
-> -    url = "https://www.internic.net/domain/named.root";
-> +    # Original source https://www.internic.net/domain/named.root
-> +    # occasionally suffers from pointless hash changes,
+###### Motivation for this change
+Upstream update
 
-And there was another on Oct 23, as discussed on https://lists.dns-oarc.net/pipermail/dns-operations/2017-October/016865.html  DNS will also work perfectly OK if a few root IPs are incorrect, so even in cases where real changes happen, some people may choose to remain on the old version to avoid rebuilds.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31864
+base-commit: d5dceefa71dc3323501c14bfb44528107124149f
