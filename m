@@ -1,20 +1,38 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [tracking] aarch64 build on Packet Type 2A
-Date: Mon, 20 Nov 2017 11:25:52 +0000
-Message-ID: <31606.c345668394@nixpkgs.nixlore.dev>
-In-Reply-To: <31606@nixpkgs.nixlore.dev>
-References: <31606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bash: mark `inputrc` etc file as default
+Date: Mon, 20 Nov 2017 11:35:28 +0000
+Message-ID: <31860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31606#issuecomment-345668394
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31860
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Hmm, crap. LKL gives:~~
-````
-make: Entering directory '/tmp/nix-build-lkl-2017-08-09.drv-0/linux-083cdeece0577635d523244dcf0da86074e23e4e-src/tools/lkl'
-Makefile:82: *** Unrecognized platform: elf64-littleaarch64.  Stop.
-````
-Edit: Ignore that, I tried to build and old lkl as I failed to upgrade nixpkgs. Latest LKL builds fine.
+###### Motivation for this change
+
+The bash module currently sets the `/etc/inputrc` unconditionally, which prevents easy user override. This commit lowers the priority of the setting to "option default" level, which allows a user to override
+the value using either
+
+    environment.etc."inputrc".text = …
+
+or
+
+    environment.etc."inputrc".source = …
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31860
+base-commit: 54c281fa39615cd83d03b20b26bf851ab6f25966
