@@ -1,27 +1,28 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docker & docker-machine-xhyve: enable darwin support
-Date: Mon, 20 Nov 2017 18:54:45 +0000
-Message-ID: <31737.rc152079304@nixpkgs.nixlore.dev>
-In-Reply-To: <31737.patch.1434c5ed9c5f@nixpkgs.nixlore.dev>
-References: <31737@nixpkgs.nixlore.dev> <31737.patch.1434c5ed9c5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Glusterfs 3.12.3
+Date: Mon, 20 Nov 2017 18:54:55 +0000
+Message-ID: <31782.r77885827@nixpkgs.nixlore.dev>
+In-Reply-To: <31782@nixpkgs.nixlore.dev>
+References: <31782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31737#discussion_r152079304
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31782#pullrequestreview-77885827
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -174,17 +185,19 @@ rec {
-> [...]
->      meta = {
->        homepage = https://www.docker.com/;
->        description = "An open source project to pack, ship and run any application as a lightweight container";
->        license = licenses.asl20;
-> -      maintainers = with maintainers; [ nequissimus offline tailhook vdemeester ];
-> -      platforms = platforms.linux;
-> +      maintainers = with maintainers; [ nequissimus offline tailhook vdemeester periklis ];
-> +      platforms = with platforms; [ linux darwin ];
+Success for system: x86_64-linux
 
-this is causing the evaluation errors, things in `stdenv.lib.platforms` are already lists because some attributes contain multiple architectures.
+```
+optional arguments:
+  -h, --help            show this help message and exit
+
+usage: .eventsdash.py-wrapped [-h] [--port PORT] [--debug]
+
+optional arguments:
+  -h, --help   show this help message and exit
+  --port PORT  Port
+  --debug      Run Server in debug mode
+/nix/store/x0in1r0r3j2vjg56w1h4l06xc4b7fzxh-glusterfs-3.12.3
+```
