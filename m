@@ -1,81 +1,37 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't find crystal dependency.
-Date: Mon, 20 Nov 2017 04:12:54 +0000
-Message-ID: <31844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libwebcam: Init at 0.2.5
+Date: Mon, 20 Nov 2017 04:31:27 +0000
+Message-ID: <31845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31844
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31845
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-Error in /nix/store/9ll7lq3n05rimy44llaih52wc33hy1g6-test.cr:1: while requiring "msgpack": can't find file 'msgpack' relative to '/nix/store'
+###### Motivation for this change
 
-require "msgpack"
-```
-What is the right way to build crystal package with dependency, that installed with shards manager.
+Required dependency for some camera relying of the `uvcdynctrl`'s dev utility to add and manage dynamic control (expressed as xml files) to the uvcvideo driver.
 
-### Steps to reproduce
-1. Install `crystal` & `shards`
-2. Create shard.yml
-```Yaml
-name: test
-version: 0.1.0
+Is one actual dependency for an upcoming `tiscamera` package (for driving cameras from The Imaging Source).
 
-authors:
-  -  <>
+Once / if accepted, should also base some nixos module on the contained `uvcdynctrl` utility to combine the `*.xml` data from multiple camera package to be loaded by `uvcdynctrl` udev rule.
 
-targets:
-  test:
-    main: src/test.cr
+###### Things done
 
-crystal: 0.23.1
-
-license: MIT
-
-dependencies:
-  msgpack:
-    github: crystal-community/msgpack-crystal
-```
-3. Install dependencies with `crystal deps init`
-4. Create test.cr
-```Crystal
-require "msgpack"
-```
-5. Create default.nix
-```Nix
-with import <nixpkgs> {};
-
-stdenv.mkDerivation {
-  name = "test";
-	src = ./test.cr;
-
-  buildInputs = [
-		crystal
-		openssl
-		zlib
-  ];
-
-	buildCommand = ''
-		crystal build $src -o $out
-	'';
-}
-```
-6. Build it.
-`nix-build`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.61, NixOS, 18.03pre120540.b8f7027360 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-18.03pre120540.b8f7027360"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31844
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31845
+base-commit: 905b7a6e73db9e272057e1f415c5260b0b1a33bb
