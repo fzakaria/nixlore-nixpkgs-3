@@ -1,18 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firewall: fix rpfilter blocking dhcp offers when no ip was bound yet
-Date: Sun, 19 Nov 2017 23:45:54 +0000
-Message-ID: <31839.c345560534@nixpkgs.nixlore.dev>
-In-Reply-To: <31839@nixpkgs.nixlore.dev>
-References: <31839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] XMLLibXML: 2.0129 -> 2.0132 fixes failing tests & CVE-2017-10672
+Date: Mon, 20 Nov 2017 00:11:18 +0000
+Message-ID: <31841.merged.1511136678@nixpkgs.nixlore.dev>
+In-Reply-To: <31841@nixpkgs.nixlore.dev>
+References: <31841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31839#issuecomment-345560534
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31841
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right, the first DHCP `OFFER` message is being dropped.
-On my machine with `networking.firewall.checkReversePath = false;` the same issues occurs and wouldn't be fixed by your proposed solution.
-
-My recommendation would be to actually allow incoming sport 67 & dport 68 udp packets. Possibly only when there is some kind of DHCP client / NetworkManager / … is configured.
+Merged into master as c97d90b3c119c918d280b2215f463027bb81c8a6.
