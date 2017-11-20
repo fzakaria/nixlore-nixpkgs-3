@@ -1,35 +1,25 @@
 From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] pythonPackages.pamela: fix resolution of libpam.so
-Date: Mon, 20 Nov 2017 19:27:29 +0000
-Message-ID: <31871.patch.850799e60719@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nodePackages.clean-css: init at 4.1.9
+Date: Mon, 20 Nov 2017 19:27:30 +0000
+Message-ID: <31871.patch.55f966be0eae@nixpkgs.nixlore.dev>
 In-Reply-To: <31871@nixpkgs.nixlore.dev>
 References: <31871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31871/commits/850799e60719b4016518cfde65e4e76e6d3a639f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31871/commits/55f966be0eae547a6caa233e84a6a7f0e794e12e
 X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../node-packages/node-packages-v6.json       |     1 +
+ .../node-packages/node-packages-v6.nix        | 55639 ++++++++--------
+ 2 files changed, 26658 insertions(+), 28982 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f813bc37cfd7..c281c87645e2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5967,6 +5967,12 @@ in {
-       sha256 = "0ssxbqsshrm8p642g3h6wsq20z1fsqhpdvqdm827gn6dlr38868y";
-     };
- 
-+    postUnpack = ''
-+      substituteInPlace $sourceRoot/pamela.py --replace \
-+        'find_library("pam")' \
-+        '"${getLib pkgs.pam}/lib/libpam.so"'
-+    '';
-+
-     doCheck = false;
- 
-     meta = {
+[nixlore: this patch is 2493708 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages-v6.json b/pkgs/development/node-packages/node-packages-v6.json
+diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/55f966be0eae547a6caa233e84a6a7f0e794e12e.patch
