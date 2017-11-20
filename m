@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/virtualisation/gcp:_Use_lib/make-disk-ima?= =?utf-8?q?ge_for_building_Google=E2=80=A6?=
-Date: Thu, 16 Nov 2017 20:04:47 +0000
-Message-ID: <23233.c345046457@nixpkgs.nixlore.dev>
-In-Reply-To: <23233@nixpkgs.nixlore.dev>
-References: <23233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riak-cs: added test
+Date: Mon, 20 Nov 2017 16:39:07 +0000
+Message-ID: <23105.c345752814@nixpkgs.nixlore.dev>
+In-Reply-To: <23105@nixpkgs.nixlore.dev>
+References: <23105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23233#issuecomment-345046457
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23105#issuecomment-345752814
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry! I didn't realize this was already a thing or I'd have reused it. Thanks!
+@mdaiter Unfortunately I suggest that we close this then. If anyone disagrees, I'm happy to re-open.
