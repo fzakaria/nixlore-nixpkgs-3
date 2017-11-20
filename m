@@ -1,40 +1,17 @@
-From: "Josef Kemetmueller" <josef.kemetmueller@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dns-root-data: 2017-10-24-> 2017-11-16
-Date: Mon, 20 Nov 2017 09:27:59 +0000
-Message-ID: <31855.patch.8e301bcd91a9@nixpkgs.nixlore.dev>
-In-Reply-To: <31855@nixpkgs.nixlore.dev>
-References: <31855@nixpkgs.nixlore.dev>
+Subject: Re: In a nix-shell, ghc should ignore user-installed packages that conflict with nix-installed packages
+Date: Mon, 20 Nov 2017 09:42:23 +0000
+Message-ID: <31674.c345642346@nixpkgs.nixlore.dev>
+In-Reply-To: <31674@nixpkgs.nixlore.dev>
+References: <31674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31855/commits/8e301bcd91a94d0f425f3bfbd8043b08bee16f87
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31674#issuecomment-345642346
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/dns-root-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> And what do I do with that understanding?
 
-diff --git a/pkgs/data/misc/dns-root-data/default.nix b/pkgs/data/misc/dns-root-data/default.nix
-index 88b608c78152..2c7b59290f07 100644
---- a/pkgs/data/misc/dns-root-data/default.nix
-+++ b/pkgs/data/misc/dns-root-data/default.nix
-@@ -4,7 +4,7 @@ let
- 
-   rootHints = fetchurl {
-     url = "https://www.internic.net/domain/named.root";
--    sha256 = "0vdrff4l8s8grif52dnh091s8qydhh88k25zqd9rj66sf1qwcwxl";
-+    sha256 = "05nlfqvny1hy2kwaf03qb7bwcpxncfp6ds0b14symqgl9csziz1i";
-   };
- 
-   rootKey = ./root.key;
-@@ -13,7 +13,7 @@ let
- in
- 
- stdenv.mkDerivation {
--  name = "dns-root-data-2017-10-24";
-+  name = "dns-root-data-2017-11-16";
- 
-   buildCommand = ''
-     mkdir $out
+You don't install packages outside of a sandbox unless you need them for other builds. You are not surprised if globally installed packages show up in your package list. You don't call customer support and blame GHC or Nix if a globally installed package shows up in your package list and is chosen in a build context where you did not expect it. Generally speaking, people who understand what they are doing don't install Haskell libraries into their home directory but rather use sandboxing (or `cabal new-build`) precisely because this kind of problem will arise otherwise. Futhermore, people who know what they are doing don't expect a `nix-shell` build environment to be "pure" just because they pass a command line flag that says so. If you want pure builds, you must run them in a protected sandbox, like Nix actually does for you.
