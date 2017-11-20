@@ -1,50 +1,36 @@
-From: "Andreas Wiese" <aw-devel@meterriblecrew.net>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/evilwm: allow enabling evilwm through services.xserver.windowManager.evilwm.*
-Date: Mon, 20 Nov 2017 06:52:23 +0000
-Message-ID: <31850.patch.f5f601a7f2f9@nixpkgs.nixlore.dev>
-In-Reply-To: <31850@nixpkgs.nixlore.dev>
-References: <31850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gstreamer.gst-plugins-bad: Patch openjpeg version
+Date: Mon, 20 Nov 2017 06:54:39 +0000
+Message-ID: <31851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31850/commits/f5f601a7f2f9e841ae424ccdeea831fade5eda0b
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31851
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/x11/window-managers/evilwm.nix   | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
- create mode 100644 nixos/modules/services/x11/window-managers/evilwm.nix
+###### Motivation for this change
+`gstreamer.gst-plugins-bad` is broken because the source contains a hard-coded path to `openjpeg`.
 
-diff --git a/nixos/modules/services/x11/window-managers/evilwm.nix b/nixos/modules/services/x11/window-managers/evilwm.nix
-new file mode 100644
-index 000000000000..6e19e3572c79
---- /dev/null
-+++ b/nixos/modules/services/x11/window-managers/evilwm.nix
-@@ -0,0 +1,25 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.xserver.windowManager.evilwm;
-+in
-+{
-+  ###### interface
-+  options = {
-+    services.xserver.windowManager.evilwm.enable = mkEnableOption "evilwm";
-+  };
-+
-+  ###### implementation
-+  config = mkIf cfg.enable {
-+    services.xserver.windowManager.session = singleton {
-+      name = "evilwm";
-+      start = ''
-+	${pkgs.evilwm}/bin/evilwm &
-+	waitPID=$!
-+      '';
-+    };
-+    environment.systemPackages = [ pkgs.evilwm ];
-+  };
-+}
+This broke in https://github.com/NixOS/nixpkgs/commit/4e5725605b321805a10466238eff4d51a6c4315d which bumped the `openjpeg` version from `2.1` to `2.3`.
+
+cc @fpletz @7c6f434c
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31851
+base-commit: 905b7a6e73db9e272057e1f415c5260b0b1a33bb
