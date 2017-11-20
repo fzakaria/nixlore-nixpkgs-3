@@ -1,52 +1,39 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dotty in conflict with Scala
-Date: Mon, 20 Nov 2017 11:17:41 +0000
-Message-ID: <31858@nixpkgs.nixlore.dev>
+Subject: KeePass does not work with TLSv1.2
+Date: Mon, 20 Nov 2017 11:22:26 +0000
+Message-ID: <31859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31858
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31859
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-I've [added](https://github.com/NixOS/nixpkgs/pull/31478) a new package `dotty` to nixpkgs, which represents the new version of Scala 3.0. 
+KeePass is run with the rather ancient Mono 4.0.4.4 which supports TLSv1.0 only. Servers are starting to disallow that TLS version which breaks KeePass's synchronization feature.
 
-It works great when installed, but unfortunately causes a conflict with previous versions of Scala.
+Possible solutions:
+ - change the default `mono` to something more recent (apparently TLSv1.2 support was added in [Mono 4.8.0](http://www.mono-project.com/docs/about-mono/releases/4.8.0/)?)
+ - allow changing Mono version in `buildDotnetPackage`
+ - continue building with Mono 4.0.4.4, but run KeePass.exe with Mono 5.0 instead
 
-Is it acceptable, given that we try to install different versions of Scala compiler? 
+### Steps to reproduce
 
-If not, I would be happy to fix this problem but I don't know how to proceed... Can anyone give me some hints?
-
-## Steps to reproduce
-
-```
-nix-env -i scala
-nix-env -i dotty
-```
-
-Output :
-```
-installing ‘dotty-0.4.0-RC1’
-building path(s) ‘/nix/store/7cd0ff9hva3fs9rgvhsz85bghp98hvkh-user-environment’
-Wide character in die at /nix/store/64jc9gd2rkbgdb4yjx3nrgc91bpjj5ky-buildenv.pl line 79.
-collision between ‘/nix/store/vxzl4i68vgrfmdhrfcj61cs8b4iazfiq-dotty-0.4.0-RC1/lib/scala-xml_2.12-1.0.6.jar’ and ‘/nix/store/kyl3d46lgrqs9c2zk1q2j074d37l7rqv-scala-2.12.4/lib/scala-xml_2.12-1.0.6.jar’; use ‘nix-env --set-flag priority NUMBER PKGNAME’ to change the priority of one of the conflicting packages
-builder for ‘/nix/store/kjbgvv335b7n393iykzmgaj557xjwana-user-environment.drv’ failed with exit code 2
-error: build of ‘/nix/store/kjbgvv335b7n393iykzmgaj557xjwana-user-environment.drv’ failed
-```
+Try to use KeePass's synchronization feature with a HTTPS server that doesn't allow TLSv1.0.
 
 ## Technical details
-
  - system: `"x86_64-linux"`
- - host os: `Linux 4.9.61, NixOS, 18.03.git.35e52ff (Impala)`
+ - host os: `Linux 4.12.13, NixOS, 18.03pre120540.b8f7027360 (Impala)`
  - multi-user?: `yes`
  - sandbox: `no`
  - version: `nix-env (Nix) 1.11.15`
- - channels(karol): `""`
- - channels(root): `""`
- - nixpkgs: `/etc/nixos/nixpkgs`
+ - channels(root): `"nixos-18.03pre120540.b8f7027360"`
+ - channels(lukas): `"stable-17.03.1463.81fceb2554"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+ cc @amorsillo @obadz @joncojonathan @jraygauthier (keepass maintainers)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31858
+GitHub: https://github.com/NixOS/nixpkgs/issues/31859
