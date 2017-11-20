@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK3 with Wayland backend ignores options in settings.ini
-Date: Mon, 20 Nov 2017 15:45:05 +0000
-Message-ID: <31293.c345735159@nixpkgs.nixlore.dev>
-In-Reply-To: <31293@nixpkgs.nixlore.dev>
-References: <31293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Mon, 20 Nov 2017 16:04:54 +0000
+Message-ID: <31150.c345741507@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31293#issuecomment-345735159
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-345741507
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then they are most likely broken outside of GNOME (usually missing icon theme) anyway and should be changed to `wrapGAppsHook`.
+This branch just gets better and better! @Mic92 had issues building it from src. Something funky with my rust version. Didn't have time to get rustc beta to build it. I'll wait a bit before I send in my patches to make it fractalide & rust project friendly.
