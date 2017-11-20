@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixopsUnstable: don't depend on external URLs
-Date: Mon, 20 Nov 2017 18:59:11 +0000
-Message-ID: <31869.c345793511@nixpkgs.nixlore.dev>
-In-Reply-To: <31869@nixpkgs.nixlore.dev>
-References: <31869@nixpkgs.nixlore.dev>
+Subject: Re: How to enable enableOfficialBranding on Firefox?
+Date: Mon, 20 Nov 2017 19:00:04 +0000
+Message-ID: <31843.c345793753@nixpkgs.nixlore.dev>
+In-Reply-To: <31843@nixpkgs.nixlore.dev>
+References: <31843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31869#issuecomment-345793511
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-345793753
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk needs nixops bump, otherwise +1 :)
+Yes thanks @jtojnar, that does work.
+
+It sure would be nice to have a binary distribution; it seems very silly right now that we have to go through a huge compile just to change an icon.
