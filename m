@@ -1,33 +1,27 @@
-From: "Raymond Gauthier" <jraygauthier@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel config: Enable MEDIA_CONTROLLER
-Date: Mon, 20 Nov 2017 23:54:23 +0000
-Message-ID: <31881.patch.682723c0bb9c@nixpkgs.nixlore.dev>
-In-Reply-To: <31881@nixpkgs.nixlore.dev>
-References: <31881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add texmacsDarwin
+Date: Mon, 20 Nov 2017 23:54:30 +0000
+Message-ID: <31875.rc152144970@nixpkgs.nixlore.dev>
+In-Reply-To: <31875.patch.41991e09adc7@nixpkgs.nixlore.dev>
+References: <31875@nixpkgs.nixlore.dev> <31875.patch.41991e09adc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31881/commits/682723c0bb9c5cc9e7fcb08b5f17f5f17d3457a7
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31875#discussion_r152144970
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this disabled, cameras would not get a `/dev/mediaX` entry matching
-the `/dev/videoX` which broke any application (e.g: `uvcdynctrl -l`,
-`media-ctl -p`) depending on this interface.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4661,6 +4661,12 @@ with pkgs;
+>      extraFonts = true;
+>    };
+>  
+> +  texmacsDarwin = callPackage ../applications/editors/texmacs/darwin.nix {
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 0f7ad055af86..64f8163369bb 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -571,6 +571,7 @@ with stdenv.lib;
-   ${optionalString (versionOlder version "4.14") ''
-     MEDIA_RC_SUPPORT y
-   ''}
-+  MEDIA_CONTROLLER y
-   MEDIA_USB_SUPPORT y
-   MEDIA_PCI_SUPPORT y
-   MEDIA_ANALOG_TV_SUPPORT y
+How about doing an if else block with texmacs above. I think we do it somewhere else. Something like:
+
+```
+texmacs = if stdenv.isDarwin then callPackage ...
+          else callPackage ...;
+```
