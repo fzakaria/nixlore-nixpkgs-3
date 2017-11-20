@@ -1,15 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: use mime.types from mime_types
-Date: Mon, 20 Nov 2017 00:36:35 +0000
-Message-ID: <31791.merged.1511138195@nixpkgs.nixlore.dev>
-In-Reply-To: <31791@nixpkgs.nixlore.dev>
-References: <31791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] silver-searcher: move bash completion to etc/bash-completion.d/
+Date: Mon, 20 Nov 2017 00:40:14 +0000
+Message-ID: <31842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31791
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31842
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a83ee4af814cde7e353513f321502d4d030da89.
+###### Things done
+
+- ~[ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)~
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- ~[ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
+- ~[ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~
+- ~[ ] Tested execution of all binary files (usually in `./result/bin/`)~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31842
+base-commit: 6a83ee4af814cde7e353513f321502d4d030da89
