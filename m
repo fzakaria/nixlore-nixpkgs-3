@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electrum: 2.9.3 -> 3.0.2
-Date: Mon, 20 Nov 2017 10:01:14 +0000
-Message-ID: <31470.c345647326@nixpkgs.nixlore.dev>
-In-Reply-To: <31470@nixpkgs.nixlore.dev>
-References: <31470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Mon, 20 Nov 2017 10:01:17 +0000
+Message-ID: <31150.c345647346@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31470#issuecomment-345647326
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-345647346
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nonsequitur do you mean my PR or your gist that isn't working with master? Are you running NixOS 17.09 or master on your system?
+Hi, I did some changes again in my branch and rebased them (if only nixpkgs used a vcs which allowed cooperating on a pull-request 😈).
