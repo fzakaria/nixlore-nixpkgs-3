@@ -1,15 +1,28 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] docker & docker-machine-xhyve: enable darwin support
-Date: Mon, 20 Nov 2017 19:17:50 +0000
-Message-ID: <31737.c345799071@nixpkgs.nixlore.dev>
+Date: Mon, 20 Nov 2017 19:18:07 +0000
+Message-ID: <31737.r77892486@nixpkgs.nixlore.dev>
 In-Reply-To: <31737@nixpkgs.nixlore.dev>
 References: <31737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31737#issuecomment-345799071
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31737#pullrequestreview-77892486
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build docker
+Failure for system: x86_64-linux
+
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+(use ‘--show-trace’ to show detailed location information)
+```
