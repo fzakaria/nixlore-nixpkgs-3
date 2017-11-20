@@ -1,36 +1,46 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gstreamer.gst-plugins-bad: Patch openjpeg version
-Date: Mon, 20 Nov 2017 06:54:39 +0000
-Message-ID: <31851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gstreamer.gst-plugins-bad: Patch openjpeg version
+Date: Mon, 20 Nov 2017 06:54:40 +0000
+Message-ID: <31851.patch.09683a0a1952@nixpkgs.nixlore.dev>
+In-Reply-To: <31851@nixpkgs.nixlore.dev>
+References: <31851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31851/commits/09683a0a1952e44295c4ebee5d14a2e26b07ea0d
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`gstreamer.gst-plugins-bad` is broken because the source contains a hard-coded path to `openjpeg`.
-
-This broke in https://github.com/NixOS/nixpkgs/commit/4e5725605b321805a10466238eff4d51a6c4315d which bumped the `openjpeg` version from `2.1` to `2.3`.
-
-cc @fpletz @7c6f434c
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gstreamer/bad/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31851
-base-commit: 905b7a6e73db9e272057e1f415c5260b0b1a33bb
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 2e0e711ce71d..c68c7a50cc48 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -15,6 +15,12 @@ assert gtkSupport -> gtk3 != null;
+ 
+ let
+   inherit (stdenv.lib) optional optionalString;
++
++  # OpenJPEG version is hardcoded in package source
++  openJpegVersion = with stdenv;
++    lib.concatStringsSep "." (lib.lists.take 2
++      (lib.splitString "." (lib.getVersion openjpeg)));
++
+ in
+ stdenv.mkDerivation rec {
+   name = "gst-plugins-bad-1.12.2";
+@@ -32,6 +38,10 @@ stdenv.mkDerivation rec {
+     platforms   = platforms.linux;
+   };
+ 
++  patchPhase = ''
++    sed -i 's/openjpeg-2.1/openjpeg-${openJpegVersion}/' ext/openjpeg/*
++  '';
++
+   src = fetchurl {
+     url = "${meta.homepage}/src/gst-plugins-bad/${name}.tar.xz";
+     sha256 = "0dwyq03g2m0p16dwx8q5qvjn5x9ia72h21sf87mp97gmwkfpwb4w";
