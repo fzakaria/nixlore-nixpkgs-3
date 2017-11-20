@@ -1,39 +1,74 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixopsUnstable: don't depend on external URLs
-Date: Mon, 20 Nov 2017 18:31:00 +0000
-Message-ID: <31869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixopsUnstable: don't depend on external URLs
+Date: Mon, 20 Nov 2017 18:31:01 +0000
+Message-ID: <31869.patch.96b243be4344@nixpkgs.nixlore.dev>
+In-Reply-To: <31869@nixpkgs.nixlore.dev>
+References: <31869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31869/commits/96b243be43440b2bef1af4f1ee85f414b8b4f0fc
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrading `nixopsUnstable` is currently difficult because you have to generate a tarball, put it somewhere online and point the derivation to it (for example we currently use `https://static.domenkozar.com/nixops-1.5.1pre2169_8f4a67c.tar.bz2`).
-
-Ideally, we only have to specify a git revision and sha256.
-
-###### Things done
-
-Instead of downloading a tarball from an external URL we build the tarball ourself by downloading nixops's source code from GitHub and importing the release.nix file.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Instead of downloading a tarball from https://static.domenkozar.com we
+build the tarball ourself by downloading nixops's source code from
+GitHub and importing the release.nix file.
 ---
+ .../package-management/nixops/unstable.nix    | 47 +++++++++++++++----
+ 1 file changed, 38 insertions(+), 9 deletions(-)
 
-@domenkozar ping.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31869
-base-commit: 1d6f3ea2650f98ede7c6522f32ec8789398b7ea8
+diff --git a/pkgs/tools/package-management/nixops/unstable.nix b/pkgs/tools/package-management/nixops/unstable.nix
+index 681cc3d883c8..8230fdb21c7c 100644
+--- a/pkgs/tools/package-management/nixops/unstable.nix
++++ b/pkgs/tools/package-management/nixops/unstable.nix
+@@ -1,10 +1,39 @@
+-{ callPackage, fetchurl }:
+-
+-callPackage ./generic.nix (rec {
+-  version = "2017-05-22";
+-  src = fetchurl {
+-    # Sadly hydra doesn't offer download links
+-    url = "https://static.domenkozar.com/nixops-1.5.1pre2169_8f4a67c.tar.bz2";
+-    sha256 = "0rma5npgkhlknmvm8z0ps54dsr07za1f32p6d6na3nis784h0slw";
++{ callPackage, lib, path, fetchFromGitHub }:
++
++let
++  rev = "92034401b5291070a93ede030e718bb82b5e6da4";
++
++  src = fetchFromGitHub {
++    owner = "NixOS";
++    repo  = "nixops";
++    inherit rev;
++    sha256 = "139mmf8ag392w5mn419k7ajp3pgcz6q349n7vm7gsp3g4sck2jjn";
++  };
++
++  nixopsSrc = {
++    outPath = src;
++    revCount = 0;
++    shortRev = lib.substring 0 6 rev;
++    inherit rev;
++  };
++
++  officialRelease = false;
++
++  release = import (src + "/release.nix") {
++    inherit nixopsSrc;
++    inherit officialRelease;
++    nixpkgs = path;
+   };
+-})
++
++  version = "1.6" + (
++    if officialRelease
++    then ""
++    else "pre${toString nixopsSrc.revCount}_${nixopsSrc.shortRev}"
++  );
++
++  releaseName = "nixops-${version}";
++
++in callPackage ./generic.nix {
++  inherit version;
++  src = release.tarball + "/tarballs/${releaseName}.tar.bz2";
++}
