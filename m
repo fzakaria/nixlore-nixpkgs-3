@@ -1,32 +1,28 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-jdbc: init at 3.20.0
-Date: Mon, 20 Nov 2017 03:41:01 +0000
-Message-ID: <31816.c345583550@nixpkgs.nixlore.dev>
-In-Reply-To: <31816@nixpkgs.nixlore.dev>
-References: <31816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: init at 2.10.1
+Date: Mon, 20 Nov 2017 03:41:17 +0000
+Message-ID: <31802.r77676248@nixpkgs.nixlore.dev>
+In-Reply-To: <31802@nixpkgs.nixlore.dev>
+References: <31802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31816#issuecomment-345583550
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31802#pullrequestreview-77676248
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92: 
+Success for system: x86_64-darwin
 
-This is a jdbc driver. It should be use like `mysql_jdbc` and `postgresql_jdbc`. A
-hypothetical example:
-
-~~~{.nix}
-  squirrel-sql = callPackage ../development/tools/database/squirrel-sql {
-    drivers = [ mysql_jdbc postgresql_jdbc sqlite-jdbc ];
-  };
-~~~
-
-The drivers will get brought in `CLASSPATH` and used by the executable. It can also be loaded dynamically as with:
-
-~~~
-schemaspy -t sqlite2 -dp /nix/store/gmdv9vva8gc42h0plhafzmic0d5rgn29-sqlite-jdbc-3.20.0/share/java/sqlite-jdbc-3.20.0.jar
-~~~
-
-Also, when added as `buildInputs`, it should automatically get part of `CLASSPATH`.
+```
+gzipping man pages under /nix/store/qhn5jyh4qyqzf0y9pwsbsikds5hnj5ib-newsboat-2.10.1/share/man/
+stripping (with flags -S) in /nix/store/qhn5jyh4qyqzf0y9pwsbsikds5hnj5ib-newsboat-2.10.1/bin
+patching script interpreter paths in /nix/store/qhn5jyh4qyqzf0y9pwsbsikds5hnj5ib-newsboat-2.10.1
+/nix/store/qhn5jyh4qyqzf0y9pwsbsikds5hnj5ib-newsboat-2.10.1/contrib/bookmark-delicious.sh: interpreter directive changed from "/bin/sh" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/sh"
+/nix/store/qhn5jyh4qyqzf0y9pwsbsikds5hnj5ib-newsboat-2.10.1/contrib/bookmark-pinboard.sh: interpreter directive changed from "/bin/sh" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/sh"
+/nix/store/qhn5jyh4qyqzf0y9pwsbsikds5hnj5ib-newsboat-2.10.1/contrib/bookmark-scuttle.sh: interpreter directive changed from "/bin/sh" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/sh"
+/nix/store/qhn5jyh4qyqzf0y9pwsbsikds5hnj5ib-newsboat-2.10.1/contrib/getpocket.com/create-pocket-user-token.sh: interpreter directive changed from "/bin/sh" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/sh"
+/nix/store/qhn5jyh4qyqzf0y9pwsbsikds5hnj5ib-newsboat-2.10.1/contrib/getpocket.com/send-to-pocket.sh: interpreter directive changed from "/bin/bash" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/bash"
+/nix/store/qhn5jyh4qyqzf0y9pwsbsikds5hnj5ib-newsboat-2.10.1/contrib/pinboard.pl: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/34r0w11jh1kgnvdlqnnk5h2vnm0qmnl3-perl-5.24.3/bin/perl"
+/nix/store/qhn5jyh4qyqzf0y9pwsbsikds5hnj5ib-newsboat-2.10.1
+```
