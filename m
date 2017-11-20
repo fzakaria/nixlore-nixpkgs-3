@@ -1,15 +1,16 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: quote variables
-Date: Mon, 20 Nov 2017 00:01:42 +0000
-Message-ID: <31497.c345561573@nixpkgs.nixlore.dev>
-In-Reply-To: <31497@nixpkgs.nixlore.dev>
-References: <31497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dns-root-data: 2017-08-29 -> 2017-10-24
+Date: Mon, 20 Nov 2017 09:22:11 +0000
+Message-ID: <31331.c345637015@nixpkgs.nixlore.dev>
+In-Reply-To: <31331@nixpkgs.nixlore.dev>
+References: <31331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31497#issuecomment-345561573
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31331#issuecomment-345637015
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've reviewed all usages of makeWrapper / wrapProgram in Nixpkgs and found 6 additional expressions that had to be updated in fb703ad1173abe80740e846b10e448d7c7f1d87c (and eb3d20761169696f78bfd40afb92ab099c7507a3). It is not unlikely that when this reaches master there will be a couple runtime breakages invisible on Hydra and missed during the manual review.
+@vcunat: dns-root-data changed again a few days ago. I think the problem with the binary cache is that this doesn't properly work for nix-stores some place else than "/nix/store" (which is the case for my custom HPC install), as the install prefix is somehow used in computing the hash for the store path.
+Can this be circumvented somehow so $HOME/nix/store stores can also make use of the binary cache for this kind of data?
