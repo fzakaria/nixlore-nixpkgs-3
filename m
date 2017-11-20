@@ -1,39 +1,52 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python.buildEnv doesn't work with multiple outputs
-Date: Mon, 20 Nov 2017 11:01:32 +0000
-Message-ID: <31857@nixpkgs.nixlore.dev>
+Subject: Dotty in conflict with Scala
+Date: Mon, 20 Nov 2017 11:17:41 +0000
+Message-ID: <31858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31857
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31858
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A http://sscce.org/:
-```
-$ nix-build -E 'with (import <nixpkgs> {}); python2.buildEnv.override { extraLibs = [ python2Packages.requests_toolbelt ]; }'     
-...
-building path(s) ‘/nix/store/pxma89rj5wf3p1lry578vxhhd8576410-python-2.7.14-env’
-created 721 symlinks in user environment                                                                                          /nix/store/pxma89rj5wf3p1lry578vxhhd8576410-python-2.7.14-env
+## Issue description
 
-$ PYTHONPATH=/nix/store/pxma89rj5wf3p1lry578vxhhd8576410-python-2.7.14-env/lib/python2.7/site-packages/ python2 -c "import requests"
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-ImportError: No module named requests
-```
-It works when requests is a direct dependency, but not when it's propagated.
+I've [added](https://github.com/NixOS/nixpkgs/pull/31478) a new package `dotty` to nixpkgs, which represents the new version of Scala 3.0. 
 
-I suspect it's multiple outputs fault:
+It works great when installed, but unfortunately causes a conflict with previous versions of Scala.
+
+Is it acceptable, given that we try to install different versions of Scala compiler? 
+
+If not, I would be happy to fix this problem but I don't know how to proceed... Can anyone give me some hints?
+
+## Steps to reproduce
+
 ```
-$ nix-build -A pythonPackages.requests.all '<nixpkgs>'
-/nix/store/xkj1nsa1wf6jzqgay5f7dsw523qzilag-python2.7-requests-2.18.4
-/nix/store/bqk409lykpcsygh285ff8bfcmzyyvvq2-python2.7-requests-2.18.4-dev
+nix-env -i scala
+nix-env -i dotty
 ```
+
+Output :
 ```
-$ nixos-version 
-17.09.2023.57554d5ece (Hummingbird)
+installing ‘dotty-0.4.0-RC1’
+building path(s) ‘/nix/store/7cd0ff9hva3fs9rgvhsz85bghp98hvkh-user-environment’
+Wide character in die at /nix/store/64jc9gd2rkbgdb4yjx3nrgc91bpjj5ky-buildenv.pl line 79.
+collision between ‘/nix/store/vxzl4i68vgrfmdhrfcj61cs8b4iazfiq-dotty-0.4.0-RC1/lib/scala-xml_2.12-1.0.6.jar’ and ‘/nix/store/kyl3d46lgrqs9c2zk1q2j074d37l7rqv-scala-2.12.4/lib/scala-xml_2.12-1.0.6.jar’; use ‘nix-env --set-flag priority NUMBER PKGNAME’ to change the priority of one of the conflicting packages
+builder for ‘/nix/store/kjbgvv335b7n393iykzmgaj557xjwana-user-environment.drv’ failed with exit code 2
+error: build of ‘/nix/store/kjbgvv335b7n393iykzmgaj557xjwana-user-environment.drv’ failed
 ```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.61, NixOS, 18.03.git.35e52ff (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(karol): `""`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31857
+GitHub: https://github.com/NixOS/nixpkgs/issues/31858
