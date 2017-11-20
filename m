@@ -1,35 +1,62 @@
-From: "yuriaisaka" <yuriaisaka@users.noreply.github.com>
+From: "Yuri Aisaka" <yuri.aisaka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.autoflake: init at 1.0
-Date: Mon, 20 Nov 2017 22:58:27 +0000
-Message-ID: <31879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.autoflake: init at 1.0
+Date: Mon, 20 Nov 2017 22:58:28 +0000
+Message-ID: <31879.patch.d4324d7fc213@nixpkgs.nixlore.dev>
+In-Reply-To: <31879@nixpkgs.nixlore.dev>
+References: <31879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31879/commits/d4324d7fc213b2bb5d2c7c03444addf69f6ab086
 X-GitHub-Login: yuriaisaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`autoflake` ( https://pypi.python.org/pypi/autoflake ) is a tool that automatically removes unused imports and unused variables from Python code.
-
-Primarily, it is a standalone tool, but we put it under `python-modules` following the way how the similar package `pythonPackages.autopep8` is packaged.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/autoflake/default.nix      | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/autoflake/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31879
-base-commit: 565d92a10ffa84da57e056fabcf295a4e58e4b02
+diff --git a/pkgs/development/python-modules/autoflake/default.nix b/pkgs/development/python-modules/autoflake/default.nix
+new file mode 100644
+index 000000000000..706479df142c
+--- /dev/null
++++ b/pkgs/development/python-modules/autoflake/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, pyflakes }:
++
++buildPythonPackage rec {
++  pname = "autoflake";
++  version = "1.0";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "12k4v8w7awqp83j727y0iwcbjqj3ccvbai7c9m0wgbmq5xkvav8a";
++  };
++
++  propagatedBuildInputs = [ pyflakes ];
++
++  doCheck = true;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/myint/autoflake;
++    description = "A simple program which removes unused imports and unused variables as reported by pyflakes";
++    license = licenses.mit;
++    maintainers = with maintainers; [ yuriaisaka ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f5f878e6973f..d381b7d0ab87 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -661,6 +661,8 @@ in {
+     };
+   };
+ 
++  autoflake = callPackage ../development/python-modules/autoflake { };
++
+   autopep8 = callPackage ../development/python-modules/autopep8 { };
+ 
+   av = buildPythonPackage rec {
