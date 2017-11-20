@@ -1,19 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] docker & docker-machine-xhyve: enable darwin support
-Date: Mon, 20 Nov 2017 19:29:19 +0000
-Message-ID: <31737.c345802836@nixpkgs.nixlore.dev>
-In-Reply-To: <31737@nixpkgs.nixlore.dev>
-References: <31737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdcv: enable Darwin build
+Date: Mon, 20 Nov 2017 19:35:32 +0000
+Message-ID: <31803.c345804860@nixpkgs.nixlore.dev>
+In-Reply-To: <31803@nixpkgs.nixlore.dev>
+References: <31803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31737#issuecomment-345802836
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31803#issuecomment-345804860
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just for the protocol from the irc, the instantiation of the derivation on `x86_64-linux` is fine:
-`nix-instantiate -A docker --show-trace --argstr system 'x86_64-linux' `
-However, the borg uses the extra option `--option restrict-eval true`.
-
-The error was in `with.platforms; linux ++ darwin; ` vs.  `with.platforms; [ linux darwin ]`, where latter is ` [["x86_64-linux" "i686-linux"] ["x86_64-darwin"]]`
+@GrahamcOfBorg build sdcv
