@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SDL2: disable parallel make
-Date: Tue, 21 Nov 2017 11:59:46 +0000
-Message-ID: <31892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SDL2: disable parallel make
+Date: Tue, 21 Nov 2017 11:59:47 +0000
+Message-ID: <31892.patch.3772338be5b9@nixpkgs.nixlore.dev>
+In-Reply-To: <31892@nixpkgs.nixlore.dev>
+References: <31892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31892/commits/3772338be5b9ffbbc6b1b93bbd6ea052533a6180
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,21 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Example failure: https://hydra.nixos.org/build/64494600
 It could be fixed more properly, but for me it builds under 80 secs anyway.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/SDL2/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31892
-base-commit: 73746502d80878780a771a3d8d56fed071016ca4
+diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
+index d2ffa45626be..04634aa8f271 100644
+--- a/pkgs/development/libraries/SDL2/default.nix
++++ b/pkgs/development/libraries/SDL2/default.nix
+@@ -54,7 +54,8 @@ stdenv.mkDerivation rec {
+   # https://bugzilla.libsdl.org/show_bug.cgi?id=1431
+   dontDisableStatic = true;
+ 
+-  enableParallelBuilding = true;
++  # Flaky: fatal error: pointer-constraints-....h: No such file or directory
++  #enableParallelBuilding = true;
+ 
+   # XXX: By default, SDL wants to dlopen() PulseAudio, in which case
+   # we must arrange to add it to its RPATH; however, `patchelf' seems
