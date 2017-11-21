@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: 3.3.0 -> 3.3.1
-Date: Tue, 21 Nov 2017 19:01:16 +0000
-Message-ID: <30946.c346127384@nixpkgs.nixlore.dev>
-In-Reply-To: <30946@nixpkgs.nixlore.dev>
-References: <30946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajit: do not override INSTALL_INC
+Date: Tue, 21 Nov 2017 20:38:59 +0000
+Message-ID: <30808.c346153652@nixpkgs.nixlore.dev>
+In-Reply-To: <30808@nixpkgs.nixlore.dev>
+References: <30808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30946#issuecomment-346127384
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30808#issuecomment-346153652
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the issue known upstream?
+@thoughtpolice @smironov @vcunat any of you guys (since you are the current maintainers) able to verify this?
