@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bash: mark `inputrc` etc file as default
-Date: Tue, 21 Nov 2017 02:46:55 +0000
-Message-ID: <31860.merged.1511232415@nixpkgs.nixlore.dev>
-In-Reply-To: <31860@nixpkgs.nixlore.dev>
-References: <31860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/manual: print context on failing xmllint validation
+Date: Tue, 21 Nov 2017 02:50:26 +0000
+Message-ID: <31806.c345900266@nixpkgs.nixlore.dev>
+In-Reply-To: <31806@nixpkgs.nixlore.dev>
+References: <31806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31806#issuecomment-345900266
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c9b356e10e6e8f698af945c57e56c56733d3788.
+I love the output, I don't love that we have to do it ourselves. Can you think of an easy way to apply this to the nixpkgs docs too?
