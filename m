@@ -1,15 +1,15 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Chemistry-related commits, jmol init, bumped pymol, avogadro and tidied up all-packages.nix
-Date: Tue, 21 Nov 2017 11:16:03 +0000
-Message-ID: <31876.c345995851@nixpkgs.nixlore.dev>
-In-Reply-To: <31876@nixpkgs.nixlore.dev>
-References: <31876@nixpkgs.nixlore.dev>
+Subject: Re: screenfetch does not work on Darwin
+Date: Tue, 21 Nov 2017 11:20:11 +0000
+Message-ID: <31790.c345996810@nixpkgs.nixlore.dev>
+In-Reply-To: <31790@nixpkgs.nixlore.dev>
+References: <31790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31876#issuecomment-345995851
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31790#issuecomment-345996810
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous version of avogadro didn't build on current master (it said that `libX11.so.6: No such file or directory ` even though ldd displayed a nix store entry), so I bumped it to a newer version. It uses eigen3_3.
+@matthewbauer  Thank you for being so quick! This is also helpful to me to learn how to package cross platform, thank you again
