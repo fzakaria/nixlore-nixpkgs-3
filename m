@@ -1,17 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pypy: 5.8 -> 5.9
-Date: Tue, 21 Nov 2017 19:34:06 +0000
-Message-ID: <31903.r78232958@nixpkgs.nixlore.dev>
-In-Reply-To: <31903@nixpkgs.nixlore.dev>
-References: <31903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.autoflake: init at 1.0
+Date: Tue, 21 Nov 2017 19:35:52 +0000
+Message-ID: <31879.rc152379849@nixpkgs.nixlore.dev>
+In-Reply-To: <31879.patch.60691163d0fb@nixpkgs.nixlore.dev>
+References: <31879@nixpkgs.nixlore.dev> <31879.patch.60691163d0fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31903#pullrequestreview-78232958
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31879#discussion_r152379849
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -511,6 +511,8 @@ with pkgs;
+>      python3Packages = python34Packages;
+>    };
+>  
+> +  autoflake = callPackage ../development/python-modules/autoflake { };
 
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+maybe:
+
+```
+pkgs/development/tools/analysis/
+```
+
+as a directory?
