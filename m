@@ -1,29 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "tanzeelrana" <tanzeelrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add mpdscribble service
-Date: Sun, 05 Nov 2017 11:03:40 +0000
-Message-ID: <23660.rc148954301@nixpkgs.nixlore.dev>
-In-Reply-To: <23660.rc148940766@nixpkgs.nixlore.dev>
-References: <23660@nixpkgs.nixlore.dev> <23660.rc148940766@nixpkgs.nixlore.dev>
+Subject: Re: Many Travis tests are failing due to xen not working on i686
+Date: Tue, 21 Nov 2017 06:02:36 +0000
+Message-ID: <23690.c345925975@nixpkgs.nixlore.dev>
+In-Reply-To: <23690@nixpkgs.nixlore.dev>
+References: <23690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23660#discussion_r148954301
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23690#issuecomment-345925975
+X-GitHub-Login: tanzeelrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mpdscribble.nix b/nixos/modules/services/misc/mpdscribble.nix
-> @@ -0,0 +1,288 @@
-> [...]
-> +      '' else "";
-> +
-> +  cfgFile = pkgs.writeText "mpdscribble.conf" ''
-> +## mpdscribble - an audioscrobbler for the Music Player Daemon.
-> +## http://mpd.wikia.com/wiki/Client:mpdscribble
-> +
-> +# HTTP proxy URL.
-> +${if isNull cfg.proxy then "" else "proxy = ${cfg.proxy}"}
+tanzeel@tanzeel-HP-Compaq-dx7500-SFF:~/cardano-sl$ nix-build -A cardano-sl-static --cores 0 --max-jobs 2 --no-build-output --out-link cardano-sl-1.0
+error: Package ‘rocksdb-5.1.2’ in /nix/store/vjar9blzzimkbfq1p0xmqx4jkqqhplax-61fbdb47a69f78998f55207e64122a0798047b5d.tar.gz-unpacked/pkgs/development/libraries/rocksdb/default.nix:66 is not supported on ‘i686-linux’, refusing to evaluate.
 
-I mean, you configure a proxy, but there is a system-wide proxy configuration variable.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-I am not using `mpd` at all, I just hoped to merge a random sample of long-standing PRs.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+(use ‘--show-trace’ to show detailed location information)
