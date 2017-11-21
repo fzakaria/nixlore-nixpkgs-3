@@ -1,15 +1,15 @@
-From: "tanzeelrana" <tanzeelrana@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't load .so/.DLL for: /nix/store .... GLIBC_PRIVATE not defined in file libc.so.6 with link time reference)
-Date: Tue, 21 Nov 2017 06:11:59 +0000
-Message-ID: <31846.c345927371@nixpkgs.nixlore.dev>
-In-Reply-To: <31846@nixpkgs.nixlore.dev>
-References: <31846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cohttp: 0.99 => 1.0.0
+Date: Tue, 21 Nov 2017 06:45:09 +0000
+Message-ID: <31807.c345932469@nixpkgs.nixlore.dev>
+In-Reply-To: <31807@nixpkgs.nixlore.dev>
+References: <31807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31846#issuecomment-345927371
-X-GitHub-Login: tanzeelrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31807#issuecomment-345932469
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No output for echo `$LD_PRELOAD`
+Do you know what are the upstream plans? Will they update `ocaml-git` to be compatible with `cohttp` 1.0?
