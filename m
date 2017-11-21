@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: apply patch for CVE-2017-6420
-Date: Tue, 21 Nov 2017 22:04:05 +0000
-Message-ID: <31909.c346176157@nixpkgs.nixlore.dev>
-In-Reply-To: <31909@nixpkgs.nixlore.dev>
-References: <31909@nixpkgs.nixlore.dev>
+Subject: Re: sqlitebrowser fails to start in nix-shell
+Date: Tue, 21 Nov 2017 22:19:08 +0000
+Message-ID: <31913.c346179791@nixpkgs.nixlore.dev>
+In-Reply-To: <31913@nixpkgs.nixlore.dev>
+References: <31913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31909#issuecomment-346176157
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31913#issuecomment-346179791
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be backported to stable/17.09.
+I think this is a common/known issue with the current Qt packaging in nixpkgs.
