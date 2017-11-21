@@ -1,53 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [wip] kernel: attempt to rerun unpackPhase if sthg fishy (e.g. buildRoot unset)
-Date: Tue, 21 Nov 2017 08:04:20 +0000
-Message-ID: <31463.c345946941@nixpkgs.nixlore.dev>
-In-Reply-To: <31463@nixpkgs.nixlore.dev>
-References: <31463@nixpkgs.nixlore.dev>
+Subject: Re: Update Zotero 5 standalone client
+Date: Tue, 21 Nov 2017 09:01:16 +0000
+Message-ID: <31479.c345960074@nixpkgs.nixlore.dev>
+In-Reply-To: <31479@nixpkgs.nixlore.dev>
+References: <31479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31463#issuecomment-345946941
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31479#issuecomment-345960074
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot this branch was a PR and started pushing some random stuff but I tried just the initial patch with nix-build it won't work. So I can't remove the preUnpack phase, at least not without doing some extra debugging
+I'm reopening this since opening external programs fails with 
+
+> relocation error: /usr/lib/libc.so.6: symbol __tunable_get_val, version GLIBC_PRIVATE not defined in file ld-linux-x86-64.so.2 with link time reference
+
+as in: 
+
 ```
-/nix/store/izkijl7w7qkjdfr09qk43v1n3bnbdnvm-stdenv/setup: line 1047: cd: /homeless-shelter: No such file or directory
-builder for ‘/nix/store/1c96x4kxk266c7xgv0haqwa78n7rz04y-linux-config-4.9.60-mptcp_v0.93.drv’ failed with exit code 1
-error: build of ‘/nix/store/1c96x4kxk266c7xgv0haqwa78n7rz04y-linux-config-4.9.60-mptcp_v0.93.drv’ failed
-```
-The patch
-```
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 28ad5aeca35..bbc5b2dcf46 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -87,8 +87,8 @@ let
-       inherit src;
- 
-       preUnpack = ''
--        mkdir build
--        export buildRoot="$(pwd)/build"
-+        # mkdir build
-+        # export buildRoot="$(pwd)/build"
-       '';
- 
-       patches = map (p: p.patch) kernelPatches;
-@@ -102,6 +102,13 @@ let
-       '';
- 
-       configurePhase = ''
-+        # if [ -z "$buildRoot" ]; then
-+
-+          # assume we are in the $sourceRoot folder
-+          echo "buildRoot is not set"
-+          mkdir build
-+          export buildRoot="$PWD/build"
-+        # fi
-         runHook preConfigure
-         ln -sv ${configfile} $buildRoot/.config
-         make $makeFlags "''${makeFlagsArray[@]}" oldconfig
+/nix/store/mrw4x303zmfxcngggr1vnx38dn20b0i4-bash-4.4-p12/bin/bash: relocation error: /usr/lib/libc.so.6: symbol __tunable_get_val, version GLIBC_PRIVATE not defined in file ld-linux-x86-64.so.2 with link time reference
+/nix/store/07q5ay5psyi96lidy3i58lprc0s3mi6p-firefox-unwrapped-51.0.1/lib/firefox-51.0.1/firefox: relocation error: /usr/lib/libc.so.6: symbol __tunable_get_val, version GLIBC_PRIVATE not defined in file ld-linux-x86-64.so.2 with link time reference
+/nix/store/07q5ay5psyi96lidy3i58lprc0s3mi6p-firefox-unwrapped-51.0.1/lib/firefox-51.0.1/firefox: relocation error: /usr/lib/libc.so.6: symbol __tunable_get_val, version GLIBC_PRIVATE not defined in file ld-linux-x86-64.so.2 with link time reference
 
 ```
