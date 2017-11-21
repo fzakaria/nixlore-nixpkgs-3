@@ -1,19 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.6.8 -> 4.6.11 to address CVEs CVE-2017-14746 & CVE-2017-15275
-Date: Tue, 21 Nov 2017 20:46:22 +0000
-Message-ID: <31905.r78252698@nixpkgs.nixlore.dev>
-In-Reply-To: <31905@nixpkgs.nixlore.dev>
-References: <31905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wimlib: init at 1.12.0
+Date: Tue, 21 Nov 2017 20:46:35 +0000
+Message-ID: <31898.rc152396445@nixpkgs.nixlore.dev>
+In-Reply-To: <31898.rc152395440@nixpkgs.nixlore.dev>
+References: <31898@nixpkgs.nixlore.dev> <31898.rc152395440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31905#pullrequestreview-78252698
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31898#discussion_r152396445
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/archivers/wimlib/default.nix b/pkgs/tools/archivers/wimlib/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      wrapProgram $prog --prefix PATH : ${path}
+> +    done
+> +  '';
+> +
+> +  doCheck = true;
+> +
+> +  preCheck = ''
+> +    patchShebangs tests
 
-`samba` attribute builds for me.  All version bumps in-between only contain bugfixes (and security fixes), so it seems safe.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+some of the tests are supposed to execute `ntfs3g`. The tests are setup in a way that skips execution if the optional binaries are not available.
