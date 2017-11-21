@@ -1,31 +1,79 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Joerg Thalheim" <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] LanguageTool: 3.7 -> 3.9
-Date: Tue, 21 Nov 2017 12:05:33 +0000
-Message-ID: <31893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] LanguageTool: 3.7 -> 3.9
+Date: Tue, 21 Nov 2017 12:05:34 +0000
+Message-ID: <31893.patch.b815ae1a0b36@nixpkgs.nixlore.dev>
+In-Reply-To: <31893@nixpkgs.nixlore.dev>
+References: <31893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31893/commits/b815ae1a0b3694ba964f7ce0e6b433561d0aabed
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/languagetool/default.nix | 41 +++++++++++-------------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31893
-base-commit: 3772338be5b9ffbbc6b1b93bbd6ea052533a6180
+diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
+index 4f3f8af3256d..6fcfd6fff85f 100644
+--- a/pkgs/tools/text/languagetool/default.nix
++++ b/pkgs/tools/text/languagetool/default.nix
+@@ -1,30 +1,27 @@
+-{ stdenv, lib, fetchurl, unzip, jdk }:
++{ stdenv, fetchzip, jre, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "LanguageTool";
+-  version = "3.7";
+-  name = pname + "-" + version;
+-  src = fetchurl {
++  name = "LanguageTool-${version}";
++  version = "3.9";
++
++  src = fetchzip {
+     url = "https://www.languagetool.org/download/${name}.zip";
+-    sha256 = "04i49z022k3nyyr8hnlxima9k5id8qvh2nr3dv8zgcqm5sin6xx9";
++    sha256 = "0hqb4hbl7iryw1xk8q1i606azzgzdr17sy6xfr1zpas4r2pnvhfq";
+   };
+-  buildInputs = [ unzip jdk ];
+-  installPhase =
+-  ''
+-    mkdir -p $out/{bin,share}
+-    mv * $out/share/.
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ jre ];
++
++  installPhase = ''
++    mkdir -p $out/share
++    mv * $out/share/
++
+     for lt in languagetool{,-commandline,-server};do
+-    cat > $out/bin/$lt <<EXE
+-    #!${stdenv.shell}
+-    ${jdk}/bin/java -cp $out/share/ -jar $out/share/$lt.jar "\$@"
+-    EXE
+-    chmod +x $out/bin/$lt
++      makeWrapper ${jre}/bin/java $out/bin/$lt \
++        --add-flags "-cp $out/share/ -jar $out/share/$lt.jar"
+     done
+-    cat > $out/bin/languagetool-http-server <<EXE
+-    #!${stdenv.shell}
+-    ${jdk}/bin/java -cp $out/share/languagetool-server.jar org.languagetool.server.HTTPServer "\$@"
+-    EXE
+-    chmod +x $out/bin/languagetool-http-server
++
++    makeWrapper ${jre}/bin/java $out/bin/languagetool-http-server \
++      --add-flags "-cp $out/share/languagetool-server.jar org.languagetool.server.HTTPServer"
+   '';
+ 
+   meta = with stdenv.lib; {
+@@ -34,6 +31,6 @@ stdenv.mkDerivation rec {
+       edwtjo
+       jgeerds
+     ];
+-    descrption = "A proofreading program for English, French German, Polish, and more";
++    description = "A proofreading program for English, French German, Polish, and more";
+   };
+ }
