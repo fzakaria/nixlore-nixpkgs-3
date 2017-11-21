@@ -1,15 +1,33 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Weston: 1.12.0 -> 3.0.0; wayland: 1.12.0 -> 1.14.0
-Date: Tue, 21 Nov 2017 12:09:42 +0000
-Message-ID: <31868.c346007930@nixpkgs.nixlore.dev>
-In-Reply-To: <31868@nixpkgs.nixlore.dev>
-References: <31868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.coinmon: init at 0.0.6
+Date: Tue, 21 Nov 2017 12:11:18 +0000
+Message-ID: <31894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31868#issuecomment-346007930
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31894
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I was blind apparently...
+###### Motivation for this change
+
+Adds package [coinmon](https://github.com/bichenkk/coinmon)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31894
+base-commit: 73746502d80878780a771a3d8d56fed071016ca4
