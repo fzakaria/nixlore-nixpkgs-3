@@ -1,41 +1,36 @@
-From: "Samuel Leathers" <sam@appliedtrust.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webkitgtk: 2.18.2 -> 2.18.3 (fixes multiple CVE's)
-Date: Tue, 21 Nov 2017 17:12:09 +0000
-Message-ID: <31904.patch.5d226b4efe20@nixpkgs.nixlore.dev>
-In-Reply-To: <31904@nixpkgs.nixlore.dev>
-References: <31904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: 4.6.8 -> 4.6.11 to address CVEs CVE-2017-14746 & CVE-2017-15275
+Date: Tue, 21 Nov 2017 17:13:23 +0000
+Message-ID: <31905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31904/commits/5d226b4efe20fcbe53f8a0185b1811945a87fa0e
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31905
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e686ff36d8e676dfb06ae0a55ac0c6041becef8)
----
- pkgs/development/libraries/webkitgtk/2.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+More details at [1] & [2]
 
-diff --git a/pkgs/development/libraries/webkitgtk/2.18.nix b/pkgs/development/libraries/webkitgtk/2.18.nix
-index 2b2dbbf79cac..0a1efc436a5f 100644
---- a/pkgs/development/libraries/webkitgtk/2.18.nix
-+++ b/pkgs/development/libraries/webkitgtk/2.18.nix
-@@ -12,7 +12,7 @@ assert enableGeoLocation -> geoclue2 != null;
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "webkitgtk-${version}";
--  version = "2.18.2";
-+  version = "2.18.3";
- 
-   meta = {
-     description = "Web content rendering engine, GTK+ port";
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://webkitgtk.org/releases/${name}.tar.xz";
--    sha256 = "1ry8zvv6k01g9p7agg326n0ziqpqjxd49h5w1b2is6rjnpqv6k5i";
-+    sha256 = "17lgn7qwrwqxl1lgmq5icvzmna6aymx4c7al47rp0vvac7hj0m71";
-   };
- 
-   # see if we can clean this up....
+[1] https://www.samba.org/samba/security/CVE-2017-15275.html
+[2] https://www.samba.org/samba/security/CVE-2017-14746.html
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31905
+base-commit: 48252b15b9a2431f8770af4a335579e3aea1d4e0
