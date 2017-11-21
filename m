@@ -1,21 +1,43 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "avh4" <avh4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] HylaFAX+: init at 5.5.8
-Date: Mon, 20 Nov 2017 22:02:45 +0000
-Message-ID: <19392.c345846489@nixpkgs.nixlore.dev>
-In-Reply-To: <19392@nixpkgs.nixlore.dev>
-References: <19392@nixpkgs.nixlore.dev>
+Subject: Re: Tomahawk Segmentation Fault on start
+Date: Tue, 21 Nov 2017 07:28:24 +0000
+Message-ID: <19238.c345940102@nixpkgs.nixlore.dev>
+In-Reply-To: <19238@nixpkgs.nixlore.dev>
+References: <19238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19392#issuecomment-345846489
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19238#issuecomment-345940102
+X-GitHub-Login: avh4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c If memory serves, it was suggested the package should probably be rewritten (and updated*) to run in a container since it handles its own ring0->ring3 de-escalation. I think I tried doing it myself but run into some issues... Well, I was pretty satisfied with the C code security-wise and was running it for a few months without any major problems so I just never got around to doing it.
+This still occurs with tomahawk-0.8.4, Nix 1.11.15, x86_64-linux, (nixos 17.09).
 
-Eventually, it stalled as I became "distracted" with unrelated low-level work and generally gone inactive with NixOS development.
+Interestingly tomahawk is linked to a mix of libboost-1.62.0 and libboost-1.55.0 libraries:
 
-Seeing how I moved my fax-modem to a RasPi and been running Debian there... Well, it would be a shame to see so much work going to waste but I'll understand if you'd want to close the pull request. Though I wish it could be archived or something in case someone ends up wanting to work on it or something.
+```
+$ ldd /nix/store/wjlzyw37f53cpc0bmqds9cvrb5sk1khv-tomahawk-0.8.4/bin/.tomahawk-wrapped  | grep boost
+        libboost_filesystem.so.1.62.0 => /nix/store/l9173rmvdcriql6gw6jg9a7r3xwkirk9-boost-1.62.0/lib/libboost_filesystem.so.1.62.0 (0x00007f9c11b65000)
+        libboost_system.so.1.62.0 => /nix/store/l9173rmvdcriql6gw6jg9a7r3xwkirk9-boost-1.62.0/lib/libboost_system.so.1.62.0 (0x00007f9c11961000)
+        libboost_date_time.so.1.55.0 => /nix/store/zws0b56ab90g4qwq3wp81hf6a3divb16-boost-1.55.0/lib/libboost_date_time.so.1.55.0 (0x00007f9c0996f000)
+        libboost_filesystem.so.1.55.0 => /nix/store/zws0b56ab90g4qwq3wp81hf6a3divb16-boost-1.55.0/lib/libboost_filesystem.so.1.55.0 (0x00007f9c09757000)
+        libboost_iostreams.so.1.55.0 => /nix/store/zws0b56ab90g4qwq3wp81hf6a3divb16-boost-1.55.0/lib/libboost_iostreams.so.1.55.0 (0x00007f9c0953f000)
+        libboost_regex.so.1.55.0 => /nix/store/zws0b56ab90g4qwq3wp81hf6a3divb16-boost-1.55.0/lib/libboost_regex.so.1.55.0 (0x00007f9c09244000)
+        libboost_system.so.1.55.0 => /nix/store/zws0b56ab90g4qwq3wp81hf6a3divb16-boost-1.55.0/lib/libboost_system.so.1.55.0 (0x00007f9c09040000)
+        libboost_thread.so.1.55.0 => /nix/store/zws0b56ab90g4qwq3wp81hf6a3divb16-boost-1.55.0/lib/libboost_thread.so.1.55.0 (0x00007f9c08e1e000)
+        libboost_chrono.so.1.55.0 => /nix/store/zws0b56ab90g4qwq3wp81hf6a3divb16-boost-1.55.0/lib/libboost_chrono.so.1.55.0 (0x00007f9c08c17000)
+        libboost_atomic.so.1.55.0 => /nix/store/zws0b56ab90g4qwq3wp81hf6a3divb16-boost-1.55.0/lib/libboost_atomic.so.1.55.0 (0x00007f9c08a15000)
+```
 
-* 5.5.9 http://hylafax.sourceforge.net/news/5.5.9.php
+As suggested by aszlig, adding the following to my `~/.config/nixpkgs/config.nix` fixes the problem for me:
+
+```nix
+{
+  packageOverrides = pkgs: rec {
+    tomahawk = pkgs.tomahawk.override {
+      boost = pkgs.boost155;
+    };
+  };
+}
+```
