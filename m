@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mikoim" <mikoim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to enable enableOfficialBranding on Firefox?
-Date: Tue, 21 Nov 2017 11:26:37 +0000
-Message-ID: <31843.c345998277@nixpkgs.nixlore.dev>
-In-Reply-To: <31843@nixpkgs.nixlore.dev>
-References: <31843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] migmix: init at 20150712
+Date: Tue, 21 Nov 2017 11:27:43 +0000
+Message-ID: <31890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-345998277
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31890
+X-GitHub-Login: mikoim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how much the average user cares about the logo of the browser.  There's not much else to gain from branding.  EDIT: if you dislike their unbranded design, it should be perfectly OK (law-wise) to design our own (nix-themed) logo like Debian and GNU used to; snowflake is actually a nice replacement for fire ;-)
+###### Motivation for this change
+migmix is one of high-quality free Japanese font.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] ~Tested execution of all binary files (usually in `./result/bin/`)~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31890
+base-commit: 73746502d80878780a771a3d8d56fed071016ca4
