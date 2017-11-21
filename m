@@ -1,28 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Automatic modDirVersion / branch
-Date: Tue, 21 Nov 2017 20:28:14 +0000
-Message-ID: <31610.r78247973@nixpkgs.nixlore.dev>
-In-Reply-To: <31610@nixpkgs.nixlore.dev>
-References: <31610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clamav: apply patch for CVE-2017-6420
+Date: Tue, 21 Nov 2017 20:42:02 +0000
+Message-ID: <31909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31610#pullrequestreview-78247973
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31909
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
+```The wwunpack function in libclamav/wwunpack.c in ClamAV 0.99.2 allows remote attackers to cause denial of service (use-after-free) via a crafted PE file with WWPack compression.```
+Details at [1].
 
-```
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-/nix/store/529vla80wpq18rac310krywbsx7k8mmc-linux-4.9.64
-/nix/store/zijd4qgxydqg1p3bl1q833bihw0smnl7-linux-4.13.15
-/nix/store/nwnw1ljh7zwmcy7i09q2ck9b61kdkagz-linux-4.14.1
-```
+[1] https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-6420
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31909
+base-commit: 8233411a8ed660c0e43aa10df8a1f34e5a711168
