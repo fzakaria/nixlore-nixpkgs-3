@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: make GTK depend on gsettings_desktop_schemas
-Date: Tue, 21 Nov 2017 13:32:49 +0000
-Message-ID: <31891.c346027450@nixpkgs.nixlore.dev>
-In-Reply-To: <31891@nixpkgs.nixlore.dev>
-References: <31891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.coinmon: init at 0.0.6
+Date: Tue, 21 Nov 2017 13:35:23 +0000
+Message-ID: <31894.merged.1511271323@nixpkgs.nixlore.dev>
+In-Reply-To: <31894@nixpkgs.nixlore.dev>
+References: <31894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31891#issuecomment-346027450
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31894
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please squash the third commit into the first one and add some description to the second one (at least the issue link)?
+Merged into master as 13cd3c0d27a58ce6ab0b1db753a1ad658b8ff17c.
