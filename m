@@ -1,31 +1,39 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] alsa upgrade to 1.1.5
-Date: Tue, 21 Nov 2017 19:41:15 +0000
-Message-ID: <31908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] alsa-lib: 1.1.4.1 -> 1.1.5
+Date: Tue, 21 Nov 2017 19:41:16 +0000
+Message-ID: <31908.patch.e207ac1ee3d2@nixpkgs.nixlore.dev>
+In-Reply-To: <31908@nixpkgs.nixlore.dev>
+References: <31908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31908/commits/e207ac1ee3d2deb18e374bfde5b8ef6f1371b06b
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/alsa-lib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31908
-base-commit: b8e1e7191e99af29125fbb37f42cb68f43af800c
+diff --git a/pkgs/os-specific/linux/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-lib/default.nix
+index 8a6eb77e6b1e..5b0d404faaf0 100644
+--- a/pkgs/os-specific/linux/alsa-lib/default.nix
++++ b/pkgs/os-specific/linux/alsa-lib/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "alsa-lib-1.1.4.1";
++  name = "alsa-lib-1.1.5";
+ 
+   src = fetchurl {
+     urls = [
+      "ftp://ftp.alsa-project.org/pub/lib/${name}.tar.bz2"
+      "http://alsa.cybermirror.org/lib/${name}.tar.bz2"
+     ];
+-    sha256 = "0xjvi381105gldhv0z872a0x58sghznyx19j45lw5iyi2h68gfwi";
++    sha256 = "1rhacnlj0grvfagjx5qzsnbhw7m7lyccghqs4jsv0dnsqv9qmxpl";
+   };
+ 
+   patches = [
