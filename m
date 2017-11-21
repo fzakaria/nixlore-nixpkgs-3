@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't find crystal dependency.
-Date: Tue, 21 Nov 2017 22:29:09 +0000
-Message-ID: <31844.c346182361@nixpkgs.nixlore.dev>
-In-Reply-To: <31844@nixpkgs.nixlore.dev>
-References: <31844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pypy: 5.8 -> 5.9
+Date: Tue, 21 Nov 2017 22:51:15 +0000
+Message-ID: <31903.merged.1511304675@nixpkgs.nixlore.dev>
+In-Reply-To: <31903@nixpkgs.nixlore.dev>
+References: <31903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31844#issuecomment-346182361
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31903
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @sifmelcara @david50407
+Merged into master as 8b692a6eb5debb976710043acda11bd264e43889.
