@@ -1,52 +1,70 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] zeronet: init at 0.6.0
-Date: Tue, 21 Nov 2017 20:53:25 +0000
-Message-ID: <31910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] zeronet: init at 0.6.0
+Date: Tue, 21 Nov 2017 20:53:26 +0000
+Message-ID: <31910.patch.7774bfbdfb2b@nixpkgs.nixlore.dev>
+In-Reply-To: <31910@nixpkgs.nixlore.dev>
+References: <31910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31910/commits/7774bfbdfb2b85134e71350e8f12065c8e8120a3
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closing #31566
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/zeronet/default.nix            | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/applications/networking/zeronet/default.nix
 
-As upstream does not ship a `setup.py` in the repository, we have to copy the sources "by hand" to `$out/bin`. Unfortunately, that somehow breaks the code and it fails with
-```
-- Starting ZeroNet...
-ERROR:root:Unhandled exception: No module named gevent
-Traceback (most recent call last):
-  File "/nix/store/zhycgdhdradx0ihl5nf5a379y5krpm6l-zeronet-0.6.0/bin/.zeronet.py-wrapped", line 19, in main
-    import main
-  File "/nix/store/zhycgdhdradx0ihl5nf5a379y5krpm6l-zeronet-0.6.0/bin/src/main.py", line 9, in <module>
-    import gevent
-ImportError: No module named gevent
-Traceback (most recent call last):
-  File "/nix/store/zhycgdhdradx0ihl5nf5a379y5krpm6l-zeronet-0.6.0/bin/.zeronet.py-wrapped", line 92, in <module>
-    main()
-  File "/nix/store/zhycgdhdradx0ihl5nf5a379y5krpm6l-zeronet-0.6.0/bin/.zeronet.py-wrapped", line 65, in main
-    traceback.print_exc(file=open(config.log_dir + "/error.log", "a"))
-AttributeError: 'Config' object has no attribute 'log_dir'
-```
-(There's also no configuration as it seems)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31910
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/applications/networking/zeronet/default.nix b/pkgs/applications/networking/zeronet/default.nix
+new file mode 100644
+index 000000000000..54b1db7831a8
+--- /dev/null
++++ b/pkgs/applications/networking/zeronet/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub, pythonPackages, musl }:
++
++pythonPackages.buildPythonApplication rec {
++  version = "0.6.0";
++  name = "zeronet-${version}";
++
++  src = fetchFromGitHub {
++    owner = "HelloZeroNet";
++    repo = "ZeroNet";
++    rev = "v${version}";
++    sha256 = "0qzfm4k63rfxqz72c70d67yrp8jdndsfm891k0drd0prr0fm2fhw";
++  };
++
++  buildInputs = with pythonPackages; [ gevent msgpack ];
++
++  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
++
++  installPhase = ''
++    mkdir $out/bin -p
++    cp ./* -r $out/bin
++  '';
++
++  meta = {
++    description = "Decentralized websites using Bitcoin crypto and BitTorrent network";
++    homepage = https://zeronet.io/;
++    license = stdenv.lib.licenses.gpl2;
++    platforms = stdenv.lib.platforms.linux;
++    maintainers = [ stdenv.lib.maintainers.matthiasbeyer ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd309f4c1bf6..fef39690e0be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5285,6 +5285,8 @@ with pkgs;
+ 
+   zdelta = callPackage ../tools/compression/zdelta { };
+ 
++  zeronet = callPackage ../applications/networking/zeronet { };
++
+   zerotierone = callPackage ../tools/networking/zerotierone { };
+ 
+   zerofree = callPackage ../tools/filesystems/zerofree { };
