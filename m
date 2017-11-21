@@ -1,33 +1,30 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Libsystem: remove libsystem_kernel symbols for compatibility with macOS 10.13
-Date: Tue, 21 Nov 2017 18:23:15 +0000
-Message-ID: <31907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Libsystem: remove libsystem_kernel symbols for compatibility with macOS 10.13
+Date: Tue, 21 Nov 2017 18:23:16 +0000
+Message-ID: <31907.patch.60c8498e5b0d@nixpkgs.nixlore.dev>
+In-Reply-To: <31907@nixpkgs.nixlore.dev>
+References: <31907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31907/commits/60c8498e5b0da4439f65056a5cca968c593d9aaa
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Don't remember if I finished testing this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../darwin/apple-source-releases/Libsystem/system_kernel_symbols | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31907
-base-commit: 72cf3e856a971526c41e28370653abe63c054f84
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
+index ed76787a9008..000af8ad7b74 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
+@@ -451,7 +451,6 @@ _host_statistics
+ _host_statistics64
+ _host_swap_exception_ports
+ _host_virtual_physical_table_info
+-_host_zone_info
+ _i386_get_ldt
+ _i386_set_ldt
+ _important_boost_assertion_token
