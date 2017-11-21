@@ -1,28 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.autoflake: init at 1.0
-Date: Tue, 21 Nov 2017 19:35:52 +0000
-Message-ID: <31879.rc152379849@nixpkgs.nixlore.dev>
-In-Reply-To: <31879.patch.60691163d0fb@nixpkgs.nixlore.dev>
-References: <31879@nixpkgs.nixlore.dev> <31879.patch.60691163d0fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] alsa upgrade to 1.1.5
+Date: Tue, 21 Nov 2017 19:41:15 +0000
+Message-ID: <31908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31879#discussion_r152379849
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31908
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -511,6 +511,8 @@ with pkgs;
->      python3Packages = python34Packages;
->    };
->  
-> +  autoflake = callPackage ../development/python-modules/autoflake { };
+###### Motivation for this change
 
-maybe:
+###### Things done
 
-```
-pkgs/development/tools/analysis/
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-as a directory?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31908
+base-commit: b8e1e7191e99af29125fbb37f42cb68f43af800c
