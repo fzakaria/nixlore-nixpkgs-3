@@ -2,14 +2,14 @@ From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SDL2 wayland support appears broken
 Date: Tue, 21 Nov 2017 19:19:02 +0000
-Message-ID: <31895.c346132402@nixpkgs.nixlore.dev>
+Message-ID: <31895.closed.1511291942@nixpkgs.nixlore.dev>
 In-Reply-To: <31895@nixpkgs.nixlore.dev>
 References: <31895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31895#issuecomment-346132402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31895
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct.
+Closed.
