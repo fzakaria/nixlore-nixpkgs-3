@@ -1,34 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2: disable parallel make
-Date: Tue, 21 Nov 2017 11:59:47 +0000
-Message-ID: <31892.patch.3772338be5b9@nixpkgs.nixlore.dev>
-In-Reply-To: <31892@nixpkgs.nixlore.dev>
-References: <31892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Weston: 1.12.0 -> 3.0.0; wayland: 1.12.0 -> 1.14.0
+Date: Tue, 21 Nov 2017 12:01:40 +0000
+Message-ID: <31868.c346006184@nixpkgs.nixlore.dev>
+In-Reply-To: <31868@nixpkgs.nixlore.dev>
+References: <31868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31892/commits/3772338be5b9ffbbc6b1b93bbd6ea052533a6180
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31868#issuecomment-346006184
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example failure: https://hydra.nixos.org/build/64494600
-It could be fixed more properly, but for me it builds under 80 secs anyway.
----
- pkgs/development/libraries/SDL2/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index d2ffa45626be..04634aa8f271 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -54,7 +54,8 @@ stdenv.mkDerivation rec {
-   # https://bugzilla.libsdl.org/show_bug.cgi?id=1431
-   dontDisableStatic = true;
- 
--  enableParallelBuilding = true;
-+  # Flaky: fatal error: pointer-constraints-....h: No such file or directory
-+  #enableParallelBuilding = true;
- 
-   # XXX: By default, SDL wants to dlopen() PulseAudio, in which case
-   # we must arrange to add it to its RPATH; however, `patchelf' seems
+This rebuilds Mesa I think, and that's typically taken through staging.
