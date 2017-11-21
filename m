@@ -1,32 +1,89 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wimlib: init at 1.12.0
-Date: Tue, 21 Nov 2017 13:39:32 +0000
-Message-ID: <31898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wimlib: init at 1.12.0
+Date: Tue, 21 Nov 2017 13:39:33 +0000
+Message-ID: <31898.patch.40180335a96e@nixpkgs.nixlore.dev>
+In-Reply-To: <31898@nixpkgs.nixlore.dev>
+References: <31898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31898/commits/40180335a96e71aeff288809868b75ef7f73babe
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-   - I didn't specifically call  / test all binaries. I succeeded building a WindowsPE image using it which seemed like a good enough test.
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/archivers/wimlib/default.nix | 50 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/tools/archivers/wimlib/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31898
-base-commit: 8e3b8a6c2adfbc47b7e9f00a819f1c0938b463d8
+diff --git a/pkgs/tools/archivers/wimlib/default.nix b/pkgs/tools/archivers/wimlib/default.nix
+new file mode 100644
+index 000000000000..2faf39b671f3
+--- /dev/null
++++ b/pkgs/tools/archivers/wimlib/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv, lib, fetchurl, pkgs, makeWrapper, bash
++, cabextract ? null
++, cdrkit ? null
++, mtools ? null
++, ntfs3g ? null
++, syslinux ? null
++}:
++
++stdenv.mkDerivation rec {
++  version = "1.12.0";
++  name = "wimlib-${version}";
++
++  nativeBuildInputs = with pkgs; [ pkgconfig makeWrapper ];
++  buildInputs = with pkgs; [ openssl fuse libxml2 ntfs3g ];
++
++  src = fetchurl {
++    url = "https://wimlib.net/downloads/${name}.tar.gz";
++    sha256 = "852cf59d682a91974f715f09fa98cab621b740226adcfea7a42360be0f86464f";
++  };
++
++ prefixPackages = [ cabextract cdrkit mtools ntfs3g syslinux ];
++
++  preBuild = ''
++    substituteInPlace programs/mkwinpeimg.in --replace '/usr/lib/syslinux' "${syslinux}/share/syslinux"
++  '';
++
++  postInstall = ''
++    for prog in $out/bin/*; do
++      wrapProgram $prog --prefix PATH : ${lib.makeBinPath prefixPackages}
++    done
++  '';
++
++  doCheck = true;
++
++  checkPhase = ''
++    patchShebangs tests/
++    for testfile in tests/test-*; do
++      wrapProgram $testfile --prefix PATH : ${lib.makeBinPath prefixPackages}
++    done
++    make check
++  '';
++
++  meta = with lib; {
++    homepage = https://wimlib.net;
++    description = "A library and program to extract, create, and modify WIM files";
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ andir ];
++    license = with licenses; [ gpl3 lgpl3 cc0 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a225238b26bd..a5e0a4f27b22 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5137,6 +5137,8 @@ with pkgs;
+ 
+   wicd = callPackage ../tools/networking/wicd { };
+ 
++  wimlib = callPackage ../tools/archivers/wimlib { };
++
+   wipe = callPackage ../tools/security/wipe { };
+ 
+   wkhtmltopdf = callPackage ../tools/graphics/wkhtmltopdf {
