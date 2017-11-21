@@ -1,16 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Zotero 5 standalone client
-Date: Tue, 21 Nov 2017 13:22:16 +0000
-Message-ID: <31479.c346024737@nixpkgs.nixlore.dev>
-In-Reply-To: <31479@nixpkgs.nixlore.dev>
-References: <31479@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] i686 support
+Date: Tue, 21 Nov 2017 17:23:58 +0000
+Message-ID: <31089.c346099428@nixpkgs.nixlore.dev>
+In-Reply-To: <31089@nixpkgs.nixlore.dev>
+References: <31089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31479#issuecomment-346024737
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31089#issuecomment-346099428
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timor I just opened zotero5 (it automatically used my zotero 4-firefox plugin directory), double click on a pdf file, open with: /home/USERNAME/.nix-profile/bin/okular
-or right click: open folder -> with /home/USERNAME/.nix-profile/bin/pcmanfm
+It would be great to have more packages in the binary cache for i686. There are still some old but fine 32bit devices here, which run well with NixOS.
