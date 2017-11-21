@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenfetch: fix darwin execution
-Date: Mon, 20 Nov 2017 23:59:25 +0000
-Message-ID: <31814.merged.1511222365@nixpkgs.nixlore.dev>
-In-Reply-To: <31814@nixpkgs.nixlore.dev>
-References: <31814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wesnoth MacOS
+Date: Tue, 21 Nov 2017 00:00:28 +0000
+Message-ID: <31701.c345871705@nixpkgs.nixlore.dev>
+In-Reply-To: <31701@nixpkgs.nixlore.dev>
+References: <31701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31814
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31701#issuecomment-345871705
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5b02278c644625f49a20f89e5a03658b58e415a.
+Okay I think this is ready to merge. Still have the graphics issue but haven't found time to get it working.
