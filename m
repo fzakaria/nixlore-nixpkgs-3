@@ -1,18 +1,17 @@
-From: "yuriaisaka" <yuriaisaka@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.autoflake: init at 1.0
-Date: Tue, 21 Nov 2017 18:45:54 +0000
-Message-ID: <31879.c346122950@nixpkgs.nixlore.dev>
-In-Reply-To: <31879@nixpkgs.nixlore.dev>
-References: <31879@nixpkgs.nixlore.dev>
+Subject: Re: How to enable enableOfficialBranding on Firefox?
+Date: Tue, 21 Nov 2017 18:51:26 +0000
+Message-ID: <31843.c346124527@nixpkgs.nixlore.dev>
+In-Reply-To: <31843@nixpkgs.nixlore.dev>
+References: <31843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31879#issuecomment-346122950
-X-GitHub-Login: yuriaisaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-346124527
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Thank you very much for the suggestions, I agree that this (and perhaps also `autopep8`) fit nicer to `all-packages.nix`. (Ping @bjornfor ?)
+> I'm not sure how much the average user cares about the logo of the browser.
 
-Anyways, I've updated the pr and made it a Python3 app.
-Hope now it conforms to https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.md
+The average user of NixOS right now can tolerate a lot, because NixOS has selected for a weird crowd of nerds, no offense y'all. To the average user in general, yes, familiar logos are an important aspect of usability.
