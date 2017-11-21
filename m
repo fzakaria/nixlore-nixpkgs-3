@@ -1,54 +1,37 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microcodeIntel: 20170707 -> 20171117
-Date: Tue, 21 Nov 2017 16:20:14 +0000
-Message-ID: <31900.patch.89fab177491a@nixpkgs.nixlore.dev>
-In-Reply-To: <31900@nixpkgs.nixlore.dev>
-References: <31900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: 2.2.2 -> 2.2.3
+Date: Tue, 21 Nov 2017 16:59:57 +0000
+Message-ID: <31901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31900/commits/89fab177491af0e94f3edd793621740218161b1f
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31901
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the changelog:
+This is a maintenance release.
+See http://lists.gnu.org/archive/html/info-gnu/2017-11/msg00008.html
+for release information
 
-```
-Intel Processor Microcode Package for Linux
-20171117 Release
+This should probably back-ported to `release-17.09` once merged.
 
--- New Platforms --
-CFL U0 (06-9e-0a:22) 70
-CFL B0 (06-9e-0b:2) 72
-SKX H0 (06-55-04:b7) 2000035
-GLK B0 (06-7a-01:1) 1e
-APL Bx (06-5c-09:3) 2c
--- Updates --
-KBL Y0 (06-8e-0a:c0) 66->70
--- Removed files --
-SKX H0 (06-55-04:97) 2000022
-```
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/microcode/intel.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
-index 19425f810d0a..97843b2253fc 100644
---- a/pkgs/os-specific/linux/microcode/intel.nix
-+++ b/pkgs/os-specific/linux/microcode/intel.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "microcode-intel-${version}";
--  version = "20170707";
-+  version = "20171117";
- 
-   src = fetchurl {
--    url = "https://downloadmirror.intel.com/26925/eng/microcode-${version}.tgz";
--    sha256 = "14zf7fbhg0msa3bm0kl139pclmkfm83s6l86x48sr9sjpxllgm2g";
-+    url = "https://downloadmirror.intel.com/27337/eng/microcode-${version}.tgz";
-+    sha256 = "1p14ypbg28bdkbza6dx6dpjrdr5p13vmgrh2cw0y1v2qzalivgck";
-   };
- 
-   buildInputs = [ libarchive ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31901
+base-commit: 48252b15b9a2431f8770af4a335579e3aea1d4e0
