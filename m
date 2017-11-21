@@ -1,35 +1,25 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Minecraft: manual configuration needed
-Date: Tue, 21 Nov 2017 08:47:16 +0000
-Message-ID: <30592.c345956559@nixpkgs.nixlore.dev>
-In-Reply-To: <30592@nixpkgs.nixlore.dev>
-References: <30592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [RFC] A large batch of cross-compilation fixes
+Date: Tue, 21 Nov 2017 12:11:16 +0000
+Message-ID: <30882.rc152256452@nixpkgs.nixlore.dev>
+In-Reply-To: <30882@nixpkgs.nixlore.dev>
+References: <30882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30592#issuecomment-345956559
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30882#discussion_r152256452
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into it on the weekend.
+> diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
+> @@ -10,8 +10,9 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    buildInputs = [ bison ];
+> +  nativeBuildInputs = [ m4 buildPackages.stdenv.cc ];
+>  
+> -  propagatedBuildInputs = [ m4 ];
+> +  nativePropagatedBuildInputs = [ m4 ];
 
-I'd just give an option to specify a config file and copy that over (probably similar to how files in `/etc` are handled):
-```
-services.minecraft-server = {
-  enabled = true;
-  configFile = "./MC.config";
-};
-```
-
-In a second round id make the changes to alternatively be able to create the config on the fly:
-```
-services.minecraft-server = {
-  enabled = true;
-# configFile = "./MC.config";
-  port = 1234;
-  world = "myWorld";
-  max-players = 50;
-  ...
-};
-```
+Typo: it should be `propagatedNativeBuildInputs`.
