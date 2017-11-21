@@ -1,53 +1,46 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: make GTK depend on gsettings_desktop_schemas
-Date: Tue, 21 Nov 2017 16:00:20 +0000
-Message-ID: <31891.c346072689@nixpkgs.nixlore.dev>
-In-Reply-To: <31891@nixpkgs.nixlore.dev>
-References: <31891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microcodeIntel: 20170707 -> 20171117
+Date: Tue, 21 Nov 2017 16:20:13 +0000
+Message-ID: <31900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31891#issuecomment-346072689
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31900
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, would it make sense to make GTK rather than the hook depend on the schemas? 
-
-```diff
-diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index fe6d37ec692..40231edf40e 100644
---- a/pkgs/development/libraries/gtk+/3.x.nix
-+++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -4,7 +4,7 @@
- , waylandSupport ? stdenv.isLinux, wayland, wayland-protocols
- , xineramaSupport ? stdenv.isLinux
- , cupsSupport ? stdenv.isLinux, cups ? null
--, darwin
-+, darwin, gnome3
- }:
- 
- assert cupsSupport -> cups != null;
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./3.0-immodules.cache.patch ];
- 
--  buildInputs = [ libxkbcommon epoxy json_glib ];
-+  buildInputs = [ libxkbcommon epoxy json_glib gnome3.gsettings_desktop_schemas ];
-   propagatedBuildInputs = with xorg; with stdenv.lib;
-     [ expat glib cairo pango gdk_pixbuf atk at_spi2_atk
-       libXrandr libXrender libXcomposite libXi libXcursor libSM libICE ]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08f04faf041..23a9bb27fe0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -346,7 +346,7 @@ with pkgs;
-   findXMLCatalogs = makeSetupHook { } ../build-support/setup-hooks/find-xml-catalogs.sh;
- 
-   wrapGAppsHook = makeSetupHook {
--    deps = [ gnome3.dconf.lib gnome3.gtk gnome3.gsettings_desktop_schemas librsvg makeWrapper ];
-+    deps = [ gnome3.dconf.lib gnome3.gtk librsvg makeWrapper ];
-   } ../build-support/setup-hooks/wrap-gapps-hook.sh;
- 
-   separateDebugInfo = makeSetupHook { } ../build-support/setup-hooks/separate-debug-info.sh;
+###### Motivation for this change
+From the changelog:
 ```
+Intel Processor Microcode Package for Linux
+20171117 Release
+
+-- New Platforms --
+CFL U0 (06-9e-0a:22) 70
+CFL B0 (06-9e-0b:2) 72
+SKX H0 (06-55-04:b7) 2000035
+GLK B0 (06-7a-01:1) 1e
+APL Bx (06-5c-09:3) 2c
+-- Updates --
+KBL Y0 (06-8e-0a:c0) 66->70
+-- Removed files --
+SKX H0 (06-55-04:97) 2000022
+```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31900
+base-commit: 48252b15b9a2431f8770af4a335579e3aea1d4e0
