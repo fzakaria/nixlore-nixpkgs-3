@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kernel: enableParallelBuilding now effective
-Date: Tue, 21 Nov 2017 08:31:59 +0000
-Message-ID: <31887.c345952894@nixpkgs.nixlore.dev>
-In-Reply-To: <31887@nixpkgs.nixlore.dev>
-References: <31887@nixpkgs.nixlore.dev>
+Subject: Re: How to enable enableOfficialBranding on Firefox?
+Date: Tue, 21 Nov 2017 08:54:45 +0000
+Message-ID: <31843.c345958378@nixpkgs.nixlore.dev>
+In-Reply-To: <31843@nixpkgs.nixlore.dev>
+References: <31843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31887#issuecomment-345952894
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-345958378
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please confirm that `/etc/nix/nix.conf` contains `build-cores = 0`. `nix-shell '<nixpkgs>' -A linux --run 'echo $NIX_BUILD_CORES'` should print the actual number of cores on the machine (without this PR). `NIX_BUILD_CORES` is set by Nix: https://nixos.org/nix/manual/#part-command-ref
+Why is the official Firefox not the one that nixpkgs offers under the package name "`firefox`"?
