@@ -1,15 +1,26 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Wesnoth MacOS
-Date: Tue, 21 Nov 2017 00:00:28 +0000
-Message-ID: <31701.c345871705@nixpkgs.nixlore.dev>
-In-Reply-To: <31701@nixpkgs.nixlore.dev>
-References: <31701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv setup: Always use both propagated files
+Date: Tue, 21 Nov 2017 01:00:18 +0000
+Message-ID: <31775.rc152154154@nixpkgs.nixlore.dev>
+In-Reply-To: <31775.patch.da19c34d0fd3@nixpkgs.nixlore.dev>
+References: <31775@nixpkgs.nixlore.dev> <31775.patch.da19c34d0fd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31701#issuecomment-345871705
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31775#discussion_r152154154
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I think this is ready to merge. Still have the graphics issue but haven't found time to get it working.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -302,9 +302,9 @@ runHook addInputsHook
+>  
+>  # Recursively find all build inputs.
+>  findInputs() {
+> -    local pkg="$1"
+> -    local var="$2"
+> -    local propagatedBuildInputsFile="$3"
+> +    local pkg="$1"; shift
+> +    local var="$1"; shift
+
+Copy-paste error?
