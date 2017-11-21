@@ -1,20 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel config: Enable MEDIA_CONTROLLER
-Date: Tue, 21 Nov 2017 03:10:04 +0000
-Message-ID: <31881.r77989835@nixpkgs.nixlore.dev>
-In-Reply-To: <31881@nixpkgs.nixlore.dev>
-References: <31881@nixpkgs.nixlore.dev>
+Subject: Re: Laptop won't suspend, just locks up
+Date: Tue, 21 Nov 2017 03:11:40 +0000
+Message-ID: <31831.c345903574@nixpkgs.nixlore.dev>
+In-Reply-To: <31831@nixpkgs.nixlore.dev>
+References: <31831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31881#pullrequestreview-77989835
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31831#issuecomment-345903574
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+If you really have time, then go through https://wiki.ubuntu.com/DebuggingKernelSuspend
 
-```
-error: assertion failed at /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/31881/pkgs/os-specific/linux/kernel/generic.nix:32:1
-(use ‘--show-trace’ to show detailed location information)
-```
+I found a buggy driver for Lenovo Z510 suspend problem with it (https://github.com/NixOS/nixos-hardware/blob/a64cf32a57850f204a90d15e6d981a51710f3243/lenovo/ideapad/z510.nix#L8-L10)
