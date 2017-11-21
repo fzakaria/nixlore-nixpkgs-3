@@ -1,289 +1,37 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pypy: cleanup indentation mess
-Date: Tue, 21 Nov 2017 17:09:53 +0000
-Message-ID: <31903.patch.17a0c803552a@nixpkgs.nixlore.dev>
-In-Reply-To: <31903@nixpkgs.nixlore.dev>
-References: <31903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webkitgtk: 2.18.2 -> 2.18.3 (fixes multiple CVE's)
+Date: Tue, 21 Nov 2017 17:12:08 +0000
+Message-ID: <31904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31903/commits/17a0c803552a74d267c38228a7d12a1928af04d6
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31904
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/python/pypy/2.7/default.nix  | 262 +++++++++---------
- 1 file changed, 131 insertions(+), 131 deletions(-)
+(cherry picked from commit 6e686ff36d8e676dfb06ae0a55ac0c6041becef8)
 
-diff --git a/pkgs/development/interpreters/python/pypy/2.7/default.nix b/pkgs/development/interpreters/python/pypy/2.7/default.nix
-index f6330066aa39..f5ee13cfc121 100644
---- a/pkgs/development/interpreters/python/pypy/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/pypy/2.7/default.nix
-@@ -21,135 +21,135 @@ let
-   pythonForPypy = python.withPackages (ppkgs: [ ppkgs.pycparser ]);
- 
- in stdenv.mkDerivation rec {
--    name = "pypy-${version}";
--    inherit majorVersion version pythonVersion;
--
--    src = fetchurl {
--      url = "https://bitbucket.org/pypy/pypy/get/release-pypy${pythonVersion}-v${version}.tar.bz2";
--      sha256 = "1q3kcnniyvnca1l7x10mbhp4xwjr03ajh2h8j6cbdllci38zdjy1";
--    };
--
--    nativeBuildInputs = [ pkgconfig makeWrapper ];
--    buildInputs = [
--      bzip2 openssl pythonForPypy libffi ncurses expat sqlite tk tcl xlibsWrapper libX11 gdbm db
--    ] ++ stdenv.lib.optional (stdenv ? cc && stdenv.cc.libc != null) stdenv.cc.libc
--      ++ stdenv.lib.optional zlibSupport zlib;
--
--    hardeningDisable = stdenv.lib.optional stdenv.isi686 "pic";
--
--    C_INCLUDE_PATH = stdenv.lib.makeSearchPathOutput "dev" "include" buildInputs;
--    LIBRARY_PATH = stdenv.lib.makeLibraryPath buildInputs;
--    LD_LIBRARY_PATH = stdenv.lib.makeLibraryPath (stdenv.lib.filter (x : x.outPath != stdenv.cc.libc.outPath or "") buildInputs);
--
--    patches = [
--      (substituteAll {
--          src = ./tk_tcl_paths.patch;
--          inherit tk tcl;
--          tk_dev = tk.dev;
--          tcl_dev = tcl;
--          tk_libprefix = tk.libPrefix;
--          tcl_libprefix = tcl.libPrefix;
--      })
--    ];
--
--    postPatch = ''
--      substituteInPlace "lib-python/2.7/lib-tk/Tix.py" --replace "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tix}/lib'"
--
--      # hint pypy to find nix ncurses
--      substituteInPlace pypy/module/_minimal_curses/fficurses.py \
--        --replace "/usr/include/ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
--        --replace "ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
--        --replace "ncurses/term.h" "${ncurses.dev}/include/term.h" \
--        --replace "libraries=['curses']" "libraries=['ncurses']"
--
--      sed -i "s@libraries=\['sqlite3'\]\$@libraries=['sqlite3'], include_dirs=['${sqlite.dev}/include'], library_dirs=['${sqlite.out}/lib']@" lib_pypy/_sqlite3_build.py
--    '';
--
--    buildPhase = ''
--      ${pythonForPypy.interpreter} rpython/bin/rpython \
--        --make-jobs="$NIX_BUILD_CORES" \
--        -Ojit \
--        --batch pypy/goal/targetpypystandalone.py \
--        --withmod-_minimal_curses \
--        --withmod-unicodedata \
--        --withmod-thread \
--        --withmod-bz2 \
--        --withmod-_multiprocessing
--    '';
--
--    setupHook = python-setup-hook sitePackages;
--
--    postBuild = ''
--        pushd ./lib_pypy
--        ../pypy-c ./_audioop_build.py
--        ../pypy-c ./_curses_build.py
--        ../pypy-c ./_pwdgrp_build.py
--        ../pypy-c ./_sqlite3_build.py
--        ../pypy-c ./_syslog_build.py
--        ../pypy-c ./_tkinter/tklib_build.py
--        popd
--    '';
--
--    doCheck = true;
--    checkPhase = ''
--       export TERMINFO="${ncurses.out}/share/terminfo/";
--       export TERM="xterm";
--       export HOME="$TMPDIR";
--       # disable shutils because it assumes gid 0 exists
--       # disable socket because it has two actual network tests that fail
--       # disable test_urllib2net, test_urllib2_localnet, and test_urllibnet because they require networking (example.com)
--       # disable test_ssl because no shared cipher' not found in '[Errno 1] error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure
--       # disable test_zipfile64 because it causes ENOSPACE
--      ./pypy-c ./pypy/test_all.py --pypy=./pypy-c -k 'not ( test_ssl or test_urllib2net or test_urllibnet or test_urllib2_localnet or test_socket or test_shutil or test_zipfile64 )' lib-python
--    '';
--
--    installPhase = ''
--       mkdir -p $out/{bin,include,lib,pypy-c}
--
--       cp -R {include,lib_pypy,lib-python,pypy-c} $out/pypy-c
--       cp libpypy-c.so $out/lib/
--       ln -s $out/pypy-c/pypy-c $out/bin/pypy
--       chmod +x $out/bin/pypy
--
--       # other packages expect to find stuff according to libPrefix
--       ln -s $out/pypy-c/include $out/include/${libPrefix}
--       ln -s $out/pypy-c/lib-python/${pythonVersion} $out/lib/${libPrefix}
--
--       # We must wrap the original, not the symlink.
--       # PyPy uses argv[0] to find its standard library, and while it knows
--       # how to follow symlinks, it doesn't know about wrappers. So, it
--       # will think the wrapper is the original. As long as the wrapper has
--       # the same path as the original, this is OK.
--       wrapProgram "$out/pypy-c/pypy-c" \
--         --set LD_LIBRARY_PATH "${LD_LIBRARY_PATH}:$out/lib" \
--         --set LIBRARY_PATH "${LIBRARY_PATH}:$out/lib"
--
--       # verify cffi modules
--       $out/bin/pypy -c "import Tkinter;import sqlite3;import curses"
--
--        # Python on Nix is not manylinux1 compatible. https://github.com/NixOS/nixpkgs/issues/18484
--        echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
--    '';
--
--    passthru = let
--      pythonPackages = callPackage ../../../../../top-level/python-packages.nix {python=self; overrides=packageOverrides;};
--    in rec {
--      inherit zlibSupport libPrefix sitePackages;
--      executable = "pypy";
--      isPypy = true;
--      buildEnv = callPackage ../../wrapper.nix { python = self; };
--      interpreter = "${self}/bin/${executable}";
--      withPackages = import ../../with-packages.nix { inherit buildEnv pythonPackages;};
--      pkgs = pythonPackages;
--    };
--
--    enableParallelBuilding = true;  # almost no parallelization without STM
--
--    meta = with stdenv.lib; {
--      homepage = http://pypy.org/;
--      description = "Fast, compliant alternative implementation of the Python language (2.7.13)";
--      license = licenses.mit;
--      platforms = platforms.linux;
--      maintainers = with maintainers; [ domenkozar ];
--    };
-+  name = "pypy-${version}";
-+  inherit majorVersion version pythonVersion;
-+
-+  src = fetchurl {
-+    url = "https://bitbucket.org/pypy/pypy/get/release-pypy${pythonVersion}-v${version}.tar.bz2";
-+    sha256 = "1q3kcnniyvnca1l7x10mbhp4xwjr03ajh2h8j6cbdllci38zdjy1";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig makeWrapper ];
-+  buildInputs = [
-+    bzip2 openssl pythonForPypy libffi ncurses expat sqlite tk tcl xlibsWrapper libX11 gdbm db
-+  ] ++ stdenv.lib.optional (stdenv ? cc && stdenv.cc.libc != null) stdenv.cc.libc
-+    ++ stdenv.lib.optional zlibSupport zlib;
-+
-+  hardeningDisable = stdenv.lib.optional stdenv.isi686 "pic";
-+
-+  C_INCLUDE_PATH = stdenv.lib.makeSearchPathOutput "dev" "include" buildInputs;
-+  LIBRARY_PATH = stdenv.lib.makeLibraryPath buildInputs;
-+  LD_LIBRARY_PATH = stdenv.lib.makeLibraryPath (stdenv.lib.filter (x : x.outPath != stdenv.cc.libc.outPath or "") buildInputs);
-+
-+  patches = [
-+    (substituteAll {
-+      src = ./tk_tcl_paths.patch;
-+      inherit tk tcl;
-+      tk_dev = tk.dev;
-+      tcl_dev = tcl;
-+      tk_libprefix = tk.libPrefix;
-+      tcl_libprefix = tcl.libPrefix;
-+    })
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace "lib-python/2.7/lib-tk/Tix.py" --replace "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tix}/lib'"
-+
-+    # hint pypy to find nix ncurses
-+    substituteInPlace pypy/module/_minimal_curses/fficurses.py \
-+      --replace "/usr/include/ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
-+      --replace "ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
-+      --replace "ncurses/term.h" "${ncurses.dev}/include/term.h" \
-+      --replace "libraries=['curses']" "libraries=['ncurses']"
-+
-+    sed -i "s@libraries=\['sqlite3'\]\$@libraries=['sqlite3'], include_dirs=['${sqlite.dev}/include'], library_dirs=['${sqlite.out}/lib']@" lib_pypy/_sqlite3_build.py
-+  '';
-+
-+  buildPhase = ''
-+    ${pythonForPypy.interpreter} rpython/bin/rpython \
-+      --make-jobs="$NIX_BUILD_CORES" \
-+      -Ojit \
-+      --batch pypy/goal/targetpypystandalone.py \
-+      --withmod-_minimal_curses \
-+      --withmod-unicodedata \
-+      --withmod-thread \
-+      --withmod-bz2 \
-+      --withmod-_multiprocessing
-+  '';
-+
-+  setupHook = python-setup-hook sitePackages;
-+
-+  postBuild = ''
-+    pushd ./lib_pypy
-+    ../pypy-c ./_audioop_build.py
-+    ../pypy-c ./_curses_build.py
-+    ../pypy-c ./_pwdgrp_build.py
-+    ../pypy-c ./_sqlite3_build.py
-+    ../pypy-c ./_syslog_build.py
-+    ../pypy-c ./_tkinter/tklib_build.py
-+    popd
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    export TERMINFO="${ncurses.out}/share/terminfo/";
-+    export TERM="xterm";
-+    export HOME="$TMPDIR";
-+    # disable shutils because it assumes gid 0 exists
-+    # disable socket because it has two actual network tests that fail
-+    # disable test_urllib2net, test_urllib2_localnet, and test_urllibnet because they require networking (example.com)
-+    # disable test_ssl because no shared cipher' not found in '[Errno 1] error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure
-+    # disable test_zipfile64 because it causes ENOSPACE
-+    ./pypy-c ./pypy/test_all.py --pypy=./pypy-c -k 'not ( test_ssl or test_urllib2net or test_urllibnet or test_urllib2_localnet or test_socket or test_shutil or test_zipfile64 )' lib-python
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,include,lib,pypy-c}
-+
-+    cp -R {include,lib_pypy,lib-python,pypy-c} $out/pypy-c
-+    cp libpypy-c.so $out/lib/
-+    ln -s $out/pypy-c/pypy-c $out/bin/pypy
-+    chmod +x $out/bin/pypy
-+
-+    # other packages expect to find stuff according to libPrefix
-+    ln -s $out/pypy-c/include $out/include/${libPrefix}
-+    ln -s $out/pypy-c/lib-python/${pythonVersion} $out/lib/${libPrefix}
-+
-+    # We must wrap the original, not the symlink.
-+    # PyPy uses argv[0] to find its standard library, and while it knows
-+    # how to follow symlinks, it doesn't know about wrappers. So, it
-+    # will think the wrapper is the original. As long as the wrapper has
-+    # the same path as the original, this is OK.
-+    wrapProgram "$out/pypy-c/pypy-c" \
-+      --set LD_LIBRARY_PATH "${LD_LIBRARY_PATH}:$out/lib" \
-+      --set LIBRARY_PATH "${LIBRARY_PATH}:$out/lib"
-+
-+    # verify cffi modules
-+    $out/bin/pypy -c "import Tkinter;import sqlite3;import curses"
-+
-+    # Python on Nix is not manylinux1 compatible. https://github.com/NixOS/nixpkgs/issues/18484
-+    echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
-+  '';
-+
-+  passthru = let
-+    pythonPackages = callPackage ../../../../../top-level/python-packages.nix {python=self; overrides=packageOverrides;};
-+  in rec {
-+    inherit zlibSupport libPrefix sitePackages;
-+    executable = "pypy";
-+    isPypy = true;
-+    buildEnv = callPackage ../../wrapper.nix { python = self; };
-+    interpreter = "${self}/bin/${executable}";
-+    withPackages = import ../../with-packages.nix { inherit buildEnv pythonPackages;};
-+    pkgs = pythonPackages;
-+  };
-+
-+  enableParallelBuilding = true;  # almost no parallelization without STM
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://pypy.org/;
-+    description = "Fast, compliant alternative implementation of the Python language (2.7.13)";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ domenkozar ];
-+  };
- }
+###### Motivation for this change
+
+Backport  https://github.com/NixOS/nixpkgs/pull/31502 to release-17.09.
+
+Out of dependent packages `leksah` fails to build but it's been broken for a while already.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31904
+base-commit: bcbd14e5c59f26d4464de24311b117ded4c0a6a9
