@@ -1,15 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel config: Enable MEDIA_CONTROLLER
-Date: Tue, 21 Nov 2017 14:49:25 +0000
-Message-ID: <31881.c346049253@nixpkgs.nixlore.dev>
-In-Reply-To: <31881@nixpkgs.nixlore.dev>
-References: <31881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv setup: Always use both propagated files
+Date: Tue, 21 Nov 2017 15:08:22 +0000
+Message-ID: <31775.rc152302539@nixpkgs.nixlore.dev>
+In-Reply-To: <31775.rc152193401@nixpkgs.nixlore.dev>
+References: <31775@nixpkgs.nixlore.dev> <31775.rc152193401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31881#issuecomment-346049253
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31775#discussion_r152302539
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. bcbd14e5c59f26d4464de24311b117ded4c0a6a9
+> diff --git a/pkgs/development/libraries/grantlee/5/setup-hook.sh b/pkgs/development/libraries/grantlee/5/setup-hook.sh
+> @@ -4,20 +4,14 @@ providesGrantleeRuntime() {
+> [...]
+>          propagatedBuildInputs+=" $1"
+>          propagatedUserEnvPkgs+=" $1"
+>      fi
+>  }
+> -crossEnvHooks+=(_grantleeCrossEnvHook)
+> -
+> -_grantleeEnvHook() {
+> -    if providesGrantleeRuntime "$1"; then
+
+Ooo I bet it should have been grantlee for both all along.
