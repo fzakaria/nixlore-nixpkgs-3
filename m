@@ -1,21 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to enable enableOfficialBranding on Firefox?
-Date: Tue, 21 Nov 2017 05:56:11 +0000
-Message-ID: <31843.c345924996@nixpkgs.nixlore.dev>
-In-Reply-To: <31843@nixpkgs.nixlore.dev>
-References: <31843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv setup: Always use both propagated files
+Date: Tue, 21 Nov 2017 06:03:14 +0000
+Message-ID: <31775.rc152185489@nixpkgs.nixlore.dev>
+In-Reply-To: <31775.patch.da19c34d0fd3@nixpkgs.nixlore.dev>
+References: <31775@nixpkgs.nixlore.dev> <31775.patch.da19c34d0fd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-345924996
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31775#discussion_r152185489
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> why not use firefox-bin which is produced by patching the library paths into the official Mozilla binary releases?
->
->What's the downside to this?
+> diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+> @@ -33,29 +33,20 @@ addToQMAKEPATH() {
+> [...]
+> -        if [ -z "$crossConfig" ]; then
+>          propagatedUserEnvPkgs+=" $1"
+> -        fi
+>      fi
+>  }
+> -envHooks+=(qtEnvHook)
+> +if [ "$crossConfig" ]; then
+> +   crossEnvHooks+=(qtCrossEnvHook)
 
-I guess the likely scenarios of problems after dependency updates are 
-slightly different for builds and for dependency patching. Of course,
-Firefox has a good chance to be fixed quite quickly.
+`qtEnvHook`
