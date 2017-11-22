@@ -1,18 +1,21 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fixed-output syntax for NIX_PATH entries
-Date: Wed, 22 Nov 2017 15:09:35 +0000
-Message-ID: <31939@nixpkgs.nixlore.dev>
+Subject: Add elfutils dev packages for libdw (and others)
+Date: Wed, 22 Nov 2017 15:16:15 +0000
+Message-ID: <31940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31939
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31940
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently I can do something like `NIX_PATH=nixpkgs=https://url/to/tarball.tar.gz` and it gets treated like a `builtins.fetchTarball https://url/to/tarball.tar.gz` but it would be nice if I could get proper fixed-output behavior there (and in .nix-channels) so we don't have to rely on the Nix time-based caching mechanism.
+## Issue description
+I'd like to have libdw dev package to build an other tool but I find out that it is not available.
 
-cc @edolstra
+There is a elfutils package already (``nixpkgs/pkgs/development/tools/misc/elfutils/default.nix``) but it do not provides .h files.
+
+It would be interesting to provide several dev packages for each libs provided by elfutils, but I don't know how to do this. Any idea?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/31939
+GitHub: https://github.com/NixOS/nixpkgs/issues/31940
