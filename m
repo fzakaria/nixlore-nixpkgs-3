@@ -1,23 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] user-mgmt.xml: extraUsers => users
-Date: Wed, 22 Nov 2017 21:14:20 +0000
-Message-ID: <31941.rc152680076@nixpkgs.nixlore.dev>
-In-Reply-To: <31941.patch.99864c4a795e@nixpkgs.nixlore.dev>
-References: <31941@nixpkgs.nixlore.dev> <31941.patch.99864c4a795e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Firefox beta & devedition bin packages 58.0b5
+Date: Wed, 22 Nov 2017 21:19:37 +0000
+Message-ID: <31886.merged.1511385577@nixpkgs.nixlore.dev>
+In-Reply-To: <31886@nixpkgs.nixlore.dev>
+References: <31886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31941#discussion_r152680076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31886
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/user-mgmt.xml b/nixos/doc/manual/configuration/user-mgmt.xml
-> @@ -54,7 +54,7 @@ to the user specification.</para>
->  group named <literal>students</literal> shall exist:
-> 
->  <programlisting>
-> -users.extraGroups.students.gid = 1000;
-> +users.groups.students.gid = 1000;
-
-this is ok.
+Merged into master as 322b8344bea6ac6622762c5156dec54d9e65393f.
