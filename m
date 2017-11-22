@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rdesktop: enable credssp
-Date: Wed, 22 Nov 2017 16:46:24 +0000
-Message-ID: <31921.c346408108@nixpkgs.nixlore.dev>
-In-Reply-To: <31921@nixpkgs.nixlore.dev>
-References: <31921@nixpkgs.nixlore.dev>
+Subject: Re: How to enable enableOfficialBranding on Firefox?
+Date: Wed, 22 Nov 2017 16:52:11 +0000
+Message-ID: <31843.c346409845@nixpkgs.nixlore.dev>
+In-Reply-To: <31843@nixpkgs.nixlore.dev>
+References: <31843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31921#issuecomment-346408108
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-346409845
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree :-)
+Thanks @garbas and @sylvestre!
