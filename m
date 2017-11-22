@@ -1,15 +1,15 @@
-From: "mikoim" <mikoim@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] migmix: init at 20150712
-Date: Wed, 22 Nov 2017 04:55:52 +0000
-Message-ID: <31890.c346243557@nixpkgs.nixlore.dev>
-In-Reply-To: <31890@nixpkgs.nixlore.dev>
-References: <31890@nixpkgs.nixlore.dev>
+Subject: Re: How to enable enableOfficialBranding on Firefox?
+Date: Wed, 22 Nov 2017 05:00:56 +0000
+Message-ID: <31843.c346244204@nixpkgs.nixlore.dev>
+In-Reply-To: <31843@nixpkgs.nixlore.dev>
+References: <31843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31890#issuecomment-346243557
-X-GitHub-Login: mikoim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-346244204
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Thank you for your improving. I have a question about `sha256` and `outputHash`. Where do you retrieve these value? Is there a command? I have got `sha256` values from `nix-build` output.
+@ttuegel My scenario did not do anything by default and required effort from the user and was generic enough w.r.t. logo replacement. I agree with you about the default case.
