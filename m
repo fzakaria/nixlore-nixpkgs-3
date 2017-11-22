@@ -1,34 +1,40 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] QGIS 2.18.13 -> 2.18.14
-Date: Wed, 22 Nov 2017 17:45:18 +0000
-Message-ID: <31942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgis: 2.18.13 -> 2.18.14
+Date: Wed, 22 Nov 2017 17:45:19 +0000
+Message-ID: <31942.patch.d756dedb9a37@nixpkgs.nixlore.dev>
+In-Reply-To: <31942@nixpkgs.nixlore.dev>
+References: <31942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31942/commits/d756dedb9a37dac2898a4e107094fd536dc29df4
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-2.18.14 is QGIS' current LTR.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-   - As far as I can tell, the same or equivalent warnings and error messages (none of them critical, it seems) as in 2.18.3 are being triggered
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/gis/qgis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31942
-base-commit: ad492e6f33170942d1367468f134b1edd365ccee
+diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
+index a008835f59ff..f64845f6e43a 100644
+--- a/pkgs/applications/gis/qgis/default.nix
++++ b/pkgs/applications/gis/qgis/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "qgis-2.18.13";
++  name = "qgis-2.18.14";
+ 
+   buildInputs = [ gdal qt4 flex openssl bison proj geos xlibsWrapper sqlite gsl qwt qscintilla
+     fcgi libspatialindex libspatialite postgresql qjson qca2 txt2tags ] ++
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://qgis.org/downloads/${name}.tar.bz2";
+-    sha256 = "033l3wg3l7hv4642wmsdycjca1dw8p89sk9xyc51wpb3id17vgv2";
++    sha256 = "199nc539kd8fxbfny61s4sv8bvrhlxw59dmvw6m70gnff6mpc8fq";
+   };
+ 
+   cmakeFlags = stdenv.lib.optional withGrass "-DGRASS_PREFIX7=${grass}/${grass.name}";
