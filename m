@@ -1,43 +1,33 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] usbip: revert autoreconfHook
-Date: Wed, 22 Nov 2017 21:41:00 +0000
-Message-ID: <31948.patch.0ba8be45f033@nixpkgs.nixlore.dev>
-In-Reply-To: <31948@nixpkgs.nixlore.dev>
-References: <31948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnumeric: 1.12.35 -> 1.12.36; goffice: 0.10.35 -> 0.10.36
+Date: Wed, 22 Nov 2017 21:43:50 +0000
+Message-ID: <31949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31948/commits/0ba8be45f033abcaab7f496a225ad16a592cdd97
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31949
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for breakage, I was testing the wrong code
----
- pkgs/os-specific/linux/usbip/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/usbip/default.nix b/pkgs/os-specific/linux/usbip/default.nix
-index 41254e2f3813..497b5c191669 100644
---- a/pkgs/os-specific/linux/usbip/default.nix
-+++ b/pkgs/os-specific/linux/usbip/default.nix
-@@ -1,15 +1,16 @@
--{ stdenv, kernel, udev, autoreconfHook, libtool }:
-+{ stdenv, kernel, udev, autoconf, automake, libtool }:
- 
- stdenv.mkDerivation rec {
-   name = "usbip-${kernel.name}";
- 
-   src = kernel.src;
- 
--  nativeBuildInputs = [ autoreconfHook libtool ];
-+  nativeBuildInputs = [ autoconf automake libtool ];
-   buildInputs = [ udev ];
- 
--  postUnpack = ''
-+  preConfigure = ''
-     cd tools/usb/usbip
-+    ./autogen.sh
-   '';
- 
-   meta = with stdenv.lib; {
+http://gnumeric.org/announcements/1.12/gnumeric-1.12.36.html
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31949
+base-commit: 322b8344bea6ac6622762c5156dec54d9e65393f
