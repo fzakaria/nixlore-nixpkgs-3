@@ -1,20 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] usbip: Init at ${kernel.version}
-Date: Wed, 22 Nov 2017 22:32:29 +0000
-Message-ID: <31948.r78594764@nixpkgs.nixlore.dev>
+Date: Wed, 22 Nov 2017 22:34:40 +0000
+Message-ID: <31948.r78595097@nixpkgs.nixlore.dev>
 In-Reply-To: <31948@nixpkgs.nixlore.dev>
 References: <31948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31948#pullrequestreview-78594764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31948#pullrequestreview-78595097
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
-error: assertion failed at /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/31948/pkgs/os-specific/linux/kernel/generic.nix:32:1
-(use ‘--show-trace’ to show detailed location information)
+shrinking /nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1/sbin/usbip
+shrinking /nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1/sbin/usbipd
+shrinking /nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1/lib/libusbip.so.0.0.1
+gzipping man pages under /nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1/share/man/
+stripping (with flags -S) in /nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1/lib  /nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1/sbin 
+patching script interpreter paths in /nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1
+checking for references to /tmp/nix-build-usbip-linux-4.14.1.drv-0 in /nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1...
+moving /nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1/sbin/* to /nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1/bin
+/nix/store/1pw2w5azyx8jy7faxqdqnz16ymnz12wn-usbip-linux-4.14.1
+/nix/store/rcj5wwik4sk0akavl39ny4axzx310rl8-usbip-linux-4.4.100
 ```
