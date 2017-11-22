@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto fonts and tools: update to newer tagged releases
-Date: Wed, 22 Nov 2017 05:19:49 +0000
-Message-ID: <31543.merged.1511327989@nixpkgs.nixlore.dev>
-In-Reply-To: <31543@nixpkgs.nixlore.dev>
-References: <31543@nixpkgs.nixlore.dev>
+Subject: Re: QGIS icon missing in GNOME 3 applications menu
+Date: Wed, 22 Nov 2017 13:45:52 +0000
+Message-ID: <31199.c346353979@nixpkgs.nixlore.dev>
+In-Reply-To: <31199@nixpkgs.nixlore.dev>
+References: <31199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31543
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31199#issuecomment-346353979
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1e340fab212c10d121771c7bce7d2b1e99af516.
+@viric, you're listed as the package's maintainer. Can you help here?
