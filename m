@@ -1,40 +1,27 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack: 2.8.2 -> 2.9.0
-Date: Wed, 22 Nov 2017 08:33:13 +0000
-Message-ID: <31928.patch.1f0819a7cbab@nixpkgs.nixlore.dev>
-In-Reply-To: <31928@nixpkgs.nixlore.dev>
-References: <31928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thespian: Python library init at 3.8.3
+Date: Wed, 22 Nov 2017 08:41:51 +0000
+Message-ID: <31923.rc152497244@nixpkgs.nixlore.dev>
+In-Reply-To: <31923.patch.2233ae6a9977@nixpkgs.nixlore.dev>
+References: <31923@nixpkgs.nixlore.dev> <31923.patch.2233ae6a9977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31928/commits/1f0819a7cbabf325532ca591398b647db3c1d04c
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31923#discussion_r152497244
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/slack/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/thespian/default.nix b/pkgs/development/python-modules/thespian/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    # fdbbea4edb6bad0ac0e53fc7bc6970e78e12eef4944aa4146bcdcb573201676c";
+> +  };
+> +
+> +  # Do not run the test suite: it takes a long type and uses
+> +  # significant system resources.  Thespian tests are performed via
+> +  # it's Travis CI configuration and do not need to be duplicated
+> +  # here.
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index 8f107c4f3c37..23a5d91f0d25 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -4,7 +4,7 @@
- 
- let
- 
--  version = "2.8.2";
-+  version = "2.9.0";
- 
-   rpath = stdenv.lib.makeLibraryPath [
-     alsaLib
-@@ -46,7 +46,7 @@ let
-     if stdenv.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://downloads.slack-edge.com/linux_releases/slack-desktop-${version}-amd64.deb";
--        sha256 = "019gzij6m1y9bv561nhbhgf2njp2svjqi5hs907pdjf7xwciwrkm";
-+        sha256 = "1ddfvsy4lr7hcnzxbk4crczylj1qwm9av02xms4w2p0k0c8nhvvc";
-       }
-     else
-       throw "Slack is not supported on ${stdenv.system}";
+The problem is here less the time spent, but that it requires network for most tests.
