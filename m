@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kquick" <kquick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade to 18.03pre120540.b8f7027360 breaks Xorg under VirtualBox
-Date: Wed, 22 Nov 2017 00:54:02 +0000
-Message-ID: <31889.c346209169@nixpkgs.nixlore.dev>
-In-Reply-To: <31889@nixpkgs.nixlore.dev>
-References: <31889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thespian: Python library init at 3.8.3
+Date: Wed, 22 Nov 2017 00:54:33 +0000
+Message-ID: <31923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31889#issuecomment-346209169
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31923
+X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's strange.  The log claims that server running is 1.19 and you attempt to load vboxvideo for 1.18, i.e. that's exactly the thing that the line is trying to fix by installing 1.18 server instead if you specify `"vboxvideo"` in `videoDrivers` (the line you're about to delete).
+###### Motivation for this change
+New package (library for Python).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31923
+base-commit: 74d36c9acdfeb6b36f526eca8f93077aed4a2d00
