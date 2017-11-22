@@ -1,49 +1,34 @@
-From: =?utf-8?q?Isma=C3=AFl_Senhaji?= <ismail.senhaji@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pytorch: fix sha256 hash
-Date: Wed, 22 Nov 2017 22:16:28 +0000
-Message-ID: <31951.patch.98c84e42d4a6@nixpkgs.nixlore.dev>
-In-Reply-To: <31951@nixpkgs.nixlore.dev>
-References: <31951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [wip] Rely on propagated findXMLCatalogs hook
+Date: Wed, 22 Nov 2017 22:23:02 +0000
+Message-ID: <31952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31951/commits/98c84e42d4a6e913086a252a059d11c7b7b7b1d1
-X-GitHub-Login: iSma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31952
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytorch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+We want to rely propagated `findXMLCatalogs` hook instead of manually specifying XML catalog paths all the time. Cherry-picked from #30457.
 
-diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index 64175ea6d6db..a510eedee4fd 100644
---- a/pkgs/development/python-modules/pytorch/default.nix
-+++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
-     owner  = "pytorch";
-     repo   = "pytorch";
-     rev    = "v${version}";
--    sha256 = "112mp3r70d8f15dhxm6k7912b5i6c2q8hv9462s808y84grr2jdm";
-+    sha256 = "1s3f46ga1f4lfrcj3lpvvhgkdr1pi8i2hjd9xj9qiz3a9vh2sj4n";
-   };
- 
-   checkPhase = ''
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-      git
-      numpy.blas
-   ];
--  
-+
-   propagatedBuildInputs = [
-     cffi
-     numpy
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   preConfigure = ''
-     export NO_CUDA=1
-   '';
--  
-+
-   meta = {
-     description = "Tensors and Dynamic neural networks in Python with strong GPU acceleration.";
-     homepage = http://pytorch.org/;
+###### Things done
+
+Needs to be tested.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31952
+base-commit: bd9e44fce3cb3bb0200f238ea7e89ff3b183b1ee
