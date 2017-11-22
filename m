@@ -1,49 +1,57 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbittorrent: 3.3.16 -> 4.0.1
-Date: Wed, 22 Nov 2017 12:04:59 +0000
-Message-ID: <31934.patch.a3ae91aa2ffc@nixpkgs.nixlore.dev>
-In-Reply-To: <31934@nixpkgs.nixlore.dev>
-References: <31934@nixpkgs.nixlore.dev>
+Subject: Calibre: sending mails fails
+Date: Wed, 22 Nov 2017 12:31:00 +0000
+Message-ID: <31935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31934/commits/a3ae91aa2ffc34979f9656cba487c503ae46b0a9
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31935
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/qbittorrent/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-index 03178b5cb75d..1cf6db21bedb 100644
---- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
-+++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, which
--, boost, libtorrentRasterbar, qtbase, qttools
-+, boost, libtorrentRasterbar, qtbase, qttools, qtsvg
- , debugSupport ? false # Debugging
- , guiSupport ? true, dbus_libs ? null # GUI (disable to run headless)
- , webuiSupport ? true # WebUI
-@@ -10,16 +10,16 @@ with stdenv.lib;
+Sending a file via mails fails
+
+```
+calibre, version 3.7.0 (linux2, embedded-python: False)
+Failed to email book: Failed: Email LWN.net Weekly Edition to [private]@kindle.com
+
+Starting job: Email LWN.net Weekly Edition to [private]@kindle.com 
+
+Sending failed...
  
- stdenv.mkDerivation rec {
-   name = "qbittorrent-${version}";
--  version = "3.3.16";
-+  version = "4.0.1";
+Traceback (most recent call last):
+  File "/nix/store/4fwyi4ch9lk4lg4556rm06kg1jkgmrwz-calibre-3.7.0/lib/calibre/calibre/gui2/email.py", line 44, in run
+    self.func(*self.args)
+  File "/nix/store/4fwyi4ch9lk4lg4556rm06kg1jkgmrwz-calibre-3.7.0/lib/calibre/calibre/gui2/email.py", line 134, in sendmail
+    debug_output=safe_debug)
+  File "/nix/store/4fwyi4ch9lk4lg4556rm06kg1jkgmrwz-calibre-3.7.0/lib/calibre/calibre/utils/smtp.py", line 135, in sendmail
+    return sendmail_direct(from_, x, msg, timeout, localhost, verbose)
+  File "/nix/store/4fwyi4ch9lk4lg4556rm06kg1jkgmrwz-calibre-3.7.0/lib/calibre/calibre/utils/smtp.py", line 108, in sendmail_direct
+    hosts = get_mx(to.split('@')[-1].strip(), verbose)
+  File "/nix/store/4fwyi4ch9lk4lg4556rm06kg1jkgmrwz-calibre-3.7.0/lib/calibre/calibre/utils/smtp.py", line 96, in get_mx
+    import dns.resolver
+ImportError: No module named dns.resolver
  
-   src = fetchurl {
-     url = "mirror://sourceforge/qbittorrent/${name}.tar.xz";
--    sha256 = "0mxyn2pajvb55bhcaz55v64p2xzy15p0yy174s62b5y3f8cac27a";
-+    sha256 = "0khy875ahh9rlk8lyfpwsbxjsbp7i1cwqvd1j1s4cqc812szh3z3";
-   };
- 
-   nativeBuildInputs = [ pkgconfig which ];
- 
--  buildInputs = [ boost libtorrentRasterbar qtbase qttools ]
-+  buildInputs = [ boost libtorrentRasterbar qtbase qttools qtsvg ]
-     ++ optional guiSupport dbus_libs;
- 
-   # Otherwise qm_gen.pri assumes lrelease-qt5, which does not exist.
+[...]
+```
+
+### Steps to reproduce
+
+Add ebook, configure E-Mail support, send E-Book via Mail.
+
+## Technical details
+
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.63, NixOS, 17.09.git.3c5ed8d (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-17.09.2138.48bf1f43cd, nixos-unstable-18.03pre120540.b8f7027360"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/31935
