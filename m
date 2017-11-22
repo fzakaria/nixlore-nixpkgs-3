@@ -1,21 +1,15 @@
-From: "mickours" <mickours@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add elfutils dev packages for libdw (and others)
-Date: Wed, 22 Nov 2017 15:16:15 +0000
-Message-ID: <31940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixopsUnstable: upgrade to HEAD and use a tarball from hydra
+Date: Wed, 22 Nov 2017 15:22:09 +0000
+Message-ID: <31918.c346382061@nixpkgs.nixlore.dev>
+In-Reply-To: <31918@nixpkgs.nixlore.dev>
+References: <31918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31940
-X-GitHub-Login: mickours
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31918#issuecomment-346382061
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I'd like to have libdw dev package to build an other tool but I find out that it is not available.
-
-There is a elfutils package already (``nixpkgs/pkgs/development/tools/misc/elfutils/default.nix``) but it do not provides .h files.
-
-It would be interesting to provide several dev packages for each libs provided by elfutils, but I don't know how to do this. Any idea?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/31940
+Thanks @basvandijk :)
