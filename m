@@ -1,15 +1,25 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
-Date: Wed, 22 Nov 2017 22:18:15 +0000
-Message-ID: <27344.c346488076@nixpkgs.nixlore.dev>
-In-Reply-To: <27344@nixpkgs.nixlore.dev>
-References: <27344@nixpkgs.nixlore.dev>
+Date: Wed, 22 Nov 2017 22:31:14 +0000
+Message-ID: <27344.rc152693123@nixpkgs.nixlore.dev>
+In-Reply-To: <27344.rc128895585@nixpkgs.nixlore.dev>
+References: <27344@nixpkgs.nixlore.dev> <27344.rc128895585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#issuecomment-346488076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#discussion_r152693123
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nitpick: In commit messages with multiple lines, there should be a blank line separating the subject line from the body.
+> diff --git a/pkgs/applications/misc/gnuradio-ais/default.nix b/pkgs/applications/misc/gnuradio-ais/default.nix
+> @@ -12,8 +12,9 @@ stdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      owner = "bistromath";
+>      repo = "gr-ais";
+> -    rev = "1863d1bf8a7709a8dfedb3ddb8e2b99112e7c872";
+> -    sha256 = "1vl3kk8xr2mh5lf31zdld7yzmwywqffffah8iblxdzblgsdwxfl6";
+> +    # Upstream PR: https://github.com/bistromath/gr-ais/commit/8502d0252a2a1a9b8d1a71795eaeb5d820684054
+> +    "rev" = "8502d0252a2a1a9b8d1a71795eaeb5d820684054";
+
+It seems weird that version goes back one year. Can you clarify a bit in the commit message what's going on here? Also, perhaps make a point of switching from building upstream branch to a PR.
