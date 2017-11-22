@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "robinvd" <robinvd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Chemistry-related commits, jmol init, bumped pymol, avogadro and tidied up all-packages.nix
-Date: Wed, 22 Nov 2017 08:25:54 +0000
-Message-ID: <31876.rc152494216@nixpkgs.nixlore.dev>
-In-Reply-To: <31876.patch.8b07f746a422@nixpkgs.nixlore.dev>
-References: <31876@nixpkgs.nixlore.dev> <31876.patch.8b07f746a422@nixpkgs.nixlore.dev>
+Subject: Re: Request for new package: haskell-ide-engine
+Date: Wed, 22 Nov 2017 08:26:00 +0000
+Message-ID: <31697.c346277255@nixpkgs.nixlore.dev>
+In-Reply-To: <31697@nixpkgs.nixlore.dev>
+References: <31697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31876#discussion_r152494216
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31697#issuecomment-346277255
+X-GitHub-Login: robinvd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/chemistry/avogadro/default.nix b/pkgs/applications/science/chemistry/avogadro/default.nix
-> @@ -1,11 +1,13 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/avogadro/${name}.tar.bz2";
-> -    sha256 = "050ag9p4vg7jg8hj1wqfv7lsm6ar2isxjw2vw85s49vsl7g7nvzy";
-> +  src = fetchFromGitHub {
-> +    owner = "cryos";
-> +    repo = "avogadro";
-> +    rev = "92e20f0072c51badd0849eb354b5cf4bfd05e6a3";
-
-you can specify a tag as revision as well
+i came across a newer version of the same we are trying to do: https://github.com/haskell/haskell-ide-engine/issues/117#issuecomment-337062428. @romildo maybe this builds on unstable?
