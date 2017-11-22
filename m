@@ -1,15 +1,20 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: parallels-guest.nix is broken
-Date: Wed, 22 Nov 2017 17:56:37 +0000
-Message-ID: <31882.c346427985@nixpkgs.nixlore.dev>
-In-Reply-To: <31882@nixpkgs.nixlore.dev>
-References: <31882@nixpkgs.nixlore.dev>
+Subject: Re: Add elfutils dev packages for libdw (and others)
+Date: Wed, 22 Nov 2017 17:58:15 +0000
+Message-ID: <31940.c346428379@nixpkgs.nixlore.dev>
+In-Reply-To: <31940@nixpkgs.nixlore.dev>
+References: <31940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31882#issuecomment-346427985
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31940#issuecomment-346428379
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm guessing this is a Mac thing, and I've never even *used* a Mac... I'm not quite sure why you thought I'd be able to help, but wish you the best of luck, @srid!
+I can see the header file:
+
+```shell
+$ find $(nix-build -A elfutils) -name libdw.h
+/nix/store/bcndqr34jbc8kigxdk07afrg34kq2s99-elfutils-0.170/include/elfutils/libdw.h
+```
