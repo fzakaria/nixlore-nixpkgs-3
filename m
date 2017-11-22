@@ -1,112 +1,63 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Maven builds are not documented in nixpgs manual
-Date: Tue, 21 Nov 2017 22:50:59 +0000
-Message-ID: <19741.c346187333@nixpkgs.nixlore.dev>
+Date: Wed, 22 Nov 2017 02:37:26 +0000
+Message-ID: <19741.c346225816@nixpkgs.nixlore.dev>
 In-Reply-To: <19741@nixpkgs.nixlore.dev>
 References: <19741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19741#issuecomment-346187333
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19741#issuecomment-346225816
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whats the state of this?
-I'm asking because I can't figure out how to do it..
+Thanks for the reminder -- I'd run across this same problem and fixed it locally, but forgot to ever make a PR.  Done now as https://github.com/NixOS/mvn2nix-maven-plugin/pull/11.
 
-I executed `mvn org.nixos.mvn2nix:mvn2nix-maven-plugin:mvn2nix` and my `default.nix` looks like
-```nix
-with import <nixpkgs> { };
-(buildMaven ./project-info.json).build
+However, that wasn't enough to get my test case working.  I actually ended up abandoning `mvn2nix` and wrote my own shell script, which I ran on the local maven repo after building the project outside of nix:
+```bash
+#!/usr/bin/env bash
+
+#run 'mvn -Dmaven.repo.local=dir package' (note: *not* dependency:go-offline, that doesn't reliably download everything)
+#then 'repo-to-fetchMaven.sh dir > repo.nix'
+
+echo "{fetchMaven} :";
+echo "";
+echo "let";
+echo "";
+
+deps="";
+
+for f in $(find $1 -type f -not -name \*.sha1 -not -name _remote.repositories | sort); do
+    groupId=$(echo $(dirname $(dirname $(dirname $f))) | sed "s|^$1||" | sed "s|/|.|g");
+    fName=$(basename $f);
+    version=$(basename $(dirname $f));
+    fNameNoExt=$(basename -s .signature $(basename -s .pom $(basename -s .jar $fName)));
+    if echo $fNameNoExt | grep ".-${version}-" > /dev/null; then
+        classifier=$(echo $fNameNoExt | sed -E "s/^.*-${version}-//");
+        cls="      suffix = \"-$classifier\";
+";
+    else
+        cls="";
+    fi;
+    artifactId=$(echo $fNameNoExt | sed -E "s/-${version}(-.*)?$//");
+    type=$(echo $fName | rev | cut -d . -f 1 | rev);
+    sha=$(sha512sum $f | cut -d " " -f 1);
+    pkg=$(echo $(dirname $f) | sed "s|^$1||" | sed "s|/|_|g" | sed "s|\.|_|g")_$type;
+    cat <<EOF
+    $pkg = fetchMaven {
+      groupId = "$groupId";
+      artifactId = "$artifactId";
+$cls      version = "$version";
+      type = "$type";
+      sha512 = "$sha";
+    };
+EOF
+    deps="$deps $pkg";
+done;
+
+echo "";
+echo "in";
+echo "  [$deps ]";
+echo "";
 ```
-but I' m getting
-```
-[INFO] Scanning for projects...
-[ERROR] [ERROR] Some problems were encountered while processing the POMs:
-[FATAL] Non-resolvable parent POM for org.springframework:gs-rest-service:0.1.0: Cannot access spring-releases (https://repo.spring.io/libs-release) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:1.5.8.RELEASE has not been downloaded from it before. and 'parent.relativePath' points at wrong local POM @ line 10, column 13
- @ 
-[ERROR] The build could not read 1 project -> [Help 1]
-[ERROR]   
-[ERROR]   The project org.springframework:gs-rest-service:0.1.0 (/tmp/nix-build-gs-rest-service-0.1.0.jar.drv-0/spring-rest-api/pom.xml) has 1 error
-[ERROR]     Non-resolvable parent POM for org.springframework:gs-rest-service:0.1.0: Cannot access spring-releases (https://repo.spring.io/libs-release) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:1.5.8.RELEASE has not been downloaded from it before. and 'parent.relativePath' points at wrong local POM @ line 10, column 13 -> [Help 2]
-[ERROR] 
-[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
-[ERROR] Re-run Maven using the -X switch to enable full debug logging.
-[ERROR] 
-[ERROR] For more information about the errors and possible solutions, please read the following articles:
-[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
-[ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
-builder for ‘/nix/store/d7zmpfil3hhbx868jqsz9kvbx0ln4kxg-gs-rest-service-0.1.0.jar.drv’ failed with exit code 1
-error: build of ‘/nix/store/d7zmpfil3hhbx868jqsz9kvbx0ln4kxg-gs-rest-service-0.1.0.jar.drv’ failed
-```
-on `nix-build`.
-
-`pom.xml `:
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-
-    <groupId>org.springframework</groupId>
-    <artifactId>gs-rest-service</artifactId>
-    <version>0.1.0</version>
-
-    <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>1.5.8.RELEASE</version>
-    </parent>
-
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.jayway.jsonpath</groupId>
-            <artifactId>json-path</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.nixos.mvn2nix</groupId>
-            <artifactId>mvn2nix-maven-plugin</artifactId>
-            <version>1.2.0</version>
-        </dependency>
-    </dependencies>
-
-    <properties>
-        <java.version>1.8</java.version>
-    </properties>
-
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-        </plugins>
-    </build>
-
-    <repositories>
-        <repository>
-            <id>spring-releases</id>
-            <url>https://repo.spring.io/libs-release</url>
-        </repository>
-    </repositories>
-    <pluginRepositories>
-        <pluginRepository>
-            <id>spring-releases</id>
-            <url>https://repo.spring.io/libs-release</url>
-        </pluginRepository>
-    </pluginRepositories>
-</project>
-```
-If my comment should go in a separate issue, I will move it ;)
