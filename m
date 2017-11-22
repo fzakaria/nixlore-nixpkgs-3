@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to enable enableOfficialBranding on Firefox?
-Date: Wed, 22 Nov 2017 13:21:40 +0000
-Message-ID: <31843.c346348304@nixpkgs.nixlore.dev>
-In-Reply-To: <31843@nixpkgs.nixlore.dev>
-References: <31843@nixpkgs.nixlore.dev>
+Subject: Re: nss lookups on many non-NixOS distros broken after glibc upgrade (whoami: "cannot find name for user ID", openssh (ssh): "no user exists for uid", emacs: "user has no home directory")
+Date: Wed, 22 Nov 2017 13:27:44 +0000
+Message-ID: <31700.c346349698@nixpkgs.nixlore.dev>
+In-Reply-To: <31700@nixpkgs.nixlore.dev>
+References: <31700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31843#issuecomment-346348304
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31700#issuecomment-346349698
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked on internal channels what would be the criteria to have this enabled by default. I hope to have answer soon, but you never know how long this takes. If it is ok with you I'm going to assign this ticket to me and make sure we get a definite answer.
+@orivej What's the easiest way to check when that happens, apart from `git branch --contains 035b589` on a clone of the repo?
