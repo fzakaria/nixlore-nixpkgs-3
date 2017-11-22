@@ -1,32 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] afew: re-enable tests, update maintainers
-Date: Wed, 22 Nov 2017 20:53:32 +0000
-Message-ID: <31946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] afew: enable tests
+Date: Wed, 22 Nov 2017 20:53:33 +0000
+Message-ID: <31946.patch.80227d350fcf@nixpkgs.nixlore.dev>
+In-Reply-To: <31946@nixpkgs.nixlore.dev>
+References: <31946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31946/commits/80227d350fcfc565bc56ca5ba5b93d53004e4902
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This re-enables tests, and adds me and @andir as maintainers, too.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/afew/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31946
-base-commit: f09f49d48344f6d6e4558da96c257c9567852273
+diff --git a/pkgs/development/python-modules/afew/default.nix b/pkgs/development/python-modules/afew/default.nix
+index 05280738e5ba..d55d2ff0ed08 100644
+--- a/pkgs/development/python-modules/afew/default.nix
++++ b/pkgs/development/python-modules/afew/default.nix
+@@ -21,8 +21,6 @@ buildPythonPackage rec {
+     chardet
+   ] ++ stdenv.lib.optional (!isPy3k) subprocess32;
+ 
+-  doCheck = false;
+-
+   postInstall = ''
+     wrapProgram $out/bin/afew \
+       --prefix LD_LIBRARY_PATH : ${notmuch}/lib
