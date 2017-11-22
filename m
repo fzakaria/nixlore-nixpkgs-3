@@ -1,20 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add elfutils dev packages for libdw (and others)
-Date: Wed, 22 Nov 2017 17:58:15 +0000
-Message-ID: <31940.c346428379@nixpkgs.nixlore.dev>
-In-Reply-To: <31940@nixpkgs.nixlore.dev>
-References: <31940@nixpkgs.nixlore.dev>
+Subject: Re: can't load .so/.DLL for: /nix/store .... GLIBC_PRIVATE not defined in file libc.so.6 with link time reference)
+Date: Wed, 22 Nov 2017 18:26:14 +0000
+Message-ID: <31846.c346435364@nixpkgs.nixlore.dev>
+In-Reply-To: <31846@nixpkgs.nixlore.dev>
+References: <31846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31940#issuecomment-346428379
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31846#issuecomment-346435364
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can see the header file:
+Solved downstream.
 
-```shell
-$ find $(nix-build -A elfutils) -name libdw.h
-/nix/store/bcndqr34jbc8kigxdk07afrg34kq2s99-elfutils-0.170/include/elfutils/libdw.h
-```
+The gist is: `stack setup` installs system GHC, which then leaks system glibc to the Nix build.
+
+NOTE: If you ran `stack setup`, you must `rm -rf ~/.stack` and start again.
