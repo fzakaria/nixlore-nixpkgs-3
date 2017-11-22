@@ -1,65 +1,34 @@
-From: "Rovanion Luckey" <rovanion.luckey@gmail.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/manual: extraUsers -> users in user-mgmt.xml
-Date: Wed, 22 Nov 2017 16:54:32 +0000
-Message-ID: <31941.patch.99864c4a795e@nixpkgs.nixlore.dev>
-In-Reply-To: <31941@nixpkgs.nixlore.dev>
-References: <31941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] QGIS 2.18.13 -> 2.18.14
+Date: Wed, 22 Nov 2017 17:45:18 +0000
+Message-ID: <31942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31941/commits/99864c4a795e2857e2a5e675fe7f273a7310ad6b
-X-GitHub-Login: Rovanion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31942
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed extraUsers -> users and one case of extraGroups -> groups in nixos manual chapter 7.
+###### Motivation for this change
 
-According to chatter on IRC these are the proper names for these configuration options nowadays.
+2.18.14 is QGIS' current LTR.
 
-Modified based on feedback from Jörg Talheim.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+   - As far as I can tell, the same or equivalent warnings and error messages (none of them critical, it seems) as in 2.18.3 are being triggered
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/doc/manual/configuration/user-mgmt.xml | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/configuration/user-mgmt.xml b/nixos/doc/manual/configuration/user-mgmt.xml
-index 2bd9cca5622f..c6656edff6c8 100644
---- a/nixos/doc/manual/configuration/user-mgmt.xml
-+++ b/nixos/doc/manual/configuration/user-mgmt.xml
-@@ -12,7 +12,7 @@ management.  In the declarative style, users are specified in
- states that a user account named <literal>alice</literal> shall exist:
- 
- <programlisting>
--users.extraUsers.alice =
-+users.users.alice =
-   { isNormalUser = true;
-     home = "/home/alice";
-     description = "Alice Foobar";
-@@ -34,7 +34,7 @@ to set a password, which is retained across invocations of
- 
- <para>If you set users.mutableUsers to false, then the contents of /etc/passwd
- and /etc/group will be congruent to your NixOS configuration. For instance,
--if you remove a user from users.extraUsers and run nixos-rebuild, the user
-+if you remove a user from users.users and run nixos-rebuild, the user
- account will cease to exist. Also, imperative commands for managing users
- and groups, such as useradd, are no longer available. Passwords may still be
- assigned by setting the user's <literal>hashedPassword</literal> option. A
-@@ -54,7 +54,7 @@ to the user specification.</para>
- group named <literal>students</literal> shall exist:
- 
- <programlisting>
--users.extraGroups.students.gid = 1000;
-+users.groups.students.gid = 1000;
- </programlisting>
- 
- As with users, the group ID (gid) is optional and will be assigned
-@@ -68,8 +68,8 @@ account named <literal>alice</literal>:
- <screen>
- # useradd -m alice</screen>
- 
--To make all nix tools available to this new user use `su - USER` which 
--opens a login shell (==shell that loads the profile) for given user. 
-+To make all nix tools available to this new user use `su - USER` which
-+opens a login shell (==shell that loads the profile) for given user.
- This will create the ~/.nix-defexpr symlink. So run:
- 
- <screen>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31942
+base-commit: ad492e6f33170942d1367468f134b1edd365ccee
