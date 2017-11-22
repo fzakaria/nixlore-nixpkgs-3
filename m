@@ -1,27 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-cacher-ng: 0.9.1 -> 3.1
-Date: Wed, 22 Nov 2017 08:22:58 +0000
-Message-ID: <31924.rc152493681@nixpkgs.nixlore.dev>
-In-Reply-To: <31924.rc152489431@nixpkgs.nixlore.dev>
-References: <31924@nixpkgs.nixlore.dev> <31924.rc152489431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arangodb: Add a NixOS service
+Date: Wed, 22 Nov 2017 08:23:12 +0000
+Message-ID: <31880.rc152493722@nixpkgs.nixlore.dev>
+In-Reply-To: <31880.patch.cb46b2eacdf6@nixpkgs.nixlore.dev>
+References: <31880@nixpkgs.nixlore.dev> <31880.patch.cb46b2eacdf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31924#discussion_r152493681
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31880#discussion_r152493722
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apt-cacher-ng/default.nix b/pkgs/servers/http/apt-cacher-ng/default.nix
-> @@ -1,17 +1,30 @@
+> diff --git a/nixos/modules/services/databases/arangodb.nix b/nixos/modules/services/databases/arangodb.nix
+> @@ -0,0 +1,69 @@
 > [...]
->    };
->  
-> -  NIX_LDFLAGS = "-lpthread";
->    nativeBuildInputs = [ cmake doxygen pkgconfig ];
-> -  buildInputs = [ zlib openssl bzip2 libpthreadstubs ];
-> +  buildInputs = [ bzip2 fuse lzma openssl systemd tcp_wrappers zlib ];
-> +
-> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
+> +      script = ''
+> +        exec ${pkgs.arangodb}/bin/arangod     \
+> +          --database.directory ${stateDir}    \
+> +          --javascript.app-path ${stateDir}   \
+> +          --log.file ${stateDir}/arangodb.log \
+> +          --working-directory ${stateDir}     \
+> +          --cluster.password root             \
+> +          > ${stateDir}/arangodb.stdout 2>&1
 
-fixed in latest version.
+doesn't systemd log all the output in the journal logs?
