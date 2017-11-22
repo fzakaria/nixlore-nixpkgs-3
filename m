@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: 8.2.2-rc2 -> 8.2.2
-Date: Wed, 22 Nov 2017 07:54:27 +0000
-Message-ID: <31926.merged.1511337267@nixpkgs.nixlore.dev>
-In-Reply-To: <31926@nixpkgs.nixlore.dev>
-References: <31926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytest-flake8: 0.8.1 -> 0.9.1
+Date: Wed, 22 Nov 2017 07:55:39 +0000
+Message-ID: <31925.merged.1511337339@nixpkgs.nixlore.dev>
+In-Reply-To: <31925@nixpkgs.nixlore.dev>
+References: <31925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31926
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31925
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76ae77e37c6f516a71913ec0a454dac32b718cab.
+Merged into master as a1968c3a25a92764a547e543f155cdca238ec127.
