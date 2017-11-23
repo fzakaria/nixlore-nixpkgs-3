@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "canndrew" <canndrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amarok-kf5: init at 2.8.91-20170228
-Date: Wed, 15 Nov 2017 14:45:08 +0000
-Message-ID: <26436.merged.1510757108@nixpkgs.nixlore.dev>
-In-Reply-To: <26436@nixpkgs.nixlore.dev>
-References: <26436@nixpkgs.nixlore.dev>
+Subject: Re: Assumed value of MB_LEN_MAX wrong with clang
+Date: Thu, 23 Nov 2017 10:32:54 +0000
+Message-ID: <26334.c346582016@nixpkgs.nixlore.dev>
+In-Reply-To: <26334@nixpkgs.nixlore.dev>
+References: <26334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26436
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26334#issuecomment-346582016
+X-GitHub-Login: canndrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9231cc891b712e38e16cc19068292a8213f5694e.
+@nagisa Did you ever figure this out? It's stopping me from building rust :/
