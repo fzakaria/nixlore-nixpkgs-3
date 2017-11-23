@@ -1,15 +1,33 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-21 -> 6.9.9-23
-Date: Thu, 23 Nov 2017 10:14:47 +0000
-Message-ID: <31964.c346577801@nixpkgs.nixlore.dev>
-In-Reply-To: <31964@nixpkgs.nixlore.dev>
-References: <31964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inconsolata: 1.010 -> inherit google-fonts
+Date: Thu, 23 Nov 2017 10:18:57 +0000
+Message-ID: <31960.rc152763265@nixpkgs.nixlore.dev>
+In-Reply-To: <31960.patch.d155bf8f800c@nixpkgs.nixlore.dev>
+References: <31960@nixpkgs.nixlore.dev> <31960.patch.d155bf8f800c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31964#issuecomment-346577801
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31960#discussion_r152763265
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build imagemagickBig
+> diff --git a/pkgs/data/fonts/inconsolata/default.nix b/pkgs/data/fonts/inconsolata/default.nix
+> @@ -1,20 +1,28 @@
+> [...]
+>  
+> -  url = "http://www.levien.com/type/myfonts/Inconsolata.otf";
+> +  src = fetchFromGitHub {
+> +    owner = "google";
+> +    repo = "fonts";
+> +    rev = "4c3e95c802f8f12b78869ff50d552014de63f9c1";
+> +    sha256 = "1ndmsf4c0k36dakmps0vr7hhg5ss8m7ywja7v55xdrinvli58v2f";
+> +  };
+
+We have a package called google-fonts. Maybe we can take the source/version from there?
+
+```
+inherit (google-fonts) src version;
+```
+
+Do we need a dedicated `inconsolata` font package then at all?
