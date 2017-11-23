@@ -1,15 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Inginious 0.40
-Date: Thu, 23 Nov 2017 15:31:51 +0000
-Message-ID: <31975.r78750494@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2017 15:31:53 +0000
+Message-ID: <31975.c346647384@nixpkgs.nixlore.dev>
 In-Reply-To: <31975@nixpkgs.nixlore.dev>
 References: <31975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31975#pullrequestreview-78750494
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31975#issuecomment-346647384
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+nox-review is failing with:
+```
+warning: no previously-included files matching '*.py[co]' found anywhere in distribution
+no previously-included directories found matching 'docs/_build'
+builder for ‘/nix/store/q5pqx45v5l4c8v752l5c44pl14a0njxf-python2.7-oslo.reports-0.6.0.drv’ failed with exit code 1
+```
