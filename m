@@ -1,28 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Lightgbm
-Date: Thu, 23 Nov 2017 02:27:54 +0000
-Message-ID: <31954.r78618470@nixpkgs.nixlore.dev>
-In-Reply-To: <31954@nixpkgs.nixlore.dev>
-References: <31954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jupyterhub - the sequel
+Date: Thu, 23 Nov 2017 02:30:51 +0000
+Message-ID: <31950.rc152715732@nixpkgs.nixlore.dev>
+In-Reply-To: <31950.patch.3662bd4f547d@nixpkgs.nixlore.dev>
+References: <31950@nixpkgs.nixlore.dev> <31950.patch.3662bd4f547d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31954#pullrequestreview-78618470
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31950#discussion_r152715732
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -10042,6 +10048,8 @@ in {
+>  
+>    jupyter_core = callPackage ../development/python-modules/jupyter_core { };
+>  
+> +  jupyterhub = callPackage ../development/python-modules/jupyterhub { };
 
-```
-
-
-----------------------------------------------------------------------
-Ran 8229 tests in 293.792s
-
-FAILED (SKIP=67, failures=2)
-builder for '/nix/store/rizb40ymf5d6gdahcx88bkv6rv90f2iq-python2.7-scikit-learn-0.19.1.drv' failed with exit code 1
-error: build of '/nix/store/rizb40ymf5d6gdahcx88bkv6rv90f2iq-python2.7-scikit-learn-0.19.1.drv' failed on ‘mac1’
-cannot build derivation ‘/nix/store/hpnmg6g0xw45cn5q8asrpzg7dqjxj67w-python2.7-lightgbm-2.0.10.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/hpnmg6g0xw45cn5q8asrpzg7dqjxj67w-python2.7-lightgbm-2.0.10.drv’ failed
-```
+I don't think this should be in pythonPackages (or python-modules). Since it provides a binary to run, I think this should be a separate application in top-level
