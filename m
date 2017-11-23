@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Rename Jetbrains' Go IDE Gogland to goland
-Date: Thu, 23 Nov 2017 19:17:57 +0000
-Message-ID: <31974.c346685610@nixpkgs.nixlore.dev>
-In-Reply-To: <31974@nixpkgs.nixlore.dev>
-References: <31974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inconsolata: 1.010 -> inherit google-fonts
+Date: Thu, 23 Nov 2017 19:19:45 +0000
+Message-ID: <31960.merged.1511464785@nixpkgs.nixlore.dev>
+In-Reply-To: <31960@nixpkgs.nixlore.dev>
+References: <31960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31974#issuecomment-346685610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31960
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Must have been a recent rename
+Merged into master as e645ecf78105522c155bd180edfd425ad463faec.
