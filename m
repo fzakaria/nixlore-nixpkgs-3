@@ -1,70 +1,151 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stdenv: define NIX_MAX_CORES
-Date: Thu, 23 Nov 2017 10:37:37 +0000
-Message-ID: <31965.patch.a62aaaaf795d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] treewide: cap load average with NIX_MAX_CORES
+Date: Thu, 23 Nov 2017 10:37:38 +0000
+Message-ID: <31965.patch.be1b1f5a31c2@nixpkgs.nixlore.dev>
 In-Reply-To: <31965@nixpkgs.nixlore.dev>
 References: <31965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31965/commits/a62aaaaf795d961a0e634d911d89551940bb2cc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31965/commits/be1b1f5a31c2ceb92c1823678830e571bb67585a
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When `build-cores` is less than the number of CPUs, `make -l$NIX_BUILD_CORES`
-keeps the remaining CPUs unutilized even when `max-jobs` is greater than 1.
-This is good if you want to dedicate those CPUs to something other than Nix
-builds, and it is bad if you want to balance `build-cores` with `max-jobs` to
-maximize utilization of the system without overloading it. To achieve the latter
-goal `make -l` should be given the optimal load average which is now available
-in `$NIX_MAX_CORES`.
-
-The implementation mirrors Ninja:
-https://github.com/ninja-build/ninja/blob/e234a7bd/src/ninja.cc#L222-L233
-https://github.com/ninja-build/ninja/blob/e234a7bd/src/util.cc#L473-L481
 ---
- pkgs/stdenv/generic/setup.sh | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ pkgs/applications/audio/mixxx/default.nix                | 2 +-
+ .../applications/networking/browsers/chromium/common.nix | 6 ++----
+ .../version-management/git-and-tools/git/default.nix     | 2 +-
+ pkgs/development/libraries/glibc/default.nix             | 2 +-
+ pkgs/development/libraries/qtscriptgenerator/default.nix | 2 +-
+ .../development/tools/build-managers/ninja/setup-hook.sh | 9 +++++----
+ pkgs/stdenv/generic/setup.sh                             | 4 ++--
+ pkgs/tools/X11/xsettingsd/default.nix                    | 2 +-
+ 8 files changed, 14 insertions(+), 15 deletions(-)
 
+diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
+index 6d353344b07f..93eaa6d8f5d7 100644
+--- a/pkgs/applications/audio/mixxx/default.nix
++++ b/pkgs/applications/audio/mixxx/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+     runHook preBuild
+     mkdir -p "$out"
+     scons \
+-      -j$NIX_BUILD_CORES -l$NIX_BUILD_CORES \
++      -j$NIX_BUILD_CORES -l$NIX_MAX_CORES \
+       $sconsFlags "prefix=$out"
+     runHook postBuild
+   '';
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 6b7e64bf8c0e..9f90615713f0 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -252,12 +252,10 @@ let
+     buildPhase = let
+       # Build paralelism: on Hydra the build was frequently running into memory
+       # exhaustion, and even other users might be running into similar issues.
+-      # -j is halved to avoid memory problems, and -l is slightly increased
+-      # so that the build gets slight preference before others
+-      # (it will often be on "critical path" and at risk of timing out)
++      # -j is halved to avoid memory problems.
+       buildCommand = target: ''
+         ninja -C "${buildPath}"  \
+-          -j$(( ($NIX_BUILD_CORES+1) / 2 )) -l$(( $NIX_BUILD_CORES+1 )) \
++          -j$(( ($NIX_BUILD_CORES+1) / 2 )) -l$NIX_MAX_CORES \
+           "${target}"
+         (
+           source chrome/installer/linux/common/installer.include
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 3a2585433307..c6acb510c5de 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -188,7 +188,7 @@ stdenv.mkDerivation {
+        '')
+ 
+    + stdenv.lib.optionalString withManual ''# Install man pages and Info manual
+-       make -j $NIX_BUILD_CORES -l $NIX_BUILD_CORES PERL_PATH="${perl}/bin/perl" cmd-list.made install install-info \
++       make -j$NIX_BUILD_CORES -l$NIX_MAX_CORES PERL_PATH="${perl}/bin/perl" cmd-list.made install install-info \
+          -C Documentation ''
+ 
+    + (if guiSupport then ''
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index 976dbcde47ff..17ac97d86940 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -51,7 +51,7 @@ callPackage ./common.nix { inherit stdenv; } {
+ 
+     postInstall = ''
+       if test -n "$installLocales"; then
+-          make -j''${NIX_BUILD_CORES:-1} -l''${NIX_BUILD_CORES:-1} localedata/install-locales
++          make -j''${NIX_BUILD_CORES:-1} -l''${NIX_MAX_CORES:-} localedata/install-locales
+       fi
+ 
+       test -f $out/etc/ld.so.cache && rm $out/etc/ld.so.cache
+diff --git a/pkgs/development/libraries/qtscriptgenerator/default.nix b/pkgs/development/libraries/qtscriptgenerator/default.nix
+index 040072cb463e..565df6c61a5d 100644
+--- a/pkgs/development/libraries/qtscriptgenerator/default.nix
++++ b/pkgs/development/libraries/qtscriptgenerator/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   buildPhase = ''
+-    makeFlags="SHELL=$SHELL ''${enableParallelBuilding:+-j$NIX_BUILD_CORES -l$NIX_BUILD_CORES}"
++    makeFlags="SHELL=$SHELL ''${enableParallelBuilding:+-j$NIX_BUILD_CORES -l$NIX_MAX_CORES}"
+     make $makeFlags -C generator
+ 
+     # Set QTDIR, see https://code.google.com/archive/p/qtscriptgenerator/issues/38
+diff --git a/pkgs/development/tools/build-managers/ninja/setup-hook.sh b/pkgs/development/tools/build-managers/ninja/setup-hook.sh
+index d9ad74609316..1633e8974afc 100644
+--- a/pkgs/development/tools/build-managers/ninja/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/ninja/setup-hook.sh
+@@ -12,10 +12,11 @@ ninjaBuildPhase() {
+         fi
+ 
+         # shellcheck disable=SC2086
+-        local flagsArray=( \
+-            -j"$buildCores" -l"$NIX_BUILD_CORES" \
+-            $ninjaFlags "${ninjaFlagsArray[@]}" \
+-            $buildFlags "${buildFlagsArray[@]}")
++        local flagsArray=(
++            -j"$buildCores" -l"$NIX_MAX_CORES"
++            $ninjaFlags "${ninjaFlagsArray[@]}"
++            $buildFlags "${buildFlagsArray[@]}"
++        )
+ 
+         echoCmd 'build flags' "${flagsArray[@]}"
+         ninja "${flagsArray[@]}"
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 686ed68cedeb..2fb3801b3c75 100644
+index 2fb3801b3c75..609209f9504b 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -453,6 +453,22 @@ fi
- export NIX_INDENT_MAKE=1
- 
- 
-+# Guess the optimal parallelism using the same formula as Ninja; return nothing
-+# if it can not be determined.  (Note that "make" ignores "-l" without value.)
-+guessParallelism() {
-+    local n=$(getconf _NPROCESSORS_ONLN 2>/dev/null || nproc 2>/dev/null || true)
-+    if [ "$n" -ge 1 ]; then
-+        if [ "$n" -le 2 ]; then
-+            expr "$n" + 1
-+        else
-+            expr "$n" + 2
-+        fi
-+    fi
-+}
-+
-+# NIX_MAX_CORES is the optimal load average (when known).
-+: ${NIX_MAX_CORES=$(guessParallelism)}
-+
- # Normalize the NIX_BUILD_CORES variable. The value might be 0, which
- # means that we're supposed to try and auto-detect the number of
- # available CPU cores at run-time.
-@@ -460,12 +476,7 @@ export NIX_INDENT_MAKE=1
- if [ -z "${NIX_BUILD_CORES:-}" ]; then
-   NIX_BUILD_CORES="1"
- elif [ "$NIX_BUILD_CORES" -le 0 ]; then
--  NIX_BUILD_CORES=$(nproc 2>/dev/null || true)
--  if expr >/dev/null 2>&1 "$NIX_BUILD_CORES" : "^[0-9][0-9]*$"; then
--    :
--  else
--    NIX_BUILD_CORES="1"
--  fi
-+  NIX_BUILD_CORES=${NIX_MAX_CORES:-1}
- fi
- export NIX_BUILD_CORES
- 
+@@ -829,7 +829,7 @@ buildPhase() {
+         # Old bash empty array hack
+         # shellcheck disable=SC2086
+         local flagsArray=(
+-            ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
++            ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_MAX_CORES}}
+             $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
+             $buildFlags ${buildFlagsArray+"${buildFlagsArray[@]}"}
+         )
+@@ -849,7 +849,7 @@ checkPhase() {
+     # Old bash empty array hack
+     # shellcheck disable=SC2086
+     local flagsArray=(
+-        ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
++        ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_MAX_CORES}}
+         $makeFlags ${makeFlagsArray+"${makeFlagsArray[@]}"}
+         ${checkFlags:-VERBOSE=y} ${checkFlagsArray+"${checkFlagsArray[@]}"}
+         ${checkTarget:-check}
+diff --git a/pkgs/tools/X11/xsettingsd/default.nix b/pkgs/tools/X11/xsettingsd/default.nix
+index 239b01e1345d..e960f69cafb0 100644
+--- a/pkgs/tools/X11/xsettingsd/default.nix
++++ b/pkgs/tools/X11/xsettingsd/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   buildPhase = ''
+     mkdir -p "$out"
+     scons \
+-      -j$NIX_BUILD_CORES -l$NIX_BUILD_CORES \
++      -j$NIX_BUILD_CORES -l$NIX_MAX_CORES \
+       "prefix=$out"
+   '';
+   
