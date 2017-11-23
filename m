@@ -1,17 +1,22 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thespian: Python library init at 3.8.3
-Date: Thu, 23 Nov 2017 08:04:06 +0000
-Message-ID: <31923.c346551248@nixpkgs.nixlore.dev>
-In-Reply-To: <31923@nixpkgs.nixlore.dev>
-References: <31923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jupyterhub - the sequel
+Date: Thu, 23 Nov 2017 08:08:53 +0000
+Message-ID: <31950.rc152737883@nixpkgs.nixlore.dev>
+In-Reply-To: <31950.rc152715732@nixpkgs.nixlore.dev>
+References: <31950@nixpkgs.nixlore.dev> <31950.rc152715732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31923#issuecomment-346551248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31950#discussion_r152737883
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thespian tests are performed via it's Travis CI configuration and do not need to be duplicated here.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -10042,6 +10048,8 @@ in {
+>  
+>    jupyter_core = callPackage ../development/python-modules/jupyter_core { };
+>  
+> +  jupyterhub = callPackage ../development/python-modules/jupyterhub { };
 
-Why not? Do you mean with that, that we don't have to test a package if upstream tests it already?
+Yes and no, its a bit tricky. The jupyterhub and the notebook are applications, and could/should be outside of `python-packages.nix`, but notebook needs a kernel and that one needs to be inside `python-packages.nix`. Doing it that way requires a bit more setup to get e.g. a Python 3 kernel with a Python 2 notebook, so this is a more pragmatic solution. In the long-term I think we should go in that direction, providing a function that allows you to add kernels to your notebook.
