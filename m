@@ -1,31 +1,33 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests: set time zone for WordPress test
-Date: Thu, 23 Nov 2017 19:20:15 +0000
-Message-ID: <31983.patch.84c75f5f87d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wordpress: 4.7.4 -> 4.7.6
+Date: Thu, 23 Nov 2017 19:20:16 +0000
+Message-ID: <31983.patch.93a37dcaf850@nixpkgs.nixlore.dev>
 In-Reply-To: <31983@nixpkgs.nixlore.dev>
 References: <31983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31983/commits/84c75f5f87d2dc8503979b2db3474e12354e7000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31983/commits/93a37dcaf8503733c796338e01e1e1b32d64a7cc
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise it won't evaluate - https://github.com/NixOS/nixpkgs/pull/31044
 ---
- nixos/tests/wordpress.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
-index c51306a8c7a0..66e1173fb834 100644
---- a/nixos/tests/wordpress.nix
-+++ b/nixos/tests/wordpress.nix
-@@ -10,6 +10,7 @@ import ./make-test.nix ({ pkgs, ... }:
-     { web =
-         { config, pkgs, ... }:
-         {
-+          time.timeZone = "UTC";
-           services.mysql = {
-             enable = true;
-             package = pkgs.mysql;
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 878e8480bb99..1b329cf012d0 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -2,8 +2,8 @@
+ { fetchFromGitHub, lib } : fetchFromGitHub {
+   owner = "WordPress";
+   repo = "WordPress";
+-  rev = "4.7.4";
+-  sha256 = "1ia9d3n085x2r6pvdrv4rk6gdp6xhjhpsq5g7a6448xzv9hf14ri";
++  rev = "4.7.6";
++  sha256 = "0da44nqb6ny0r2z9m93zvigxzjz1k1ggxfc1320yy3f77ini82jr";
+   meta = {
+     homepage = https://wordpress.org;
+     description = "WordPress is open source software you can use to create a beautiful website, blog, or app.";
