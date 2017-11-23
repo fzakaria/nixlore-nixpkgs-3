@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-21 -> 6.9.9-23
-Date: Thu, 23 Nov 2017 11:51:41 +0000
-Message-ID: <31964.r78694696@nixpkgs.nixlore.dev>
-In-Reply-To: <31964@nixpkgs.nixlore.dev>
-References: <31964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdbgui: init at 0.9.0.1
+Date: Thu, 23 Nov 2017 11:53:16 +0000
+Message-ID: <31959.c346598723@nixpkgs.nixlore.dev>
+In-Reply-To: <31959@nixpkgs.nixlore.dev>
+References: <31959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31964#pullrequestreview-78694696
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31959#issuecomment-346598723
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
-
-```
-patching script interpreter paths in /nix/store/xcrjq0yy6fi6g64r19nla8jjs3fcn2bd-imagemagick-6.9.9-23
-stripping (with flags -S) in /nix/store/62pdg3pj67pqp88kfx6w24q637bfw3bq-imagemagick-6.9.9-23-dev/lib  /nix/store/62pdg3pj67pqp88kfx6w24q637bfw3bq-imagemagick-6.9.9-23-dev/bin
-patching script interpreter paths in /nix/store/62pdg3pj67pqp88kfx6w24q637bfw3bq-imagemagick-6.9.9-23-dev
-/nix/store/62pdg3pj67pqp88kfx6w24q637bfw3bq-imagemagick-6.9.9-23-dev/bin/Magick++-config: interpreter directive changed from "/bin/sh" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/sh"
-/nix/store/62pdg3pj67pqp88kfx6w24q637bfw3bq-imagemagick-6.9.9-23-dev/bin/Magick-config: interpreter directive changed from "/bin/sh" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/sh"
-/nix/store/62pdg3pj67pqp88kfx6w24q637bfw3bq-imagemagick-6.9.9-23-dev/bin/MagickCore-config: interpreter directive changed from "/bin/sh" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/sh"
-/nix/store/62pdg3pj67pqp88kfx6w24q637bfw3bq-imagemagick-6.9.9-23-dev/bin/MagickWand-config: interpreter directive changed from "/bin/sh" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/sh"
-/nix/store/62pdg3pj67pqp88kfx6w24q637bfw3bq-imagemagick-6.9.9-23-dev/bin/Wand-config: interpreter directive changed from "/bin/sh" to "/nix/store/hh833qm6lgb6cgr7z9vxkb72wikr4wwz-bash-4.4-p12/bin/sh"
-patching script interpreter paths in /nix/store/r4l0n1mysbiysslngq0a18cfjnwrv3sy-imagemagick-6.9.9-23-doc
-/nix/store/xcrjq0yy6fi6g64r19nla8jjs3fcn2bd-imagemagick-6.9.9-23
-```
+@bjornfor I can confirm that when `useSandbox` is enabled, I get the same error. It goes away with the fix highlighted by @Mic92. I updated my PR to include this workaround. Let me know if it works and if you have any other thoughts on this PR!
