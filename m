@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ricty: init at 4.1.0
-Date: Thu, 23 Nov 2017 13:27:43 +0000
-Message-ID: <31967.rc152800436@nixpkgs.nixlore.dev>
-In-Reply-To: <31967.patch.791616030f99@nixpkgs.nixlore.dev>
-References: <31967@nixpkgs.nixlore.dev> <31967.patch.791616030f99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-21 -> 6.9.9-23
+Date: Thu, 23 Nov 2017 13:29:46 +0000
+Message-ID: <31968.c346618661@nixpkgs.nixlore.dev>
+In-Reply-To: <31968@nixpkgs.nixlore.dev>
+References: <31968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31967#discussion_r152800436
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31968#issuecomment-346618661
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/ricty/default.nix b/pkgs/data/fonts/ricty/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    inconsolata=${google-fonts} migu=${migu} ./ricty_generator.sh auto
-> +  '';
-> +
-> +  installPhase = ''
-> +    install -m644 --target $out/share/fonts/truetype/ricty -D Ricty-*.ttf
-> +  '';
-> +
-> +  preferLocalBuild = true;
-
-`license.unfree` already disable hydra builds.
+@GrahamcOfBorg eval @GrahamcOfBorg build rss-glx
