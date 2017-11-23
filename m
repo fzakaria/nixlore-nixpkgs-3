@@ -1,28 +1,59 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "The-M1k3y" <The-M1k3y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-21 -> 6.9.9-23
-Date: Thu, 23 Nov 2017 12:51:00 +0000
-Message-ID: <31968.r78708478@nixpkgs.nixlore.dev>
-In-Reply-To: <31968@nixpkgs.nixlore.dev>
-References: <31968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/factorio: add stateDir and requireUserVerification option
+Date: Thu, 23 Nov 2017 12:54:46 +0000
+Message-ID: <31970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31968#pullrequestreview-78708478
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31970
+X-GitHub-Login: The-M1k3y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+###### Motivation for this change
 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Tested with the following configuration:
 ```
-patching script interpreter paths in /nix/store/k5bqg559qhqw0h0n1aq66m361xff3qi4-imagemagick-6.9.9-23
-stripping (with flags -S) in /nix/store/wndcdgfhyn1wslwd8c3s8xrsn4kr4wx4-imagemagick-6.9.9-23-dev/lib  /nix/store/wndcdgfhyn1wslwd8c3s8xrsn4kr4wx4-imagemagick-6.9.9-23-dev/bin
-patching script interpreter paths in /nix/store/wndcdgfhyn1wslwd8c3s8xrsn4kr4wx4-imagemagick-6.9.9-23-dev
-/nix/store/wndcdgfhyn1wslwd8c3s8xrsn4kr4wx4-imagemagick-6.9.9-23-dev/bin/Magick++-config: interpreter directive changed from "/bin/sh" to "/nix/store/d6b60hw3614q9h7zsjp2vhhpfnm5d8xx-bash-4.4-p12/bin/sh"
-/nix/store/wndcdgfhyn1wslwd8c3s8xrsn4kr4wx4-imagemagick-6.9.9-23-dev/bin/Magick-config: interpreter directive changed from "/bin/sh" to "/nix/store/d6b60hw3614q9h7zsjp2vhhpfnm5d8xx-bash-4.4-p12/bin/sh"
-/nix/store/wndcdgfhyn1wslwd8c3s8xrsn4kr4wx4-imagemagick-6.9.9-23-dev/bin/MagickCore-config: interpreter directive changed from "/bin/sh" to "/nix/store/d6b60hw3614q9h7zsjp2vhhpfnm5d8xx-bash-4.4-p12/bin/sh"
-/nix/store/wndcdgfhyn1wslwd8c3s8xrsn4kr4wx4-imagemagick-6.9.9-23-dev/bin/MagickWand-config: interpreter directive changed from "/bin/sh" to "/nix/store/d6b60hw3614q9h7zsjp2vhhpfnm5d8xx-bash-4.4-p12/bin/sh"
-/nix/store/wndcdgfhyn1wslwd8c3s8xrsn4kr4wx4-imagemagick-6.9.9-23-dev/bin/Wand-config: interpreter directive changed from "/bin/sh" to "/nix/store/d6b60hw3614q9h7zsjp2vhhpfnm5d8xx-bash-4.4-p12/bin/sh"
-patching script interpreter paths in /nix/store/g05qsdvhbq8q5l63xv2mcwd0wpflmfrh-imagemagick-6.9.9-23-doc
-/nix/store/k5bqg559qhqw0h0n1aq66m361xff3qi4-imagemagick-6.9.9-23
+{ config, pkgs, ... }:
+
+{
+	services.factorio = {
+		enable = true;
+		autosave-interval = 10;
+		description = "example";
+		game-name = "example";
+		stateDir = "/data/factorio";
+		requireUserVerification = false;
+	};
+}
 ```
+- [X] Tested with the following configuration:
+```
+{ config, pkgs, ... }:
+
+{
+	services.factorio = {
+		enable = true;
+		autosave-interval = 10;
+		description = "example";
+		game-name = "example";
+	};
+}
+```
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31970
+base-commit: e1c020d6a2e11005a5cd37ee04504d13532c0004
