@@ -1,15 +1,15 @@
-From: "nixborg" <nixborg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
-Date: Wed, 22 Nov 2017 23:24:12 +0000
-Message-ID: <29396.c346499460@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2017 00:04:24 +0000
+Message-ID: <29396.c346505233@nixpkgs.nixlore.dev>
 In-Reply-To: <29396@nixpkgs.nixlore.dev>
 References: <29396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#issuecomment-346499460
-X-GitHub-Login: nixborg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#issuecomment-346505233
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jobset created at https://hydra.mayflower.de/jobset/nixos/pr-29396
+@nixborg build
