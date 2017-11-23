@@ -1,35 +1,42 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Inginious 0.40
-Date: Thu, 23 Nov 2017 15:29:21 +0000
-Message-ID: <31975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.psutil: 4.3.0 -> 4.4.2
+Date: Thu, 23 Nov 2017 15:29:22 +0000
+Message-ID: <31975.patch.4f2c973eac2b@nixpkgs.nixlore.dev>
+In-Reply-To: <31975@nixpkgs.nixlore.dev>
+References: <31975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31975/commits/4f2c973eac2b7aca17816e212a022be3aa38a003
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-unbreak the package so that the module can be evaluated. See the comments on 611116823a13930caf2bf0402300b9b523efb92b
-
-/cc @layus @grahamc
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is the last 4.x release before 5.x
 ---
+ pkgs/top-level/python-packages.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31975
-base-commit: 8443352ffa539e02e28ae2b31cce200020014c7e
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad1d50324f60..a4d5c2c6031c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14851,12 +14851,13 @@ in {
+   psd-tools = callPackage ../development/python-modules/psd-tools { };
+ 
+   psutil = buildPythonPackage rec {
+-    name = "psutil-${version}";
+-    version = "4.3.0";
++    pname = "psutil";
++    version = "4.4.2";
++    name = "${pname}-${version}";
+ 
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/psutil/${name}.tar.gz";
+-      sha256 = "1w4r09fvn6kd80m5mx4ws1wz100brkaq6hzzpwrns8cgjzjpl6c6";
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "01vbk72amnbzhccpjg0kk2xk7fcvdnc4k4kzc3maxqvzix1fcdqw";
+     };
+ 
+     # Certain tests fail due to being in a chroot.
