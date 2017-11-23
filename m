@@ -1,34 +1,34 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 6.9.9-21 -> 6.9.9-23
-Date: Thu, 23 Nov 2017 12:41:01 +0000
-Message-ID: <31968.patch.1163b31c8af6@nixpkgs.nixlore.dev>
-In-Reply-To: <31968@nixpkgs.nixlore.dev>
-References: <31968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update sssd integration with pam as documented by RedHat
+Date: Thu, 23 Nov 2017 12:42:47 +0000
+Message-ID: <31969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31968/commits/1163b31c8af63d922ed05253faac6241b7227337
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31969
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5783484eeff52125d9a97b446e5874c3d063cf0)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I was working on setting up an integration for NixOS instances with FreeIPA using SSSD.
+In the SSSD config file i specify the groups/users that are allowed to access the server.
+When setting up SSSD some changes on the pam services occurs. these changes do not allow the required behavior the way it is now as when i allow just a certain ldap user to access the server, he will just be able to access. So i needed to re-declare the pam.sshd module and add SSSD modules to the PAM configuration as specified in RedHat [documentation](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/5/html/Deployment_Guide/Configuration_Options-PAM_Configuration_Options.html) (Check 4. ).
+re-declaring the module is obviously not good practice so the option I am asking you to include will allows to include SSSD module in pam the way as Redhat specified if set to true or keep it as it is if it is false (the default state).
+Please let me know if you need any further explanation or if i can improve my pull request as it is my first time contributing to an open source project :) .
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 507912ee43ea..4e0ddfa8def8 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -14,8 +14,8 @@ let
-     else throw "ImageMagick is not supported on this platform.";
- 
-   cfg = {
--    version = "6.9.9-21";
--    sha256 = "0241g3c207rawn61bz8rc5gz55k5mi2b0n3zlwa0jv9xczlkd6a9";
-+    version = "6.9.9-23";
-+    sha256 = "0cd6zcbcfvznf0i3q4xz1c4wm4cfplg4zc466lvlb1w8qbn25948";
-     patches = [];
-   }
-     # Freeze version on mingw so we don't need to port the patch too often.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31969
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
