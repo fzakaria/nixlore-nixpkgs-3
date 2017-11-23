@@ -1,15 +1,15 @@
-From: "kquick" <kquick@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thespian: Python library init at 3.8.3
-Date: Thu, 23 Nov 2017 05:26:34 +0000
-Message-ID: <31923.c346534369@nixpkgs.nixlore.dev>
-In-Reply-To: <31923@nixpkgs.nixlore.dev>
-References: <31923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tzdata: Use hard- instead of symbol-linking
+Date: Thu, 23 Nov 2017 05:28:57 +0000
+Message-ID: <31560.c346534560@nixpkgs.nixlore.dev>
+In-Reply-To: <31560@nixpkgs.nixlore.dev>
+References: <31560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31923#issuecomment-346534369
-X-GitHub-Login: kquick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31560#issuecomment-346534560
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh, @Mic92 thanks for catching that, I've pushed updates to correct that.
+I've pushed my fix to `staging`. GitHub should close this issue when it reaches `master`.
