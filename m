@@ -1,15 +1,28 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libinput:_1.9.1_=E2=86=92_1.9.2?=
-Date: Thu, 23 Nov 2017 03:09:22 +0000
-Message-ID: <31947.c346523541@nixpkgs.nixlore.dev>
-In-Reply-To: <31947@nixpkgs.nixlore.dev>
-References: <31947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rdesktop: enable credssp
+Date: Thu, 23 Nov 2017 03:09:37 +0000
+Message-ID: <31921.r78621231@nixpkgs.nixlore.dev>
+In-Reply-To: <31921@nixpkgs.nixlore.dev>
+References: <31921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31947#issuecomment-346523541
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31921#pullrequestreview-78621231
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, merging to staging. Thanks!
+Failure for system: x86_64-darwin
+
+```
+error: Package ‘rdesktop-1.8.3’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/31921/pkgs/applications/networking/remote/rdesktop/default.nix:23 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
