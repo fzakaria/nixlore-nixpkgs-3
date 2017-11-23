@@ -1,10 +1,12 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texstudio: 2.12.4 -> 2.12.6
-Date: Thu, 23 Nov 2017 19:31:41 +0000
-Message-ID: <31984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texstudio: 2.12.4 -> 2.12.6
+Date: Thu, 23 Nov 2017 19:31:42 +0000
+Message-ID: <31984.patch.e0b95635b31b@nixpkgs.nixlore.dev>
+In-Reply-To: <31984@nixpkgs.nixlore.dev>
+References: <31984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31984/commits/e0b95635b31b04cd2562d753f701b7858531ed0a
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -57,22 +59,27 @@ changelog:
 - fix Open Terminal not working on windows QTBUG-57687 (bug 2178)
 - fix column detection for tabu/longtabu
 ```
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/texstudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31984
-base-commit: 597f819bc3dc1097a8daea632b51a7c065127b1f
+diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
+index 52223dafeb7f..fd973d4fbdee 100644
+--- a/pkgs/applications/editors/texstudio/default.nix
++++ b/pkgs/applications/editors/texstudio/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "texstudio";
+-  version = "2.12.4";
++  version = "2.12.6";
+   name = "${pname}-${version}";
+   altname="Texstudio";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/texstudio/${name}.tar.gz";
+-    sha256 = "03917faqyy0a1k6b86blc2fcards5a1819ydgkc4jlhwiaym4iyw";
++    sha256 = "18rxd7ra5k2f7s4c296b3v3pqhxjmfix9xpy9i1g4jm87ygqrbnd";
+   };
+ 
+   nativeBuildInputs = [ qmake4Hook pkgconfig ];
