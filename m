@@ -1,32 +1,82 @@
-From: "mikoim" <mikoim@users.noreply.github.com>
+From: "Eshin Kunishima" <ek@esh.ink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] migu: init at 20150712
-Date: Thu, 23 Nov 2017 12:14:05 +0000
-Message-ID: <31966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] migu: init at 20150712
+Date: Thu, 23 Nov 2017 12:14:06 +0000
+Message-ID: <31966.patch.0e626d2e9adb@nixpkgs.nixlore.dev>
+In-Reply-To: <31966@nixpkgs.nixlore.dev>
+References: <31966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31966/commits/0e626d2e9adb23bd65387334688328f36d77f244
 X-GitHub-Login: mikoim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`migu` is  high-quality Japanese font based on **modified** M+ fonts and IPA fonts
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] ~Tested execution of all binary files (usually in `./result/bin/`)~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/migu/default.nix | 43 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/data/fonts/migu/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31966
-base-commit: 3db0f9d1e330435156e078bf53360b9054e3e898
+diff --git a/pkgs/data/fonts/migu/default.nix b/pkgs/data/fonts/migu/default.nix
+new file mode 100644
+index 000000000000..aefaefb337fa
+--- /dev/null
++++ b/pkgs/data/fonts/migu/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchzip }:
++
++stdenv.mkDerivation rec {
++  name = "migu-${version}";
++  version = "20150712";
++
++  srcs = [
++    (fetchzip {
++      url = "mirror://sourceforgejp/mix-mplus-ipa/63545/migu-1p-${version}.zip";
++      sha256 = "04wpbk5xbbcv2rzac8yzj4ww7sk2hy2rg8zs96yxc5vzj9q7svf6";
++    })
++    (fetchzip {
++      url = "mirror://sourceforgejp/mix-mplus-ipa/63545/migu-1c-${version}.zip";
++      sha256 = "1k7ymix14ac5fb44bjvbaaf24784zzpyc1jj2280c0zdnpxksyk6";
++    })
++    (fetchzip {
++      url = "mirror://sourceforgejp/mix-mplus-ipa/63545/migu-1m-${version}.zip";
++      sha256 = "07r8id83v92hym21vrqmfsfxb646v8258001pkjhgfnfg1yvw8lm";
++    })
++    (fetchzip {
++      url = "mirror://sourceforgejp/mix-mplus-ipa/63545/migu-2m-${version}.zip";
++      sha256 = "1pvzbrawh43589j8rfxk86y1acjbgzzdy5wllvdkpm1qnx28zwc2";
++    })
++  ];
++
++  unpackPhase = ":";
++
++  installPhase = ''
++    find $srcs -name '*.ttf' | xargs install -m644 --target $out/share/fonts/truetype/migu -D
++  '';
++
++  outputHashAlgo = "sha256";
++  outputHashMode = "recursive";
++  outputHash = "0nbpn21cxdd6gsgr3fadzjsnz84f2swpf81wmscmjgvd56ngndzh";
++
++  meta = with stdenv.lib; {
++    description = "A high-quality Japanese font based on modified M+ fonts and IPA fonts";
++    homepage = http://mix-mplus-ipa.osdn.jp/migu/;
++    license = licenses.ipa;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.mikoim ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce3218f580cf..7f7cc325a068 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13487,6 +13487,8 @@ with pkgs;
+ 
+   migmix = callPackage ../data/fonts/migmix {};
+ 
++  migu = callPackage ../data/fonts/migu {};
++
+   miscfiles = callPackage ../data/misc/miscfiles { };
+ 
+   media-player-info = callPackage ../data/misc/media-player-info {};
