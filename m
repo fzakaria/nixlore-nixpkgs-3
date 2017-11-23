@@ -1,33 +1,15 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 6.9.9-21 -> 6.9.9-23
-Date: Thu, 23 Nov 2017 10:12:56 +0000
-Message-ID: <31964.patch.a5783484eeff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-21 -> 6.9.9-23
+Date: Thu, 23 Nov 2017 10:14:47 +0000
+Message-ID: <31964.c346577801@nixpkgs.nixlore.dev>
 In-Reply-To: <31964@nixpkgs.nixlore.dev>
 References: <31964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31964/commits/a5783484eeff52125d9a97b446e5874c3d063cf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31964#issuecomment-346577801
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 507912ee43ea..4e0ddfa8def8 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -14,8 +14,8 @@ let
-     else throw "ImageMagick is not supported on this platform.";
- 
-   cfg = {
--    version = "6.9.9-21";
--    sha256 = "0241g3c207rawn61bz8rc5gz55k5mi2b0n3zlwa0jv9xczlkd6a9";
-+    version = "6.9.9-23";
-+    sha256 = "0cd6zcbcfvznf0i3q4xz1c4wm4cfplg4zc466lvlb1w8qbn25948";
-     patches = [];
-   }
-     # Freeze version on mingw so we don't need to port the patch too often.
+@GrahamcOfBorg build imagemagickBig
