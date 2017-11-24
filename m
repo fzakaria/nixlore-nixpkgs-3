@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statsd: repackage with node2nix
-Date: Fri, 24 Nov 2017 14:11:53 +0000
-Message-ID: <31235.c346837032@nixpkgs.nixlore.dev>
-In-Reply-To: <31235@nixpkgs.nixlore.dev>
-References: <31235@nixpkgs.nixlore.dev>
+Subject: Re: Meson produces incorrect rpath for local libraries
+Date: Fri, 24 Nov 2017 16:05:21 +0000
+Message-ID: <31222.c346859615@nixpkgs.nixlore.dev>
+In-Reply-To: <31222@nixpkgs.nixlore.dev>
+References: <31222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31235#issuecomment-346837032
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31222#issuecomment-346859615
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you, thank you, thank you! :)
+@jtojnar Does that mean that #31436 is the right way to go?
