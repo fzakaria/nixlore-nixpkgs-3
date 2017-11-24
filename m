@@ -1,28 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orbekk" <orbekk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gsettings_desktop_schemas: do not depend on gnome-backgrounds
-Date: Fri, 24 Nov 2017 03:06:29 +0000
-Message-ID: <31991.r78822715@nixpkgs.nixlore.dev>
-In-Reply-To: <31991@nixpkgs.nixlore.dev>
-References: <31991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Munin: Fix broken plugins
+Date: Fri, 24 Nov 2017 03:39:46 +0000
+Message-ID: <31916.c346736692@nixpkgs.nixlore.dev>
+In-Reply-To: <31916@nixpkgs.nixlore.dev>
+References: <31916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31991#pullrequestreview-78822715
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31916#issuecomment-346736692
+X-GitHub-Login: orbekk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+@bjornfor I found two issues. Both hddtemp_smartctl and meminfo work for me now. 
 
-```
- /nix/store/0abay33zgwqgchdzzq6h88ac4963smwf-coreutils-8.28/bin/install -c -m 644 gsettings-desktop-schemas.pc '/nix/store/r2znb4izi4snahg3l34c5j01na1z4vz9-gsettings-desktop-schemas-3.24.0/share/pkgconfig'
-make[2]: Leaving directory '/tmp/nix-build-gsettings-desktop-schemas-3.24.0.drv-0/gsettings-desktop-schemas-3.24.0'
-make[1]: Leaving directory '/tmp/nix-build-gsettings-desktop-schemas-3.24.0.drv-0/gsettings-desktop-schemas-3.24.0'
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/r2znb4izi4snahg3l34c5j01na1z4vz9-gsettings-desktop-schemas-3.24.0
-stripping (with flags -S) in /nix/store/r2znb4izi4snahg3l34c5j01na1z4vz9-gsettings-desktop-schemas-3.24.0/lib 
-patching script interpreter paths in /nix/store/r2znb4izi4snahg3l34c5j01na1z4vz9-gsettings-desktop-schemas-3.24.0
-checking for references to /tmp/nix-build-gsettings-desktop-schemas-3.24.0.drv-0 in /nix/store/r2znb4izi4snahg3l34c5j01na1z4vz9-gsettings-desktop-schemas-3.24.0...
-/nix/store/r2znb4izi4snahg3l34c5j01na1z4vz9-gsettings-desktop-schemas-3.24.0
-```
+Some plugins should run as root, hddtemp and meminfo happen to be such plugins. Added plugin level configuration to solve this. Without the wrappers, munin uses user-level state directories. This was broken with the preserve_environment.patch, so I updated it.
+
+Some plugins are still broken (e.g., the munin plugin), but as far as I can tell there are no more regressions on the two systems I tested.
+
+(Btw. I don't know why this worked before. :/)
