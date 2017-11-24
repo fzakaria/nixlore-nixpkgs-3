@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.21.0 -> 1.22.1
-Date: Fri, 24 Nov 2017 11:16:44 +0000
-Message-ID: <31982.c346805676@nixpkgs.nixlore.dev>
-In-Reply-To: <31982@nixpkgs.nixlore.dev>
-References: <31982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildkite-agent: secrecy improvements: non-store, non-Nix-source provisioning of secrets
+Date: Fri, 24 Nov 2017 11:23:25 +0000
+Message-ID: <31979.c346806930@nixpkgs.nixlore.dev>
+In-Reply-To: <31979@nixpkgs.nixlore.dev>
+References: <31979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31982#issuecomment-346805676
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31979#issuecomment-346806930
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Why do you mark `bokeh` as broken? It builds on Linux: https://hydra.nixos.org/jobset/nixpkgs/trunk/jobs-tab?filter=bokeh
+This is one of efforts for https://github.com/NixOS/nixpkgs/issues/24288
