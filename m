@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Load libinput xorg config correctly
-Date: Fri, 24 Nov 2017 01:14:56 +0000
-Message-ID: <31995.rc152884927@nixpkgs.nixlore.dev>
-In-Reply-To: <31995.patch.ed9dc1f18780@nixpkgs.nixlore.dev>
-References: <31995@nixpkgs.nixlore.dev> <31995.patch.ed9dc1f18780@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2017 01:24:14 +0000
+Message-ID: <31995.rc152885463@nixpkgs.nixlore.dev>
+In-Reply-To: <31995.rc152884927@nixpkgs.nixlore.dev>
+References: <31995@nixpkgs.nixlore.dev> <31995.rc152884927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31995#discussion_r152884927
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31995#discussion_r152885463
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        source = pkgs.xorg.xf86inputlibinput.out + "/share" + cfgPath;
 > +        target = cfgPath;
 
-This works, but `target` is not expected to start with `/`.
+Thanks, fixed.
