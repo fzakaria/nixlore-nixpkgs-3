@@ -1,33 +1,30 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.ParamsValidate: fix #29637
-Date: Fri, 24 Nov 2017 12:41:08 +0000
-Message-ID: <32001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.ParamsValidate: fix #29637
+Date: Fri, 24 Nov 2017 12:41:09 +0000
+Message-ID: <32001.patch.2942bad1d0de@nixpkgs.nixlore.dev>
+In-Reply-To: <32001@nixpkgs.nixlore.dev>
+References: <32001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32001/commits/2942bad1d0de105f55bc96cce0ee95f0d9558a2e
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix #29637
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32001
-base-commit: f764b5408e00850b6ee7555ac9478067d381e90c
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 620736adfe93..40160f003320 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10781,6 +10781,7 @@ let self = _self // overrides; _self = with self; {
+     };
+     buildInputs = [ ModuleBuild TestFatal TestRequires ];
+     propagatedBuildInputs = [ ModuleImplementation ];
++    perlPreHook = "export LD=$CC";
+     meta = {
+       homepage = https://metacpan.org/release/Params-Validate;
+       description = "Validate method/function parameters";
