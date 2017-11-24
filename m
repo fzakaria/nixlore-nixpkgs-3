@@ -1,24 +1,16 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: secrecy improvements: non-store, non-Nix provisioning of secrets
-Date: Fri, 24 Nov 2017 18:30:29 +0000
-Message-ID: <32009.rc153015910@nixpkgs.nixlore.dev>
-In-Reply-To: <32009.rc153014331@nixpkgs.nixlore.dev>
-References: <32009@nixpkgs.nixlore.dev> <32009.rc153014331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.psutil: 4.3.0 -> 4.4.2
+Date: Fri, 24 Nov 2017 18:59:29 +0000
+Message-ID: <31976.c346883612@nixpkgs.nixlore.dev>
+In-Reply-To: <31976@nixpkgs.nixlore.dev>
+References: <31976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32009#discussion_r153015910
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31976#issuecomment-346883612
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-> @@ -62,16 +56,20 @@ in
->        };
->  
->        openssh =
-> -        { privateKey = mkOption {
-> -            type = types.str;
-> +        { privateKeyPath = mkOption {
-
-Done.
+I've pushed 5.4.1 to staging. 6a3b92626e43b5ae432eb7f81f76af92b59a2e13
+Oslo is indeed failing: https://hydra.nixos.org/eval/1413023?filter=oslo&compare=1413022
