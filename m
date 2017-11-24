@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordpress: 4.7.4 -> 4.7.6
-Date: Fri, 24 Nov 2017 13:55:00 +0000
-Message-ID: <31983.merged.1511531700@nixpkgs.nixlore.dev>
-In-Reply-To: <31983@nixpkgs.nixlore.dev>
-References: <31983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ParamsValidate: fix #29637
+Date: Fri, 24 Nov 2017 13:55:53 +0000
+Message-ID: <32001.c346833950@nixpkgs.nixlore.dev>
+In-Reply-To: <32001@nixpkgs.nixlore.dev>
+References: <32001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31983
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32001#issuecomment-346833950
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as 3ec451181d26968a427db15c3b158b90de8c074e.
+Rebased to master in d336e811a1231c44b02021662a1aa3f9afcc2f2e and cherry-picked to 17.09 in 7f6f0c49f0e8d24346bd32c3dec20cc60108a005. Thanks!
