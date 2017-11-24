@@ -1,25 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Load libinput xorg config correctly
-Date: Fri, 24 Nov 2017 01:24:14 +0000
-Message-ID: <31995.rc152885463@nixpkgs.nixlore.dev>
-In-Reply-To: <31995.rc152884927@nixpkgs.nixlore.dev>
-References: <31995@nixpkgs.nixlore.dev> <31995.rc152884927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: Move devhelp books to outputDevdoc
+Date: Fri, 24 Nov 2017 01:25:04 +0000
+Message-ID: <31987.c346718213@nixpkgs.nixlore.dev>
+In-Reply-To: <31987@nixpkgs.nixlore.dev>
+References: <31987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31995#discussion_r152885463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31987#issuecomment-346718213
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
-> @@ -198,6 +198,13 @@ in {
->  
->      environment.systemPackages = [ pkgs.xorg.xf86inputlibinput ];
->  
-> +    environment.etc = [
-> +      (let cfgPath = "/X11/xorg.conf.d/40-libinput.conf"; in {
-> +        source = pkgs.xorg.xf86inputlibinput.out + "/share" + cfgPath;
-> +        target = cfgPath;
-
-Thanks, fixed.
+Done, though I am unable to build it now.
