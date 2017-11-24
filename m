@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firewall: fix rpfilter blocking dhcp offers when no ip was bound yet
-Date: Fri, 24 Nov 2017 08:39:06 +0000
-Message-ID: <31839.merged.1511512746@nixpkgs.nixlore.dev>
-In-Reply-To: <31839@nixpkgs.nixlore.dev>
-References: <31839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneko: init at 1.2.5
+Date: Fri, 24 Nov 2017 08:41:20 +0000
+Message-ID: <31956.rc152917733@nixpkgs.nixlore.dev>
+In-Reply-To: <31956.rc152714456@nixpkgs.nixlore.dev>
+References: <31956@nixpkgs.nixlore.dev> <31956.rc152714456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31839
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31956#discussion_r152917733
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a59864c3c5b681a6630d977db6c0ea438fbb11a9.
+> diff --git a/pkgs/applications/misc/oneko/default.nix b/pkgs/applications/misc/oneko/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +          + version + ".tar.gz";
+> +    sha256 = "2c2e05f1241e9b76f54475b5577cd4fb6670de058218d04a741a04ebd4a2b22f";
+> +  };
+> +  buildInputs = [ xorg.imake xorg.gccmakedep x11 ];
+> +  imake = xorg.imake;
+> +  gccmakedep = xorg.gccmakedep;
+> +  
+> +  builder = builtins.toFile "builder.sh" ''
+
+I made the changes you suggested. Using the provided builder instead of writing one manually did simplify things a lot!
