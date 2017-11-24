@@ -1,24 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pcarrier" <pcarrier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: secrecy improvements: non-store, non-Nix provisioning of secrets
-Date: Fri, 24 Nov 2017 18:09:27 +0000
-Message-ID: <32009.rc153014331@nixpkgs.nixlore.dev>
-In-Reply-To: <32009.patch.798fbe52317e@nixpkgs.nixlore.dev>
-References: <32009@nixpkgs.nixlore.dev> <32009.patch.798fbe52317e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minijail: init at android-8.0.0_r34
+Date: Fri, 24 Nov 2017 18:11:24 +0000
+Message-ID: <32010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32009#discussion_r153014331
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32010
+X-GitHub-Login: pcarrier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-> @@ -62,16 +56,20 @@ in
->        };
->  
->        openssh =
-> -        { privateKey = mkOption {
-> -            type = types.str;
-> +        { privateKeyPath = mkOption {
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-All three option renames are missing `mkRenamedOptionModule` (grep for examples)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32010
+base-commit: b3197e030cda9e949dd4374b676fbff2c940cbab
