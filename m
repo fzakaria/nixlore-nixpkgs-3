@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.7.2 -> 1.7.3
-Date: Fri, 24 Nov 2017 13:56:30 +0000
-Message-ID: <31997.c346834077@nixpkgs.nixlore.dev>
-In-Reply-To: <31997@nixpkgs.nixlore.dev>
-References: <31997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudfoundry-cli: init at 6.32.0
+Date: Fri, 24 Nov 2017 14:11:10 +0000
+Message-ID: <32003.c346836880@nixpkgs.nixlore.dev>
+In-Reply-To: <32003@nixpkgs.nixlore.dev>
+References: <32003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31997#issuecomment-346834077
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32003#issuecomment-346836880
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in https://github.com/NixOS/nixpkgs/commit/8e408f2c577c8d1cb4badd253876cd7c82fbc313
+Well done! I suppose we are going to update Go in release to 1.9 (https://github.com/NixOS/nixpkgs/pull/29173#issuecomment-345149367), and now that there is a use, I'd submit a PR today.
