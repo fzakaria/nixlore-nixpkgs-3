@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux 4.14 breakage tracking issue
-Date: Fri, 24 Nov 2017 22:11:58 +0000
-Message-ID: <31640.c346901270@nixpkgs.nixlore.dev>
-In-Reply-To: <31640@nixpkgs.nixlore.dev>
-References: <31640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove "argsOverride" from linux kernel
+Date: Fri, 24 Nov 2017 22:12:57 +0000
+Message-ID: <32014.c346901357@nixpkgs.nixlore.dev>
+In-Reply-To: <32014@nixpkgs.nixlore.dev>
+References: <32014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31640#issuecomment-346901270
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32014#issuecomment-346901357
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-VirtualBox done in e5c24abf3b7f12232b7d2ae08415537d54d75c91.
+@teto @globin for review :-)
