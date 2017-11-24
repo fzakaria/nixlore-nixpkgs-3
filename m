@@ -1,36 +1,75 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudfoundry-cli: init at 6.32.0
-Date: Fri, 24 Nov 2017 13:44:50 +0000
-Message-ID: <32003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudfoundry-cli: init at 6.32.0
+Date: Fri, 24 Nov 2017 13:44:51 +0000
+Message-ID: <32003.patch.77a3331a10da@nixpkgs.nixlore.dev>
+In-Reply-To: <32003@nixpkgs.nixlore.dev>
+References: <32003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32003/commits/77a3331a10daa985452a65c4313730c743c184ef
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the cloudfoundry cli app.
-
-Note that though I'm putting myself as the maintainer of this package, I am really not a Go person, and I found that to be quite an impediment when getting this damn thing to compile.
-
-Why 6.30.0 when latest is 6.33.0? 6.30.0 is the latest version that builds with Go 1.8 - I'm intending to immediately backport this to `release-17.09` which has no `buildGoPackage` for Go 1.9 (and maybe we should leave it as such). We can give `master` a followup version bump afterwards if so desired.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/cloudfoundry-cli/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/tools/cloudfoundry-cli/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32003
-base-commit: 85d28dfc232102c0c0daef70323ed7830e8fbb19
+diff --git a/pkgs/development/tools/cloudfoundry-cli/default.nix b/pkgs/development/tools/cloudfoundry-cli/default.nix
+new file mode 100644
+index 000000000000..fc085b3e5ea5
+--- /dev/null
++++ b/pkgs/development/tools/cloudfoundry-cli/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, buildGoPackage, fetchFromGitHub, go }:
++
++buildGoPackage rec {
++  name = "cloudfoundry-cli-${version}";
++  version = "6.32.0";
++
++  goPackagePath = "code.cloudfoundry.org/cli";
++
++  subPackages = [ "." ];
++
++  src = fetchFromGitHub {
++    rev = "v${version}";
++    owner = "cloudfoundry-attic";
++    repo = "cli-with-i18n";
++    sha256 = "16r8zvahn4b98krmyb8zq9370i6572dhz88bfxb3fnddcv6zy1ng";
++  };
++
++  outputs = [ "out" ];
++
++  buildFlagsArray = ''
++    -ldflags= -X ${goPackagePath}/version.binaryVersion=${version}
++  '';
++
++  installPhase = ''
++    install -Dm555 go/bin/cli "$out/bin/cf"
++    remove-references-to -t ${go} "$out/bin/cf"
++    install -Dm444 -t "$out/share/bash-completion/completions/" "$src/ci/installers/completion/cf"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "The official command line client for Cloud Foundry";
++    homepage = https://github.com/cloudfoundry/cli;
++    maintainers = with maintainers; [ ris ];
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a457769ff3e7..a039a3b10749 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7089,6 +7089,8 @@ with pkgs;
+ 
+   "cl-launch" = callPackage ../development/tools/misc/cl-launch {};
+ 
++  cloudfoundry-cli = callPackage ../development/tools/cloudfoundry-cli { };
++
+   coan = callPackage ../development/tools/analysis/coan { };
+ 
+   compile-daemon = callPackage ../development/tools/compile-daemon { };
