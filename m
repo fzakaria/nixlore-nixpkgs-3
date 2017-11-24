@@ -1,28 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Munin: Fix broken plugins
-Date: Fri, 24 Nov 2017 20:08:09 +0000
-Message-ID: <31916.r78979333@nixpkgs.nixlore.dev>
-In-Reply-To: <31916@nixpkgs.nixlore.dev>
-References: <31916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lumina: 1.3.0 -> 1.4.0-p1
+Date: Fri, 24 Nov 2017 20:08:24 +0000
+Message-ID: <32013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31916#pullrequestreview-78979333
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32013
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
-one: exit status 1
-syncing
-one: running command: sync
-one: exit status 0
-test script finished in 123.80s
-cleaning up
-killing one (pid 143)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-munin.drv-0/vde1.ctl': Directory not empty
-/nix/store/rz107zr4n2y0x0q8xlj75y82ng2j8b23-vm-test-run-munin
-```
+Update to version [1.4.0](https://lumina-desktop.org/version-1-4-0-released/)
+
+[Release notes](https://github.com/trueos/lumina/releases/tag/v1.4.0-p1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32013
+base-commit: cc1d7a358f57cade8e143f306fe4b480cc6646bb
