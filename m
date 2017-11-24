@@ -1,33 +1,38 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update rust.md
-Date: Fri, 24 Nov 2017 06:12:32 +0000
-Message-ID: <31998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: rust is an attribute set, not a package
+Date: Fri, 24 Nov 2017 06:12:33 +0000
+Message-ID: <31998.patch.1349174b1b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <31998@nixpkgs.nixlore.dev>
+References: <31998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31998/commits/1349174b1b7f0c4c966e021edd35b98c61f0b54a
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Using `rust` instead of `rustc cargo` doesn't work in either `systemPackages` or `nix-shell -p`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/rust.md | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/31998
-base-commit: 7145c629957484099056d225a4ed741d4e1c8a02
+diff --git a/doc/languages-frameworks/rust.md b/doc/languages-frameworks/rust.md
+index 7c6955af812b..bedda76a3066 100644
+--- a/doc/languages-frameworks/rust.md
++++ b/doc/languages-frameworks/rust.md
+@@ -9,11 +9,12 @@ date: 2017-03-05
+ To install the rust compiler and cargo put
+ 
+ ```
+-rust
++rustc
++cargo
+ ```
+ 
+ into the `environment.systemPackages` or bring them into
+-scope with `nix-shell -p rust`.
++scope with `nix-shell -p rustc cargo`.
+ 
+ For daily builds (beta and nightly) use either rustup from
+ nixpkgs or use the [Rust nightlies
