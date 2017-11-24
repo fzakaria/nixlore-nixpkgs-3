@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-settings-daemon: use zone.tab from tzdata
-Date: Fri, 24 Nov 2017 11:55:28 +0000
-Message-ID: <31359.c346812554@nixpkgs.nixlore.dev>
-In-Reply-To: <31359@nixpkgs.nixlore.dev>
-References: <31359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statsd: repackage with node2nix
+Date: Fri, 24 Nov 2017 13:31:46 +0000
+Message-ID: <31235.c346829388@nixpkgs.nixlore.dev>
+In-Reply-To: <31235@nixpkgs.nixlore.dev>
+References: <31235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31359#issuecomment-346812554
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31235#issuecomment-346829388
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+@garbas sure, will do this on the weekend :)
