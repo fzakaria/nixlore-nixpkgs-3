@@ -1,15 +1,15 @@
-From: "ben0x539" <ben0x539@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Thu, 23 Nov 2017 20:19:30 +0000
-Message-ID: <31150.c346692528@nixpkgs.nixlore.dev>
-In-Reply-To: <31150@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev>
+Subject: Re: Meson produces incorrect rpath for local libraries
+Date: Fri, 24 Nov 2017 02:04:34 +0000
+Message-ID: <31222.c346723621@nixpkgs.nixlore.dev>
+In-Reply-To: <31222@nixpkgs.nixlore.dev>
+References: <31222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-346692528
-X-GitHub-Login: ben0x539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31222#issuecomment-346723621
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this support any of the Cargo ways to override dependencies? I'm trying to replace out a broken transitive dependency but the `[patch.crates-io]` thing seems to send carnix into a loop.
+@yegortimoshenko The problem with this patch is that it will pollute the `rpath` when Nix-installed meson is used outside `mkDerivation`. We would need to strip the rpath on install inside meson.
