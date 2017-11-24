@@ -1,65 +1,68 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-prezto: updating "4f19700" -> "0crrj2n"
-Date: Fri, 24 Nov 2017 15:07:11 +0000
-Message-ID: <32004.patch.d901ca55280e@nixpkgs.nixlore.dev>
-In-Reply-To: <32004@nixpkgs.nixlore.dev>
-References: <32004@nixpkgs.nixlore.dev>
+Subject: buildStackProject: fails downloading resolver
+Date: Fri, 24 Nov 2017 15:52:10 +0000
+Message-ID: <32005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32004/commits/d901ca55280e38c372a76ef5313c46643e3c3232
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32005
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh-prezto/default.nix | 26 +++++---------------------
- 1 file changed, 5 insertions(+), 21 deletions(-)
+## Issue description
+According to #30072 it should now be possible to use `nix-build` to build a `buildStackProject` derivation. This however doesn't seem to work due to stack failing to download the resolver build plan:
+```
+Downloading lts-9.14 build plan ...
+HttpExceptionRequest Request {
+  host                 = "raw.githubusercontent.com"
+  port                 = 443
+  secure               = True
+  requestHeaders       = []
+  path                 = "/fpco/lts-haskell/master//lts-9.14.yaml"
+  queryString          = ""
+  method               = "GET"
+  proxy                = Nothing
+  rawBody              = False
+  redirectCount        = 10
+  responseTimeout      = ResponseTimeoutDefault
+  requestVersion       = HTTP/1.1
+}
+ (ConnectionFailure Network.BSD.getProtocolByName: does not exist (no such protocol name: tcp))
+builder for ‘/nix/store/yg3yi8655dmazr072f1pww8rvfa8zyd2-Test.drv’ failed with exit code 1
+```
+This is the same error as in #19526 from before the new `buildStackProject`, which was closed without a solution.
 
-diff --git a/pkgs/shells/zsh-prezto/default.nix b/pkgs/shells/zsh-prezto/default.nix
-index c96de397294e..7bef904081e0 100644
---- a/pkgs/shells/zsh-prezto/default.nix
-+++ b/pkgs/shells/zsh-prezto/default.nix
-@@ -1,28 +1,13 @@
- { stdenv, fetchpatch, fetchgit, fetchFromGitHub }:
- 
--let
--  # https://github.com/spwhitt/nix-zsh-completions/pull/2
--  nix-zsh-completions = fetchFromGitHub {
--    owner = "garbas";
--    repo = "nix-zsh-completions";
--    rev = "9b7d216ec095ccee541ebfa5f04249aa2964d054";
--    sha256 = "1pvmfcqdvdi3nc1jm72f54mwf06yrmlq31pqw6b5fczawcz02jrz";
--  };
--in stdenv.mkDerivation rec {
--  rev = "4f19700919c8ebbaf75755fc0d03716d13183f49";
--  name = "zsh-prezto-2015-03-03_rev${builtins.substring 0 7 rev}";
-+stdenv.mkDerivation rec {
-+  name = "zsh-prezto-2017-12-03";
-   src = fetchgit {
-     url = "https://github.com/sorin-ionescu/prezto";
--    inherit rev;
--    sha256 = "17mql9mb7zbf8q1nvnci60yrmz5bl9q964i8dv4shz8b42861cdg";
-+    rev = "029414581e54f5b63156f81acd0d377e8eb78883";
-+    sha256 = "0crrj2nq0wcv5in8qimnkca2an760aqald13vq09s5kbwwc9rs1f";
-     fetchSubmodules = true;
-   };
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/sorin-ionescu/prezto/pull/1028.patch";
--      sha256 = "0yrj72s1hiaq13374xa82hxdig4s0kvqjn9apkmw0h7kzggxjfn3";
--    })
--  ];
-   buildPhase = ''
-     sed -i -e "s|\''${ZDOTDIR:\-\$HOME}/.zpreztorc|/etc/zpreztorc|g" init.zsh
-     sed -i -e "s|\''${ZDOTDIR:\-\$HOME}/.zprezto/|$out/|g" init.zsh
-@@ -32,8 +17,7 @@ in stdenv.mkDerivation rec {
-     sed -i -e "s|\''${0:h}/cache.zsh|\''${ZDOTDIR:\-\$HOME}/.zfasd_cache|g" modules/fasd/init.zsh
-   '';
-   installPhase = ''
--    mkdir -p $out/modules/nix
--    cp ${nix-zsh-completions}/* $out/modules/nix -R
-+    mkdir -p $out
-     cp ./* $out/ -R
-   '';
-   meta = with stdenv.lib; {
+Pinging the participants of these two issues @ElvishJerricco @peti @mboes @vaibhavsagar @wizzup and @vklquevs
+
+### Steps to reproduce
+- Create new stack project: `stack new test && cd test`
+- Add a `default.nix` with the contents
+```nix
+with import <nixpkgs> {};
+haskell.lib.buildStackProject {
+  name = "test";
+  src = ./.;
+}
+```
+- Add the following to `stack.yaml`:
+```yaml
+nix:
+  enable: true
+  shell-file: default.nix
+```
+- Build (with latest master): `nix-build -I nixpkgs=$HOME/src/nixpkgs`
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.61, NixOS, 18.03.git.e3ab8368c0 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(infinisil): `""`
+ - channels(root): `"nixos-18.03pre119086.737b466031"`
+ - nixpkgs: `/cfg/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32005
