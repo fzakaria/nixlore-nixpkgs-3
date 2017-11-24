@@ -1,15 +1,19 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ihaskell/wrapper.nix: unify ihaskellEnv and ihaskell
-Date: Fri, 24 Nov 2017 02:45:55 +0000
-Message-ID: <31395.c346729578@nixpkgs.nixlore.dev>
-In-Reply-To: <31395@nixpkgs.nixlore.dev>
-References: <31395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-settings-daemon: use zone.tab from tzdata
+Date: Fri, 24 Nov 2017 02:55:46 +0000
+Message-ID: <31359.r78821947@nixpkgs.nixlore.dev>
+In-Reply-To: <31359@nixpkgs.nixlore.dev>
+References: <31359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31395#issuecomment-346729578
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31359#pullrequestreview-78821947
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any obstacles to having this merged?
+Failure for system: x86_64-linux
+
+```
+error: attribute ‘gnome-settings-daemon’ in selection path ‘gnome3.gnome-settings-daemon’ not found
+```
