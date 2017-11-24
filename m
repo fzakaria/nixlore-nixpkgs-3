@@ -1,33 +1,47 @@
 From: "Maximilian Bode" <maximilian.bode@tngtech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] terraform: 0.10.7 -> 0.10.8
-Date: Fri, 24 Nov 2017 17:40:46 +0000
-Message-ID: <32008.patch.b5fd1181d11e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] terraform: add 0.11
+Date: Fri, 24 Nov 2017 17:40:47 +0000
+Message-ID: <32008.patch.083a0b834827@nixpkgs.nixlore.dev>
 In-Reply-To: <32008@nixpkgs.nixlore.dev>
 References: <32008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32008/commits/b5fd1181d11e83afb69609675c803c771a156d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32008/commits/083a0b8348273cc68a5b50fbe0c6924ad06c538a
 X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/terraform/default.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix                            | 1 +
+ 2 files changed, 8 insertions(+)
 
 diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index e6e3585a4d13..920496bb99fe 100644
+index 920496bb99fe..1fce0695bfd4 100644
 --- a/pkgs/applications/networking/cluster/terraform/default.nix
 +++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -91,8 +91,8 @@ in {
-   };
- 
-   terraform_0_10 = pluggable (generic {
--    version = "0.10.7";
--    sha256 = "0gjvrra255m973nzi7rpqp5dn5npnd79cnv8vjcs7wmkdj1hli0l";
-+    version = "0.10.8";
-+    sha256 = "11hhij0hq99xhwlg5dx5nv7y074x79wkr8hr3wc6ln0kwdk5scdf";
+@@ -96,4 +96,11 @@ in {
      patches = [ ./provider-path.patch ];
      passthru = { inherit plugins; };
    });
++
++  terraform_0_11 = pluggable (generic {
++    version = "0.11.0";
++    sha256 = "0qsydg6bn7k6d68pd1y4j5iys9i66c690yq21axcpnjfibxgqyff";
++    patches = [ ./provider-path.patch ];
++    passthru = { inherit plugins; };
++  });
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 033e2df26e43..e206d4c3e680 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19561,6 +19561,7 @@ with pkgs;
+     terraform_0_8
+     terraform_0_9
+     terraform_0_10
++    terraform_0_11
+     ;
+ 
+   # Terraform with all the plugins, both to get Hydra to build all plugins for us and for
