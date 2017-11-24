@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glib: Add variable for overriding schemas
-Date: Fri, 24 Nov 2017 11:54:08 +0000
-Message-ID: <31683.rc152953967@nixpkgs.nixlore.dev>
-In-Reply-To: <31683.rc152898559@nixpkgs.nixlore.dev>
-References: <31683@nixpkgs.nixlore.dev> <31683.rc152898559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.ParamsValidate: fix #29637
+Date: Fri, 24 Nov 2017 12:41:08 +0000
+Message-ID: <32001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31683#discussion_r152953967
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32001
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/schema-override-variable.patch b/pkgs/development/libraries/glib/schema-override-variable.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> ++++ b/gio/gsettingsschema.c
-> +@@ -352,6 +352,9 @@
-> + 
-> +       try_prepend_data_dir (g_get_user_data_dir ());
-> + 
-> ++      if ((path = g_getenv ("NIX_GSETTINGS_OVERRIDES_DIR")) != NULL)
-> ++        try_prepend_dir (path);
-> ++
+###### Motivation for this change
 
-I assumed the `GSETTINGS_SCHEMA_DIR` is for debugging, which is why I made kept it the highest priority. I named it overrides since its purpose is to load defaults overridden by the `gnome3` NixOS module.
+fix #29637
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32001
+base-commit: f764b5408e00850b6ee7555ac9478067d381e90c
