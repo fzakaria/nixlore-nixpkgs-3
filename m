@@ -1,61 +1,30 @@
 From: "Kier Davis" <kierdavis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pius: 2.0.11 -> 2.2.4
-Date: Fri, 24 Nov 2017 11:34:02 +0000
-Message-ID: <32000.patch.1f62cfa6f5e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pius: add myself as a maintainer
+Date: Fri, 24 Nov 2017 11:34:03 +0000
+Message-ID: <32000.patch.4017f0f7528d@nixpkgs.nixlore.dev>
 In-Reply-To: <32000@nixpkgs.nixlore.dev>
 References: <32000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32000/commits/1f62cfa6f5e8ad0b008dcf2e5de6b9ff884aea72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32000/commits/4017f0f7528de3ed42c6f74722473673be07a8e2
 X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pius/default.nix | 24 +++++++-----------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+ pkgs/tools/security/pius/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/pius/default.nix b/pkgs/tools/security/pius/default.nix
-index 5d8e68c6cee0..e9d4a7618736 100644
+index e9d4a7618736..908a47e6326f 100644
 --- a/pkgs/tools/security/pius/default.nix
 +++ b/pkgs/tools/security/pius/default.nix
-@@ -1,7 +1,7 @@
--{ fetchFromGitHub, stdenv, python, gnupg }:
-+{ fetchFromGitHub, stdenv, pythonPackages, gnupg }:
+@@ -33,6 +33,6 @@ pythonPackages.buildPythonApplication {
+     license = stdenv.lib.licenses.gpl2;
  
--let version = "2.0.11"; in
--stdenv.mkDerivation {
-+let version = "2.2.4"; in
-+pythonPackages.buildPythonApplication {
-   name = "pius-${version}";
-   namePrefix = "";
- 
-@@ -9,23 +9,13 @@ stdenv.mkDerivation {
-     owner = "jaymzh";
-     repo = "pius";
-     rev = "v${version}";
--    sha256 = "0msqhk0bhnq0f3crr0zf3dc9qb01ghib25fh3sz9dbprxclr5ps9";
-+    sha256 = "1yk6ngpk55yjdnzhm5sj675xbzwp7rir816a3aris647gsph1vlx";
+     platforms = stdenv.lib.platforms.gnu;
+-    maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
++    maintainers = with stdenv.lib.maintainers; [ fuuzetsu kierdavis ];
    };
- 
--  buildInputs = [ python ];
--
-   patchPhase = ''
--    sed -i "pius" -e's|/usr/bin/gpg|${gnupg}/bin/gpg|g'
--  '';
--
--  dontBuild = true;
--
--  installPhase = ''
--    mkdir -p "$out/bin"
--    cp -v pius "$out/bin"
--
--    mkdir -p "$out/doc/pius-${version}"
--    cp -v README "$out/doc/pius-${version}"
-+    for file in libpius/constants.py pius-keyring-mgr; do
-+      sed -i "$file" -E -e's|/usr/bin/gpg2?|${gnupg}/bin/gpg|g'
-+    done
-   '';
- 
-   meta = {
+ }
