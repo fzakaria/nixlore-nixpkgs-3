@@ -1,17 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] povray: Add X11/SDL preview support
-Date: Fri, 24 Nov 2017 16:33:44 +0000
-Message-ID: <31988.c346865127@nixpkgs.nixlore.dev>
-In-Reply-To: <31988@nixpkgs.nixlore.dev>
-References: <31988@nixpkgs.nixlore.dev>
+Subject: Re: buildStackProject: fails downloading resolver
+Date: Fri, 24 Nov 2017 16:37:52 +0000
+Message-ID: <32005.closed.1511541472@nixpkgs.nixlore.dev>
+In-Reply-To: <32005@nixpkgs.nixlore.dev>
+References: <32005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31988#issuecomment-346865127
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32005
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Automatically? I'm not sure.
-
-Manually? Run povray with the +P flag, to turn on previews. Assuming you're running a valid render otherwise, you should get a window showing the rendering process.
+Closed.
