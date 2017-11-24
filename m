@@ -1,25 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.21.0 -> 1.22.1
-Date: Fri, 24 Nov 2017 11:39:12 +0000
-Message-ID: <31982.c346809687@nixpkgs.nixlore.dev>
-In-Reply-To: <31982@nixpkgs.nixlore.dev>
-References: <31982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib: Add variable for overriding schemas
+Date: Fri, 24 Nov 2017 11:54:08 +0000
+Message-ID: <31683.rc152953967@nixpkgs.nixlore.dev>
+In-Reply-To: <31683.rc152898559@nixpkgs.nixlore.dev>
+References: <31683@nixpkgs.nixlore.dev> <31683.rc152898559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31982#issuecomment-346809687
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31683#discussion_r152953967
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rustc fails to build on Darwin:
-```
-configuring                                    
-configure flags: --prefix=/nix/store/sg80860pldx9g6d8awfdxidl17l9yq92-rustc-1.22.1 --release-channel=stable --enable-local-rust --local-rust-root=/nix/store/d5fxqy76rqscy
-aw9p1mnngkz86wq8pv2-rustc-bootstrap-1.21.0 --enable-rpath --enable-vendor --disable-locked-deps --default-linker=/nix/store/4z8vhlqrnfpjr963pgxhccyzhgpjflw7-clang-wrapper
--4.0.1/bin/cc --default-ar=/nix/store/09jllpa592yk1yiz018yv6s5jjmzymf0-cctools-binutils-darwin/bin/ar --enable-clang
-configure: processing command line                                
-configure:                                        
-configure: error: Option '--enable-clang' is not recognized     
-builder for ‘/nix/store/6m5wrj6bhzy2kz6lb70fbq3wws8chj74-rustc-1.22.1.drv’ failed with exit code 1
-```
+> diff --git a/pkgs/development/libraries/glib/schema-override-variable.patch b/pkgs/development/libraries/glib/schema-override-variable.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> ++++ b/gio/gsettingsschema.c
+> +@@ -352,6 +352,9 @@
+> + 
+> +       try_prepend_data_dir (g_get_user_data_dir ());
+> + 
+> ++      if ((path = g_getenv ("NIX_GSETTINGS_OVERRIDES_DIR")) != NULL)
+> ++        try_prepend_dir (path);
+> ++
+
+I assumed the `GSETTINGS_SCHEMA_DIR` is for debugging, which is why I made kept it the highest priority. I named it overrides since its purpose is to load defaults overridden by the `gnome3` NixOS module.
