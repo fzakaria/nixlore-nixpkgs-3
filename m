@@ -1,36 +1,32 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lirc: 0.10.0 -> 0.10.1
-Date: Sat, 25 Nov 2017 21:29:24 +0000
-Message-ID: <32042.patch.300f6c5943e0@nixpkgs.nixlore.dev>
-In-Reply-To: <32042@nixpkgs.nixlore.dev>
-References: <32042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vaapi-intel: fix missing depency to get X11 backend
+Date: Sat, 25 Nov 2017 21:33:08 +0000
+Message-ID: <32043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32042/commits/300f6c5943e0baeaa75dff05b77a697d61e729b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32043
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lirc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+X11 backend is expected to be built.
 
-diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
-index d6ab09d835c6..7f4d8cc19c8e 100644
---- a/pkgs/development/libraries/lirc/default.nix
-+++ b/pkgs/development/libraries/lirc/default.nix
-@@ -2,11 +2,11 @@
- , libxslt, systemd, libusb, libftdi1 }:
- 
- stdenv.mkDerivation rec {
--  name = "lirc-0.10.0";
-+  name = "lirc-0.10.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/lirc/${name}.tar.bz2";
--    sha256 = "0lzmqcw0sc28s19yd4bqvl52p4f77razq50w7z92a4xrn7l2sz75";
-+    sha256 = "1whlyifvvc7w04ahq07nnk1h18wc8j7c6wnvlb6mszravxh3qxcb";
-   };
- 
-   postPatch = ''
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32043
+base-commit: 6e52c1f7ba37ecde218d2492321e164d7bdb8e33
