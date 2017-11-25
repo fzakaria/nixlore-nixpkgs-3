@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minted: 2.2.1 -> 2.4.1 (WIP)
-Date: Mon, 13 Nov 2017 07:57:34 +0000
-Message-ID: <20149.c343840287@nixpkgs.nixlore.dev>
-In-Reply-To: <20149@nixpkgs.nixlore.dev>
-References: <20149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: mesa bleeding edge
+Date: Sat, 25 Nov 2017 15:54:30 +0000
+Message-ID: <20454.closed.1511625270@nixpkgs.nixlore.dev>
+In-Reply-To: <20454@nixpkgs.nixlore.dev>
+References: <20454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20149#issuecomment-343840287
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20454
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A man can dream :D
+Closed without merging.
