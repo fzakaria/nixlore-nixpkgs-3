@@ -1,33 +1,51 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-runner: 10.1.0 -> 10.2.0
-Date: Sat, 25 Nov 2017 09:47:42 +0000
-Message-ID: <32022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: 10.1.0 -> 10.2.0
+Date: Sat, 25 Nov 2017 09:47:43 +0000
+Message-ID: <32022.patch.a1c98a8f78ea@nixpkgs.nixlore.dev>
+In-Reply-To: <32022@nixpkgs.nixlore.dev>
+References: <32022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32022/commits/a1c98a8f78eac4c4d69488e4cc542b3f6f4c3901
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32022
-base-commit: 88dfc0333a5268fe6312c02175d569984383d007
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 44e4f494ff24..369f2f86bee6 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,16 +1,16 @@
+ { lib, buildGoPackage, fetchFromGitLab, fetchurl, go-bindata }:
+ 
+ let
+-  version = "10.1.0";
++  version = "10.2.0";
+   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
+   docker_x86_64 = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-x86_64.tar.xz";
+-    sha256 = "0h8fwqsr8ibd82jxq4pc9p8x7af0i8jyrrsj13p4daqhla0srxr4";
++    sha256 = "191yzh9k6ivj7mdfi5mv7wgbdcclb5q99rcbry70h064vzwfgkp6";
+   };
+ 
+   docker_arm = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-arm.tar.xz";
+-    sha256 = "0bzj8zr6d5ab5bjlbw7q3iwn19ha8fksymrvw6cyzs4qacfsj54w";
++    sha256 = "1xvfsffwks5z74kxba6f4cilbabcsxhr0kskbxwczi90pn0rxsnn";
+   };
+ in
+ buildGoPackage rec {
+@@ -29,7 +29,7 @@ buildGoPackage rec {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "0knvjmxcscyr6v5b9vvyvm8w6p58a1h6nfcvf13dxp59psm71q00";
++    sha256 = "1psnajn4b3ym2fpvn6rizxqb093s78lvxcs3bysgrmf9q1ivf3a6";
+   };
+ 
+   patches = [ ./fix-shell-path.patch ];
