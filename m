@@ -1,31 +1,40 @@
-From: "rbasso" <rbasso@users.noreply.github.com>
+From: "rbasso" <rbasso@sharpgeeks.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exercism: 2.4.0 -> 2.4.1
-Date: Sat, 25 Nov 2017 21:44:31 +0000
-Message-ID: <32046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exercism: 2.4.0 -> 2.4.1
+Date: Sat, 25 Nov 2017 21:44:32 +0000
+Message-ID: <32046.patch.0b21d1b684fa@nixpkgs.nixlore.dev>
+In-Reply-To: <32046@nixpkgs.nixlore.dev>
+References: <32046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32046/commits/0b21d1b684fa50ad85e6c2c2924492be65c4a81d
 X-GitHub-Login: rbasso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/exercism/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32046
-base-commit: 6e52c1f7ba37ecde218d2492321e164d7bdb8e33
+diff --git a/pkgs/applications/misc/exercism/default.nix b/pkgs/applications/misc/exercism/default.nix
+index d0b98863d203..74aab5e7e130 100644
+--- a/pkgs/applications/misc/exercism/default.nix
++++ b/pkgs/applications/misc/exercism/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name    = "exercism-${version}";
+-  version = "2.4.0";
++  version = "2.4.1";
+ 
+   goPackagePath = "github.com/exercism/cli";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner  = "exercism";
+     repo   = "cli";
+     rev    = "v${version}";
+-    sha256 = "1hl13sr4ymqg9sjhkxdmhf8cfw69cic3bysw34xfv2j6bjjxfwaa";
++    sha256 = "1nab4459zi2gkh18k9vsm54bz39c2sb60v2xy0i72j1vd99axjjj";
+   };
+ 
+   meta = with stdenv.lib; {
