@@ -1,15 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix fallout from GCC 7
-Date: Sat, 25 Nov 2017 09:21:18 +0000
-Message-ID: <31747.c346929139@nixpkgs.nixlore.dev>
-In-Reply-To: <31747@nixpkgs.nixlore.dev>
-References: <31747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-web: 0.12.6 -> 0.13.1
+Date: Sat, 25 Nov 2017 09:41:10 +0000
+Message-ID: <32021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31747#issuecomment-346929139
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32021
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tvheadend` was fixed with 9e44d34be28a270fd68161e96e335f4d6e2ba6fc
+###### Motivation for this change
+
+Update to latest release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32021
+base-commit: 88dfc0333a5268fe6312c02175d569984383d007
