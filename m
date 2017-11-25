@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 10.1.0 -> 10.2.0
-Date: Sat, 25 Nov 2017 11:12:43 +0000
-Message-ID: <32022.merged.1511608363@nixpkgs.nixlore.dev>
-In-Reply-To: <32022@nixpkgs.nixlore.dev>
-References: <32022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib: Add variable for overriding schemas
+Date: Sat, 25 Nov 2017 11:12:48 +0000
+Message-ID: <31683.c346934127@nixpkgs.nixlore.dev>
+In-Reply-To: <31683@nixpkgs.nixlore.dev>
+References: <31683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32022
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31683#issuecomment-346934127
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52333332655be7b053279503de212f13586c88d1.
+@vcunat @lovek323 any objections? I think this is OK for `staging`.
