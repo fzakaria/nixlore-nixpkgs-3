@@ -1,21 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GnuTLS fails to build for non-default nix store: Several packages fails to build because of mismatched sha256 hash
-Date: Sat, 25 Nov 2017 23:48:39 +0000
-Message-ID: <32052.c346973853@nixpkgs.nixlore.dev>
-In-Reply-To: <32052@nixpkgs.nixlore.dev>
-References: <32052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] OCRmyPDF: v.5.4.3
+Date: Sat, 25 Nov 2017 23:51:31 +0000
+Message-ID: <32053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32052#issuecomment-346973853
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32053
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of the sources necessary to build the packages are no longer available or have changed, which results in hash mismatch errors. (The `master` branch must be better in this respect than the `release-17.09` branch.) This does not affect `/nix/store` because the sources for `/nix/store` are cached on Hydra and at cache.nixos.org. Occasionally we discover such issues and fix them.
+###### Motivation for this change
 
-> Many common packages are building fine except few. I am wondering if there is a way to override these default if not specified as override option in the package definition itself. I have heard about overlay but haven't been able to get it working.
+Adding a cli-based ocr tool for scanned pfds.
 
-Just clone this repo, build from it, and edit what is necessary to fix the build. Then please submit your fixes for the benefit of the others.
+###### Things done
 
-You may have better experience with Nix in chroot. I have not used it, but [nix-user-chroot](https://github.com/lethalman/nix-user-chroot) may work.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32053
+base-commit: cf6e90c104924ef33111d901cb21d8f1743cd8db
