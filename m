@@ -1,28 +1,15 @@
-From: "rowhit" <rowhit@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GnuTLS fails to build for non-default nix store: Several packages fails to build because of mismatched sha256 hash
-Date: Sat, 25 Nov 2017 23:02:48 +0000
-Message-ID: <32052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] statsd: restore support for {influx,librato,stackdriver} backends
+Date: Sat, 25 Nov 2017 23:06:01 +0000
+Message-ID: <32051.c346972109@nixpkgs.nixlore.dev>
+In-Reply-To: <32051@nixpkgs.nixlore.dev>
+References: <32051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32052
-X-GitHub-Login: rowhit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32051#issuecomment-346972109
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I am trying to build multiple packages form nix channels nixpkgs-unstable and nixos-17.09 to a non-default nix store. Some of the packages fails to build complaining sha256sum hash mismatch. However, when I see the binary available for the same packages in the nix channels. As long as the nix is built with a different storeDir and stateDir, it should be fine. Many common packages are building fine except few. I am wondering if there is a way to override these default if not specified as override option in the package definition itself. I have heard about overlay but haven't been able to get it working.   
-
-### Steps to reproduce
-nix-env -iA nixpkgs.slurm -j32
-with storeDir=$HOME/opt/nix/store
-with stateDir=$HOME/opt/nix/state
-
-## Technical details
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
- - system: `"x86_64-linux"`
- - host os: `Linux 2.6.32-696.16.1.el6.x86_64`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32052
+I think it might be the best option to add a full-blown testcase for `statsd`, then we should be fine :)
