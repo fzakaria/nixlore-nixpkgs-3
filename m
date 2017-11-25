@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/3]_fwupd:_0.9.6_=E2=86=92_1.0.1?=
-Date: Sat, 25 Nov 2017 06:05:46 +0000
-Message-ID: <30252.rc153038848@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2017 06:19:47 +0000
+Message-ID: <30252.rc153039034@nixpkgs.nixlore.dev>
 In-Reply-To: <30252.rc153038794@nixpkgs.nixlore.dev>
 References: <30252@nixpkgs.nixlore.dev> <30252.rc153038794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30252#discussion_r153038848
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30252#discussion_r153039034
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      isRegular = v: v == "regular";
 > +      listFiles = d: builtins.attrNames (filterAttrs (const isRegular) (builtins.readDir d));
 
-BTW, we apparently had some other places like this, but they most likely haven't been tracked down yet.  https://github.com/NixOS/nixpkgs/issues/29774
+Agreed, this should be fixed or reverted. And why is the service enabled by default?
