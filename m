@@ -1,64 +1,43 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] vdr: get rid of all sed commands and use buildFlags
-Date: Sat, 25 Nov 2017 22:28:37 +0000
-Message-ID: <32050.patch.9c89ec6ae710@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] vdr: clarify why PREFIX can not be used
+Date: Sat, 25 Nov 2017 22:28:38 +0000
+Message-ID: <32050.patch.56f12a4b7096@nixpkgs.nixlore.dev>
 In-Reply-To: <32050@nixpkgs.nixlore.dev>
 References: <32050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32050/commits/9c89ec6ae710b1d1a24be5b0c30c812211fb82bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32050/commits/56f12a4b7096e84d5de46699db3bf23ae91f8feb
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/vdr/plugins.nix | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ pkgs/applications/video/vdr/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-index c04c22cc3fad..6fac96cfebf5 100644
---- a/pkgs/applications/video/vdr/plugins.nix
-+++ b/pkgs/applications/video/vdr/plugins.nix
-@@ -83,10 +83,6 @@
+diff --git a/pkgs/applications/video/vdr/default.nix b/pkgs/applications/video/vdr/default.nix
+index 67886729bf67..0ad0b04e7e4b 100644
+--- a/pkgs/applications/video/vdr/default.nix
++++ b/pkgs/applications/video/vdr/default.nix
+@@ -14,7 +14,7 @@ let
+     inherit (vdr) src;
+     buildInputs = [ vdr ];
+     preConfigure = "cd PLUGINS/src/${name}";
+-    installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
++    installFlags = [ "DESTDIR=$(out)" ];
+   };
  
-       substituteInPlace command/markad-standalone.cpp \
-         --replace "/var/lib/markad" "$out/var/lib/markad"
--
--      sed -i -e 's,^VDRDIR *=.*,VDRDIR = ${vdr.dev}/include/vdr,' \
--        -e 's,^LIBDIR *=.*,LIBDIR = $(DESTDIR)/lib/vdr,' \
--        -e 's,^LOCALEDIR *=.*,LOCALEDIR = $(DESTDIR)/share/locale,' plugin/Makefile
-     '';
+   vdr = stdenv.mkDerivation {
+@@ -43,7 +43,10 @@ let
+     # plugins uses the same build environment as vdr
+     propagatedNativeBuildInputs = [ pkgconfig gettext ];
  
-     preBuild = ''
-@@ -97,6 +93,7 @@
-       "DESTDIR=$(out)"
-       "LIBDIR=$(out)/lib/vdr"
-       "VDRDIR=${vdr.dev}/include/vdr"
-+      "LOCALEDIR=$(DESTDIR)/share/locale"
-     ];
- 
-     installFlags = buildFlags;
-@@ -200,15 +197,13 @@
- 
-     buildInputs = [ vdr graphicsmagick ];
- 
--    buildFlags = [ "DESTDIR=$(out)" ];
--
--    postPatch = ''
--      sed -i Makefile \
--        -e 's,IMAGELIB = imagemagick,IMAGELIB = graphicsmagic,' \
--        -e 's,^VDRDIR *=.*,VDRDIR = ${vdr.dev}/include/vdr,' \
--        -e 's,^LOCALEDIR *=.*,LOCALEDIR = $(DESTDIR)/share/locale,' \
--        -e 's,^LIBDIR *=.*,LIBDIR = $(DESTDIR)/lib/vdr,'
--    '';
-+    buildFlags = [
+-    installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
++    installFlags = [
 +      "DESTDIR=$(out)"
-+      "IMAGELIB=graphicsmagic"
-+      "VDRDIR=${vdr.dev}/include/vdr"
-+      "LOCALEDIR=$(DESTDIR)/share/locale"
-+      "LIBDIR=$(DESTDIR)/lib/vdr"
++      "PREFIX=" # needs to be empty, otherwise plugins try to install at same prefix
 +    ];
  
-     preBuild = ''
-       mkdir -p $out/lib/vdr
+     installTargets = [ "install-pc" "install-bin" "install-doc" "install-i18n"
+       "install-includes" ];
