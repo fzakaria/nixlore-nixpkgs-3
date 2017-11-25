@@ -1,22 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkShell: add builder
-Date: Sat, 25 Nov 2017 14:49:04 +0000
-Message-ID: <30975.rc153047404@nixpkgs.nixlore.dev>
-In-Reply-To: <30975.rc149705760@nixpkgs.nixlore.dev>
-References: <30975@nixpkgs.nixlore.dev> <30975.rc149705760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osrm-backend: 4.9.1 -> 5.12
+Date: Sat, 25 Nov 2017 16:08:01 +0000
+Message-ID: <30969.c346949632@nixpkgs.nixlore.dev>
+In-Reply-To: <30969@nixpkgs.nixlore.dev>
+References: <30969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30975#discussion_r153047404
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30969#issuecomment-346949632
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -301,6 +301,8 @@ with pkgs;
->        inherit kernel rootModules allowMissing;
->      };
->  
-> +  mkShell = callPackage ../build-supports/shell-builder.nix { };
-
-fixed
+@GrahamcOfBorg build osrm-backend
