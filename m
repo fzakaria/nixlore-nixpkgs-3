@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/3]_fwupd:_0.9.6_=E2=86=92_1.0.1?=
-Date: Sat, 25 Nov 2017 14:40:39 +0000
-Message-ID: <30252.rc153047204@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2017 15:00:33 +0000
+Message-ID: <30252.rc153047603@nixpkgs.nixlore.dev>
 In-Reply-To: <30252.rc153038794@nixpkgs.nixlore.dev>
 References: <30252@nixpkgs.nixlore.dev> <30252.rc153038794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30252#discussion_r153047204
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30252#discussion_r153047603
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      isRegular = v: v == "regular";
 > +      listFiles = d: builtins.attrNames (filterAttrs (const isRegular) (builtins.readDir d));
 
-Sorry about enabling it by default, that was not intended.
-
-Is there any better way to install the files to etc other than hardcoding the list of files?
+I don't know of any.  You often don't even need to put anything into `/etc/` and you just pass paths to some /nix/store/... as config.  But I'm not really good at nixos module best practices.
