@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PySolFC: init at 2.0
-Date: Sat, 25 Nov 2017 08:44:03 +0000
-Message-ID: <31993.closed.1511599443@nixpkgs.nixlore.dev>
-In-Reply-To: <31993@nixpkgs.nixlore.dev>
-References: <31993@nixpkgs.nixlore.dev>
+Subject: Re: Fix fallout from GCC 7
+Date: Sat, 25 Nov 2017 08:49:34 +0000
+Message-ID: <31747.c346927624@nixpkgs.nixlore.dev>
+In-Reply-To: <31747@nixpkgs.nixlore.dev>
+References: <31747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31993
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31747#issuecomment-346927624
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`apt-cacher-ng` has been resolved in #31924. Someone please tick the checkbox :-)
