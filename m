@@ -1,89 +1,58 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] vdr: sorted native build tools out
-Date: Sat, 25 Nov 2017 22:28:34 +0000
-Message-ID: <32050.patch.1a11aeaf7727@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] vdr: use dynmic uid and gid allocation
+Date: Sat, 25 Nov 2017 22:28:35 +0000
+Message-ID: <32050.patch.dbfecd3e9104@nixpkgs.nixlore.dev>
 In-Reply-To: <32050@nixpkgs.nixlore.dev>
 References: <32050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32050/commits/1a11aeaf772760b75f7a59a016e4013845f14af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32050/commits/dbfecd3e9104c32546f35e1967e0483803b89f2f
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/vdr/default.nix | 18 ++++++++++--------
- pkgs/applications/video/vdr/plugins.nix | 11 +++++++----
- 2 files changed, 17 insertions(+), 12 deletions(-)
+ nixos/modules/misc/ids.nix              | 2 --
+ nixos/modules/services/hardware/vdr.nix | 5 ++---
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/video/vdr/default.nix b/pkgs/applications/video/vdr/default.nix
-index 210991c086a5..67886729bf67 100644
---- a/pkgs/applications/video/vdr/default.nix
-+++ b/pkgs/applications/video/vdr/default.nix
-@@ -12,8 +12,7 @@ let
-   mkPlugin = name: stdenv.mkDerivation {
-     name = "vdr-${name}-${version}";
-     inherit (vdr) src;
--    buildInputs = [ gettext vdr ];
--    nativeBuildInputs = [ pkgconfig ];
-+    buildInputs = [ vdr ];
-     preConfigure = "cd PLUGINS/src/${name}";
-     installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index d7a9d17c2e60..d9ba2efa0c8a 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -338,7 +338,6 @@
+       minetest = 311;
+       rss2email = 312;
+       cockroachdb = 313;
+-      vdr = 314;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+@@ -637,7 +636,6 @@
+       minetest = 311;
+       rss2email = 312;
+       cockroachdb = 313;
+-      vdr = 314;
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/services/hardware/vdr.nix b/nixos/modules/services/hardware/vdr.nix
+index f22471b7d5d6..af748b781290 100644
+--- a/nixos/modules/services/hardware/vdr.nix
++++ b/nixos/modules/services/hardware/vdr.nix
+@@ -60,12 +60,11 @@ in {
+       };
+     };
+ 
+-    users.extraUsers.vdr = {
+-      uid = config.ids.uids.vdr;
++    users.users.vdr = {
+       group = "vdr";
+       home = libDir;
+     };
+ 
+-    users.groups.vdr.gid = config.ids.gids.vdr;
++    users.groups.vdr = {};
    };
-@@ -31,15 +30,18 @@ let
- 
-     postPatch = "substituteInPlace Makefile --replace libsystemd-daemon libsystemd";
- 
--    buildInputs = [ fontconfig libjpeg libcap freetype perl ]
--      ++ stdenv.lib.optional enableSystemd systemd
--      ++ stdenv.lib.optional enableBidi fribidi;
-+    buildInputs = [ fontconfig libjpeg libcap freetype ]
-+    ++ stdenv.lib.optional enableSystemd systemd
-+    ++ stdenv.lib.optional enableBidi fribidi;
- 
-     buildFlags = [ "vdr" "i18n" ]
--      ++ stdenv.lib.optional enableSystemd "SDNOTIFY=1"
--      ++ stdenv.lib.optional enableBidi "BIDI=1";
-+    ++ stdenv.lib.optional enableSystemd "SDNOTIFY=1"
-+    ++ stdenv.lib.optional enableBidi "BIDI=1";
- 
--    propagatedBuildInputs = [ pkgconfig gettext ];
-+    nativeBuildInputs = [ perl ];
-+
-+    # plugins uses the same build environment as vdr
-+    propagatedNativeBuildInputs = [ pkgconfig gettext ];
- 
-     installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
- 
-diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-index 9b6df9bc63ed..c04c22cc3fad 100644
---- a/pkgs/applications/video/vdr/plugins.nix
-+++ b/pkgs/applications/video/vdr/plugins.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchgit, vdr, pkgconfig, gettext, ffmpeg_2, alsaLib, fetchFromGitHub
-+{ stdenv, fetchurl, fetchgit, vdr, ffmpeg_2, alsaLib, fetchFromGitHub
- , libvdpau, libxcb, xcbutilwm, graphicsmagick, libav, pcre, xorgserver, ffmpeg
- , libiconv, boost, libgcrypt, perl, utillinux, groff, libva, xorg }:
- {
-@@ -128,14 +128,17 @@
-       done
-     '';
- 
--    buildInputs = [
--      vdr
--      pcre
-+    nativeBuildInputs = [
-       perl # for pod2man and pos2html
-       utillinux
-       groff
-     ];
- 
-+    buildInputs = [
-+      vdr
-+      pcre
-+    ];
-+
-     buildFlags = [
-       "SENDMAIL="
-       "REGEXLIB=pcre"
+ }
