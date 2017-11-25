@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs does not evaluate
-Date: Sat, 25 Nov 2017 16:02:55 +0000
-Message-ID: <31884.c346949317@nixpkgs.nixlore.dev>
-In-Reply-To: <31884@nixpkgs.nixlore.dev>
-References: <31884@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lr:_1.1_=E2=86=92_1.2?=
+Date: Sat, 25 Nov 2017 16:04:02 +0000
+Message-ID: <32029.merged.1511625842@nixpkgs.nixlore.dev>
+In-Reply-To: <32029@nixpkgs.nixlore.dev>
+References: <32029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31884#issuecomment-346949317
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32029
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->@7c6f434c on second thought, yes, probably tryEval would suite my needs. I'd just ignore non-evaluating expressions. But I really do want for `.override` to work, and making it work for all packages makes great progress towards full nixpkgs evaluation.
-
-Well, an override with removal of `broken` _and_ a patch could even work.
-
-I agree that allowing an override of `meta.broken` would be nice, although not enough for your task (`throw` about unsupported platforms need to be handled separately); I don't have any design ideas for that.
+Merged into master as 55d2c1d24a47bc9087c84e7e3dc0adc0d8429f28.
