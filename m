@@ -1,15 +1,32 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GnuTLS fails to build for non-default nix store: Several packages fails to build because of mismatched sha256 hash
-Date: Sat, 25 Nov 2017 23:51:49 +0000
-Message-ID: <32052.c346973973@nixpkgs.nixlore.dev>
-In-Reply-To: <32052@nixpkgs.nixlore.dev>
-References: <32052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abiword: use remote patch
+Date: Sat, 25 Nov 2017 23:59:40 +0000
+Message-ID: <32054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32052#issuecomment-346973973
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32054
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since you are on Linux 2.6.32, the `master` branch is not going to work for you because it contains glibc 2.26 which requires Linux 3.2. You will have to stay with `release-17.09` (and may find some fixes for the hash mismatch or dead source errors in `master` branch).
+###### Motivation for this change
+clean-up
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32054
+base-commit: c97ea968609d30e897dff4fd0d199468132526c0
