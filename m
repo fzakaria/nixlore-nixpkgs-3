@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-i3ipc: init at 1.3.0
-Date: Sat, 25 Nov 2017 16:18:03 +0000
-Message-ID: <32030.r79006193@nixpkgs.nixlore.dev>
-In-Reply-To: <32030@nixpkgs.nixlore.dev>
-References: <32030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Aarch64 Netboot
+Date: Sat, 25 Nov 2017 16:37:09 +0000
+Message-ID: <32031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32030#pullrequestreview-79006193
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32031
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Some old patches I've had kicking around, and need to upstream ... :)
+
+Here to clean them up and solicit feedback.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32031
+base-commit: 1354099daf98b7a1f79e6c41ce6bfda5c40177ae
