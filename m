@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eccodes: 2.2.0 -> 2.5.0
-Date: Sat, 25 Nov 2017 21:55:47 +0000
-Message-ID: <32032.merged.1511646947@nixpkgs.nixlore.dev>
-In-Reply-To: <32032@nixpkgs.nixlore.dev>
-References: <32032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: make dependencies' source writable
+Date: Sat, 25 Nov 2017 21:56:15 +0000
+Message-ID: <31912.r79012175@nixpkgs.nixlore.dev>
+In-Reply-To: <31912@nixpkgs.nixlore.dev>
+References: <31912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32032
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31912#pullrequestreview-79012175
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc303d2e250ad509ae97d8d6ac37bf9ee85fbb72.
+Approved.
+
+Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
