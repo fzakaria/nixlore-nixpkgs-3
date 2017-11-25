@@ -1,66 +1,108 @@
 From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.pytest-helpers-namespace: init at 2017.11.11
-Date: Sat, 25 Nov 2017 23:51:33 +0000
-Message-ID: <32053.patch.c2710cb51e7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.pdfrw: init at 0.4
+Date: Sat, 25 Nov 2017 23:51:34 +0000
+Message-ID: <32053.patch.6243fad1c2f3@nixpkgs.nixlore.dev>
 In-Reply-To: <32053@nixpkgs.nixlore.dev>
 References: <32053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32053/commits/c2710cb51e7efc734901b3c001e1c96d68f67daa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32053/commits/6243fad1c2f31aaae455cd717a7b99808f3fe98c
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest_helpers_namespace/default.nix      | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest_helpers_namespace/default.nix
+ .../python-modules/pdfrw/default.nix          | 69 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pdfrw/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest_helpers_namespace/default.nix b/pkgs/development/python-modules/pytest_helpers_namespace/default.nix
+diff --git a/pkgs/development/python-modules/pdfrw/default.nix b/pkgs/development/python-modules/pdfrw/default.nix
 new file mode 100644
-index 000000000000..e8a5893bb11c
+index 000000000000..c1d4962a9190
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest_helpers_namespace/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/pdfrw/default.nix
+@@ -0,0 +1,69 @@
 +{
 +  stdenv,
 +  lib,
 +  buildPythonPackage,
++  fetchFromGitHub,
 +  fetchPypi,
 +  isPyPy,
-+  pytest
++  pytest,
++  unittest2,
++  reportlab,
++  pycrypto,
++  zlib
 +}:
 +
++let
++
++  static_pdfs = fetchFromGitHub {
++    name = "static_pdfs";
++    owner = "pmaupin";
++    repo = "static_pdfs";
++    rev = "d646009a0e3e71daf13a52ab1029e2230920ebf4";
++    sha256 = "03wff6f73gd4z4wy1yx8b10bqr5gzs2drnzpkjbr767m5b6i62az";
++  };
++
++in
++
 +buildPythonPackage rec {
-+  pname = "pytest-helpers-namespace";
-+  version = "2017.11.11";
++  pname = "pdfrw";
++  version = "0.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0ihajp4k8vhc4njq7qsh1b22sy09sdwx5ad53x42lr7xfl76m1jy";
++    sha256 = "1x1yp63lg3jxpg9igw8lh5rc51q353ifsa1bailb4qb51r54kh0d";
 +  };
 +
-+  checkInputs = [ pytest ];
++  postPatch = ''
++    # expected.txt needed, otherwise it'l complain
++    touch expected.txt
++    substituteInPlace tests/update_expected.py \
++      --replace "print src" "print (src)" \
++      --replace 'print "OK"' 'print ("OK")' \
++      --replace "print count, goodcount" "print (count, goodcount)"
++    substituteInPlace tests/test_examples.py \
++      --replace "import expected" "from . import expected"
++    substituteInPlace tests/test_roundtrip.py \
++      --replace "import expected" "from . import expected"
++  '';
++
++  checkInputs = [ pytest unittest2 ];
++
++  checkPhase = ''
++    # Copy over the test pdfs and stuff to the building directory
++    cp -r ${static_pdfs}/* "./tests/static_pdfs"
++    PYTHONPATH="$PYTHONPATH:tests" py.test tests
++  '';
++
++  propagatedBuildInputs = [
++    reportlab
++    pycrypto
++    zlib
++  ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/saltstack/pytest-helpers-namespace;
-+    description = "This plugin provides a helpers namespace in pytest.";
-+    license = licenses.asl20;
++    homepage = https://github.com/pmaupin/pdfrw;
++    description = "Python library and utility that reads and writes PDF files.";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hyper_ch ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ede4e81c82f5..da0f2f49f0a9 100644
+index da0f2f49f0a9..84998126b97d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3933,6 +3933,8 @@ in {
+@@ -14412,6 +14412,8 @@ in {
+     };
+   };
  
-   pytest-expect = callPackage ../development/python-modules/pytest-expect { };
- 
-+  pytest-helpers-namespace = callPackage ../development/python-modules/pytest_helpers_namespace { };
++  pdfrw = callPackage ../development/python-modules/pdfrw { };
 +
-   pytest-virtualenv = buildPythonPackage rec {
-     name = "${pname}-${version}";
-     pname = "pytest-virtualenv";
+   pg8000 = buildPythonPackage rec {
+     name = "pg8000-1.10.1";
+ 
