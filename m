@@ -1,17 +1,22 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rustc: 1.21.0 -> 1.22.1
-Date: Sat, 25 Nov 2017 08:56:21 +0000
-Message-ID: <31982.c346927938@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2017 09:03:53 +0000
+Message-ID: <31982.rc153041504@nixpkgs.nixlore.dev>
 In-Reply-To: <31982@nixpkgs.nixlore.dev>
 References: <31982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31982#issuecomment-346927938
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31982#discussion_r153041504
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Are you building on NixOS or other Linux? With or without sandboxing? Could you attach the complete build log? Nevertheless, since bokeh builds on Hydra (and my machines), it should not be disabled in this PR. (I'm also trying to restore the support for Darwin by fixing the build of python.pkgs.selenium.)
+> diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
+> @@ -75,6 +75,7 @@ buildPythonPackage rec {
+>    '';
+>  
+>    meta = {
+> +    broken = true;
 
-To fix the build phase on Darwin, delete the line with `"--enable-clang"`. Then the build phase succeeds, but one of the tests fails… (I've confirmed that rust 1.21.0 builds fine on the same machine.)
+please remove this. As @orivej pointed out, it builds, and if it doesn't, it needs to be fixed outside this PR.
