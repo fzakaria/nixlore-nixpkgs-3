@@ -1,27 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "rbasso" <rbasso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Aarch64 Netboot
-Date: Sat, 25 Nov 2017 21:43:21 +0000
-Message-ID: <32031.rc153055016@nixpkgs.nixlore.dev>
-In-Reply-To: <32031.rc153049557@nixpkgs.nixlore.dev>
-References: <32031@nixpkgs.nixlore.dev> <32031.rc153049557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exercism: 2.4.0 -> 2.4.1
+Date: Sat, 25 Nov 2017 21:44:31 +0000
+Message-ID: <32046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32031#discussion_r153055016
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32046
+X-GitHub-Login: rbasso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
-> @@ -18,17 +18,15 @@ with lib;
-> [...]
-> +  config = rec {
->      # Don't build the GRUB menu builder script, since we don't need it
->      # here and it causes a cyclic dependency.
->      boot.loader.grub.enable = false;
->  
->      # !!! Hack - attributes expected by other modules.
-> -    system.boot.loader.kernelFile = "bzImage";
-> -    environment.systemPackages = [ pkgs.grub2 pkgs.grub2_efi pkgs.syslinux ];
+###### Motivation for this change
 
-I don't, systemPackages doesn't impact pkgs here. Fixed up the kernelTarget issue, added grub2_efi on aarch64.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32046
+base-commit: 6e52c1f7ba37ecde218d2492321e164d7bdb8e33
