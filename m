@@ -1,15 +1,23 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracefilegen: 2015-11-14 -> 2017-05-13
-Date: Sat, 25 Nov 2017 13:10:24 +0000
-Message-ID: <32027.c346939704@nixpkgs.nixlore.dev>
-In-Reply-To: <32027@nixpkgs.nixlore.dev>
-References: <32027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kompose: init at 1.5.0
+Date: Sat, 25 Nov 2017 13:10:33 +0000
+Message-ID: <32026.rc153045565@nixpkgs.nixlore.dev>
+In-Reply-To: <32026.patch.f607cc966957@nixpkgs.nixlore.dev>
+References: <32026@nixpkgs.nixlore.dev> <32026.patch.f607cc966957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32027#issuecomment-346939704
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32026#discussion_r153045565
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I submitted an upstream patch to get rid of the patch I had to include in this commit: https://github.com/GarCoSim/TraceFileGen/pull/7
+> diff --git a/pkgs/applications/networking/cluster/kompose/default.nix b/pkgs/applications/networking/cluster/kompose/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
+> +  name = "kompose-${version}";
+> +  version = "v1.5.0";
+
+The common pattern in nixpkgs is to have the version number be just `version = "1.5.0";` and the rev in `fetchFromGithub` be `rev = "v${version}";`
