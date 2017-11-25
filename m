@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove "argsOverride" from linux kernel
-Date: Sat, 25 Nov 2017 03:01:57 +0000
-Message-ID: <32014.c346915025@nixpkgs.nixlore.dev>
-In-Reply-To: <32014@nixpkgs.nixlore.dev>
-References: <32014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terraform: 0.10.7->0.10.8, 0.11.0, update providers
+Date: Sat, 25 Nov 2017 04:01:27 +0000
+Message-ID: <32008.merged.1511582487@nixpkgs.nixlore.dev>
+In-Reply-To: <32008@nixpkgs.nixlore.dev>
+References: <32008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32014#issuecomment-346915025
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32008
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depreciation warning is cool.
-I don't have much experience regarding the kernel implementation aka why argsOverride was introduce in the first place but being able to use the usual 'override' seems like the way to go
+Merged into master as b3197e030cda9e949dd4374b676fbff2c940cbab.
