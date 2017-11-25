@@ -1,15 +1,24 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix some but not all errors in owncloud
-Date: Sat, 25 Nov 2017 12:43:30 +0000
-Message-ID: <31048.merged.1511613810@nixpkgs.nixlore.dev>
-In-Reply-To: <31048@nixpkgs.nixlore.dev>
-References: <31048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkShell: add builder
+Date: Sat, 25 Nov 2017 14:45:13 +0000
+Message-ID: <30975.rc153047325@nixpkgs.nixlore.dev>
+In-Reply-To: <30975.rc149717415@nixpkgs.nixlore.dev>
+References: <30975@nixpkgs.nixlore.dev> <30975.rc149717415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31048
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30975#discussion_r153047325
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 822342ffdfc01464866aca0451c55b782b2d7b07.
+> diff --git a/pkgs/build-support/shell-builder.nix b/pkgs/build-support/shell-builder.nix
+> @@ -0,0 +1,45 @@
+> +{ lib, stdenv }:
+> +
+> +# A special kind of derivation that is only meant to be consumed by the
+> +# nix-shell.
+> +{
+> +  mergeInputs ? [], # a list of derivations whose inputs will be merged
+
+How about `inputsFrom`? a list of derivations whose inputs will be made available to the environment
