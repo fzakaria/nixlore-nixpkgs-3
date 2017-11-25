@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] NixOS/zabbix-{server,agent}: 1.8 -> 3.4 wip
-Date: Sat, 25 Nov 2017 16:05:49 +0000
-Message-ID: <31123.c346949479@nixpkgs.nixlore.dev>
-In-Reply-To: <31123@nixpkgs.nixlore.dev>
-References: <31123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] matrix-synapse: create and connect to local postgresql db
+Date: Sat, 25 Nov 2017 16:13:27 +0000
+Message-ID: <31223.c346949974@nixpkgs.nixlore.dev>
+In-Reply-To: <31223@nixpkgs.nixlore.dev>
+References: <31223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31123#issuecomment-346949479
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31223#issuecomment-346949974
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we have merge conflicts here.
+Yeah, just did.  Testing locally now.
+
+I wonder if I can do this:
+
+@GrahamcOfBorg test matrix-synapse
