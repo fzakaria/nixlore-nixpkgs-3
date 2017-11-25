@@ -1,113 +1,94 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] vdr: implement review comments
-Date: Sat, 25 Nov 2017 22:28:27 +0000
-Message-ID: <32050.patch.002e8dae7bfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] vdr: simplified plugin system
+Date: Sat, 25 Nov 2017 22:28:28 +0000
+Message-ID: <32050.patch.29f0e8e987e2@nixpkgs.nixlore.dev>
 In-Reply-To: <32050@nixpkgs.nixlore.dev>
 References: <32050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32050/commits/002e8dae7bfc26b9731ef82085efd7921679f189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32050/commits/29f0e8e987e2c36786fb8d232c717894ce1590ba
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/vdr.nix | 57 ++++++-------------------
- 1 file changed, 14 insertions(+), 43 deletions(-)
+ nixos/modules/services/hardware/vdr.nix |  3 ++-
+ pkgs/applications/video/vdr/default.nix | 12 ++++++-----
+ pkgs/top-level/all-packages.nix         | 28 +++----------------------
+ 3 files changed, 12 insertions(+), 31 deletions(-)
 
 diff --git a/nixos/modules/services/hardware/vdr.nix b/nixos/modules/services/hardware/vdr.nix
-index 7c40112a224d..e52af961a80a 100644
+index e52af961a80a..f22471b7d5d6 100644
 --- a/nixos/modules/services/hardware/vdr.nix
 +++ b/nixos/modules/services/hardware/vdr.nix
-@@ -13,7 +13,7 @@ in {
-   options = {
- 
-     services.vdr = {
--      enable = mkEnableOption "VDR";
-+      enable = mkEnableOption "enable VDR. Please put config into ${libDir}.";
+@@ -17,7 +17,8 @@ in {
  
        package = mkOption {
          type = types.package;
-@@ -21,30 +21,15 @@ in {
+-        default = pkgs.vdr-with-plugins;
++        default = pkgs.vdr;
++        example = literalExample "pkgs.wrapVdr.override { plugins = with pkgs.vdrPlugins; [ hello ]; }";
          description = "Package to use.";
        };
  
--      shutdown = mkOption {
--        type = types.path;
--        default = pkgs.writeScript "vdr-shutdown" ''
--          #!${pkgs.stdenv.shell} -eu
--          next="$2"
--          if [ "$next" -eq 0 ]; then # no timer
--            next=86400 # one day
--          elif [ "$next" -lt 0 ]; then # recording is running
--            next=60 # one minute
--          fi
--          /run/wrappers/bin/sudo ${pkgs.utillinux}/bin/rtcwake -m off -s "$next"
--          '';
--        description = "Shutdown command";
--      };
--
-       videoDir = mkOption {
-         type = types.path;
-         default = "/srv/vdr/video";
--        description = "Recording directory";
-+        description = "Recording directory (must exist)";
-       };
- 
-       extraArguments = mkOption {
--        type = types.str;
--        default = "";
-+        type = types.listOf types.str;
-+        default = [];
-         description = "Additional command line arguments to pass to VDR.";
-       };
+diff --git a/pkgs/applications/video/vdr/default.nix b/pkgs/applications/video/vdr/default.nix
+index bcb92507ac7c..a04a1b0b8362 100644
+--- a/pkgs/applications/video/vdr/default.nix
++++ b/pkgs/applications/video/vdr/default.nix
+@@ -63,9 +63,11 @@ let
      };
-@@ -53,37 +38,23 @@ in {
-   ###### implementation
  
-   config = mkIf cfg.enable {
--    environment.systemPackages = [ cfg.package ];
--
--    system.activationScripts.vdr = ''
--      if ! [ -d /var/cache/vdr ]; then
--        mkdir -p /var/cache/vdr
--        chown vdr:vdr /var/cache/vdr
--      fi
--
--      if ! [ -d "${libDir}" ]; then
--        mkdir -p "${libDir}"
--        cp --dereference -r "${cfg.package}"/share/vdr/conf/* "${libDir}"
--        chown -R vdr:vdr "${libDir}"
--      fi
--
--      if ! [ -d "${cfg.videoDir}" ]; then
--        mkdir -p "${cfg.videoDir}"
--        chown vdr:vdr "${cfg.videoDir}"
--      fi
--    '';
--
--    security.sudo.configFile = ''
--      vdr ALL=(root) NOPASSWD:${pkgs.utillinux}/bin/rtcwake
--    '';
+   };
+-in {
+-  inherit vdr;
+-  skincurses = (mkPlugin "skincurses").overrideAttrs(
++in vdr // {
++  plugins = {
++    skincurses = (mkPlugin "skincurses").overrideAttrs(
+     oldAttr: { buildInputs = oldAttr.buildInputs ++ [ ncurses ]; });
+-} // stdenv.lib.genAttrs [ "epgtableid0" "hello" "osddemo"
+-  "pictures" "servicedemo" "status" "svdrpdemo" ] mkPlugin
++  } // (stdenv.lib.genAttrs [
++    "epgtableid0" "hello" "osddemo" "pictures" "servicedemo" "status" "svdrpdemo"
++  ] mkPlugin);
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index befee6e4a3f7..700ea1226eb9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23004,31 +23004,9 @@ in
  
-     systemd.services.vdr = {
-       description = "VDR";
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
--        ExecStart = "${cfg.package}/bin/vdr --shutdown=\"${cfg.shutdown}\" --video=\"${cfg.videoDir}\" ${cfg.extraArguments}";
-+        ExecStart = ''
-+          ${cfg.package}/bin/vdr \
-+            --video="${cfg.videoDir}" \
-+            --config="${libDir}" \
-+            ${escapeShellArgs cfg.extraArguments}
-+        '';
-         User = "vdr";
+   ghc-standalone-archive = callPackage ../os-specific/darwin/ghc-standalone-archive { inherit (darwin) cctools; };
  
-+        CacheDirectory = "vdr";
-+
-+        StateDirectory = "vdr";
-+
-         Restart = "on-failure";
-       };
-     };
+-  vdrBundle = callPackage ../applications/video/vdr { };
+-  vdr = vdrBundle.vdr;
+-  vdrPlugins = recurseIntoAttrs (callPackage ../applications/video/vdr/plugins.nix { });
+-  wrapVdr = { vdr }: callPackage ../applications/video/vdr/wrapper.nix {
+-    inherit vdr;
+-    plugins = let inherit (lib) optional optionals; in with vdrPlugins; with vdrBundle;
+-      ([]
+-      ++ optional (config.vdr.enableEpgTableId0 or false) epgtableid0
+-      ++ optional (config.vdr.enableEpgSearch or false) epgsearch
+-      ++ optional (config.vdr.enableHello or false) hello
+-      ++ optional (config.vdr.enableFemon or false) femon
+-      ++ optional (config.vdr.enableFritzbox or false) fritzbox
+-      ++ optional (config.vdr.enableMarkAd or false) markad
+-      ++ optional (config.vdr.enableOsdDemo or false) osddemo
+-      ++ optional (config.vdr.enablePictures or false) pictures
+-      ++ optional (config.vdr.enableServiceDemo or false) servicedemo
+-      ++ optional (config.vdr.enableSkinCurses or false) skincurses
+-      ++ optional (config.vdr.enableVAApiDevice or false) vaapidevice
+-      ++ optional (config.vdr.enableStatus or false) status
+-      ++ optional (config.vdr.enableSvdrpDemo or false) svdrpdemo
+-      ++ optional (config.vdr.enableText2Skin or false) text2skin
+-      ++ optional (config.vdr.enableVnsiServer or false) vnsiserver
+-      );
+-  };
+-  vdr-with-plugins = wrapVdr { inherit vdr; };
++  vdr = callPackage ../applications/video/vdr { };
++  vdrPlugins = vdr.plugins // (recurseIntoAttrs (callPackage ../applications/video/vdr/plugins.nix { }));
++  wrapVdr = callPackage ../applications/video/vdr/wrapper.nix {};
+ 
+   chrome-gnome-shell = callPackage  ../desktops/gnome-3/extensions/chrome-gnome-shell {};
+ 
