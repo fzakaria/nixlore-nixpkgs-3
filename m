@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Aarch64 Netboot
-Date: Sat, 25 Nov 2017 17:06:11 +0000
-Message-ID: <32031.rc153050086@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2017 17:08:49 +0000
+Message-ID: <32031.rc153050136@nixpkgs.nixlore.dev>
 In-Reply-To: <32031.rc153049557@nixpkgs.nixlore.dev>
 References: <32031@nixpkgs.nixlore.dev> <32031.rc153049557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32031#discussion_r153050086
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32031#discussion_r153050136
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    system.boot.loader.kernelFile = "bzImage";
 > -    environment.systemPackages = [ pkgs.grub2 pkgs.grub2_efi pkgs.syslinux ];
 
-Eh ... might as well ...
+Well you could change it to `system.boot.loader.kernelFile = platform.kernelTarget;` and call it a day.
