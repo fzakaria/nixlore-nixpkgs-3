@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaapi-intel: fix missing depency to get X11 backend
-Date: Sun, 26 Nov 2017 04:32:25 +0000
-Message-ID: <32043.c346983427@nixpkgs.nixlore.dev>
-In-Reply-To: <32043@nixpkgs.nixlore.dev>
-References: <32043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gsettings_desktop_schemas: do not depend on gnome-backgrounds
+Date: Sun, 26 Nov 2017 06:46:32 +0000
+Message-ID: <31991.c346988435@nixpkgs.nixlore.dev>
+In-Reply-To: <31991@nixpkgs.nixlore.dev>
+References: <31991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32043#issuecomment-346983427
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31991#issuecomment-346988435
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> There will be no background when running GNOME manually but that can be easily fixed.
+
+Could you explain the consequences in more detail? What is running GNOME manually?
