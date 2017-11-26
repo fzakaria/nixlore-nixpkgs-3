@@ -1,42 +1,37 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchpatch: ignores file renames
-Date: Sun, 26 Nov 2017 21:22:31 +0000
-Message-ID: <32084.c347039414@nixpkgs.nixlore.dev>
-In-Reply-To: <32084@nixpkgs.nixlore.dev>
-References: <32084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: increase LimitNOFILE to recommended value
+Date: Sun, 26 Nov 2017 21:58:31 +0000
+Message-ID: <32085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-347039414
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32085
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example:
+fixes warning:
 
-```
-diff --git a/libraries/base/GHC/Event/Clock.hsc b/libraries/base/GHC/Clock.hsc
-similarity index 53%
-rename from libraries/base/GHC/Event/Clock.hsc
-rename to libraries/base/GHC/Clock.hsc
-index 5dbdb674d31..6339dc0a52b 100644
---- a/libraries/base/GHC/Event/Clock.hsc
-+++ b/libraries/base/GHC/Clock.hsc
-@@ -1,17 +1,25 @@
- {-# LANGUAGE Trustworthy #-}
- {-# LANGUAGE NoImplicitPrelude #-}
-...
-```
+    rlimit_max: increasing rlimit_max (1024) to minimum Windows limit (16384)
 
-If in this patch, you strip everything before the `---`, then `patch` will not execute the rename.
+https://serverfault.com/a/641411
 
-In other words, it interprets the
+###### Motivation for this change
 
-```
-rename from libraries/base/GHC/Event/Clock.hsc
-rename to libraries/base/GHC/Clock.hsc
-```
+###### Things done
 
-and potentially other stuff; `fetchpatch` stripping that off breaks it.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-(I personally also thought that everything before `---` was a comment and would be ignored for the purpose of applying the patch; turns out this is wrong.)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32085
+base-commit: ab48481f064f9d5478a341b15ac15e8f30dc743d
