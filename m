@@ -1,27 +1,40 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-mpv:_0.9_=E2=86=92_0.13?=
-Date: Sun, 26 Nov 2017 01:28:17 +0000
-Message-ID: <32058.rc153057691@nixpkgs.nixlore.dev>
-In-Reply-To: <32058.rc153057510@nixpkgs.nixlore.dev>
-References: <32058@nixpkgs.nixlore.dev> <32058.rc153057510@nixpkgs.nixlore.dev>
+Subject: netdata: ipfs check not working
+Date: Sun, 26 Nov 2017 01:29:32 +0000
+Message-ID: <32059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32058#discussion_r153057691
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32059
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gnome-mpv/default.nix b/pkgs/applications/video/gnome-mpv/default.nix
-> @@ -1,25 +1,30 @@
-> [...]
-> -    sha256 = "06pgxl6f3kkgxv8nlmyl7gy3pg55sqf8vgr8m6426mlpm4p3qdn0";
-> -    url = "https://github.com/gnome-mpv/gnome-mpv/releases/download/v${version}/${name}.tar.xz";
-> +  src = fetchFromGitHub {
-> +    owner = "gnome-mpv";
-> +    repo = "gnome-mpv";
-> +    rev = "v${version}";
-> +    sha256 = "0ismh56k0alzplhpimzb2wlhj0bgqiw4hsqrz917vdgly1959ghg";
->    };
+## Issue description
 
-Fixed by using the daughter commit, that fixes the appdata – the patch does not make sense.
+I configured IPFS on my server. Netdata should be able to monitor it.
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/system/netdata/default.nix
+
+Maybe python is completely missing and maybe also other (optional) dependencies.
+
+cc @lethalman
+
+### Steps to reproduce
+
+1. install netdata service
+2. install ipfs service
+3. see if IPFS is shown in netdata
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.52, NixOS, 17.09.2182.7f6f0c49f0 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32059
