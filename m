@@ -1,40 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: netdata: ipfs check not working
-Date: Sun, 26 Nov 2017 01:29:32 +0000
-Message-ID: <32059@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-mpv:_0.9_=E2=86=92_0.13?=
+Date: Sun, 26 Nov 2017 01:30:49 +0000
+Message-ID: <32058.rc153057725@nixpkgs.nixlore.dev>
+In-Reply-To: <32058.rc153057530@nixpkgs.nixlore.dev>
+References: <32058@nixpkgs.nixlore.dev> <32058.rc153057530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32059
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32058#discussion_r153057725
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/video/gnome-mpv/default.nix b/pkgs/applications/video/gnome-mpv/default.nix
+> @@ -1,25 +1,30 @@
+> [...]
+> +    sha256 = "0ismh56k0alzplhpimzb2wlhj0bgqiw4hsqrz917vdgly1959ghg";
+>    };
+>  
+> -  nativeBuildInputs = [ intltool pkgconfig wrapGAppsHook ];
+> -  buildInputs = [ appstream-glib epoxy glib.dev gtk3 mpv ];
+> -
+> -  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+> +  nativeBuildInputs = [ meson ninja appstream-glib gettext pkgconfig desktop_file_utils wrapGAppsHook ];
 
-I configured IPFS on my server. Netdata should be able to monitor it.
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/system/netdata/default.nix
-
-Maybe python is completely missing and maybe also other (optional) dependencies.
-
-cc @lethalman
-
-### Steps to reproduce
-
-1. install netdata service
-2. install ipfs service
-3. see if IPFS is shown in netdata
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.52, NixOS, 17.09.2182.7f6f0c49f0 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32059
+We want to always use `ninja` with `meson` – meson just generates build instructions for ninja. Though, in this case it might work without ninja because the package still supports autoconf.
