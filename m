@@ -1,22 +1,35 @@
-From: "MikePlayle" <MikePlayle@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libamqpcpp: init at 2.7.4
-Date: Sun, 26 Nov 2017 13:51:12 +0000
-Message-ID: <32073.rc153070963@nixpkgs.nixlore.dev>
-In-Reply-To: <32073.rc153068469@nixpkgs.nixlore.dev>
-References: <32073@nixpkgs.nixlore.dev> <32073.rc153068469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adding myself
+Date: Sun, 26 Nov 2017 13:53:55 +0000
+Message-ID: <32076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32073#discussion_r153070963
-X-GitHub-Login: MikePlayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32076
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libamqpcpp/default.nix b/pkgs/development/libraries/libamqpcpp/default.nix
-> @@ -0,0 +1,21 @@
-> +{ stdenv, fetchurl }:
-> +
-> +stdenv.mkDerivation rec {
-> +    name = "libamqpcpp-2.7.4";
+added myself
 
-Fixed.
+###### Motivation for this change
+
+Eval is failing because I'm on the maintainers list
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32076
+base-commit: cf6e90c104924ef33111d901cb21d8f1743cd8db
