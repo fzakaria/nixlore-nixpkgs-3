@@ -1,15 +1,28 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ModSecurity lib: init 3.0.0-2017-11-17
-Date: Sun, 26 Nov 2017 13:36:33 +0000
-Message-ID: <32075.c347009190@nixpkgs.nixlore.dev>
+Date: Sun, 26 Nov 2017 13:44:10 +0000
+Message-ID: <32075.r79027705@nixpkgs.nixlore.dev>
 In-Reply-To: <32075@nixpkgs.nixlore.dev>
 References: <32075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32075#issuecomment-347009190
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32075#pullrequestreview-79027705
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libmodsecurity nginxModules.modsecurity
+Success for system: x86_64-darwin
+
+```
+make[1]: Entering directory '/private/tmp/nix-build-libmodsecurity-3.0.0-rev-81e1cdc.drv-0/source'
+make[2]: Entering directory '/private/tmp/nix-build-libmodsecurity-3.0.0-rev-81e1cdc.drv-0/source'
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/private/tmp/nix-build-libmodsecurity-3.0.0-rev-81e1cdc.drv-0/source'
+make[1]: Leaving directory '/private/tmp/nix-build-libmodsecurity-3.0.0-rev-81e1cdc.drv-0/source'
+post-installation fixup
+stripping (with flags -S) in /nix/store/9667l0mfksvfcg3sbwxwn19yl4163db3-libmodsecurity-3.0.0-rev-81e1cdc/lib  /nix/store/9667l0mfksvfcg3sbwxwn19yl4163db3-libmodsecurity-3.0.0-rev-81e1cdc/bin
+patching script interpreter paths in /nix/store/9667l0mfksvfcg3sbwxwn19yl4163db3-libmodsecurity-3.0.0-rev-81e1cdc
+/nix/store/9667l0mfksvfcg3sbwxwn19yl4163db3-libmodsecurity-3.0.0-rev-81e1cdc
+```
