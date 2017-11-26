@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] go: buildGoPackage: 1.8 -> 1.9
-Date: Sun, 26 Nov 2017 22:37:14 +0000
-Message-ID: <29173.c347044457@nixpkgs.nixlore.dev>
-In-Reply-To: <29173@nixpkgs.nixlore.dev>
-References: <29173@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
+Date: Sun, 26 Nov 2017 22:54:16 +0000
+Message-ID: <29392.c347045723@nixpkgs.nixlore.dev>
+In-Reply-To: <29392@nixpkgs.nixlore.dev>
+References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29173#issuecomment-347044457
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-347045723
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Can we move this forward?  Even if there is stuff left to do, I think this is a huge improvement over the current state of GNOME on nixos-unstable.
