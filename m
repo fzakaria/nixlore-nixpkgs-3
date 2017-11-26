@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-mpv:_0.9_=E2=86=92_0.13?=
-Date: Sun, 26 Nov 2017 01:32:25 +0000
-Message-ID: <32058.rc153057743@nixpkgs.nixlore.dev>
+Date: Sun, 26 Nov 2017 01:41:29 +0000
+Message-ID: <32058.rc153057818@nixpkgs.nixlore.dev>
 In-Reply-To: <32058.rc153057510@nixpkgs.nixlore.dev>
 References: <32058@nixpkgs.nixlore.dev> <32058.rc153057510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32058#discussion_r153057743
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32058#discussion_r153057818
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "0ismh56k0alzplhpimzb2wlhj0bgqiw4hsqrz917vdgly1959ghg";
 >    };
 
-Fine. I also meant that although in general GitHub *releases* (rather than *archives*) should not be replaced with `fetchFromGitHub`, here it is justified.
+I do not think meson distinguishes between a source and a release archive.
+
+IMO, the distinction is confusing anyway – for example, I was just wondering how does [this expression](https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome-3/misc/libgames-support/default.nix) build without `vala` dependency, when it is [pure Vala library](https://github.com/GNOME/libgnome-games-support).
