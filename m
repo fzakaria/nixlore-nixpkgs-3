@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.tests.keymap.*: increase timeouts
-Date: Sun, 26 Nov 2017 19:01:11 +0000
-Message-ID: <32020.c347030245@nixpkgs.nixlore.dev>
-In-Reply-To: <32020@nixpkgs.nixlore.dev>
-References: <32020@nixpkgs.nixlore.dev>
+Subject: Re: GnuTLS fails to build for non-default nix store: Several packages fails to build because of mismatched sha256 hash
+Date: Sun, 26 Nov 2017 19:06:19 +0000
+Message-ID: <32052.c347030582@nixpkgs.nixlore.dev>
+In-Reply-To: <32052@nixpkgs.nixlore.dev>
+References: <32052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32020#issuecomment-347030245
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32052#issuecomment-347030582
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, fell asleep, but the real issue is 410f0f0db213e3d99119208e3497002caf1f9ade I think (because IMHO needing to set `xterm.enable` to `false` **and** the default `desktopManager` really shouldn't be necessary), because the tests set `desktopManager.default` to `none` but this commit causes it to use `xterm` despite of this, which is why we get an additional `xterm` window.
+I can't see where to check that on Hydra, but repeated builds won't help by itself &ndash; we need to `preferHashedMirrors = false` as well.
