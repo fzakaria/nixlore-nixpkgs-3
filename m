@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: make dependencies' source writable
-Date: Sun, 26 Nov 2017 15:20:48 +0000
-Message-ID: <31912.merged.1511709648@nixpkgs.nixlore.dev>
-In-Reply-To: <31912@nixpkgs.nixlore.dev>
-References: <31912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.tests.keymap.*: increase timeouts
+Date: Sun, 26 Nov 2017 19:01:11 +0000
+Message-ID: <32020.c347030245@nixpkgs.nixlore.dev>
+In-Reply-To: <32020@nixpkgs.nixlore.dev>
+References: <32020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31912
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32020#issuecomment-347030245
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 471dc983cd7ade881331646ff58017063dc7b467.
+Sorry, fell asleep, but the real issue is 410f0f0db213e3d99119208e3497002caf1f9ade I think (because IMHO needing to set `xterm.enable` to `false` **and** the default `desktopManager` really shouldn't be necessary), because the tests set `desktopManager.default` to `none` but this commit causes it to use `xterm` despite of this, which is why we get an additional `xterm` window.
