@@ -1,61 +1,31 @@
-From: "Pierre Carrier" <pierre@meteor.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/modules/services/hardware/u2f: init
-Date: Sun, 26 Nov 2017 10:35:16 +0000
-Message-ID: <32069.patch.2a856ffe1475@nixpkgs.nixlore.dev>
-In-Reply-To: <32069@nixpkgs.nixlore.dev>
-References: <32069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virt-manager: 1.4.2 -> 1.4.3
+Date: Sun, 26 Nov 2017 10:42:18 +0000
+Message-ID: <32070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32069/commits/2a856ffe14750165ac539720b7d9f8633bd0fbd6
-X-GitHub-Login: pcarrier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32070
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix           |  1 +
- nixos/modules/services/hardware/u2f.nix | 23 +++++++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 nixos/modules/services/hardware/u2f.nix
+###### Motivation for this change
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 3b4f41171adc..57e67e551a67 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -238,6 +238,7 @@
-   ./services/hardware/tlp.nix
-   ./services/hardware/thinkfan.nix
-   ./services/hardware/trezord.nix
-+  ./services/hardware/u2f.nix
-   ./services/hardware/udev.nix
-   ./services/hardware/udisks2.nix
-   ./services/hardware/upower.nix
-diff --git a/nixos/modules/services/hardware/u2f.nix b/nixos/modules/services/hardware/u2f.nix
-new file mode 100644
-index 000000000000..bb4b2f05f890
---- /dev/null
-+++ b/nixos/modules/services/hardware/u2f.nix
-@@ -0,0 +1,23 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+let
-+  cfg = config.hardware.u2f;
-+in {
-+  options = {
-+    hardware.u2f = {
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Enable U2F hardware support.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    services.udev.packages = [ pkgs.libu2f-host ];
-+  };
-+}
-+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32070
+base-commit: f3794bb8cb417ca1fdafe785e5090b72d62b4d66
