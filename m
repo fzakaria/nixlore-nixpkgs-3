@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gsettings_desktop_schemas: do not depend on gnome-backgrounds
-Date: Sun, 26 Nov 2017 13:10:38 +0000
-Message-ID: <31991.c347007691@nixpkgs.nixlore.dev>
-In-Reply-To: <31991@nixpkgs.nixlore.dev>
-References: <31991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: make GTK depend on gsettings_desktop_schemas
+Date: Sun, 26 Nov 2017 13:23:30 +0000
+Message-ID: <31891.c347008398@nixpkgs.nixlore.dev>
+In-Reply-To: <31891@nixpkgs.nixlore.dev>
+References: <31891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31991#issuecomment-347007691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31891#issuecomment-347008398
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically starting it without display manager, not using the NixOS service, just installing gnome_shell and trying to run it from tty. Not sure if that would even work.
+@orivej As described in the [issue](https://github.com/NixOS/nixpkgs/issues/31293), GSettings is required when running on Wayland. We could apply the patch from the [upstream bug](https://bugzilla.gnome.org/show_bug.cgi?id=790201) but it would still not work while applications depend on dconf – we would also need to fix https://github.com/NixOS/nixpkgs/issues/11239 – and it still would not work for applications inherently require dconf (i.e. most gnome apps).
