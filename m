@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-mpv:_0.9_=E2=86=92_0.13?=
-Date: Sun, 26 Nov 2017 03:46:03 +0000
-Message-ID: <32058.c346981987@nixpkgs.nixlore.dev>
-In-Reply-To: <32058@nixpkgs.nixlore.dev>
-References: <32058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipv6calc: 0.99.2 -> 1.0.0 (also fixes gcc-7 compilation)
+Date: Sun, 26 Nov 2017 04:12:51 +0000
+Message-ID: <32057.c346982837@nixpkgs.nixlore.dev>
+In-Reply-To: <32057@nixpkgs.nixlore.dev>
+References: <32057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32058#issuecomment-346981987
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32057#issuecomment-346982837
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was the final straw :-) I've configured my mail agent to recognize `→` as an alternative indicator of package update PRs.
+@GrahamcOfBorg build ipv6calc
