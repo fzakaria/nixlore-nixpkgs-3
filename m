@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
-Date: Sun, 26 Nov 2017 02:14:17 +0000
-Message-ID: <29392.c346979041@nixpkgs.nixlore.dev>
-In-Reply-To: <29392@nixpkgs.nixlore.dev>
-References: <29392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] go: buildGoPackage: 1.8 -> 1.9
+Date: Sun, 26 Nov 2017 08:03:52 +0000
+Message-ID: <29173.c346991374@nixpkgs.nixlore.dev>
+In-Reply-To: <29173@nixpkgs.nixlore.dev>
+References: <29173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-346979041
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29173#issuecomment-346991374
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More updates:
-* gnome3.epiphany: 3.26.2 → 3.26.3
-* gnome3.libgames-support: 1.2.1 → 1.2.3
+Released in 87bfe2c74724e1a3a50ef773565fae9edc1523f9.
