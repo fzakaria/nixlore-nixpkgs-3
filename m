@@ -1,28 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libamqpcpp: init at 2.7.4
-Date: Sun, 26 Nov 2017 13:12:58 +0000
-Message-ID: <32073.r79026761@nixpkgs.nixlore.dev>
-In-Reply-To: <32073@nixpkgs.nixlore.dev>
-References: <32073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ModSecurity lib: init 3.0.0-2017-11-17
+Date: Sun, 26 Nov 2017 13:32:02 +0000
+Message-ID: <32075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32073#pullrequestreview-79026761
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32075
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+###### Motivation for this change
 
-```
-ln -r -s -f /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4/lib/libamqpcpp.so.2.7.4 /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4/lib/libamqpcpp.so.2.7
-ln -r -s -f /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4/lib/libamqpcpp.so.2.7.4 /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4/lib/libamqpcpp.so
-ln -r -s -f /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4/lib/libamqpcpp.a.2.7.4 /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4/lib/libamqpcpp.a
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4
-shrinking /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4/lib/libamqpcpp.so.2.7.4
-stripping (with flags -S) in /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4/lib 
-patching script interpreter paths in /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4
-checking for references to /tmp/nix-build-libamqpcpp-2.7.4.drv-0 in /nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4...
-/nix/store/77zi1nmbsdm6zqvgnafy7mzy5ranmd7v-libamqpcpp-2.7.4
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32075
+base-commit: 695027f61c702ea0de6baa3122b282d672fede09
