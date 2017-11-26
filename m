@@ -1,28 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "MikePlayle" <MikePlayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ModSecurity lib: init 3.0.0-2017-11-17
-Date: Sun, 26 Nov 2017 13:44:10 +0000
-Message-ID: <32075.r79027705@nixpkgs.nixlore.dev>
-In-Reply-To: <32075@nixpkgs.nixlore.dev>
-References: <32075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libamqpcpp: init at 2.7.4
+Date: Sun, 26 Nov 2017 13:48:23 +0000
+Message-ID: <32073.rc153070895@nixpkgs.nixlore.dev>
+In-Reply-To: <32073.rc153068476@nixpkgs.nixlore.dev>
+References: <32073@nixpkgs.nixlore.dev> <32073.rc153068476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32075#pullrequestreview-79027705
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32073#discussion_r153070895
+X-GitHub-Login: MikePlayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+> diff --git a/pkgs/development/libraries/libamqpcpp/default.nix b/pkgs/development/libraries/libamqpcpp/default.nix
+> @@ -0,0 +1,21 @@
+> +{ stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+> +    name = "libamqpcpp-2.7.4";
+> +
+> +    src = fetchurl {
 
-```
-make[1]: Entering directory '/private/tmp/nix-build-libmodsecurity-3.0.0-rev-81e1cdc.drv-0/source'
-make[2]: Entering directory '/private/tmp/nix-build-libmodsecurity-3.0.0-rev-81e1cdc.drv-0/source'
-make[2]: Nothing to be done for 'install-exec-am'.
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-libmodsecurity-3.0.0-rev-81e1cdc.drv-0/source'
-make[1]: Leaving directory '/private/tmp/nix-build-libmodsecurity-3.0.0-rev-81e1cdc.drv-0/source'
-post-installation fixup
-stripping (with flags -S) in /nix/store/9667l0mfksvfcg3sbwxwn19yl4163db3-libmodsecurity-3.0.0-rev-81e1cdc/lib  /nix/store/9667l0mfksvfcg3sbwxwn19yl4163db3-libmodsecurity-3.0.0-rev-81e1cdc/bin
-patching script interpreter paths in /nix/store/9667l0mfksvfcg3sbwxwn19yl4163db3-libmodsecurity-3.0.0-rev-81e1cdc
-/nix/store/9667l0mfksvfcg3sbwxwn19yl4163db3-libmodsecurity-3.0.0-rev-81e1cdc
-```
+This looks much more suitable - thank you!
+It appears to download the same file, but calculates a different hash for it; is this expected?
