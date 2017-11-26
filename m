@@ -1,38 +1,43 @@
-From: "Philipp Gesang" <phg@phi-gamma.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite: Install pkg-config definitions with -dev package
-Date: Sun, 26 Nov 2017 08:58:03 +0000
-Message-ID: <32064.patch.ffde4cefde32@nixpkgs.nixlore.dev>
-In-Reply-To: <32064@nixpkgs.nixlore.dev>
-References: <32064@nixpkgs.nixlore.dev>
+Subject: java: relocation error: libresolv.so.2: symbol __resolv_context_get_preinit, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference
+Date: Sun, 26 Nov 2017 09:44:12 +0000
+Message-ID: <32065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32064/commits/ffde4cefde3255fcf67a39494775c7d28818579a
-X-GitHub-Login: phi-gamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32065
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a prerequisite to other packages finding sqlite to build
-against.
+## Issue description
+When I run a project in Eclipse, I get the following error:
+```
+/nix/store/9ggh52962dxfssv591hf88h93vla53fs-openjdk-8u152b16/lib/openjdk/bin/java: relocation error: /nix/store/mjx71lmnlf4psm9942djjcd8b56hyk8b-glibc-2.26-75/lib/libresolv.so.2: symbol __resolv_context_get_preinit, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference
+```
 
-Signed-off-by: Philipp Gesang <phg@phi-gamma.net>
+
+### Steps to reproduce
+Install eclipse, create a new project with one file `Main.java`:
+```
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello world!");
+    }
+}
+```
+and run it.
+
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.61, NixOS, 18.03pre120728.9ce33dd8fb (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-18.03pre120728.9ce33dd8fb"`
+ - channels(rschuetz): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
 ---
- pkgs/development/libraries/sqlite/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 0625183fb7de..707a56184bfd 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -56,6 +56,11 @@ stdenv.mkDerivation {
-     echo ""
-   '';
- 
-+  postInstall =
-+  ''
-+    install -D -m 644 sqlite3.pc $outputDev/lib/pkgconfig/sqlite3.pc
-+  '';
-+
-   meta = {
-     homepage = http://www.sqlite.org/;
-     description = "A self-contained, serverless, zero-configuration, transactional SQL database engine";
+GitHub: https://github.com/NixOS/nixpkgs/issues/32065
