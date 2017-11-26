@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Get rid of most @rpath nonsense on Darwin
-Date: Sun, 26 Nov 2017 08:03:15 +0000
-Message-ID: <30150.c346991346@nixpkgs.nixlore.dev>
-In-Reply-To: <30150@nixpkgs.nixlore.dev>
-References: <30150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wine update
+Date: Sun, 26 Nov 2017 21:14:04 +0000
+Message-ID: <30125.c347038827@nixpkgs.nixlore.dev>
+In-Reply-To: <30125@nixpkgs.nixlore.dev>
+References: <30125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30150#issuecomment-346991346
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30125#issuecomment-347038827
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Released in cfc55fecddcfe2eede1f14313abd65ffd93fbf57.
+I backported the samba3/samba4 bit to 17.09: eb085385ba2b5a854b0f9262f70fd0f4dad40196
