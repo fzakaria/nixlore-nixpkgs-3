@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
-Date: Fri, 24 Nov 2017 17:02:47 +0000
-Message-ID: <29396.c346869747@nixpkgs.nixlore.dev>
-In-Reply-To: <29396@nixpkgs.nixlore.dev>
-References: <29396@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
+Date: Sun, 26 Nov 2017 02:14:17 +0000
+Message-ID: <29392.c346979041@nixpkgs.nixlore.dev>
+In-Reply-To: <29392@nixpkgs.nixlore.dev>
+References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#issuecomment-346869747
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-346979041
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built Atlas locally (without any rebase, unlike nixborg) and it succeeded. This reassures me the build failure is spurious / from something else, not a problem with the wrapper and `gfortran` as I feared.
+More updates:
+* gnome3.epiphany: 3.26.2 → 3.26.3
+* gnome3.libgames-support: 1.2.1 → 1.2.3
