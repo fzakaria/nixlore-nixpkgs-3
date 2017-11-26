@@ -1,36 +1,32 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipv6calc: 0.99.2 -> 1.0.0 (also fixes gcc-7 compilation)
-Date: Sun, 26 Nov 2017 00:43:16 +0000
-Message-ID: <32057.patch.02a41b014a32@nixpkgs.nixlore.dev>
-In-Reply-To: <32057@nixpkgs.nixlore.dev>
-References: <32057@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gnome-mpv:_0.9_=E2=86=92_0.13?=
+Date: Sun, 26 Nov 2017 01:04:41 +0000
+Message-ID: <32058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32057/commits/02a41b014a322b3a658ebd7ac8561ac8ae041b93
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32058
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ipv6calc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+update + meson port
 
-diff --git a/pkgs/tools/networking/ipv6calc/default.nix b/pkgs/tools/networking/ipv6calc/default.nix
-index aea77f725120..b28ea0dbbe52 100644
---- a/pkgs/tools/networking/ipv6calc/default.nix
-+++ b/pkgs/tools/networking/ipv6calc/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "ipv6calc-${version}";
--  version = "0.99.2";
-+  version = "1.0.0";
- 
-   src = fetchurl {
-     url = "ftp://ftp.deepspace6.net/pub/ds6/sources/ipv6calc/${name}.tar.gz";
--    sha256 = "1vs64v8v5g9rskg46baqrzyay86vs7ln3i5r5ippa9l6ildyrvpj";
-+    sha256 = "1gcl8mqjdn5j1rcnv2gz2j0i8ayx747hwzjyiazl6j43c5g4bc3l";
-   };
- 
-   buildInputs = [ geoip geolite-legacy getopt ip2location-c openssl ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32058
+base-commit: 88df1a6374f221d0b7ebed1a9b011c11343ac758
