@@ -1,44 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.75.0 -> 0.76.0
-Date: Mon, 14 Dec 2026 14:56:07 +0000
-Message-ID: <602349.patch.c68602720daa@nixpkgs.nixlore.dev>
-In-Reply-To: <602349@nixpkgs.nixlore.dev>
-References: <602349@nixpkgs.nixlore.dev>
+Subject: ipfs: make swarmAddress configurable
+Date: Sun, 26 Nov 2017 00:38:12 +0000
+Message-ID: <32056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602349/commits/c68602720daa0a9c6fd4d2c5ed3766133e3d6272
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32056
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fz/fzf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`services.ipfs.swarmAddress`
 
-diff --git a/pkgs/by-name/fz/fzf/package.nix b/pkgs/by-name/fz/fzf/package.nix
-index c34e42a1fdd6..07809fc53254 100644
---- a/pkgs/by-name/fz/fzf/package.nix
-+++ b/pkgs/by-name/fz/fzf/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fzf";
--  version = "0.75.0";
-+  version = "0.76.0";
- 
-   __structuredAttrs = true;
- 
-@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
-     owner = "junegunn";
-     repo = "fzf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EPdLgDjca139SE99l7UX2L/OEV+0THAWsTgthv1A4JM=";
-+    hash = "sha256-BGcNH3VTWGtjpiGo7L3gD3L9uZlHu7L4FTTYxtq9UzM=";
-   };
- 
--  vendorHash = "sha256-NojjUf/3c4q4B96eQ/qcI+GdRvHakHUyMRaQ6/IZpEw=";
-+  vendorHash = "sha256-uzqrhBQRMzBdjuY+dWjVWkJDWqFSf57DhoU3W3amjCY=";
- 
-   env.CGO_ENABLED = 0;
- 
+default:
+```
+"/ip4/0.0.0.0/tcp/4001", "/ip6/::/tcp/4001"
+```
+
+cc @elitak
+
+Until then, just edit `/var/lib/ipfs/config` manually.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32056
