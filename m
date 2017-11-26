@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system-config-printer can't find urllib3
-Date: Sun, 26 Nov 2017 09:51:25 +0000
-Message-ID: <30596.c346996144@nixpkgs.nixlore.dev>
-In-Reply-To: <30596@nixpkgs.nixlore.dev>
-References: <30596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum service: init
+Date: Sun, 26 Nov 2017 19:23:30 +0000
+Message-ID: <30675.closed.1511724210@nixpkgs.nixlore.dev>
+In-Reply-To: <30675@nixpkgs.nixlore.dev>
+References: <30675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30596#issuecomment-346996144
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30675
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the hard work
+Closed without merging.
