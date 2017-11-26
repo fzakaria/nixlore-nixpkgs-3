@@ -1,15 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
-Date: Sun, 26 Nov 2017 05:15:02 +0000
-Message-ID: <27344.c346985122@nixpkgs.nixlore.dev>
-In-Reply-To: <27344@nixpkgs.nixlore.dev>
-References: <27344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Enable multiple outputs for haskell packages.
+Date: Sun, 26 Nov 2017 20:06:23 +0000
+Message-ID: <27209.c347034458@nixpkgs.nixlore.dev>
+In-Reply-To: <27209@nixpkgs.nixlore.dev>
+References: <27209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#issuecomment-346985122
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27209#issuecomment-347034458
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Thanks for the guidance and help with this PR. I just got one of my workstations reconfigured and was happy to see that it's all in the binary cache for darwin, and it even works on High Sierra! ;)
+@nc6 do you plan to revisit this? It's a really good change, I'm willing to help.
