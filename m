@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneko: init at 1.2.5
-Date: Sun, 26 Nov 2017 21:27:39 +0000
-Message-ID: <31956.c347039759@nixpkgs.nixlore.dev>
-In-Reply-To: <31956@nixpkgs.nixlore.dev>
-References: <31956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-machine: 0.12.2 -> 0.13.0
+Date: Sun, 26 Nov 2017 22:33:54 +0000
+Message-ID: <32039.c347044219@nixpkgs.nixlore.dev>
+In-Reply-To: <32039@nixpkgs.nixlore.dev>
+References: <32039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31956#issuecomment-347039759
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32039#issuecomment-347044219
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume this should not be compatible with darwin at all, because it uses X?
+@GrahamcOfBorg build docker-machine
