@@ -1,35 +1,58 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add pythonPackages.salmon and dependencies
-Date: Mon, 27 Nov 2017 06:58:45 +0000
-Message-ID: <32097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.lmtpd: init at 6.0.0
+Date: Mon, 27 Nov 2017 06:58:46 +0000
+Message-ID: <32097.patch.93305ee91987@nixpkgs.nixlore.dev>
+In-Reply-To: <32097@nixpkgs.nixlore.dev>
+References: <32097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32097/commits/93305ee919871ea9c1110c39761c71f2e8471fa7
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Python package salmon and its dependencies.
-
-I wasn't able to run the tests for dnspython successfully. I got the following errors: https://github.com/rthalley/dnspython/issues/289. If anyone has ideas how to fix those, I could try to fix. For now, I just skipped the tests (although not all tests failed).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/lmtpd/default.nix          | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lmtpd/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32097
-base-commit: fb1660439b895a36f9a4c05374dc643c28a83be2
+diff --git a/pkgs/development/python-modules/lmtpd/default.nix b/pkgs/development/python-modules/lmtpd/default.nix
+new file mode 100644
+index 000000000000..9ad9ddb433f0
+--- /dev/null
++++ b/pkgs/development/python-modules/lmtpd/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi, fetchFromGitHub }:
++
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "lmtpd";
++  version = "6.0.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "192d1j9lj9i6f4llwg51817am4jj8pjvlqmkx03spmsay6f832bm";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/moggers87/lmtpd;
++    description = "LMTP counterpart to smtpd in the Python standard library";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jluttine ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f88c7e17ee2..10c5f28f475e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -192,6 +192,8 @@ in {
+ 
+   intelhex = callPackage ../development/python-modules/intelhex { };
+ 
++  lmtpd = callPackage ../development/python-modules/lmtpd { };
++
+   mpi4py = callPackage ../development/python-modules/mpi4py {
+     mpi = pkgs.openmpi;
+   };
