@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xserver: fix X.org session script logging
-Date: Mon, 27 Nov 2017 10:10:18 +0000
-Message-ID: <29401.rc153152527@nixpkgs.nixlore.dev>
-In-Reply-To: <29401.rc153089789@nixpkgs.nixlore.dev>
-References: <29401@nixpkgs.nixlore.dev> <29401.rc153089789@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2017 10:30:54 +0000
+Message-ID: <29401.c347141199@nixpkgs.nixlore.dev>
+In-Reply-To: <29401@nixpkgs.nixlore.dev>
+References: <29401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29401#discussion_r153152527
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29401#issuecomment-347141199
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-> @@ -59,29 +59,30 @@ let
-> [...]
-> +        if [ -z "$_DID_SYSTEMD_CAT" ]; then
-> +          export _DID_SYSTEMD_CAT=1
-> +          exec ${config.systemd.package}/bin/systemd-cat -t xsession "$0" "$sessionType"
-> +        fi
-> +      ''}
-> +
-> +      ${optionalString cfg.displayManager.job.logToFile ''
-> +        exec &> >(tee -a ~/.xsession-errors)
-
-Fixed
+Looking good :-) I've now rebased this into master in 13bb5ff4027bb148754fd1cfdf2a5653d7f77101. Thanks for your hard work and patience!
