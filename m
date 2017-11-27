@@ -1,15 +1,47 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Enable multiple outputs for haskell packages.
-Date: Sun, 26 Nov 2017 20:06:23 +0000
-Message-ID: <27209.c347034458@nixpkgs.nixlore.dev>
-In-Reply-To: <27209@nixpkgs.nixlore.dev>
-References: <27209@nixpkgs.nixlore.dev>
+Subject: Re: Libvirt, KVM USB redirection fails
+Date: Mon, 27 Nov 2017 11:35:54 +0000
+Message-ID: <27199.c347156540@nixpkgs.nixlore.dev>
+In-Reply-To: <27199@nixpkgs.nixlore.dev>
+References: <27199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27209#issuecomment-347034458
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27199#issuecomment-347156540
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nc6 do you plan to revisit this? It's a really good change, I'm willing to help.
+I'm facing the same issue with virt-manager. Also I have no group "spice". Can you tell me how you got it to work?
+
+Relevant portions of my configuration.nix:
+
+```
+    # Define a user account. Don't forget to set a password with ‘passwd’.
+    users.defaultUserShell = "/var/run/current-system/sw/bin/bash";
+    users.extraUsers.${mySecrets.user} = {
+        isNormalUser = true;    # creates home, adds to group users, sets default shell
+        description = "${mySecrets.user}";
+        extraGroups = [ "networkmanager" "vboxusers" "wheel" "audio" "cdrom" "kvm" "libvirtd" ]; # wheel is for the sudo group
+        uid = 1000;
+        initialHashedPassword = "${mySecrets.hashedpasswd}";
+    };
+
+
+    # Enable libvirtd daemon
+    virtualisation.libvirtd = {
+        enable = true;
+        enableKVM = true;
+    };
+    services.spice-vdagentd.enable = true;
+
+    environment.systemPackages = with pkgs; [
+        ......
+        spice
+        win-spice
+        virtmanager
+        virt-viewer
+        ......
+    ];
+
+```
