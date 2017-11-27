@@ -1,15 +1,15 @@
-From: "rybern" <rybern@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drake-factual: init at 1.0.3
-Date: Mon, 27 Nov 2017 19:05:36 +0000
-Message-ID: <32121.c347290363@nixpkgs.nixlore.dev>
-In-Reply-To: <32121@nixpkgs.nixlore.dev>
-References: <32121@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 29
+Date: Mon, 27 Nov 2017 19:08:34 +0000
+Message-ID: <32117.c347291374@nixpkgs.nixlore.dev>
+In-Reply-To: <32117@nixpkgs.nixlore.dev>
+References: <32117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32121#issuecomment-347290363
-X-GitHub-Login: rybern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32117#issuecomment-347291374
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one was pretty annoying. I couldn't find any other examples of packages that build with leiningen. Leiningen installs dependencies in a local Maven cache, which is by default /var/empty/.m2. This can be changed with a variable in the project.clj file. That's what the sed command does.
+`libid3tag-0.15.1b` CVE-2017-11550 looks to be covered by the Debian patches we include.
