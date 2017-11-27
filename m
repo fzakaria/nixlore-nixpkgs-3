@@ -1,35 +1,40 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-carbon: disable on Python 3
-Date: Mon, 27 Nov 2017 15:06:59 +0000
-Message-ID: <32110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-carbon: disable on Python 3
+Date: Mon, 27 Nov 2017 15:07:00 +0000
+Message-ID: <32110.patch.844f24eb0af2@nixpkgs.nixlore.dev>
+In-Reply-To: <32110@nixpkgs.nixlore.dev>
+References: <32110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32110/commits/844f24eb0af24f87af0d7088265f185614745515
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The package does [not work](https://nix-cache.s3.amazonaws.com/log/50nc3spqjzi1j0psxhhf5hqxi723wsaj-python3.6-carbon-1.0.2.drv) on Python 3.
-
-Also add license field.
-
-Maintainer CC: @rickynils @offlinehacker
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The package does not work on Python 3. Also add license field.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/32110
-base-commit: 676b2ef431fb6bd047b23cedac2bed0d58997c47
+ pkgs/top-level/python-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 90d8c177b1e7..7f565a73672a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -21477,6 +21477,8 @@ EOF
+     name = "carbon-${version}";
+     version = graphiteVersion;
+ 
++    disabled = isPy3k;
++
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/c/carbon/${name}.tar.gz";
+       sha256 = "142smpmgbnjinvfb6s4ijazish4vfgzyd8zcmdkh55y051fkixkn";
+@@ -21488,6 +21490,7 @@ EOF
+       homepage = http://graphite.wikidot.com/;
+       description = "Backend data caching and persistence daemon for Graphite";
+       maintainers = with maintainers; [ rickynils offline ];
++      license = licenses.asl20;
+     };
+   };
+ 
