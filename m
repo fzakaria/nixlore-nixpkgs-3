@@ -1,31 +1,40 @@
-From: "mbrgm" <mbrgm@users.noreply.github.com>
+From: "Marius Bergmann" <marius@yeai.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: 0.7.1 -> 0.8.0
-Date: Mon, 27 Nov 2017 07:57:08 +0000
-Message-ID: <32099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: 0.7.1 -> 0.8.0
+Date: Mon, 27 Nov 2017 07:57:09 +0000
+Message-ID: <32099.patch.33b599544245@nixpkgs.nixlore.dev>
+In-Reply-To: <32099@nixpkgs.nixlore.dev>
+References: <32099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32099/commits/33b5995442453af9ae8c7263c3552241e5286b5b
 X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/restic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32099
-base-commit: 80c5cf80f2fde7b7cb96470a1ea456aa704c6391
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index bc5755628d28..cad43773e16c 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "restic-${version}";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   goPackagePath = "github.com/restic/restic";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "restic";
+     repo = "restic";
+     rev = "v${version}";
+-    sha256 = "07614wp0b6kjl8lq3qir271g0s2h8wvpdh43wsz1k6bip60nmqbf";
++    sha256 = "10r2p4mkspkkzmj41jskqii02qkliwz2zfhvsabkg8clr8lzfkv9";
+   };
+ 
+   buildPhase = ''
