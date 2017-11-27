@@ -1,15 +1,18 @@
-From: "phi-gamma" <phi-gamma@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: Install pkg-config definitions with -dev package
-Date: Mon, 27 Nov 2017 17:32:05 +0000
-Message-ID: <32064.closed.1511803925@nixpkgs.nixlore.dev>
-In-Reply-To: <32064@nixpkgs.nixlore.dev>
-References: <32064@nixpkgs.nixlore.dev>
+Subject: Patch guile-config to know where header files are
+Date: Mon, 27 Nov 2017 17:32:56 +0000
+Message-ID: <32115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32064
-X-GitHub-Login: phi-gamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32115
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## Issue description
+
+When trying to build programs that rely on `guile-config` for flags specifying folders for headers, it incorrectly reports their location because it assumes that the headers are stored with the binaries. In fact, they are stored in a separate derivation with `guile.dev`. Can we patch the program to know this somehow? Or should we simply patch all the programs we build to ignore `guile-config`?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32115
