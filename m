@@ -1,22 +1,31 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "rybern" <rybern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pythonPackages.salmon and dependencies
-Date: Mon, 27 Nov 2017 18:59:16 +0000
-Message-ID: <32097.rc153289992@nixpkgs.nixlore.dev>
-In-Reply-To: <32097.rc153129540@nixpkgs.nixlore.dev>
-References: <32097@nixpkgs.nixlore.dev> <32097.rc153129540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] drip: init at 0.2.4
+Date: Mon, 27 Nov 2017 19:01:13 +0000
+Message-ID: <32120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32097#discussion_r153289992
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32120
+X-GitHub-Login: rybern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -304,6 +308,8 @@ in {
->  
->    rhpl = if !isPy3k then callPackage ../development/python-modules/rhpl {} else throw "rhpl not supported for interpreter ${python.executable}";
->  
-> +  salmon = callPackage ../development/python-modules/salmon { };
+###### Motivation for this change
 
-Hmm.. I think I disagree on this. Salmon is to email what Django is to websites. So, I think it should be a package instead of an application. In order to use Salmon, one must write Python modules to define configuration and handlers and apps. Salmon isn't an application that you just launch and it would work on its own. I think we should support both Python 2 and Python 3. I don't see any reason to make Salmon an app, is there some benefit in doing that?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32120
+base-commit: c0c503ca685f5a70390c8f2bb850e8b9690fab17
