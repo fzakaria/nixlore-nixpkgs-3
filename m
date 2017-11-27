@@ -1,32 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] efl: 1.20.5 -> 1.20.6, enlightenment: 0.22.0 -> 0.22.1
-Date: Mon, 27 Nov 2017 19:16:54 +0000
-Message-ID: <32122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] efl: 1.20.5 -> 1.20.6
+Date: Mon, 27 Nov 2017 19:16:55 +0000
+Message-ID: <32122.patch.77cd7d779e63@nixpkgs.nixlore.dev>
+In-Reply-To: <32122@nixpkgs.nixlore.dev>
+References: <32122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32122/commits/77cd7d779e6313337e3a5d110f0cf7011a8a7471
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update efl to version [1.20.6](https://www.enlightenment.org/news/efl-1.20.6)
-Update enlightenment to version [0.22.1](https://www.enlightenment.org/news/e0.22.1_release)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/32122
-base-commit: c0c503ca685f5a70390c8f2bb850e8b9690fab17
+ pkgs/desktops/enlightenment/efl.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/efl.nix b/pkgs/desktops/enlightenment/efl.nix
+index be648bf66998..fac97e72a6c3 100644
+--- a/pkgs/desktops/enlightenment/efl.nix
++++ b/pkgs/desktops/enlightenment/efl.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "efl-${version}";
+-  version = "1.20.5";
++  version = "1.20.6";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/libs/efl/${name}.tar.xz";
+-    sha256 = "07624c71l9d1jx1zvdhwkr1bgb1n7i0i5hyg6579zdwl3jw6jpns";
++    sha256 = "1h9jkb1pkp2g6ld7ra9mxgblx3x5id4162ja697klx9mfjkpxijn";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
