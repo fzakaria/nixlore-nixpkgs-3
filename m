@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gource broken on MacOS, looking for 'Foundation/Foundation.h'
-Date: Mon, 27 Nov 2017 15:11:40 +0000
-Message-ID: <32105.c347211493@nixpkgs.nixlore.dev>
-In-Reply-To: <32105@nixpkgs.nixlore.dev>
-References: <32105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-carbon: disable on Python 3
+Date: Mon, 27 Nov 2017 15:25:15 +0000
+Message-ID: <32110.merged.1511796315@nixpkgs.nixlore.dev>
+In-Reply-To: <32110@nixpkgs.nixlore.dev>
+References: <32110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32105#issuecomment-347211493
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32110
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you try adding Foundation as a dependency and see it it is works? See for example here: https://github.com/NixOS/nixpkgs/blob/676b2ef431fb6bd047b23cedac2bed0d58997c47/pkgs/development/compilers/mono/generic.nix#L17
+Merged into master as 57e8937c2537ce183fdfa90c8a06e2b1a3cde788.
