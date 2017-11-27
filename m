@@ -1,75 +1,84 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libbrotli: delete
-Date: Mon, 27 Nov 2017 19:19:20 +0000
-Message-ID: <32123.patch.e8b6a11aba4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] brotliUnstable: delete
+Date: Mon, 27 Nov 2017 19:19:21 +0000
+Message-ID: <32123.patch.7584d1c3bdcf@nixpkgs.nixlore.dev>
 In-Reply-To: <32123@nixpkgs.nixlore.dev>
 References: <32123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32123/commits/e8b6a11aba4d6c924f37dea6b202c7881efac87b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32123/commits/7584d1c3bdcf4da5cf820989bb838eca25fc8586
 X-GitHub-Login: kosta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its functionality was incorporatad into brotli.
 ---
- .../libraries/libbrotli/default.nix           | 36 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 38 deletions(-)
- delete mode 100644 pkgs/development/libraries/libbrotli/default.nix
+ pkgs/tools/compression/brotli/unstable.nix | 46 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 -
+ 2 files changed, 48 deletions(-)
+ delete mode 100644 pkgs/tools/compression/brotli/unstable.nix
 
-diff --git a/pkgs/development/libraries/libbrotli/default.nix b/pkgs/development/libraries/libbrotli/default.nix
+diff --git a/pkgs/tools/compression/brotli/unstable.nix b/pkgs/tools/compression/brotli/unstable.nix
 deleted file mode 100644
-index 7eada377f0a6..000000000000
---- a/pkgs/development/libraries/libbrotli/default.nix
+index 59eb1e1d469a..000000000000
+--- a/pkgs/tools/compression/brotli/unstable.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, libtool, brotli }:
+@@ -1,46 +0,0 @@
+-{ stdenv, fetchFromGitHub }:
+-
+-# ?TODO: there's also python lib in there
 -
 -stdenv.mkDerivation rec {
--  name = "libbrotli-${version}";
--  version = "1.0.1.2017-10-30";
+-  name = "brotli-20160112";
+-  version = "bed93862";
 -
 -  src = fetchFromGitHub {
--    owner = "bagder";
--    repo = "libbrotli";
--    rev = "a90f3a40bf597fe0bec4ddc4651bbc8470055b6f";
--    sha256 = "05zkgbnsmnn34gryk1kz6r46jgkbd2jhx2brfzhza7ddwhc3dr1j";
+-    owner = "google";
+-    repo = "brotli";
+-    rev = "bed93862608d4d232ebe6d229f04e48399775e8b";
+-    sha256 = "0g94kqh984qkbqbj4fpkkyji9wnbrb9cs32r9d6niw1sqfnfkd6f";
 -  };
 -
--  nativeBuildInputs = [ autoreconfHook libtool ];
+-  preConfigure = "cd tools";
 -
--  preAutoreconf = ''
--    cp -r ${brotli.src}/* brotli/
--    chmod -R +700 brotli
--    mkdir m4
+-  # Debian installs "brotli" instead of "bro" but let's keep upstream choice for now.
+-  installPhase = ''
+-    mkdir -p "$out/bin"
+-    mv ./bro "$out/bin/"
 -  '';
 -
 -  meta = with stdenv.lib; {
--    description = "Meta project to build libraries from the brotli source code";
--    longDescription = ''
--      Wrapper scripts and code around the brotli code base.
--      Builds libraries out of the brotli decode and encode sources. Uses autotools.
--      'brotlidec' is the library for decoding, decompression
--      'brotlienc' is the library for encoding, compression
--    '';
+-    inherit (src.meta) homepage;
 -
--    homepage = https://github.com/bagder/libbrotli;
+-    description = "A generic-purpose lossless compression algorithm and tool";
+-
+-    longDescription =
+-      ''  Brotli is a generic-purpose lossless compression algorithm that
+-          compresses data using a combination of a modern variant of the LZ77
+-          algorithm, Huffman coding and 2nd order context modeling, with a
+-          compression ratio comparable to the best currently available
+-          general-purpose compression methods. It is similar in speed with
+-          deflate but offers more dense compression.
+-
+-          The specification of the Brotli Compressed Data Format is defined
+-          in the following internet draft:
+-          http://www.ietf.org/id/draft-alakuijala-brotli
+-      '';
+-
 -    license = licenses.mit;
--    platforms = platforms.all;
 -    maintainers = [];
+-    platforms = platforms.all;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f9ee4013a6e..b50312a15fd2 100644
+index b50312a15fd2..ee61d154d7e8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1548,8 +1548,6 @@ with pkgs;
+@@ -1546,8 +1546,6 @@ with pkgs;
  
-   brotliUnstable = callPackage ../tools/compression/brotli/unstable.nix { };
+   brotli = callPackage ../tools/compression/brotli { };
  
--  libbrotli = callPackage ../development/libraries/libbrotli { };
+-  brotliUnstable = callPackage ../tools/compression/brotli/unstable.nix { };
 -
    biosdevname = callPackage ../tools/networking/biosdevname { };
  
