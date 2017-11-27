@@ -1,53 +1,33 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SSH client not recognizing UID from host OS
-Date: Mon, 27 Nov 2017 00:40:10 +0000
-Message-ID: <32091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eolie: init at 0.9.14
+Date: Mon, 27 Nov 2017 01:08:47 +0000
+Message-ID: <32092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32091
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32092
+X-GitHub-Login: samdroid-apps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-This seems to be a new issue, where nixpkgs's ssh client no longer recognizes my user (after rebuilding my environment)
+Add this cool web browser: https://gnumdk.github.io/eolie-web/
 
-```
-$ ssh brandon@localhost                                                                                                                                                                                                                           
-No user exists for uid 1000                                                                                                                                                                                                                       
-brandon@brandon-750-170se-DevContainer:~/workspace/docker-nix-intellij                                                                                                                                                                            
-$ cat /etc/passwd | grep brandon                                                                                                                                                                                                                  
-brandon:x:1000:1000:,,,:/home/brandon:/bin/bash                                                                                                                                                                                                   
-brandon@brandon-750-170se-DevContainer:~/workspace/docker-nix-intellij                                                                                                                                                                            
-$ whoami                                                                                                                                                                                                                                          
-brandon                                                                   
-```
+###### Things done
 
-### Steps to reproduce
-
-I'm using the following docker container:
-https://github.com/cornellcac/docker-nix-intellij
-
-## Technical details
-
-I'm running an Ubuntu 16.04 docker container with nix installed:
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                                                                                       
-warning: Nix search path entry ‘/nix/var/nix/profiles/per-user//nixenv/brandon/channels/’ does not exist, ignoring                                                                                                                                
-warning: Nix search path entry ‘/nix/var/nix/profiles/per-user//nixenv/brandon/channels/’ does not exist, ignoring                                                                                                                                
- - system: `"x86_64-linux"`                                                                                                                                                                                                                       
- - host os: `Linux 4.10.0-40-generic, Ubuntu, 16.04.3 LTS (Xenial Xerus)`                                                                                                                                                                         
- - multi-user?: `no`                                                                                                                                                                                                                              
- - sandbox: `no`                                                                                                                                                                                                                                  
- - version: `nix-env (Nix) 1.11.14`                                                                                                                                                                                                               
- - channels(brandon): `"nixos-18.03pre120540.b8f7027360, nixpkgs-18.03pre120650.d6d96c3274"`                                                                                                                                                      
-warning: Nix search path entry ‘/nix/var/nix/profiles/per-user//nixenv/brandon/channels/’ does not exist, ignoring                                                                                                                                
- - nixpkgs: `/home/brandon/.nix-defexpr/channels/nixpkgs`                                                                                                                                                                                         
-                                                             
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS - N/A
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32091
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32092
+base-commit: 1f3f774bbed3b982353ddd3e236127727f3d717b
