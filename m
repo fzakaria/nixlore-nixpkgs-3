@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
-Date: Mon, 27 Nov 2017 08:48:06 +0000
-Message-ID: <29396.c347114612@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2017 08:48:12 +0000
+Message-ID: <29396.c347114637@nixpkgs.nixlore.dev>
 In-Reply-To: <29396@nixpkgs.nixlore.dev>
 References: <29396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#issuecomment-347114612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#issuecomment-347114637
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've add a few more cleanups on top, doing another rebuild.
+@nixborg build
