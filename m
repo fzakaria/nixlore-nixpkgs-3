@@ -1,17 +1,23 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Iosevka: build from source, custom font sets
-Date: Mon, 27 Nov 2017 12:21:14 +0000
-Message-ID: <31835.c347166097@nixpkgs.nixlore.dev>
-In-Reply-To: <31835@nixpkgs.nixlore.dev>
-References: <31835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: fix on Darwin
+Date: Mon, 27 Nov 2017 13:14:05 +0000
+Message-ID: <31637.rc153192070@nixpkgs.nixlore.dev>
+In-Reply-To: <31637@nixpkgs.nixlore.dev>
+References: <31637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31835#issuecomment-347166097
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31637#discussion_r153192070
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Supporting aarch64 involves an additional challenge: otfcc/premake5.lua has no provisions for this architecture.
+> diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
+> @@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "bin" "out" "dev" ];
+>  
+> -  buildInputs = [ cmake unzip ];
+> +  buildInputs = [ cmake unzip ] ++ lib.optional stdenv.isDarwin boost;
 
-This would probably be simple... except that my aarch64 board is currently out of commission. I will re-add the fetch-only expression for platforms without otfcc.
+This is a bit strange, why does opencolorio depend on Boost on macOS but not on other platforms?
