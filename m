@@ -1,37 +1,32 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Sync all-cabal-hashes with a38a3e2
-Date: Mon, 27 Nov 2017 05:40:31 +0000
-Message-ID: <32096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] hackage: update snapshot of 'all-cabal-hashes' repo for callHackage
+Date: Mon, 27 Nov 2017 05:40:32 +0000
+Message-ID: <32096.patch.3ddd8630a9b0@nixpkgs.nixlore.dev>
+In-Reply-To: <32096@nixpkgs.nixlore.dev>
+References: <32096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32096/commits/3ddd8630a9b006b203f1f993a34a1b1e697bb042
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bring `all-cabal-hashes` in line with a38a3e21291ca8e751959a3f797ed2729bed6029 to facilitate easier and more frequent updates. I ran
-```bash
-git cherry-pick -x --strategy-option=theirs --no-merges --first-parent `git log --reverse --format=format:%H ..origin/master -- pkgs/data/misc/hackage/default.nix`
-```
-to cherry-pick these commits.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 49cda48b8390c44f9b63435ddd8572d48c85f3d3)
 ---
+ pkgs/data/misc/hackage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32096
-base-commit: 0990eea5673fd357b6efbdce183f5e356c1bc37c
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index eddc833da9d1..48b8e989e40d 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -6,6 +6,6 @@
+ fetchFromGitHub {
+   owner = "commercialhaskell";
+   repo = "all-cabal-hashes";
+-  rev = "901c2522e6797270f5ded4495b1a529e6c16ef45";
+-  sha256 = "0wng314y3yn6bbwa5ar254l7p8y99gsvm8ll4z7f3wg77v5fzish";
++  rev = "b490d26340638934d13c0c0cd4089dec0fb6b85e";
++  sha256 = "0cz76wcdlh5512g1aviv0ac9qwj1mmy9ncp6q4yywylxrlqgcbj5";
+ }
