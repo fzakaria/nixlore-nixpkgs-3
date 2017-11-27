@@ -1,27 +1,24 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "phi-gamma" <phi-gamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simgrid 3.15 -> 3.17
-Date: Mon, 27 Nov 2017 17:23:39 +0000
-Message-ID: <32114.rc153265206@nixpkgs.nixlore.dev>
-In-Reply-To: <32114.patch.42ec4556bd30@nixpkgs.nixlore.dev>
-References: <32114@nixpkgs.nixlore.dev> <32114.patch.42ec4556bd30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: Install pkg-config definitions with -dev package
+Date: Mon, 27 Nov 2017 17:31:38 +0000
+Message-ID: <32064.c347259311@nixpkgs.nixlore.dev>
+In-Reply-To: <32064@nixpkgs.nixlore.dev>
+References: <32064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32114#discussion_r153265206
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32064#issuecomment-347259311
+X-GitHub-Login: phi-gamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
-> @@ -78,12 +109,9 @@ stdenv.mkDerivation rec {
-> [...]
-> -
->      homepage = http://simgrid.gforge.inria.fr/;
-> -
-> -    license = stdenv.lib.licenses.lgpl2Plus;
-> -
-> -    maintainers = [ ];
-> -    platforms = stdenv.lib.platforms.gnu;  # arbitrary choice
-> +    maintainers = with maitainers; [ mickours ];
+2017-11-27 (Monday), notifications@github.com (Vladimír Čunát):
 
-Typo (`maitainers`). Probably whats causing the evaluation to fail.
+> I'm confused, as `./result-dev/lib/pkgconfig/sqlite3.pc` does exist for me before this PR.
+
+Now I’m confused too. Yesterday it definitely lacked that file
+without the added line which confused the hell out of me in the
+first place. I just checked but I can’t reproduce it now …
+
+Must be some mistake on my side. Sorry for wasting everyone’s
+time!
