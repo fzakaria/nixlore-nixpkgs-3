@@ -1,27 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhttpseverywhere: 0.4.5 -> 0.6.5
-Date: Thu, 23 Nov 2017 20:03:40 +0000
-Message-ID: <30352.rc152866594@nixpkgs.nixlore.dev>
-In-Reply-To: <30352.rc147589637@nixpkgs.nixlore.dev>
-References: <30352@nixpkgs.nixlore.dev> <30352.rc147589637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
+Date: Mon, 27 Nov 2017 15:54:00 +0000
+Message-ID: <30429.rc153236788@nixpkgs.nixlore.dev>
+In-Reply-To: <30429.rc145396248@nixpkgs.nixlore.dev>
+References: <30429@nixpkgs.nixlore.dev> <30429.rc145396248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30352#discussion_r152866594
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#discussion_r153236788
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
-> @@ -1,24 +1,33 @@
+> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+> @@ -4,7 +4,12 @@
 > [...]
 >  
->    doCheck = true;
->  
->    checkPhase = "./httpseverywhere_test";
->  
-> +  outputs = [ "out" "devdoc" ];
+>  stdenv.mkDerivation rec {
+> -  name = "gpgme-1.9.0";
+> +  name = "gpgme-${version}";
+> +  version = "1.9.0";
 > +
-> +  fixupPhase = ''
+> +  passthru = {
+> +    pythonSourceRoot = "lang/python";
 
-Right.  `_overrideFirst outputDevdoc "devdoc" REMOVE` means that developer docs are moved to `$devdoc` *if* it exists and removed otherwise.
+I removed pythonSourceRoot and rebased
