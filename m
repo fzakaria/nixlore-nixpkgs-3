@@ -1,27 +1,17 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Chemistry-related commits, jmol init, bumped pymol, avogadro and tidied up all-packages.nix
-Date: Mon, 27 Nov 2017 10:00:58 +0000
-Message-ID: <31876.rc153150385@nixpkgs.nixlore.dev>
-In-Reply-To: <31876.rc152494216@nixpkgs.nixlore.dev>
-References: <31876@nixpkgs.nixlore.dev> <31876.rc152494216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib: Add variable for overriding schemas
+Date: Mon, 27 Nov 2017 11:09:02 +0000
+Message-ID: <31683.r79132113@nixpkgs.nixlore.dev>
+In-Reply-To: <31683@nixpkgs.nixlore.dev>
+References: <31683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31876#discussion_r153150385
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31683#pullrequestreview-79132113
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/chemistry/avogadro/default.nix b/pkgs/applications/science/chemistry/avogadro/default.nix
-> @@ -1,11 +1,13 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/avogadro/${name}.tar.bz2";
-> -    sha256 = "050ag9p4vg7jg8hj1wqfv7lsm6ar2isxjw2vw85s49vsl7g7nvzy";
-> +  src = fetchFromGitHub {
-> +    owner = "cryos";
-> +    repo = "avogadro";
-> +    rev = "92e20f0072c51badd0849eb354b5cf4bfd05e6a3";
+Approved.
 
-Should I change it?
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
