@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pythonPackages.salmon and dependencies
-Date: Mon, 27 Nov 2017 08:25:51 +0000
-Message-ID: <32097.r79089230@nixpkgs.nixlore.dev>
-In-Reply-To: <32097@nixpkgs.nixlore.dev>
-References: <32097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.7.1 -> 0.8.0
+Date: Mon, 27 Nov 2017 09:01:33 +0000
+Message-ID: <32099.merged.1511773293@nixpkgs.nixlore.dev>
+In-Reply-To: <32099@nixpkgs.nixlore.dev>
+References: <32099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32097#pullrequestreview-79089230
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32099
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 360582639b4193836ae313b093e19c008b806702.
