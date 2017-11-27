@@ -1,20 +1,29 @@
-From: "phi-gamma" <phi-gamma@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: Install pkg-config definitions with -dev package
-Date: Mon, 27 Nov 2017 19:39:01 +0000
-Message-ID: <32064.c347301670@nixpkgs.nixlore.dev>
-In-Reply-To: <32064@nixpkgs.nixlore.dev>
-References: <32064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rambox: remove comment with email address
+Date: Mon, 27 Nov 2017 19:46:20 +0000
+Message-ID: <32124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32064#issuecomment-347301670
-X-GitHub-Login: phi-gamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32124
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2017-11-27 (Monday), notifications@github.com (Vladimír Čunát):
+###### Things done
 
-> Maybe it was some older version.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I rebased on recent master so that’s possible. Anything that
-changed since 17.09 that might have an effect on pkgconfig files?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32124
+base-commit: c0c503ca685f5a70390c8f2bb850e8b9690fab17
