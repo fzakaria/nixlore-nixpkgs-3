@@ -1,30 +1,76 @@
-From: "BlessJah" <BlessJah@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrapper machinery should produce a tiny compiled binary
-Date: Mon, 20 Nov 2017 20:15:18 +0000
-Message-ID: <23018.c345817791@nixpkgs.nixlore.dev>
-In-Reply-To: <23018@nixpkgs.nixlore.dev>
-References: <23018@nixpkgs.nixlore.dev>
+Subject: Re: Configure Global Cursor Theme - Breeze, Paper, etc...
+Date: Mon, 27 Nov 2017 03:48:13 +0000
+Message-ID: <22652.c347072104@nixpkgs.nixlore.dev>
+In-Reply-To: <22652@nixpkgs.nixlore.dev>
+References: <22652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23018#issuecomment-345817791
-X-GitHub-Login: BlessJah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22652#issuecomment-347072104
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that Apple fixed that around MacOS 10.12. Could someone test on 10.11:
-```
-cat > definitely_a_bash.sh <<EOF
-#!/usr/bin/env bash
-echo "Called with \$*"
-bash "\${@}"
-EOF
+Working off of pbogdan's work, I have devised a way to change the cursor globally when using lightdm-gtk-greeter; this was specifically asked on IRC by @ylwghst earlier this evening. Sharing here since I believe it can might help others too while waiting for a more comprehensive method. It might be possible to adapt this to another DM.
 
-cat > script.sh <<EOF
-#!./definitely_a_bash.sh
-echo 'Hello world!'
-EOF
+In the example, it uses the `Paper` theme. It also resizes the cursor to a HUGE one.
+```nix
+{ config, lib, pkgs, ... }:
+let
+  # Not sure if this will work when changed, but this is a good default.
+  theme = config.services.xserver.displayManager.lightdm.greeters.gtk.iconTheme.package;
+  icons = config.services.xserver.displayManager.lightdm.greeters.gtk.theme.package;
 
-chmod +x script.sh definitely_a_bash.sh
-./script.sh
+  # This is adapted from `<nixpkgs>/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix`
+  wrappedGtkGreeter = pkgs.runCommand "lightdm-gtk-greeter"
+    { buildInputs = [ pkgs.makeWrapper ]; }
+    ''
+      # This wrapper ensures that we actually get themes
+      makeWrapper ${pkgs.lightdm_gtk_greeter}/sbin/lightdm-gtk-greeter \
+        $out/greeter \
+        --prefix PATH : "${pkgs.glibc.bin}/bin" \
+        --set GDK_PIXBUF_MODULE_FILE "${pkgs.gdk_pixbuf.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
+        --set GTK_PATH "${theme}:${pkgs.gtk3.out}" \
+        --set GTK_EXE_PREFIX "${theme}" \
+        --set GTK_DATA_PREFIX "${theme}" \
+        --set XDG_DATA_DIRS "${theme}/share:${icons}/share" \
+        --set XDG_CONFIG_HOME "${theme}/share" \
+        --set XCURSOR_PATH "/run/current-system/sw/share/icons" \
+        --set XCURSOR_SIZE "64"
+      cat - > $out/lightdm-gtk-greeter.desktop << EOF
+      [Desktop Entry]
+      Name=LightDM Greeter
+      Comment=This runs the LightDM Greeter
+      Exec=$out/greeter
+      Type=Application
+      EOF
+    '';
+in
+{
+  environment.pathsToLink = [ "/share" ];
+  environment.systemPackages = with pkgs; [
+    paper-icon-theme
+
+    # Adds a package defining a default icon/cursor theme.
+    # Based off of: https://github.com/NixOS/nixpkgs/pull/25974#issuecomment-305997110
+    (pkgs.callPackage ({ stdenv }: stdenv.mkDerivation {
+      name = "global-cursor-theme";
+      unpackPhase = "true";
+      outputs = [ "out" ];
+      installPhase = ''
+        mkdir -p $out/share/icons/default
+        cat << EOF > $out/share/icons/default/index.theme
+        [Icon Theme]
+        Name=Default
+        Comment=Default Cursor Theme
+        Inherits=Paper
+        EOF
+      '';
+    }) {})
+  ];
+
+  services.xserver.displayManager.lightdm.enable = true;
+  services.xserver.displayManager.lightdm.greeter.package = wrappedGtkGreeter;
+}
 ```
