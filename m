@@ -1,15 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.html-minifier: init at 3.5.7
-Date: Mon, 27 Nov 2017 13:10:17 +0000
-Message-ID: <32102.merged.1511788217@nixpkgs.nixlore.dev>
-In-Reply-To: <32102@nixpkgs.nixlore.dev>
-References: <32102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chefdk: 1.3.40 -> 2.3.4
+Date: Mon, 27 Nov 2017 13:24:11 +0000
+Message-ID: <32107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32102
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32107
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0811622105ea43465705762b492439b79e55e55c.
+###### Motivation for this change
+
+Update for tomster on IRC, documented the nix-shell call to update the package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32107
+base-commit: 2b74650b4f83c64753ebce74b2901c0823f4fe48
