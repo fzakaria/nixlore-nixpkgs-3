@@ -1,27 +1,17 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drake-factual: init at 1.0.3
-Date: Mon, 27 Nov 2017 20:36:39 +0000
-Message-ID: <32121.rc153315407@nixpkgs.nixlore.dev>
-In-Reply-To: <32121.patch.ae30f28fc57e@nixpkgs.nixlore.dev>
-References: <32121@nixpkgs.nixlore.dev> <32121.patch.ae30f28fc57e@nixpkgs.nixlore.dev>
+Subject: Re: Support Bazel on macOS
+Date: Mon, 27 Nov 2017 21:23:33 +0000
+Message-ID: <32080.c347332672@nixpkgs.nixlore.dev>
+In-Reply-To: <32080@nixpkgs.nixlore.dev>
+References: <32080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32121#discussion_r153315407
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32080#issuecomment-347332672
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/drake-factual/default.nix b/pkgs/development/tools/build-managers/drake-factual/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  phases = [ "unpackPhase" "patchPhase" "configurePhase" "buildPhase" "checkPhase"];
-> +
-> +  meta = with stdenv; {
-> +    description = "a simple-to-use, extensible, text-based data workflow tool that organizes command execution around data and its dependencies";
-> +    homepage = https://github.com/Factual/drake;
-> +    license = licenses.epl;
-> +    platforms = lib.platforms.linux;
-> +    maintainers = with maintainers; [ rybern ];
+Regrettably, I'm tied to Bazel because of TensorFlow. Furthermore, I'm calling TF from C++ (already a use case poorly supported upstream), for which none of upstream's binary distributions are suitable given my hardware, so I must build TF from source. It's only due to Nix that deploying this monstrosity works at all. A while ago there were a few community supported alternative build systems for TF, but they've all diverged too much for my use case. A working Bazel derivation on macOS would allow my colleagues to build our application and run tests locally without a virtual machine.
 
-`lib.maintainers`
+It is indeed a shame that the "state of the art" in machine learning is in such a pitiful state.
