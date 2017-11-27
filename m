@@ -1,28 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentx: init at 2.2.0
-Date: Mon, 27 Nov 2017 06:36:29 +0000
-Message-ID: <32095.r79073595@nixpkgs.nixlore.dev>
-In-Reply-To: <32095@nixpkgs.nixlore.dev>
-References: <32095@nixpkgs.nixlore.dev>
+Subject: Re: nikola don't build on darwin
+Date: Mon, 27 Nov 2017 06:41:11 +0000
+Message-ID: <32087.c347092002@nixpkgs.nixlore.dev>
+In-Reply-To: <32087@nixpkgs.nixlore.dev>
+References: <32087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32095#pullrequestreview-79073595
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32087#issuecomment-347092002
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+I suppose the issue is in nix packaging of doit. In setup.py https://github.com/pydoit/doit/blob/master/setup.py#L76
 
 ```
-  /nix/store/4dz5lyayvg2vl2hs5s9y3qypbb9v2wdv-qt-5.9.1/lib/cmake/Qt5Gui/Qt5Gui_QICNSPlugin.cmake:4 (_populate_Gui_plugin_properties)
-  /nix/store/4dz5lyayvg2vl2hs5s9y3qypbb9v2wdv-qt-5.9.1/lib/cmake/Qt5Gui/Qt5GuiConfig.cmake:164 (include)
-  /nix/store/4dz5lyayvg2vl2hs5s9y3qypbb9v2wdv-qt-5.9.1/lib/cmake/Qt5Widgets/Qt5WidgetsConfig.cmake:87 (find_package)
-  CMakeLists.txt:66 (find_package)
-
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-opentx-2.2.0.drv-0/source/build/CMakeFiles/CMakeOutput.log".
-builder for ‘/nix/store/jcm75s1nvglf3mi87xg0gw8p06qh75ik-opentx-2.2.0.drv’ failed with exit code 1
-error: build of ‘/nix/store/jcm75s1nvglf3mi87xg0gw8p06qh75ik-opentx-2.2.0.drv’ failed
+      extras_require={
+          ':sys.platform == "darwin"': ['macfsevents'],
+          ':sys.platform == "linux"': ['pyinotify'],
+},
 ```
+
+So, nix derivation of doit should use pyinotify build input for linux and macfsevents build input for darwin. However, I couldn't find macfsevents packaged for nix. But I suppose that would fix the issue, if I understood correctly.
