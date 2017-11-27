@@ -1,36 +1,28 @@
-From: "James Earl Douglas" <james@earldouglas.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.91 -> 2.92
-Date: Mon, 27 Nov 2017 22:16:55 +0000
-Message-ID: <32125.patch.f09a429089f0@nixpkgs.nixlore.dev>
-In-Reply-To: <32125@nixpkgs.nixlore.dev>
-References: <32125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.8.20p2 -> 1.8.21p2
+Date: Mon, 27 Nov 2017 22:31:01 +0000
+Message-ID: <32068.r79335450@nixpkgs.nixlore.dev>
+In-Reply-To: <32068@nixpkgs.nixlore.dev>
+References: <32068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32125/commits/f09a429089f0956641b78dc593b8484d09654126
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32068#pullrequestreview-79335450
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure for system: x86_64-darwin
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 2857250cde85..16c56e682c6f 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "jenkins-${version}";
--  version = "2.91";
-+  version = "2.92";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
--    sha256 = "04ck1sq73v94xz1293qgypzahjdn5xlhl7ya7x0rzyf3x4zz6q5y";
-+    sha256 = "085h2hfhizli7bpvi06vi6jsav1cn86jw8l6vdpqq4ddx2hrhn39";
-   };
- 
-   buildCommand = ''
+```
+error: Package ‘sudo-1.8.21p2’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/security/sudo/default.nix:63 is not supported on ‘x86_64-darwin’, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+```
