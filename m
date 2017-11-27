@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt: Can't migrate a VM to NixOS
-Date: Mon, 27 Nov 2017 06:11:31 +0000
-Message-ID: <32086.c347087995@nixpkgs.nixlore.dev>
-In-Reply-To: <32086@nixpkgs.nixlore.dev>
-References: <32086@nixpkgs.nixlore.dev>
+Subject: Re: fetchpatch: ignores file renames
+Date: Mon, 27 Nov 2017 06:25:52 +0000
+Message-ID: <32084.c347089872@nixpkgs.nixlore.dev>
+In-Reply-To: <32084@nixpkgs.nixlore.dev>
+References: <32084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32086#issuecomment-347087995
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-347089872
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nh2, you can install nix-index/nix-locate to find the package from the binary name
+This should already be fixed upstream (twaugh/patchutils@14261ad5461e6c4b3ffc2f87131601ff79e2a0fc), we just need to bump patchutils.
