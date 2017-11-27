@@ -1,36 +1,37 @@
-From: "kosta" <kosta@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] brotli: 0.6.0 -> 1.0.1
-Date: Mon, 27 Nov 2017 19:19:17 +0000
-Message-ID: <32123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nginxModules.brotli: 2015-11-18 -> 2016-12-02
+Date: Mon, 27 Nov 2017 19:19:18 +0000
+Message-ID: <32123.patch.6de0380378fb@nixpkgs.nixlore.dev>
+In-Reply-To: <32123@nixpkgs.nixlore.dev>
+References: <32123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32123/commits/6de0380378fb118b90ffeaa36da2e80c1af76a69
 X-GitHub-Login: kosta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update brotli to recent version
-
-###### Things done
-
-- [?] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-    - Reason for ?: I'm not sure if the option was actually used
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions (debian)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-    -  Command used: `nix-shell -p nox --run "nox-review wip --against c0c503ca685f5a70390c8f2bb850e8b9690fab17"`: 
-    *FAILED* with `error: opening file /nix/store/018yrx4ikn233sq0nmvlrdmcjskqsj64-source.drv: No such file or directory` which I cannot trace back to my change...
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This version bundles brotli.
 ---
+ pkgs/servers/http/nginx/modules.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32123
-base-commit: 204aa4b0779525513be66147cd1390f84f83806a
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index f59d77177568..de6fd61ee813 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -5,10 +5,10 @@
+     src = fetchFromGitHub {
+       owner = "google";
+       repo = "ngx_brotli";
+-      rev = "788615eab7c5e0a984278113c55248305620df14";
+-      sha256 = "02514bbjdhm9m38vljdh626d3c1783jxsxawv5c6bzblwmb8xgvf";
++      rev = "bfd2885b2da4d763fed18f49216bb935223cd34b";
++      sha256 = "04yx1n0wi3l2x37jd1ynl9951qxkn8xp42yv0mfp1qz9svips81n";
++      fetchSubmodules = true;
+     };
+-    inputs = [ pkgs.libbrotli ];
+   };
+ 
+   rtmp = {
