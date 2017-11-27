@@ -1,28 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "crawford" <crawford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Powerdns multiple CVE's
-Date: Mon, 27 Nov 2017 17:54:48 +0000
-Message-ID: <32116.r79255719@nixpkgs.nixlore.dev>
-In-Reply-To: <32116@nixpkgs.nixlore.dev>
-References: <32116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] container-linux-config-transpiler: 0.4.1 -> 0.5.0
+Date: Mon, 27 Nov 2017 18:02:02 +0000
+Message-ID: <32118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32116#pullrequestreview-79255719
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32118
+X-GitHub-Login: crawford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+###### Motivation for this change
 
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/q2vv8fpnmskvg6z8savpmdjrisd66lhl-pdns-recursor-4.0.7
-shrinking /nix/store/q2vv8fpnmskvg6z8savpmdjrisd66lhl-pdns-recursor-4.0.7/bin/rec_control
-shrinking /nix/store/q2vv8fpnmskvg6z8savpmdjrisd66lhl-pdns-recursor-4.0.7/sbin/pdns_recursor
-gzipping man pages under /nix/store/q2vv8fpnmskvg6z8savpmdjrisd66lhl-pdns-recursor-4.0.7/share/man/
-stripping (with flags -S) in /nix/store/q2vv8fpnmskvg6z8savpmdjrisd66lhl-pdns-recursor-4.0.7/bin  /nix/store/q2vv8fpnmskvg6z8savpmdjrisd66lhl-pdns-recursor-4.0.7/sbin 
-patching script interpreter paths in /nix/store/q2vv8fpnmskvg6z8savpmdjrisd66lhl-pdns-recursor-4.0.7
-checking for references to /tmp/nix-build-pdns-recursor-4.0.7.drv-0 in /nix/store/q2vv8fpnmskvg6z8savpmdjrisd66lhl-pdns-recursor-4.0.7...
-moving /nix/store/q2vv8fpnmskvg6z8savpmdjrisd66lhl-pdns-recursor-4.0.7/sbin/* to /nix/store/q2vv8fpnmskvg6z8savpmdjrisd66lhl-pdns-recursor-4.0.7/bin
-error: build of ‘/nix/store/ib44vpxk9fifbb968i4smas4gwsv8srm-powerdns-4.0.5.drv’ failed
-```
+Outdated package.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32118
+base-commit: c0c503ca685f5a70390c8f2bb850e8b9690fab17
