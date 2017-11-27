@@ -1,12 +1,12 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.8.20p2 -> 1.8.21p2
-Date: Mon, 27 Nov 2017 22:31:01 +0000
-Message-ID: <32068.r79335450@nixpkgs.nixlore.dev>
-In-Reply-To: <32068@nixpkgs.nixlore.dev>
-References: <32068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chefdk: 1.3.40 -> 2.3.4
+Date: Mon, 27 Nov 2017 22:32:15 +0000
+Message-ID: <32107.r79335800@nixpkgs.nixlore.dev>
+In-Reply-To: <32107@nixpkgs.nixlore.dev>
+References: <32107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32068#pullrequestreview-79335450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32107#pullrequestreview-79335800
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,14 @@ Content-Transfer-Encoding: 8bit
 Failure for system: x86_64-darwin
 
 ```
-error: Package ‘sudo-1.8.21p2’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/tools/security/sudo/default.nix:63 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
+copying path '/nix/store/0gxfn0p0jiwyzn2sjndxzi4f2aqpbrha-syslog-logger-1.6.8.gem' from 'https://cache.nixos.org'...
+copying path '/nix/store/98s1zbx1him6kaxxgriblip1rn8ypi3b-systemu-2.6.5.gem' from 'https://cache.nixos.org'...
+copying path '/nix/store/p2hs2d0rwv9825nr1y885y6a12zymq90-thor-0.19.1.gem' from 'https://cache.nixos.org'...
+copying path '/nix/store/fzc28jsp2fzzqgidn1pjyhd65ysk5p70-timers-4.0.4.gem' from 'https://cache.nixos.org'...
+copying path '/nix/store/bzwlc9pdp8k4pvjzc23a11i4lir3zazv-unicode-display_width-1.3.0.gem' from 'https://cache.nixos.org'...
+copying path '/nix/store/79rwqqldpp82a18sq6zan69kvjhi7rsw-uuidtools-2.1.5.gem' from 'https://cache.nixos.org'...
+copying path '/nix/store/q947x0bhx4gf3qmi4qzrcr2y3nvn0lbx-varia_model-0.6.0.gem' from 'https://cache.nixos.org'...
+copying path '/nix/store/lc16vrxp6ydgzhx5qs9lj9zb6f8xzcdh-winrm-elevated-1.1.0.gem' from 'https://cache.nixos.org'...
+copying path '/nix/store/l576zycfv1fhki7sd6gqsb7r3969xcrw-wmi-lite-1.0.0.gem' from 'https://cache.nixos.org'...
+error: a 'x86_64-darwin' is required to build '/nix/store/76vp0qdp2v93wdy246rmr7p1ihfy4qjm-berkshelf-6.3.1.gem.drv', but I am a 'x86_64-linux'
 ```
