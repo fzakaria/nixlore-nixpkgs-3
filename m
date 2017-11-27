@@ -1,19 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: 5.9.1 -> 5.9.3
-Date: Mon, 27 Nov 2017 10:03:19 +0000
-Message-ID: <32100.rc153150894@nixpkgs.nixlore.dev>
-In-Reply-To: <32100.rc153147422@nixpkgs.nixlore.dev>
-References: <32100@nixpkgs.nixlore.dev> <32100.rc153147422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.html-minifier: init at 3.5.7
+Date: Mon, 27 Nov 2017 10:12:40 +0000
+Message-ID: <32102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32100#discussion_r153150894
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32102
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/redis-desktop-manager/breakpad_ucontext.patch b/pkgs/applications/misc/redis-desktop-manager/breakpad_ucontext.patch
-> @@ -0,0 +1,223 @@
-> +Submodule 3rdparty/gbreakpad contains untracked content
+###### Motivation for this change
 
-No, this question was more related to https://github.com/NixOS/nixpkgs/pull/32100#issuecomment-347130991
+I'm sorry for adding a node package. This is the HTML minifier [recommended by Google](https://developers.google.com/speed/docs/insights/MinifyResources).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32102
+base-commit: dc5cd7800a004b9c58d0cdd5482d6980e3e47205
