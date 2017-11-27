@@ -1,15 +1,28 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 29
-Date: Mon, 27 Nov 2017 19:08:34 +0000
-Message-ID: <32117.c347291374@nixpkgs.nixlore.dev>
-In-Reply-To: <32117@nixpkgs.nixlore.dev>
-References: <32117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Powerdns multiple CVE's
+Date: Mon, 27 Nov 2017 19:14:51 +0000
+Message-ID: <32116.r79279149@nixpkgs.nixlore.dev>
+In-Reply-To: <32116@nixpkgs.nixlore.dev>
+References: <32116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32117#issuecomment-347291374
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32116#pullrequestreview-79279149
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libid3tag-0.15.1b` CVE-2017-11550 looks to be covered by the Debian patches we include.
+Failure for system: x86_64-linux
+
+```
+g++ -DHAVE_CONFIG_H -I. -I..  -I.. -I.. -pthread  -I../ext/json11 -I../ext/yahttp  -I/nix/store/9a6kxfh53vgmc8mhcl98hp7qdncqs2cg-openssl-1.0.2m-dev/include    -I/nix/store/9yilybzbk04ijl5w1y97d9s1jk8grvpg-sqlite-3.21.0-dev/include -I/nix/store/xsdf9sc7a1lh4q9qc0w04vrb3hhr69vd-lua-5.2.3/include   -DSYSCONFDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/etc\" -DPKGLIBDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/lib/pdns\" -DLOCALSTATEDIR=\"/var/lib/powerdns\" -fPIE -DPIE -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 --param ssp-buffer-size=4 -fstack-protector -Wall -g -O2 -c -o auth-carbon.o auth-carbon.cc
+g++ -DHAVE_CONFIG_H -I. -I..  -I.. -I.. -pthread  -I../ext/json11 -I../ext/yahttp  -I/nix/store/9a6kxfh53vgmc8mhcl98hp7qdncqs2cg-openssl-1.0.2m-dev/include    -I/nix/store/9yilybzbk04ijl5w1y97d9s1jk8grvpg-sqlite-3.21.0-dev/include -I/nix/store/xsdf9sc7a1lh4q9qc0w04vrb3hhr69vd-lua-5.2.3/include   -DSYSCONFDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/etc\" -DPKGLIBDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/lib/pdns\" -DLOCALSTATEDIR=\"/var/lib/powerdns\" -fPIE -DPIE -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 --param ssp-buffer-size=4 -fstack-protector -Wall -g -O2 -c -o common_startup.o common_startup.cc
+g++ -DHAVE_CONFIG_H -I. -I..  -I.. -I.. -pthread  -I../ext/json11 -I../ext/yahttp  -I/nix/store/9a6kxfh53vgmc8mhcl98hp7qdncqs2cg-openssl-1.0.2m-dev/include    -I/nix/store/9yilybzbk04ijl5w1y97d9s1jk8grvpg-sqlite-3.21.0-dev/include -I/nix/store/xsdf9sc7a1lh4q9qc0w04vrb3hhr69vd-lua-5.2.3/include   -DSYSCONFDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/etc\" -DPKGLIBDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/lib/pdns\" -DLOCALSTATEDIR=\"/var/lib/powerdns\" -fPIE -DPIE -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 --param ssp-buffer-size=4 -fstack-protector -Wall -g -O2 -c -o communicator.o communicator.cc
+g++ -DHAVE_CONFIG_H -I. -I..  -I.. -I.. -pthread  -I../ext/json11 -I../ext/yahttp  -I/nix/store/9a6kxfh53vgmc8mhcl98hp7qdncqs2cg-openssl-1.0.2m-dev/include    -I/nix/store/9yilybzbk04ijl5w1y97d9s1jk8grvpg-sqlite-3.21.0-dev/include -I/nix/store/xsdf9sc7a1lh4q9qc0w04vrb3hhr69vd-lua-5.2.3/include   -DSYSCONFDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/etc\" -DPKGLIBDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/lib/pdns\" -DLOCALSTATEDIR=\"/var/lib/powerdns\" -fPIE -DPIE -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 --param ssp-buffer-size=4 -fstack-protector -Wall -g -O2 -c -o dnsproxy.o dnsproxy.cc
+g++ -DHAVE_CONFIG_H -I. -I..  -I.. -I.. -pthread  -I../ext/json11 -I../ext/yahttp  -I/nix/store/9a6kxfh53vgmc8mhcl98hp7qdncqs2cg-openssl-1.0.2m-dev/include    -I/nix/store/9yilybzbk04ijl5w1y97d9s1jk8grvpg-sqlite-3.21.0-dev/include -I/nix/store/xsdf9sc7a1lh4q9qc0w04vrb3hhr69vd-lua-5.2.3/include   -DSYSCONFDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/etc\" -DPKGLIBDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/lib/pdns\" -DLOCALSTATEDIR=\"/var/lib/powerdns\" -fPIE -DPIE -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 --param ssp-buffer-size=4 -fstack-protector -Wall -g -O2 -c -o dynhandler.o dynhandler.cc
+g++ -DHAVE_CONFIG_H -I. -I..  -I.. -I.. -pthread  -I../ext/json11 -I../ext/yahttp  -I/nix/store/9a6kxfh53vgmc8mhcl98hp7qdncqs2cg-openssl-1.0.2m-dev/include    -I/nix/store/9yilybzbk04ijl5w1y97d9s1jk8grvpg-sqlite-3.21.0-dev/include -I/nix/store/xsdf9sc7a1lh4q9qc0w04vrb3hhr69vd-lua-5.2.3/include   -DSYSCONFDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/etc\" -DPKGLIBDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/lib/pdns\" -DLOCALSTATEDIR=\"/var/lib/powerdns\" -fPIE -DPIE -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 --param ssp-buffer-size=4 -fstack-protector -Wall -g -O2 -c -o lua-auth.o lua-auth.cc
+g++ -DHAVE_CONFIG_H -I. -I..  -I.. -I.. -pthread  -I../ext/json11 -I../ext/yahttp  -I/nix/store/9a6kxfh53vgmc8mhcl98hp7qdncqs2cg-openssl-1.0.2m-dev/include    -I/nix/store/9yilybzbk04ijl5w1y97d9s1jk8grvpg-sqlite-3.21.0-dev/include -I/nix/store/xsdf9sc7a1lh4q9qc0w04vrb3hhr69vd-lua-5.2.3/include   -DSYSCONFDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/etc\" -DPKGLIBDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/lib/pdns\" -DLOCALSTATEDIR=\"/var/lib/powerdns\" -fPIE -DPIE -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 --param ssp-buffer-size=4 -fstack-protector -Wall -g -O2 -c -o lua-pdns.o lua-pdns.cc
+g++ -DHAVE_CONFIG_H -I. -I..  -I.. -I.. -pthread  -I../ext/json11 -I../ext/yahttp  -I/nix/store/9a6kxfh53vgmc8mhcl98hp7qdncqs2cg-openssl-1.0.2m-dev/include    -I/nix/store/9yilybzbk04ijl5w1y97d9s1jk8grvpg-sqlite-3.21.0-dev/include -I/nix/store/xsdf9sc7a1lh4q9qc0w04vrb3hhr69vd-lua-5.2.3/include   -DSYSCONFDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/etc\" -DPKGLIBDIR=\"/nix/store/4bjh7ac48p06fi5p5fr0khg0sklr6rns-powerdns-4.0.5/lib/pdns\" -DLOCALSTATEDIR=\"/var/lib/powerdns\" -fPIE -DPIE -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 --param ssp-buffer-size=4 -fstack-protector -Wall -g -O2 -c -o lua-iputils.o lua-iputils.cc
+building of ‘/nix/store/dfy5qqxik6v5pvl8mpk31h8mniwyd242-powerdns-4.0.5.drv’ timed out after 1800 seconds
+error: build of ‘/nix/store/dfy5qqxik6v5pvl8mpk31h8mniwyd242-powerdns-4.0.5.drv’ failed
+```
