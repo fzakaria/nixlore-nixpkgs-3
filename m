@@ -1,15 +1,15 @@
-From: "nixborg" <nixborg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
-Date: Mon, 27 Nov 2017 16:47:49 +0000
-Message-ID: <29396.c347244027@nixpkgs.nixlore.dev>
-In-Reply-To: <29396@nixpkgs.nixlore.dev>
-References: <29396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-doc-utils: fix build for store paths containing '+' character
+Date: Mon, 27 Nov 2017 19:58:50 +0000
+Message-ID: <29293.merged.1511812730@nixpkgs.nixlore.dev>
+In-Reply-To: <29293@nixpkgs.nixlore.dev>
+References: <29293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#issuecomment-347244027
-X-GitHub-Login: nixborg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29293
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jobset created at https://hydra.mayflower.de/jobset/nixos/pr-29396
+Merged into staging as c66656a18c6e428412b6bc6ce5f847bac4721386.
