@@ -1,33 +1,34 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] partition-all-cabal-hashes: cross-compile safe
-Date: Mon, 27 Nov 2017 05:40:35 +0000
-Message-ID: <32096.patch.c798c7a367ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] all-cabal-hashes: 2017-10-08T03:25:59Z -> 2017-11-04T17:56:01Z
+Date: Mon, 27 Nov 2017 05:40:36 +0000
+Message-ID: <32096.patch.e43f37f56a80@nixpkgs.nixlore.dev>
 In-Reply-To: <32096@nixpkgs.nixlore.dev>
 References: <32096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32096/commits/c798c7a367abb99114ea6601c8b6ad263c7e352c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32096/commits/e43f37f56a80c4a7c877320eb665c58a419d766a
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ef3fc43a22f53cf2c00b9994569c28a83898829)
+(cherry picked from commit 4b9e73c6cf03be8da7f36df11ad18f9a7e333128)
 ---
- pkgs/data/misc/hackage/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/data/misc/hackage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index eae7a814674e..14ae22798c26 100644
+index 14ae22798c26..c3cd9bdb4b3d 100644
 --- a/pkgs/data/misc/hackage/default.nix
 +++ b/pkgs/data/misc/hackage/default.nix
-@@ -19,7 +19,8 @@ let partition-all-cabal-hashes = stdenv.mkDerivation
-       { name = "partition-all-cabal-hashes";
-         src = ./partition-all-cabal-hashes.c;
-         unpackPhase = "true";
--        buildInputs = [ pkgconfig libarchive glib ];
-+        buildInputs = [ libarchive glib ];
-+        nativeBuildInputs = [ pkgconfig ];
-         buildPhase =
-           "cc -O3 $(pkg-config --cflags --libs libarchive glib-2.0) $src -o partition-all-cabal-hashes";
-         installPhase =
+@@ -7,8 +7,8 @@
+   src-spec ?
+     { owner = "commercialhaskell";
+       repo = "all-cabal-hashes";
+-      rev = "901c2522e6797270f5ded4495b1a529e6c16ef45";
+-      sha256 = "05jmwsgrk77nz9vvgfbpsps0l320qgjpkr2c9zhkn9sc3d275lfb";
++      rev = "5e87c40f2cd96bd5dd953758e82f302107c7895e";
++      sha256 = "12rw5fld64s0a2zjsdijfs0dv6vc6z7gcf24h4m2dmymzms4namg";
+     }
+ , lib
+ }:
