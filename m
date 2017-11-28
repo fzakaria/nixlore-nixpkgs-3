@@ -1,40 +1,19 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-zsh-completions: 0.3.5 -> 0.3.6
-Date: Tue, 28 Nov 2017 20:01:14 +0000
-Message-ID: <32149.patch.8366c8ce33b5@nixpkgs.nixlore.dev>
-In-Reply-To: <32149@nixpkgs.nixlore.dev>
-References: <32149@nixpkgs.nixlore.dev>
+Subject: Re: Cannot compile gnutls (ftp problem)
+Date: Tue, 28 Nov 2017 20:09:28 +0000
+Message-ID: <32147.c347648277@nixpkgs.nixlore.dev>
+In-Reply-To: <32147@nixpkgs.nixlore.dev>
+References: <32147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32149/commits/8366c8ce33b580f0a6f62d36ade1a28dcc6a383e
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32147#issuecomment-347648277
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nix-zsh-completions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ok thanks. I tried to speak with people from curl in IRC:
 
-diff --git a/pkgs/shells/nix-zsh-completions/default.nix b/pkgs/shells/nix-zsh-completions/default.nix
-index 0fbef1fe0fb6..61ff37832096 100644
---- a/pkgs/shells/nix-zsh-completions/default.nix
-+++ b/pkgs/shells/nix-zsh-completions/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub }:
- 
- let
--  version = "0.3.5";
-+  version = "0.3.6";
- in
- 
- stdenv.mkDerivation rec {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "spwhitt";
-     repo = "nix-zsh-completions";
-     rev = "${version}";
--    sha256 = "1fp565qbzbbwj99rq3c28gpq8gcnlxb2glj05382zimas1dfd0y9";
-+    sha256 = "193yd0c3j62lhy7n7y9l0viwdiymvrfbqcgki69dm2414n3mlh05";
-   };
- 
-   installPhase = ''
+> interesting. I just tried, and it works with --ftp-method nocwd and --ftp-method singlecwd, but not withmulticwd, which IIRC is there because not having that breaks some servers...
+
+Maybe it can help somehow to get a working version, but it may be possible that it break other servers... No idea if it's possible to choose this option only for this specific package.
