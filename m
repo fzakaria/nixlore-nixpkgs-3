@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: 2.9.0 -> 2.9.1
-Date: Tue, 28 Nov 2017 20:48:13 +0000
-Message-ID: <32140.c347658600@nixpkgs.nixlore.dev>
-In-Reply-To: <32140@nixpkgs.nixlore.dev>
-References: <32140@nixpkgs.nixlore.dev>
+Subject: Re: fetchpatch: ignores file renames
+Date: Tue, 28 Nov 2017 21:10:37 +0000
+Message-ID: <32084.c347664590@nixpkgs.nixlore.dev>
+In-Reply-To: <32084@nixpkgs.nixlore.dev>
+References: <32084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32140#issuecomment-347658600
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-347664590
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke on Darwin: https://hydra.nixos.org/build/64957889
+Yeah, I suppose writing a custom implementation is the best. After all, I think all it is doing now is stripping out any comments from the .patch files.
