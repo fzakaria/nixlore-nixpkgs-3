@@ -1,37 +1,63 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gnucash: 2.6.12 -> 2.6.18-1
-Date: Tue, 28 Nov 2017 02:14:27 +0000
-Message-ID: <32130.patch.6baf21f6bb93@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gnucash: use nativeBuildInputs
+Date: Tue, 28 Nov 2017 02:14:28 +0000
+Message-ID: <32130.patch.070769940671@nixpkgs.nixlore.dev>
 In-Reply-To: <32130@nixpkgs.nixlore.dev>
 References: <32130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32130/commits/6baf21f6bb93d334a827464d35f860a20fbf65df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32130/commits/070769940671311b4fdfac73ec831d07f82748ee
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version still requires the prior test fix.
 ---
- pkgs/applications/office/gnucash/2.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/gnucash/2.6.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/office/gnucash/2.6.nix b/pkgs/applications/office/gnucash/2.6.nix
-index 66328ee4ccb9..99839f8a352e 100644
+index 99839f8a352e..14c954c0c831 100644
 --- a/pkgs/applications/office/gnucash/2.6.nix
 +++ b/pkgs/applications/office/gnucash/2.6.nix
-@@ -13,11 +13,11 @@ Two cave-ats right now:
- */
+@@ -1,8 +1,9 @@
+-{ fetchurl, stdenv, pkgconfig, libxml2, libxslt, perl, perlPackages, gconf, guile
+-, intltool, glib, gtk2, libofx, aqbanking, gwenhywfar, libgnomecanvas, goffice
+-, webkit, glibcLocales, gsettings_desktop_schemas, makeWrapper, dconf, file
++{ fetchurl, fetchpatch, stdenv, intltool, pkgconfig, file, makeWrapper
++, libxml2, libxslt, perl, perlPackages, gconf, guile
++, glib, gtk2, libofx, aqbanking, gwenhywfar, libgnomecanvas, goffice
++, webkit, glibcLocales, gsettings_desktop_schemas, dconf
+ , gettext, swig, slibGuile, enchant, bzip2, isocodes, libdbi, libdbiDrivers
+-, pango, gdk_pixbuf, fetchpatch
++, pango, gdk_pixbuf
+ }:
  
- stdenv.mkDerivation rec {
--  name = "gnucash-2.6.12";
-+  name = "gnucash-2.6.18-1";
+ /*
+@@ -28,9 +29,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
-   src = fetchurl {
-     url = "mirror://sourceforge/gnucash/${name}.tar.bz2";
--    sha256 = "0x84f07p30pwhriamv8ifljgw755cj87rc12jy1xddf47spyj7rp";
-+    sha256 = "1794qi7lkn1kbnhzk08wawacfcphbln3ngdl3q0qax5drv7hnwv8";
-   };
++  nativeBuildInputs = [ intltool pkgconfig file makeWrapper ];
++
+   buildInputs = [
+     # general
+-    intltool pkgconfig libxml2 libxslt glibcLocales file gettext swig enchant
++    libxml2 libxslt glibcLocales gettext swig enchant
+     bzip2 isocodes
+     # glib, gtk...
+     glib gtk2 goffice webkit
+@@ -44,12 +47,10 @@ stdenv.mkDerivation rec {
+     guile slibGuile
+     # database backends
+     libdbi libdbiDrivers
+-    # build
+-    makeWrapper
+   ];
  
-   patches = [
+   postPatch = ''
+-  patchShebangs ./src
++    patchShebangs ./src
+   '';
+ 
+   configureFlags = [
