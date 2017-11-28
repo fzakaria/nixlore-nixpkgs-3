@@ -1,42 +1,33 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot compile gnutls (ftp problem)
-Date: Tue, 28 Nov 2017 19:37:22 +0000
-Message-ID: <32147.c347639175@nixpkgs.nixlore.dev>
-In-Reply-To: <32147@nixpkgs.nixlore.dev>
-References: <32147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mendeley: 1.17.11 -> 1.17.12
+Date: Tue, 28 Nov 2017 19:41:54 +0000
+Message-ID: <32148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32147#issuecomment-347639175
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32148
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for the workaround !
+###### Motivation for this change
 
-And I don't know if it can help, but I tried to debug it, and I found where is the "problem". Here are the commands that curl send (you can try them using `telnet ftp.gnutls.org ftp`):
+Minor update.
 
-```
-USER anonymous
-PASS ftp@example.com
-PWD
-CWD gcrypt
-CWD gnutls
-CWD v3.5
-PASV
+###### Things done
 
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-And nothing happened after `PASV`. BUT, if you add a single command `PWD` before the  `PASV`, it works great:
+---
 
-```
-USER anonymous
-PASS ftp@example.com
-PWD
-CWD gcrypt
-CWD gnutls
-CWD v3.5
-PWD
-PASV
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32148
+base-commit: 0d7203a5c7029cca0297d77edda561b285cb0957
