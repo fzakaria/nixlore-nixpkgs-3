@@ -1,28 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peek: init at 1.2.0
-Date: Tue, 28 Nov 2017 12:48:46 +0000
-Message-ID: <32127.r79491578@nixpkgs.nixlore.dev>
-In-Reply-To: <32127@nixpkgs.nixlore.dev>
-References: <32127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-testing 4.14-rc2 -> 4.15-rc1
+Date: Tue, 28 Nov 2017 12:49:52 +0000
+Message-ID: <32137.rc153481706@nixpkgs.nixlore.dev>
+In-Reply-To: <32137.rc153477275@nixpkgs.nixlore.dev>
+References: <32137@nixpkgs.nixlore.dev> <32137.rc153477275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32127#pullrequestreview-79491578
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32137#discussion_r153481706
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12577,7 +12577,6 @@ with pkgs;
+>    linux_testing = callPackage ../os-specific/linux/kernel/linux-testing.nix {
+>      kernelPatches = [
+>        kernelPatches.bridge_stp_helper
+> -      kernelPatches.p9_fixes
 
-```
--- Installing: /nix/store/0q48kmmqva5kqdy6d6acmg66jyg4bymm-peek-1.2.0/share/locale/zh_Hant/LC_MESSAGES/peek.mo
-glibPreFixupPhase
-post-installation fixup
-Wrapping program /nix/store/0q48kmmqva5kqdy6d6acmg66jyg4bymm-peek-1.2.0/bin/peek
-shrinking RPATHs of ELF executables and libraries in /nix/store/0q48kmmqva5kqdy6d6acmg66jyg4bymm-peek-1.2.0
-shrinking /nix/store/0q48kmmqva5kqdy6d6acmg66jyg4bymm-peek-1.2.0/bin/.peek-wrapped
-stripping (with flags -S) in /nix/store/0q48kmmqva5kqdy6d6acmg66jyg4bymm-peek-1.2.0/bin 
-patching script interpreter paths in /nix/store/0q48kmmqva5kqdy6d6acmg66jyg4bymm-peek-1.2.0
-checking for references to /tmp/nix-build-peek-1.2.0.drv-0 in /nix/store/0q48kmmqva5kqdy6d6acmg66jyg4bymm-peek-1.2.0...
-/nix/store/0q48kmmqva5kqdy6d6acmg66jyg4bymm-peek-1.2.0
-```
+Yeah that's right, after two months of pings I got them in.
