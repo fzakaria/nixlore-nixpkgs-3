@@ -1,24 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Weechat plugin split
-Date: Fri, 17 Nov 2017 11:05:00 +0000
-Message-ID: <25274.c345214458@nixpkgs.nixlore.dev>
-In-Reply-To: <25274@nixpkgs.nixlore.dev>
-References: <25274@nixpkgs.nixlore.dev>
+Subject: Re: Problem setting typelibs
+Date: Tue, 28 Nov 2017 03:04:14 +0000
+Message-ID: <25493.c347399338@nixpkgs.nixlore.dev>
+In-Reply-To: <25493@nixpkgs.nixlore.dev>
+References: <25493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25274#issuecomment-345214458
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25493#issuecomment-347399338
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just found your weechat patch. If such an approach is applicable to weechat scripts as well, I'll close this and open another PR
-
-> On 17. Nov 2017, at 10:32 AM, Linus Heckemann <notifications@github.com> wrote:
->
-> Yes, in principle: they're concerned with different parts of weechat, mine is for plugins and yours for scripts. I think the "patch weechat to search an alternative path" approach would be nicer than building a FHS env for scripts too, but I don't see any reason the latter approach would be incompatible with this PR either.
->
-> —
-> You are receiving this because you commented.
-> Reply to this email directly, view it on GitHub, or mute the thread.
->
+[gobjectIntrospection’s setup hook](https://github.com/NixOS/nixpkgs/blob/7df685392078deac1c1ba67242b7b931bc2f00ae/pkgs/development/libraries/gobject-introspection/setup-hook.sh) is what adds the typelibs to the environment variable. The `wrapProgram` invocation is copying the value of the variables during build into a wrapper, which passes them to the wrapped executable when it is run. Just calling `wrapProgram` and adding the dependencies that provide the typelibs to `buildInputs` should be enough.
