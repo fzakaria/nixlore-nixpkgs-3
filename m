@@ -1,21 +1,38 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "strout" <strout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg-3.4: apply fix CVE CVE-2017-16840
-Date: Tue, 28 Nov 2017 17:27:24 +0000
-Message-ID: <32126.c347599200@nixpkgs.nixlore.dev>
-In-Reply-To: <32126@nixpkgs.nixlore.dev>
-References: <32126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cnijfilter2: specify --datadir for cnijlgmon3
+Date: Tue, 28 Nov 2017 17:29:16 +0000
+Message-ID: <32144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32126#issuecomment-347599200
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32144
+X-GitHub-Login: strout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `sha256` should be the same in both cases since the input file is really the same. It did compile in both cases for me locally.
+If --datadir is not given, it uses '${datarootdir}/cnijlgmon3',
+with the unsubstituted variable.
 
-The `ffmpegFull` version is using `fetchurl` since it doesn't really use the "standard" patches approach so I thought that might be suited there. The `name` attribute is a left-over from moving the patch from `ffmpeg` to `ffmpegFull`.
+###### Motivation for this change
 
-I agree that the `patchPhase` should probably not be used like that.
+I have a Canon MG5620 printer which could not print using the cnijfilter2 cups driver. I found that the cnijlgmon3 program was looking for its resource file in the literal `${datarootdir}/cnijlgmon3` directory, which doesn't exist, instead of `$out/share/cnijlgmon3` where the file exists.
 
-I'll update the PR to convert the "normal" patching into prePatch and use the same `fetchpatch` there was with the `ffmpeg` package.
+By supplying an appropriate `--datadir` argument during the build, `cnijlgmon3` finds its resource file, and I can print.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32144
+base-commit: 2e55aec9d790cd744074fe56651f094a09695f66
