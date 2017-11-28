@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onboard: 1.4.1
-Date: Tue, 28 Nov 2017 03:51:05 +0000
-Message-ID: <24986.rc153389719@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2017 03:52:20 +0000
+Message-ID: <24986.rc153389828@nixpkgs.nixlore.dev>
 In-Reply-To: <24986.patch.58b281c3fbd9@nixpkgs.nixlore.dev>
 References: <24986@nixpkgs.nixlore.dev> <24986.patch.58b281c3fbd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#discussion_r153389719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#discussion_r153389828
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/onboard/default.nix b/pkgs/applications/misc/onboard/default.nix
 > @@ -0,0 +1,133 @@
 > [...]
-> +    glib gobjectIntrospection gsettings_desktop_schemas gnome3.dconf wrapGAppsHook
-> +  ] ++ stdenv.lib.optional atspiSupport at_spi2_core;
+> +    --replace "PYTHON_EXECUTABLE," "\"$out/bin/onboard-settings\"" \
+> +    --replace '"-cfrom Onboard.settings import Settings\ns = Settings(False)"' ""
 > +
-> +  preBuild = ''
-> +    rm -r Onboard/pypredict/attic
+> +    chmod -x ./scripts/sokSettings.py
 > +
-> +    substituteInPlace  ./scripts/sokSettings.py \
-> +    --replace "#!/usr/bin/python3" "" \
+> +    for dir in ". ./Onboard/ ./scripts/ ./Onboard/test/ ./Onboard/pypredict/
+> +    ./Onboard/pypredict/lm/ ./Onboard/pypredict/test/ ./Onboard/pypredict/tools/";
+> +    do patchShebangs $dir; done
 
-The shebang can be fixed by `patchShebangs`
+`patchShebangs` works recursively, `.` is enough.
