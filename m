@@ -1,30 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ben0x539" <ben0x539@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Tue, 28 Nov 2017 09:43:48 +0000
-Message-ID: <31150.rc153438993@nixpkgs.nixlore.dev>
-In-Reply-To: <31150.patch.cd0f35933151@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev> <31150.patch.cd0f35933151@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2017 11:45:13 +0000
+Message-ID: <31150.c347498766@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r153438993
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-347498766
+X-GitHub-Login: ben0x539
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
-> @@ -0,0 +1,374 @@
-> [...]
-> +         mkdir -p $OUT_DIR
-> +         target/build/${crateName}/build_script_build > target/build/${crateName}.opt
-> +         set +e
-> +         EXTRA_BUILD=$(sed -n "s/^cargo:rustc-flags=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ')
-> +         EXTRA_FEATURES=$(sed -n "s/^cargo:rustc-cfg=\(.*\)/--cfg \1/p" target/build/${crateName}.opt | tr '\n' ' ')
-> +         EXTRA_LINK=$(sed -n "s/^cargo:rustc-link-lib=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ')
-> +         EXTRA_LINK_SEARCH=$(sed -n "s/^cargo:rustc-link-search=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ')
-> +         CRATENAME=$(echo ${crateName} | sed -e "s/\(.*\)-sys$/\1/" | tr '[:lower:]' '[:upper:]')
+@P-E-Meunier cargo build:
 
-```diff
-- CRATENAME=$(echo ${crateName} | sed -e "s/\(.*\)-sys$/\1/" | tr '[:lower:]' '[:upper:]')
-+ CRATENAME=$(echo ${crateName} | sed -e "s/\(.*\)-sys$/\U\1/")
 ```
+     Running `rustc --crate-name build_script_build $HOME/.cargo/registry/src/github.com-1ecc6299db9ec823/ring-0.12.1/build.rs --crate-type bin --emit=dep-info,link -C debuginfo=2 --cfg 'feature="default"' --cfg 'feature="dev_urandom_fallback"' --cfg 'feature="use_heap"' -C metadata=8ff956790586f913 -C extra-filename=-8ff956790586f913 --out-dir $HOME/hello/target/debug/build/ring-8ff956790586f913 -L dependency=$HOME/hello/target/debug/deps --extern rayon=$HOME/hello/target/debug/deps/librayon-489c6b03b7429044.rlib --extern gcc=$HOME/hello/target/debug/deps/libgcc-2032d756d7fe8ecd.rlib --cap-lints allow`
+```
+
+buildRustCrate:
+
+```
+Running rustc --crate-name build_script_build build.rs --crate-type bin -C opt-level=3 --cfg feature="dev_urandom_fallback" --cfg feature="use_heap" --out-dir target/build/ring --emit=dep-info,link -L dependency=target/buildDeps --extern gcc=/nix/store/g5hbg72fsj5dcw247vymyf7pzcng5qbi-rust_gcc-0.3.54/lib/libgcc-daaba83e95.rlib --extern rayon=/nix/store/zgw2r8w97i0wknmv93n6g3all7j1dw0m-rust_rayon-0.8.2/lib/librayon-2646a6954c.rlib --cap-lints allow --color always
+```
+
+Will try to look into it more later.
