@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg-3.4: apply fix CVE CVE-2017-16840
-Date: Tue, 28 Nov 2017 18:34:59 +0000
-Message-ID: <32126.merged.1511894099@nixpkgs.nixlore.dev>
-In-Reply-To: <32126@nixpkgs.nixlore.dev>
-References: <32126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.mlgmpidl: 1.2.4 -> 1.2.6
+Date: Tue, 28 Nov 2017 18:35:27 +0000
+Message-ID: <32146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32126
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32146
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe1f2285803fb5da7a4f265822fd34987b30e279.
+###### Motivation for this change
+
+Support for OCaml 4.06
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32146
+base-commit: fac570a71d9c842295902df0d772267a0f78a4f2
