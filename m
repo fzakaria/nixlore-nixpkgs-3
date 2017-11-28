@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcre2: Patch for CVE-2017-8786
-Date: Tue, 28 Nov 2017 17:25:58 +0000
-Message-ID: <32134.merged.1511889958@nixpkgs.nixlore.dev>
-In-Reply-To: <32134@nixpkgs.nixlore.dev>
-References: <32134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg-3.4: apply fix CVE CVE-2017-16840
+Date: Tue, 28 Nov 2017 17:27:24 +0000
+Message-ID: <32126.c347599200@nixpkgs.nixlore.dev>
+In-Reply-To: <32126@nixpkgs.nixlore.dev>
+References: <32126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32134
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32126#issuecomment-347599200
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 93294fc5c8fe8761d224bbb448e2d0d8d9f54c8b.
+The `sha256` should be the same in both cases since the input file is really the same. It did compile in both cases for me locally.
+
+The `ffmpegFull` version is using `fetchurl` since it doesn't really use the "standard" patches approach so I thought that might be suited there. The `name` attribute is a left-over from moving the patch from `ffmpeg` to `ffmpegFull`.
+
+I agree that the `patchPhase` should probably not be used like that.
+
+I'll update the PR to convert the "normal" patching into prePatch and use the same `fetchpatch` there was with the `ffmpeg` package.
