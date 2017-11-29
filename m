@@ -1,34 +1,37 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: fix CVE-2017-15118
-Date: Wed, 29 Nov 2017 10:45:08 +0000
-Message-ID: <32163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: fix CVE-2017-15118
+Date: Wed, 29 Nov 2017 10:45:09 +0000
+Message-ID: <32163.patch.268d3656dbe0@nixpkgs.nixlore.dev>
+In-Reply-To: <32163@nixpkgs.nixlore.dev>
+References: <32163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32163/commits/268d3656dbe04fe2eb0423440032dd74937ad427
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix CVE-2017-15118
 See https://lists.gnu.org/archive/html/qemu-devel/2017-11/msg05045.html
-
-###### Things done
-Qemu built successfully.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/qemu/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32163
-base-commit: 6c823833707c798c3300b861eaee55288407814e
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 66e5928ca15f..2488bb1ae10e 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -62,7 +62,12 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./no-etc-install.patch ]
+     ++ optional nixosTestRunner ./force-uid0-on-9p.patch
+-    ++ optional pulseSupport ./fix-hda-recording.patch;
++    ++ optional pulseSupport ./fix-hda-recording.patch
++    ++ [ (fetchpatch {
++           name = "qemu-CVE-2017-15118.patch";
++           url = "http://git.qemu.org/?p=qemu.git;a=patch;h=51ae4f8455c9e32c54770c4ebc25bf86a8128183";
++           sha256 = "0f9i096dz3h1i8g92y99vak23rjs1shf7prlcxqizsz0fah7wx7h"; })
++       ];
+ 
+   hardeningDisable = [ "stackprotector" ];
+ 
