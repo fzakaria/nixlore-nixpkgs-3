@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Hodapp87" <Hodapp87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git-annex does't work if git is not in the path
-Date: Wed, 29 Nov 2017 13:38:42 +0000
-Message-ID: <32011.c347862643@nixpkgs.nixlore.dev>
-In-Reply-To: <32011@nixpkgs.nixlore.dev>
-References: <32011@nixpkgs.nixlore.dev>
+Subject: Re: TensorFlow with CUDA broken as of c3255fe8
+Date: Wed, 29 Nov 2017 13:55:32 +0000
+Message-ID: <31828.c347867049@nixpkgs.nixlore.dev>
+In-Reply-To: <31828@nixpkgs.nixlore.dev>
+References: <31828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32011#issuecomment-347862643
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31828#issuecomment-347867049
+X-GitHub-Login: Hodapp87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You could depend on a version of git-annex that has a wrapper script to configure $PATH in such a case. 
-
-@dotlambda this is indeed a workable solution for #32167
+Closing. I saw that https://github.com/NixOS/nixpkgs/issues/31492 is also open and this looks like a duplicate.
