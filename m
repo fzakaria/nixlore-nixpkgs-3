@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Build zopfli on macos
-Date: Wed, 29 Nov 2017 19:24:30 +0000
-Message-ID: <32176.r79967230@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2017 19:25:11 +0000
+Message-ID: <32176.c347968552@nixpkgs.nixlore.dev>
 In-Reply-To: <32176@nixpkgs.nixlore.dev>
 References: <32176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32176#pullrequestreview-79967230
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32176#issuecomment-347968552
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
-
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/r2gb422pf8f556bdbsk7mv2kyqilm85n-zopfli-1.0.1
-shrinking /nix/store/r2gb422pf8f556bdbsk7mv2kyqilm85n-zopfli-1.0.1/bin/zopflipng
-shrinking /nix/store/r2gb422pf8f556bdbsk7mv2kyqilm85n-zopfli-1.0.1/bin/zopfli
-shrinking /nix/store/r2gb422pf8f556bdbsk7mv2kyqilm85n-zopfli-1.0.1/lib/libzopfli.so.1.0.1
-shrinking /nix/store/r2gb422pf8f556bdbsk7mv2kyqilm85n-zopfli-1.0.1/lib/libzopflipng.so.1.0.0
-stripping (with flags -S) in /nix/store/r2gb422pf8f556bdbsk7mv2kyqilm85n-zopfli-1.0.1/lib  /nix/store/r2gb422pf8f556bdbsk7mv2kyqilm85n-zopfli-1.0.1/bin 
-patching script interpreter paths in /nix/store/r2gb422pf8f556bdbsk7mv2kyqilm85n-zopfli-1.0.1
-checking for references to /tmp/nix-build-zopfli-1.0.1.drv-0 in /nix/store/r2gb422pf8f556bdbsk7mv2kyqilm85n-zopfli-1.0.1...
-/nix/store/r2gb422pf8f556bdbsk7mv2kyqilm85n-zopfli-1.0.1
-```
+Ugh! You can ignore that, I'll fix my builder.
