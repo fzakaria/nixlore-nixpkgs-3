@@ -1,15 +1,15 @@
-From: "ravloony" <ravloony@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: declarative users & databases
-Date: Wed, 29 Nov 2017 15:13:09 +0000
-Message-ID: <29387.c347890333@nixpkgs.nixlore.dev>
-In-Reply-To: <29387@nixpkgs.nixlore.dev>
-References: <29387@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
+Date: Wed, 29 Nov 2017 21:14:42 +0000
+Message-ID: <29392.c347998327@nixpkgs.nixlore.dev>
+In-Reply-To: <29392@nixpkgs.nixlore.dev>
+References: <29392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29387#issuecomment-347890333
-X-GitHub-Login: ravloony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-347998327
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@florianjacob Done. Feel free to have a look and see if there is anything I could do better.
+Thanks for all the hard work!
