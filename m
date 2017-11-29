@@ -1,27 +1,16 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system wide pulseaudio: allow non-root access
-Date: Wed, 29 Nov 2017 19:07:49 +0000
-Message-ID: <32044.rc153885126@nixpkgs.nixlore.dev>
-In-Reply-To: <32044.rc153707074@nixpkgs.nixlore.dev>
-References: <32044@nixpkgs.nixlore.dev> <32044.rc153707074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initial NixOS module for LIRC
+Date: Wed, 29 Nov 2017 19:14:03 +0000
+Message-ID: <32045.c347965283@nixpkgs.nixlore.dev>
+In-Reply-To: <32045@nixpkgs.nixlore.dev>
+References: <32045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32044#discussion_r153885126
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32045#issuecomment-347965283
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
-> @@ -254,24 +254,35 @@ in {
-> [...]
-> +
->        users.extraGroups.pulse.gid = gid;
->  
->        systemd.services.pulseaudio = {
->          description = "PulseAudio System-Wide Server";
->          wantedBy = [ "sound.target" ];
->          before = [ "sound.target" ];
-> -        environment.PULSE_RUNTIME_PATH = stateDir;
-
-OK.
+Thanks! I introduces all your good suggestions.
+I'll invite you to review also the lirc package update in PR #32042
