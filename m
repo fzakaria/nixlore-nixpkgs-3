@@ -1,15 +1,15 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ipfs: make swarmAddress configurable
+Subject: Re: [PATCH 0/1] ipfs: add swarmAddress option
 Date: Wed, 29 Nov 2017 01:59:09 +0000
-Message-ID: <32056.closed.1511920749@nixpkgs.nixlore.dev>
-In-Reply-To: <32056@nixpkgs.nixlore.dev>
-References: <32056@nixpkgs.nixlore.dev>
+Message-ID: <32060.merged.1511920749@nixpkgs.nixlore.dev>
+In-Reply-To: <32060@nixpkgs.nixlore.dev>
+References: <32060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32060
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as b8ddde411c99ce50d737c8402e6c53ae0532c81c.
