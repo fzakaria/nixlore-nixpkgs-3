@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libmpack: fix darwin build
-Date: Wed, 29 Nov 2017 07:07:49 +0000
-Message-ID: <31759.merged.1511939269@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2017 07:09:20 +0000
+Message-ID: <31759.c347772353@nixpkgs.nixlore.dev>
 In-Reply-To: <31759@nixpkgs.nixlore.dev>
 References: <31759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31759
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31759#issuecomment-347772353
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cf3a494ccf965e1d72704054ce0bd93ae9f2e8f.
+@orivej mpack w/ luajit, and by extension neovim, are still broken as of that commit, with ld complaining that all the \_lua_* symbols are not found
