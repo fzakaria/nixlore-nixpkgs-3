@@ -1,38 +1,15 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "kosta" <kosta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] apt-dater: use autoreconfHook
-Date: Wed, 29 Nov 2017 16:15:25 +0000
-Message-ID: <32175.patch.caa76194854e@nixpkgs.nixlore.dev>
-In-Reply-To: <32175@nixpkgs.nixlore.dev>
-References: <32175@nixpkgs.nixlore.dev>
+Subject: Re: build zopfli on macos
+Date: Wed, 29 Nov 2017 16:17:03 +0000
+Message-ID: <32171.c347911895@nixpkgs.nixlore.dev>
+In-Reply-To: <32171@nixpkgs.nixlore.dev>
+References: <32171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32175/commits/caa76194854ed94ce07e89772c83f5d1fd85a426
-X-GitHub-Login: enko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32171#issuecomment-347911895
+X-GitHub-Login: kosta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/apt-dater/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/package-management/apt-dater/default.nix b/pkgs/tools/package-management/apt-dater/default.nix
-index 34964aed055a..988147d7ab00 100644
---- a/pkgs/tools/package-management/apt-dater/default.nix
-+++ b/pkgs/tools/package-management/apt-dater/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub
--, automake, autoconf, pkgconfig, gettext
-+, autoreconfHook, pkgconfig, gettext
- , vim, glib, libxml2, openssl, ncurses, popt, screen
- }:
- 
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
--    pkgconfig automake autoconf gettext
-+    pkgconfig autoreconfHook gettext
-   ];
- 
-   buildInputs = [
+Ok I will adjust my code / PR. Thanks!
