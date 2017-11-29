@@ -1,35 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No man page for ed, the standard text editor
-Date: Wed, 29 Nov 2017 00:06:23 +0000
-Message-ID: <32150.c347707024@nixpkgs.nixlore.dev>
-In-Reply-To: <32150@nixpkgs.nixlore.dev>
-References: <32150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] brotli: 0.6.0 -> 1.0.1
+Date: Wed, 29 Nov 2017 00:58:23 +0000
+Message-ID: <32123.r79708548@nixpkgs.nixlore.dev>
+In-Reply-To: <32123@nixpkgs.nixlore.dev>
+References: <32123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32150#issuecomment-347707024
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32123#pullrequestreview-79708548
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like an issue in how ed installs things:
+Approved.
 
-```
-$ tree /nix/store/ann881y0l5f72fim46mnzc13yy4xf6p2-ed-1.14.2/
-/nix/store/ann881y0l5f72fim46mnzc13yy4xf6p2-ed-1.14.2/
-├── bin
-│   ├── ed
-│   └── red
-└── nix
-    └── store
-        └── ann881y0l5f72fim46mnzc13yy4xf6p2-ed-1.14.2
-            └── share
-                ├── info
-                │   └── ed.info
-                └── man
-                    └── man1
-                        ├── ed.1
-                        └── red.1 -> ed.1
+I have redone this PR such as not to break anything, including `nginxStable { modules = [ nginxModules.brotli ]; }`, and consider it ready.
 
-8 directories, 5 files
-```
+Reviewed-by: orivej <orivej@users.noreply.github.com>
