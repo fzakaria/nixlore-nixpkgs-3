@@ -1,17 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Curl: Add brotli support
-Date: Wed, 29 Nov 2017 18:16:26 +0000
-Message-ID: <32165.c347948511@nixpkgs.nixlore.dev>
-In-Reply-To: <32165@nixpkgs.nixlore.dev>
-References: <32165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] apt-dater: init at 1.0.3
+Date: Wed, 29 Nov 2017 18:23:57 +0000
+Message-ID: <32175.rc153873298@nixpkgs.nixlore.dev>
+In-Reply-To: <32175.patch.caa76194854e@nixpkgs.nixlore.dev>
+References: <32175@nixpkgs.nixlore.dev> <32175.patch.caa76194854e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32165#issuecomment-347948511
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32175#discussion_r153873298
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Yes. Tested and it works fine. https://gist.github.com/adisbladis/ccc6cca83fa9ae7835ba6ef36d842d36
+> diff --git a/pkgs/tools/package-management/apt-dater/default.nix b/pkgs/tools/package-management/apt-dater/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace configure.ac --replace "/usr/bin/screen" "${screen}/bin/screen"
+> +  '';
+> +
+> +  doCheck = true;
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://www.ibh.de/apt-dater/;
 
-https://gist.github.com/adisbladis/ccc6cca83fa9ae7835ba6ef36d842d36#file-curl-brotli-test-L54 and https://gist.github.com/adisbladis/ccc6cca83fa9ae7835ba6ef36d842d36#file-curl-brotli-test-L69 indicates brotli is in use.
+I get a 404 for this URL.
