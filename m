@@ -1,37 +1,35 @@
-From: "joncfoo" <joncfoo@users.noreply.github.com>
+From: "Jonathan Curran" <joncfoo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] purescript: fix build by overriding optparse-applicative dependency
-Date: Wed, 29 Nov 2017 22:02:45 +0000
-Message-ID: <32181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] purescript: fix build by overriding optparse-applicative dependency
+Date: Wed, 29 Nov 2017 22:02:46 +0000
+Message-ID: <32181.patch.7775a1a60ed1@nixpkgs.nixlore.dev>
+In-Reply-To: <32181@nixpkgs.nixlore.dev>
+References: <32181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32181/commits/7775a1a60ed1fd5472b180d7fc932ca70b07995d
 X-GitHub-Login: joncfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR fixes the build for the haskell `purescript` package. `purescript-0.11.7` depends on `optparse-applicative-0.14.0.0` and fails to build with the previous `optparse-applicative-0.13.*`
-
-Related issue #32138 
-
-Note: I have also removed `doJailbreak` as it no longer seemed necessary.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32181
-base-commit: a43ec9190125b8f25aad45e629b60b3e5be33176
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ada9a9e53902..6d6c38a2a771 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -453,8 +453,10 @@ self: super: {
+   # https://github.com/basvandijk/threads/issues/10
+   threads = dontCheck super.threads;
+ 
+-  # https://github.com/purescript/purescript/pull/3041
+-  purescript = doJailbreak super.purescript;
++  # https://github.com/NixOS/nixpkgs/issues/32138
++  purescript = super.purescript.overrideScope (self: super: {
++    optparse-applicative = self.optparse-applicative_0_14_0_0;
++  });
+ 
+   # Missing module.
+   rematch = dontCheck super.rematch;            # https://github.com/tcrayford/rematch/issues/5
