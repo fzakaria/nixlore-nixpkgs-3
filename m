@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/factorio: add stateDir and requireUserVerification option
-Date: Wed, 29 Nov 2017 08:37:11 +0000
-Message-ID: <31970.c347789344@nixpkgs.nixlore.dev>
-In-Reply-To: <31970@nixpkgs.nixlore.dev>
-References: <31970@nixpkgs.nixlore.dev>
+Subject: Re: git-annex does't work if git is not in the path
+Date: Wed, 29 Nov 2017 08:55:06 +0000
+Message-ID: <32011.c347793519@nixpkgs.nixlore.dev>
+In-Reply-To: <32011@nixpkgs.nixlore.dev>
+References: <32011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31970#issuecomment-347789344
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32011#issuecomment-347793519
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This is expected behavior.
