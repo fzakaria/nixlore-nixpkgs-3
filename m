@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Curl: Add brotli support
-Date: Wed, 29 Nov 2017 11:59:35 +0000
-Message-ID: <32165.c347839554@nixpkgs.nixlore.dev>
-In-Reply-To: <32165@nixpkgs.nixlore.dev>
-References: <32165@nixpkgs.nixlore.dev>
+Subject: Re: fetchpatch: ignores file renames
+Date: Wed, 29 Nov 2017 12:12:04 +0000
+Message-ID: <32084.c347842223@nixpkgs.nixlore.dev>
+In-Reply-To: <32084@nixpkgs.nixlore.dev>
+References: <32084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32165#issuecomment-347839554
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-347842223
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Defaults: is there some estimate what (deployed) servers support brotli ATM?
+@orivej: Just updating `patchutils` won't be enough, as mentioned previously because it won't handle file renames.
