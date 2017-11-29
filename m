@@ -1,34 +1,31 @@
-From: "Jonathan Curran" <joncfoo@gmail.com>
+From: "cjtoolseram" <cjtoolseram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Use override instead of overrideScope
-Date: Wed, 29 Nov 2017 22:02:47 +0000
-Message-ID: <32181.patch.75b79fb5dbec@nixpkgs.nixlore.dev>
-In-Reply-To: <32181@nixpkgs.nixlore.dev>
-References: <32181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] added pssh to darwin
+Date: Wed, 29 Nov 2017 22:23:26 +0000
+Message-ID: <32182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32181/commits/75b79fb5dbec67a12124ca58a9ffd9fcaea7c373
-X-GitHub-Login: joncfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32182
+X-GitHub-Login: cjtoolseram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Enable pssh for darwin 
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6d6c38a2a771..84df4d1f0c4d 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -454,9 +454,9 @@ self: super: {
-   threads = dontCheck super.threads;
- 
-   # https://github.com/NixOS/nixpkgs/issues/32138
--  purescript = super.purescript.overrideScope (self: super: {
-+  purescript = super.purescript.override {
-     optparse-applicative = self.optparse-applicative_0_14_0_0;
--  });
-+  };
- 
-   # Missing module.
-   rematch = dontCheck super.rematch;            # https://github.com/tcrayford/rematch/issues/5
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32182
+base-commit: a43ec9190125b8f25aad45e629b60b3e5be33176
