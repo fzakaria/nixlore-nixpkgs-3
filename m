@@ -1,28 +1,30 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] weechat: default to enabling all plugins
-Date: Wed, 29 Nov 2017 21:16:19 +0000
-Message-ID: <32174.r79999695@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2017 21:16:27 +0000
+Message-ID: <32174.r79999735@nixpkgs.nixlore.dev>
 In-Reply-To: <32174@nixpkgs.nixlore.dev>
 References: <32174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32174#pullrequestreview-79999695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32174#pullrequestreview-79999735
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
-copying path '/nix/store/85z4gz545cr64fvd35f9iyq2m3zsynys-weechat-1.9.1-guile' to 'ssh://mac1'...
-copying 1 paths...
-copying path '/nix/store/cf933005qcs0713bj7f3i8xdb1dcbw1h-weechat-plugins' from 'ssh://mac1'...
-building '/nix/store/94m77sy714xh7ad7m7v37l3i65p40b9b-weechat.drv' on 'ssh://mac1'...
-copying 2 paths...
-copying path '/nix/store/0za65fx5jqw1h48d3n7z82500gvnf9rq-aspell-0.60.6.1' to 'ssh://mac1'...
-copying path '/nix/store/bzgpzdahyd1vy4qk8was151ak2q488nd-weechat-1.9.1' to 'ssh://mac1'...
-copying 1 paths...
-copying path '/nix/store/pwma500hlp4i4dnp03xk5ivqzf57cf75-weechat' from 'ssh://mac1'...
-/nix/store/pwma500hlp4i4dnp03xk5ivqzf57cf75-weechat
+
+
+*** Downloading ‘https://cache.nixos.org/nar/1r1qwfn9wa7j31gj21rjxlcv1xv6p7hhmc509pcw7367x5r77pac.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/7faq0r8kmws5bvjnkc3ffgkyr1zvz4i1-weechat-1.9.1-ruby’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 51000  100 51000    0     0  51000      0  0:00:01 --:--:--  0:00:01  309k
+
+building path(s) ‘/nix/store/k13gdf5jqm7v85hd9xx6954wqm10z8bb-weechat-plugins’
+building path(s) ‘/nix/store/y8448lxgmyb8wz09m006wzb2r73vh793-weechat’
+/nix/store/y8448lxgmyb8wz09m006wzb2r73vh793-weechat
 ```
