@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enable Chez Scheme on Darwin
-Date: Wed, 29 Nov 2017 19:18:35 +0000
-Message-ID: <32177.r79965306@nixpkgs.nixlore.dev>
-In-Reply-To: <32177@nixpkgs.nixlore.dev>
-References: <32177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: fix icon symlink
+Date: Wed, 29 Nov 2017 19:19:02 +0000
+Message-ID: <32166.r79965466@nixpkgs.nixlore.dev>
+In-Reply-To: <32166@nixpkgs.nixlore.dev>
+References: <32166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32177#pullrequestreview-79965306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32166#pullrequestreview-79965466
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
+Failure for system: x86_64-darwin
 
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hha9pyz1h6q4w46iw2wwx4701rjifv26-chez-scheme-9.5-20171109
-shrinking /nix/store/hha9pyz1h6q4w46iw2wwx4701rjifv26-chez-scheme-9.5-20171109/bin/petite
-shrinking /nix/store/hha9pyz1h6q4w46iw2wwx4701rjifv26-chez-scheme-9.5-20171109/bin/scheme-script
-shrinking /nix/store/hha9pyz1h6q4w46iw2wwx4701rjifv26-chez-scheme-9.5-20171109/bin/scheme
-gzipping man pages under /nix/store/hha9pyz1h6q4w46iw2wwx4701rjifv26-chez-scheme-9.5-20171109/share/man/
-stripping (with flags -S) in /nix/store/hha9pyz1h6q4w46iw2wwx4701rjifv26-chez-scheme-9.5-20171109/lib  /nix/store/hha9pyz1h6q4w46iw2wwx4701rjifv26-chez-scheme-9.5-20171109/bin 
-patching script interpreter paths in /nix/store/hha9pyz1h6q4w46iw2wwx4701rjifv26-chez-scheme-9.5-20171109
-checking for references to /tmp/nix-build-chez-scheme-9.5-20171109.drv-0 in /nix/store/hha9pyz1h6q4w46iw2wwx4701rjifv26-chez-scheme-9.5-20171109...
-/nix/store/hha9pyz1h6q4w46iw2wwx4701rjifv26-chez-scheme-9.5-20171109
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+(use '--show-trace' to show detailed location information)
 ```
