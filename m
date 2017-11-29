@@ -1,15 +1,19 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav module: make services.clamav.daemon.enable actually work
-Date: Tue, 28 Nov 2017 18:19:31 +0000
-Message-ID: <30870.c347615346@nixpkgs.nixlore.dev>
-In-Reply-To: <30870@nixpkgs.nixlore.dev>
-References: <30870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.bitmap: init at 1.0.8
+Date: Wed, 29 Nov 2017 04:38:04 +0000
+Message-ID: <30837.c347750741@nixpkgs.nixlore.dev>
+In-Reply-To: <30837@nixpkgs.nixlore.dev>
+References: <30837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30870#issuecomment-347615346
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30837#issuecomment-347750741
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A pleasure :)
+I have fixed this based on Eelco's response in https://nixos.org/nix-dev/2009-December/003656.html .
+
+Bitmap has two color schemes, monochrome and colored. Since monochrome is the default, I have provided the colored version in the `bitmap-color` executable.
+
+You may be also interested in another pixel editor called Aseprite.
