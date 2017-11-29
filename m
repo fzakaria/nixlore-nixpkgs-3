@@ -1,76 +1,33 @@
-From: "kosta" <kosta@users.noreply.github.com>
+From: "sg2002" <sg2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: build zopfli on macos
-Date: Wed, 29 Nov 2017 13:52:40 +0000
-Message-ID: <32171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix/lm sensors sensord
+Date: Wed, 29 Nov 2017 14:10:51 +0000
+Message-ID: <32172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32171
-X-GitHub-Login: kosta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32172
+X-GitHub-Login: sg2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+See  #17040
 
-Zopfli does not build on macos: `platforms = platforms.linux;`
+###### Things done
+This patch adds a new variable "sensord". When it's set to true lm-sensors are build with sensord. Rrdtool is added optionally when sensord = true, since it's a dependency for it. By default sensord is false.
 
-### Steps to reproduce
-
-On MacOS:
-
-`$ nix-env -iA zopfli
-error: attribute ‘zopfli’ in selection path ‘zopfli’ not found`
-
-in `nixpkgs/pkgs/tools/compression/zopfli`:
-
-    nix-build -E '(import <nixpkgs>{}).callPackage ./default.nix {}' --pure
-    error: Package ‘zopfli-1.0.1’ in /Users/kosta/code/3rd/nixpkgs/pkgs/tools/compression/zopfli/default.nix:49 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-changing the platforms line to `platforms = platforms.unix` gives a build error:
-`/nix/store/ab2iwb8ks5day43sw0580hdf54nfa4pv-bash-4.4-p12/bin/bash: gcc: command not found`
-
-### Steps to fix ;)
-
-(Sorry if I'm being stupid here, these are kinda my first steps with nix)
-
-The trick here is that if you actually use `gcc`, it won't work - but if you use `clang` to pretend to be gcc it will work! (you're on macos, you know)
-
-As proof, I added a link from `gcc` to `which clang` and then it fails with a linker errors for the "lib*" targets:
-
-`ld: unknown option: -soname`
-
-So you just need to patch the Makefile to replace `-soname` with `-install_name` and it works!
-
-...except for apparently not being able to find the C++ std lib:
-
-    src/zopflipng/lodepng/lodepng.h:32:10: fatal error: 'vector' file not found
-    #include <vector>
-             ^~~~~~~~
-    1 error generated.
-
-(but at least it works outside of nix-shell, so I hope this is actually the last issue?)
-
-### Advice needed
-
-1. What is the best way to provide a `gcc` and `g++` to the zopfli build that is actually clang? Is there an established technique for this?
-1.1. Alternatively, is it ok to patch the Makefile to use clang directly?
-
-2. What is the best way to replace `-soname` with -`install-name` on macos? Patching or is there something better?
-
-3. How to fix the missing C++ stdlib? I guess this issue should just disappear if 1. is fixes properly.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-    $ nix-shell -p nix-info --run "nix-info -m"
-    error: undefined variable ‘nix-info’ at (string):1:66
-    (use ‘--show-trace’ to show detailed location information)`
-
-(seems unrelated, though)
-
-Edit: Fixed line breaks in monospace text
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32171
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32172
+base-commit: cc1d7a358f57cade8e143f306fe4b480cc6646bb
