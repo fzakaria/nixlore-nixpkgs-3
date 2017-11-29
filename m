@@ -2,14 +2,14 @@ From: "kosta" <kosta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: build zopfli on macos
 Date: Wed, 29 Nov 2017 19:30:41 +0000
-Message-ID: <32171.c347970086@nixpkgs.nixlore.dev>
+Message-ID: <32171.closed.1511983841@nixpkgs.nixlore.dev>
 In-Reply-To: <32171@nixpkgs.nixlore.dev>
 References: <32171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32171#issuecomment-347970086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32171
 X-GitHub-Login: kosta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by #32176
+Closed.
