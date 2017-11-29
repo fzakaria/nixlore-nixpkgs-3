@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.git-annex-adapter: init at 0.2.0
-Date: Wed, 29 Nov 2017 11:58:06 +0000
-Message-ID: <32167.c347839208@nixpkgs.nixlore.dev>
-In-Reply-To: <32167@nixpkgs.nixlore.dev>
-References: <32167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Curl: Add brotli support
+Date: Wed, 29 Nov 2017 11:59:35 +0000
+Message-ID: <32165.c347839554@nixpkgs.nixlore.dev>
+In-Reply-To: <32165@nixpkgs.nixlore.dev>
+References: <32165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32167#issuecomment-347839208
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32165#issuecomment-347839554
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.git-annex-adapter
+Defaults: is there some estimate what (deployed) servers support brotli ATM?
