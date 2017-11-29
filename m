@@ -1,15 +1,20 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "yellowgh0st" <yellowgh0st@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pam_ssh_agent_auth allowing users to define own ssh pubkey
-Date: Wed, 29 Nov 2017 19:44:24 +0000
-Message-ID: <31611.c347974057@nixpkgs.nixlore.dev>
-In-Reply-To: <31611@nixpkgs.nixlore.dev>
-References: <31611@nixpkgs.nixlore.dev>
+Subject: Re: spacefm: repeat message "mime-type application/octet-stream has no description (comment)"
+Date: Wed, 29 Nov 2017 21:23:09 +0000
+Message-ID: <31797.c348000602@nixpkgs.nixlore.dev>
+In-Reply-To: <31797@nixpkgs.nixlore.dev>
+References: <31797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31611#issuecomment-347974057
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31797#issuecomment-348000602
+X-GitHub-Login: yellowgh0st
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #32178 for an example fix. I image we should also put it in the changelog, and it's not something we can just merge into stable…
+I can reproduce it too.
+
+**1. Run SpaceFM with desktop**
+$ spacefm --desktop
+
+**2. Double left click to open folder on desktop**
