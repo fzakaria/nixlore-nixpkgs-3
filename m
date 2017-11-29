@@ -1,32 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mumble: fix icon symlink
-Date: Wed, 29 Nov 2017 11:18:21 +0000
-Message-ID: <32166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mumble: fix icon symlink
+Date: Wed, 29 Nov 2017 11:18:22 +0000
+Message-ID: <32166.patch.1022f97d10f1@nixpkgs.nixlore.dev>
+In-Reply-To: <32166@nixpkgs.nixlore.dev>
+References: <32166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32166/commits/1022f97d10f191c8127ae63704f66c95cefffb25
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The package contained a broken symlink to share/icon/mumble.svg when it should have been share/icon**s**/mumble.svg.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/mumble/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32166
-base-commit: 11520e812c64989f1ebbe51d44553041c32ac7bf
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index a611e2cf3ee8..283307fc9de5 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -90,7 +90,7 @@ let
+ 
+       mkdir -p $out/share/icons{,/hicolor/scalable/apps}
+       cp icons/mumble.svg $out/share/icons
+-      ln -s $out/share/icon/mumble.svg $out/share/icons/hicolor/scalable/apps
++      ln -s $out/share/icons/mumble.svg $out/share/icons/hicolor/scalable/apps
+     '';
+   } source;
+ 
