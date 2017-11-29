@@ -1,15 +1,18 @@
-From: "rvlander" <rvlander@users.noreply.github.com>
+From: "coveralls" <coveralls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Speed dreams seems broken.
-Date: Thu, 02 Nov 2017 07:25:12 +0000
-Message-ID: <12031.closed.1509607512@nixpkgs.nixlore.dev>
-In-Reply-To: <12031@nixpkgs.nixlore.dev>
-References: <12031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinc module: Ed25519PrivateKeyFile, BindToAddress
+Date: Wed, 29 Nov 2017 21:15:50 +0000
+Message-ID: <12009.c347998624@nixpkgs.nixlore.dev>
+In-Reply-To: <12009@nixpkgs.nixlore.dev>
+References: <12009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12031
-X-GitHub-Login: rvlander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12009#issuecomment-347998624
+X-GitHub-Login: coveralls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+
+[![Coverage Status](https://coveralls.io/builds/14427520/badge)](https://coveralls.io/builds/14427520)
+
+Changes Unknown when pulling **1a0d004cc202ca15b15c90374c4551e790fdf374 on mayflower:tinc-module** into ** on NixOS:master**.
