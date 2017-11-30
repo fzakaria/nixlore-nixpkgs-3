@@ -1,46 +1,43 @@
 From: "Milan Svoboda" <milan.svoboda@centrum.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kitty update 0.5.0
-Date: Thu, 30 Nov 2017 08:28:10 +0000
-Message-ID: <32193.patch.d00b75d2e83c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fix paths to startup-notification and xsel
+Date: Thu, 30 Nov 2017 08:28:11 +0000
+Message-ID: <32193.patch.b5aaa67d7183@nixpkgs.nixlore.dev>
 In-Reply-To: <32193@nixpkgs.nixlore.dev>
 References: <32193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32193/commits/d00b75d2e83c802fc4744cc43f52f3baad9c78de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32193/commits/b5aaa67d71837e7d216102ce4847603912faf009
 X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kitty/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/kitty/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-index e1afac735d8e..6f0301f69fc8 100644
+index 6f0301f69fc8..c0db798c56e7 100644
 --- a/pkgs/applications/misc/kitty/default.nix
 +++ b/pkgs/applications/misc/kitty/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, fetchFromGitHub, pkgs, python3Packages, glfw, libunistring, glew, fontconfig, zlib, pkgconfig, ncurses, imagemagick, makeWrapper }:
-+{ stdenv, fetchFromGitHub, pkgs, python3Packages, glfw, libunistring, harfbuzz, fontconfig, zlib, pkgconfig, ncurses, imagemagick, makeWrapper, xsel, libstartup_notification }:
- 
- with python3Packages;
- buildPythonApplication rec {
--  version = "0.4.2";
-+  version = "0.5.0";
-   name = "kitty-${version}";
-   format = "other";
- 
-@@ -10,10 +10,10 @@ buildPythonApplication rec {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     rev = "v${version}";
--    sha256 = "058676r2b83mjggbfc701v3vlviaslf7qciz8sm8lcda82k01wfp";
-+    sha256 = "1w202rsgswagb3kiqbwg4xixcglip2hhz6wj1qx9x2whi4zl1l68";
-   };
- 
--  buildInputs = [ glew fontconfig glfw ncurses libunistring ];
-+  buildInputs = [ fontconfig glfw ncurses libunistring harfbuzz ];
+@@ -17,6 +17,11 @@ buildPythonApplication rec {
  
    nativeBuildInputs = [ pkgconfig ];
+ 
++  postPatch = ''
++    substituteInPlace kitty/utils.py \
++      --replace "find_library('startup-notification-1')" "'${libstartup_notification}/lib/libstartup-notification-1.so'"
++    '';
++
+   buildPhase = ''
+     python3 setup.py linux-package
+   '';
+@@ -25,7 +30,7 @@ buildPythonApplication rec {
+     runHook preInstall
+     mkdir -p $out
+     cp -r linux-package/{bin,share,lib} $out
+-    wrapProgram "$out/bin/kitty" --prefix PATH : "$out/bin:${stdenv.lib.makeBinPath [ imagemagick ]}"
++    wrapProgram "$out/bin/kitty" --prefix PATH : "$out/bin:${stdenv.lib.makeBinPath [ imagemagick xsel ]}"
+     runHook postInstall
+   '';
  
