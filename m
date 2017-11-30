@@ -1,35 +1,29 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] 18.03 release notes: highlight gnome 3.26
-Date: Thu, 30 Nov 2017 12:37:32 +0000
-Message-ID: <32200.patch.8e6ea91496c0@nixpkgs.nixlore.dev>
-In-Reply-To: <32200@nixpkgs.nixlore.dev>
-References: <32200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Dropbox: Backport patches to stable
+Date: Thu, 30 Nov 2017 12:43:12 +0000
+Message-ID: <32201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32200/commits/8e6ea91496c0d2485a6c1972c1cdeba82689fff4
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32201
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1803.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+### Testing
 
-diff --git a/nixos/doc/manual/release-notes/rl-1803.xml b/nixos/doc/manual/release-notes/rl-1803.xml
-index b6b2fdc0cfb5..244611d7b47c 100644
---- a/nixos/doc/manual/release-notes/rl-1803.xml
-+++ b/nixos/doc/manual/release-notes/rl-1803.xml
-@@ -39,6 +39,12 @@ has the following highlights: </para>
-     </para>
-   </listitem>
- 
-+  <listitem>
-+    <para>
-+      The GNOME version is now 3.26.
-+    </para>
-+  </listitem>
-+
-   <listitem>
-     <para>PHP now defaults to PHP 7.2</para>
-   </listitem>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32201
+base-commit: f9390d652f9b1b9d0a5d83e0ff29530acd8729ed
