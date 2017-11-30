@@ -1,44 +1,26 @@
-From: "Anthony Cowley" <acowley@gmail.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtags: 2.15 -> 2.16
-Date: Wed, 29 Nov 2017 23:31:08 +0000
-Message-ID: <32184.patch.cd5ce7f4d496@nixpkgs.nixlore.dev>
-In-Reply-To: <32184@nixpkgs.nixlore.dev>
-References: <32184@nixpkgs.nixlore.dev>
+Subject: Downloads and store operations should not be performed as root
+Date: Thu, 30 Nov 2017 00:18:02 +0000
+Message-ID: <32185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32184/commits/cd5ce7f4d49667b5cefa42941efd1f7153981978
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32185
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rtags/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/rtags/default.nix b/pkgs/development/tools/rtags/default.nix
-index 8fe47bd0cb54..13fbea3fc231 100644
---- a/pkgs/development/tools/rtags/default.nix
-+++ b/pkgs/development/tools/rtags/default.nix
-@@ -2,19 +2,18 @@
- 
- stdenv.mkDerivation rec {
-   name = "rtags-${version}";
--  version = "2.15";
-+  version = "2.16";
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
-   buildInputs = [ llvmPackages.llvm openssl emacs ]
-     ++ lib.optionals stdenv.cc.isGNU [ llvmPackages.clang-unwrapped ]
-     ++ lib.optionals stdenv.isDarwin [ apple_sdk.libs.xpc apple_sdk.frameworks.CoreServices ];
- 
--
-   src = fetchgit {
-     rev = "refs/tags/v${version}";
-     fetchSubmodules = true;
-     url = "https://github.com/andersbakken/rtags.git";
--    sha256 = "12nnyav2q1ddkz9wm0aclhn7r74xj4ibrb0x05k7mcf694bg79c0";
-+    sha256 = "15qmwkajw2zzfnw9hnv08p0asa6prg88nvqlxmv56c0dyhldjpkm";
-     # unicode file names lead to different checksums on HFS+ vs. other
-     # filesystems because of unicode normalisation
-     postFetch = ''
+I noticed on my new multi-user Nix install on macOS that fetches and store operations are performed as the `root` user. Builds are done by a `nixbld` user, as expected.
+
+On macOS, at least, the store is `g+w` and the group is `nixbld`, so store operations should be done as a `nixbld` user for reasons of least privilege -- ditto for downloads.
+
+On irc, @grahamc confirmed that this behavior is also manifest on NixOS. Presumably this behavior is also unwanted there.
+
+### Steps to reproduce
+
+Use `nix-env` to build a package that hits the cache. While this is downloading and unpacking, use `ps auxww | grep nix` and observe that the downloads and store operations are performed by `root`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32185
