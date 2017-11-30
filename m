@@ -1,78 +1,92 @@
-From: "Yurii Rashkovskii" <yrashk@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ats2: 0.3.0 -> 0.3.7
-Date: Thu, 30 Nov 2017 06:13:23 +0000
-Message-ID: <32189.patch.a83067ea9e85@nixpkgs.nixlore.dev>
-In-Reply-To: <32189@nixpkgs.nixlore.dev>
-References: <32189@nixpkgs.nixlore.dev>
+Subject: Vagrant has the wrong version of libruby included
+Date: Thu, 30 Nov 2017 07:10:10 +0000
+Message-ID: <32190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32189/commits/a83067ea9e858b8881e1d8cab6c5362518498c46
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32190
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is no longer needed as ats2 includes contribs in the
-upstream Makefile_dist file
----
- pkgs/development/compilers/ats2/default.nix   |  8 +++-----
- .../ats2/install-postiats-contrib.patch       | 19 -------------------
- 2 files changed, 3 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/development/compilers/ats2/install-postiats-contrib.patch
+## Issue description
+I'm trying to use vagrant with virtualbox after the 4.14 kernel upgrade, which with the 4.14 kernel upgrade forced a newer version of virtualbox which forced a newer version of vagrant. And somewhere in that vagrant upgrade this happened.
 
-diff --git a/pkgs/development/compilers/ats2/default.nix b/pkgs/development/compilers/ats2/default.nix
-index 3abd5c8c82a9..6c523ebb4f14 100644
---- a/pkgs/development/compilers/ats2/default.nix
-+++ b/pkgs/development/compilers/ats2/default.nix
-@@ -3,11 +3,11 @@
- , withContrib ? true }:
- 
- let
--  versionPkg = "0.3.0" ;
-+  versionPkg = "0.3.7" ;
- 
-   contrib = fetchurl {
-     url = "mirror://sourceforge/ats2-lang/ATS2-Postiats-contrib-${versionPkg}.tgz" ;
--    sha256 = "1s4yscisn9gsr692jmh4y5mz03012pv84cm7l5n51v83wc08fks0" ;
-+    sha256 = "1w59ir9ij5bvvnxj6fb1rvzycfqa57i31wmpwawxbsb10bqwzyr6";
-   };
- 
-   postInstallContrib = stdenv.lib.optionalString withContrib
-@@ -31,11 +31,9 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/ats2-lang/ATS2-Postiats-${version}.tgz";
--    sha256 = "1knf03r8a5sis7n8rw54flf1lxfbr3prywxb1czcdp6hsbcd1v1d";
-+    sha256 = "19nxyi39fn42sp38kl14a6pvbxq9wr8y405wx0zz7mqb77r0m0h5";
-   };
- 
--  patches = [ ./install-postiats-contrib.patch ];
--
-   buildInputs = [ gmp ];
- 
-   setupHook = with stdenv.lib;
-diff --git a/pkgs/development/compilers/ats2/install-postiats-contrib.patch b/pkgs/development/compilers/ats2/install-postiats-contrib.patch
-deleted file mode 100644
-index cb280d028b52..000000000000
---- a/pkgs/development/compilers/ats2/install-postiats-contrib.patch
-+++ /dev/null
-@@ -1,19 +0,0 @@
--Install the parts of the contrib that have been moved to Postiats.
--diff -Naur ATS2-Postiats-0.3.0-upstream/Makefile_dist ATS2-Postiats-0.3.0/Makefile_dist
----- ATS2-Postiats-0.3.0-upstream/Makefile_dist	2017-01-20 10:23:54.000000000 -0400
--+++ ATS2-Postiats-0.3.0/Makefile_dist	2017-01-21 13:14:27.614723335 -0400
--@@ -124,12 +124,12 @@
--   cd "$(abs_top_srcdir)" && \
--   $(MKDIR_P) $(PATSLIBHOME2)/bin && \
--   if [ ! -d $(bindir2) ] ; then $(MKDIR_P) $(bindir2) ; fi && \
---  for x in share ccomp prelude libc libats ; do \
--+  for x in share ccomp prelude libc libats contrib atscntrb ; do \
--     find "$$x" -type d -exec $(MKDIR_P) $(PATSLIBHOME2)/\{} \; -print; \
--   done
-- 
-- install_files_0: install_dirs ; \
---  for x in share ccomp/runtime prelude libc libats ; do \
--+  for x in share ccomp/runtime prelude libc libats contrib atscntrb ; do \
--     cd "$(abs_top_srcdir)" && \
--     $(INSTALL) -d $(PATSLIBHOME2)/"$$x" && \
--     find "$$x" -type l -exec cp -d \{} $(PATSLIBHOME2)/\{} \; -print && \
+I'm on the latest nixos-unstable from nixpkgs.
+
+### Steps to reproduce
+So I have this Vagrantfile (that I can't share and haven't had time to write a simpler one to be able to share) but it begins with `require 'ffi'` and then there's a bunch of ruby to describe this host.
+
+I have enabled vbox and installed relevant packages like this:
+```
+virtualisation.virtualbox.host.enable = true;
+users.extraUsers.etu.extraGroups = [ "vboxusers" ];
+environment.systemPackages = with pkgs; [
+  chefdk
+  vagrant
+];
+```
+
+And when I run `vagrant up` in the directory with the `Vagrantfile` I get the following message:
+```
+Ignoring ffi-1.9.18 because its extensions are not built.  Try: gem pristine ffi --version 1.9.18
+Ignoring unf_ext-0.0.7.4 because its extensions are not built.  Try: gem pristine unf_ext --version 0.0.7.4
+Ignoring wdm-0.1.1 because its extensions are not built.  Try: gem pristine wdm --version 0.1.1
+There was an error loading a Vagrantfile. The file being loaded
+and the error message are shown below. This is usually caused by
+a syntax error.
+
+Path: /home/etu/tvnu/dev-environment/php7-dev-vm/Vagrantfile
+Line number: 0
+Message: LoadError: libruby.so.2.4: cannot open shared object file: No such file or directory - 
+/nix/store/387j97vb4l7ixac342zwl55mwg00s58p-vagrant-2.0.1/opt/vagrant/embedded/gems/gems/ffi-1.9.18/lib/ffi_c.so
+```
+
+The warnings (Ignoring ffi, unf_ext, wdm) doesn't seem to be an error in itself looking at this: https://github.com/NixOS/nixpkgs/issues/25640, so this might as well be related: https://github.com/NixOS/nixpkgs/pull/30094
+
+ldd seems to think that two libs are missing at least.
+```
+$ ldd /nix/store/387j97vb4l7ixac342zwl55mwg00s58p-vagrant-2.0.1/opt/vagrant/embedded/gems/gems/ffi-1.9.18/lib/ffi_c.so
+        linux-vdso.so.1 (0x00007ffcaa30c000)
+        libruby.so.2.4 => not found
+        libffi.so.6 => not found
+        libpthread.so.0 => /nix/store/mjx71lmnlf4psm9942djjcd8b56hyk8b-glibc-2.26-75/lib/libpthread.so.0 (0x00007f0508488000)
+        librt.so.1 => /nix/store/mjx71lmnlf4psm9942djjcd8b56hyk8b-glibc-2.26-75/lib/librt.so.1 (0x00007f0508280000)
+        libdl.so.2 => /nix/store/mjx71lmnlf4psm9942djjcd8b56hyk8b-glibc-2.26-75/lib/libdl.so.2 (0x00007f050807c000)
+        libcrypt.so.1 => /nix/store/mjx71lmnlf4psm9942djjcd8b56hyk8b-glibc-2.26-75/lib/libcrypt.so.1 (0x00007f0507e44000)
+        libm.so.6 => /nix/store/mjx71lmnlf4psm9942djjcd8b56hyk8b-glibc-2.26-75/lib/libm.so.6 (0x00007f0507af8000)
+        libc.so.6 => /nix/store/mjx71lmnlf4psm9942djjcd8b56hyk8b-glibc-2.26-75/lib/libc.so.6 (0x00007f0507745000)
+        /nix/store/mjx71lmnlf4psm9942djjcd8b56hyk8b-glibc-2.26-75/lib64/ld-linux-x86-64.so.2 (0x00007f05088c8000)
+```
+
+And if I look around in that package for the libs:
+```
+$ ls -l /nix/store/387j97vb4l7ixac342zwl55mwg00s58p-vagrant-2.0.1/opt/vagrant/embedded/lib/
+total 28
+lrwxrwxrwx 1 root root 72 Jan  1  1970 libffi.so.6 -> /nix/store/506gd9a9sijwi2ga2fjh12vwp39f3dsw-libffi-3.2.1/lib/libffi.so.6
+lrwxrwxrwx 1 root root 69 Jan  1  1970 libruby.so -> /nix/store/6gm9lm7f2ingqiw0gnhwwngw444y4yxi-ruby-2.3.5/lib/libruby.so
+lrwxrwxrwx 1 root root 73 Jan  1  1970 libruby.so.2.3 -> /nix/store/6gm9lm7f2ingqiw0gnhwwngw444y4yxi-ruby-2.3.5/lib/libruby.so.2.3
+lrwxrwxrwx 1 root root 75 Jan  1  1970 libruby.so.2.3.0 -> /nix/store/6gm9lm7f2ingqiw0gnhwwngw444y4yxi-ruby-2.3.5/lib/libruby.so.2.3.0
+lrwxrwxrwx 1 root root 75 Jan  1  1970 libruby-static.a -> /nix/store/6gm9lm7f2ingqiw0gnhwwngw444y4yxi-ruby-2.3.5/lib/libruby-static.a
+lrwxrwxrwx 1 root root 68 Jan  1  1970 pkgconfig -> /nix/store/6gm9lm7f2ingqiw0gnhwwngw444y4yxi-ruby-2.3.5/lib/pkgconfig
+lrwxrwxrwx 1 root root 63 Jan  1  1970 ruby -> /nix/store/6gm9lm7f2ingqiw0gnhwwngw444y4yxi-ruby-2.3.5/lib/ruby
+```
+
+It seems like the `libruby` expected is the wrong version, the `libffi` isn't though.
+
+Funny things with the dates on my files in nix-store, should it be like that?
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.13.12, NixOS, 18.03.git.a2bebdd6ced (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-18.03pre120398.aeff3080d0"`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+
+On commit `4cbbecc85dbc5a040f2e4111093d30337718996a` on `nixos-unstable`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32190
