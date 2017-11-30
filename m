@@ -1,13 +1,13 @@
-From: "boxofrox" <boxofrox@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Thu, 30 Nov 2017 00:06:44 +0000
-Message-ID: <31150.rc153953308@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2017 00:49:19 +0000
+Message-ID: <31150.rc153959451@nixpkgs.nixlore.dev>
 In-Reply-To: <31150.rc153935344@nixpkgs.nixlore.dev>
 References: <31150@nixpkgs.nixlore.dev> <31150.rc153935344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r153953308
-X-GitHub-Login: boxofrox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r153959451
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +         build_bin ${crateName} src/main.rs
 > +      fi
 
-FYI, cargo doesn't always build `bin/*.rs`.  https://github.com/rust-lang/cargo/issues/4013
+This is a nightmare. How do we handle this? Without good multiple-binary support, this patchset feels not useful.
