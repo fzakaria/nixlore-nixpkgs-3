@@ -1,37 +1,33 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpress: 4.9 -> 4.9.1
-Date: Thu, 30 Nov 2017 19:01:59 +0000
-Message-ID: <32213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpress: 4.9 -> 4.9.1
+Date: Thu, 30 Nov 2017 19:02:00 +0000
+Message-ID: <32213.patch.8eccb7d2c740@nixpkgs.nixlore.dev>
+In-Reply-To: <32213@nixpkgs.nixlore.dev>
+References: <32213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32213/commits/8eccb7d2c740b14a38c05f3993c5c7d96eb5b1a0
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New security and maintenance release is available.
-
-https://codex.wordpress.org/Version_4.9.1
-
-/cc @basvandijk
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32213
-base-commit: cc1d7a358f57cade8e143f306fe4b480cc6646bb
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index d8dde97a0969..57254713f4b0 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -2,8 +2,8 @@
+ { fetchFromGitHub, lib } : fetchFromGitHub {
+   owner = "WordPress";
+   repo = "WordPress";
+-  rev = "4.9";
+-  sha256 = "1qffh413k8c1mf3jj9hys3a7y1qfjcg2w96w4c9x3ida3lchg7ln";
++  rev = "4.9.1";
++  sha256 = "0d931mv6wbgnc7f15nisnn5al0ffi19zya2iwdzw98s4klpaq955";
+   meta = {
+     homepage = https://wordpress.org;
+     description = "WordPress is open source software you can use to create a beautiful website, blog, or app.";
