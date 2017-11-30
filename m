@@ -1,60 +1,45 @@
 From: "Ilya Kolpakov" <ilya.kolpakov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] pythonPackages.inflection: use fetchpypi, run tests (0.3.1)
-Date: Thu, 30 Nov 2017 13:03:26 +0000
-Message-ID: <32202.patch.fde83078469f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] pythonPackages.quandl: comment on why gitihub and not pypi (3.2.1)
+Date: Thu, 30 Nov 2017 13:03:27 +0000
+Message-ID: <32202.patch.5551af487ff9@nixpkgs.nixlore.dev>
 In-Reply-To: <32202@nixpkgs.nixlore.dev>
 References: <32202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32202/commits/fde83078469f404e71a00635df841c7c3679bb76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32202/commits/5551af487ff9581bedf3079ac6ac5ce8245b8572
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/inflection/default.nix     | 30 ++++++++++---------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/quandl/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/inflection/default.nix b/pkgs/development/python-modules/inflection/default.nix
-index f4b7a1f0fc78..bccf49c56adf 100644
---- a/pkgs/development/python-modules/inflection/default.nix
-+++ b/pkgs/development/python-modules/inflection/default.nix
-@@ -1,21 +1,23 @@
--{ lib, fetchurl, buildPythonPackage, pytest } :
-+{ lib, fetchPypi, buildPythonPackage, pytest } :
+diff --git a/pkgs/development/python-modules/quandl/default.nix b/pkgs/development/python-modules/quandl/default.nix
+index 0184d25e31b0..e85e9c4e0f8c 100644
+--- a/pkgs/development/python-modules/quandl/default.nix
++++ b/pkgs/development/python-modules/quandl/default.nix
+@@ -8,18 +8,16 @@
+   pyOpenSSL ? null, ndg-httpsclient ? null, pyasn1 ? null
+ }:
  
- buildPythonPackage rec {
--   version = "0.3.1";
--   name = "inflection-${version}";
-+  pname = "inflection";
-+  version = "0.3.1";
+-let
++buildPythonPackage rec {
++  pname = "quandl";
+   version = "3.2.1";
+   sha256 = "0vc0pzs2px9yaqkqcmd2m1b2bq1iils8fs0xbl0989hjq791a4jr";
  
--   src = fetchurl {
--     url= "mirror://pypi/i/inflection/${name}.tar.gz";
--     sha256 = "1jhnxgnw8y3mbzjssixh6qkc7a3afc4fygajhqrqalnilyvpzshq";
--   };
-+  src = fetchPypi {
-+   inherit pname version;
-+   sha256 = "1jhnxgnw8y3mbzjssixh6qkc7a3afc4fygajhqrqalnilyvpzshq";
-+  };
+-in buildPythonPackage rec {
+-  pname = "quandl";
+-  inherit version;
+-
+   patches = [ ./allow-requests-v2.18.patch ];
  
--   propagatedBuildInputs = [ pytest ];
-+  checkInputs = [ pytest ];
-+  # Suppress overly verbose output if tests run successfully
-+  checkPhase = ''pytest >/dev/null || pytest'';
- 
--   meta = {
--     homepage = https://github.com/jpvanhal/inflection;
--     description = "A port of Ruby on Rails inflector to Python";
--     maintainers = with lib.maintainers; [ NikolaMandic ilya-kolpakov ];
--     license = lib.licenses.mit;
--   };
-+  meta = {
-+   homepage = https://github.com/jpvanhal/inflection;
-+   description = "A port of Ruby on Rails inflector to Python";
-+   maintainers = with lib.maintainers; [ NikolaMandic ilya-kolpakov ];
-+   license = lib.licenses.mit;
-+  };
- }
- 
++  # Tests do not work with fetchPypi
+   src = fetchFromGitHub {
+-    owner = "quandl";
++    owner = pname;
+     repo = "quandl-python";
+     rev = "refs/tags/v${version}";
+     inherit sha256;
