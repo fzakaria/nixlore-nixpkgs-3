@@ -1,40 +1,33 @@
-From: "Michal Rus" <m@michalrus.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_hubstaff:_1.2.14_=E2=86=92_1.2.15?=
-Date: Thu, 30 Nov 2017 18:39:18 +0000
-Message-ID: <32211.patch.015c0fc9af42@nixpkgs.nixlore.dev>
-In-Reply-To: <32211@nixpkgs.nixlore.dev>
-References: <32211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Nat port forwarding ranges
+Date: Thu, 30 Nov 2017 18:42:02 +0000
+Message-ID: <32212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32211/commits/015c0fc9af429c5f1b81643f2c9232e020ddb4a7
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32212
+X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hubstaff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/hubstaff/default.nix b/pkgs/applications/misc/hubstaff/default.nix
-index bdbde47a33a0..6c3f317707d9 100644
---- a/pkgs/applications/misc/hubstaff/default.nix
-+++ b/pkgs/applications/misc/hubstaff/default.nix
-@@ -4,7 +4,7 @@
- 
- let
- 
--  version = "1.2.14-36df5e3";
-+  version = "1.2.15-590e8bc";
- 
-   rpath = stdenv.lib.makeLibraryPath
-     [ libX11 zlib libSM libICE libXext freetype libXrender fontconfig libXft
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/${version}/Hubstaff-${version}.sh";
--    sha256 = "0yzhxk9zppj94llnf8naa6ca61f7c8jaj6b1m25zffnnz37m1sdb";
-+    sha256 = "142q8xvwn5gdmpv5x25py2lindr74jqncf8vvw22yb9nj5aqqsi6";
-   };
- 
-   nativeBuildInputs = [ unzip makeWrapper ];
+Adds the ability to forward ranges of ports using the existing NAT port forwarding infrastructure.  Previously, only integers were allowed, which specified individual ports.  This change allows strings to be specified, which are in iptables format, i.e. "_start_:_end_".  Documentation is added to explain this use case to the user.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32212
+base-commit: 7d27f25582b70b8d74100a5df8d7ba8e869cad24
