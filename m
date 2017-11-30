@@ -1,45 +1,34 @@
-From: "Ilya Kolpakov" <ilya.kolpakov@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] pythonPackages.quandl: comment on why gitihub and not pypi (3.2.1)
-Date: Thu, 30 Nov 2017 13:03:27 +0000
-Message-ID: <32202.patch.5551af487ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <32202@nixpkgs.nixlore.dev>
-References: <32202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xserver: Move the keyboard configuration to 00-keyboard.conf
+Date: Thu, 30 Nov 2017 13:14:37 +0000
+Message-ID: <32203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32202/commits/5551af487ff9581bedf3079ac6ac5ce8245b8572
-X-GitHub-Login: 1pakch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32203
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quandl/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+###### Motivation for this change
+https://github.com/systemd/systemd/blob/67eb5b380a7b7eed82f658190bff4ca2d83e9abe/src/locale/keymap-util.c#L171-L206
 
-diff --git a/pkgs/development/python-modules/quandl/default.nix b/pkgs/development/python-modules/quandl/default.nix
-index 0184d25e31b0..e85e9c4e0f8c 100644
---- a/pkgs/development/python-modules/quandl/default.nix
-+++ b/pkgs/development/python-modules/quandl/default.nix
-@@ -8,18 +8,16 @@
-   pyOpenSSL ? null, ndg-httpsclient ? null, pyasn1 ? null
- }:
- 
--let
-+buildPythonPackage rec {
-+  pname = "quandl";
-   version = "3.2.1";
-   sha256 = "0vc0pzs2px9yaqkqcmd2m1b2bq1iils8fs0xbl0989hjq791a4jr";
- 
--in buildPythonPackage rec {
--  pname = "quandl";
--  inherit version;
--
-   patches = [ ./allow-requests-v2.18.patch ];
- 
-+  # Tests do not work with fetchPypi
-   src = fetchFromGitHub {
--    owner = "quandl";
-+    owner = pname;
-     repo = "quandl-python";
-     rev = "refs/tags/v${version}";
-     inherit sha256;
+Closes: #29959, #14318
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32203
+base-commit: 8bc0bf6785797e01b8c91d5201950b870b87c921
