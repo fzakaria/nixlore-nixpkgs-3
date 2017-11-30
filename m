@@ -1,27 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Store secrets in files rather than the store
-Date: Thu, 30 Nov 2017 10:15:45 +0000
-Message-ID: <31358.rc154033727@nixpkgs.nixlore.dev>
-In-Reply-To: <31358.rc149505917@nixpkgs.nixlore.dev>
-References: <31358@nixpkgs.nixlore.dev> <31358.rc149505917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Thu, 30 Nov 2017 12:31:10 +0000
+Message-ID: <31150.rc154062018@nixpkgs.nixlore.dev>
+In-Reply-To: <31150.rc153935344@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev> <31150.rc153935344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r154033727
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r154062018
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -598,21 +591,33 @@ in {
+> diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
+> @@ -0,0 +1,373 @@
 > [...]
->          ln -fs ${pkgs.writeText "config.yml" gitlabShellYml} "$GITLAB_SHELL_CONFIG_PATH"
->          ln -fs ${cfg.packages.gitlab-shell}/hooks "$GITLAB_SHELL_HOOKS_PATH"
->          ${cfg.packages.gitlab-shell}/bin/install
->  
->          if [ "${cfg.databaseHost}" = "127.0.0.1" ]; then
->            if ! test -e "${cfg.statePath}/db-created"; then
-> -            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.databasePassword}'"
-> +            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '$DBPASSWORD'"
+> +      echo "${crateBin}" | sed -n 1'p' | tr ',' '\n' | while read BIN; do
+> +         if [ ! -z "$BIN" ]; then
+> +           build_bin $BIN
+> +         fi
+> +      done
+> +      if [[ (-z "${crateBin}") && (-e src/main.rs) ]]; then
+> +         build_bin ${crateName} src/main.rs
+> +      fi
 
-LGTM!
+@boxofrox yes, you are right, we do the same as cargo and skip building `main.rs` and `bin/*.rs` in the presents of `[[bin]]` section.
