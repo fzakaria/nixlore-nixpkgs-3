@@ -1,37 +1,33 @@
-From: "Aaron Bull Schaefer" <aaron@elasticdog.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible: 2.4.1.0 -> 2.4.2.0
-Date: Thu, 30 Nov 2017 17:03:11 +0000
-Message-ID: <32209.patch.6636f3bc25c1@nixpkgs.nixlore.dev>
-In-Reply-To: <32209@nixpkgs.nixlore.dev>
-References: <32209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wrapGAppsHook: use it for some more packages
+Date: Thu, 30 Nov 2017 18:02:43 +0000
+Message-ID: <32210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32209/commits/6636f3bc25c1d8546f179f8802bd0188a0862641
-X-GitHub-Login: elasticdog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32210
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ansible/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/ansible/2.4.nix b/pkgs/tools/admin/ansible/2.4.nix
-index 80bd33bc7769..9c8df647e593 100644
---- a/pkgs/tools/admin/ansible/2.4.nix
-+++ b/pkgs/tools/admin/ansible/2.4.nix
-@@ -6,12 +6,12 @@
- 
- pythonPackages.buildPythonPackage rec {
-   pname = "ansible";
--  version = "2.4.1.0";
-+  version = "2.4.2.0";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "http://releases.ansible.com/ansible/${name}.tar.gz";
--    sha256 = "0spv0kjaicwss4q52s727b6grdizcxpa0bbsfg26pgf5kjrayqfs";
-+    sha256 = "0n3n9py4s3aykiii31xq8g4wmd6693jvby0424pjrg0bna01apri";
-   };
- 
-   prePatch = ''
+For https://github.com/NixOS/nixpkgs/issues/31293#issuecomment-344533496 after https://github.com/NixOS/nixpkgs/pull/31891
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32210
+base-commit: d95cc52d1497c88218d8b34d5db04785f5a70fe9
