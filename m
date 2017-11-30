@@ -1,12 +1,12 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gitlab: Store secrets in files rather than the store
-Date: Thu, 30 Nov 2017 09:14:31 +0000
-Message-ID: <31358.rc154019206@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2017 09:15:03 +0000
+Message-ID: <31358.rc154019313@nixpkgs.nixlore.dev>
 In-Reply-To: <31358.rc149505917@nixpkgs.nixlore.dev>
 References: <31358@nixpkgs.nixlore.dev> <31358.rc149505917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r154019206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r154019313
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.databasePassword}'"
 > +            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '$DBPASSWORD'"
 
-Would assigning the query to a variable and echo-piping it to psql leak the password? I feel sort of bad relying on tab-indentation in the heredoc.
+Ah, I guess that has the same problem that @dhess pointed out.
