@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmanage: init at 10.0.2 & deprecate postage
-Date: Thu, 30 Nov 2017 19:29:27 +0000
-Message-ID: <32006.merged.1512070167@nixpkgs.nixlore.dev>
-In-Reply-To: <32006@nixpkgs.nixlore.dev>
-References: <32006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lumina: 1.3.0 -> 1.4.0-p1
+Date: Thu, 30 Nov 2017 21:48:24 +0000
+Message-ID: <32013.merged.1512078504@nixpkgs.nixlore.dev>
+In-Reply-To: <32013@nixpkgs.nixlore.dev>
+References: <32013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32006
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32013
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as f4f12c325cd02aa0842e45d1505dcb2d86f7c156.
+Merged into master as ef8933233b954a28ce8981ec831713cc7a0afc6d.
