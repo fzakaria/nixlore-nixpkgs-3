@@ -1,40 +1,60 @@
 From: "Ilya Kolpakov" <ilya.kolpakov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] pythonPackages.jsondate: in sorted order in python-packages
-Date: Thu, 30 Nov 2017 13:03:25 +0000
-Message-ID: <32202.patch.cf62c0e88421@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] pythonPackages.inflection: use fetchpypi, run tests (0.3.1)
+Date: Thu, 30 Nov 2017 13:03:26 +0000
+Message-ID: <32202.patch.fde83078469f@nixpkgs.nixlore.dev>
 In-Reply-To: <32202@nixpkgs.nixlore.dev>
 References: <32202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32202/commits/cf62c0e88421bf94d95517ad39576ff080210fc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32202/commits/fde83078469f404e71a00635df841c7c3679bb76
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/inflection/default.nix     | 30 ++++++++++---------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2b33f7def95b..a23eada7f424 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10046,6 +10046,8 @@ in {
-     inherit (self) systemd pytest;
-   };
+diff --git a/pkgs/development/python-modules/inflection/default.nix b/pkgs/development/python-modules/inflection/default.nix
+index f4b7a1f0fc78..bccf49c56adf 100644
+--- a/pkgs/development/python-modules/inflection/default.nix
++++ b/pkgs/development/python-modules/inflection/default.nix
+@@ -1,21 +1,23 @@
+-{ lib, fetchurl, buildPythonPackage, pytest } :
++{ lib, fetchPypi, buildPythonPackage, pytest } :
  
-+  jsondate = callPackage ../development/python-modules/jsondate { };
-+
-   jsonnet = buildPythonPackage {
-     inherit (pkgs.jsonnet) name src;
-     # Python 3 is not yet supported https://github.com/google/jsonnet/pull/335
-@@ -24413,8 +24415,6 @@ EOF
+ buildPythonPackage rec {
+-   version = "0.3.1";
+-   name = "inflection-${version}";
++  pname = "inflection";
++  version = "0.3.1";
  
-   ephem = callPackage ../development/python-modules/ephem { };
+-   src = fetchurl {
+-     url= "mirror://pypi/i/inflection/${name}.tar.gz";
+-     sha256 = "1jhnxgnw8y3mbzjssixh6qkc7a3afc4fygajhqrqalnilyvpzshq";
+-   };
++  src = fetchPypi {
++   inherit pname version;
++   sha256 = "1jhnxgnw8y3mbzjssixh6qkc7a3afc4fygajhqrqalnilyvpzshq";
++  };
  
--  jsondate = callPackage ../development/python-modules/jsondate { };
--
- });
+-   propagatedBuildInputs = [ pytest ];
++  checkInputs = [ pytest ];
++  # Suppress overly verbose output if tests run successfully
++  checkPhase = ''pytest >/dev/null || pytest'';
  
- in fix' (extends overrides packages)
+-   meta = {
+-     homepage = https://github.com/jpvanhal/inflection;
+-     description = "A port of Ruby on Rails inflector to Python";
+-     maintainers = with lib.maintainers; [ NikolaMandic ilya-kolpakov ];
+-     license = lib.licenses.mit;
+-   };
++  meta = {
++   homepage = https://github.com/jpvanhal/inflection;
++   description = "A port of Ruby on Rails inflector to Python";
++   maintainers = with lib.maintainers; [ NikolaMandic ilya-kolpakov ];
++   license = lib.licenses.mit;
++  };
+ }
+ 
