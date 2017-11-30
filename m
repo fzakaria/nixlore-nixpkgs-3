@@ -1,53 +1,129 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] transmission_gtk: use wrapGAppsHook
-Date: Thu, 30 Nov 2017 18:02:44 +0000
-Message-ID: <32210.patch.0c402c605699@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libreoffice: use wrapGAppsHook
+Date: Thu, 30 Nov 2017 18:02:45 +0000
+Message-ID: <32210.patch.f423efb7f538@nixpkgs.nixlore.dev>
 In-Reply-To: <32210@nixpkgs.nixlore.dev>
 References: <32210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32210/commits/0c402c605699bd95cd1093d12616c1e52108cd0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32210/commits/f423efb7f5388424d47d56e255bd3ef609530157
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/p2p/transmission/default.nix           | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/applications/office/libreoffice/default.nix | 11 ++++-------
+ pkgs/applications/office/libreoffice/still.nix   | 11 ++++-------
+ pkgs/top-level/all-packages.nix                  |  4 ++--
+ 3 files changed, 10 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
-index 9b448f86736d..d2bbef7f581f 100644
---- a/pkgs/applications/networking/p2p/transmission/default.nix
-+++ b/pkgs/applications/networking/p2p/transmission/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, intltool, file, makeWrapper
-+{ stdenv, fetchurl, pkgconfig, intltool, file, wrapGAppsHook
- , openssl, curl, libevent, inotify-tools, systemd, zlib
- , enableGTK3 ? false, gtk3
- , enableSystemd ? stdenv.isLinux
-@@ -20,9 +20,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0pykmhi7pdmzq47glbj8i2im6iarp4wnj4l1pyvsrnba61f0939s";
-   };
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 830ae68fd1b9..cd59f78b6c67 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -11,7 +11,7 @@
+ , fontsConf, pkgconfig, libzip, bluez5, libtool, maven
+ , libatomic_ops, graphite2, harfbuzz, libodfgen, libzmf
+ , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
+-, gdb, commonsLogging, librdf_rasqal, makeWrapper, gsettings_desktop_schemas
++, gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
+ , defaultIconTheme, glib, ncurses, xmlsec, epoxy, gpgme
+ , langs ? [ "en-US" "en-GB" "ca" "ru" "eo" "fr" "nl" "de" "sl" "pl" "hu" "it" ]
+ , withHelp ? true
+@@ -166,10 +166,6 @@ in stdenv.mkDerivation rec {
  
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig ]
-+    ++ optionals enableGTK3 [ wrapGAppsHook ];
-   buildInputs = [ intltool file openssl curl libevent zlib ]
--    ++ optionals enableGTK3 [ gtk3 makeWrapper ]
-+    ++ optionals enableGTK3 [ gtk3 ]
-     ++ optionals enableSystemd [ systemd ]
-     ++ optionals stdenv.isLinux [ inotify-tools ];
+     for a in sbase scalc sdraw smath swriter simpress soffice; do
+       ln -s $out/lib/libreoffice/program/$a $out/bin/$a
+-      wrapProgram "$out/bin/$a" \
+-         --prefix XDG_DATA_DIRS : \
+-         "$out/share:$GSETTINGS_SCHEMAS_PATH" \
+-         ;
+     done
  
-@@ -41,10 +42,8 @@ stdenv.mkDerivation rec {
-     ++ optional enableSystemd "--with-systemd-daemon"
-     ++ optional enableGTK3 "--with-gtk";
+     ln -s $out/bin/soffice $out/bin/libreoffice
+@@ -252,16 +248,17 @@ in stdenv.mkDerivation rec {
+       libmspack librdf_redland librsvg libsndfile libvisio libwpd libwpg libX11
+       libXaw libXext libXi libXinerama libxml2 libxslt libXtst
+       libXdmcp libpthreadstubs mesa mythes gst_all_1.gstreamer
+-      gst_all_1.gst-plugins-base gsettings_desktop_schemas glib
++      gst_all_1.gst-plugins-base glib
+       neon nspr nss openldap openssl ORBit2 pam perl pkgconfig poppler
+       python3 sablotron sane-backends unzip vigra which zip zlib
+       mdds bluez5 glibc libcmis libwps libabw libzmf libtool
+       libxshmfence libatomic_ops graphite2 harfbuzz gpgme
+       librevenge libe-book libmwaw glm glew ncurses xmlsec epoxy
+-      libodfgen CoinMP librdf_rasqal defaultIconTheme makeWrapper
++      libodfgen CoinMP librdf_rasqal defaultIconTheme
+       gdb
+     ]
+     ++ lib.optional kdeIntegration kdelibs4;
++  nativeBuildInputs = [ wrapGAppsHook ];
  
--  preFixup = optionalString enableGTK3 /* gsettings schemas for file dialogues */ ''
-+  preFixup = optionalString enableGTK3 ''
-     rm "$out/share/icons/hicolor/icon-theme.cache"
--    wrapProgram "$out/bin/transmission-gtk" \
--      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-   '';
+   passthru = {
+     inherit srcs;
+diff --git a/pkgs/applications/office/libreoffice/still.nix b/pkgs/applications/office/libreoffice/still.nix
+index a3991b8b35c1..42d8abf49bdb 100644
+--- a/pkgs/applications/office/libreoffice/still.nix
++++ b/pkgs/applications/office/libreoffice/still.nix
+@@ -11,7 +11,7 @@
+ , fontsConf, pkgconfig, libzip, bluez5, libtool, maven
+ , libatomic_ops, graphite2, harfbuzz, libodfgen
+ , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
+-, gdb, commonsLogging, librdf_rasqal, makeWrapper, gsettings_desktop_schemas
++, gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
+ , defaultIconTheme, glib, ncurses
+ , langs ? [ "en-US" "en-GB" "ca" "ru" "eo" "fr" "nl" "de" "sl" "pl" "hu" "it" ]
+ , withHelp ? true
+@@ -162,10 +162,6 @@ in stdenv.mkDerivation rec {
  
-   NIX_LDFLAGS = optionalString stdenv.isDarwin "-framework CoreFoundation";
+     for a in sbase scalc sdraw smath swriter simpress soffice; do
+       ln -s $out/lib/libreoffice/program/$a $out/bin/$a
+-      wrapProgram "$out/bin/$a" \
+-         --prefix XDG_DATA_DIRS : \
+-         "$out/share:$GSETTINGS_SCHEMAS_PATH" \
+-         ;
+     done
+ 
+     ln -s $out/bin/soffice $out/bin/libreoffice
+@@ -247,15 +243,16 @@ in stdenv.mkDerivation rec {
+       libmspack librdf_redland librsvg libsndfile libvisio libwpd libwpg libX11
+       libXaw libXext libXi libXinerama libxml2 libxslt libXtst
+       libXdmcp libpthreadstubs mesa mythes gst_all_1.gstreamer
+-      gst_all_1.gst-plugins-base gsettings_desktop_schemas glib
++      gst_all_1.gst-plugins-base glib
+       neon nspr nss openldap openssl ORBit2 pam perl pkgconfig poppler
+       python3 sablotron sane-backends unzip vigra which zip zlib
+       mdds bluez5 glibc libcmis libwps libabw libzmf
+       libxshmfence libatomic_ops graphite2 harfbuzz
+       librevenge libe-book libmwaw glm glew ncurses
+-      libodfgen CoinMP librdf_rasqal defaultIconTheme makeWrapper
++      libodfgen CoinMP librdf_rasqal defaultIconTheme
+     ]
+     ++ lib.optional kdeIntegration kdelibs4;
++  nativeBuildInputs = [ wrapGAppsHook ];
+ 
+   passthru = {
+     inherit srcs;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1c1cb526370..691c79b2aeda 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15555,7 +15555,7 @@ with pkgs;
+   libreoffice-fresh = lowPrio (callPackage ../applications/office/libreoffice {
+     inherit (perlPackages) ArchiveZip CompressZlib;
+     inherit (gnome2) GConf ORBit2 gnome_vfs;
+-    inherit (gnome3) gsettings_desktop_schemas defaultIconTheme;
++    inherit (gnome3) defaultIconTheme;
+     zip = zip.override { enableNLS = false; };
+     bluez5 = bluez5_28;
+     fontsConf = makeFontsConf {
+@@ -15575,7 +15575,7 @@ with pkgs;
+   libreoffice-still = lowPrio (callPackage ../applications/office/libreoffice/still.nix {
+     inherit (perlPackages) ArchiveZip CompressZlib;
+     inherit (gnome2) GConf ORBit2 gnome_vfs;
+-    inherit (gnome3) gsettings_desktop_schemas defaultIconTheme;
++    inherit (gnome3) defaultIconTheme;
+     zip = zip.override { enableNLS = false; };
+     #glm = glm_0954;
+     bluez5 = bluez5_28;
