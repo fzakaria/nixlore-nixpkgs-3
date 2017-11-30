@@ -1,33 +1,19 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "sg2002" <sg2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress: 4.7.6 -> 4.7.8
-Date: Thu, 30 Nov 2017 19:18:38 +0000
-Message-ID: <32214.patch.041bbd38b87e@nixpkgs.nixlore.dev>
-In-Reply-To: <32214@nixpkgs.nixlore.dev>
-References: <32214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix/lm sensors sensord
+Date: Thu, 30 Nov 2017 20:00:21 +0000
+Message-ID: <32172.c348303448@nixpkgs.nixlore.dev>
+In-Reply-To: <32172@nixpkgs.nixlore.dev>
+References: <32172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32214/commits/041bbd38b87e51f28f771bc6ad2c50cdc61e9410
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32172#issuecomment-348303448
+X-GitHub-Login: sg2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I created this pull request like this [following the manual](https://nixos.org/nixpkgs/manual/#idm140737317448128). While it never explicitly states that you should create branches based on your local version, it kind of implies it due to suggestion of doing that. I guess I should open a documentation issue, so that manual would explicitly recommend rebasing to master before opening a pull request.
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index 1b329cf012d0..869527cde14a 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -2,8 +2,8 @@
- { fetchFromGitHub, lib } : fetchFromGitHub {
-   owner = "WordPress";
-   repo = "WordPress";
--  rev = "4.7.6";
--  sha256 = "0da44nqb6ny0r2z9m93zvigxzjz1k1ggxfc1320yy3f77ini82jr";
-+  rev = "4.7.8";
-+  sha256 = "1fm82xba6scmivjds8jplr31z6xd5n456kjdl50l87rps0anqjbm";
-   meta = {
-     homepage = https://wordpress.org;
-     description = "WordPress is open source software you can use to create a beautiful website, blog, or app.";
+**UPD:** I'm completely wrong on this, manual actually suggests rebasing to master.
+
+I'll rebase this.
