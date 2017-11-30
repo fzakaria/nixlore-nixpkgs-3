@@ -1,17 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix/lm sensors sensord
-Date: Thu, 30 Nov 2017 10:39:50 +0000
-Message-ID: <32172.c348150313@nixpkgs.nixlore.dev>
-In-Reply-To: <32172@nixpkgs.nixlore.dev>
-References: <32172@nixpkgs.nixlore.dev>
+Subject: Re: Gnome: Keyboard layout issues since 3.26
+Date: Thu, 30 Nov 2017 10:46:55 +0000
+Message-ID: <32195.c348152116@nixpkgs.nixlore.dev>
+In-Reply-To: <32195@nixpkgs.nixlore.dev>
+References: <32195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32172#issuecomment-348150313
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32195#issuecomment-348152116
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The release-17.09 branch is only supposed to receive bug fixes and security updates. Even when it's a fix it's usually better to get it merged into master first and then cherry-picked onto the release-17.09 branch by one of the maintainers.
-
-If you can rebase your change on top of master, the rest is looking good.
+We are using libinput for handling keyboard events (https://github.com/NixOS/nixpkgs/pull/31995) and it does not like `Option "XkbRules" "base"`. You can remove the whole Xorg configuration block in https://github.com/etu/nixconfig/blob/deabec5bfd7210a8b3d607a16ed4874dc60025aa/profiles/desktop-gnome.nix#L14-L26, the GSettings override should be sufficient for both GNOME session and GDM thanks to #31683.
