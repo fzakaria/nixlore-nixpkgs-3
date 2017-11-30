@@ -1,38 +1,42 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keep Bitwig1 version as well
-Date: Thu, 30 Nov 2017 19:07:24 +0000
-Message-ID: <32206.c348288732@nixpkgs.nixlore.dev>
-In-Reply-To: <32206@nixpkgs.nixlore.dev>
-References: <32206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordpress: 4.7.6 -> 4.7.8
+Date: Thu, 30 Nov 2017 19:18:37 +0000
+Message-ID: <32214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32206#issuecomment-348288732
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32214
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See 579219db498b9d3a01d7f62ccd1005ba96803e04. I think we shouldn't distribute paid updates for proprietary software under the same attribute without a way to opt out (other than rollback), this heavily breaks reverse compatibility.
+###### Motivation for this change
 
-I think that `bitwig-studio` should point to the latest version, with `bitwig-studio1` and `bitwig-studio2` pointing to specific major versions.
+This is for release-17.09.
 
-Derivation for 2.x branch may override 1.x, since it has same dependencies and layout, the only difference is additional dependency on `ffmpeg`:
+New security and maintenance release is available for 4.7.x release series.
 
-```
-{ stdenv, fetchurl, bitwig-studio1, ffmpeg }:
+https://codex.wordpress.org/Version_4.7.7
+https://codex.wordpress.org/Version_4.7.8
 
-bitwig-studio1.overrideAttrs (super: rec {
-  name = "bitwig-studio-${version}";
-  version = "2.1.3";
+(somehow I missed 4.7.7 when doing previous package update :-()
 
-  src = fetchurl {
-    /* ... */
-  };
+/cc @basvandijk
 
-  buildInputs = super.buildInputs ++ [ ffmpeg ];
+###### Things done
 
-  binPath = stdenv.lib.makeBinPath [
-    ffmpeg xdg_utils zenity
-  ];
-})
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32214
+base-commit: ee428d49a7fd5036b735bf3b67efdbdeb7a08372
