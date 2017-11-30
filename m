@@ -1,27 +1,29 @@
-From: "boxofrox" <boxofrox@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Thu, 30 Nov 2017 16:53:02 +0000
-Message-ID: <31150.rc154135760@nixpkgs.nixlore.dev>
-In-Reply-To: <31150.rc153935344@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev> <31150.rc153935344@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2017 17:31:21 +0000
+Message-ID: <31150.rc154146690@nixpkgs.nixlore.dev>
+In-Reply-To: <31150.rc154070918@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev> <31150.rc154070918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r154135760
-X-GitHub-Login: boxofrox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r154146690
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
-> @@ -0,0 +1,373 @@
+> diff --git a/doc/languages-frameworks/rust.md b/doc/languages-frameworks/rust.md
+> @@ -57,6 +57,154 @@ checksum can be then take from the failed build.
 > [...]
-> +      echo "${crateBin}" | sed -n 1'p' | tr ',' '\n' | while read BIN; do
-> +         if [ ! -z "$BIN" ]; then
-> +           build_bin $BIN
-> +         fi
-> +      done
-> +      if [[ (-z "${crateBin}") && (-e src/main.rs) ]]; then
-> +         build_bin ${crateName} src/main.rs
-> +      fi
+> +`<nixpkgs/pkgs/build-support/rust/defaultCrateOverrides.nix>`.
+> +
+> +Starting from that file, one can add more overrides, to add features
+> +or build inputs, as follows:
+> +
+> +```
+> +let
+> +  defaultOverrides = callPackage <nixpkgs/pkgs/build-support/rust/defaultCrateOverrides.nix> {};
 
-Great.  And the tests I ran--disabling some and all `[[bin]]` sections--produced nix files that reflect this behavior when ran through `nix-build`.  This patch completes the imitation of cargo.  Cheers.
+This is already the case: https://github.com/NixOS/nixpkgs/pull/31150/files#diff-036410e9211b4336186fc613f7200b12R6224
+It is a package in the all-packages namespace.
+Just the documentation should be updated to use it instead of using `callPackage`.
