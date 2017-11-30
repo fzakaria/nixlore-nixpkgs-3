@@ -1,31 +1,27 @@
-From: "boxofrox" <boxofrox@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Thu, 30 Nov 2017 01:29:38 +0000
-Message-ID: <31150.rc153965047@nixpkgs.nixlore.dev>
-In-Reply-To: <31150.rc153935344@nixpkgs.nixlore.dev>
-References: <31150@nixpkgs.nixlore.dev> <31150.rc153935344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Store secrets in files rather than the store
+Date: Thu, 30 Nov 2017 03:18:20 +0000
+Message-ID: <31358.rc153977171@nixpkgs.nixlore.dev>
+In-Reply-To: <31358.rc149505917@nixpkgs.nixlore.dev>
+References: <31358@nixpkgs.nixlore.dev> <31358.rc149505917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r153965047
-X-GitHub-Login: boxofrox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31358#discussion_r153977171
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rust-utils.nix b/pkgs/build-support/rust/rust-utils.nix
-> @@ -0,0 +1,373 @@
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -598,21 +591,33 @@ in {
 > [...]
-> +      echo "${crateBin}" | sed -n 1'p' | tr ',' '\n' | while read BIN; do
-> +         if [ ! -z "$BIN" ]; then
-> +           build_bin $BIN
-> +         fi
-> +      done
-> +      if [[ (-z "${crateBin}") && (-e src/main.rs) ]]; then
-> +         build_bin ${crateName} src/main.rs
-> +      fi
+>          ln -fs ${pkgs.writeText "config.yml" gitlabShellYml} "$GITLAB_SHELL_CONFIG_PATH"
+>          ln -fs ${cfg.packages.gitlab-shell}/hooks "$GITLAB_SHELL_HOOKS_PATH"
+>          ${cfg.packages.gitlab-shell}/bin/install
+>  
+>          if [ "${cfg.databaseHost}" = "127.0.0.1" ]; then
+>            if ! test -e "${cfg.statePath}/db-created"; then
+> -            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '${cfg.databasePassword}'"
+> +            ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql postgres -c "CREATE ROLE ${cfg.databaseUsername} WITH LOGIN NOCREATEDB NOCREATEROLE ENCRYPTED PASSWORD '$DBPASSWORD'"
 
-To better illustrate my example, here's a gist \[[1](https://gist.github.com/boxofrox/59b0a7fe4cce97e9c5753aee50bd25d9)]  of the carnix output for my project.  Towards the bottom is a more condensed version with a layout of my project directory.  The `crateBin` looks as I'd expect.
-
-I'll run a few more tests and report back.
-
-\[1]: https://gist.github.com/boxofrox/59b0a7fe4cce97e9c5753aee50bd25d9
+`'$DBPASSWORD'` should not be passed on the `sudo` command line that creates the database, as it will show up in the output of `ps` if someone happens to run it at the right time. It would be better to write the `postgres` command into a file readable only by `root` and then `cat` that to `stdin`.
