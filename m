@@ -1,27 +1,27 @@
 From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qesteidutil: 3.12.5.1233 -> 3.12.10
-Date: Fri, 01 Dec 2017 17:31:41 +0000
-Message-ID: <32231.rc154402356@nixpkgs.nixlore.dev>
-In-Reply-To: <32231.rc154400624@nixpkgs.nixlore.dev>
-References: <32231@nixpkgs.nixlore.dev> <32231.rc154400624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: 5.9.1 -> 5.9.3
+Date: Fri, 01 Dec 2017 17:35:23 +0000
+Message-ID: <32100.rc154403098@nixpkgs.nixlore.dev>
+In-Reply-To: <32100.rc154395574@nixpkgs.nixlore.dev>
+References: <32100@nixpkgs.nixlore.dev> <32100.rc154395574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32231#discussion_r154402356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32100#discussion_r154403098
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/qesteidutil/default.nix b/pkgs/tools/security/qesteidutil/default.nix
-> @@ -1,21 +1,23 @@
+> diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase.patch b/pkgs/development/libraries/qt-5/5.9/qtbase.patch
+> @@ -1001,30 +1028,8 @@ index c92d8fc3f8..6008063bcf 100644
 > [...]
-> +    owner = "open-eid";
-> +    repo = "qesteidutil";
-> +    # TODO: Switch back to this after next release.
-> +    #rev = "v${version}";
-> +    # We require the remove breakpad stuff
-> +    rev = "efdfe4c5521f68f206569e71e292a664bb9f46aa";
-> +    sha256 = "0zly83sdqsf9lxnfw4ir2a9vmmfba181rhsrz61ga2zzpm2wf0f0";
-> +    fetchSubmodules = true;
+> ---- a/src/plugins/bearer/corewlan/qcorewlanengine.mm
+> -+++ b/src/plugins/bearer/corewlan/qcorewlanengine.mm
+> -@@ -287,7 +287,7 @@ void QScanThread::getUserConfigurations()
+> -     QMacAutoReleasePool pool;
+> -     userProfiles.clear();
+> -
+> --    NSArray<NSString *> *wifiInterfaces = [CWWiFiClient interfaceNames];
+> -+    NSArray *wifiInterfaces = [CWWiFiClient interfaceNames];
 
-I tried that, but the commit contains changes to the sub repository. Thus, I could not apply the patch by fetchpatch (it failed) :/
+Done
