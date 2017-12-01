@@ -1,45 +1,32 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] digikam: Fix empty album problem with Qt 5.9.3
-Date: Fri, 01 Dec 2017 12:18:58 +0000
-Message-ID: <32228.patch.f2d8970aeb75@nixpkgs.nixlore.dev>
-In-Reply-To: <32228@nixpkgs.nixlore.dev>
-References: <32228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] paraview: 5.4.0 -> 5.4.1
+Date: Fri, 01 Dec 2017 12:21:00 +0000
+Message-ID: <32229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32228/commits/f2d8970aeb75d6e100217bfc30582a0a614bff96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32229
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/digikam/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Required by nox-review for https://github.com/NixOS/nixpkgs/pull/32100
 
-diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
-index a62940ff7038..a74c7c44bdb8 100644
---- a/pkgs/applications/graphics/digikam/default.nix
-+++ b/pkgs/applications/graphics/digikam/default.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation, lib, fetchurl, cmake, doxygen, extra-cmake-modules, wrapGAppsHook
-+{ mkDerivation, lib, fetchurl, cmake, doxygen, extra-cmake-modules, wrapGAppsHook, fetchpatch
- 
- # For `digitaglinktree`
- , perl, sqlite
-@@ -114,6 +114,16 @@ mkDerivation rec {
-       --replace "/usr/bin/sqlite3" "${sqlite}/bin/sqlite3"
-   '';
- 
-+  patches = [
-+    # fix Qt-5.9.3 empty album problem
-+    (fetchpatch {
-+      url = "https://cgit.kde.org/digikam.git/patch/?id=855ba5b7d4bc6337234720a72ea824ddd3b32e5b";
-+      sha256 = "0zk8p182piy6xn9v0mhwawya9ciq596vql1qc3lgnx371a97mmni";
-+    })
-+  ];
-+
-+  patchFlags = "-d core -p1";
-+
-   meta = with lib; {
-     description = "Photo Management Program";
-     license = licenses.gpl2;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32229
+base-commit: efd4ad0b16933b3c075c6a576953f716ad1b4e64
