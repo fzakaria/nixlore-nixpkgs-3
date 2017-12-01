@@ -1,31 +1,35 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evopedia: patch the desktop file
-Date: Fri, 01 Dec 2017 16:31:49 +0000
-Message-ID: <32235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evopedia: patch the desktop file
+Date: Fri, 01 Dec 2017 16:31:50 +0000
+Message-ID: <32235.patch.e2160affab40@nixpkgs.nixlore.dev>
+In-Reply-To: <32235@nixpkgs.nixlore.dev>
+References: <32235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32235/commits/e2160affab403804f49bb2557c241759175026ba
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/evopedia/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32235
-base-commit: a57a32e07c6b5f172536bdc5bca94b346042a441
+diff --git a/pkgs/applications/misc/evopedia/default.nix b/pkgs/applications/misc/evopedia/default.nix
+index 170e2385d4af..69767c11d6aa 100644
+--- a/pkgs/applications/misc/evopedia/default.nix
++++ b/pkgs/applications/misc/evopedia/default.nix
+@@ -14,6 +14,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [ bzip2 qt4 libX11 ];
+   nativeBuildInputs = [ qmake4Hook ];
+ 
++  postInstall = ''
++    # Patch the `evopedia.desktop' file.
++    substituteInPlace $out/share/applications/evopedia.desktop \
++        --replace '/usr/bin/evopedia' $out/bin/evopedia
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Offline Wikipedia Viewer";
+     homepage = http://www.evopedia.info;
