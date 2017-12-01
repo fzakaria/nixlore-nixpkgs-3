@@ -1,15 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] apt-dater: init at 1.0.3
-Date: Fri, 01 Dec 2017 11:50:13 +0000
-Message-ID: <32175.c348475910@nixpkgs.nixlore.dev>
-In-Reply-To: <32175@nixpkgs.nixlore.dev>
-References: <32175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redis-desktop-manager: 0.8.3 -> 0.9.0-alpha5
+Date: Fri, 01 Dec 2017 12:09:25 +0000
+Message-ID: <32224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32175#issuecomment-348475910
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32224
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc there is some log for the evaluation, but is the build output also fully logged?
+###### Motivation for this change
+Required by `nox-review` for https://github.com/NixOS/nixpkgs/pull/32100
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32224
+base-commit: efd4ad0b16933b3c075c6a576953f716ad1b4e64
