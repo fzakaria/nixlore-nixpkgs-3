@@ -1,39 +1,32 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jo: 1.0 -> 1.1
-Date: Fri, 01 Dec 2017 10:00:33 +0000
-Message-ID: <32221.patch.6191299474a9@nixpkgs.nixlore.dev>
-In-Reply-To: <32221@nixpkgs.nixlore.dev>
-References: <32221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddgr: init at 1.1
+Date: Fri, 01 Dec 2017 10:46:18 +0000
+Message-ID: <32222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32221/commits/6191299474a95cd69e1c1dcaebbe1b0813bb62a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32222
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add the `ddgr` package: https://github.com/jarun/ddgr
 
-diff --git a/pkgs/development/tools/jo/default.nix b/pkgs/development/tools/jo/default.nix
-index 09b5edeeecdf..a730cde042e2 100644
---- a/pkgs/development/tools/jo/default.nix
-+++ b/pkgs/development/tools/jo/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "jo-${version}";
--  version = "1.0";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "jpmens";
-     repo = "jo";
- 
-     rev = "v${version}";
--    sha256="0vyi0aaxsp6x3cvym7mlcfdsxjhj5h0b00mqc42mg8kc95cyp2c1";
-+    sha256="1gn9fa37mfb85dfjznyfgciibf142kp0gisc2l2pnz0zrakbvvy3";
-   };
- 
-   enableParallelBuilding = true;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32222
+base-commit: cb6065f0c9ad18c01c08dc2af44b6b78a1176ee4
