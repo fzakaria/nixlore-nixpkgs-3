@@ -1,75 +1,34 @@
-From: "Ingolf Wagner" <contact@ingolf-wagner.de>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/42] memo: init at version 0.2
-Date: Fri, 01 Dec 2017 20:59:23 +0000
-Message-ID: <32241.patch.c80e1b6fe722@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/42] vagrant: Use ruby 2.4
+Date: Fri, 01 Dec 2017 20:59:24 +0000
+Message-ID: <32241.patch.0396e494dbf3@nixpkgs.nixlore.dev>
 In-Reply-To: <32241@nixpkgs.nixlore.dev>
 References: <32241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32241/commits/c80e1b6fe72277f8c05b03fa39ff6e85e586ddd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32241/commits/0396e494dbf3b6557a62885fdd62a0ad94cb019a
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/memo/default.nix | 35 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/misc/memo/default.nix
+ffi gem is explicitly referencing libruby.so.2.4
 
-diff --git a/pkgs/applications/misc/memo/default.nix b/pkgs/applications/misc/memo/default.nix
-new file mode 100644
-index 000000000000..d781518ce9f1
---- /dev/null
-+++ b/pkgs/applications/misc/memo/default.nix
-@@ -0,0 +1,35 @@
-+{ fetchFromGitHub, ack , tree, stdenv, ... }:
-+
-+stdenv.mkDerivation rec {
-+
-+  name = "memo-${version}";
-+
-+  version = "0.2";
-+
-+  src = fetchFromGitHub {
-+    owner  = "mrVanDalo";
-+    repo   = "memo";
-+    rev    = "${version}";
-+    sha256 = "0mww4w5m6jv4s0krm74cccrz0vlr8rrwiv122jk67l1v9r80pchs";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,share/man/man1,share/bash-completion/completions}
-+    mv memo $out/bin/
-+    mv doc/memo.1 $out/share/man/man1/memo.1
-+    mv completion/memo.bash $out/share/bash-completion/completions/memo.sh
-+  '';
-+
-+  meta = {
-+    description = "A simple tool written in bash to memorize stuff";
-+    longDescription = ''
-+      A simple tool written in bash to memorize stuff.
-+      Memo organizes is structured through topics which are folders in ~/memo.
-+    '';
-+    homepage = http://palovandalo.com/memo/;
-+    downloadPage = https://github.com/mrVanDalo/memo/releases;
-+    license = stdenv.lib.licenses.gpl3;
-+    maintainers = [ stdenv.lib.maintainers.palo ];
-+    platforms = stdenv.lib.platforms.all;
-+  };
-+}
-\ No newline at end of file
+Fixes #32190
+---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f6b486177641..761017ddcda0 100644
+index f6b486177641..f10f87d81d30 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3359,6 +3359,8 @@ with pkgs;
+@@ -7722,7 +7722,7 @@ with pkgs;
+   universal-ctags = callPackage ../development/tools/misc/universal-ctags { };
  
-   megatools = callPackage ../tools/networking/megatools { };
+   vagrant = callPackage ../development/tools/vagrant {
+-    ruby = ruby_2_3;
++    ruby = ruby_2_4;
+   };
  
-+  memo = callPackage ../applications/misc/memo/default.nix { };
-+
-   metamorphose2 = callPackage ../applications/misc/metamorphose2 { };
- 
-   metar = callPackage ../applications/misc/metar { };
+   bashdb = callPackage ../development/tools/misc/bashdb { };
