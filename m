@@ -1,15 +1,41 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: 12.0.76279 -> 12.0.85001
-Date: Fri, 01 Dec 2017 17:08:19 +0000
-Message-ID: <32232.merged.1512148099@nixpkgs.nixlore.dev>
-In-Reply-To: <32232@nixpkgs.nixlore.dev>
-References: <32232@nixpkgs.nixlore.dev>
+Subject: Re: No man page for ed, the standard text editor
+Date: Fri, 01 Dec 2017 17:09:26 +0000
+Message-ID: <32150.c348551892@nixpkgs.nixlore.dev>
+In-Reply-To: <32150@nixpkgs.nixlore.dev>
+References: <32150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32232
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32150#issuecomment-348551892
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfc1141c74829f05be4d6f2a250f354de2e64900.
+The target directory is set with:
+
+```
+  installFlags = [ "DESTDIR=$(out)" ];
+
+  configureFlags = [
+    "--exec-prefix=${stdenv.cc.prefix}"
+    "CC=${stdenv.cc.prefix}cc"
+  ];
+```
+There's another configure flag, `--prefix`, that defaults to `/usr/local`. I think nix automatically replaces that by `$(out)`. Resulting in `$(out)/$(out)`.
+`--exec-prefix` would default to '$(prefix)`, but since it was set, the bin files ended up in the right place.
+
+Not setting any installFlags results in a correct tree. It basically lets nix figure it out.
+```
+  # installFlags = [ "DESTDIR=$(out)" ];
+
+  configureFlags = [
+    "--exec-prefix=${stdenv.cc.prefix}"
+    "CC=${stdenv.cc.prefix}cc"
+  ];
+```
+I noticed @Ericson2314 very recently replaced `stdenv.cc.prefix` by `stdenv.cc.targetPrefix'.
+
+Todo:
+- [x] Confirm it's ok to not set the `DESTDIR`
+~~[ ] Check if the `FIXME` comment in the source about Darwin is solved.~~
