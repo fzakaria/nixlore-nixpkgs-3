@@ -1,37 +1,37 @@
-From: "matklad" <matklad@users.noreply.github.com>
+From: "Aleksey Kladov" <aleksey.kladov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Jetbrains IDEs to 2017.3
-Date: Fri, 01 Dec 2017 19:34:50 +0000
-Message-ID: <32239@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] jetbrains.clion: 2017.2.3 -> 2017.3
+Date: Fri, 01 Dec 2017 19:34:51 +0000
+Message-ID: <32239.patch.f1630b430cd9@nixpkgs.nixlore.dev>
+In-Reply-To: <32239@nixpkgs.nixlore.dev>
+References: <32239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32239/commits/f1630b430cd929fd723908db25344baa25de2fdb
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update various Jetbrains IDEs to 2017.3 (including the freshly released GoLand)!
-
-I've tested that at least IDEA works find on NixOS.
-
-There were some minor problems with released tarbals earlier, but they should be fixed now. That said, I think it might be prudent to wait a couple of days before back porting this to stable, if we want to.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32239
-base-commit: 6ccf5617d21949b6b996857030035425dd39a611
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index fabb0982d465..587f86f6a1e5 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -226,12 +226,12 @@ in
+ 
+   clion = buildClion rec {
+     name = "clion-${version}";
+-    version = "2017.2.3"; /* updated by script */
++    version = "2017.3"; /* updated by script */
+     description  = "C/C++ IDE. New. Intelligent. Cross-platform";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/cpp/CLion-${version}.tar.gz";
+-      sha256 = "02hyndyfcrvfbi4q8vmmj0xh2bggwc2azggm24g3m03iffa7j6fx"; /* updated by script */
++      sha256 = "0gv9krqy4bhijx5s005qhswxnc05l1jsjlxs0h15z23bmv7rlpnf"; /* updated by script */
+     };
+     wmClass = "jetbrains-clion";
+     update-channel = "CLion_Release"; # channel's id as in http://www.jetbrains.com/updates/updates.xml
