@@ -1,39 +1,17 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "joelthompson" <joelthompson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: teamviewer .deb cannot be downloaded
-Date: Fri, 01 Dec 2017 03:10:46 +0000
-Message-ID: <32218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-image: use NTP provided by the hypervisor
+Date: Fri, 01 Dec 2017 03:43:49 +0000
+Message-ID: <32188.c348393553@nixpkgs.nixlore.dev>
+In-Reply-To: <32188@nixpkgs.nixlore.dev>
+References: <32188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32218
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32188#issuecomment-348393553
+X-GitHub-Login: joelthompson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When updating `teamviewer` to the newest version (`12.0.76279`), it fails with the following message:
+> If I just list the standard pool addresses after the 169.254 address, will it just fall back to those if the first is unreachable?
 
-```
-curl: (22) The requested URL returned error: 404 
-error: cannot download teamviewer_12.0.76279_i386.deb from any mirror
-```
-
-
-### Steps to reproduce
-1. Update teamviewer to newest version. Ex: `nixos-rebuild switch --upgrade
-`
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.65, NixOS, 17.09.2182.7f6f0c49f0 (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-18.03pre121706.b9347167822"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32218
+It'll try to reach out to all servers listed regardless and use info from all reachable servers to pick the best time. Worst case, it would add noise to servers that can't reach one or the other time source.
