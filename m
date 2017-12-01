@@ -1,39 +1,33 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/42] jo: 1.0 -> 1.1
-Date: Fri, 01 Dec 2017 20:59:31 +0000
-Message-ID: <32241.patch.6191299474a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/42] xorg.fontmiscmisc: make the misc fonts available
+Date: Fri, 01 Dec 2017 20:59:32 +0000
+Message-ID: <32241.patch.6eddd8081ff1@nixpkgs.nixlore.dev>
 In-Reply-To: <32241@nixpkgs.nixlore.dev>
 References: <32241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32241/commits/6191299474a95cd69e1c1dcaebbe1b0813bb62a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32241/commits/6eddd8081ff1910c03b16d2923923e3b7e30f5da
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Xorg was rejecting font directories with symlinks since
+db6adec1562346f737babad36ccd11e5b23b3093.
 ---
- pkgs/development/tools/jo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/x11/xorg/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/jo/default.nix b/pkgs/development/tools/jo/default.nix
-index 09b5edeeecdf..a730cde042e2 100644
---- a/pkgs/development/tools/jo/default.nix
-+++ b/pkgs/development/tools/jo/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "jo-${version}";
--  version = "1.0";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "jpmens";
-     repo = "jo";
- 
-     rev = "v${version}";
--    sha256="0vyi0aaxsp6x3cvym7mlcfdsxjhj5h0b00mqc42mg8kc95cyp2c1";
-+    sha256="1gn9fa37mfb85dfjznyfgciibf142kp0gisc2l2pnz0zrakbvvy3";
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 1c2553571d40..8f235df2617c 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -60,7 +60,7 @@ in
+       ''
+         ALIASFILE=${xorg.fontalias}/share/fonts/X11/misc/fonts.alias
+         test -f $ALIASFILE
+-        ln -s $ALIASFILE $out/lib/X11/fonts/misc/fonts.alias
++        cp $ALIASFILE $out/lib/X11/fonts/misc/fonts.alias
+       '';
    };
  
-   enableParallelBuilding = true;
