@@ -1,85 +1,45 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddgr: init at 1.1
-Date: Fri, 01 Dec 2017 10:46:19 +0000
-Message-ID: <32222.patch.fd3d199c557b@nixpkgs.nixlore.dev>
-In-Reply-To: <32222@nixpkgs.nixlore.dev>
-References: <32222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.fontmiscmisc: make the misc fonts available
+Date: Fri, 01 Dec 2017 10:49:51 +0000
+Message-ID: <32223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32222/commits/fd3d199c557ba88aa5c5eb9dbd256e466a4606a0
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32223
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ddgr/default.nix | 46 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/applications/misc/ddgr/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/ddgr/default.nix b/pkgs/applications/misc/ddgr/default.nix
-new file mode 100644
-index 000000000000..ca7e332cc286
---- /dev/null
-+++ b/pkgs/applications/misc/ddgr/default.nix
-@@ -0,0 +1,46 @@
-+{stdenv, fetchpatch, fetchFromGitHub, python3Packages}:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.1";
-+  name = "ddgr-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "jarun";
-+    repo = "ddgr";
-+    rev = "v${version}";
-+    sha256 = "1q66kwip5y0kfkfldm1x54plz85mjyvv1xpxjqrs30r2lr0najgf";
-+  };
-+
-+  buildInputs = [
-+    (python3Packages.python.withPackages (ps: with ps; [
-+      requests
-+    ]))
-+  ];
-+
-+  patches = [
-+    (fetchpatch {
-+     sha256 = "1rxr3biq0mk4m0m7dsxr70dhz4fg5siil5x5fy9nymcmhvcm1cdc";
-+     name = "Fix-zsh-completion.patch";
-+     url = "https://github.com/jarun/ddgr/commit/10c1a911a3d5cbf3e96357c932b0211d3165c4b8.patch";
-+    })
-+  ];
-+
-+  makeFlags = "PREFIX=$(out)";
-+
-+  postInstall = ''
-+    mkdir -p "$out/share/bash-completion/completions/"
-+    cp "auto-completion/bash/ddgr-completion.bash" "$out/share/bash-completion/completions/"
-+    mkdir -p "$out/share/fish/vendor_completions.d/"
-+    cp "auto-completion/fish/ddgr.fish" "$out/share/fish/vendor_completions.d/"
-+    mkdir -p "$out/share/zsh/site-functions/"
-+    cp "auto-completion/zsh/_ddgr" "$out/share/zsh/site-functions/"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/jarun/ddgr;
-+    description = "Search DuckDuckGo from the terminal";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ markus1189 ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c478347d1700..6a6dc45c936c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14253,6 +14253,8 @@ with pkgs;
- 
-   dd-agent = callPackage ../tools/networking/dd-agent { };
- 
-+  ddgr = callPackage ../applications/misc/ddgr { };
-+
-   deadbeef = callPackage ../applications/audio/deadbeef {
-     pulseSupport = config.pulseaudio or true;
-   };
+Xorg was rejecting font directories with symlinks since db6adec1562346f737babad36ccd11e5b23b3093.
+
+Tested with:
+```
+misc=$(nix-build '<nixpkgs>' -A xorg.fontmiscmisc)/lib/X11/fonts/misc
+xset fp+ $misc
+```
+The old output is:
+```
+xset:  bad font path element (#11), possible causes are:
+    Directory does not exist or has wrong permissions
+    Directory missing fonts.dir
+    Incorrect font server address or syntax
+```
+and the new is empty, after which `xlsfonts`, `xfontsel` list all `-misc-fixed` fonts.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32223
+base-commit: 9ed8274921d056afefc74db1eed2606b187da22e
