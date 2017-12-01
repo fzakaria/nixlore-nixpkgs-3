@@ -1,15 +1,24 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: Use ruby 2.4
-Date: Fri, 01 Dec 2017 08:18:58 +0000
-Message-ID: <32191.merged.1512116338@nixpkgs.nixlore.dev>
-In-Reply-To: <32191@nixpkgs.nixlore.dev>
-References: <32191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups: 2.2.2 -> 2.2.6
+Date: Fri, 01 Dec 2017 09:38:03 +0000
+Message-ID: <32207.rc154302872@nixpkgs.nixlore.dev>
+In-Reply-To: <32207.rc154280623@nixpkgs.nixlore.dev>
+References: <32207@nixpkgs.nixlore.dev> <32207.rc154280623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32191
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32207#discussion_r154302872
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de675e19cf6bc3fb124825c6f1b0420f59fcf802.
+> diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+> @@ -96,7 +101,8 @@ stdenv.mkDerivation rec {
+>        for f in "$out"/lib/systemd/system/*; do
+>          substituteInPlace "$f" \
+>            --replace "org.cups.cupsd" "cups" \
+> -          --replace "org.cups." ""
+> +          --replace "org.cups." "" \
+> +          --replace /var/run /run
+
+```/var/run``` is deprecated in favour of ```/run```.
