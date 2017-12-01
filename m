@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "seagreen" <seagreen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
-Date: Wed, 29 Nov 2017 21:14:42 +0000
-Message-ID: <29392.c347998327@nixpkgs.nixlore.dev>
-In-Reply-To: <29392@nixpkgs.nixlore.dev>
-References: <29392@nixpkgs.nixlore.dev>
+Subject: Re: `dropbox-cli` may need to be renamed
+Date: Fri, 01 Dec 2017 06:06:37 +0000
+Message-ID: <29504.c348409898@nixpkgs.nixlore.dev>
+In-Reply-To: <29504@nixpkgs.nixlore.dev>
+References: <29504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-347998327
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29504#issuecomment-348409898
+X-GitHub-Login: seagreen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all the hard work!
+Gotchya. I think the dropbox package also provides an executable named `dropbox`, which contributed to my confusion.
