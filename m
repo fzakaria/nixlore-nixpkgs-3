@@ -1,13 +1,13 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt5: 5.9.1 -> 5.9.3
-Date: Fri, 01 Dec 2017 17:02:49 +0000
-Message-ID: <32100.rc154396348@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2017 17:07:33 +0000
+Message-ID: <32100.rc154397398@nixpkgs.nixlore.dev>
 In-Reply-To: <32100.rc154395574@nixpkgs.nixlore.dev>
 References: <32100@nixpkgs.nixlore.dev> <32100.rc154395574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32100#discussion_r154396348
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32100#discussion_r154397398
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > --    NSArray<NSString *> *wifiInterfaces = [CWWiFiClient interfaceNames];
 > -+    NSArray *wifiInterfaces = [CWWiFiClient interfaceNames];
 
-Probably my fault while rebasing to the new release.
+Could you add those back, I will try to fix the other issues if it's still broken.
