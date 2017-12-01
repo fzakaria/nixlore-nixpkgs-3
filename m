@@ -1,15 +1,15 @@
-From: "JonasHedEng" <JonasHedEng@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fresh install failing (version 17.09.2253.559ebb7ed02)
-Date: Fri, 01 Dec 2017 21:05:22 +0000
-Message-ID: <32243.c348614127@nixpkgs.nixlore.dev>
-In-Reply-To: <32243@nixpkgs.nixlore.dev>
-References: <32243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qesteidutil: 3.12.5.1233 -> 3.12.10
+Date: Fri, 01 Dec 2017 21:06:36 +0000
+Message-ID: <32231.merged.1512162396@nixpkgs.nixlore.dev>
+In-Reply-To: <32231@nixpkgs.nixlore.dev>
+References: <32231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32243#issuecomment-348614127
-X-GitHub-Login: JonasHedEng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32231
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Submitted at same time in #32242
+Merged into master as dd40eaef6f9243b06b3a73c35c85251e3c3d4888.
