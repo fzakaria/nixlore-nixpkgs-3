@@ -1,31 +1,57 @@
-From: "catern" <catern@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/42] python.pkgs.setuptools: 36.7.1 -> 38.2.3
-Date: Fri, 01 Dec 2017 20:59:19 +0000
-Message-ID: <32241@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/42] armadillo: 7.800.1 -> 8.300.0
+Date: Fri, 01 Dec 2017 20:59:20 +0000
+Message-ID: <32241.patch.7cdab6579d23@nixpkgs.nixlore.dev>
+In-Reply-To: <32241@nixpkgs.nixlore.dev>
+References: <32241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32241/commits/7cdab6579d23f7ecb25073b7082c0569a8b8c181
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/armadillo/default.nix         | 4 ++--
+ .../libraries/armadillo/use-unix-config-on-OS-X.patch    | 9 ++++-----
+ 2 files changed, 6 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32241
-base-commit: 9f8c3f77eaad9ead668dcaab7b926a9ccd5d8998
+diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
+index 7a3e0b2083cc..0d42ff9c680d 100644
+--- a/pkgs/development/libraries/armadillo/default.nix
++++ b/pkgs/development/libraries/armadillo/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, cmake, openblasCompat, superlu, hdf5 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "7.800.1";
++  version = "8.300.0";
+   name = "armadillo-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
+-    sha256 = "1nxq2jp4jlvinynv0l04rpdzpnkzdsng0d5vi3hilc0hlsjnbnjs";
++    sha256 = "0g6wcfrmb2hndz995wrlc80v6d39mhxf26lmycaqv5bjfq050ic5";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/development/libraries/armadillo/use-unix-config-on-OS-X.patch b/pkgs/development/libraries/armadillo/use-unix-config-on-OS-X.patch
+index b6fdddcaf2da..a1442d141193 100644
+--- a/pkgs/development/libraries/armadillo/use-unix-config-on-OS-X.patch
++++ b/pkgs/development/libraries/armadillo/use-unix-config-on-OS-X.patch
+@@ -1,10 +1,9 @@
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -84,7 +84,7 @@ message(STATUS "DETECT_HDF5                = ${DETECT_HDF5}"               )
+- ##
+- ## Find LAPACK and BLAS libraries, or their optimised versions
+- ##
+--
++@@ -152,6 +152,7 @@ message(STATUS "DETECT_HDF5                = ${DETECT_HDF5}"               )
++
++ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/cmake_aux/Modules/")
++
+ +set(APPLE false)
+  if(APPLE)
+    
