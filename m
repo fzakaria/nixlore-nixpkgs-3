@@ -1,31 +1,55 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.setuptools: 36.7.1 -> 38.2.3
-Date: Fri, 01 Dec 2017 21:47:17 +0000
-Message-ID: <32244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.setuptools: 36.7.1 -> 38.2.3
+Date: Fri, 01 Dec 2017 21:47:18 +0000
+Message-ID: <32244.patch.f7cf94fc4d03@nixpkgs.nixlore.dev>
+In-Reply-To: <32244@nixpkgs.nixlore.dev>
+References: <32244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32244/commits/f7cf94fc4d0345e2c7a192c618d0cbcc42cd1a1c
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/bootstrapped-pip/default.nix | 4 ++--
+ pkgs/development/python-modules/setuptools/default.nix       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32244
-base-commit: 9f8c3f77eaad9ead668dcaab7b926a9ccd5d8998
+diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+index 9ff0b144f100..ef12e39f23bc 100644
+--- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
++++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+@@ -9,9 +9,9 @@ let
+   };
+   setuptools_source = fetchPypi {
+     pname = "setuptools";
+-    version = "36.7.1";
++    version = "38.2.3";
+     format = "wheel";
+-    sha256 = "eaacfa35eb11199d0b017df416421781a75209817bff3f94820556e36c49bd77";
++    sha256 = "0c4j3jiiwc0h1bdv4xklinp90spgvgiv5fsxp119hif9934nfxfs";
+   };
+ 
+   # TODO: Shouldn't be necessary anymore for pip > 9.0.1!
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index 3c919db42f4a..1c53f3cd4372 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -8,13 +8,13 @@
+ # Should use buildPythonPackage here somehow
+ stdenv.mkDerivation rec {
+   pname = "setuptools";
+-  version = "36.7.1";
++  version = "38.2.3";
+   name = "${python.libPrefix}-${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "543becf5d33d8989dc5222403997488e9dc3872bdecdabb0f57184ca253ec1e8";
++    sha256 = "124jlg72bbk2xxv5wqbwcl4h5cdslslzk92rxjxiplg79l499hv3";
+   };
+ 
+   buildInputs = [ python wrapPython unzip ];
