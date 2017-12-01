@@ -1,44 +1,32 @@
-From: "Joerg Thalheim" <joerg@thalheim.io>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paraview: cmake belongs to nativeBuildInputs
-Date: Fri, 01 Dec 2017 12:21:02 +0000
-Message-ID: <32229.patch.fcd16d3338e1@nixpkgs.nixlore.dev>
-In-Reply-To: <32229@nixpkgs.nixlore.dev>
-References: <32229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] renderdoc: Fixes build with missing SWIG_PACKAGE
+Date: Fri, 01 Dec 2017 12:22:27 +0000
+Message-ID: <32230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32229/commits/fcd16d3338e1fd036121cb6afe5c094b9b9e0b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32230
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/paraview/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Required by nox-review for https://github.com/NixOS/nixpkgs/pull/32100
 
-diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
-index 9c5fe928f234..8b532a7ad44f 100644
---- a/pkgs/applications/graphics/paraview/default.nix
-+++ b/pkgs/applications/graphics/paraview/default.nix
-@@ -1,7 +1,7 @@
- {
- stdenv, fetchFromGitHub, cmake
- ,qtbase, qttools, python, mesa
--,libXt, qtx11extras, qtxmlpatterns 
-+,libXt, qtx11extras, qtxmlpatterns
- }:
- 
- stdenv.mkDerivation rec {
-@@ -33,8 +33,11 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  buildInputs = [ 
-+  nativeBuildInputs = [
-     cmake
-+  ];
-+
-+  buildInputs = [
-     python
-     mesa
-     libXt
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32230
+base-commit: 9fed741776f9354d923811c2b1f7b9b1929915f1
