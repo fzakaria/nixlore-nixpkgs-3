@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cups: 2.2.2 -> 2.2.6
-Date: Fri, 01 Dec 2017 09:38:03 +0000
-Message-ID: <32207.rc154302872@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2017 09:42:50 +0000
+Message-ID: <32207.rc154303911@nixpkgs.nixlore.dev>
 In-Reply-To: <32207.rc154280623@nixpkgs.nixlore.dev>
 References: <32207@nixpkgs.nixlore.dev> <32207.rc154280623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32207#discussion_r154302872
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32207#discussion_r154303911
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +          --replace "org.cups." "" \
 > +          --replace /var/run /run
 
-```/var/run``` is deprecated in favour of ```/run```.
+Ah, right, I remember now.  We even have a symlink on NixOS, so it seems unlikely to break anything.
