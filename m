@@ -1,12 +1,12 @@
 From: "boxofrox" <boxofrox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
-Date: Fri, 01 Dec 2017 16:01:15 +0000
-Message-ID: <31150.rc154380612@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2017 18:08:33 +0000
+Message-ID: <31150.rc154409833@nixpkgs.nixlore.dev>
 In-Reply-To: <31150.rc154073612@nixpkgs.nixlore.dev>
 References: <31150@nixpkgs.nixlore.dev> <31150.rc154073612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r154380612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#discussion_r154409833
 X-GitHub-Login: boxofrox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +      in ''
 > +      norm=""
 
-I'm working on a patch to split the shell script into a separate file.  Not all of the shell code will transfer, but I think I can get most, and reduce the nix file to just initializing env vars, sourcing the shell script, and running a `start_build()` shell function or something.  At the very least, it'll be something concrete to review and compare.
+Okay.  Initial patch is drafted.  The resulting `rust-utils.nix` \[[1]()] and shell script \[[2]()] are available for viewing.
+
+\[1]: https://nest.pijul.com/boxofrox/nix-rust:master/8ce71bef4766c2439602
+\[2]: https://nest.pijul.com/boxofrox/nix-rust:master/289f899c9c9f6d041d
+
+Or if nest is down, here's a gist \[[3](https://gist.github.com/boxofrox/7285293d9a552dbf98c421f41838e7ea)] with the two files.
+
+\[3]: https://gist.github.com/boxofrox/7285293d9a552dbf98c421f41838e7ea
