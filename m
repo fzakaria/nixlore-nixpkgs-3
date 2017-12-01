@@ -1,24 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups: 2.2.2 -> 2.2.6
-Date: Fri, 01 Dec 2017 09:42:50 +0000
-Message-ID: <32207.rc154303911@nixpkgs.nixlore.dev>
-In-Reply-To: <32207.rc154280623@nixpkgs.nixlore.dev>
-References: <32207@nixpkgs.nixlore.dev> <32207.rc154280623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jo: 1.0 -> 1.1
+Date: Fri, 01 Dec 2017 10:00:32 +0000
+Message-ID: <32221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32207#discussion_r154303911
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32221
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-> @@ -96,7 +101,8 @@ stdenv.mkDerivation rec {
->        for f in "$out"/lib/systemd/system/*; do
->          substituteInPlace "$f" \
->            --replace "org.cups.cupsd" "cups" \
-> -          --replace "org.cups." ""
-> +          --replace "org.cups." "" \
-> +          --replace /var/run /run
+###### Motivation for this change
+Update jo to 1.1
 
-Ah, right, I remember now.  We even have a symlink on NixOS, so it seems unlikely to break anything.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32221
+base-commit: 9ed8274921d056afefc74db1eed2606b187da22e
