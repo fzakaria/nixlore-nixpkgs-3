@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jbboehr" <jbboehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: Move the keyboard configuration to 00-keyboard.conf
-Date: Fri, 01 Dec 2017 00:29:55 +0000
-Message-ID: <32203.c348365292@nixpkgs.nixlore.dev>
-In-Reply-To: <32203@nixpkgs.nixlore.dev>
-References: <32203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i2pd: tunnel configuration fixes
+Date: Fri, 01 Dec 2017 00:35:19 +0000
+Message-ID: <32186.c348366177@nixpkgs.nixlore.dev>
+In-Reply-To: <32186@nixpkgs.nixlore.dev>
+References: <32186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32203#issuecomment-348365292
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32186#issuecomment-348366177
+X-GitHub-Login: jbboehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+I've figured out how to test it on my system at least using `disabledModules`, thanks to sphalerite on IRC, and it appears to be working correctly.
