@@ -1,32 +1,39 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teamviewer: 12.0.76279 -> 12.0.85001
-Date: Fri, 01 Dec 2017 12:51:39 +0000
-Message-ID: <32232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teamviewer: 12.0.76279 -> 12.0.85001
+Date: Fri, 01 Dec 2017 12:51:40 +0000
+Message-ID: <32232.patch.1ba448252d2a@nixpkgs.nixlore.dev>
+In-Reply-To: <32232@nixpkgs.nixlore.dev>
+References: <32232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32232/commits/1ba448252d2a8091a20c2a9adf1e46d4c3a4e243
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes: https://github.com/NixOS/nixpkgs/issues/32218
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/remote/teamviewer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32232
-base-commit: 65b15c40f1ff271b64aafda29e2a93bade5e5f9b
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index d15d0afa63cd..d002b51625c6 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -16,13 +16,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "teamviewer-${version}";
+-  version = "12.0.76279";
++  version = "12.0.85001";
+ 
+   src = fetchurl {
+     # There is a 64-bit package, but it has no differences apart from Debian dependencies.
+     # Generic versioned packages (teamviewer_${version}_i386.tar.xz) are not available for some reason.
+-    url = "http://download.teamviewer.com/download/teamviewer_${version}_i386.deb";
+-    sha256 = "15yhx66zxbjk0x3dpfg39gb1f2ajcp9kbp4zi58bfnvby277jl00";
++    url = "https://dl.tvcdn.de/download/version_12x/teamviewer_${version}_i386.deb";
++    sha256 = "01vzky22gisjxa4ihaygkb7jwhl4z9ldd9lli8fc863nxxbrawks";
+   };
+ 
+   unpackPhase = ''
