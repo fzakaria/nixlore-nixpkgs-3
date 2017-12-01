@@ -1,27 +1,36 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "guillaumekoenig" <guillaumekoenig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: 5.9.1 -> 5.9.3
-Date: Fri, 01 Dec 2017 16:59:15 +0000
-Message-ID: <32100.rc154395574@nixpkgs.nixlore.dev>
-In-Reply-To: <32100.patch.bd71d3aef7a6@nixpkgs.nixlore.dev>
-References: <32100@nixpkgs.nixlore.dev> <32100.patch.bd71d3aef7a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enpass: fix install to work with firefox webextensions
+Date: Fri, 01 Dec 2017 17:00:42 +0000
+Message-ID: <32236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32100#discussion_r154395574
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32236
+X-GitHub-Login: guillaumekoenig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase.patch b/pkgs/development/libraries/qt-5/5.9/qtbase.patch
-> @@ -1001,30 +1028,8 @@ index c92d8fc3f8..6008063bcf 100644
-> [...]
-> ---- a/src/plugins/bearer/corewlan/qcorewlanengine.mm
-> -+++ b/src/plugins/bearer/corewlan/qcorewlanengine.mm
-> -@@ -287,7 +287,7 @@ void QScanThread::getUserConfigurations()
-> -     QMacAutoReleasePool pool;
-> -     userProfiles.clear();
-> -
-> --    NSArray<NSString *> *wifiInterfaces = [CWWiFiClient interfaceNames];
-> -+    NSArray *wifiInterfaces = [CWWiFiClient interfaceNames];
+With new Firefox 57 and WebExtensions, the new addon uses Firefox'
+Native Messaging mechanism to communicate with local programs (here
+the main enpass program). This commit activates EnpassNMHost, a binary
+that bootstraps communication between the two.
 
-Why did you remove these hunks? That probably explains the darwin failure.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32236
+base-commit: 20fb2f8fd87ce3c9609b8b1b65ca1c2df4458b76
