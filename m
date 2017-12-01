@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system wide pulseaudio: allow non-root access
-Date: Thu, 30 Nov 2017 23:07:22 +0000
-Message-ID: <32044.c348350330@nixpkgs.nixlore.dev>
-In-Reply-To: <32044@nixpkgs.nixlore.dev>
-References: <32044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_pygobject:_3.24.1_=E2=86=92_3.26.1?=
+Date: Fri, 01 Dec 2017 07:06:50 +0000
+Message-ID: <32034.merged.1512112010@nixpkgs.nixlore.dev>
+In-Reply-To: <32034@nixpkgs.nixlore.dev>
+References: <32034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32044#issuecomment-348350330
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32034
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have checked that the regular user in the `audio` group can access PulseAudio. They do not need to read `/run/pulse/.config/pulse/cookie`. They just need to open `/run/pulse/native` and PulseAudio will accept any `audio` user using its `module-native-protocol-unix`. Do you have experience to the contrary?
-
-Have you checked ESD? If so, how?
+Merged into staging as 8b8f17a68b2e8b84dbb94d1fa74117a199ea6423.
