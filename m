@@ -1,18 +1,15 @@
-From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eolie: init at 0.9.14
-Date: Fri, 01 Dec 2017 23:15:22 +0000
-Message-ID: <32092.c348639407@nixpkgs.nixlore.dev>
-In-Reply-To: <32092@nixpkgs.nixlore.dev>
-References: <32092@nixpkgs.nixlore.dev>
+Subject: Re: 17.09.2253.559ebb7ed02 image, both minimal and graphical, fail installation with: `changing mode of '/nix/store/[...]-update-users-groups.pl' to 100444: Read-only file system`
+Date: Fri, 01 Dec 2017 23:27:32 +0000
+Message-ID: <32242.c348641354@nixpkgs.nixlore.dev>
+In-Reply-To: <32242@nixpkgs.nixlore.dev>
+References: <32242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32092#issuecomment-348639407
-X-GitHub-Login: samdroid-apps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32242#issuecomment-348641354
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @Mic92 - I forced pushed a fix that:
-
-* Moves build tools to `nativeBuildInputs`
-* Updates to 0.9.14 (the latest upstream release)
+Using `nixos-17.09.git.6b8833d-x86_64-linux.iso`, built from the previously released channel commit worked. ~~The issue should be from a change between 6b8833d and 559ebb7ed02~~ *(see later comments)*
