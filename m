@@ -1,52 +1,53 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] gtk_doc: propagate the respect-xml-catalog-files-var.patch
-Date: Sat, 02 Dec 2017 04:24:58 +0000
-Message-ID: <32246.patch.a6cd26740baa@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] gnome3.cheese: build manpage
+Date: Sat, 02 Dec 2017 04:24:59 +0000
+Message-ID: <32246.patch.cb447dda85d5@nixpkgs.nixlore.dev>
 In-Reply-To: <32246@nixpkgs.nixlore.dev>
 References: <32246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32246/commits/a6cd26740baae696115a7b501b6bf449321acebd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32246/commits/cb447dda85d51d9cc862c856df0094332261fc27
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are patching the xmlcatalog calls in the JH_CHECK_XML_CATALOG
-macro to use the XML_CATALOG_FILES environment variable instead
-of a single central catalog file. Since consumers (libraries or
-applications) are expected to copy the m4 files to their source
-tree, we need to patch them separately. The files should be
-identical, though, so we can reuse the patch for gtk_doc.
-
-This commit makes the patch available in passthru so the consumer
-expressions do not need to maintain the long relative path.
 ---
- pkgs/development/tools/documentation/gtk-doc/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/desktops/gnome-3/apps/cheese/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index 5f31a2dfb7c6..b88b8e3c82a9 100644
---- a/pkgs/development/tools/documentation/gtk-doc/default.nix
-+++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/desktops/gnome-3/apps/cheese/default.nix b/pkgs/desktops/gnome-3/apps/cheese/default.nix
+index 826708e8e10d..a211c8d18a8f 100644
+--- a/pkgs/desktops/gnome-3/apps/cheese/default.nix
++++ b/pkgs/desktops/gnome-3/apps/cheese/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, intltool, fetchurl, wrapGAppsHook, gnome-video-effects, libcanberra_gtk3
+ , pkgconfig, gtk3, glib, clutter_gtk, clutter-gst, udev, gst_all_1, itstool
+-, libgudev, vala, appstream-glib
++, libgudev, autoreconfHook, vala, docbook_xml_dtd_43, docbook_xsl, appstream-glib
++, libxslt, yelp_tools, gnome_common
+ , adwaita-icon-theme, librsvg, gdk_pixbuf, gnome3, gnome_desktop, libxml2 }:
  
-   patches = [
--    ./respect-xml-catalog-files-var.patch
-+    passthru.respect_xml_catalog_files_var_patch
+ stdenv.mkDerivation rec {
+@@ -8,6 +9,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     pkgconfig intltool itstool vala wrapGAppsHook libxml2 appstream-glib
++    libxslt docbook_xml_dtd_43 docbook_xsl
++    autoreconfHook yelp_tools gnome_common
    ];
+   buildInputs = [ gtk3 glib gnome-video-effects
+                   gdk_pixbuf adwaita-icon-theme librsvg udev gst_all_1.gstreamer
+@@ -15,6 +18,12 @@ stdenv.mkDerivation rec {
+                   gst_all_1.gst-plugins-bad clutter_gtk clutter-gst
+                   libcanberra_gtk3 libgudev ];
  
-   outputDevdoc = "out";
-@@ -24,6 +24,11 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = "--disable-scrollkeeper";
- 
-+  passthru = {
-+    # Consumers are expected to copy the m4 files to their source tree, let them reuse the patch
-+    respect_xml_catalog_files_var_patch = ./respect-xml-catalog-files-var.patch;
-+  };
++  outputs = [ "out" "man" ];
 +
-   meta = with stdenv.lib; {
-     homepage = https://www.gtk.org/gtk-doc;
-     description = "Tools to extract documentation embedded in GTK+ and GNOME source code";
++  patches = [
++    gtk_doc.respect_xml_catalog_files_var_patch
++  ];
++
+   preFixup = ''
+     gappsWrapperArgs+=(
+       # Effects
