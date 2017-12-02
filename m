@@ -1,15 +1,16 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kio: patch for Qt 5.9.3
-Date: Sat, 02 Dec 2017 14:33:50 +0000
-Message-ID: <32253.c348695870@nixpkgs.nixlore.dev>
-In-Reply-To: <32253@nixpkgs.nixlore.dev>
-References: <32253@nixpkgs.nixlore.dev>
+Subject: Build cargo-vendor from source
+Date: Sat, 02 Dec 2017 14:55:47 +0000
+Message-ID: <32254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32253#issuecomment-348695870
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32254
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think we should revert to Qt 5.9.1 until 5.9.3 is actually usable (due to PRs like this, or the next KDE versions)?
+Since https://github.com/NixOS/nixpkgs/commit/491e5d8649e8587654a81baf119e3b66bce65102 rustc works on aarch64, but cargo doesn't because we depend on binary releases of cargo-vendor (https://github.com/alexcrichton/cargo-vendor/releases) but upstream doesn't provide binaries for non-x86.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32254
