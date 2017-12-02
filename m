@@ -1,24 +1,42 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: logstash listening to 0.0.0.0 by default
-Date: Sat, 02 Dec 2017 19:53:37 +0000
-Message-ID: <32262@nixpkgs.nixlore.dev>
+Subject: python: How to make result of overridePythonAttrs overridable?
+Date: Sat, 02 Dec 2017 19:54:45 +0000
+Message-ID: <32263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32262
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32263
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Since https://github.com/NixOS/nixpkgs/commit/fc7098abf772ad5b4e737f4e6df1fd8b7e9e7f2b the `services.logstash.listenAddress` defaults to `0.0.0.0` -- listening to all IP addresses.
+The currently recommended way of overriding Python packages seem to be using ``overridePythonAttrs`` function of ``buildPythonPackage``. Unfortunately, ``overridePythonAttrs`` does not seem to be overridable by itself. If I manage to chain multiple ``overridePythonAttrs`` (e.g. with fixed-points overlays) I get ``attribute 'overridePythonAttrs' missing``.
 
-I'm not sure that is a good default from a security perspective, as logging infrastructure is usually used internally only.
+Yet, ``overrideDerivation`` was overridable.
 
-I propose to change the default to `127.0.0.1` instead, as it is for `services.elasticsearch.listenAddress`.
+Am I missing something? Would it be hard to make ``overridePythonAttrs`` overridable?
 
-CC @basvandijk @cstrahan @rickynils @apeschar @phile314 @bjornfor @mbbx6spp @rbvermaa @offlinehacker as recent committers to that module.
+### Steps to reproduce
+
+Works
+
+    with import <nixpkgs> {};
+
+    (pythonPackages.pillow.overrideDerivation(old: {
+      name = "pillow-override";
+    })).overrideDerivation(old: {
+    })
+
+Does not
+
+    with import <nixpkgs> {};
+
+    (pythonPackages.pillow.overridePythonAttrs(old: {
+      name = "pillow-override";
+    })).overridePythonAttrs(old: {
+    })
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32262
+GitHub: https://github.com/NixOS/nixpkgs/issues/32263
