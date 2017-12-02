@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elm-interface-to-json: init at 0.1
-Date: Sat, 02 Dec 2017 12:32:46 +0000
-Message-ID: <32194.merged.1512217966@nixpkgs.nixlore.dev>
-In-Reply-To: <32194@nixpkgs.nixlore.dev>
-References: <32194@nixpkgs.nixlore.dev>
+Subject: Re: 17.09.2253.559ebb7ed02 image, both minimal and graphical, fail installation with: `changing mode of '/nix/store/[...]-update-users-groups.pl' to 100444: Read-only file system`
+Date: Sat, 02 Dec 2017 13:39:37 +0000
+Message-ID: <32242.c348692722@nixpkgs.nixlore.dev>
+In-Reply-To: <32242@nixpkgs.nixlore.dev>
+References: <32242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32194
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32242#issuecomment-348692722
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94b7925b30e4b3162401791e2118dd8e45821fb4.
+[Another report on IRC, for unstable though, with unknown specific image](https://botbot.me/freenode/nixos/msg/94181815/).
