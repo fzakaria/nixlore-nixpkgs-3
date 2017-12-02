@@ -1,15 +1,33 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system wide pulseaudio: allow non-root access
-Date: Sat, 02 Dec 2017 05:50:54 +0000
-Message-ID: <32044.closed.1512193854@nixpkgs.nixlore.dev>
-In-Reply-To: <32044@nixpkgs.nixlore.dev>
-References: <32044@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs does not evaluate
+Date: Sat, 02 Dec 2017 13:08:38 +0000
+Message-ID: <31884.c348691043@nixpkgs.nixlore.dev>
+In-Reply-To: <31884@nixpkgs.nixlore.dev>
+References: <31884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32044
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31884#issuecomment-348691043
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This seems to work for me.
+```nix
+let
+  pkgs = import <nixpkgs> {
+    config.allowBroken = true;
+    config.allowUnfree = true;
+  };
+  lib = import <nixpkgs/lib>;
+  tryEval = builtins.tryEval;
+in
+  lib.mapAttrs (k: v:
+    let name = (tryEval v.name or "");
+    desc = (tryEval v.meta.description or "");
+    in {
+      name = name.value;
+      description = desc.value;
+    }
+  ) pkgs
+```
