@@ -1,15 +1,18 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Technical Details section should be easier to fill out, more comprehensive, and usable in IRC
-Date: Mon, 27 Nov 2017 00:33:18 +0000
-Message-ID: <27758.closed.1511742798@nixpkgs.nixlore.dev>
-In-Reply-To: <27758@nixpkgs.nixlore.dev>
-References: <27758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/networking-interfaces: make static routes configurable
+Date: Sat, 02 Dec 2017 22:33:11 +0000
+Message-ID: <27688.c348725040@nixpkgs.nixlore.dev>
+In-Reply-To: <27688@nixpkgs.nixlore.dev>
+References: <27688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27758
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27688#issuecomment-348725040
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I started working on
+1. renaming ip{4,6} -> ipv{4,6}.addresses
+2. renaming ipv{4,6}Routes -> ipv{4,6}.routes
+3. removing ip{Address,prefixLength}
