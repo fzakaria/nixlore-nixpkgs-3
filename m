@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/40]_gnome3:_3.24_=E2=86=92_3.26?=
-Date: Sat, 02 Dec 2017 06:16:54 +0000
-Message-ID: <29392.c348671839@nixpkgs.nixlore.dev>
-In-Reply-To: <29392@nixpkgs.nixlore.dev>
-References: <29392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
+Date: Sat, 02 Dec 2017 17:46:47 +0000
+Message-ID: <29396.rc154502023@nixpkgs.nixlore.dev>
+In-Reply-To: <29396.patch.bdd6c037c0b6@nixpkgs.nixlore.dev>
+References: <29396@nixpkgs.nixlore.dev> <29396.patch.bdd6c037c0b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29392#issuecomment-348671839
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#discussion_r154502023
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One bug that we missed: thumbnail creation became broken. Will be fixed in #32246
+> diff --git a/pkgs/build-support/cc-wrapper/utils.sh b/pkgs/build-support/cc-wrapper/utils.sh
+> @@ -1,20 +1,35 @@
+> [...]
+>  
+> +mangleVarBool() {
+> +    local var="$1"
+> +    shift
+> +    local -a role_infixes=("$@")
+> +
+> +    local outputVar="${var/+/_@infixSalt@_}"
+> +    declare -gxi ${outputVar}+=''
+
+Nitpick: to me it's really strange to do `+=''` to an _integer_ variable (or pseudo-bool).  It seems to work OK in bash, but...
