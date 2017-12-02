@@ -1,18 +1,15 @@
-From: "coveralls" <coveralls@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinc module: Ed25519PrivateKeyFile, BindToAddress
-Date: Wed, 29 Nov 2017 21:15:50 +0000
-Message-ID: <12009.c347998624@nixpkgs.nixlore.dev>
-In-Reply-To: <12009@nixpkgs.nixlore.dev>
-References: <12009@nixpkgs.nixlore.dev>
+Subject: Re: cheese can't find the vp8enc preset in gst-plugins-good
+Date: Sat, 02 Dec 2017 03:39:11 +0000
+Message-ID: <11634.c348665154@nixpkgs.nixlore.dev>
+In-Reply-To: <11634@nixpkgs.nixlore.dev>
+References: <11634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12009#issuecomment-347998624
-X-GitHub-Login: coveralls
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11634#issuecomment-348665154
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-[![Coverage Status](https://coveralls.io/builds/14427520/badge)](https://coveralls.io/builds/14427520)
-
-Changes Unknown when pulling **1a0d004cc202ca15b15c90374c4551e790fdf374 on mayflower:tinc-module** into ** on NixOS:master**.
+Reported it upstream: https://bugzilla.gnome.org/show_bug.cgi?id=791119
