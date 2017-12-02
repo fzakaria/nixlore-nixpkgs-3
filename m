@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.setuptools: 36.7.1 -> 38.2.3
-Date: Sat, 02 Dec 2017 13:53:03 +0000
-Message-ID: <32244.c348693484@nixpkgs.nixlore.dev>
-In-Reply-To: <32244@nixpkgs.nixlore.dev>
-References: <32244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nat port forwarding ranges
+Date: Sat, 02 Dec 2017 14:07:59 +0000
+Message-ID: <32212.c348694397@nixpkgs.nixlore.dev>
+In-Reply-To: <32212@nixpkgs.nixlore.dev>
+References: <32212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32244#issuecomment-348693484
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32212#issuecomment-348694397
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Job running at https://hydra.nixos.org/eval/1415387
+This PR has changed from a quick win to re-thinking the API. Is it something that you are ready to tackle @ryantrinkle?
+
+In the original PR, if you add some checks for example that `assert (builtins.match "([[:digit:]]+|[[:digit:]]+:[[:digit:]]+)" str != null)`, it should be enough to validate the current shape.
