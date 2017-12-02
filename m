@@ -1,17 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Nat port forwarding ranges
-Date: Sat, 02 Dec 2017 09:10:59 +0000
-Message-ID: <32212.c348679219@nixpkgs.nixlore.dev>
-In-Reply-To: <32212@nixpkgs.nixlore.dev>
-References: <32212@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] coq_HEAD, coqPackages_8_4: remove
+Date: Sat, 02 Dec 2017 09:35:18 +0000
+Message-ID: <32250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32212#issuecomment-348679219
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32250
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, seeing that ```destination = "192.168.1.2:8999-9003"; ``` (string port range) in both examples, I guess it's a bit odd to enforce the more complicated {from=a; to=b;} form for the _sourcePort_ option. I mean, either we use string in both source and dest or {int, int} in both source and dest. Mixing types in the same option feels weird. But I see that the destination option as of today uses string port.
+###### Motivation for this change
 
-I didn't really want to get involved in this review :-)
+Get rid of legacy packages. See discussion of PR #31368.
+
+Moreover `contribs` are broken due to upstream changes in URLs and hashes.
+
+cc/ @jwiegley @Zimmi48 @maximedenes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32250
+base-commit: ce777a26f6b051eedf412dd3bd497de03ff3cac9
