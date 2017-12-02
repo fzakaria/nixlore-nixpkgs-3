@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kio: patch for Qt 5.9.3
-Date: Sat, 02 Dec 2017 19:57:48 +0000
-Message-ID: <32253.c348715957@nixpkgs.nixlore.dev>
-In-Reply-To: <32253@nixpkgs.nixlore.dev>
-References: <32253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.setuptools: 36.7.1 -> 38.2.3
+Date: Sat, 02 Dec 2017 20:00:13 +0000
+Message-ID: <32244.c348716106@nixpkgs.nixlore.dev>
+In-Reply-To: <32244@nixpkgs.nixlore.dev>
+References: <32244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32253#issuecomment-348715957
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32244#issuecomment-348716106
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, if I were subscribed to that mailing list I would have known that Qt 5.9.3 should not have been merged just yet, so I have subscribed now.
+> If it's a pain to upgrade all the way to 38.2.3
+
+No, its not. But as with basically every setuptools upgrade, it requires some work. In this case, its fixing several expressions. Not many, really.
