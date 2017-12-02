@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate-media: init at 1.18
-Date: Sat, 02 Dec 2017 01:20:00 +0000
-Message-ID: <32151.r80660834@nixpkgs.nixlore.dev>
-In-Reply-To: <32151@nixpkgs.nixlore.dev>
-References: <32151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vst-sdk: vstsdk366_27_06_2016_build_61 -> vstsdk368_08_11_2017_build_121
+Date: Sat, 02 Dec 2017 01:36:04 +0000
+Message-ID: <32226.merged.1512178564@nixpkgs.nixlore.dev>
+In-Reply-To: <32226@nixpkgs.nixlore.dev>
+References: <32226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32151#pullrequestreview-80660834
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32226
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Merged into master as a3b5575bcdcd6c94558fb808a7a503b14a8a03bb.
