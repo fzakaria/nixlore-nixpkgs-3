@@ -1,24 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Support fetching docker images from V2 registries
-Date: Sat, 02 Dec 2017 09:07:54 +0000
-Message-ID: <32248.rc154491889@nixpkgs.nixlore.dev>
-In-Reply-To: <32248.patch.25865688a729@nixpkgs.nixlore.dev>
-References: <32248@nixpkgs.nixlore.dev> <32248.patch.25865688a729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nat port forwarding ranges
+Date: Sat, 02 Dec 2017 09:10:59 +0000
+Message-ID: <32212.c348679219@nixpkgs.nixlore.dev>
+In-Reply-To: <32212@nixpkgs.nixlore.dev>
+References: <32212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32248#discussion_r154491889
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32212#issuecomment-348679219
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -103952,8 +103952,8 @@ self: {
->       }:
->       mkDerivation {
->         pname = "hocker";
-> -       version = "1.0.0";
-> -       sha256 = "16indvxpf2zzdkb7hp09zfnn1zkjwc1pcg2560x2vj7x4akh25mv";
-> +      version = "1.0.2";
+Hm, seeing that ```destination = "192.168.1.2:8999-9003"; ``` (string port range) in both examples, I guess it's a bit odd to enforce the more complicated {from=a; to=b;} form for the _sourcePort_ option. I mean, either we use string in both source and dest or {int, int} in both source and dest. Mixing types in the same option feels weird. But I see that the destination option as of today uses string port.
 
-The new version fails its test suite on NixOS: https://nix-cache.s3.amazonaws.com/log/fb2a5pp8l6k1ys5gjvj1djh9r8ba27bk-hocker-1.0.2.drv
+I didn't really want to get involved in this review :-)
