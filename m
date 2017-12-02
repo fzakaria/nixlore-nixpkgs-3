@@ -1,27 +1,17 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mate-media: init at 1.18
-Date: Sat, 02 Dec 2017 01:19:29 +0000
-Message-ID: <32151.rc154482748@nixpkgs.nixlore.dev>
-In-Reply-To: <32151.rc154444080@nixpkgs.nixlore.dev>
-References: <32151@nixpkgs.nixlore.dev> <32151.rc154444080@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2017 01:20:00 +0000
+Message-ID: <32151.r80660834@nixpkgs.nixlore.dev>
+In-Reply-To: <32151@nixpkgs.nixlore.dev>
+References: <32151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32151#discussion_r154482748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32151#pullrequestreview-80660834
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/mate-media/default.nix b/pkgs/desktops/mate/mate-media/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Media tools for MATE";
-> +    homepage = http://mate-desktop.org;
-> +    license = licenses.gpl3;
-> +    platforms = platforms.unix;
-> +    maintainers = [ maintainers.romildo maintainers.chpatrick ];
+Approved.
 
-It is ok.
+Reviewed-by: romildo <romildo@users.noreply.github.com>
