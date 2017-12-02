@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] j: 701_b -> 806
-Date: Sat, 02 Dec 2017 06:07:13 +0000
-Message-ID: <32208.c348671454@nixpkgs.nixlore.dev>
-In-Reply-To: <32208@nixpkgs.nixlore.dev>
-References: <32208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate-media: init at 1.18
+Date: Sat, 02 Dec 2017 06:21:51 +0000
+Message-ID: <32151.merged.1512195711@nixpkgs.nixlore.dev>
+In-Reply-To: <32151@nixpkgs.nixlore.dev>
+References: <32151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32208#issuecomment-348671454
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32151
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/usr/bin/env` is not available in the sandbox (https://hydra.nixos.org/build/65198033), fixed in 7b1489e1a1456bc4de19927b6ed5e7d3ee2f04de. Are you sure you have tested using sandboxing?
+Merged into master as 96cff07ac559ab7c70803c00ea989322edae3caf.
