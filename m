@@ -1,76 +1,64 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] coqPackages_8_4.tlc: remove
-Date: Sat, 02 Dec 2017 09:35:33 +0000
-Message-ID: <32250.patch.c1efbbab96af@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] coqPackages_8_4.unimath: remove
+Date: Sat, 02 Dec 2017 09:35:34 +0000
+Message-ID: <32250.patch.e8a316f17fb1@nixpkgs.nixlore.dev>
 In-Reply-To: <32250@nixpkgs.nixlore.dev>
 References: <32250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32250/commits/c1efbbab96aff5d5a92867f25044043c4b69b287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32250/commits/e8a316f17fb1ff639557a5661d1954731627cc14
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/tlc/default.nix | 38 --------------------
- pkgs/top-level/all-packages.nix              |  1 -
- 2 files changed, 39 deletions(-)
- delete mode 100644 pkgs/development/coq-modules/tlc/default.nix
+ .../coq-modules/unimath/default.nix           | 26 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 27 deletions(-)
+ delete mode 100644 pkgs/development/coq-modules/unimath/default.nix
 
-diff --git a/pkgs/development/coq-modules/tlc/default.nix b/pkgs/development/coq-modules/tlc/default.nix
+diff --git a/pkgs/development/coq-modules/unimath/default.nix b/pkgs/development/coq-modules/unimath/default.nix
 deleted file mode 100644
-index 2d30db5a80d4..000000000000
---- a/pkgs/development/coq-modules/tlc/default.nix
+index 8bd6cf5a84dd..000000000000
+--- a/pkgs/development/coq-modules/unimath/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
--{stdenv, fetchsvn, coq}:
+@@ -1,26 +0,0 @@
+-{stdenv, fetchgit, coq}:
 -
--stdenv.mkDerivation {
+-stdenv.mkDerivation rec {
 -
--  name = "coq-tlc-${coq.coq-version}";
+-  name = "coq-unimath-${coq.coq-version}-${version}";
+-  version = "a2714eca";
 -
--  src = fetchsvn {
--    url = svn://scm.gforge.inria.fr/svn/tlc/branches/v3.1;
--    rev = 240;
--    sha256 = "0mjnb6n9wzb13y2ix9cvd6irzd9d2gj8dcm2x71wgan0jcskxadm";
+-  src = fetchgit {
+-    url = git://github.com/UniMath/UniMath.git;
+-    rev = "a2714eca29444a595cd280ea961ec33d17712009";
+-    sha256 = "0v7dlyipr6bhwgp9v366nxdan018acafh13pachnjkgzzpsjnr7g";
 -  };
 -
 -  buildInputs = [ coq.ocaml coq.camlp5 ];
 -  propagatedBuildInputs = [ coq ];
 -
--  preConfigure = ''
--    patch Makefile <<EOF
--    105c105
--    < 	\$(COQC) \$<
--    ---
--    > 	\$(COQC) -R . Tlc \$<
--    EOF
--  '';
--
--  installPhase = ''
--    COQLIB=$out/lib/coq/${coq.coq-version}/
--    mkdir -p $COQLIB/user-contrib/Tlc
--    cp -p *.vo $COQLIB/user-contrib/Tlc
--  '';
+-  installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
 -
 -  meta = with stdenv.lib; {
--    homepage = http://www.chargueraud.org/softs/tlc/;
--    description = "A general purpose Coq library that provides an alternative to Coq's standard library";
+-    homepage = https://github.com/UniMath/UniMath;
+-    description = "A formalization of a substantial body of mathematics using the univalent point of view";
 -    maintainers = with maintainers; [ jwiegley ];
 -    platforms = coq.meta.platforms;
 -  };
 -
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 49e77b4b413e..b828238e39f2 100644
+index b828238e39f2..fec5e3a33470 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -18806,7 +18806,6 @@ with pkgs;
        in
          recurseIntoAttrs contribs;
  
--    tlc = callPackage ../development/coq-modules/tlc {};
-     unimath = callPackage ../development/coq-modules/unimath {};
+-    unimath = callPackage ../development/coq-modules/unimath {};
      ynot = callPackage ../development/coq-modules/ynot {};
    };
+ 
