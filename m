@@ -1,15 +1,15 @@
-From: "gkleen" <gkleen@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/acme: Allow for time window between cert issue and activation
-Date: Sat, 02 Dec 2017 14:21:21 +0000
-Message-ID: <31833.c348695145@nixpkgs.nixlore.dev>
-In-Reply-To: <31833@nixpkgs.nixlore.dev>
-References: <31833@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs does not evaluate
+Date: Sat, 02 Dec 2017 14:28:05 +0000
+Message-ID: <31884.c348695552@nixpkgs.nixlore.dev>
+In-Reply-To: <31884@nixpkgs.nixlore.dev>
+References: <31884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31833#issuecomment-348695145
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31884#issuecomment-348695552
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*bump* ?
+Yeah, while that's unfortunate, for me it's the same as if the package didn't exist if it fails to evaluate even the most basic metadata... would it even install on any machine?
