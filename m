@@ -1,33 +1,69 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nat: add extraCommands option
-Date: Sat, 02 Dec 2017 18:23:26 +0000
-Message-ID: <32258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nat: add extraCommands and extraStopCommands options
+Date: Sat, 02 Dec 2017 18:23:27 +0000
+Message-ID: <32258.patch.ab2b3a5d0ab6@nixpkgs.nixlore.dev>
+In-Reply-To: <32258@nixpkgs.nixlore.dev>
+References: <32258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32258/commits/ab2b3a5d0ab682388a39e267705e2f838199b179
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Due to the order in which the iptables rules are combined, it's not possible to write some NAT rules in `networking.firewall.extraCommands`.  This PR adds `networking.nat.extraCommands`, which is inserted in the appropriate place for users to add their own custom NAT commands.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/nat.nix | 26 +++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32258
-base-commit: 7fcdd34d1732cd7582529b336e7009982644059e
+diff --git a/nixos/modules/services/networking/nat.nix b/nixos/modules/services/networking/nat.nix
+index bfaf30c11783..df4246d216d8 100644
+--- a/nixos/modules/services/networking/nat.nix
++++ b/nixos/modules/services/networking/nat.nix
+@@ -19,6 +19,8 @@ let
+     iptables -w -t nat -D POSTROUTING -j nixos-nat-post 2>/dev/null || true
+     iptables -w -t nat -F nixos-nat-post 2>/dev/null || true
+     iptables -w -t nat -X nixos-nat-post 2>/dev/null || true
++
++    ${cfg.extraStopCommands}
+   '';
+ 
+   setupNat = ''
+@@ -59,6 +61,8 @@ let
+ 	--to-destination ${cfg.dmzHost}
+     ''}
+ 
++    ${cfg.extraCommands}
++
+     # Append our chains to the nat tables
+     iptables -w -t nat -A PREROUTING -j nixos-nat-pre
+     iptables -w -t nat -A POSTROUTING -j nixos-nat-post
+@@ -170,6 +174,28 @@ in
+         '';
+     };
+ 
++    networking.nat.extraCommands = mkOption {
++      type = types.lines;
++      default = "";
++      example = "iptables -A INPUT -p icmp -j ACCEPT";
++      description =
++        ''
++          Additional shell commands executed as part of the nat
++          initialisation script.
++        '';
++    };
++
++    networking.nat.extraStopCommands = mkOption {
++      type = types.lines;
++      default = "";
++      example = "iptables -D INPUT -p icmp -j ACCEPT || true";
++      description =
++        ''
++          Additional shell commands executed as part of the nat
++          teardown script.
++        '';
++    };
++
+   };
+ 
+ 
