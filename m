@@ -1,25 +1,29 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tex from tetex segfaults
-Date: Sat, 02 Dec 2017 21:09:00 +0000
-Message-ID: <32264.c348720286@nixpkgs.nixlore.dev>
-In-Reply-To: <32264@nixpkgs.nixlore.dev>
-References: <32264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2017.11.06 -> 2017.12.02
+Date: Sat, 02 Dec 2017 21:37:04 +0000
+Message-ID: <32265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32264#issuecomment-348720286
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32265
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej You're right, but building auctex depends on tetex somehow.  I hit the problem when trying to build `release_11_91`:
+###### Things done
 
-```
-$ nix-shell --pure -p gnumake   texlive.combined.scheme-full --run make                                                          (cd latex ; make all)                                                                                                                                                                      
-make[1]: Entering directory '/home/thblt/.emacs.d/lib/auctex/latex'                                                                                                                        
-/nix/store/kgnahyg1jp2230n93cqzh2l7ykwgxnmw-tetex-3.0/bin/tex '\nonstopmode \input bootstrap.ins'
-This is TeX, Version 3.141592 (Web2C 7.5.4)                                                                                                                                                
-make[1]: *** [Makefile:74: preview-mk.ins] Segmentation fault                                                                                                                              
-make[1]: Leaving directory '/home/thblt/.emacs.d/lib/auctex/latex'
-make: *** [Makefile:214: texmf] Error 2
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32265
+base-commit: 4e7deb7100b9e1378fb8218a7b8c75394af037ca
