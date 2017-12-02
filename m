@@ -1,15 +1,15 @@
 From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: 17.09.2253.559ebb7ed02 image, both minimal and graphical, fail installation with: `changing mode of '/nix/store/[...]-update-users-groups.pl' to 100444: Read-only file system`
-Date: Sat, 02 Dec 2017 11:14:24 +0000
-Message-ID: <32242.c348685193@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2017 11:16:40 +0000
+Message-ID: <32242.c348685290@nixpkgs.nixlore.dev>
 In-Reply-To: <32242@nixpkgs.nixlore.dev>
 References: <32242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32242#issuecomment-348685193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32242#issuecomment-348685290
 X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got this today when installing a clean system using the official image.
+I feel like this issue should be merged or kept open until a test is available.
