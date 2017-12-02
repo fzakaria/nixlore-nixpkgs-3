@@ -1,22 +1,39 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Cheese fixes
-Date: Sat, 02 Dec 2017 18:08:35 +0000
-Message-ID: <32246.rc154502561@nixpkgs.nixlore.dev>
-In-Reply-To: <32246.rc154500273@nixpkgs.nixlore.dev>
-References: <32246@nixpkgs.nixlore.dev> <32246.rc154500273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add types.strMatching
+Date: Sat, 02 Dec 2017 18:13:56 +0000
+Message-ID: <32256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32246#discussion_r154502561
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32256
+X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-> @@ -24,6 +24,11 @@ stdenv.mkDerivation rec {
->  
->    configureFlags = "--disable-scrollkeeper";
->  
-> +  passthru = {
+###### Motivation for this change
 
-I think yes.
+This gives a way for nixos modules to easily check and document requirements for string parameters, when they can be validated by a regular expression.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+   - N/A
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+     - N/A
+   - [ ] other Linux distributions
+     - N/A
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+   - N/A
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+   - N/A
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+   - N/A
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32256
+base-commit: 7d27f25582b70b8d74100a5df8d7ba8e869cad24
