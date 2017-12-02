@@ -1,54 +1,17 @@
-From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixpkgs.lib: Add types.strMatching
-Date: Sat, 02 Dec 2017 18:13:58 +0000
-Message-ID: <32256.patch.17167ae5cffe@nixpkgs.nixlore.dev>
-In-Reply-To: <32256@nixpkgs.nixlore.dev>
-References: <32256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nat port forwarding ranges
+Date: Sat, 02 Dec 2017 18:16:22 +0000
+Message-ID: <32212.c348709868@nixpkgs.nixlore.dev>
+In-Reply-To: <32212@nixpkgs.nixlore.dev>
+References: <32212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32256/commits/17167ae5cffefff65aea07d51a52ed5a5efffe3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32212#issuecomment-348709868
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/types.nix                                 | 7 +++++++
- nixos/doc/manual/development/option-types.xml | 6 ++++++
- 2 files changed, 13 insertions(+)
+@zimbatm What do you think of this? https://github.com/NixOS/nixpkgs/pull/32256/files#diff-4ef33a7568e82d463e872a450a6c2b7cR177
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 46ed05d288f2..88fc90d05970 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -174,6 +174,13 @@ rec {
-       merge = mergeOneOption;
-     };
- 
-+    strMatching = pattern: mkOptionType {
-+      name = "strMatching ${escapeNixString pattern}";
-+      description = "string matching the pattern ${pattern}";
-+      check = x: str.check x && builtins.match pattern x != null;
-+      inherit (str) merge;
-+    };
-+
-     # Merge multiple definitions by concatenating them (with the given
-     # separator between the values).
-     separatedString = sep: mkOptionType rec {
-diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
-index 83dcf0232d9d..ec940d5d2b86 100644
---- a/nixos/doc/manual/development/option-types.xml
-+++ b/nixos/doc/manual/development/option-types.xml
-@@ -110,6 +110,12 @@
-     <listitem><para>A string. Multiple definitions are concatenated with a 
-         collon <literal>":"</literal>.</para></listitem>
-   </varlistentry>
-+  <varlistentry>
-+    <term><varname>types.strMatching</varname></term>
-+    <listitem><para>A string matching a specific regular expression. Multiple
-+    definitions cannot be merged.  The regular expression is processed using
-+    <literal>builtins.match</literal>.</para></listitem>
-+  </varlistentry>
- </variablelist>
- 
-  </section>
+This way, it integrates with documentation and such as well!
