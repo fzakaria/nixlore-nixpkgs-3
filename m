@@ -1,52 +1,27 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "1pakch" <1pakch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polybar: 3.0.5 -> 3.1.0
-Date: Sun, 03 Dec 2017 21:17:04 +0000
-Message-ID: <32287.patch.6809cb0b5f1a@nixpkgs.nixlore.dev>
-In-Reply-To: <32287@nixpkgs.nixlore.dev>
-References: <32287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pythonPackages.quandl: 3.0.0 -> 3.2.1
+Date: Sun, 03 Dec 2017 21:27:01 +0000
+Message-ID: <32202.rc154537275@nixpkgs.nixlore.dev>
+In-Reply-To: <32202.rc154327630@nixpkgs.nixlore.dev>
+References: <32202@nixpkgs.nixlore.dev> <32202.rc154327630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32287/commits/6809cb0b5f1a7d33e57aa6e0b2f37700b88faac6
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32202#discussion_r154537275
+X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/polybar/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -24454,6 +24406,15 @@ EOF
+> [...]
+> +
+> +  jsondate = callPackage ../development/python-modules/jsondate { };
+> +
+> +  inflection = callPackage ../development/python-modules/inflection { };
+> +
+> +  quandl = callPackage ../development/python-modules/quandl { };
+> +  # alias for an older package which did not support Python 3
+> +  Quandl = callPackage ../development/python-modules/quandl { };
 
-diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
-index e88a49740745..a3b87fd34f68 100644
---- a/pkgs/applications/misc/polybar/default.nix
-+++ b/pkgs/applications/misc/polybar/default.nix
-@@ -21,11 +21,11 @@ assert i3GapsSupport -> ! i3Support     && jsoncpp != null && i3-gaps != null;
- 
- stdenv.mkDerivation rec {
-     name = "polybar-${version}";
--    version = "3.0.5";
-+    version = "3.1.0";
-     src = fetchgit {
-       url = "https://github.com/jaagr/polybar";
--      rev = "4e2e2a7a5e0fe81669031ade0f60e1d379b6516d";
--      sha256 = "1iiks9q13pbkgbjhdns18a5zgr6d40ydcm4qn168m73fs6ivf1vn";
-+      rev = "bf16a4d415ea7d8845f578544de0c71e56ad314e";
-+      sha256 = "1jcvqxl0477j0snvh1rzqsm1dkfsybix2lgrlsgiczdxfknwz8iy";
-     };
- 
-     meta = with stdenv.lib; {
-@@ -39,14 +39,6 @@ stdenv.mkDerivation rec {
-       maintainers = [ maintainers.afldcr ];
-       platforms = platforms.unix;
-     };
--    # This patch should be removed with next stable release.
--    patches = [
--      (fetchpatch {
--        name = "polybar-remove-curlbuild.patch";
--        url = "https://github.com/jaagr/polybar/commit/d35abc7620c8f06618b4708d9a969dfa2f309e96.patch";
--        sha256 = "14xr65vsjvd51hzg9linj09w0nnixgn26dh9lqxy25bxachcyzxy";
--      })
--    ];
- 
-     buildInputs = [
-       cairo libXdmcp libpthreadstubs libxcb pcre python2 xcbproto xcbutil
+Done. Not all packages in `python-packages.nix` appear in alphabetical order so I thought it's not important.
