@@ -1,17 +1,31 @@
-From: "MHOOO" <MHOOO@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM crashes with `nixos kernel: QQmlThread[2129]: segfault at 0 ip 00007fb27bef93ea sp 00007fb2622494b0 error 4 in libQt5Qml.so.5.9.1[7fb27bdec000+3e0000]`
-Date: Sun, 03 Dec 2017 08:42:52 +0000
-Message-ID: <32072.c348749404@nixpkgs.nixlore.dev>
-In-Reply-To: <32072@nixpkgs.nixlore.dev>
-References: <32072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frama-c: 20170501 (Phosphorus) -> 20171101 (Sulfur)
+Date: Sun, 03 Dec 2017 08:46:49 +0000
+Message-ID: <32269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32072#issuecomment-348749404
-X-GitHub-Login: MHOOO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32269
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had a similar issue today, where sddm (& lightdm) were unable to be used together with plasma 5 (sddm greeter stayed black, whereas lightdm simply fallback to none+xmonad) . 
+###### Motivation for this change
 
-Deleting the qmlcache dir solved this for me.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32269
+base-commit: 58e4f8a14b5abfbaa77199d5cb347308f350dc85
