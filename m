@@ -1,31 +1,36 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "James Earl Douglas" <james@earldouglas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jenkins: 2.92 -> 2.93
-Date: Sun, 03 Dec 2017 23:55:31 +0000
-Message-ID: <32294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jenkins: 2.92 -> 2.93
+Date: Sun, 03 Dec 2017 23:55:32 +0000
+Message-ID: <32294.patch.1bb086e17d6a@nixpkgs.nixlore.dev>
+In-Reply-To: <32294@nixpkgs.nixlore.dev>
+References: <32294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32294/commits/1bb086e17d6a3a23c0b4bcbde78b9535a98722b0
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32294
-base-commit: b4f4e06982cc6d87f88273edd1149d18cdf49926
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index 16c56e682c6f..5f6e35fc75f8 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jenkins-${version}";
+-  version = "2.92";
++  version = "2.93";
+ 
+   src = fetchurl {
+     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
+-    sha256 = "085h2hfhizli7bpvi06vi6jsav1cn86jw8l6vdpqq4ddx2hrhn39";
++    sha256 = "1wk62lmll0abbgl3drmrf5kg8hya3glkwx7h0gfhcna3vjb95ll1";
+   };
+ 
+   buildCommand = ''
