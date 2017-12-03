@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onboard: 1.4.1
-Date: Sun, 03 Dec 2017 03:13:07 +0000
-Message-ID: <24986.rc154512937@nixpkgs.nixlore.dev>
-In-Reply-To: <24986.rc153390005@nixpkgs.nixlore.dev>
-References: <24986@nixpkgs.nixlore.dev> <24986.rc153390005@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2017 04:46:33 +0000
+Message-ID: <24986.c348740161@nixpkgs.nixlore.dev>
+In-Reply-To: <24986@nixpkgs.nixlore.dev>
+References: <24986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#discussion_r154512937
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#issuecomment-348740161
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/onboard/default.nix b/pkgs/applications/misc/onboard/default.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/share/glib-2.0/schemas/ $out/lib/girepository-1.0
-> +    cp onboard-default-settings.gschema.override.example $out/share/glib-2.0/schemas/10_onboard-default-settings.gschema.override
-> +
-> +    ${glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas/
-> +
-> +    addToSearchPath GI_TYPELIB_PATH $out/lib/girepository-1.0
-
-I meant removing the `addToSearchPath`, `glib-compile-schemas` should remain.
+@jtojnar I added your suggested changes and rebased off master. Let me know if I missed anything.
