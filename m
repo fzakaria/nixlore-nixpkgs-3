@@ -1,111 +1,61 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/dillinger: add module
-Date: Sun, 03 Dec 2017 14:07:35 +0000
-Message-ID: <32275.patch.ecf9d0240b07@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests: add minimal test for dillinger
+Date: Sun, 03 Dec 2017 14:07:36 +0000
+Message-ID: <32275.patch.4d25b66fce8f@nixpkgs.nixlore.dev>
 In-Reply-To: <32275@nixpkgs.nixlore.dev>
 References: <32275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32275/commits/ecf9d0240b07db960db4b1fc1aeb09e7a63a045e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32275/commits/4d25b66fce8f7efcde4d8c730ec9459ff8396639
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/web-apps/dillinger.nix | 73 +++++++++++++++++++
- 2 files changed, 74 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/dillinger.nix
+ nixos/release.nix         |  1 +
+ nixos/tests/dillinger.nix | 23 +++++++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 nixos/tests/dillinger.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 1cb51f2c82fa..841531ef57cd 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -604,6 +604,7 @@
-   ./services/web-apps/atlassian/confluence.nix
-   ./services/web-apps/atlassian/crowd.nix
-   ./services/web-apps/atlassian/jira.nix
-+  ./services/web-apps/dillinger.nix
-   ./services/web-apps/frab.nix
-   ./services/web-apps/mattermost.nix
-   ./services/web-apps/nixbot.nix
-diff --git a/nixos/modules/services/web-apps/dillinger.nix b/nixos/modules/services/web-apps/dillinger.nix
+diff --git a/nixos/release.nix b/nixos/release.nix
+index ac4dd3d78923..6735724c6236 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -236,6 +236,7 @@ in rec {
+   tests.containers-hosts = callTest tests/containers-hosts.nix {};
+   tests.containers-macvlans = callTest tests/containers-macvlans.nix {};
+   tests.couchdb = callTest tests/couchdb.nix {};
++  tests.dillinger = callTest tests/dillinger.nix {};
+   tests.docker = hydraJob (import tests/docker.nix { system = "x86_64-linux"; });
+   tests.docker-edge = hydraJob (import tests/docker-edge.nix { system = "x86_64-linux"; });
+   tests.dovecot = callTest tests/dovecot.nix {};
+diff --git a/nixos/tests/dillinger.nix b/nixos/tests/dillinger.nix
 new file mode 100644
-index 000000000000..f530dc1310f1
+index 000000000000..4a3128068424
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/dillinger.nix
-@@ -0,0 +1,73 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/dillinger.nix
+@@ -0,0 +1,23 @@
++import ./make-test.nix ({ lib, ... }:
++{
++  name = "dillinger";
 +
-+with lib;
++  meta = with lib.maintainers; {
++    maintainers = [ willibutz ];
++  };
 +
-+let
-+  cfg = config.services.dillinger;
-+in {
-+  options.services.dillinger = {
-+    enable = mkEnableOption "dillinger";
-+
-+    listenAddress = mkOption {
-+      type = types.str;
-+      default = "localhost";
-+      description = ''
-+        Address dillinger should listen on
-+      '';
-+    };
-+
-+    port = mkOption {
-+      type = types.int;
-+      default = 8080;
-+      example = 2342;
-+      description = ''
-+        Port dillinger should listen on
-+      '';
-+    };
-+
-+    user = mkOption {
-+      type  = types.nullOr types.str;
-+      default = "nobody";
-+      example = "root";
-+      description = ''
-+        User under which the dillinger service runs
-+      '';
-+    };
-+
-+    extraEnv = mkOption {
-+      type = types.attrsOf types.str;
-+      default = {};
-+      example = {
-+        github_client_id = "YOUR_KEY";
-+        github_client_secret = "YOUR_SECRET";
-+        github_callback_url= "YOUR_CALLBACK_URL";
-+        github_redirect_uri = "YOUR_REDIRECT_URI";
-+      };
-+      description = ''
-+        Extra environment variables that should be set.
-+        See the dillinger source repo for additional plugin configuration options
-+        (https://github.com/joemccann/dillinger#plugins)
-+      '';
++  machine = { config, pkgs, ... }: {
++    services.dillinger = {
++      enable = true;
++      listenAddress = "localhost";
++      port = 2305;
 +    };
 +  };
 +
-+  config = mkIf cfg.enable rec {
-+    systemd.services.dillinger = {
-+      description = "dillinger markdown editor";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment = mkMerge [{
-+        NODE_ENV = "production";
-+        BIND_ADDRESS = cfg.listenAddress;
-+        PORT = toString cfg.port;
-+      } cfg.extraEnv ];
-+
-+      serviceConfig = {
-+        ExecStart = "${pkgs.dillinger}/bin/dillinger";
-+        User = cfg.user;
-+        RuntimeDirectory = "dillinger";
-+      };
-+    };
-+  };
-+}
++  testScript = ''
++    $machine->start;
++    $machine->waitForUnit("dillinger.service");
++    $machine->waitForOpenPort(2305);
++    $machine->succeed("curl -fsS http://127.0.0.1:2305/");
++  '';
++})
