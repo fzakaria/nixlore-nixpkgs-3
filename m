@@ -1,49 +1,44 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocurl: 0.7.8 -> 0.8.0
-Date: Sun, 03 Dec 2017 12:23:30 +0000
-Message-ID: <32270.patch.7329810d7fad@nixpkgs.nixlore.dev>
-In-Reply-To: <32270@nixpkgs.nixlore.dev>
-References: <32270@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] Enable parallel building for CMake based projects by default
+Date: Sun, 03 Dec 2017 13:12:29 +0000
+Message-ID: <32271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32270/commits/7329810d7fadc0a9ed6f689f3a74f7cab8c52ac2
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32271
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ocurl/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
-index 94c2e1208839..73ffd7f41ea9 100644
---- a/pkgs/development/ocaml-modules/ocurl/default.nix
-+++ b/pkgs/development/ocaml-modules/ocurl/default.nix
-@@ -1,19 +1,19 @@
--{ stdenv, ocaml, findlib, fetchurl, curl, ncurses }:
-+{ stdenv, pkgconfig, ocaml, findlib, fetchurl, curl, ncurses }:
- 
- stdenv.mkDerivation rec {
--  name = "ocurl-0.7.8";
-+  name = "ocurl-0.8.0";
-   src = fetchurl {
--    url = "https://forge.ocamlcore.org/frs/download.php/1463/${name}.tar.bz2";
--    sha256 = "0yn7f3g5wva8nqxh76adpq9rihggc405jkqysfghzwnf3yymyqrr";
-+    url = "http://ygrek.org.ua/p/release/ocurl/${name}.tar.gz";
-+    sha256 = "0292knvm9g038br0dc03lcsnbjqycyiqha256dp4bxkz3vmmz4wr";
-   };
- 
--  buildInputs = [ ocaml findlib ncurses ];
-+  buildInputs = [ pkgconfig ocaml findlib ncurses ];
-   propagatedBuildInputs = [ curl ];
-   createFindlibDestdir = true;
-   meta = {
-     description = "OCaml bindings to libcurl";
--    license = stdenv.lib.licenses.bsd3;
--    homepage = http://ocurl.forge.ocamlcore.org/;
-+    license = stdenv.lib.licenses.mit;
-+    homepage = "http://ygrek.org.ua/p/ocurl/";
-     maintainers = with stdenv.lib.maintainers; [ bennofs ];
-     platforms = ocaml.meta.platforms or [];
-   };
+This obviously benefits small rebuilds. People contributing new packages, updating and fixing bugs in existing packages won't have to wait as much. Reviewers and maintainers of Nixpkgs won't have to ask for `enableParallelBuilding`, push it into pull requests, or bundle it when they commit something that rebuilds packages with parallel building not enabled.
+
+The downside of parallel building with make — unpredictable failures that are difficult to reproduce — is almost mitigated by build systems that automatically generate complete dependencies between build commands.
+
+During the testing of this PR, I have encountered just 4 packages that failed (details are in the commits of the PR):
+
+- `editorconfig-core-c` running doxygen multiple times from the same template with the same output directory has a race on directory creation
+- `shogun` running multiple ply.yacc that clobber temporary files of each other
+- `dino` using (and recommending) Ninja and writing their cmake scripts in a way not supported by GNU Make generator of CMake
+- `totem` relying on a feature missing from Meson
+
+I have reported the first three bugs upstream and disabled parallel building for them. The fourth was already reported both to [Totem](https://bugzilla.gnome.org/show_bug.cgi?id=784236) and [Meson](https://github.com/mesonbuild/meson/issues/1994), with both sides agreeing that this is a bug in Meson, so I have disable parallel building for Meson. @jtojnar, since this seems to affect just one package, could you consider this issue and decide if we should rather enable parallel Meson and disable parallel Totem?
+
+This PR also adds `-GNinja` to cmake when the build phase is `ninjaBuildPhase`, which is an obvious thing to do after #28444 has added the Ninja setup hook.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `pkgs/top-level/release.nix`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32271
+base-commit: d104321b381ca166fddd6f7df9746f3e1f02b3bb
