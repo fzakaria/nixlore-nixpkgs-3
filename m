@@ -1,32 +1,33 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/24] chessx: disable parallel building
-Date: Sun, 03 Dec 2017 13:12:33 +0000
-Message-ID: <32271.patch.11e503815cd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/24] conky: disable parallel building
+Date: Sun, 03 Dec 2017 13:12:34 +0000
+Message-ID: <32271.patch.5ae64cbfe71a@nixpkgs.nixlore.dev>
 In-Reply-To: <32271@nixpkgs.nixlore.dev>
 References: <32271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32271/commits/11e503815cd24218a684b716d20379384fce7ba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32271/commits/5ae64cbfe71ae358a4a16b802c2fc9dc4e5801af
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qmake does not support translations in resources.
 ---
- pkgs/games/chessx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/conky/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/games/chessx/default.nix b/pkgs/games/chessx/default.nix
-index e8daca26ef7d..b8a4d4e06dc0 100644
---- a/pkgs/games/chessx/default.nix
-+++ b/pkgs/games/chessx/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig qmake ];
+diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
+index fd585515cf02..b7a8dc23a787 100644
+--- a/pkgs/os-specific/linux/conky/default.nix
++++ b/pkgs/os-specific/linux/conky/default.nix
+@@ -131,6 +131,10 @@ stdenv.mkDerivation rec {
+     ++ optional nvidiaSupport       "-DBUILD_NVIDIA=ON"
+     ;
  
-   # RCC: Error in 'resources.qrc': Cannot find file 'i18n/chessx_da.qm'
--  #enableParallelBuilding = true;
++  # `make -f src/CMakeFiles/conky.dir/build.make src/CMakeFiles/conky.dir/conky.cc.o`:
++  # src/conky.cc:137:23: fatal error: defconfig.h: No such file or directory
 +  enableParallelBuilding = false;
- 
-   installPhase = ''
-       runHook preInstall
++
+   meta = with stdenv.lib; {
+     homepage = http://conky.sourceforge.net/;
+     description = "Advanced, highly configurable system monitor based on torsmo";
