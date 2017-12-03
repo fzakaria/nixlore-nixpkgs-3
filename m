@@ -1,32 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.gpaste: fix keybindings path
-Date: Sun, 03 Dec 2017 22:03:58 +0000
-Message-ID: <32290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.gpaste: fix keybindings path
+Date: Sun, 03 Dec 2017 22:03:59 +0000
+Message-ID: <32290.patch.aeb32cf187ed@nixpkgs.nixlore.dev>
+In-Reply-To: <32290@nixpkgs.nixlore.dev>
+References: <32290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32290/commits/aeb32cf187edd854cb5541f5f4fe40713c0e96b5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 GNOME Control Center expects the keybindings to be in datadir.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/misc/gpaste/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32290
-base-commit: b39ab30ba7aebb9b148d6edab20c5927982e5ba5
+diff --git a/pkgs/desktops/gnome-3/misc/gpaste/default.nix b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
+index b92aac4f9433..3e1c897ffff9 100644
+--- a/pkgs/desktops/gnome-3/misc/gpaste/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+                   gtk3 gnome3.gnome_control_center dbus
+                   clutter pango appstream-glib systemd gobjectIntrospection ];
+ 
+-  configureFlags = [ "--with-controlcenterdir=$(out)/gnome-control-center/keybindings"
++  configureFlags = [ "--with-controlcenterdir=$(out)/share/gnome-control-center/keybindings"
+                      "--with-dbusservicesdir=$(out)/share/dbus-1/services"
+                      "--with-systemduserunitdir=$(out)/etc/systemd/user" ];
+ 
