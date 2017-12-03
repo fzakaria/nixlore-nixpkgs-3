@@ -1,41 +1,47 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ibus-mozc not starting (possibly libc-related)
-Date: Sun, 03 Dec 2017 13:38:30 +0000
-Message-ID: <32273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Improve dlang packages
+Date: Sun, 03 Dec 2017 13:44:01 +0000
+Message-ID: <32274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32273
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32274
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-As of a few days ago on nixos-unstable, switching to Mozc in IBus does not change the input method to IBus. When running `ibus-daemon -rxv`, the error message is the following.
+I wanted to enable all tests for all dlang packages which offer unittest and the like to work with sandboxing.
+And I tried to simplify things by bringing the bootstrap derivations into the default derivation.
 
-```
-/nix/store/0115hc0qrbam4cn1dy2578sxa5k70lij-ibus-mozc-2.20.2673.102/lib/ibus-mozc/ibus-engine-mozc: relocation error: /nix/store/s7dw1yngwiskqa2ac1bkc6m9g7740agg-glibc-2.25/lib/libresolv.so.2: symbol __res_maybe_init, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference
+###### Things done
 
-(ibus-ui-gtk3:2647): IBUS-WARNING **: ibus_bus_call_sync: org.freedesktop.IBus.SetGlobalEngine: GDBus.Error:org.freedesktop.DBus.Error.Failed: Set global engine failed: Timeout was reached
+1. dub
+- 1.5.0 -> 1.6.0
+- Enable unittests by using a fixed-output derivation
+- Remove substitutions because they are fixed upstream now
+2. dmd
+- Merge bootstrap dmd into default derivation.
+- Reenable all tests by using a fixed-output derivation for phobos tests because of network checks in sandbox mode.
+- Adding supported platforms.
+3. ldc
+- 1.3.0 -> 1.5.0
+- Bootstrap with ldc lts (0.17.5) instead of dmd.
+- Enable unittests by using a fixed-output derivation for runtime tests.
 
-(ibus-ui-gtk3:2647): IBUS-WARNING **: panel.vala:951: Switch engine to mozc-jp failed.
-```
-
-### Steps to reproduce
-
-1. Start IBus in a non-Mozc input method.
-2. Switch to Mozc using keyboard or panel menu.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.66, NixOS, 18.03.git.4e7deb7 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `""`
- - nixpkgs: `/home/james/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32273
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32274
+base-commit: 842d8e47660d1600473609f8be5d175825e53a01
