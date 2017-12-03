@@ -1,15 +1,15 @@
-From: "adelbertc" <adelbertc@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running pdfpc on macOS gives "Could not acquire DBus bus"
-Date: Sun, 03 Dec 2017 03:38:52 +0000
-Message-ID: <29224.closed.1512272332@nixpkgs.nixlore.dev>
-In-Reply-To: <29224@nixpkgs.nixlore.dev>
-References: <29224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Skypeforlinux preview
+Date: Sun, 03 Dec 2017 16:50:31 +0000
+Message-ID: <29123.c348795199@nixpkgs.nixlore.dev>
+In-Reply-To: <29123@nixpkgs.nixlore.dev>
+References: <29123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29224
-X-GitHub-Login: adelbertc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29123#issuecomment-348795199
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The current skypeforlinux in Nixpkgs is 8.11.0.4, the latest stable release.
