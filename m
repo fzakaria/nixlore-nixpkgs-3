@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tortoisehg: 4.1.1 -> 4.3.1
-Date: Sat, 02 Dec 2017 11:58:34 +0000
-Message-ID: <31240.c348687401@nixpkgs.nixlore.dev>
-In-Reply-To: <31240@nixpkgs.nixlore.dev>
-References: <31240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electrum: 2.9.3 -> 3.0.2
+Date: Sun, 03 Dec 2017 17:38:53 +0000
+Message-ID: <31470.c348799959@nixpkgs.nixlore.dev>
+In-Reply-To: <31470@nixpkgs.nixlore.dev>
+References: <31470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31240#issuecomment-348687401
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31470#issuecomment-348799959
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Released in dccdfca8096c98b09844e99fefaf56ffdde49bf0 to solve #32245.
+Similar libc errors reported in https://github.com/NixOS/nixpkgs/issues/32273 and https://github.com/NixOS/nixpkgs/issues/32065
