@@ -1,47 +1,166 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Improve dlang packages
-Date: Sun, 03 Dec 2017 13:44:01 +0000
-Message-ID: <32274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dub: 1.5.0 -> 1.6.0
+Date: Sun, 03 Dec 2017 13:44:02 +0000
+Message-ID: <32274.patch.48dcf2620db1@nixpkgs.nixlore.dev>
+In-Reply-To: <32274@nixpkgs.nixlore.dev>
+References: <32274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32274/commits/48dcf2620db10104110053a43209aa18913d4731
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to enable all tests for all dlang packages which offer unittest and the like to work with sandboxing.
-And I tried to simplify things by bringing the bootstrap derivations into the default derivation.
-
-###### Things done
-
-1. dub
-- 1.5.0 -> 1.6.0
 - Enable unittests by using a fixed-output derivation
 - Remove substitutions because they are fixed upstream now
-2. dmd
-- Merge bootstrap dmd into default derivation.
-- Reenable all tests by using a fixed-output derivation for phobos tests because of network checks in sandbox mode.
-- Adding supported platforms.
-3. ldc
-- 1.3.0 -> 1.5.0
-- Bootstrap with ldc lts (0.17.5) instead of dmd.
-- Enable unittests by using a fixed-output derivation for runtime tests.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/dub/default.nix      | 121 +++++++++++-------
+ 1 file changed, 76 insertions(+), 45 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32274
-base-commit: 842d8e47660d1600473609f8be5d175825e53a01
+diff --git a/pkgs/development/tools/build-managers/dub/default.nix b/pkgs/development/tools/build-managers/dub/default.nix
+index 007ce5b07cde..89996b3d30dc 100644
+--- a/pkgs/development/tools/build-managers/dub/default.nix
++++ b/pkgs/development/tools/build-managers/dub/default.nix
+@@ -1,65 +1,96 @@
+ { stdenv, fetchFromGitHub, curl, dmd, libevent, rsync }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "dub-${version}";
+-  version = "1.5.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "dlang";
+-    repo = "dub";
+-    rev = "v${version}";
+-    sha256 = "0kmirx4ijhzirjwdqmnwqhngg38zdaydpvny2p0yj3afqgkj6vq5";
+-  };
++let
+ 
+-  postPatch = ''
+-    # Avoid that the version file is overwritten
+-    substituteInPlace build.sh \
+-      --replace source/dub/version_.d /dev/null
++  dubBuild = stdenv.mkDerivation rec {
++    name = "dubBuild-${version}";
++    version = "1.6.0";
+ 
+-    substituteInPlace build.sh \
+-      --replace MACOSX_DEPLOYMENT_TARGET MACOSX_DEPLOYMENT_TARGET_
++    enableParallelBuilding = true;
+ 
+-    patchShebangs build.sh
+-    patchShebangs test
++    src = fetchFromGitHub {
++      owner = "dlang";
++      repo = "dub";
++      rev = "v${version}";
++      sha256 = "1xjr5pp263lbcd4harxy1ybh7q0kzj9iyy63ji6pn66fizrgm7zk";
++    };
+ 
+-    # Remove unittest which is not working for now (upstream already fixed: https://github.com/dlang/dub/issues/1224)
+-    rm test/interactive-remove.sh
++    postPatch = ''
++      # Avoid that the version file is overwritten
++      substituteInPlace build.sh \
++        --replace source/dub/version_.d /dev/null
+ 
+-    # Fix test as long as there is no upstream solution. (see https://github.com/dlang/dub/pull/1227)
+-    substituteInPlace test/issue884-init-defer-file-creation.sh \
+-      --replace "< /dev/stdin" "<(while :; do sleep 1; done)" \
+-      --replace "sleep 1" ""
+-  '';
++      patchShebangs .
++    '';
+ 
+-  nativeBuildInputs = [ dmd libevent rsync ];
+-  buildInputs = [ curl ];
++    nativeBuildInputs = [ dmd libevent rsync ];
++    buildInputs = [ curl ];
+ 
+-  buildPhase = ''
+-    export DMD=${dmd.out}/bin/dmd
+-    ./build.sh
+-  '';
++    buildPhase = ''
++      export DMD=${dmd.out}/bin/dmd
++      ./build.sh
++    '';
++
++    installPhase = ''
++      mkdir $out
++      mkdir $out/bin
++      cp bin/dub $out/bin
++    '';
++
++    meta = with stdenv.lib; {
++      description = "Package and build manager for D applications and libraries";
++      homepage = http://code.dlang.org/;
++      license = licenses.mit;
++      maintainers = with maintainers; [ ThomasMader ];
++      platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
++    };
++  };
++
++  # Need to test in a fixed-output derivation, otherwise the
++  # network tests would fail if sandbox mode is enabled.
++  dubUnittests = stdenv.mkDerivation rec {
++    name = "dubUnittests-${version}";
++    version = dubBuild.version;
++
++    enableParallelBuilding = dubBuild.enableParallelBuilding;
++    preferLocalBuild = true;
++    inputString = dubBuild.outPath;
++    outputHashAlgo = "sha256";
++    outputHash = builtins.hashString "sha256" inputString;
++
++    src = dubBuild.src;
+ 
+-  doCheck = false;
++    postPatch = dubBuild.postPatch;
+ 
+-  checkPhase = ''
+-      export DUB=$PWD/bin/dub
++    nativeBuildInputs = dubBuild.nativeBuildInputs;
++    buildInputs = dubBuild.buildInputs;
++
++    buildPhase = ''
++      # Can't use dub from dubBuild directly because one unittest 
++      # (issue895-local-configuration) needs to generate a config 
++      # file under ../etc relative to the dub location.
++      cp ${dubBuild}/bin/dub bin/
++      export DUB=$NIX_BUILD_TOP/source/bin/dub
+       export DC=${dmd.out}/bin/dmd
+       export HOME=$TMP
+       ./test/run-unittest.sh
+-  '';
++    '';
++
++    installPhase = ''
++        echo -n $inputString > $out
++    '';
++  };
++
++in
++
++stdenv.mkDerivation rec {
++  inherit dubUnittests;
++  name = "dub-${dubBuild.version}";
++  phases = "installPhase";
+ 
+   installPhase = ''
+     mkdir $out
+-    mkdir $out/bin
+-    cp bin/dub $out/bin
++    cp -r --symbolic-link ${dubBuild}/* $out/
+   '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Package and build manager for D applications and libraries";
+-    homepage = http://code.dlang.org/;
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ThomasMader ];
+-    platforms = platforms.unix;
+-  };
+ }
+ 
