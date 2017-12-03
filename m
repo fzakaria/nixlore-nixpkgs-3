@@ -1,31 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/29] GNOME updates
-Date: Sun, 03 Dec 2017 02:19:43 +0000
-Message-ID: <32267@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/29] gnome3.totem-pl-parser: update hash
+Date: Sun, 03 Dec 2017 02:19:44 +0000
+Message-ID: <32267.patch.1c99a90525df@nixpkgs.nixlore.dev>
+In-Reply-To: <32267@nixpkgs.nixlore.dev>
+References: <32267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32267/commits/1c99a90525df47d224026ad4a01702e8a59197db
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/core/totem-pl-parser/src.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32267
-base-commit: eee60a7651bb2d3991bd24b45d25d1455c6495eb
+diff --git a/pkgs/desktops/gnome-3/core/totem-pl-parser/src.nix b/pkgs/desktops/gnome-3/core/totem-pl-parser/src.nix
+index 58e2ad07532e..2935111df27d 100644
+--- a/pkgs/desktops/gnome-3/core/totem-pl-parser/src.nix
++++ b/pkgs/desktops/gnome-3/core/totem-pl-parser/src.nix
+@@ -5,6 +5,6 @@ fetchurl: {
+ 
+   src = fetchurl {
+     url = mirror://gnome/sources/totem-pl-parser/3.26/totem-pl-parser-3.26.0.tar.xz;
+-    sha256 = "1jzvq7s6qdsdpbc58jpcwvyj7qsq58r65kmnbknjzd79j4rsalzi";
++    sha256 = "f153a53391e9b42fed5cb6ce62322a58e323fde6ec4a54d8ba4d376cf4c1fbcb";
+   };
+ }
