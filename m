@@ -1,15 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onboard: 1.4.1
-Date: Sun, 03 Dec 2017 02:30:04 +0000
-Message-ID: <24986.c348735562@nixpkgs.nixlore.dev>
-In-Reply-To: <24986@nixpkgs.nixlore.dev>
-References: <24986@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2017 03:11:21 +0000
+Message-ID: <24986.rc154512918@nixpkgs.nixlore.dev>
+In-Reply-To: <24986.rc153390005@nixpkgs.nixlore.dev>
+References: <24986@nixpkgs.nixlore.dev> <24986.rc153390005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#issuecomment-348735562
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#discussion_r154512918
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dconf infrastructure consists of two parts – dconf the library and dconf daemon. In order for the daemon to run, it needs to be installed to the system path, while inputs only make it available to the package. Using `propagatedUserEnvPkgs` until we fix #11239 might be acceptable.
+> diff --git a/pkgs/applications/misc/onboard/default.nix b/pkgs/applications/misc/onboard/default.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/glib-2.0/schemas/ $out/lib/girepository-1.0
+> +    cp onboard-default-settings.gschema.override.example $out/share/glib-2.0/schemas/10_onboard-default-settings.gschema.override
+> +
+> +    ${glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas/
+> +
+> +    addToSearchPath GI_TYPELIB_PATH $out/lib/girepository-1.0
+
+Removing ```glib-compile-schemas``` results in the program erroring out with the following
+
+> ERROR Config: gsettings schema for 'org.onboard.keyboard' not installed
+
+Do you have any suggestions regarding this?
