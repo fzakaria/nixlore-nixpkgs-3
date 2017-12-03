@@ -1,34 +1,44 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] qmake: enable parallel building of qmake projects by default
-Date: Sun, 03 Dec 2017 13:12:51 +0000
-Message-ID: <32271.patch.f568450637a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/24] doc: document enableParallelBuilding being unset
+Date: Sun, 03 Dec 2017 13:12:52 +0000
+Message-ID: <32271.patch.683047f8ab44@nixpkgs.nixlore.dev>
 In-Reply-To: <32271@nixpkgs.nixlore.dev>
 References: <32271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32271/commits/f568450637a22529c2eae97bee0adaf71ea96ac8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32271/commits/683047f8ab449388859c3982bd366cfbc2787ee2
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/hooks/qmake-hook.sh | 5 +++++
- 1 file changed, 5 insertions(+)
+ doc/stdenv.xml | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-index 17d3db65849e..eef2c7d24dfc 100644
---- a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-@@ -10,6 +10,11 @@ qmakeConfigurePhase() {
-           NIX_OUTPUT_PLUGIN=${!outputBin}/${qtPluginPrefix:?} \
-           $qmakeFlags
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index 46b562a794f0..ee3403c196a4 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -251,10 +251,17 @@ genericBuild
  
-+    if ! [[ -v enableParallelBuilding ]]; then
-+        enableParallelBuilding=1
-+        echo "qmake: enabled parallel building"
-+    fi
+   <varlistentry>
+     <term><varname>enableParallelBuilding</varname></term>
+-    <listitem><para>If set, <literal>stdenv</literal> will pass specific
+-    flags to <literal>make</literal> and other build tools to enable
+-    parallel building with up to <literal>build-cores</literal>
+-    workers.</para></listitem>
++    <listitem>
++      <para>If set to <literal>true</literal>, <literal>stdenv</literal> will
++      pass specific flags to <literal>make</literal> and other build tools to
++      enable parallel building with up to <literal>build-cores</literal>
++      workers.</para>
 +
-     runHook postConfigure
- }
++      <para>Unless set to <literal>false</literal>, some build systems with good
++      support for parallel building including <literal>cmake</literal>,
++      <literal>meson</literal>, and <literal>qmake</literal> will set it to
++      <literal>true</literal>.</para>
++    </listitem>
+   </varlistentry>
  
+   <varlistentry>
