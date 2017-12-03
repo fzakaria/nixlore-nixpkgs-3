@@ -1,32 +1,38 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dillinger: init at 2017-10-08 with module and minimal test
-Date: Sun, 03 Dec 2017 14:07:33 +0000
-Message-ID: <32275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dillinger: init at 2017-10-08
+Date: Sun, 03 Dec 2017 14:07:34 +0000
+Message-ID: <32275.patch.87200b16b2a3@nixpkgs.nixlore.dev>
+In-Reply-To: <32275@nixpkgs.nixlore.dev>
+References: <32275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32275/commits/87200b16b2a3509374277676b47bbcb3d802b01a
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds the markdown editor web-app [dillinger](https://dillinger.io)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/web-apps/dillinger/default.nix   |   128 +
+ pkgs/servers/web-apps/dillinger/deps.json     |    52 +
+ pkgs/servers/web-apps/dillinger/generate.sh   |     7 +
+ .../web-apps/dillinger/node-packages.nix      | 11161 ++++++++++++++++
+ pkgs/servers/web-apps/dillinger/node.nix      |    16 +
+ pkgs/top-level/all-packages.nix               |     2 +
+ 6 files changed, 11366 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/dillinger/default.nix
+ create mode 100644 pkgs/servers/web-apps/dillinger/deps.json
+ create mode 100755 pkgs/servers/web-apps/dillinger/generate.sh
+ create mode 100644 pkgs/servers/web-apps/dillinger/node-packages.nix
+ create mode 100644 pkgs/servers/web-apps/dillinger/node.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32275
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+[nixlore: this patch is 405183 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/web-apps/dillinger/default.nix b/pkgs/servers/web-apps/dillinger/default.nix
+diff --git a/pkgs/servers/web-apps/dillinger/deps.json b/pkgs/servers/web-apps/dillinger/deps.json
+diff --git a/pkgs/servers/web-apps/dillinger/generate.sh b/pkgs/servers/web-apps/dillinger/generate.sh
+diff --git a/pkgs/servers/web-apps/dillinger/node-packages.nix b/pkgs/servers/web-apps/dillinger/node-packages.nix
+diff --git a/pkgs/servers/web-apps/dillinger/node.nix b/pkgs/servers/web-apps/dillinger/node.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/87200b16b2a3509374277676b47bbcb3d802b01a.patch
