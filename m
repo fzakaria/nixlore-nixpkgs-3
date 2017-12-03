@@ -1,31 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frama-c: 20170501 (Phosphorus) -> 20171101 (Sulfur)
-Date: Sun, 03 Dec 2017 08:46:49 +0000
-Message-ID: <32269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frama-c: 20170501 (Phosphorus) -> 20171101 (Sulfur)
+Date: Sun, 03 Dec 2017 08:46:50 +0000
+Message-ID: <32269.patch.5e3189bba8e5@nixpkgs.nixlore.dev>
+In-Reply-To: <32269@nixpkgs.nixlore.dev>
+References: <32269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32269/commits/5e3189bba8e5fcb6d8130221a9ac6aefd4182d3f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/frama-c/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32269
-base-commit: 58e4f8a14b5abfbaa77199d5cb347308f350dc85
+diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
+index 33ce0531e3b0..c950228907a0 100644
+--- a/pkgs/development/tools/analysis/frama-c/default.nix
++++ b/pkgs/development/tools/analysis/frama-c/default.nix
+@@ -9,12 +9,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name    = "frama-c-${version}";
+-  version = "20170501";
+-  slang   = "Phosphorus";
++  version = "20171101";
++  slang   = "Sulfur";
+ 
+   src = fetchurl {
+     url    = "http://frama-c.com/download/frama-c-${slang}-${version}.tar.gz";
+-    sha256 = "16bccacms3n4rfpsxdxpdf24bk0hwrnzdpa2pbr6s847li73hkv1";
++    sha256 = "1vwjfqmm1r36gkybsy3a7m89q5zicf4rnz5vlsn9imnpjpl9gjw1";
+   };
+ 
+   why2 = fetchurl {
