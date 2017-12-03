@@ -1,42 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_25/29]_gnome3.libmediaart:_1.9.1_=E2=86=92_1.9.4?=
-Date: Sun, 03 Dec 2017 02:20:08 +0000
-Message-ID: <32267.patch.fc913f5dbf0d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_26/29]_gnome3.dconf:_0.26.0_=E2=86=92_0.26.1?=
+Date: Sun, 03 Dec 2017 02:20:09 +0000
+Message-ID: <32267.patch.8d737f5c5862@nixpkgs.nixlore.dev>
 In-Reply-To: <32267@nixpkgs.nixlore.dev>
 References: <32267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32267/commits/fc913f5dbf0ddd950416cd7973ef8a0d1d9f8358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32267/commits/8d737f5c58627b6140168caf79ef85e33afe6c93
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/misc/libmediaart/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/core/dconf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/libmediaart/default.nix b/pkgs/desktops/gnome-3/misc/libmediaart/default.nix
-index abdcdef99379..2ea7a58ab665 100644
---- a/pkgs/desktops/gnome-3/misc/libmediaart/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/libmediaart/default.nix
-@@ -4,15 +4,15 @@ let
-   majorVersion = "1.9";
+diff --git a/pkgs/desktops/gnome-3/core/dconf/default.nix b/pkgs/desktops/gnome-3/core/dconf/default.nix
+index 130e8255edca..9a836869ec6e 100644
+--- a/pkgs/desktops/gnome-3/core/dconf/default.nix
++++ b/pkgs/desktops/gnome-3/core/dconf/default.nix
+@@ -6,11 +6,11 @@ let
  in
  stdenv.mkDerivation rec {
--  name = "libmediaart-${majorVersion}.1";
-+  name = "libmediaart-${majorVersion}.4";
+   name = "dconf-${version}";
+-  version = "${majorVersion}.0";
++  version = "${majorVersion}.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libmediaart/${majorVersion}/${name}.tar.xz";
--    sha256 = "0jg9gwxmhdxcbwb5svgkxkd3yl1d14wqzckcgg2swkn81i7al52v";
-+    sha256 = "a57be017257e4815389afe4f58fdacb6a50e74fd185452b23a652ee56b04813d";
+     url = "mirror://gnome/sources/dconf/${majorVersion}/${name}.tar.xz";
+-    sha256 = "1jaqsr1r0grpd25rbsc2v3vb0sc51lia9w31wlqswgqsncp2k0w6";
++    sha256 = "0da587hpiqy8h3pswn1102h4b905x8k6mk3ajpi7kf4kzkvv30ym";
    };
  
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ glib gdk_pixbuf gobjectIntrospection ];
-+  nativeBuildInputs = [ pkgconfig gobjectIntrospection ];
-+  buildInputs = [ glib gdk_pixbuf ];
- 
-   meta = with stdenv.lib; {
-     description = "Library tasked with managing, extracting and handling media art caches";
+   outputs = [ "out" "lib" "dev" ];
