@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dillinger: init at 2017-10-08 with module and minimal test
-Date: Sun, 03 Dec 2017 14:16:43 +0000
-Message-ID: <32275.c348774073@nixpkgs.nixlore.dev>
-In-Reply-To: <32275@nixpkgs.nixlore.dev>
-References: <32275@nixpkgs.nixlore.dev>
+Subject: Re: ibus-mozc not starting (possibly libc-related)
+Date: Sun, 03 Dec 2017 14:33:21 +0000
+Message-ID: <32273.c348776217@nixpkgs.nixlore.dev>
+In-Reply-To: <32273@nixpkgs.nixlore.dev>
+References: <32273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32275#issuecomment-348774073
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32273#issuecomment-348776217
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @cillianderoiste :)
+Most likely mismatching versions of some packages.  Impure plugins like ibus are sensitive to some kind of changes.  I would try force-updating all related packages (and NixOS) to the same channel revision.
