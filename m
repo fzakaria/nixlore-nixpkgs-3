@@ -1,17 +1,32 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulnix: 1.3.4 -> 1.4.0
-Date: Mon, 04 Dec 2017 10:10:55 +0000
-Message-ID: <32301.c348917242@nixpkgs.nixlore.dev>
-In-Reply-To: <32301@nixpkgs.nixlore.dev>
-References: <32301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emem: 0.2.48 -> 0.2.50
+Date: Mon, 04 Dec 2017 10:30:21 +0000
+Message-ID: <32303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32301#issuecomment-348917242
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32303
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was looking through the `vulnix` code (great work!) and saw this one https://github.com/flyingcircusio/vulnix/blob/12c5db6766f0656bb7523bca9d23f8df8da67dab/src/vulnix/derivation.py#L100
+###### Motivation for this change
+update
 
-That would only match patches in uppercase. We have a whole bunch of CVE patches in nixpkgs that are in lowercase.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32303
+base-commit: f1e16171bd133fef971336bf3516dd819984e75e
