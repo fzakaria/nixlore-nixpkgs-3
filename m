@@ -1,31 +1,15 @@
-From: "Jean-Baptiste Giraudeau" <jb@giraudeau.info>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add bash to jira PATH: required by health checks.
-Date: Mon, 04 Dec 2017 14:55:20 +0000
-Message-ID: <32311.patch.5027f3f9f9c2@nixpkgs.nixlore.dev>
-In-Reply-To: <32311@nixpkgs.nixlore.dev>
-References: <32311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Enable parallel building for CMake based projects by default
+Date: Mon, 04 Dec 2017 14:59:39 +0000
+Message-ID: <32271.c348986892@nixpkgs.nixlore.dev>
+In-Reply-To: <32271@nixpkgs.nixlore.dev>
+References: <32271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32311/commits/5027f3f9f9c2352bfbac3a97a83673c97ee0d8fa
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32271#issuecomment-348986892
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/atlassian/jira.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/atlassian/jira.nix b/nixos/modules/services/web-apps/atlassian/jira.nix
-index 81ee8154326c..13c5951524d9 100644
---- a/nixos/modules/services/web-apps/atlassian/jira.nix
-+++ b/nixos/modules/services/web-apps/atlassian/jira.nix
-@@ -155,7 +155,7 @@ in
-       requires = [ "postgresql.service" ];
-       after = [ "postgresql.service" ];
- 
--      path = [ cfg.jrePackage ];
-+      path = [ cfg.jrePackage pkgs.bash ];
- 
-       environment = {
-         JIRA_USER = cfg.user;
+This is funny: my attempt to disable parallel building of Totem failed because Ninja enables it unless explicitly disabled. All packages using Ninja have always been building in parallel, and those without `enableParallelBuilding = true` were also not limited by the load average. I am going to fix this here as if Ninja was another build system, with parallel building being enabled by default: this is safe precisely because it has been the default all along.
