@@ -1,41 +1,37 @@
-From: "berce" <berce@users.noreply.github.com>
+From: "Bert Moens" <bert.moens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ed: fix docs location. Fixes #32150. Supersedes #32315.
-Date: Mon, 04 Dec 2017 20:26:39 +0000
-Message-ID: <32322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ed: fix docs location
+Date: Mon, 04 Dec 2017 20:26:40 +0000
+Message-ID: <32322.patch.a865d17b7cd1@nixpkgs.nixlore.dev>
+In-Reply-To: <32322@nixpkgs.nixlore.dev>
+References: <32322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32322/commits/a865d17b7cd1599f6d0e5512147e15bbc75561ba
 X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`DESTDIR` was set manually, but other `installFlags` were missing. Nix could fill the gaps, but that resulted in some wrong directories: man pages ended up in `/nix/store/<hash>-ed/nix/store/<hash>-ed/share/`.
-The solution is simple: let nix figure it all out.
-
-#32315 caused mass rebuilding. As suggested by @orivej, I rebased the commit on `staging`.
-I now also removed the configureFlags.
-
-Please review the entire default.nix file for further improvements. I 'd be happy to include more 'modernizations' and avoid extra mass rebuilding.
-
-There's no maintainer set. Any volonteers?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.rg/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+by removing installFlags and configureFlags. Fixes #32159
 ---
+ pkgs/applications/editors/ed/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32322
-base-commit: 2a230dd64d2154ceb1ad2512116498257f739753
+diff --git a/pkgs/applications/editors/ed/default.nix b/pkgs/applications/editors/ed/default.nix
+index ee5afe500efe..1f6a9b89676d 100644
+--- a/pkgs/applications/editors/ed/default.nix
++++ b/pkgs/applications/editors/ed/default.nix
+@@ -26,13 +26,6 @@ stdenv.mkDerivation rec {
+     */
+   doCheck = !(hostPlatform.isDarwin || hostPlatform != buildPlatform);
+ 
+-  installFlags = [ "DESTDIR=$(out)" ];
+-
+-  configureFlags = [
+-    "--exec-prefix=${stdenv.cc.targetPrefix}"
+-    "CC=${stdenv.cc.targetPrefix}cc"
+-  ];
+-
+   meta = {
+     description = "An implementation of the standard Unix editor";
+ 
