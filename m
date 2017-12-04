@@ -1,28 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Powerdns multiple CVE's
-Date: Mon, 04 Dec 2017 14:47:19 +0000
-Message-ID: <32116.r80863165@nixpkgs.nixlore.dev>
-In-Reply-To: <32116@nixpkgs.nixlore.dev>
-References: <32116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: add 7.2.0
+Date: Mon, 04 Dec 2017 14:47:44 +0000
+Message-ID: <32305.c348983217@nixpkgs.nixlore.dev>
+In-Reply-To: <32305@nixpkgs.nixlore.dev>
+References: <32305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32116#pullrequestreview-80863165
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32305#issuecomment-348983217
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
+Changelog entry should be added to https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-1803.xml
+Doesn`t have to be any more than https://github.com/NixOS/nixpkgs/commit/7e5424ac0913e1f890fb8227c8e4790dbf098cb0
 
-```
-error: Package ‘powerdns-4.0.5’ in /tmp/nix-ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/dns/powerdns/default.nix:35 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+`php72Packages` should also be added.
