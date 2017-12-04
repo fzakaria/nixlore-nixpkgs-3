@@ -1,15 +1,27 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.59.0 -> 0.60.1
-Date: Mon, 04 Dec 2017 23:43:42 +0000
-Message-ID: <32312.c349145486@nixpkgs.nixlore.dev>
-In-Reply-To: <32312@nixpkgs.nixlore.dev>
-References: <32312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multilib-capable clang, multilib tests
+Date: Mon, 04 Dec 2017 23:51:31 +0000
+Message-ID: <32215.rc154810817@nixpkgs.nixlore.dev>
+In-Reply-To: <32215.patch.9d8f9b2e531b@nixpkgs.nixlore.dev>
+References: <32215@nixpkgs.nixlore.dev> <32215.patch.9d8f9b2e531b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32312#issuecomment-349145486
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32215#discussion_r154810817
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know about the ocaml_lwt thing, but this looks good to me!
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5581,6 +5581,21 @@ with pkgs;
+> [...]
+> +  llvm-multi = llvmPkgs:
+> +    if system == "x86_64-linux" then
+> +      callPackages ../development/compilers/llvm/multi.nix {
+> +        gcc32 = pkgsi686Linux.gcc;
+> +        gcc64 = pkgs.gcc;
+> +        llvmPackages = llvmPkgs;
+> +      }
+> +    else throw "Multilib ${cc.name} not supported on '${system}'";
+
+There is no right `cc` in scope.
