@@ -1,18 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vmTools: support specifying multiple repositories
-Date: Mon, 04 Dec 2017 19:29:48 +0000
-Message-ID: <32320@nixpkgs.nixlore.dev>
+Subject: Re: Build cargo-vendor from source
+Date: Mon, 04 Dec 2017 19:30:59 +0000
+Message-ID: <32254.c349078611@nixpkgs.nixlore.dev>
+In-Reply-To: <32254@nixpkgs.nixlore.dev>
+References: <32254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32320
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32254#issuecomment-349078611
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The distro's listed in vmTools currently take a single list of packages as arguments. It should support multiple so that we can include other packages as well. This is needed in order to build a Nix RPM (https://github.com/NixOS/nix/pull/1141#issuecomment-347374010) on CentOS.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32320
+I've learned since that there's a tool called carnix (https://github.com/NixOS/nixpkgs/pull/31150) that would probably help here.
