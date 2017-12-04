@@ -1,41 +1,59 @@
-From: "Pauan" <Pauan@users.noreply.github.com>
+From: "yegle" <yegle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When /boot is full, system rebuilds fail
-Date: Wed, 29 Nov 2017 03:54:17 +0000
-Message-ID: <23926.c347745220@nixpkgs.nixlore.dev>
-In-Reply-To: <23926@nixpkgs.nixlore.dev>
-References: <23926@nixpkgs.nixlore.dev>
+Subject: Re: Jupyter Notebook has no kernels with Python 2
+Date: Mon, 04 Dec 2017 08:34:10 +0000
+Message-ID: <23855.c348893758@nixpkgs.nixlore.dev>
+In-Reply-To: <23855@nixpkgs.nixlore.dev>
+References: <23855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23926#issuecomment-347745220
-X-GitHub-Login: Pauan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23855#issuecomment-348893758
+X-GitHub-Login: yegle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just now ran into this when doing `sudo nixos-rebuild switch --upgrade`:
+I'm still able to reliably reproduce this issue with the following `default.nix` file. If I remove `matplotlib` then everything would be fine.
+
+I wonder if this is really fixed?
+```nix
+with import <nixpkgs> {};
+
+let
+  spark_no_mesos = spark.override { mesosSupport = false; };
+in
+stdenv.mkDerivation rec {
+  name = "pyspark";
+  env = buildEnv {
+    name = name;
+    paths = buildInputs;
+  };
+  buildInputs = [
+    python27Packages.ipython
+    python27Packages.notebook
+    python27Packages.pandas
+    python27Packages.matplotlib
+    spark_no_mesos
+  ];
+  shellHook = ''
+    export PYSPARK_DRIVER_PYTHON=$(which jupyter-notebook)
+  '';
+}
 ```
-building Nix...
-building the system configuration...
+```
+$ nix-shell
+[nix-shell:~]$ ipython
 Traceback (most recent call last):
-  File "/nix/store/3gd2nlig389d4rp94prqfjf2n33rlwia-systemd-boot-builder.py", line 210, in <module>
-    main()
-  File "/nix/store/3gd2nlig389d4rp94prqfjf2n33rlwia-systemd-boot-builder.py", line 197, in main
-    write_entry(*gen, machine_id)
-  File "/nix/store/3gd2nlig389d4rp94prqfjf2n33rlwia-systemd-boot-builder.py", line 81, in write_entry
-    kernel = copy_from_profile(profile, generation, "kernel")
-  File "/nix/store/3gd2nlig389d4rp94prqfjf2n33rlwia-systemd-boot-builder.py", line 57, in copy_from_profile
-    copy_if_not_exists(store_file_path, "/boot%s" % (efi_file_path))
-  File "/nix/store/3gd2nlig389d4rp94prqfjf2n33rlwia-systemd-boot-builder.py", line 21, in copy_if_not_exists
-    shutil.copyfile(source, dest)
-  File "/nix/store/wx2jazwszwyqpwqj4ghkwn19n1h1ncva-python3-3.6.3/lib/python3.6/shutil.py", line 122, in copyfile
-    copyfileobj(fsrc, fdst)
-  File "/nix/store/wx2jazwszwyqpwqj4ghkwn19n1h1ncva-python3-3.6.3/lib/python3.6/shutil.py", line 82, in copyfileobj
-    fdst.write(buf)
-OSError: [Errno 28] No space left on device
-warning: error(s) occurred while switching to the new configuration
+  File "/nix/store/dsxxakcw9yzgb37c8k1nb0c8hmwhv0q1-python2.7-ipython-5.3.0/bin/.ipython-wrapped", line 8, in <module>
+    from IPython import start_ipython
+  File "/nix/store/dsxxakcw9yzgb37c8k1nb0c8hmwhv0q1-python2.7-ipython-5.3.0/lib/python2.7/site-packages/IPython/__init__.py", line 48, in <module>
+    from .core.application import Application
+  File "/nix/store/dsxxakcw9yzgb37c8k1nb0c8hmwhv0q1-python2.7-ipython-5.3.0/lib/python2.7/site-packages/IPython/core/application.py", line 25, in <module>
+    from IPython.core import release, crashhandler
+  File "/nix/store/dsxxakcw9yzgb37c8k1nb0c8hmwhv0q1-python2.7-ipython-5.3.0/lib/python2.7/site-packages/IPython/core/crashhandler.py", line 28, in <module>
+    from IPython.core import ultratb
+  File "/nix/store/dsxxakcw9yzgb37c8k1nb0c8hmwhv0q1-python2.7-ipython-5.3.0/lib/python2.7/site-packages/IPython/core/ultratb.py", line 128, in <module>
+    from IPython.utils.terminal import get_terminal_size
+  File "/nix/store/dsxxakcw9yzgb37c8k1nb0c8hmwhv0q1-python2.7-ipython-5.3.0/lib/python2.7/site-packages/IPython/utils/terminal.py", line 22, in <module>
+    from backports.shutil_get_terminal_size import get_terminal_size as _get_terminal_size
+ImportError: No module named shutil_get_terminal_size
 ```
-I have **plenty** of space on every partition, *except* for the `/boot` partition which is completely full.
-
-Setting `boot.loader.grub.configurationLimit` to a lower number didn't help.
-
-After deleting old generations using `sudo nix-collect-garbage --delete-older-than 60d` and then running `sudo nixos-rebuild switch` it now works.
