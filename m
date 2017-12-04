@@ -1,17 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups: 2.2.2 -> 2.2.6
-Date: Mon, 04 Dec 2017 20:58:28 +0000
-Message-ID: <32207.c349103125@nixpkgs.nixlore.dev>
-In-Reply-To: <32207@nixpkgs.nixlore.dev>
-References: <32207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: 2.3.2 -> 2.3.3
+Date: Mon, 04 Dec 2017 21:22:38 +0000
+Message-ID: <32323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32207#issuecomment-349103125
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32323
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have rebased this on the current staging, cleaned up the original patch, updated `nixos/tests/printing.nix` (now the test passes [1]), and added a patch that fixes the mess with the configure flags. In the process I have discovered that `$lib/lib/libcups.so.2` and `$lib/lib/libcupscgi.so.1` are meant to refer to `$out/share/cups`. Since previously they referred to the literal `$(out)/share/cups` and CUPS was working anyway, I have just nixed those refs. This patch also fixes the CUPS LPD systemd unit which was dysfunctional with its `ExecStart=-$(lib)/lib/cups/daemon/cups-lpd`, although it must have been unused. I have not tested printing on a physical printer yet.
+###### Motivation for this change
 
-[1] `lpstat -H` is documented to `Show the server hostname and port`, so the old CUPS was wrong to display the socket path. The new CUPS still listens on the socket.
+Updates the Nextcloud desktop client (a themed version of the ownCloud desktop client) to the latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32323
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
