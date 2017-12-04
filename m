@@ -1,38 +1,49 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gettext: add setup hook populating GETTEXTDATADIRS
-Date: Mon, 04 Dec 2017 04:36:15 +0000
-Message-ID: <32299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gettext: add setup hook populating GETTEXTDATADIRS
+Date: Mon, 04 Dec 2017 04:36:16 +0000
+Message-ID: <32299.patch.a5c832f1afc3@nixpkgs.nixlore.dev>
+In-Reply-To: <32299@nixpkgs.nixlore.dev>
+References: <32299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32299/commits/a5c832f1afc3a108ca04f81e1fd8f137992420a7
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fixes #32296
 
-Fixes #32296: packages expect gettext to be able to find the files they install into `$prefex/share/gettext`, such as `appstream-glib` with its `/nix/store/…-appstream-glib-0.7.2/share/gettext/its/appdata.loc`.
-
-https://www.gnu.org/software/gettext/manual/html_node/Preparing-ITS-Rules.html
-https://github.com/autotools-mirror/gettext/blob/981c523ddbd1462970335a1069573ca3bdd3df5e/NEWS#L19
-
-###### Things done
-
-~WIP: needs testing.~
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f727aeb4505a9646eb7f7d67ed0fd411900b570c)
 ---
+ pkgs/development/libraries/gettext/default.nix           | 2 ++
+ pkgs/development/libraries/gettext/gettext-setup-hook.sh | 7 +++++++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 pkgs/development/libraries/gettext/gettext-setup-hook.sh
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32299
-base-commit: 59bcd866404e083d854a2de7fe1edb914ccddebf
+diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+index a35d2380eded..9c3024ce25fb 100644
+--- a/pkgs/development/libraries/gettext/default.nix
++++ b/pkgs/development/libraries/gettext/default.nix
+@@ -48,6 +48,8 @@ stdenv.mkDerivation rec {
+   # HACK, see #10874 (and 14664)
+   buildInputs = stdenv.lib.optional (!stdenv.isLinux && !hostPlatform.isCygwin) libiconv;
+ 
++  setupHook = ./gettext-setup-hook.sh;
++
+   enableParallelBuilding = true;
+ 
+   meta = {
+diff --git a/pkgs/development/libraries/gettext/gettext-setup-hook.sh b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
+new file mode 100644
+index 000000000000..fe3ef1f9e15d
+--- /dev/null
++++ b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
+@@ -0,0 +1,7 @@
++gettextDataDirsHook() {
++    if [ -d "$1/share/gettext" ]; then
++        addToSearchPath GETTEXTDATADIRS "$1/share/gettext"
++    fi
++}
++
++envHooks+=(gettextDataDirsHook)
