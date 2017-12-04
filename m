@@ -1,30 +1,31 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.Libsystem: fix build on 10.13.2
-Date: Mon, 04 Dec 2017 18:59:16 +0000
-Message-ID: <32317.patch.99ed13680903@nixpkgs.nixlore.dev>
-In-Reply-To: <32317@nixpkgs.nixlore.dev>
-References: <32317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Python: support multiple overrides
+Date: Mon, 04 Dec 2017 19:11:05 +0000
+Message-ID: <32318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32317/commits/99ed13680903033068fd02f49f7c7ff95df7a5e3
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32318
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../darwin/apple-source-releases/Libsystem/system_kernel_symbols | 1 -
- 1 file changed, 1 deletion(-)
+Fixes https://github.com/NixOS/nixpkgs/issues/32263
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
-index ed76787a9008..000af8ad7b74 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
-+++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
-@@ -451,7 +451,6 @@ _host_statistics
- _host_statistics64
- _host_swap_exception_ports
- _host_virtual_physical_table_info
--_host_zone_info
- _i386_get_ldt
- _i386_set_ldt
- _important_boost_assertion_token
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32318
+base-commit: cb6065f0c9ad18c01c08dc2af44b6b78a1176ee4
