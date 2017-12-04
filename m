@@ -1,32 +1,36 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Booting into profile with amdgpu-pro shows only black screen
-Date: Mon, 04 Dec 2017 12:58:04 +0000
-Message-ID: <32306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libunistring: 0.9.7 -> 0.9.8
+Date: Mon, 04 Dec 2017 13:07:35 +0000
+Message-ID: <32307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32306
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32307
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This PR is for staging (mass rebuild)
 
-Thanks to e001bd2c2f698037c6968608523c609cddac813b I can finally build amdgpu-pro, but it only displays a black screen. Viewing journalctl's results afterwards doesn't show anything suspicious, it tries repeatedly to start xorg, but fails and gives up. Similar thing happened on ubuntu using amdgpu-pro 17.40 - although I don't remember what was actually the problem -, which could be overcome by using one of these answers: https://askubuntu.com/questions/880523/cant-login-after-installing-amdgpu-pro-16-60  , namely `amdgpu-pro-install --compute`. I'm not sure what does the `compute` option does differently, but maybe it can help. Here is my journalctl 's results from the relevant boot (removed many unrelated line): https://gist.github.com/Mounium/2db8cf66df7ce72848e722b5d99238c4
+See http://lists.gnu.org/archive/html/info-gnu/2017-12/msg00001.html
+for release information
 
-### Steps to reproduce
+###### Motivation for this change
 
-Setting services.xserver.videoDrivers to [ "amdgpu-pro" ] using the previously mentioned commit. 
+###### Things done
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.66, NixOS, 18.03pre-git (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-18.03pre121843.4e7deb7100b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32306
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32307
+base-commit: eee60a7651bb2d3991bd24b45d25d1455c6495eb
