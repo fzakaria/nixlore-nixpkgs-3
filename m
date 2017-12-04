@@ -1,13 +1,13 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onboard: 1.4.1
-Date: Mon, 04 Dec 2017 17:02:29 +0000
-Message-ID: <24986.rc154709944@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2017 17:23:15 +0000
+Message-ID: <24986.rc154715818@nixpkgs.nixlore.dev>
 In-Reply-To: <24986.rc154518102@nixpkgs.nixlore.dev>
 References: <24986@nixpkgs.nixlore.dev> <24986.rc154518102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#discussion_r154709944
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#discussion_r154715818
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace  ./Onboard/SpellChecker.py \
 > +      --replace "/usr/share/hunspell" ${hunspell}/bin/hunspell \
 
-So what should I do regarding ```hunspellWithDicts``` then if it will not have any effect?
+Replace the `${hunspell}` in the substitution by `${hunspellWithDicts [ hunspellDicts.en-us ]}`. Or better, define it beforehand:
+
+```nix
+let
+  hunspell = hunspellWithDicts [hunspellDicts.en-us];
+in python3.pkgs.buildPythonApplication rec {
+  ...
+}
+```
