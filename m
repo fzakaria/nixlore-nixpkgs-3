@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vault: 0.8.3 -> 0.9.0
-Date: Mon, 04 Dec 2017 12:03:18 +0000
-Message-ID: <32300.r80818077@nixpkgs.nixlore.dev>
-In-Reply-To: <32300@nixpkgs.nixlore.dev>
-References: <32300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: add nixos test
+Date: Mon, 04 Dec 2017 12:03:32 +0000
+Message-ID: <32304.r80818113@nixpkgs.nixlore.dev>
+In-Reply-To: <32304@nixpkgs.nixlore.dev>
+References: <32304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32300#pullrequestreview-80818077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32304#pullrequestreview-80818113
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-darwin
+Success for system: x86_64-linux
 
 ```
-  /nix/store/l43r51i7x01fzi5gcb14rxmdvbcavzyf-gox-0.4.0.drv
-  /nix/store/2l0hdmllyawj5zhb28193f0yw9h9zaf1-vault-0.9.0.drv
-building '/nix/store/l43r51i7x01fzi5gcb14rxmdvbcavzyf-gox-0.4.0.drv' on 'ssh://mac1'...
-copying 2 paths...
-copying path '/nix/store/651pnkhh7gz6m9vmwv7zafr2bzg0bal5-gox-0.4.0-bin' from 'ssh://mac1'...
-copying path '/nix/store/k5q9vcw5wbhgngnvdjbg65553f5zg677-gox-0.4.0' from 'ssh://mac1'...
-building '/nix/store/2l0hdmllyawj5zhb28193f0yw9h9zaf1-vault-0.9.0.drv' on 'ssh://mac1'...
-copying 1 paths...
-copying path '/nix/store/7p7gmcr0bdvdrhw441aa2j57626qzc52-vault-0.9.0' from 'ssh://mac1'...
-/nix/store/7p7gmcr0bdvdrhw441aa2j57626qzc52-vault-0.9.0
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 24.59s
+cleaning up
+killing machine (pid 149)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-vault.drv-0/vde1.ctl': Directory not empty
+/nix/store/z16a2rckdcwgvwihzmb5fcbb7s8f1n63-vm-test-run-vault
 ```
