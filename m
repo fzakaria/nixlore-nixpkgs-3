@@ -1,27 +1,22 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multilib-capable clang, multilib tests
-Date: Mon, 04 Dec 2017 23:51:31 +0000
-Message-ID: <32215.rc154810817@nixpkgs.nixlore.dev>
-In-Reply-To: <32215.patch.9d8f9b2e531b@nixpkgs.nixlore.dev>
-References: <32215@nixpkgs.nixlore.dev> <32215.patch.9d8f9b2e531b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add types.strMatching
+Date: Mon, 04 Dec 2017 23:56:18 +0000
+Message-ID: <32256.rc154811529@nixpkgs.nixlore.dev>
+In-Reply-To: <32256.patch.17167ae5cffe@nixpkgs.nixlore.dev>
+References: <32256@nixpkgs.nixlore.dev> <32256.patch.17167ae5cffe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32215#discussion_r154810817
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32256#discussion_r154811529
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5581,6 +5581,21 @@ with pkgs;
-> [...]
-> +  llvm-multi = llvmPkgs:
-> +    if system == "x86_64-linux" then
-> +      callPackages ../development/compilers/llvm/multi.nix {
-> +        gcc32 = pkgsi686Linux.gcc;
-> +        gcc64 = pkgs.gcc;
-> +        llvmPackages = llvmPkgs;
-> +      }
-> +    else throw "Multilib ${cc.name} not supported on '${system}'";
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -174,6 +174,13 @@ rec {
+>        merge = mergeOneOption;
+>      };
+>  
+> +    strMatching = pattern: mkOptionType {
 
-There is no right `cc` in scope.
+`matchRegex` or just `match` ?
