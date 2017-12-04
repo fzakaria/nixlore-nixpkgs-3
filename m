@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Init Centos 7.4 vmTools diskImage
-Date: Mon, 04 Dec 2017 19:22:43 +0000
-Message-ID: <32278.merged.1512415363@nixpkgs.nixlore.dev>
-In-Reply-To: <32278@nixpkgs.nixlore.dev>
-References: <32278@nixpkgs.nixlore.dev>
+Subject: Re: Build cargo-vendor from source
+Date: Mon, 04 Dec 2017 19:24:24 +0000
+Message-ID: <32254.c349076545@nixpkgs.nixlore.dev>
+In-Reply-To: <32254@nixpkgs.nixlore.dev>
+References: <32254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32278
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32254#issuecomment-349076545
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2766291c3f220af31001fc8b5732a2bbd91738be.
+Any ideas on how to get started with this? We probably have to (semi) manually keep track of the dependencies (of one version)?
+
+Once the first version exists we could probably refer to that as some kind of bootstrap stage to build newer versions of `cargo-vendor` using itself?
