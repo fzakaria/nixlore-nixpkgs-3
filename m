@@ -1,8 +1,8 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Python: support multiple overrides
-Date: Mon, 04 Dec 2017 19:44:29 +0000
-Message-ID: <32318.closed.1512416669@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2017 19:44:55 +0000
+Message-ID: <32318.reopened.1512416695@nixpkgs.nixlore.dev>
 In-Reply-To: <32318@nixpkgs.nixlore.dev>
 References: <32318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
