@@ -1,31 +1,19 @@
-From: "Bert Moens" <bert.moens@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ed: Fix output directories by not setting DESTDIR. Fixes #32150
-Date: Mon, 04 Dec 2017 17:29:08 +0000
-Message-ID: <32315.patch.c328666fd42f@nixpkgs.nixlore.dev>
-In-Reply-To: <32315@nixpkgs.nixlore.dev>
-References: <32315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.59.0 -> 0.60.1
+Date: Mon, 04 Dec 2017 17:50:18 +0000
+Message-ID: <32312.rc154723151@nixpkgs.nixlore.dev>
+In-Reply-To: <32312.patch.c785c44f14db@nixpkgs.nixlore.dev>
+References: <32312@nixpkgs.nixlore.dev> <32312.patch.c785c44f14db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32315/commits/c328666fd42f992fb459d50c4f5b7e9c2d0757df
-X-GitHub-Login: berce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32312#discussion_r154723151
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/ed/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+> @@ -1,24 +1,24 @@
+> -{ stdenv, fetchFromGitHub, lib, ocaml, libelf, cf-private, CoreServices, findlib, camlp4, sedlex, ocamlbuild }:
 
-diff --git a/pkgs/applications/editors/ed/default.nix b/pkgs/applications/editors/ed/default.nix
-index ee5afe500efe..3b0e84abd531 100644
---- a/pkgs/applications/editors/ed/default.nix
-+++ b/pkgs/applications/editors/ed/default.nix
-@@ -26,8 +26,6 @@ stdenv.mkDerivation rec {
-     */
-   doCheck = !(hostPlatform.isDarwin || hostPlatform != buildPlatform);
- 
--  installFlags = [ "DESTDIR=$(out)" ];
--
-   configureFlags = [
-     "--exec-prefix=${stdenv.cc.targetPrefix}"
-     "CC=${stdenv.cc.targetPrefix}cc"
+Does it need specifically lwt 2? It seems to work well with more recent versions of lwt; probably you should use the generic `ocaml_lwt` attribute.
