@@ -1,112 +1,29 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xen: Added patches for XSA-248, XSA-249, XSA-250, XSA-251
-Date: Mon, 04 Dec 2017 19:12:26 +0000
-Message-ID: <32319.patch.276683071b94@nixpkgs.nixlore.dev>
-In-Reply-To: <32319@nixpkgs.nixlore.dev>
-References: <32319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Init Centos 7.4 vmTools diskImage
+Date: Mon, 04 Dec 2017 19:21:39 +0000
+Message-ID: <32278.rc154748673@nixpkgs.nixlore.dev>
+In-Reply-To: <32278.rc154529795@nixpkgs.nixlore.dev>
+References: <32278@nixpkgs.nixlore.dev> <32278.rc154529795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32319/commits/276683071b948413662ac3a349f9f0dde04871a6
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32278#discussion_r154748673
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/xen/4.5.nix  |  4 ++
- pkgs/applications/virtualization/xen/4.8.nix  |  4 ++
- .../virtualization/xen/xsa-patches.nix        | 53 +++++++++++++++++++
- 3 files changed, 61 insertions(+)
+> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+> @@ -1322,6 +1322,19 @@ rec {
+> [...]
+>        packages = commonCentOSPackages ++ [ "procps-ng" ];
+>      };
+> +
+> +    centos74x86_64 = rec {
+> +      name = "centos-7.4-x86_64";
+> +      fullName = "CentOS 7.4 (x86_64)";
+> +      # N.B. Switch to vault.centos.org when the next release comes out
+> +      urlPrefix = http://mirror.centos.org/centos-7/7.4.1708/os/x86_64;
 
-diff --git a/pkgs/applications/virtualization/xen/4.5.nix b/pkgs/applications/virtualization/xen/4.5.nix
-index 58a2b193ada6..ec3fe9ccf221 100644
---- a/pkgs/applications/virtualization/xen/4.5.nix
-+++ b/pkgs/applications/virtualization/xen/4.5.nix
-@@ -232,6 +232,10 @@ callPackage (import ./generic.nix (rec {
-     XSA_245
-     XSA_246_45
-     XSA_247_45
-+    XSA_248_45
-+    XSA_249
-+    XSA_250_45
-+    XSA_251_45
-   ];
- 
-   # Fix build on Glibc 2.24.
-diff --git a/pkgs/applications/virtualization/xen/4.8.nix b/pkgs/applications/virtualization/xen/4.8.nix
-index 06450c18dcec..6eedca18960b 100644
---- a/pkgs/applications/virtualization/xen/4.8.nix
-+++ b/pkgs/applications/virtualization/xen/4.8.nix
-@@ -160,6 +160,10 @@ callPackage (import ./generic.nix (rec {
-     XSA_245
-     XSA_246
-     XSA_247_48
-+    XSA_248_48
-+    XSA_249
-+    XSA_250
-+    XSA_251_48
-   ];
- 
-   # Fix build on Glibc 2.24.
-diff --git a/pkgs/applications/virtualization/xen/xsa-patches.nix b/pkgs/applications/virtualization/xen/xsa-patches.nix
-index 7c26f97c44f9..8f8cc459a243 100644
---- a/pkgs/applications/virtualization/xen/xsa-patches.nix
-+++ b/pkgs/applications/virtualization/xen/xsa-patches.nix
-@@ -811,4 +811,57 @@ in rec {
-       sha256 = "0vjjybxbcm4xl26wbqvcqfiyvvlayswm4f98i1fr5a9abmljn5sb";
-     })
-   ];
-+
-+	# 4.5
-+  XSA_248_45 = [
-+    (xsaPatch {
-+      name = "248-4.5";
-+      sha256 = "0csxg6h492ddsa210b45av28iqf7cn2dfdqk4zx10zwf1pv2shyn";
-+    })
-+  ];
-+
-+  # 4.8
-+  XSA_248_48 = [
-+    (xsaPatch {
-+      name = "248-4.8";
-+      sha256 = "1ycw29q22ymxg18kxpr5p7vhpmp8klssbp5gq77hspxzz2mb96q1";
-+    })
-+  ];
-+
-+  # 4.5 .. 4.9
-+  XSA_249 = [
-+   (xsaPatch {
-+      name = "249";
-+      sha256 = "0v6ngzqhkz7yv4n83xlpxfbkr2qyg5b1cds7ikkinm86hiqy6agl";
-+    })
-+  ];
-+  # 4.5
-+  XSA_250_45 = [
-+   (xsaPatch {
-+      name = "250-4.5";
-+      sha256 = "0pqldl6qnl834gvfp90z247q9xcjh3835s2iffnajz7jhjb2145d";
-+    })
-+  ];
-+  # 4.8 ...
-+  XSA_250 = [
-+   (xsaPatch {
-+      name = "250";
-+      sha256 = "1wpigg8kmha57sspqqln3ih9nbczsw6rx3v72mc62lh62qvwd7x8";
-+    })
-+  ];
-+  # 4.5
-+  XSA_251_45 = [
-+   (xsaPatch {
-+      name = "251-4.5";
-+      sha256 = "0lc94cx271z09r0mhxaypyd9d4740051p28idf5calx5228dqjgm";
-+    })
-+  ];
-+  # 4.8
-+  XSA_251_48 = [
-+   (xsaPatch {
-+      name = "251-4.8";
-+      sha256 = "079wi0j6iydid2zj7k584w2c393kgh588w7sjz2nn4039qn8k9mq";
-+    })
-+  ];
-+
- }
+I actually made this change as well during the weekend. 
+
+I think it is fine to keep this url because a) its the only option currently and b) urls sometimes simply break and need to be replaced. We do not and can not expects resources to be forever available.
