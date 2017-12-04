@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gettext: add setup hook populating GETTEXTDATADIRS
-Date: Mon, 04 Dec 2017 05:05:15 +0000
-Message-ID: <32299.c348861557@nixpkgs.nixlore.dev>
-In-Reply-To: <32299@nixpkgs.nixlore.dev>
-References: <32299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Enable parallel building for CMake based projects by default
+Date: Mon, 04 Dec 2017 06:29:53 +0000
+Message-ID: <32271.r80746456@nixpkgs.nixlore.dev>
+In-Reply-To: <32271@nixpkgs.nixlore.dev>
+References: <32271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32299#issuecomment-348861557
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32271#pullrequestreview-80746456
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most hooks run once during the build, env hooks run once for each native build input (which includes `buildInputs` unless cross compiling) with the store path to the input as the first argument: https://github.com/NixOS/nixpkgs/blob/d747c273876f07bd2649f7dd25dba5bbbc9bffd9/pkgs/stdenv/generic/setup.sh#L394-L409
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
