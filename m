@@ -1,17 +1,15 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vault: 0.8.3 -> 0.9.0
-Date: Mon, 04 Dec 2017 12:12:01 +0000
-Message-ID: <32300.r80820062@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2017 12:12:06 +0000
+Message-ID: <32300.merged.1512389526@nixpkgs.nixlore.dev>
 In-Reply-To: <32300@nixpkgs.nixlore.dev>
 References: <32300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32300#pullrequestreview-80820062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32300
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+Merged into master as 97af9310d54312841a545efe95462274c62a5bf2.
