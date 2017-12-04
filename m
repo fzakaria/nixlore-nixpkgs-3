@@ -1,23 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wrapGAppsHook: use it for some more packages
-Date: Mon, 04 Dec 2017 17:05:50 +0000
-Message-ID: <32210.c349029653@nixpkgs.nixlore.dev>
-In-Reply-To: <32210@nixpkgs.nixlore.dev>
-References: <32210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ed: Fix output directories by not setting DESTDIR. Fixes #32150
+Date: Mon, 04 Dec 2017 17:29:07 +0000
+Message-ID: <32315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32210#issuecomment-349029653
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32315
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Thank you!
+###### Motivation for this change
 
-> I am not familiar with libreoffice packaging, though.
-> Cannot test the libreoffice one.
+`DESTDIR` was set manually, but other `configureFlags` were missing. Nix could fill the gaps, but that resulted in some wrong directories: man pages ended up in `/nix/store/<hash>-ed/nix/store/<hash>-ed/share/`.
+The solution is simple: let nix figure it all out.
 
-/cc @viric @7c6f434c 
-Notes for libreoffice changes:
-- gsettings_desktop_schemas is propagated by gtk3 after https://github.com/NixOS/nixpkgs/pull/31891
-- wrapGAppsHook  is needed instead of `wrapProgram --prefix XDG_DATA_DIRS "$out/share:$GSETTINGS_SCHEMAS_PATH"` for https://github.com/NixOS/nixpkgs/issues/31293#issuecomment-344533496 https://github.com/NixOS/nixpkgs/blob/73746502d80878780a771a3d8d56fed071016ca4/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh#L29-L31
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32315
+base-commit: 2766291c3f220af31001fc8b5732a2bbd91738be
