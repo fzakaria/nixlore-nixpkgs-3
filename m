@@ -1,38 +1,19 @@
-From: "Milan Svoboda" <milan.svoboda@centrum.cz>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeorion: 0.4.6 -> 0.4.7
-Date: Tue, 05 Dec 2017 19:13:25 +0000
-Message-ID: <32357.patch.d1ad99782dfd@nixpkgs.nixlore.dev>
-In-Reply-To: <32357@nixpkgs.nixlore.dev>
-References: <32357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcscd: add plugin for ACS ACR38U smartcard reader
+Date: Tue, 05 Dec 2017 19:16:08 +0000
+Message-ID: <32355.c349410561@nixpkgs.nixlore.dev>
+In-Reply-To: <32355@nixpkgs.nixlore.dev>
+References: <32355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32357/commits/d1ad99782dfdc07a1b2302a9c9b9482c2b0d3caa
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32355#issuecomment-349410561
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/freeorion/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Like other 'plugins' for `pcscd`
+- this plugin is added to `top-level/all-packages.nix`. Wouldn't it be better to list the plugins in `pcscd.nix` instead?
+- it is located in `pkgs/tools/security`. Wouldn't `nixos/services/hardware/` be a better place? That's where `pcscd` is.
 
-diff --git a/pkgs/games/freeorion/default.nix b/pkgs/games/freeorion/default.nix
-index 438b01fe51ac..1ed8511bd004 100644
---- a/pkgs/games/freeorion/default.nix
-+++ b/pkgs/games/freeorion/default.nix
-@@ -2,12 +2,12 @@
- , libxslt, makeWrapper }:
- 
- stdenv.mkDerivation rec {
--  version = "0.4.6";
-+  version = "0.4.7.1_2017-09-03";
-   name = "freeorion-${version}";
- 
-   src = fetchurl {
--    url = "https://github.com/freeorion/freeorion/releases/download/v0.4.6/FreeOrion_v0.4.6_2016-09-16.49f9123_Source.tar.gz";
--    sha256 = "04g3x1cymf7mnmc2f5mm3c2r5izjmy7z3pvk2ykzz8f8b2kz6gry";
-+    url = "https://github.com/freeorion/freeorion/releases/download/v0.4.7.1/FreeOrion_v0.4.7.1_2017-09-03.139ffd9_Source.tar.gz";
-+    sha256 = "0cd11yd93x4mybxhl0mwxpc3a65d8n8l6n53jldk4ilf64iy3b0m";
-   };
- 
-   buildInputs = [ cmake boost SDL2 python2 freetype openal libogg libvorbis zlib libpng libtiff libjpeg mesa glew doxygen makeWrapper ];
+Currently it's hard to find what plugins are available for `pcscd`.
