@@ -1,15 +1,17 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revive multiple outputs for Haskell packages.
-Date: Tue, 05 Dec 2017 08:31:05 +0000
-Message-ID: <32112.c349232141@nixpkgs.nixlore.dev>
-In-Reply-To: <32112@nixpkgs.nixlore.dev>
-References: <32112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Revive multiple outputs for Haskell packages."
+Date: Tue, 05 Dec 2017 08:37:54 +0000
+Message-ID: <32333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32112#issuecomment-349232141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32333
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ghcWithPackages` appears to be broken again: https://github.com/NixOS/nixpkgs/issues/32332. I cannot even reproduce the example reported as success in https://github.com/NixOS/nixpkgs/pull/32112#issuecomment-348807773.
+Reverts NixOS/nixpkgs#32112 to fix https://github.com/NixOS/nixpkgs/issues/32332 as well as https://hydra.nixos.org/build/65352540.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32333
+base-commit: e5e32822df935484f9baff019f692a0c6812f1c4
