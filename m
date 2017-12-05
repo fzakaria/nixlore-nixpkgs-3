@@ -1,24 +1,34 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/smartd: allow extra cli options for daemon
-Date: Tue, 05 Dec 2017 16:22:54 +0000
-Message-ID: <32327.rc154999023@nixpkgs.nixlore.dev>
-In-Reply-To: <32327.rc154859519@nixpkgs.nixlore.dev>
-References: <32327@nixpkgs.nixlore.dev> <32327.rc154859519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glpk: 4.63 -> 4.64
+Date: Tue, 05 Dec 2017 16:24:31 +0000
+Message-ID: <32351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32327#discussion_r154999023
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32351
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
-> @@ -108,6 +108,18 @@ in
->          '';
->        };
->  
-> +      extraOptions = mkOption {
-> +        default = "";
-> +        type = types.str;
+See http://lists.gnu.org/archive/html/info-gnu/2017-12/msg00002.html
+for release information
 
-I like the list type it because it allows easily merging multiple definitions. But I cannot speak for others.
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32351
+base-commit: 827142a7fa9aeec6aec3d4ddd8cb7053c5f2d870
