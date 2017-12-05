@@ -1,31 +1,34 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] uim: prefer libnotify instead of knotify because it works with both GTK and QT
-Date: Tue, 05 Dec 2017 12:17:30 +0000
-Message-ID: <32339.patch.83713d4277c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] uim: cleanup meta, add me to maintainers
+Date: Tue, 05 Dec 2017 12:17:31 +0000
+Message-ID: <32339.patch.ceb46d5f9df5@nixpkgs.nixlore.dev>
 In-Reply-To: <32339@nixpkgs.nixlore.dev>
 References: <32339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32339/commits/83713d4277c41140178f7a56ea06249fc8ef80f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32339/commits/ceb46d5f9df59f84a880c4b6154466517744d7b1
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/uim/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/inputmethods/uim/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/inputmethods/uim/default.nix b/pkgs/tools/inputmethods/uim/default.nix
-index 22f6a761c6a1..58c3a8a58e60 100644
+index 58c3a8a58e60..bba55acc0608 100644
 --- a/pkgs/tools/inputmethods/uim/default.nix
 +++ b/pkgs/tools/inputmethods/uim/default.nix
-@@ -8,7 +8,7 @@
- , withQt4 ? withQt, qt4 ? null
- , withKde ? withQt
- , withKde4 ? withKde && withQt4, kdelibs4 ? null, automoc4 ? null
--, withKNotify4 ? withKde4
-+, withKNotify4 ? false
- , withLibnotify ? !withKNotify4, libnotify ? null
- , withSqlite ? true, sqlite ? null
- , withNetworking ? true, curl ? null, openssl ? null
+@@ -105,8 +105,8 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage    = "https://github.com/uim/uim";
+     description = "A multilingual input method framework";
+-    license     = stdenv.lib.licenses.bsd3;
+-    platforms   = stdenv.lib.platforms.linux;
+-    maintainers = with maintainers; [ ericsagnes ];
++    license     = licenses.bsd3;
++    platforms   = platforms.linux;
++    maintainers = with maintainers; [ ericsagnes oxij ];
+   };
+ }
