@@ -1,17 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2-cutter: init at 1.0(.0), radare2 qt gui
-Date: Tue, 05 Dec 2017 14:55:53 +0000
-Message-ID: <32345.c349328292@nixpkgs.nixlore.dev>
-In-Reply-To: <32345@nixpkgs.nixlore.dev>
-References: <32345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcMIDI: 2017.06.10 -> 2017.11.27
+Date: Tue, 05 Dec 2017 14:56:14 +0000
+Message-ID: <32281.c349328396@nixpkgs.nixlore.dev>
+In-Reply-To: <32281@nixpkgs.nixlore.dev>
+References: <32281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32345#issuecomment-349328292
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32281#issuecomment-349328396
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Grabbed some fixes from upstream and ensure an icon, and the "right" icon, is installed.
+Rebased to master in 601c895bc13fd2c60db2f9dab59c741c4693a4c4. Thanks!
 
-Should be good to go now :+1:.
+About the renaming I think it would mean that people installing through `nix-env -i` would miss out. I'm not exactly certain how `nix-env -u` works, though, since I've always used the attribute name to install packages. Not sure if it is worth it if it is purely a cosmetic change.
