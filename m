@@ -1,27 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] init devpi-server at 4.3.1, bump devpi-client
-Date: Tue, 05 Dec 2017 11:22:01 +0000
-Message-ID: <32335.rc154916000@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2017 11:22:59 +0000
+Message-ID: <32335.rc154916200@nixpkgs.nixlore.dev>
 In-Reply-To: <32335.patch.19ce61d79c63@nixpkgs.nixlore.dev>
 References: <32335@nixpkgs.nixlore.dev> <32335.patch.19ce61d79c63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335#discussion_r154916000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335#discussion_r154916200
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  version = "1.2.1";
-> +  name = "${pname}-${version}";
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -24461,6 +24461,10 @@ EOF
+>    parse-type = callPackage ../development/python-modules/parse-type { };
+>  
+>    ephem = callPackage ../development/python-modules/ephem { };
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1kdp6qbh5v1168l99rba5yfzvy05gmzkmkhldgp36p9xcdjd5dv8";
-> +  };
-> +  buildInputs = [ pytest ];
+> +  argon2_cffi = callPackage ../development/python-modules/argon2_cffi { };
+> +
+> +  pytest-timeout = callPackage ../development/python-modules/pytest-timeout { };
 
-Not propagatedBuildInputs?
+@FRidh does not like just appending new packages to the end :)
