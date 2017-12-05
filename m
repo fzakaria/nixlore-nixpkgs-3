@@ -1,17 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups: 2.2.2 -> 2.2.6
-Date: Tue, 05 Dec 2017 14:48:24 +0000
-Message-ID: <32207.c349325889@nixpkgs.nixlore.dev>
-In-Reply-To: <32207@nixpkgs.nixlore.dev>
-References: <32207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2-cutter: init at 1.0(.0), radare2 qt gui
+Date: Tue, 05 Dec 2017 14:55:53 +0000
+Message-ID: <32345.c349328292@nixpkgs.nixlore.dev>
+In-Reply-To: <32345@nixpkgs.nixlore.dev>
+References: <32345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32207#issuecomment-349325889
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32345#issuecomment-349328292
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `lib/cups` on Linux is `libexec/cups` on Darwin, previously the latter remained in `$lib`, now I move it to `$out` just like on Linux.
+Grabbed some fixes from upstream and ensure an icon, and the "right" icon, is installed.
 
-This is essentially ready, some more testing and I'll merge this.
+Should be good to go now :+1:.
