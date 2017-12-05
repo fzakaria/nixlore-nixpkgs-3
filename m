@@ -1,23 +1,32 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] init devpi-server at 4.3.1, bump devpi-client
-Date: Tue, 05 Dec 2017 12:14:05 +0000
-Message-ID: <32335.rc154926812@nixpkgs.nixlore.dev>
-In-Reply-To: <32335.rc154922594@nixpkgs.nixlore.dev>
-References: <32335@nixpkgs.nixlore.dev> <32335.rc154922594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] uim: more options
+Date: Tue, 05 Dec 2017 12:17:26 +0000
+Message-ID: <32339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335#discussion_r154926812
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32339
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/devpi-client/default.nix b/pkgs/development/tools/devpi-client/default.nix
-> @@ -1,28 +1,49 @@
-> -{ stdenv, pythonPackages, glibcLocales} :
-> +{ stdenv
-> +, lib
-> +, python
-> +, python3
+###### Motivation for this change
+It can now suck less.
 
-you are right, this is a leftover from the times where i've tried to get the `test_test.py` tests running but failed in providing a python version with setuptools to the tox environment
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32339
+base-commit: f3cf1148788dcaaaee5987e0d8344248051f02c5
