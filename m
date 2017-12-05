@@ -1,35 +1,35 @@
-From: "Claas Augner" <github@caugner.de>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.mailparse: init at 3.0.2
-Date: Tue, 05 Dec 2017 23:05:03 +0000
-Message-ID: <32362.patch.442b6666a0fb@nixpkgs.nixlore.dev>
-In-Reply-To: <32362@nixpkgs.nixlore.dev>
-References: <32362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: 57.0 -> 57.0.1
+Date: Tue, 05 Dec 2017 23:15:54 +0000
+Message-ID: <32363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32362/commits/442b6666a0fb936c5f523bbd3ce44a3371e2e4db
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32363
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+(cherry picked from commit e9587f0a5fd17bd6dd100b926b92324138153d34)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 17434f221a65..bd64d3d04a2b 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -100,6 +100,12 @@ let
-     sha256 = "0a55l4f0bgbf3f6sh34njd14niwagg829gfkvb8n5fs69xqab67d";
-   };
- 
-+  mailparse = assert isPhp7; buildPecl {
-+    name = "mailparse-3.0.2";
-+
-+    sha256 = "0fw447ralqihsjnn0fm2hkaj8343cvb90v0d1wfclgz49256y6nq";
-+  };
-+
-   imagick = buildPecl {
-     name = "imagick-3.4.3RC1";
-     sha256 = "0siyxpszjz6s095s2g2854bhprjq49rf22v6syjiwvndg1pc9fsh";
+###### Motivation for this change
+
+firefox-bin 57.0.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32363
+base-commit: 00b92751f614f2f6ffd4f426d31f92c47e9da1ea
