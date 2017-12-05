@@ -1,40 +1,32 @@
-From: "Milan Svoboda" <milan.svoboda@centrum.cz>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty 0.5.0 -> 0.5.1
-Date: Tue, 05 Dec 2017 19:12:17 +0000
-Message-ID: <32356.patch.69eb4dbf3cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <32356@nixpkgs.nixlore.dev>
-References: <32356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeorion 0.4.6 -> 0.4.7
+Date: Tue, 05 Dec 2017 19:13:24 +0000
+Message-ID: <32357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32356/commits/69eb4dbf3cf6ee1bd12ac08c7706c14c77d549e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32357
 X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kitty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update.
 
-diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-index c0db798c56e7..0dbe029bd333 100644
---- a/pkgs/applications/misc/kitty/default.nix
-+++ b/pkgs/applications/misc/kitty/default.nix
-@@ -2,7 +2,7 @@
- 
- with python3Packages;
- buildPythonApplication rec {
--  version = "0.5.0";
-+  version = "0.5.1";
-   name = "kitty-${version}";
-   format = "other";
- 
-@@ -10,7 +10,7 @@ buildPythonApplication rec {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     rev = "v${version}";
--    sha256 = "1w202rsgswagb3kiqbwg4xixcglip2hhz6wj1qx9x2whi4zl1l68";
-+    sha256 = "0zs5b1sxi2f1lgpjs1qvd15gz6m1wfpyqskyyr0vmm4ch3rgp5zz";
-   };
- 
-   buildInputs = [ fontconfig glfw ncurses libunistring harfbuzz ];
+###### Things done
+
+- [ x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32357
+base-commit: 8abcedd90e22269e865dc03c657aaa54cb1aaf89
