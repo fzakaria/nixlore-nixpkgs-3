@@ -1,15 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_10/10]_Merge_commit_'703a9f93c1254f7bdf0350ca0462de0d780?= =?utf-8?q?33c62'_into_gcc-simp=E2=80=A6?=
-Date: Tue, 05 Dec 2017 22:45:00 +0000
-Message-ID: <32361.patch.43d5c5d6db3c@nixpkgs.nixlore.dev>
-In-Reply-To: <32361@nixpkgs.nixlore.dev>
-References: <32361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.mailparse: init at 3.0.2
+Date: Tue, 05 Dec 2017 23:05:02 +0000
+Message-ID: <32362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32361/commits/43d5c5d6db3ce33f3cf1d17ba43c7374257466ec
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32362
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 43d5c5d6db3ce33f3cf1d17ba43c7374257466ec is a merge and has no patch of its own.]
+###### Motivation for this change
+
+Makes the PECL package *mailparse* available.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32362
+base-commit: 4b3df44fabeb60da777d27dba15e5c4f1154e65d
