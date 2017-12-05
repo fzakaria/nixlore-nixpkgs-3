@@ -1,19 +1,19 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backblaze-b2: 0.6.2 -> 1.1.0
-Date: Tue, 05 Dec 2017 10:20:14 +0000
-Message-ID: <32251.r81131606@nixpkgs.nixlore.dev>
-In-Reply-To: <32251@nixpkgs.nixlore.dev>
-References: <32251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revive multiple outputs for Haskell packages.
+Date: Tue, 05 Dec 2017 10:23:52 +0000
+Message-ID: <32112.c349260950@nixpkgs.nixlore.dev>
+In-Reply-To: <32112@nixpkgs.nixlore.dev>
+References: <32112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32251#pullrequestreview-81131606
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32112#issuecomment-349260950
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@peti I have fixed your borken example as per output in https://github.com/NixOS/nixpkgs/issues/32082
 
-Thanks for the update.
+It's unfair to expect things are working when there is no indication what is intended to work.
 
-Reviewed-by: kevincox <kevincox@users.noreply.github.com>
+I'll take another look and add tests.
