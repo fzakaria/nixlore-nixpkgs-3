@@ -1,34 +1,34 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick: 6.9.9-23 -> 6.9.9-26
-Date: Tue, 05 Dec 2017 12:41:40 +0000
-Message-ID: <32343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 6.9.9-23 -> 6.9.9-26
+Date: Tue, 05 Dec 2017 12:41:41 +0000
+Message-ID: <32343.patch.ef66970df459@nixpkgs.nixlore.dev>
+In-Reply-To: <32343@nixpkgs.nixlore.dev>
+References: <32343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32343/commits/ef66970df459b290acd5a3c5d283656bf407a9d3
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New upstream version, source tarball for 6.9.9-23 is no longer available on any of the mirrors
-
-Please also backport to 17.09 as this causes build failures.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Old source tarball went missing
 ---
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32343
-base-commit: 97094b57332b3f0878d5ab3c76b5802de694f84f
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 4e0ddfa8def8..e3500a621cbb 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -14,8 +14,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
+ 
+   cfg = {
+-    version = "6.9.9-23";
+-    sha256 = "0cd6zcbcfvznf0i3q4xz1c4wm4cfplg4zc466lvlb1w8qbn25948";
++    version = "6.9.9-26";
++    sha256 = "10rcq7b9hhz50m4yqnm4g3iai7lr9jkglb7sm49ycw59arrkmwnw";
+     patches = [];
+   }
+     # Freeze version on mingw so we don't need to port the patch too often.
