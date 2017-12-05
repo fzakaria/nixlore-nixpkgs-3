@@ -1,34 +1,32 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] uim: cleanup meta, add me to maintainers
-Date: Tue, 05 Dec 2017 12:17:31 +0000
-Message-ID: <32339.patch.ceb46d5f9df5@nixpkgs.nixlore.dev>
-In-Reply-To: <32339@nixpkgs.nixlore.dev>
-References: <32339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firmware-linux-nonfree: update
+Date: Tue, 05 Dec 2017 12:19:12 +0000
+Message-ID: <32340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32339/commits/ceb46d5f9df59f84a880c4b6154466517744d7b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32340
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/uim/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+The old expression didn't work for me. Update is just a happy coincidence.
 
-diff --git a/pkgs/tools/inputmethods/uim/default.nix b/pkgs/tools/inputmethods/uim/default.nix
-index 58c3a8a58e60..bba55acc0608 100644
---- a/pkgs/tools/inputmethods/uim/default.nix
-+++ b/pkgs/tools/inputmethods/uim/default.nix
-@@ -105,8 +105,8 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage    = "https://github.com/uim/uim";
-     description = "A multilingual input method framework";
--    license     = stdenv.lib.licenses.bsd3;
--    platforms   = stdenv.lib.platforms.linux;
--    maintainers = with maintainers; [ ericsagnes ];
-+    license     = licenses.bsd3;
-+    platforms   = platforms.linux;
-+    maintainers = with maintainers; [ ericsagnes oxij ];
-   };
- }
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32340
+base-commit: f3cf1148788dcaaaee5987e0d8344248051f02c5
