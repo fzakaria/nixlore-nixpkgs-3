@@ -1,42 +1,43 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] parcellite: use wrapGAppsHook
-Date: Tue, 05 Dec 2017 23:17:51 +0000
-Message-ID: <32364.patch.7afe9effc514@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] parcellite: add which and xdotool as dependencies
+Date: Tue, 05 Dec 2017 23:17:52 +0000
+Message-ID: <32364.patch.fd8b0a9c2364@nixpkgs.nixlore.dev>
 In-Reply-To: <32364@nixpkgs.nixlore.dev>
 References: <32364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32364/commits/7afe9effc5140c043311bdd44812e4631d1056d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32364/commits/fd8b0a9c23649427fa5f5e26be2dfa1a0b9ee972
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add hicolor icon theme as a dependency. These are needed for
-parcellite to find icons.
+These allows Parcellite's auto-paste feature to work out of the box.
 ---
- pkgs/tools/misc/parcellite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/parcellite/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/parcellite/default.nix b/pkgs/tools/misc/parcellite/default.nix
-index 0865044eac63..93064c6dc8ec 100644
+index 93064c6dc8ec..cb55226109b4 100644
 --- a/pkgs/tools/misc/parcellite/default.nix
 +++ b/pkgs/tools/misc/parcellite/default.nix
-@@ -1,5 +1,5 @@
+@@ -1,5 +1,6 @@
  { stdenv, fetchFromGitHub, autoreconfHook
--, gtk2, intltool, pkgconfig }:
-+, gtk2, hicolor_icon_theme, intltool, pkgconfig, wrapGAppsHook }:
+-, gtk2, hicolor_icon_theme, intltool, pkgconfig, wrapGAppsHook }:
++, gtk2, hicolor_icon_theme, intltool, pkgconfig
++, which, wrapGAppsHook, xdotool }:
  
  stdenv.mkDerivation rec {
    name = "parcellite-${version}";
-@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
-     sha256 = "19q4x6x984s6gxk1wpzaxawgvly5vnihivrhmja2kcxhzqrnfhiy";
-   };
+@@ -15,6 +16,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook intltool pkgconfig wrapGAppsHook ];
+   buildInputs = [ gtk2 hicolor_icon_theme ];
  
--  nativeBuildInputs = [ autoreconfHook intltool pkgconfig ];
--  buildInputs = [ gtk2 ];
-+  nativeBuildInputs = [ autoreconfHook intltool pkgconfig wrapGAppsHook ];
-+  buildInputs = [ gtk2 hicolor_icon_theme ];
- 
++  preFixup = ''
++    # Need which and xdotool on path to fix auto-pasting.
++    gappsWrapperArgs+=(--prefix PATH : "${which}/bin:${xdotool}/bin")
++  '';
++
    meta = with stdenv.lib; {
      description = "Lightweight GTK+ clipboard manager";
+     homepage = https://github.com/rickyrockrat/parcellite;
