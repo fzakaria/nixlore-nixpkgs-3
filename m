@@ -1,15 +1,15 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Nat port forwarding ranges
-Date: Tue, 05 Dec 2017 19:39:40 +0000
-Message-ID: <32212.c349417353@nixpkgs.nixlore.dev>
-In-Reply-To: <32212@nixpkgs.nixlore.dev>
-References: <32212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeorion 0.4.6 -> 0.4.7
+Date: Tue, 05 Dec 2017 19:42:14 +0000
+Message-ID: <32357.c349418114@nixpkgs.nixlore.dev>
+In-Reply-To: <32357@nixpkgs.nixlore.dev>
+References: <32357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32212#issuecomment-349417353
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32357#issuecomment-349418114
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Thanks for merging!  I also closed out #32256, which this covers.
+How? Should I force push to overwrite this commit?
