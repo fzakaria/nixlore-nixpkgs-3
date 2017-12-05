@@ -1,27 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] init devpi-server at 4.3.1, bump devpi-client
-Date: Tue, 05 Dec 2017 11:27:43 +0000
-Message-ID: <32335.rc154917287@nixpkgs.nixlore.dev>
-In-Reply-To: <32335.rc154916000@nixpkgs.nixlore.dev>
-References: <32335@nixpkgs.nixlore.dev> <32335.rc154916000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revive multiple outputs for Haskell packages.
+Date: Tue, 05 Dec 2017 11:34:30 +0000
+Message-ID: <32112.c349278334@nixpkgs.nixlore.dev>
+In-Reply-To: <32112@nixpkgs.nixlore.dev>
+References: <32112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335#discussion_r154917287
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32112#issuecomment-349278334
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  version = "1.2.1";
-> +  name = "${pname}-${version}";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1kdp6qbh5v1168l99rba5yfzvy05gmzkmkhldgp36p9xcdjd5dv8";
-> +  };
-> +  buildInputs = [ pytest ];
-
-I took `pytest-xdist`, `pytest-datafiles  as reference, none of them seems to use pytest as propagated build input
+@globin, can you please try a revision prior to my revert (8d8061ec20e0e41f43d9ff803f1834665ae31963), i.e. e5e32822df935484f9baff019f692a0c6812f1c4?
