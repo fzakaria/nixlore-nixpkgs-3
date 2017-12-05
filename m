@@ -1,19 +1,24 @@
-From: "frontsideair" <frontsideair@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.59.0 -> 0.60.1
-Date: Tue, 05 Dec 2017 06:52:17 +0000
-Message-ID: <32312.rc154859281@nixpkgs.nixlore.dev>
-In-Reply-To: <32312.rc154723151@nixpkgs.nixlore.dev>
-References: <32312@nixpkgs.nixlore.dev> <32312.rc154723151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/smartd: allow extra cli options for daemon
+Date: Tue, 05 Dec 2017 06:54:33 +0000
+Message-ID: <32327.rc154859519@nixpkgs.nixlore.dev>
+In-Reply-To: <32327.patch.0dfcd45001a2@nixpkgs.nixlore.dev>
+References: <32327@nixpkgs.nixlore.dev> <32327.patch.0dfcd45001a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32312#discussion_r154859281
-X-GitHub-Login: frontsideair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32327#discussion_r154859519
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-> @@ -1,24 +1,24 @@
-> -{ stdenv, fetchFromGitHub, lib, ocaml, libelf, cf-private, CoreServices, findlib, camlp4, sedlex, ocamlbuild }:
+> diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
+> @@ -108,6 +108,18 @@ in
+>          '';
+>        };
+>  
+> +      extraOptions = mkOption {
+> +        default = "";
+> +        type = types.str;
 
-I tried with `ocaml_lwt` and it worked fine too. Force pushed.
+How about ```types.listOf types.str```?
