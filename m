@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] init devpi-server at 4.3.1, bump devpi-client
-Date: Tue, 05 Dec 2017 12:46:31 +0000
-Message-ID: <32335.c349293967@nixpkgs.nixlore.dev>
-In-Reply-To: <32335@nixpkgs.nixlore.dev>
-References: <32335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs: fix some metas
+Date: Tue, 05 Dec 2017 12:46:53 +0000
+Message-ID: <32342.merged.1512478013@nixpkgs.nixlore.dev>
+In-Reply-To: <32342@nixpkgs.nixlore.dev>
+References: <32342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335#issuecomment-349293967
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32342
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+Merged into master as 1858e8909e63033f14f463c29876e831dd2cd7d9.
