@@ -1,27 +1,28 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multilib-capable clang, multilib tests
-Date: Tue, 05 Dec 2017 13:21:13 +0000
-Message-ID: <32215.rc154941874@nixpkgs.nixlore.dev>
-In-Reply-To: <32215.rc154905338@nixpkgs.nixlore.dev>
-References: <32215@nixpkgs.nixlore.dev> <32215.rc154905338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-23 -> 6.9.9-26
+Date: Tue, 05 Dec 2017 13:22:24 +0000
+Message-ID: <32343.r81178921@nixpkgs.nixlore.dev>
+In-Reply-To: <32343@nixpkgs.nixlore.dev>
+References: <32343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32215#discussion_r154941874
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32343#pullrequestreview-81178921
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5581,6 +5581,21 @@ with pkgs;
-> [...]
-> +        llvmPackages = llvmPkgs;
-> +      }
-> +    else throw "Multilib ${cc.name} not supported on '${system}'";
-> +
-> +  gccMultiStdenv = overrideCC stdenv gcc_multi;
-> +  clangMultiStdenv = llvmMultiPackages.stdenv;
-> +  llvmMultiPackages_4 = llvm-multi llvmPackages_4;
-> +  llvmMultiPackages_5 = llvm-multi llvmPackages_5;
+Success for system: x86_64-linux
 
-Okay.  We could perhaps alternatively test these as well (at least using same basic test added in this PR), but maybe it's better to wait until someone requests this or there are in-tree uses.
+```
+/nix/store/qnfq2i6yfvsaq669pfypdq6dvg3xfz3h-imagemagick-6.9.9-25-dev/bin/Wand-config: interpreter directive changed from "/bin/sh" to "/nix/store/ski5znw2b8bj5qnsncrcq6128hkrwgvq-bash-4.4-p12/bin/sh"
+/nix/store/qnfq2i6yfvsaq669pfypdq6dvg3xfz3h-imagemagick-6.9.9-25-dev/bin/Magick++-config: interpreter directive changed from "/bin/sh" to "/nix/store/ski5znw2b8bj5qnsncrcq6128hkrwgvq-bash-4.4-p12/bin/sh"
+/nix/store/qnfq2i6yfvsaq669pfypdq6dvg3xfz3h-imagemagick-6.9.9-25-dev/bin/MagickWand-config: interpreter directive changed from "/bin/sh" to "/nix/store/ski5znw2b8bj5qnsncrcq6128hkrwgvq-bash-4.4-p12/bin/sh"
+/nix/store/qnfq2i6yfvsaq669pfypdq6dvg3xfz3h-imagemagick-6.9.9-25-dev/bin/Magick-config: interpreter directive changed from "/bin/sh" to "/nix/store/ski5znw2b8bj5qnsncrcq6128hkrwgvq-bash-4.4-p12/bin/sh"
+/nix/store/qnfq2i6yfvsaq669pfypdq6dvg3xfz3h-imagemagick-6.9.9-25-dev/bin/MagickCore-config: interpreter directive changed from "/bin/sh" to "/nix/store/ski5znw2b8bj5qnsncrcq6128hkrwgvq-bash-4.4-p12/bin/sh"
+checking for references to /tmp/nix-build-imagemagick-6.9.9-25.drv-0 in /nix/store/qnfq2i6yfvsaq669pfypdq6dvg3xfz3h-imagemagick-6.9.9-25-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/hv2n92d7zd7dkiwwwnffsr08bh0b5syp-imagemagick-6.9.9-25-doc
+patching script interpreter paths in /nix/store/hv2n92d7zd7dkiwwwnffsr08bh0b5syp-imagemagick-6.9.9-25-doc
+checking for references to /tmp/nix-build-imagemagick-6.9.9-25.drv-0 in /nix/store/hv2n92d7zd7dkiwwwnffsr08bh0b5syp-imagemagick-6.9.9-25-doc...
+/nix/store/pk2laf83fqn40ws8h0zs7amin4r2cnpn-imagemagick-6.9.9-25
+```
