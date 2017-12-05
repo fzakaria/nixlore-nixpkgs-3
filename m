@@ -1,24 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rawtherapee-git: outdated, can it be removed?
-Date: Tue, 05 Dec 2017 11:09:53 +0000
-Message-ID: <32337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gollum: add optional MathJax support
+Date: Tue, 05 Dec 2017 11:10:13 +0000
+Message-ID: <32338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32337
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32338
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-[rawtherapee-git](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/graphics/rawtherapee/dev.nix) hasn't received an update in well above a year since it has been introduced. The stable version [rawtherapee](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/graphics/rawtherapee/default.nix) has received multiple updates in the same timeframe - and ships are more recent version.
+It seems Gollum doesn't have a MathJax option in its config file, so this does the job.
 
-Additionally the current `-git` version which is marked as `dev` is breaking on newer gcc versions. (see #31747)
+###### Things done
 
-So I am asking the maintainers (@viric @jcumming @2chilled @the-kenny) (or anyone else with "authority"):
- - Can the `-git` version can be removed?
- - Or: Will it receive updates?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32337
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32338
+base-commit: 9f90700b564f35caa4ca28aa8d56cfffd4d1ae6f
