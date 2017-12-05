@@ -1,32 +1,38 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "Milan Svoboda" <milan.svoboda@centrum.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeorion 0.4.6 -> 0.4.7
-Date: Tue, 05 Dec 2017 19:13:24 +0000
-Message-ID: <32357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeorion: 0.4.6 -> 0.4.7
+Date: Tue, 05 Dec 2017 19:13:25 +0000
+Message-ID: <32357.patch.d1ad99782dfd@nixpkgs.nixlore.dev>
+In-Reply-To: <32357@nixpkgs.nixlore.dev>
+References: <32357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32357/commits/d1ad99782dfdc07a1b2302a9c9b9482c2b0d3caa
 X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update.
-
-###### Things done
-
-- [ x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/freeorion/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32357
-base-commit: 8abcedd90e22269e865dc03c657aaa54cb1aaf89
+diff --git a/pkgs/games/freeorion/default.nix b/pkgs/games/freeorion/default.nix
+index 438b01fe51ac..1ed8511bd004 100644
+--- a/pkgs/games/freeorion/default.nix
++++ b/pkgs/games/freeorion/default.nix
+@@ -2,12 +2,12 @@
+ , libxslt, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.4.6";
++  version = "0.4.7.1_2017-09-03";
+   name = "freeorion-${version}";
+ 
+   src = fetchurl {
+-    url = "https://github.com/freeorion/freeorion/releases/download/v0.4.6/FreeOrion_v0.4.6_2016-09-16.49f9123_Source.tar.gz";
+-    sha256 = "04g3x1cymf7mnmc2f5mm3c2r5izjmy7z3pvk2ykzz8f8b2kz6gry";
++    url = "https://github.com/freeorion/freeorion/releases/download/v0.4.7.1/FreeOrion_v0.4.7.1_2017-09-03.139ffd9_Source.tar.gz";
++    sha256 = "0cd11yd93x4mybxhl0mwxpc3a65d8n8l6n53jldk4ilf64iy3b0m";
+   };
+ 
+   buildInputs = [ cmake boost SDL2 python2 freetype openal libogg libvorbis zlib libpng libtiff libjpeg mesa glew doxygen makeWrapper ];
