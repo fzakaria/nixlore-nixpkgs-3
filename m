@@ -1,33 +1,44 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "Pierre-Etienne Meunier" <pierre-etienne.meunier@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gollum: add optional MathJax support
-Date: Tue, 05 Dec 2017 11:10:13 +0000
-Message-ID: <32338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add optional MathJax support
+Date: Tue, 05 Dec 2017 11:10:14 +0000
+Message-ID: <32338.patch.9e1131f441a6@nixpkgs.nixlore.dev>
+In-Reply-To: <32338@nixpkgs.nixlore.dev>
+References: <32338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32338/commits/9e1131f441a67271964c4c2d031386f495432c32
 X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 It seems Gollum doesn't have a MathJax option in its config file, so this does the job.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gollum.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32338
-base-commit: 9f90700b564f35caa4ca28aa8d56cfffd4d1ae6f
+diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
+index 81fb024f9094..a6ed0be2f364 100644
+--- a/nixos/modules/services/misc/gollum.nix
++++ b/nixos/modules/services/misc/gollum.nix
+@@ -32,6 +32,12 @@ in
+       description = "Content of the configuration file";
+     };
+ 
++    mathjax = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Enable support for math rendering using MathJax";
++    };
++
+     branch = mkOption {
+       type = types.str;
+       default = "master";
+@@ -84,6 +90,7 @@ in
+             --host ${cfg.address} \
+             --config ${builtins.toFile "gollum-config.rb" cfg.extraConfig} \
+             --ref ${cfg.branch} \
++            ${optionalString cfg.mathjax "--mathjax"} \
+             ${cfg.stateDir}
+         '';
+       };
