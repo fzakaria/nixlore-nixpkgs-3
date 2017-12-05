@@ -1,45 +1,66 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] devpi-common: 3.1.0 -> 3.2.0
-Date: Tue, 05 Dec 2017 10:34:19 +0000
-Message-ID: <32335.patch.8002a3b760fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] devpi-server: init at 4.3.1
+Date: Tue, 05 Dec 2017 10:34:20 +0000
+Message-ID: <32335.patch.623f9c15e095@nixpkgs.nixlore.dev>
 In-Reply-To: <32335@nixpkgs.nixlore.dev>
 References: <32335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335/commits/8002a3b760fb843b47e062b02802a3fdebaa9412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335/commits/623f9c15e09533cce63ebf5a29ea59d76848bfe7
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/devpi-common/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../tools/devpi-server/default.nix            | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/tools/devpi-server/default.nix
 
-diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
-index 67f8debc43a0..f2be8ec56381 100644
---- a/pkgs/development/python-modules/devpi-common/default.nix
-+++ b/pkgs/development/python-modules/devpi-common/default.nix
-@@ -2,20 +2,18 @@
+diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
+new file mode 100644
+index 000000000000..275e411fc8d7
+--- /dev/null
++++ b/pkgs/development/tools/devpi-server/default.nix
+@@ -0,0 +1,27 @@
++ { stdenv, pythonPackages, glibcLocales, nginx }:
++
++pythonPackages.buildPythonApplication rec {
++  name = "${pname}-${version}";
++  pname = "devpi-server";
++  version = "4.3.1";
++
++  src = pythonPackages.fetchPypi {
++    inherit pname version;
++    sha256 = "0x6ks2sbpknznxaqlh0gf5hcvhkmgixixq2zs91wgfqxk4vi4s6n";
++  };
++
++  propagatedBuildInputs = with pythonPackages;
++    [ devpi-common execnet itsdangerous pluggy waitress pyramid passlib ];
++  checkInputs = with pythonPackages; [ nginx webtest pytest beautifulsoup4 pytest-timeout pytest-catchlog mock pyyaml ];
++  checkPhase = ''
++    cd test_devpi_server/
++    PATH=$PATH:$out/bin pytest --slow -rfsxX
++  '';
++
++  meta = with stdenv.lib;{
++    homepage = http://doc.devpi.net;
++    description = "Github-style pypi index server and packaging meta tool";
++    license = licenses.mit;
++    maintainers = with maintainers; [ makefu ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6be0560abb8a..9828db665146 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5535,6 +5535,8 @@ with pkgs;
  
- with pythonPackages;buildPythonPackage rec {
-   pname = "devpi-common";
--  version = "3.1.0";
-+  version = "3.2.0";
-   name = "${pname}-${version}";
+   devpi-client = callPackage ../development/tools/devpi-client {};
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d89634a57981ed43cb5dcd25e00c9454ea111189c5ddc08d945b3d5187ada5fd";
-+    sha256 = "0rh119iw5hk41gsvbjr0wixvl1i4f0b1vcnw9ym35rmcp517z0wb";
-   };
++  devpi-server = callPackage ../development/tools/devpi-server {};
++
+   dotty = callPackage ../development/compilers/scala/dotty.nix { jre = jre8;};
  
-   propagatedBuildInputs = [ requests py ];
-   checkInputs = [ pytest ];
- 
-   checkPhase = ''
--    # Don't know why this test is failing!
--    substituteInPlace testing/test_request.py --replace "test_env" "noop_test_env"
-     py.test
-   '';
- 
+   drumstick = callPackage ../development/libraries/drumstick { };
