@@ -1,32 +1,51 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "SLNOS" <anonymous@wired>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firefoxPackages: tor-browser: 52.3.0esr-7.0.1 -> 52.5.0esr-7.0-1
-Date: Tue, 05 Dec 2017 12:21:02 +0000
-Message-ID: <32341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert a part of "firefox: 56.0.2 -> 57.0"
+Date: Tue, 05 Dec 2017 12:21:03 +0000
+Message-ID: <32341.patch.3d8260fcf669@nixpkgs.nixlore.dev>
+In-Reply-To: <32341@nixpkgs.nixlore.dev>
+References: <32341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32341/commits/3d8260fcf66981f63d6c6581a4183801142cf824
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Overfermented SLNOS patchset.
+This reverts a part of commit 559433d0db3979f77befe73ad5c65b8500277629.
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The problem with removing those options completely is that without them
+tor-browser's config differs from the official config (which may or may
+not be a problem for fingerprinting).
 ---
+ pkgs/applications/networking/browsers/firefox/common.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32341
-base-commit: 1858e8909e63033f14f463c29876e831dd2cd7d9
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index ccf762afbec3..b8f57eb2edb8 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -29,9 +29,11 @@
+ # Set to `privacySupport` or `false`.
+ 
+ , webrtcSupport ? !privacySupport
+-, googleAPISupport ? !privacySupport
++, geolocationSupport ? !privacySupport
++, googleAPISupport ? geolocationSupport
+ , crashreporterSupport ? false
+ 
++, safeBrowsingSupport ? false
+ , drmSupport ? false
+ 
+ ## other
+@@ -159,8 +161,10 @@ stdenv.mkDerivation (rec {
+   ++ flag gssSupport "negotiateauth"
+   ++ lib.optional (!ffmpegSupport) "--disable-gstreamer"
+   ++ flag webrtcSupport "webrtc"
++  ++ flag geolocationSupport "mozril-geoloc"
+   ++ lib.optional googleAPISupport "--with-google-api-keyfile=ga"
+   ++ flag crashreporterSupport "crashreporter"
++  ++ flag safeBrowsingSupport "safe-browsing"
+   ++ lib.optional drmSupport "--enable-eme=widevine"
+ 
+   ++ (if debugBuild then [ "--enable-debug" "--enable-profiling" ]
