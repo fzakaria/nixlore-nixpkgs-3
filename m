@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] init devpi-server at 4.3.1, bump devpi-client
-Date: Tue, 05 Dec 2017 11:22:59 +0000
-Message-ID: <32335.rc154916200@nixpkgs.nixlore.dev>
-In-Reply-To: <32335.patch.19ce61d79c63@nixpkgs.nixlore.dev>
-References: <32335@nixpkgs.nixlore.dev> <32335.patch.19ce61d79c63@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2017 11:25:25 +0000
+Message-ID: <32335.rc154916711@nixpkgs.nixlore.dev>
+In-Reply-To: <32335.rc154916200@nixpkgs.nixlore.dev>
+References: <32335@nixpkgs.nixlore.dev> <32335.rc154916200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335#discussion_r154916200
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335#discussion_r154916711
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pytest-timeout = callPackage ../development/python-modules/pytest-timeout { };
 
-@FRidh does not like just appending new packages to the end :)
+`python-packages` is fubar, with multiple beginnings and endings
