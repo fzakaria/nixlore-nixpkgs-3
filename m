@@ -1,15 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome3.gnome_online_accounts: enable more backends
-Date: Tue, 05 Dec 2017 21:53:36 +0000
-Message-ID: <32358.merged.1512510816@nixpkgs.nixlore.dev>
-In-Reply-To: <32358@nixpkgs.nixlore.dev>
-References: <32358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcal: init at 4.1
+Date: Tue, 05 Dec 2017 22:10:37 +0000
+Message-ID: <32255.rc155091209@nixpkgs.nixlore.dev>
+In-Reply-To: <32255.rc154509487@nixpkgs.nixlore.dev>
+References: <32255@nixpkgs.nixlore.dev> <32255.rc154509487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32358
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32255#discussion_r155091209
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f4596620c76ca67e6696f42cde2d2e85afd3d6e.
+> diff --git a/pkgs/applications/misc/gcal/default.nix b/pkgs/applications/misc/gcal/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, fetchurl, pkgconfig, ncurses, perl, less }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "gcal-${version}";
+> +  version = "4.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://ftp.gnu.org/gnu/gcal/${name}.tar.xz";
+
+Done.
