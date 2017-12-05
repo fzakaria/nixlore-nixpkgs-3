@@ -1,15 +1,27 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 2.3.2 -> 2.3.3
-Date: Tue, 05 Dec 2017 22:21:23 +0000
-Message-ID: <32323.c349461273@nixpkgs.nixlore.dev>
-In-Reply-To: <32323@nixpkgs.nixlore.dev>
-References: <32323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adapta-backgrounds: 0.4.0.6 -> 0.5.1.1
+Date: Tue, 05 Dec 2017 22:33:08 +0000
+Message-ID: <32359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32323#issuecomment-349461273
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32359
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eqyiel I'm fairly new to this. Is there a way to enable `withGnomeKeyring` if and only if the `gnome-keyring` service is enabled (i.e. if `services.gnome3.gnome-keyring.enable = true`)?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32359
+base-commit: 4b3df44fabeb60da777d27dba15e5c4f1154e65d
