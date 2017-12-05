@@ -1,21 +1,27 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages: various changes
-Date: Tue, 05 Dec 2017 12:40:09 +0000
-Message-ID: <29440.c349292550@nixpkgs.nixlore.dev>
-In-Reply-To: <29440@nixpkgs.nixlore.dev>
-References: <29440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
+Date: Tue, 05 Dec 2017 23:43:07 +0000
+Message-ID: <29396.rc155109992@nixpkgs.nixlore.dev>
+In-Reply-To: <29396.rc154502023@nixpkgs.nixlore.dev>
+References: <29396@nixpkgs.nixlore.dev> <29396.rc154502023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29440#issuecomment-349292550
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#discussion_r155109992
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GrahamcOfBorg eval
+> diff --git a/pkgs/build-support/cc-wrapper/utils.sh b/pkgs/build-support/cc-wrapper/utils.sh
+> @@ -1,20 +1,35 @@
+> [...]
+>  
+> +mangleVarBool() {
+> +    local var="$1"
+> +    shift
+> +    local -a role_infixes=("$@")
+> +
+> +    local outputVar="${var/+/_@infixSalt@_}"
+> +    declare -gxi ${outputVar}+=''
 
-> undefined variable ‘linuxPackages_hardened_copperhead’ at
-> /home/grahamc/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/grahamc-laptop/pkgs/top-level/all-packages.nix:12829:31
-
-Should I add an alias for that? Btw, not all the packages in those
-`linuxPackages` evaluate (same as before this patchset).
+That's an oversight, will fix.
