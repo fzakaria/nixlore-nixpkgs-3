@@ -1,35 +1,38 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] procmail: fix CVE-2017-16844
-Date: Tue, 05 Dec 2017 15:49:39 +0000
-Message-ID: <32347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] procmail: fix CVE-2017-16844
+Date: Tue, 05 Dec 2017 15:49:40 +0000
+Message-ID: <32347.patch.30d80869658f@nixpkgs.nixlore.dev>
+In-Reply-To: <32347@nixpkgs.nixlore.dev>
+References: <32347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32347/commits/30d80869658f11687dcc4b58d9752a3b7fb15408
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[CVE-2017-16844](https://nvd.nist.gov/vuln/detail/CVE-2017-16844)
-
-/cc maintainer @gebner
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/procmail/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32347
-base-commit: 0b8417823db108a7e5186a595da667b9ce271511
+diff --git a/pkgs/applications/misc/procmail/default.nix b/pkgs/applications/misc/procmail/default.nix
+index b62c6b77cac3..cd3a46ab09ba 100644
+--- a/pkgs/applications/misc/procmail/default.nix
++++ b/pkgs/applications/misc/procmail/default.nix
+@@ -3,7 +3,14 @@
+ stdenv.mkDerivation {
+   name = "procmail-3.22";
+ 
+-  patches = [ ./CVE-2014-3618.patch ];
++  patches = [
++    ./CVE-2014-3618.patch
++    (fetchurl {
++      url = https://sources.debian.org/data/main/p/procmail/3.22-26/debian/patches/30;
++      sha256 = "11zmz1bj0v9pay3ldmyyg7473b80h89gycrhndsgg9q50yhcqaaq";
++      name = "CVE-2017-16844";
++    })
++  ];
+ 
+   # getline is defined differently in glibc now. So rename it.
+   # Without the .PHONY target "make install" won't install anything on Darwin.
