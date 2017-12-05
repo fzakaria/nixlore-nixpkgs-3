@@ -1,25 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] init devpi-server at 4.3.1, bump devpi-client
-Date: Tue, 05 Dec 2017 12:21:50 +0000
-Message-ID: <32335.rc154928330@nixpkgs.nixlore.dev>
-In-Reply-To: <32335.rc154916200@nixpkgs.nixlore.dev>
-References: <32335@nixpkgs.nixlore.dev> <32335.rc154916200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pkgs: fix some metas
+Date: Tue, 05 Dec 2017 12:21:56 +0000
+Message-ID: <32342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335#discussion_r154928330
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32342
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -24461,6 +24461,10 @@ EOF
->    parse-type = callPackage ../development/python-modules/parse-type { };
->  
->    ephem = callPackage ../development/python-modules/ephem { };
-> +
-> +  argon2_cffi = callPackage ../development/python-modules/argon2_cffi { };
-> +
-> +  pytest-timeout = callPackage ../development/python-modules/pytest-timeout { };
+###### Motivation for this change
+`nixpkgs.checkMeta = true;` in my config
 
-Even partial order should help to avoid merge conflicts.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32342
+base-commit: 8e97f8fac4a5ccd07d78547848d0c5164c060519
