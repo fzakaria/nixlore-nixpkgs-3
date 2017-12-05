@@ -1,50 +1,39 @@
-From: "Gleb Peregud" <gleber.p@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parcellite: wrap to add runtime deps
-Date: Tue, 05 Dec 2017 22:40:47 +0000
-Message-ID: <32360.patch.9064f7ef1861@nixpkgs.nixlore.dev>
-In-Reply-To: <32360@nixpkgs.nixlore.dev>
-References: <32360@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] gcc: Simplify configure flags
+Date: Tue, 05 Dec 2017 22:44:50 +0000
+Message-ID: <32361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32360/commits/9064f7ef18612898f34647baa1e7199b1f3efdb3
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32361
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-parcellite depends on ability to shell out to `which` and `xdotool` to perform
-some of its functions. This ensures that these programs are present in the PATH
-when program is being run.
----
- pkgs/tools/misc/parcellite/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/parcellite/default.nix b/pkgs/tools/misc/parcellite/default.nix
-index 0865044eac63..18c0bb67679b 100644
---- a/pkgs/tools/misc/parcellite/default.nix
-+++ b/pkgs/tools/misc/parcellite/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchFromGitHub, autoreconfHook
--, gtk2, intltool, pkgconfig }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, makeWrapper
-+, gtk2, intltool, pkgconfig, which, xdotool }:
- 
- stdenv.mkDerivation rec {
-   name = "parcellite-${version}";
-@@ -12,9 +12,15 @@ stdenv.mkDerivation rec {
-     sha256 = "19q4x6x984s6gxk1wpzaxawgvly5vnihivrhmja2kcxhzqrnfhiy";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook intltool pkgconfig ];
-+  nativeBuildInputs = [ autoreconfHook intltool pkgconfig makeWrapper ];
-   buildInputs = [ gtk2 ];
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/parcellite \
-+      --prefix PATH : "${which}/bin" \
-+      --prefix PATH : "${xdotool}/bin"
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Lightweight GTK+ clipboard manager";
-     homepage = https://github.com/rickyrockrat/parcellite;
+No more `crossAttrs.configureFlags`, simplified platform flags, and more tool env vars.
+
+The history is intentionally complicated; it will assist me with bisecting various cross related regressions (especially the build != host == target GCC builds).
+
+###### Things done
+
+No native hashes should be changed. The first commits, "morally equivalent" to the final diff, are tested at https://hydra.nixos.org/jobset/nixpkgs/ericson2314-old-cross-known-good .
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @bgamari
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32361
+base-commit: 4b3df44fabeb60da777d27dba15e5c4f1154e65d
