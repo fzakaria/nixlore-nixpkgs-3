@@ -1,70 +1,74 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] argon2_cffi: init at 16.3.0
-Date: Tue, 05 Dec 2017 10:34:16 +0000
-Message-ID: <32335.patch.7c464e3133bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pytest-timeout: init at 1.2.1
+Date: Tue, 05 Dec 2017 10:34:17 +0000
+Message-ID: <32335.patch.19ce61d79c63@nixpkgs.nixlore.dev>
 In-Reply-To: <32335@nixpkgs.nixlore.dev>
 References: <32335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335/commits/7c464e3133bd4f0009b0b93fb6b56ede745cfaa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32335/commits/19ce61d79c63bd7e13a15524b678727671227e1a
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/argon2_cffi/default.nix    | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/argon2_cffi/default.nix
+ .../python-modules/pytest-timeout/default.nix | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 +++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-timeout/default.nix
 
-diff --git a/pkgs/development/python-modules/argon2_cffi/default.nix b/pkgs/development/python-modules/argon2_cffi/default.nix
+diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
 new file mode 100644
-index 000000000000..80985f868c7a
+index 000000000000..d3a4e375ec3a
 --- /dev/null
-+++ b/pkgs/development/python-modules/argon2_cffi/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, cffi
-+, six
-+, hypothesis
-+, pytest
-+, wheel
-+, buildPythonPackage
++++ b/pkgs/development/python-modules/pytest-timeout/default.nix
+@@ -0,0 +1,27 @@
++{ buildPythonPackage
 +, fetchPypi
++, lib
++, pexpect
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "argon2_cffi";
-+  version = "16.3.0";
-+  name    = "${pname}-${version}";
++  pname = "pytest-timeout";
++  version = "1.2.1";
++  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1ap3il3j1pjyprrhpfyhc21izpmhzhfb5s69vlzc65zvd1nj99cr";
++    sha256 = "1kdp6qbh5v1168l99rba5yfzvy05gmzkmkhldgp36p9xcdjd5dv8";
 +  };
++  buildInputs = [ pytest ];
++  checkInputs = [ pytest pexpect ];
++  checkPhase = ''pytest -ra'';
 +
-+  propagatedBuildInputs = [ cffi six ];
-+  checkInputs = [ hypothesis pytest wheel ];
-+  checkPhase = ''
-+    pytest tests
-+  '';
-+
-+  meta = {
-+    description = "Secure Password Hashes for Python";
-+    homepage    = https://argon2-cffi.readthedocs.io/;
++  meta = with lib;{
++    description = "py.test plugin to abort hanging tests";
++    homepage = http://bitbucket.org/pytest-dev/pytest-timeout/;
++    license = licenses.mit;
++    maintainers = with maintainers; [ makefu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 52fab78be89c..937bdb986f09 100644
+index 937bdb986f09..93bd6ca84f0b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -162,6 +162,8 @@ in {
+@@ -3768,6 +3768,8 @@ in {
+     };
+   };
  
-   ansicolor = callPackage ../development/python-modules/ansicolor { };
- 
-+  argon2_cffi = callPackage ../development/python-modules/argon2_cffi { };
++  pytest-timeout = callPackage ../development/python-modules/pytest-timeout { };
 +
-   asana = callPackage ../development/python-modules/asana { };
+   pytest-warnings = callPackage ../development/python-modules/pytest-warnings { };
  
-   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
+   pytestpep8 = buildPythonPackage rec {
+@@ -24463,6 +24465,7 @@ EOF
+   parse-type = callPackage ../development/python-modules/parse-type { };
+ 
+   ephem = callPackage ../development/python-modules/ephem { };
++
+ });
+ 
+ in fix' (extends overrides packages)
