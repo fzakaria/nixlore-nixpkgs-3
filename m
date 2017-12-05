@@ -1,15 +1,37 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "update-locatedb.service: Failed at step NAMESPACE spawning"
-Date: Wed, 11 Oct 2017 10:33:17 +0000
-Message-ID: <15083.c335767931@nixpkgs.nixlore.dev>
-In-Reply-To: <15083@nixpkgs.nixlore.dev>
-References: <15083@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.stack doesn't properly have network access (when run inside Docker)
+Date: Tue, 05 Dec 2017 08:06:27 +0000
+Message-ID: <15168.c349226861@nixpkgs.nixlore.dev>
+In-Reply-To: <15168@nixpkgs.nixlore.dev>
+References: <15168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15083#issuecomment-335767931
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15168#issuecomment-349226861
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor found my problem: `update-locatedb.service: Failed at step NAMESPACE spawning /nix/store/rhx6vi4d236w8491i10jdqkdlj9b38cy-unit-script/bin/update-locatedb-start: No such file or directory` does not mean update-locatedb-start can't be found. It means `/var/cache` from the namespace restrictions can't be found, which does not exist on fresh installs. PR trying to fix this at https://github.com/NixOS/nixpkgs/pull/30312
+Hi @puffnfresh,
+the /etc/protocols tip moved me a step forward, thanks!
+When adding the `--volume /etc/protocols:/etc/protocols` flag to the docker run command and running `nix-shell --pure -p "haskell.packages.ghc802.ghcWithPackages (pkgs: with pkgs; [stack])"` inside the container I get:
+
+> [nix-shell:/]$ stack new foo
+Downloading template "new-template" to create project "foo" in foo/ ...
+HttpExceptionRequest Request {
+  host                 = "raw.githubusercontent.com"
+  port                 = 443
+  secure               = True
+  requestHeaders       = []
+  path                 = "/commercialhaskell/stack-templates/master/new-template.hsfiles"
+  queryString          = ""
+  method               = "GET"
+  proxy                = Nothing
+  rawBody              = False
+  redirectCount        = 10
+  responseTimeout      = ResponseTimeoutDefault
+  requestVersion       = HTTP/1.1
+}
+ (InternalException (HandshakeFailed (Error_Protocol ("certificate has unknown CA",True,UnknownCa))))
+
+What else would I have to bind in the container?
