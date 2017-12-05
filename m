@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: apply patch for CVE-2017-17381
-Date: Tue, 05 Dec 2017 18:54:45 +0000
-Message-ID: <32334.c349404341@nixpkgs.nixlore.dev>
-In-Reply-To: <32334@nixpkgs.nixlore.dev>
-References: <32334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konversation: 1.7.2 -> 1.7.4
+Date: Tue, 05 Dec 2017 18:55:06 +0000
+Message-ID: <32349.c349404445@nixpkgs.nixlore.dev>
+In-Reply-To: <32349@nixpkgs.nixlore.dev>
+References: <32349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32334#issuecomment-349404341
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32349#issuecomment-349404445
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Also pushed to master.
