@@ -1,47 +1,33 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mono: re-enable parallel building
-Date: Wed, 06 Dec 2017 15:50:17 +0000
-Message-ID: <32386.patch.391485e3b318@nixpkgs.nixlore.dev>
-In-Reply-To: <32386@nixpkgs.nixlore.dev>
-References: <32386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] buildkite: allow configuration and actual use of agent-specific hooks
+Date: Wed, 06 Dec 2017 15:53:10 +0000
+Message-ID: <32387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32386/commits/391485e3b3185b0b1c03ceccbda64085ac26a877
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32387
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mono/generic-cmake.nix | 3 +--
- pkgs/development/compilers/mono/generic.nix       | 3 +--
- 2 files changed, 2 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/mono/generic-cmake.nix b/pkgs/development/compilers/mono/generic-cmake.nix
-index f6e3f5a0100b..cdab3787795c 100644
---- a/pkgs/development/compilers/mono/generic-cmake.nix
-+++ b/pkgs/development/compilers/mono/generic-cmake.nix
-@@ -45,8 +45,7 @@ stdenv.mkDerivation rec {
-   # The file /nix/store/xxx-mono-2.4.2.1/lib/mscorlib.dll is an invalid CIL image
-   dontStrip = true;
- 
--  # Parallel building doesn't work, as shows http://hydra.nixos.org/build/2983601
--  enableParallelBuilding = false;
-+  enableParallelBuilding = true;
- 
-   # We want pkg-config to take priority over the dlls in the Mono framework and the GAC
-   # because we control pkg-config
-diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
-index 3bc962859e28..367b05bef5b5 100644
---- a/pkgs/development/compilers/mono/generic.nix
-+++ b/pkgs/development/compilers/mono/generic.nix
-@@ -40,8 +40,7 @@ stdenv.mkDerivation rec {
-   # The file /nix/store/xxx-mono-2.4.2.1/lib/mscorlib.dll is an invalid CIL image
-   dontStrip = true;
- 
--  # Parallel building doesn't work, as shows http://hydra.nixos.org/build/2983601
--  enableParallelBuilding = false;
-+  enableParallelBuilding = true;
- 
-   # We want pkg-config to take priority over the dlls in the Mono framework and the GAC
-   # because we control pkg-config
+Allow actually using the agent hooks.  As of now, the directory containing them is hard-configured to point to a fixed location in the Nix store, which is read-only.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32387
+base-commit: aa11415cbd21cb704cbc4b3afdb8dd780edea81b
