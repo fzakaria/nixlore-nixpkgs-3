@@ -1,31 +1,63 @@
-From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
+From: "Peter Romfeld" <peter.romfeld.hk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] softhsm: darwin support
-Date: Wed, 06 Dec 2017 03:52:10 +0000
-Message-ID: <32367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] softhsm: darwin support
+Date: Wed, 06 Dec 2017 03:52:11 +0000
+Message-ID: <32367.patch.e4ce67615e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <32367@nixpkgs.nixlore.dev>
+References: <32367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32367/commits/e4ce67615e8c228b446ce27fcef74d1f8dc48062
 X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/softhsm/default.nix | 7 +++++--
+ pkgs/top-level/all-packages.nix         | 5 ++++-
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32367
-base-commit: 51d5277c40b9426e54e7d5d02f5c766921a698c4
+diff --git a/pkgs/tools/security/softhsm/default.nix b/pkgs/tools/security/softhsm/default.nix
+index 6caf88973a61..ff3871bfbd96 100644
+--- a/pkgs/tools/security/softhsm/default.nix
++++ b/pkgs/tools/security/softhsm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, botan }:
++{ stdenv, fetchurl, botan, libobjc, Security }:
+ 
+ stdenv.mkDerivation rec {
+ 
+@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
+     "--localstatedir=$out/var"
+     ];
+ 
++  propagatedBuildInputs =
++    stdenv.lib.optionals stdenv.isDarwin [ libobjc Security ];
++
+   buildInputs = [ botan ];
+ 
+   postInstall = "rm -rf $out/var";
+@@ -26,6 +29,6 @@ stdenv.mkDerivation rec {
+     description = "Cryptographic store accessible through a PKCS #11 interface";
+     license = licenses.bsd2;
+     maintainers = [ maintainers.leenaars ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b29f4f9fc1d..9a0457bb0024 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4492,7 +4492,10 @@ with pkgs;
+ 
+   sshguard = callPackage ../tools/security/sshguard {};
+ 
+-  softhsm = callPackage ../tools/security/softhsm { };
++  softhsm = callPackage ../tools/security/softhsm {
++    inherit (darwin) libobjc;
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   solr = callPackage ../servers/search/solr { };
+ 
