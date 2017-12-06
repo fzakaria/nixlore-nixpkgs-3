@@ -1,33 +1,49 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.lambdaTerm: 1.11 -> 1.12.0
-Date: Wed, 06 Dec 2017 09:04:47 +0000
-Message-ID: <32379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.lambdaTerm: 1.11 -> 1.12.0
+Date: Wed, 06 Dec 2017 09:04:48 +0000
+Message-ID: <32379.patch.67a2a816e578@nixpkgs.nixlore.dev>
+In-Reply-To: <32379@nixpkgs.nixlore.dev>
+References: <32379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32379/commits/67a2a816e5785210cb96a69859a91f780ccd3ee2
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for OCaml 4.06
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/lambda-term/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32379
-base-commit: acab619ba0ea824824a00a70bf98cee95a5d42e4
+diff --git a/pkgs/development/ocaml-modules/lambda-term/default.nix b/pkgs/development/ocaml-modules/lambda-term/default.nix
+index 86d03896ab16..769b80ecddce 100644
+--- a/pkgs/development/ocaml-modules/lambda-term/default.nix
++++ b/pkgs/development/ocaml-modules/lambda-term/default.nix
+@@ -1,20 +1,22 @@
+-{ stdenv, buildOcaml, fetchurl, libev, ocaml, findlib, jbuilder, opam, zed, lwt_react }:
++{ stdenv, buildOcaml, fetchurl, libev, ocaml, findlib, jbuilder, zed, lwt_react }:
+ 
+ assert stdenv.lib.versionAtLeast ocaml.version "4.02";
+ 
+ buildOcaml rec {
+-  version = "1.11";
++  version = "1.12.0";
+   name = "lambda-term";
+ 
+   src = fetchurl {
+     url = "https://github.com/diml/lambda-term/archive/${version}.tar.gz";
+-    sha256 = "10lx1jqgmmfwwlv64di4a8nia9l53v7179z70n9fx6aq5l7r8nba";
++    sha256 = "129m5jb015rqm6k3k25m1i2217vhz26n8sa7z113vjv4gs0bcd3d";
+   };
+ 
+-  buildInputs = [ libev ocaml findlib jbuilder opam ];
++  buildInputs = [ libev ocaml findlib jbuilder ];
+ 
+   propagatedBuildInputs = [ zed lwt_react ];
+ 
++  buildPhase = "jbuilder build -p lambda-term";
++
+   installPhase = ''
+     ${jbuilder.installPhase}
+     mv $out/lib/ocaml/${ocaml.version}/site-lib/{stubslibs,lambda-term}/dlllambda_term_stubs.so
