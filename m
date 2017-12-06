@@ -1,68 +1,42 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/36] gcal: init at 4.1
-Date: Wed, 06 Dec 2017 20:05:49 +0000
-Message-ID: <32391.patch.0226077169b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/36] digikam: disable parallel building
+Date: Wed, 06 Dec 2017 20:05:50 +0000
+Message-ID: <32391.patch.9b08b87f4de1@nixpkgs.nixlore.dev>
 In-Reply-To: <32391@nixpkgs.nixlore.dev>
 References: <32391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/0226077169b85253c22642476ed553c836480daf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/9b08b87f4de15ca690248d0446521246b0852925
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gcal/default.nix | 29 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/misc/gcal/default.nix
+ pkgs/applications/graphics/digikam/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gcal/default.nix b/pkgs/applications/misc/gcal/default.nix
-new file mode 100644
-index 000000000000..67bb5feff8c7
---- /dev/null
-+++ b/pkgs/applications/misc/gcal/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, pkgconfig, ncurses  }:
-+
-+stdenv.mkDerivation rec {
-+  name = "gcal-${version}";
-+  version = "4.1";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/gcal/${name}.tar.xz";
-+    sha256 = "1av11zkfirbixn05hyq4xvilin0ncddfjqzc4zd9pviyp506rdci";
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  buildInputs = [ ncurses ];
-+
-+  meta = {
-+    description = "Program for calculating and printing calendars";
-+    longDescription = ''
-+      Gcal is the GNU version of the trusty old cal(1). Gcal is a
-+      program for calculating and printing calendars. Gcal displays
-+      hybrid and proleptic Julian and Gregorian calendar sheets.  It
-+      also displays holiday lists for many countries around the globe.
-+    '';
-+    homepage = https://www.gnu.org/software/gcal/;
-+    license = stdenv.lib.licenses.gpl3Plus;
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a6fb139b3ce6..d65847b86cd6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14699,6 +14699,8 @@ with pkgs;
+diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
+index a74c7c44bdb8..1e2ff00cdb2c 100644
+--- a/pkgs/applications/graphics/digikam/default.nix
++++ b/pkgs/applications/graphics/digikam/default.nix
+@@ -99,8 +99,6 @@ mkDerivation rec {
+     threadweaver
+   ];
  
-   ganttproject-bin = callPackage ../applications/misc/ganttproject-bin { };
+-  enableParallelBuilding = true;
+-
+   cmakeFlags = [
+     "-DENABLE_MYSQLSUPPORT=1"
+     "-DENABLE_INTERNALMYSQL=1"
+@@ -124,6 +122,10 @@ mkDerivation rec {
  
-+  gcal = callPackage ../applications/misc/gcal { };
+   patchFlags = "-d core -p1";
+ 
++  # `en make -f core/utilities/assistants/expoblending/CMakeFiles/expoblending_src.dir/build.make core/utilities/assistants/expoblending/CMakeFiles/expoblending_src.dir/manager/expoblendingthread.cpp.o`:
++  # digikam_version.h:37:24: fatal error: gitversion.h: No such file or directory
++  enableParallelBuilding = false;
 +
-   geany = callPackage ../applications/editors/geany { };
-   geany-with-vte = callPackage ../applications/editors/geany/with-vte.nix { };
- 
+   meta = with lib; {
+     description = "Photo Management Program";
+     license = licenses.gpl2;
