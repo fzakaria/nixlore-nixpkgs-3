@@ -1,40 +1,28 @@
 From: "Maik Figura" <maik@maikfigura.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python: Remove slipped in references
-Date: Wed, 06 Dec 2017 20:24:17 +0000
-Message-ID: <32392.patch.cfdc653cc69a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Remove redundant dependency doCheck
+Date: Wed, 06 Dec 2017 20:24:18 +0000
+Message-ID: <32392.patch.9a97af098370@nixpkgs.nixlore.dev>
 In-Reply-To: <32392@nixpkgs.nixlore.dev>
 References: <32392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32392/commits/cfdc653cc69a06eee3a02cd13ba36357ad64f376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32392/commits/9a97af098370a34b5b8901d431dda3af483685e3
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/python-modules/pluggy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cccb24cb3d0d..30909531e0e0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -230,8 +230,6 @@ in {
- 
-   intelhex = callPackage ../development/python-modules/intelhex { };
- 
--  lmtpd = callPackage ../development/python-modules/lmtpd { };
--
-   mpi4py = callPackage ../development/python-modules/mpi4py {
-     mpi = pkgs.openmpi;
-   };
-@@ -346,8 +344,6 @@ in {
- 
-   rhpl = disabledIf isPy3k (callPackage ../development/python-modules/rhpl {});
- 
--  salmon = callPackage ../development/python-modules/salmon { };
--
-   simpleeval = callPackage ../development/python-modules/simpleeval { };
- 
-   sip = callPackage ../development/python-modules/sip { };
+diff --git a/pkgs/development/python-modules/pluggy/default.nix b/pkgs/development/python-modules/pluggy/default.nix
+index bc6ac9630aa4..1154d9601dcf 100644
+--- a/pkgs/development/python-modules/pluggy/default.nix
++++ b/pkgs/development/python-modules/pluggy/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pytest, six, doCheck ? true }:
++{ stdenv, buildPythonPackage, fetchPypi, pytest, six }:
+ buildPythonPackage rec {
+   pname = "pluggy";
+   version = "0.6.0";
