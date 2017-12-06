@@ -1,34 +1,56 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/36] nixos/qemu-vm: Pass gic-version=host for AArch64
-Date: Wed, 06 Dec 2017 20:05:54 +0000
-Message-ID: <32391.patch.b2e315f97f64@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/36] phpPackages.box: init at 2.7.5
+Date: Wed, 06 Dec 2017 20:05:55 +0000
+Message-ID: <32391.patch.26293bae5088@nixpkgs.nixlore.dev>
 In-Reply-To: <32391@nixpkgs.nixlore.dev>
 References: <32391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/b2e315f97f645fc70627febd43ddd62dd4de1412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/26293bae50881397b119fb3e875e20a3f1212e62
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required on the ThunderX CPUs on the Packet.net Type-2A
-machines that have a GICv3. For some reason the default is to create a
-GICv2 independent of the host hardware...
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/php-packages.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 770e5fb848a9..26f7945a4eda 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -18,7 +18,7 @@ let
-     "i686-linux" = "${qemu}/bin/qemu-kvm";
-     "x86_64-linux" = "${qemu}/bin/qemu-kvm -cpu kvm64";
-     "armv7l-linux" = "${qemu}/bin/qemu-system-arm -enable-kvm -machine virt -cpu host";
--    "aarch64-linux" = "${qemu}/bin/qemu-system-aarch64 -enable-kvm -machine virt -cpu host";
-+    "aarch64-linux" = "${qemu}/bin/qemu-system-aarch64 -enable-kvm -machine virt,gic-version=host -cpu host";
-   }.${pkgs.stdenv.system};
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index d2e921d8c5cd..a57cb4ca891f 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -347,6 +347,33 @@ let
+     };
+   };
  
-   # FIXME: figure out a common place for this instead of copy pasting
++  box = pkgs.stdenv.mkDerivation rec {
++    name = "box-${version}";
++    version = "2.7.5";
++
++    src = pkgs.fetchurl {
++      url = "https://github.com/box-project/box2/releases/download/${version}/box-${version}.phar";
++      sha256 = "1zmxdadrv0i2l8cz7xb38gnfmfyljpsaz2nnkjzqzksdmncbgd18";
++    };
++
++    phases = [ "installPhase" ];
++    buildInputs = [ pkgs.makeWrapper ];
++
++    installPhase = ''
++      mkdir -p $out/bin
++      install -D $src $out/libexec/box/box.phar
++      makeWrapper ${php}/bin/php $out/bin/box \
++        --add-flags "-d phar.readonly=0 $out/libexec/box/box.phar"
++    '';
++
++    meta = with pkgs.lib; {
++      description = "An application for building and managing Phars";
++      license = licenses.mit;
++      homepage = https://box-project.github.io/box2/;
++      maintainers = with maintainers; [ jtojnar ];
++    };
++  };
++
+   php-cs-fixer = pkgs.stdenv.mkDerivation rec {
+     name = "php-cs-fixer-${version}";
+     version = "2.8.3";
