@@ -1,52 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Musl dynamic linked binary use glibc dynamic linker (not musl)
-Date: Sun, 03 Dec 2017 19:38:26 +0000
-Message-ID: <25178.c348808257@nixpkgs.nixlore.dev>
-In-Reply-To: <25178@nixpkgs.nixlore.dev>
-References: <25178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: optional NetworkManager dnsmasq integration
+Date: Wed, 06 Dec 2017 01:18:19 +0000
+Message-ID: <25337.c349497486@nixpkgs.nixlore.dev>
+In-Reply-To: <25337@nixpkgs.nixlore.dev>
+References: <25337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25178#issuecomment-348808257
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25337#issuecomment-349497486
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First, `stdenv` (in particular the wrapped compiler inside) has knowledge of the loader it wants to use, so you can't just use our stock glibc stdenv.  Second, our wrapper would also need fixes.
+I see that the current configuration has this:
 
-With https://github.com/vcunat/nixpkgs/commit/bcc0f8045 I can do this
-```nix
-{ pkgs ? import ./. {} }:
+https://github.com/NixOS/nixpkgs/blob/af13b05dda7a598c51a81a81b92c36d27e599889/nixos/modules/services/networking/networkmanager.nix#L12-L16
 
-with pkgs;
-let
-  stdenv-musl = overrideCC stdenv gcc-musl;
-  gcc-musl = wrapCCWith {
-    name = "gcc+musl";
-    cc = stdenv.cc.cc;
-    libc = musl;
-    detectLD = true;
-  };
-in
+This means `useDnsmasq` is a very different option compared to using config.services.resolved and config.services.unbound, which is done automatically based on whether those services are enabled or not?
 
-stdenv-musl.mkDerivation rec {
-  name = "musl-test";
-  buildCommand = ''
-    mkdir -p "$out/bin"
-
-    cat >> main.c << EOF
-    #include <stdio.h>
-    int main(int argc, char *argv[])
-    {
-        printf("Hello Musl world\n");
-    }
-    EOF
-
-    cc main.c -o "$out/bin/musl-dynamic-test"
-    cc -static main.c -o "$out/bin/musl-static-test"
-  '';
-}
-```
-(Beware that `wrapCCWith` has changed significantly not too long ago.)
-
-/cc @Ericson2314 about ideas on the best way to replace my hack-commit.
+In order to make this configuration more intuitive, is it a good idea to eventually move to integration of networkmanager with an existing dnsmasq service just like how it's automatically selecting on the basis of these other unbound and resolved services and then deprecate `useDnsmasq`?
