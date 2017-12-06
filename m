@@ -1,61 +1,31 @@
-From: "Pierre Carrier" <pierre@meteor.com>
+From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/36] nixos/modules/services/hardware/u2f: init
-Date: Wed, 06 Dec 2017 20:05:36 +0000
-Message-ID: <32391.patch.5a5325d11f3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/36] libu2f-host: fix typo in description
+Date: Wed, 06 Dec 2017 20:05:37 +0000
+Message-ID: <32391.patch.c29db1d1723c@nixpkgs.nixlore.dev>
 In-Reply-To: <32391@nixpkgs.nixlore.dev>
 References: <32391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/5a5325d11f3ed8373b6abbecbe8b4cebf91a9390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/c29db1d1723cf3c8c36183fe85f056cba264c8df
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix           |  1 +
- nixos/modules/services/hardware/u2f.nix | 23 +++++++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 nixos/modules/services/hardware/u2f.nix
+ pkgs/development/libraries/libu2f-host/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 1cb51f2c82fa..bc03b3dae399 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -239,6 +239,7 @@
-   ./services/hardware/tlp.nix
-   ./services/hardware/thinkfan.nix
-   ./services/hardware/trezord.nix
-+  ./services/hardware/u2f.nix
-   ./services/hardware/udev.nix
-   ./services/hardware/udisks2.nix
-   ./services/hardware/upower.nix
-diff --git a/nixos/modules/services/hardware/u2f.nix b/nixos/modules/services/hardware/u2f.nix
-new file mode 100644
-index 000000000000..bb4b2f05f890
---- /dev/null
-+++ b/nixos/modules/services/hardware/u2f.nix
-@@ -0,0 +1,23 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+let
-+  cfg = config.hardware.u2f;
-+in {
-+  options = {
-+    hardware.u2f = {
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Enable U2F hardware support.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    services.udev.packages = [ pkgs.libu2f-host ];
-+  };
-+}
-+
+diff --git a/pkgs/development/libraries/libu2f-host/default.nix b/pkgs/development/libraries/libu2f-host/default.nix
+index 683682cf8ea2..b0d6598fc63d 100644
+--- a/pkgs/development/libraries/libu2f-host/default.nix
++++ b/pkgs/development/libraries/libu2f-host/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     homepage = https://developers.yubico.com/libu2f-host;
+-    description = "A C library and command-line tool thati mplements the host-side of the U2F protocol";
++    description = "A C library and command-line tool that implements the host-side of the U2F protocol";
+     license = licenses.bsd2;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ wkennington ];
