@@ -1,85 +1,50 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Pierre-Etienne Meunier" <pierre-etienne.meunier@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/36] freeorion: 0.4.6 -> 0.4.7.1
-Date: Wed, 06 Dec 2017 20:05:44 +0000
-Message-ID: <32391.patch.acab619ba0ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/36] nixos/gollum: enable emoji and file uploads (#32373)
+Date: Wed, 06 Dec 2017 20:05:45 +0000
+Message-ID: <32391.patch.3b79220a41b4@nixpkgs.nixlore.dev>
 In-Reply-To: <32391@nixpkgs.nixlore.dev>
 References: <32391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/acab619ba0ea824824a00a70bf98cee95a5d42e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/3b79220a41b455624908dcc618856117d4555029
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also compile against latest boost.
 ---
- pkgs/games/freeorion/default.nix | 24 ++++++++++++++----------
- pkgs/top-level/all-packages.nix  |  4 +---
- 2 files changed, 15 insertions(+), 13 deletions(-)
+ nixos/modules/services/misc/gollum.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/games/freeorion/default.nix b/pkgs/games/freeorion/default.nix
-index 438b01fe51ac..61a1aed8178f 100644
---- a/pkgs/games/freeorion/default.nix
-+++ b/pkgs/games/freeorion/default.nix
-@@ -1,23 +1,27 @@
--{ stdenv, fetchurl, cmake, boost, SDL2, python2, freetype, openal, libogg, libvorbis, zlib, libpng, libtiff, libjpeg, mesa, glew, doxygen
--, libxslt, makeWrapper }:
-+{ stdenv, fetchFromGitHub, cmake, doxygen, graphviz, makeWrapper
-+, boost, SDL2, python2, freetype, openal, libogg, libvorbis, zlib, libpng, libtiff, libjpeg, mesa, glew, libxslt }:
+diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
+index a6ed0be2f364..0888221ab62f 100644
+--- a/nixos/modules/services/misc/gollum.nix
++++ b/nixos/modules/services/misc/gollum.nix
+@@ -38,6 +38,18 @@ in
+       description = "Enable support for math rendering using MathJax";
+     };
  
- stdenv.mkDerivation rec {
--  version = "0.4.6";
-+  version = "0.4.7.1";
-   name = "freeorion-${version}";
- 
--  src = fetchurl {
--    url = "https://github.com/freeorion/freeorion/releases/download/v0.4.6/FreeOrion_v0.4.6_2016-09-16.49f9123_Source.tar.gz";
--    sha256 = "04g3x1cymf7mnmc2f5mm3c2r5izjmy7z3pvk2ykzz8f8b2kz6gry";
-+  src = fetchFromGitHub {
-+    owner  = "freeorion";
-+    repo   = "freeorion";
-+    rev    = "v${version}";
-+    sha256 = "1m05l3a6ilqd7p2g3aqjpq89grb571cg8n9bpgz0y3sxskcym6sp";
-   };
- 
--  buildInputs = [ cmake boost SDL2 python2 freetype openal libogg libvorbis zlib libpng libtiff libjpeg mesa glew doxygen makeWrapper ];
-+  buildInputs = [ boost SDL2 python2 freetype openal libogg libvorbis zlib libpng libtiff libjpeg mesa glew ];
++    allowUploads = mkOption {
++      type = types.nullOr (types.enum [ "dir" "page" ]);
++      default = null;
++      description = "Enable uploads of external files";
++    };
 +
-+  nativeBuildInputs = [ cmake doxygen graphviz makeWrapper ];
++    emoji = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Parse and interpret emoji tags";
++    };
 +
-+  enableParallelBuilding = true;
- 
-   patches = [
-     ./fix_rpaths.patch
-   ];
- 
--  enableParallelBuilding = true;
--
-   postInstall = ''
-     mkdir -p $out/fixpaths
-     # We need final slashes for XSLT replace to work properly
-@@ -36,7 +40,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "A free, open source, turn-based space empire and galactic conquest (4X) computer game";
-     homepage = http://www.freeorion.org;
--    license = [ licenses.gpl2 licenses.cc-by-sa-30 ];
-+    license = with licenses; [ gpl2 cc-by-sa-30 ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cbd8327121ff..a6fb139b3ce6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17919,9 +17919,7 @@ with pkgs;
- 
-   freedink = callPackage ../games/freedink { };
- 
--  freeorion = callPackage ../games/freeorion {
--    boost = boost160;
--  };
-+  freeorion = callPackage ../games/freeorion { };
- 
-   freesweep = callPackage ../games/freesweep { };
- 
+     branch = mkOption {
+       type = types.str;
+       default = "master";
+@@ -91,6 +103,8 @@ in
+             --config ${builtins.toFile "gollum-config.rb" cfg.extraConfig} \
+             --ref ${cfg.branch} \
+             ${optionalString cfg.mathjax "--mathjax"} \
++            ${optionalString cfg.emoji "--emoji"} \
++            ${optionalString (cfg.allowUploads != null) "--allow-uploads ${cfg.allowUploads}"} \
+             ${cfg.stateDir}
+         '';
+       };
