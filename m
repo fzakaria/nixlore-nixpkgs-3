@@ -1,34 +1,23 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to build minimal ISO without X11?
-Date: Wed, 06 Dec 2017 12:13:34 +0000
-Message-ID: <32383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddate: make multi-platform
+Date: Wed, 06 Dec 2017 12:15:25 +0000
+Message-ID: <32382.rc155219890@nixpkgs.nixlore.dev>
+In-Reply-To: <32382.patch.337c0f7083d6@nixpkgs.nixlore.dev>
+References: <32382@nixpkgs.nixlore.dev> <32382.patch.337c0f7083d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32383
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32382#discussion_r155219890
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I don't understand why libX11 used in installation-cd-minimal.nix?
-And how to disable X11 or any other unwanted packages?
-Thanks for answer.
+> diff --git a/pkgs/tools/misc/ddate/default.nix b/pkgs/tools/misc/ddate/default.nix
+> @@ -15,6 +15,6 @@ stdenv.mkDerivation {
+>      description = "Discordian version of the date program";
+>      license = stdenv.lib.licenses.publicDomain;
+>      maintainers = with stdenv.lib.maintainers; [kovirobi];
+> -    platforms = with stdenv.lib.platforms; linux;
+> +    platforms = with stdenv.lib.platforms; linux ++ darwin;
 
-### Steps to reproduce
-https://gist.github.com/MrSorcus/0eeedcf404be472ae0e1d0a2b9c42429 - nix derivation.
-nix-build -A config.system.build.isoImage -I nixos-config=./nixos_cd_iso.nix ./default.nix
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.65, NixOS, 18.03pre121732.cc1d7a358f5 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-18.03pre121732.cc1d7a358f5"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32383
+Looking at the `ddate` code this should probably be `platforms.all`
