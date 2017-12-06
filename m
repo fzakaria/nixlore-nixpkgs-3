@@ -1,42 +1,62 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Eshin Kunishima" <ek@esh.ink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/36] digikam: disable parallel building
-Date: Wed, 06 Dec 2017 20:05:50 +0000
-Message-ID: <32391.patch.9b08b87f4de1@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/36] logkeys: 2015-11-10 -> 2017-10-10
+Date: Wed, 06 Dec 2017 20:05:51 +0000
+Message-ID: <32391.patch.f9a5cacae737@nixpkgs.nixlore.dev>
 In-Reply-To: <32391@nixpkgs.nixlore.dev>
 References: <32391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/9b08b87f4de15ca690248d0446521246b0852925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/f9a5cacae7372af280e9c2098d2b9be1f9378637
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/digikam/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/security/logkeys/default.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
-index a74c7c44bdb8..1e2ff00cdb2c 100644
---- a/pkgs/applications/graphics/digikam/default.nix
-+++ b/pkgs/applications/graphics/digikam/default.nix
-@@ -99,8 +99,6 @@ mkDerivation rec {
-     threadweaver
-   ];
+diff --git a/pkgs/tools/security/logkeys/default.nix b/pkgs/tools/security/logkeys/default.nix
+index 2d58bcc9a230..e30ad30a4dc1 100644
+--- a/pkgs/tools/security/logkeys/default.nix
++++ b/pkgs/tools/security/logkeys/default.nix
+@@ -1,28 +1,30 @@
+-{ stdenv, fetchgit, which, procps, kbd }:
++{ stdenv, fetchgit, autoconf, automake, which, procps, kbd }:
  
--  enableParallelBuilding = true;
--
-   cmakeFlags = [
-     "-DENABLE_MYSQLSUPPORT=1"
-     "-DENABLE_INTERNALMYSQL=1"
-@@ -124,6 +122,10 @@ mkDerivation rec {
+ stdenv.mkDerivation rec {
+   name = "logkeys-${version}";
+-  version = "2015-11-10";
++  version = "2017-10-10";
  
-   patchFlags = "-d core -p1";
+   src = fetchgit {
+     url = https://github.com/kernc/logkeys;
+-    rev = "78321c6e70f61c1e7e672fa82daa664017c9e69d";
+-    sha256 = "1b1fa1rblyfsg6avqyls03y0rq0favipn5fha770rsirzg4r637q";
++    rev = "5c368327a2cd818efaed4794633c260b90b87abf";
++    sha256 = "0akj7j775y9c0p53zq5v12jk3fy030fpdvn5m1x9w4rdj47vxdpg";
+   };
  
-+  # `en make -f core/utilities/assistants/expoblending/CMakeFiles/expoblending_src.dir/build.make core/utilities/assistants/expoblending/CMakeFiles/expoblending_src.dir/manager/expoblendingthread.cpp.o`:
-+  # digikam_version.h:37:24: fatal error: gitversion.h: No such file or directory
-+  enableParallelBuilding = false;
+-  buildInputs = [ which procps kbd ];
++  buildInputs = [ autoconf automake which procps kbd ];
+ 
+   postPatch = ''
+-    substituteInPlace src/Makefile.in --replace 'root' '$(id -u)'
+-    substituteInPlace configure --replace '/dev/input' '/tmp'
+-    sed -i '/chmod u+s/d' src/Makefile.in
++    substituteInPlace src/Makefile.am --replace 'root' '$(id -u)'
++    substituteInPlace configure.ac --replace '/dev/input' '/tmp'
++    sed -i '/chmod u+s/d' src/Makefile.am
+  '';
+ 
++  preConfigure = "./autogen.sh";
 +
-   meta = with lib; {
-     description = "Photo Management Program";
-     license = licenses.gpl2;
+   meta = with stdenv.lib; {
+     description = "A GNU/Linux keylogger that works!";
+     license = licenses.gpl3;
+     homepage = https://github.com/kernc/logkeys;
+-    maintainers = with maintainers; [offline];
++    maintainers = with maintainers; [mikoim offline];
+     platforms = platforms.linux;
+   };
+ }
