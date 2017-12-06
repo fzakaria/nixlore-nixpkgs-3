@@ -1,56 +1,34 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/36] phpPackages.php-cs-fixer: init at 2.8.3
-Date: Wed, 06 Dec 2017 20:05:53 +0000
-Message-ID: <32391.patch.019131c8260d@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/36] nixos/qemu-vm: Pass gic-version=host for AArch64
+Date: Wed, 06 Dec 2017 20:05:54 +0000
+Message-ID: <32391.patch.b2e315f97f64@nixpkgs.nixlore.dev>
 In-Reply-To: <32391@nixpkgs.nixlore.dev>
 References: <32391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/019131c8260d72baa2bafa3d2b97fe14dd63dc5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/b2e315f97f645fc70627febd43ddd62dd4de1412
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is required on the ThunderX CPUs on the Packet.net Type-2A
+machines that have a GICv3. For some reason the default is to create a
+GICv2 independent of the host hardware...
 ---
- pkgs/top-level/php-packages.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ nixos/modules/virtualisation/qemu-vm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 17434f221a65..d2e921d8c5cd 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -347,6 +347,33 @@ let
-     };
-   };
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 770e5fb848a9..26f7945a4eda 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -18,7 +18,7 @@ let
+     "i686-linux" = "${qemu}/bin/qemu-kvm";
+     "x86_64-linux" = "${qemu}/bin/qemu-kvm -cpu kvm64";
+     "armv7l-linux" = "${qemu}/bin/qemu-system-arm -enable-kvm -machine virt -cpu host";
+-    "aarch64-linux" = "${qemu}/bin/qemu-system-aarch64 -enable-kvm -machine virt -cpu host";
++    "aarch64-linux" = "${qemu}/bin/qemu-system-aarch64 -enable-kvm -machine virt,gic-version=host -cpu host";
+   }.${pkgs.stdenv.system};
  
-+  php-cs-fixer = pkgs.stdenv.mkDerivation rec {
-+    name = "php-cs-fixer-${version}";
-+    version = "2.8.3";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
-+      sha256 = "1bzf9h9zcgqg5b0hjm4dv4g0ndndalbkrsiwqy8s1w8mrrkxi2im";
-+    };
-+
-+    phases = [ "installPhase" ];
-+    buildInputs = [ pkgs.makeWrapper ];
-+
-+    installPhase = ''
-+      mkdir -p $out/bin
-+      install -D $src $out/libexec/php-cs-fixer/php-cs-fixer.phar
-+      makeWrapper ${php}/bin/php $out/bin/php-cs-fixer \
-+        --add-flags "$out/libexec/php-cs-fixer/php-cs-fixer.phar"
-+    '';
-+
-+    meta = with pkgs.lib; {
-+      description = "A tool to automatically fix PHP coding standards issues";
-+      license = licenses.mit;
-+      homepage = http://cs.sensiolabs.org/;
-+      maintainers = with maintainers; [ jtojnar ];
-+    };
-+  };
-+
-   phpcs = pkgs.stdenv.mkDerivation rec {
-     name = "phpcs-${version}";
-     version = "2.6.0";
+   # FIXME: figure out a common place for this instead of copy pasting
