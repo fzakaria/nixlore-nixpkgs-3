@@ -1,30 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/gollum: enable emoji and file uploads
-Date: Wed, 06 Dec 2017 09:00:52 +0000
-Message-ID: <32373.rc155177067@nixpkgs.nixlore.dev>
-In-Reply-To: <32373.patch.33003ce37e78@nixpkgs.nixlore.dev>
-References: <32373@nixpkgs.nixlore.dev> <32373.patch.33003ce37e78@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.lambdaTerm: 1.11 -> 1.12.0
+Date: Wed, 06 Dec 2017 09:04:47 +0000
+Message-ID: <32379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32373#discussion_r155177067
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32379
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
-> @@ -91,6 +103,8 @@ in
->              --config ${builtins.toFile "gollum-config.rb" cfg.extraConfig} \
->              --ref ${cfg.branch} \
->              ${optionalString cfg.mathjax "--mathjax"} \
-> +            ${optionalString cfg.emoji "--emoji"} \
-> +            ${optionalString cfg.allowUploads "--allow-uploads ${cfg.allowUploads}"} \
+###### Motivation for this change
 
-should be:
+Support for OCaml 4.06
 
-```diff
--  ${optionalString cfg.allowUploads "--allow-uploads ${cfg.allowUploads}"} \
-+ ${optionalString (cfg.allowUploads != null) "--allow-uploads ${cfg.allowUploads}"} \
-```
+###### Things done
 
-null does not evaluate to bool.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32379
+base-commit: acab619ba0ea824824a00a70bf98cee95a5d42e4
