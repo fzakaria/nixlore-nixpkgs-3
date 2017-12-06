@@ -1,44 +1,40 @@
 From: "Maik Figura" <maik@maikfigura.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Remove name and redundant call doCheck
-Date: Wed, 06 Dec 2017 20:24:16 +0000
-Message-ID: <32392.patch.50001ccf8128@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python: Remove slipped in references
+Date: Wed, 06 Dec 2017 20:24:17 +0000
+Message-ID: <32392.patch.cfdc653cc69a@nixpkgs.nixlore.dev>
 In-Reply-To: <32392@nixpkgs.nixlore.dev>
 References: <32392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32392/commits/50001ccf8128a5179ce61641f10f1f266d81b83b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32392/commits/cfdc653cc69a06eee3a02cd13ba36357ad64f376
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pluggy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pluggy/default.nix b/pkgs/development/python-modules/pluggy/default.nix
-index 91300aecb883..bc6ac9630aa4 100644
---- a/pkgs/development/python-modules/pluggy/default.nix
-+++ b/pkgs/development/python-modules/pluggy/default.nix
-@@ -2,19 +2,19 @@
- buildPythonPackage rec {
-   pname = "pluggy";
-   version = "0.6.0";
--  name = "${pname}-${version}";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cccb24cb3d0d..30909531e0e0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -230,8 +230,6 @@ in {
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "7f8ae7f5bdf75671a718d2daf0a64b7885f74510bcd98b1a0bb420eb9a9d0cff";
+   intelhex = callPackage ../development/python-modules/intelhex { };
+ 
+-  lmtpd = callPackage ../development/python-modules/lmtpd { };
+-
+   mpi4py = callPackage ../development/python-modules/mpi4py {
+     mpi = pkgs.openmpi;
    };
+@@ -346,8 +344,6 @@ in {
  
--  checkInputs = stdenv.lib.optionals doCheck [ pytest ];
-+  checkInputs = [ pytest ];
+   rhpl = disabledIf isPy3k (callPackage ../development/python-modules/rhpl {});
  
-   checkPhase = ''
-     pytest testing/
-   '';
+-  salmon = callPackage ../development/python-modules/salmon { };
+-
+   simpleeval = callPackage ../development/python-modules/simpleeval { };
  
-+
-   meta = with stdenv.lib; {
-     description = "A minimalist production ready plugin system";
-     homepage = "https://pluggy.readthedocs.io/en/latest/";
+   sip = callPackage ../development/python-modules/sip { };
