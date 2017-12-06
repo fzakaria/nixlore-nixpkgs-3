@@ -1,38 +1,30 @@
-From: "Markus Kowalewski" <markus.kowalewski.uu@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnuradio-osmosdr: Added support for AirSpy devices
-Date: Wed, 06 Dec 2017 08:52:18 +0000
-Message-ID: <32378.patch.f25d6cdeb98b@nixpkgs.nixlore.dev>
-In-Reply-To: <32378@nixpkgs.nixlore.dev>
-References: <32378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/gollum: enable emoji and file uploads
+Date: Wed, 06 Dec 2017 09:00:52 +0000
+Message-ID: <32373.rc155177067@nixpkgs.nixlore.dev>
+In-Reply-To: <32373.patch.33003ce37e78@nixpkgs.nixlore.dev>
+References: <32373@nixpkgs.nixlore.dev> <32373.patch.33003ce37e78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32378/commits/f25d6cdeb98b8800bb81375e6add86e5c76cf56e
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32373#discussion_r155177067
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gnuradio-osmosdr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
+> @@ -91,6 +103,8 @@ in
+>              --config ${builtins.toFile "gollum-config.rb" cfg.extraConfig} \
+>              --ref ${cfg.branch} \
+>              ${optionalString cfg.mathjax "--mathjax"} \
+> +            ${optionalString cfg.emoji "--emoji"} \
+> +            ${optionalString cfg.allowUploads "--allow-uploads ${cfg.allowUploads}"} \
 
-diff --git a/pkgs/applications/misc/gnuradio-osmosdr/default.nix b/pkgs/applications/misc/gnuradio-osmosdr/default.nix
-index 2fd64d02f18b..355ca0e95449 100644
---- a/pkgs/applications/misc/gnuradio-osmosdr/default.nix
-+++ b/pkgs/applications/misc/gnuradio-osmosdr/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchgit, cmake, pkgconfig, boost, gnuradio, rtl-sdr, uhd
--, makeWrapper, hackrf
-+, makeWrapper, hackrf, airspy
- , pythonSupport ? true, python, swig
- }:
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
--    cmake boost gnuradio rtl-sdr uhd makeWrapper hackrf
-+    cmake boost gnuradio rtl-sdr uhd makeWrapper hackrf airspy
-   ] ++ stdenv.lib.optionals pythonSupport [ python swig ];
- 
-   postInstall = ''
+should be:
+
+```diff
+-  ${optionalString cfg.allowUploads "--allow-uploads ${cfg.allowUploads}"} \
++ ${optionalString (cfg.allowUploads != null) "--allow-uploads ${cfg.allowUploads}"} \
+```
+
+null does not evaluate to bool.
