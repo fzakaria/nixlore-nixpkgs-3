@@ -1,15 +1,23 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeorion 0.4.6 -> 0.4.7
-Date: Wed, 06 Dec 2017 20:35:12 +0000
-Message-ID: <32357.closed.1512592512@nixpkgs.nixlore.dev>
-In-Reply-To: <32357@nixpkgs.nixlore.dev>
-References: <32357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check meta, treewide
+Date: Wed, 06 Dec 2017 20:38:53 +0000
+Message-ID: <32365.rc155354147@nixpkgs.nixlore.dev>
+In-Reply-To: <32365.rc155123329@nixpkgs.nixlore.dev>
+References: <32365@nixpkgs.nixlore.dev> <32365.rc155123329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32357
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32365#discussion_r155354147
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -126,7 +126,7 @@ let
+>        '';
+>  
+>    throwEvalHelp = { reason , errormsg ? "" }:
+> -    throw (''
+> +    (if reason != "unknown-meta" then throw else (x : builtins.trace x true)) (''
+
+I'm also tempted by this.
