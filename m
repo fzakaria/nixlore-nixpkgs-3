@@ -1,43 +1,56 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/36] uclibc: disable parallel building
-Date: Wed, 06 Dec 2017 20:05:52 +0000
-Message-ID: <32391.patch.5d21268e806b@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/36] phpPackages.php-cs-fixer: init at 2.8.3
+Date: Wed, 06 Dec 2017 20:05:53 +0000
+Message-ID: <32391.patch.019131c8260d@nixpkgs.nixlore.dev>
 In-Reply-To: <32391@nixpkgs.nixlore.dev>
 References: <32391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/5d21268e806b022676a3a8c949d9f66a96cc8136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/019131c8260d72baa2bafa3d2b97fe14dd63dc5c
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/60933068
 ---
- pkgs/os-specific/linux/uclibc/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/php-packages.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/uclibc/default.nix b/pkgs/os-specific/linux/uclibc/default.nix
-index 81c8b7b4df7a..32872349c679 100644
---- a/pkgs/os-specific/linux/uclibc/default.nix
-+++ b/pkgs/os-specific/linux/uclibc/default.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation {
-     ${if cross != null then stdenv.lib.attrByPath [ "uclibc" "extraConfig" ] "" cross else ""}
-     $extraCrossConfig
-     EOF
--    make oldconfig
-+    yes "" | make oldconfig
-   '';
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 17434f221a65..d2e921d8c5cd 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -347,6 +347,33 @@ let
+     };
+   };
  
-   hardeningDisable = [ "stackprotector" ];
-@@ -88,7 +88,9 @@ stdenv.mkDerivation {
- 
-   buildInputs = stdenv.lib.optional (gccCross != null) gccCross;
- 
--  enableParallelBuilding = true;
-+  # `make libpthread/nptl/sysdeps/unix/sysv/linux/lowlevelrwlock.h`:
-+  # error: bits/sysnum.h: No such file or directory
-+  enableParallelBuilding = false;
- 
-   installPhase = ''
-     mkdir -p $out
++  php-cs-fixer = pkgs.stdenv.mkDerivation rec {
++    name = "php-cs-fixer-${version}";
++    version = "2.8.3";
++
++    src = pkgs.fetchurl {
++      url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
++      sha256 = "1bzf9h9zcgqg5b0hjm4dv4g0ndndalbkrsiwqy8s1w8mrrkxi2im";
++    };
++
++    phases = [ "installPhase" ];
++    buildInputs = [ pkgs.makeWrapper ];
++
++    installPhase = ''
++      mkdir -p $out/bin
++      install -D $src $out/libexec/php-cs-fixer/php-cs-fixer.phar
++      makeWrapper ${php}/bin/php $out/bin/php-cs-fixer \
++        --add-flags "$out/libexec/php-cs-fixer/php-cs-fixer.phar"
++    '';
++
++    meta = with pkgs.lib; {
++      description = "A tool to automatically fix PHP coding standards issues";
++      license = licenses.mit;
++      homepage = http://cs.sensiolabs.org/;
++      maintainers = with maintainers; [ jtojnar ];
++    };
++  };
++
+   phpcs = pkgs.stdenv.mkDerivation rec {
+     name = "phpcs-${version}";
+     version = "2.6.0";
