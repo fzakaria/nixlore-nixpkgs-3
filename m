@@ -1,27 +1,33 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "LambdaP" <LambdaP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add types.strMatching
-Date: Wed, 06 Dec 2017 10:45:28 +0000
-Message-ID: <32256.rc155201867@nixpkgs.nixlore.dev>
-In-Reply-To: <32256.patch.70cf39be0759@nixpkgs.nixlore.dev>
-References: <32256@nixpkgs.nixlore.dev> <32256.patch.70cf39be0759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddate: add Darwin as a target
+Date: Wed, 06 Dec 2017 10:55:00 +0000
+Message-ID: <32380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32256#discussion_r155201867
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32380
+X-GitHub-Login: LambdaP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -219,6 +219,14 @@ rec {
-> [...]
->  
-> +  /* Turn a string into a Nix expression representing that string
-> +
-> +     Example:
-> +       escapeNixString "hello\${}\n"
-> +       => "\"hello\\\${}\\n\""
-> +  */
-> +  escapeNixString = s: escape ["$"] (builtins.toJSON s);
+###### Motivation for this change
 
-What's the use case for this function? It seems to me that if you need to escape a Nix string, you're doing it wrong. Also using a combination of `toJSON` and `escape` seems weird.
+The ddate package compiles as is (tested on macos 10.13.1, but it is highly unlikely that it should be very different in older versions). This change allows nix to install it on Darwin.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32380
+base-commit: 40af7718f8d4138577782f7ab917240689d662c9
