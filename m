@@ -1,35 +1,38 @@
-From: "maiksensi" <maiksensi@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/36] Move python pluggy to separate module
-Date: Wed, 06 Dec 2017 20:05:23 +0000
-Message-ID: <32391@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/36] procmail: fix CVE-2017-16844
+Date: Wed, 06 Dec 2017 20:05:24 +0000
+Message-ID: <32391.patch.30d80869658f@nixpkgs.nixlore.dev>
+In-Reply-To: <32391@nixpkgs.nixlore.dev>
+References: <32391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/30d80869658f11687dcc4b58d9752a3b7fb15408
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Pytest 3.3.x onward introduces new dependencies. One of them is pluggy. To make possible further changes easier it makes sense to extract it to a separate module.
-
-I hope this is even the correct target branch for this change. I am sorry if not, please let me know and I'll change it as adviced.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`) (as pluggy is not an executable, I manually used a interactive python shell to `import pluggy`.
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/procmail/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32391
-base-commit: 9ab584833534cfb94e148b2c88ba932ead00bcdb
+diff --git a/pkgs/applications/misc/procmail/default.nix b/pkgs/applications/misc/procmail/default.nix
+index b62c6b77cac3..cd3a46ab09ba 100644
+--- a/pkgs/applications/misc/procmail/default.nix
++++ b/pkgs/applications/misc/procmail/default.nix
+@@ -3,7 +3,14 @@
+ stdenv.mkDerivation {
+   name = "procmail-3.22";
+ 
+-  patches = [ ./CVE-2014-3618.patch ];
++  patches = [
++    ./CVE-2014-3618.patch
++    (fetchurl {
++      url = https://sources.debian.org/data/main/p/procmail/3.22-26/debian/patches/30;
++      sha256 = "11zmz1bj0v9pay3ldmyyg7473b80h89gycrhndsgg9q50yhcqaaq";
++      name = "CVE-2017-16844";
++    })
++  ];
+ 
+   # getline is defined differently in glibc now. So rename it.
+   # Without the .PHONY target "make install" won't install anything on Darwin.
