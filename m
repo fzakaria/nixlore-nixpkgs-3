@@ -1,31 +1,44 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "t184256" <t184256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libu2f-host: fix typo in description
-Date: Wed, 06 Dec 2017 04:58:44 +0000
-Message-ID: <32371.patch.138a10fa7c14@nixpkgs.nixlore.dev>
-In-Reply-To: <32371@nixpkgs.nixlore.dev>
-References: <32371@nixpkgs.nixlore.dev>
+Subject: python3.withPackages example doesn't work in shell.nix
+Date: Wed, 06 Dec 2017 05:08:33 +0000
+Message-ID: <32372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32371/commits/138a10fa7c145dc69fd82ccc69ea1d5fc33858c8
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32372
+X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libu2f-host/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/libu2f-host/default.nix b/pkgs/development/libraries/libu2f-host/default.nix
-index 683682cf8ea2..b0d6598fc63d 100644
---- a/pkgs/development/libraries/libu2f-host/default.nix
-+++ b/pkgs/development/libraries/libu2f-host/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     homepage = https://developers.yubico.com/libu2f-host;
--    description = "A C library and command-line tool thati mplements the host-side of the U2F protocol";
-+    description = "A C library and command-line tool that implements the host-side of the U2F protocol";
-     license = licenses.bsd2;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ wkennington ];
+I follow [example "9.11.1.1.3. Temporary Python environment with nix-shell"](https://nixos.org/nixpkgs/manual/#using-python) and it works.
+I follow example "9.11.1.1.3.1. Load environment from .nix expression", and it doesn't.
+
+### Steps to reproduce
+
+Run `nix-shell -p 'python35.withPackages (ps: [ps.numpy ps.toolz])'`, get dropped into a shell with python and numpy.
+
+Save
+```{.nix}
+with import <nixpkgs> {};
+
+python35.withPackages (ps: [ps.numpy ps.toolz])
+```
+to `shell.nix` and run nix-shell. Get dropped into a shell without python. It still downloads packages beforehand though.
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.3, NixOS, 17.09.2281.b4a0c011e81 (Hummingbird)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(monk): `""`
+ - channels(root): `"nixos-17.09.2281.b4a0c011e81"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+and same on unstable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32372
