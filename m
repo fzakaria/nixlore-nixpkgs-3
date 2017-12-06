@@ -1,15 +1,19 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve dlang packages
-Date: Wed, 06 Dec 2017 23:42:46 +0000
-Message-ID: <32274.c349812446@nixpkgs.nixlore.dev>
-In-Reply-To: <32274@nixpkgs.nixlore.dev>
-References: <32274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check meta, treewide
+Date: Wed, 06 Dec 2017 23:52:28 +0000
+Message-ID: <32365.c349814218@nixpkgs.nixlore.dev>
+In-Reply-To: <32365@nixpkgs.nixlore.dev>
+References: <32365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32274#issuecomment-349812446
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32365#issuecomment-349814218
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm I wonder why the packages aren't built on hydra for darwin?
+If I were you I would squash 374eba46ee9488e242b0dae5cec163bcc8cf27bf
+and ba940713764d43bb3f735d4c74fbc5162e83726a (they LGTM) and cherry-pick
+the result to master and 17.09 as soon as possible. The leftover diff
+would get much smaller and users which don't really care about the
+frameworkization part (e.g. me) would instantly get happy.
