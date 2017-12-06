@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.tmp-postgres: Add pginit dependency
-Date: Wed, 06 Dec 2017 07:35:35 +0000
-Message-ID: <32324.c349559058@nixpkgs.nixlore.dev>
-In-Reply-To: <32324@nixpkgs.nixlore.dev>
-References: <32324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add pythonPackages.salmon and dependencies
+Date: Wed, 06 Dec 2017 07:44:08 +0000
+Message-ID: <32097.c349560572@nixpkgs.nixlore.dev>
+In-Reply-To: <32097@nixpkgs.nixlore.dev>
+References: <32097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32324#issuecomment-349559058
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32097#issuecomment-349560572
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you know some way I can propagate the pginit program (necessary for this library to function) onto the PATH of a nix-shell?
-
-I don't think there's an easy way to accomplish that. The proper solution for this problem is for `tmp-postgres` to compile the full path to `pginit` into it's code rather than relying on `$PATH`.
+@FRidh Done. I just used `dns`, didn't change the name to `dnspython` because I couldn't figure out how to rename properly with deprecation warnings etc.
