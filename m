@@ -1,15 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] [wip] Various GNOME 3.26 libraries: update
-Date: Sun, 03 Dec 2017 04:58:51 +0000
-Message-ID: <30371.c348740574@nixpkgs.nixlore.dev>
-In-Reply-To: <30371@nixpkgs.nixlore.dev>
-References: <30371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [RDY] init gpg python bindings + Alot: 0.5.1 -> 0.7.0
+Date: Wed, 06 Dec 2017 08:49:07 +0000
+Message-ID: <30429.rc155174528@nixpkgs.nixlore.dev>
+In-Reply-To: <30429.rc145395939@nixpkgs.nixlore.dev>
+References: <30429@nixpkgs.nixlore.dev> <30429.rc145395939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30371#issuecomment-348740574
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30429#discussion_r155174528
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Fixed in 3954032ac5f38a6b3c693874497cb55e6c0aadb7.
+> diff --git a/pkgs/applications/networking/mailreaders/alot/default.nix b/pkgs/applications/networking/mailreaders/alot/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +        twisted
+> +        python_magic
+> +        configobj
+> +        gpg
+> +      ];
+> +
+> +    doCheck = false;
+> +    postBuild= stdenv.lib.optionalString withManpage "make -C docs man";
+
+done
