@@ -1,20 +1,23 @@
-From: "JohnLumby" <JohnLumby@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox headless fails to build in unstable
-Date: Wed, 06 Dec 2017 17:00:26 +0000
-Message-ID: <32199.c349705226@nixpkgs.nixlore.dev>
-In-Reply-To: <32199@nixpkgs.nixlore.dev>
-References: <32199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gcc: Simplify configure flags
+Date: Wed, 06 Dec 2017 17:29:09 +0000
+Message-ID: <32361.c349714241@nixpkgs.nixlore.dev>
+In-Reply-To: <32361@nixpkgs.nixlore.dev>
+References: <32361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32199#issuecomment-349705226
-X-GitHub-Login: JohnLumby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32361#issuecomment-349714241
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems they forget one file when converting from use of NOREF to their new RT_NOREF[n]
+Ah sorry, I didn't mean bisection so much as what one does after.
 
-You could fix it like this  (worked for me YMMV)
+From https://hydra.nixos.org/jobset/nixpkgs/ericson2314-cross-trunk I already know what went wrong when. I'm trying to make changes to working commits such that they keep  working, and when with later commits, they are less broken.
 
-`mv src/VBox/HostServices/SharedClipboard/x11-stub.cpp src/VBox/HostServices/SharedClipboard/x11-stub.cpp.orig;
-sed -e '/^[ 	]*NOREF([^,)]\{1,\})/ s/NOREF/RT_NOREF1/' src/VBox/HostServices/SharedClipboard/x11-stub.cpp.orig | sed -e '/^[ 	]*NOREF([^,)]\{1,\},[^,)]\{1,\})/ s/NOREF/RT_NOREF2/' | sed -e '/^[ 	]*NOREF([^,)]\{1,\},[^,)]\{1,\},[^,)]\{1,\})/ s/NOREF/RT_NOREF3/' | sed -e '/^[ 	]*NOREF([^,)]\{1,\},[^,)]\{1,\},[^,)]\{1,\},[^,)]\{1,\})/ s/NOREF/RT_NOREF4/' > src/VBox/HostServices/SharedClipboard/x11-stub.cpp; diff -w src/VBox/HostServices/SharedClipboard/x11-stub.cpp.orig src/VBox/HostServices/SharedClipboard/x11-stub.cpp;`
+In this case, I'm mostly simplifying things, but through that method I know the change is valid. Next up, I have some changes to `builder.sh` that actually fix things, which I'll want to likewise repeatedly merge against these merge commits.
+
+Back to the bisecting part, if my new fix doesn't fix all of the new merge commits, I can see roughly where some thing went wrong. I can also bisect the original history, merging the bisect commits with the most recent merge commit for a sort of virtual linear history.
+
+That's all quite complex. Probably the simplest way to look at it is I'm trying to make there be at least one path on the history with no regressions. I'm breaking off chunks of history to get to the present while fixing any breakage along the way.
