@@ -1,36 +1,32 @@
-From: "LambdaP" <LambdaP@users.noreply.github.com>
+From: "Patrick Lambein" <patrick@lambein.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddate: make multi-platform
-Date: Wed, 06 Dec 2017 11:19:44 +0000
-Message-ID: <32382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddate: make multi-platform
+Date: Wed, 06 Dec 2017 11:19:45 +0000
+Message-ID: <32382.patch.337c0f7083d6@nixpkgs.nixlore.dev>
+In-Reply-To: <32382@nixpkgs.nixlore.dev>
+References: <32382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32382/commits/337c0f7083d6d88d008bf18ea96016ab7deafa8f
 X-GitHub-Login: LambdaP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package compiles as is on macos.
-This change allows Nix to install it.
-
-###### Motivation for this change
-
-I want to be able to install ddate on macOS with Nix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This package should be able to compile on all plaforms.
+This change allows Nix to install it on non-Linuxes.
 ---
+ pkgs/tools/misc/ddate/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32382
-base-commit: 9d45624007d91142d503c58bb1923b435bb2438c
+diff --git a/pkgs/tools/misc/ddate/default.nix b/pkgs/tools/misc/ddate/default.nix
+index 6dedb0b36a5b..c602a4c9235e 100644
+--- a/pkgs/tools/misc/ddate/default.nix
++++ b/pkgs/tools/misc/ddate/default.nix
+@@ -15,6 +15,6 @@ stdenv.mkDerivation {
+     description = "Discordian version of the date program";
+     license = stdenv.lib.licenses.publicDomain;
+     maintainers = with stdenv.lib.maintainers; [kovirobi];
+-    platforms = with stdenv.lib.platforms; linux;
++    platforms = stdenv.lib.platforms.all;
+   };
+ }
