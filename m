@@ -1,31 +1,32 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "volth" <volth@webmaster.ms>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/36] libu2f-host: fix typo in description
-Date: Wed, 06 Dec 2017 20:05:37 +0000
-Message-ID: <32391.patch.c29db1d1723c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/36] google-chrome: meta.platforms "linux" -> "x86_64-linux"
+Date: Wed, 06 Dec 2017 20:05:38 +0000
+Message-ID: <32391.patch.6334a85cee89@nixpkgs.nixlore.dev>
 In-Reply-To: <32391@nixpkgs.nixlore.dev>
 References: <32391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/c29db1d1723cf3c8c36183fe85f056cba264c8df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32391/commits/6334a85cee89dd2fe89beeb17f0128f6081b4d87
 X-GitHub-Login: maiksensi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+i386-linux: broken
+aarch64-linux: x86_64-linux version is installed
 ---
- pkgs/development/libraries/libu2f-host/default.nix | 2 +-
+ pkgs/applications/networking/browsers/google-chrome/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libu2f-host/default.nix b/pkgs/development/libraries/libu2f-host/default.nix
-index 683682cf8ea2..b0d6598fc63d 100644
---- a/pkgs/development/libraries/libu2f-host/default.nix
-+++ b/pkgs/development/libraries/libu2f-host/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     homepage = https://developers.yubico.com/libu2f-host;
--    description = "A C library and command-line tool thati mplements the host-side of the U2F protocol";
-+    description = "A C library and command-line tool that implements the host-side of the U2F protocol";
-     license = licenses.bsd2;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ wkennington ];
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index 9a4d90701b28..bc8aca5b1702 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -139,6 +139,6 @@ in stdenv.mkDerivation rec {
+     homepage = https://www.google.com/chrome/browser/;
+     license = licenses.unfree;
+     maintainers = [ maintainers.msteen ];
+-    platforms = platforms.linux;
++    platforms = [ "x86_64-linux" ];
+   };
+ }
