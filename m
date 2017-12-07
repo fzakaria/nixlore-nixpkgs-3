@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma-workspace: Fix start_kdeinit_wrapper path
-Date: Thu, 07 Dec 2017 22:30:32 +0000
-Message-ID: <32420.merged.1512685832@nixpkgs.nixlore.dev>
-In-Reply-To: <32420@nixpkgs.nixlore.dev>
-References: <32420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multilib-capable clang, multilib tests
+Date: Thu, 07 Dec 2017 22:33:45 +0000
+Message-ID: <32215.r82017205@nixpkgs.nixlore.dev>
+In-Reply-To: <32215@nixpkgs.nixlore.dev>
+References: <32215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32420
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32215#pullrequestreview-82017205
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f64bc561777f205fffae1ae7c231a8bbacb27a0.
+Approved.
+
+Reviewed-by: orivej <orivej@users.noreply.github.com>
