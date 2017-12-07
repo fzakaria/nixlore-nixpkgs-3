@@ -1,48 +1,34 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] libuv: 1.19.1 -> 1.19.2
-Date: Thu, 07 Dec 2017 16:42:07 +0000
-Message-ID: <32416.patch.f01a0e15b26d@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] Fix typo
+Date: Thu, 07 Dec 2017 16:42:08 +0000
+Message-ID: <32416.patch.a3460acd7347@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/f01a0e15b26db277b14823c21fa53e1d07120fa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/a3460acd7347211feed4d3fa24f5d32cf222656b
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were performed:
-
-- built on NixOS
-- found 1.19.2 with grep in /nix/store/f45rl4z9a2rqd7hdhwnj9g831z1k4ilr-libuv-1.19.2
-- found 1.19.2 in filename of file in /nix/store/f45rl4z9a2rqd7hdhwnj9g831z1k4ilr-libuv-1.19.2
-
-cc "@cstrahan"
-
-(cherry picked from commit 04ec090f6f5036ed33333d3f1e34ce07b6b370d8)
+(cherry picked from commit 7b539c06297f1ca84e475fb1018fe50114f2447e)
 ---
- pkgs/development/libraries/libuv/default.nix | 4 ++--
+ pkgs/build-support/vm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 59fd95eefeee..e8877c7f54b6 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -2,14 +2,14 @@
- , ApplicationServices, CoreServices }:
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 8ab1fbc88731..49588a589937 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -941,8 +941,8 @@ rec {
+     };
  
- stdenv.mkDerivation rec {
--  version = "1.19.1";
-+  version = "1.19.2";
-   name = "libuv-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "libuv";
-     repo = "libuv";
-     rev = "v${version}";
--    sha256 = "020jap4xvjns1rgb2kvpf1nib3f2d5fyqh04afgkk32hiag0kn66";
-+    sha256 = "118r8wigm65107fm7kzfz7gc4awy8xxg0knvwnshx1j40ks08x9z";
-   };
- 
-   postPatch = let
+     ubuntu1710i386 = {
+-      name = "ubuntu-17.10-xenial-i386";
+-      fullName = "Ubuntu 17.10 Xenial (i386)";
++      name = "ubuntu-17.10-artful-i386";
++      fullName = "Ubuntu 17.10 Artful (i386)";
+       packagesLists =
+         [ (fetchurl {
+             url = mirror://ubuntu/dists/artful/main/binary-i386/Packages.xz;
