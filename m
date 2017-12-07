@@ -1,37 +1,51 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] htop: 2.1.0 -> 2.2.0
-Date: Thu, 07 Dec 2017 16:42:12 +0000
-Message-ID: <32416.patch.434490a4b476@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] minikube: 0.25.2 -> 0.26.0
+Date: Thu, 07 Dec 2017 16:42:13 +0000
+Message-ID: <32416.patch.cc95cbed4a2c@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/434490a4b47697177496ee4edf45a6607b7a89c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/cc95cbed4a2cc7ea66a14a3d92bfd072a8d5378b
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee4835add62cbab0938dbfe28c09347a3616e73f)
+(cherry picked from commit cb7f7742652acdf3086b3d132163b5ea2c2328eb)
 ---
- pkgs/tools/system/htop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/minikube/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-index 992067da50f4..974a95bc0fab 100644
---- a/pkgs/tools/system/htop/default.nix
-+++ b/pkgs/tools/system/htop/default.nix
-@@ -3,11 +3,11 @@ IOKit, python }:
+diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
+index d181335ee35f..53b24552d373 100644
+--- a/pkgs/applications/networking/cluster/minikube/default.nix
++++ b/pkgs/applications/networking/cluster/minikube/default.nix
+@@ -15,15 +15,15 @@ let
+   # instead, we download localkube ourselves and shove it into the minikube binary. The versions URL that minikube uses is
+   # currently https://storage.googleapis.com/minikube/k8s_releases.json
  
- stdenv.mkDerivation rec {
-   name = "htop-${version}";
--  version = "2.1.0";
-+  version = "2.2.0";
+-  localkube-version = "1.9.4";
++  localkube-version = "1.10.0";
+   localkube-binary = fetchurl {
+     url = "https://storage.googleapis.com/minikube/k8sReleases/v${localkube-version}/localkube-linux-amd64";
+-    sha256 = "0c1n8p7q38hx864xvcsr01d028cizjfpsqbfpf1y24fnrpzacajw";
++    sha256 = "02lkl2g274689h07pkcwnxn04swy6aa3f2z77n421mx38bbq2kpd";
+   };
+ in buildGoPackage rec {
+   pname   = "minikube";
+   name    = "${pname}-${version}";
+-  version = "0.25.2";
++  version = "0.26.0";
  
-   src = fetchurl {
-     url = "http://hisham.hm/htop/releases/${version}/${name}.tar.gz";
--    sha256 = "0j07z0xm2gj1vzvbgh4323k4db9mr7drd7gw95mmpqi61ncvwq1j";
-+    sha256 = "0mrwpb3cpn3ai7ar33m31yklj64c3pp576vh1naqff6f21pq5mnr";
+   goPackagePath = "k8s.io/minikube";
+ 
+@@ -31,7 +31,7 @@ in buildGoPackage rec {
+     owner  = "kubernetes";
+     repo   = "minikube";
+     rev    = "v${version}";
+-    sha256 = "1h8sxs6xxmli7xkb33kdl4nyn1sgq2b8b2d6aj5wim11ric3l7pb";
++    sha256 = "1wc2gvmgb59yh0ldm2plvh6s8mvxvysrxp6w75z16ii86jmi3wr6";
    };
  
-   nativeBuildInputs = [ python ];
+   patches = [
