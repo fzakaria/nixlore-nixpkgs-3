@@ -1,64 +1,32 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] nix-plugins: Backport 4.x series
-Date: Thu, 07 Dec 2017 16:42:18 +0000
-Message-ID: <32416.patch.2e04c58f676e@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] openblas: don't build w/openmp on musl
+Date: Thu, 07 Dec 2017 16:42:19 +0000
+Message-ID: <32416.patch.9e8aa535bb76@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/2e04c58f676e53441056ebccb973fe2fcb9f05a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/9e8aa535bb76cc4fb2a873d3cd52ab28902d804d
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 1531be41d08acf386ce155d619a6f5a569d828c5)
 ---
- pkgs/development/libraries/nix-plugins/4.nix | 23 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  4 ++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/nix-plugins/4.nix
+ pkgs/development/libraries/science/math/openblas/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/nix-plugins/4.nix b/pkgs/development/libraries/nix-plugins/4.nix
-new file mode 100644
-index 000000000000..bf48997c2799
---- /dev/null
-+++ b/pkgs/development/libraries/nix-plugins/4.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub, nix, cmake, pkgconfig, boost }:
-+let version = "4.0.1"; in
-+stdenv.mkDerivation {
-+  name = "nix-plugins-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "shlevy";
-+    repo = "nix-plugins";
-+    rev = version;
-+    sha256 = "1v7wf9l1zjlvpy23v03q5lc8d16isqb7wv1nqry1jjm0bcva72jg";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+
-+  buildInputs = [ nix boost ];
-+
-+  meta = {
-+    description = "Collection of miscellaneous plugins for the nix expression language";
-+    homepage = https://github.com/shlevy/nix-plugins;
-+    license = stdenv.lib.licenses.mit;
-+    platforms = stdenv.lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f7c942146329..fdbe03bf4716 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10680,6 +10680,10 @@ with pkgs;
- 
-   nix-plugins = callPackage ../development/libraries/nix-plugins { };
- 
-+  nix-plugins_4 = callPackage ../development/libraries/nix-plugins/4.nix {
-+    nix = nixUnstable;
-+  };
-+
-   nlohmann_json = callPackage ../development/libraries/nlohmann_json { };
- 
-   nntp-proxy = callPackage ../applications/networking/nntp-proxy { };
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 07d2a04c5e20..5ac0bcd1d7d7 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -60,7 +60,7 @@ let
+       TARGET = "ATHLON";
+       DYNAMIC_ARCH = "1";
+       CC = "gcc";
+-      USE_OPENMP = "1";
++      USE_OPENMP = if stdenv.hostPlatform.isMusl then "0" else "1";
+     };
+   };
+ in
