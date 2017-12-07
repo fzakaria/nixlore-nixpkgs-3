@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: re-enable parallel building
-Date: Thu, 07 Dec 2017 03:07:34 +0000
-Message-ID: <32386.merged.1512616054@nixpkgs.nixlore.dev>
-In-Reply-To: <32386@nixpkgs.nixlore.dev>
-References: <32386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gcc: Simplify configure flags
+Date: Thu, 07 Dec 2017 05:59:40 +0000
+Message-ID: <32361.c349871367@nixpkgs.nixlore.dev>
+In-Reply-To: <32361@nixpkgs.nixlore.dev>
+References: <32361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32386
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32361#issuecomment-349871367
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2a4baf9f56313e3748cad7e859b7dbad8675f72.
+It might just be easier to explain after I make the next PR, which is now ready. Merging this so that makes sense.
