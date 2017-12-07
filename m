@@ -1,48 +1,39 @@
-From: "Renato Alves" <alves.rjc@gmail.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] mailutils: fix path to sendmail for local mail delivery
-Date: Thu, 07 Dec 2017 16:42:59 +0000
-Message-ID: <32416.patch.24212520942d@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] sway: 0.15.1 -> 0.15.2
+Date: Thu, 07 Dec 2017 16:43:00 +0000
+Message-ID: <32416.patch.1c22feb9b0a5@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/24212520942dbf411c6f84ba1737c39edefbf542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/1c22feb9b0a5f2ad5d31022bdbcedcdfdd0127eb
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-apply patch originally introduced in 23da6f9ca42a ("mailutils: fix
-for sendmail path"), fixing regression introduced in 27a9ef8709bf
-("mailutils: fix build break").
-
-Fixes #21008.
-Closes #38708.
-
-[Bjørn: modify/extend commit message.]
-
-(cherry picked from commit b2b44c9e9fbcfe1215cceec68a062e1fbbd80710)
+(cherry picked from commit 8cd25c50c04239fea69a8d6c15f7685ac93678e5)
 ---
- pkgs/tools/networking/mailutils/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/window-managers/sway/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
-index c85aaea6f3b9..26bfd27bf9a6 100644
---- a/pkgs/tools/networking/mailutils/default.nix
-+++ b/pkgs/tools/networking/mailutils/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, fetchpatch, autoreconfHook, dejagnu, gettext, pkgconfig
- , gdbm, pam, readline, ncurses, gnutls, guile, texinfo, gnum4, sasl, fribidi, nettools
--, python, gss, mysql }:
-+, python, gss, mysql, sendmailPath ? "/run/wrappers/bin/sendmail" }:
+diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+index d643e2dd2186..89e7b9dd0880 100644
+--- a/pkgs/applications/window-managers/sway/default.nix
++++ b/pkgs/applications/window-managers/sway/default.nix
+@@ -8,13 +8,13 @@
  
- let
-   p = "https://raw.githubusercontent.com/gentoo/gentoo/9c921e89d51876fd876f250324893fd90c019326/net-mail/mailutils/files";
-@@ -41,6 +41,7 @@ in stdenv.mkDerivation rec {
-     "--with-gssapi"
-     "--with-gsasl"
-     "--with-mysql"
-+    "--with-path-sendmail=${sendmailPath}"
-   ];
+ stdenv.mkDerivation rec {
+   name = "sway-${version}";
+-  version = "0.15.1";
++  version = "0.15.2";
  
-   readmsg-tests = stdenv.lib.optionals doCheck [
+   src = fetchFromGitHub {
+     owner = "swaywm";
+     repo = "sway";
+     rev = version;
+-    sha256 = "00prns3dnafd19ap774p8v994i3p185ji0dnp2xxbkgh2z7sbwpi";
++    sha256 = "1p9j5gv85lsgj4z28qja07dqyvqk41w6mlaflvvm9yxafx477g5n";
+   };
+ 
+   nativeBuildInputs = [
