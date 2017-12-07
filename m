@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdadm services are missing
-Date: Thu, 07 Dec 2017 22:49:58 +0000
-Message-ID: <31840.c350118754@nixpkgs.nixlore.dev>
-In-Reply-To: <31840@nixpkgs.nixlore.dev>
-References: <31840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: clarify package and module option naming
+Date: Thu, 07 Dec 2017 22:59:00 +0000
+Message-ID: <31668.c350120644@nixpkgs.nixlore.dev>
+In-Reply-To: <31668@nixpkgs.nixlore.dev>
+References: <31668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31840#issuecomment-350118754
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31668#issuecomment-350120644
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems relevant: https://www.freedesktop.org/wiki/Software/systemd/InitrdInterface/
+Kind of related: https://github.com/NixOS/nixpkgs/pull/30452#issuecomment-349823746
