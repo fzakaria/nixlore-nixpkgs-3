@@ -1,13 +1,13 @@
-From: "1pakch" <1pakch@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] pythonPackages.pymc3: init at 3.2
-Date: Thu, 07 Dec 2017 18:31:25 +0000
-Message-ID: <32416.rc155603125@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2017 18:40:03 +0000
+Message-ID: <32416.rc155605299@nixpkgs.nixlore.dev>
 In-Reply-To: <32416.rc155577206@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev> <32416.rc155577206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416#discussion_r155603125
-X-GitHub-Login: 1pakch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416#discussion_r155605299
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    numpy
 > +  ] ++ lib.optional (!isNull scipy) [ scipy ];
 
-Why? It's an optional dependency to patsy allowing for some optional features.
+Its no problem if one would pass in `scipy = null;`;
