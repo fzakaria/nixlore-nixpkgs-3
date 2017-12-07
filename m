@@ -1,37 +1,22 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "firefox-esr: 52.5.0esr -> 52.5.1esr"
-Date: Thu, 07 Dec 2017 22:54:40 +0000
-Message-ID: <32418.c350119714@nixpkgs.nixlore.dev>
-In-Reply-To: <32418@nixpkgs.nixlore.dev>
-References: <32418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wrapGAppsHook: use it for some more packages
+Date: Thu, 07 Dec 2017 23:02:19 +0000
+Message-ID: <32210.c350121334@nixpkgs.nixlore.dev>
+In-Reply-To: <32210@nixpkgs.nixlore.dev>
+References: <32210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32418#issuecomment-350119714
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32210#issuecomment-350121334
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> Firefox derivation tends to break every second update.
->
-> What do you mean? Does ot apply to `firefox-esr`?
+> So did we go a right route or there is a better way without possibility to break anything?
 
-I build all of the available firefoxes on configurations with very
-different package overrides regularly (sometimes with a delay of a
-couple of days to a couple of weeks) and since I don't trust the hydra
-cache I see all the problems that transpire while compiling those. And,
-yes, they do break a lot, and I have to do reverts like this one a lot
-locally. ESR is not as crazy as mainline, but still, it breaks
-frequently enough to be an annoyance.
+Making sure the resulting derivation does not contain unnecessary dependencies and splitting them would work for some (`gobjectIntrospection` https://github.com/NixOS/nixpkgs/issues/32293). Other, unfortunately, contain share directory that is only needed during make (`appstream-glib`) – for those, in order not to be included in the derivation, we would need to teach `wrapsGAppsHook` to distinguish between build-time and run-time dependencies. That could be accomplished either by adding a new attribute for explicitly listed the dependencies to add to the wrapper, or by excluding those in `nativeBuildInputs`.
 
-This PR is a kind of voicing of my concern for this problem. Surely I'm
-not the only one who has to regularly revert firefox updates, but other
-people are simply silent.
+> I don't know one except a module with setting like ...useDconf = true; which will just add dconf library's gio/modules to GIO_EXTRA_MODULES and gsettings-desktop-schemas to XDG_DATA_DIRS environment variables
 
-I think firefox should get at least two versions of each derivation (as
-tor-browser derivation does) unless its a security update for the
-branch. Even in the latter case, I would mark the old one as
-`meta.insecure`, not simply remove it.
-
-If we agree to this policy, I can write that up as a comment to
-`packages.nix` for future updates and push that into this PR.
+The schemas might be useful even without dconf backend, for now I would keep them. 
+`dconf.nix` module would append to `GIO_EXTRA_MODULES` as you describe, see example https://github.com/NixOS/nixpkgs/blob/6f64bc561777f205fffae1ae7c231a8bbacb27a0/nixos/modules/hardware/opengl.nix#L138-L139 and add `dconf` to `systemPackages`.
