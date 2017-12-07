@@ -1,15 +1,31 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Use wrapGAppsHook for parcellite also add dependencies
-Date: Thu, 07 Dec 2017 13:40:46 +0000
-Message-ID: <32364.closed.1512654046@nixpkgs.nixlore.dev>
-In-Reply-To: <32364@nixpkgs.nixlore.dev>
-References: <32364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qtcreator: 4.4.1 -> 4.5.0
+Date: Thu, 07 Dec 2017 14:17:56 +0000
+Message-ID: <32411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32364
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32411
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+- Update to version [4.5.0](http://blog.qt.io/blog/2017/12/07/qt-creator-4-5-0-released/)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32411
+base-commit: 79081322ab97b7d9c937c07b24cd0911e2a3a0a9
