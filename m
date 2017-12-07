@@ -1,37 +1,83 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] vmTools: Add crc32c_generic to the initrd
-Date: Thu, 07 Dec 2017 16:42:09 +0000
-Message-ID: <32416.patch.cb4067b41252@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] linuxPackages.perf: use prefix instead of DESTDIR
+Date: Thu, 07 Dec 2017 16:42:10 +0000
+Message-ID: <32416.patch.1c52531bbe93@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/cb4067b4125206c79e7def0d41ac122d8d1316cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/1c52531bbe93b0c04765c2b48da4927462752b1b
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary due to a e2fsprogs update
-(e6114781b0fad5345a2430fac3587d618273bda2) that causes mke2fs to
-enable a feature (metadata_csum) that depends on crc32c.
+Otherwise the build system computes incorrect references and looks for
+perf-core in /libexec. DESTDIR for normal buildsystems is never the
+right choice for nixpkgs.
 
-https://hydra.nixos.org/build/72636785
-(cherry picked from commit 8787c131ed21e9132cd2deba7c63d865feecf415)
+(cherry picked from commit 0e2b222c246b1b93619d8ff1ca8c0bbb082facad)
 ---
- pkgs/build-support/vm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/perf.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 49588a589937..8e8b88a9bd2d 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -3,7 +3,7 @@
- , img ? pkgs.stdenv.platform.kernelTarget
- , storeDir ? builtins.storeDir
- , rootModules ?
--    [ "virtio_pci" "virtio_mmio" "virtio_blk" "virtio_balloon" "virtio_rng" "ext4" "unix" "9p" "9pnet_virtio" ]
-+    [ "virtio_pci" "virtio_mmio" "virtio_blk" "virtio_balloon" "virtio_rng" "ext4" "unix" "9p" "9pnet_virtio" "crc32c_generic" ]
-       ++ pkgs.lib.optional (pkgs.stdenv.isi686 || pkgs.stdenv.isx86_64) "rtc_cmos"
- }:
+diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
+index 06552eb35799..b386bebddf39 100644
+--- a/pkgs/os-specific/linux/kernel/perf.nix
++++ b/pkgs/os-specific/linux/kernel/perf.nix
+@@ -12,7 +12,7 @@ assert versionAtLeast kernel.version "3.12";
+ stdenv.mkDerivation {
+   name = "perf-linux-${kernel.version}";
  
+-  inherit (kernel) src makeFlags;
++  inherit (kernel) src;
+ 
+   preConfigure = ''
+     cd tools/perf
+@@ -24,17 +24,21 @@ stdenv.mkDerivation {
+       substituteInPlace $x --replace /usr/lib/debug /run/current-system/sw/lib/debug
+     done
+ 
+-    [ -f bash_completion ] && sed -i 's,^have perf,_have perf,' bash_completion
+-    export makeFlags="DESTDIR=$out WERROR=0 $makeFlags"
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DTIPDIR=\"$out/share/doc/perf-tip\""
++    if [ -f bash_completion ]; then
++      sed -i 's,^have perf,_have perf,' bash_completion
++    fi
+   '';
+ 
++  makeFlags = ["prefix=$(out)" "WERROR=0"] ++ kernel.makeFlags;
++
+   # perf refers both to newt and slang
+-  nativeBuildInputs = [ asciidoc xmlto docbook_xsl docbook_xml_dtd_45 libxslt
+-      flex bison libiberty libaudit makeWrapper pkgconfig python perl ];
+-  buildInputs =
+-    [ elfutils newt slang libunwind libbfd zlib openssl systemtap.stapBuild numactl
+-    ] ++ stdenv.lib.optional withGtk gtk2;
++  nativeBuildInputs = [
++    asciidoc xmlto docbook_xsl docbook_xml_dtd_45 libxslt
++    flex bison libiberty libaudit makeWrapper pkgconfig python perl
++  ];
++  buildInputs = [
++    elfutils newt slang libunwind libbfd zlib openssl systemtap.stapBuild numactl
++  ] ++ stdenv.lib.optional withGtk gtk2;
+ 
+   # Note: we don't add elfutils to buildInputs, since it provides a
+   # bad `ld' and other stuff.
+@@ -43,6 +47,7 @@ stdenv.mkDerivation {
+       "-Wno-error=bool-compare"
+       "-Wno-error=deprecated-declarations"
+       "-DOBJDUMP_PATH=\"${binutils}/bin/objdump\""
++      "-DTIPDIR=\"$(out)/share/doc/perf-tip\""
+     ]
+     # gcc before 6 doesn't know these options
+     ++ stdenv.lib.optionals (hasPrefix "gcc-6" stdenv.cc.cc.name) [
+@@ -50,7 +55,7 @@ stdenv.mkDerivation {
+     ];
+ 
+   separateDebugInfo = true;
+-  installFlags = "install install-man ASCIIDOC8=1";
++  installFlags = "install install-man ASCIIDOC8=1 prefix=$(out)";
+ 
+   preFixup = ''
+     wrapProgram $out/bin/perf \
