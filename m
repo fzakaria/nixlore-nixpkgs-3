@@ -1,27 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] pythonPackages.pymc3: init at 3.2
-Date: Thu, 07 Dec 2017 16:51:28 +0000
-Message-ID: <32416.rc155578125@nixpkgs.nixlore.dev>
-In-Reply-To: <32416.r81919468@nixpkgs.nixlore.dev>
-References: <32416@nixpkgs.nixlore.dev> <32416.r81919468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ratox: 0.2.1 -> 0.4
+Date: Thu, 07 Dec 2017 16:51:31 +0000
+Message-ID: <32417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416#discussion_r155578125
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32417
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/patsy/default.nix b/pkgs/development/python-modules/patsy/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +, scipy
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "patsy";
-> +  version = "0.4.1";
-> +
-> +  src = fetchurl {
+###### Motivation for this change
+Update.
 
-why not from PyPI?
+The problem with both old and new ratox versions is that they have an outdated bootstrap node list and so can't connect to the DHT. If one is to patch the source with an updated node list it works. But I don't want to put a huge patch for that into nixpkgs. Just be aware that it wouldn't strictly "work" as-is if you run the compiled binary. This update is mainly a follow up to #22775 to drop `libtoxcore-old` derivation.
+
+/cc @peterhoeg
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32417
+base-commit: 8bcd948072f7cb07d14516813e74a5256e4b9408
