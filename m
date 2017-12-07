@@ -1,41 +1,37 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Raitis Veinbahs" <wimuan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] dbeaver: 5.0.2 -> 5.0.3
-Date: Thu, 07 Dec 2017 16:43:12 +0000
-Message-ID: <32416.patch.2ed3099e20f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] ruby-modules: Import gemset if it's a path OR a string. (#38959)
+Date: Thu, 07 Dec 2017 16:43:13 +0000
+Message-ID: <32416.patch.7ea6c3958765@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/2ed3099e20f6492019a462d757448218b9c17fb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/7ea6c3958765bc7ff7fd366956f18a609167671f
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8c3ef5e6808a3fd25bb40e61006606aec679573c)
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This fixes the bug introduced by 8686b98612dc which broke bundlerEnv
+exprs when gemdir was a string (thus making gemset a string by
+`gemset = gemdir + "/gemset.nix"`) which made it being treated as a
+set.
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 27ff0360a8dc..002d8fc8f23b 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
+(cherry picked from commit a6a2e75804da87f9f68f7261e39511d72e8aab7d)
+---
+ pkgs/development/ruby-modules/bundled-common/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+index 1f31aec886a6..16f1abe1a899 100644
+--- a/pkgs/development/ruby-modules/bundled-common/default.nix
++++ b/pkgs/development/ruby-modules/bundled-common/default.nix
+@@ -29,7 +29,7 @@ with  import ./functions.nix { inherit lib gemConfig; };
+ let
+   gemFiles = bundlerFiles args;
  
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.0.2";
-+  version = "5.0.3";
+-  importedGemset = if builtins.typeOf gemFiles.gemset == "path"
++  importedGemset = if builtins.typeOf gemFiles.gemset != "set"
+     then import gemFiles.gemset
+     else gemFiles.gemset;
  
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.jkiss.org/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "0jk8z0s14rc1fnmi7pynhybslwm147mqih187zsa33xqmmhlw1lp";
-+    sha256 = "0pk40jzmd23cv690a8wslxbb4xp4msq2zwh7xm0hvs64ykm9a581";
-   };
- 
-   installPhase = ''
