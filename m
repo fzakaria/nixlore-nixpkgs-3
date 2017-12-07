@@ -1,27 +1,18 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osrm service: init
-Date: Thu, 07 Dec 2017 17:56:39 +0000
-Message-ID: <32261.rc155594891@nixpkgs.nixlore.dev>
-In-Reply-To: <32261.rc155083458@nixpkgs.nixlore.dev>
-References: <32261@nixpkgs.nixlore.dev> <32261.rc155083458@nixpkgs.nixlore.dev>
+Subject: Re: Mopidy is broken
+Date: Thu, 07 Dec 2017 18:19:41 +0000
+Message-ID: <32234.c350051465@nixpkgs.nixlore.dev>
+In-Reply-To: <32234@nixpkgs.nixlore.dev>
+References: <32234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32261#discussion_r155594891
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32234#issuecomment-350051465
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/osrm.nix b/nixos/modules/services/misc/osrm.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    algorithm = mkOption {
-> +      type = types.enum [ "CH" "CoreCH" "MLD" ];
-> +      default = "MLD";
-> +      description = "Algorithm to use for the data. Must be one of CH, CoreCH, MLD";
-> +    };
-> +
-> +    extraConfig = mkOption {
-> +      type = types.lines;
+From what I can tell `mopidy` tries to discover all installed plugins (e.g. `mopidy-soundcloud`) and imports them: https://github.com/mopidy/mopidy/blob/develop/mopidy/ext.py#L199
+Each extension provides an entry point: https://github.com/mopidy/mopidy-soundcloud/blob/master/setup.py#L34
 
-Thanks, just changed that.
+My best guess would be that it just needs them within the `PYTHONPATH`. No binaries are being installed by them (that are relevant for core behavior as far as I can tell)
