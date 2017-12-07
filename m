@@ -1,17 +1,35 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mopidy is broken
-Date: Thu, 07 Dec 2017 15:32:26 +0000
-Message-ID: <32234.c350002227@nixpkgs.nixlore.dev>
-In-Reply-To: <32234@nixpkgs.nixlore.dev>
-References: <32234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k2pdfopt: Patch openjpeg version into mupdf as in #31852.
+Date: Thu, 07 Dec 2017 15:55:31 +0000
+Message-ID: <32415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32234#issuecomment-350002227
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32415
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bisecting lead to 40851a4d26daabf1613c9a79e638aaf9f94b476c. I am currently verifying that by running mopidy on unstable with that commit reverted (it is still building).
+###### Motivation for this change
+k2pdfopt package mupdf for its own use. openjpeg's version bump broke it. See #31852.  At the moment k2pdfopt doesn't build under release-17.09. Please cherry-pick.
 
-Maybe @FRidh could have a look here? I also have the suspicion that #32372 is due to the same commit.
+(I don't understand why k2pdfopt/default.nix repackages so many libs.)
+
+###### Things done
+Adjust patch for load-jpx.c to fit mupdf 1.10a.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32415
+base-commit: 5c5223d46b5d159e6c297feeb0ee277536e9e158
