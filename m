@@ -1,33 +1,48 @@
-From: "adisbladis" <adis@blad.is>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] nodejs-9_x: 9.10.1 -> 9.11.1
-Date: Thu, 07 Dec 2017 16:42:06 +0000
-Message-ID: <32416.patch.d7d22a8c6f49@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] libuv: 1.19.1 -> 1.19.2
+Date: Thu, 07 Dec 2017 16:42:07 +0000
+Message-ID: <32416.patch.f01a0e15b26d@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/d7d22a8c6f49985d157354697ac1b5936b8b320b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/f01a0e15b26db277b14823c21fa53e1d07120fa3
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1fcc23d2a1d06ef4b2dc7efe95a804b78c4ead77)
+Semi-automatic update. These checks were performed:
+
+- built on NixOS
+- found 1.19.2 with grep in /nix/store/f45rl4z9a2rqd7hdhwnj9g831z1k4ilr-libuv-1.19.2
+- found 1.19.2 in filename of file in /nix/store/f45rl4z9a2rqd7hdhwnj9g831z1k4ilr-libuv-1.19.2
+
+cc "@cstrahan"
+
+(cherry picked from commit 04ec090f6f5036ed33333d3f1e34ce07b6b370d8)
 ---
- pkgs/development/web/nodejs/v9.nix | 4 ++--
+ pkgs/development/libraries/libuv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v9.nix b/pkgs/development/web/nodejs/v9.nix
-index 85d6dd7493eb..f6f8aa8d1ab0 100644
---- a/pkgs/development/web/nodejs/v9.nix
-+++ b/pkgs/development/web/nodejs/v9.nix
-@@ -5,7 +5,7 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "9.10.1";
--    sha256 = "1widvxbc8sp8p8vp7q38b3zy0w1nx4iaqmp81s6bvaqs08h7wfy9";
-+    version = "9.11.1";
-+    sha256 = "0k4xkcymf4y3k2bxjryb2lj97bxnng75x7a77i2wgx94749kvp13";
-     patches = lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
-   }
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 59fd95eefeee..e8877c7f54b6 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -2,14 +2,14 @@
+ , ApplicationServices, CoreServices }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.19.1";
++  version = "1.19.2";
+   name = "libuv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "libuv";
+     repo = "libuv";
+     rev = "v${version}";
+-    sha256 = "020jap4xvjns1rgb2kvpf1nib3f2d5fyqh04afgkk32hiag0kn66";
++    sha256 = "118r8wigm65107fm7kzfz7gc4awy8xxg0knvwnshx1j40ks08x9z";
+   };
+ 
+   postPatch = let
