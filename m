@@ -1,38 +1,39 @@
-From: "xeji" <xeji@cat3.de>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] extundelete: fix build with e2fsprogs 1.44
-Date: Thu, 07 Dec 2017 16:43:08 +0000
-Message-ID: <32416.patch.a228c69892ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] matomo: 3.3.0 -> 3.4.0
+Date: Thu, 07 Dec 2017 16:43:09 +0000
+Message-ID: <32416.patch.efd6eae02421@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/a228c69892ac15235cb8f7e76de392ca2338f849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/efd6eae024218a54745f1bc01ba48eca1154bdfa
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a74fca53584571a42e34a7a97eb71d55beac537)
+(cherry picked from commit 8a7bf54f5225bd19d89209281db91c43949a2003)
 ---
- pkgs/tools/filesystems/extundelete/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/servers/web-apps/matomo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/extundelete/default.nix b/pkgs/tools/filesystems/extundelete/default.nix
-index a30709d4c920..e0c5ea3def4e 100644
---- a/pkgs/tools/filesystems/extundelete/default.nix
-+++ b/pkgs/tools/filesystems/extundelete/default.nix
-@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
+index c99b20a46bd5..c8a918c2bd22 100644
+--- a/pkgs/servers/web-apps/matomo/default.nix
++++ b/pkgs/servers/web-apps/matomo/default.nix
+@@ -2,13 +2,13 @@
  
-   buildInputs = [ e2fsprogs ];
+ stdenv.mkDerivation rec {
+   name = "matomo-${version}";
+-  version = "3.3.0";
++  version = "3.4.0";
  
-+  # inode field i_dir_acl was repurposed as i_size_high in e2fsprogs 1.44,
-+  # breaking the build
-+  patchPhase = ''
-+    substituteInPlace src/insertionops.cc \
-+      --replace "Directory ACL:" "High 32 bits of size:" \
-+      --replace "inode.i_dir_acl" "inode.i_size_high"
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Utility that can recover deleted files from an ext3 or ext4 partition";
-     homepage = http://extundelete.sourceforge.net/;
+   src = fetchurl {
+     # TODO: As soon as the tarballs are renamed as well on future releases, this should be enabled again
+     # url = "https://builds.matomo.org/${name}.tar.gz";
+     url = "https://builds.matomo.org/piwik-${version}.tar.gz";
+-    sha256 = "1ybzj3kk0x29nv8c6xnhir5d9dr0q0fl1vnm4i7zvhml73ryqk0f";
++    sha256 = "1hnja8mvjvlbqgw7maa76lxd5hxxg7d5ggq9wyrff25mapj398wc";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
