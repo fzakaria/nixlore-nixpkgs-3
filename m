@@ -1,68 +1,47 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libdbusmenu: 12.10.12 -> 16.04.0
-Date: Thu, 07 Dec 2017 12:07:04 +0000
-Message-ID: <32409.patch.167247936d75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] network-manager-applet: enable appindicator support
+Date: Thu, 07 Dec 2017 12:07:05 +0000
+Message-ID: <32409.patch.1848db034ecc@nixpkgs.nixlore.dev>
 In-Reply-To: <32409@nixpkgs.nixlore.dev>
 References: <32409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32409/commits/167247936d759bb5ee6a60e5228a7783107acff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32409/commits/1848db034ecc6b6f345a0982c829352c88f8c030
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdbusmenu/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/network-manager-applet/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libdbusmenu/default.nix b/pkgs/development/libraries/libdbusmenu/default.nix
-index 96e9c0624f21..c7a6fcc58748 100644
---- a/pkgs/development/libraries/libdbusmenu/default.nix
-+++ b/pkgs/development/libraries/libdbusmenu/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, lib, file
- , pkgconfig, intltool
- , glib, dbus_glib, json_glib
--, gobjectIntrospection, vala_0_23, gnome_doc_utils
-+, gobjectIntrospection, vala_0_38, gnome_doc_utils
- , gtkVersion ? null, gtk2 ? null, gtk3 ? null }:
+diff --git a/pkgs/tools/networking/network-manager-applet/default.nix b/pkgs/tools/networking/network-manager-applet/default.nix
+index fc320ba2fb96..d0881c5ac5e5 100644
+--- a/pkgs/tools/networking/network-manager-applet/default.nix
++++ b/pkgs/tools/networking/network-manager-applet/default.nix
+@@ -2,7 +2,7 @@
+ , libnotify, libsecret, polkit, isocodes, modemmanager
+ , mobile_broadband_provider_info, glib_networking, gsettings_desktop_schemas
+ , udev, libgudev, hicolor_icon_theme, jansson, wrapGAppsHook, webkitgtk
+-, withGnome ? false }:
++, libindicator-gtk3, libappindicator-gtk3, withGnome ? false }:
  
- with lib;
-@@ -10,19 +10,19 @@ stdenv.mkDerivation rec {
-   name = let postfix = if gtkVersion == null then "glib" else "gtk${gtkVersion}";
-           in "libdbusmenu-${postfix}-${version}";
-   version = "${versionMajor}.${versionMinor}";
--  versionMajor = "12.10";
--  versionMinor = "2";
-+  versionMajor = "16.04";
-+  versionMinor = "0";
- 
-   src = fetchurl {
-     url = "${meta.homepage}/${versionMajor}/${version}/+download/libdbusmenu-${version}.tar.gz";
--    sha256 = "9d6ad4a0b918b342ad2ee9230cce8a095eb601cb0cee6ddc1122d0481f9d04c9";
-+    sha256 = "12l7z8dhl917iy9h02sxmpclnhkdjryn08r8i4sr8l3lrlm4mk5r";
-   };
- 
-   nativeBuildInputs = [ pkgconfig intltool ];
- 
-   buildInputs = [
-     glib dbus_glib json_glib
--    gobjectIntrospection vala_0_23 gnome_doc_utils
-+    gobjectIntrospection vala_0_38 gnome_doc_utils
-   ] ++ optional (gtkVersion != null) (if gtkVersion == "2" then gtk2 else gtk3);
- 
-   postPatch = ''
-@@ -49,10 +49,11 @@ stdenv.mkDerivation rec {
-   installFlags = [
-     "sysconfdir=\${out}/etc"
-     "localstatedir=\${TMPDIR}"
-+    "typelibdir=\${out}/lib/girepository-1.0"
+ stdenv.mkDerivation rec {
+   name    = "${pname}-${major}.${minor}";
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--sysconfdir=/etc"
+     "--without-selinux"
++    "--with-appindicator"
    ];
  
-   meta = {
--    description = "A library for passing menu structures across DBus";
-+    description = "Library for passing menu structures across DBus";
-     homepage = https://launchpad.net/dbusmenu;
-     license = with licenses; [ gpl3 lgpl21 lgpl3 ];
-     platforms = platforms.linux;
+   outputs = [ "out" "dev" ];
+@@ -26,6 +27,7 @@ stdenv.mkDerivation rec {
+     gnome3.gtk libglade networkmanager libnotify libsecret gsettings_desktop_schemas
+     polkit isocodes udev libgudev gnome3.libgnome_keyring
+     modemmanager jansson glib_networking
++    libindicator-gtk3 libappindicator-gtk3
+   ] ++ stdenv.lib.optional withGnome webkitgtk;
+ 
+   nativeBuildInputs = [ intltool pkgconfig wrapGAppsHook ];
