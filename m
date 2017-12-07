@@ -1,15 +1,29 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: re-enable parallel building
-Date: Thu, 07 Dec 2017 23:31:27 +0000
-Message-ID: <32386.c350127092@nixpkgs.nixlore.dev>
-In-Reply-To: <32386@nixpkgs.nixlore.dev>
-References: <32386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cuDNN 7.0.3 -> 7.0.5
+Date: Thu, 07 Dec 2017 23:33:36 +0000
+Message-ID: <32427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32386#issuecomment-350127092
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32427
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in 90bcfc78c3fcf1439ac7951861cfa266d1c6da1f
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32427
+base-commit: 90bcfc78c3fcf1439ac7951861cfa266d1c6da1f
