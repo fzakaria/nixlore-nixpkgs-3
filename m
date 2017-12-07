@@ -1,24 +1,35 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "firefox-esr: 52.5.0esr -> 52.5.1esr"
-Date: Thu, 07 Dec 2017 21:55:30 +0000
-Message-ID: <32418.c350106344@nixpkgs.nixlore.dev>
-In-Reply-To: <32418@nixpkgs.nixlore.dev>
-References: <32418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmicrohttpd: 0.9.57 -> 0.9.58
+Date: Thu, 07 Dec 2017 22:00:39 +0000
+Message-ID: <32425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32418#issuecomment-350106344
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32425
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 52.5.2esr was recently tagged, maybe we should upgrade instead
+This is a bugfix release.
+See https://lists.gnu.org/archive/html/info-gnu/2017-12/msg00005.html
+for release information.
 
-1) This is not a rebuild, since the old version should be in the build
-   cache.
+###### Motivation for this change
 
-2) TBH, I hate that we have a single version of firefox and firefox-esr.
-   Firefox derivation tends to break every second update. Can't we merge
-   this, and then "add" not "replace" with a new one?
+###### Things done
 
-I would merge this.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32425
+base-commit: 501bc2f91b61064ad4e5a5f4b2d8dff118d659e2
