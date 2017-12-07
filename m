@@ -1,34 +1,33 @@
-From: "Jean-Baptiste Giraudeau" <jb@giraudeau.info>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] terraform_0_11: 0.11.5 -> 0.11.6
-Date: Thu, 07 Dec 2017 16:41:58 +0000
-Message-ID: <32416.patch.dcc85ff66641@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] nodejs-6_x: 6.13.0 -> 6.13.1
+Date: Thu, 07 Dec 2017 16:41:59 +0000
+Message-ID: <32416.patch.5a16d26bbd48@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/dcc85ff666410f7d3deb3f0f54e68ac76740b948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/5a16d26bbd48b52296df7680bb2a30bb58b88b13
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d6e837107132d46acdcf258829a690b091c5116a)
+(cherry picked from commit 0cadbb84167043e6001497eaa6a86593a5be808f)
 ---
- pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
+ pkgs/development/web/nodejs/v6.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 006f3a3cc596..88dd2f6756ed 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -100,8 +100,8 @@ in rec {
-   terraform_0_10-full = terraform_0_10.withPlugins lib.attrValues;
- 
-   terraform_0_11 = pluggable (generic {
--    version = "0.11.5";
--    sha256 = "130ibb1pd60r2cycwpzs8qfwrz6knyc1a1849csxpipg5rs5q3jy";
-+    version = "0.11.6";
-+    sha256 = "17kd3ln1i40qb8fll5918rvgackzf1ibmr7li1p9vky4ki3iwr0l";
-     patches = [ ./provider-path.patch ];
-     passthru = { inherit plugins; };
-   });
+diff --git a/pkgs/development/web/nodejs/v6.nix b/pkgs/development/web/nodejs/v6.nix
+index 491c0674a702..d3e43371c6d2 100644
+--- a/pkgs/development/web/nodejs/v6.nix
++++ b/pkgs/development/web/nodejs/v6.nix
+@@ -5,7 +5,7 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "6.13.0";
+-    sha256 = "012dpfqxsrmd3xc4dmq0mik1kab4czf56s8wm2jvm7xjqvi6y5mp";
++    version = "6.13.1";
++    sha256 = "0ikasm20wq56gvn3j28hxjwbvqqzqj5w0p2sc3ss00v58w5kady4";
+     patches = lib.optionals stdenv.isDarwin [ ./no-xcode.patch ./no-xcodebuild.patch ];
+   }
