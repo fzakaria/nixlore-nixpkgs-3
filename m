@@ -1,50 +1,40 @@
-From: "Lancelot SIX" <lsix+github@lancelotsix.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] pythonPackages.libais: 0.16 -> 0.17 (#37876)
-Date: Thu, 07 Dec 2017 16:42:33 +0000
-Message-ID: <32416.patch.82233e0bb7ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] linux: 4.15.16 -> 4.15.17
+Date: Thu, 07 Dec 2017 16:42:34 +0000
+Message-ID: <32416.patch.c243e07eb378@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/82233e0bb7ed13dcbc4f98266b4551ef6a85f483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/c243e07eb378ea8a75e37811bea8d774ff371b0e
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Lancelot SIX <lsix@lancelotsix.com>
+(cherry picked from commit 2c8d79ff0e6ef58963702e644e63fa7e8e880f7d)
 ---
- pkgs/development/python-modules/libais/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.15.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libais/default.nix b/pkgs/development/python-modules/libais/default.nix
-index 5d8c886e00bd..5261a7b65642 100644
---- a/pkgs/development/python-modules/libais/default.nix
-+++ b/pkgs/development/python-modules/libais/default.nix
-@@ -1,20 +1,19 @@
--{ stdenv, buildPythonPackage, fetchurl,
-+{ stdenv, buildPythonPackage, fetchPypi,
-   six, pytest, pytestrunner, pytestcov, coverage
- }:
- buildPythonPackage rec {
-   pname = "libais";
--  name = "${pname}-${version}";
--  version = "0.16";
-+  version = "0.17";
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.15.nix b/pkgs/os-specific/linux/kernel/linux-4.15.nix
+index e58f44ea6a0b..63bfc79e62d2 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.15.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
--  src = fetchurl {
--    url = "mirror://pypi/l/libais/${name}.tar.bz2";
--    sha256 = "14dsh5k32ryszwdn6p45wrqp4ska6cc9qpm6lk5c5d1p4rc7wnhq";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0pyka09h8nb0vlzh14npq4nxmzg1046lr3klgn97dsf5k0iflapb";
+ buildLinux (args // rec {
+-  version = "4.15.16";
++  version = "4.15.17";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "00y5b00f90pq3il5jdzigx8k32i9ksrinavqa991xday5mcz5np7";
++    sha256 = "1f20h22rrchvqd653a3ih8q6l13zl47bp6k2339x9ihq40rg5m9g";
    };
- 
-   # data files missing
-   doCheck = false;
- 
--  buildInputs = [ pytest pytestrunner pytestcov coverage ];
-+  checkInputs = [ pytest pytestrunner pytestcov coverage ];
-   propagatedBuildInputs = [ six ];
- 
-   meta = with stdenv.lib; {
+ } // (args.argsOverride or {}))
