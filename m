@@ -1,55 +1,31 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] git-review: 1.25.0 -> 1.26.0
-Date: Thu, 07 Dec 2017 16:43:16 +0000
-Message-ID: <32416.patch.4cd87acaf517@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] symbiyosys: larger meta.platforms
+Date: Thu, 07 Dec 2017 16:43:17 +0000
+Message-ID: <32416.patch.008af1452515@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/4cd87acaf517cbcc5bf6d2a69e6d7cdd096284fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/008af1452515d6747e0b609d74cddad2460baeb7
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #39012.
-
-Semi-automatic update. These checks were done:
-
-- built on NixOS
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/.git-review-wrapped -h` got 0 exit code
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/.git-review-wrapped --help` got 0 exit code
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/.git-review-wrapped --version` and found version 1.26.0
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/git-review -h` got 0 exit code
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/git-review --help` got 0 exit code
-- ran `/nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0/bin/git-review --version` and found version 1.26.0
-- found 1.26.0 with grep in /nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0
-- found 1.26.0 in filename of file in /nix/store/p5k6zxrdcnl84xjnkicm3wblq20c82l5-git-review-1.26.0
-
-(cherry picked from commit dafc368d72491d2acff1c7df5eccfeb5106faa5d)
+(cherry picked from commit dc4a8435f021d520b4628fc3cdcdcd6f1cb72fa2)
 ---
- pkgs/applications/version-management/git-review/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/logic/symbiyosys/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-review/default.nix b/pkgs/applications/version-management/git-review/default.nix
-index c9251b987e93..21ceccf9f351 100644
---- a/pkgs/applications/version-management/git-review/default.nix
-+++ b/pkgs/applications/version-management/git-review/default.nix
-@@ -2,7 +2,7 @@
- 
- pythonPackages.buildPythonApplication rec {
-   name = "git-review-${version}";
--  version = "1.25.0";
-+  version = "1.26.0";
- 
-   # Manually set version because prb wants to get it from the git
-   # upstream repository (and we are installing from tarball instead)
-@@ -14,7 +14,7 @@ pythonPackages.buildPythonApplication rec {
- 
-   src = fetchurl rec {
-     url = "https://github.com/openstack-infra/git-review/archive/${version}.tar.gz";
--    sha256 = "aa594690ed586041a524d6e5ae76152cbd53d4f03a98b20b213d15cecbe128ce";
-+    sha256 = "106nk6p7byf5vi68b2fvmwma5nk7qrv39nfj9p1bfxmb1gjdixhc";
+diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
+index e8feaa0acc44..a367386e417d 100644
+--- a/pkgs/applications/science/logic/symbiyosys/default.nix
++++ b/pkgs/applications/science/logic/symbiyosys/default.nix
+@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
+     homepage    = https://symbiyosys.readthedocs.io/;
+     license     = stdenv.lib.licenses.mit;
+     maintainers = with stdenv.lib.maintainers; [ thoughtpolice ];
+-    platforms   = stdenv.lib.platforms.linux;
++    platforms   = stdenv.lib.platforms.unix;
    };
- 
-   propagatedBuildInputs = with pythonPackages; [ pbr requests setuptools ];
+ }
