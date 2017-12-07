@@ -1,22 +1,27 @@
-From: "maiksensi" <maiksensi@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Move pluggy to separate module
-Date: Thu, 07 Dec 2017 17:52:53 +0000
-Message-ID: <32392.c350044430@nixpkgs.nixlore.dev>
-In-Reply-To: <32392@nixpkgs.nixlore.dev>
-References: <32392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osrm service: init
+Date: Thu, 07 Dec 2017 17:56:39 +0000
+Message-ID: <32261.rc155594891@nixpkgs.nixlore.dev>
+In-Reply-To: <32261.rc155083458@nixpkgs.nixlore.dev>
+References: <32261@nixpkgs.nixlore.dev> <32261.rc155083458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32392#issuecomment-350044430
-X-GitHub-Login: maiksensi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32261#discussion_r155594891
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the fast feedback. I worked in the changes. 
+> diff --git a/nixos/modules/services/misc/osrm.nix b/nixos/modules/services/misc/osrm.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    algorithm = mkOption {
+> +      type = types.enum [ "CH" "CoreCH" "MLD" ];
+> +      default = "MLD";
+> +      description = "Algorithm to use for the data. Must be one of CH, CoreCH, MLD";
+> +    };
+> +
+> +    extraConfig = mkOption {
+> +      type = types.lines;
 
-Regarding the two references. I actually dont know how they slipped in, but I removed them ofc. 
-
-> Furthermore, if your changes are inside python-packages.nix, then prefix python or pythonPackages to > the commit name 
-
-
-Noted. Next time I'll have a look at the file history first.
+Thanks, just changed that.
