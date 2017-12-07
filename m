@@ -1,58 +1,41 @@
-From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] nixos/make-ext4-fs: Use closureInfo
-Date: Thu, 07 Dec 2017 16:42:42 +0000
-Message-ID: <32416.patch.c5575c46db38@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] zfsUnstable: fix build
+Date: Thu, 07 Dec 2017 16:42:43 +0000
+Message-ID: <32416.patch.f26d89040351@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/c5575c46db38e20c82bb7302d574ceeeaa4786e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/f26d89040351de477c221249d02573200e509a4f
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-exportReferencesGraph is deprecated and doesn't have the generated
-initial Nix database contain the SHA256 of the contents of the store
-paths, which breaks various things under Nix 2.0.
+fixes #38859
 
-(cherry picked from commit 487be791d783c706369a1a0740e03a0bb60d8f1f)
+(cherry picked from commit 6b796a9c23db8cbb3065ffdd20c1a53fd86de9a6)
 ---
- nixos/lib/make-ext4-fs.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/zfs/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
-index 21c69ed560a3..986d80ff1b99 100644
---- a/nixos/lib/make-ext4-fs.nix
-+++ b/nixos/lib/make-ext4-fs.nix
-@@ -7,23 +7,22 @@
- , volumeLabel
- }:
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 50ceea19877c..de6e5f496a08 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -77,6 +77,7 @@ let
+         done
  
-+let
-+  sdClosureInfo = pkgs.closureInfo { rootPaths = storePaths; };
-+in
-+
- pkgs.stdenv.mkDerivation {
-   name = "ext4-fs.img";
+         ./autogen.sh
++        configureFlagsArray+=("--libexecdir=$out/libexec")
+       '';
  
-   nativeBuildInputs = with pkgs; [e2fsprogs libfaketime perl];
- 
--  # For obtaining the closure of `storePaths'.
--  exportReferencesGraph =
--    map (x: [("closure-" + baseNameOf x) x]) storePaths;
--
-   buildCommand =
-     ''
-       # Add the closures of the top-level store objects.
--      storePaths=$(perl ${pkgs.pathsFromGraph} closure-*)
-+      storePaths=$(cat ${sdClosureInfo}/store-paths)
- 
--      # Also include a manifest of the closures in a format suitable
--      # for nix-store --load-db.
--      printRegistration=1 perl ${pkgs.pathsFromGraph} closure-* > nix-path-registration
-+      # Also include a manifest of the closures in a format suitable for nix-store --load-db.
-+      cp ${sdClosureInfo}/registration nix-path-registration
- 
-       # Make a crude approximation of the size of the target image.
-       # If the script starts failing, increase the fudge factors here.
+       configureFlags = [
+@@ -86,6 +87,7 @@ let
+         "--with-udevdir=$(out)/lib/udev"
+         "--with-systemdunitdir=$(out)/etc/systemd/system"
+         "--with-systemdpresetdir=$(out)/etc/systemd/system-preset"
++        "--with-systemdgeneratordir=$(out)/lib/systemd/system-generator"
+         "--with-mounthelperdir=$(out)/bin"
+         "--sysconfdir=/etc"
+         "--localstatedir=/var"
