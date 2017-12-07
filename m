@@ -1,62 +1,38 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] vim-plugins: add bats.vim
-Date: Thu, 07 Dec 2017 16:43:07 +0000
-Message-ID: <32416.patch.42a99bcfb880@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] extundelete: fix build with e2fsprogs 1.44
+Date: Thu, 07 Dec 2017 16:43:08 +0000
+Message-ID: <32416.patch.a228c69892ac@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/42a99bcfb880886c70d661e853f7a5e60c13dead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/a228c69892ac15235cb8f7e76de392ca2338f849
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1935782c0019128e4b5a8902968760e51795c69c)
+(cherry picked from commit 0a74fca53584571a42e34a7a97eb71d55beac537)
 ---
- pkgs/misc/vim-plugins/default.nix      | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ pkgs/tools/filesystems/extundelete/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 911961e9c53a..f8e865fbf3bd 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -58,6 +58,7 @@ rec {
-   YouCompleteMe       = youcompleteme;
-   airline             = vim-airline;
-   alternative         = a-vim; # backwards compat, added 2014-10-21
-+  bats                = bats-vim;
-   calendar            = calendar-vim;
-   coffee-script       = vim-coffee-script;
-   coffeeScript        = coffee-script; # backwards compat, added 2014-10-18
-@@ -2337,6 +2338,17 @@ rec {
+diff --git a/pkgs/tools/filesystems/extundelete/default.nix b/pkgs/tools/filesystems/extundelete/default.nix
+index a30709d4c920..e0c5ea3def4e 100644
+--- a/pkgs/tools/filesystems/extundelete/default.nix
++++ b/pkgs/tools/filesystems/extundelete/default.nix
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
  
-   };
+   buildInputs = [ e2fsprogs ];
  
-+  bats-vim = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "bats-vim-2013-07-03";
-+    src = fetchgit {
-+      url = "https://github.com/vim-scripts/bats.vim";
-+      rev = "3c283f594ff8bc7fb0c25cd07ebef0f17385f94a";
-+      sha256 = "06f3hdf7y5gpwmc6inrhk938qmn7cr6mbk00amrnl1qjvk09givx";
-+    };
-+    dependencies = [];
++  # inode field i_dir_acl was repurposed as i_size_high in e2fsprogs 1.44,
++  # breaking the build
++  patchPhase = ''
++    substituteInPlace src/insertionops.cc \
++      --replace "Directory ACL:" "High 32 bits of size:" \
++      --replace "inode.i_dir_acl" "inode.i_size_high"
++  '';
 +
-+  };
-+
-   changeColorScheme-vim = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "changeColorScheme-vim-2010-10-17";
-     src = fetchgit {
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c41dd33eeed4..2fde808478bc 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -188,6 +188,7 @@
- "github:vim-scripts/a.vim"
- "github:vim-scripts/align"
- "github:vim-scripts/argtextobj.vim"
-+"github:vim-scripts/bats.vim"
- "github:vim-scripts/changeColorScheme.vim"
- "github:vim-scripts/mayansmoke.git"
- "github:vim-scripts/random.vim"
+   meta = with stdenv.lib; {
+     description = "Utility that can recover deleted files from an ext3 or ext4 partition";
+     homepage = http://extundelete.sourceforge.net/;
