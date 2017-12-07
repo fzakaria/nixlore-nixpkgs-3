@@ -1,48 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] numpy: fix on musl
-Date: Thu, 07 Dec 2017 16:42:21 +0000
-Message-ID: <32416.patch.f300713f3620@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] nix-plugins: 4.0.1 -> 4.0.2
+Date: Thu, 07 Dec 2017 16:42:22 +0000
+Message-ID: <32416.patch.051c85a91ae9@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/f300713f362019c6b737eee3658533a7380dd96d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/051c85a91ae9eb044f6e67ee0bed15f0bc26dfa4
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fda18caaaf2b58eea67ba4ee9e693ee9babe209a)
+(cherry picked from commit 74914dd075e19d8d18d0098ee60b5e0e95c9be22)
 ---
- pkgs/development/python-modules/numpy/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/nix-plugins/4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index 4d5042e210cb..b561149b2abd 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -1,4 +1,4 @@
--{lib, fetchPypi, python, buildPythonPackage, isPy27, isPyPy, gfortran, nose, blas}:
-+{lib, fetchPypi, python, buildPythonPackage, isPy27, isPyPy, gfortran, nose, blas, hostPlatform }:
+diff --git a/pkgs/development/libraries/nix-plugins/4.nix b/pkgs/development/libraries/nix-plugins/4.nix
+index bf48997c2799..c2c5858ca75a 100644
+--- a/pkgs/development/libraries/nix-plugins/4.nix
++++ b/pkgs/development/libraries/nix-plugins/4.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, nix, cmake, pkgconfig, boost }:
+-let version = "4.0.1"; in
++let version = "4.0.2"; in
+ stdenv.mkDerivation {
+   name = "nix-plugins-${version}";
  
- buildPythonPackage rec {
-   pname = "numpy";
-@@ -20,6 +20,18 @@ buildPythonPackage rec {
-     ./numpy-distutils-C++.patch
-   ];
+@@ -7,7 +7,7 @@ stdenv.mkDerivation {
+     owner = "shlevy";
+     repo = "nix-plugins";
+     rev = version;
+-    sha256 = "1v7wf9l1zjlvpy23v03q5lc8d16isqb7wv1nqry1jjm0bcva72jg";
++    sha256 = "0cr1lz788rw7kxfs2acplhdl5cv8qrfh4kdqxi0p63ajnd303k8c";
+   };
  
-+  postPatch = lib.optionalString hostPlatform.isMusl ''
-+    # Use fenv.h
-+    sed -i \
-+      numpy/core/src/npymath/ieee754.c.src \
-+      numpy/core/include/numpy/ufuncobject.h \
-+      -e 's/__GLIBC__/__linux__/'
-+    # Don't use various complex trig functions
-+    substituteInPlace numpy/core/src/private/npy_config.h \
-+      --replace '#if defined(__GLIBC__)' "#if 1" \
-+      --replace '#if !__GLIBC_PREREQ(2, 18)' "#if 1"
-+  '';
-+
-   preConfigure = ''
-     sed -i 's/-faltivec//' numpy/distutils/system_info.py
-     export NPY_NUM_BUILD_JOBS=$NIX_BUILD_CORES
+   nativeBuildInputs = [ cmake pkgconfig ];
