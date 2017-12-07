@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into nixos-evaluate
-Date: Thu, 07 Dec 2017 20:22:45 +0000
-Message-ID: <32422.patch.7996889cf0cb@nixpkgs.nixlore.dev>
-In-Reply-To: <32422@nixpkgs.nixlore.dev>
-References: <32422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccl and sbcl updated, tested on nixos x86_64
+Date: Thu, 07 Dec 2017 20:34:20 +0000
+Message-ID: <32240.c350086184@nixpkgs.nixlore.dev>
+In-Reply-To: <32240@nixpkgs.nixlore.dev>
+References: <32240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32422/commits/7996889cf0cb8d339893d2b880d565a099c4df35
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32240#issuecomment-350086184
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7996889cf0cb8d339893d2b880d565a099c4df35 is a merge and has no patch of its own.]
+@Mic92 cool, that's new to me.  good to know, thanks
