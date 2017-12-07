@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitit is broken
-Date: Thu, 07 Dec 2017 23:37:30 +0000
-Message-ID: <32377.c350128253@nixpkgs.nixlore.dev>
-In-Reply-To: <32377@nixpkgs.nixlore.dev>
-References: <32377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "firefox-esr: 52.5.0esr -> 52.5.1esr"
+Date: Thu, 07 Dec 2017 23:48:22 +0000
+Message-ID: <32418.c350130071@nixpkgs.nixlore.dev>
+In-Reply-To: <32418@nixpkgs.nixlore.dev>
+References: <32418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32377#issuecomment-350128253
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32418#issuecomment-350130071
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has probably already been fixed upstream. See jgm/gitit#608.
-For me at least, doing `stack build --nix --nix-packages zlib` from source works fine.
-We'll have to convince @jgm to release a new version on Hackage.
+My hydra builds Firefox often (when I test mass rebuilding changes), and so far it (including `firefox-unwrapped`) had never started and then failed to build. I do not know why anyone would want to revert a Firefox update (except the upgrade to 57 because it breaks a lot of plugins, but `firefox-esr` is the fallback).
