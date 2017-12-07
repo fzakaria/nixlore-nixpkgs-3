@@ -1,43 +1,17 @@
-From: "Tristan Carel" <tristan.carel@epfl.ch>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] boost: enable numpy Python extension for only 1.65
-Date: Thu, 07 Dec 2017 15:24:01 +0000
-Message-ID: <32414.patch.dd3aacfe39be@nixpkgs.nixlore.dev>
-In-Reply-To: <32414@nixpkgs.nixlore.dev>
-References: <32414@nixpkgs.nixlore.dev>
+Subject: Re: Mopidy is broken
+Date: Thu, 07 Dec 2017 15:32:26 +0000
+Message-ID: <32234.c350002227@nixpkgs.nixlore.dev>
+In-Reply-To: <32234@nixpkgs.nixlore.dev>
+References: <32234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32414/commits/dd3aacfe39be63acfbea32b55b933306b201161d
-X-GitHub-Login: tristan0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32234#issuecomment-350002227
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/boost/1.65.nix    | 2 ++
- pkgs/development/libraries/boost/generic.nix | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+My bisecting lead to 40851a4d26daabf1613c9a79e638aaf9f94b476c. I am currently verifying that by running mopidy on unstable with that commit reverted (it is still building).
 
-diff --git a/pkgs/development/libraries/boost/1.65.nix b/pkgs/development/libraries/boost/1.65.nix
-index 9837e1c69193..56b136cd99b4 100644
---- a/pkgs/development/libraries/boost/1.65.nix
-+++ b/pkgs/development/libraries/boost/1.65.nix
-@@ -9,4 +9,6 @@ callPackage ./generic.nix (args // rec {
-     sha256 = "9807a5d16566c57fd74fb522764e0b134a8bbe6b6e8967b83afefd30dcd3be81";
-   };
- 
-+  enableNumpy = true;
-+
- })
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index bc1fcb884f8d..b2ec31ace17b 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -10,7 +10,7 @@
- , enablePIC ? false
- , enableExceptions ? false
- , enablePython ? hostPlatform == buildPlatform
--, enableNumpy ? true
-+, enableNumpy ? false
- , taggedLayout ? ((enableRelease && enableDebug) || (enableSingleThreaded && enableMultiThreaded) || (enableShared && enableStatic))
- , patches ? null
- , mpi ? null
+Maybe @FRidh could have a look here? I also have the suspicion that #32372 is due to the same commit.
