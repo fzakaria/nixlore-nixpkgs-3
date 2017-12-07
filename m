@@ -1,31 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmensamenu: 1.0.0 -> 1.1.0
-Date: Thu, 07 Dec 2017 22:09:58 +0000
-Message-ID: <32426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmensamenu: 1.0.0 -> 1.1.0
+Date: Thu, 07 Dec 2017 22:09:59 +0000
+Message-ID: <32426.patch.1642d62c8806@nixpkgs.nixlore.dev>
+In-Reply-To: <32426@nixpkgs.nixlore.dev>
+References: <32426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32426/commits/1642d62c88064f1510cd45212c79c93c0a88c5ff
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/dmensamenu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32426
-base-commit: c3818426b8aaba8b10e0b1eb7e6101352790c404
+diff --git a/pkgs/applications/misc/dmensamenu/default.nix b/pkgs/applications/misc/dmensamenu/default.nix
+index 0c9fa5ea2d27..e83d07ef1c88 100644
+--- a/pkgs/applications/misc/dmensamenu/default.nix
++++ b/pkgs/applications/misc/dmensamenu/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildPythonApplication rec {
+   name = "dmensamenu-${version}";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   propagatedBuildInputs = [
+     requests
+@@ -12,8 +12,8 @@ buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "dotlambda";
+     repo = "dmensamenu";
+-    rev = "v${version}";
+-    sha256 = "05wbpmgjpm0ik9pcydj7r9w7i7bfpcij24bc4jljdwl9ilw62ixp";
++    rev = version;
++    sha256 = "126gidid53blrpfq1vd85iim338qrk7n8r4nyhh2hvsi7cfaab1y";
+   };
+ 
+   meta = with stdenv.lib; {
