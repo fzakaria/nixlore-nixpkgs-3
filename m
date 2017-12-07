@@ -1,18 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "1pakch" <1pakch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mopidy is broken
-Date: Thu, 07 Dec 2017 18:19:41 +0000
-Message-ID: <32234.c350051465@nixpkgs.nixlore.dev>
-In-Reply-To: <32234@nixpkgs.nixlore.dev>
-References: <32234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] pythonPackages.pymc3: init at 3.2
+Date: Thu, 07 Dec 2017 18:31:25 +0000
+Message-ID: <32416.rc155603125@nixpkgs.nixlore.dev>
+In-Reply-To: <32416.rc155577206@nixpkgs.nixlore.dev>
+References: <32416@nixpkgs.nixlore.dev> <32416.rc155577206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32234#issuecomment-350051465
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416#discussion_r155603125
+X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I can tell `mopidy` tries to discover all installed plugins (e.g. `mopidy-soundcloud`) and imports them: https://github.com/mopidy/mopidy/blob/develop/mopidy/ext.py#L199
-Each extension provides an entry point: https://github.com/mopidy/mopidy-soundcloud/blob/master/setup.py#L34
+> diff --git a/pkgs/development/python-modules/patsy/default.nix b/pkgs/development/python-modules/patsy/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  buildInputs = [ nose ];
+> +  checkPhase = "nosetests -v";
+> +
+> +  propagatedBuildInputs = [
+> +    six
+> +    numpy
+> +  ] ++ lib.optional (!isNull scipy) [ scipy ];
 
-My best guess would be that it just needs them within the `PYTHONPATH`. No binaries are being installed by them (that are relevant for core behavior as far as I can tell)
+Why? It's an optional dependency to patsy allowing for some optional features.
