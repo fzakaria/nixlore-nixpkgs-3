@@ -1,27 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] pythonPackages.pymc3: init at 3.2
-Date: Thu, 07 Dec 2017 16:50:29 +0000
-Message-ID: <32416.rc155577857@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2017 16:51:28 +0000
+Message-ID: <32416.rc155578125@nixpkgs.nixlore.dev>
 In-Reply-To: <32416.r81919468@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev> <32416.r81919468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416#discussion_r155577857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416#discussion_r155578125
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymc3/default.nix b/pkgs/development/python-modules/pymc3/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/development/python-modules/patsy/default.nix b/pkgs/development/python-modules/patsy/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +    h5py
-> +    pandas
-> +    patsy
-> +    tqdm
-> +    joblib
-> +  ];
+> +, scipy
+> +}:
 > +
-> +  doCheck = false;
+> +buildPythonPackage rec {
+> +  pname = "patsy";
+> +  version = "0.4.1";
+> +
+> +  src = fetchurl {
 
-Why? Leave a comment in the code.
+why not from PyPI?
