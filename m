@@ -1,100 +1,98 @@
-From: "SLNOS" <anonymous@wired>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ratox: 0.2.1 -> 0.4
-Date: Thu, 07 Dec 2017 16:51:32 +0000
-Message-ID: <32417.patch.205d7f6297d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libtoxcore-old: remove unused derivation
+Date: Thu, 07 Dec 2017 16:51:33 +0000
+Message-ID: <32417.patch.ea477463a2cb@nixpkgs.nixlore.dev>
 In-Reply-To: <32417@nixpkgs.nixlore.dev>
 References: <32417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32417/commits/205d7f6297d8d10eb4364361d6a0d1104245926e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32417/commits/ea477463a2cb854a1ebf9c6694b5a0a0e1b40895
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/ratox/default.nix      | 34 +++++++++++--------
- .../instant-messengers/ratox/ldlibs.patch     |  5 +++
- pkgs/top-level/all-packages.nix               |  4 +--
- 3 files changed, 26 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/applications/networking/instant-messengers/ratox/ldlibs.patch
+ .../libraries/libtoxcore/old-api.nix          | 59 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 2 files changed, 61 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libtoxcore/old-api.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/ratox/default.nix b/pkgs/applications/networking/instant-messengers/ratox/default.nix
-index 053e8a9c9739..5d004db60e3a 100644
---- a/pkgs/applications/networking/instant-messengers/ratox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ratox/default.nix
-@@ -1,28 +1,34 @@
--{ stdenv, fetchurl, libtoxcore
-+{ stdenv, fetchgit, libtoxcore
- , conf ? null }:
- 
- with stdenv.lib;
- 
-+let
-+  configFile = optionalString (conf!=null) (builtins.toFile "config.h" conf);
-+in
-+
- stdenv.mkDerivation rec {
--  name = "ratox-0.2.1";
-+  name = "ratox-0.4";
- 
--  src = fetchurl {
--    url = "http://git.2f30.org/ratox/snapshot/${name}.tar.gz";
--    sha256 = "0xnw3zcz9frmcxqhwg38hhnsy1g5xl9yc19nl0vwi5awz8wqqy19";
-+  src = fetchgit {
-+    url = "git://git.2f30.org/ratox.git";
-+    rev = "0db821b7bd566f6cfdc0cc5a7bbcc3e5e92adb4c";
-+    sha256 = "0wmf8hydbcq4bkpsld9vnqw4zfzf3f04vhgwy17nd4p5p389fbl5";
-   };
- 
-+  patches = [ ./ldlibs.patch ];
-+
-   buildInputs = [ libtoxcore ];
- 
--  configFile = optionalString (conf!=null) (builtins.toFile "config.h" conf);
-   preConfigure = optionalString (conf!=null) "cp ${configFile} config.def.h";
- 
--  preBuild = "makeFlags=PREFIX=$out";
-+  makeFlags = [ "PREFIX=$(out)" ];
- 
--  meta =
--    { description = "FIFO based tox client";
--      homepage = http://ratox.2f30.org/;
--      license = licenses.isc;
--      maintainers = with maintainers; [ ehmry ];
--      platforms = platforms.linux;
--    };
-+  meta = {
-+    description = "FIFO based tox client";
-+    homepage = http://ratox.2f30.org/;
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ ehmry ];
-+    platforms = platforms.linux;
-+  };
- }
-diff --git a/pkgs/applications/networking/instant-messengers/ratox/ldlibs.patch b/pkgs/applications/networking/instant-messengers/ratox/ldlibs.patch
-new file mode 100644
-index 000000000000..1406e7143107
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/ratox/ldlibs.patch
-@@ -0,0 +1,5 @@
-+--- a/config.mk
-++++ b/config.mk
-+@@ -13 +13 @@ LDFLAGS  = -L/usr/local/lib
-+-LDLIBS   = -ltoxcore -ltoxav -ltoxencryptsave -lsodium -lopus -lvpx -lm -lpthread
-++LDLIBS   = -ltoxcore -ltoxav -ltoxencryptsave -lm -lpthread
+diff --git a/pkgs/development/libraries/libtoxcore/old-api.nix b/pkgs/development/libraries/libtoxcore/old-api.nix
+deleted file mode 100644
+index 5757e94559a8..000000000000
+--- a/pkgs/development/libraries/libtoxcore/old-api.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, libsodium, ncurses, libopus
+-, libvpx, check, libconfig, pkgconfig }:
+-
+-let
+-  version = "4c220e336330213b151a0c20307d0a1fce04ac9e";
+-  date = "20150126";
+-
+-in stdenv.mkDerivation rec {
+-  name = "tox-core-old-${date}-${builtins.substring 0 7 version}";
+-
+-  src = fetchFromGitHub {
+-    owner  = "irungentoo";
+-    repo   = "toxcore";
+-    rev    = version;
+-    sha256 = "152yamak9ykl8dgkx1qzyrpa3f4xr1s8lgcb5k58r9lb1iwnhvqc";
+-  };
+-
+-  NIX_LDFLAGS = "-lgcc_s";
+-
+-  postPatch = ''
+-    # within Nix chroot builds, localhost is unresolvable
+-    sed -i -e '/DEFTESTCASE(addr_resolv_localhost)/d' \
+-      auto_tests/network_test.c
+-    # takes WAAAY too long (~10 minutes) and would timeout
+-    sed -i -e '/DEFTESTCASE[^(]*(many_clients\>/d' \
+-      auto_tests/tox_test.c
+-  '';
+-
+-  configureFlags = [
+-    "--with-libsodium-headers=${libsodium.dev}/include"
+-    "--with-libsodium-libs=${libsodium.out}/lib"
+-    "--enable-ntox"
+-    "--enable-daemon"
+-  ];
+-
+-  buildInputs = [
+-    autoreconfHook libsodium ncurses
+-    check libconfig pkgconfig
+-  ] ++ stdenv.lib.optionals (!stdenv.isArm) [
+-    libopus
+-  ];
+-
+-  propagatedBuildInputs = stdenv.lib.optionals (!stdenv.isArm) [ libvpx ];
+-
+-  # Some tests fail randomly due to timeout. This kind of problem is well known
+-  # by upstream: https://github.com/irungentoo/toxcore/issues/{950,1054}
+-  # They don't recommend running tests on 50core machines with other cpu-bound
+-  # tests running in parallel.
+-  #
+-  # NOTE: run the tests locally on your machine before upgrading this package!
+-  doCheck = false;
+-
+-  meta = with stdenv.lib; {
+-    description = "P2P FOSS instant messaging application aimed to replace Skype with crypto";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ viric jgeerds ];
+-    platforms = platforms.all;
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 10b8d72bb168..76e41d6dc2b9 100644
+index 76e41d6dc2b9..919cf127f03a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16541,9 +16541,7 @@ with pkgs;
+@@ -9708,8 +9708,6 @@ with pkgs;
  
-   ratmen = callPackage ../tools/X11/ratmen {};
+   libtorrentRasterbar_1_0 = callPackage ../development/libraries/libtorrent-rasterbar/1.0.nix { };
  
--  ratox = callPackage ../applications/networking/instant-messengers/ratox {
--    libtoxcore = libtoxcore-old;
--  };
-+  ratox = callPackage ../applications/networking/instant-messengers/ratox { };
+-  libtoxcore-old = callPackage ../development/libraries/libtoxcore/old-api.nix { };
+-
+   libtoxcore-new = callPackage ../development/libraries/libtoxcore/new-api.nix { };
  
-   ratpoison = callPackage ../applications/window-managers/ratpoison { };
- 
+   libtoxcore = callPackage ../development/libraries/libtoxcore { };
