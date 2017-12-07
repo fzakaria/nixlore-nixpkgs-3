@@ -1,40 +1,71 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] linux: 4.15.16 -> 4.15.17
-Date: Thu, 07 Dec 2017 16:42:34 +0000
-Message-ID: <32416.patch.c243e07eb378@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] coreclr: 2.0.0 -> 2.0.7
+Date: Thu, 07 Dec 2017 16:42:35 +0000
+Message-ID: <32416.patch.b1fe608835d4@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/c243e07eb378ea8a75e37811bea8d774ff371b0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/b1fe608835d49183263eece023882218282a8b6b
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c8d79ff0e6ef58963702e644e63fa7e8e880f7d)
+(cherry picked from commit f386994413e07710d596a2d8a48c67aa6b5c9ca0)
 ---
- pkgs/os-specific/linux/kernel/linux-4.15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/coreclr/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.15.nix b/pkgs/os-specific/linux/kernel/linux-4.15.nix
-index e58f44ea6a0b..63bfc79e62d2 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.15.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/pkgs/development/compilers/coreclr/default.nix b/pkgs/development/compilers/coreclr/default.nix
+index 0681e8210a6a..3861501d3996 100644
+--- a/pkgs/development/compilers/coreclr/default.nix
++++ b/pkgs/development/compilers/coreclr/default.nix
+@@ -19,13 +19,13 @@
  
- buildLinux (args // rec {
--  version = "4.15.16";
-+  version = "4.15.17";
+ stdenv.mkDerivation rec {
+   name = "coreclr-${version}";
+-  version = "2.0.0";
++  version = "2.0.7";
  
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "00y5b00f90pq3il5jdzigx8k32i9ksrinavqa991xday5mcz5np7";
-+    sha256 = "1f20h22rrchvqd653a3ih8q6l13zl47bp6k2339x9ihq40rg5m9g";
+   src = fetchFromGitHub {
+     owner  = "dotnet";
+     repo   = "coreclr";
+     rev    = "v${version}";
+-    sha256 = "16z58ix8kmk8csfy5qsqz8z30czhrap2vb8s8vdflmbcfnq31jcw";
++    sha256 = "0pzkrfgqywhpijbx7j1v4lxa6270h6whymb64jdkp7yj56ipqh2n";
    };
- } // (args.argsOverride or {}))
+ 
+   patches = [
+@@ -34,12 +34,20 @@ stdenv.mkDerivation rec {
+       url = https://github.com/dotnet/coreclr/commit/a8f83b615708c529b112898e7d2fbc3f618b26ee.patch;
+       sha256 = "047ph5gip4z2h7liwdxsmpnlaq0sd3hliaw4nyqjp647m80g3ffq";
+     })
++    (fetchpatch {
++      # clang 5
++      url = https://github.com/dotnet/coreclr/commit/9b22e1a767dee38f351001c5601f56d78766a43e.patch;
++      sha256 = "1w1lxw5ryvhq8m5m0kv880c4bh6y9xdgypkr76sqbh3v568yghzg";
++    })
+   ];
+ 
+-  buildInputs = [
++  nativeBuildInputs = [
+     which
+     cmake
+     clang
++  ];
++
++  buildInputs = [
+     llvmPackages.llvm
+     llvmPackages.lldb
+     libunwind
+@@ -68,7 +76,8 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ''
+     runHook preBuild
+-    ./build.sh $BuildArch $BuildType
++    # disable -Werror which can potentially breaks with every compiler upgrade
++    ./build.sh $BuildArch $BuildType cmakeargs "-DCLR_CMAKE_WARNINGS_ARE_ERRORS=OFF"
+     runHook postBuild
+   '';
+ 
