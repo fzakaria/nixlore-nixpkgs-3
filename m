@@ -1,27 +1,27 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lirc: 0.9.4 -> 0.10.0 + more driver
-Date: Thu, 07 Dec 2017 18:20:40 +0000
-Message-ID: <32042.rc155600344@nixpkgs.nixlore.dev>
-In-Reply-To: <32042.rc155517719@nixpkgs.nixlore.dev>
-References: <32042@nixpkgs.nixlore.dev> <32042.rc155517719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initial NixOS module for LIRC
+Date: Thu, 07 Dec 2017 18:35:06 +0000
+Message-ID: <32045.rc155604082@nixpkgs.nixlore.dev>
+In-Reply-To: <32045.rc155467648@nixpkgs.nixlore.dev>
+References: <32045@nixpkgs.nixlore.dev> <32045.rc155467648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32042#discussion_r155600344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32045#discussion_r155604082
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
-> @@ -1,31 +1,41 @@
+> diff --git a/nixos/modules/services/hardware/lirc.nix b/nixos/modules/services/hardware/lirc.nix
+> @@ -0,0 +1,92 @@
 > [...]
-> +    touch lib/lirc/input_map.inc
-> +  '';
->  
->    nativeBuildInputs = [ pkgconfig help2man ];
->  
-> -  buildInputs = [ alsaLib xlibsWrapper python3 libxslt ];
-> +  buildInputs = [ alsaLib xlibsWrapper libxslt systemd libusb libftdi1 ]
-> +  ++ (with python3Packages; [ python pyyaml ]);
+> +        example = ''
+> +          [lircd]
+> +          nodaemon = False
+> +        '';
+> +        description = "LIRC default options (lirc_options.conf)";
+> +      };
+> +
+> +      config = mkOption {
 
-Thanks for reporting, i updated my PR
+Thanks for review. I updated the description to clarify the option. The content is written into a file, which is passed to lircd as configuration.
