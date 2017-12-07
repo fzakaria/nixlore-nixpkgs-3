@@ -1,40 +1,35 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] Fix kernel-copperhead test
-Date: Thu, 07 Dec 2017 16:42:50 +0000
-Message-ID: <32416.patch.e3fa856c1457@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] linux-copperhead: 4.15.16.a -> 4.15.17.a
+Date: Thu, 07 Dec 2017 16:42:51 +0000
+Message-ID: <32416.patch.aab374503bd6@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/e3fa856c145767499a27cc2c74365b0c17811c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/aab374503bd66525dba7b94432e1a0058d277640
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b0180fb95493d6afbf535dafcdaa77859019295)
+(cherry picked from commit 909d90d6a8804a0cd2d4e39531503356a10db6ab)
 ---
- nixos/tests/kernel-copperhead.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/kernel-copperhead.nix b/nixos/tests/kernel-copperhead.nix
-index 07427d7f2a89..0af978f1851f 100644
---- a/nixos/tests/kernel-copperhead.nix
-+++ b/nixos/tests/kernel-copperhead.nix
-@@ -6,14 +6,14 @@ import ./make-test.nix ({ pkgs, ...} : {
+diff --git a/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix b/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
+index 82b0b44bfc06..0075cfbe165c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
++++ b/pkgs/os-specific/linux/kernel/linux-copperhead-hardened.nix
+@@ -3,9 +3,9 @@
+ with stdenv.lib;
  
-   machine = { config, lib, pkgs, ... }:
-     {
--      boot.kernelPackages = pkgs.linuxPackages_hardened_copperhead;
-+      boot.kernelPackages = pkgs.linuxPackages_copperhead_hardened;
-     };
+ let
+-  version = "4.15.16";
++  version = "4.15.17";
+   revision = "a";
+-  sha256 = "0jxf01gf5rh6kwxcsv6mwlhq3wva2ps0ayrx40zwrdhkqy03w79x";
++  sha256 = "0rm5dlfj3ryz879p04px1y3hvlfgh3ryk13ihldnl2j1dzl2046i";
  
-   testScript =
-     ''
-       $machine->succeed("uname -a");
-       $machine->succeed("uname -s | grep 'Linux'");
--      $machine->succeed("uname -a | grep '${pkgs.linuxPackages_hardened_copperhead.kernel.modDirVersion}'");
-+      $machine->succeed("uname -a | grep '${pkgs.linuxPackages_copperhead_hardened.kernel.modDirVersion}'");
-       $machine->succeed("uname -a | grep 'hardened'");
-     '';
- })
+   # modVersion needs to be x.y.z, will automatically add .0 if needed
+   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
