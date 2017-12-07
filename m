@@ -1,15 +1,18 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ed: fix docs location. Fixes #32150. Supersedes #32315.
-Date: Thu, 07 Dec 2017 08:06:03 +0000
-Message-ID: <32322.c349892533@nixpkgs.nixlore.dev>
-In-Reply-To: <32322@nixpkgs.nixlore.dev>
-References: <32322@nixpkgs.nixlore.dev>
+Subject: Rename Python package dns to dnspython
+Date: Thu, 07 Dec 2017 08:12:11 +0000
+Message-ID: <32404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32322#issuecomment-349892533
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32404
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to be wrong, but I recall the configure script was not influenced by the environment, falling back on its own definition of `CC` which override the environment for `make`.
+`dnspython` Python package is named `dns` in nixpkgs. Should be renamed to `dnspython` because that is the name of the package in PyPI. Keep the old name available for backwards compatibility until 18.09. Raise deprecation warning if using `dns` instead of `dnspython`.
+
+I would have done this but I couldn't find information on how to do this kind of deprecation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32404
