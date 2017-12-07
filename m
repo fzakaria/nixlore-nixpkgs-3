@@ -1,33 +1,73 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "Claas Augner" <github@caugner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zilla-slab: init at 1.002
-Date: Thu, 07 Dec 2017 19:48:23 +0000
-Message-ID: <32421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zilla-slab: init at 1.002
+Date: Thu, 07 Dec 2017 19:48:24 +0000
+Message-ID: <32421.patch.8569087a53a6@nixpkgs.nixlore.dev>
+In-Reply-To: <32421@nixpkgs.nixlore.dev>
+References: <32421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32421/commits/8569087a53a6649adf8eafc86053c4813f5e0762
 X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds Mozilla's core typeface.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/zilla-slab/default.nix | 34 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/data/fonts/zilla-slab/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32421
-base-commit: bed3695848c23a2ea98a48c42754e8b5d769e821
+diff --git a/pkgs/data/fonts/zilla-slab/default.nix b/pkgs/data/fonts/zilla-slab/default.nix
+new file mode 100644
+index 000000000000..d77d6d8b3011
+--- /dev/null
++++ b/pkgs/data/fonts/zilla-slab/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchzip }:
++
++let
++  version = "1.002";
++  hash = "1b1ys28hyjcl4qwbnsyi6527nj01g3d6id9jl23fv6f8fjm4ph0f";
++in fetchzip {
++  name = "zilla-slab-${version}";
++
++  url = "https://github.com/mozilla/zilla-slab/releases/download/v${version}/Zilla-Slab-Fonts-v${version}.zip";
++  postFetch = ''
++    unzip $downloadedFile
++    mkdir -p $out/share/fonts/truetype
++    cp -v zilla-slab/ttf/*.ttf $out/share/fonts/truetype/
++  '';
++  sha256 = hash;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/mozilla/zilla-slab;
++    description = "Zilla Slab fonts";
++    longDescription = ''
++      Zilla Slab is Mozilla's core typeface, used
++      for the Mozilla wordmark, headlines and
++      throughout their designs. A contemporary
++      slab serif, based on Typotheque's Tesla, it
++      is constructed with smooth curves and true
++      italics, which gives text an unexpectedly
++      sophisticated industrial look and a friendly
++      approachability in all weights.
++    '';
++    license = licenses.ofl;
++    maintainers = with maintainers; [ caugner ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 315837087ed8..96f934166cfe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13751,6 +13751,8 @@ with pkgs;
+ 
+   zeal = libsForQt5.callPackage ../data/documentation/zeal { };
+ 
++  zilla-slab = callPackage ../data/fonts/zilla-slab { };
++
+ 
+   ### APPLICATIONS
+ 
