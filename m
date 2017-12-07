@@ -1,63 +1,37 @@
-From: "Benjamin Andresen" <bandresen@gmail.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] libsForQt5.qtstyleplugin-kvantum: 0.10.4 -> 0.10.6
-Date: Thu, 07 Dec 2017 16:42:47 +0000
-Message-ID: <32416.patch.bcaf2aeb4f0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] josm: 13500 -> 13576
+Date: Thu, 07 Dec 2017 16:42:48 +0000
+Message-ID: <32416.patch.bc0bcf326ab1@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/bcaf2aeb4f0cfebb1db81388408202ffc8acf6c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/bc0bcf326ab19161b2a82482b7827ef3190ccc24
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also fixes #34854 and correct license to GPL3
-
-(cherry picked from commit 35049f9e61dd4e87413d137122cced4764f50f2f)
+(cherry picked from commit 49d0fa77293ecf2cab218113b22bb74b2af7e9e2)
 ---
- .../libraries/qtstyleplugin-kvantum/default.nix   | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/josm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-index 5085d9bf5ef9..8667f272cf7d 100644
---- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-+++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
+index a73e4820e6c5..6c14c93c83da 100644
+--- a/pkgs/applications/misc/josm/default.nix
++++ b/pkgs/applications/misc/josm/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   name = "qtstyleplugin-kvantum-${version}";
--  version = "0.10.4";
-+  version = "0.10.6";
+   name = "josm-${version}";
+-  version = "13500";
++  version = "13576";
  
-   src = fetchFromGitHub {
-     owner = "tsujan";
-     repo = "Kvantum";
--    rev = "0527bb03f2252269fd382e11181a34ca72c96b4b";
--    sha256 = "0ky44s1fgqxraywagx1mv07yz76ppgiz3prq447db78wkwqg2d8p";
-+    rev = "a6daa1a6df3c5d4abc7ea39ef7028ddea2addbf6";
-+    sha256 = "1zns4x95h0ydiwx8yw0bmyg4lc2sy7annmdrg66sx753x3177zxp";
+   src = fetchurl {
+     url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
+-    sha256 = "1dyys4y859dazjqpn3f7vd0cpyglk82y3igrdca293y0n0hrmi7v";
++    sha256 = "0pw7srvds8zs53ibvj779vj505h2gfrn7xqx13hkbacdg441jkd4";
    };
  
-   nativeBuildInputs = [ qmake qttools ];
-@@ -16,15 +16,16 @@ stdenv.mkDerivation rec {
- 
-   postUnpack = "sourceRoot=\${sourceRoot}/Kvantum";
- 
--  postInstall= ''
--    mkdir -p $out/$qtPluginPrefix/styles
--    mv $NIX_QT5_TMP/$qtPluginPrefix/styles/libkvantum.so $out/$qtPluginPrefix/styles/libkvantum.so
-+  postPatch = ''
-+    # Fix plugin dir
-+    substituteInPlace style/style.pro \
-+      --replace "\$\$[QT_INSTALL_PLUGINS]" "$out/$qtPluginPrefix"
-   '';
- 
-   meta = with stdenv.lib; {
-     description = "SVG-based Qt5 theme engine plus a config tool and extra themes";
-     homepage = "https://github.com/tsujan/Kvantum";
--    license = licenses.gpl2;
-+    license = licenses.gpl3;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.bugworm ];
-   };
+   buildInputs = [ jre8 makeWrapper ];
