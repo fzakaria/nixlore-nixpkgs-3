@@ -1,98 +1,243 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "Pascal Wittmann" <pascal.wittmann@red6-es.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] Merge pull request #38765 from taku0/flashplayer-29.0.0.140
-Date: Thu, 07 Dec 2017 16:42:14 +0000
-Message-ID: <32416.patch.2569e482904e@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] Switch suckless.org URLs to https
+Date: Thu, 07 Dec 2017 16:42:15 +0000
+Message-ID: <32416.patch.22f212537f47@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/2569e482904e2e0ed8130e0df15894a57481fbdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/22f212537f475565f67a07b869f9cceea2022191
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-flashplayer: 29.0.0.113 -> 29.0.0.140 [Critical security fixes]
-(cherry picked from commit 896cc0847a30015e59dec8b968e9d024df66db36)
 ---
- .../networking/browsers/chromium/plugins.nix           |  4 ++--
- .../browsers/mozilla-plugins/flashplayer/default.nix   | 10 +++++-----
- .../mozilla-plugins/flashplayer/standalone.nix         |  6 +++---
- 3 files changed, 10 insertions(+), 10 deletions(-)
+ pkgs/applications/misc/dmenu/default.nix             | 4 ++--
+ pkgs/applications/misc/st/default.nix                | 2 +-
+ pkgs/applications/misc/wmname/default.nix            | 2 +-
+ pkgs/applications/networking/irc/ii/default.nix      | 2 +-
+ pkgs/applications/networking/irc/sic/default.nix     | 2 +-
+ pkgs/applications/window-managers/dwm/default.nix    | 2 +-
+ pkgs/applications/window-managers/tabbed/default.nix | 4 ++--
+ pkgs/applications/window-managers/velox/dmenu.nix    | 2 +-
+ pkgs/applications/window-managers/velox/st.nix       | 2 +-
+ pkgs/development/libraries/farbfeld/default.nix      | 2 +-
+ pkgs/misc/screensavers/slock/default.nix             | 6 +++---
+ pkgs/os-specific/linux/sinit/default.nix             | 4 ++--
+ pkgs/tools/X11/sselp/default.nix                     | 2 +-
+ 13 files changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
-index 07bc2bbc5f0f..f0862aebafe5 100644
---- a/pkgs/applications/networking/browsers/chromium/plugins.nix
-+++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
-@@ -98,12 +98,12 @@ let
- 
-   flash = stdenv.mkDerivation rec {
-     name = "flashplayer-ppapi-${version}";
--    version = "29.0.0.113";
-+    version = "29.0.0.140";
- 
-     src = fetchzip {
-       url = "https://fpdownload.adobe.com/pub/flashplayer/pdc/"
-           + "${version}/flash_player_ppapi_linux.x86_64.tar.gz";
--      sha256 = "1ix86jv4ckn5pcj37fgx4mncqjyvabdvwxp9zs9frdfbyx740izr";
-+      sha256 = "1p0jr7s6vyzxw1mhbrl5yx092z2wpvfw0jjw127gs576z0zwamwh";
-       stripRoot = false;
-     };
- 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-index 7d69c03ea366..162dd88054c7 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-@@ -73,7 +73,7 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "flashplayer-${version}";
--  version = "29.0.0.113";
-+  version = "29.0.0.140";
+diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
+index 8ef4f3ae8974..9727b27c3dfb 100644
+--- a/pkgs/applications/misc/dmenu/default.nix
++++ b/pkgs/applications/misc/dmenu/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   name = "dmenu-4.7";
  
    src = fetchurl {
-     url =
-@@ -84,14 +84,14 @@ stdenv.mkDerivation rec {
-     sha256 =
-       if debug then
-         if arch == "x86_64" then
--          "15nkmnkh4w458n9yp0f54d48vzl8bk6zq3clws8jvd76aa0accl0"
-+          "0bj0d899dswfbkbrm08c381yzm0hlqdv53sgbl2z9zj4x8rqyi3p"
-         else
--          "0v9iwnb00jl6s6a1b9cnmqflh50dhyhmlwckk8qv6vy77b2jdsk7"
-+          "16as2dydgqip6qlg13jh83sd4lb2cgrny4ibqg7jlx1d1a1i0jwh"
-       else
-         if arch == "x86_64" then
--          "18cbalnyikb8g8fb861b9kbgsqwrin5k7gd5smz2czk73kmfrph4"
-+          "10s6j5izsy2v2ljljcv2vk898jg9xmp6zqqazmj07zy7m5vywfi7"
-         else
--          "06djh4scz97r8h4bsd392paimpybd59q1chd86bdsybm1xkgicmy";
-+          "0xk8a2brpzfxi87mqqfv8l5xi5j9x71cy0ik64dzwcq7ka16gpz1";
+-    url = "http://dl.suckless.org/tools/${name}.tar.gz";
++    url = "https://dl.suckless.org/tools/${name}.tar.gz";
+     sha256 = "1fgph549i0yw62x02jhfc8qmqk2rnzcnm46bxq6jig1cvkw3amm7";
    };
  
-   nativeBuildInputs = [ unzip ];
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-index fead4cb9fad6..42d7aa2f56f0 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-@@ -55,7 +55,7 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "flashplayer-standalone-${version}";
--  version = "29.0.0.113";
-+  version = "29.0.0.140";
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+       description = "A generic, highly customizable, and efficient menu for the X Window System";
+-      homepage = http://tools.suckless.org/dmenu;
++      homepage = https://tools.suckless.org/dmenu;
+       license = licenses.mit;
+       maintainers = with maintainers; [ viric pSub ];
+       platforms = platforms.all;
+diff --git a/pkgs/applications/misc/st/default.nix b/pkgs/applications/misc/st/default.nix
+index 59e67fc65e2e..4b6c0009385b 100644
+--- a/pkgs/applications/misc/st/default.nix
++++ b/pkgs/applications/misc/st/default.nix
+@@ -8,7 +8,7 @@ in stdenv.mkDerivation rec {
+   name = "st-0.7";
  
    src = fetchurl {
-     url =
-@@ -65,9 +65,9 @@ stdenv.mkDerivation rec {
-         "https://fpdownload.macromedia.com/pub/flashplayer/updaters/29/flash_player_sa_linux.x86_64.tar.gz";
-     sha256 =
-       if debug then
--        "12ackbfyh83f3ggvr8gs88f002glrymh2s2pfb5srbgdajrh0cyc"
-+        "1gvfm4z46m2y39fswpzhx18dlwcxwwy5mins3kx2m425dgp76zd5"
-       else
--        "17xwsw13bq5s6mq4r22zhw99dx5xswzz83m7lvd9gl9ih78w7348";
-+        "08a21c0l47w97xhwiby8j5055kl37ld5insfd459gz92d3f145fl";
+-    url = "http://dl.suckless.org/st/${name}.tar.gz";
++    url = "https://dl.suckless.org/st/${name}.tar.gz";
+     sha256 = "f7870d906ccc988926eef2cc98950a99cc78725b685e934c422c03c1234e6000";
    };
  
-   nativeBuildInputs = [ unzip ];
+diff --git a/pkgs/applications/misc/wmname/default.nix b/pkgs/applications/misc/wmname/default.nix
+index fe0348cad211..68f6c4df1593 100644
+--- a/pkgs/applications/misc/wmname/default.nix
++++ b/pkgs/applications/misc/wmname/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   name = "wmname-0.1";
+ 
+   src = fetchurl {
+-    url = "http://dl.suckless.org/tools/${name}.tar.gz";
++    url = "https://dl.suckless.org/tools/${name}.tar.gz";
+     sha256 = "559ad188b2913167dcbb37ecfbb7ed474a7ec4bbcb0129d8d5d08cb9208d02c5";
+   };
+ 
+diff --git a/pkgs/applications/networking/irc/ii/default.nix b/pkgs/applications/networking/irc/ii/default.nix
+index b4532c5470b8..4807f3419d15 100644
+--- a/pkgs/applications/networking/irc/ii/default.nix
++++ b/pkgs/applications/networking/irc/ii/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   name = "ii-1.8";
+ 
+   src = fetchurl {
+-    url = "http://dl.suckless.org/tools/${name}.tar.gz";
++    url = "https://dl.suckless.org/tools/${name}.tar.gz";
+     sha256 = "1lk8vjl7i8dcjh4jkg8h8bkapcbs465sy8g9c0chfqsywbmf3ndr";
+   };
+ 
+diff --git a/pkgs/applications/networking/irc/sic/default.nix b/pkgs/applications/networking/irc/sic/default.nix
+index 975715ed7fcd..cf72bef62b17 100644
+--- a/pkgs/applications/networking/irc/sic/default.nix
++++ b/pkgs/applications/networking/irc/sic/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = "PREFIX=$(out)";
+   src = fetchurl {
+-    url = "http://dl.suckless.org/tools/sic-${version}.tar.gz";
++    url = "https://dl.suckless.org/tools/sic-${version}.tar.gz";
+     sha256 = "ac07f905995e13ba2c43912d7a035fbbe78a628d7ba1c256f4ca1372fb565185";
+   };
+ 
+diff --git a/pkgs/applications/window-managers/dwm/default.nix b/pkgs/applications/window-managers/dwm/default.nix
+index 76352753db1d..f18afb935278 100644
+--- a/pkgs/applications/window-managers/dwm/default.nix
++++ b/pkgs/applications/window-managers/dwm/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation {
+   inherit name;
+  
+   src = fetchurl {
+-    url = "http://dl.suckless.org/dwm/${name}.tar.gz";
++    url = "https://dl.suckless.org/dwm/${name}.tar.gz";
+     sha256 = "1zkmwb6df6m254shx06ly90c0q4jl70skk1pvkixpb7hcxhwbxn2";
+   };
+  
+diff --git a/pkgs/applications/window-managers/tabbed/default.nix b/pkgs/applications/window-managers/tabbed/default.nix
+index 279ba68eae8b..5e1098e97064 100644
+--- a/pkgs/applications/window-managers/tabbed/default.nix
++++ b/pkgs/applications/window-managers/tabbed/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+   name = "tabbed-20160425";
+ 
+   src = fetchgit {
+-    url = http://git.suckless.org/tabbed;
++    url = https://git.suckless.org/tabbed;
+     rev = "bc236142fa72d2f9d6b5c790d3f3a9a9168a7164";
+     sha256 = "1fiv57g3jnlhnb6zrzl3n6lnpn2s9s0sd7bcv7r1nb3grwy7icri";
+   };
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = {
+-    homepage = http://tools.suckless.org/tabbed;
++    homepage = https://tools.suckless.org/tabbed;
+     description = "Simple generic tabbed fronted to xembed aware applications";
+     license = licenses.mit;
+     maintainers = with maintainers; [ viric vrthra ];
+diff --git a/pkgs/applications/window-managers/velox/dmenu.nix b/pkgs/applications/window-managers/velox/dmenu.nix
+index 182a290e0eee..01360e5af0b3 100644
+--- a/pkgs/applications/window-managers/velox/dmenu.nix
++++ b/pkgs/applications/window-managers/velox/dmenu.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "A generic, highly customizable, and efficient menu for the X Window System";
+-    homepage = http://tools.suckless.org/dmenu;
++    homepage = https://tools.suckless.org/dmenu;
+     license = stdenv.lib.licenses.mit;
+     maintainers = with stdenv.lib.maintainers; [ ];
+     platforms = with stdenv.lib.platforms; all;
+diff --git a/pkgs/applications/window-managers/velox/st.nix b/pkgs/applications/window-managers/velox/st.nix
+index 49ce57469bd6..2d73df650463 100644
+--- a/pkgs/applications/window-managers/velox/st.nix
++++ b/pkgs/applications/window-managers/velox/st.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   meta = {
+-    homepage = http://st.suckless.org/;
++    homepage = https://st.suckless.org/;
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
+     platforms = with platforms; linux;
+diff --git a/pkgs/development/libraries/farbfeld/default.nix b/pkgs/development/libraries/farbfeld/default.nix
+index 3f309f06630b..8c45b275daae 100644
+--- a/pkgs/development/libraries/farbfeld/default.nix
++++ b/pkgs/development/libraries/farbfeld/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "3";
+ 
+   src = fetchgit {
+-    url = "http://git.suckless.org/farbfeld";
++    url = "https://git.suckless.org/farbfeld";
+     rev = "refs/tags/${version}";
+     sha256 = "1k9cnw2zk9ywcn4hibf7wgi4czwyxhgjdmia6ghpw3wcz8vi71xl";
+   };
+diff --git a/pkgs/misc/screensavers/slock/default.nix b/pkgs/misc/screensavers/slock/default.nix
+index 6b310236de42..82ce4c20df8e 100644
+--- a/pkgs/misc/screensavers/slock/default.nix
++++ b/pkgs/misc/screensavers/slock/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, writeText
+ , xproto, libX11, libXext, libXrandr
+ # default header can be obtained from
+-# http://git.suckless.org/slock/tree/config.def.h
++# https://git.suckless.org/slock/tree/config.def.h
+ , conf ? null }:
+ 
+ with stdenv.lib;
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+   name = "slock-1.4";
+ 
+   src = fetchurl {
+-    url = "http://dl.suckless.org/tools/${name}.tar.gz";
++    url = "https://dl.suckless.org/tools/${name}.tar.gz";
+     sha256 = "0sif752303dg33f14k6pgwq2jp1hjyhqv6x4sy3sj281qvdljf5m";
+   };
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    homepage = http://tools.suckless.org/slock;
++    homepage = https://tools.suckless.org/slock;
+     description = "Simple X display locker";
+     longDescription = ''
+       Simple X display locker. This is the simplest X screen locker.
+diff --git a/pkgs/os-specific/linux/sinit/default.nix b/pkgs/os-specific/linux/sinit/default.nix
+index 46abb6ccc662..32761970d81c 100644
+--- a/pkgs/os-specific/linux/sinit/default.nix
++++ b/pkgs/os-specific/linux/sinit/default.nix
+@@ -5,7 +5,7 @@ let
+     baseName="sinit";
+     version="1.0";
+     name="${baseName}-${version}";
+-    url="http://git.suckless.org/sinit/";
++    url="https://git.suckless.org/sinit/";
+     sha256="0cf8yylgrrj1wxm5v6jdlbnxpx97m38yxrc9nmv1l8hldjqsj9pc";
+     rev = "refs/tags/v${version}";
+   };
+@@ -32,6 +32,6 @@ stdenv.mkDerivation {
+     maintainers = [stdenv.lib.maintainers.raskin];
+     platforms = stdenv.lib.platforms.linux;
+     homepage = https://tools.suckless.org/sinit;
+-    downloadPage = "http://git.suckless.org/sinit";
++    downloadPage = "https://git.suckless.org/sinit";
+   };
+ }
+diff --git a/pkgs/tools/X11/sselp/default.nix b/pkgs/tools/X11/sselp/default.nix
+index 10b0dfff9bf8..2b58dd6c9115 100644
+--- a/pkgs/tools/X11/sselp/default.nix
++++ b/pkgs/tools/X11/sselp/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   name = "sselp-${version}";
+  
+   src = fetchurl {
+-    url = "http://dl.suckless.org/tools/${name}.tar.gz";
++    url = "https://dl.suckless.org/tools/${name}.tar.gz";
+     sha256 = "08mqp00lrh1chdrbs18qr0xv63h866lkmfj87kfscwdm1vn9a3yd";
+   };
+  
