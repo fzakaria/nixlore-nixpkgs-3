@@ -1,39 +1,34 @@
-From: "Jean-Philippe Braun" <eon@patapon.info>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] nextcloud: 13.0.0 -> 13.0.1
-Date: Thu, 07 Dec 2017 16:41:55 +0000
-Message-ID: <32416.patch.fc403a8d7e88@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] terraform: 0.11.3 -> 0.11.4
+Date: Thu, 07 Dec 2017 16:41:56 +0000
+Message-ID: <32416.patch.ad46d18f8bc2@nixpkgs.nixlore.dev>
 In-Reply-To: <32416@nixpkgs.nixlore.dev>
 References: <32416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/fc403a8d7e88de55f5133ed23aafd3944461a55c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32416/commits/ad46d18f8bc22789f503f44f1f94770d777c3257
 X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae3782b2fb43e57bc0209a818779e1b867d31257)
-
-fixes #38550
+(cherry picked from commit 059f33c6dec158d3c0aec6f00f741fafad94b50f)
 ---
- pkgs/servers/nextcloud/default.nix | 4 ++--
+ pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 2e423246c515..e6baf9e64d8b 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 890fe231cbff..8b3e83ea86fe 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -100,8 +100,8 @@ in rec {
+   terraform_0_10-full = terraform_0_10.withPlugins lib.attrValues;
  
- stdenv.mkDerivation rec {
-   name= "nextcloud-${version}";
--  version = "13.0.0";
-+  version = "13.0.1";
- 
-   src = fetchurl {
-     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
--    sha256 = "38e6064432a2d1a044f219028d3fd46cb7a943a47e11eef346810bd289705aec";
-+    sha256 = "048x3x6d11m75ghxjcjzm8amjm6ljirv6djbl53awwp9f5532hsp";
-   };
- 
-   installPhase = ''
+   terraform_0_11 = pluggable (generic {
+-    version = "0.11.3";
+-    sha256 = "0637x7jcm62pdnivmh4rggly6dmlvdh3jpsd1z4vba15gbm203nz";
++    version = "0.11.4";
++    sha256 = "1r3x7qv0bfsnmj7l3hmsww26rb9hkg361515gpvjjzafz5b7bz0c";
+     patches = [ ./provider-path.patch ];
+     passthru = { inherit plugins; };
+   });
