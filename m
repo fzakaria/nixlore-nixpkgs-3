@@ -1,27 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] initial NixOS module for LIRC
-Date: Thu, 07 Dec 2017 09:25:56 +0000
-Message-ID: <32045.rc155467648@nixpkgs.nixlore.dev>
-In-Reply-To: <32045.patch.533efd0cfd4a@nixpkgs.nixlore.dev>
-References: <32045@nixpkgs.nixlore.dev> <32045.patch.533efd0cfd4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lirc: 0.9.4 -> 0.10.0 + more driver
+Date: Thu, 07 Dec 2017 13:19:45 +0000
+Message-ID: <32042.rc155517719@nixpkgs.nixlore.dev>
+In-Reply-To: <32042.patch.300f6c5943e0@nixpkgs.nixlore.dev>
+References: <32042@nixpkgs.nixlore.dev> <32042.patch.300f6c5943e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32045#discussion_r155467648
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32042#discussion_r155517719
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/lirc.nix b/nixos/modules/services/hardware/lirc.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
+> @@ -1,31 +1,41 @@
 > [...]
-> +        example = ''
-> +          [lircd]
-> +          nodaemon = False
-> +        '';
-> +        description = "LIRC default options (lirc_options.conf)";
-> +      };
-> +
-> +      config = mkOption {
+> +    touch lib/lirc/input_map.inc
+> +  '';
+>  
+>    nativeBuildInputs = [ pkgconfig help2man ];
+>  
+> -  buildInputs = [ alsaLib xlibsWrapper python3 libxslt ];
+> +  buildInputs = [ alsaLib xlibsWrapper libxslt systemd libusb libftdi1 ]
+> +  ++ (with python3Packages; [ python pyyaml ]);
 
-Where is ```config``` used?
+*Could* have used `with python3.pkgs;`
