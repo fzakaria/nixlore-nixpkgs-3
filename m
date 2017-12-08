@@ -1,33 +1,30 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "Asko Soukka" <asko.soukka@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.setuptools: make compatible with hasPythonModule
-Date: Fri, 08 Dec 2017 02:33:08 +0000
-Message-ID: <32432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.setuptools: make compatible with hasPythonModule
+Date: Fri, 08 Dec 2017 02:33:09 +0000
+Message-ID: <32432.patch.4759056cf129@nixpkgs.nixlore.dev>
+In-Reply-To: <32432@nixpkgs.nixlore.dev>
+References: <32432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32432/commits/4759056cf1290057845c7aa748c516be6a7e41d4
 X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/32431
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/setuptools/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32432
-base-commit: 90bcfc78c3fcf1439ac7951861cfa266d1c6da1f
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index 3c919db42f4a..fa839b134d7c 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -10,6 +10,7 @@ stdenv.mkDerivation rec {
+   pname = "setuptools";
+   version = "36.7.1";
+   name = "${python.libPrefix}-${pname}-${version}";
++  pythonModule = python;
+ 
+   src = fetchPypi {
+     inherit pname version;
