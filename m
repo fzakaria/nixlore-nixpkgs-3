@@ -1,15 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] ed: fix cross build
-Date: Fri, 08 Dec 2017 22:48:33 +0000
-Message-ID: <32489.c350391586@nixpkgs.nixlore.dev>
-In-Reply-To: <32489@nixpkgs.nixlore.dev>
-References: <32489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pd plugins
+Date: Fri, 08 Dec 2017 22:49:24 +0000
+Message-ID: <32465.rc155893990@nixpkgs.nixlore.dev>
+In-Reply-To: <32465.rc155892561@nixpkgs.nixlore.dev>
+References: <32465@nixpkgs.nixlore.dev> <32465.rc155892561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32489#issuecomment-350391586
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32465#discussion_r155893990
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides, `CC_FOR_BUILD` being `armv6l-unknown-linux-gnueabihf-gcc` seems wrong. `CC_FOR_BUILD` should be the native compiler, and `CC` should be the cross compiler.
+> diff --git a/pkgs/applications/audio/pd-plugins/cyclone/default.nix b/pkgs/applications/audio/pd-plugins/cyclone/default.nix
+> @@ -1,32 +1,44 @@
+> [...]
+> +        # sed -i 's|#include "m_imp.h"|#include "${puredata}/include/pd/m_imp.h"|g' $file
+> +      # done
+> +  # '';
+> +
+> +  # installPhase = ''
+> +    # mkdir -p $out/cyclone
+> +    # cp -r bin/* $out/cyclone
+> +  # '';
+
+OK, done. I'll push once everything else is OK too.
