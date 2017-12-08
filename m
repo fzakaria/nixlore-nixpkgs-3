@@ -1,23 +1,105 @@
-From: "akamaus" <akamaus@users.noreply.github.com>
+From: "Dmitry Vyal" <dmitryvyal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pytorch-0.3 with cuda and cudnn
-Date: Fri, 08 Dec 2017 07:32:47 +0000
-Message-ID: <32438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pytorch-0.3 with optional cuda and cudnn
+Date: Fri, 08 Dec 2017 07:32:48 +0000
+Message-ID: <32438.patch.83592fd15adc@nixpkgs.nixlore.dev>
+In-Reply-To: <32438@nixpkgs.nixlore.dev>
+References: <32438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32438/commits/83592fd15adc1746045e400488a0303e488d3e9a
 X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently pytorch derivation lacks cuda support. After introducing cudatoolkit9 supporting gcc6 it became easy to add cuda-related flags.
-
-###### Notes
-Unfortunately cuda-enabled pytorch tests fail to detect driver if run by nix builder. Still they can be run manually after package installation. Just run unpackPhase and execute the script.
-  
-Had to provide a fixed commit fix hash for revision, without it getFetchFromGithub doesn't download required submodules.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/32438
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+ .../python-modules/pytorch/default.nix        | 31 ++++++++++++-------
+ pkgs/top-level/python-packages.nix            | 12 ++++++-
+ 2 files changed, 31 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+index a510eedee4fd..bea3f6502f81 100644
+--- a/pkgs/development/python-modules/pytorch/default.nix
++++ b/pkgs/development/python-modules/pytorch/default.nix
+@@ -1,27 +1,34 @@
+-{ buildPythonPackage, fetchFromGitHub, lib, numpy, pyyaml, cffi, cmake,
+-  git, stdenv }:
++{ buildPythonPackage,
++  cudaSupport ? false, cudatoolkit ? null, cudnn ? null,
++  fetchFromGitHub, lib, numpy, pyyaml, cffi, cmake,
++  git, stdenv,
++  utillinux, which }:
++
++assert cudnn == null || cudatoolkit != null;
++assert !cudaSupport || cudatoolkit != null;
+ 
+ buildPythonPackage rec {
+-  version = "0.2.0";
++  version = "0.3.0";
+   pname = "pytorch";
+   name = "${pname}-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "pytorch";
+     repo   = "pytorch";
+-    rev    = "v${version}";
+-    sha256 = "1s3f46ga1f4lfrcj3lpvvhgkdr1pi8i2hjd9xj9qiz3a9vh2sj4n";
++    rev    = "af3964a8725236c78ce969b827fdeee1c5c54110";
++    fetchSubmodules = true;
++    sha256 = "0zbndardq3fpvxfa9qamkms0x7kxla4657lccrpyymydn97n888a";
+   };
+ 
+-  checkPhase = ''
+-    ${stdenv.shell} test/run_test.sh
+-  '';
++  preConfigure = lib.optionalString (cudnn != null) "export CUDNN_INCLUDE_DIR=${cudnn}/include";
+ 
+   buildInputs = [
+      cmake
+      git
+      numpy.blas
+-  ];
++     utillinux
++     which
++  ] ++ lib.optionals cudaSupport [cudatoolkit cudnn];
+ 
+   propagatedBuildInputs = [
+     cffi
+@@ -29,10 +36,12 @@ buildPythonPackage rec {
+     pyyaml
+   ];
+ 
+-  preConfigure = ''
+-    export NO_CUDA=1
++  checkPhase = ''
++    ${stdenv.shell} test/run_test.sh
+   '';
+ 
++  doCheck = false; # for some unknown reason doesn't detect cuda if run from builder user
++
+   meta = {
+     description = "Tensors and Dynamic neural networks in Python with strong GPU acceleration.";
+     homepage = http://pytorch.org/;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b1a8fca5c439..1df65a4faf4b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8469,7 +8469,17 @@ in {
+     };
+   };
+ 
+-  pytorch = callPackage ../development/python-modules/pytorch { };
++  pytorch = callPackage ../development/python-modules/pytorch {
++    cudaSupport = pkgs.config.cudaSupport or false;
++  };
++
++  pytorchWithCuda = self.pytorch.override {
++    cudaSupport = true;
++  };
++
++  pytorchWithoutCuda = self.pytorch.override {
++    cudaSupport = false;
++  };
+ 
+   python2-pythondialog = buildPythonPackage rec {
+     name = "python2-pythondialog-${version}";
