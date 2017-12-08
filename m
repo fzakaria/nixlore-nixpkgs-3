@@ -1,36 +1,38 @@
 From: "Tamas Herman" <tamas.herman@enuma.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] botocore: 1.7.43 -> 1.8.10
-Date: Fri, 08 Dec 2017 08:15:06 +0000
-Message-ID: <32441.patch.67a7b1e30922@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python27Packages.boto3: 1.4.7 -> 1.4.8
+Date: Fri, 08 Dec 2017 08:15:07 +0000
+Message-ID: <32441.patch.1fad19a7dd8a@nixpkgs.nixlore.dev>
 In-Reply-To: <32441@nixpkgs.nixlore.dev>
 References: <32441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32441/commits/67a7b1e309228066d822e810dcc85b875a9d5261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32441/commits/1fad19a7dd8a756d7ec79ee8c4f694bd5993009c
 X-GitHub-Login: onetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/botocore/default.nix | 4 ++--
+ pkgs/top-level/python-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index a7fe8620a8a8..fe3fe06f4e7a 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -12,11 +12,11 @@
- buildPythonPackage rec {
-   name = "${pname}-${version}";
-   pname = "botocore";
--  version = "1.7.43";
-+  version = "1.8.10";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2967ebf61877..96359f7ce30f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1993,13 +1993,13 @@ in {
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0wyyj7sk7dh9v7i1g5jc5maqdadvbs4khi7srz0095cywkjqpysc";
-+    sha256 = "16dznd0mxxs8imsl228vx5s9bz9v7ggajs496jy21n5a19cadkch";
-   };
+   boto3 = buildPythonPackage rec {
+     name = "boto3-${version}";
+-    version = "1.4.7";
++    version = "1.4.8";
  
-   propagatedBuildInputs = [
+     src = pkgs.fetchFromGitHub {
+       owner = "boto";
+       repo  = "boto3";
+       rev   = version;
+-      sha256 = "0ca08xkkx6py08gqgn1aci9pklidwivxbvpwjv7623jr21avakdi";
++      sha256 = "11ysd7a9l5y98q7b7az56phsj2m7w90abf4jabwrknp2c43sq9bi";
+     };
+ 
+     propagatedBuildInputs = [ self.botocore self.jmespath self.s3transfer ] ++
