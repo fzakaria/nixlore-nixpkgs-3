@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport meta fixes from #32365 to 17.099
-Date: Fri, 08 Dec 2017 11:53:27 +0000
-Message-ID: <32448.c350245914@nixpkgs.nixlore.dev>
-In-Reply-To: <32448@nixpkgs.nixlore.dev>
-References: <32448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Erlang CVE-2017-1000385 erlangR{18,19,20}
+Date: Fri, 08 Dec 2017 11:54:01 +0000
+Message-ID: <32443.c350246014@nixpkgs.nixlore.dev>
+In-Reply-To: <32443@nixpkgs.nixlore.dev>
+References: <32443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32448#issuecomment-350245914
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32443#issuecomment-350246014
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat
+Can you drop the R17 commit, then we should be able to merge it.
