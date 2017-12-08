@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fftw: 3.3.6-pl1 -> 3.3.7
-Date: Fri, 08 Dec 2017 21:46:24 +0000
-Message-ID: <32476.c350380189@nixpkgs.nixlore.dev>
-In-Reply-To: <32476@nixpkgs.nixlore.dev>
-References: <32476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd, ldc, dub: Inherit buildInput and meta from build derivation
+Date: Fri, 08 Dec 2017 21:46:55 +0000
+Message-ID: <32481.c350380276@nixpkgs.nixlore.dev>
+In-Reply-To: <32481@nixpkgs.nixlore.dev>
+References: <32481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32476#issuecomment-350380189
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32481#issuecomment-350380276
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg is two things: 1. it runs builds (by request, ie: `@grahamcofborg build foobar` will have it build foobar and report the results.) the second is it automatically runs eval checks ... but I was a dinkus and accidentally ran a beta version which marked all your PRs as broken :) `eval` can / does run on every PR ,regardless of mass rebuild status.
+Yes, that's why I forced a new eval.
