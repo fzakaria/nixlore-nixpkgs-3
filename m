@@ -1,17 +1,28 @@
-From: "orbekk" <orbekk@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Shiny Server package, module and test
-Date: Fri, 08 Dec 2017 01:16:20 +0000
-Message-ID: <31872.c350143698@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2017 01:20:12 +0000
+Message-ID: <31872.r82045271@nixpkgs.nixlore.dev>
 In-Reply-To: <31872@nixpkgs.nixlore.dev>
 References: <31872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31872#issuecomment-350143698
-X-GitHub-Login: orbekk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31872#pullrequestreview-82045271
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test shiny-server
+Success for system: x86_64-linux
 
-I rebased onto master, and the test succeeded locally.
+```
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 24.38s
+cleaning up
+killing machine (pid 149)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-shiny-server.drv-0/vde1.ctl': Directory not empty
+/nix/store/2wzq2d8qmcs1ji2ywiin88059drqx30s-vm-test-run-shiny-server
+```
