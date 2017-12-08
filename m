@@ -1,77 +1,38 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/tests/riak.nix fails on master, 17.09 & 17.03
-Date: Fri, 08 Dec 2017 15:45:05 +0000
-Message-ID: <32453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Erlang cleanup (remove R17, R16 cleanup, updated couchdb to R19)
+Date: Fri, 08 Dec 2017 15:45:32 +0000
+Message-ID: <32454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32454
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+This is mostly a followup to #32443.
 
-During preperations for a PR (#32454) that touches riak and erlang I was trying to ensure that my changes aren't breaking riak. 
+- While removing `erlangR16` in 2b7204307915c729b999dba2716e31d5b3df98cd the `R16.nix` file remained in the repository. This PR contains a commit that removes the file.
+- I switched the last user of `erlangR17` (`couchdb`) to `erlangR19` which is the latest supported version according to the `couchdb` documentation.
+- `erlang17` has been removed.
+- The `erlang_basho_R16B02` derivation was updated to the latest available version. Since there are users of that package (`riak`, `riak-cc`, …) that is probably appropriate despite it being marked as `insecure`.
+  - The `version` attribute of the derivation was updated so that the derived name of the package reflects the used patch version.
 
-I started executing the `nixos/tests/riak.nix` tests on unstable (master & latest channel), 17.09 and 17.03 which all failed to execute.
+###### Things done
 
-Before doing further investigations I decided to post this here. Maybe one of the riak maintainers/contributors (@cstrahan @mdaiter) has a clue why they are failing.
-
-The output from the tests is almost the same between all versions. They all complain about the config format being invalid. 
-
-17.03 log:
-```
-master# 15:11:20.799 [error] Error parsing /etc/riak/advanced.config, incorrect format: []
-[…]
-master# Error generating config with cuttlefish
-master#   run `riak config generate -l debug` for more information.
-^E^Emaster: exit status 0
-master: must succeed: riak ping 2>&1
-master: exit status 1
-master: output: Node 'riak@127.0.0.1' not responding to pings.
-error: command `riak ping 2>&1' did not succeed (exit code 1)
-command `riak ping 2>&1' did not succeed (exit code 1)
-cleaning up
-killing master (pid 29551)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-riak.drv-0/vde1.ctl': Directory not empty
-builder for ‘/nix/store/17czxqasss6haz9zzvzwppww2a7ajads-vm-test-run-riak.drv’ failed with exit code 255
-error: build of ‘/nix/store/17czxqasss6haz9zzvzwppww2a7ajads-vm-test-run-riak.drv’ failed
-```
-
-17.09 log:
-```
-master# 15:24:07.181 [error] Error parsing /etc/riak/advanced.config, incorrect format: []
-master# Error generating config with cuttlefish
-master#   run `riak config generate -l debug` for more information.
-```
-
-same for master…
-
-### Steps to reproduce
-
-```sh
-for branch in channels/nixos-unstable channels/nixos-17.09 channels/nixos-17.03; do
-  git checkout $branch
-  nix-build -I nixpkgs=. nixos/tests/riak.nx
-done
-```
-
-
-## Technical details
-
-
-Probably unrelated but the host used to run `nix-build` (for the tests) provides the following details:
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.61, NixOS, 18.03pre121925.3eccd0b11d1 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-18.03pre121925.3eccd0b11d1"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - [X] `nixos/tests/couchdb.nix` succeeds
+  - [ ] `nixos/tests/riak.nix` failed, also failed on latest unstable channel, 17.09 and 17.03, … see #32453
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32453
+GitHub: https://github.com/NixOS/nixpkgs/pull/32454
+base-commit: 0e58684c41bdc7acab4fa9f9015389b55c2d43f5
