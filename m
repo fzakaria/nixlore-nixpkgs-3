@@ -1,32 +1,23 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build wineWow by default
-Date: Fri, 08 Dec 2017 04:17:33 +0000
-Message-ID: <32435@nixpkgs.nixlore.dev>
+Subject: Re: Add Intel Parallel Studio stdenv
+Date: Fri, 08 Dec 2017 04:30:20 +0000
+Message-ID: <32434.c350169428@nixpkgs.nixlore.dev>
+In-Reply-To: <32434@nixpkgs.nixlore.dev>
+References: <32434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32434#issuecomment-350169428
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
+By default, packages are nonfree, unless specified otherwise. However, to avoid confusion, nonfree packages are typically explicitly marked as such, via `meta.license = stdenv.lib.licenses.unfree;`.
 
-```
-$ nix-shell -p wine --run 'env WINEARCH=win64 WINEPREFIX=$(mktemp -d) wine /dev/null'
-wine: WINEARCH set to win64 but '/run/user/1000/tmp.rCVRFbzbyt' is a 32-bit installation.
-```
+> Would that get enforced correctly for users who try to use a parallel studio stdenv but have allowUnfree = false?
 
-## Technical details
+Yes, they will have to toggle the flag to proceed.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.3, NixOS, 18.03pre121925.3eccd0b11d1 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"overlay, nixos-18.03pre121925.3eccd0b11d1"`
- - channels(chronos): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+> I'm guessing this could be exposed as iccStdenv?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32435
+I think so, however this name doesn't reflect that it's a function that returns the actual `iccStdenv` when given the license as input.
