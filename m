@@ -1,50 +1,77 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-sdk: 177.0.0 -> 182.0.0
-Date: Fri, 08 Dec 2017 15:27:13 +0000
-Message-ID: <32452.patch.f77694148012@nixpkgs.nixlore.dev>
-In-Reply-To: <32452@nixpkgs.nixlore.dev>
-References: <32452@nixpkgs.nixlore.dev>
+Subject: nixos/tests/riak.nix fails on master, 17.09 & 17.03
+Date: Fri, 08 Dec 2017 15:45:05 +0000
+Message-ID: <32453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32452/commits/f776941480125661fe73592ba15471faf746b734
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32453
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/google-cloud-sdk/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index 6dec65892b0f..4588a6f7fb43 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -19,23 +19,23 @@ let
-   sources = name: system: {
-     i686-linux = {
-       url = "${baseUrl}/${name}-linux-x86.tar.gz";
--      sha256 = "0aq938s1w9mzj60avmcc68kgll54pl7635vl2mi89f6r56n0xslp";
-+      sha256 = "127f98a25293d537d5a64d0df559d4053e6a8c77bbdc13566896ff7e6c2ceede";
-     };
- 
-     x86_64-darwin = {
-       url = "${baseUrl}/${name}-darwin-x86_64.tar.gz";
--      sha256 = "13k2i1svry9q800s1jgf8jss0rzfxwk6qci3hsy1wrb9b2mwlz5g";
-+      sha256 = "7b0f037db60b6ebde89afd80ba7c96f036637dd5cba77201952d1137801d5060";
-     };
- 
-     x86_64-linux = {
-       url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
--      sha256 = "1kvaz8p1iflsi85wwi7lb6km6frj70xsricyz1ah0sw3q71zyqmc";
-+      sha256 = "3cae8a7b021f3c9eaab6c0b59a1301eb7cda3a422e645b3b0c6ccfe89b1e0332";
-     };
-   }.${system};
- 
- in stdenv.mkDerivation rec {
-   name = "google-cloud-sdk-${version}";
--  version = "177.0.0";
-+  version = "182.0.0";
- 
-   src = fetchurl (sources name stdenv.system);
- 
+During preperations for a PR (#32454) that touches riak and erlang I was trying to ensure that my changes aren't breaking riak. 
+
+I started executing the `nixos/tests/riak.nix` tests on unstable (master & latest channel), 17.09 and 17.03 which all failed to execute.
+
+Before doing further investigations I decided to post this here. Maybe one of the riak maintainers/contributors (@cstrahan @mdaiter) has a clue why they are failing.
+
+The output from the tests is almost the same between all versions. They all complain about the config format being invalid. 
+
+17.03 log:
+```
+master# 15:11:20.799 [error] Error parsing /etc/riak/advanced.config, incorrect format: []
+[…]
+master# Error generating config with cuttlefish
+master#   run `riak config generate -l debug` for more information.
+^E^Emaster: exit status 0
+master: must succeed: riak ping 2>&1
+master: exit status 1
+master: output: Node 'riak@127.0.0.1' not responding to pings.
+error: command `riak ping 2>&1' did not succeed (exit code 1)
+command `riak ping 2>&1' did not succeed (exit code 1)
+cleaning up
+killing master (pid 29551)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/tmp/nix-build-vm-test-run-riak.drv-0/vde1.ctl': Directory not empty
+builder for ‘/nix/store/17czxqasss6haz9zzvzwppww2a7ajads-vm-test-run-riak.drv’ failed with exit code 255
+error: build of ‘/nix/store/17czxqasss6haz9zzvzwppww2a7ajads-vm-test-run-riak.drv’ failed
+```
+
+17.09 log:
+```
+master# 15:24:07.181 [error] Error parsing /etc/riak/advanced.config, incorrect format: []
+master# Error generating config with cuttlefish
+master#   run `riak config generate -l debug` for more information.
+```
+
+same for master…
+
+### Steps to reproduce
+
+```sh
+for branch in channels/nixos-unstable channels/nixos-17.09 channels/nixos-17.03; do
+  git checkout $branch
+  nix-build -I nixpkgs=. nixos/tests/riak.nx
+done
+```
+
+
+## Technical details
+
+
+Probably unrelated but the host used to run `nix-build` (for the tests) provides the following details:
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.61, NixOS, 18.03pre121925.3eccd0b11d1 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-18.03pre121925.3eccd0b11d1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32453
