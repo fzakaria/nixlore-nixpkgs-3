@@ -1,15 +1,28 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sysdig crashes with segmentation fault
-Date: Fri, 08 Dec 2017 21:41:52 +0000
-Message-ID: <32485.c350379283@nixpkgs.nixlore.dev>
-In-Reply-To: <32485@nixpkgs.nixlore.dev>
-References: <32485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim-codefmt: init at 2017-03-04
+Date: Fri, 08 Dec 2017 21:41:56 +0000
+Message-ID: <32336.r82281452@nixpkgs.nixlore.dev>
+In-Reply-To: <32336@nixpkgs.nixlore.dev>
+References: <32336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32485#issuecomment-350379283
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32336#pullrequestreview-82281452
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not crash for me. Make sure that you have enabled it with `programs.sysdig.enable = true;` in `configuration.nix` (and not in any other way).
+Success for system: x86_64-darwin
+
+```
+  /nix/store/as87h6b58iwbzjaz8f9gr21f51zzry3d-vimplugin-vim-codefmt-2017-03-04.drv
+these paths will be fetched (0.02 MiB download, 0.11 MiB unpacked):
+  /nix/store/h6s4zyy5mprw49z609lvc3y129wsgk7h-vim-codefmt-8bae55b
+copying path '/nix/store/h6s4zyy5mprw49z609lvc3y129wsgk7h-vim-codefmt-8bae55b' from 'https://cache.nixos.org'...
+building '/nix/store/as87h6b58iwbzjaz8f9gr21f51zzry3d-vimplugin-vim-codefmt-2017-03-04.drv' on 'ssh://mac1'...
+copying 1 paths...
+copying path '/nix/store/h6s4zyy5mprw49z609lvc3y129wsgk7h-vim-codefmt-8bae55b' to 'ssh://mac1'...
+copying 1 paths...
+copying path '/nix/store/hafdlzw08ppk1c1064xcg8jj45zsi5js-vimplugin-vim-codefmt-2017-03-04' from 'ssh://mac1'...
+/nix/store/hafdlzw08ppk1c1064xcg8jj45zsi5js-vimplugin-vim-codefmt-2017-03-04
+```
