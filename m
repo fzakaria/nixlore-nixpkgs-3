@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport meta fixes from #32365 to 17.099
-Date: Fri, 08 Dec 2017 12:02:40 +0000
-Message-ID: <32448.merged.1512734560@nixpkgs.nixlore.dev>
-In-Reply-To: <32448@nixpkgs.nixlore.dev>
-References: <32448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Erlang CVE-2017-1000385 erlangR{18,19,20}
+Date: Fri, 08 Dec 2017 12:05:23 +0000
+Message-ID: <32443.c350247958@nixpkgs.nixlore.dev>
+In-Reply-To: <32443@nixpkgs.nixlore.dev>
+References: <32443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32448
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32443#issuecomment-350247958
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.09 as c2d51a533fe58b503c3ce186434aa7487c807749.
+Thanks! Marked R17 as insecure in 7d85f1b0e22b85a908e27ed08177bd228bbafc2a and 42d437129ffe099b77ce670b6f0b61851b54fbbd.
