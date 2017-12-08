@@ -1,18 +1,15 @@
-From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Move fetchFromGitHub & friends to pkgs/build-support/
-Date: Fri, 08 Dec 2017 07:59:13 +0000
-Message-ID: <32440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.setuptools: make compatible with hasPythonModule
+Date: Fri, 08 Dec 2017 08:02:12 +0000
+Message-ID: <32432.c350198963@nixpkgs.nixlore.dev>
+In-Reply-To: <32432@nixpkgs.nixlore.dev>
+References: <32432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32440
-X-GitHub-Login: LisannaAtHome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32432#issuecomment-350198963
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-fetchFromGitHub, fetchFromBitbucket, fetchFromSavannah, fetchFromGitLab, and fetchFromRepoOrCz are currently implemented directly in all-packages.nix, which is a bit messy.  It would be better for them to exist where the rest of the fetch* family of functions live, in pkgs/build-support.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/32440
+Thanks. Pushed 859dc02fa3f  to staging.
