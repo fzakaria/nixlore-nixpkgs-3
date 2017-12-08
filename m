@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd, ldc, dub: Inherit buildInput and meta from build derivation
-Date: Fri, 08 Dec 2017 21:37:44 +0000
-Message-ID: <32481.c350378434@nixpkgs.nixlore.dev>
-In-Reply-To: <32481@nixpkgs.nixlore.dev>
-References: <32481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ed: fix docs location. Fixes #32150. Supersedes #32315.
+Date: Fri, 08 Dec 2017 21:38:08 +0000
+Message-ID: <32322.c350378528@nixpkgs.nixlore.dev>
+In-Reply-To: <32322@nixpkgs.nixlore.dev>
+References: <32322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32481#issuecomment-350378434
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32322#issuecomment-350378528
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+#32489 fixes cross `ed`.
