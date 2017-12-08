@@ -1,31 +1,22 @@
-From: "Dmitry Vyal" <dmitryvyal@gmail.com>
+From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pytorch tests reenabled if compiling without cuda
-Date: Fri, 08 Dec 2017 07:32:49 +0000
-Message-ID: <32438.patch.f1e165594363@nixpkgs.nixlore.dev>
-In-Reply-To: <32438@nixpkgs.nixlore.dev>
-References: <32438@nixpkgs.nixlore.dev>
+Subject: Document fetchFromGitHub & friends
+Date: Fri, 08 Dec 2017 07:39:53 +0000
+Message-ID: <32439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32438/commits/f1e1655943638dddb825a4e4f4f34044dfd90fef
-X-GitHub-Login: akamaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32439
+X-GitHub-Login: LisannaAtHome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytorch/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index bea3f6502f81..1439f8e22cb6 100644
---- a/pkgs/development/python-modules/pytorch/default.nix
-+++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     ${stdenv.shell} test/run_test.sh
-   '';
- 
--  doCheck = false; # for some unknown reason doesn't detect cuda if run from builder user
-+  doCheck = !cudaSupport; # for some unknown reason doesn't detect cuda if run from builder user
- 
-   meta = {
-     description = "Tensors and Dynamic neural networks in Python with strong GPU acceleration.";
+The nixpkgs fetchFromGitHub is not documented in the nixpkgs manual, despite being a pretty important function.  The manual only contains indirect references to it in unrelated examples.
+
+Friends of this function like fetchzip are also lacking documentation in the manual.
+
+Fetching sources for building is probably one of the most important things you can do in Nix, so I feel like these functions should have a sizable chunk of the manual dedicated to them.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32439
