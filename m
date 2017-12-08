@@ -1,17 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Erlang CVE-2017-1000385 erlangR{18,19,20}
-Date: Fri, 08 Dec 2017 11:34:31 +0000
-Message-ID: <32443.c350242678@nixpkgs.nixlore.dev>
-In-Reply-To: <32443@nixpkgs.nixlore.dev>
-References: <32443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Backport meta fixes from #32365 to 17.099
+Date: Fri, 08 Dec 2017 11:53:16 +0000
+Message-ID: <32448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32443#issuecomment-350242678
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32448
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So apparently `couchdb` still depends on R17. According to their documentation (for the version that we ship in unstable) it is fine with <=R19: http://docs.couchdb.org/en/2.1.1/install/unix.html#dependencies
+###### Motivation for this change
 
-I could probably just bump that as well... It seems to move out of scope for this PR tho..
+Cleaning up the definitely-broken meta.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32448
+base-commit: 68a8b335c860fe72a8b401a7d40cba147fa0ac2b
