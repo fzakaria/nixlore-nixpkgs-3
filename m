@@ -1,22 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildkite: allow configuration and actual use of agent-specific hooks
-Date: Fri, 08 Dec 2017 17:32:10 +0000
-Message-ID: <32387.rc155831244@nixpkgs.nixlore.dev>
-In-Reply-To: <32387.patch.b4087cb38891@nixpkgs.nixlore.dev>
-References: <32387@nixpkgs.nixlore.dev> <32387.patch.b4087cb38891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revive multiple outputs for Haskell packages.
+Date: Fri, 08 Dec 2017 17:49:25 +0000
+Message-ID: <32112.c350327295@nixpkgs.nixlore.dev>
+In-Reply-To: <32112@nixpkgs.nixlore.dev>
+References: <32112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32387#discussion_r155831244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32112#issuecomment-350327295
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-> @@ -31,6 +31,14 @@ in
->          '';
->        };
->  
-> +      hooks-path = mkOption {
-
-NixOS options are camelCase
+@nc6 I'll give this another try
