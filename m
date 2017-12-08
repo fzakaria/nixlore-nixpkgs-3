@@ -1,30 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "orbekk" <orbekk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] initial NixOS module for LIRC
-Date: Fri, 08 Dec 2017 09:49:40 +0000
-Message-ID: <32045.rc155738401@nixpkgs.nixlore.dev>
-In-Reply-To: <32045.patch.533efd0cfd4a@nixpkgs.nixlore.dev>
-References: <32045@nixpkgs.nixlore.dev> <32045.patch.533efd0cfd4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Shiny Server package, module and test
+Date: Fri, 08 Dec 2017 13:50:49 +0000
+Message-ID: <31872.rc155781488@nixpkgs.nixlore.dev>
+In-Reply-To: <31872.rc155687185@nixpkgs.nixlore.dev>
+References: <31872@nixpkgs.nixlore.dev> <31872.rc155687185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32045#discussion_r155738401
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31872#discussion_r155781488
+X-GitHub-Login: orbekk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/lirc.nix b/nixos/modules/services/hardware/lirc.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/nixos/modules/services/web-apps/shiny-server.nix b/nixos/modules/services/web-apps/shiny-server.nix
+> @@ -0,0 +1,129 @@
 > [...]
-> +
-> +    system.activationScripts.lirc = ''
-> +      if ! [ -d /run/lirc ]; then
-> +        umask 027
-> +        mkdir -p /run/lirc
-> +        chown lirc:lirc /run/lirc
-> +      fi
-> +    '';
+> +    run_as ${cfg.user};
+> +    server {
+> +      listen ${toString cfg.port};
+> +      location / {
+> +        site_dir ${cfg.siteDir};
+> +        log_dir ${cfg.logDir};
+> +        bookmark_state_dir ${cfg.stateDir};
+> +        directory_index ${boolToString cfg.directoryIndex};
 
-There are a few things here:
-
-1. the mkdir/chown lines can be combined using ```install``` instead, *but*
-2. it's superfluous as the /run/lirc directory will be automatically created by the ListenStream bit on your socket configuration ref man systemd.socket.
+Some, but I have a hard time imagining when they would be useful. Added another config variable to inject more options.
