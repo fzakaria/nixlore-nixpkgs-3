@@ -1,39 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Erlang CVE-2017-1000385 erlangR{18,19,20}
-Date: Fri, 08 Dec 2017 09:46:43 +0000
-Message-ID: <32443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] erlangR20: 20.1 -> 20.1.7 (fixes CVE-2017-1000385)
+Date: Fri, 08 Dec 2017 09:46:44 +0000
+Message-ID: <32443.patch.175f2e147f95@nixpkgs.nixlore.dev>
+In-Reply-To: <32443@nixpkgs.nixlore.dev>
+References: <32443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32443/commits/175f2e147f95214731b26733aea20461b12ca3bc
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closing  CVE-2017-1000385 in erlangR{18,19,20}.
-
-We are also carrying versions of R16, R16-basho & R17 around that are no longer receiving any kinds of updates as far as I can tell.
-
-It should be considered to remove those or at least mark them as unsupported (`meta.broken = true`, …).
-
-CC maintainers: @the-kenny @sjmackenzie @couchemar @gleber
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/erlang/R20.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32443
-base-commit: 695027f61c702ea0de6baa3122b282d672fede09
+diff --git a/pkgs/development/interpreters/erlang/R20.nix b/pkgs/development/interpreters/erlang/R20.nix
+index cf94a8800f9c..866a38e25759 100644
+--- a/pkgs/development/interpreters/erlang/R20.nix
++++ b/pkgs/development/interpreters/erlang/R20.nix
+@@ -1,8 +1,8 @@
+ { mkDerivation, fetchurl }:
+ 
+ mkDerivation rec {
+-  version = "20.1";
+-  sha256 = "13f53lzgq2himg9kax41f66rzv5pjfrb1ln8b54yv9spkqx2hqqi";
++  version = "20.1.7";
++  sha256 = "0sbxl10d76bm7awxb9s07l9815jiwfg78bps07xj2ircxdr08pls";
+ 
+   prePatch = ''
+     substituteInPlace configure.in --replace '`sw_vers -productVersion`' '10.10'
