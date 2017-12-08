@@ -1,27 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puredata: 0.47-1 -> 0.48-0
-Date: Fri, 08 Dec 2017 20:14:33 +0000
-Message-ID: <32467.rc155866074@nixpkgs.nixlore.dev>
-In-Reply-To: <32467.patch.3aab3198f8df@nixpkgs.nixlore.dev>
-References: <32467@nixpkgs.nixlore.dev> <32467.patch.3aab3198f8df@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aubio: 0.4.5 -> 0.4.6
+Date: Fri, 08 Dec 2017 20:15:23 +0000
+Message-ID: <32473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32467#discussion_r155866074
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32473
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/puredata/default.nix b/pkgs/applications/audio/puredata/default.nix
-> @@ -1,30 +1,31 @@
-> [...]
-> -  patchPhase = ''
-> -    rm portaudio/configure.in
-> -  '';
-> -
->    nativeBuildInputs = [ autoreconfHook gettext makeWrapper ];
->  
-> -  buildInputs = [ alsaLib libjack2 ];
-> +  buildInputs = [ alsaLib libjack2 fftwSinglePrec];
+###### Motivation for this change
 
-Why not `fftw`? If `fftwSinglePrec` is preferred, this should be specified in `all-packages.nix` with `fftw = fftwSinglePrec`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32473
+base-commit: 6ee9df6b316952d3623aa3ac59d7b32c37cd7375
