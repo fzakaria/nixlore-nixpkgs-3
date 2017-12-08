@@ -1,38 +1,60 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Erlang cleanup (remove R17, R16 cleanup, updated couchdb to R19)
-Date: Fri, 08 Dec 2017 15:45:32 +0000
-Message-ID: <32454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] erlang: removed R16.nix, was a leftover from #32443
+Date: Fri, 08 Dec 2017 15:45:33 +0000
+Message-ID: <32454.patch.b8b4d7ebf2ea@nixpkgs.nixlore.dev>
+In-Reply-To: <32454@nixpkgs.nixlore.dev>
+References: <32454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32454/commits/b8b4d7ebf2eaef7dcf092ea119826f3f357a165b
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is mostly a followup to #32443.
-
-- While removing `erlangR16` in 2b7204307915c729b999dba2716e31d5b3df98cd the `R16.nix` file remained in the repository. This PR contains a commit that removes the file.
-- I switched the last user of `erlangR17` (`couchdb`) to `erlangR19` which is the latest supported version according to the `couchdb` documentation.
-- `erlang17` has been removed.
-- The `erlang_basho_R16B02` derivation was updated to the latest available version. Since there are users of that package (`riak`, `riak-cc`, …) that is probably appropriate despite it being marked as `insecure`.
-  - The `version` attribute of the derivation was updated so that the derived name of the package reflects the used patch version.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - [X] `nixos/tests/couchdb.nix` succeeds
-  - [ ] `nixos/tests/riak.nix` failed, also failed on latest unstable channel, 17.09 and 17.03, … see #32453
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/32454
-base-commit: 0e58684c41bdc7acab4fa9f9015389b55c2d43f5
+ pkgs/development/interpreters/erlang/R16.nix | 35 --------------------
+ 1 file changed, 35 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/erlang/R16.nix
+
+diff --git a/pkgs/development/interpreters/erlang/R16.nix b/pkgs/development/interpreters/erlang/R16.nix
+deleted file mode 100644
+index 123d813fc77a..000000000000
+--- a/pkgs/development/interpreters/erlang/R16.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ mkDerivation, fetchurl }:
+-
+-mkDerivation rec {
+-  version = "16B03-1";
+-
+-  src = fetchurl {
+-    url = "http://www.erlang.org/download/otp_src_R${version}.tar.gz";
+-    sha256 = "1rvyfh22g1fir1i4xn7v2md868wcmhajwhfsq97v7kn5kd2m7khp";
+-  };
+-
+-  prePatch = ''
+-    sed -i "s@/bin/rm@rm@" lib/odbc/configure erts/configure
+-  '';
+-
+-  preConfigure = ''
+-    export HOME=$PWD/../
+-    sed -e s@/bin/pwd@pwd@g -i otp_build
+-  '';
+-
+-  # Do not install docs, instead use prebuilt versions.
+-  installTargets = "install";
+-  postInstall = let
+-    manpages = fetchurl {
+-      url = "http://www.erlang.org/download/otp_doc_man_R${version}.tar.gz";
+-      sha256 = "17f3k5j17rdsah18gywjngip6cbfgp6nb9di6il4pahmf9yvqc8g";
+-    };
+-  in ''
+-    tar xf "${manpages}" -C "$out/lib/erlang"
+-    for i in "$out"/lib/erlang/man/man[0-9]/*.[0-9]; do
+-      prefix="''${i%/*}"
+-      ensureDir "$out/share/man/''${prefix##*/}"
+-      ln -s "$i" "$out/share/man/''${prefix##*/}/''${i##*/}erl"
+-    done
+-  '';
+-}
