@@ -1,15 +1,28 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fzf: 0.17.1 ->0.17.3
-Date: Fri, 08 Dec 2017 23:02:49 +0000
-Message-ID: <32482.c350393938@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2017 23:03:30 +0000
+Message-ID: <32482.r82296862@nixpkgs.nixlore.dev>
 In-Reply-To: <32482@nixpkgs.nixlore.dev>
 References: <32482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32482#issuecomment-350393938
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32482#pullrequestreview-82296862
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build fzf
+Success for system: x86_64-darwin
+
+```
+copying path '/nix/store/139m0bb46i5wa02g85bz8qqw931d33yv-crypto-e1a4589' to 'ssh://mac1'...
+copying path '/nix/store/vyxwqdxpc4hcqk9im7adyhfc8yhwahc3-govers-20150109-3b5f175-bin' to 'ssh://mac1'...
+copying path '/nix/store/nw94wyz4qcw5d1mvhk61r66r75spbrzz-go-isatty-66b8e73' to 'ssh://mac1'...
+copying path '/nix/store/hzh0zlc9775mj8izvxpy9rjjxh8aa3l3-govers-20150109-3b5f175' to 'ssh://mac1'...
+copying path '/nix/store/l6fh12fykdzj3qj7nbvl6ws5vkblvprn-parallel-20171022' to 'ssh://mac1'...
+copying 3 paths...
+copying path '/nix/store/ggc6yqbdp3pn6ag7lnglbrlc813ys59c-fzf-0.17.3-man' from 'ssh://mac1'...
+copying path '/nix/store/ipkjhlsa47j1m8ls1nn4pir7rgyx85qv-fzf-0.17.3-bin' from 'ssh://mac1'...
+copying path '/nix/store/4fyq60na1i853l8h0i4h625i2waasgp6-fzf-0.17.3' from 'ssh://mac1'...
+/nix/store/ipkjhlsa47j1m8ls1nn4pir7rgyx85qv-fzf-0.17.3-bin
+```
