@@ -1,31 +1,37 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sord: add pcre
-Date: Fri, 08 Dec 2017 21:15:31 +0000
-Message-ID: <32479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sord: add pcre
+Date: Fri, 08 Dec 2017 21:15:32 +0000
+Message-ID: <32479.patch.7cb98a83246d@nixpkgs.nixlore.dev>
+In-Reply-To: <32479@nixpkgs.nixlore.dev>
+References: <32479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32479/commits/7cb98a83246dc0541a60b1f18ff196505e18dca6
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/sord/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32479
-base-commit: 081de6180b490a356f36002cbc1a19bc460adda7
+diff --git a/pkgs/development/libraries/sord/default.nix b/pkgs/development/libraries/sord/default.nix
+index 57f81aa4613e..995ac631580d 100644
+--- a/pkgs/development/libraries/sord/default.nix
++++ b/pkgs/development/libraries/sord/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, python, serd }:
++{ stdenv, fetchurl, pkgconfig, python, serd, pcre }:
+ 
+ stdenv.mkDerivation rec {
+   name = "sord-${version}";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ python serd ];
++  buildInputs = [ python serd pcre ];
+ 
+   configurePhase = "${python.interpreter} waf configure --prefix=$out";
+ 
