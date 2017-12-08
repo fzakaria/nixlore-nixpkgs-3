@@ -1,17 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 30
-Date: Fri, 08 Dec 2017 21:48:21 +0000
-Message-ID: <32459.c350380570@nixpkgs.nixlore.dev>
-In-Reply-To: <32459@nixpkgs.nixlore.dev>
-References: <32459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd, ldc, dub: Inherit buildInput and meta from build derivation
+Date: Fri, 08 Dec 2017 21:53:31 +0000
+Message-ID: <32481.c350381630@nixpkgs.nixlore.dev>
+In-Reply-To: <32481@nixpkgs.nixlore.dev>
+References: <32481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32459#issuecomment-350380570
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32481#issuecomment-350381630
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Permanent CC's: @NixOS/security-notifications, @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg, @nh2, @LnL7 
-
-@ckauhaus could you edit the Permanent CC's from the previous kind of roundups into the issue template? I guess with some explanation how to get added/removed…
+That seemed to have started it but now it already failed with _Failed to enumerate outputs of master_ no?
+Don't know how to get details of that though.
