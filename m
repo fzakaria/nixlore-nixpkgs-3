@@ -1,19 +1,31 @@
-From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Intel Parallel Studio stdenv
-Date: Fri, 08 Dec 2017 16:24:46 +0000
-Message-ID: <32434.c350305917@nixpkgs.nixlore.dev>
-In-Reply-To: <32434@nixpkgs.nixlore.dev>
-References: <32434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.rdflib: 4.1.2 -> 4.2.2
+Date: Fri, 08 Dec 2017 16:27:31 +0000
+Message-ID: <32455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32434#issuecomment-350305917
-X-GitHub-Login: LisannaAtHome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32455
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that's even better! Looking at their code, it looks like they depend on it already being installed somewhere (https://github.com/BlueBrain/bbp-nixpkgs/blob/e4549bea9fddc95e77de144b7c0bdee92e5b1f90/proprietary/icc-native/default.nix#L7), so one change we'll need to make is to make it run the actual installer to produce an install in the /nix store so the expression can be free of impurities.
+###### Motivation for this change
 
-@yegortimoshenko do you have any ideas on what might be a better name than iccStdenv?  Maybe iccStdenvInstaller?
+###### Things done
 
-I'll try to hack on this this weekend, since I have some projects that I want to be able to build with icc.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32455
+base-commit: ade98dc442ea78e9783d5e26954e64ec4a1b2c94
