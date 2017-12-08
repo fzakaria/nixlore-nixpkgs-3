@@ -1,19 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ratox: 0.2.1 -> 0.4
-Date: Fri, 08 Dec 2017 09:54:27 +0000
-Message-ID: <32417.c350222094@nixpkgs.nixlore.dev>
-In-Reply-To: <32417@nixpkgs.nixlore.dev>
-References: <32417@nixpkgs.nixlore.dev>
+Subject: Re: rename mbpfan to macfan
+Date: Fri, 08 Dec 2017 10:30:43 +0000
+Message-ID: <32266.c350229915@nixpkgs.nixlore.dev>
+In-Reply-To: <32266@nixpkgs.nixlore.dev>
+References: <32266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32417#issuecomment-350222094
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32266#issuecomment-350229915
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe propagatedBuildInputs only apply to python packages.
+@yegortimoshenko i had problems with my macbook that it get's very hot and the fan doesn't go faster. so i looked for a solution.
 
-No, it works for plain mkDerivation too.
-You can check it by reverting those lines and compiling ratox.
-It will fail.
+So we can leave the name as is but improve the description to make the purpose a little bit more clear. I will propose a PR.
