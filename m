@@ -1,58 +1,31 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsynth: 0.3.9 -> 0.4.4
-Date: Fri, 08 Dec 2017 19:57:55 +0000
-Message-ID: <32468.patch.59782d8bff54@nixpkgs.nixlore.dev>
-In-Reply-To: <32468@nixpkgs.nixlore.dev>
-References: <32468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samplv1 0.8.4 -> 0.8.5
+Date: Fri, 08 Dec 2017 19:59:09 +0000
+Message-ID: <32469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32468/commits/59782d8bff548e1b7f9570c8d3c94dc32868fa44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32469
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qsynth/default.nix | 10 ++++++----
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/qsynth/default.nix b/pkgs/applications/audio/qsynth/default.nix
-index 49d9e80be117..3435e3ed1630 100644
---- a/pkgs/applications/audio/qsynth/default.nix
-+++ b/pkgs/applications/audio/qsynth/default.nix
-@@ -1,15 +1,17 @@
--{ stdenv, fetchurl, alsaLib, fluidsynth, libjack2, qt4 }:
-+{ stdenv, fetchurl, alsaLib, fluidsynth, libjack2, qtbase, qttools, qtx11extras, cmake, pkgconfig }:
- 
- stdenv.mkDerivation  rec {
-   name = "qsynth-${version}";
--  version = "0.3.9";
-+  version = "0.4.4";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/qsynth/${name}.tar.gz";
--    sha256 = "08kyn6cl755l9i1grzjx8yi3f8mgiz4gx0hgqad1n0d8yz85087b";
-+    sha256 = "0qhfnikx3xcllkvs60kj6vcf2rwwzh31y41qkk6kwfhzgd219y8f";
-   };
- 
--  buildInputs = [ alsaLib fluidsynth libjack2 qt4 ];
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+
-+  buildInputs = [ alsaLib fluidsynth libjack2 qtbase qttools qtx11extras ];
- 
-   meta = with stdenv.lib; {
-     description = "Fluidsynth GUI";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 301bcfd193d8..3c7f053b3a66 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16402,7 +16402,7 @@ with pkgs;
- 
-   qstopmotion = callPackage ../applications/video/qstopmotion { };
- 
--  qsynth = callPackage ../applications/audio/qsynth { };
-+  qsynth = libsForQt5.callPackage ../applications/audio/qsynth { };
- 
-   qtbitcointrader = callPackage ../applications/misc/qtbitcointrader { };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32469
+base-commit: 9c974bc20b937a6e4e4671f1ebf8595d3abdca39
