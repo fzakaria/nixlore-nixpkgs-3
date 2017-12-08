@@ -1,47 +1,34 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fd: 5.0.0 -> 6.0.0
-Date: Fri, 08 Dec 2017 21:15:52 +0000
-Message-ID: <32480.patch.a3c9ee31dee8@nixpkgs.nixlore.dev>
-In-Reply-To: <32480@nixpkgs.nixlore.dev>
-References: <32480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dmd, ldc, dub: Inherit buildInput and meta from build derivation
+Date: Fri, 08 Dec 2017 21:16:59 +0000
+Message-ID: <32481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32480/commits/a3c9ee31dee83ade0673f39af504c7a0b8af3c1c
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32481
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fd/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/fd/default.nix b/pkgs/tools/misc/fd/default.nix
-index 5ac5233c9165..18176ff370d3 100644
---- a/pkgs/tools/misc/fd/default.nix
-+++ b/pkgs/tools/misc/fd/default.nix
-@@ -2,16 +2,21 @@
- 
- rustPlatform.buildRustPackage rec {
-   name = "fd-${version}";
--  version = "5.0.0";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "sharkdp";
-     repo = "fd";
-     rev = "v${version}";
--    sha256 = "17y2fr3faaf32lv171ppkgi55v5zxq97jiilsgmjcn00rd9i6v0j";
-+    sha256 = "1pzb6ha9c89zq6nxx0zsyv24diix4z23p8lf7113bfili3as3k5q";
-   };
- 
--  cargoSha256 = "17f4plyj6mnz0d9f4ykgbmddsdp6c3f6q4kmgj406p49xsf0jjkc";
-+  cargoSha256 = "0y4svzv1y94baciiy08byhywwfshdfqn3nx0c4z23i7ashy8yhnf";
-+
-+  buildPhase = ''
-+    # do not pass --frozen
-+    cargo build --release
-+  '';
- 
-   preFixup = ''
-     mkdir -p "$out/man/man1"
+I think the builds on hydra for dmd, ldc and dub are not working on darwin anymore because of missing meta platforms information.
+So I added that and also thought the buildInput needed to be inherited too because the packages should come with those dependencies when installed.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ x NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32481
+base-commit: 081de6180b490a356f36002cbc1a19bc460adda7
