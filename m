@@ -1,62 +1,31 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] puredata: 0.47-1 -> 0.48-0
-Date: Fri, 08 Dec 2017 19:56:10 +0000
-Message-ID: <32467.patch.3aab3198f8df@nixpkgs.nixlore.dev>
-In-Reply-To: <32467@nixpkgs.nixlore.dev>
-References: <32467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qsynth: 0.3.9 -> 0.4.4
+Date: Fri, 08 Dec 2017 19:57:54 +0000
+Message-ID: <32468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32467/commits/3aab3198f8df42cb3ec39d33e58f4df59ca9d813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32468
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/puredata/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/puredata/default.nix b/pkgs/applications/audio/puredata/default.nix
-index daa017d1ccbd..73f50e45d3df 100644
---- a/pkgs/applications/audio/puredata/default.nix
-+++ b/pkgs/applications/audio/puredata/default.nix
-@@ -1,30 +1,31 @@
- { stdenv, fetchurl, autoreconfHook, gettext, makeWrapper
--, alsaLib, libjack2, tk
-+, alsaLib, libjack2, tk, fftw
- }:
- 
- stdenv.mkDerivation  rec {
-   name = "puredata-${version}";
--  version = "0.47-1";
-+  version = "0.48-0";
- 
-   src = fetchurl {
-     url = "http://msp.ucsd.edu/Software/pd-${version}.src.tar.gz";
--    sha256 = "0k5s949kqd7yw97h3m8z81bjz32bis9m4ih8df1z0ymipnafca67";
-+    sha256 = "0wy9kl2v00fl27x4mfzhbca415hpaisp6ls8a6mkl01qbw20krny";
-   };
- 
--  patchPhase = ''
--    rm portaudio/configure.in
--  '';
--
-   nativeBuildInputs = [ autoreconfHook gettext makeWrapper ];
- 
--  buildInputs = [ alsaLib libjack2 ];
-+  buildInputs = [ alsaLib libjack2 fftw ];
- 
-   configureFlags = ''
-     --enable-alsa
-     --enable-jack
-+    --enable-fftw
-     --disable-portaudio
-+
-   '';
- 
-+  # https://github.com/pure-data/pure-data/issues/188
-+  # --disable-oss
-+
-   postInstall = ''
-     wrapProgram $out/bin/pd --prefix PATH : ${tk}/bin
-   '';
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32468
+base-commit: 6ee9df6b316952d3623aa3ac59d7b32c37cd7375
