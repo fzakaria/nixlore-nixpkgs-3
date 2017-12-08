@@ -1,27 +1,32 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Pd plugins
-Date: Fri, 08 Dec 2017 23:10:59 +0000
-Message-ID: <32465.rc155896760@nixpkgs.nixlore.dev>
-In-Reply-To: <32465.rc155892207@nixpkgs.nixlore.dev>
-References: <32465@nixpkgs.nixlore.dev> <32465.rc155892207@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2017 23:12:33 +0000
+Message-ID: <32465.rc155896947@nixpkgs.nixlore.dev>
+In-Reply-To: <32465.rc155890899@nixpkgs.nixlore.dev>
+References: <32465@nixpkgs.nixlore.dev> <32465.rc155890899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32465#discussion_r155896760
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32465#discussion_r155896947
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pd-plugins/maxlib/default.nix b/pkgs/applications/audio/pd-plugins/maxlib/default.nix
-> @@ -1,28 +1,26 @@
+> diff --git a/pkgs/applications/audio/pd-plugins/timbreid/default.nix b/pkgs/applications/audio/pd-plugins/timbreid/default.nix
+> @@ -1,30 +1,45 @@
 > [...]
-> -    url = "mirror://sourceforge/project/pure-data/libraries/maxlib/${name}.tar.gz";
-> -    sha256 = "0vxl9s815dnay5r0067rxsfh8f6jbk61f0nxrydzjydfycza7p1w";
-> +  src = fetchFromGitHub {
-> +    owner = "electrickery";
-> +    repo = "pd-maxlib";
-> +    rev = "v${version}";
-> +    sha256 = "10w9qfgn26lj3zqjksf2r1wsjpf5xy4dx22jay9l6idy9q62mxsn";
->    };
+>    unpackPhase = ''
+> +    mkdir source
+> +    cd source
+>      unzip $src
+> -    mv timbreID-0.6.0-src/tID/* .
+> -    rm -rf timbreID-0.6.0-src/tID/
+> -    rm -rf timbreID-0.6.0-src/INSTALL.txt
+>    '';
 
-OK.
+without the unpackphase I get:
+```
+unpacking source archive /nix/store/lw38kd4a9j3bdhamr4ngr8apz46bww5z-timbreID-0.7.0-src.zip
+unpacker produced multiple directories
+builder for ‘/nix/store/gvgkzyjpr7dmzc2naa58nr7ivh3b7l3l-timbreid-0.7.0.drv’ failed with exit code 1
+```
