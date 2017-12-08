@@ -1,15 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "firefox-esr: 52.5.0esr -> 52.5.1esr"
-Date: Thu, 07 Dec 2017 23:48:22 +0000
-Message-ID: <32418.c350130071@nixpkgs.nixlore.dev>
-In-Reply-To: <32418@nixpkgs.nixlore.dev>
-References: <32418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-annex-metadata-gui: init at 0.2.0
+Date: Fri, 08 Dec 2017 00:16:52 +0000
+Message-ID: <32428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32418#issuecomment-350130071
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32428
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My hydra builds Firefox often (when I test mass rebuilding changes), and so far it (including `firefox-unwrapped`) had never started and then failed to build. I do not know why anyone would want to revert a Firefox update (except the upgrade to 57 because it breaks a lot of plugins, but `firefox-esr` is the fallback).
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32428
+base-commit: 90bcfc78c3fcf1439ac7951861cfa266d1c6da1f
