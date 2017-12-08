@@ -1,28 +1,34 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "firefox-esr: 52.5.0esr -> 52.5.1esr"
-Date: Fri, 08 Dec 2017 00:31:38 +0000
-Message-ID: <32418.c350136926@nixpkgs.nixlore.dev>
-In-Reply-To: <32418@nixpkgs.nixlore.dev>
-References: <32418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-annex-remote-rclone: 0.5 -> 0.6
+Date: Fri, 08 Dec 2017 00:52:51 +0000
+Message-ID: <32430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32418#issuecomment-350136926
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32430
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the last year
+###### Motivation for this change
+Tested with Google Drive.
 
-* I had missing sources twice (but I'm too lazy to check all the revisions now)
+###### Things done
 
-* bugs that made it unusable twice (I only cared about the first one, but still):
-  918f33110425c1a82234b8718ea22753b932d6f6 (previous update disabled alsa)
-  and e067d26f43c2b798db692e329afc074b79acf086 (some of the previous updates broke i686)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* I had it to surprisingly start failing to build with some of packages
-  overriden at least once (there's almost no way I can find that now, my
-  configs and nixpkgs are separate repositories and there're just too
-  many possible combinations).
+---
 
-I will start properly documenting all the failures from now on.
+ping @montag451
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32430
+base-commit: 90bcfc78c3fcf1439ac7951861cfa266d1c6da1f
