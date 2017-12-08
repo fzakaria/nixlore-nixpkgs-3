@@ -1,15 +1,19 @@
-From: "tristan0x" <tristan0x@users.noreply.github.com>
+From: "MrSorcus" <MrSorcus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enh/boost with numpy extension
-Date: Fri, 08 Dec 2017 07:14:09 +0000
-Message-ID: <32414.c350190989@nixpkgs.nixlore.dev>
-In-Reply-To: <32414@nixpkgs.nixlore.dev>
-References: <32414@nixpkgs.nixlore.dev>
+Subject: Re: Possible to exclude some package from environment.systemPackages?
+Date: Fri, 08 Dec 2017 07:22:13 +0000
+Message-ID: <32405.c350192278@nixpkgs.nixlore.dev>
+In-Reply-To: <32405@nixpkgs.nixlore.dev>
+References: <32405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32414#issuecomment-350190989
-X-GitHub-Login: tristan0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32405#issuecomment-350192278
+X-GitHub-Login: MrSorcus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I took your remarks into account, and took the liberty to squashes the changes.
+```
+[root@nixos_iso:~]# ls -lha /nix/store/ | grep "cifs"
+dr-xr-xr-x 1 root root     77 Jan  1  1970 dwf5l21li4cq9kr6sb2mp0wnbxwz08k5-cifs-utils-6.6
+```
+After build ISO with this nix config - https://gist.github.com/MrSorcus/bd445af65cb055fa7699ace40a541247
