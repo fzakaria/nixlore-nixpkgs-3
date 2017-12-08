@@ -1,37 +1,28 @@
-From: "georgewhewell" <georgerw@gmail.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: add aarch64 platform config
-Date: Fri, 08 Dec 2017 00:18:42 +0000
-Message-ID: <32429.patch.9c6ff4b03a50@nixpkgs.nixlore.dev>
-In-Reply-To: <32429@nixpkgs.nixlore.dev>
-References: <32429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "firefox-esr: 52.5.0esr -> 52.5.1esr"
+Date: Fri, 08 Dec 2017 00:31:38 +0000
+Message-ID: <32418.c350136926@nixpkgs.nixlore.dev>
+In-Reply-To: <32418@nixpkgs.nixlore.dev>
+References: <32418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32429/commits/9c6ff4b03a509dc0bad185c4cc848472ecfaf439
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32418#issuecomment-350136926
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/openblas/default.nix           | 8 ++++++++
- 1 file changed, 8 insertions(+)
+In the last year
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 7edc39c11f5c..82f51bffa8e8 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -20,6 +20,14 @@ let
-       USE_OPENMP = "1";
-     };
- 
-+    aarch64-linux = {
-+      BINARY = "64";
-+      TARGET = "ARMV8";
-+      DYNAMIC_ARCH = "1";
-+      CC = "gcc";
-+      USE_OPENMP = "1";
-+    };
-+
-     i686-linux = {
-       BINARY = "32";
-       TARGET = "P2";
+* I had missing sources twice (but I'm too lazy to check all the revisions now)
+
+* bugs that made it unusable twice (I only cared about the first one, but still):
+  918f33110425c1a82234b8718ea22753b932d6f6 (previous update disabled alsa)
+  and e067d26f43c2b798db692e329afc074b79acf086 (some of the previous updates broke i686)
+
+* I had it to surprisingly start failing to build with some of packages
+  overriden at least once (there's almost no way I can find that now, my
+  configs and nixpkgs are separate repositories and there're just too
+  many possible combinations).
+
+I will start properly documenting all the failures from now on.
