@@ -1,31 +1,33 @@
-From: "lierdakil" <lierdakil@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix on gentoo: uim and gtk+
-Date: Fri, 08 Dec 2017 22:55:53 +0000
-Message-ID: <32491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuplot: 5.2.1 -> 5.2.2
+Date: Fri, 08 Dec 2017 23:02:16 +0000
+Message-ID: <32492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32491
-X-GitHub-Login: lierdakil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32492
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry if it's the wrong place to ask this question, but I'm kinda stuck here.
+###### Motivation for this change
 
-So, I'm using `nix` on Gentoo Linux to manage part of my environment, and I'm running into a problem regarding UIM.
+Minor update.
 
-So, gtk+ installed by nix isn't aware of neither uim installed via portage globally, nor uim installed into nix profile. I would believe it boils down to `immodules`/`immodules.cache` not being updated (either properly or at all).
+###### Things done
 
-All the usual suspects, like
-```
-GTK_IM_MODULE=uim
-XMODIFIERS=@im=uim
-```
-are in place.
-
-I tried hacking my way around that, but had no luck at all. I mean, I can add path to `im-uim.so` into `immodules.cache` by hand, but I'd have to do that manually on every other update, which I obviously want to avoid. Automating that somehow proved to be too hard for me.
-
-Any advice is appreciated.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32491
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32492
+base-commit: 44a4118137306e323349feb46d29f05a1dd001df
