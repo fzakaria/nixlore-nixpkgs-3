@@ -1,31 +1,40 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Lv2 plugins
-Date: Fri, 08 Dec 2017 21:26:50 +0000
-Message-ID: <32487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] calf: 0.0.60 -> 0.90.0
+Date: Fri, 08 Dec 2017 21:26:51 +0000
+Message-ID: <32487.patch.2eb3471c2d5e@nixpkgs.nixlore.dev>
+In-Reply-To: <32487@nixpkgs.nixlore.dev>
+References: <32487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32487/commits/2eb3471c2d5e08362c1eb084293224e7972a7c23
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/calf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32487
-base-commit: 05f159b624f9013672af17e381fc1bc4edf82c18
+diff --git a/pkgs/applications/audio/calf/default.nix b/pkgs/applications/audio/calf/default.nix
+index 15fca59deee3..82c32903bd86 100644
+--- a/pkgs/applications/audio/calf/default.nix
++++ b/pkgs/applications/audio/calf/default.nix
+@@ -3,14 +3,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "calf-${version}";
+-  version = "0.0.60";
++  version = "0.90.0";
+ 
+   src = fetchurl {
+     url = "http://calf-studio-gear.org/files/${name}.tar.gz";
+-    sha256 = "019fwg00jv217a5r767z7szh7vdrarybac0pr2sk26xp81kibrx9";
++    sha256 = "0dijv2j7vlp76l10s4v8gbav26ibaqk8s24ci74vrc398xy00cib";
+   };
+ 
+-  buildInputs = [ 
++  buildInputs = [
+     cairo expat fftwSinglePrec fluidsynth glib gtk2 libjack2 ladspaH
+     libglade lv2 pkgconfig
+   ];
