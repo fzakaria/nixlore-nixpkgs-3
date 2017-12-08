@@ -1,34 +1,37 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "georgewhewell" <georgerw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openblas: add aarch64 platform config
-Date: Fri, 08 Dec 2017 00:18:41 +0000
-Message-ID: <32429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openblas: add aarch64 platform config
+Date: Fri, 08 Dec 2017 00:18:42 +0000
+Message-ID: <32429.patch.9c6ff4b03a50@nixpkgs.nixlore.dev>
+In-Reply-To: <32429@nixpkgs.nixlore.dev>
+References: <32429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32429/commits/9c6ff4b03a509dc0bad185c4cc848472ecfaf439
 X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-let openblas build on aarch64
-
-tests pass, but i haven't checked any further than that
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/openblas/default.nix           | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32429
-base-commit: 90bcfc78c3fcf1439ac7951861cfa266d1c6da1f
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 7edc39c11f5c..82f51bffa8e8 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -20,6 +20,14 @@ let
+       USE_OPENMP = "1";
+     };
+ 
++    aarch64-linux = {
++      BINARY = "64";
++      TARGET = "ARMV8";
++      DYNAMIC_ARCH = "1";
++      CC = "gcc";
++      USE_OPENMP = "1";
++    };
++
+     i686-linux = {
+       BINARY = "32";
+       TARGET = "P2";
