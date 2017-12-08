@@ -1,26 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ratox: 0.2.1 -> 0.4
-Date: Fri, 08 Dec 2017 15:24:13 +0000
-Message-ID: <32417.rc155801916@nixpkgs.nixlore.dev>
-In-Reply-To: <32417.rc155696518@nixpkgs.nixlore.dev>
-References: <32417@nixpkgs.nixlore.dev> <32417.rc155696518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: 177.0.0 -> 182.0.0
+Date: Fri, 08 Dec 2017 15:27:12 +0000
+Message-ID: <32452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32417#discussion_r155801916
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32452
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtoxcore/default.nix b/pkgs/development/libraries/libtoxcore/default.nix
-> @@ -18,8 +18,10 @@ stdenv.mkDerivation rec {
->      "-DBOOTSTRAP_DAEMON=ON"
->    ];
->  
-> -  buildInputs = [
-> -    libsodium libmsgpack ncurses
-> +  buildInputs = [ ncurses ];
-> +
-> +  propagatedBuildInputs = [
+###### Motivation for this change
 
-They're used way more in python packaging, while they're normally reserved for ensuring that adding `a` to inputs also brings in `b`, as in this case.
+Update to latest version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32452
+base-commit: 0e58684c41bdc7acab4fa9f9015389b55c2d43f5
