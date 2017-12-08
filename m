@@ -1,87 +1,61 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] timbreID: 0.6.0 -> 0.7.0
-Date: Fri, 08 Dec 2017 19:53:13 +0000
-Message-ID: <32465.patch.c6fd8415a63e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maxlib: 1.5.5 -> 1.5.7
+Date: Fri, 08 Dec 2017 19:53:14 +0000
+Message-ID: <32465.patch.efe5528f0e27@nixpkgs.nixlore.dev>
 In-Reply-To: <32465@nixpkgs.nixlore.dev>
 References: <32465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32465/commits/c6fd8415a63e3a317bb921e30995fe9f533f7242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32465/commits/efe5528f0e27bfb084fedfe498f74a8f3fb32c7c
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/pd-plugins/timbreid/default.nix     | 26 +++++++++++++------
- pkgs/top-level/all-packages.nix               |  4 ++-
- 2 files changed, 21 insertions(+), 9 deletions(-)
+ .../audio/pd-plugins/maxlib/default.nix       | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/audio/pd-plugins/timbreid/default.nix b/pkgs/applications/audio/pd-plugins/timbreid/default.nix
-index f8a25256bb07..f2e54b327fce 100644
---- a/pkgs/applications/audio/pd-plugins/timbreid/default.nix
-+++ b/pkgs/applications/audio/pd-plugins/timbreid/default.nix
-@@ -1,30 +1,40 @@
--{ stdenv, fetchurl, unzip, puredata }:
-+{ stdenv, fetchurl, unzip, puredata, fftw }:
+diff --git a/pkgs/applications/audio/pd-plugins/maxlib/default.nix b/pkgs/applications/audio/pd-plugins/maxlib/default.nix
+index 3b836d9eb330..0eb75d77c68c 100644
+--- a/pkgs/applications/audio/pd-plugins/maxlib/default.nix
++++ b/pkgs/applications/audio/pd-plugins/maxlib/default.nix
+@@ -1,28 +1,26 @@
+-{ stdenv, fetchurl, puredata }:
++{ stdenv, fetchFromGitHub, puredata }:
  
  stdenv.mkDerivation rec {
--  version = "0.6.0";
-+  version = "0.7.0";
-   name = "timbreid-${version}";
+   name = "maxlib-${version}";
+-  version = "1.5.5";
++  version = "1.5.7";
  
-   src = fetchurl {
-     url = "http://williambrent.conflations.com/pd/timbreID-${version}-src.zip";
--    sha256 = "02rnkb0vpjxrr60c3hryv7zhyjpci2mi9dk27kjxpj5zp26gjk0p";
-+    sha256 = "14k2xk5zrzrw1zprdbwx45hrlc7ck8vq4drpd3l455i5r8yk4y6b";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/project/pure-data/libraries/maxlib/${name}.tar.gz";
+-    sha256 = "0vxl9s815dnay5r0067rxsfh8f6jbk61f0nxrydzjydfycza7p1w";
++  src = fetchFromGitHub {
++    owner = "electrickery";
++    repo = "pd-maxlib";
++    rev = "v${version}";
++    sha256 = "10w9qfgn26lj3zqjksf2r1wsjpf5xy4dx22jay9l6idy9q62mxsn";
    };
  
--  buildInputs = [ unzip puredata ];
-+  buildInputs = [ unzip puredata fftw ];
+   buildInputs = [ puredata ];
  
-   unpackPhase = ''
-+    mkdir source
-+    cd source
-     unzip $src
--    mv timbreID-0.6.0-src/tID/* .
--    rm -rf timbreID-0.6.0-src/tID/
--    rm -rf timbreID-0.6.0-src/INSTALL.txt
+   hardeningDisable = [ "format" ];
+ 
+-  patchPhase = ''
+-    for i in ${puredata}/include/pd/*; do
+-      ln -s $i .
+-    done
+-    sed -i "s@/usr@$out@g" Makefile
+-  '';
++  makeFlags = [ "prefix=$(out)" ];
+ 
+   postInstall = ''
+-    mv $out/local/lib/pd-externals/maxlib/ $out
++    mv $out/lib/pd-externals/maxlib/ $out
+     rm -rf $out/local/
++    rm -rf $out/lib/
    '';
  
-+  buildPhase = ''
-+    make tIDLib.o all
-+ '';
-+
-   installPhase = ''
-     mkdir -p $out/
-     cp -r *.pd $out/
-     cp -r *.pd_linux $out/
--    cp -r *.wav $out/
-+    cp -r audio/ $out/
-+    cp -r data/ $out/
-+    cp -r doc/ $out/
-   '';
- 
-+  postFixup = ''
-+    mv $out/share/doc/ $out/
-+    rm -rf $out/share/
-+    '';
-+
    meta = {
-     description = "A collection of audio feature analysis externals for puredata";
-     homepage = http://williambrent.conflations.com/pages/research.html;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 301bcfd193d8..df7f8c4dbe9d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16982,7 +16982,9 @@ with pkgs;
-     gtk = gtk3;
-   };
- 
--  timbreid = callPackage ../applications/audio/pd-plugins/timbreid { };
-+  timbreid = callPackage ../applications/audio/pd-plugins/timbreid {
-+    fftw = fftwSinglePrec;
-+  };
- 
-   timescaledb = callPackage ../servers/sql/postgresql/timescaledb {};
- 
