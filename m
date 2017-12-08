@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 62.0.3202.94 -> 63.0.3239.84
-Date: Fri, 08 Dec 2017 17:54:17 +0000
-Message-ID: <32433.c350328539@nixpkgs.nixlore.dev>
-In-Reply-To: <32433@nixpkgs.nixlore.dev>
-References: <32433@nixpkgs.nixlore.dev>
+Subject: Re: Add Intel Parallel Studio stdenv
+Date: Fri, 08 Dec 2017 18:14:05 +0000
+Message-ID: <32434.c350333308@nixpkgs.nixlore.dev>
+In-Reply-To: <32434@nixpkgs.nixlore.dev>
+References: <32434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32433#issuecomment-350328539
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32434#issuecomment-350333308
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More patches can be removed, I suppose?
-
-> trace: WARNING: chromium: stable version 63.0.3239.84 is newer than a patchset bounded at 63. You can safely delete it.
+I have access to icc and can help test.
