@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport meta fixes from #32365 to 17.099
-Date: Fri, 08 Dec 2017 11:55:56 +0000
-Message-ID: <32448.c350246351@nixpkgs.nixlore.dev>
-In-Reply-To: <32448@nixpkgs.nixlore.dev>
-References: <32448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Erlang CVE-2017-1000385 erlangR{18,19,20}
+Date: Fri, 08 Dec 2017 11:56:34 +0000
+Message-ID: <32443.c350246462@nixpkgs.nixlore.dev>
+In-Reply-To: <32443@nixpkgs.nixlore.dev>
+References: <32443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32448#issuecomment-350246351
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32443#issuecomment-350246462
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc https://github.com/NixOS/nixpkgs/pull/32365
+done
