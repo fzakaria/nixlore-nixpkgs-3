@@ -1,15 +1,15 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 62.0.3202.94 -> 63.0.3239.84
-Date: Fri, 08 Dec 2017 14:26:41 +0000
-Message-ID: <32433.c350275656@nixpkgs.nixlore.dev>
-In-Reply-To: <32433@nixpkgs.nixlore.dev>
-References: <32433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Semi-Automated Emacs package updates
+Date: Fri, 08 Dec 2017 14:27:50 +0000
+Message-ID: <32450.merged.1512743270@nixpkgs.nixlore.dev>
+In-Reply-To: <32450@nixpkgs.nixlore.dev>
+References: <32450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32433#issuecomment-350275656
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32450
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas Can you take a look?
+Merged into master as aa0bc9abee2d02609e0808d0135bdab9430c1df0.
