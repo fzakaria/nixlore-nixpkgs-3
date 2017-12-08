@@ -1,57 +1,47 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] distrho: 2017-08-04 -> 2017-10-10
-Date: Fri, 08 Dec 2017 21:26:52 +0000
-Message-ID: <32487.patch.60684ce53b29@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mod-distortion: 2015-05-18 -> 2016-08-19
+Date: Fri, 08 Dec 2017 21:26:53 +0000
+Message-ID: <32487.patch.61bc9decd7f0@nixpkgs.nixlore.dev>
 In-Reply-To: <32487@nixpkgs.nixlore.dev>
 References: <32487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32487/commits/60684ce53b29f890ba47cef5b06ffde5bb920adc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32487/commits/61bc9decd7f035054be46330a34ae7a1a4ae10e9
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/distrho/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/applications/audio/mod-distortion/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
-index a80cc36b2164..a6a7ad22fa1a 100644
---- a/pkgs/applications/audio/distrho/default.nix
-+++ b/pkgs/applications/audio/distrho/default.nix
-@@ -2,12 +2,12 @@
- , libxslt, lv2, pkgconfig, premake3, xorg, ladspa-sdk }:
+diff --git a/pkgs/applications/audio/mod-distortion/default.nix b/pkgs/applications/audio/mod-distortion/default.nix
+index a18372870795..c66f78373228 100644
+--- a/pkgs/applications/audio/mod-distortion/default.nix
++++ b/pkgs/applications/audio/mod-distortion/default.nix
+@@ -1,19 +1,19 @@
+ { stdenv, fetchFromGitHub, lv2 }:
  
  stdenv.mkDerivation rec {
--  name = "distrho-ports-unstable-2017-08-04";
-+  name = "distrho-ports-unstable-2017-10-10";
+-  name = "mod-distortion-${version}";
+-  version = "git-2015-05-18";
++  name = "mod-distortion-git-${version}";
++  version = "2016-08-19";
  
-   src = fetchgit {
-     url = "https://github.com/DISTRHO/DISTRHO-Ports.git";
--    rev = "f591a1066cd3929536699bb516caa4b5efd9d025";
--    sha256 = "1qjnmpmwbq2zpwn8v1dmqn3bjp2ykj5p89fkjax7idgpx1cg7pp9";
-+    rev = "e11e2b204c14b8e370a0bf5beafa5f162fedb8e9";
-+    sha256 = "1nd542iian9kr2ldaf7fkkgf900ryzqigks999d1jhms6p0amvfv";
+   src = fetchFromGitHub {
+     owner = "portalmod";
+     repo = "mod-distortion";
+-    rev = "0cdf186abc2a9275890b57057faf5c3f6d86d84a";
+-    sha256 = "1wmxgpcdcy9m7j78yq85824if0wz49wv7mw13bj3sw2s87dcmw19";
++    rev = "e672d5feb9d631798e3d56eb96e8958c3d2c6821";
++    sha256 = "005wdkbhn9dgjqv019cwnziqg86yryc5vh7j5qayrzh9v446dw34";
    };
  
-   patchPhase = ''
-@@ -37,12 +37,12 @@ stdenv.mkDerivation rec {
-     description = "A collection of cross-platform audio effects and plugins";
-     longDescription = ''
-       Includes:
--      Dexed  drowaudio-distortion drowaudio-distortionshaper drowaudio-flanger
--      drowaudio-reverb drowaudio-tremolo drumsynt EasySSP  eqinox
--      JuceDemoPlugin klangfalter LUFSMeter luftikus obxd pitchedDelay
--      stereosourceseparation TAL-Dub-3 TAL-Filter TAL-Filter-2 TAL-NoiseMaker
--      TAL-Reverb TAL-Reverb-2 TAL-Reverb-3 TAL-Vocoder-2 TheFunction
--      ThePilgrim Vex Wolpertinger
-+      Dexed drowaudio-distortion drowaudio-distortionshaper drowaudio-flanger
-+      drowaudio-reverb drowaudio-tremolo drumsynth EasySSP eqinox HiReSam
-+      JuceDemoPlugin KlangFalter LUFSMeter LUFSMeterMulti Luftikus Obxd
-+      PitchedDelay ReFine StereoSourceSeparation TAL-Dub-3 TAL-Filter
-+      TAL-Filter-2 TAL-NoiseMaker TAL-Reverb TAL-Reverb-2 TAL-Reverb-3
-+      TAL-Vocoder-2 TheFunction ThePilgrim Vex Wolpertinger
-     '';
-     maintainers = [ maintainers.goibhniu ];
-     platforms = platforms.linux;
+   buildInputs = [ lv2 ];
+ 
+-  installFlags = [ "LV2_PATH=$(out)/lib/lv2"  ];
++  installFlags = [ "INSTALL_PATH=$(out)/lib/lv2" ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/portalmod/mod-distortion;
