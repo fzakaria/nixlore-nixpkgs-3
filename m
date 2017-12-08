@@ -1,35 +1,16 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Warn about the classpath hook and required jdk buildInput
-Date: Fri, 08 Dec 2017 13:24:20 +0000
-Message-ID: <32451.patch.ac05057631fb@nixpkgs.nixlore.dev>
-In-Reply-To: <32451@nixpkgs.nixlore.dev>
-References: <32451@nixpkgs.nixlore.dev>
+Subject: Re: Add Intel Parallel Studio stdenv
+Date: Fri, 08 Dec 2017 14:19:34 +0000
+Message-ID: <32434.c350273975@nixpkgs.nixlore.dev>
+In-Reply-To: <32434@nixpkgs.nixlore.dev>
+References: <32434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32451/commits/ac05057631fb367ec54a261d59f9c1912ad284c8
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32434#issuecomment-350273975
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/java.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/doc/languages-frameworks/java.xml b/doc/languages-frameworks/java.xml
-index 2d40a254cedf..d60b31c60954 100644
---- a/doc/languages-frameworks/java.xml
-+++ b/doc/languages-frameworks/java.xml
-@@ -35,6 +35,12 @@ buildInputs = [ jdk libfoo ];
- then <envar>CLASSPATH</envar> will be set to
- <filename>/nix/store/...-libfoo/share/java/foo.jar</filename>.</para>
- 
-+<warning>
-+  <para>If you omit <literal>jdk</literal> in the
-+  <literal>buildInputs</literal> definition, the classpath will not be
-+  set.</para>
-+</warning>
-+
- <para>Private JARs
- should be installed in a location like
- <filename>$out/share/<replaceable>package-name</replaceable></filename>.</para>
+I'd also love to have this in nixpkgs. Some googling revealed that most of the work has already been done by: @adevress and @tristan0x in https://github.com/BlueBrain/bbp-nixpkgs/blob/e4549bea9fddc95e77de144b7c0bdee92e5b1f90/proprietary/default.nix#L71
+I think we should try to move this into nixpkgs, even if it means it might bit-rot over time since we can't use it on hydra.
