@@ -1,31 +1,43 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] faac: 1.29.3 -> 1.29.9.2
-Date: Fri, 08 Dec 2017 21:03:51 +0000
-Message-ID: <32475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mp4v2: enable darwin
+Date: Fri, 08 Dec 2017 21:03:52 +0000
+Message-ID: <32475.patch.36cab2324cd8@nixpkgs.nixlore.dev>
+In-Reply-To: <32475@nixpkgs.nixlore.dev>
+References: <32475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32475/commits/36cab2324cd89a46b99cd8f1326829cd75cb90b2
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mp4v2/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32475
-base-commit: b53567e78faa0ba10e1220cbb2d883eddec9466b
+diff --git a/pkgs/development/libraries/mp4v2/default.nix b/pkgs/development/libraries/mp4v2/default.nix
+index de8e5f786466..736c31b442a5 100644
+--- a/pkgs/development/libraries/mp4v2/default.nix
++++ b/pkgs/development/libraries/mp4v2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, lib, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "mp4v2-2.0.0";
+@@ -18,10 +18,12 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "format" ];
+ 
++  enableParallelBuilding = true;
++
+   meta = {
+     homepage = https://code.google.com/archive/p/mp4v2/;
+     maintainers = [ ];
+-    platforms = stdenv.lib.platforms.linux;
+-    license = stdenv.lib.licenses.mpl11;
++    platforms = lib.platforms.unix;
++    license = lib.licenses.mpl11;
+   };
+ }
