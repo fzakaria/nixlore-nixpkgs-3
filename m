@@ -1,15 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.17.1 ->0.17.3
-Date: Fri, 08 Dec 2017 23:05:08 +0000
-Message-ID: <32482.merged.1512774308@nixpkgs.nixlore.dev>
-In-Reply-To: <32482@nixpkgs.nixlore.dev>
-References: <32482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pd plugins
+Date: Fri, 08 Dec 2017 23:10:59 +0000
+Message-ID: <32465.rc155896760@nixpkgs.nixlore.dev>
+In-Reply-To: <32465.rc155892207@nixpkgs.nixlore.dev>
+References: <32465@nixpkgs.nixlore.dev> <32465.rc155892207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32482
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32465#discussion_r155896760
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae702c68ccc5a8adf3178c880cfba9afcfcbf1f3.
+> diff --git a/pkgs/applications/audio/pd-plugins/maxlib/default.nix b/pkgs/applications/audio/pd-plugins/maxlib/default.nix
+> @@ -1,28 +1,26 @@
+> [...]
+> -    url = "mirror://sourceforge/project/pure-data/libraries/maxlib/${name}.tar.gz";
+> -    sha256 = "0vxl9s815dnay5r0067rxsfh8f6jbk61f0nxrydzjydfycza7p1w";
+> +  src = fetchFromGitHub {
+> +    owner = "electrickery";
+> +    repo = "pd-maxlib";
+> +    rev = "v${version}";
+> +    sha256 = "10w9qfgn26lj3zqjksf2r1wsjpf5xy4dx22jay9l6idy9q62mxsn";
+>    };
+
+OK.
