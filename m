@@ -1,17 +1,30 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containers: deny networkmanager from managing the ve-* and vb-* NICs
-Date: Fri, 08 Dec 2017 08:46:48 +0000
-Message-ID: <31888.r82094512@nixpkgs.nixlore.dev>
-In-Reply-To: <31888@nixpkgs.nixlore.dev>
-References: <31888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initial NixOS module for LIRC
+Date: Fri, 08 Dec 2017 09:49:40 +0000
+Message-ID: <32045.rc155738401@nixpkgs.nixlore.dev>
+In-Reply-To: <32045.patch.533efd0cfd4a@nixpkgs.nixlore.dev>
+References: <32045@nixpkgs.nixlore.dev> <32045.patch.533efd0cfd4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31888#pullrequestreview-82094512
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32045#discussion_r155738401
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/hardware/lirc.nix b/nixos/modules/services/hardware/lirc.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +
+> +    system.activationScripts.lirc = ''
+> +      if ! [ -d /run/lirc ]; then
+> +        umask 027
+> +        mkdir -p /run/lirc
+> +        chown lirc:lirc /run/lirc
+> +      fi
+> +    '';
 
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+There are a few things here:
+
+1. the mkdir/chown lines can be combined using ```install``` instead, *but*
+2. it's superfluous as the /run/lirc directory will be automatically created by the ListenStream bit on your socket configuration ref man systemd.socket.
