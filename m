@@ -1,45 +1,31 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] faac: 1.29.3 -> 1.29.9.2
-Date: Fri, 08 Dec 2017 21:03:53 +0000
-Message-ID: <32475.patch.0431971eae93@nixpkgs.nixlore.dev>
-In-Reply-To: <32475@nixpkgs.nixlore.dev>
-References: <32475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fftw: 3.3.6-pl1 -> 3.3.7
+Date: Fri, 08 Dec 2017 21:06:01 +0000
+Message-ID: <32476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32475/commits/0431971eae9301b0175dcde5ef9c2b5f8c4c1578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32476
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/faac/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/faac/default.nix b/pkgs/development/libraries/faac/default.nix
-index 554337860028..516968861482 100644
---- a/pkgs/development/libraries/faac/default.nix
-+++ b/pkgs/development/libraries/faac/default.nix
-@@ -8,11 +8,11 @@ assert mp4v2Support -> (mp4v2 != null);
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "faac-${version}";
--  version = "1.29.3";
-+  version = "1.29.9.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/faac/${name}.tar.gz";
--    sha256 = "0gssrz2vq52mj8x2hvdqc9bwkp64s4f4g7yj7ac6dwxs8dw8kwnf";
-+    sha256 = "0wf781vp7rzmxkx5h0w8j2i4xc63iixxikgbvvkdljbwhffj0pyl";
-   };
- 
-   configureFlags = [ ]
-@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [ ]
-     ++ optional mp4v2Support mp4v2;
- 
-+  enableParallelBuilding = true;
-+
-   meta = {
-     description = "Open source MPEG-4 and MPEG-2 AAC encoder";
-     homepage    = http://www.audiocoding.com/faac.html;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32476
+base-commit: 19b82ec14467296f172ff203fd1b0d7004a9c6fd
