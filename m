@@ -1,21 +1,23 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piwik: 3.1.1 -> 3.2.1
-Date: Sat, 09 Dec 2017 11:39:33 +0000
-Message-ID: <32501.r82323664@nixpkgs.nixlore.dev>
-In-Reply-To: <32501@nixpkgs.nixlore.dev>
-References: <32501@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 30
+Date: Sat, 09 Dec 2017 11:40:25 +0000
+Message-ID: <32459.c350451178@nixpkgs.nixlore.dev>
+In-Reply-To: <32459@nixpkgs.nixlore.dev>
+References: <32459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32501#pullrequestreview-82323664
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32459#issuecomment-350451178
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+One issue that I missing from the list is
 
-Piwik only supports & update the most recent minor version, so this should be backported. (It was an oversight on my side that 3.2 has not been backported.)
+**openssl-1.0.2m** (https://www.openssl.org/news/secadv/20171207.txt)
+- CVE-2017-3737 (moderate)
+- CVE-2017-3738 (low)
 
-The updater should handle this just fine, especially as there were no database changes from 3.1.1 to 3.2 and to 3.2.1.
+both of them are fixed in version 1.0.2n.
 
-Reviewed-by: florianjacob <florianjacob@users.noreply.github.com>
+PR #32507 has the version bump.
