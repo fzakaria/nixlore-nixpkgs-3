@@ -1,24 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tasks/btrfs: add services.btrfs.autoScrub
-Date: Sat, 09 Dec 2017 09:22:47 +0000
-Message-ID: <32496.rc155917243@nixpkgs.nixlore.dev>
-In-Reply-To: <32496.patch.fc2159335287@nixpkgs.nixlore.dev>
-References: <32496@nixpkgs.nixlore.dev> <32496.patch.fc2159335287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 57.0.1 -> 57.0.2, firefox-esr: 52.5.1esr -> 52.5.2esr
+Date: Sat, 09 Dec 2017 09:25:23 +0000
+Message-ID: <32497.c350436898@nixpkgs.nixlore.dev>
+In-Reply-To: <32497@nixpkgs.nixlore.dev>
+References: <32497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32496#discussion_r155917243
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32497#issuecomment-350436898
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
-> @@ -31,5 +68,56 @@ in
->        ''
->          btrfs device scan
->        '';
-> -  };
-> +    }
-> +    // mkIf cfgScrub.enable {
-
-Does this work as expected, I though you needed to have `mkMerge` or something? In particular, I would assume the `//` will remove the `(any (fs: fs == "btrfs") config.boot.supportedFilesystems)` condition of the above code.
+`firefox-esr` was updated in 86ffdce8788757ef4fedcf726c73a80beba04b7d.
