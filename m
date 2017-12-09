@@ -1,27 +1,33 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildkite: allow configuration and actual use of agent-specific hooks
-Date: Sat, 09 Dec 2017 12:59:45 +0000
-Message-ID: <32387.rc155922069@nixpkgs.nixlore.dev>
-In-Reply-To: <32387.rc155831169@nixpkgs.nixlore.dev>
-References: <32387@nixpkgs.nixlore.dev> <32387.rc155831169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsync: fix CVE-2017-16548
+Date: Sat, 09 Dec 2017 13:01:02 +0000
+Message-ID: <32510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32387#discussion_r155922069
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32510
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-> @@ -98,10 +106,12 @@ in
-> [...]
->              meta-data="${cfg.meta-data}"
-> -            hooks-path="${pkgs.buildkite-agent}/share/hooks"
-> +            hooks-path="${cfg.hooks-path}"
->              build-path="/var/lib/buildkite-agent/builds"
->              bootstrap-script="${pkgs.buildkite-agent}/share/bootstrap.sh"
->              EOF
-> +
-> +            chmod +x ${cfg.hooks-path}/* 2>/dev/null || true # Guard against read-only paths.
+###### Motivation for this change
 
-@deepfire the default is OK, but whoever provides the path should make sure it has correct permissions. The service should just consume it.
+fixes CVE-2017-16548
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32510
+base-commit: 54aafd15b2d65cf5de247ce953d67065d1d8cfd0
