@@ -1,15 +1,17 @@
-From: "rowhit" <rowhit@users.noreply.github.com>
+From: "kalhauge" <kalhauge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GnuTLS fails to build for non-default nix store: Several packages fails to build because of mismatched sha256 hash
-Date: Sat, 09 Dec 2017 03:24:08 +0000
-Message-ID: <32052.c350420308@nixpkgs.nixlore.dev>
-In-Reply-To: <32052@nixpkgs.nixlore.dev>
-References: <32052@nixpkgs.nixlore.dev>
+Subject: Re: Problem Installing GHC on Raspberry Pi 3
+Date: Sat, 09 Dec 2017 05:19:46 +0000
+Message-ID: <31666.c350425066@nixpkgs.nixlore.dev>
+In-Reply-To: <31666@nixpkgs.nixlore.dev>
+References: <31666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32052#issuecomment-350420308
-X-GitHub-Login: rowhit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31666#issuecomment-350425066
+X-GitHub-Login: kalhauge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build continues but is stuck at PASS: dtls-rehandshake-cert-2. It has been in this state for past 9 hours.
+Hi @dhess, It totally worked. 
+
+It did take around 10 days to compile but it actually worked. Big thanks from here!
