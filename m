@@ -1,32 +1,40 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cataclysm-dda-git: update to latest and add arguments
-Date: Sat, 09 Dec 2017 13:16:20 +0000
-Message-ID: <32511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cataclysm-dda-git: update to latest and add arguments
+Date: Sat, 09 Dec 2017 13:16:21 +0000
+Message-ID: <32511.patch.00ad51933d7d@nixpkgs.nixlore.dev>
+In-Reply-To: <32511@nixpkgs.nixlore.dev>
+References: <32511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32511/commits/00ad51933d7df88cf3ae3065eab797a72e04ee19
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update the git version of cataclysm-dda-git and add the revision and sha256 as an argument to make it overridable via e.g. an overlay.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/cataclysm-dda/git.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32511
-base-commit: 73d85455e4d6f1208e2538b2707658a69bab609b
+diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
+index 1baff486c235..0437a1b130f8 100644
+--- a/pkgs/games/cataclysm-dda/git.nix
++++ b/pkgs/games/cataclysm-dda/git.nix
+@@ -2,14 +2,14 @@
+ SDL2_mixer, freetype, gettext }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2017-07-12";
++  version = "2017-12-09";
+   name = "cataclysm-dda-git-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "CleverRaven";
+     repo = "Cataclysm-DDA";
+-    rev = "2d7aa8c";
+-    sha256 = "0xx7si4k5ivyb5gv98fzlcghrg3w0dfblri547x7x4is7fj5ffjd";
++    rev = "24e92956db5587809750283873c242cc0796d7e6";
++    sha256 = "1a7kdmx76na4g65zra01qaq98lxp9j2dl9ddv09r0p5yxaizw68z";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper pkgconfig ];
