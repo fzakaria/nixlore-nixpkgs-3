@@ -1,23 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 30
-Date: Sat, 09 Dec 2017 11:40:25 +0000
-Message-ID: <32459.c350451178@nixpkgs.nixlore.dev>
-In-Reply-To: <32459@nixpkgs.nixlore.dev>
-References: <32459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome2.vte: fix CVE-2012-2738
+Date: Sat, 09 Dec 2017 11:41:41 +0000
+Message-ID: <32506.merged.1512819701@nixpkgs.nixlore.dev>
+In-Reply-To: <32506@nixpkgs.nixlore.dev>
+References: <32506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32459#issuecomment-350451178
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32506
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One issue that I missing from the list is
-
-**openssl-1.0.2m** (https://www.openssl.org/news/secadv/20171207.txt)
-- CVE-2017-3737 (moderate)
-- CVE-2017-3738 (low)
-
-both of them are fixed in version 1.0.2n.
-
-PR #32507 has the version bump.
+Merged into master as f1acf2d6b93ff6f232aaf96641856388d75ac6f7.
