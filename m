@@ -1,38 +1,52 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] raul: unstable-2016-09-20 -> unstable-2017-07-23
-Date: Sat, 09 Dec 2017 00:29:09 +0000
-Message-ID: <32495.patch.70030c5ad7bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ingen: unstable-2017-01-18 -> unstable-2017-07-22
+Date: Sat, 09 Dec 2017 00:29:10 +0000
+Message-ID: <32495.patch.66236d1083c0@nixpkgs.nixlore.dev>
 In-Reply-To: <32495@nixpkgs.nixlore.dev>
 References: <32495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32495/commits/70030c5ad7bb7c02bd6dc6b155d8894ba3858b3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32495/commits/66236d1083c0d04c4228cc3f768ccee746dfe95a
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/audio/raul/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/ingen/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/audio/raul/default.nix b/pkgs/development/libraries/audio/raul/default.nix
-index b0b0c6bc59af..63e3ae36028b 100644
---- a/pkgs/development/libraries/audio/raul/default.nix
-+++ b/pkgs/development/libraries/audio/raul/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/applications/audio/ingen/default.nix b/pkgs/applications/audio/ingen/default.nix
+index ca806aad02fe..d9109dd1c0e7 100644
+--- a/pkgs/applications/audio/ingen/default.nix
++++ b/pkgs/applications/audio/ingen/default.nix
+@@ -1,21 +1,23 @@
+ { stdenv, fetchgit, boost, ganv, glibmm, gtkmm2, libjack2, lilv
+-, lv2, makeWrapper, pkgconfig, python, raul, rdflib, serd, sord, sratom
++, lv2Unstable, makeWrapper, pkgconfig, python, raul, rdflib, serd, sord, sratom
++
+ , suil
+ }:
  
- stdenv.mkDerivation rec {
-   name = "raul-unstable-${rev}";
--  rev = "2016-09-20";
-+  rev = "2017-07-23";
+ stdenv.mkDerivation  rec {
+   name = "ingen-unstable-${rev}";
+-  rev = "2017-01-18";
++  rev = "2017-07-22";
  
    src = fetchgit {
-     url = "http://git.drobilla.net/cgit.cgi/raul.git";
--    rev = "f8bf77d3c3b77830aedafb9ebb5cdadfea7ed07a";
--    sha256 = "1lby508fb0n8ks6iz959sh18fc37br39d6pbapwvbcw5nckdrxwj";
-+    rev = "4db870b2b20b0a608ec0283139056b836c5b1624";
-+    sha256 = "04fajrass3ymr72flx5js5vxc601ccrmx8ny8scp0rw7j0igyjdr";
+-    url = "http://git.drobilla.net/cgit.cgi/ingen.git";
+-    rev = "02ae3e9d8bf3f6a5e844706721aad8c0ac9f4340";
+-    sha256 = "15s8nrzn68hc2s6iw0zshbz3lfnsq0mr6gflq05xm911b7xbp74k";
++    url = "https://git.drobilla.net/cgit.cgi/ingen.git";
++    rev = "cc4a4db33f4d126a07a4a498e053c5fb9a883be3";
++    sha256 = "1gmwmml486r9zq4w65v91mfaz36af9zzyjkmi74m8qmh67ffqn3w";
++    deepClone = true;
    };
  
    nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+-    boost ganv glibmm gtkmm2 libjack2 lilv lv2 makeWrapper
++    boost ganv glibmm gtkmm2 libjack2 lilv lv2Unstable makeWrapper
+     python raul serd sord sratom suil
+   ];
+ 
