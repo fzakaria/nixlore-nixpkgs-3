@@ -1,27 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pytorch-0.3 with cuda and cudnn
-Date: Sat, 09 Dec 2017 09:00:28 +0000
-Message-ID: <32438.rc155916964@nixpkgs.nixlore.dev>
-In-Reply-To: <32438.patch.f1e165594363@nixpkgs.nixlore.dev>
-References: <32438@nixpkgs.nixlore.dev> <32438.patch.f1e165594363@nixpkgs.nixlore.dev>
+Date: Sat, 09 Dec 2017 09:02:05 +0000
+Message-ID: <32438.rc155916982@nixpkgs.nixlore.dev>
+In-Reply-To: <32438.patch.83592fd15adc@nixpkgs.nixlore.dev>
+References: <32438@nixpkgs.nixlore.dev> <32438.patch.83592fd15adc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32438#discussion_r155916964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32438#discussion_r155916982
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-> @@ -1,38 +1,52 @@
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8658,7 +8658,19 @@ in {
 > [...]
->       cmake
->       git
->       numpy.blas
-> -  ];
-> +     utillinux
-> +     which
-> +  ] ++ lib.optionals cudaSupport
-> +        (lib.remove null [cudatoolkit cudnn]);
+> -  pytorch = callPackage ../development/python-modules/pytorch { };
+> +  pytorch = callPackage ../development/python-modules/pytorch {
+> +    cudaSupport = pkgs.config.cudaSupport or false;
+> +    cudatoolkit = pkgs.cudatoolkit;
+> +    cudnn = pkgs.cudnn;
+> +  };
+> +
+> +  pytorchWithCuda = self.pytorch.override {
 
-no need to remove null
+why add extra attributes when its a matter of overriding and setting `cudaSupport=true;`?
