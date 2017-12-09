@@ -1,15 +1,32 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mbode" <mbode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ModSecurity lib: init 3.0.0-2017-11-17
-Date: Sat, 09 Dec 2017 20:06:29 +0000
-Message-ID: <32075.c350502051@nixpkgs.nixlore.dev>
-In-Reply-To: <32075@nixpkgs.nixlore.dev>
-References: <32075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 4.3.1 -> 4.4
+Date: Sat, 09 Dec 2017 20:10:25 +0000
+Message-ID: <32523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32075#issuecomment-350502051
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32523
+X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed commit
+###### Motivation for this change
+[Upstream release](https://docs.gradle.org/4.4/release-notes.html)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32523
+base-commit: 48b0e5ddbc3c5fd72e2d126dccb7491fa82fa838
