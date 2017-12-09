@@ -1,19 +1,17 @@
-From: "mattywillo" <mattywillo@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mopidy is broken
-Date: Sat, 09 Dec 2017 15:39:01 +0000
-Message-ID: <32234.c350478952@nixpkgs.nixlore.dev>
-In-Reply-To: <32234@nixpkgs.nixlore.dev>
-References: <32234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-23 -> 6.9.9-26
+Date: Sat, 09 Dec 2017 15:41:27 +0000
+Message-ID: <32343.c350479095@nixpkgs.nixlore.dev>
+In-Reply-To: <32343@nixpkgs.nixlore.dev>
+References: <32343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32234#issuecomment-350478952
-X-GitHub-Login: mattywillo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32343#issuecomment-350479095
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modifying the extensions to use buildPythonPackage seems to work fine with @andir's patch, I've tested mopidy-spotify and mopidy-soundcloud. 
+It's almost as if they released -26 as soon as they saw I had opened this PR… :p
 
-I'm experiencing a new separate issue where a gstreamer decoder for mp3 cannot be found, so I cannot play soundcloud or local files, but mopidy-soundcloud is still loaded, and mopidy-spotify works fine.
-
-I don't know if using buildPythonPackage is the most idiomatic solution, but it does work to get the service up and running and it makes sense to me.
+I'm not sure if the upstream source tarballs are exactly archives of the repo? My guess is they're not. I'll have a look at converting it though.
