@@ -1,52 +1,35 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ingen: unstable-2017-01-18 -> unstable-2017-07-22
-Date: Sat, 09 Dec 2017 00:29:10 +0000
-Message-ID: <32495.patch.66236d1083c0@nixpkgs.nixlore.dev>
-In-Reply-To: <32495@nixpkgs.nixlore.dev>
-References: <32495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tasks/btrfs: add services.btrfs.autoScrub
+Date: Sat, 09 Dec 2017 00:32:36 +0000
+Message-ID: <32496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32495/commits/66236d1083c0d04c4228cc3f768ccee746dfe95a
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32496
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ingen/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+for automatic regular scrubbing of mounted btrfs filesystems,
+similar to what's already there for zfs.
 
-diff --git a/pkgs/applications/audio/ingen/default.nix b/pkgs/applications/audio/ingen/default.nix
-index ca806aad02fe..d9109dd1c0e7 100644
---- a/pkgs/applications/audio/ingen/default.nix
-+++ b/pkgs/applications/audio/ingen/default.nix
-@@ -1,21 +1,23 @@
- { stdenv, fetchgit, boost, ganv, glibmm, gtkmm2, libjack2, lilv
--, lv2, makeWrapper, pkgconfig, python, raul, rdflib, serd, sord, sratom
-+, lv2Unstable, makeWrapper, pkgconfig, python, raul, rdflib, serd, sord, sratom
-+
- , suil
- }:
- 
- stdenv.mkDerivation  rec {
-   name = "ingen-unstable-${rev}";
--  rev = "2017-01-18";
-+  rev = "2017-07-22";
- 
-   src = fetchgit {
--    url = "http://git.drobilla.net/cgit.cgi/ingen.git";
--    rev = "02ae3e9d8bf3f6a5e844706721aad8c0ac9f4340";
--    sha256 = "15s8nrzn68hc2s6iw0zshbz3lfnsq0mr6gflq05xm911b7xbp74k";
-+    url = "https://git.drobilla.net/cgit.cgi/ingen.git";
-+    rev = "cc4a4db33f4d126a07a4a498e053c5fb9a883be3";
-+    sha256 = "1gmwmml486r9zq4w65v91mfaz36af9zzyjkmi74m8qmh67ffqn3w";
-+    deepClone = true;
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
--    boost ganv glibmm gtkmm2 libjack2 lilv lv2 makeWrapper
-+    boost ganv glibmm gtkmm2 libjack2 lilv lv2Unstable makeWrapper
-     python raul serd sord sratom suil
-   ];
- 
+###### Motivation for this change
+Regular scrubs make sure bitrot gets detected early, and gets corrected when there's a copy available. 🔧
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32496
+base-commit: 90c289bf8dd5011ff59f0f6ab6adfa57c6dfe506
