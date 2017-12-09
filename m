@@ -1,15 +1,15 @@
-From: "PandorasFox" <PandorasFox@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-color: limit to i686 and x86-64 platforms
-Date: Sat, 09 Dec 2017 03:28:00 +0000
-Message-ID: <31323.c350420529@nixpkgs.nixlore.dev>
-In-Reply-To: <31323@nixpkgs.nixlore.dev>
-References: <31323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Reintroducing mkRustCrate
+Date: Sat, 09 Dec 2017 03:47:47 +0000
+Message-ID: <31150.c350421444@nixpkgs.nixlore.dev>
+In-Reply-To: <31150@nixpkgs.nixlore.dev>
+References: <31150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31323#issuecomment-350420529
-X-GitHub-Login: PandorasFox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31150#issuecomment-350421444
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should be able to un-limit this. I properly include-guarded some stuff now.
+@P-E-Meunier can we do some 1:1 time on IRC to sort out some issues I'm having with this? I'd like to get it merged soon.
