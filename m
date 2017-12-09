@@ -1,13 +1,13 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] WIP:Refactor Idris packaging infrastructure
-Date: Sat, 09 Dec 2017 13:02:19 +0000
-Message-ID: <31327.rc155922118@nixpkgs.nixlore.dev>
+Date: Sat, 09 Dec 2017 17:53:34 +0000
+Message-ID: <31327.rc155928119@nixpkgs.nixlore.dev>
 In-Reply-To: <31327.rc149453932@nixpkgs.nixlore.dev>
 References: <31327@nixpkgs.nixlore.dev> <31327.rc149453932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31327#discussion_r155922118
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31327#discussion_r155928119
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sed -i *.ipkg -e "/^opts/ s|-i \\.\\./|-i ${idris-with-packages}/libs/|g"
 > +    cat *.ipkg
 
-No, this is necessary to build the base packages.
+The `cat` is?
