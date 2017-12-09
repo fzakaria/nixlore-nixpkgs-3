@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logstash: Listen on 127.0.0.1 instead of 0.0.0.0
-Date: Sat, 09 Dec 2017 10:17:42 +0000
-Message-ID: <32500.c350444791@nixpkgs.nixlore.dev>
-In-Reply-To: <32500@nixpkgs.nixlore.dev>
-References: <32500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: 1.1.6 -> 1.1.8
+Date: Sat, 09 Dec 2017 10:18:07 +0000
+Message-ID: <32462.c350444869@nixpkgs.nixlore.dev>
+In-Reply-To: <32462@nixpkgs.nixlore.dev>
+References: <32462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32500#issuecomment-350444791
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32462#issuecomment-350444869
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A release note entry would be helpful.
+@Mic92 Oh, it did not exist in `build/`, the working directory of the `cmake` build phase.
+
+I have fixed the Darwin build.
