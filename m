@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cryptop: 0.1 -> 0.2
-Date: Sat, 09 Dec 2017 19:58:35 +0000
-Message-ID: <32522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cryptop: 0.1 -> 0.2
+Date: Sat, 09 Dec 2017 19:58:36 +0000
+Message-ID: <32522.patch.ef6e39fcedc6@nixpkgs.nixlore.dev>
+In-Reply-To: <32522@nixpkgs.nixlore.dev>
+References: <32522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32522/commits/ef6e39fcedc6a51e380ff0aec599f4bcb849917a
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +16,34 @@ Upgrade to new version. According to the upstream documentation, this project is
 only tested on python3, so I've upgraded the pkg's interpreter as well.
 
 Tested with nix-build and ./result/bin/cryptop
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/cryptop/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32522
-base-commit: 48b0e5ddbc3c5fd72e2d126dccb7491fa82fa838
+diff --git a/pkgs/applications/altcoins/cryptop/default.nix b/pkgs/applications/altcoins/cryptop/default.nix
+index 0136ab18ceac..05d5d8ee3625 100644
+--- a/pkgs/applications/altcoins/cryptop/default.nix
++++ b/pkgs/applications/altcoins/cryptop/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, python2}:
++{ lib, python3 }:
+ 
+-python2.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "cryptop";
+-  version = "0.1.0";
++  version = "0.2.0";
+   name = "${pname}-${version}";
+ 
+-  src = python2.pkgs.fetchPypi {
++  src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "00glnlyig1aajh30knc5rnfbamwfxpg29js2db6mymjmfka8lbhh";
++    sha256 = "0akrrz735vjfrm78plwyg84vabj0x3qficq9xxmy9kr40fhdkzpb";
+   };
+ 
+-  propagatedBuildInputs = [ python2.pkgs.requests ];
++  propagatedBuildInputs = [ python3.pkgs.requests python3.pkgs.requests-cache ];
+ 
+   # No tests in archive
+   doCheck = false;
