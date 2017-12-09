@@ -1,37 +1,40 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] piwik: 3.2.0 -> 3.2.1
-Date: Sat, 09 Dec 2017 10:59:25 +0000
-Message-ID: <32501.patch.85d4984eb658@nixpkgs.nixlore.dev>
-In-Reply-To: <32501@nixpkgs.nixlore.dev>
-References: <32501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] neomutt: 2017-10-27 -> 2017-12-08
+Date: Sat, 09 Dec 2017 11:00:34 +0000
+Message-ID: <32502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32501/commits/85d4984eb658cebb75b7d8c08dbe838ccdf9e9c8
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32502
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 60ef50fa884974bb144111ab7a66cad7d983eb8b)
----
- pkgs/servers/web-apps/piwik/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/web-apps/piwik/default.nix b/pkgs/servers/web-apps/piwik/default.nix
-index 091391166d7b..697240e81c75 100644
---- a/pkgs/servers/web-apps/piwik/default.nix
-+++ b/pkgs/servers/web-apps/piwik/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "piwik-${version}";
--  version = "3.1.1";
-+  version = "3.2.1";
- 
-   src = fetchurl {
-     url = "https://builds.piwik.org/${name}.tar.gz";
--    sha512 = "2mqzk12959j9xqb9cqz8np35zcs1313zjx9pikbjw9z9mfcqgv0ccvrnl2ymmwll333drr9qaxs54n0mkk66xbhz04nmzmib0kp9k8h";
-+    sha512 = "1yisgywz7dm6kygh9mc207xnqpvdxbw4pa2l9gjh495a6979x3chi7z5rf410z4dmrg0kbj8wqm8mmmslfn276xvw37l2d4h73ij1h2";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+The new version contains lots of bugfixes and some new features, compared to the old.
+
+The Neomutt Team has changed their build system to autosetup, which means
+```
+# Look in $PATH at runtime, instead of hardcoding /usr/bin/sendmail
+"ac_cv_path_SENDMAIL=sendmail"
+```
+won't apply anymore. However, neomutt's autosetup behaves exactly the same way, so i need to figure out how to fix that.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32502
+base-commit: 0a41fc6b7cba755076b18141c035333ab73bb6de
