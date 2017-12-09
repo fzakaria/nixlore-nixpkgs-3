@@ -1,32 +1,40 @@
-From: "mbode" <mbode@users.noreply.github.com>
+From: "Maximilian Bode" <maximilian.bode@tngtech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kops: 1.7.1 -> 1.8.0
-Date: Sat, 09 Dec 2017 20:35:38 +0000
-Message-ID: <32524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kops: 1.7.1 -> 1.8.0
+Date: Sat, 09 Dec 2017 20:35:39 +0000
+Message-ID: <32524.patch.094c9ac655e2@nixpkgs.nixlore.dev>
+In-Reply-To: <32524@nixpkgs.nixlore.dev>
+References: <32524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32524/commits/094c9ac655e22483486a5a9f69b6f44d79007e1b
 X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32524
-base-commit: 88f7171fe0390153c6ae23a435a0bfc99aaef903
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index ff7cb245ae2a..41099192176c 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "kops-${version}";
+-  version = "1.7.1";
++  version = "1.8.0";
+ 
+   goPackagePath = "k8s.io/kops";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     rev = version;
+     owner = "kubernetes";
+     repo = "kops";
+-    sha256 = "0wii6w6hs9hjz3vvgqwa5ilwdi8a3qknmqsg3izazmgmnhl712wd";
++    sha256 = "0vaa18vhwk132fv7i896513isp66wnz9gn0b5613n3x28q0gvkmg";
+   };
+ 
+   buildInputs = [go-bindata];
