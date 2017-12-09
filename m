@@ -1,63 +1,49 @@
-From: "Matthew Pickering" <matthewtpickering@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghcHEAD: 8.3.20170808 -> 8.5.20171208
-Date: Sat, 09 Dec 2017 11:05:21 +0000
-Message-ID: <32503.patch.e7a327da5cff@nixpkgs.nixlore.dev>
-In-Reply-To: <32503@nixpkgs.nixlore.dev>
-References: <32503@nixpkgs.nixlore.dev>
+Subject: How does fetchpatch handle exludes?
+Date: Sat, 09 Dec 2017 11:09:00 +0000
+Message-ID: <32504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32503/commits/e7a327da5cffdf5e77e1924906a4f0983591bd3e
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32504
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/head.nix | 6 +++---
- pkgs/top-level/haskell-packages.nix     | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Issue description
+I was trying to `pkgs/development/haskell-modules/configuration-common.nix` to include a patch for #32377. But then I doscovered that `stack.yaml` is included in the patch but isn't part of the tarball uploaded to Hackage. Therefore I added it to `excludes`:
+```
+gitit = appendPatch super.gitit (pkgs.fetchpatch {
+    name = "hoauth2-version.patch";
+    url = https://github.com/jgm/gitit/pull/608.patch;
+    sha256 = "0mdqa9w1p6cmli6976v4wi0sw9r4p5prkj7lzfd1877wk11c9c73";
+    excludes = [ ".travis.yml" "stack.yaml" ];
+  });
+```
+But it still didn't work.
+I had a look at the `fetchpatch` function and it seems to use `filterdiff -x stack.yaml`. But if I apply this to the patch, the lines
+```
+diff --git a/stack.yaml b/stack.yaml
+index c331e7f6..89648094 100644
+```
+are still present even though the real diff is suppressed.
+Is there a way to make `fetchpatch` and `filterdiff` work such that I'm able to apply the filtered patch even if the file `stack.yaml` is not present?
+If you think that's `filterdiff`'s fault, I'll leave a message on their mailing list.
 
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 92ba3f6a46ed..3f5dfa65958f 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -5,7 +5,7 @@
-   # If enabled GHC will be build with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
- , enableIntegerSimple ? false, gmp
--, version ? "8.3.20170808"
-+, version ? "8.5.20171209"
- }:
- 
- let
-@@ -13,7 +13,7 @@ let
- 
-   commonBuildInputs = [ ghc perl autoconf automake happy alex python3 ];
- 
--  rev = "14457cf6a50f708eecece8f286f08687791d51f7";
-+  rev = "4335c07ca7e64624819b22644d7591853826bd75";
- 
-   commonPreConfigure =  ''
-     echo ${version} >VERSION
-@@ -34,7 +34,7 @@ in stdenv.mkDerivation (rec {
-   src = fetchgit {
-     url = "git://git.haskell.org/ghc.git";
-     inherit rev;
--    sha256 = "08vj9ca7rq7rv8pjfl14fg2lg9d6zisrwlq6bi5vzr006816dy8y";
-+    sha256 = "19csad94sk0bw2nj97ppmnwh4c193jg0jmg5w2sx9rqm9ih4yg85";
-   };
- 
-   postPatch = "patchShebangs .";
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 111893f93b78..7e52fdb29fcd 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -86,7 +86,7 @@ in rec {
-       selfPkgs = packages.ghc822;
-     };
-     ghcHEAD = callPackage ../development/compilers/ghc/head.nix rec {
--      bootPkgs = packages.ghc802;
-+      bootPkgs = packages.ghc822;
-       inherit (bootPkgs) alex happy;
-       inherit buildPlatform targetPlatform;
-       selfPkgs = packages.ghcHEAD;
+
+### Steps to reproduce
+You can use https://github.com/dotlambda/nixpkgs/commit/f423df9875d28e43587c9d135645e6d00037cec5 and try to build `haskellPackages.gitit`.
+
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.66, NixOS, 18.03pre121925.3eccd0b11d1 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"nixos-18.03pre121925.3eccd0b11d1"`
+ - channels(rschuetz): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32504
