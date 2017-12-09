@@ -1,28 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faac: 1.29.3 -> 1.29.9.2
-Date: Sat, 09 Dec 2017 11:36:18 +0000
-Message-ID: <32475.r82323612@nixpkgs.nixlore.dev>
-In-Reply-To: <32475@nixpkgs.nixlore.dev>
-References: <32475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piwik: 3.2.0 -> 3.2.1
+Date: Sat, 09 Dec 2017 11:36:36 +0000
+Message-ID: <32493.c350450990@nixpkgs.nixlore.dev>
+In-Reply-To: <32493@nixpkgs.nixlore.dev>
+References: <32493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32475#pullrequestreview-82323612
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32493#issuecomment-350450990
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-linux
+@srhb yes, this should indeed be backported, please! When I did the 3.2 release update, I did not notice it was not backported to stable, sorry.
 
-```
-error: Package ‘faac-1.29.9.2’ in /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-zoidberg/pkgs/development/libraries/faac/default.nix:30 has an unfree license (‘unfreeRedistributable’), refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-```
+Piwik only supports & update the most recent minor version of 2.X and 3.X - they use minor version vs patchlevel just to indicate whether any new features have landed or it's really just bug fixes and security updates.
