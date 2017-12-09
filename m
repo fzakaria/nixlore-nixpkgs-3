@@ -1,37 +1,39 @@
-From: "Kai Harries" <kai.harries@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmime: 3.0.1 -> 3.0.5
-Date: Sat, 09 Dec 2017 19:35:14 +0000
-Message-ID: <32520.patch.7e1c7fe79829@nixpkgs.nixlore.dev>
-In-Reply-To: <32520@nixpkgs.nixlore.dev>
-References: <32520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] top-level: Fix splicing in the presence of evaluation errors
+Date: Sat, 09 Dec 2017 19:35:27 +0000
+Message-ID: <32521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32520/commits/7e1c7fe79829167437fa1c5785730ab971636462
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32521
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gmime/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ - No more `or {}`, this was misleading at best since those values wouldn't be used unless the attr they are defined from was present anyways.
 
-diff --git a/pkgs/development/libraries/gmime/3.nix b/pkgs/development/libraries/gmime/3.nix
-index d6877e72a1f9..66d0cf88bd02 100644
---- a/pkgs/development/libraries/gmime/3.nix
-+++ b/pkgs/development/libraries/gmime/3.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkgconfig, glib, zlib, gpgme, libidn, gobjectIntrospection }:
- 
- stdenv.mkDerivation rec {
--  version = "3.0.1";
-+  version = "3.0.5";
-   name = "gmime-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gmime/3.0/${name}.tar.xz";
--    sha256 = "001y93b8mq9alzkvli6vfh3pzdcn5c5iy206ml23lzhhhvm5k162";
-+    sha256 = "1q45gd1ahnz9q1milc2lqqwl7j3q0wd6kiswhp25iak222n56lrg";
-   };
- 
-   outputs = [ "out" "dev" ];
+ - `tryEval` for get outputs. This ensures that if some derivations fail, they won't take out the others. This benefited from the `or {}` before, but that was never good enough. `tryEval` is strictly better.
+
+###### Motivation for this change
+
+`glibcCross` when used with `callPackage` was not working as the native version of that is purposely broken with an assertion. The cross version did override it in `defaultValue`, ensuring termination, but then the outputs "unioned on top" would make it diverge again.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @bgamari
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32521
+base-commit: eae2aa7eaec9d197aefd61b4bf35bdc334b5104c
