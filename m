@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piwik: 3.1.1 -> 3.2.1
-Date: Sat, 09 Dec 2017 11:11:59 +0000
-Message-ID: <32501.c350449913@nixpkgs.nixlore.dev>
-In-Reply-To: <32501@nixpkgs.nixlore.dev>
-References: <32501@nixpkgs.nixlore.dev>
+Subject: Re: How does fetchpatch handle exludes?
+Date: Sat, 09 Dec 2017 11:13:23 +0000
+Message-ID: <32504.closed.1512818003@nixpkgs.nixlore.dev>
+In-Reply-To: <32504@nixpkgs.nixlore.dev>
+References: <32504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32501#issuecomment-350449913
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32504
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for feedback from @florianjacob since the bump is a bit larger than advertised.
+Closed.
