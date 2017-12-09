@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: 1.1.6 -> 1.1.8
-Date: Sat, 09 Dec 2017 10:37:10 +0000
-Message-ID: <32462.merged.1512815830@nixpkgs.nixlore.dev>
-In-Reply-To: <32462@nixpkgs.nixlore.dev>
-References: <32462@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 30
+Date: Sat, 09 Dec 2017 10:38:03 +0000
+Message-ID: <32459.c350448419@nixpkgs.nixlore.dev>
+In-Reply-To: <32459@nixpkgs.nixlore.dev>
+References: <32459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32462
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32459#issuecomment-350448419
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ce5ef06ab49a50f1a4a6b437d84bf43288d0b7e.
+gstreamer: the -plugins-bad from 0.10 is a really bad package... I would just phase it out, marking it as insecure for now.  Any better ideas?
