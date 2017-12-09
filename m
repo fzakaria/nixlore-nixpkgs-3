@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: fix CVE-2017-16548
-Date: Sat, 09 Dec 2017 16:06:02 +0000
-Message-ID: <32510.c350481512@nixpkgs.nixlore.dev>
-In-Reply-To: <32510@nixpkgs.nixlore.dev>
-References: <32510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshlatex: 0.7 -> 0.8
+Date: Sat, 09 Dec 2017 16:09:16 +0000
+Message-ID: <32512.c350482109@nixpkgs.nixlore.dev>
+In-Reply-To: <32512@nixpkgs.nixlore.dev>
+References: <32512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32510#issuecomment-350481512
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32512#issuecomment-350482109
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also backported.
+Thanks for the quick merge, Sarah!
