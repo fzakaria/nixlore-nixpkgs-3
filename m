@@ -1,22 +1,46 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcHEAD: 8.3.20170808 -> 8.5.20171209
-Date: Sun, 10 Dec 2017 09:29:35 +0000
-Message-ID: <32503.c350535675@nixpkgs.nixlore.dev>
-In-Reply-To: <32503@nixpkgs.nixlore.dev>
-References: <32503@nixpkgs.nixlore.dev>
+Subject: chrootenv: setuid wrappers don't work
+Date: Sun, 10 Dec 2017 09:44:55 +0000
+Message-ID: <32536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32503#issuecomment-350535675
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32536
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously that part of the configure output looked like this:
+## Issue description
+
+See https://github.com/NixOS/nixpkgs/pull/31182#issuecomment-350533160 (@vcunat):
+
+> BTW (hijacking this thread a little), the steam sandbox blocks network for me. Even the old chroot binaries that used to work won't work anymore (and this PR doesn't fix it). I suspect it's triggered by newer kernel (4.14 ATM but was broken with 4.13 as well), but I haven't confirmed that yet. When I run all the sandbox except for steam command, I get
+> ```
+> $ ping nixos.org
+> ping: socket: Operation not permitted
+> ```
+
+### Steps to reproduce
+
+I have the same problem on Linux 4.14. To reproduce, run:
+
 ```
-checking for perl... /nix/store/p5l6zlpss8lf5927p8pcc597rs6ijmfn-perl-5.24.3/bin/perl
-checking version of gcc... 4.0.1
-checking whether GCC supports -no-pie... no
-checking whether C compiler is clang... yes
+$ cd nixpkgs/pkgs/build-support/build-fhs-userenv
+$ nix-shell -p gnumake gcc --run 'make chrootenv'
+$ ./chrootenv ping nixos.org
+ping: socket: Operation not permitted
 ```
-Clearly the version of "gcc" is the version of clang. The new failure might be an upstream bug. Could someone investigate or report it?
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.3, NixOS, 18.03pre121925.3eccd0b11d1 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 1.11.15`
+ - channels(root): `"overlay, nixos-18.03pre121925.3eccd0b11d1"`
+ - channels(chronos): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32536
