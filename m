@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] top-level: Fix splicing, again
-Date: Sun, 10 Dec 2017 21:52:47 +0000
-Message-ID: <32547.rc155961601@nixpkgs.nixlore.dev>
-In-Reply-To: <32547.patch.6c36d3c9e0b6@nixpkgs.nixlore.dev>
-References: <32547@nixpkgs.nixlore.dev> <32547.patch.6c36d3c9e0b6@nixpkgs.nixlore.dev>
+Date: Sun, 10 Dec 2017 21:55:11 +0000
+Message-ID: <32547.rc155961645@nixpkgs.nixlore.dev>
+In-Reply-To: <32547.rc155961601@nixpkgs.nixlore.dev>
+References: <32547@nixpkgs.nixlore.dev> <32547.rc155961601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32547#discussion_r155961601
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32547#discussion_r155961645
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          # on to splice them together.
 >          else if lib.isDerivation defaultValue then augmentedValue
 
-This `in else` won't evaluate!
+Oops, thanks!
