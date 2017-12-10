@@ -1,42 +1,34 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphicsmagick: 1.3.26 -> 1.3.27 (fixes CVE-2017-11102 amongst others)
-Date: Sun, 10 Dec 2017 18:52:05 +0000
-Message-ID: <32543.patch.4314648fa1b8@nixpkgs.nixlore.dev>
-In-Reply-To: <32543@nixpkgs.nixlore.dev>
-References: <32543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Python: rewrite requiredPythonModules to prevent stack overflows
+Date: Sun, 10 Dec 2017 19:07:02 +0000
+Message-ID: <32544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32543/commits/4314648fa1b8cfa65fdaaff7e7d25ba949b636f6
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32544
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See [1] for details.
+###### Motivation for this change
 
-[1] https://sourceforge.net/p/graphicsmagick/mailman/message/36152268/
+The version that is currently in staging is causing stack overflows for some people. This version seems to solve that.
+https://github.com/NixOS/nixpkgs/commit/859dc02fa3f42bca9b7770eb96f4fd8224cf1576#commitcomment-26177133
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/graphicsmagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/graphicsmagick/default.nix b/pkgs/applications/graphics/graphicsmagick/default.nix
-index c8c9ac8f26ef..11a2b3a8c8b9 100644
---- a/pkgs/applications/graphics/graphicsmagick/default.nix
-+++ b/pkgs/applications/graphics/graphicsmagick/default.nix
-@@ -2,14 +2,14 @@
- , libjpeg, libpng, libtiff, libxml2, zlib, libtool, xz, libX11
- , libwebp, quantumdepth ? 8, fixDarwinDylibNames }:
- 
--let version = "1.3.26"; in
-+let version = "1.3.27"; in
- 
- stdenv.mkDerivation {
-   name = "graphicsmagick-${version}";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/graphicsmagick/GraphicsMagick-${version}.tar.xz";
--    sha256 = "122zgs96dqrys62mnh8x5yvfff6km4d3yrnvaxzg3mg5sprib87v";
-+    sha256 = "0rq35p3rml10cxz2z4s7xcfsilhhk19mmy094g3ivz0fg797hcnh";
-   };
- 
-   patches = [
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32544
+base-commit: dd604d575f59c771965d6d5d4707505ea7374012
