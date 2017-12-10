@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildPythonPackage: remove bytecode from bin folder
-Date: Sun, 10 Dec 2017 14:42:38 +0000
-Message-ID: <32542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildPythonPackage: remove bytecode from bin folder
+Date: Sun, 10 Dec 2017 14:42:39 +0000
+Message-ID: <32542.patch.d945b3e53b14@nixpkgs.nixlore.dev>
+In-Reply-To: <32542@nixpkgs.nixlore.dev>
+References: <32542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32542/commits/d945b3e53b14b7e09229e26d5e343482be1dd3e5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,36 @@ When a Python script has the extension `.py`, bytecode is generated.
 Typically, executables in bin have no extension, so no bytecode is
 generated. However, some packages do provide executables with
 extensions, and thus bytecode is generated.
-
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/29896.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../interpreters/python/mk-python-derivation.nix      | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32542
-base-commit: 926aaa48702a1a18c1179b72a8832f25842401ca
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index a0cac7d1ddda..1fd6745093bb 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -40,6 +40,12 @@
+ # Skip wrapping of python programs altogether
+ , dontWrapPythonPrograms ? false
+ 
++# Remove bytecode from bin folder.
++# When a Python script has the extension `.py`, bytecode is generated
++# Typically, executables in bin have no extension, so no bytecode is generated.
++# However, some packages do provide executables with extensions, and thus bytecode is generated.
++, removeBinBytecode ? true
++
+ , meta ? {}
+ 
+ , passthru ? {}
+@@ -77,6 +83,11 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs [
+ 
+   postFixup = lib.optionalString (!dontWrapPythonPrograms) ''
+     wrapPythonPrograms
++  '' + lib.optionalString removeBinBytecode ''
++    if [ -d "$out/bin" ]; then
++      rm -rf "$out/bin/__pycache__"                 # Python 3
++      find "$out/bin" -type f -name "*.pyc" -delete # Python 2
++    fi
+   '' + lib.optionalString catchConflicts ''
+     # Check if we have two packages with the same name in the closure and fail.
+     # If this happens, something went wrong with the dependencies specs.
