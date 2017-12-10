@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-bash-completions: lazy load aware install
-Date: Sun, 10 Dec 2017 12:49:27 +0000
-Message-ID: <32539.rc155946658@nixpkgs.nixlore.dev>
+Date: Sun, 10 Dec 2017 12:51:37 +0000
+Message-ID: <32539.rc155946703@nixpkgs.nixlore.dev>
 In-Reply-To: <32539.rc155946304@nixpkgs.nixlore.dev>
 References: <32539@nixpkgs.nixlore.dev> <32539.rc155946304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32539#discussion_r155946658
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32539#discussion_r155946703
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    for c in ''${commands[*]}; do
 > +      ln -s _nix _$c
 
-Ah, they may start with `_` (https://github.com/scop/bash-completion/blob/fbd52a5e31747beb4974da97b9d3ed4f6ceb7a61/bash_completion#L2032), but on my system none does.
+But yes, it's a bit arbitrary that I've used `_`
