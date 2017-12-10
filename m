@@ -1,22 +1,15 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Possible to exclude some package from environment.systemPackages?
-Date: Sun, 10 Dec 2017 12:56:40 +0000
-Message-ID: <32405.c350546614@nixpkgs.nixlore.dev>
-In-Reply-To: <32405@nixpkgs.nixlore.dev>
-References: <32405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-bash-completions: lazy load aware install
+Date: Sun, 10 Dec 2017 12:59:11 +0000
+Message-ID: <32539.c350546795@nixpkgs.nixlore.dev>
+In-Reply-To: <32539@nixpkgs.nixlore.dev>
+References: <32539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32405#issuecomment-350546614
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32539#issuecomment-350546795
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just interesting. Interesting in features provided by NixOS
-NixOS is a wonderful project, but it is very unfinished.
-Too many places where instead of simplification you get complications.
-NixOS looks simple only at the beginning of the path.
-And the nix syntax only complicates everything.
-I have a lot of free time and I could contribute in nixpkgs,
-but nix does not dispose of this.
-NixOS obviously needs serious refactoring.
+I've apparently managed to put a duplicate command name in the source, so will have to fix that first.
