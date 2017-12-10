@@ -1,15 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: rename dns -> dnspython
-Date: Sun, 10 Dec 2017 09:52:50 +0000
-Message-ID: <32531.c350536818@nixpkgs.nixlore.dev>
-In-Reply-To: <32531@nixpkgs.nixlore.dev>
-References: <32531@nixpkgs.nixlore.dev>
+Subject: Re: chrootenv: setuid wrappers don't work
+Date: Sun, 10 Dec 2017 10:00:31 +0000
+Message-ID: <32536.c350537173@nixpkgs.nixlore.dev>
+In-Reply-To: <32536@nixpkgs.nixlore.dev>
+References: <32536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32531#issuecomment-350536818
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32536#issuecomment-350537173
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is at least one remaining reference to `dns`: https://github.com/NixOS/nixpkgs/blob/3674d7aa41f457f86a3726af6e83fa81b75e4b43/pkgs/development/python-modules/salmon/default.nix#L1
+OK, the problem here is that setuid wrappers (`/run/wrappers`) don't work inside chrootenv. `ping` uses raw socket (`SOCK_RAW`) which requires root (or root setuid).
