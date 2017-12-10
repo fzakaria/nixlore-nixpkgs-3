@@ -1,15 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kops: 1.7.1 -> 1.8.0
-Date: Sun, 10 Dec 2017 02:02:25 +0000
-Message-ID: <32524.c350519628@nixpkgs.nixlore.dev>
-In-Reply-To: <32524@nixpkgs.nixlore.dev>
-References: <32524@nixpkgs.nixlore.dev>
+Subject: Re: Possible to exclude some package from environment.systemPackages?
+Date: Sun, 10 Dec 2017 02:03:09 +0000
+Message-ID: <32405.c350519659@nixpkgs.nixlore.dev>
+In-Reply-To: <32405@nixpkgs.nixlore.dev>
+References: <32405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32524#issuecomment-350519628
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32405#issuecomment-350519659
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej "Failed to enumerate outputs of master" means master is broken.
+You could set 
+
+    boot.supportedFilesystems = lib.mkForce [ "btrfs" "reiserfs" "vfat" "f2fs" "xfs" "ntfs" ];
+
+Or don't use `installation-cd-base.nix` at all and define your base configuration.
