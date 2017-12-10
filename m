@@ -1,26 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrootenv: setuid wrappers don't work
-Date: Sun, 10 Dec 2017 09:51:25 +0000
-Message-ID: <32536.c350536775@nixpkgs.nixlore.dev>
-In-Reply-To: <32536@nixpkgs.nixlore.dev>
-References: <32536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: rename dns -> dnspython
+Date: Sun, 10 Dec 2017 09:52:50 +0000
+Message-ID: <32531.c350536818@nixpkgs.nixlore.dev>
+In-Reply-To: <32531@nixpkgs.nixlore.dev>
+References: <32531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32536#issuecomment-350536775
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32531#issuecomment-350536818
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is also reproducible in Steam chrootenv via `steam-run`:
-```
-$ steam-run ping nixos.org
-ping: socket: Operation not permitted
-```
-And `curl` works!
-```
-$ ./chrootenv curl http://v.cunat.cz/
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-[...]
-```
+Here is at least one remaining reference to `dns`: https://github.com/NixOS/nixpkgs/blob/3674d7aa41f457f86a3726af6e83fa81b75e4b43/pkgs/development/python-modules/salmon/default.nix#L1
