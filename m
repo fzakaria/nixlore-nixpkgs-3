@@ -1,15 +1,18 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: chrootenv: setuid wrappers don't work
-Date: Sun, 10 Dec 2017 10:44:50 +0000
-Message-ID: <32536.c350539397@nixpkgs.nixlore.dev>
+Date: Sun, 10 Dec 2017 11:06:32 +0000
+Message-ID: <32536.c350540530@nixpkgs.nixlore.dev>
 In-Reply-To: <32536@nixpkgs.nixlore.dev>
 References: <32536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32536#issuecomment-350539397
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32536#issuecomment-350540530
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something might be broken in `master` but not in `nixos-unstable`, I'll build cdde22aef5c126e4474f3ecb67c32507db5a3138 and see if Steam still works (probably not).
+Note that newer kernels changed the behavior of setuid in user namespaces: https://lwn.net/Articles/532593/
+It is now possible to apply `setuid` flags on files in usernamespaces.
+We also set capabilities for `ping` not `setuid` since two releases.
+The way we use username spaces does only affect uids and mounts but never networking like it does in containers.
