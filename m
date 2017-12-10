@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Bintools Wrapper: Init by refactoring out of cc-wrapper, take 2
-Date: Sun, 10 Dec 2017 22:44:18 +0000
-Message-ID: <29396.c350587876@nixpkgs.nixlore.dev>
+Date: Sun, 10 Dec 2017 23:30:11 +0000
+Message-ID: <29396.c350590843@nixpkgs.nixlore.dev>
 In-Reply-To: <29396@nixpkgs.nixlore.dev>
 References: <29396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#issuecomment-350587876
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29396#issuecomment-350590843
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc what is the `nix-instantiate ...` that's failing? the ellipses won't expand.
+ If you triple-click the text it'll select it all and you can copy it out: `grahamcofborg-eval-nixpkgs-unstable-jobset — nix-instantiate ./pkgs/top-level/release.nix -A unstable `
