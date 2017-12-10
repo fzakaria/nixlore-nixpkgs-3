@@ -1,27 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP:Refactor Idris packaging infrastructure
-Date: Sat, 09 Dec 2017 17:53:34 +0000
-Message-ID: <31327.rc155928119@nixpkgs.nixlore.dev>
-In-Reply-To: <31327.rc149453932@nixpkgs.nixlore.dev>
-References: <31327@nixpkgs.nixlore.dev> <31327.rc149453932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chroot-user: rewrite in C, drop CHROOTENV_EXTRA_BINDS
+Date: Sun, 10 Dec 2017 03:28:46 +0000
+Message-ID: <31182.c350522502@nixpkgs.nixlore.dev>
+In-Reply-To: <31182@nixpkgs.nixlore.dev>
+References: <31182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31327#discussion_r155928119
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31182#issuecomment-350522502
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/idris-modules/build-idris-package.nix b/pkgs/development/idris-modules/build-idris-package.nix
-> @@ -2,40 +2,56 @@
-> [...]
-> +
-> +
-> +  # Some packages use the style
-> +  # opts = -i ../../path/to/package
-> +  # rather than the declarative pkgs attribute so we have to rewrite the path.
-> +  postPatch = ''
-> +    sed -i *.ipkg -e "/^opts/ s|-i \\.\\./|-i ${idris-with-packages}/libs/|g"
-> +    cat *.ipkg
-
-The `cat` is?
+Thank you a lot, @Mic92! This should now be ready to merge. No fancy `/proc/sys/kernel/unprivileged_ns_clone` handling, but it might be added later.
