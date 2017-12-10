@@ -1,63 +1,34 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bumblebee not working with Steam?
-Date: Sun, 10 Dec 2017 22:39:56 +0000
-Message-ID: <32550@nixpkgs.nixlore.dev>
+Subject: nixos-container terminate doesn't terminate systemd in container, container hangs
+Date: Sun, 10 Dec 2017 22:47:19 +0000
+Message-ID: <32551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32550
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32551
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-How should I tell whether Bumblebee is working correctly with the steam chroot? When I try to run a game (LISA, incidentally), I see the following in the terminal output:
+When run `nixos-container terminate` on my container, the container doesn't shut down properly.
+
+It hangs with the following processes:
 
 ```
-GL Vendor    : Intel Open Source Technology Center
-GL Renderer  : Mesa DRI Intel(R) HD Graphics 620 (Kaby Lake GT2)
-GL Version   : 3.0 Mesa 17.1.8
-GLSL Version : 1.30
+● container@container--0.service - Container 'container--0'
+   Loaded: loaded (/nix/store/a5jrx6k6npg3kzw38xzy6axbwbalf65l-unit-container-.service/container@.service; linked; vendor preset: enabled)
+   Active: deactivating (stop-sigterm) since Sun 2017-12-10 22:39:10 UTC; 35s ago
+  Process: 26013 ExecStop=/nix/store/2gvqfz4hwvdii722738sxk5az9f59s0a-unit-script/bin/container@-pre-stop (code=exited, status=0/SUCCESS)
+ Main PID: 16886 (systemd-nspawn)
+   Status: "Container running: Startup finished in 1.158s."
+    Tasks: 3 (limit: 4915)
+   CGroup: /system.slice/system-container.slice/container@container--0.service
+           ├─16886 /nix/store/cd2r3b7j655vfdnvfwci71dn4yyaxa0p-systemd-234/bin/systemd-nspawn --keep-unit -M container--0 -D /var/lib/containers/container--0 --network-veth --notify-ready=yes --bind-ro=/nix/store --
+           ├─16911 systemd
+           └─18047 /nix/store/cd2r3b7j655vfdnvfwci71dn4yyaxa0p-systemd-234/lib/systemd/systemd-journald
 ```
 
-But by themselves, `optirun` seems to work correctly:
-```
-$ optirun glxinfo |grep vendor
-server glx vendor string: VirtualGL
-client glx vendor string: VirtualGL
-OpenGL vendor string: NVIDIA Corporation
-```
-
-And so does `primusrun`:
-```
-$ primusron glxinfo |grep vendor
-server glx vendor string: NVIDIA Corporation
-client glx vendor string: primus
-OpenGL vendor string: NVIDIA Corporation
-```
-
-My NixOS Bumblebee configuration is as follows:
-```
-  hardware.bumblebee.enable = true;
-  hardware.bumblebee.group = "video";
-  hardware.bumblebee.connectDisplay = true;
-  boot.extraModprobeConfig = "bbswitch load_state=-1 unload_state=1";
-
-```
-
-The laptop is a [ThinkPad 25](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/thinkpad-t-series-laptops/thinkpad-t25-type-20k7).
-
-### Steps to reproduce
-Run LISA through Steam on an NVIDIA Optimus laptop like mine and look at the terminal output.
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.3, NixOS, 17.09.git.fa662e29c0cM (Hummingbird)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 1.11.15`
- - channels(root): `"nixos-17.09.2281.b4a0c011e81"`
- - nixpkgs: `/etc/nixos/pkgsets/nixpkgs/nixpkgs`
+See how there are only `systemd`, `systemd-nspawn` and `systemd-journald` left in the container, so I suspect it's a problem with what `nixos-container` does, as opposed to what I do in my container.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32550
+GitHub: https://github.com/NixOS/nixpkgs/issues/32551
