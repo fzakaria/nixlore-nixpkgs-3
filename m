@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: rename dns -> dnspython
-Date: Sun, 10 Dec 2017 12:37:40 +0000
-Message-ID: <32531.c350545413@nixpkgs.nixlore.dev>
-In-Reply-To: <32531@nixpkgs.nixlore.dev>
-References: <32531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/programs/bash: Let bash-completion lazy load scripts
+Date: Sun, 10 Dec 2017 12:39:51 +0000
+Message-ID: <32534.c350545551@nixpkgs.nixlore.dev>
+In-Reply-To: <32534@nixpkgs.nixlore.dev>
+References: <32534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32531#issuecomment-350545413
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32534#issuecomment-350545551
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jluttine I searched `python-packages.nix` and `pkgs/development/python-modules`.
-I also certainly missed all the python applications that depends on it but I can't figure how to look for "dns" in nixpkgs, it's too common.
+I don't think the loop can be removed because this will disable obsolete completions installed into the user profile. (The system profile completions will be loaded from `/etc/bash_completion.d/` regardless.)
