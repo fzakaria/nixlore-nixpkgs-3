@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ber_metaocaml: (re)init at 104
-Date: Sun, 10 Dec 2017 11:36:31 +0000
-Message-ID: <32494.merged.1512905791@nixpkgs.nixlore.dev>
-In-Reply-To: <32494@nixpkgs.nixlore.dev>
-References: <32494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmime: 3.0.1 -> 3.0.5
+Date: Sun, 10 Dec 2017 11:45:35 +0000
+Message-ID: <32520.c350542570@nixpkgs.nixlore.dev>
+In-Reply-To: <32520@nixpkgs.nixlore.dev>
+References: <32520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32494
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32520#issuecomment-350542570
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d98d944d5d6e378ff40abf92b77ed3b4050fa058.
+@the-kenny has fixed `notmuch` tests and updated `gmime3` and `notmuch` in 7df7739888092f177f7079fc78737e6dbbe90cbb and 8974a9bf9adaa56621d1c48a921a6dfd5541dc40.
