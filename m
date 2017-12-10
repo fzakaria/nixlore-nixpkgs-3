@@ -1,27 +1,28 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: Fix splicing, again
-Date: Sun, 10 Dec 2017 21:56:06 +0000
-Message-ID: <32547.rc155961671@nixpkgs.nixlore.dev>
-In-Reply-To: <32547.patch.6c36d3c9e0b6@nixpkgs.nixlore.dev>
-References: <32547@nixpkgs.nixlore.dev> <32547.patch.6c36d3c9e0b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-23 -> 6.9.9-26
+Date: Sun, 10 Dec 2017 21:56:12 +0000
+Message-ID: <32343.r82364018@nixpkgs.nixlore.dev>
+In-Reply-To: <32343@nixpkgs.nixlore.dev>
+References: <32343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32547#discussion_r155961671
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32343#pullrequestreview-82364018
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-> @@ -37,26 +37,25 @@ let
-> [...]
-> -        # Get the set of outputs of a derivation
-> +        # Get the set of outputs of a derivation. If one derivation fails to
-> +        # evaluate we don't want to diverge the entire splice, so we fall back
-> +        # on {}
->          tryGetOutputs = value0: let
-> -          eval = builtins.tryEval value0;
-> -        in getOutputs (if eval.success then eval.value else {});
-> +          inherit (builtins.tryEval value0) success value;
+Failure for system: x86_64-darwin
 
-This is just a little code golf.
+```
+copying path '/nix/store/bdvlzp5kai64gs4g86am1nz3mwll51rs-openexr-2.2.0-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/knc0hiahicazwyc30vmacqgydvzzcvym-openjpeg-2.3.0-dev' from 'https://cache.nixos.org'...
+
+trying https://www.imagemagick.org/download/releases/ImageMagick-6.9.9-26.tar.xz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+copying path '/nix/store/y6qd1vpqp9xnw09g05gdarfy2gc1491x-openexr-2.2.0-dev' from 'https://cache.nixos.org'...
+100 8593k  100 8593k    0     0  4296k      0  0:00:02  0:00:02 --:--:-- 3392k
+pre-build hook...
+error: serialised integer 6999292150276517440 is too large for type 'j'
+```
