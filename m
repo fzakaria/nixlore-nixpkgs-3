@@ -1,24 +1,18 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-container terminate doesn't terminate systemd in container, container hangs
-Date: Sun, 10 Dec 2017 23:29:44 +0000
-Message-ID: <32551.c350590814@nixpkgs.nixlore.dev>
-In-Reply-To: <32551@nixpkgs.nixlore.dev>
-References: <32551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: Don't choke if there is no lib output
+Date: Sun, 10 Dec 2017 23:34:43 +0000
+Message-ID: <32549.c350591140@nixpkgs.nixlore.dev>
+In-Reply-To: <32549@nixpkgs.nixlore.dev>
+References: <32549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32551#issuecomment-350590814
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32549#issuecomment-350591140
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But it seems like this target file does not exist in my container
-
-Ah, interesting. While the container is running, the file does exist here:
-
+This let's `gnat` start building, but while it builds there is a frequent message:
 ```
-# ls -lah /etc/systemd/system/poweroff.target
-lrwxrwxrwx 1 root root 94 Jan  1  1970 /etc/systemd/system/poweroff.target -> /nix/store/cd2r3b7j655vfdnvfwci71dn4yyaxa0p-systemd-234/example/systemd/system/poweroff.target
+/nix/store/aij7jgjqkll4jm2ga90iplfp04n5idsl-gentoo-gnatboot-wrapper-4.1/nix-support/utils.sh: line 17: @extraPathTests@: command not found
 ```
-
-Maybe `/nix/store` in the container gets unmounted too early in the shutdown sequence, before systemd has the chance to read this file?
