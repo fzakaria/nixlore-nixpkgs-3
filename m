@@ -1,63 +1,43 @@
-From: "System administrator" <root@nixos.gci.net>
+From: "ob7" <dev@ob7.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add go-ubiq to altcoins
-Date: Sun, 10 Dec 2017 05:34:17 +0000
-Message-ID: <32532.patch.ca09c3655237@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Add go-ubiq to altcoins
+Date: Sun, 10 Dec 2017 05:34:18 +0000
+Message-ID: <32532.patch.7e2482ec44dc@nixpkgs.nixlore.dev>
 In-Reply-To: <32532@nixpkgs.nixlore.dev>
 References: <32532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32532/commits/ca09c3655237de39a35935b54806bb5ca3c0011b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32532/commits/7e2482ec44dcba87a4958450909075bcedb1905b
 X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/altcoins/go-ubiq.nix | 38 ++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/applications/altcoins/go-ubiq.nix
+ pkgs/applications/altcoins/default.nix | 1 +
+ pkgs/top-level/all-packages.nix        | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/altcoins/go-ubiq.nix b/pkgs/applications/altcoins/go-ubiq.nix
-new file mode 100644
-index 000000000000..3fa00be8d3c7
---- /dev/null
-+++ b/pkgs/applications/altcoins/go-ubiq.nix
-@@ -0,0 +1,38 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, go
-+, gnumake
-+, gcc
-+}:
-+
-+with stdenv.lib;
-+stdenv.mkDerivation rec {
-+  name = "go-ubiq-${version}";
-+  version = "1.5.12";
-+  src = fetchFromGitHub {
-+    owner = "ubiq";
-+    repo = "go-ubiq";
-+    rev = "v${version}";
-+    sha256 = "0fdswpl0sc0cyidcnyhpxv360blbzrkkqrbmj449pi8ii0ybn33d";
-+  };
-+  buildInputs = [
-+    go
-+    gnumake
-+    gcc
-+  ];
-+  dontStrip = true;
-+  buildPhase = ''
-+    make gubiq
-+  '';
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp build/bin/gubiq $out/bin
-+  '';
-+  meta = with stdenv.lib; {
-+    homepage = https://ubiqsmart.com;
-+    description = "Ubiq fork of Geth";
-+    license = with licenses; [ lgpl3 gpl3 ];
-+    maintainers = [ maintainers.offline ];
-+  };
-+}
+diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+index 0e5ffab01f44..ed317868922c 100644
+--- a/pkgs/applications/altcoins/default.nix
++++ b/pkgs/applications/altcoins/default.nix
+@@ -33,6 +33,7 @@ rec {
+     inherit (darwin.apple_sdk.frameworks) IOKit;
+   };
+   go-ethereum-classic = callPackage ./go-ethereum-classic { };
++  go-ubiq = callPackage ./go-ubiq.nix { };
+ 
+   litecoin  = callPackage ./litecoin.nix { withGui = true; };
+   litecoind = callPackage ./litecoin.nix { withGui = false; };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 35d24fb185b9..c341b3e63049 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13921,6 +13921,7 @@ with pkgs;
+   libbitcoin-explorer = callPackage ../tools/misc/libbitcoin/libbitcoin-explorer.nix { };
+ 
+   go-ethereum = self.altcoins.go-ethereum;
++  go-ubiq = self.altcoins.go-ubiq;
+   ethabi = self.altcoins.ethabi;
+   ethrun = self.altcoins.ethrun;
+   seth = self.altcoins.seth;
