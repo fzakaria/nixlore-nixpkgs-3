@@ -1,18 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: Don't choke if there is no lib output
-Date: Sun, 10 Dec 2017 23:34:43 +0000
-Message-ID: <32549.c350591140@nixpkgs.nixlore.dev>
-In-Reply-To: <32549@nixpkgs.nixlore.dev>
-References: <32549@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
+Date: Sun, 10 Dec 2017 23:35:47 +0000
+Message-ID: <32552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32549#issuecomment-350591140
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This let's `gnat` start building, but while it builds there is a frequent message:
-```
-/nix/store/aij7jgjqkll4jm2ga90iplfp04n5idsl-gentoo-gnatboot-wrapper-4.1/nix-support/utils.sh: line 17: @extraPathTests@: command not found
-```
+###### Motivation for this change
+
+###### Things done
+
+**need to test**
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32552
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
