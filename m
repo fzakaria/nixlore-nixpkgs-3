@@ -1,20 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: moonscript
-Date: Sun, 10 Dec 2017 10:07:26 +0000
-Message-ID: <32530.c350537517@nixpkgs.nixlore.dev>
-In-Reply-To: <32530@nixpkgs.nixlore.dev>
-References: <32530@nixpkgs.nixlore.dev>
+Subject: Re: chrootenv: setuid wrappers don't work
+Date: Sun, 10 Dec 2017 10:20:21 +0000
+Message-ID: <32536.c350538181@nixpkgs.nixlore.dev>
+In-Reply-To: <32536@nixpkgs.nixlore.dev>
+References: <32536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32530#issuecomment-350537517
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32536#issuecomment-350538181
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> edanaher@kroen:~/nixpkgs$ nix-shell -p nix-info --run nix-info -m
-> error: undefined variable ‘nix-info’ at (string):1:66
-> ```
-
-`nix-info -m` should be in double quotes, otherwise shell interprets it as multiple arguments. Not that it is needed in a package request anyway :-)
+`steam` does *not* work for me.  That's how I first discovered it.  EDIT: Maybe the `ping` test was just a red herring.
