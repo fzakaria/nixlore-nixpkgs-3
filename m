@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-container destroy terminates before container is destroyed
-Date: Sun, 10 Dec 2017 22:02:07 +0000
-Message-ID: <32545.c350585218@nixpkgs.nixlore.dev>
-In-Reply-To: <32545@nixpkgs.nixlore.dev>
-References: <32545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: Fix splicing, again
+Date: Sun, 10 Dec 2017 22:13:57 +0000
+Message-ID: <32547.merged.1512944037@nixpkgs.nixlore.dev>
+In-Reply-To: <32547@nixpkgs.nixlore.dev>
+References: <32547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32545#issuecomment-350585218
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32547
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've provided a PR for nixops that works around this issue by polling `machinectl show`: https://github.com/NixOS/nixops/pull/810/files
+Merged into master as 3337e9eca43b773f2694593c2bf5de5aa43fbf3e.
