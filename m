@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-23 -> 6.9.9-26
-Date: Sun, 10 Dec 2017 22:00:21 +0000
-Message-ID: <32343.c350585089@nixpkgs.nixlore.dev>
-In-Reply-To: <32343@nixpkgs.nixlore.dev>
-References: <32343@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container destroy terminates before container is destroyed
+Date: Sun, 10 Dec 2017 22:02:07 +0000
+Message-ID: <32545.c350585218@nixpkgs.nixlore.dev>
+In-Reply-To: <32545@nixpkgs.nixlore.dev>
+References: <32545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32343#issuecomment-350585089
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32545#issuecomment-350585218
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann guess my sandboxing changes don't work yet 😕
+I've provided a PR for nixops that works around this issue by polling `machinectl show`: https://github.com/NixOS/nixops/pull/810/files
