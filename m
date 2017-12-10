@@ -1,43 +1,41 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/programs/bash: Let bash-completion lazy load scripts
-Date: Sun, 10 Dec 2017 09:17:28 +0000
-Message-ID: <32534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/programs/bash: Let bash-completion lazy load scripts
+Date: Sun, 10 Dec 2017 09:17:29 +0000
+Message-ID: <32534.patch.9988224c2a16@nixpkgs.nixlore.dev>
+In-Reply-To: <32534@nixpkgs.nixlore.dev>
+References: <32534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32534/commits/9988224c2a1632ae9ee9ab0ba19b79e014d4f681
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 As described in detail here: https://github.com/NixOS/nixpkgs/issues/32533
-bash will load completion scripts in `<nix-profiles>/share/bash-completion/completions/` on
+bash will load completion scripts in $p/share/bash-completion/completions/ on
 startup instead of letting bash-completion do it's lazy loading. Bash startup
 will then slow down (very noticeable when bash-completion is installed in a
-profile, see #22648).
-
-###### Motivation for this change
+profile).
 
 This commit leaves loading of scripts in the hands of bash-completion,
 improving startup time for everyone using `enableCompletion`.
 
-###### Things done
-
-I've tested the changes making sure that completion scrips in
-`/run/current-system/sw/share/bash-completion/completions` and `~/.nix-profile/share/bash-completion/completions` is working correctly.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fixes #32533
 ---
+ nixos/modules/programs/bash/bash.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32534
-base-commit: c6fbf4a15af676068776ff05cc4fc1bfed477b51
+diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+index ef1acdfe66e6..52d3780e045c 100644
+--- a/nixos/modules/programs/bash/bash.nix
++++ b/nixos/modules/programs/bash/bash.nix
+@@ -20,7 +20,7 @@ let
+       nullglobStatus=$(shopt -p nullglob)
+       shopt -s nullglob
+       for p in $NIX_PROFILES; do
+-        for m in "$p/etc/bash_completion.d/"* "$p/share/bash-completion/completions/"*; do
++        for m in "$p/etc/bash_completion.d/"*; do
+           . $m
+         done
+       done
