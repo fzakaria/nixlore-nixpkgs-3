@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrootenv: setuid wrappers don't work
-Date: Sun, 10 Dec 2017 11:24:45 +0000
-Message-ID: <32536.c350541442@nixpkgs.nixlore.dev>
-In-Reply-To: <32536@nixpkgs.nixlore.dev>
-References: <32536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ber_metaocaml: (re)init at 104
+Date: Sun, 10 Dec 2017 11:36:31 +0000
+Message-ID: <32494.merged.1512905791@nixpkgs.nixlore.dev>
+In-Reply-To: <32494@nixpkgs.nixlore.dev>
+References: <32494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32536#issuecomment-350541442
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32494
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegortimoshenko: that's not some recent change in nixpkgs steam itself, as I can't run the *old* /nix/store/...steam paths that used to work before.  (That's why I suspected kernel changes.)
+Merged into master as d98d944d5d6e378ff40abf92b77ed3b4050fa058.
