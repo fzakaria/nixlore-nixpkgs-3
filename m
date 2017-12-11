@@ -1,21 +1,27 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multilib-capable clang, multilib tests
-Date: Mon, 11 Dec 2017 01:21:41 +0000
-Message-ID: <32215.c350600045@nixpkgs.nixlore.dev>
-In-Reply-To: <32215@nixpkgs.nixlore.dev>
-References: <32215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
+Date: Mon, 11 Dec 2017 01:25:47 +0000
+Message-ID: <32552.rc155968844@nixpkgs.nixlore.dev>
+In-Reply-To: <32552.rc155964710@nixpkgs.nixlore.dev>
+References: <32552@nixpkgs.nixlore.dev> <32552.rc155964710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32215#issuecomment-350600045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#discussion_r155968844
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix prints a warning about `pkgs.clang_multi` when invoked as `nix-env -f . -qa --meta --xml >/dev/null` both on the current staging and on 9d8f9b2e531bf95a700a949d879927fb6996ffc9 in this PR:
-```
-derivation ‘clang-wrapper-4.0.1’ has invalid meta attribute ‘override’
-derivation ‘clang-wrapper-4.0.1’ has invalid meta attribute ‘overrideDerivation’
-```
-I don't know the source of the new attributes and how to fix this.
-/cc @vcunat, @Ericson2314
+> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> @@ -30,88 +30,96 @@ assertExecutable() {
+> [...]
+>      # Note: extraFlagsArray is an array containing additional flags
+>      # that may be set by --run actions.
+>      # Silence warning about unexpanded extraFlagsArray:
+>      # shellcheck disable=SC2016
+> -    echo exec ${argv0:+-a \"$argv0\"} \""$original"\" \
+> -         "$flagsBefore" '"${extraFlagsArray[@]}"' '"$@"' >> "$wrapper"
+> +    printf "%s" "exec ${argv0:+-a ${argv0@Q}} ${original@Q}" >> "$wrapper"
+> +    printWords "${flagsBefore[@]}" >> "$wrapper"
+
+No, the values of add-flags must be inserted as text to be evaluated when the wrapper runs.
