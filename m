@@ -1,20 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-prefetch-github?
-Date: Sat, 09 Dec 2017 11:36:17 +0000
-Message-ID: <21732.c350450972@nixpkgs.nixlore.dev>
-In-Reply-To: <21732@nixpkgs.nixlore.dev>
-References: <21732@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Graphical installer for NixOS
+Date: Mon, 11 Dec 2017 20:56:03 +0000
+Message-ID: <21662.c350855424@nixpkgs.nixlore.dev>
+In-Reply-To: <21662@nixpkgs.nixlore.dev>
+References: <21662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21732#issuecomment-350450972
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21662#issuecomment-350855424
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Impure world might not have:
-
-a) access to Nix expressions
-b) ability to update Nix expressions
-
-so `nix-prefetch-url -A` is not an option in those cases (like cabal2nix).
+@matthewbauer i at least managed to package calamares now. Played around a bit with branding and writing some simple python modules to generate a configuration.
+My C++ skills are not good enough to write anything major for the GUI like a nixos configuration manager, but it should be good enough for getting an initial setup up and running.
+I'm working on a nixos config editor for the browser as well, which might be useful down the line, but right now my priority is to get new users onboard ASAP.
