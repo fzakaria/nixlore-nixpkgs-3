@@ -1,27 +1,33 @@
-From: "themoritz" <themoritz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.kafka-python: init at 1.3.5
-Date: Mon, 11 Dec 2017 19:13:56 +0000
-Message-ID: <32570.rc156170760@nixpkgs.nixlore.dev>
-In-Reply-To: <32570.rc156160980@nixpkgs.nixlore.dev>
-References: <32570@nixpkgs.nixlore.dev> <32570.rc156160980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.cairo2: 0.4.6 -> 0.5
+Date: Mon, 11 Dec 2017 19:15:19 +0000
+Message-ID: <32573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32570#discussion_r156170760
-X-GitHub-Login: themoritz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32573
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kafka-python/default.nix b/pkgs/development/python-modules/kafka-python/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +
-> +  buildInputs = [ tox ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Pure Python client for Apache Kafka";
-> +    homepage = https://github.com/dpkp/kafka-python;
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ ];
+###### Motivation for this change
 
-I can try, but there will be no guarantee that I'll do it reliably :)
+Support for OCaml 4.06
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32573
+base-commit: 41371512e2da3cf8d98d79fcca4649a976e9f52b
