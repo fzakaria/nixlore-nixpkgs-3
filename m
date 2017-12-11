@@ -1,40 +1,69 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plymouth: add breeze-plymouth as default theme
-Date: Mon, 11 Dec 2017 20:59:59 +0000
-Message-ID: <32578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plymouth: add breeze-plymouth as default theme
+Date: Mon, 11 Dec 2017 21:00:00 +0000
+Message-ID: <32578.patch.638d24950dab@nixpkgs.nixlore.dev>
+In-Reply-To: <32578@nixpkgs.nixlore.dev>
+References: <32578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32578/commits/638d24950dabafd6221a1c015df0db568c1ece5c
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This uses the nixos-branded breeze-plymouth theme as the default. This is nicer in my opinion than the default (I've attached photos, since I couldn't figure out how to take a screenshot when plymouth is running). Maybe even nice enough to enable plymouth by default?
-
-Old default (this animates with the logo fading in and out):
-![Old default](https://user-images.githubusercontent.com/1699466/33853382-b6eb06de-deb5-11e7-94bb-960a896c5021.jpg)
-
-New default (spinner animates):
-![New default](https://user-images.githubusercontent.com/1699466/33853437-da80b7ec-deb5-11e7-8220-ed8a62600ee1.jpg)
-
-@abbradar
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../modules/services/x11/desktop-managers/plasma5.nix  | 10 ----------
+ nixos/modules/system/boot/plymouth.nix                 |  9 +++++++--
+ 2 files changed, 7 insertions(+), 12 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32578
-base-commit: d29cee773c09b770ad04e625f30b24f604cf7829
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index bb4f4e868fea..685a93d952b1 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -193,16 +193,6 @@ in
+         theme = mkDefault "breeze";
+       };
+ 
+-      boot.plymouth = {
+-        theme = mkDefault "breeze";
+-        themePackages = mkDefault [
+-          (pkgs.breeze-plymouth.override {
+-            nixosBranding = true;
+-            nixosVersion = config.system.nixosRelease;
+-          })
+-        ];
+-      };
+-
+       security.pam.services.kde = { allowNullPassword = true; };
+ 
+       # Doing these one by one seems silly, but we currently lack a better
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index 4b0c498424b5..e78fdf1311d3 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -8,9 +8,14 @@ let
+ 
+   cfg = config.boot.plymouth;
+ 
++  breezePlymouth = pkgs.breeze-plymouth.override {
++    nixosBranding = true;
++    nixosVersion = config.system.nixosRelease;
++  };
++
+   themesEnv = pkgs.buildEnv {
+     name = "plymouth-themes";
+-    paths = [ plymouth ] ++ cfg.themePackages;
++    paths = [ plymouth breezePlymouth ] ++ cfg.themePackages;
+   };
+ 
+   configFile = pkgs.writeText "plymouthd.conf" ''
+@@ -38,7 +43,7 @@ in
+       };
+ 
+       theme = mkOption {
+-        default = "fade-in";
++        default = "breeze";
+         type = types.str;
+         description = ''
+           Splash screen theme.
