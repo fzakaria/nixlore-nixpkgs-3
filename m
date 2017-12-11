@@ -1,33 +1,25 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clang_multi: fix incorrect leftover use of "callPackages"
-Date: Mon, 11 Dec 2017 18:16:03 +0000
-Message-ID: <32571.patch.62cd4f13898b@nixpkgs.nixlore.dev>
-In-Reply-To: <32571@nixpkgs.nixlore.dev>
-References: <32571@nixpkgs.nixlore.dev>
+Subject: emacsPackagesNg.tuareg fails to build
+Date: Mon, 11 Dec 2017 18:21:55 +0000
+Message-ID: <32572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32571/commits/62cd4f13898bd2113fa1ff876d9c753e27f4a70a
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32572
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses problem identified by @orivej:
-https://github.com/NixOS/nixpkgs/pull/32215#issuecomment-350600045
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+On `master`  `pkgs.emacsPackagesNg.tuareg` fails to build.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8840d70bc131..31c627832b1d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5597,7 +5597,7 @@ with pkgs;
- 
-   wrapClangMulti = clang:
-     if system == "x86_64-linux" then
--      callPackages ../development/compilers/llvm/multi.nix {
-+      callPackage ../development/compilers/llvm/multi.nix {
-         inherit clang;
-         gcc32 = pkgsi686Linux.gcc;
-         gcc64 = pkgs.gcc;
+```
+configure flags: --prefix=/nix/store/ckbrr3342gzv44k1bgcwh21v5pmxfgis-emacs-caml-4.6.0                      
+unpacking source archive /nix/store/43bfw538ccf43mvy5ivskwz2vqks9gfn-source                                 
+Configuring OCaml version 4.06.0                      
+[ERROR!] configure expects arguments of the form '-prefix /foo/bar', not '-prefix=/foo/bar' (note the '='). 
+source root is source   
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/32572
