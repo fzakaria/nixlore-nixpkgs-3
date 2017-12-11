@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clang_multi: fix incorrect leftover use of "callPackages"
-Date: Mon, 11 Dec 2017 18:16:02 +0000
-Message-ID: <32571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clang_multi: fix incorrect leftover use of "callPackages"
+Date: Mon, 11 Dec 2017 18:16:03 +0000
+Message-ID: <32571.patch.62cd4f13898b@nixpkgs.nixlore.dev>
+In-Reply-To: <32571@nixpkgs.nixlore.dev>
+References: <32571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32571/commits/62cd4f13898bd2113fa1ff876d9c753e27f4a70a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Addresses problem identified by @orivej:
 https://github.com/NixOS/nixpkgs/pull/32215#issuecomment-350600045
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32571
-base-commit: 35ccdb86323c6a43ed3281e43cb32a723700eab9
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8840d70bc131..31c627832b1d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5597,7 +5597,7 @@ with pkgs;
+ 
+   wrapClangMulti = clang:
+     if system == "x86_64-linux" then
+-      callPackages ../development/compilers/llvm/multi.nix {
++      callPackage ../development/compilers/llvm/multi.nix {
+         inherit clang;
+         gcc32 = pkgsi686Linux.gcc;
+         gcc64 = pkgs.gcc;
