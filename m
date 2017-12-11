@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caddy: WARNING: File descriptor limit 1024 is too low for production servers. At least 8192 is recommended. Fix with "ulimit -n 8192".
-Date: Tue, 14 Nov 2017 10:17:27 +0000
-Message-ID: <22454.c344210963@nixpkgs.nixlore.dev>
-In-Reply-To: <22454@nixpkgs.nixlore.dev>
-References: <22454@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use breeze-plymouth
+Date: Mon, 11 Dec 2017 21:04:53 +0000
+Message-ID: <22292.c350857770@nixpkgs.nixlore.dev>
+In-Reply-To: <22292@nixpkgs.nixlore.dev>
+References: <22292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22454#issuecomment-344210963
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22292#issuecomment-350857770
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xay216216 the issue should be fixed. do you still have any problem with caddy and file descriptor limit?
+I fixed this a few months ago, so this issue can be closed.
