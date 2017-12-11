@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
-Date: Mon, 11 Dec 2017 15:09:13 +0000
-Message-ID: <32552.rc156098911@nixpkgs.nixlore.dev>
+Date: Mon, 11 Dec 2017 15:11:42 +0000
+Message-ID: <32552.rc156099638@nixpkgs.nixlore.dev>
 In-Reply-To: <32552.rc156096051@nixpkgs.nixlore.dev>
 References: <32552@nixpkgs.nixlore.dev> <32552.rc156096051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#discussion_r156098911
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#discussion_r156099638
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            n=$((n + 2))
 > +    while (( $# )); do
 
-I suppose that is clearer; I've been using `(( $# ))` in a number such places for arg processing, so it's become idiomatic to me, but that doesn't make it clearer to others.
+Yeah it depends which subset of bash you are using. I have been doing bash for quite a bit and am not familiar with that construct but it doesn't mean I am the norm either ^_^
