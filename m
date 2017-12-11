@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] DO NOT MERGE: testing to see if we got assimilated
-Date: Sun, 10 Dec 2017 23:52:03 +0000
-Message-ID: <30777.closed.1512949923@nixpkgs.nixlore.dev>
-In-Reply-To: <30777@nixpkgs.nixlore.dev>
-References: <30777@nixpkgs.nixlore.dev>
+Subject: Re: Using ACME certificates in Nginx: "At the moment you still have to restart Nginx after the ACME certs arrive."
+Date: Mon, 11 Dec 2017 09:43:19 +0000
+Message-ID: <30945.c350672172@nixpkgs.nixlore.dev>
+In-Reply-To: <30945@nixpkgs.nixlore.dev>
+References: <30945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30777
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30945#issuecomment-350672172
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@globin: I just had had a case where the LE certificate was renewed but the change was not picked up by nginx (until I manually restarted nginx) (few weeks old 17.09). Seems like this is still necessary.
