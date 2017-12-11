@@ -1,45 +1,34 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "mikoim" <mikoim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zynaddsubfx: 3.02 -> 3.03
-Date: Mon, 11 Dec 2017 07:06:00 +0000
-Message-ID: <32557.patch.18158e770699@nixpkgs.nixlore.dev>
-In-Reply-To: <32557@nixpkgs.nixlore.dev>
-References: <32557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mplus-outline-fonts: 062 -> 063
+Date: Mon, 11 Dec 2017 08:53:03 +0000
+Message-ID: <32558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32557/commits/18158e77069944d29784c59b0ef623b44208a5a6
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32558
+X-GitHub-Login: mikoim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/zynaddsubfx/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
+- Follow upstream (2017-10-25 16:02)
 
-diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
-index 52b9a57c00b2..1b3429f39d7f 100644
---- a/pkgs/applications/audio/zynaddsubfx/default.nix
-+++ b/pkgs/applications/audio/zynaddsubfx/default.nix
-@@ -4,16 +4,20 @@
- 
- stdenv.mkDerivation  rec {
-   name = "zynaddsubfx-${version}";
--  version = "3.0.2";
-+  version = "3.0.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/zynaddsubfx/zynaddsubfx-${version}.tar.bz2";
--    sha256 = "09mr23lqc51r7gskry5b7hk84pghdpgn1s4vnrzvx7xpa21gvplm";
-+    sha256 = "1hfpiqdm337gl4ynkmmp2qss2m5z8mzqzjrbiyg6w1v4js7l9phi";
-   };
- 
-   buildInputs = [ alsaLib cairo libjack2 fftw fltk13 lash libjpeg libXpm minixml ntk zlib liblo ];
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
-+  patchPhase = ''
-+    substituteInPlace src/Misc/Config.cpp --replace /usr $out
-+  '';
-+
-   hardeningDisable = [ "format" ];
- 
-   meta = with stdenv.lib; {
+cc @henrytill
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32558
+base-commit: d1c9beebdbf22aa04419a1fe412c43160552aef7
