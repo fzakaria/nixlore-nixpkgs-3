@@ -1,15 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/vm: Use devtmpfs, not static device nodes
-Date: Mon, 11 Dec 2017 18:48:07 +0000
-Message-ID: <32390.c350819283@nixpkgs.nixlore.dev>
-In-Reply-To: <32390@nixpkgs.nixlore.dev>
-References: <32390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tasks/btrfs: add services.btrfs.autoScrub
+Date: Mon, 11 Dec 2017 21:55:20 +0000
+Message-ID: <32496.rc156210913@nixpkgs.nixlore.dev>
+In-Reply-To: <32496.patch.fc2159335287@nixpkgs.nixlore.dev>
+References: <32496@nixpkgs.nixlore.dev> <32496.patch.fc2159335287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32390#issuecomment-350819283
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32496#discussion_r156210913
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I expect the dynamic device node list to be a smaller pain, since you don't need to hunt down missing device nodes that applications assume are "always" there (like in 9f74cf3e1242e9e2c16d5b4f7a8c4b535ade38e0). And I don't need to figure out how to manually create the serial device node on AArch64 (which is `ttyAMA0` there).
+> diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
+> @@ -1,35 +1,130 @@
+> [...]
+> +      # This will yield duplicated units if the user mounts a filesystem multiple times
+> +      # or additionally mounts subvolumes, but going the other way around via devices would
+> +      # yield duplicated units when a filesystem spans multiple devices.
+> +      # This way around seems like the more sensible default.
+> +      services.btrfs.autoScrub.fileSystems = mkDefault (mapAttrsToList (name: fs: fs.mountPoint)
+> +      (filterAttrs (name: fs: fs.fsType == "btrfs") config.fileSystems));
+> +
+> +      # did not manage to do it via the usual btrfs-scrub@.timer/.service
+
+I'm curious, what issues did you encounter using the template units?
