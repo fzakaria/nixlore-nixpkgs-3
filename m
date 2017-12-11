@@ -1,15 +1,27 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: re-enable parallel building
-Date: Mon, 11 Dec 2017 15:35:19 +0000
-Message-ID: <32386.c350759714@nixpkgs.nixlore.dev>
-In-Reply-To: <32386@nixpkgs.nixlore.dev>
-References: <32386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
+Date: Mon, 11 Dec 2017 15:53:21 +0000
+Message-ID: <32552.rc156112728@nixpkgs.nixlore.dev>
+In-Reply-To: <32552.rc156095381@nixpkgs.nixlore.dev>
+References: <32552@nixpkgs.nixlore.dev> <32552.rc156095381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32386#issuecomment-350759714
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#discussion_r156112728
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If practically all of them are broken, we should just back out the change?
+> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> @@ -30,88 +30,99 @@ assertExecutable() {
+> [...]
+> -        if [[ "$p" == "--set" ]]; then
+> -            varName="${params[$((n + 1))]}"
+> -            value="${params[$((n + 2))]}"
+> -            n=$((n + 2))
+> +    while (( $# )); do
+> +    case "$1" in
+> +        --set)
+> +            local varName="$2"
+
+I see, makes sense
