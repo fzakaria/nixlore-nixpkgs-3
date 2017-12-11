@@ -1,15 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: re-enable parallel building
-Date: Mon, 11 Dec 2017 10:47:05 +0000
-Message-ID: <32386.c350688340@nixpkgs.nixlore.dev>
-In-Reply-To: <32386@nixpkgs.nixlore.dev>
-References: <32386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdbusmenu: 12.10.12 -> 16.04.0; network-manager-applet: enable appindicator support
+Date: Mon, 11 Dec 2017 10:59:14 +0000
+Message-ID: <32409.r82452610@nixpkgs.nixlore.dev>
+In-Reply-To: <32409@nixpkgs.nixlore.dev>
+References: <32409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32386#issuecomment-350688340
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32409#pullrequestreview-82452610
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabled `mono50`: 7d14f812abf56fc9ff3aa16ceb39bffc9536fb49
+Approved.
+
+Not tested, but the changes look fine
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
