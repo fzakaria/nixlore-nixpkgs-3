@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 2.3.2 -> 2.3.3
-Date: Mon, 11 Dec 2017 13:20:37 +0000
-Message-ID: <32323.r82486292@nixpkgs.nixlore.dev>
-In-Reply-To: <32323@nixpkgs.nixlore.dev>
-References: <32323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Powerdns multiple CVE's
+Date: Mon, 11 Dec 2017 13:22:41 +0000
+Message-ID: <32116.c350722611@nixpkgs.nixlore.dev>
+In-Reply-To: <32116@nixpkgs.nixlore.dev>
+References: <32116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32323#pullrequestreview-82486292
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32116#issuecomment-350722611
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success for system: x86_64-linux
-
-```
-shrinking /nix/store/v5989ghwanv18y7nfqmvpvl0lg686j5l-nextcloud-client-2.3.3/lib64/libnextcloudsync.so.2.3.3
-shrinking /nix/store/v5989ghwanv18y7nfqmvpvl0lg686j5l-nextcloud-client-2.3.3/bin/nextcloud
-shrinking /nix/store/v5989ghwanv18y7nfqmvpvl0lg686j5l-nextcloud-client-2.3.3/bin/nextcloudcmd
-stripping (with flags -S) in /nix/store/v5989ghwanv18y7nfqmvpvl0lg686j5l-nextcloud-client-2.3.3/lib64  /nix/store/v5989ghwanv18y7nfqmvpvl0lg686j5l-nextcloud-client-2.3.3/bin
-patching script interpreter paths in /nix/store/v5989ghwanv18y7nfqmvpvl0lg686j5l-nextcloud-client-2.3.3
-checking for references to /build in /nix/store/v5989ghwanv18y7nfqmvpvl0lg686j5l-nextcloud-client-2.3.3...
-moving /nix/store/v5989ghwanv18y7nfqmvpvl0lg686j5l-nextcloud-client-2.3.3/lib64/* to /nix/store/v5989ghwanv18y7nfqmvpvl0lg686j5l-nextcloud-client-2.3.3/lib
-postPatchMkspecs
-postMoveQtStaticLibs
-/nix/store/v5989ghwanv18y7nfqmvpvl0lg686j5l-nextcloud-client-2.3.3
-```
+I'm gonna test and cherry-pick the powerdns update. pdns-recursor will be done with #32565. Thanks!
