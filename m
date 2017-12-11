@@ -1,33 +1,47 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "Florent Becker" <Florent.Becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackagesNg.caml: do not run ocaml's configure phase
-Date: Mon, 11 Dec 2017 08:57:35 +0000
-Message-ID: <32559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackagesNg.caml: do not run ocaml's configure phase
+Date: Mon, 11 Dec 2017 08:57:36 +0000
+Message-ID: <32559.patch.519a57372091@nixpkgs.nixlore.dev>
+In-Reply-To: <32559@nixpkgs.nixlore.dev>
+References: <32559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32559/commits/519a5737209158de5b7b37562f09317cdccd4b19
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-emacsPackagesNg.caml was broken because ocaml's configure script is (or seems to be). This configure is not run anymore when copying the emacs files.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs-modes/melpa-packages.nix       | 3 +++
+ .../applications/editors/emacs-modes/melpa-stable-packages.nix | 3 +++
+ 2 files changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32559
-base-commit: a2799407e8ab387912ffaaae34d988d2973c7188
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+index d8b548b03e49..b6cd881205f9 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+@@ -46,6 +46,9 @@ self:
+       # upstream issue: missing file header
+       bufshow = markBroken super.bufshow;
+ 
++      # part of a larger package
++      caml = dontConfigure super.caml;
++
+       # part of a larger package
+       # upstream issue: missing package version
+       cmake-mode = markBroken (dontConfigure super.cmake-mode);
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+index 0550a1bbd3ff..b02adeefa2a7 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+@@ -45,6 +45,9 @@ self:
+       # upstream issue: missing file header
+       bufshow = markBroken super.bufshow;
+ 
++      # part of a larger package
++      caml = dontConfigure super.caml;
++
+       # part of a larger package
+       # upstream issue: missing package version
+       cmake-mode = markBroken (dontConfigure super.cmake-mode);
