@@ -1,15 +1,15 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using ACME certificates in Nginx: "At the moment you still have to restart Nginx after the ACME certs arrive."
-Date: Mon, 11 Dec 2017 09:43:19 +0000
-Message-ID: <30945.c350672172@nixpkgs.nixlore.dev>
-In-Reply-To: <30945@nixpkgs.nixlore.dev>
-References: <30945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.1.26 -> 5.2.0
+Date: Mon, 11 Dec 2017 09:46:46 +0000
+Message-ID: <31037.c350673081@nixpkgs.nixlore.dev>
+In-Reply-To: <31037@nixpkgs.nixlore.dev>
+References: <31037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30945#issuecomment-350672172
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31037#issuecomment-350673081
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin: I just had had a case where the LE certificate was renewed but the change was not picked up by nginx (until I manually restarted nginx) (few weeks old 17.09). Seems like this is still necessary.
+@vcunat: I've backported the relevant fixes to VirtualBox version 5.1.26 in cb751f9b1c3fe6885f3257e69ce328f77523ad77.
