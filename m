@@ -1,17 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OC_CONFIG_PATH not set correctly in owncloud > 9
-Date: Tue, 28 Nov 2017 23:28:59 +0000
-Message-ID: <23088.c347699434@nixpkgs.nixlore.dev>
-In-Reply-To: <23088@nixpkgs.nixlore.dev>
-References: <23088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] init: pebble-sdk at 4.5
+Date: Mon, 11 Dec 2017 19:13:45 +0000
+Message-ID: <23445.c350826896@nixpkgs.nixlore.dev>
+In-Reply-To: <23445@nixpkgs.nixlore.dev>
+References: <23445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23088#issuecomment-347699434
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23445#issuecomment-350826896
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I don't even have a test case right now. I had to set up a quick owncloud to export something noticed it, thought I let people know and promptly forgot about it again.
-
-Incidentally I've seen that nextcloud (the fork of which people tell me it's better than the original) supports this option in upstream, so maybe there could be a quick solution for you.
+Whoops; didn't mean to push this yet.  It's rebased and conflicts are resolved, but still needs some cleanup from a few months of bitrot.
