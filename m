@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
-Date: Mon, 11 Dec 2017 22:17:01 +0000
-Message-ID: <32552.c350876584@nixpkgs.nixlore.dev>
-In-Reply-To: <32552@nixpkgs.nixlore.dev>
-References: <32552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ModSecurity lib: init 3.0.0-2017-11-17
+Date: Mon, 11 Dec 2017 22:23:03 +0000
+Message-ID: <32075.merged.1513030983@nixpkgs.nixlore.dev>
+In-Reply-To: <32075@nixpkgs.nixlore.dev>
+References: <32075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#issuecomment-350876584
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32075
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good overall. Now let's see if it breaks existing builds because of the subtle behaviour changes.
+Merged into master as cfe1a52f226b53b41b99606481dd60a3364e8bf2.
