@@ -1,15 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "maximedenes" <maximedenes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lftp: 4.8.2 -> 4.8.3 (17.09 backport)
-Date: Mon, 11 Dec 2017 12:03:41 +0000
-Message-ID: <32563.c350705469@nixpkgs.nixlore.dev>
-In-Reply-To: <32563@nixpkgs.nixlore.dev>
-References: <32563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.merlin: 3.0.3 -> 3.0.5
+Date: Mon, 11 Dec 2017 12:22:06 +0000
+Message-ID: <32564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32563#issuecomment-350705469
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32564
+X-GitHub-Login: maximedenes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32564
+base-commit: 76090f5dc39843bc1d03d64b97436e7333ff90dd
