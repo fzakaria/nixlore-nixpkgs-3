@@ -1,34 +1,39 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdns-recursor: 4.0.6 -> 4.0.8 (fixes CVE-2017-15120)
-Date: Mon, 11 Dec 2017 12:54:36 +0000
-Message-ID: <32565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdns-recursor: 4.0.6 -> 4.0.8 (fixes CVE-2017-15120)
+Date: Mon, 11 Dec 2017 12:54:37 +0000
+Message-ID: <32565.patch.f7b87a773ee4@nixpkgs.nixlore.dev>
+In-Reply-To: <32565@nixpkgs.nixlore.dev>
+References: <32565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32565/commits/f7b87a773ee46ecc1b3f4f119f94652b20aa941c
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 For more details see [1].
 
 [1] http://www.openwall.com/lists/oss-security/2017/12/11/1
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/32565
-base-commit: 76090f5dc39843bc1d03d64b97436e7333ff90dd
+diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
+index 9b017249c15e..1750a574af7d 100644
+--- a/pkgs/servers/dns/pdns-recursor/default.nix
++++ b/pkgs/servers/dns/pdns-recursor/default.nix
+@@ -11,11 +11,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "pdns-recursor-${version}";
+-  version = "4.0.6";
++  version = "4.0.8";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
+-    sha256 = "03fnjiacvhdlkr3a2206mham0p6p24gkawashs5v12r68k32l67j";
++    sha256 = "04v5y6mfdhn8ikigqmm3k5k0zz5l8d3k1a7ih464n1161q7z0vww";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
