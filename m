@@ -1,28 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager-l2tp: 1.2.4 -> 1.2.8
-Date: Mon, 11 Dec 2017 07:41:17 +0000
-Message-ID: <31506.r82405804@nixpkgs.nixlore.dev>
-In-Reply-To: <31506@nixpkgs.nixlore.dev>
-References: <31506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3lock-color: limit to i686 and x86-64 platforms
+Date: Mon, 11 Dec 2017 21:15:25 +0000
+Message-ID: <31323.c350860506@nixpkgs.nixlore.dev>
+In-Reply-To: <31323@nixpkgs.nixlore.dev>
+References: <31323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31506#pullrequestreview-82405804
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31323#issuecomment-350860506
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure for system: x86_64-darwin
-
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-(use '--show-trace' to show detailed location information)
-```
+@PandorasFox From what I can tell the change hasn't been in a tagged release. I think we have to wait with the packaging until such a release is available. Thanks a lot for the heads up, though!
