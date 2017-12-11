@@ -1,15 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] projectlibre: init at 1.7.0
-Date: Mon, 11 Dec 2017 21:52:41 +0000
-Message-ID: <32575.c350870443@nixpkgs.nixlore.dev>
-In-Reply-To: <32575@nixpkgs.nixlore.dev>
-References: <32575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lwan: init -> 0.1
+Date: Mon, 11 Dec 2017 21:56:43 +0000
+Message-ID: <32579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32575#issuecomment-350870443
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32579
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obsoletes https://github.com/NixOS/nixpkgs/pull/24466
+###### Motivation for this change
+
+Adding this interesting lightweight webserver.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32579
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
