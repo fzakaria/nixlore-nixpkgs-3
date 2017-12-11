@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: re-enable parallel building
-Date: Mon, 11 Dec 2017 11:35:52 +0000
-Message-ID: <32386.c350699576@nixpkgs.nixlore.dev>
-In-Reply-To: <32386@nixpkgs.nixlore.dev>
-References: <32386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.8.0 -> 1.9.0
+Date: Mon, 11 Dec 2017 12:33:48 +0000
+Message-ID: <32527.c350711727@nixpkgs.nixlore.dev>
+In-Reply-To: <32527@nixpkgs.nixlore.dev>
+References: <32527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32386#issuecomment-350699576
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32527#issuecomment-350711727
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-) sounds like it should be disabled in generic mono expression and explicitly enabled in versions tested to be OK.
+@orivej I tried, but I don't know how to do it.
+For 1.9 looks like maven is needed. I know nothing about maven, and I'm getting errors when I call maven in the build phase
