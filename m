@@ -1,15 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logstash: Listen on 127.0.0.1 instead of 0.0.0.0
-Date: Mon, 11 Dec 2017 22:00:46 +0000
-Message-ID: <32500.c350872497@nixpkgs.nixlore.dev>
-In-Reply-To: <32500@nixpkgs.nixlore.dev>
-References: <32500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tasks/btrfs: add services.btrfs.autoScrub
+Date: Mon, 11 Dec 2017 22:04:28 +0000
+Message-ID: <32496.rc156213254@nixpkgs.nixlore.dev>
+In-Reply-To: <32496.rc156210913@nixpkgs.nixlore.dev>
+References: <32496@nixpkgs.nixlore.dev> <32496.rc156210913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32500#issuecomment-350872497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32496#discussion_r156213254
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+> diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
+> @@ -1,35 +1,130 @@
+> [...]
+> +      # This will yield duplicated units if the user mounts a filesystem multiple times
+> +      # or additionally mounts subvolumes, but going the other way around via devices would
+> +      # yield duplicated units when a filesystem spans multiple devices.
+> +      # This way around seems like the more sensible default.
+> +      services.btrfs.autoScrub.fileSystems = mkDefault (mapAttrsToList (name: fs: fs.mountPoint)
+> +      (filterAttrs (name: fs: fs.fsType == "btrfs") config.fileSystems));
+> +
+> +      # did not manage to do it via the usual btrfs-scrub@.timer/.service
+
+(Not a blocker, just to be clear)
