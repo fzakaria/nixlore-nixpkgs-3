@@ -1,23 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamer: 1.12.2 -> 1.12.3
-Date: Mon, 11 Dec 2017 09:23:03 +0000
-Message-ID: <32477.rc156017790@nixpkgs.nixlore.dev>
-In-Reply-To: <32477.rc156008330@nixpkgs.nixlore.dev>
-References: <32477@nixpkgs.nixlore.dev> <32477.rc156008330@nixpkgs.nixlore.dev>
+Subject: Re: python: python.withPackages interpreter cannot import setuptools
+Date: Mon, 11 Dec 2017 09:31:12 +0000
+Message-ID: <32431.c350669104@nixpkgs.nixlore.dev>
+In-Reply-To: <32431@nixpkgs.nixlore.dev>
+References: <32431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32477#discussion_r156017790
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32431#issuecomment-350669104
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/validate/default.nix b/pkgs/development/libraries/gstreamer/validate/default.nix
-> @@ -3,7 +3,7 @@
->  }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "gst-validate-1.12.2";
-> +  name = "gst-validate-1.12.3";
-
-Fixed in 9ebcc8db01cd1797a8bfcdd5b04643e6e92b6bb2
+New fix is in staging (https://github.com/NixOS/nixpkgs/pull/32544).
