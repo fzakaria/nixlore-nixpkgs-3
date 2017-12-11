@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gstreamer: 1.12.2 -> 1.12.3
-Date: Mon, 11 Dec 2017 08:38:04 +0000
-Message-ID: <32477.rc156008330@nixpkgs.nixlore.dev>
-In-Reply-To: <32477.patch.6cc35d014ff7@nixpkgs.nixlore.dev>
-References: <32477@nixpkgs.nixlore.dev> <32477.patch.6cc35d014ff7@nixpkgs.nixlore.dev>
+Date: Mon, 11 Dec 2017 08:38:53 +0000
+Message-ID: <32477.rc156008490@nixpkgs.nixlore.dev>
+In-Reply-To: <32477.rc156008330@nixpkgs.nixlore.dev>
+References: <32477@nixpkgs.nixlore.dev> <32477.rc156008330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32477#discussion_r156008330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32477#discussion_r156008490
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  name = "gst-validate-1.12.2";
 > +  name = "gst-validate-1.12.3";
 
-Forgot to update the hash (and test apparently).
+The same holds also for -vaapi, -python, -editing-services.
