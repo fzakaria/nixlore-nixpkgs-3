@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
-Date: Mon, 11 Dec 2017 15:01:41 +0000
-Message-ID: <32552.rc156096621@nixpkgs.nixlore.dev>
-In-Reply-To: <32552.patch.f377641daf0b@nixpkgs.nixlore.dev>
-References: <32552@nixpkgs.nixlore.dev> <32552.patch.f377641daf0b@nixpkgs.nixlore.dev>
+Date: Mon, 11 Dec 2017 15:07:51 +0000
+Message-ID: <32552.rc156098488@nixpkgs.nixlore.dev>
+In-Reply-To: <32552.rc156096621@nixpkgs.nixlore.dev>
+References: <32552@nixpkgs.nixlore.dev> <32552.rc156096621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#discussion_r156096621
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#discussion_r156098488
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -         "$flagsBefore" '"${extraFlagsArray[@]}"' '"$@"' >> "$wrapper"
 > +    printf "%s" "exec ${argv0:+-a ${argv0@Q}} ${original@Q}" \
 
-what is the purpose of using `printf "%s"` here? is it to avoid the extra `\n` that `echo` might give?
+none, that was supposed to be echo again.
