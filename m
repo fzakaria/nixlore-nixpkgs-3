@@ -1,15 +1,15 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add option for silent boot
-Date: Mon, 11 Dec 2017 10:28:38 +0000
-Message-ID: <32555.c350683747@nixpkgs.nixlore.dev>
-In-Reply-To: <32555@nixpkgs.nixlore.dev>
-References: <32555@nixpkgs.nixlore.dev>
+Subject: Re: sysdig crashes with segmentation fault
+Date: Mon, 11 Dec 2017 10:38:57 +0000
+Message-ID: <32485.c350686330@nixpkgs.nixlore.dev>
+In-Reply-To: <32485@nixpkgs.nixlore.dev>
+References: <32485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32555#issuecomment-350683747
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32485#issuecomment-350686330
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I [packaged](https://github.com/NixOS/nixpkgs/pull/31378) a nice one from KDE-land that works with NixOS branding, just need to make it available by default.
+On 59e49db at the moment. We need a nixos test for sysdig…
