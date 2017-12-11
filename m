@@ -1,27 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
-Date: Mon, 11 Dec 2017 15:53:21 +0000
-Message-ID: <32552.rc156112728@nixpkgs.nixlore.dev>
-In-Reply-To: <32552.rc156095381@nixpkgs.nixlore.dev>
-References: <32552@nixpkgs.nixlore.dev> <32552.rc156095381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC/RDY] neomutt: 2017-12-08 -> 2017-12-15
+Date: Mon, 11 Dec 2017 15:56:35 +0000
+Message-ID: <32546.c350766732@nixpkgs.nixlore.dev>
+In-Reply-To: <32546@nixpkgs.nixlore.dev>
+References: <32546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#discussion_r156112728
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32546#issuecomment-350766732
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -30,88 +30,99 @@ assertExecutable() {
-> [...]
-> -        if [[ "$p" == "--set" ]]; then
-> -            varName="${params[$((n + 1))]}"
-> -            value="${params[$((n + 2))]}"
-> -            n=$((n + 2))
-> +    while (( $# )); do
-> +    case "$1" in
-> +        --set)
-> +            local varName="$2"
+@andir I cannot reproduce your error. I did `nix-build -A neomutt --check ~/src/nixpkgs > .neomutt-idn-testbuild.log 2>&1` and the only thing containing `error` is:
 
-I see, makes sense
+`error: derivation ‘/nix/store/2slc85kf64dc3qds3lfa61ch7msfnr2n-neomutt-20171208.drv’ may not be deterministic: output ‘/nix/store/519cp7axvh8s6d8bxwbif7ki09a422kb-neomutt-20171208’ differs`
