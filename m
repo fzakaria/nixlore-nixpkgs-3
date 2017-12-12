@@ -1,37 +1,33 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to create UEFI-only LiveCD?
-Date: Tue, 12 Dec 2017 10:30:07 +0000
-Message-ID: <32590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.dateparser: 0.3.2-pre-2016-01-21 -> 0.6.0
+Date: Tue, 12 Dec 2017 10:39:16 +0000
+Message-ID: <32591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32590
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32591
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-How to create ISO image without BIOS-mode? Only with UEFI-mode.
+###### Motivation for this change
 
-ISO will be installed on remote server.
-But ISO image loaded in bios-mode.
-So i can't install it with UEFI.
+unbreak pythonPackages.dateparser, bump to latest rev. This PR is part of the testing for https://github.com/makefu/nix-src-updater .
 
-Hardware has support UEFI, but not load live cd in UEFI-mode.
-Maybe the is no problem with hybrid booting? But with priority in BIOS?
+###### Things done
 
-```
-Initializing machine ID from random generator.
-Created "/boot/EFI".
-Created "/boot/EFI/systemd".
-Created "/boot/EFI/BOOT".
-Created "/boot/loader".
-Created "/boot/loader/entries".
-Copied "/nix/store/87zlbb64md8bvsqmjggjj57q4wg13jvv-systemd-234/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/systemd/systemd-bootx64.efi".
-Copied "/nix/store/87zlbb64md8bvsqmjggjj57q4wg13jvv-systemd-234/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/BOOT/BOOTX64.EFI".
-Not booted with EFI, skipping EFI variable setup.
-setting up /etc...
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/32590
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/32591
+base-commit: 7a011c6803cd864321a390948dc6d6b7b01edf4b
