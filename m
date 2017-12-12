@@ -1,17 +1,21 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "league" <league@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containers: deny networkmanager from managing the ve-* and vb-* NICs
-Date: Tue, 12 Dec 2017 17:37:33 +0000
-Message-ID: <31888.c351126749@nixpkgs.nixlore.dev>
-In-Reply-To: <31888@nixpkgs.nixlore.dev>
-References: <31888@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox crashes some time after syncing files
+Date: Tue, 12 Dec 2017 18:19:45 +0000
+Message-ID: <31929.c351139967@nixpkgs.nixlore.dev>
+In-Reply-To: <31929@nixpkgs.nixlore.dev>
+References: <31929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31888#issuecomment-351126749
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31929#issuecomment-351139967
+X-GitHub-Login: league
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, literally the second after merging I realized that the pattern `v[e,b]-*` should be `v[eb]-*`. The latter pattern would also match the unlikely interface name `v,-foo`. I fixed this in 5eb4a8339c7.
+I may have a workaround. One previous version that was working for me was 38.4.27. According to reports here, 39.4.49 and 40.4.46 may be broken. (The version listed in the nixpkgs tree is not reliable, because the system auto-updates using your `~/.dropbox-dist` directory).
 
-@basvandijk Maybe it is fine to leave this in master for a few days until cherry-picking to stable?
+If you can get the working version installed in your `~/.dropbox-dist`, you can prevent the auto-update by removing write permission. I actually did `sudo chown -R root ~/.dropbox-dist`, but maybe just a `chmod -w` would be the same.
+
+It seems that if it can't write to that directory, it will avoid the auto-update. However, you do need *some* version installed in that directory or it won't start. Yuck.
+
+The idea came from this thread: https://www.dropboxforum.com/t5/Dropbox/Disable-automatic-updates/idi-p/2835
