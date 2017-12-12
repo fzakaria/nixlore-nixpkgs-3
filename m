@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use prebuilt GHC to compile hscolor
-Date: Tue, 12 Dec 2017 19:33:20 +0000
-Message-ID: <32609.c351168106@nixpkgs.nixlore.dev>
-In-Reply-To: <32609@nixpkgs.nixlore.dev>
-References: <32609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.at-spi2-core: Set environment variable `NO_AT_BRIDGE=1` if disabled
+Date: Tue, 12 Dec 2017 19:36:26 +0000
+Message-ID: <32592.c351169290@nixpkgs.nixlore.dev>
+In-Reply-To: <32592@nixpkgs.nixlore.dev>
+References: <32592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32609#issuecomment-351168106
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32592#issuecomment-351169290
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, hscolor is just used by the GHC for `base` and the other wired-in libraries?
+Hmm, the evaluation still fails 
+https://gist.github.com/3cb5e6fcc5b61fc40ed9def7e104efb1
