@@ -1,15 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build wineWow by default
-Date: Tue, 12 Dec 2017 10:44:59 +0000
-Message-ID: <32435.c351014351@nixpkgs.nixlore.dev>
-In-Reply-To: <32435@nixpkgs.nixlore.dev>
-References: <32435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [WIP] makeWrapper: Use case not elif-chaining, and other cleanups
+Date: Tue, 12 Dec 2017 11:31:08 +0000
+Message-ID: <32552.c351025015@nixpkgs.nixlore.dev>
+In-Reply-To: <32552@nixpkgs.nixlore.dev>
+References: <32552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32435#issuecomment-351014351
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32552#issuecomment-351025015
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use `wine.override { wineBuild = "wineWow"; }` as mentioned in the [wiki](https://nixos.wiki/wiki/Wine).
+Another trivial issue that may be solved here: #11586.
