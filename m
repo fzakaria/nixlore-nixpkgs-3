@@ -1,84 +1,82 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/39] testtools: 1.9.0 -> 2.3.0
-Date: Tue, 12 Dec 2017 15:18:01 +0000
-Message-ID: <32602.patch.e997d87d907d@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/39] testresources: 0.2.7 -> 2.0.1
+Date: Tue, 12 Dec 2017 15:18:02 +0000
+Message-ID: <32602.patch.fd25642ca7d1@nixpkgs.nixlore.dev>
 In-Reply-To: <32602@nixpkgs.nixlore.dev>
 References: <32602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/e997d87d907de0d7f71eebb03e6ad74768d74e69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32602/commits/fd25642ca7d1901038da7f4b15ffb7b8cf017f7f
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix cyclic dependency with fixtures by disabling checkPhase in fixtures
 ---
- pkgs/development/python-modules/fixtures/default.nix  | 11 +++++++++--
- pkgs/development/python-modules/testtools/default.nix | 11 +++++++----
- 2 files changed, 16 insertions(+), 6 deletions(-)
+ .../python-modules/testresources/default.nix  | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +---------
+ 2 files changed, 30 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/testresources/default.nix
 
-diff --git a/pkgs/development/python-modules/fixtures/default.nix b/pkgs/development/python-modules/fixtures/default.nix
-index 62741a787099..bdfca40b0422 100644
---- a/pkgs/development/python-modules/fixtures/default.nix
-+++ b/pkgs/development/python-modules/fixtures/default.nix
-@@ -17,8 +17,15 @@ buildPythonPackage rec {
-     sha256 = "fcf0d60234f1544da717a9738325812de1f42c2fa085e2d9252d8fff5712b2ef";
-   };
- 
--  propagatedBuildInputs = [ pbr testtools mock ];
-+  propagatedBuildInputs = [ pbr mock ];
- 
-+  # cyclic dependency with testtools, see https://github.com/testing-cabal/fixtures/issues/38
-+  postPatch = ''
-+    sed -i '/testtools/d' requirements.txt
-+  '';
+diff --git a/pkgs/development/python-modules/testresources/default.nix b/pkgs/development/python-modules/testresources/default.nix
+new file mode 100644
+index 000000000000..b690aad9ef50
+--- /dev/null
++++ b/pkgs/development/python-modules/testresources/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pbr
++, fixtures, testtools
++}:
 +
-+  doCheck = false;
-+  checkInputs = [ testtools ];
-   checkPhase = ''
-     ${python.interpreter} -m testtools.run fixtures.test_suite
-   '';
-@@ -28,4 +35,4 @@ buildPythonPackage rec {
-     homepage = "https://pypi.python.org/pypi/fixtures";
-     license = lib.licenses.asl20;
-   };
--}
-\ No newline at end of file
-+}
-diff --git a/pkgs/development/python-modules/testtools/default.nix b/pkgs/development/python-modules/testtools/default.nix
-index e786cb843296..1e2bb789af3a 100644
---- a/pkgs/development/python-modules/testtools/default.nix
-+++ b/pkgs/development/python-modules/testtools/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "testtools";
--  version = "1.9.0";
-+  version = "2.3.0";
-   name = "${pname}-${version}";
- 
-   # Python 2 only judging from SyntaxError
-@@ -24,10 +24,13 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b46eec2ad3da6e83d53f2b0eca9a8debb687b4f71343a074f83a16bbdb3c0644";
-+    sha256 = "0n8519lk8aaa91vymz842831181wf7fss98hyllhygi3z1nfq9sq";
-   };
- 
--  propagatedBuildInputs = [ pbr python_mimeparse extras lxml unittest2 pyrsistent ];
++buildPythonPackage rec {
++  pname = "testresources";
++  version = "2.0.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "05s4dsli9g17m1r3b1gvwicbbgq011hnpb2b9qnj27ja2n11k7gf";
++  };
++
 +  propagatedBuildInputs = [
-+    pbr python_mimeparse extras lxml unittest2
-+    pyrsistent fixtures
++    pbr
 +  ];
-   buildInputs = [ traceback2 ];
- 
-   # No tests in archive
-@@ -38,4 +41,4 @@ buildPythonPackage rec {
-     homepage = https://pypi.python.org/pypi/testtools;
-     license = lib.licenses.mit;
-   };
--}
-\ No newline at end of file
++
++  checkInputs = [ fixtures testtools ];
++
++  meta = with lib;{
++    description = "Pyunit extension for managing expensive test resources";
++    homepage = https://pypi.python.org/pypi/testresources/;
++    license = licenses.bsd2;
++  };
++
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2d0fae84f3f5..fc6a23bb189b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19185,21 +19185,7 @@ in {
+     };
+   };
+ 
+-  testresources = buildPythonPackage rec {
+-    name = "testresources-${version}";
+-    version = "0.2.7";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/t/testresources/${name}.tar.gz";
+-      sha256 = "0cbj3plbllyz42c4b5xxgwaa7mml54lakslrn4kkhinxhdri22md";
+-    };
+-
+-    meta = {
+-      description = "Pyunit extension for managing expensive test resources";
+-      homepage = https://pypi.python.org/pypi/testresources/;
+-      license = licenses.bsd2;
+-    };
+-  };
++  testresources = callPackage ../development/python-modules/testresources { };
+ 
+   testtools = callPackage ../development/python-modules/testtools { };
+ 
