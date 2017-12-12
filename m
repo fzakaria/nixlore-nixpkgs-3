@@ -1,25 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enh/boost with numpy extension
-Date: Tue, 12 Dec 2017 08:14:36 +0000
-Message-ID: <32414.rc156294404@nixpkgs.nixlore.dev>
-In-Reply-To: <32414.rc155570409@nixpkgs.nixlore.dev>
-References: <32414@nixpkgs.nixlore.dev> <32414.rc155570409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.django_hijack_admin: init at 2.1.5
+Date: Tue, 12 Dec 2017 08:17:55 +0000
+Message-ID: <32447.rc156294999@nixpkgs.nixlore.dev>
+In-Reply-To: <32447.rc155916228@nixpkgs.nixlore.dev>
+References: <32447@nixpkgs.nixlore.dev> <32447.rc155916228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32414#discussion_r156294404
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32447#discussion_r156294999
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-> @@ -10,7 +10,7 @@
->  , enablePIC ? false
->  , enableExceptions ? false
->  , enablePython ? hostPlatform == buildPlatform
-> -, enableNumpy ? false, numpy ? null
-> +, enableNumpy ? true
+> diff --git a/pkgs/development/python-modules/django-hijack-admin/default.nix b/pkgs/development/python-modules/django-hijack-admin/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    ${python.interpreter} runtests.py hijack_admin
+> +    runHook postCheck
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Admin integration for django-hijack";
+> +    homepage = https://github.com/arteria/django-hijack;
+> +    license = licenses.mit;
 
-Numpy doesn't seem to end up in the closure, so that's good. Its just needed during build-time.
-
-Older versions do not require `numpy`, so can you put this in the function call of `1.65.nix`.
+I’ve added myself as a maintainer.
